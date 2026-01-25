@@ -4,10 +4,10 @@ import { trpc } from "@/lib/trpc";
 import { Button } from "@/components/ui/button";
 import { Link, useLocation, useParams } from "wouter";
 import { 
-  ArrowLeft, ArrowRight, Check, Calendar, Wallet, 
-  Clock, Sparkles, ChevronDown, ChevronUp,
+  ArrowRight, Check, Calendar, 
+  ChevronDown, ChevronUp,
   Heart, GraduationCap, Baby, Flower2, Cake, BookOpen,
-  Store, User, CheckCircle2, Edit2, Plus, Trash2, X
+  Edit2, Plus, Trash2
 } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
@@ -23,16 +23,6 @@ const templateIcons: Record<string, any> = {
   "عقد قران": BookOpen,
   "حفل مولود": Baby,
   "حفل عيد ميلاد": Cake,
-};
-
-// أيقونات فئات المهام
-const categoryIcons: Record<string, any> = {
-  "المكان": Store,
-  "الضيافة": Cake,
-  "التصوير": Calendar,
-  "الديكور": Sparkles,
-  "الملابس": User,
-  "default": Check,
 };
 
 export default function PlanEvent() {
@@ -114,7 +104,7 @@ export default function PlanEvent() {
     }
   }, [templateTasks]);
 
-  // تجميع المهام حسب الفئة (من customTasks)
+  // تجميع المهام حسب الفئة
   const tasksByCategory = useMemo(() => {
     if (customTasks.length === 0) return {};
     const grouped: Record<string, typeof customTasks> = {};
@@ -130,12 +120,11 @@ export default function PlanEvent() {
   useEffect(() => {
     if (customTasks.length > 0) {
       setSelectedTasks(new Set(customTasks.map(t => t.id)));
-      // فتح جميع الفئات
       setExpandedCategories(new Set(Object.keys(tasksByCategory)));
     }
   }, [customTasks.length, Object.keys(tasksByCategory).length]);
 
-  // تهيئة التكاليف من المهام المخصصة
+  // تهيئة التكاليف
   useEffect(() => {
     if (customTasks.length > 0) {
       const initialCosts: Record<number, number> = {};
@@ -195,7 +184,7 @@ export default function PlanEvent() {
       showToast({ type: "error", title: "خطأ", message: "يرجى إدخال اسم المهمة والفئة" });
       return;
     }
-    const newId = Date.now(); // ID فريد للمهمة الجديدة
+    const newId = Date.now();
     const task = {
       id: newId,
       name: newTask.name,
@@ -274,215 +263,173 @@ export default function PlanEvent() {
     setSelectedTasks(newSelected);
   };
 
-  const Icon = selectedTemplate ? templateIcons[selectedTemplate.name] || Sparkles : Sparkles;
+  const Icon = selectedTemplate ? templateIcons[selectedTemplate.name] || Heart : Heart;
 
   return (
     <div className="min-h-screen bg-background" dir="rtl">
-      {/* Header */}
-      <header className="bg-white border-b border-border/50 sticky top-0 z-50">
+      {/* Header - بسيط */}
+      <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-sm border-b border-border/30">
         <div className="container">
-          <div className="flex items-center justify-between h-16">
+          <div className="flex items-center justify-between h-14">
             <Link href="/">
-              <Button variant="ghost" size="sm" className="gap-2">
+              <button className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors">
                 <ArrowRight className="w-4 h-4" />
                 رجوع
-              </Button>
+              </button>
             </Link>
 
-            <div className="flex items-center gap-2">
-              <Icon className="w-5 h-5 text-primary" />
-              <span className="font-bold">{selectedTemplate?.name || "خطط مناسبتك"}</span>
-            </div>
+            <span className="text-sm font-medium">{selectedTemplate?.name || "خطط مناسبتك"}</span>
 
-            <div className="w-20" /> {/* Spacer */}
+            <div className="w-16" />
           </div>
         </div>
       </header>
 
-      <div className="container py-8">
-        <div className="max-w-4xl mx-auto">
-          {/* القسم الأول: التاريخ والميزانية */}
-          <div className="bg-white rounded-2xl border border-border/50 p-6 mb-6">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {/* التاريخ */}
-              <div>
-                <label className="flex items-center gap-2 text-sm font-medium text-muted-foreground mb-3">
-                  <Calendar className="w-4 h-4" />
-                  تاريخ المناسبة
-                </label>
-                <input
-                  type="date"
-                  value={eventDate}
-                  onChange={(e) => setEventDate(e.target.value)}
-                  className="w-full px-4 py-3 rounded-xl border border-border bg-muted/30 focus:outline-none focus:ring-2 focus:ring-primary/20 text-lg"
-                  min={new Date().toISOString().split('T')[0]}
-                />
-              </div>
+      <div className="container pt-20 pb-32">
+        <div className="max-w-2xl mx-auto">
+          
+          {/* التاريخ */}
+          <div className="mb-8">
+            <label className="text-sm text-muted-foreground mb-2 block">تاريخ المناسبة</label>
+            <input
+              type="date"
+              value={eventDate}
+              onChange={(e) => setEventDate(e.target.value)}
+              className="w-full px-4 py-3 rounded-lg border border-border/50 bg-background focus:outline-none focus:border-foreground/30 transition-colors"
+              min={new Date().toISOString().split('T')[0]}
+            />
+          </div>
 
-              {/* الميزانية */}
-              <div>
-                <label className="flex items-center gap-2 text-sm font-medium text-muted-foreground mb-3">
-                  <Wallet className="w-4 h-4" />
-                  الميزانية التقريبية
-                </label>
-                <div className="relative">
-                  <input
-                    type="range"
-                    min="5000"
-                    max="500000"
-                    step="5000"
-                    value={budget}
-                    onChange={(e) => setBudget(parseInt(e.target.value))}
-                    className="w-full h-2 bg-muted rounded-lg appearance-none cursor-pointer accent-primary"
-                  />
-                  <div className="flex justify-between mt-2">
-                    <span className="text-sm text-muted-foreground">5,000 ر.س</span>
-                    <span className="text-lg font-bold text-primary">{budget.toLocaleString()} ر.س</span>
-                    <span className="text-sm text-muted-foreground">500,000 ر.س</span>
-                  </div>
-                </div>
-              </div>
+          {/* الميزانية */}
+          <div className="mb-12">
+            <div className="flex items-center justify-between mb-2">
+              <label className="text-sm text-muted-foreground">الميزانية</label>
+              <span className="text-lg font-semibold">{budget.toLocaleString()} ر.س</span>
+            </div>
+            <input
+              type="range"
+              min="5000"
+              max="500000"
+              step="5000"
+              value={budget}
+              onChange={(e) => setBudget(parseInt(e.target.value))}
+              className="w-full h-1 bg-border rounded-full appearance-none cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-foreground"
+            />
+            <div className="flex justify-between mt-1">
+              <span className="text-xs text-muted-foreground">5,000</span>
+              <span className="text-xs text-muted-foreground">500,000</span>
             </div>
           </div>
 
-          {/* القسم الثاني: المهام */}
-          <div className="bg-white rounded-2xl border border-border/50 overflow-hidden mb-6">
-            <div className="p-6 border-b border-border/50">
-              <div className="flex items-center justify-between">
-                <div>
-                  <h2 className="text-xl font-bold">المهام المقترحة</h2>
-                  <p className="text-muted-foreground text-sm mt-1">
-                    {selectedTasks.size} مهمة مختارة
-                  </p>
-                </div>
-                <div className="flex items-center gap-4">
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={() => setIsAddDialogOpen(true)}
-                    className="gap-2"
-                  >
-                    <Plus className="w-4 h-4" />
-                    إضافة مهمة
-                  </Button>
-                  <div className="text-left">
-                    <p className="text-sm text-muted-foreground">التكلفة التقريبية</p>
-                    <p className="text-2xl font-bold text-primary">{estimatedCost.toLocaleString()} ر.س</p>
-                  </div>
-                </div>
+          {/* المهام */}
+          <div className="mb-8">
+            <div className="flex items-center justify-between mb-6">
+              <div>
+                <h2 className="text-lg font-semibold">المهام</h2>
+                <p className="text-sm text-muted-foreground">{selectedTasks.size} مهمة مختارة</p>
               </div>
+              <button
+                onClick={() => setIsAddDialogOpen(true)}
+                className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
+              >
+                <Plus className="w-4 h-4" />
+                إضافة
+              </button>
             </div>
 
-            {/* قائمة المهام حسب الفئة */}
-            <div className="divide-y divide-border/50">
+            {/* قائمة المهام */}
+            <div className="space-y-2">
               {Object.entries(tasksByCategory).map(([category, tasks]) => {
-                const CategoryIcon = categoryIcons[category] || categoryIcons.default;
                 const isExpanded = expandedCategories.has(category);
                 const selectedInCategory = tasks.filter(t => selectedTasks.has(t.id)).length;
 
                 return (
-                  <div key={category}>
+                  <div key={category} className="border border-border/30 rounded-lg overflow-hidden">
                     {/* رأس الفئة */}
                     <button
                       onClick={() => toggleCategory(category)}
                       className="w-full flex items-center justify-between p-4 hover:bg-muted/30 transition-colors"
                     >
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center">
-                          <CategoryIcon className="w-5 h-5 text-primary" />
-                        </div>
-                        <div className="text-right">
-                          <h3 className="font-bold">{category}</h3>
-                          <p className="text-sm text-muted-foreground">
-                            {selectedInCategory} من {tasks.length} مهمة
-                          </p>
-                        </div>
+                        <span className="font-medium">{category}</span>
+                        <span className="text-xs text-muted-foreground">
+                          {selectedInCategory}/{tasks.length}
+                        </span>
                       </div>
                       {isExpanded ? (
-                        <ChevronUp className="w-5 h-5 text-muted-foreground" />
+                        <ChevronUp className="w-4 h-4 text-muted-foreground" />
                       ) : (
-                        <ChevronDown className="w-5 h-5 text-muted-foreground" />
+                        <ChevronDown className="w-4 h-4 text-muted-foreground" />
                       )}
                     </button>
 
                     {/* قائمة المهام */}
                     {isExpanded && (
-                      <div className="px-4 pb-4 space-y-2">
-                        {tasks.map((task) => (
-                          <button
+                      <div className="border-t border-border/30">
+                        {tasks.map((task, index) => (
+                          <div
                             key={task.id}
-                            onClick={() => toggleTask(task.id)}
-                            className={`
-                              w-full flex items-center justify-between p-4 rounded-xl border-2 transition-all
-                              ${selectedTasks.has(task.id) 
-                                ? "border-primary bg-primary/5" 
-                                : "border-border/50 hover:border-border"
-                              }
-                            `}
+                            className={`flex items-center gap-3 p-4 ${index !== tasks.length - 1 ? 'border-b border-border/20' : ''}`}
                           >
-                            <div className="flex items-center gap-3">
-                              <div className={`
-                                w-6 h-6 rounded-full border-2 flex items-center justify-center transition-colors
+                            {/* Checkbox */}
+                            <button
+                              onClick={() => toggleTask(task.id)}
+                              className={`
+                                flex-shrink-0 w-5 h-5 rounded border transition-all
                                 ${selectedTasks.has(task.id) 
-                                  ? "border-primary bg-primary text-white" 
-                                  : "border-muted-foreground/30"
+                                  ? "bg-foreground border-foreground" 
+                                  : "border-border hover:border-foreground/50"
                                 }
-                              `}>
-                                {selectedTasks.has(task.id) && <Check className="w-4 h-4" />}
-                              </div>
-                              <div className="text-right">
-                                <h4 className="font-medium">{task.name}</h4>
-                                {task.description && (
-                                  <p className="text-sm text-muted-foreground line-clamp-1">
-                                    {task.description}
-                                  </p>
-                                )}
-                              </div>
+                              `}
+                            >
+                              {selectedTasks.has(task.id) && (
+                                <Check className="w-full h-full text-background p-0.5" />
+                              )}
+                            </button>
+
+                            {/* اسم المهمة */}
+                            <div className="flex-1 min-w-0">
+                              <span className={`text-sm ${!selectedTasks.has(task.id) ? 'text-muted-foreground' : ''}`}>
+                                {task.name}
+                              </span>
                             </div>
+
+                            {/* الأدوات */}
                             <div className="flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
-                              {/* زر تعديل المهمة */}
                               <button
                                 onClick={() => handleEditTask(task)}
-                                className="p-1.5 rounded-lg hover:bg-primary/10 text-muted-foreground hover:text-primary transition-colors"
-                                title="تعديل المهمة"
+                                className="p-1 text-muted-foreground/50 hover:text-foreground transition-colors"
                               >
-                                <Edit2 className="w-4 h-4" />
+                                <Edit2 className="w-3.5 h-3.5" />
                               </button>
-                              {/* زر حذف المهمة */}
                               <button
                                 onClick={() => handleDeleteTask(task.id)}
-                                className="p-1.5 rounded-lg hover:bg-red-100 text-muted-foreground hover:text-red-600 transition-colors"
-                                title="حذف المهمة"
+                                className="p-1 text-muted-foreground/50 hover:text-red-500 transition-colors"
                               >
-                                <Trash2 className="w-4 h-4" />
+                                <Trash2 className="w-3.5 h-3.5" />
                               </button>
+                              
                               {/* التكلفة */}
                               {editingTaskId === task.id ? (
-                                <div className="flex items-center gap-1">
-                                  <input
-                                    type="number"
-                                    value={taskCosts[task.id] ?? task.estimatedCost}
-                                    onChange={(e) => updateTaskCost(task.id, parseInt(e.target.value) || 0)}
-                                    className="w-24 px-2 py-1 text-sm border border-border rounded-lg text-left"
-                                    min="0"
-                                    step="100"
-                                    autoFocus
-                                    onBlur={() => setEditingTaskId(null)}
-                                    onKeyDown={(e) => e.key === 'Enter' && setEditingTaskId(null)}
-                                  />
-                                  <span className="text-xs text-muted-foreground">ر.س</span>
-                                </div>
+                                <input
+                                  type="number"
+                                  value={taskCosts[task.id] ?? task.estimatedCost}
+                                  onChange={(e) => updateTaskCost(task.id, parseInt(e.target.value) || 0)}
+                                  className="w-20 px-2 py-1 text-xs border border-border rounded text-left"
+                                  autoFocus
+                                  onBlur={() => setEditingTaskId(null)}
+                                  onKeyDown={(e) => e.key === 'Enter' && setEditingTaskId(null)}
+                                />
                               ) : (
                                 <button
                                   onClick={() => setEditingTaskId(task.id)}
-                                  className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors px-2 py-1 rounded hover:bg-primary/5"
-                                  title="انقر لتعديل التكلفة"
+                                  className="text-xs text-muted-foreground hover:text-foreground transition-colors min-w-[60px] text-left"
                                 >
-                                  {(taskCosts[task.id] ?? task.estimatedCost).toLocaleString()} ر.س
+                                  {(taskCosts[task.id] ?? task.estimatedCost).toLocaleString()}
                                 </button>
                               )}
                             </div>
-                          </button>
+                          </div>
                         ))}
                       </div>
                     )}
@@ -491,30 +438,47 @@ export default function PlanEvent() {
               })}
             </div>
           </div>
+        </div>
+      </div>
 
-          {/* زر الإنشاء */}
-          <div className="sticky bottom-0 bg-gradient-to-t from-background via-background to-transparent py-6">
+      {/* Footer ثابت */}
+      <div className="fixed bottom-0 left-0 right-0 bg-background border-t border-border/30">
+        <div className="container py-4">
+          <div className="max-w-2xl mx-auto flex items-center justify-between">
+            <div>
+              <p className="text-xs text-muted-foreground">التكلفة التقريبية</p>
+              <p className="text-xl font-semibold">{estimatedCost.toLocaleString()} ر.س</p>
+            </div>
             <Button
               onClick={handleCreate}
               disabled={createEvent.isPending}
-              className="w-full py-6 text-lg font-bold rounded-xl"
-              size="lg"
+              className="px-8 rounded-full bg-foreground text-background hover:bg-foreground/90"
             >
-              {createEvent.isPending ? (
-                <span className="flex items-center gap-2">
-                  <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div>
-                  جاري الإنشاء...
-                </span>
-              ) : (
-                <span className="flex items-center gap-2">
-                  <Sparkles className="w-5 h-5" />
-                  ابدأ التخطيط
-                </span>
-              )}
+              {createEvent.isPending ? "جاري الإنشاء..." : "ابدأ التخطيط"}
             </Button>
           </div>
         </div>
       </div>
+
+      {/* نافذة تسجيل الدخول */}
+      <Dialog open={showLoginPrompt} onOpenChange={setShowLoginPrompt}>
+        <DialogContent className="max-w-sm" dir="rtl">
+          <DialogHeader>
+            <DialogTitle>سجّل لحفظ مناسبتك</DialogTitle>
+          </DialogHeader>
+          <p className="text-sm text-muted-foreground mt-2">
+            لحفظ مناسبتك ومتابعة التخطيط، يرجى تسجيل الدخول أولاً.
+          </p>
+          <DialogFooter className="mt-4">
+            <Button variant="outline" onClick={() => setShowLoginPrompt(false)}>
+              لاحقاً
+            </Button>
+            <a href={getLoginUrl()}>
+              <Button>تسجيل الدخول</Button>
+            </a>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
 
       {/* نافذة تعديل المهمة */}
       <Dialog open={isEditDialogOpen} onOpenChange={setIsEditDialogOpen}>
@@ -525,30 +489,91 @@ export default function PlanEvent() {
           {editingTask && (
             <div className="space-y-4 mt-4">
               <div>
-                <label className="text-sm font-medium mb-2 block">اسم المهمة</label>
+                <label className="text-sm text-muted-foreground mb-1.5 block">الاسم</label>
                 <Input
                   value={editingTask.name}
                   onChange={(e) => setEditingTask({ ...editingTask, name: e.target.value })}
-                  placeholder="اسم المهمة"
                 />
               </div>
               <div>
-                <label className="text-sm font-medium mb-2 block">الوصف</label>
+                <label className="text-sm text-muted-foreground mb-1.5 block">الوصف</label>
                 <Textarea
                   value={editingTask.description}
                   onChange={(e) => setEditingTask({ ...editingTask, description: e.target.value })}
-                  placeholder="وصف المهمة (اختياري)"
-                  rows={3}
+                  rows={2}
                 />
               </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label className="text-sm text-muted-foreground mb-1.5 block">الفئة</label>
+                  <Select
+                    value={editingTask.category}
+                    onValueChange={(v) => setEditingTask({ ...editingTask, category: v })}
+                  >
+                    <SelectTrigger>
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {availableCategories.map(cat => (
+                        <SelectItem key={cat} value={cat}>{cat}</SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div>
+                  <label className="text-sm text-muted-foreground mb-1.5 block">التكلفة</label>
+                  <Input
+                    type="number"
+                    value={editingTask.estimatedCost}
+                    onChange={(e) => setEditingTask({ ...editingTask, estimatedCost: parseInt(e.target.value) || 0 })}
+                  />
+                </div>
+              </div>
+              <DialogFooter className="gap-2 mt-6">
+                <Button variant="outline" onClick={() => setIsEditDialogOpen(false)}>
+                  إلغاء
+                </Button>
+                <Button onClick={handleSaveEdit}>
+                  حفظ
+                </Button>
+              </DialogFooter>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+
+      {/* نافذة إضافة مهمة */}
+      <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
+        <DialogContent className="max-w-md" dir="rtl">
+          <DialogHeader>
+            <DialogTitle>إضافة مهمة</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-4 mt-4">
+            <div>
+              <label className="text-sm text-muted-foreground mb-1.5 block">الاسم</label>
+              <Input
+                value={newTask.name}
+                onChange={(e) => setNewTask({ ...newTask, name: e.target.value })}
+                placeholder="مثال: حجز المصور"
+              />
+            </div>
+            <div>
+              <label className="text-sm text-muted-foreground mb-1.5 block">الوصف</label>
+              <Textarea
+                value={newTask.description}
+                onChange={(e) => setNewTask({ ...newTask, description: e.target.value })}
+                rows={2}
+              />
+            </div>
+            <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="text-sm font-medium mb-2 block">الفئة</label>
+                <label className="text-sm text-muted-foreground mb-1.5 block">الفئة</label>
                 <Select
-                  value={editingTask.category}
-                  onValueChange={(v) => setEditingTask({ ...editingTask, category: v })}
+                  value={newTask.category}
+                  onValueChange={(v) => setNewTask({ ...newTask, category: v })}
                 >
                   <SelectTrigger>
-                    <SelectValue placeholder="اختر الفئة" />
+                    <SelectValue placeholder="اختر" />
                   </SelectTrigger>
                   <SelectContent>
                     {availableCategories.map(cat => (
@@ -558,120 +583,25 @@ export default function PlanEvent() {
                 </Select>
               </div>
               <div>
-                <label className="text-sm font-medium mb-2 block">التكلفة التقريبية (ر.س)</label>
+                <label className="text-sm text-muted-foreground mb-1.5 block">التكلفة</label>
                 <Input
                   type="number"
-                  value={editingTask.estimatedCost}
-                  onChange={(e) => setEditingTask({ ...editingTask, estimatedCost: parseInt(e.target.value) || 0 })}
-                  min="0"
-                  step="100"
+                  value={newTask.estimatedCost}
+                  onChange={(e) => setNewTask({ ...newTask, estimatedCost: parseInt(e.target.value) || 0 })}
                 />
               </div>
-              <DialogFooter className="gap-2">
-                <Button variant="outline" onClick={() => setIsEditDialogOpen(false)}>
-                  إلغاء
-                </Button>
-                <Button onClick={handleSaveEdit}>
-                  حفظ التعديلات
-                </Button>
-              </DialogFooter>
             </div>
-          )}
-        </DialogContent>
-      </Dialog>
-
-      {/* نافذة إضافة مهمة جديدة */}
-      <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
-        <DialogContent className="max-w-md" dir="rtl">
-          <DialogHeader>
-            <DialogTitle>إضافة مهمة جديدة</DialogTitle>
-          </DialogHeader>
-          <div className="space-y-4 mt-4">
-            <div>
-              <label className="text-sm font-medium mb-2 block">اسم المهمة *</label>
-              <Input
-                value={newTask.name}
-                onChange={(e) => setNewTask({ ...newTask, name: e.target.value })}
-                placeholder="مثال: حجز المصور"
-              />
-            </div>
-            <div>
-              <label className="text-sm font-medium mb-2 block">الوصف</label>
-              <Textarea
-                value={newTask.description}
-                onChange={(e) => setNewTask({ ...newTask, description: e.target.value })}
-                placeholder="وصف المهمة (اختياري)"
-                rows={3}
-              />
-            </div>
-            <div>
-              <label className="text-sm font-medium mb-2 block">الفئة *</label>
-              <Select
-                value={newTask.category}
-                onValueChange={(v) => setNewTask({ ...newTask, category: v })}
-              >
-                <SelectTrigger>
-                  <SelectValue placeholder="اختر الفئة" />
-                </SelectTrigger>
-                <SelectContent>
-                  {availableCategories.map(cat => (
-                    <SelectItem key={cat} value={cat}>{cat}</SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-            <div>
-              <label className="text-sm font-medium mb-2 block">التكلفة التقريبية (ر.س)</label>
-              <Input
-                type="number"
-                value={newTask.estimatedCost}
-                onChange={(e) => setNewTask({ ...newTask, estimatedCost: parseInt(e.target.value) || 0 })}
-                min="0"
-                step="100"
-                placeholder="0"
-              />
-            </div>
-            <DialogFooter className="gap-2">
+            <DialogFooter className="gap-2 mt-6">
               <Button variant="outline" onClick={() => setIsAddDialogOpen(false)}>
                 إلغاء
               </Button>
               <Button onClick={handleAddTask}>
-                <Plus className="w-4 h-4 ml-2" />
-                إضافة المهمة
+                إضافة
               </Button>
             </DialogFooter>
           </div>
         </DialogContent>
       </Dialog>
-
-      {/* نافذة تسجيل الدخول */}
-      {showLoginPrompt && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-2xl p-8 max-w-md w-full text-center">
-            <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
-              <User className="w-8 h-8 text-primary" />
-            </div>
-            <h3 className="text-2xl font-bold mb-4">سجّل لحفظ مناسبتك</h3>
-            <p className="text-muted-foreground mb-8">
-              لحفظ خطتك ومتابعة التقدم، سجّل دخولك بنقرة واحدة
-            </p>
-            <div className="space-y-3">
-              <a href={getLoginUrl()} className="block">
-                <Button className="w-full py-6 text-lg" size="lg">
-                  تسجيل الدخول
-                </Button>
-              </a>
-              <Button 
-                variant="ghost" 
-                className="w-full"
-                onClick={() => setShowLoginPrompt(false)}
-              >
-                رجوع
-              </Button>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

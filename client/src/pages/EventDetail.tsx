@@ -1,49 +1,17 @@
-import { useState, useMemo, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { Link, useParams, useLocation } from "wouter";
 import { trpc } from "@/lib/trpc";
 import { Button } from "@/components/ui/button";
-import { Progress } from "@/components/ui/progress";
-import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { 
-  ArrowRight, Plus, Check, Clock, Calendar, MapPin,
-  Wallet, ChevronDown, ChevronUp, Store, User, Sparkles,
-  CheckCircle2, Circle, Building2, Phone, ExternalLink,
-  Users, Edit2, Trash2, GripVertical, FileText, Image,
-  UserPlus, Settings, MoreVertical
+  ArrowRight, Plus, Check, Calendar,
+  ChevronDown, ChevronUp,
+  Edit2, Trash2, UserPlus, Circle
 } from "lucide-react";
 import { useToast } from "@/contexts/ToastContext";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-
-// أيقونات الفئات
-const categoryIcons: Record<string, any> = {
-  "المكان": Building2,
-  "الضيافة": Store,
-  "التصوير": Calendar,
-  "الديكور": Sparkles,
-  "الملابس": User,
-  "الطعام": Store,
-  "النقل": MapPin,
-  "الهدايا": Sparkles,
-  "الدعوات": FileText,
-  "التجميل": User,
-  "الترفيه": Sparkles,
-  "الإجراءات": FileText,
-  "المتطلبات": Check,
-  "التواصل": Phone,
-  "التخطيط": Settings,
-  "الإقامة": Building2,
-  "default": Check,
-};
 
 export default function EventDetail() {
   const { id } = useParams<{ id: string }>();
@@ -54,7 +22,7 @@ export default function EventDetail() {
   const [isEditTaskOpen, setIsEditTaskOpen] = useState(false);
   const [isInviteOpen, setIsInviteOpen] = useState(false);
   const [selectedTask, setSelectedTask] = useState<any>(null);
-  const [activeTab, setActiveTab] = useState("tasks");
+  const [activeTab, setActiveTab] = useState<"tasks" | "members">("tasks");
   
   const [newTask, setNewTask] = useState({
     name: "",
@@ -75,7 +43,7 @@ export default function EventDetail() {
   const eventId = parseInt(id || "0");
   const { data: event, isLoading, refetch } = trpc.tasks.getEventById.useQuery({ eventId });
   
-  // عداد تنازلي للمناسبة
+  // عداد تنازلي
   const [countdown, setCountdown] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
   
   useEffect(() => {
@@ -101,9 +69,9 @@ export default function EventDetail() {
     
     calculateCountdown();
     const interval = setInterval(calculateCountdown, 1000);
-    
     return () => clearInterval(interval);
   }, [event?.eventDate]);
+
   const { data: members, refetch: refetchMembers } = trpc.tasks.getEventMembers.useQuery({ eventId });
   
   const createTask = trpc.tasks.createTask.useMutation({
@@ -178,7 +146,6 @@ export default function EventDetail() {
     return grouped;
   }, [event?.tasks]);
 
-  // تبديل فئة
   const toggleCategory = (category: string) => {
     const newExpanded = new Set(expandedCategories);
     if (newExpanded.has(category)) {
@@ -189,7 +156,6 @@ export default function EventDetail() {
     setExpandedCategories(newExpanded);
   };
 
-  // إضافة مهمة
   const handleAddTask = () => {
     if (!newTask.name.trim()) {
       showToast({ type: "error", title: "خطأ", message: "يرجى إدخال اسم المهمة" });
@@ -206,7 +172,6 @@ export default function EventDetail() {
     });
   };
 
-  // تعديل مهمة
   const handleEditTask = () => {
     if (!selectedTask) return;
     updateTask.mutate({
@@ -220,7 +185,6 @@ export default function EventDetail() {
     });
   };
 
-  // دعوة عضو
   const handleInvite = () => {
     if (!inviteData.name.trim()) {
       showToast({ type: "error", title: "خطأ", message: "يرجى إدخال اسم العضو" });
@@ -238,7 +202,7 @@ export default function EventDetail() {
   if (isLoading) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
+        <div className="w-6 h-6 border-2 border-foreground/20 border-t-foreground rounded-full animate-spin" />
       </div>
     );
   }
@@ -247,499 +211,306 @@ export default function EventDetail() {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center" dir="rtl">
         <div className="text-center">
-          <h2 className="text-2xl font-bold mb-4">المناسبة غير موجودة</h2>
+          <h2 className="text-lg font-medium mb-4">المناسبة غير موجودة</h2>
           <Link href="/my-events">
-            <Button>العودة للمناسبات</Button>
+            <Button variant="outline">العودة للمناسبات</Button>
           </Link>
         </div>
       </div>
     );
   }
 
-  // حساب الأيام المتبقية
-  const daysLeft = event.eventDate 
-    ? Math.ceil((new Date(event.eventDate).getTime() - Date.now()) / (1000 * 60 * 60 * 24))
-    : null;
+  const availableCategories = ["المكان", "الطعام", "الضيافة", "التصوير", "الديكور", "الملابس", "التجميل", "النقل", "الهدايا", "الدعوات", "الترفيه", "أخرى"];
 
   return (
     <div className="min-h-screen bg-background" dir="rtl">
       {/* Header */}
-      <header className="bg-white border-b border-border/50 sticky top-0 z-50">
+      <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-sm border-b border-border/30">
         <div className="container">
-          <div className="flex items-center justify-between h-16">
+          <div className="flex items-center justify-between h-14">
             <Link href="/my-events">
-              <Button variant="ghost" size="sm" className="gap-2">
+              <button className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors">
                 <ArrowRight className="w-4 h-4" />
                 مناسباتي
-              </Button>
+              </button>
             </Link>
 
-            <h1 className="font-bold text-lg">{event.name}</h1>
+            <span className="text-sm font-medium">{event.name}</span>
 
             <div className="flex items-center gap-2">
-              {/* زر دعوة أعضاء */}
-              <Dialog open={isInviteOpen} onOpenChange={setIsInviteOpen}>
-                <DialogTrigger asChild>
-                  <Button variant="outline" size="sm" className="gap-2">
-                    <UserPlus className="w-4 h-4" />
-                    دعوة
-                  </Button>
-                </DialogTrigger>
-                <DialogContent className="max-w-sm" dir="rtl">
-                  <DialogHeader>
-                    <DialogTitle>دعوة عضو للمناسبة</DialogTitle>
-                  </DialogHeader>
-                  <div className="space-y-4 mt-4">
-                    <Input
-                      placeholder="اسم العضو"
-                      value={inviteData.name}
-                      onChange={(e) => setInviteData({ ...inviteData, name: e.target.value })}
-                    />
-                    <Input
-                      placeholder="رقم الجوال (اختياري)"
-                      value={inviteData.phone}
-                      onChange={(e) => setInviteData({ ...inviteData, phone: e.target.value })}
-                    />
-                    <Input
-                      placeholder="البريد الإلكتروني (اختياري)"
-                      type="email"
-                      value={inviteData.email}
-                      onChange={(e) => setInviteData({ ...inviteData, email: e.target.value })}
-                    />
-                    <Select value={inviteData.role} onValueChange={(v) => setInviteData({ ...inviteData, role: v })}>
-                      <SelectTrigger>
-                        <SelectValue placeholder="الصلاحية" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="admin">مدير (تعديل كامل)</SelectItem>
-                        <SelectItem value="member">عضو (تنفيذ المهام)</SelectItem>
-                        <SelectItem value="viewer">مشاهد (قراءة فقط)</SelectItem>
-                      </SelectContent>
-                    </Select>
-                    <Button onClick={handleInvite} disabled={inviteMember.isPending} className="w-full">
-                      {inviteMember.isPending ? "جاري الإرسال..." : "إرسال الدعوة"}
-                    </Button>
-                  </div>
-                </DialogContent>
-              </Dialog>
-
-              {/* زر إضافة مهمة */}
-              <Dialog open={isAddTaskOpen} onOpenChange={setIsAddTaskOpen}>
-                <DialogTrigger asChild>
-                  <Button size="sm" className="gap-2">
-                    <Plus className="w-4 h-4" />
-                    مهمة
-                  </Button>
-                </DialogTrigger>
-                <DialogContent className="max-w-md" dir="rtl">
-                  <DialogHeader>
-                    <DialogTitle>إضافة مهمة جديدة</DialogTitle>
-                  </DialogHeader>
-                  <div className="space-y-4 mt-4">
-                    <Input
-                      placeholder="اسم المهمة *"
-                      value={newTask.name}
-                      onChange={(e) => setNewTask({ ...newTask, name: e.target.value })}
-                    />
-                    <Textarea
-                      placeholder="وصف المهمة (اختياري)"
-                      value={newTask.description}
-                      onChange={(e) => setNewTask({ ...newTask, description: e.target.value })}
-                      rows={3}
-                    />
-                    <div className="grid grid-cols-2 gap-3">
-                      <Select value={newTask.category} onValueChange={(v) => setNewTask({ ...newTask, category: v })}>
-                        <SelectTrigger>
-                          <SelectValue placeholder="الفئة" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="المكان">المكان</SelectItem>
-                          <SelectItem value="الطعام">الطعام</SelectItem>
-                          <SelectItem value="الضيافة">الضيافة</SelectItem>
-                          <SelectItem value="التصوير">التصوير</SelectItem>
-                          <SelectItem value="الديكور">الديكور</SelectItem>
-                          <SelectItem value="الملابس">الملابس</SelectItem>
-                          <SelectItem value="التجميل">التجميل</SelectItem>
-                          <SelectItem value="النقل">النقل</SelectItem>
-                          <SelectItem value="الهدايا">الهدايا</SelectItem>
-                          <SelectItem value="الدعوات">الدعوات</SelectItem>
-                          <SelectItem value="الترفيه">الترفيه</SelectItem>
-                          <SelectItem value="أخرى">أخرى</SelectItem>
-                        </SelectContent>
-                      </Select>
-                      <Select value={newTask.priority} onValueChange={(v) => setNewTask({ ...newTask, priority: v })}>
-                        <SelectTrigger>
-                          <SelectValue placeholder="الأولوية" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="high">عالية</SelectItem>
-                          <SelectItem value="medium">متوسطة</SelectItem>
-                          <SelectItem value="low">منخفضة</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </div>
-                    <div className="grid grid-cols-2 gap-3">
-                      <Input
-                        type="number"
-                        placeholder="التكلفة التقريبية"
-                        value={newTask.estimatedCost}
-                        onChange={(e) => setNewTask({ ...newTask, estimatedCost: e.target.value })}
-                      />
-                      <Input
-                        type="date"
-                        placeholder="تاريخ الاستحقاق"
-                        value={newTask.dueDate}
-                        onChange={(e) => setNewTask({ ...newTask, dueDate: e.target.value })}
-                      />
-                    </div>
-                    <Button onClick={handleAddTask} disabled={createTask.isPending} className="w-full">
-                      {createTask.isPending ? "جاري الإضافة..." : "إضافة المهمة"}
-                    </Button>
-                  </div>
-                </DialogContent>
-              </Dialog>
+              <button
+                onClick={() => setIsInviteOpen(true)}
+                className="p-2 text-muted-foreground hover:text-foreground transition-colors"
+              >
+                <UserPlus className="w-4 h-4" />
+              </button>
+              <button
+                onClick={() => setIsAddTaskOpen(true)}
+                className="p-2 text-muted-foreground hover:text-foreground transition-colors"
+              >
+                <Plus className="w-4 h-4" />
+              </button>
             </div>
           </div>
         </div>
       </header>
 
-      {/* الملخص العلوي */}
-      <div className="bg-gradient-to-b from-primary/5 to-background py-6">
-        <div className="container">
-          <div className="max-w-4xl mx-auto">
-            {/* شريط التقدم الكبير */}
-            <div className="bg-white rounded-2xl border border-border/50 p-6 mb-4">
-              <div className="flex items-center justify-between mb-4">
-                <div className="flex items-center gap-4">
-                  <div className="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center">
-                    <span className="text-2xl font-bold text-primary">{event.stats.progressPercent}%</span>
-                  </div>
-                  <div>
-                    <h2 className="font-bold text-lg">التقدم</h2>
-                    <p className="text-muted-foreground text-sm">
-                      {event.stats.completedTasks} من {event.stats.totalTasks} مهمة
-                    </p>
-                  </div>
+      <div className="container pt-20 pb-8">
+        <div className="max-w-2xl mx-auto">
+          
+          {/* العداد التنازلي */}
+          {event.eventDate && (countdown.days > 0 || countdown.hours > 0) && (
+            <div className="mb-8 text-center">
+              <p className="text-xs text-muted-foreground mb-3">الوقت المتبقي</p>
+              <div className="flex items-center justify-center gap-4">
+                <div>
+                  <span className="text-4xl font-light">{countdown.days}</span>
+                  <span className="text-xs text-muted-foreground mr-1">يوم</span>
                 </div>
-                <div className="flex items-center gap-4">
-                  {/* عدد الأعضاء */}
-                  {members && members.length > 0 && (
-                    <div className="text-center">
-                      <p className="text-2xl font-bold text-primary">{members.length}</p>
-                      <p className="text-sm text-muted-foreground">أعضاء</p>
-                    </div>
-                  )}
-  
+                <span className="text-2xl text-muted-foreground/30">:</span>
+                <div>
+                  <span className="text-4xl font-light">{countdown.hours}</span>
+                  <span className="text-xs text-muted-foreground mr-1">ساعة</span>
+                </div>
+                <span className="text-2xl text-muted-foreground/30">:</span>
+                <div>
+                  <span className="text-4xl font-light">{countdown.minutes}</span>
+                  <span className="text-xs text-muted-foreground mr-1">دقيقة</span>
                 </div>
               </div>
-              <Progress value={event.stats.progressPercent} className="h-3" />
             </div>
+          )}
 
-            {/* عداد تنازلي للمناسبة */}
-            {event.eventDate && (countdown.days > 0 || countdown.hours > 0 || countdown.minutes > 0) && (
-              <div className="bg-gradient-to-r from-primary/10 to-primary/5 rounded-2xl border border-primary/20 p-6 mb-4">
-                <h3 className="text-center text-sm text-muted-foreground mb-4">الوقت المتبقي للمناسبة</h3>
-                <div className="grid grid-cols-4 gap-3 text-center">
-                  <div className="bg-white rounded-xl p-3 shadow-sm">
-                    <p className="text-3xl font-bold text-primary">{countdown.days}</p>
-                    <p className="text-xs text-muted-foreground">يوم</p>
-                  </div>
-                  <div className="bg-white rounded-xl p-3 shadow-sm">
-                    <p className="text-3xl font-bold text-primary">{countdown.hours}</p>
-                    <p className="text-xs text-muted-foreground">ساعة</p>
-                  </div>
-                  <div className="bg-white rounded-xl p-3 shadow-sm">
-                    <p className="text-3xl font-bold text-primary">{countdown.minutes}</p>
-                    <p className="text-xs text-muted-foreground">دقيقة</p>
-                  </div>
-                  <div className="bg-white rounded-xl p-3 shadow-sm">
-                    <p className="text-3xl font-bold text-primary">{countdown.seconds}</p>
-                    <p className="text-xs text-muted-foreground">ثانية</p>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {/* البطاقات الثلاث */}
-            <div className="grid grid-cols-3 gap-3">
-              <div className="bg-white rounded-xl border border-border/50 p-4 text-center">
-                <Calendar className="w-6 h-6 text-primary mx-auto mb-2" />
-                <p className="text-xs text-muted-foreground">التاريخ</p>
-                <p className="font-bold text-sm">
-                  {event.eventDate 
-                    ? new Date(event.eventDate).toLocaleDateString("ar-SA", { month: "short", day: "numeric" })
-                    : "غير محدد"
-                  }
-                </p>
-              </div>
-              <div className="bg-white rounded-xl border border-border/50 p-4 text-center">
-                <Wallet className="w-6 h-6 text-primary mx-auto mb-2" />
-                <p className="text-xs text-muted-foreground">التكلفة</p>
-                <p className="font-bold text-sm">{event.stats.totalCost.toLocaleString()} ر.س</p>
-              </div>
-              <div className="bg-white rounded-xl border border-border/50 p-4 text-center">
-                <Clock className="w-6 h-6 text-orange-500 mx-auto mb-2" />
-                <p className="text-xs text-muted-foreground">المتبقي</p>
-                <p className="font-bold text-sm text-orange-600">{event.stats.remainingAmount.toLocaleString()} ر.س</p>
-              </div>
+          {/* الإحصائيات */}
+          <div className="grid grid-cols-3 gap-4 mb-8">
+            <div className="text-center">
+              <p className="text-3xl font-light">{event.stats.progressPercent}%</p>
+              <p className="text-xs text-muted-foreground">مكتمل</p>
+            </div>
+            <div className="text-center">
+              <p className="text-3xl font-light">{event.stats.completedTasks}/{event.stats.totalTasks}</p>
+              <p className="text-xs text-muted-foreground">مهمة</p>
+            </div>
+            <div className="text-center">
+              <p className="text-3xl font-light">{(event.stats.totalCost / 1000).toFixed(0)}k</p>
+              <p className="text-xs text-muted-foreground">ر.س</p>
             </div>
           </div>
-        </div>
-      </div>
 
-      {/* التبويبات */}
-      <div className="container py-6">
-        <div className="max-w-4xl mx-auto">
-          <Tabs value={activeTab} onValueChange={setActiveTab}>
-            <TabsList className="w-full mb-4">
-              <TabsTrigger value="tasks" className="flex-1">
-                المهام ({event.stats.totalTasks})
-              </TabsTrigger>
-              <TabsTrigger value="members" className="flex-1">
-                الأعضاء ({members?.length || 0})
-              </TabsTrigger>
-            </TabsList>
+          {/* شريط التقدم */}
+          <div className="h-1 bg-border/50 rounded-full mb-8 overflow-hidden">
+            <div 
+              className="h-full bg-foreground rounded-full transition-all duration-500"
+              style={{ width: `${event.stats.progressPercent}%` }}
+            />
+          </div>
 
-            {/* تبويب المهام */}
-            <TabsContent value="tasks">
-              <div className="bg-white rounded-2xl border border-border/50 overflow-hidden">
-                {/* المهام حسب الفئة */}
-                <div className="divide-y divide-border/50">
-                  {Object.entries(tasksByCategory).map(([category, tasks]) => {
-                    const CategoryIcon = categoryIcons[category] || categoryIcons.default;
-                    const isExpanded = expandedCategories.has(category) || expandedCategories.has("all");
-                    const completedInCategory = tasks.filter(t => t.status === "completed").length;
+          {/* التبويبات */}
+          <div className="flex gap-6 mb-6 border-b border-border/30">
+            <button
+              onClick={() => setActiveTab("tasks")}
+              className={`pb-3 text-sm transition-colors ${activeTab === "tasks" ? "text-foreground border-b-2 border-foreground" : "text-muted-foreground"}`}
+            >
+              المهام ({event.stats.totalTasks})
+            </button>
+            <button
+              onClick={() => setActiveTab("members")}
+              className={`pb-3 text-sm transition-colors ${activeTab === "members" ? "text-foreground border-b-2 border-foreground" : "text-muted-foreground"}`}
+            >
+              الأعضاء ({members?.length || 0})
+            </button>
+          </div>
 
-                    return (
-                      <div key={category}>
-                        {/* رأس الفئة */}
-                        <button
-                          onClick={() => toggleCategory(category)}
-                          className="w-full flex items-center justify-between p-4 hover:bg-muted/30 transition-colors"
-                        >
-                          <div className="flex items-center gap-3">
-                            <div className="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center">
-                              <CategoryIcon className="w-5 h-5 text-primary" />
-                            </div>
-                            <div className="text-right">
-                              <h4 className="font-bold">{category}</h4>
-                              <p className="text-sm text-muted-foreground">
-                                {completedInCategory}/{tasks.length}
-                              </p>
-                            </div>
-                          </div>
-                          <div className="flex items-center gap-2">
-                            <Progress value={(completedInCategory / tasks.length) * 100} className="w-20 h-2" />
-                            {isExpanded ? (
-                              <ChevronUp className="w-5 h-5 text-muted-foreground" />
-                            ) : (
-                              <ChevronDown className="w-5 h-5 text-muted-foreground" />
-                            )}
-                          </div>
-                        </button>
+          {/* المحتوى */}
+          {activeTab === "tasks" ? (
+            <div className="space-y-2">
+              {Object.entries(tasksByCategory).map(([category, tasks]) => {
+                const isExpanded = expandedCategories.has(category) || expandedCategories.has("all");
+                const completedInCategory = tasks.filter(t => t.status === "completed").length;
 
-                        {/* قائمة المهام */}
-                        {isExpanded && (
-                          <div className="px-4 pb-4 space-y-2">
-                            {tasks.map((task) => (
-                              <div
-                                key={task.id}
-                                className={`
-                                  flex items-center justify-between p-4 rounded-xl border-2 transition-all
-                                  ${task.status === "completed" 
-                                    ? "border-green-200 bg-green-50/50" 
-                                    : "border-border/50 hover:border-primary/30"
-                                  }
-                                `}
-                              >
-                                <div className="flex items-center gap-3 flex-1">
-                                  {/* زر الإكمال */}
-                                  <button
-                                    onClick={() => {
-                                      if (task.status !== "completed") {
-                                        completeTask.mutate({ taskId: task.id });
-                                      }
-                                    }}
-                                    className={`
-                                      w-8 h-8 rounded-full border-2 flex items-center justify-center transition-all shrink-0
-                                      ${task.status === "completed" 
-                                        ? "border-green-500 bg-green-500 text-white" 
-                                        : "border-muted-foreground/30 hover:border-primary hover:bg-primary/5"
-                                      }
-                                    `}
-                                  >
-                                    {task.status === "completed" ? (
-                                      <Check className="w-5 h-5" />
-                                    ) : (
-                                      <Circle className="w-5 h-5 text-muted-foreground/30" />
-                                    )}
-                                  </button>
-
-                                  {/* تفاصيل المهمة */}
-                                  <div className="flex-1 min-w-0">
-                                    <h5 className={`font-medium ${task.status === "completed" ? "line-through text-muted-foreground" : ""}`}>
-                                      {task.name}
-                                    </h5>
-                                    {task.description && (
-                                      <p className="text-sm text-muted-foreground truncate">{task.description}</p>
-                                    )}
-                                    <div className="flex items-center gap-2 mt-1 flex-wrap">
-                                      {/* الأولوية */}
-                                      {task.priority === "high" && (
-                                        <Badge variant="destructive" className="text-xs">عاجل</Badge>
-                                      )}
-                                      {/* نوع التنفيذ */}
-                                      <Badge variant="secondary" className="text-xs">
-                                        {task.executionType === "mahfal" ? "عبر محفل" : 
-                                         task.executionType === "external" ? "جهة خارجية" : "يدوي"}
-                                      </Badge>
-                                      {/* التكلفة */}
-                                      {task.estimatedCost && Number(task.estimatedCost) > 0 && (
-                                        <span className="text-xs text-muted-foreground">
-                                          {Number(task.estimatedCost).toLocaleString()} ر.س
-                                        </span>
-                                      )}
-                                    </div>
-                                  </div>
-                                </div>
-
-                                {/* أزرار الإجراءات */}
-                                <div className="flex items-center gap-1">
-                                  {task.status !== "completed" && (
-                                    <>
-                                      <Link href={`/task/${task.id}`}>
-                                        <Button variant="ghost" size="sm" className="text-primary">
-                                          <ExternalLink className="w-4 h-4" />
-                                        </Button>
-                                      </Link>
-                                      <DropdownMenu>
-                                        <DropdownMenuTrigger asChild>
-                                          <Button variant="ghost" size="sm">
-                                            <MoreVertical className="w-4 h-4" />
-                                          </Button>
-                                        </DropdownMenuTrigger>
-                                        <DropdownMenuContent align="end">
-                                          <DropdownMenuItem onClick={() => {
-                                            setSelectedTask({
-                                              ...task,
-                                              estimatedCost: task.estimatedCost?.toString() || "",
-                                            });
-                                            setIsEditTaskOpen(true);
-                                          }}>
-                                            <Edit2 className="w-4 h-4 ml-2" />
-                                            تعديل
-                                          </DropdownMenuItem>
-                                          <DropdownMenuItem 
-                                            className="text-destructive"
-                                            onClick={() => {
-                                              if (confirm("هل أنت متأكد من حذف هذه المهمة؟")) {
-                                                deleteTask.mutate({ taskId: task.id });
-                                              }
-                                            }}
-                                          >
-                                            <Trash2 className="w-4 h-4 ml-2" />
-                                            حذف
-                                          </DropdownMenuItem>
-                                        </DropdownMenuContent>
-                                      </DropdownMenu>
-                                    </>
-                                  )}
-                                </div>
-                              </div>
-                            ))}
-                          </div>
-                        )}
+                return (
+                  <div key={category} className="border border-border/30 rounded-lg overflow-hidden">
+                    <button
+                      onClick={() => toggleCategory(category)}
+                      className="w-full flex items-center justify-between p-4 hover:bg-muted/30 transition-colors"
+                    >
+                      <div className="flex items-center gap-3">
+                        <span className="font-medium">{category}</span>
+                        <span className="text-xs text-muted-foreground">
+                          {completedInCategory}/{tasks.length}
+                        </span>
                       </div>
-                    );
-                  })}
+                      {isExpanded ? (
+                        <ChevronUp className="w-4 h-4 text-muted-foreground" />
+                      ) : (
+                        <ChevronDown className="w-4 h-4 text-muted-foreground" />
+                      )}
+                    </button>
 
-                  {/* رسالة إذا لم توجد مهام */}
-                  {Object.keys(tasksByCategory).length === 0 && (
-                    <div className="p-12 text-center">
-                      <Sparkles className="w-12 h-12 text-muted-foreground/30 mx-auto mb-4" />
-                      <h4 className="font-bold text-lg mb-2">لا توجد مهام بعد</h4>
-                      <p className="text-muted-foreground mb-4">أضف مهمتك الأولى للبدء</p>
-                      <Button onClick={() => setIsAddTaskOpen(true)}>
-                        <Plus className="w-4 h-4 ml-2" />
-                        إضافة مهمة
-                      </Button>
-                    </div>
-                  )}
-                </div>
-              </div>
-            </TabsContent>
-
-            {/* تبويب الأعضاء */}
-            <TabsContent value="members">
-              <div className="bg-white rounded-2xl border border-border/50 overflow-hidden">
-                <div className="p-4 border-b border-border/50 flex items-center justify-between">
-                  <h3 className="font-bold">أعضاء المناسبة</h3>
-                  <Button size="sm" onClick={() => setIsInviteOpen(true)}>
-                    <UserPlus className="w-4 h-4 ml-2" />
-                    دعوة عضو
-                  </Button>
-                </div>
-
-                {members && members.length > 0 ? (
-                  <div className="divide-y divide-border/50">
-                    {members.map((member) => (
-                      <div key={member.id} className="p-4 flex items-center justify-between">
-                        <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center">
-                            <User className="w-5 h-5 text-primary" />
-                          </div>
-                          <div>
-                            <h4 className="font-medium">{member.invitedName}</h4>
-                            <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                              {member.invitedPhone && <span>{member.invitedPhone}</span>}
-                              {member.invitedEmail && <span>{member.invitedEmail}</span>}
-                            </div>
-                          </div>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <Badge variant={
-                            member.role === "admin" ? "default" :
-                            member.role === "member" ? "secondary" : "outline"
-                          }>
-                            {member.role === "admin" ? "مدير" :
-                             member.role === "member" ? "عضو" : "مشاهد"}
-                          </Badge>
-                          <Badge variant={member.status === "accepted" ? "default" : "secondary"}>
-                            {member.status === "accepted" ? "مقبول" : "معلق"}
-                          </Badge>
-                          <Button 
-                            variant="ghost" 
-                            size="sm"
-                            onClick={() => {
-                              if (confirm("هل أنت متأكد من إزالة هذا العضو؟")) {
-                                removeMember.mutate({ memberId: member.id });
-                              }
-                            }}
+                    {isExpanded && (
+                      <div className="border-t border-border/30">
+                        {tasks.map((task, index) => (
+                          <div
+                            key={task.id}
+                            className={`flex items-center gap-3 p-4 ${index !== tasks.length - 1 ? 'border-b border-border/20' : ''}`}
                           >
-                            <Trash2 className="w-4 h-4 text-destructive" />
-                          </Button>
-                        </div>
+                            <button
+                              onClick={() => {
+                                if (task.status !== "completed") {
+                                  completeTask.mutate({ taskId: task.id });
+                                }
+                              }}
+                              className={`
+                                flex-shrink-0 w-5 h-5 rounded border transition-all
+                                ${task.status === "completed" 
+                                  ? "bg-foreground border-foreground" 
+                                  : "border-border hover:border-foreground/50"
+                                }
+                              `}
+                            >
+                              {task.status === "completed" && (
+                                <Check className="w-full h-full text-background p-0.5" />
+                              )}
+                            </button>
+
+                            <div className="flex-1 min-w-0">
+                              <span className={`text-sm ${task.status === "completed" ? 'text-muted-foreground line-through' : ''}`}>
+                                {task.name}
+                              </span>
+                              {task.estimatedCost && Number(task.estimatedCost) > 0 && (
+                                <span className="text-xs text-muted-foreground mr-2">
+                                  · {Number(task.estimatedCost).toLocaleString()} ر.س
+                                </span>
+                              )}
+                            </div>
+
+                            <div className="flex items-center gap-1">
+                              <button
+                                onClick={() => {
+                                  setSelectedTask(task);
+                                  setIsEditTaskOpen(true);
+                                }}
+                                className="p-1 text-muted-foreground/50 hover:text-foreground transition-colors"
+                              >
+                                <Edit2 className="w-3.5 h-3.5" />
+                              </button>
+                              <button
+                                onClick={() => deleteTask.mutate({ taskId: task.id })}
+                                className="p-1 text-muted-foreground/50 hover:text-red-500 transition-colors"
+                              >
+                                <Trash2 className="w-3.5 h-3.5" />
+                              </button>
+                            </div>
+                          </div>
+                        ))}
                       </div>
-                    ))}
+                    )}
                   </div>
-                ) : (
-                  <div className="p-12 text-center">
-                    <Users className="w-12 h-12 text-muted-foreground/30 mx-auto mb-4" />
-                    <h4 className="font-bold text-lg mb-2">لا يوجد أعضاء</h4>
-                    <p className="text-muted-foreground mb-4">ادعُ أفراد عائلتك أو أصدقاءك للمشاركة في تنظيم المناسبة</p>
-                    <Button onClick={() => setIsInviteOpen(true)}>
-                      <UserPlus className="w-4 h-4 ml-2" />
-                      دعوة عضو
-                    </Button>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="space-y-2">
+              {members && members.length > 0 ? (
+                members.map((member) => (
+                  <div
+                    key={member.id}
+                    className="flex items-center justify-between p-4 border border-border/30 rounded-lg"
+                  >
+                    <div className="flex items-center gap-3">
+                      <div className="w-8 h-8 bg-muted rounded-full flex items-center justify-center text-xs font-medium">
+                        {(member.invitedName || "?").charAt(0)}
+                      </div>
+                      <div>
+                        <p className="text-sm font-medium">{member.invitedName || "عضو"}</p>
+                        <p className="text-xs text-muted-foreground">
+                          {member.role === "admin" ? "مدير" : member.role === "member" ? "عضو" : "مشاهد"}
+                        </p>
+                      </div>
+                    </div>
+                    <button
+                      onClick={() => removeMember.mutate({ memberId: member.id })}
+                      className="p-1 text-muted-foreground/50 hover:text-red-500 transition-colors"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
                   </div>
-                )}
-              </div>
-            </TabsContent>
-          </Tabs>
+                ))
+              ) : (
+                <div className="text-center py-12 text-muted-foreground">
+                  <p className="text-sm">لا يوجد أعضاء</p>
+                  <button
+                    onClick={() => setIsInviteOpen(true)}
+                    className="text-sm text-foreground mt-2 hover:underline"
+                  >
+                    دعوة عضو
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
         </div>
       </div>
 
-      {/* Dialog تعديل المهمة */}
+      {/* نافذة إضافة مهمة */}
+      <Dialog open={isAddTaskOpen} onOpenChange={setIsAddTaskOpen}>
+        <DialogContent className="max-w-md" dir="rtl">
+          <DialogHeader>
+            <DialogTitle>إضافة مهمة</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-4 mt-4">
+            <div>
+              <label className="text-sm text-muted-foreground mb-1.5 block">الاسم</label>
+              <Input
+                value={newTask.name}
+                onChange={(e) => setNewTask({ ...newTask, name: e.target.value })}
+                placeholder="مثال: حجز القاعة"
+              />
+            </div>
+            <div>
+              <label className="text-sm text-muted-foreground mb-1.5 block">الوصف</label>
+              <Textarea
+                value={newTask.description}
+                onChange={(e) => setNewTask({ ...newTask, description: e.target.value })}
+                rows={2}
+              />
+            </div>
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <label className="text-sm text-muted-foreground mb-1.5 block">الفئة</label>
+                <Select value={newTask.category} onValueChange={(v) => setNewTask({ ...newTask, category: v })}>
+                  <SelectTrigger>
+                    <SelectValue placeholder="اختر" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {availableCategories.map(cat => (
+                      <SelectItem key={cat} value={cat}>{cat}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+              <div>
+                <label className="text-sm text-muted-foreground mb-1.5 block">التكلفة</label>
+                <Input
+                  type="number"
+                  value={newTask.estimatedCost}
+                  onChange={(e) => setNewTask({ ...newTask, estimatedCost: e.target.value })}
+                />
+              </div>
+            </div>
+            <DialogFooter className="gap-2 mt-6">
+              <Button variant="outline" onClick={() => setIsAddTaskOpen(false)}>
+                إلغاء
+              </Button>
+              <Button onClick={handleAddTask} disabled={createTask.isPending}>
+                {createTask.isPending ? "جاري الإضافة..." : "إضافة"}
+              </Button>
+            </DialogFooter>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* نافذة تعديل مهمة */}
       <Dialog open={isEditTaskOpen} onOpenChange={setIsEditTaskOpen}>
         <DialogContent className="max-w-md" dir="rtl">
           <DialogHeader>
@@ -747,69 +518,103 @@ export default function EventDetail() {
           </DialogHeader>
           {selectedTask && (
             <div className="space-y-4 mt-4">
-              <Input
-                placeholder="اسم المهمة"
-                value={selectedTask.name}
-                onChange={(e) => setSelectedTask({ ...selectedTask, name: e.target.value })}
-              />
-              <Textarea
-                placeholder="وصف المهمة"
-                value={selectedTask.description || ""}
-                onChange={(e) => setSelectedTask({ ...selectedTask, description: e.target.value })}
-                rows={3}
-              />
-              <div className="grid grid-cols-2 gap-3">
-                <Select 
-                  value={selectedTask.category || ""} 
-                  onValueChange={(v) => setSelectedTask({ ...selectedTask, category: v })}
-                >
-                  <SelectTrigger>
-                    <SelectValue placeholder="الفئة" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="المكان">المكان</SelectItem>
-                    <SelectItem value="الطعام">الطعام</SelectItem>
-                    <SelectItem value="الضيافة">الضيافة</SelectItem>
-                    <SelectItem value="التصوير">التصوير</SelectItem>
-                    <SelectItem value="الديكور">الديكور</SelectItem>
-                    <SelectItem value="الملابس">الملابس</SelectItem>
-                    <SelectItem value="أخرى">أخرى</SelectItem>
-                  </SelectContent>
-                </Select>
-                <Select 
-                  value={selectedTask.priority || "medium"} 
-                  onValueChange={(v) => setSelectedTask({ ...selectedTask, priority: v })}
-                >
-                  <SelectTrigger>
-                    <SelectValue placeholder="الأولوية" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="high">عالية</SelectItem>
-                    <SelectItem value="medium">متوسطة</SelectItem>
-                    <SelectItem value="low">منخفضة</SelectItem>
-                  </SelectContent>
-                </Select>
+              <div>
+                <label className="text-sm text-muted-foreground mb-1.5 block">الاسم</label>
+                <Input
+                  value={selectedTask.name}
+                  onChange={(e) => setSelectedTask({ ...selectedTask, name: e.target.value })}
+                />
               </div>
-              <Input
-                type="number"
-                placeholder="التكلفة التقريبية"
-                value={selectedTask.estimatedCost}
-                onChange={(e) => setSelectedTask({ ...selectedTask, estimatedCost: e.target.value })}
-              />
-              <Textarea
-                placeholder="ملاحظات إضافية"
-                value={selectedTask.notes || ""}
-                onChange={(e) => setSelectedTask({ ...selectedTask, notes: e.target.value })}
-                rows={2}
-              />
-              <DialogFooter>
-                <Button variant="outline" onClick={() => setIsEditTaskOpen(false)}>إلغاء</Button>
+              <div>
+                <label className="text-sm text-muted-foreground mb-1.5 block">الوصف</label>
+                <Textarea
+                  value={selectedTask.description || ""}
+                  onChange={(e) => setSelectedTask({ ...selectedTask, description: e.target.value })}
+                  rows={2}
+                />
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label className="text-sm text-muted-foreground mb-1.5 block">الفئة</label>
+                  <Select 
+                    value={selectedTask.category || ""} 
+                    onValueChange={(v) => setSelectedTask({ ...selectedTask, category: v })}
+                  >
+                    <SelectTrigger>
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {availableCategories.map(cat => (
+                        <SelectItem key={cat} value={cat}>{cat}</SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div>
+                  <label className="text-sm text-muted-foreground mb-1.5 block">التكلفة</label>
+                  <Input
+                    type="number"
+                    value={selectedTask.estimatedCost || ""}
+                    onChange={(e) => setSelectedTask({ ...selectedTask, estimatedCost: e.target.value })}
+                  />
+                </div>
+              </div>
+              <DialogFooter className="gap-2 mt-6">
+                <Button variant="outline" onClick={() => setIsEditTaskOpen(false)}>
+                  إلغاء
+                </Button>
                 <Button onClick={handleEditTask} disabled={updateTask.isPending}>
-                  {updateTask.isPending ? "جاري الحفظ..." : "حفظ التعديلات"}
+                  {updateTask.isPending ? "جاري الحفظ..." : "حفظ"}
                 </Button>
               </DialogFooter>
             </div>
           )}
+        </DialogContent>
+      </Dialog>
+
+      {/* نافذة دعوة عضو */}
+      <Dialog open={isInviteOpen} onOpenChange={setIsInviteOpen}>
+        <DialogContent className="max-w-sm" dir="rtl">
+          <DialogHeader>
+            <DialogTitle>دعوة عضو</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-4 mt-4">
+            <div>
+              <label className="text-sm text-muted-foreground mb-1.5 block">الاسم</label>
+              <Input
+                value={inviteData.name}
+                onChange={(e) => setInviteData({ ...inviteData, name: e.target.value })}
+              />
+            </div>
+            <div>
+              <label className="text-sm text-muted-foreground mb-1.5 block">رقم الجوال</label>
+              <Input
+                value={inviteData.phone}
+                onChange={(e) => setInviteData({ ...inviteData, phone: e.target.value })}
+              />
+            </div>
+            <div>
+              <label className="text-sm text-muted-foreground mb-1.5 block">الصلاحية</label>
+              <Select value={inviteData.role} onValueChange={(v) => setInviteData({ ...inviteData, role: v })}>
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="admin">مدير</SelectItem>
+                  <SelectItem value="member">عضو</SelectItem>
+                  <SelectItem value="viewer">مشاهد</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            <DialogFooter className="gap-2 mt-6">
+              <Button variant="outline" onClick={() => setIsInviteOpen(false)}>
+                إلغاء
+              </Button>
+              <Button onClick={handleInvite} disabled={inviteMember.isPending}>
+                {inviteMember.isPending ? "جاري الإرسال..." : "دعوة"}
+              </Button>
+            </DialogFooter>
+          </div>
         </DialogContent>
       </Dialog>
     </div>
