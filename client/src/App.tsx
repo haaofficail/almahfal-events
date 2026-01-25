@@ -42,6 +42,7 @@ import FacilityBookings from "./pages/FacilityBookings";
 import FacilityInvoices from "./pages/FacilityInvoices";
 import FacilityMessages from "./pages/FacilityMessages";
 import TaskDetail from "./pages/TaskDetail";
+import PlanEvent from "./pages/PlanEvent";
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
@@ -74,6 +75,7 @@ function Router() {
       <Route path="/privacy" component={PrivacyPolicy} />
       <Route path="/terms" component={TermsOfService} />
       <Route path="/faq" component={FAQ} />
+      <Route path="/plan" component={PlanEvent} />
       <Route path="/my-events" component={ClientDashboard} />
       <Route path="/events/new" component={CreateEvent} />
       <Route path="/events/:id" component={EventDetail} />
@@ -85,7 +87,7 @@ function Router() {
       <Route path="/facility/:id/bookings" component={FacilityBookings} />
       <Route path="/facility/:id/invoices" component={FacilityInvoices} />
       <Route path="/facility/:id/messages" component={FacilityMessages} />
-      <Route path="/events/:eventId/tasks/:taskId" component={TaskDetail} />
+      <Route path="/task/:id" component={TaskDetail} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { router, protectedProcedure } from "./_core/trpc";
+import { router, protectedProcedure, publicProcedure } from "./_core/trpc";
 import { getDb } from "./db";
 import { 
   eventTemplates, templateTasks, clientEvents, clientTasks, 
@@ -12,8 +12,8 @@ export const tasksRouter = router({
   // قوالب المناسبات
   // ============================================
   
-  // الحصول على جميع القوالب
-  getTemplates: protectedProcedure
+  // الحصول على جميع القوالب مع عدد المهام (متاح للجميع بدون تسجيل)
+  getTemplates: publicProcedure
     .query(async () => {
       const db = await getDb();
       if (!db) throw new Error("Database connection failed");
@@ -23,11 +23,24 @@ export const tasksRouter = router({
         .where(eq(eventTemplates.isActive, true))
         .orderBy(eventTemplates.sortOrder);
       
-      return templates;
+      // إضافة عدد المهام لكل قالب
+      const templatesWithTaskCount = await Promise.all(
+        templates.map(async (template) => {
+          const [countResult] = await db.select({ count: sql<number>`count(*)` })
+            .from(templateTasks)
+            .where(eq(templateTasks.templateId, template.id));
+          return {
+            ...template,
+            taskCount: Number(countResult?.count || 0)
+          };
+        })
+      );
+      
+      return templatesWithTaskCount;
     }),
   
-  // الحصول على مهام قالب معين
-  getTemplateTasks: protectedProcedure
+  // الحصول على مهام قالب معين (متاح للجميع بدون تسجيل)
+  getTemplateTasks: publicProcedure
     .input(z.object({ templateId: z.number() }))
     .query(async ({ input }) => {
       const db = await getDb();
