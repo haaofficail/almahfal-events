@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { Link, useParams, useLocation } from "wouter";
 import { trpc } from "@/lib/trpc";
 import { Button } from "@/components/ui/button";
@@ -74,6 +74,36 @@ export default function EventDetail() {
 
   const eventId = parseInt(id || "0");
   const { data: event, isLoading, refetch } = trpc.tasks.getEventById.useQuery({ eventId });
+  
+  // عداد تنازلي للمناسبة
+  const [countdown, setCountdown] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+  
+  useEffect(() => {
+    if (!event?.eventDate) return;
+    
+    const calculateCountdown = () => {
+      const eventTime = new Date(event.eventDate!).getTime();
+      const now = Date.now();
+      const diff = eventTime - now;
+      
+      if (diff <= 0) {
+        setCountdown({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+        return;
+      }
+      
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+      
+      setCountdown({ days, hours, minutes, seconds });
+    };
+    
+    calculateCountdown();
+    const interval = setInterval(calculateCountdown, 1000);
+    
+    return () => clearInterval(interval);
+  }, [event?.eventDate]);
   const { data: members, refetch: refetchMembers } = trpc.tasks.getEventMembers.useQuery({ eventId });
   
   const createTask = trpc.tasks.createTask.useMutation({
@@ -399,16 +429,36 @@ export default function EventDetail() {
                       <p className="text-sm text-muted-foreground">أعضاء</p>
                     </div>
                   )}
-                  {daysLeft !== null && daysLeft > 0 && (
-                    <div className="text-center">
-                      <p className="text-2xl font-bold text-primary">{daysLeft}</p>
-                      <p className="text-sm text-muted-foreground">يوم متبقي</p>
-                    </div>
-                  )}
+  
                 </div>
               </div>
               <Progress value={event.stats.progressPercent} className="h-3" />
             </div>
+
+            {/* عداد تنازلي للمناسبة */}
+            {event.eventDate && (countdown.days > 0 || countdown.hours > 0 || countdown.minutes > 0) && (
+              <div className="bg-gradient-to-r from-primary/10 to-primary/5 rounded-2xl border border-primary/20 p-6 mb-4">
+                <h3 className="text-center text-sm text-muted-foreground mb-4">الوقت المتبقي للمناسبة</h3>
+                <div className="grid grid-cols-4 gap-3 text-center">
+                  <div className="bg-white rounded-xl p-3 shadow-sm">
+                    <p className="text-3xl font-bold text-primary">{countdown.days}</p>
+                    <p className="text-xs text-muted-foreground">يوم</p>
+                  </div>
+                  <div className="bg-white rounded-xl p-3 shadow-sm">
+                    <p className="text-3xl font-bold text-primary">{countdown.hours}</p>
+                    <p className="text-xs text-muted-foreground">ساعة</p>
+                  </div>
+                  <div className="bg-white rounded-xl p-3 shadow-sm">
+                    <p className="text-3xl font-bold text-primary">{countdown.minutes}</p>
+                    <p className="text-xs text-muted-foreground">دقيقة</p>
+                  </div>
+                  <div className="bg-white rounded-xl p-3 shadow-sm">
+                    <p className="text-3xl font-bold text-primary">{countdown.seconds}</p>
+                    <p className="text-xs text-muted-foreground">ثانية</p>
+                  </div>
+                </div>
+              </div>
+            )}
 
             {/* البطاقات الثلاث */}
             <div className="grid grid-cols-3 gap-3">

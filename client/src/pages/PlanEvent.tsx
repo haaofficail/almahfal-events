@@ -45,6 +45,8 @@ export default function PlanEvent() {
   const [expandedCategories, setExpandedCategories] = useState<Set<string>>(new Set());
   const [selectedTasks, setSelectedTasks] = useState<Set<number>>(new Set());
   const [showLoginPrompt, setShowLoginPrompt] = useState(false);
+  const [taskCosts, setTaskCosts] = useState<Record<number, number>>({});
+  const [editingTaskId, setEditingTaskId] = useState<number | null>(null);
 
   // استرجاع القالب المختار من URL أو localStorage
   useEffect(() => {
@@ -91,13 +93,29 @@ export default function PlanEvent() {
     }
   }, [templateTasks]);
 
+  // تهيئة التكاليف من القالب
+  useEffect(() => {
+    if (templateTasks) {
+      const initialCosts: Record<number, number> = {};
+      templateTasks.forEach(task => {
+        initialCosts[task.id] = Number(task.estimatedCost) || 0;
+      });
+      setTaskCosts(initialCosts);
+    }
+  }, [templateTasks]);
+
   // التكلفة التقريبية
   const estimatedCost = useMemo(() => {
     if (!templateTasks) return 0;
     return templateTasks
       .filter(t => selectedTasks.has(t.id))
-      .reduce((sum, t) => sum + (Number(t.estimatedCost) || 0), 0);
-  }, [templateTasks, selectedTasks]);
+      .reduce((sum, t) => sum + (taskCosts[t.id] ?? (Number(t.estimatedCost) || 0)), 0);
+  }, [templateTasks, selectedTasks, taskCosts]);
+
+  // تحديث تكلفة مهمة
+  const updateTaskCost = (taskId: number, cost: number) => {
+    setTaskCosts(prev => ({ ...prev, [taskId]: cost }));
+  };
 
   // إنشاء المناسبة
   const createEvent = trpc.tasks.createEvent.useMutation({
@@ -307,11 +325,32 @@ export default function PlanEvent() {
                                 )}
                               </div>
                             </div>
-                            {task.estimatedCost && Number(task.estimatedCost) > 0 && (
-                              <span className="text-sm font-medium text-muted-foreground">
-                                {Number(task.estimatedCost).toLocaleString()} ر.س
-                              </span>
-                            )}
+                            <div className="flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
+                              {editingTaskId === task.id ? (
+                                <div className="flex items-center gap-1">
+                                  <input
+                                    type="number"
+                                    value={taskCosts[task.id] ?? (Number(task.estimatedCost) || 0)}
+                                    onChange={(e) => updateTaskCost(task.id, parseInt(e.target.value) || 0)}
+                                    className="w-24 px-2 py-1 text-sm border border-border rounded-lg text-left"
+                                    min="0"
+                                    step="100"
+                                    autoFocus
+                                    onBlur={() => setEditingTaskId(null)}
+                                    onKeyDown={(e) => e.key === 'Enter' && setEditingTaskId(null)}
+                                  />
+                                  <span className="text-xs text-muted-foreground">ر.س</span>
+                                </div>
+                              ) : (
+                                <button
+                                  onClick={() => setEditingTaskId(task.id)}
+                                  className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors px-2 py-1 rounded hover:bg-primary/5"
+                                  title="انقر للتعديل"
+                                >
+                                  {(taskCosts[task.id] ?? (Number(task.estimatedCost) || 0)).toLocaleString()} ر.س
+                                </button>
+                              )}
+                            </div>
                           </button>
                         ))}
                       </div>
