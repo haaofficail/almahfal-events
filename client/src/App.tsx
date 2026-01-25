@@ -30,6 +30,9 @@ import AdminNotifications from "./pages/AdminNotifications";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import TermsOfService from "./pages/TermsOfService";
 import FAQ from "./pages/FAQ";
+import ClientDashboard from "./pages/ClientDashboard";
+import CreateEvent from "./pages/CreateEvent";
+import EventDetail from "./pages/EventDetail";
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
@@ -62,6 +65,9 @@ function Router() {
       <Route path="/privacy" component={PrivacyPolicy} />
       <Route path="/terms" component={TermsOfService} />
       <Route path="/faq" component={FAQ} />
+      <Route path="/my-events" component={ClientDashboard} />
+      <Route path="/events/new" component={CreateEvent} />
+      <Route path="/events/:id" component={EventDetail} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />

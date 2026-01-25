@@ -17,6 +17,8 @@ import { reportsRouter } from "./routers-reports";
 import { loyaltyRouter } from "./routers-loyalty";
 import { categoriesRouter } from "./routers-categories";
 import { notificationsRouter } from "./routers-notifications";
+import { facilitiesRouter } from "./routers-facilities";
+import { tasksRouter } from "./routers-tasks";
 import { reviewsRouter } from "./routers-reviews";
 
 // Admin procedure - يتحقق من أن المستخدم مسؤول
@@ -621,6 +623,8 @@ export const appRouter = router({
   
   // Notifications router
   notifications: notificationsRouter,
+  facilities: facilitiesRouter,
+  tasks: tasksRouter,
 
   // Reviews router
   reviews: reviewsRouter,

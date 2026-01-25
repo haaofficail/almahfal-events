@@ -1,0 +1,232 @@
+import { useState } from "react";
+import { Link, useLocation } from "wouter";
+import { trpc } from "@/lib/trpc";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { ArrowLeft, PartyPopper, Heart, GraduationCap, Baby, Briefcase, Star } from "lucide-react";
+import { useToast } from "@/contexts/ToastContext";
+
+// أيقونات القوالب
+const templateIcons: Record<string, any> = {
+  wedding: Heart,
+  graduation: GraduationCap,
+  baby: Baby,
+  corporate: Briefcase,
+  default: PartyPopper,
+};
+
+export default function CreateEvent() {
+  const [, navigate] = useLocation();
+  const { showToast } = useToast();
+  const [step, setStep] = useState(1);
+  const [selectedTemplate, setSelectedTemplate] = useState<number | null>(null);
+  const [formData, setFormData] = useState({
+    name: "",
+    description: "",
+    eventDate: "",
+    location: "",
+    budget: "",
+  });
+
+  const { data: templates, isLoading: templatesLoading } = trpc.tasks.getTemplates.useQuery();
+  const createEvent = trpc.tasks.createEvent.useMutation({
+    onSuccess: (data) => {
+      showToast({ type: "success", title: "نجاح", message: "تم إنشاء المناسبة بنجاح" });
+      navigate(`/events/${data.id}`);
+    },
+    onError: (error) => {
+      showToast({ type: "error", title: "خطأ", message: error.message || "حدث خطأ أثناء إنشاء المناسبة" });
+    },
+  });
+
+  const handleSubmit = () => {
+    if (!formData.name.trim()) {
+      showToast({ type: "error", title: "خطأ", message: "يرجى إدخال اسم المناسبة" });
+      return;
+    }
+
+    createEvent.mutate({
+      templateId: selectedTemplate || undefined,
+      name: formData.name,
+      description: formData.description || undefined,
+      eventDate: formData.eventDate || undefined,
+      location: formData.location || undefined,
+      budget: formData.budget ? parseFloat(formData.budget) : undefined,
+    });
+  };
+
+  return (
+    <div className="min-h-screen bg-gray-50" dir="rtl">
+      {/* Header */}
+      <header className="bg-[#7F011A] text-white py-6">
+        <div className="container">
+          <div className="flex items-center justify-between">
+            <div>
+              <h1 className="text-2xl font-bold">إنشاء مناسبة جديدة</h1>
+              <p className="text-white/80 mt-1">الخطوة {step} من 2</p>
+            </div>
+            <Link href="/my-events">
+              <Button variant="outline" className="border-white text-white hover:bg-white/10">
+                <ArrowLeft className="w-4 h-4 ml-2" />
+                رجوع
+              </Button>
+            </Link>
+          </div>
+        </div>
+      </header>
+
+      <div className="container py-8 max-w-4xl">
+        {step === 1 && (
+          <div>
+            <h2 className="text-xl font-bold mb-6">اختر نوع المناسبة (اختياري)</h2>
+            <p className="text-gray-600 mb-8">
+              اختيار قالب سيساعدك بإضافة مهام افتراضية مناسبة لنوع مناسبتك
+            </p>
+
+            {templatesLoading ? (
+              <div className="flex justify-center py-12">
+                <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#7F011A]"></div>
+              </div>
+            ) : (
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-8">
+                {/* خيار بدون قالب */}
+                <Card 
+                  className={`cursor-pointer transition-all hover:border-[#7F011A] ${
+                    selectedTemplate === null ? "border-[#7F011A] ring-2 ring-[#7F011A]/20" : ""
+                  }`}
+                  onClick={() => setSelectedTemplate(null)}
+                >
+                  <CardContent className="p-6 text-center">
+                    <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                      <Star className="w-8 h-8 text-gray-400" />
+                    </div>
+                    <h3 className="font-semibold">مناسبة مخصصة</h3>
+                    <p className="text-sm text-gray-500 mt-1">أضف مهامك بنفسك</p>
+                  </CardContent>
+                </Card>
+
+                {templates?.map((template) => {
+                  const IconComponent = templateIcons[template.icon || "default"] || PartyPopper;
+                  return (
+                    <Card 
+                      key={template.id}
+                      className={`cursor-pointer transition-all hover:border-[#7F011A] ${
+                        selectedTemplate === template.id ? "border-[#7F011A] ring-2 ring-[#7F011A]/20" : ""
+                      }`}
+                      onClick={() => setSelectedTemplate(template.id)}
+                    >
+                      <CardContent className="p-6 text-center">
+                        <div 
+                          className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4"
+                          style={{ backgroundColor: `${template.color || "#7F011A"}20` }}
+                        >
+                          <IconComponent 
+                            className="w-8 h-8" 
+                            style={{ color: template.color || "#7F011A" }} 
+                          />
+                        </div>
+                        <h3 className="font-semibold">{template.name}</h3>
+                        {template.description && (
+                          <p className="text-sm text-gray-500 mt-1 line-clamp-2">{template.description}</p>
+                        )}
+                      </CardContent>
+                    </Card>
+                  );
+                })}
+              </div>
+            )}
+
+            <div className="flex justify-end">
+              <Button 
+                onClick={() => setStep(2)}
+                className="bg-[#7F011A] hover:bg-[#6a0116]"
+              >
+                التالي
+              </Button>
+            </div>
+          </div>
+        )}
+
+        {step === 2 && (
+          <Card>
+            <CardHeader>
+              <CardTitle>تفاصيل المناسبة</CardTitle>
+              <CardDescription>أدخل المعلومات الأساسية لمناسبتك</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-6">
+              <div className="space-y-2">
+                <Label htmlFor="name">اسم المناسبة *</Label>
+                <Input
+                  id="name"
+                  placeholder="مثال: حفل زفاف أحمد وسارة"
+                  value={formData.name}
+                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                />
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="description">وصف المناسبة</Label>
+                <Textarea
+                  id="description"
+                  placeholder="أضف تفاصيل إضافية عن مناسبتك..."
+                  value={formData.description}
+                  onChange={(e) => setFormData({ ...formData, description: e.target.value })}
+                  rows={3}
+                />
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="space-y-2">
+                  <Label htmlFor="eventDate">تاريخ المناسبة</Label>
+                  <Input
+                    id="eventDate"
+                    type="date"
+                    value={formData.eventDate}
+                    onChange={(e) => setFormData({ ...formData, eventDate: e.target.value })}
+                  />
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="budget">الميزانية المتوقعة (ر.س)</Label>
+                  <Input
+                    id="budget"
+                    type="number"
+                    placeholder="0"
+                    value={formData.budget}
+                    onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="location">موقع المناسبة</Label>
+                <Input
+                  id="location"
+                  placeholder="مثال: فندق الريتز كارلتون، الرياض"
+                  value={formData.location}
+                  onChange={(e) => setFormData({ ...formData, location: e.target.value })}
+                />
+              </div>
+
+              <div className="flex justify-between pt-4">
+                <Button variant="outline" onClick={() => setStep(1)}>
+                  السابق
+                </Button>
+                <Button 
+                  onClick={handleSubmit}
+                  disabled={createEvent.isPending}
+                  className="bg-[#7F011A] hover:bg-[#6a0116]"
+                >
+                  {createEvent.isPending ? "جاري الإنشاء..." : "إنشاء المناسبة"}
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+        )}
+      </div>
+    </div>
+  );
+}

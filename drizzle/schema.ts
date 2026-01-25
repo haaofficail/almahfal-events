@@ -523,3 +523,387 @@ export const userOnlineStatus = mysqlTable("userOnlineStatus", {
 
 export type UserOnlineStatus = typeof userOnlineStatus.$inferSelect;
 export type InsertUserOnlineStatus = typeof userOnlineStatus.$inferInsert;
+
+
+// ============================================
+// نظام إدارة المنشآت (B2B)
+// ============================================
+
+/**
+ * Facilities table - المنشآت
+ * كل منشأة مملوكة لصاحب منشأة واحد
+ */
+export const facilities = mysqlTable("facilities", {
+  id: int("id").autoincrement().primaryKey(),
+  ownerId: int("ownerId").notNull(), // صاحب المنشأة (user)
+  name: varchar("name", { length: 255 }).notNull(),
+  nameEn: varchar("nameEn", { length: 255 }),
+  description: text("description"),
+  logo: varchar("logo", { length: 500 }),
+  coverImage: varchar("coverImage", { length: 500 }),
+  phone: varchar("phone", { length: 20 }),
+  email: varchar("email", { length: 255 }),
+  website: varchar("website", { length: 255 }),
+  address: text("address"),
+  city: varchar("city", { length: 100 }),
+  latitude: varchar("latitude", { length: 50 }),
+  longitude: varchar("longitude", { length: 50 }),
+  commercialRegister: varchar("commercialRegister", { length: 50 }),
+  taxNumber: varchar("taxNumber", { length: 50 }),
+  isActive: boolean("isActive").default(true).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().notNull(),
+});
+
+export type Facility = typeof facilities.$inferSelect;
+export type InsertFacility = typeof facilities.$inferInsert;
+
+/**
+ * Facility Roles table - الأدوار المرنة
+ * صاحب المنشأة ينشئ أدوار بأي اسم يريده
+ */
+export const facilityRoles = mysqlTable("facilityRoles", {
+  id: int("id").autoincrement().primaryKey(),
+  facilityId: int("facilityId").notNull(),
+  name: varchar("name", { length: 100 }).notNull(), // اسم الدور (مثل: مدير، محاسب، موظف استقبال)
+  description: text("description"),
+  isDefault: boolean("isDefault").default(false).notNull(), // دور افتراضي للموظفين الجدد
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().notNull(),
+});
+
+export type FacilityRole = typeof facilityRoles.$inferSelect;
+export type InsertFacilityRole = typeof facilityRoles.$inferInsert;
+
+/**
+ * Permissions table - الصلاحيات المجزأة
+ * قائمة بجميع الصلاحيات المتاحة في النظام
+ */
+export const permissions = mysqlTable("permissions", {
+  id: int("id").autoincrement().primaryKey(),
+  code: varchar("code", { length: 100 }).notNull().unique(), // مثل: manage_services, view_bookings, edit_prices
+  name: varchar("name", { length: 255 }).notNull(),
+  nameAr: varchar("nameAr", { length: 255 }),
+  category: varchar("category", { length: 100 }), // تصنيف الصلاحية (خدمات، حجوزات، فواتير، إلخ)
+  description: text("description"),
+});
+
+export type Permission = typeof permissions.$inferSelect;
+export type InsertPermission = typeof permissions.$inferInsert;
+
+/**
+ * Role Permissions table - ربط الأدوار بالصلاحيات
+ */
+export const rolePermissions = mysqlTable("rolePermissions", {
+  id: int("id").autoincrement().primaryKey(),
+  roleId: int("roleId").notNull(),
+  permissionId: int("permissionId").notNull(),
+});
+
+export type RolePermission = typeof rolePermissions.$inferSelect;
+export type InsertRolePermission = typeof rolePermissions.$inferInsert;
+
+/**
+ * Facility Employees table - موظفي المنشأة
+ */
+export const facilityEmployees = mysqlTable("facilityEmployees", {
+  id: int("id").autoincrement().primaryKey(),
+  facilityId: int("facilityId").notNull(),
+  userId: int("userId").notNull(), // ربط بجدول المستخدمين
+  roleId: int("roleId"), // الدور المعين للموظف
+  jobTitle: varchar("jobTitle", { length: 100 }),
+  isActive: boolean("isActive").default(true).notNull(),
+  joinedAt: timestamp("joinedAt").defaultNow().notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().notNull(),
+});
+
+export type FacilityEmployee = typeof facilityEmployees.$inferSelect;
+export type InsertFacilityEmployee = typeof facilityEmployees.$inferInsert;
+
+/**
+ * Facility Services table - خدمات/منتجات المنشأة
+ * ربط الخدمات بالمنشأة
+ */
+export const facilityServices = mysqlTable("facilityServices", {
+  id: int("id").autoincrement().primaryKey(),
+  facilityId: int("facilityId").notNull(),
+  serviceId: int("serviceId").notNull(), // ربط بجدول الخدمات الرئيسي
+  customPrice: varchar("customPrice", { length: 20 }), // سعر مخصص للمنشأة
+  isActive: boolean("isActive").default(true).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type FacilityService = typeof facilityServices.$inferSelect;
+export type InsertFacilityService = typeof facilityServices.$inferInsert;
+
+/**
+ * Facility Availability table - توفر المنشأة
+ */
+export const facilityAvailability = mysqlTable("facilityAvailability", {
+  id: int("id").autoincrement().primaryKey(),
+  facilityId: int("facilityId").notNull(),
+  serviceId: int("serviceId"), // اختياري: توفر لخدمة معينة
+  dayOfWeek: int("dayOfWeek"), // 0-6 (الأحد-السبت)، null = تاريخ محدد
+  specificDate: timestamp("specificDate"), // تاريخ محدد
+  startTime: varchar("startTime", { length: 10 }), // مثل: "09:00"
+  endTime: varchar("endTime", { length: 10 }), // مثل: "17:00"
+  isAvailable: boolean("isAvailable").default(true).notNull(),
+  maxBookings: int("maxBookings").default(1), // عدد الحجوزات المسموحة
+  notes: text("notes"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type FacilityAvailability = typeof facilityAvailability.$inferSelect;
+export type InsertFacilityAvailability = typeof facilityAvailability.$inferInsert;
+
+/**
+ * Quotes table - عروض الأسعار
+ */
+export const quotes = mysqlTable("quotes", {
+  id: int("id").autoincrement().primaryKey(),
+  facilityId: int("facilityId").notNull(),
+  customerId: int("customerId").notNull(), // العميل
+  quoteNumber: varchar("quoteNumber", { length: 50 }).notNull(),
+  title: varchar("title", { length: 255 }),
+  description: text("description"),
+  subtotal: varchar("subtotal", { length: 20 }).notNull(),
+  discount: varchar("discount", { length: 20 }).default("0"),
+  tax: varchar("tax", { length: 20 }).default("0"),
+  total: varchar("total", { length: 20 }).notNull(),
+  status: mysqlEnum("status", ["draft", "sent", "accepted", "rejected", "expired"]).default("draft").notNull(),
+  validUntil: timestamp("validUntil"),
+  notes: text("notes"),
+  createdById: int("createdById"), // الموظف الذي أنشأ العرض
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().notNull(),
+});
+
+export type Quote = typeof quotes.$inferSelect;
+export type InsertQuote = typeof quotes.$inferInsert;
+
+/**
+ * Quote Items table - بنود عرض السعر
+ */
+export const quoteItems = mysqlTable("quoteItems", {
+  id: int("id").autoincrement().primaryKey(),
+  quoteId: int("quoteId").notNull(),
+  serviceId: int("serviceId"),
+  description: text("description").notNull(),
+  quantity: int("quantity").default(1).notNull(),
+  unitPrice: varchar("unitPrice", { length: 20 }).notNull(),
+  total: varchar("total", { length: 20 }).notNull(),
+});
+
+export type QuoteItem = typeof quoteItems.$inferSelect;
+export type InsertQuoteItem = typeof quoteItems.$inferInsert;
+
+/**
+ * Invoices table - الفواتير
+ */
+export const invoices = mysqlTable("invoices", {
+  id: int("id").autoincrement().primaryKey(),
+  facilityId: int("facilityId").notNull(),
+  customerId: int("customerId").notNull(),
+  bookingId: int("bookingId"), // ربط بالحجز إن وجد
+  quoteId: int("quoteId"), // ربط بعرض السعر إن وجد
+  invoiceNumber: varchar("invoiceNumber", { length: 50 }).notNull(),
+  title: varchar("title", { length: 255 }),
+  subtotal: varchar("subtotal", { length: 20 }).notNull(),
+  discount: varchar("discount", { length: 20 }).default("0"),
+  tax: varchar("tax", { length: 20 }).default("0"),
+  total: varchar("total", { length: 20 }).notNull(),
+  paidAmount: varchar("paidAmount", { length: 20 }).default("0"),
+  status: mysqlEnum("status", ["draft", "sent", "paid", "partial", "overdue", "cancelled"]).default("draft").notNull(),
+  dueDate: timestamp("dueDate"),
+  paidAt: timestamp("paidAt"),
+  notes: text("notes"),
+  createdById: int("createdById"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().notNull(),
+});
+
+export type Invoice = typeof invoices.$inferSelect;
+export type InsertInvoice = typeof invoices.$inferInsert;
+
+/**
+ * Invoice Items table - بنود الفاتورة
+ */
+export const invoiceItems = mysqlTable("invoiceItems", {
+  id: int("id").autoincrement().primaryKey(),
+  invoiceId: int("invoiceId").notNull(),
+  serviceId: int("serviceId"),
+  description: text("description").notNull(),
+  quantity: int("quantity").default(1).notNull(),
+  unitPrice: varchar("unitPrice", { length: 20 }).notNull(),
+  total: varchar("total", { length: 20 }).notNull(),
+});
+
+export type InvoiceItem = typeof invoiceItems.$inferSelect;
+export type InsertInvoiceItem = typeof invoiceItems.$inferInsert;
+
+/**
+ * Message Templates table - قوالب الرسائل المخصصة
+ */
+export const messageTemplates = mysqlTable("messageTemplates", {
+  id: int("id").autoincrement().primaryKey(),
+  facilityId: int("facilityId").notNull(),
+  name: varchar("name", { length: 100 }).notNull(),
+  type: mysqlEnum("type", ["sms", "whatsapp", "email"]).notNull(),
+  purpose: mysqlEnum("purpose", ["booking_confirmation", "payment_reminder", "task_reminder", "custom"]).notNull(),
+  subject: varchar("subject", { length: 255 }), // للبريد الإلكتروني
+  content: text("content").notNull(), // المحتوى مع المتغيرات مثل {{customer_name}}, {{booking_date}}
+  variables: text("variables"), // JSON: قائمة المتغيرات المتاحة
+  isActive: boolean("isActive").default(true).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().notNull(),
+});
+
+export type MessageTemplate = typeof messageTemplates.$inferSelect;
+export type InsertMessageTemplate = typeof messageTemplates.$inferInsert;
+
+
+// ============================================
+// نظام المهام للعميل (B2C)
+// ============================================
+
+// قوالب المناسبات (زواج، عزاء، تخرج، إلخ)
+export const eventTemplates = mysqlTable("event_templates", {
+  id: int("id").primaryKey().autoincrement(),
+  name: varchar("name", { length: 255 }).notNull(),
+  nameEn: varchar("name_en", { length: 255 }),
+  description: text("description"),
+  icon: varchar("icon", { length: 100 }),
+  color: varchar("color", { length: 20 }),
+  isActive: boolean("is_active").default(true),
+  sortOrder: int("sort_order").default(0),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+// المهام الافتراضية لكل قالب
+export const templateTasks = mysqlTable("template_tasks", {
+  id: int("id").primaryKey().autoincrement(),
+  templateId: int("template_id").notNull(),
+  name: varchar("name", { length: 255 }).notNull(),
+  description: text("description"),
+  category: varchar("category", { length: 100 }), // تصنيف المهمة (ديكور، طعام، ملابس، إلخ)
+  defaultDaysBeforeEvent: int("default_days_before_event"), // عدد الأيام قبل المناسبة
+  estimatedCost: decimal("estimated_cost", { precision: 10, scale: 2 }),
+  sortOrder: int("sort_order").default(0),
+  isRequired: boolean("is_required").default(false),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+// مناسبات العميل
+export const clientEvents = mysqlTable("client_events", {
+  id: int("id").primaryKey().autoincrement(),
+  userId: int("user_id").notNull(),
+  templateId: int("template_id"),
+  name: varchar("name", { length: 255 }).notNull(),
+  description: text("description"),
+  eventDate: timestamp("event_date"),
+  location: varchar("location", { length: 500 }),
+  budget: decimal("budget", { precision: 12, scale: 2 }),
+  status: varchar("status", { length: 50 }).default("planning"), // planning, in_progress, completed, cancelled
+  notes: text("notes"),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+// مهام العميل
+export const clientTasks = mysqlTable("client_tasks", {
+  id: int("id").primaryKey().autoincrement(),
+  eventId: int("event_id").notNull(),
+  userId: int("user_id").notNull(),
+  templateTaskId: int("template_task_id"), // إذا كانت من قالب
+  name: varchar("name", { length: 255 }).notNull(),
+  description: text("description"),
+  category: varchar("category", { length: 100 }),
+  
+  // طريقة التنفيذ
+  executionType: varchar("execution_type", { length: 50 }).default("manual"), // mahfal, external, manual
+  
+  // إذا كانت عبر محفل
+  mahfalBookingId: int("mahfal_booking_id"),
+  mahfalInvoiceId: int("mahfal_invoice_id"),
+  
+  // إذا كانت جهة خارجية
+  externalVendorName: varchar("external_vendor_name", { length: 255 }),
+  externalVendorPhone: varchar("external_vendor_phone", { length: 50 }),
+  externalVendorEmail: varchar("external_vendor_email", { length: 255 }),
+  externalInvoiceNumber: varchar("external_invoice_number", { length: 100 }),
+  externalInvoiceImageUrl: varchar("external_invoice_image_url", { length: 500 }),
+  
+  // التكلفة والدفع
+  estimatedCost: decimal("estimated_cost", { precision: 10, scale: 2 }),
+  actualCost: decimal("actual_cost", { precision: 10, scale: 2 }),
+  paidAmount: decimal("paid_amount", { precision: 10, scale: 2 }).default("0"),
+  paymentStatus: varchar("payment_status", { length: 50 }).default("unpaid"), // unpaid, partial, paid
+  
+  // المواعيد
+  dueDate: timestamp("due_date"),
+  completedAt: timestamp("completed_at"),
+  
+  // الحالة
+  status: varchar("status", { length: 50 }).default("pending"), // pending, in_progress, completed, cancelled
+  priority: varchar("priority", { length: 20 }).default("medium"), // low, medium, high
+  
+  // التذكيرات
+  reminderEnabled: boolean("reminder_enabled").default(true),
+  reminderDaysBefore: int("reminder_days_before").default(3),
+  lastReminderSentAt: timestamp("last_reminder_sent_at"),
+  
+  notes: text("notes"),
+  sortOrder: int("sort_order").default(0),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+// فواتير المهام الخارجية
+export const taskInvoices = mysqlTable("task_invoices", {
+  id: int("id").primaryKey().autoincrement(),
+  taskId: int("task_id").notNull(),
+  invoiceNumber: varchar("invoice_number", { length: 100 }),
+  vendorName: varchar("vendor_name", { length: 255 }),
+  amount: decimal("amount", { precision: 10, scale: 2 }).notNull(),
+  paidAmount: decimal("paid_amount", { precision: 10, scale: 2 }).default("0"),
+  dueDate: timestamp("due_date"),
+  imageUrl: varchar("image_url", { length: 500 }),
+  notes: text("notes"),
+  status: varchar("status", { length: 50 }).default("pending"), // pending, paid, overdue
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+// تذكيرات المهام
+export const taskReminders = mysqlTable("task_reminders", {
+  id: int("id").primaryKey().autoincrement(),
+  taskId: int("task_id").notNull(),
+  reminderDate: timestamp("reminder_date").notNull(),
+  reminderType: varchar("reminder_type", { length: 50 }).default("both"), // client, vendor, both
+  
+  // رسالة العميل
+  clientMessageSent: boolean("client_message_sent").default(false),
+  clientMessageSentAt: timestamp("client_message_sent_at"),
+  clientMessageChannel: varchar("client_message_channel", { length: 50 }), // sms, whatsapp, email, push
+  
+  // رسالة الجهة الخارجية (بدون صورة فاتورة)
+  vendorMessageSent: boolean("vendor_message_sent").default(false),
+  vendorMessageSentAt: timestamp("vendor_message_sent_at"),
+  vendorMessageChannel: varchar("vendor_message_channel", { length: 50 }),
+  
+  status: varchar("status", { length: 50 }).default("pending"), // pending, sent, failed
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+// تصنيفات المهام
+export const taskCategories = mysqlTable("task_categories", {
+  id: int("id").primaryKey().autoincrement(),
+  name: varchar("name", { length: 255 }).notNull(),
+  nameEn: varchar("name_en", { length: 255 }),
+  icon: varchar("icon", { length: 100 }),
+  color: varchar("color", { length: 20 }),
+  sortOrder: int("sort_order").default(0),
+  createdAt: timestamp("created_at").defaultNow(),
+});

@@ -1,0 +1,526 @@
+import { z } from "zod";
+import { router, protectedProcedure } from "./_core/trpc";
+import { getDb } from "./db";
+import { 
+  eventTemplates, templateTasks, clientEvents, clientTasks, 
+  taskInvoices, taskReminders, taskCategories
+} from "../drizzle/schema";
+import { eq, and, desc, sql, gte, lte } from "drizzle-orm";
+
+export const tasksRouter = router({
+  // ============================================
+  // قوالب المناسبات
+  // ============================================
+  
+  // الحصول على جميع القوالب
+  getTemplates: protectedProcedure
+    .query(async () => {
+      const db = await getDb();
+      if (!db) throw new Error("Database connection failed");
+      
+      const templates = await db.select()
+        .from(eventTemplates)
+        .where(eq(eventTemplates.isActive, true))
+        .orderBy(eventTemplates.sortOrder);
+      
+      return templates;
+    }),
+  
+  // الحصول على مهام قالب معين
+  getTemplateTasks: protectedProcedure
+    .input(z.object({ templateId: z.number() }))
+    .query(async ({ input }) => {
+      const db = await getDb();
+      if (!db) throw new Error("Database connection failed");
+      
+      const tasks = await db.select()
+        .from(templateTasks)
+        .where(eq(templateTasks.templateId, input.templateId))
+        .orderBy(templateTasks.sortOrder);
+      
+      return tasks;
+    }),
+  
+  // ============================================
+  // مناسبات العميل
+  // ============================================
+  
+  // إنشاء مناسبة جديدة
+  createEvent: protectedProcedure
+    .input(z.object({
+      templateId: z.number().optional(),
+      name: z.string().min(2),
+      description: z.string().optional(),
+      eventDate: z.string().optional(),
+      location: z.string().optional(),
+      budget: z.number().optional(),
+    }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new Error("Database connection failed");
+      
+      const [result] = await db.insert(clientEvents).values({
+        userId: ctx.user.id,
+        templateId: input.templateId,
+        name: input.name,
+        description: input.description,
+        eventDate: input.eventDate ? new Date(input.eventDate) : undefined,
+        location: input.location,
+        budget: input.budget?.toString(),
+      });
+      
+      const eventId = result.insertId;
+      
+      // إذا تم اختيار قالب، إنشاء المهام الافتراضية
+      if (input.templateId) {
+        const defaultTasks = await db.select()
+          .from(templateTasks)
+          .where(eq(templateTasks.templateId, input.templateId));
+        
+        for (const task of defaultTasks) {
+          let dueDate: Date | undefined;
+          if (input.eventDate && task.defaultDaysBeforeEvent) {
+            dueDate = new Date(input.eventDate);
+            dueDate.setDate(dueDate.getDate() - task.defaultDaysBeforeEvent);
+          }
+          
+          await db.insert(clientTasks).values({
+            eventId,
+            userId: ctx.user.id,
+            templateTaskId: task.id,
+            name: task.name,
+            description: task.description,
+            category: task.category,
+            estimatedCost: task.estimatedCost,
+            dueDate,
+            sortOrder: task.sortOrder,
+          });
+        }
+      }
+      
+      return { id: eventId, message: "تم إنشاء المناسبة بنجاح" };
+    }),
+  
+  // الحصول على مناسبات العميل
+  getMyEvents: protectedProcedure
+    .query(async ({ ctx }) => {
+      const db = await getDb();
+      if (!db) throw new Error("Database connection failed");
+      
+      const events = await db.select({
+        event: clientEvents,
+        template: eventTemplates,
+      })
+        .from(clientEvents)
+        .leftJoin(eventTemplates, eq(clientEvents.templateId, eventTemplates.id))
+        .where(eq(clientEvents.userId, ctx.user.id))
+        .orderBy(desc(clientEvents.createdAt));
+      
+      // حساب إحصائيات كل مناسبة
+      const eventsWithStats = await Promise.all(
+        events.map(async (e) => {
+          const tasks = await db.select()
+            .from(clientTasks)
+            .where(eq(clientTasks.eventId, e.event.id));
+          
+          const totalTasks = tasks.length;
+          const completedTasks = tasks.filter(t => t.status === "completed").length;
+          const totalCost = tasks.reduce((sum, t) => sum + parseFloat(t.actualCost || t.estimatedCost || "0"), 0);
+          const paidAmount = tasks.reduce((sum, t) => sum + parseFloat(t.paidAmount || "0"), 0);
+          
+          return {
+            ...e.event,
+            template: e.template,
+            stats: {
+              totalTasks,
+              completedTasks,
+              progressPercent: totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0,
+              totalCost,
+              paidAmount,
+              remainingAmount: totalCost - paidAmount,
+            },
+          };
+        })
+      );
+      
+      return eventsWithStats;
+    }),
+  
+  // الحصول على تفاصيل مناسبة
+  getEventById: protectedProcedure
+    .input(z.object({ eventId: z.number() }))
+    .query(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new Error("Database connection failed");
+      
+      const [event] = await db.select({
+        event: clientEvents,
+        template: eventTemplates,
+      })
+        .from(clientEvents)
+        .leftJoin(eventTemplates, eq(clientEvents.templateId, eventTemplates.id))
+        .where(and(
+          eq(clientEvents.id, input.eventId),
+          eq(clientEvents.userId, ctx.user.id)
+        ));
+      
+      if (!event) {
+        throw new Error("المناسبة غير موجودة");
+      }
+      
+      // الحصول على المهام
+      const tasks = await db.select()
+        .from(clientTasks)
+        .where(eq(clientTasks.eventId, input.eventId))
+        .orderBy(clientTasks.sortOrder);
+      
+      // حساب الإحصائيات
+      const totalTasks = tasks.length;
+      const completedTasks = tasks.filter(t => t.status === "completed").length;
+      const totalCost = tasks.reduce((sum, t) => sum + parseFloat(t.actualCost || t.estimatedCost || "0"), 0);
+      const paidAmount = tasks.reduce((sum, t) => sum + parseFloat(t.paidAmount || "0"), 0);
+      
+      return {
+        ...event.event,
+        template: event.template,
+        tasks,
+        stats: {
+          totalTasks,
+          completedTasks,
+          progressPercent: totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0,
+          totalCost,
+          paidAmount,
+          remainingAmount: totalCost - paidAmount,
+        },
+      };
+    }),
+  
+  // تحديث مناسبة
+  updateEvent: protectedProcedure
+    .input(z.object({
+      eventId: z.number(),
+      name: z.string().min(2).optional(),
+      description: z.string().optional(),
+      eventDate: z.string().optional(),
+      location: z.string().optional(),
+      budget: z.number().optional(),
+      status: z.enum(["planning", "in_progress", "completed", "cancelled"]).optional(),
+      notes: z.string().optional(),
+    }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new Error("Database connection failed");
+      
+      const [event] = await db.select()
+        .from(clientEvents)
+        .where(and(
+          eq(clientEvents.id, input.eventId),
+          eq(clientEvents.userId, ctx.user.id)
+        ));
+      
+      if (!event) {
+        throw new Error("المناسبة غير موجودة");
+      }
+      
+      const { eventId, ...updateData } = input;
+      
+      await db.update(clientEvents)
+        .set({
+          ...updateData,
+          eventDate: updateData.eventDate ? new Date(updateData.eventDate) : undefined,
+          budget: updateData.budget?.toString(),
+          updatedAt: new Date(),
+        })
+        .where(eq(clientEvents.id, eventId));
+      
+      return { message: "تم تحديث المناسبة بنجاح" };
+    }),
+  
+  // حذف مناسبة
+  deleteEvent: protectedProcedure
+    .input(z.object({ eventId: z.number() }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new Error("Database connection failed");
+      
+      const [event] = await db.select()
+        .from(clientEvents)
+        .where(and(
+          eq(clientEvents.id, input.eventId),
+          eq(clientEvents.userId, ctx.user.id)
+        ));
+      
+      if (!event) {
+        throw new Error("المناسبة غير موجودة");
+      }
+      
+      // حذف المهام المرتبطة
+      await db.delete(clientTasks)
+        .where(eq(clientTasks.eventId, input.eventId));
+      
+      // حذف المناسبة
+      await db.delete(clientEvents)
+        .where(eq(clientEvents.id, input.eventId));
+      
+      return { message: "تم حذف المناسبة بنجاح" };
+    }),
+  
+  // ============================================
+  // مهام العميل
+  // ============================================
+  
+  // إضافة مهمة
+  createTask: protectedProcedure
+    .input(z.object({
+      eventId: z.number(),
+      name: z.string().min(2),
+      description: z.string().optional(),
+      category: z.string().optional(),
+      executionType: z.enum(["mahfal", "external", "manual"]).optional(),
+      estimatedCost: z.number().optional(),
+      dueDate: z.string().optional(),
+      priority: z.enum(["low", "medium", "high"]).optional(),
+    }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new Error("Database connection failed");
+      
+      // التحقق من ملكية المناسبة
+      const [event] = await db.select()
+        .from(clientEvents)
+        .where(and(
+          eq(clientEvents.id, input.eventId),
+          eq(clientEvents.userId, ctx.user.id)
+        ));
+      
+      if (!event) {
+        throw new Error("المناسبة غير موجودة");
+      }
+      
+      const [result] = await db.insert(clientTasks).values({
+        eventId: input.eventId,
+        userId: ctx.user.id,
+        name: input.name,
+        description: input.description,
+        category: input.category,
+        executionType: input.executionType || "manual",
+        estimatedCost: input.estimatedCost?.toString(),
+        dueDate: input.dueDate ? new Date(input.dueDate) : undefined,
+        priority: input.priority || "medium",
+      });
+      
+      return { id: result.insertId, message: "تم إضافة المهمة بنجاح" };
+    }),
+  
+  // تحديث مهمة
+  updateTask: protectedProcedure
+    .input(z.object({
+      taskId: z.number(),
+      name: z.string().min(2).optional(),
+      description: z.string().optional(),
+      category: z.string().optional(),
+      executionType: z.enum(["mahfal", "external", "manual"]).optional(),
+      
+      // بيانات الجهة الخارجية
+      externalVendorName: z.string().optional(),
+      externalVendorPhone: z.string().optional(),
+      externalVendorEmail: z.string().optional(),
+      externalInvoiceNumber: z.string().optional(),
+      externalInvoiceImageUrl: z.string().optional(),
+      
+      // التكلفة والدفع
+      estimatedCost: z.number().optional(),
+      actualCost: z.number().optional(),
+      paidAmount: z.number().optional(),
+      paymentStatus: z.enum(["unpaid", "partial", "paid"]).optional(),
+      
+      // المواعيد والحالة
+      dueDate: z.string().optional(),
+      status: z.enum(["pending", "in_progress", "completed", "cancelled"]).optional(),
+      priority: z.enum(["low", "medium", "high"]).optional(),
+      
+      // التذكيرات
+      reminderEnabled: z.boolean().optional(),
+      reminderDaysBefore: z.number().optional(),
+      
+      notes: z.string().optional(),
+    }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new Error("Database connection failed");
+      
+      const [task] = await db.select()
+        .from(clientTasks)
+        .where(and(
+          eq(clientTasks.id, input.taskId),
+          eq(clientTasks.userId, ctx.user.id)
+        ));
+      
+      if (!task) {
+        throw new Error("المهمة غير موجودة");
+      }
+      
+      const { taskId, ...updateData } = input;
+      
+      await db.update(clientTasks)
+        .set({
+          ...updateData,
+          estimatedCost: updateData.estimatedCost?.toString(),
+          actualCost: updateData.actualCost?.toString(),
+          paidAmount: updateData.paidAmount?.toString(),
+          dueDate: updateData.dueDate ? new Date(updateData.dueDate) : undefined,
+          completedAt: updateData.status === "completed" ? new Date() : undefined,
+          updatedAt: new Date(),
+        })
+        .where(eq(clientTasks.id, taskId));
+      
+      return { message: "تم تحديث المهمة بنجاح" };
+    }),
+  
+  // تعليم مهمة كمكتملة
+  completeTask: protectedProcedure
+    .input(z.object({ taskId: z.number() }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new Error("Database connection failed");
+      
+      const [task] = await db.select()
+        .from(clientTasks)
+        .where(and(
+          eq(clientTasks.id, input.taskId),
+          eq(clientTasks.userId, ctx.user.id)
+        ));
+      
+      if (!task) {
+        throw new Error("المهمة غير موجودة");
+      }
+      
+      await db.update(clientTasks)
+        .set({
+          status: "completed",
+          completedAt: new Date(),
+          updatedAt: new Date(),
+        })
+        .where(eq(clientTasks.id, input.taskId));
+      
+      return { message: "تم تعليم المهمة كمكتملة" };
+    }),
+  
+  // حذف مهمة
+  deleteTask: protectedProcedure
+    .input(z.object({ taskId: z.number() }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new Error("Database connection failed");
+      
+      const [task] = await db.select()
+        .from(clientTasks)
+        .where(and(
+          eq(clientTasks.id, input.taskId),
+          eq(clientTasks.userId, ctx.user.id)
+        ));
+      
+      if (!task) {
+        throw new Error("المهمة غير موجودة");
+      }
+      
+      // حذف الفواتير المرتبطة
+      await db.delete(taskInvoices)
+        .where(eq(taskInvoices.taskId, input.taskId));
+      
+      // حذف التذكيرات المرتبطة
+      await db.delete(taskReminders)
+        .where(eq(taskReminders.taskId, input.taskId));
+      
+      // حذف المهمة
+      await db.delete(clientTasks)
+        .where(eq(clientTasks.id, input.taskId));
+      
+      return { message: "تم حذف المهمة بنجاح" };
+    }),
+  
+  // ============================================
+  // لوحة العميل الموحدة
+  // ============================================
+  
+  // الحصول على ملخص لوحة العميل
+  getDashboard: protectedProcedure
+    .query(async ({ ctx }) => {
+      const db = await getDb();
+      if (!db) throw new Error("Database connection failed");
+      
+      // الحصول على جميع المناسبات
+      const events = await db.select()
+        .from(clientEvents)
+        .where(eq(clientEvents.userId, ctx.user.id));
+      
+      // الحصول على جميع المهام
+      const tasks = await db.select()
+        .from(clientTasks)
+        .where(eq(clientTasks.userId, ctx.user.id));
+      
+      // حساب الإحصائيات
+      const totalEvents = events.length;
+      const activeEvents = events.filter(e => e.status === "planning" || e.status === "in_progress").length;
+      
+      const totalTasks = tasks.length;
+      const completedTasks = tasks.filter(t => t.status === "completed").length;
+      const pendingTasks = tasks.filter(t => t.status === "pending" || t.status === "in_progress").length;
+      
+      const totalCost = tasks.reduce((sum, t) => sum + parseFloat(t.actualCost || t.estimatedCost || "0"), 0);
+      const paidAmount = tasks.reduce((sum, t) => sum + parseFloat(t.paidAmount || "0"), 0);
+      
+      // المهام القادمة (خلال 7 أيام)
+      const now = new Date();
+      const nextWeek = new Date();
+      nextWeek.setDate(nextWeek.getDate() + 7);
+      
+      const upcomingTasks = tasks.filter(t => {
+        if (!t.dueDate || t.status === "completed") return false;
+        const dueDate = new Date(t.dueDate);
+        return dueDate >= now && dueDate <= nextWeek;
+      });
+      
+      // المهام المتأخرة
+      const overdueTasks = tasks.filter(t => {
+        if (!t.dueDate || t.status === "completed") return false;
+        return new Date(t.dueDate) < now;
+      });
+      
+      return {
+        events: {
+          total: totalEvents,
+          active: activeEvents,
+        },
+        tasks: {
+          total: totalTasks,
+          completed: completedTasks,
+          pending: pendingTasks,
+          progressPercent: totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0,
+        },
+        finance: {
+          totalCost,
+          paidAmount,
+          remainingAmount: totalCost - paidAmount,
+        },
+        upcoming: upcomingTasks.slice(0, 5),
+        overdue: overdueTasks.slice(0, 5),
+      };
+    }),
+  
+  // ============================================
+  // تصنيفات المهام
+  // ============================================
+  
+  getCategories: protectedProcedure
+    .query(async () => {
+      const db = await getDb();
+      if (!db) throw new Error("Database connection failed");
+      
+      const categories = await db.select()
+        .from(taskCategories)
+        .orderBy(taskCategories.sortOrder);
+      
+      return categories;
+    }),
+});
