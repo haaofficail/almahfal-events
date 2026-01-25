@@ -1,11 +1,19 @@
-import { eq } from "drizzle-orm";
+import { eq, desc, and, gte, lte, like, or, sql, asc } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users } from "../drizzle/schema";
+import { 
+  InsertUser, users, 
+  categories, InsertCategory,
+  services, InsertService,
+  serviceImages, InsertServiceImage,
+  bookings, InsertBooking,
+  reviews, InsertReview,
+  payments, InsertPayment,
+  notifications, InsertNotification
+} from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
 
-// Lazily create the drizzle instance so local tooling can run without a DB.
 export async function getDb() {
   if (!_db && process.env.DATABASE_URL) {
     try {
@@ -35,7 +43,7 @@ export async function upsertUser(user: InsertUser): Promise<void> {
     };
     const updateSet: Record<string, unknown> = {};
 
-    const textFields = ["name", "email", "loginMethod"] as const;
+    const textFields = ["name", "email", "phone", "avatar", "loginMethod"] as const;
     type TextField = (typeof textFields)[number];
 
     const assignNullable = (field: TextField) => {
@@ -85,8 +93,344 @@ export async function getUserByOpenId(openId: string) {
   }
 
   const result = await db.select().from(users).where(eq(users.openId, openId)).limit(1);
-
   return result.length > 0 ? result[0] : undefined;
 }
 
-// TODO: add feature queries here as your schema grows.
+export async function getUserById(id: number) {
+  const db = await getDb();
+  if (!db) return undefined;
+  const result = await db.select().from(users).where(eq(users.id, id)).limit(1);
+  return result.length > 0 ? result[0] : undefined;
+}
+
+// Categories
+export async function getAllCategories() {
+  const db = await getDb();
+  if (!db) return [];
+  return await db.select().from(categories).orderBy(categories.name);
+}
+
+export async function getCategoryById(id: number) {
+  const db = await getDb();
+  if (!db) return undefined;
+  const result = await db.select().from(categories).where(eq(categories.id, id)).limit(1);
+  return result.length > 0 ? result[0] : undefined;
+}
+
+export async function createCategory(category: InsertCategory) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const result = await db.insert(categories).values(category);
+  return result;
+}
+
+export async function updateCategory(id: number, category: Partial<InsertCategory>) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.update(categories).set(category).where(eq(categories.id, id));
+}
+
+export async function deleteCategory(id: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.delete(categories).where(eq(categories.id, id));
+}
+
+// Services
+export async function getAllServices(filters?: {
+  categoryId?: number;
+  city?: string;
+  minPrice?: number;
+  maxPrice?: number;
+  minRating?: number;
+  search?: string;
+  sortBy?: 'newest' | 'rating' | 'price_asc' | 'price_desc';
+  limit?: number;
+  offset?: number;
+}) {
+  const db = await getDb();
+  if (!db) return [];
+
+  let query = db.select().from(services);
+  const conditions = [];
+
+  if (filters?.categoryId) {
+    conditions.push(eq(services.categoryId, filters.categoryId));
+  }
+  if (filters?.city) {
+    conditions.push(eq(services.city, filters.city));
+  }
+  if (filters?.minPrice) {
+    conditions.push(gte(services.pricePerDay, filters.minPrice.toString()));
+  }
+  if (filters?.maxPrice) {
+    conditions.push(lte(services.pricePerDay, filters.maxPrice.toString()));
+  }
+  if (filters?.minRating) {
+    conditions.push(gte(services.rating, filters.minRating.toString()));
+  }
+  if (filters?.search) {
+    conditions.push(
+      or(
+        like(services.title, `%${filters.search}%`),
+        like(services.description, `%${filters.search}%`)
+      )!
+    );
+  }
+
+  if (conditions.length > 0) {
+    query = query.where(and(...conditions)!) as any;
+  }
+
+  // Sorting
+  if (filters?.sortBy === 'newest') {
+    query = query.orderBy(desc(services.createdAt)) as any;
+  } else if (filters?.sortBy === 'rating') {
+    query = query.orderBy(desc(services.rating)) as any;
+  } else if (filters?.sortBy === 'price_asc') {
+    query = query.orderBy(asc(services.pricePerDay)) as any;
+  } else if (filters?.sortBy === 'price_desc') {
+    query = query.orderBy(desc(services.pricePerDay)) as any;
+  } else {
+    query = query.orderBy(desc(services.createdAt)) as any;
+  }
+
+  if (filters?.limit) {
+    query = query.limit(filters.limit) as any;
+  }
+  if (filters?.offset) {
+    query = query.offset(filters.offset) as any;
+  }
+
+  return await query;
+}
+
+export async function getServiceById(id: number) {
+  const db = await getDb();
+  if (!db) return undefined;
+  const result = await db.select().from(services).where(eq(services.id, id)).limit(1);
+  return result.length > 0 ? result[0] : undefined;
+}
+
+export async function createService(service: InsertService) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const result = await db.insert(services).values(service);
+  return result;
+}
+
+export async function updateService(id: number, service: Partial<InsertService>) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.update(services).set(service).where(eq(services.id, id));
+}
+
+export async function deleteService(id: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.delete(services).where(eq(services.id, id));
+}
+
+// Service Images
+export async function getServiceImages(serviceId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  return await db.select().from(serviceImages)
+    .where(eq(serviceImages.serviceId, serviceId))
+    .orderBy(serviceImages.displayOrder);
+}
+
+export async function createServiceImage(image: InsertServiceImage) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const result = await db.insert(serviceImages).values(image);
+  return result;
+}
+
+export async function deleteServiceImage(id: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.delete(serviceImages).where(eq(serviceImages.id, id));
+}
+
+// Bookings
+export async function getUserBookings(userId: number, status?: string) {
+  const db = await getDb();
+  if (!db) return [];
+  
+  if (status) {
+    return await db.select().from(bookings)
+      .where(and(eq(bookings.userId, userId), eq(bookings.status, status as any))!)
+      .orderBy(desc(bookings.createdAt));
+  }
+  
+  return await db.select().from(bookings)
+    .where(eq(bookings.userId, userId))
+    .orderBy(desc(bookings.createdAt));
+}
+
+export async function getServiceBookings(serviceId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  return await db.select().from(bookings)
+    .where(eq(bookings.serviceId, serviceId))
+    .orderBy(desc(bookings.createdAt));
+}
+
+export async function getBookingById(id: number) {
+  const db = await getDb();
+  if (!db) return undefined;
+  const result = await db.select().from(bookings).where(eq(bookings.id, id)).limit(1);
+  return result.length > 0 ? result[0] : undefined;
+}
+
+export async function createBooking(booking: InsertBooking) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const result = await db.insert(bookings).values(booking);
+  return result;
+}
+
+export async function updateBooking(id: number, booking: Partial<InsertBooking>) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.update(bookings).set(booking).where(eq(bookings.id, id));
+}
+
+export async function checkAvailability(serviceId: number, startDate: number, endDate: number) {
+  const db = await getDb();
+  if (!db) return true;
+  
+  const overlapping = await db.select().from(bookings)
+    .where(
+      and(
+        eq(bookings.serviceId, serviceId),
+        or(
+          eq(bookings.status, 'confirmed'),
+          eq(bookings.status, 'pending')
+        )!,
+        or(
+          and(
+            lte(bookings.startDate, startDate),
+            gte(bookings.endDate, startDate)
+          )!,
+          and(
+            lte(bookings.startDate, endDate),
+            gte(bookings.endDate, endDate)
+          )!,
+          and(
+            gte(bookings.startDate, startDate),
+            lte(bookings.endDate, endDate)
+          )!
+        )!
+      )!
+    );
+  
+  return overlapping.length === 0;
+}
+
+// Reviews
+export async function getServiceReviews(serviceId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  return await db.select().from(reviews)
+    .where(eq(reviews.serviceId, serviceId))
+    .orderBy(desc(reviews.createdAt));
+}
+
+export async function createReview(review: InsertReview) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const result = await db.insert(reviews).values(review);
+  
+  // Update service rating
+  const allReviews = await getServiceReviews(review.serviceId);
+  const avgRating = allReviews.reduce((sum, r) => sum + r.rating, 0) / allReviews.length;
+  await updateService(review.serviceId, {
+    rating: avgRating.toFixed(2),
+    totalReviews: allReviews.length
+  });
+  
+  return result;
+}
+
+export async function updateReview(id: number, review: Partial<InsertReview>) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.update(reviews).set(review).where(eq(reviews.id, id));
+}
+
+// Payments
+export async function getUserPayments(userId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  return await db.select().from(payments)
+    .where(eq(payments.userId, userId))
+    .orderBy(desc(payments.createdAt));
+}
+
+export async function getPaymentById(id: number) {
+  const db = await getDb();
+  if (!db) return undefined;
+  const result = await db.select().from(payments).where(eq(payments.id, id)).limit(1);
+  return result.length > 0 ? result[0] : undefined;
+}
+
+export async function createPayment(payment: InsertPayment) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const result = await db.insert(payments).values(payment);
+  return result;
+}
+
+export async function updatePayment(id: number, payment: Partial<InsertPayment>) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.update(payments).set(payment).where(eq(payments.id, id));
+}
+
+// Notifications
+export async function getUserNotifications(userId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  return await db.select().from(notifications)
+    .where(eq(notifications.userId, userId))
+    .orderBy(desc(notifications.createdAt));
+}
+
+export async function createNotification(notification: InsertNotification) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const result = await db.insert(notifications).values(notification);
+  return result;
+}
+
+export async function markNotificationAsRead(id: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.update(notifications).set({ isRead: true }).where(eq(notifications.id, id));
+}
+
+export async function markAllNotificationsAsRead(userId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.update(notifications).set({ isRead: true }).where(eq(notifications.userId, userId));
+}
+
+// Admin stats
+export async function getAdminStats() {
+  const db = await getDb();
+  if (!db) return null;
+
+  const [totalUsers] = await db.select({ count: sql<number>`count(*)` }).from(users);
+  const [totalServices] = await db.select({ count: sql<number>`count(*)` }).from(services);
+  const [totalBookings] = await db.select({ count: sql<number>`count(*)` }).from(bookings);
+  const [totalRevenue] = await db.select({ sum: sql<number>`sum(${payments.amount})` }).from(payments).where(eq(payments.status, 'completed'));
+
+  return {
+    totalUsers: totalUsers?.count || 0,
+    totalServices: totalServices?.count || 0,
+    totalBookings: totalBookings?.count || 0,
+    totalRevenue: totalRevenue?.sum || 0
+  };
+}

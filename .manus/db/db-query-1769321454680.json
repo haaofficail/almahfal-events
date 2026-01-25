@@ -1,0 +1,9 @@
+{
+  "query": "\nINSERT INTO categories (name, nameAr, slug, description, icon) VALUES\n('Parties & Events', 'حفلات ومناسبات', 'parties', 'قاعات الحفلات، كوشات، زينة', 'PartyPopper'),\n('Trips & Camping', 'رحلات وتخييم', 'trips', 'خيام، أدوات تخييم، معدات رحلات', 'Tent'),\n('Furniture', 'أثاث وفرش', 'furniture', 'كراسي، طاولات، سجاد', 'Armchair'),\n('Wedding Equipment', 'معدات أفراح', 'events', 'إضاءة، صوتيات، ديكورات', 'Lightbulb'),\n('Additional Services', 'خدمات إضافية', 'services', 'تصوير، تنظيم، ضيافة', 'Users');\n",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute \nINSERT INTO categories (name, nameAr, slug, description, icon) VALUES\n('Parties & Events', 'حفلات ومناسبات', 'parties', 'قاعات الحفلات، كوشات، زينة', 'PartyPopper'),\n('Trips & Camping', 'رحلات وتخييم', 'trips', 'خيام، أدوات تخييم، معدات رحلات', 'Tent'),\n('Furniture', 'أثاث وفرش', 'furniture', 'كراسي، طاولات، سجاد', 'Armchair'),\n('Wedding Equipment', 'معدات أفراح', 'events', 'إضاءة، صوتيات، ديكورات', 'Lightbulb'),\n('Additional Services', 'خدمات إضافية', 'services', 'تصوير، تنظيم، ضيافة', 'Users');\n",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 1693
+}
