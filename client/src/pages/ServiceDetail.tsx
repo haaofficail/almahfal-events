@@ -6,17 +6,21 @@ import { Separator } from "@/components/ui/separator";
 import { trpc } from "@/lib/trpc";
 import { 
   Star, MapPin, Phone, Mail, Calendar, 
-  Users, CheckCircle, ArrowRight, Clock
+  Users, CheckCircle, ArrowRight, Clock, Maximize2
 } from "lucide-react";
 import { useState } from "react";
 import { Link, useParams } from "wouter";
 import { MapView } from "@/components/Map";
 import { getLoginUrl } from "@/const";
+import { ImageLightbox } from "@/components/ImageLightbox";
+import { ReviewSection } from "@/components/ReviewSection";
+import { SimilarServices } from "@/components/SimilarServices";
 
 export default function ServiceDetail() {
   const { id } = useParams();
   const { user } = useAuth();
   const [selectedImage, setSelectedImage] = useState(0);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
 
   const { data: service, isLoading } = trpc.services.getById.useQuery(
     { id: Number(id) },
@@ -55,7 +59,19 @@ export default function ServiceDetail() {
     : [{ id: 0, imageUrl: '', isPrimary: true, displayOrder: 0 }]; // Placeholder
 
   return (
-    <div className="min-h-screen bg-background">
+    <>
+      {/* Lightbox */}
+      {lightboxOpen && images[0].imageUrl && (
+        <ImageLightbox
+          images={images.filter(img => img.imageUrl)}
+          currentIndex={selectedImage}
+          onClose={() => setLightboxOpen(false)}
+          onNext={() => setSelectedImage((prev) => (prev + 1) % images.length)}
+          onPrevious={() => setSelectedImage((prev) => (prev - 1 + images.length) % images.length)}
+        />
+      )}
+
+      <div className="min-h-screen bg-background">
       {/* Header */}
       <header className="bg-primary text-primary-foreground shadow-saudi">
         <div className="container py-4">
@@ -75,33 +91,48 @@ export default function ServiceDetail() {
             {/* Image Gallery */}
             <Card>
               <CardContent className="p-0">
-                <Carousel className="w-full">
-                  <CarouselContent>
-                    {images.map((img, idx) => (
-                      <CarouselItem key={img.id}>
-                        <div className="aspect-video bg-muted relative overflow-hidden">
-                          {img.imageUrl ? (
-                            <img 
-                              src={img.imageUrl} 
-                              alt={service.title}
-                              className="w-full h-full object-cover"
-                            />
-                          ) : (
-                            <div className="absolute inset-0 gradient-primary opacity-30 flex items-center justify-center">
-                              <p className="text-2xl font-bold text-primary">صورة الخدمة</p>
-                            </div>
-                          )}
-                        </div>
-                      </CarouselItem>
-                    ))}
-                  </CarouselContent>
-                  {images.length > 1 && (
-                    <>
-                      <CarouselPrevious className="right-4" />
-                      <CarouselNext className="left-4" />
-                    </>
-                  )}
-                </Carousel>
+                <div className="relative">
+                  <Carousel className="w-full">
+                    <CarouselContent>
+                      {images.map((img, idx) => (
+                        <CarouselItem key={img.id}>
+                          <div 
+                            className="aspect-video bg-muted relative overflow-hidden cursor-pointer group"
+                            onClick={() => {
+                              setSelectedImage(idx);
+                              setLightboxOpen(true);
+                            }}
+                          >
+                            {img.imageUrl ? (
+                              <>
+                                <img 
+                                  src={img.imageUrl} 
+                                  alt={service.title}
+                                  className="w-full h-full object-cover transition-transform group-hover:scale-105"
+                                />
+                                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors flex items-center justify-center">
+                                  <div className="opacity-0 group-hover:opacity-100 transition-opacity bg-white/90 rounded-full p-3">
+                                    <Maximize2 className="w-6 h-6 text-primary" />
+                                  </div>
+                                </div>
+                              </>
+                            ) : (
+                              <div className="absolute inset-0 gradient-primary opacity-30 flex items-center justify-center">
+                                <p className="text-2xl font-bold text-primary">صورة الخدمة</p>
+                              </div>
+                            )}
+                          </div>
+                        </CarouselItem>
+                      ))}
+                    </CarouselContent>
+                    {images.length > 1 && (
+                      <>
+                        <CarouselPrevious className="right-4" />
+                        <CarouselNext className="left-4" />
+                      </>
+                    )}
+                  </Carousel>
+                </div>
                 
                 {/* Thumbnails */}
                 {images.length > 1 && (
@@ -109,8 +140,11 @@ export default function ServiceDetail() {
                     {images.map((img, idx) => (
                       <button
                         key={img.id}
-                        onClick={() => setSelectedImage(idx)}
-                        className={`flex-shrink-0 w-20 h-20 rounded border-2 overflow-hidden ${
+                        onClick={() => {
+                          setSelectedImage(idx);
+                          setLightboxOpen(true);
+                        }}
+                        className={`flex-shrink-0 w-20 h-20 rounded border-2 overflow-hidden transition-all hover:scale-105 ${
                           selectedImage === idx ? 'border-primary' : 'border-border'
                         }`}
                       >
@@ -272,57 +306,10 @@ export default function ServiceDetail() {
             )}
 
             {/* Reviews */}
-            <Card>
-              <CardHeader>
-                <CardTitle>التقييمات والمراجعات</CardTitle>
-              </CardHeader>
-              <CardContent>
-                {service.reviews && service.reviews.length > 0 ? (
-                  <div className="space-y-4">
-                    {service.reviews.map((review) => (
-                      <div key={review.id} className="border-b pb-4 last:border-0">
-                        <div className="flex items-center justify-between mb-2">
-                          <div className="flex items-center gap-2">
-                            <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center">
-                              <Users className="w-5 h-5 text-primary" />
-                            </div>
-                            <div>
-                              <p className="font-medium text-sm">مستخدم</p>
-                              <div className="flex items-center gap-1">
-                                {Array.from({ length: 5 }).map((_, i) => (
-                                  <Star
-                                    key={i}
-                                    className={`w-3 h-3 ${
-                                      i < review.rating
-                                        ? 'fill-secondary text-secondary'
-                                        : 'text-muted'
-                                    }`}
-                                  />
-                                ))}
-                              </div>
-                            </div>
-                          </div>
-                          <span className="text-xs text-muted-foreground">
-                            {new Date(review.createdAt).toLocaleDateString('ar-SA')}
-                          </span>
-                        </div>
-                        {review.comment && (
-                          <p className="text-sm text-muted-foreground mb-2">{review.comment}</p>
-                        )}
-                        {review.response && (
-                          <div className="bg-muted p-3 rounded-lg mr-12">
-                            <p className="text-sm font-medium mb-1">رد المورّد:</p>
-                            <p className="text-sm text-muted-foreground">{review.response}</p>
-                          </div>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                ) : (
-                  <p className="text-center text-muted-foreground py-8">لا توجد تقييمات بعد</p>
-                )}
-              </CardContent>
-            </Card>
+            <ReviewSection serviceId={service.id} />
+
+            {/* Similar Services */}
+            <SimilarServices categoryId={service.categoryId} currentServiceId={service.id} />
           </div>
 
           {/* Booking Sidebar */}
@@ -394,5 +381,6 @@ export default function ServiceDetail() {
         </div>
       </div>
     </div>
+    </>
   );
 }

@@ -17,6 +17,7 @@ import { reportsRouter } from "./routers-reports";
 import { loyaltyRouter } from "./routers-loyalty";
 import { categoriesRouter } from "./routers-categories";
 import { notificationsRouter } from "./routers-notifications";
+import { reviewsRouter } from "./routers-reviews";
 
 // Admin procedure - يتحقق من أن المستخدم مسؤول
 const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
@@ -518,64 +519,6 @@ export const appRouter = router({
     }),
   }),
 
-  reviews: router({
-    getByService: publicProcedure
-      .input(z.object({ serviceId: z.number() }))
-      .query(async ({ input }) => {
-        return await db.getServiceReviews(input.serviceId);
-      }),
-    
-    create: protectedProcedure
-      .input(z.object({
-        serviceId: z.number(),
-        bookingId: z.number().optional(),
-        rating: z.number().min(1).max(5),
-        comment: z.string().optional(),
-      }))
-      .mutation(async ({ ctx, input }) => {
-        const result = await db.createReview({
-          ...input,
-          userId: ctx.user.id,
-        });
-        
-        // Award loyalty points for review
-        try {
-          const dbLoyalty = await import('./db-loyalty');
-          const pointsEarned = 50; // Fixed points for writing a review
-          
-          await dbLoyalty.addLoyaltyPoints({
-            userId: ctx.user.id,
-            points: pointsEarned,
-            source: 'review',
-            referenceId: Number((result as any).insertId || 0),
-            description: `نقاط كتابة تقييم`,
-          });
-          
-          // Send notification
-          await db.createNotification({
-            userId: ctx.user.id,
-            title: 'تم إضافة نقاط الولاء',
-            message: `تم إضافة ${pointsEarned} نقطة إلى حسابك لكتابة تقييم`,
-            type: 'system',
-          });
-        } catch (error) {
-          console.error('[Loyalty] Failed to award points for review:', error);
-        }
-        
-        return result;
-      }),
-    
-    addResponse: adminProcedure
-      .input(z.object({
-        id: z.number(),
-        response: z.string(),
-      }))
-      .mutation(async ({ input }) => {
-        await db.updateReview(input.id, { response: input.response });
-        return { success: true };
-      }),
-  }),
-
   payments: router({
     myPayments: protectedProcedure.query(async ({ ctx }) => {
       return await db.getUserPayments(ctx.user.id);
@@ -678,6 +621,9 @@ export const appRouter = router({
   
   // Notifications router
   notifications: notificationsRouter,
+
+  // Reviews router
+  reviews: reviewsRouter,
 });
 
 export type AppRouter = typeof appRouter;

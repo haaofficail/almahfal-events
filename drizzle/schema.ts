@@ -136,6 +136,20 @@ export type Review = typeof reviews.$inferSelect;
 export type InsertReview = typeof reviews.$inferInsert;
 
 /**
+ * Review images table
+ */
+export const reviewImages = mysqlTable("reviewImages", {
+  id: int("id").autoincrement().primaryKey(),
+  reviewId: int("reviewId").notNull(),
+  imageUrl: text("imageUrl").notNull(),
+  displayOrder: int("displayOrder").default(0).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type ReviewImage = typeof reviewImages.$inferSelect;
+export type InsertReviewImage = typeof reviewImages.$inferInsert;
+
+/**
  * Payments table
  */
 export const payments = mysqlTable("payments", {
