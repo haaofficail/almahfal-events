@@ -32,6 +32,9 @@ export const categories = mysqlTable("categories", {
   slug: varchar("slug", { length: 100 }).notNull().unique(),
   description: text("description"),
   icon: varchar("icon", { length: 50 }),
+  image: text("image"), // صورة التصنيف
+  displayOrder: int("displayOrder").default(0), // ترتيب العرض
+  isActive: boolean("isActive").default(true), // نشط/غير نشط
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
 });
@@ -331,3 +334,18 @@ export const referrals = mysqlTable("referrals", {
 
 export type Referral = typeof referrals.$inferSelect;
 export type InsertReferral = typeof referrals.$inferInsert;
+
+
+/**
+ * Service Tags table - Many-to-Many relationship between services and categories
+ * يسمح بربط كل خدمة بعدة تصنيفات
+ */
+export const serviceTags = mysqlTable("serviceTags", {
+  id: int("id").autoincrement().primaryKey(),
+  serviceId: int("serviceId").notNull(),
+  categoryId: int("categoryId").notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type ServiceTag = typeof serviceTags.$inferSelect;
+export type InsertServiceTag = typeof serviceTags.$inferInsert;

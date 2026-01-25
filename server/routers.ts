@@ -15,6 +15,7 @@ import { hyperPayRouter } from "./routers-hyperpay";
 import { referralsRouter } from "./routers-referrals";
 import { reportsRouter } from "./routers-reports";
 import { loyaltyRouter } from "./routers-loyalty";
+import { categoriesRouter } from "./routers-categories";
 
 // Admin procedure - يتحقق من أن المستخدم مسؤول
 const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
@@ -34,52 +35,6 @@ export const appRouter = router({
       ctx.res.clearCookie(COOKIE_NAME, { ...cookieOptions, maxAge: -1 });
       return { success: true } as const;
     }),
-  }),
-
-  categories: router({
-    list: publicProcedure.query(async () => {
-      return await db.getAllCategories();
-    }),
-    
-    getById: publicProcedure
-      .input(z.object({ id: z.number() }))
-      .query(async ({ input }) => {
-        return await db.getCategoryById(input.id);
-      }),
-    
-    create: adminProcedure
-      .input(z.object({
-        name: z.string(),
-        nameAr: z.string(),
-        slug: z.string(),
-        description: z.string().optional(),
-        icon: z.string().optional(),
-      }))
-      .mutation(async ({ input }) => {
-        return await db.createCategory(input);
-      }),
-    
-    update: adminProcedure
-      .input(z.object({
-        id: z.number(),
-        name: z.string().optional(),
-        nameAr: z.string().optional(),
-        slug: z.string().optional(),
-        description: z.string().optional(),
-        icon: z.string().optional(),
-      }))
-      .mutation(async ({ input }) => {
-        const { id, ...data } = input;
-        await db.updateCategory(id, data);
-        return { success: true };
-      }),
-    
-    delete: adminProcedure
-      .input(z.object({ id: z.number() }))
-      .mutation(async ({ input }) => {
-        await db.deleteCategory(input.id);
-        return { success: true };
-      }),
   }),
 
   services: router({
@@ -734,6 +689,9 @@ export const appRouter = router({
   
   // Loyalty router
   loyalty: loyaltyRouter,
+  
+  // Categories router
+  categories: categoriesRouter,
 });
 
 export type AppRouter = typeof appRouter;

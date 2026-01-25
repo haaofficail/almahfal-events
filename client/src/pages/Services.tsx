@@ -17,7 +17,7 @@ export default function Services() {
   const [sortBy, setSortBy] = useState<'newest' | 'rating' | 'price_asc' | 'price_desc'>('newest');
   const [showFilters, setShowFilters] = useState(false);
 
-  const { data: categories = [] } = trpc.categories.list.useQuery();
+  const { data: categories = [] } = trpc.categories.getAll.useQuery();
   const { data: services = [], isLoading } = trpc.services.list.useQuery({
     search: searchQuery || undefined,
     categoryId,
@@ -33,15 +33,45 @@ export default function Services() {
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
-      <header className="bg-primary text-primary-foreground shadow-saudi">
-        <div className="container py-4">
-          <Link href="/">
-            <Button variant="ghost" className="text-primary-foreground hover:bg-primary-foreground/10">
-              ← العودة للرئيسية
-            </Button>
-          </Link>
+      <header style={{ backgroundColor: '#7F011A' }} className="text-white shadow-lg">
+        <div className="container py-16">
+          <div className="max-w-3xl mx-auto text-center">
+            <h1 className="text-4xl md:text-5xl font-bold mb-4" style={{ fontFamily: 'Playfair Display, serif' }}>
+              خدماتنا
+            </h1>
+            <p className="text-lg opacity-90">
+              اكتشف مجموعة متنوعة من الخدمات الفاخرة لجميع مناسباتكم
+            </p>
+          </div>
         </div>
       </header>
+
+      {/* Category Filter Buttons */}
+      <div className="bg-white border-b">
+        <div className="container py-6">
+          <div className="flex flex-wrap gap-3 justify-center">
+            <Button
+              variant={categoryId === undefined ? "default" : "outline"}
+              onClick={() => setCategoryId(undefined)}
+              style={categoryId === undefined ? { backgroundColor: '#7F011A' } : {}}
+              className={categoryId === undefined ? "text-white hover:opacity-90" : "hover:border-[#7F011A] hover:text-[#7F011A]"}
+            >
+              الكل
+            </Button>
+            {categories.map((category) => (
+              <Button
+                key={category.id}
+                variant={categoryId === category.id ? "default" : "outline"}
+                onClick={() => setCategoryId(category.id)}
+                style={categoryId === category.id ? { backgroundColor: '#7F011A' } : {}}
+                className={categoryId === category.id ? "text-white hover:opacity-90" : "hover:border-[#7F011A] hover:text-[#7F011A]"}
+              >
+                {category.nameAr}
+              </Button>
+            ))}
+          </div>
+        </div>
+      </div>
 
       <div className="container py-8">
         <div className="flex flex-col lg:flex-row gap-8">
@@ -50,7 +80,7 @@ export default function Services() {
             <Card>
               <CardContent className="p-6 space-y-6">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-xl font-bold">الفلاتر</h3>
+                  <h3 className="text-xl font-bold" style={{ color: '#7F011A' }}>الفلاتر</h3>
                   <Button
                     variant="ghost"
                     size="sm"
@@ -222,14 +252,14 @@ export default function Services() {
               <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
                 {services.map((service) => (
                   <Link key={service.id} href={`/service/${service.id}`}>
-                    <Card className="hover:shadow-saudi transition-all cursor-pointer h-full">
+                    <Card className="hover:shadow-2xl transition-all cursor-pointer h-full border-2" style={{ borderColor: '#7F011A10' }}>
                       <div className="aspect-video bg-muted relative overflow-hidden">
                         <div className="absolute inset-0 gradient-primary opacity-20" />
-                        <div className="absolute top-4 left-4 bg-secondary text-secondary-foreground px-3 py-1 rounded-full text-sm font-bold">
+                        <div className="absolute top-4 left-4 text-white px-3 py-1 rounded-full text-sm font-bold" style={{ backgroundColor: '#7F011A' }}>
                           {service.pricePerDay} ر.س / يوم
                         </div>
                         {service.isAvailable ? (
-                          <div className="absolute top-4 right-4 bg-primary text-primary-foreground px-3 py-1 rounded-full text-xs font-bold">
+                          <div className="absolute top-4 right-4 text-white px-3 py-1 rounded-full text-xs font-bold" style={{ backgroundColor: '#2D7A3E' }}>
                             متاح
                           </div>
                         ) : (
@@ -239,7 +269,7 @@ export default function Services() {
                         )}
                       </div>
                       <CardContent className="p-6 space-y-3">
-                        <h4 className="font-bold text-xl line-clamp-1">{service.title}</h4>
+                        <h4 className="font-bold text-xl line-clamp-1 hover:text-[#7F011A] transition-colors">{service.title}</h4>
                         <p className="text-muted-foreground line-clamp-2 text-sm">
                           {service.description}
                         </p>

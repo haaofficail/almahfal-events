@@ -32,7 +32,7 @@ export default function AdminServices() {
   const [selectedService, setSelectedService] = useState<any>(null);
   
   const { data: services, refetch } = trpc.services.list.useQuery({});
-  const { data: categories } = trpc.categories.list.useQuery();
+  const { data: categories } = trpc.categories.getAll.useQuery();
   
   const createService = trpc.services.create.useMutation({
     onSuccess: () => {
