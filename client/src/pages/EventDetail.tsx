@@ -328,9 +328,11 @@ export default function EventDetail() {
                     <div className="flex items-start justify-between">
                       <div className="flex-1">
                         <div className="flex items-center gap-2 mb-2">
-                          <h4 className={`font-semibold ${task.status === "completed" ? "line-through text-gray-500" : ""}`}>
-                            {task.name}
-                          </h4>
+                          <Link href={`/events/${eventId}/tasks/${task.id}`}>
+                            <h4 className={`font-semibold hover:text-[#7F011A] cursor-pointer ${task.status === "completed" ? "line-through text-gray-500" : ""}`}>
+                              {task.name}
+                            </h4>
+                          </Link>
                           {getStatusBadge(task.status)}
                           {getExecutionTypeBadge(task.executionType)}
                         </div>

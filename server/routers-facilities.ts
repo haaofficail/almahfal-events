@@ -3,7 +3,7 @@ import { router, protectedProcedure } from "./_core/trpc";
 import { getDb } from "./db";
 import { 
   facilities, facilityRoles, permissions, rolePermissions, 
-  facilityEmployees
+  facilityEmployees, facilityServices, services, facilityAvailability
 } from "../drizzle/schema";
 import { eq, and, desc } from "drizzle-orm";
 import { getAllPermissions, PERMISSION_CATEGORIES } from "./permissions";
@@ -474,5 +474,211 @@ export const facilitiesRouter = router({
         .where(eq(facilityEmployees.id, input.employeeId));
       
       return { message: "تم حذف الموظف بنجاح" };
+    }),
+  
+  // ============================================
+  // إدارة الخدمات
+  // ============================================
+  
+  getServices: protectedProcedure
+    .input(z.object({ facilityId: z.number() }))
+    .query(async ({ input }) => {
+      const db = await getDb();
+      if (!db) throw new Error("Database connection failed");
+      
+      const facilityServicesData = await db.select({
+        facilityService: facilityServices,
+        service: services,
+      })
+        .from(facilityServices)
+        .leftJoin(services, eq(facilityServices.serviceId, services.id))
+        .where(eq(facilityServices.facilityId, input.facilityId));
+      
+      return facilityServicesData.map(fs => ({
+        ...fs.facilityService,
+        service: fs.service,
+      }));
+    }),
+  
+  addService: protectedProcedure
+    .input(z.object({
+      facilityId: z.number(),
+      serviceId: z.number(),
+      customPrice: z.string().optional(),
+    }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new Error("Database connection failed");
+      
+      const [facility] = await db.select()
+        .from(facilities)
+        .where(eq(facilities.id, input.facilityId));
+      
+      if (!facility || facility.ownerId !== ctx.user.id) {
+        throw new Error("ليس لديك صلاحية إضافة خدمات لهذه المنشأة");
+      }
+      
+      const [existing] = await db.select()
+        .from(facilityServices)
+        .where(and(
+          eq(facilityServices.facilityId, input.facilityId),
+          eq(facilityServices.serviceId, input.serviceId)
+        ));
+      
+      if (existing) {
+        throw new Error("هذه الخدمة مضافة بالفعل");
+      }
+      
+      const [result] = await db.insert(facilityServices).values({
+        facilityId: input.facilityId,
+        serviceId: input.serviceId,
+        customPrice: input.customPrice,
+      });
+      
+      return { id: result.insertId, message: "تم إضافة الخدمة بنجاح" };
+    }),
+  
+  removeService: protectedProcedure
+    .input(z.object({ facilityServiceId: z.number() }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new Error("Database connection failed");
+      
+      const [fs] = await db.select()
+        .from(facilityServices)
+        .where(eq(facilityServices.id, input.facilityServiceId));
+      
+      if (!fs) {
+        throw new Error("الخدمة غير موجودة");
+      }
+      
+      const [facility] = await db.select()
+        .from(facilities)
+        .where(eq(facilities.id, fs.facilityId));
+      
+      if (!facility || facility.ownerId !== ctx.user.id) {
+        throw new Error("ليس لديك صلاحية إزالة هذه الخدمة");
+      }
+      
+      await db.delete(facilityServices)
+        .where(eq(facilityServices.id, input.facilityServiceId));
+      
+      return { message: "تم إزالة الخدمة بنجاح" };
+    }),
+  
+  updateServiceStatus: protectedProcedure
+    .input(z.object({
+      facilityServiceId: z.number(),
+      isActive: z.boolean(),
+    }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new Error("Database connection failed");
+      
+      const [fs] = await db.select()
+        .from(facilityServices)
+        .where(eq(facilityServices.id, input.facilityServiceId));
+      
+      if (!fs) {
+        throw new Error("الخدمة غير موجودة");
+      }
+      
+      const [facility] = await db.select()
+        .from(facilities)
+        .where(eq(facilities.id, fs.facilityId));
+      
+      if (!facility || facility.ownerId !== ctx.user.id) {
+        throw new Error("ليس لديك صلاحية تعديل هذه الخدمة");
+      }
+      
+      await db.update(facilityServices)
+        .set({ isActive: input.isActive })
+        .where(eq(facilityServices.id, input.facilityServiceId));
+      
+      return { message: "تم تحديث حالة الخدمة" };
+    }),
+  
+  // ============================================
+  // إدارة التوفر
+  // ============================================
+  
+  getAvailability: protectedProcedure
+    .input(z.object({ facilityId: z.number() }))
+    .query(async ({ input }) => {
+      const db = await getDb();
+      if (!db) throw new Error("Database connection failed");
+      
+      const availability = await db.select()
+        .from(facilityAvailability)
+        .where(eq(facilityAvailability.facilityId, input.facilityId));
+      
+      return availability;
+    }),
+  
+  setAvailability: protectedProcedure
+    .input(z.object({
+      facilityId: z.number(),
+      dayOfWeek: z.number().min(0).max(6).optional(),
+      specificDate: z.date().optional(),
+      startTime: z.string(),
+      endTime: z.string(),
+      isAvailable: z.boolean().default(true),
+      maxBookings: z.number().default(1),
+      serviceId: z.number().optional(),
+      notes: z.string().optional(),
+    }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new Error("Database connection failed");
+      
+      const [facility] = await db.select()
+        .from(facilities)
+        .where(eq(facilities.id, input.facilityId));
+      
+      if (!facility || facility.ownerId !== ctx.user.id) {
+        throw new Error("ليس لديك صلاحية تعديل التوفر");
+      }
+      
+      const [result] = await db.insert(facilityAvailability).values({
+        facilityId: input.facilityId,
+        dayOfWeek: input.dayOfWeek,
+        specificDate: input.specificDate,
+        startTime: input.startTime,
+        endTime: input.endTime,
+        isAvailable: input.isAvailable,
+        maxBookings: input.maxBookings,
+        serviceId: input.serviceId,
+        notes: input.notes,
+      });
+      
+      return { id: result.insertId, message: "تم إضافة التوفر بنجاح" };
+    }),
+  
+  deleteAvailability: protectedProcedure
+    .input(z.object({ availabilityId: z.number() }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new Error("Database connection failed");
+      
+      const [avail] = await db.select()
+        .from(facilityAvailability)
+        .where(eq(facilityAvailability.id, input.availabilityId));
+      
+      if (!avail) {
+        throw new Error("التوفر غير موجود");
+      }
+      
+      const [facility] = await db.select()
+        .from(facilities)
+        .where(eq(facilities.id, avail.facilityId));
+      
+      if (!facility || facility.ownerId !== ctx.user.id) {
+        throw new Error("ليس لديك صلاحية حذف هذا التوفر");
+      }
+      
+      await db.delete(facilityAvailability)
+        .where(eq(facilityAvailability.id, input.availabilityId));
+      
+      return { message: "تم حذف التوفر بنجاح" };
     }),
 });

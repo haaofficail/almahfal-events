@@ -1,14 +1,14 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { createCaller } from "./_core/trpc";
+import { appRouter } from "./routers";
 import { getDb } from "./db";
 import { bookings, services, categories, users } from "../drizzle/schema";
 import { eq } from "drizzle-orm";
 
 describe("Booking Cancel and Modify", () => {
-  let testUserId: string;
+  let testUserId: number;
   let testServiceId: number;
   let testBookingId: number;
-  let caller: ReturnType<typeof createCaller>;
+  let caller: ReturnType<typeof appRouter.createCaller>;
 
   beforeAll(async () => {
     const db = await getDb();
@@ -27,7 +27,9 @@ describe("Booking Cancel and Modify", () => {
         set: { name: "Test User" },
       });
 
-    testUserId = "test-user-cancel-modify";
+    // الحصول على userId الرقمي من المستخدم المنشأ
+    const [existingUser] = await db.select().from(users).where(eq(users.openId, "test-user-cancel-modify"));
+    testUserId = existingUser?.id || 1;
 
     // إنشاء فئة تجريبية
     const [category] = await db
@@ -79,13 +81,10 @@ describe("Booking Cancel and Modify", () => {
     testBookingId = Number(booking.insertId);
 
     // إنشاء caller مع سياق المستخدم
-    caller = createCaller({
-      user: {
-        openId: testUserId,
-        name: "Test User",
-        email: "testcancelmodify@example.com",
-        role: "user",
-      },
+    caller = appRouter.createCaller({
+      user: { id: testUserId, role: "user" },
+      req: {} as any,
+      res: {} as any,
     });
   });
 
@@ -96,7 +95,7 @@ describe("Booking Cancel and Modify", () => {
     // تنظيف البيانات التجريبية
     await db.delete(bookings).where(eq(bookings.id, testBookingId));
     await db.delete(services).where(eq(services.id, testServiceId));
-    await db.delete(users).where(eq(users.openId, testUserId));
+    await db.delete(users).where(eq(users.openId, "test-user-cancel-modify"));
   });
 
   it("should cancel a booking successfully", async () => {
