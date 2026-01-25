@@ -907,3 +907,42 @@ export const taskCategories = mysqlTable("task_categories", {
   sortOrder: int("sort_order").default(0),
   createdAt: timestamp("created_at").defaultNow(),
 });
+
+
+// أعضاء المناسبة (للإنجاز الجماعي)
+export const eventMembers = mysqlTable("event_members", {
+  id: int("id").primaryKey().autoincrement(),
+  eventId: int("event_id").notNull(),
+  userId: int("user_id"), // إذا كان مسجل
+  invitedEmail: varchar("invited_email", { length: 320 }),
+  invitedPhone: varchar("invited_phone", { length: 20 }),
+  invitedName: varchar("invited_name", { length: 255 }),
+  role: varchar("role", { length: 50 }).default("member"), // owner, admin, member, viewer
+  status: varchar("status", { length: 50 }).default("pending"), // pending, accepted, declined
+  invitedAt: timestamp("invited_at").defaultNow(),
+  acceptedAt: timestamp("accepted_at"),
+  invitedBy: int("invited_by"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+// إسناد المهام للأعضاء
+export const taskAssignments = mysqlTable("task_assignments", {
+  id: int("id").primaryKey().autoincrement(),
+  taskId: int("task_id").notNull(),
+  memberId: int("member_id").notNull(),
+  assignedBy: int("assigned_by").notNull(),
+  assignedAt: timestamp("assigned_at").defaultNow(),
+  notes: text("notes"),
+});
+
+// مرفقات المهام
+export const taskAttachments = mysqlTable("task_attachments", {
+  id: int("id").primaryKey().autoincrement(),
+  taskId: int("task_id").notNull(),
+  fileName: varchar("file_name", { length: 255 }).notNull(),
+  fileUrl: varchar("file_url", { length: 500 }).notNull(),
+  fileType: varchar("file_type", { length: 50 }),
+  fileSize: int("file_size"),
+  uploadedBy: int("uploaded_by"),
+  createdAt: timestamp("created_at").defaultNow(),
+});

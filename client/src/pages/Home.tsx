@@ -1,229 +1,291 @@
-import { useAuth } from "@/_core/hooks/useAuth";
+import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
-import { Link, useLocation } from "wouter";
-import { trpc } from "@/lib/trpc";
+import { Card, CardContent } from "@/components/ui/card";
 import { 
-  Heart, GraduationCap, Baby, Flower2, Cake, BookOpen,
-  ArrowLeft, Sparkles, Check, Clock, Wallet
+  ClipboardList, Calendar, Store, Heart, Users, GraduationCap, 
+  Gem, Baby, Cake, ArrowLeft, Sparkles, CheckCircle2, Clock,
+  MapPin, Star, ChevronLeft
 } from "lucide-react";
-import { NotificationBell } from "@/components/NotificationBell";
+import { trpc } from "@/lib/trpc";
+import { useAuth } from "@/_core/hooks/useAuth";
 
 // أيقونات القوالب
-const templateIcons: Record<string, any> = {
-  "حفل زفاف": Heart,
-  "عزاء": Flower2,
-  "حفل تخرج": GraduationCap,
-  "عقد قران": BookOpen,
-  "حفل مولود": Baby,
-  "حفل عيد ميلاد": Cake,
-};
-
-// ألوان القوالب
-const templateColors: Record<string, string> = {
-  "حفل زفاف": "from-rose-50 to-pink-50 border-rose-200 hover:border-rose-300",
-  "عزاء": "from-slate-50 to-gray-50 border-slate-200 hover:border-slate-300",
-  "حفل تخرج": "from-blue-50 to-indigo-50 border-blue-200 hover:border-blue-300",
-  "عقد قران": "from-emerald-50 to-teal-50 border-emerald-200 hover:border-emerald-300",
-  "حفل مولود": "from-sky-50 to-cyan-50 border-sky-200 hover:border-sky-300",
-  "حفل عيد ميلاد": "from-amber-50 to-yellow-50 border-amber-200 hover:border-amber-300",
-};
-
-const templateIconColors: Record<string, string> = {
-  "حفل زفاف": "text-rose-600",
-  "عزاء": "text-slate-600",
-  "حفل تخرج": "text-blue-600",
-  "عقد قران": "text-emerald-600",
-  "حفل مولود": "text-sky-600",
-  "حفل عيد ميلاد": "text-amber-600",
+const templateIcons: Record<string, React.ReactNode> = {
+  Heart: <Heart className="w-8 h-8" />,
+  Users: <Users className="w-8 h-8" />,
+  GraduationCap: <GraduationCap className="w-8 h-8" />,
+  Gem: <Gem className="w-8 h-8" />,
+  Baby: <Baby className="w-8 h-8" />,
+  Cake: <Cake className="w-8 h-8" />,
 };
 
 export default function Home() {
-  const { user, loading } = useAuth();
-  const [, navigate] = useLocation();
-  const { data: templates } = trpc.tasks.getTemplates.useQuery();
-  const getLoginUrl = () => `/api/oauth/login?redirect=${encodeURIComponent(window.location.pathname)}`;
-
-  // التعامل مع اختيار القالب - بدء فوري بدون تسجيل
-  const handleTemplateClick = (templateId: number) => {
-    // حفظ القالب المختار في localStorage للاستخدام لاحقاً
-    localStorage.setItem("selectedTemplateId", templateId.toString());
-    navigate("/plan");
-  };
-
-  if (loading) {
-    return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
-      </div>
-    );
-  }
+  const { user } = useAuth();
+  const { data: templates, isLoading: templatesLoading } = trpc.tasks.getTemplates.useQuery();
+  // const { data: categories } = trpc.services.getCategories.useQuery();
 
   return (
     <div className="min-h-screen bg-background" dir="rtl">
-      {/* Header - بسيط وهادئ */}
-      <header className="bg-white border-b border-border/50">
-        <div className="container">
-          <div className="flex items-center justify-between h-16">
-            {/* Logo */}
+      {/* Header */}
+      <header className="sticky top-0 z-50 bg-background/95 backdrop-blur border-b border-border/50">
+        <div className="container py-4">
+          <div className="flex items-center justify-between">
             <Link href="/">
-              <div className="flex items-center gap-3 cursor-pointer">
-                <img 
-                  src="/mahfal-logo-color.png" 
-                  alt="محفل®" 
-                  className="h-10 w-auto"
-                />
+              <div className="flex items-center gap-2">
+                <div className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center">
+                  <span className="text-primary-foreground font-bold text-xl">م</span>
+                </div>
+                <span className="text-xl font-bold text-foreground">محفل</span>
               </div>
             </Link>
-
-            {/* CTA */}
+            
             <div className="flex items-center gap-3">
               {user ? (
-                <>
-                  <NotificationBell />
-                  <Link href="/my-events">
-                    <Button variant="ghost" size="sm" className="text-muted-foreground">
-                      مناسباتي
-                    </Button>
-                  </Link>
-                </>
-              ) : (
-                <a href={getLoginUrl()}>
-                  <Button variant="ghost" size="sm" className="text-muted-foreground">
-                    تسجيل الدخول
+                <Link href="/my-events">
+                  <Button variant="outline" size="sm">
+                    مناسباتي
                   </Button>
-                </a>
-              )}
+                </Link>
+              ) : null}
             </div>
           </div>
         </div>
       </header>
 
-      {/* Hero Section - بداية فورية */}
-      <section className="py-16 md:py-24">
+      {/* Hero Section */}
+      <section className="py-16 bg-gradient-to-b from-primary/5 to-background">
+        <div className="container text-center">
+          <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
+            نظّم مناسبتك
+            <span className="text-primary"> بكل سهولة</span>
+          </h1>
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-8">
+            منصة متكاملة لتخطيط المناسبات، حجز الخدمات، واكتشاف أفضل الموردين
+          </p>
+        </div>
+      </section>
+
+      {/* Three Main Sections */}
+      <section className="py-12">
         <div className="container">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            {/* العنوان الرئيسي */}
-            <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6 leading-tight">
-              خطّط لمناسبتك
-              <br />
-              <span className="text-primary">بدون ما تفكر كيف</span>
-            </h1>
-            
-            {/* الوصف */}
-            <p className="text-xl text-muted-foreground leading-relaxed">
-              اختر نوع مناسبتك وابدأ فوراً
-              <br />
-              محفل يعرف وش تحتاج
-            </p>
+          <div className="grid md:grid-cols-3 gap-6 mb-16">
+            {/* قسم المهام */}
+            <Card className="group hover:shadow-xl transition-all duration-300 border-2 hover:border-primary/30 overflow-hidden">
+              <CardContent className="p-0">
+                <div className="bg-gradient-to-br from-rose-50 to-rose-100 dark:from-rose-950/30 dark:to-rose-900/20 p-8">
+                  <div className="w-16 h-16 rounded-2xl bg-rose-500 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                    <ClipboardList className="w-8 h-8 text-white" />
+                  </div>
+                  <h2 className="text-2xl font-bold text-foreground mb-2">المهام</h2>
+                  <p className="text-muted-foreground mb-6">
+                    خطط لمناسبتك خطوة بخطوة مع قوالب جاهزة ومهام قابلة للتخصيص
+                  </p>
+                  <Link href="#templates">
+                    <Button className="w-full bg-rose-500 hover:bg-rose-600">
+                      ابدأ التخطيط
+                      <ArrowLeft className="w-4 h-4 mr-2" />
+                    </Button>
+                  </Link>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* قسم الحجوزات */}
+            <Card className="group hover:shadow-xl transition-all duration-300 border-2 hover:border-primary/30 overflow-hidden">
+              <CardContent className="p-0">
+                <div className="bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-950/30 dark:to-blue-900/20 p-8">
+                  <div className="w-16 h-16 rounded-2xl bg-blue-500 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                    <Calendar className="w-8 h-8 text-white" />
+                  </div>
+                  <h2 className="text-2xl font-bold text-foreground mb-2">الحجوزات</h2>
+                  <p className="text-muted-foreground mb-6">
+                    احجز القاعات والخدمات بسهولة مع تأكيد فوري وأسعار واضحة
+                  </p>
+                  <Link href="/services">
+                    <Button className="w-full bg-blue-500 hover:bg-blue-600">
+                      تصفح الخدمات
+                      <ArrowLeft className="w-4 h-4 mr-2" />
+                    </Button>
+                  </Link>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* قسم دليل المتاجر */}
+            <Card className="group hover:shadow-xl transition-all duration-300 border-2 hover:border-primary/30 overflow-hidden">
+              <CardContent className="p-0">
+                <div className="bg-gradient-to-br from-amber-50 to-amber-100 dark:from-amber-950/30 dark:to-amber-900/20 p-8">
+                  <div className="w-16 h-16 rounded-2xl bg-amber-500 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                    <Store className="w-8 h-8 text-white" />
+                  </div>
+                  <h2 className="text-2xl font-bold text-foreground mb-2">دليل المتاجر</h2>
+                  <p className="text-muted-foreground mb-6">
+                    اكتشف أفضل الموردين والمتاجر لكل ما يخص مناسبتك
+                  </p>
+                  <Link href="/directory">
+                    <Button className="w-full bg-amber-500 hover:bg-amber-600">
+                      تصفح الدليل
+                      <ArrowLeft className="w-4 h-4 mr-2" />
+                    </Button>
+                  </Link>
+                </div>
+              </CardContent>
+            </Card>
           </div>
 
-          {/* القوالب - الاختيار الفوري */}
-          <div className="max-w-5xl mx-auto">
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
-              {templates?.map((template) => {
-                const Icon = templateIcons[template.name] || Sparkles;
-                const colorClass = templateColors[template.name] || "from-gray-50 to-slate-50 border-gray-200 hover:border-gray-300";
-                const iconColor = templateIconColors[template.name] || "text-gray-600";
-                
-                return (
-                  <button
-                    key={template.id}
-                    onClick={() => handleTemplateClick(template.id)}
-                    className={`
-                      group relative bg-gradient-to-br ${colorClass}
-                      border-2 rounded-2xl p-6 md:p-8
-                      transition-all duration-300 ease-out
-                      hover:shadow-lg hover:scale-[1.02]
-                      focus:outline-none focus:ring-2 focus:ring-primary/20
-                      text-right
-                    `}
-                  >
-                    {/* الأيقونة */}
-                    <div className={`w-12 h-12 md:w-14 md:h-14 rounded-xl bg-white/80 flex items-center justify-center mb-4 shadow-sm ${iconColor}`}>
-                      <Icon className="w-6 h-6 md:w-7 md:h-7" />
-                    </div>
-                    
-                    {/* اسم القالب */}
-                    <h3 className="text-lg md:text-xl font-bold text-foreground mb-2">
-                      {template.name}
-                    </h3>
-                    
-                    {/* معلومات القالب */}
-                    <div className="flex items-center gap-4 text-sm text-muted-foreground">
-                      <span className="flex items-center gap-1">
-                        <Check className="w-4 h-4" />
-                        {template.taskCount} مهمة
-                      </span>
-                    </div>
-
-                    {/* سهم الانتقال */}
-                    <div className="absolute left-4 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity">
-                      <ArrowLeft className="w-5 h-5 text-muted-foreground" />
-                    </div>
-                  </button>
-                );
-              })}
+          {/* قسم القوالب */}
+          <div id="templates" className="scroll-mt-24">
+            <div className="text-center mb-10">
+              <h2 className="text-3xl font-bold text-foreground mb-3">
+                اختر نوع مناسبتك
+              </h2>
+              <p className="text-muted-foreground">
+                قوالب جاهزة بمهام مخصصة لكل نوع من المناسبات
+              </p>
             </div>
 
-            {/* رسالة الطمأنة */}
-            <div className="text-center mt-12">
-              <p className="text-muted-foreground text-sm">
-                <Sparkles className="w-4 h-4 inline ml-1" />
-                ابدأ الآن، التسجيل في آخر خطوة
+            {templatesLoading ? (
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                {[...Array(6)].map((_, i) => (
+                  <div key={i} className="h-40 rounded-2xl bg-muted animate-pulse" />
+                ))}
+              </div>
+            ) : (
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                {templates?.map((template) => (
+                  <Link key={template.id} href={`/plan/${template.id}`}>
+                    <Card 
+                      className="group cursor-pointer hover:shadow-lg transition-all duration-300 border-2 hover:border-primary/50 h-full"
+                      style={{ 
+                        background: template.color ? `linear-gradient(135deg, ${template.color}10, ${template.color}05)` : undefined,
+                      }}
+                    >
+                      <CardContent className="p-6 text-center">
+                        <div 
+                          className="w-14 h-14 rounded-xl mx-auto mb-3 flex items-center justify-center group-hover:scale-110 transition-transform"
+                          style={{ backgroundColor: template.color ? `${template.color}20` : undefined, color: template.color || undefined }}
+                        >
+                          {templateIcons[template.icon || 'Heart']}
+                        </div>
+                        <h3 className="font-bold text-foreground mb-1">{template.name}</h3>
+                        <p className="text-sm text-muted-foreground flex items-center justify-center gap-1">
+                          <CheckCircle2 className="w-3 h-3" />
+                          {template.taskCount} مهمة
+                        </p>
+                      </CardContent>
+                    </Card>
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* قسم التصنيفات */}
+          <div className="mt-16">
+            <div className="text-center mb-10">
+              <h2 className="text-3xl font-bold text-foreground mb-3">
+                تصفح حسب التصنيف
+              </h2>
+              <p className="text-muted-foreground">
+                اكتشف الخدمات والموردين حسب احتياجاتك
               </p>
+            </div>
+
+            <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+              {/* categories?.slice(0, 12).map((category) => (
+                <Link key={category.id} href={`/services?category=${category.slug}`}>
+                  <Card className="group cursor-pointer hover:shadow-md transition-all border hover:border-primary/30">
+                    <CardContent className="p-4 text-center">
+                      <div className="w-12 h-12 rounded-xl bg-primary/10 mx-auto mb-2 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+                        <span className="text-2xl">{category.icon || '📦'}</span>
+                      </div>
+                      <h3 className="font-medium text-sm text-foreground">{category.nameAr}</h3>
+                    </CardContent>
+                  </Card>
+                </Link>
+              )) */}
             </div>
           </div>
         </div>
       </section>
 
-      {/* قسم المميزات - بسيط وواضح */}
+      {/* Features Section */}
       <section className="py-16 bg-muted/30">
         <div className="container">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold text-foreground mb-3">
+              لماذا محفل؟
+            </h2>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
             <div className="text-center">
-              <div className="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Check className="w-7 h-7 text-primary" />
+              <div className="w-16 h-16 rounded-2xl bg-primary/10 mx-auto mb-4 flex items-center justify-center">
+                <Sparkles className="w-8 h-8 text-primary" />
               </div>
-              <h3 className="font-bold text-foreground mb-2">مهام جاهزة</h3>
-              <p className="text-muted-foreground text-sm">
-                كل مناسبة تبدأ بمهام مجهزة مسبقاً
+              <h3 className="text-xl font-bold text-foreground mb-2">قوالب ذكية</h3>
+              <p className="text-muted-foreground">
+                قوالب جاهزة لكل نوع من المناسبات مع مهام مخصصة للثقافة السعودية
               </p>
             </div>
 
             <div className="text-center">
-              <div className="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Clock className="w-7 h-7 text-primary" />
+              <div className="w-16 h-16 rounded-2xl bg-primary/10 mx-auto mb-4 flex items-center justify-center">
+                <Users className="w-8 h-8 text-primary" />
               </div>
-              <h3 className="font-bold text-foreground mb-2">جدول زمني</h3>
-              <p className="text-muted-foreground text-sm">
-                تتبع كل شيء في مكان واحد
+              <h3 className="text-xl font-bold text-foreground mb-2">عمل جماعي</h3>
+              <p className="text-muted-foreground">
+                ادعُ أفراد عائلتك وأصدقاءك للمشاركة في تنظيم المناسبة
               </p>
             </div>
 
             <div className="text-center">
-              <div className="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Wallet className="w-7 h-7 text-primary" />
+              <div className="w-16 h-16 rounded-2xl bg-primary/10 mx-auto mb-4 flex items-center justify-center">
+                <Clock className="w-8 h-8 text-primary" />
               </div>
-              <h3 className="font-bold text-foreground mb-2">ميزانية واضحة</h3>
-              <p className="text-muted-foreground text-sm">
-                اعرف تكلفة كل شيء مقدماً
+              <h3 className="text-xl font-bold text-foreground mb-2">تذكيرات ذكية</h3>
+              <p className="text-muted-foreground">
+                تذكيرات تلقائية قبل موعد كل مهمة لضمان عدم نسيان أي شيء
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Footer - بسيط */}
-      <footer className="py-8 border-t border-border/50">
+      {/* CTA Section */}
+      <section className="py-16">
         <div className="container">
-          <div className="flex items-center justify-between">
-            <img 
-              src="/mahfal-logo-color.png" 
-              alt="محفل®" 
-              className="h-8 w-auto opacity-50"
-            />
-            <p className="text-muted-foreground text-sm">
-              © 2026 محفل®
+          <Card className="bg-gradient-to-br from-primary to-primary/80 border-0">
+            <CardContent className="p-12 text-center">
+              <h2 className="text-3xl font-bold text-primary-foreground mb-4">
+                جاهز لتنظيم مناسبتك؟
+              </h2>
+              <p className="text-primary-foreground/80 mb-8 max-w-xl mx-auto">
+                ابدأ الآن بدون تسجيل. اختر نوع مناسبتك وابدأ التخطيط فوراً
+              </p>
+              <Link href="#templates">
+                <Button size="lg" variant="secondary" className="text-lg px-8">
+                  ابدأ الآن مجاناً
+                  <ArrowLeft className="w-5 h-5 mr-2" />
+                </Button>
+              </Link>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="py-8 border-t border-border">
+        <div className="container">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+            <div className="flex items-center gap-2">
+              <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
+                <span className="text-primary-foreground font-bold">م</span>
+              </div>
+              <span className="font-bold text-foreground">محفل</span>
+            </div>
+            <p className="text-sm text-muted-foreground">
+              © 2026 محفل. جميع الحقوق محفوظة
             </p>
           </div>
         </div>

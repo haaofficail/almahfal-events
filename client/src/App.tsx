@@ -43,6 +43,7 @@ import FacilityInvoices from "./pages/FacilityInvoices";
 import FacilityMessages from "./pages/FacilityMessages";
 import TaskDetail from "./pages/TaskDetail";
 import PlanEvent from "./pages/PlanEvent";
+import Directory from "./pages/Directory";
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
@@ -76,6 +77,8 @@ function Router() {
       <Route path="/terms" component={TermsOfService} />
       <Route path="/faq" component={FAQ} />
       <Route path="/plan" component={PlanEvent} />
+      <Route path="/plan/:templateId" component={PlanEvent} />
+      <Route path="/directory" component={Directory} />
       <Route path="/my-events" component={ClientDashboard} />
       <Route path="/events/new" component={CreateEvent} />
       <Route path="/events/:id" component={EventDetail} />

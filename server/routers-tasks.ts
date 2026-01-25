@@ -3,7 +3,8 @@ import { router, protectedProcedure, publicProcedure } from "./_core/trpc";
 import { getDb } from "./db";
 import { 
   eventTemplates, templateTasks, clientEvents, clientTasks, 
-  taskInvoices, taskReminders, taskCategories
+  taskInvoices, taskReminders, taskCategories,
+  eventMembers, taskAssignments, taskAttachments
 } from "../drizzle/schema";
 import { eq, and, desc, sql, gte, lte } from "drizzle-orm";
 
@@ -535,5 +536,267 @@ export const tasksRouter = router({
         .orderBy(taskCategories.sortOrder);
       
       return categories;
+    }),
+
+  // ============================================
+  // نظام أعضاء المناسبة
+  // ============================================
+  
+  // دعوة عضو جديد
+  inviteMember: protectedProcedure
+    .input(z.object({
+      eventId: z.number(),
+      email: z.string().email().optional(),
+      phone: z.string().optional(),
+      name: z.string().min(2),
+      role: z.enum(["admin", "member", "viewer"]).default("member"),
+    }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new Error("Database connection failed");
+      
+      // التحقق من ملكية المناسبة
+      const [event] = await db.select()
+        .from(clientEvents)
+        .where(and(
+          eq(clientEvents.id, input.eventId),
+          eq(clientEvents.userId, ctx.user.id)
+        ));
+      
+      if (!event) {
+        throw new Error("المناسبة غير موجودة");
+      }
+      
+      const [result] = await db.insert(eventMembers).values({
+        eventId: input.eventId,
+        invitedEmail: input.email,
+        invitedPhone: input.phone,
+        invitedName: input.name,
+        role: input.role,
+        invitedBy: ctx.user.id,
+      });
+      
+      return { id: result.insertId, message: "تم إرسال الدعوة بنجاح" };
+    }),
+  
+  // الحصول على أعضاء المناسبة
+  getEventMembers: protectedProcedure
+    .input(z.object({ eventId: z.number() }))
+    .query(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new Error("Database connection failed");
+      
+      const members = await db.select()
+        .from(eventMembers)
+        .where(eq(eventMembers.eventId, input.eventId));
+      
+      return members;
+    }),
+  
+  // تحديث صلاحيات عضو
+  updateMemberRole: protectedProcedure
+    .input(z.object({
+      memberId: z.number(),
+      role: z.enum(["admin", "member", "viewer"]),
+    }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new Error("Database connection failed");
+      
+      await db.update(eventMembers)
+        .set({ role: input.role })
+        .where(eq(eventMembers.id, input.memberId));
+      
+      return { message: "تم تحديث الصلاحيات بنجاح" };
+    }),
+  
+  // حذف عضو
+  removeMember: protectedProcedure
+    .input(z.object({ memberId: z.number() }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new Error("Database connection failed");
+      
+      await db.delete(eventMembers)
+        .where(eq(eventMembers.id, input.memberId));
+      
+      return { message: "تم إزالة العضو بنجاح" };
+    }),
+  
+  // ============================================
+  // إسناد المهام
+  // ============================================
+  
+  // إسناد مهمة لعضو
+  assignTask: protectedProcedure
+    .input(z.object({
+      taskId: z.number(),
+      memberId: z.number(),
+      notes: z.string().optional(),
+    }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new Error("Database connection failed");
+      
+      const [result] = await db.insert(taskAssignments).values({
+        taskId: input.taskId,
+        memberId: input.memberId,
+        assignedBy: ctx.user.id,
+        notes: input.notes,
+      });
+      
+      return { id: result.insertId, message: "تم إسناد المهمة بنجاح" };
+    }),
+  
+  // إلغاء إسناد مهمة
+  unassignTask: protectedProcedure
+    .input(z.object({ assignmentId: z.number() }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new Error("Database connection failed");
+      
+      await db.delete(taskAssignments)
+        .where(eq(taskAssignments.id, input.assignmentId));
+      
+      return { message: "تم إلغاء الإسناد بنجاح" };
+    }),
+  
+  // الحصول على إسنادات مهمة
+  getTaskAssignments: protectedProcedure
+    .input(z.object({ taskId: z.number() }))
+    .query(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new Error("Database connection failed");
+      
+      const assignments = await db.select({
+        assignment: taskAssignments,
+        member: eventMembers,
+      })
+        .from(taskAssignments)
+        .leftJoin(eventMembers, eq(taskAssignments.memberId, eventMembers.id))
+        .where(eq(taskAssignments.taskId, input.taskId));
+      
+      return assignments;
+    }),
+  
+  // ============================================
+  // مرفقات المهام
+  // ============================================
+  
+  // إضافة مرفق
+  addTaskAttachment: protectedProcedure
+    .input(z.object({
+      taskId: z.number(),
+      fileName: z.string(),
+      fileUrl: z.string(),
+      fileType: z.string().optional(),
+      fileSize: z.number().optional(),
+    }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new Error("Database connection failed");
+      
+      const [result] = await db.insert(taskAttachments).values({
+        taskId: input.taskId,
+        fileName: input.fileName,
+        fileUrl: input.fileUrl,
+        fileType: input.fileType,
+        fileSize: input.fileSize,
+        uploadedBy: ctx.user.id,
+      });
+      
+      return { id: result.insertId, message: "تم إضافة المرفق بنجاح" };
+    }),
+  
+  // حذف مرفق
+  removeTaskAttachment: protectedProcedure
+    .input(z.object({ attachmentId: z.number() }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new Error("Database connection failed");
+      
+      await db.delete(taskAttachments)
+        .where(eq(taskAttachments.id, input.attachmentId));
+      
+      return { message: "تم حذف المرفق بنجاح" };
+    }),
+  
+  // الحصول على مرفقات مهمة
+  getTaskAttachments: protectedProcedure
+    .input(z.object({ taskId: z.number() }))
+    .query(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new Error("Database connection failed");
+      
+      const attachments = await db.select()
+        .from(taskAttachments)
+        .where(eq(taskAttachments.taskId, input.taskId));
+      
+      return attachments;
+    }),
+  
+  // ============================================
+  // إعادة ترتيب المهام
+  // ============================================
+  
+  reorderTasks: protectedProcedure
+    .input(z.object({
+      eventId: z.number(),
+      taskIds: z.array(z.number()),
+    }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new Error("Database connection failed");
+      
+      // تحديث ترتيب كل مهمة
+      for (let i = 0; i < input.taskIds.length; i++) {
+        await db.update(clientTasks)
+          .set({ sortOrder: i })
+          .where(and(
+            eq(clientTasks.id, input.taskIds[i]),
+            eq(clientTasks.eventId, input.eventId)
+          ));
+      }
+      
+      return { message: "تم إعادة الترتيب بنجاح" };
+    }),
+  
+  // الحصول على تفاصيل مهمة كاملة
+  getTaskDetails: protectedProcedure
+    .input(z.object({ taskId: z.number() }))
+    .query(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new Error("Database connection failed");
+      
+      const [task] = await db.select()
+        .from(clientTasks)
+        .where(eq(clientTasks.id, input.taskId));
+      
+      if (!task) {
+        throw new Error("المهمة غير موجودة");
+      }
+      
+      // الحصول على المرفقات
+      const attachments = await db.select()
+        .from(taskAttachments)
+        .where(eq(taskAttachments.taskId, input.taskId));
+      
+      // الحصول على الإسنادات
+      const assignments = await db.select({
+        assignment: taskAssignments,
+        member: eventMembers,
+      })
+        .from(taskAssignments)
+        .leftJoin(eventMembers, eq(taskAssignments.memberId, eventMembers.id))
+        .where(eq(taskAssignments.taskId, input.taskId));
+      
+      return {
+        ...task,
+        attachments,
+        assignments: assignments.map(a => ({
+          ...a.assignment,
+          member: a.member,
+        })),
+      };
     }),
 });

@@ -2,7 +2,7 @@ import { useState, useEffect, useMemo } from "react";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { trpc } from "@/lib/trpc";
 import { Button } from "@/components/ui/button";
-import { Link, useLocation } from "wouter";
+import { Link, useLocation, useParams } from "wouter";
 import { 
   ArrowLeft, ArrowRight, Check, Calendar, Wallet, 
   Clock, Sparkles, ChevronDown, ChevronUp,
@@ -32,6 +32,7 @@ const categoryIcons: Record<string, any> = {
 };
 
 export default function PlanEvent() {
+  const { templateId: urlTemplateId } = useParams<{ templateId?: string }>();
   const { user } = useAuth();
   const [, navigate] = useLocation();
   const { showToast } = useToast();
@@ -45,13 +46,17 @@ export default function PlanEvent() {
   const [selectedTasks, setSelectedTasks] = useState<Set<number>>(new Set());
   const [showLoginPrompt, setShowLoginPrompt] = useState(false);
 
-  // استرجاع القالب المختار من localStorage
+  // استرجاع القالب المختار من URL أو localStorage
   useEffect(() => {
-    const savedTemplateId = localStorage.getItem("selectedTemplateId");
-    if (savedTemplateId) {
-      setSelectedTemplateId(parseInt(savedTemplateId));
+    if (urlTemplateId) {
+      setSelectedTemplateId(parseInt(urlTemplateId));
+    } else {
+      const savedTemplateId = localStorage.getItem("selectedTemplateId");
+      if (savedTemplateId) {
+        setSelectedTemplateId(parseInt(savedTemplateId));
+      }
     }
-  }, []);
+  }, [urlTemplateId]);
 
   // جلب البيانات
   const { data: templates } = trpc.tasks.getTemplates.useQuery();
