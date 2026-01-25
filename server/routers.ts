@@ -8,6 +8,11 @@ import { sendAllBookingConfirmations } from "./bookingMessages";
 import { ENV } from "./_core/env";
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
+import { couponsRouter } from "./routers-coupons";
+import { reportsRouter } from "./routers-reports";
+import { customerRouter } from "./routers-customer";
+import { addonsRouter } from "./routers-addons";
+import { hyperPayRouter } from "./routers-hyperpay";
 
 // Admin procedure - يتحقق من أن المستخدم مسؤول
 const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
@@ -234,6 +239,8 @@ export const appRouter = router({
         totalPrice: z.string(),
         deposit: z.string().optional(),
         notes: z.string().optional(),
+        couponId: z.number().optional(),
+        discountAmount: z.string().optional(),
       }))
       .mutation(async ({ ctx, input }) => {
         // Check availability
@@ -248,6 +255,17 @@ export const appRouter = router({
           status: 'pending',
           paymentStatus: 'pending',
         });
+        
+        // Record coupon usage if coupon was applied
+        if (input.couponId && input.discountAmount) {
+          const dbCoupons = await import('./db-coupons');
+          await dbCoupons.recordCouponUsage(
+            input.couponId,
+            ctx.user.id,
+            Number((result as any).insertId || 0),
+            parseFloat(input.discountAmount)
+          );
+        }
         
         const bookingId = Number((result as any).insertId || 0);
         
@@ -576,7 +594,9 @@ export const appRouter = router({
         const transactionId = `TXN-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
         
         const result = await db.createPayment({
-          ...input,
+          bookingId: input.bookingId,
+          amount: input.amount,
+          method: input.paymentMethod,
           userId: ctx.user.id,
           transactionId,
           status: 'completed', // In real app, this would be 'pending' initially
@@ -638,6 +658,21 @@ export const appRouter = router({
         return { success: true };
       }),
   }),
+  
+  // Coupons router
+  coupons: couponsRouter,
+  
+  // Reports router
+  reports: reportsRouter,
+  
+  // Customer router
+  customer: customerRouter,
+  
+  // Add-ons router
+  addons: addonsRouter,
+  
+  // HyperPay router
+  hyperPay: hyperPayRouter,
 });
 
 export type AppRouter = typeof appRouter;

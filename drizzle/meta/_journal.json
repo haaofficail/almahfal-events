@@ -22,6 +22,34 @@
       "when": 1769326777302,
       "tag": "0002_careful_lady_deathstrike",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "5",
+      "when": 1769329447392,
+      "tag": "0003_brief_tusk",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "5",
+      "when": 1769329862588,
+      "tag": "0004_blue_mimic",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "5",
+      "when": 1769330763263,
+      "tag": "0005_goofy_prism",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "5",
+      "when": 1769331331583,
+      "tag": "0006_lively_talkback",
+      "breakpoints": true
     }
   ]
 }

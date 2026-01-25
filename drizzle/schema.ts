@@ -1,4 +1,4 @@
-import { int, mysqlEnum, mysqlTable, text, timestamp, varchar, decimal, boolean, bigint } from "drizzle-orm/mysql-core";
+import { int, mysqlEnum, mysqlTable, text, timestamp, varchar, decimal, boolean, bigint, json } from "drizzle-orm/mysql-core";
 
 /**
  * Core user table backing auth flow.
@@ -103,6 +103,8 @@ export const bookings = mysqlTable("bookings", {
   refundAmount: decimal("refundAmount", { precision: 10, scale: 2 }),
   refundStatus: mysqlEnum("refundStatus", ["none", "pending", "processed", "rejected"]).default("none").notNull(),
   modificationHistory: text("modificationHistory"), // JSON string of changes
+  couponId: int("couponId"), // Applied coupon ID
+  discountAmount: decimal("discountAmount", { precision: 10, scale: 2 }), // Discount from coupon
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
 });
@@ -136,9 +138,11 @@ export const payments = mysqlTable("payments", {
   bookingId: int("bookingId").notNull(),
   userId: int("userId").notNull(),
   amount: decimal("amount", { precision: 10, scale: 2 }).notNull(),
-  paymentMethod: varchar("paymentMethod", { length: 50 }).notNull(),
-  transactionId: varchar("transactionId", { length: 100 }),
+  method: varchar("method", { length: 50 }).notNull(), // 'mock', 'mada', 'visa', 'mastercard', 'applepay', 'stcpay', etc.
   status: mysqlEnum("status", ["pending", "completed", "failed", "refunded"]).default("pending").notNull(),
+  transactionId: varchar("transactionId", { length: 255 }), // HyperPay checkout ID
+  hyperPayId: varchar("hyperPayId", { length: 255 }), // HyperPay payment ID
+  hyperPayStatus: varchar("hyperPayStatus", { length: 100 }), // HyperPay status code
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
 });
@@ -162,3 +166,79 @@ export const notifications = mysqlTable("notifications", {
 
 export type Notification = typeof notifications.$inferSelect;
 export type InsertNotification = typeof notifications.$inferInsert;
+
+/**
+ * Coupons table for discount codes
+ */
+export const coupons = mysqlTable("coupons", {
+  id: int("id").autoincrement().primaryKey(),
+  code: varchar("code", { length: 50 }).notNull().unique(),
+  description: text("description"),
+  discountType: mysqlEnum("discountType", ["percentage", "fixed"]).notNull(),
+  discountValue: decimal("discountValue", { precision: 10, scale: 2 }).notNull(),
+  minOrderAmount: decimal("minOrderAmount", { precision: 10, scale: 2 }).default("0"),
+  maxDiscountAmount: decimal("maxDiscountAmount", { precision: 10, scale: 2 }), // للنسبة المئوية فقط
+  usageLimit: int("usageLimit"), // null = unlimited
+  usageCount: int("usageCount").default(0).notNull(),
+  perUserLimit: int("perUserLimit").default(1), // عدد مرات الاستخدام لكل مستخدم
+  validFrom: timestamp("validFrom").notNull(),
+  validUntil: timestamp("validUntil").notNull(),
+  isActive: boolean("isActive").default(true).notNull(),
+  // قيود اختيارية
+  applicableCategories: json("applicableCategories").$type<number[]>(), // null = all categories
+  applicableServices: json("applicableServices").$type<number[]>(), // null = all services
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type Coupon = typeof coupons.$inferSelect;
+export type InsertCoupon = typeof coupons.$inferInsert;
+
+/**
+ * Coupon usage tracking
+ */
+export const couponUsage = mysqlTable("couponUsage", {
+  id: int("id").autoincrement().primaryKey(),
+  couponId: int("couponId").notNull(),
+  userId: int("userId").notNull(),
+  bookingId: int("bookingId").notNull(),
+  discountAmount: decimal("discountAmount", { precision: 10, scale: 2 }).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type CouponUsage = typeof couponUsage.$inferSelect;
+export type InsertCouponUsage = typeof couponUsage.$inferInsert;
+
+/**
+ * Service Add-ons table
+ */
+export const serviceAddons = mysqlTable("serviceAddons", {
+  id: int("id").autoincrement().primaryKey(),
+  serviceId: int("serviceId").notNull(),
+  name: varchar("name", { length: 200 }).notNull(),
+  nameAr: varchar("nameAr", { length: 200 }).notNull(),
+  description: text("description"),
+  price: decimal("price", { precision: 10, scale: 2 }).notNull(),
+  isAvailable: boolean("isAvailable").default(true).notNull(),
+  displayOrder: int("displayOrder").default(0).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type ServiceAddon = typeof serviceAddons.$inferSelect;
+export type InsertServiceAddon = typeof serviceAddons.$inferInsert;
+
+/**
+ * Booking Add-ons junction table
+ */
+export const bookingAddons = mysqlTable("bookingAddons", {
+  id: int("id").autoincrement().primaryKey(),
+  bookingId: int("bookingId").notNull(),
+  addonId: int("addonId").notNull(),
+  quantity: int("quantity").default(1).notNull(),
+  price: decimal("price", { precision: 10, scale: 2 }).notNull(), // Price at time of booking
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type BookingAddon = typeof bookingAddons.$inferSelect;
+export type InsertBookingAddon = typeof bookingAddons.$inferInsert;

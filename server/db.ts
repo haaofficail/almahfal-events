@@ -464,3 +464,60 @@ export async function getAllBookings() {
   if (!db) return [];
   return await db.select().from(bookings);
 }
+
+
+/**
+ * Update payment by transaction ID
+ */
+export async function updatePaymentByTransactionId(transactionId: string, data: Partial<InsertPayment>) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  return await db
+    .update(payments)
+    .set({ ...data, updatedAt: new Date() })
+    .where(eq(payments.transactionId, transactionId));
+}
+
+/**
+ * Get payment by booking ID
+ */
+export async function getPaymentByBookingId(bookingId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  const [payment] = await db
+    .select()
+    .from(payments)
+    .where(eq(payments.bookingId, bookingId))
+    .orderBy(desc(payments.createdAt))
+    .limit(1);
+
+  return payment;
+}
+
+/**
+ * Update payment status
+ */
+export async function updatePaymentStatus(paymentId: number, status: "pending" | "completed" | "failed" | "refunded") {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  return await db
+    .update(payments)
+    .set({ status, updatedAt: new Date() })
+    .where(eq(payments.id, paymentId));
+}
+
+/**
+ * Update booking status
+ */
+export async function updateBookingStatus(bookingId: number, status: "pending" | "confirmed" | "cancelled" | "completed") {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  return await db
+    .update(bookings)
+    .set({ status, updatedAt: new Date() })
+    .where(eq(bookings.id, bookingId));
+}

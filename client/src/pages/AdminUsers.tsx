@@ -9,7 +9,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { trpc } from "@/lib/trpc";
-import { Users, Shield, User, ArrowRight, AlertCircle } from "lucide-react";
+import { Users, Shield, User, ArrowRight, AlertCircle, Eye } from "lucide-react";
 import { useState } from "react";
 import { Link, Redirect } from "wouter";
 import { toast } from "sonner";
@@ -154,6 +154,12 @@ export default function AdminUsers() {
                       {getRoleText(u.role)}
                     </span>
                     <div className="flex items-center gap-2">
+                      <Link href={`/admin/customer/${u.id}`}>
+                        <Button variant="outline" size="sm">
+                          <Eye className="w-4 h-4 ml-1" />
+                          عرض الملف
+                        </Button>
+                      </Link>
                       {u.id !== user.id && (
                         <Select
                           value={u.role}

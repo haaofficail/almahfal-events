@@ -1,6 +1,6 @@
 import { useAuth } from "@/_core/hooks/useAuth";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Calendar } from "@/components/ui/calendar";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -9,6 +9,8 @@ import { Calendar as CalendarIcon, CheckCircle, AlertCircle, ArrowRight } from "
 import { useState } from "react";
 import { Link, useParams, useLocation } from "wouter";
 import { toast } from "sonner";
+import { Input } from "@/components/ui/input";
+import { Tag, Plus, Minus } from "lucide-react";
 import { ar } from "date-fns/locale";
 
 export default function Booking() {
@@ -20,6 +22,10 @@ export default function Booking() {
   const [endDate, setEndDate] = useState<Date | undefined>();
   const [notes, setNotes] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [couponCode, setCouponCode] = useState("");
+  const [appliedCoupon, setAppliedCoupon] = useState<any>(null);
+  const [isValidatingCoupon, setIsValidatingCoupon] = useState(false);
+  const [selectedAddons, setSelectedAddons] = useState<Record<number, number>>({});
 
   const { data: service, isLoading } = trpc.services.getById.useQuery(
     { id: Number(id) },
@@ -34,6 +40,11 @@ export default function Booking() {
     },
     { enabled: !!startDate && !!endDate && !!id }
   );
+  
+  const { data: addons } = trpc.addons.getByService.useQuery(
+    { serviceId: Number(id) },
+    { enabled: !!id }
+  );
 
   const createBooking = trpc.bookings.create.useMutation({
     onSuccess: (data) => {
@@ -45,6 +56,8 @@ export default function Booking() {
       setIsSubmitting(false);
     },
   });
+  
+  const validateCoupon = trpc.coupons.validate.useMutation();
 
   if (isLoading) {
     return (
@@ -80,10 +93,75 @@ export default function Booking() {
     return Math.ceil(diff / (1000 * 60 * 60 * 24)) + 1; // Include both start and end days
   };
 
+  const calculateAddonsTotal = () => {
+    if (!addons) return 0;
+    return Object.entries(selectedAddons).reduce((total, [addonId, quantity]) => {
+      const addon = addons.find((a: any) => a.id === Number(addonId));
+      if (addon) {
+        return total + (Number(addon.price) * quantity);
+      }
+      return total;
+    }, 0);
+  };
+  
   const calculateTotal = () => {
     const days = calculateDays();
     if (days <= 0) return 0;
+    const subtotal = days * Number(service.pricePerDay);
+    const addonsTotal = calculateAddonsTotal();
+    const totalBeforeDiscount = subtotal + addonsTotal;
+    
+    if (appliedCoupon) {
+      // Apply discount to base price only, not add-ons
+      const discount = subtotal - appliedCoupon.finalAmount;
+      return totalBeforeDiscount - discount;
+    }
+    
+    return totalBeforeDiscount;
+  };
+  
+  const getSubtotal = () => {
+    const days = calculateDays();
+    if (days <= 0) return 0;
     return days * Number(service.pricePerDay);
+  };
+  
+  const handleApplyCoupon = async () => {
+    if (!couponCode.trim()) {
+      toast.error("يرجى إدخال كود الكوبون");
+      return;
+    }
+    
+    const subtotal = getSubtotal();
+    if (subtotal <= 0) {
+      toast.error("يرجى اختيار التواريخ أولاً");
+      return;
+    }
+    
+    setIsValidatingCoupon(true);
+    
+    try {
+      const result = await validateCoupon.mutateAsync({
+        code: couponCode,
+        serviceId: service.id,
+        categoryId: service.categoryId,
+        orderAmount: subtotal,
+      });
+      
+      setAppliedCoupon(result);
+      toast.success(`تم تطبيق الكوبون! خصم ${result.discountAmount.toFixed(2)} ريال`);
+    } catch (error: any) {
+      toast.error(error.message || "الكوبون غير صالح");
+      setAppliedCoupon(null);
+    } finally {
+      setIsValidatingCoupon(false);
+    }
+  };
+  
+  const handleRemoveCoupon = () => {
+    setAppliedCoupon(null);
+    setCouponCode("");
+    toast.success("تم إزالة الكوبون");
   };
 
   const handleSubmit = async () => {
@@ -111,6 +189,8 @@ export default function Booking() {
       totalPrice: calculateTotal().toString(),
       deposit: service.deposit || undefined,
       notes: notes || undefined,
+      couponId: appliedCoupon?.coupon.id,
+      discountAmount: appliedCoupon?.discountAmount.toString(),
     });
   };
 
@@ -235,6 +315,74 @@ export default function Booking() {
                 </CardContent>
               </Card>
 
+              {/* Add-ons */}
+              {addons && addons.length > 0 && (
+                <Card>
+                  <CardHeader>
+                    <CardTitle>الإضافات المتاحة</CardTitle>
+                    <CardDescription>عزز تجربتك بخدمات إضافية</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      {addons.map((addon: any) => (
+                        <div
+                          key={addon.id}
+                          className="flex items-center justify-between p-4 border rounded-lg"
+                        >
+                          <div className="flex-1">
+                            <p className="font-medium">{addon.nameAr}</p>
+                            {addon.description && (
+                              <p className="text-sm text-muted-foreground mt-1">
+                                {addon.description}
+                              </p>
+                            )}
+                            <p className="text-sm font-bold text-primary mt-2">
+                              {Number(addon.price).toFixed(2)} ر.س
+                            </p>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <Button
+                              type="button"
+                              variant="outline"
+                              size="icon"
+                              onClick={() => {
+                                const current = selectedAddons[addon.id] || 0;
+                                if (current > 0) {
+                                  setSelectedAddons({
+                                    ...selectedAddons,
+                                    [addon.id]: current - 1,
+                                  });
+                                }
+                              }}
+                              disabled={!selectedAddons[addon.id]}
+                            >
+                              <Minus className="w-4 h-4" />
+                            </Button>
+                            <span className="w-8 text-center font-medium">
+                              {selectedAddons[addon.id] || 0}
+                            </span>
+                            <Button
+                              type="button"
+                              variant="outline"
+                              size="icon"
+                              onClick={() => {
+                                const current = selectedAddons[addon.id] || 0;
+                                setSelectedAddons({
+                                  ...selectedAddons,
+                                  [addon.id]: current + 1,
+                                });
+                              }}
+                            >
+                              <Plus className="w-4 h-4" />
+                            </Button>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              )}
+              
               {/* Additional Notes */}
               <Card>
                 <CardHeader>
@@ -288,10 +436,75 @@ export default function Booking() {
                           <span className="text-muted-foreground">عدد الأيام</span>
                           <span>× {days}</span>
                         </div>
+                        <div className="flex justify-between font-medium">
+                          <span>المجموع الجزئي</span>
+                          <span>{getSubtotal()} ر.س</span>
+                        </div>
+                        {calculateAddonsTotal() > 0 && (
+                          <div className="flex justify-between text-sm">
+                            <span className="text-muted-foreground">الإضافات</span>
+                            <span>{calculateAddonsTotal().toFixed(2)} ر.س</span>
+                          </div>
+                        )}
                         {service.deposit && (
                           <div className="flex justify-between">
                             <span className="text-muted-foreground">التأمين</span>
                             <span>{service.deposit} ر.س</span>
+                          </div>
+                        )}
+                      </div>
+                      
+                      {/* Coupon Section */}
+                      <div className="border-t pt-4">
+                        {!appliedCoupon ? (
+                          <div className="space-y-2">
+                            <Label htmlFor="coupon" className="text-sm">لديك كوبون؟</Label>
+                            <div className="flex gap-2">
+                              <Input
+                                id="coupon"
+                                value={couponCode}
+                                onChange={(e) => setCouponCode(e.target.value.toUpperCase())}
+                                placeholder="أدخل الكود"
+                                className="flex-1"
+                              />
+                              <Button
+                                type="button"
+                                variant="outline"
+                                onClick={handleApplyCoupon}
+                                disabled={isValidatingCoupon || !couponCode.trim()}
+                              >
+                                {isValidatingCoupon ? (
+                                  <div className="animate-spin w-4 h-4 border-2 border-primary border-t-transparent rounded-full" />
+                                ) : (
+                                  <Tag className="w-4 h-4" />
+                                )}
+                              </Button>
+                            </div>
+                          </div>
+                        ) : (
+                          <div className="space-y-2">
+                            <div className="flex items-center justify-between bg-green-50 dark:bg-green-950 p-3 rounded-lg">
+                              <div className="flex items-center gap-2">
+                                <Tag className="w-4 h-4 text-green-600" />
+                                <div>
+                                  <p className="text-sm font-medium text-green-900 dark:text-green-100">
+                                    {appliedCoupon.coupon.code}
+                                  </p>
+                                  <p className="text-xs text-green-700 dark:text-green-300">
+                                    خصم {appliedCoupon.discountAmount.toFixed(2)} ر.س
+                                  </p>
+                                </div>
+                              </div>
+                              <Button
+                                type="button"
+                                variant="ghost"
+                                size="sm"
+                                onClick={handleRemoveCoupon}
+                                className="text-xs"
+                              >
+                                إزالة
+                              </Button>
+                            </div>
                           </div>
                         )}
                       </div>

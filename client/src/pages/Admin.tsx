@@ -11,6 +11,8 @@ import {
   Users,
   Star,
   AlertCircle,
+  Ticket,
+  FileText,
 } from "lucide-react";
 import { Link, Redirect } from "wouter";
 
@@ -171,6 +173,44 @@ export default function Admin() {
               <CardContent>
                 <Button variant="outline" className="w-full">
                   عرض المستخدمين
+                </Button>
+              </CardContent>
+            </Card>
+          </Link>
+
+          <Link href="/admin/coupons">
+            <Card className="cursor-pointer hover:shadow-lg transition-shadow">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Ticket className="w-5 h-5" />
+                  إدارة الكوبونات
+                </CardTitle>
+                <CardDescription>
+                  إنشاء وإدارة كوبونات الخصم
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <Button variant="outline" className="w-full">
+                  عرض الكوبونات
+                </Button>
+              </CardContent>
+            </Card>
+          </Link>
+          
+          <Link href="/admin/reports">
+            <Card className="cursor-pointer hover:shadow-lg transition-shadow">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <FileText className="w-5 h-5" />
+                  التقارير المالية
+                </CardTitle>
+                <CardDescription>
+                  تحليل شامل للإيرادات والأداء
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <Button variant="outline" className="w-full">
+                  عرض التقارير
                 </Button>
               </CardContent>
             </Card>
