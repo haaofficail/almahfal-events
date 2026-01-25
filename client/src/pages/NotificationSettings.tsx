@@ -4,27 +4,59 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
-import { toast } from "sonner";
-import { useState } from "react";
+import { useToast } from "@/contexts/ToastContext";
+import { useState, useEffect } from "react";
 import { Link } from "wouter";
-import { ArrowRight, Bell, Mail, MessageCircle, Save } from "lucide-react";
+import { ArrowRight, Bell, Mail, MessageCircle, Save, Smartphone, MessageSquare, Clock } from "lucide-react";
+import { trpc } from "@/lib/trpc";
 
 export default function NotificationSettings() {
   const { user } = useAuth();
-  const [settings, setSettings] = useState({
-    emailNotifications: true,
-    whatsappNotifications: false,
-    bookingNotifications: true,
-    paymentNotifications: true,
-    reminderNotifications: true,
-    marketingNotifications: false,
-    whatsappNumber: '',
+  const { success, error } = useToast();
+  const utils = trpc.useUtils();
+  
+  const { data: preferences, isLoading } = trpc.notifications.getMyPreferences.useQuery(undefined, {
+    enabled: !!user
+  });
+  
+  const updatePreferences = trpc.notifications.updateMyPreferences.useMutation({
+    onSuccess: () => {
+      success('تم الحفظ', 'تم حفظ إعدادات الإشعارات بنجاح');
+      utils.notifications.getMyPreferences.invalidate();
+    },
+    onError: () => {
+      error('خطأ', 'فشل حفظ الإعدادات');
+    },
   });
 
-  const handleSave = () => {
-    // TODO: حفظ الإعدادات في قاعدة البيانات
-    toast.success("تم حفظ إعدادات الإشعارات بنجاح");
+  const [localPrefs, setLocalPrefs] = useState(preferences);
+
+  useEffect(() => {
+    if (preferences && !localPrefs) {
+      setLocalPrefs(preferences);
+    }
+  }, [preferences]);
+
+  const handleToggle = (key: string, value: boolean) => {
+    setLocalPrefs((prev: any) => ({ ...prev, [key]: value }));
   };
+
+  const handleSave = () => {
+    if (!localPrefs) return;
+    const { id, userId, createdAt, updatedAt, ...updateData } = localPrefs as any;
+    updatePreferences.mutate(updateData);
+  };
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="animate-pulse space-y-4">
+          <div className="h-8 bg-muted rounded w-64"></div>
+          <div className="h-32 bg-muted rounded w-96"></div>
+        </div>
+      </div>
+    );
+  }
 
   if (!user) {
     return (
@@ -71,6 +103,26 @@ export default function NotificationSettings() {
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
+            {/* داخل التطبيق */}
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <Bell className="w-5 h-5 text-muted-foreground" />
+                <div>
+                  <Label htmlFor="in-app-notifications" className="text-base font-medium">
+                    داخل التطبيق
+                  </Label>
+                  <p className="text-sm text-muted-foreground">
+                    الإشعارات التي تظهر في أيقونة الجرس
+                  </p>
+                </div>
+              </div>
+              <Switch
+                id="in-app-notifications"
+                checked={localPrefs?.inAppEnabled}
+                onCheckedChange={(checked) => handleToggle('inAppEnabled', checked)}
+              />
+            </div>
+
             {/* البريد الإلكتروني */}
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
@@ -86,54 +138,69 @@ export default function NotificationSettings() {
               </div>
               <Switch
                 id="email-notifications"
-                checked={settings.emailNotifications}
-                onCheckedChange={(checked) =>
-                  setSettings({ ...settings, emailNotifications: checked })
-                }
+                checked={localPrefs?.emailEnabled}
+                onCheckedChange={(checked) => handleToggle('emailEnabled', checked)}
               />
             </div>
 
             {/* الواتساب */}
-            <div className="space-y-3">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <MessageCircle className="w-5 h-5 text-muted-foreground" />
-                  <div>
-                    <Label htmlFor="whatsapp-notifications" className="text-base font-medium">
-                      الواتساب
-                    </Label>
-                    <p className="text-sm text-muted-foreground">
-                      استلام الإشعارات عبر الواتساب
-                    </p>
-                  </div>
-                </div>
-                <Switch
-                  id="whatsapp-notifications"
-                  checked={settings.whatsappNotifications}
-                  onCheckedChange={(checked) =>
-                    setSettings({ ...settings, whatsappNotifications: checked })
-                  }
-                />
-              </div>
-              
-              {settings.whatsappNotifications && (
-                <div className="mr-8 space-y-2">
-                  <Label htmlFor="whatsapp-number">رقم الواتساب</Label>
-                  <Input
-                    id="whatsapp-number"
-                    type="tel"
-                    placeholder="+966 5X XXX XXXX"
-                    value={settings.whatsappNumber}
-                    onChange={(e) =>
-                      setSettings({ ...settings, whatsappNumber: e.target.value })
-                    }
-                    dir="ltr"
-                  />
-                  <p className="text-xs text-muted-foreground">
-                    يرجى إدخال رقم الواتساب بصيغة دولية (مثال: +966501234567)
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <MessageCircle className="w-5 h-5 text-muted-foreground" />
+                <div>
+                  <Label htmlFor="whatsapp-notifications" className="text-base font-medium">
+                    الواتساب
+                  </Label>
+                  <p className="text-sm text-muted-foreground">
+                    استلام الإشعارات عبر الواتساب
                   </p>
                 </div>
-              )}
+              </div>
+              <Switch
+                id="whatsapp-notifications"
+                checked={localPrefs?.whatsappEnabled}
+                onCheckedChange={(checked) => handleToggle('whatsappEnabled', checked)}
+              />
+            </div>
+
+            {/* Push Notifications */}
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <Smartphone className="w-5 h-5 text-muted-foreground" />
+                <div>
+                  <Label htmlFor="push-notifications" className="text-base font-medium">
+                    إشعارات المتصفح
+                  </Label>
+                  <p className="text-sm text-muted-foreground">
+                    استلام الإشعارات حتى عند إغلاق التطبيق
+                  </p>
+                </div>
+              </div>
+              <Switch
+                id="push-notifications"
+                checked={localPrefs?.pushEnabled}
+                onCheckedChange={(checked) => handleToggle('pushEnabled', checked)}
+              />
+            </div>
+
+            {/* SMS */}
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <MessageSquare className="w-5 h-5 text-muted-foreground" />
+                <div>
+                  <Label htmlFor="sms-notifications" className="text-base font-medium">
+                    الرسائل النصية (SMS)
+                  </Label>
+                  <p className="text-sm text-muted-foreground">
+                    استلام الإشعارات عبر الرسائل النصية
+                  </p>
+                </div>
+              </div>
+              <Switch
+                id="sms-notifications"
+                checked={localPrefs?.smsEnabled}
+                onCheckedChange={(checked) => handleToggle('smsEnabled', checked)}
+              />
             </div>
           </CardContent>
         </Card>
@@ -158,10 +225,8 @@ export default function NotificationSettings() {
               </div>
               <Switch
                 id="booking-notifications"
-                checked={settings.bookingNotifications}
-                onCheckedChange={(checked) =>
-                  setSettings({ ...settings, bookingNotifications: checked })
-                }
+                checked={localPrefs?.emailBookings}
+                onCheckedChange={(checked) => handleToggle('emailBookings', checked)}
               />
             </div>
 
@@ -176,10 +241,8 @@ export default function NotificationSettings() {
               </div>
               <Switch
                 id="payment-notifications"
-                checked={settings.paymentNotifications}
-                onCheckedChange={(checked) =>
-                  setSettings({ ...settings, paymentNotifications: checked })
-                }
+                checked={localPrefs?.emailPayments}
+                onCheckedChange={(checked) => handleToggle('emailPayments', checked)}
               />
             </div>
 
@@ -194,10 +257,8 @@ export default function NotificationSettings() {
               </div>
               <Switch
                 id="reminder-notifications"
-                checked={settings.reminderNotifications}
-                onCheckedChange={(checked) =>
-                  setSettings({ ...settings, reminderNotifications: checked })
-                }
+                checked={localPrefs?.emailReminders}
+                onCheckedChange={(checked) => handleToggle('emailReminders', checked)}
               />
             </div>
 
@@ -212,10 +273,8 @@ export default function NotificationSettings() {
               </div>
               <Switch
                 id="marketing-notifications"
-                checked={settings.marketingNotifications}
-                onCheckedChange={(checked) =>
-                  setSettings({ ...settings, marketingNotifications: checked })
-                }
+                checked={localPrefs?.emailPromotions}
+                onCheckedChange={(checked) => handleToggle('emailPromotions', checked)}
               />
             </div>
           </CardContent>
@@ -233,10 +292,20 @@ export default function NotificationSettings() {
         </Card>
 
         {/* زر الحفظ */}
-        <div className="flex justify-end">
-          <Button onClick={handleSave} size="lg">
+        <div className="flex justify-end gap-3">
+          <Button 
+            variant="outline" 
+            onClick={() => setLocalPrefs(preferences)}
+          >
+            إلغاء
+          </Button>
+          <Button 
+            onClick={handleSave} 
+            size="lg"
+            disabled={updatePreferences.isPending}
+          >
             <Save className="w-4 h-4 ml-2" />
-            حفظ الإعدادات
+            {updatePreferences.isPending ? 'جاري الحفظ...' : 'حفظ الإعدادات'}
           </Button>
         </div>
       </div>

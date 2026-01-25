@@ -25,7 +25,7 @@ export default function Dashboard() {
     enabled: !!user
   });
 
-  const { data: notifications = [] } = trpc.notifications.myNotifications.useQuery(undefined, {
+  const { data: notifications = [] } = trpc.notifications.getMyNotifications.useQuery(undefined, {
     enabled: !!user
   });
 

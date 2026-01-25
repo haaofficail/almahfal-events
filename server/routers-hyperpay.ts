@@ -104,7 +104,7 @@ export const hyperPayRouter = router({
             userId: ctx.user.id,
             title: "تم تأكيد الدفع",
             message: `تم تأكيد دفع الحجز #${input.bookingId} بنجاح`,
-            type: "payment",
+            type: "payment_success",
           });
         } else {
           await db.updatePaymentByTransactionId(input.checkoutId, {
@@ -178,7 +178,7 @@ export const hyperPayRouter = router({
             userId: booking.userId,
             title: "تم استرداد المبلغ",
             message: `تم استرداد ${input.amount.toFixed(2)} ر.س للحجز #${input.bookingId}`,
-            type: "payment",
+            type: "payment_success",
           });
 
           return {

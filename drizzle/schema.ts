@@ -156,21 +156,131 @@ export type Payment = typeof payments.$inferSelect;
 export type InsertPayment = typeof payments.$inferInsert;
 
 /**
- * Notifications table
+ * Notifications table - Enhanced for comprehensive notification system
  */
 export const notifications = mysqlTable("notifications", {
   id: int("id").autoincrement().primaryKey(),
   userId: int("userId").notNull(),
   title: varchar("title", { length: 200 }).notNull(),
   message: text("message").notNull(),
-  type: varchar("type", { length: 50 }).notNull(),
+  type: mysqlEnum("type", [
+    "booking_created", "booking_confirmed", "booking_cancelled", "booking_reminder",
+    "payment_success", "payment_failed", "payment_refund",
+    "review_request", "review_reply",
+    "promotion", "announcement", "system", "custom"
+  ]).notNull(),
+  priority: mysqlEnum("priority", ["low", "medium", "high", "urgent"]).default("medium").notNull(),
+  channels: text("channels"), // JSON: ["in_app", "email", "whatsapp", "push", "sms"]
   isRead: boolean("isRead").default(false).notNull(),
+  readAt: timestamp("readAt"),
   relatedId: int("relatedId"), // Related booking/payment ID
+  metadata: text("metadata"), // JSON for additional data
+  actionUrl: text("actionUrl"), // URL to navigate when clicked
+  imageUrl: text("imageUrl"), // Optional notification image
+  expiresAt: timestamp("expiresAt"), // Auto-delete after this date
   createdAt: timestamp("createdAt").defaultNow().notNull(),
 });
 
 export type Notification = typeof notifications.$inferSelect;
 export type InsertNotification = typeof notifications.$inferInsert;
+
+/**
+ * Notification Templates table - Reusable notification templates
+ */
+export const notificationTemplates = mysqlTable("notificationTemplates", {
+  id: int("id").autoincrement().primaryKey(),
+  name: varchar("name", { length: 100 }).notNull().unique(),
+  type: varchar("type", { length: 50 }).notNull(),
+  titleAr: varchar("titleAr", { length: 200 }).notNull(),
+  titleEn: varchar("titleEn", { length: 200 }),
+  bodyAr: text("bodyAr").notNull(),
+  bodyEn: text("bodyEn"),
+  emailSubject: varchar("emailSubject", { length: 200 }),
+  emailHtml: text("emailHtml"),
+  whatsappTemplate: text("whatsappTemplate"),
+  smsTemplate: text("smsTemplate"),
+  variables: text("variables"), // JSON array of variable names
+  isActive: boolean("isActive").default(true).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type NotificationTemplate = typeof notificationTemplates.$inferSelect;
+export type InsertNotificationTemplate = typeof notificationTemplates.$inferInsert;
+
+/**
+ * Notification Preferences table - User notification settings
+ */
+export const notificationPreferences = mysqlTable("notificationPreferences", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull().unique(),
+  // In-app notifications
+  inAppEnabled: boolean("inAppEnabled").default(true).notNull(),
+  inAppSound: boolean("inAppSound").default(true).notNull(),
+  // Email notifications
+  emailEnabled: boolean("emailEnabled").default(true).notNull(),
+  emailBookings: boolean("emailBookings").default(true).notNull(),
+  emailPayments: boolean("emailPayments").default(true).notNull(),
+  emailPromotions: boolean("emailPromotions").default(true).notNull(),
+  emailReminders: boolean("emailReminders").default(true).notNull(),
+  // WhatsApp notifications
+  whatsappEnabled: boolean("whatsappEnabled").default(true).notNull(),
+  whatsappBookings: boolean("whatsappBookings").default(true).notNull(),
+  whatsappReminders: boolean("whatsappReminders").default(true).notNull(),
+  // Push notifications
+  pushEnabled: boolean("pushEnabled").default(true).notNull(),
+  pushBookings: boolean("pushBookings").default(true).notNull(),
+  pushPromotions: boolean("pushPromotions").default(false).notNull(),
+  // SMS notifications
+  smsEnabled: boolean("smsEnabled").default(false).notNull(),
+  smsBookings: boolean("smsBookings").default(false).notNull(),
+  smsReminders: boolean("smsReminders").default(false).notNull(),
+  // Quiet hours
+  quietHoursEnabled: boolean("quietHoursEnabled").default(false).notNull(),
+  quietHoursStart: varchar("quietHoursStart", { length: 5 }), // HH:MM format
+  quietHoursEnd: varchar("quietHoursEnd", { length: 5 }), // HH:MM format
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type NotificationPreference = typeof notificationPreferences.$inferSelect;
+export type InsertNotificationPreference = typeof notificationPreferences.$inferInsert;
+
+/**
+ * Notification Logs table - Track all sent notifications
+ */
+export const notificationLogs = mysqlTable("notificationLogs", {
+  id: int("id").autoincrement().primaryKey(),
+  notificationId: int("notificationId"),
+  userId: int("userId").notNull(),
+  channel: mysqlEnum("channel", ["in_app", "email", "whatsapp", "push", "sms"]).notNull(),
+  status: mysqlEnum("status", ["pending", "sent", "delivered", "failed", "bounced"]).default("pending").notNull(),
+  recipient: varchar("recipient", { length: 320 }), // Email/phone number
+  errorMessage: text("errorMessage"),
+  sentAt: timestamp("sentAt"),
+  deliveredAt: timestamp("deliveredAt"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type NotificationLog = typeof notificationLogs.$inferSelect;
+export type InsertNotificationLog = typeof notificationLogs.$inferInsert;
+
+/**
+ * Push Subscriptions table - Store browser push notification subscriptions
+ */
+export const pushSubscriptions = mysqlTable("pushSubscriptions", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(),
+  endpoint: text("endpoint").notNull(),
+  keys: text("keys").notNull(), // JSON: {p256dh, auth}
+  userAgent: text("userAgent"),
+  isActive: boolean("isActive").default(true).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  lastUsedAt: timestamp("lastUsedAt").defaultNow().notNull(),
+});
+
+export type PushSubscription = typeof pushSubscriptions.$inferSelect;
+export type InsertPushSubscription = typeof pushSubscriptions.$inferInsert;
 
 /**
  * Coupons table for discount codes

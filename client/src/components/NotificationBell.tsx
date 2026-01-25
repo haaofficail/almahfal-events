@@ -14,7 +14,7 @@ import { ScrollArea } from "./ui/scroll-area";
 import { Link } from "wouter";
 
 export function NotificationBell() {
-  const { data: notifications = [], refetch } = trpc.notifications.myNotifications.useQuery();
+  const { data: notifications = [], refetch } = trpc.notifications.getMyNotifications.useQuery();
   const markAsRead = trpc.notifications.markAsRead.useMutation({
     onSuccess: () => {
       refetch();

@@ -16,6 +16,7 @@ import { referralsRouter } from "./routers-referrals";
 import { reportsRouter } from "./routers-reports";
 import { loyaltyRouter } from "./routers-loyalty";
 import { categoriesRouter } from "./routers-categories";
+import { notificationsRouter } from "./routers-notifications";
 
 // Admin procedure - يتحقق من أن المستخدم مسؤول
 const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
@@ -231,7 +232,7 @@ export const appRouter = router({
           userId: ctx.user.id,
           title: 'حجز جديد',
           message: 'تم إنشاء حجزك بنجاح. في انتظار التأكيد.',
-          type: 'booking',
+          type: 'booking_confirmed',
           relatedId: bookingId,
         });
         
@@ -278,7 +279,7 @@ export const appRouter = router({
               userId: ctx.user.id,
               title: 'تم إضافة نقاط الولاء',
               message: `تم إضافة ${pointsEarned} نقطة إلى حسابك من الحجز #${bookingId}`,
-              type: 'loyalty',
+              type: 'system',
             });
           }
         } catch (error) {
@@ -362,7 +363,7 @@ export const appRouter = router({
           userId: booking.userId,
           title: 'إلغاء حجز',
           message: `تم إلغاء حجزك بنجاح. ${refundMessage}`,
-          type: 'booking',
+          type: 'booking_confirmed',
           relatedId: input.id,
         });
         
@@ -470,7 +471,7 @@ export const appRouter = router({
           userId: booking.userId,
           title: 'تعديل حجز',
           message: `تم تعديل حجزك بنجاح. ${priceChangeMessage}`,
-          type: 'booking',
+          type: 'booking_confirmed',
           relatedId: input.id,
         });
         
@@ -502,7 +503,7 @@ export const appRouter = router({
           userId: booking.userId,
           title: 'تحديث حالة الحجز',
           message: `تم تحديث حالة حجزك إلى: ${input.status}`,
-          type: 'booking',
+          type: 'booking_confirmed',
           relatedId: input.id,
         });
         
@@ -555,7 +556,7 @@ export const appRouter = router({
             userId: ctx.user.id,
             title: 'تم إضافة نقاط الولاء',
             message: `تم إضافة ${pointsEarned} نقطة إلى حسابك لكتابة تقييم`,
-            type: 'loyalty',
+            type: 'system',
           });
         } catch (error) {
           console.error('[Loyalty] Failed to award points for review:', error);
@@ -623,30 +624,12 @@ export const appRouter = router({
           userId: ctx.user.id,
           title: 'دفع ناجح',
           message: 'تم استلام دفعتك بنجاح.',
-          type: 'payment',
+          type: 'payment_success',
           relatedId: paymentId,
         });
         
         return { success: true, paymentId, transactionId };
       }),
-  }),
-
-  notifications: router({
-    myNotifications: protectedProcedure.query(async ({ ctx }) => {
-      return await db.getUserNotifications(ctx.user.id);
-    }),
-    
-    markAsRead: protectedProcedure
-      .input(z.object({ id: z.number() }))
-      .mutation(async ({ input }) => {
-        await db.markNotificationAsRead(input.id);
-        return { success: true };
-      }),
-    
-    markAllAsRead: protectedProcedure.mutation(async ({ ctx }) => {
-      await db.markAllNotificationsAsRead(ctx.user.id);
-      return { success: true };
-    }),
   }),
 
   admin: router({
@@ -692,6 +675,9 @@ export const appRouter = router({
   
   // Categories router
   categories: categoriesRouter,
+  
+  // Notifications router
+  notifications: notificationsRouter,
 });
 
 export type AppRouter = typeof appRouter;

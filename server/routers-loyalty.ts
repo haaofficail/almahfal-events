@@ -74,7 +74,7 @@ export const loyaltyRouter = router({
           userId: ctx.user.id,
           title: "تم استبدال المكافأة",
           message: `تم استبدال ${result.reward.titleAr} بنجاح. رمز الاستخدام: ${result.code}`,
-          type: "loyalty",
+          type: "system",
         });
 
         return result;
@@ -201,7 +201,7 @@ export const loyaltyRouter = router({
         userId: input.userId,
         title: "تم إضافة نقاط",
         message: `تم إضافة ${input.points} نقطة إلى حسابك`,
-        type: "loyalty",
+        type: "system",
       });
 
       return { success: true };

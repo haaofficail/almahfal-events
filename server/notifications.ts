@@ -5,7 +5,11 @@ import { notifyOwner } from "./_core/notification";
 /**
  * أنواع الإشعارات المدعومة
  */
-export type NotificationType = 'booking' | 'payment' | 'review' | 'reminder' | 'system';
+export type NotificationType = 
+  | 'booking_created' | 'booking_confirmed' | 'booking_cancelled' | 'booking_reminder'
+  | 'payment_success' | 'payment_failed' | 'payment_refund'
+  | 'review_request' | 'review_reply'
+  | 'promotion' | 'announcement' | 'system' | 'custom';
 
 /**
  * قنوات الإشعارات
@@ -205,7 +209,7 @@ export async function notifyNewBooking(userId: number, bookingId: number, servic
   // إشعار العميل
   await createNotification({
     userId,
-    type: 'booking',
+    type: 'booking_created',
     title: 'تم إنشاء الحجز بنجاح',
     message: `تم إنشاء حجزك لخدمة "${serviceName}" بنجاح. سيتم مراجعته والرد عليك قريباً.`,
     relatedId: bookingId,
@@ -225,7 +229,7 @@ export async function notifyNewBooking(userId: number, bookingId: number, servic
 export async function notifyBookingConfirmed(userId: number, bookingId: number, serviceName: string, startDate: Date) {
   await createNotification({
     userId,
-    type: 'booking',
+    type: 'booking_created',
     title: 'تم تأكيد حجزك',
     message: `تم تأكيد حجزك (#${bookingId}) لخدمة "${serviceName}". موعد الحجز: ${startDate.toLocaleDateString('ar-SA')}`,
     relatedId: bookingId,
@@ -239,7 +243,7 @@ export async function notifyBookingConfirmed(userId: number, bookingId: number, 
 export async function notifyBookingCancelled(userId: number, bookingId: number, serviceName: string, reason?: string) {
   await createNotification({
     userId,
-    type: 'booking',
+    type: 'booking_created',
     title: 'تم إلغاء حجزك',
     message: `تم إلغاء حجزك (#${bookingId}) لخدمة "${serviceName}". ${reason ? `السبب: ${reason}` : ''}`,
     relatedId: bookingId,
@@ -253,7 +257,7 @@ export async function notifyBookingCancelled(userId: number, bookingId: number, 
 export async function notifyPaymentSuccess(userId: number, bookingId: number, amount: string, serviceName: string) {
   await createNotification({
     userId,
-    type: 'payment',
+    type: 'payment_success',
     title: 'تم الدفع بنجاح',
     message: `تم استلام دفعتك بمبلغ ${amount} ر.س لحجز خدمة "${serviceName}". شكراً لك!`,
     relatedId: bookingId,
@@ -275,7 +279,7 @@ export async function notifyBookingReminder(userId: number, bookingId: number, s
   
   await createNotification({
     userId,
-    type: 'reminder',
+    type: 'booking_reminder',
     title: 'تذكير بموعد حجزك',
     message: `تذكير: حجزك (#${bookingId}) لخدمة "${serviceName}" ${timeText} في ${startDate.toLocaleString('ar-SA')}`,
     relatedId: bookingId,
@@ -289,7 +293,7 @@ export async function notifyBookingReminder(userId: number, bookingId: number, s
 export async function notifyNewReview(userId: number, serviceId: number, serviceName: string, rating: number) {
   await createNotification({
     userId,
-    type: 'review',
+    type: 'review_request',
     title: 'شكراً على تقييمك',
     message: `شكراً لتقييمك (${rating} نجوم) لخدمة "${serviceName}". رأيك يهمنا!`,
     relatedId: serviceId,

@@ -81,14 +81,14 @@ export function registerOAuthRoutes(app: Express) {
             userId: referrerId,
             title: "مبروك! تم قبول إحالتك",
             message: `تم إضافة 100 نقطة إلى حسابك لإحالة صديق جديد`,
-            type: "loyalty",
+            type: "system",
           });
           
           await db.createNotification({
             userId: userData.userId,
             title: "مرحباً بك في المحفل!",
             message: `تم إضافة 50 نقطة ترحيبية إلى حسابك`,
-            type: "loyalty",
+            type: "system",
           });
         } catch (error) {
           console.error("[Referral] Failed to process referral rewards:", error);

@@ -78,6 +78,13 @@
       "when": 1769334146700,
       "tag": "0010_spotty_eddie_brock",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "5",
+      "when": 1769336270459,
+      "tag": "0011_smart_wiccan",
+      "breakpoints": true
     }
   ]
 }

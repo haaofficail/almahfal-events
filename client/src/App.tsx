@@ -26,6 +26,7 @@ import Referrals from "./pages/Referrals";
 import AdminRewards from "./pages/admin/Rewards";
 import AdminReferrals from "./pages/admin/ReferralsAdmin";
 import AdminCategories from "./pages/admin/Categories";
+import AdminNotifications from "./pages/AdminNotifications";
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
@@ -53,6 +54,7 @@ function Router() {
       <Route path="/admin/rewards" component={AdminRewards} />
           <Route path="/admin/referrals" component={AdminReferrals} />
           <Route path="/admin/categories" component={AdminCategories} />
+          <Route path="/admin/notifications" component={AdminNotifications} />
       <Route path="/booking/:id" component={BookingDetails} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
