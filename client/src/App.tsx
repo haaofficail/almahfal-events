@@ -10,6 +10,7 @@ import ServiceDetail from "./pages/ServiceDetail";
 import Booking from "./pages/Booking";
 import Payment from "./pages/Payment";
 import Dashboard from "./pages/Dashboard";
+import NotificationSettings from "./pages/NotificationSettings";
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
@@ -22,6 +23,7 @@ function Router() {
       <Route path="/booking/:id" component={Booking} />
       <Route path="/payment/:id" component={Payment} />
       <Route path="/dashboard" component={Dashboard} />
+      <Route path="/notifications/settings" component={NotificationSettings} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />

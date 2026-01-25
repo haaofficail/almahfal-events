@@ -2,6 +2,7 @@ import { useAuth } from "@/_core/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { NotificationBell } from "@/components/NotificationBell";
 import { trpc } from "@/lib/trpc";
 import { 
   Search, Calendar, CheckCircle, Star, 
@@ -59,6 +60,9 @@ export default function Home() {
                       لوحة التحكم
                     </Button>
                   </Link>
+                  <div className="text-primary-foreground">
+                    <NotificationBell />
+                  </div>
                   {user.role === 'admin' && (
                     <Link href="/admin">
                       <Button variant="secondary">
