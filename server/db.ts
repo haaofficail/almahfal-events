@@ -1,4 +1,4 @@
-import { eq, desc, and, gte, lte, like, or, sql, asc } from "drizzle-orm";
+import { eq, desc, and, gte, lte, like, or, sql, asc, not } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
 import { 
   InsertUser, users, 
@@ -297,34 +297,44 @@ export async function updateBooking(id: number, booking: Partial<InsertBooking>)
   await db.update(bookings).set(booking).where(eq(bookings.id, id));
 }
 
-export async function checkAvailability(serviceId: number, startDate: number, endDate: number) {
+export async function checkAvailability(
+  serviceId: number, 
+  startDate: number, 
+  endDate: number,
+  excludeBookingId?: number
+) {
   const db = await getDb();
   if (!db) return true;
   
-  const overlapping = await db.select().from(bookings)
-    .where(
+  const conditions = [
+    eq(bookings.serviceId, serviceId),
+    or(
+      eq(bookings.status, 'confirmed'),
+      eq(bookings.status, 'pending')
+    )!,
+    or(
       and(
-        eq(bookings.serviceId, serviceId),
-        or(
-          eq(bookings.status, 'confirmed'),
-          eq(bookings.status, 'pending')
-        )!,
-        or(
-          and(
-            lte(bookings.startDate, startDate),
-            gte(bookings.endDate, startDate)
-          )!,
-          and(
-            lte(bookings.startDate, endDate),
-            gte(bookings.endDate, endDate)
-          )!,
-          and(
-            gte(bookings.startDate, startDate),
-            lte(bookings.endDate, endDate)
-          )!
-        )!
+        lte(bookings.startDate, startDate),
+        gte(bookings.endDate, startDate)
+      )!,
+      and(
+        lte(bookings.startDate, endDate),
+        gte(bookings.endDate, endDate)
+      )!,
+      and(
+        gte(bookings.startDate, startDate),
+        lte(bookings.endDate, endDate)
       )!
-    );
+    )!
+  ];
+  
+  // إضافة شرط استثناء الحجز الحالي إذا كان موجوداً
+  if (excludeBookingId) {
+    conditions.push(not(eq(bookings.id, excludeBookingId)));
+  }
+  
+  const overlapping = await db.select().from(bookings)
+    .where(and(...conditions));
   
   return overlapping.length === 0;
 }

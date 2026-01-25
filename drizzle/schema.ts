@@ -98,6 +98,11 @@ export const bookings = mysqlTable("bookings", {
   paymentStatus: mysqlEnum("paymentStatus", ["pending", "paid", "refunded"]).default("pending").notNull(),
   notes: text("notes"),
   cancellationReason: text("cancellationReason"),
+  cancelledBy: int("cancelledBy"), // userId who cancelled
+  cancelledAt: timestamp("cancelledAt"),
+  refundAmount: decimal("refundAmount", { precision: 10, scale: 2 }),
+  refundStatus: mysqlEnum("refundStatus", ["none", "pending", "processed", "rejected"]).default("none").notNull(),
+  modificationHistory: text("modificationHistory"), // JSON string of changes
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
 });

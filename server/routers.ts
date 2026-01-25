@@ -293,28 +293,194 @@ export const appRouter = router({
         reason: z.string().optional(),
       }))
       .mutation(async ({ ctx, input }) => {
+        const { canCancelBooking, calculateRefundPercentage, addModificationRecord } = await import('./cancellationPolicies');
+        
         const booking = await db.getBookingById(input.id);
         if (!booking) {
-          throw new TRPCError({ code: 'NOT_FOUND', message: 'Booking not found' });
-        }
-        if (booking.userId !== ctx.user.id) {
-          throw new TRPCError({ code: 'FORBIDDEN', message: 'Access denied' });
+          throw new TRPCError({ code: 'NOT_FOUND', message: 'لم يتم العثور على الحجز' });
         }
         
+        // التحقق من الصلاحيات (المستخدم أو المسؤول)
+        const isOwner = booking.userId === ctx.user.id;
+        const isAdmin = ctx.user.role === 'admin';
+        
+        if (!isOwner && !isAdmin) {
+          throw new TRPCError({ code: 'FORBIDDEN', message: 'غير مصرح لك بإلغاء هذا الحجز' });
+        }
+        
+        // التحقق من إمكانية الإلغاء
+        const bookingStartDate = new Date(Number(booking.startDate));
+        const cancellationCheck = canCancelBooking(bookingStartDate, booking.status);
+        
+        if (!cancellationCheck.canCancel) {
+          throw new TRPCError({ 
+            code: 'BAD_REQUEST', 
+            message: cancellationCheck.reason || 'لا يمكن إلغاء هذا الحجز' 
+          });
+        }
+        
+        // حساب نسبة الاسترداد
+        const refundCalculation = calculateRefundPercentage(bookingStartDate);
+        const totalPrice = Number(booking.totalPrice);
+        const refundAmount = (totalPrice * refundCalculation.refundPercentage) / 100;
+        
+        // إضافة سجل التعديل
+        const modificationHistory = addModificationRecord(
+          booking.modificationHistory,
+          {
+            timestamp: Date.now(),
+            userId: ctx.user.id,
+            type: 'cancelled',
+            changes: [
+              { field: 'status', oldValue: booking.status, newValue: 'cancelled' },
+              { field: 'refundAmount', oldValue: 0, newValue: refundAmount },
+              { field: 'refundPercentage', oldValue: 0, newValue: refundCalculation.refundPercentage }
+            ],
+            reason: input.reason
+          }
+        );
+        
+        // تحديث الحجز
         await db.updateBooking(input.id, {
           status: 'cancelled',
           cancellationReason: input.reason,
+          cancelledBy: ctx.user.id,
+          cancelledAt: new Date(),
+          refundAmount: refundAmount.toString(),
+          refundStatus: refundAmount > 0 ? 'pending' : 'none',
+          modificationHistory,
         });
         
+        // إنشاء إشعار
+        const refundMessage = refundAmount > 0 
+          ? `سيتم استرداد ${refundCalculation.refundPercentage}% من المبلغ (${refundAmount.toFixed(2)} ريال)`
+          : 'لا يوجد استرداد بسبب سياسة الإلغاء';
+        
         await db.createNotification({
-          userId: ctx.user.id,
+          userId: booking.userId,
           title: 'إلغاء حجز',
-          message: 'تم إلغاء حجزك بنجاح.',
+          message: `تم إلغاء حجزك بنجاح. ${refundMessage}`,
           type: 'booking',
           relatedId: input.id,
         });
         
-        return { success: true };
+        // TODO: إرسال رسالة بريد إلكتروني وواتساب بتأكيد الإلغاء
+        
+        return { 
+          success: true, 
+          refundAmount,
+          refundPercentage: refundCalculation.refundPercentage,
+          policy: refundCalculation.policy
+        };
+      }),
+    
+    modify: protectedProcedure
+      .input(z.object({
+        id: z.number(),
+        startDate: z.number(),
+        endDate: z.number(),
+        reason: z.string().optional(),
+      }))
+      .mutation(async ({ ctx, input }) => {
+        const { canModifyBooking, addModificationRecord } = await import('./cancellationPolicies');
+        
+        const booking = await db.getBookingById(input.id);
+        if (!booking) {
+          throw new TRPCError({ code: 'NOT_FOUND', message: 'لم يتم العثور على الحجز' });
+        }
+        
+        // التحقق من الصلاحيات
+        const isOwner = booking.userId === ctx.user.id;
+        const isAdmin = ctx.user.role === 'admin';
+        
+        if (!isOwner && !isAdmin) {
+          throw new TRPCError({ code: 'FORBIDDEN', message: 'غير مصرح لك بتعديل هذا الحجز' });
+        }
+        
+        // التحقق من إمكانية التعديل
+        const bookingStartDate = new Date(Number(booking.startDate));
+        const modificationCheck = canModifyBooking(bookingStartDate, booking.status);
+        
+        if (!modificationCheck.canModify) {
+          throw new TRPCError({ 
+            code: 'BAD_REQUEST', 
+            message: modificationCheck.reason || 'لا يمكن تعديل هذا الحجز' 
+          });
+        }
+        
+        // التحقق من التوافر للتواريخ الجديدة
+        const available = await db.checkAvailability(
+          booking.serviceId, 
+          input.startDate, 
+          input.endDate,
+          input.id // استثناء الحجز الحالي
+        );
+        
+        if (!available) {
+          throw new TRPCError({ 
+            code: 'BAD_REQUEST', 
+            message: 'الخدمة غير متاحة في التواريخ الجديدة' 
+          });
+        }
+        
+        // حساب السعر الجديد
+        const service = await db.getServiceById(booking.serviceId);
+        if (!service) {
+          throw new TRPCError({ code: 'NOT_FOUND', message: 'لم يتم العثور على الخدمة' });
+        }
+        
+        const days = Math.ceil((input.endDate - input.startDate) / (1000 * 60 * 60 * 24));
+        const newTotalPrice = Number(service.pricePerDay) * days;
+        const priceDifference = newTotalPrice - Number(booking.totalPrice);
+        
+        // إضافة سجل التعديل
+        const modificationHistory = addModificationRecord(
+          booking.modificationHistory,
+          {
+            timestamp: Date.now(),
+            userId: ctx.user.id,
+            type: 'modified',
+            changes: [
+              { field: 'startDate', oldValue: Number(booking.startDate), newValue: input.startDate },
+              { field: 'endDate', oldValue: Number(booking.endDate), newValue: input.endDate },
+              { field: 'totalPrice', oldValue: Number(booking.totalPrice), newValue: newTotalPrice }
+            ],
+            reason: input.reason
+          }
+        );
+        
+        // تحديث الحجز
+        await db.updateBooking(input.id, {
+          startDate: input.startDate,
+          endDate: input.endDate,
+          totalPrice: newTotalPrice.toString(),
+          modificationHistory,
+        });
+        
+        // إنشاء إشعار
+        const priceChangeMessage = priceDifference > 0 
+          ? `زيادة في السعر: ${priceDifference.toFixed(2)} ريال`
+          : priceDifference < 0
+          ? `انخفاض في السعر: ${Math.abs(priceDifference).toFixed(2)} ريال`
+          : 'لا تغيير في السعر';
+        
+        await db.createNotification({
+          userId: booking.userId,
+          title: 'تعديل حجز',
+          message: `تم تعديل حجزك بنجاح. ${priceChangeMessage}`,
+          type: 'booking',
+          relatedId: input.id,
+        });
+        
+        // TODO: إرسال رسالة بريد إلكتروني وواتساب بتأكيد التعديل
+        
+        return { 
+          success: true, 
+          newTotalPrice,
+          priceDifference,
+          newStartDate: input.startDate,
+          newEndDate: input.endDate
+        };
       }),
     
     updateStatus: adminProcedure
