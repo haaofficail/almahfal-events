@@ -64,6 +64,74 @@ export async function createNotification(data: NotificationData) {
 }
 
 /**
+ * إرسال بريد إلكتروني مخصص
+ */
+export async function sendEmail(params: { to: string; subject: string; html: string }): Promise<boolean> {
+  try {
+    // TODO: تكامل مع خدمة البريد الإلكتروني (SendGrid, AWS SES, إلخ)
+    console.log("[Email] Sending email:", {
+      to: params.to,
+      subject: params.subject,
+    });
+    
+    // مثال على التكامل:
+    // const response = await fetch('https://api.sendgrid.com/v3/mail/send', {
+    //   method: 'POST',
+    //   headers: {
+    //     'Authorization': `Bearer ${process.env.SENDGRID_API_KEY}`,
+    //     'Content-Type': 'application/json',
+    //   },
+    //   body: JSON.stringify({
+    //     personalizations: [{ to: [{ email: params.to }] }],
+    //     from: { email: 'noreply@almahfal.com', name: 'منصة المحفل' },
+    //     subject: params.subject,
+    //     content: [{ type: 'text/html', value: params.html }],
+    //   }),
+    // });
+    // return response.ok;
+    
+    return true;
+  } catch (error) {
+    console.error("[Email] Error sending email:", error);
+    return false;
+  }
+}
+
+/**
+ * إرسال رسالة واتساب مخصصة
+ */
+export async function sendWhatsApp(params: { to: string; message: string }): Promise<boolean> {
+  try {
+    // TODO: تكامل مع WhatsApp Business API
+    console.log("[WhatsApp] Sending message:", {
+      to: params.to,
+      message: params.message.substring(0, 100) + '...',
+    });
+    
+    // مثال على التكامل:
+    // const response = await fetch(`https://graph.facebook.com/v18.0/${process.env.WHATSAPP_PHONE_NUMBER_ID}/messages`, {
+    //   method: 'POST',
+    //   headers: {
+    //     'Authorization': `Bearer ${process.env.WHATSAPP_ACCESS_TOKEN}`,
+    //     'Content-Type': 'application/json',
+    //   },
+    //   body: JSON.stringify({
+    //     messaging_product: 'whatsapp',
+    //     to: params.to,
+    //     type: 'text',
+    //     text: { body: params.message },
+    //   }),
+    // });
+    // return response.ok;
+    
+    return true;
+  } catch (error) {
+    console.error("[WhatsApp] Error sending message:", error);
+    return false;
+  }
+}
+
+/**
  * إرسال إشعار عبر البريد الإلكتروني
  */
 async function sendEmailNotification(data: NotificationData) {

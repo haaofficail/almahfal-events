@@ -4,6 +4,8 @@ import { systemRouter } from "./_core/systemRouter";
 import { publicProcedure, router, protectedProcedure } from "./_core/trpc";
 import * as notificationService from "./notifications";
 import * as db from "./db";
+import { sendAllBookingConfirmations } from "./bookingMessages";
+import { ENV } from "./_core/env";
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 
@@ -183,17 +185,34 @@ export const appRouter = router({
         return await db.getUserBookings(ctx.user.id, input?.status);
       }),
     
-    getById: protectedProcedure
+    getById: publicProcedure
       .input(z.object({ id: z.number() }))
-      .query(async ({ ctx, input }) => {
+      .query(async ({ input }) => {
         const booking = await db.getBookingById(input.id);
         if (!booking) {
           throw new TRPCError({ code: 'NOT_FOUND', message: 'Booking not found' });
         }
-        if (booking.userId !== ctx.user.id && ctx.user.role !== 'admin') {
-          throw new TRPCError({ code: 'FORBIDDEN', message: 'Access denied' });
+        
+        // جلب معلومات الخدمة
+        const service = await db.getServiceById(booking.serviceId);
+        if (!service) {
+          throw new TRPCError({ code: 'NOT_FOUND', message: 'Service not found' });
         }
-        return booking;
+        
+        // جلب معلومات المستخدم
+        const user = await db.getUserById(booking.userId);
+        
+        return {
+          ...booking,
+          serviceName: service.title,
+          serviceDescription: service.description,
+          serviceCity: service.city,
+          customerName: user?.name || 'غير متوفر',
+          customerEmail: user?.email || 'غير متوفر',
+          customerPhone: user?.email || 'غير متوفر', // TODO: إضافة حقل الهاتف للمستخدم
+          guests: 1, // TODO: إضافة حقل guests في schema
+          paymentStatus: 'paid' as const, // TODO: إضافة حقل paymentStatus في schema
+        };
       }),
     
     checkAvailability: publicProcedure
@@ -240,6 +259,30 @@ export const appRouter = router({
           type: 'booking',
           relatedId: bookingId,
         });
+        
+        // إرسال رسائل تأكيد الحجز (بريد + واتساب)
+        try {
+          const service = await db.getServiceById(input.serviceId);
+          if (service) {
+            const bookingUrl = `https://almahfal.com/booking/${bookingId}`;
+            
+            await sendAllBookingConfirmations({
+              bookingId,
+              customerName: ctx.user.name || 'عزيزي العميل',
+              customerEmail: ctx.user.email || '',
+              customerPhone: ctx.user.email || undefined, // TODO: إضافة حقل الهاتف
+              serviceName: service.title,
+              startDate: new Date(input.startDate),
+              endDate: new Date(input.endDate),
+              guests: 1, // TODO: إضافة guests في input
+              totalPrice: Number(input.totalPrice),
+              bookingUrl,
+            });
+          }
+        } catch (error) {
+          console.error('[Booking] Failed to send confirmation messages:', error);
+          // لا نفشل الحجز إذا فشل إرسال الرسائل
+        }
         
         return { success: true, bookingId };
       }),
