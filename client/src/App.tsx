@@ -19,6 +19,8 @@ import AdminUsers from "./pages/AdminUsers";
 import AdminCoupons from "./pages/admin/Coupons";
 import AdminReports from "./pages/admin/Reports";
 import CustomerProfile from "./pages/admin/CustomerProfile";
+import Loyalty from "./pages/Loyalty";
+import AdminRewards from "./pages/admin/Rewards";
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
@@ -38,7 +40,9 @@ function Router() {
       <Route path="/admin/users" component={AdminUsers} />
       <Route path="/admin/coupons" component={AdminCoupons} />
       <Route path="/admin/reports" component={AdminReports} />
-      <Route path="/admin/customer/:id" component={CustomerProfile} />
+      <Route path="/admin/customer/:userId" component={CustomerProfile} />
+      <Route path="/loyalty" component={Loyalty} />
+      <Route path="/admin/rewards" component={AdminRewards} />
       <Route path="/booking/:id" component={BookingDetails} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}

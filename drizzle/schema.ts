@@ -242,3 +242,74 @@ export const bookingAddons = mysqlTable("bookingAddons", {
 
 export type BookingAddon = typeof bookingAddons.$inferSelect;
 export type InsertBookingAddon = typeof bookingAddons.$inferInsert;
+
+/**
+ * Loyalty Points table - tracks user points balance
+ */
+export const loyaltyPoints = mysqlTable("loyaltyPoints", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull().unique(),
+  points: int("points").default(0).notNull(),
+  lifetimePoints: int("lifetimePoints").default(0).notNull(), // Total points earned ever
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type LoyaltyPoints = typeof loyaltyPoints.$inferSelect;
+export type InsertLoyaltyPoints = typeof loyaltyPoints.$inferInsert;
+
+/**
+ * Loyalty Transactions table - tracks all point movements
+ */
+export const loyaltyTransactions = mysqlTable("loyaltyTransactions", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(),
+  points: int("points").notNull(), // Positive for earning, negative for spending
+  type: mysqlEnum("type", ["earn", "redeem", "expire", "admin_adjust"]).notNull(),
+  source: varchar("source", { length: 100 }).notNull(), // 'booking', 'review', 'referral', 'reward', 'admin'
+  referenceId: int("referenceId"), // booking_id, review_id, reward_id, etc.
+  description: text("description"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type LoyaltyTransaction = typeof loyaltyTransactions.$inferSelect;
+export type InsertLoyaltyTransaction = typeof loyaltyTransactions.$inferInsert;
+
+/**
+ * Rewards table - defines available rewards
+ */
+export const rewards = mysqlTable("rewards", {
+  id: int("id").autoincrement().primaryKey(),
+  title: varchar("title", { length: 200 }).notNull(),
+  titleAr: varchar("titleAr", { length: 200 }).notNull(),
+  description: text("description"),
+  pointsCost: int("pointsCost").notNull(),
+  rewardType: mysqlEnum("rewardType", ["discount_percentage", "discount_fixed", "free_service", "upgrade"]).notNull(),
+  rewardValue: varchar("rewardValue", { length: 100 }).notNull(), // '10' for 10%, '50' for 50 SAR, service_id for free service
+  minTierLevel: mysqlEnum("minTierLevel", ["bronze", "silver", "gold", "platinum"]).default("bronze"),
+  isActive: boolean("isActive").default(true).notNull(),
+  expiryDays: int("expiryDays"), // Days until reward expires after redemption
+  usageLimit: int("usageLimit"), // How many times can be used (null = unlimited)
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type Reward = typeof rewards.$inferSelect;
+export type InsertReward = typeof rewards.$inferInsert;
+
+/**
+ * User Rewards table - tracks redeemed rewards
+ */
+export const userRewards = mysqlTable("userRewards", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(),
+  rewardId: int("rewardId").notNull(),
+  code: varchar("code", { length: 50 }).notNull().unique(), // Unique redemption code
+  status: mysqlEnum("status", ["active", "used", "expired"]).default("active").notNull(),
+  usedAt: timestamp("usedAt"),
+  expiresAt: timestamp("expiresAt"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type UserReward = typeof userRewards.$inferSelect;
+export type InsertUserReward = typeof userRewards.$inferInsert;

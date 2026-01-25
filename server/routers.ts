@@ -13,6 +13,7 @@ import { reportsRouter } from "./routers-reports";
 import { customerRouter } from "./routers-customer";
 import { addonsRouter } from "./routers-addons";
 import { hyperPayRouter } from "./routers-hyperpay";
+import { loyaltyRouter } from "./routers-loyalty";
 
 // Admin procedure - يتحقق من أن المستخدم مسؤول
 const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
@@ -302,6 +303,33 @@ export const appRouter = router({
           // لا نفشل الحجز إذا فشل إرسال الرسائل
         }
         
+        // Award loyalty points for booking
+        try {
+          const dbLoyalty = await import('./db-loyalty');
+          const pointsEarned = dbLoyalty.calculateBookingPoints(Number(input.totalPrice));
+          
+          if (pointsEarned > 0) {
+            await dbLoyalty.addLoyaltyPoints({
+              userId: ctx.user.id,
+              points: pointsEarned,
+              source: 'booking',
+              referenceId: bookingId,
+              description: `نقاط الحجز #${bookingId}`,
+            });
+            
+            // Send notification
+            await db.createNotification({
+              userId: ctx.user.id,
+              title: 'تم إضافة نقاط الولاء',
+              message: `تم إضافة ${pointsEarned} نقطة إلى حسابك من الحجز #${bookingId}`,
+              type: 'loyalty',
+            });
+          }
+        } catch (error) {
+          console.error('[Loyalty] Failed to award points:', error);
+          // لا نفشل الحجز إذا فشل إضافة النقاط
+        }
+        
         return { success: true, bookingId };
       }),
     
@@ -548,10 +576,36 @@ export const appRouter = router({
         comment: z.string().optional(),
       }))
       .mutation(async ({ ctx, input }) => {
-        return await db.createReview({
+        const result = await db.createReview({
           ...input,
           userId: ctx.user.id,
         });
+        
+        // Award loyalty points for review
+        try {
+          const dbLoyalty = await import('./db-loyalty');
+          const pointsEarned = 50; // Fixed points for writing a review
+          
+          await dbLoyalty.addLoyaltyPoints({
+            userId: ctx.user.id,
+            points: pointsEarned,
+            source: 'review',
+            referenceId: Number((result as any).insertId || 0),
+            description: `نقاط كتابة تقييم`,
+          });
+          
+          // Send notification
+          await db.createNotification({
+            userId: ctx.user.id,
+            title: 'تم إضافة نقاط الولاء',
+            message: `تم إضافة ${pointsEarned} نقطة إلى حسابك لكتابة تقييم`,
+            type: 'loyalty',
+          });
+        } catch (error) {
+          console.error('[Loyalty] Failed to award points for review:', error);
+        }
+        
+        return result;
       }),
     
     addResponse: adminProcedure
@@ -673,6 +727,9 @@ export const appRouter = router({
   
   // HyperPay router
   hyperPay: hyperPayRouter,
+  
+  // Loyalty router
+  loyalty: loyaltyRouter,
 });
 
 export type AppRouter = typeof appRouter;

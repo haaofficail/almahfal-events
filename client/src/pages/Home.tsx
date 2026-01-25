@@ -60,6 +60,11 @@ export default function Home() {
                       لوحة التحكم
                     </Button>
                   </Link>
+                  <Link href="/loyalty">
+                    <Button variant="ghost" className="text-primary-foreground hover:bg-primary-foreground/10">
+                      برنامج الولاء
+                    </Button>
+                  </Link>
                   <div className="text-primary-foreground">
                     <NotificationBell />
                   </div>
