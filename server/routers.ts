@@ -9,10 +9,11 @@ import { ENV } from "./_core/env";
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 import { couponsRouter } from "./routers-coupons";
-import { reportsRouter } from "./routers-reports";
 import { customerRouter } from "./routers-customer";
 import { addonsRouter } from "./routers-addons";
 import { hyperPayRouter } from "./routers-hyperpay";
+import { referralsRouter } from "./routers-referrals";
+import { reportsRouter } from "./routers-reports";
 import { loyaltyRouter } from "./routers-loyalty";
 
 // Admin procedure - يتحقق من أن المستخدم مسؤول
@@ -727,6 +728,9 @@ export const appRouter = router({
   
   // HyperPay router
   hyperPay: hyperPayRouter,
+  
+  // Referrals router
+  referrals: referralsRouter,
   
   // Loyalty router
   loyalty: loyaltyRouter,

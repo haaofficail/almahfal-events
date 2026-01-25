@@ -65,6 +65,11 @@ export default function Home() {
                       برنامج الولاء
                     </Button>
                   </Link>
+                  <Link href="/referrals">
+                    <Button variant="ghost" className="text-primary-foreground hover:bg-primary-foreground/10">
+                      أحِل صديق
+                    </Button>
+                  </Link>
                   <div className="text-primary-foreground">
                     <NotificationBell />
                   </div>

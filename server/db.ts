@@ -26,7 +26,7 @@ export async function getDb() {
   return _db;
 }
 
-export async function upsertUser(user: InsertUser): Promise<void> {
+export async function upsertUser(user: InsertUser): Promise<{ userId: number; isNewUser: boolean }> {
   if (!user.openId) {
     throw new Error("User openId is required for upsert");
   }
@@ -34,8 +34,12 @@ export async function upsertUser(user: InsertUser): Promise<void> {
   const db = await getDb();
   if (!db) {
     console.warn("[Database] Cannot upsert user: database not available");
-    return;
+    throw new Error("Database not available");
   }
+  
+  // Check if user exists
+  const [existingUser] = await db.select({ id: users.id }).from(users).where(eq(users.openId, user.openId)).limit(1);
+  const isNewUser = !existingUser;
 
   try {
     const values: InsertUser = {
@@ -76,9 +80,22 @@ export async function upsertUser(user: InsertUser): Promise<void> {
       updateSet.lastSignedIn = new Date();
     }
 
+    // Handle referredBy field
+    if (user.referredBy !== undefined && isNewUser) {
+      values.referredBy = user.referredBy;
+    }
+    
     await db.insert(users).values(values).onDuplicateKeyUpdate({
       set: updateSet,
     });
+    
+    // Get user ID
+    const [userData] = await db.select({ id: users.id }).from(users).where(eq(users.openId, user.openId)).limit(1);
+    
+    return {
+      userId: userData.id,
+      isNewUser,
+    };
   } catch (error) {
     console.error("[Database] Failed to upsert user:", error);
     throw error;

@@ -14,6 +14,7 @@ import {
   Ticket,
   FileText,
   Gift,
+  UserPlus,
 } from "lucide-react";
 import { Link, Redirect } from "wouter";
 
@@ -231,6 +232,25 @@ export default function Admin() {
               <CardContent>
                 <Button variant="outline" className="w-full">
                   عرض المكافآت
+                </Button>
+              </CardContent>
+            </Card>
+          </Link>
+
+          <Link href="/admin/referrals">
+            <Card className="cursor-pointer hover:shadow-lg transition-shadow">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <UserPlus className="w-5 h-5" />
+                  برنامج الإحالات
+                </CardTitle>
+                <CardDescription>
+                  متابعة إحالة الأصدقاء
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <Button variant="outline" className="w-full">
+                  عرض الإحالات
                 </Button>
               </CardContent>
             </Card>

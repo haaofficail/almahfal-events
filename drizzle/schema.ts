@@ -12,6 +12,8 @@ export const users = mysqlTable("users", {
   avatar: text("avatar"),
   loginMethod: varchar("loginMethod", { length: 64 }),
   role: mysqlEnum("role", ["user", "admin"]).default("user").notNull(),
+  referralCode: varchar("referralCode", { length: 20 }).unique(),
+  referredBy: int("referredBy"),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
   lastSignedIn: timestamp("lastSignedIn").defaultNow().notNull(),
@@ -313,3 +315,19 @@ export const userRewards = mysqlTable("userRewards", {
 
 export type UserReward = typeof userRewards.$inferSelect;
 export type InsertUserReward = typeof userRewards.$inferInsert;
+
+/**
+ * Referrals table for tracking friend referrals
+ */
+export const referrals = mysqlTable("referrals", {
+  id: int("id").autoincrement().primaryKey(),
+  referrerId: int("referrerId").notNull(), // User who sent the referral
+  referredUserId: int("referredUserId").notNull(), // User who signed up
+  status: mysqlEnum("status", ["pending", "completed", "rewarded"]).default("pending").notNull(),
+  rewardGiven: boolean("rewardGiven").default(false).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  completedAt: timestamp("completedAt"),
+});
+
+export type Referral = typeof referrals.$inferSelect;
+export type InsertReferral = typeof referrals.$inferInsert;
