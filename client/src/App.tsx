@@ -5,7 +5,9 @@ import BookingDetails from "@/pages/BookingDetails";
 import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
-import Home from "./pages/Home";
+import Home from "@/pages/Home";
+import About from "@/pages/About";
+import Gallery from "@/pages/Gallery";
 import Services from "./pages/Services";
 import ServiceDetail from "./pages/ServiceDetail";
 import Booking from "./pages/Booking";
@@ -28,7 +30,9 @@ function Router() {
   // make sure to consider if you need authentication for certain routes
   return (
     <Switch>
-      <Route path={"/"} component={Home} />
+        <Route path="/" component={Home} />
+        <Route path="/about" component={About} />
+        <Route path="/gallery" component={Gallery} />
       <Route path="/services" component={Services} />
       <Route path="/search" component={Services} />
       <Route path="/service/:id" component={ServiceDetail} />

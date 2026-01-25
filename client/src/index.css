@@ -43,40 +43,40 @@
 }
 
 :root {
-  /* Saudi-themed colors */
-  --primary: oklch(0.35 0.08 158); /* #1a5632 أخضر داكن */
-  --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.70 0.08 75); /* #c9a961 ذهبي */
-  --secondary-foreground: oklch(0.235 0.015 65);
-  --muted: oklch(0.60 0.04 55); /* #8b7355 بني فاتح */
-  --muted-foreground: oklch(0.45 0.015 65);
-  --accent: oklch(0.70 0.08 75); /* #c9a961 ذهبي */
-  --accent-foreground: oklch(0.235 0.015 65);
-  --radius: 0.65rem;
-  --background: oklch(0.975 0.008 75); /* #faf8f5 بيج فاتح */
-  --foreground: oklch(0.235 0.015 65); /* #2d2d2d رمادي داكن */
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.235 0.015 65);
+  /* Mahfal® Luxury Brand Colors - #7F011A (Burgundy) */
+  --primary: oklch(0.30 0.18 15); /* #7F011A عنابي خمري غامق */
+  --primary-foreground: oklch(1 0 0); /* White */
+  --secondary: oklch(0.98 0.005 75); /* Off-white */
+  --secondary-foreground: oklch(0.20 0.01 0); /* Dark text */
+  --muted: oklch(0.95 0.005 75); /* Light gray */
+  --muted-foreground: oklch(0.50 0.01 0); /* Medium gray */
+  --accent: oklch(0.70 0.12 85); /* Gold accent #D4AF37 */
+  --accent-foreground: oklch(0.20 0.01 0);
+  --radius: 0.25rem; /* Minimal radius for luxury feel */
+  --background: oklch(0.98 0.005 75); /* Off-white background - يغلب */
+  --foreground: oklch(0.20 0.01 0); /* Dark text */
+  --card: oklch(1 0 0); /* Pure white cards */
+  --card-foreground: oklch(0.20 0.01 0);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.235 0.015 65);
+  --popover-foreground: oklch(0.20 0.01 0);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(0.90 0.008 75);
-  --input: oklch(0.90 0.008 75);
-  --ring: oklch(0.35 0.08 158);
-  --sidebar-primary: oklch(0.35 0.08 158);
+  --border: oklch(0.92 0.005 75); /* Subtle border */
+  --input: oklch(0.92 0.005 75);
+  --ring: oklch(0.30 0.18 15); /* Burgundy ring */
+  --sidebar-primary: oklch(0.30 0.18 15);
   --sidebar-primary-foreground: oklch(1 0 0);
   --sidebar: oklch(1 0 0);
-  --sidebar-foreground: oklch(0.235 0.015 65);
-  --sidebar-accent: oklch(0.967 0.001 286.375);
-  --sidebar-accent-foreground: oklch(0.141 0.005 285.823);
-  --sidebar-border: oklch(0.92 0.004 286.32);
-  --sidebar-ring: oklch(0.35 0.08 158);
-  --chart-1: oklch(0.70 0.08 75);
-  --chart-2: oklch(0.35 0.08 158);
-  --chart-3: oklch(0.60 0.04 55);
-  --chart-4: oklch(0.50 0.08 158);
-  --chart-5: oklch(0.80 0.08 75);
+  --sidebar-foreground: oklch(0.20 0.01 0);
+  --sidebar-accent: oklch(0.98 0.005 75);
+  --sidebar-accent-foreground: oklch(0.20 0.01 0);
+  --sidebar-border: oklch(0.92 0.005 75);
+  --sidebar-ring: oklch(0.30 0.18 15);
+  --chart-1: oklch(0.30 0.18 15);
+  --chart-2: oklch(0.70 0.12 85);
+  --chart-3: oklch(0.50 0.10 15);
+  --chart-4: oklch(0.40 0.15 15);
+  --chart-5: oklch(0.60 0.10 85);
 }
 
 .dark {
