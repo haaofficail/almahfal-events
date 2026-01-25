@@ -28,7 +28,7 @@ export default function Home() {
         <div className="container">
           <div className="flex items-center justify-between h-16">
             <Link href="/">
-              <span className="text-lg font-semibold tracking-tight">محفل</span>
+              <img src="/logo.png" alt="محفل" className="h-10 w-auto" />
             </Link>
             
             {user && (
@@ -159,7 +159,7 @@ export default function Home() {
       <footer className="py-8 border-t border-border/50">
         <div className="container">
           <div className="flex items-center justify-between">
-            <span className="text-sm font-medium">محفل</span>
+            <img src="/logo.png" alt="محفل" className="h-8 w-auto" />
             <span className="text-sm text-muted-foreground">© 2026</span>
           </div>
         </div>
