@@ -6,13 +6,20 @@ import { trpc } from "@/lib/trpc";
 import { 
   Calendar, CreditCard, Star, Bell, User, 
   ArrowRight, CheckCircle, Clock, XCircle,
-  Home, LogOut
+  Home, LogOut, Edit, Ban
 } from "lucide-react";
 import { Link } from "wouter";
 import { getLoginUrl } from "@/const";
+import { CancelBookingDialog } from "@/components/CancelBookingDialog";
+import { ModifyBookingDialog } from "@/components/ModifyBookingDialog";
+import { useState } from "react";
+import { toast } from "sonner";
 
 export default function Dashboard() {
   const { user, logout } = useAuth();
+  const [cancelDialogOpen, setCancelDialogOpen] = useState(false);
+  const [modifyDialogOpen, setModifyDialogOpen] = useState(false);
+  const [selectedBooking, setSelectedBooking] = useState<any>(null);
 
   const { data: bookings = [] } = trpc.bookings.myBookings.useQuery(undefined, {
     enabled: !!user
@@ -21,6 +28,44 @@ export default function Dashboard() {
   const { data: notifications = [] } = trpc.notifications.myNotifications.useQuery(undefined, {
     enabled: !!user
   });
+
+  const utils = trpc.useUtils();
+  const cancelMutation = trpc.bookings.cancel.useMutation({
+    onSuccess: () => {
+      toast.success("تم إلغاء الحجز بنجاح");
+      utils.bookings.myBookings.invalidate();
+    },
+    onError: (error) => {
+      toast.error("فشل إلغاء الحجز: " + error.message);
+    }
+  });
+
+  const modifyMutation = trpc.bookings.modify.useMutation({
+    onSuccess: () => {
+      toast.success("تم تعديل الحجز بنجاح");
+      utils.bookings.myBookings.invalidate();
+    },
+    onError: (error) => {
+      toast.error("فشل تعديل الحجز: " + error.message);
+    }
+  });
+
+  const handleCancelBooking = async (reason: string) => {
+    if (!selectedBooking) return;
+    await cancelMutation.mutateAsync({
+      id: selectedBooking.id,
+      reason
+    });
+  };
+
+  const handleModifyBooking = async (newStartDate: number, newEndDate: number) => {
+    if (!selectedBooking) return;
+    await modifyMutation.mutateAsync({
+      id: selectedBooking.id,
+      startDate: newStartDate,
+      endDate: newEndDate
+    });
+  };
 
   if (!user) {
     return (
@@ -228,6 +273,32 @@ export default function Dashboard() {
                             </Button>
                           </Link>
                         )}
+                        {(booking.status === 'pending' || booking.status === 'confirmed') && (
+                          <>
+                            <Button 
+                              variant="outline" 
+                              size="sm"
+                              onClick={() => {
+                                setSelectedBooking(booking);
+                                setModifyDialogOpen(true);
+                              }}
+                            >
+                              <Edit className="w-4 h-4 ml-2" />
+                              تعديل التواريخ
+                            </Button>
+                            <Button 
+                              variant="destructive" 
+                              size="sm"
+                              onClick={() => {
+                                setSelectedBooking(booking);
+                                setCancelDialogOpen(true);
+                              }}
+                            >
+                              <Ban className="w-4 h-4 ml-2" />
+                              إلغاء الحجز
+                            </Button>
+                          </>
+                        )}
                       </div>
                     </div>
                   </CardContent>
@@ -284,6 +355,26 @@ export default function Dashboard() {
           </TabsContent>
         </Tabs>
       </div>
+
+      {/* Cancel Dialog */}
+      {selectedBooking && (
+        <CancelBookingDialog
+          open={cancelDialogOpen}
+          onOpenChange={setCancelDialogOpen}
+          booking={selectedBooking}
+          onConfirm={handleCancelBooking}
+        />
+      )}
+
+      {/* Modify Dialog */}
+      {selectedBooking && (
+        <ModifyBookingDialog
+          open={modifyDialogOpen}
+          onOpenChange={setModifyDialogOpen}
+          booking={selectedBooking}
+          onConfirm={handleModifyBooking}
+        />
+      )}
     </div>
   );
 }

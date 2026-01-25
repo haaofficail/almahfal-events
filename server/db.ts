@@ -311,21 +311,21 @@ export async function checkAvailability(
     or(
       eq(bookings.status, 'confirmed'),
       eq(bookings.status, 'pending')
-    )!,
+    ),
     or(
       and(
         lte(bookings.startDate, startDate),
         gte(bookings.endDate, startDate)
-      )!,
+      ),
       and(
         lte(bookings.startDate, endDate),
         gte(bookings.endDate, endDate)
-      )!,
+      ),
       and(
         gte(bookings.startDate, startDate),
         lte(bookings.endDate, endDate)
-      )!
-    )!
+      )
+    )
   ];
   
   // إضافة شرط استثناء الحجز الحالي إذا كان موجوداً
