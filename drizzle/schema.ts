@@ -473,3 +473,53 @@ export const serviceTags = mysqlTable("serviceTags", {
 
 export type ServiceTag = typeof serviceTags.$inferSelect;
 export type InsertServiceTag = typeof serviceTags.$inferInsert;
+
+
+/**
+ * Conversations table - tracks chat conversations between users
+ */
+export const conversations = mysqlTable("conversations", {
+  id: int("id").autoincrement().primaryKey(),
+  serviceId: int("serviceId"), // Optional: link to specific service
+  bookingId: int("bookingId"), // Optional: link to specific booking
+  participant1Id: int("participant1Id").notNull(), // First user (usually customer)
+  participant2Id: int("participant2Id").notNull(), // Second user (usually provider/admin)
+  lastMessageAt: timestamp("lastMessageAt"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().notNull(),
+});
+
+export type Conversation = typeof conversations.$inferSelect;
+export type InsertConversation = typeof conversations.$inferInsert;
+
+/**
+ * Messages table - stores individual messages in conversations
+ */
+export const messages = mysqlTable("messages", {
+  id: int("id").autoincrement().primaryKey(),
+  conversationId: int("conversationId").notNull(),
+  senderId: int("senderId").notNull(),
+  content: text("content").notNull(),
+  type: mysqlEnum("type", ["text", "image", "file"]).default("text").notNull(),
+  fileUrl: varchar("fileUrl", { length: 500 }), // For images/files
+  fileName: varchar("fileName", { length: 255 }), // Original file name
+  isRead: boolean("isRead").default(false).notNull(),
+  readAt: timestamp("readAt"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type Message = typeof messages.$inferSelect;
+export type InsertMessage = typeof messages.$inferInsert;
+
+/**
+ * User Online Status table - tracks if users are currently online
+ */
+export const userOnlineStatus = mysqlTable("userOnlineStatus", {
+  userId: int("userId").primaryKey().notNull(),
+  isOnline: boolean("isOnline").default(false).notNull(),
+  lastSeenAt: timestamp("lastSeenAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().notNull(),
+});
+
+export type UserOnlineStatus = typeof userOnlineStatus.$inferSelect;
+export type InsertUserOnlineStatus = typeof userOnlineStatus.$inferInsert;

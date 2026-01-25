@@ -27,6 +27,9 @@ import AdminRewards from "./pages/admin/Rewards";
 import AdminReferrals from "./pages/admin/ReferralsAdmin";
 import AdminCategories from "./pages/admin/Categories";
 import AdminNotifications from "./pages/AdminNotifications";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
+import TermsOfService from "./pages/TermsOfService";
+import FAQ from "./pages/FAQ";
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
@@ -51,11 +54,14 @@ function Router() {
       <Route path="/admin/customer/:userId" component={CustomerProfile} />
         <Route path="/loyalty" component={Loyalty} />
         <Route path="/referrals" component={Referrals} />
-      <Route path="/admin/rewards" component={AdminRewards} />
-          <Route path="/admin/referrals" component={AdminReferrals} />
-          <Route path="/admin/categories" component={AdminCategories} />
-          <Route path="/admin/notifications" component={AdminNotifications} />
-      <Route path="/booking/:id" component={BookingDetails} />
+        <Route path="/admin/rewards" component={AdminRewards} />
+        <Route path="/admin/referrals" component={AdminReferrals} />
+        <Route path="/admin/categories" component={AdminCategories} />
+        <Route path="/admin/notifications" component={AdminNotifications} />
+      <Route path="/booking-details/:id" component={BookingDetails} />
+      <Route path="/privacy" component={PrivacyPolicy} />
+      <Route path="/terms" component={TermsOfService} />
+      <Route path="/faq" component={FAQ} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />
