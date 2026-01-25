@@ -434,3 +434,16 @@ export async function getAdminStats() {
     totalRevenue: totalRevenue?.sum || 0
   };
 }
+
+// Admin - User management
+export async function getAllUsers() {
+  const db = await getDb();
+  if (!db) return [];
+  return await db.select().from(users).orderBy(desc(users.createdAt));
+}
+
+export async function updateUserRole(userId: number, role: 'admin' | 'user') {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.update(users).set({ role }).where(eq(users.id, userId));
+}

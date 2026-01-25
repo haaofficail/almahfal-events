@@ -414,6 +414,20 @@ export const appRouter = router({
     stats: adminProcedure.query(async () => {
       return await db.getAdminStats();
     }),
+    
+    getAllUsers: adminProcedure.query(async () => {
+      return await db.getAllUsers();
+    }),
+    
+    updateUserRole: adminProcedure
+      .input(z.object({
+        userId: z.number(),
+        role: z.enum(['admin', 'user']),
+      }))
+      .mutation(async ({ input }) => {
+        await db.updateUserRole(input.userId, input.role);
+        return { success: true };
+      }),
   }),
 });
 
