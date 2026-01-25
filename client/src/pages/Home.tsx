@@ -80,7 +80,7 @@ export default function Home() {
                   <p className="text-muted-foreground mb-6">
                     خطط لمناسبتك خطوة بخطوة مع قوالب جاهزة ومهام قابلة للتخصيص
                   </p>
-                  <Link href="#templates">
+                  <Link href="/plan">
                     <Button className="w-full bg-rose-500 hover:bg-rose-600">
                       ابدأ التخطيط
                       <ArrowLeft className="w-4 h-4 mr-2" />
