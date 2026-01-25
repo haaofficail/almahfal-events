@@ -7,8 +7,12 @@ import {
   ArrowLeft, ArrowRight, Check, Calendar, Wallet, 
   Clock, Sparkles, ChevronDown, ChevronUp,
   Heart, GraduationCap, Baby, Flower2, Cake, BookOpen,
-  Store, User, CheckCircle2
+  Store, User, CheckCircle2, Edit2, Plus, Trash2, X
 } from "lucide-react";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/contexts/ToastContext";
 
 // أيقونات القوالب
@@ -47,6 +51,31 @@ export default function PlanEvent() {
   const [showLoginPrompt, setShowLoginPrompt] = useState(false);
   const [taskCosts, setTaskCosts] = useState<Record<number, number>>({});
   const [editingTaskId, setEditingTaskId] = useState<number | null>(null);
+  
+  // حالة تعديل المهام
+  const [customTasks, setCustomTasks] = useState<Array<{
+    id: number;
+    name: string;
+    description: string;
+    category: string;
+    estimatedCost: number;
+    isCustom?: boolean;
+  }>>([]);
+  const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
+  const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
+  const [editingTask, setEditingTask] = useState<{
+    id: number;
+    name: string;
+    description: string;
+    category: string;
+    estimatedCost: number;
+  } | null>(null);
+  const [newTask, setNewTask] = useState({
+    name: "",
+    description: "",
+    category: "",
+    estimatedCost: 0,
+  });
 
   // استرجاع القالب المختار من URL أو localStorage
   useEffect(() => {
@@ -72,45 +101,119 @@ export default function PlanEvent() {
     return templates?.find(t => t.id === selectedTemplateId);
   }, [templates, selectedTemplateId]);
 
-  // تجميع المهام حسب الفئة
+  // تهيئة المهام المخصصة من القالب
+  useEffect(() => {
+    if (templateTasks && customTasks.length === 0) {
+      setCustomTasks(templateTasks.map(t => ({
+        id: t.id,
+        name: t.name,
+        description: t.description || "",
+        category: t.category || "أخرى",
+        estimatedCost: Number(t.estimatedCost) || 0,
+      })));
+    }
+  }, [templateTasks]);
+
+  // تجميع المهام حسب الفئة (من customTasks)
   const tasksByCategory = useMemo(() => {
-    if (!templateTasks) return {};
-    const grouped: Record<string, typeof templateTasks> = {};
-    templateTasks.forEach(task => {
+    if (customTasks.length === 0) return {};
+    const grouped: Record<string, typeof customTasks> = {};
+    customTasks.forEach(task => {
       const category = task.category || "أخرى";
       if (!grouped[category]) grouped[category] = [];
       grouped[category].push(task);
     });
     return grouped;
-  }, [templateTasks]);
+  }, [customTasks]);
 
   // تحديد جميع المهام افتراضياً
   useEffect(() => {
-    if (templateTasks) {
-      setSelectedTasks(new Set(templateTasks.map(t => t.id)));
+    if (customTasks.length > 0) {
+      setSelectedTasks(new Set(customTasks.map(t => t.id)));
       // فتح جميع الفئات
       setExpandedCategories(new Set(Object.keys(tasksByCategory)));
     }
-  }, [templateTasks]);
+  }, [customTasks.length, Object.keys(tasksByCategory).length]);
 
-  // تهيئة التكاليف من القالب
+  // تهيئة التكاليف من المهام المخصصة
   useEffect(() => {
-    if (templateTasks) {
+    if (customTasks.length > 0) {
       const initialCosts: Record<number, number> = {};
-      templateTasks.forEach(task => {
-        initialCosts[task.id] = Number(task.estimatedCost) || 0;
+      customTasks.forEach(task => {
+        initialCosts[task.id] = task.estimatedCost;
       });
       setTaskCosts(initialCosts);
     }
-  }, [templateTasks]);
+  }, [customTasks]);
 
   // التكلفة التقريبية
   const estimatedCost = useMemo(() => {
-    if (!templateTasks) return 0;
-    return templateTasks
+    if (customTasks.length === 0) return 0;
+    return customTasks
       .filter(t => selectedTasks.has(t.id))
-      .reduce((sum, t) => sum + (taskCosts[t.id] ?? (Number(t.estimatedCost) || 0)), 0);
-  }, [templateTasks, selectedTasks, taskCosts]);
+      .reduce((sum, t) => sum + (taskCosts[t.id] ?? t.estimatedCost), 0);
+  }, [customTasks, selectedTasks, taskCosts]);
+
+  // تعديل مهمة
+  const handleEditTask = (task: typeof customTasks[0]) => {
+    setEditingTask({
+      id: task.id,
+      name: task.name,
+      description: task.description,
+      category: task.category,
+      estimatedCost: task.estimatedCost,
+    });
+    setIsEditDialogOpen(true);
+  };
+
+  // حفظ تعديل المهمة
+  const handleSaveEdit = () => {
+    if (!editingTask) return;
+    setCustomTasks(prev => prev.map(t => 
+      t.id === editingTask.id ? { ...t, ...editingTask } : t
+    ));
+    setTaskCosts(prev => ({ ...prev, [editingTask.id]: editingTask.estimatedCost }));
+    setIsEditDialogOpen(false);
+    setEditingTask(null);
+    showToast({ type: "success", title: "تم", message: "تم تحديث المهمة" });
+  };
+
+  // حذف مهمة
+  const handleDeleteTask = (taskId: number) => {
+    setCustomTasks(prev => prev.filter(t => t.id !== taskId));
+    setSelectedTasks(prev => {
+      const newSet = new Set(prev);
+      newSet.delete(taskId);
+      return newSet;
+    });
+    showToast({ type: "success", title: "تم", message: "تم حذف المهمة" });
+  };
+
+  // إضافة مهمة جديدة
+  const handleAddTask = () => {
+    if (!newTask.name || !newTask.category) {
+      showToast({ type: "error", title: "خطأ", message: "يرجى إدخال اسم المهمة والفئة" });
+      return;
+    }
+    const newId = Date.now(); // ID فريد للمهمة الجديدة
+    const task = {
+      id: newId,
+      name: newTask.name,
+      description: newTask.description,
+      category: newTask.category,
+      estimatedCost: newTask.estimatedCost,
+      isCustom: true,
+    };
+    setCustomTasks(prev => [...prev, task]);
+    setSelectedTasks(prev => new Set([...Array.from(prev), newId]));
+    setTaskCosts(prev => ({ ...prev, [newId]: newTask.estimatedCost }));
+    setNewTask({ name: "", description: "", category: "", estimatedCost: 0 });
+    setIsAddDialogOpen(false);
+    showToast({ type: "success", title: "تم", message: "تمت إضافة المهمة" });
+  };
+
+  // الفئات المتاحة
+  const availableCategories = ["المكان", "الضيافة", "التصوير", "الديكور", "الملابس", "الطعام", "النقل", "الهدايا", "الدعوات", "التجميل", "الترفيه", "الإجراءات", "أخرى"];
 
   // تحديث تكلفة مهمة
   const updateTaskCost = (taskId: number, cost: number) => {
@@ -252,9 +355,20 @@ export default function PlanEvent() {
                     {selectedTasks.size} مهمة مختارة
                   </p>
                 </div>
-                <div className="text-left">
-                  <p className="text-sm text-muted-foreground">التكلفة التقريبية</p>
-                  <p className="text-2xl font-bold text-primary">{estimatedCost.toLocaleString()} ر.س</p>
+                <div className="flex items-center gap-4">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setIsAddDialogOpen(true)}
+                    className="gap-2"
+                  >
+                    <Plus className="w-4 h-4" />
+                    إضافة مهمة
+                  </Button>
+                  <div className="text-left">
+                    <p className="text-sm text-muted-foreground">التكلفة التقريبية</p>
+                    <p className="text-2xl font-bold text-primary">{estimatedCost.toLocaleString()} ر.س</p>
+                  </div>
                 </div>
               </div>
             </div>
@@ -326,11 +440,28 @@ export default function PlanEvent() {
                               </div>
                             </div>
                             <div className="flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
+                              {/* زر تعديل المهمة */}
+                              <button
+                                onClick={() => handleEditTask(task)}
+                                className="p-1.5 rounded-lg hover:bg-primary/10 text-muted-foreground hover:text-primary transition-colors"
+                                title="تعديل المهمة"
+                              >
+                                <Edit2 className="w-4 h-4" />
+                              </button>
+                              {/* زر حذف المهمة */}
+                              <button
+                                onClick={() => handleDeleteTask(task.id)}
+                                className="p-1.5 rounded-lg hover:bg-red-100 text-muted-foreground hover:text-red-600 transition-colors"
+                                title="حذف المهمة"
+                              >
+                                <Trash2 className="w-4 h-4" />
+                              </button>
+                              {/* التكلفة */}
                               {editingTaskId === task.id ? (
                                 <div className="flex items-center gap-1">
                                   <input
                                     type="number"
-                                    value={taskCosts[task.id] ?? (Number(task.estimatedCost) || 0)}
+                                    value={taskCosts[task.id] ?? task.estimatedCost}
                                     onChange={(e) => updateTaskCost(task.id, parseInt(e.target.value) || 0)}
                                     className="w-24 px-2 py-1 text-sm border border-border rounded-lg text-left"
                                     min="0"
@@ -345,9 +476,9 @@ export default function PlanEvent() {
                                 <button
                                   onClick={() => setEditingTaskId(task.id)}
                                   className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors px-2 py-1 rounded hover:bg-primary/5"
-                                  title="انقر للتعديل"
+                                  title="انقر لتعديل التكلفة"
                                 >
-                                  {(taskCosts[task.id] ?? (Number(task.estimatedCost) || 0)).toLocaleString()} ر.س
+                                  {(taskCosts[task.id] ?? task.estimatedCost).toLocaleString()} ر.س
                                 </button>
                               )}
                             </div>
@@ -384,6 +515,134 @@ export default function PlanEvent() {
           </div>
         </div>
       </div>
+
+      {/* نافذة تعديل المهمة */}
+      <Dialog open={isEditDialogOpen} onOpenChange={setIsEditDialogOpen}>
+        <DialogContent className="max-w-md" dir="rtl">
+          <DialogHeader>
+            <DialogTitle>تعديل المهمة</DialogTitle>
+          </DialogHeader>
+          {editingTask && (
+            <div className="space-y-4 mt-4">
+              <div>
+                <label className="text-sm font-medium mb-2 block">اسم المهمة</label>
+                <Input
+                  value={editingTask.name}
+                  onChange={(e) => setEditingTask({ ...editingTask, name: e.target.value })}
+                  placeholder="اسم المهمة"
+                />
+              </div>
+              <div>
+                <label className="text-sm font-medium mb-2 block">الوصف</label>
+                <Textarea
+                  value={editingTask.description}
+                  onChange={(e) => setEditingTask({ ...editingTask, description: e.target.value })}
+                  placeholder="وصف المهمة (اختياري)"
+                  rows={3}
+                />
+              </div>
+              <div>
+                <label className="text-sm font-medium mb-2 block">الفئة</label>
+                <Select
+                  value={editingTask.category}
+                  onValueChange={(v) => setEditingTask({ ...editingTask, category: v })}
+                >
+                  <SelectTrigger>
+                    <SelectValue placeholder="اختر الفئة" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {availableCategories.map(cat => (
+                      <SelectItem key={cat} value={cat}>{cat}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+              <div>
+                <label className="text-sm font-medium mb-2 block">التكلفة التقريبية (ر.س)</label>
+                <Input
+                  type="number"
+                  value={editingTask.estimatedCost}
+                  onChange={(e) => setEditingTask({ ...editingTask, estimatedCost: parseInt(e.target.value) || 0 })}
+                  min="0"
+                  step="100"
+                />
+              </div>
+              <DialogFooter className="gap-2">
+                <Button variant="outline" onClick={() => setIsEditDialogOpen(false)}>
+                  إلغاء
+                </Button>
+                <Button onClick={handleSaveEdit}>
+                  حفظ التعديلات
+                </Button>
+              </DialogFooter>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+
+      {/* نافذة إضافة مهمة جديدة */}
+      <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
+        <DialogContent className="max-w-md" dir="rtl">
+          <DialogHeader>
+            <DialogTitle>إضافة مهمة جديدة</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-4 mt-4">
+            <div>
+              <label className="text-sm font-medium mb-2 block">اسم المهمة *</label>
+              <Input
+                value={newTask.name}
+                onChange={(e) => setNewTask({ ...newTask, name: e.target.value })}
+                placeholder="مثال: حجز المصور"
+              />
+            </div>
+            <div>
+              <label className="text-sm font-medium mb-2 block">الوصف</label>
+              <Textarea
+                value={newTask.description}
+                onChange={(e) => setNewTask({ ...newTask, description: e.target.value })}
+                placeholder="وصف المهمة (اختياري)"
+                rows={3}
+              />
+            </div>
+            <div>
+              <label className="text-sm font-medium mb-2 block">الفئة *</label>
+              <Select
+                value={newTask.category}
+                onValueChange={(v) => setNewTask({ ...newTask, category: v })}
+              >
+                <SelectTrigger>
+                  <SelectValue placeholder="اختر الفئة" />
+                </SelectTrigger>
+                <SelectContent>
+                  {availableCategories.map(cat => (
+                    <SelectItem key={cat} value={cat}>{cat}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <div>
+              <label className="text-sm font-medium mb-2 block">التكلفة التقريبية (ر.س)</label>
+              <Input
+                type="number"
+                value={newTask.estimatedCost}
+                onChange={(e) => setNewTask({ ...newTask, estimatedCost: parseInt(e.target.value) || 0 })}
+                min="0"
+                step="100"
+                placeholder="0"
+              />
+            </div>
+            <DialogFooter className="gap-2">
+              <Button variant="outline" onClick={() => setIsAddDialogOpen(false)}>
+                إلغاء
+              </Button>
+              <Button onClick={handleAddTask}>
+                <Plus className="w-4 h-4 ml-2" />
+                إضافة المهمة
+              </Button>
+            </DialogFooter>
+          </div>
+        </DialogContent>
+      </Dialog>
 
       {/* نافذة تسجيل الدخول */}
       {showLoginPrompt && (
