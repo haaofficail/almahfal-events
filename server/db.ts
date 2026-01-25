@@ -447,3 +447,10 @@ export async function updateUserRole(userId: number, role: 'admin' | 'user') {
   if (!db) throw new Error("Database not available");
   await db.update(users).set({ role }).where(eq(users.id, userId));
 }
+
+
+export async function getAllBookings() {
+  const db = await getDb();
+  if (!db) return [];
+  return await db.select().from(bookings);
+}
