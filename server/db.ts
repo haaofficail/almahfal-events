@@ -219,7 +219,28 @@ export async function getAllServices(filters?: {
     query = query.offset(filters.offset) as any;
   }
 
-  return await query;
+  const servicesData = await query;
+  
+  // جلب الصورة الأساسية لكل خدمة
+  const servicesWithImages = await Promise.all(
+    servicesData.map(async (service) => {
+      const [primaryImage] = await db
+        .select()
+        .from(serviceImages)
+        .where(and(
+          eq(serviceImages.serviceId, service.id),
+          eq(serviceImages.isPrimary, true)
+        )!)
+        .limit(1);
+      
+      return {
+        ...service,
+        primaryImage: primaryImage?.imageUrl || null
+      };
+    })
+  );
+  
+  return servicesWithImages;
 }
 
 export async function getServiceById(id: number) {

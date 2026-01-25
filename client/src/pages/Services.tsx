@@ -254,7 +254,15 @@ export default function Services() {
                   <Link key={service.id} href={`/service/${service.id}`}>
                     <Card className="hover:shadow-2xl transition-all cursor-pointer h-full border-2" style={{ borderColor: '#7F011A10' }}>
                       <div className="aspect-video bg-muted relative overflow-hidden">
-                        <div className="absolute inset-0 gradient-primary opacity-20" />
+                        {service.primaryImage ? (
+                          <img 
+                            src={service.primaryImage} 
+                            alt={service.title}
+                            className="w-full h-full object-cover"
+                          />
+                        ) : (
+                          <div className="absolute inset-0 gradient-primary opacity-20" />
+                        )}
                         <div className="absolute top-4 left-4 text-white px-3 py-1 rounded-full text-sm font-bold" style={{ backgroundColor: '#7F011A' }}>
                           {service.pricePerDay} ر.س / يوم
                         </div>
