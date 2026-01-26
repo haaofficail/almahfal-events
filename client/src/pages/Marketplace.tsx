@@ -190,74 +190,46 @@ export default function Marketplace() {
         </div>
       </section>
       
-      {/* Categories - Grid Layout */}
-      <section className="py-6 border-b border-gray-100 bg-white">
+      {/* Categories - Scrollable Chips */}
+      <section className="py-4 border-b border-gray-100 bg-white">
         <div className="px-5">
-          <p className="text-sm text-[#666] mb-4 text-center">اختر نوع الخدمة</p>
-          <div className="grid grid-cols-4 gap-3">
-            <button
-              onClick={() => setSelectedCategory(undefined)}
-              className={`flex flex-col items-center gap-2 p-3 rounded-xl transition-all ${
-                !selectedCategory
-                  ? "bg-[#8B1538] text-white shadow-md"
-                  : "bg-[#F5F5F5] text-[#666] hover:bg-[#8B1538]/10"
-              }`}
-            >
-              <div className={`w-10 h-10 rounded-full flex items-center justify-center ${
-                !selectedCategory ? "bg-white/20" : "bg-white"
-              }`}>
-                <Grid3X3 className="w-5 h-5" />
-              </div>
-              <span className="text-xs font-medium">الكل</span>
-            </button>
-            {categoriesData?.slice(0, 7).map((category: any) => {
-              const Icon = categoryIcons[category.nameAr] || Users;
-              const isSelected = selectedCategory === category.id;
-              return (
-                <button
-                  key={category.id}
-                  onClick={() => setSelectedCategory(category.id)}
-                  className={`flex flex-col items-center gap-2 p-3 rounded-xl transition-all ${
-                    isSelected
-                      ? "bg-[#8B1538] text-white shadow-md"
-                      : "bg-[#F5F5F5] text-[#666] hover:bg-[#8B1538]/10"
-                  }`}
-                >
-                  <div className={`w-10 h-10 rounded-full flex items-center justify-center ${
-                    isSelected ? "bg-white/20" : "bg-white"
-                  }`}>
-                    <Icon className="w-5 h-5" />
-                  </div>
-                  <span className="text-xs font-medium text-center leading-tight">{category.nameAr}</span>
-                </button>
-              );
-            })}
-          </div>
-          {/* More Categories Row */}
-          {categoriesData && categoriesData.length > 7 && (
-            <div className="mt-3 overflow-x-auto">
-              <div className="flex gap-2 pb-2">
-                {categoriesData.slice(7).map((category: any) => {
-                  const Icon = categoryIcons[category.nameAr] || Users;
-                  const isSelected = selectedCategory === category.id;
-                  return (
-                    <button
-                      key={category.id}
-                      onClick={() => setSelectedCategory(category.id)}
-                      className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all ${
-                        isSelected
-                          ? "bg-[#8B1538] text-white shadow-md"
-                          : "bg-[#F5F5F5] text-[#666] hover:bg-[#8B1538]/10"
-                      }`}
-                    >
-                      <Icon className="w-4 h-4" />
-                      {category.nameAr}
-                    </button>
-                  );
-                })}
-              </div>
+          <p className="text-sm text-[#666] mb-3 text-center">اختر نوع الخدمة</p>
+          {/* شريط الفئات القابل للتمرير */}
+          <div className="overflow-x-auto -mx-5 px-5 scrollbar-hide">
+            <div className="flex gap-2 pb-2" style={{ minWidth: 'max-content' }}>
+              {/* زر الكل */}
+              <button
+                onClick={() => setSelectedCategory(undefined)}
+                className={`flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-medium whitespace-nowrap transition-all ${
+                  !selectedCategory
+                    ? "bg-[#8B1538] text-white shadow-md"
+                    : "bg-[#F5F5F5] text-[#666] hover:bg-[#8B1538]/10 border border-gray-200"
+                }`}
+              >
+                <Grid3X3 className="w-4 h-4" />
+                الكل
+              </button>
+              {/* باقي الفئات */}
+              {categoriesData?.map((category: any) => {
+                const Icon = categoryIcons[category.nameAr] || Users;
+                const isSelected = selectedCategory === category.id;
+                return (
+                  <button
+                    key={category.id}
+                    onClick={() => setSelectedCategory(category.id)}
+                    className={`flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-medium whitespace-nowrap transition-all ${
+                      isSelected
+                        ? "bg-[#8B1538] text-white shadow-md"
+                        : "bg-[#F5F5F5] text-[#666] hover:bg-[#8B1538]/10 border border-gray-200"
+                    }`}
+                  >
+                    <Icon className="w-4 h-4" />
+                    {category.nameAr}
+                  </button>
+                );
+              })}
             </div>
-          )}
+          </div>
         </div>
       </section>
       
