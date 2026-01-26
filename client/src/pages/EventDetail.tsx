@@ -381,16 +381,45 @@ export default function EventDetail() {
                               )}
                             </button>
 
-                            <div className="flex-1 min-w-0">
-                              <span className={`text-sm ${task.status === "completed" ? 'text-muted-foreground line-through' : ''}`}>
-                                {task.name}
-                              </span>
-                              {task.estimatedCost && Number(task.estimatedCost) > 0 && (
-                                <span className="text-xs text-muted-foreground mr-2">
-                                  · {Number(task.estimatedCost).toLocaleString()} ر.س
+                            <Link href={`/task/${task.id}`} className="flex-1 min-w-0 cursor-pointer hover:bg-muted/20 rounded p-1 -m-1 transition-colors">
+                              <div className="flex items-center gap-2">
+                                <span className={`text-sm ${task.status === "completed" ? 'text-muted-foreground line-through' : ''}`}>
+                                  {task.name}
                                 </span>
-                              )}
-                            </div>
+                                {task.executionType === "mahfal" && (
+                                  <span className="text-[10px] bg-primary/10 text-primary px-1.5 py-0.5 rounded">محفل</span>
+                                )}
+                                {task.executionType === "external" && (
+                                  <span className="text-[10px] bg-blue-50 text-blue-600 px-1.5 py-0.5 rounded">خارجي</span>
+                                )}
+                              </div>
+                              <div className="flex items-center gap-2 mt-0.5">
+                                {task.estimatedCost && Number(task.estimatedCost) > 0 && (
+                                  <span className="text-xs text-muted-foreground">
+                                    {Number(task.estimatedCost).toLocaleString()} ر.س
+                                  </span>
+                                )}
+                                {task.externalVendorName && (
+                                  <span className="text-xs text-muted-foreground">
+                                    · {task.externalVendorName}
+                                  </span>
+                                )}
+                                {task.paidAmount && Number(task.paidAmount) > 0 && (
+                                  <span className="text-xs text-green-600">
+                                    · عربون: {Number(task.paidAmount).toLocaleString()}
+                                  </span>
+                                )}
+                                {task.externalVendorPhone && (
+                                  <a 
+                                    href={`tel:${task.externalVendorPhone}`}
+                                    onClick={(e) => e.stopPropagation()}
+                                    className="text-xs text-primary hover:underline"
+                                  >
+                                    · {task.externalVendorPhone}
+                                  </a>
+                                )}
+                              </div>
+                            </Link>
 
                             <div className="flex items-center gap-1">
                               <button

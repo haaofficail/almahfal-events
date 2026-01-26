@@ -357,7 +357,7 @@ export const tasksRouter = router({
       reminderEnabled: z.boolean().optional(),
       reminderDaysBefore: z.number().optional(),
       
-      notes: z.string().optional(),
+      notes: z.string().nullable().optional(),
     }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
@@ -375,15 +375,19 @@ export const tasksRouter = router({
       }
       
       const { taskId, ...updateData } = input;
+      // إزالة القيم null من التحديث
+      const cleanedData = Object.fromEntries(
+        Object.entries(updateData).filter(([_, v]) => v !== null && v !== undefined)
+      );
       
       await db.update(clientTasks)
         .set({
-          ...updateData,
-          estimatedCost: updateData.estimatedCost?.toString(),
-          actualCost: updateData.actualCost?.toString(),
-          paidAmount: updateData.paidAmount?.toString(),
-          dueDate: updateData.dueDate ? new Date(updateData.dueDate) : undefined,
-          completedAt: updateData.status === "completed" ? new Date() : undefined,
+          ...cleanedData,
+          estimatedCost: cleanedData.estimatedCost?.toString(),
+          actualCost: cleanedData.actualCost?.toString(),
+          paidAmount: cleanedData.paidAmount?.toString(),
+          dueDate: cleanedData.dueDate ? new Date(cleanedData.dueDate as string) : undefined,
+          completedAt: cleanedData.status === "completed" ? new Date() : undefined,
           updatedAt: new Date(),
         })
         .where(eq(clientTasks.id, taskId));
@@ -759,6 +763,36 @@ export const tasksRouter = router({
       }
       
       return { message: "تم إعادة الترتيب بنجاح" };
+    }),
+  
+  // الحصول على مهمة بالمعرف مع المناسبة
+  getTaskById: protectedProcedure
+    .input(z.object({ taskId: z.number() }))
+    .query(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new Error("Database connection failed");
+      
+      const [task] = await db.select()
+        .from(clientTasks)
+        .where(and(
+          eq(clientTasks.id, input.taskId),
+          eq(clientTasks.userId, ctx.user.id)
+        ));
+      
+      if (!task) {
+        throw new Error("المهمة غير موجودة");
+      }
+      
+      // الحصول على المناسبة
+      let event = null;
+      if (task.eventId) {
+        const [eventData] = await db.select()
+          .from(clientEvents)
+          .where(eq(clientEvents.id, task.eventId));
+        event = eventData;
+      }
+      
+      return { task, event };
     }),
   
   // الحصول على تفاصيل مهمة كاملة
