@@ -946,3 +946,141 @@ export const taskAttachments = mysqlTable("task_attachments", {
   uploadedBy: int("uploaded_by"),
   createdAt: timestamp("created_at").defaultNow(),
 });
+
+
+// ============================================
+// نظام تقسيم المملكة (مناطق/مدن)
+// ============================================
+
+/**
+ * Regions table - المناطق الإدارية
+ */
+export const regions = mysqlTable("regions", {
+  id: int("id").autoincrement().primaryKey(),
+  name: varchar("name", { length: 100 }).notNull(),
+  nameEn: varchar("name_en", { length: 100 }),
+  code: varchar("code", { length: 10 }).notNull().unique(), // مثل: RIY, MKK, ASR
+  sortOrder: int("sort_order").default(0),
+  isActive: boolean("is_active").default(true),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export type Region = typeof regions.$inferSelect;
+export type InsertRegion = typeof regions.$inferInsert;
+
+/**
+ * Cities table - المدن
+ */
+export const cities = mysqlTable("cities", {
+  id: int("id").autoincrement().primaryKey(),
+  regionId: int("region_id").notNull(),
+  name: varchar("name", { length: 100 }).notNull(),
+  nameEn: varchar("name_en", { length: 100 }),
+  latitude: decimal("latitude", { precision: 10, scale: 8 }),
+  longitude: decimal("longitude", { precision: 11, scale: 8 }),
+  population: int("population"), // عدد السكان التقريبي
+  sortOrder: int("sort_order").default(0),
+  isActive: boolean("is_active").default(true),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export type City = typeof cities.$inferSelect;
+export type InsertCity = typeof cities.$inferInsert;
+
+// ============================================
+// نظام الأسعار المرن
+// ============================================
+
+/**
+ * Seasonal Pricing - أسعار موسمية
+ */
+export const seasonalPricing = mysqlTable("seasonal_pricing", {
+  id: int("id").autoincrement().primaryKey(),
+  facilityId: int("facility_id"),
+  serviceId: int("service_id"),
+  name: varchar("name", { length: 100 }).notNull(), // مثل: موسم الصيف، رمضان
+  startDate: timestamp("start_date").notNull(),
+  endDate: timestamp("end_date").notNull(),
+  priceMultiplier: decimal("price_multiplier", { precision: 4, scale: 2 }).default("1.00"), // 1.5 = 50% زيادة
+  fixedPrice: decimal("fixed_price", { precision: 10, scale: 2 }), // سعر ثابت بدلاً من المضاعف
+  isActive: boolean("is_active").default(true),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export type SeasonalPricing = typeof seasonalPricing.$inferSelect;
+export type InsertSeasonalPricing = typeof seasonalPricing.$inferInsert;
+
+/**
+ * Weekday Pricing - أسعار حسب اليوم
+ */
+export const weekdayPricing = mysqlTable("weekday_pricing", {
+  id: int("id").autoincrement().primaryKey(),
+  facilityId: int("facility_id"),
+  serviceId: int("service_id"),
+  dayOfWeek: int("day_of_week").notNull(), // 0-6 (الأحد-السبت)
+  priceMultiplier: decimal("price_multiplier", { precision: 4, scale: 2 }).default("1.00"),
+  fixedPrice: decimal("fixed_price", { precision: 10, scale: 2 }),
+  isActive: boolean("is_active").default(true),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export type WeekdayPricing = typeof weekdayPricing.$inferSelect;
+export type InsertWeekdayPricing = typeof weekdayPricing.$inferInsert;
+
+/**
+ * Peak Hours Pricing - أسعار وقت الذروة
+ */
+export const peakPricing = mysqlTable("peak_pricing", {
+  id: int("id").autoincrement().primaryKey(),
+  facilityId: int("facility_id"),
+  serviceId: int("service_id"),
+  startTime: varchar("start_time", { length: 10 }).notNull(), // مثل: "18:00"
+  endTime: varchar("end_time", { length: 10 }).notNull(), // مثل: "22:00"
+  priceMultiplier: decimal("price_multiplier", { precision: 4, scale: 2 }).default("1.00"),
+  fixedPrice: decimal("fixed_price", { precision: 10, scale: 2 }),
+  isActive: boolean("is_active").default(true),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export type PeakPricing = typeof peakPricing.$inferSelect;
+export type InsertPeakPricing = typeof peakPricing.$inferInsert;
+
+// ============================================
+// تحديث جدول المناسبات للمشاركة
+// ============================================
+
+/**
+ * Event Share Settings - إعدادات مشاركة المناسبة
+ */
+export const eventShareSettings = mysqlTable("event_share_settings", {
+  id: int("id").autoincrement().primaryKey(),
+  eventId: int("event_id").notNull().unique(),
+  shareSlug: varchar("share_slug", { length: 50 }).notNull().unique(), // رابط قصير فريد
+  coverImage: varchar("cover_image", { length: 500 }),
+  themeColor: varchar("theme_color", { length: 20 }).default("#8B1538"), // لون العنابي الافتراضي
+  isPublic: boolean("is_public").default(false), // هل الصفحة عامة؟
+  showCountdown: boolean("show_countdown").default(true),
+  showLocation: boolean("show_location").default(true),
+  showTasks: boolean("show_tasks").default(false), // عرض المهام للزوار
+  customMessage: text("custom_message"), // رسالة ترحيبية
+  viewCount: int("view_count").default(0),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export type EventShareSettings = typeof eventShareSettings.$inferSelect;
+export type InsertEventShareSettings = typeof eventShareSettings.$inferInsert;
+
+/**
+ * Task Category Mappings - ربط تصنيفات المهام بتصنيفات الموردين
+ */
+export const taskCategoryMappings = mysqlTable("task_category_mappings", {
+  id: int("id").autoincrement().primaryKey(),
+  taskCategoryId: int("task_category_id").notNull(),
+  serviceCategoryId: int("service_category_id").notNull(),
+  priority: int("priority").default(0), // أولوية الاقتراح
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export type TaskCategoryMapping = typeof taskCategoryMappings.$inferSelect;
+export type InsertTaskCategoryMapping = typeof taskCategoryMappings.$inferInsert;

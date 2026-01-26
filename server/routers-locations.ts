@@ -1,0 +1,237 @@
+import { z } from "zod";
+import { publicProcedure, router, protectedProcedure } from "./_core/trpc";
+import { TRPCError } from "@trpc/server";
+import { getDb } from "./db";
+import { eventShareSettings, clientEvents } from "../drizzle/schema";
+import { eq } from "drizzle-orm";
+import { saudiRegions, saudiCities, getAllCities } from "../shared/saudiLocations";
+
+// دالة لتوليد slug عشوائي
+function generateSlug(length = 8): string {
+  const chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
+  let result = '';
+  for (let i = 0; i < length; i++) {
+    result += chars.charAt(Math.floor(Math.random() * chars.length));
+  }
+  return result;
+}
+
+export const locationsRouter = router({
+  // الحصول على جميع المناطق
+  getRegions: publicProcedure.query(async () => {
+    return saudiRegions.map((r, index) => ({
+      id: index + 1,
+      code: r.code,
+      name: r.name,
+      nameEn: r.nameEn,
+    }));
+  }),
+
+  // الحصول على مدن منطقة معينة
+  getCitiesByRegion: publicProcedure
+    .input(z.object({ regionCode: z.string() }))
+    .query(async ({ input }) => {
+      const citiesList = saudiCities[input.regionCode] || [];
+      return citiesList.map((c, index) => ({
+        id: index + 1,
+        name: c.name,
+        nameEn: c.nameEn,
+        latitude: c.lat,
+        longitude: c.lng,
+      }));
+    }),
+
+  // الحصول على جميع المدن
+  getAllCities: publicProcedure.query(async () => {
+    return getAllCities();
+  }),
+
+  // البحث في المدن
+  searchCities: publicProcedure
+    .input(z.object({ query: z.string() }))
+    .query(async ({ input }) => {
+      const allCities = getAllCities();
+      const query = input.query.toLowerCase();
+      return allCities.filter(
+        c => c.name.includes(query) || c.nameEn.toLowerCase().includes(query)
+      ).slice(0, 10);
+    }),
+});
+
+export const eventShareRouter = router({
+  // الحصول على إعدادات المشاركة لمناسبة
+  getSettings: protectedProcedure
+    .input(z.object({ eventId: z.number() }))
+    .query(async ({ input, ctx }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: 'Database not available' });
+      
+      const [settings] = await db
+        .select()
+        .from(eventShareSettings)
+        .where(eq(eventShareSettings.eventId, input.eventId))
+        .limit(1);
+      
+      return settings || null;
+    }),
+
+  // إنشاء أو تحديث إعدادات المشاركة
+  upsertSettings: protectedProcedure
+    .input(z.object({
+      eventId: z.number(),
+      coverImage: z.string().optional(),
+      themeColor: z.string().optional(),
+      isPublic: z.boolean().optional(),
+      showCountdown: z.boolean().optional(),
+      showLocation: z.boolean().optional(),
+      showTasks: z.boolean().optional(),
+      customMessage: z.string().optional(),
+    }))
+    .mutation(async ({ input, ctx }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: 'Database not available' });
+
+      // التحقق من ملكية المناسبة
+      const [event] = await db
+        .select()
+        .from(clientEvents)
+        .where(eq(clientEvents.id, input.eventId))
+        .limit(1);
+      
+      if (!event || event.userId !== ctx.user.id) {
+        throw new TRPCError({ code: 'FORBIDDEN', message: 'لا تملك صلاحية تعديل هذه المناسبة' });
+      }
+
+      // التحقق من وجود إعدادات سابقة
+      const [existing] = await db
+        .select()
+        .from(eventShareSettings)
+        .where(eq(eventShareSettings.eventId, input.eventId))
+        .limit(1);
+
+      if (existing) {
+        // تحديث
+        await db
+          .update(eventShareSettings)
+          .set({
+            coverImage: input.coverImage ?? existing.coverImage,
+            themeColor: input.themeColor ?? existing.themeColor,
+            isPublic: input.isPublic ?? existing.isPublic,
+            showCountdown: input.showCountdown ?? existing.showCountdown,
+            showLocation: input.showLocation ?? existing.showLocation,
+            showTasks: input.showTasks ?? existing.showTasks,
+            customMessage: input.customMessage ?? existing.customMessage,
+          })
+          .where(eq(eventShareSettings.eventId, input.eventId));
+        
+        return { ...existing, ...input };
+      } else {
+        // إنشاء جديد
+        const shareSlug = generateSlug(8);
+        const [newSettings] = await db
+          .insert(eventShareSettings)
+          .values({
+            eventId: input.eventId,
+            shareSlug,
+            coverImage: input.coverImage,
+            themeColor: input.themeColor || '#8B1538',
+            isPublic: input.isPublic ?? false,
+            showCountdown: input.showCountdown ?? true,
+            showLocation: input.showLocation ?? true,
+            showTasks: input.showTasks ?? false,
+            customMessage: input.customMessage,
+          })
+          .$returningId();
+        
+        return { id: newSettings.id, shareSlug, ...input };
+      }
+    }),
+
+  // الحصول على مناسبة عامة بواسطة الرابط
+  getPublicEvent: publicProcedure
+    .input(z.object({ slug: z.string() }))
+    .query(async ({ input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: 'Database not available' });
+
+      const [settings] = await db
+        .select()
+        .from(eventShareSettings)
+        .where(eq(eventShareSettings.shareSlug, input.slug))
+        .limit(1);
+      
+      if (!settings) {
+        throw new TRPCError({ code: 'NOT_FOUND', message: 'المناسبة غير موجودة' });
+      }
+
+      if (!settings.isPublic) {
+        throw new TRPCError({ code: 'FORBIDDEN', message: 'هذه المناسبة خاصة' });
+      }
+
+      // زيادة عداد المشاهدات
+      await db
+        .update(eventShareSettings)
+        .set({ viewCount: (settings.viewCount || 0) + 1 })
+        .where(eq(eventShareSettings.id, settings.id));
+
+      // الحصول على بيانات المناسبة
+      const [event] = await db
+        .select()
+        .from(clientEvents)
+        .where(eq(clientEvents.id, settings.eventId))
+        .limit(1);
+
+      if (!event) {
+        throw new TRPCError({ code: 'NOT_FOUND', message: 'المناسبة غير موجودة' });
+      }
+
+      return {
+        event: {
+          name: event.name,
+          description: event.description,
+          eventDate: event.eventDate,
+          location: settings.showLocation ? event.location : null,
+        },
+        settings: {
+          coverImage: settings.coverImage,
+          themeColor: settings.themeColor,
+          showCountdown: settings.showCountdown,
+          customMessage: settings.customMessage,
+          viewCount: settings.viewCount,
+        },
+      };
+    }),
+
+  // تفعيل/إلغاء تفعيل المشاركة
+  togglePublic: protectedProcedure
+    .input(z.object({ eventId: z.number() }))
+    .mutation(async ({ input, ctx }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: 'Database not available' });
+
+      const [settings] = await db
+        .select()
+        .from(eventShareSettings)
+        .where(eq(eventShareSettings.eventId, input.eventId))
+        .limit(1);
+
+      if (!settings) {
+        // إنشاء إعدادات جديدة مع تفعيل المشاركة
+        const shareSlug = generateSlug(8);
+        await db.insert(eventShareSettings).values({
+          eventId: input.eventId,
+          shareSlug,
+          isPublic: true,
+        });
+        return { isPublic: true, shareSlug };
+      }
+
+      const newStatus = !settings.isPublic;
+      await db
+        .update(eventShareSettings)
+        .set({ isPublic: newStatus })
+        .where(eq(eventShareSettings.id, settings.id));
+
+      return { isPublic: newStatus, shareSlug: settings.shareSlug };
+    }),
+});

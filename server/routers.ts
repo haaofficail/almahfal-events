@@ -20,6 +20,9 @@ import { notificationsRouter } from "./routers-notifications";
 import { facilitiesRouter } from "./routers-facilities";
 import { tasksRouter } from "./routers-tasks";
 import { reviewsRouter } from "./routers-reviews";
+import { locationsRouter, eventShareRouter } from "./routers-locations";
+import { suggestionsRouter } from "./routers-suggestions";
+import { pricingRouter } from "./routers-pricing";
 
 // Admin procedure - يتحقق من أن المستخدم مسؤول
 const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
@@ -628,6 +631,18 @@ export const appRouter = router({
 
   // Reviews router
   reviews: reviewsRouter,
+
+  // Locations router (مناطق ومدن السعودية)
+  locations: locationsRouter,
+
+  // Event Share router (مشاركة المناسبات)
+  eventShare: eventShareRouter,
+
+  // Suggestions router (الاقتراحات الذكية)
+  suggestions: suggestionsRouter,
+
+  // Pricing router (الأسعار المرنة)
+  pricing: pricingRouter,
 });
 
 export type AppRouter = typeof appRouter;

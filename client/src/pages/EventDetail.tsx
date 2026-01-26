@@ -9,7 +9,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { 
   ArrowRight, Plus, Check, Calendar,
   ChevronDown, ChevronUp,
-  Edit2, Trash2, UserPlus, Circle
+  Edit2, Trash2, UserPlus, Circle, Share2
 } from "lucide-react";
 import { useToast } from "@/contexts/ToastContext";
 
@@ -21,6 +21,7 @@ export default function EventDetail() {
   const [isAddTaskOpen, setIsAddTaskOpen] = useState(false);
   const [isEditTaskOpen, setIsEditTaskOpen] = useState(false);
   const [isInviteOpen, setIsInviteOpen] = useState(false);
+  const [isShareOpen, setIsShareOpen] = useState(false);
   const [selectedTask, setSelectedTask] = useState<any>(null);
   const [activeTab, setActiveTab] = useState<"tasks" | "members">("tasks");
   
@@ -238,6 +239,13 @@ export default function EventDetail() {
             <span className="text-sm font-medium">{event.name}</span>
 
             <div className="flex items-center gap-2">
+              <button
+                onClick={() => setIsShareOpen(true)}
+                className="p-2 text-muted-foreground hover:text-foreground transition-colors"
+                title="مشاركة"
+              >
+                <Share2 className="w-4 h-4" />
+              </button>
               <button
                 onClick={() => setIsInviteOpen(true)}
                 className="p-2 text-muted-foreground hover:text-foreground transition-colors"
@@ -617,6 +625,179 @@ export default function EventDetail() {
           </div>
         </DialogContent>
       </Dialog>
+
+      {/* نافذة المشاركة */}
+      <ShareEventDialog 
+        eventId={eventId}
+        eventName={event.name}
+        eventDate={event.eventDate}
+        isOpen={isShareOpen}
+        onClose={() => setIsShareOpen(false)}
+      />
     </div>
+  );
+}
+
+// مكون نافذة المشاركة
+function ShareEventDialog({ 
+  eventId, 
+  eventName, 
+  eventDate, 
+  isOpen, 
+  onClose 
+}: { 
+  eventId: number; 
+  eventName: string; 
+  eventDate?: Date | null; 
+  isOpen: boolean; 
+  onClose: () => void; 
+}) {
+  const { showToast } = useToast();
+  const [shareSettings, setShareSettings] = useState({
+    isPublic: false,
+    showCountdown: true,
+    showLocation: true,
+    customMessage: "",
+  });
+
+  const { data: settings, refetch } = trpc.eventShare.getSettings.useQuery(
+    { eventId },
+    { enabled: isOpen }
+  );
+
+  const togglePublic = trpc.eventShare.togglePublic.useMutation({
+    onSuccess: (data) => {
+      setShareSettings(prev => ({ ...prev, isPublic: data.isPublic }));
+      refetch();
+      if (data.isPublic) {
+        showToast({ type: "success", title: "تم", message: "تم تفعيل المشاركة" });
+      }
+    },
+  });
+
+  const upsertSettings = trpc.eventShare.upsertSettings.useMutation({
+    onSuccess: () => {
+      refetch();
+      showToast({ type: "success", title: "تم", message: "تم حفظ الإعدادات" });
+    },
+  });
+
+  useEffect(() => {
+    if (settings) {
+      setShareSettings({
+        isPublic: settings.isPublic ?? false,
+        showCountdown: settings.showCountdown ?? true,
+        showLocation: settings.showLocation ?? true,
+        customMessage: settings.customMessage || "",
+      });
+    }
+  }, [settings]);
+
+  const shareUrl = settings?.shareSlug ? `${window.location.origin}/e/${settings.shareSlug}` : null;
+
+  const copyLink = () => {
+    if (shareUrl) {
+      navigator.clipboard.writeText(shareUrl);
+      showToast({ type: "success", title: "تم", message: "تم نسخ الرابط" });
+    }
+  };
+
+  const shareWhatsApp = () => {
+    if (!shareUrl) return;
+    const text = `🎉 ${eventName}\n\n${shareSettings.customMessage || ""}\n\n🔗 ${shareUrl}`;
+    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+  };
+
+  return (
+    <Dialog open={isOpen} onOpenChange={onClose}>
+      <DialogContent className="max-w-sm" dir="rtl">
+        <DialogHeader>
+          <DialogTitle>مشاركة المناسبة</DialogTitle>
+        </DialogHeader>
+        <div className="space-y-4 mt-4">
+          {/* تفعيل المشاركة */}
+          <div className="flex items-center justify-between p-3 bg-muted/50 rounded-lg">
+            <span className="text-sm">صفحة عامة للمناسبة</span>
+            <button
+              onClick={() => togglePublic.mutate({ eventId })}
+              className={`w-12 h-6 rounded-full transition-colors ${
+                shareSettings.isPublic ? 'bg-green-500' : 'bg-gray-300'
+              }`}
+            >
+              <div className={`w-5 h-5 bg-white rounded-full shadow transition-transform ${
+                shareSettings.isPublic ? 'translate-x-1' : 'translate-x-6'
+              }`} />
+            </button>
+          </div>
+
+          {shareSettings.isPublic && shareUrl && (
+            <>
+              {/* الرابط */}
+              <div className="p-3 bg-muted/30 rounded-lg">
+                <p className="text-xs text-muted-foreground mb-2">رابط المشاركة</p>
+                <div className="flex items-center gap-2">
+                  <input
+                    type="text"
+                    value={shareUrl}
+                    readOnly
+                    className="flex-1 text-sm bg-transparent border-none outline-none"
+                  />
+                  <button
+                    onClick={copyLink}
+                    className="text-xs text-primary hover:underline"
+                  >
+                    نسخ
+                  </button>
+                </div>
+              </div>
+
+              {/* الرسالة المخصصة */}
+              <div>
+                <label className="text-sm text-muted-foreground mb-1.5 block">رسالة ترحيبية</label>
+                <Textarea
+                  value={shareSettings.customMessage}
+                  onChange={(e) => setShareSettings(prev => ({ ...prev, customMessage: e.target.value }))}
+                  placeholder="أهلاً وسهلاً..."
+                  rows={2}
+                />
+              </div>
+
+              {/* أزرار المشاركة */}
+              <div className="flex gap-2">
+                <Button
+                  onClick={shareWhatsApp}
+                  className="flex-1 gap-2"
+                  style={{ backgroundColor: "#25D366" }}
+                >
+                  واتساب
+                </Button>
+                <Button
+                  onClick={copyLink}
+                  variant="outline"
+                  className="flex-1"
+                >
+                  نسخ الرابط
+                </Button>
+              </div>
+
+              {/* حفظ الإعدادات */}
+              <Button
+                onClick={() => upsertSettings.mutate({
+                  eventId,
+                  customMessage: shareSettings.customMessage,
+                  showCountdown: shareSettings.showCountdown,
+                  showLocation: shareSettings.showLocation,
+                })}
+                variant="outline"
+                className="w-full"
+                disabled={upsertSettings.isPending}
+              >
+                {upsertSettings.isPending ? "جاري الحفظ..." : "حفظ الإعدادات"}
+              </Button>
+            </>
+          )}
+        </div>
+      </DialogContent>
+    </Dialog>
   );
 }

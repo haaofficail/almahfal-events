@@ -120,6 +120,13 @@
       "when": 1769345846212,
       "tag": "0016_ancient_titanium_man",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "5",
+      "when": 1769367777238,
+      "tag": "0017_futuristic_lyja",
+      "breakpoints": true
     }
   ]
 }
