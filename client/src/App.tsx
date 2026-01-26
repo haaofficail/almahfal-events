@@ -51,6 +51,10 @@ import FacilityMessages from "./pages/FacilityMessages";
 import FacilityPricing from "./pages/FacilityPricing";
 import TaskDetail from "./pages/TaskDetail";
 import PlanEvent from "./pages/PlanEvent";
+import PlanChoice from "./pages/PlanChoice";
+import PlanTemplates from "./pages/PlanTemplates";
+import PlanCustom from "./pages/PlanCustom";
+import PlanTemplateDetails from "./pages/PlanTemplateDetails";
 import Directory from "./pages/Directory";
 import PublicEventPage from "./pages/PublicEventPage";
 import Login from "./pages/Login";
@@ -153,7 +157,10 @@ function Router() {
       <Route path="/privacy" component={PrivacyPolicy} />
       <Route path="/terms" component={TermsOfService} />
       <Route path="/faq" component={FAQ} />
-      <Route path="/plan" component={PlanEvent} />
+      <Route path="/plan" component={PlanChoice} />
+      <Route path="/plan/templates" component={PlanTemplates} />
+      <Route path="/plan/custom" component={PlanCustom} />
+      <Route path="/plan/details" component={PlanTemplateDetails} />
       <Route path="/plan/:templateId" component={PlanEvent} />
       <Route path="/directory" component={Directory} />
       <Route path="/marketplace" component={Marketplace} />
