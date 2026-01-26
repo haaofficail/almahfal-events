@@ -4,7 +4,7 @@ import {
   ArrowLeft, Heart, Users, GraduationCap, 
   Gem, Baby, Cake, Plus, Sparkles, Calendar,
   Flower2, BookOpen, Briefcase, PartyPopper,
-  UtensilsCrossed, Tent, Gift, Star
+  UtensilsCrossed, Tent, Gift, Star, Store
 } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 import { useAuth } from "@/_core/hooks/useAuth";
@@ -94,13 +94,20 @@ export default function Home() {
               <img src="/logo.png" alt="محفل" className="h-10 w-auto" />
             </Link>
             
-            {user && (
-              <Link href="/my-events">
-                <span className="text-sm font-medium text-[#8B1538] hover:text-[#6d1029]">
-                  مناسباتي
+            <div className="flex items-center gap-4">
+              <Link href="/marketplace">
+                <span className="text-sm font-medium text-gray-600 hover:text-[#8B1538] transition-colors">
+                  سوق الخدمات
                 </span>
               </Link>
-            )}
+              {user && (
+                <Link href="/my-events">
+                  <span className="text-sm font-medium text-[#8B1538] hover:text-[#6d1029]">
+                    مناسباتي
+                  </span>
+                </Link>
+              )}
+            </div>
           </div>
         </div>
       </header>

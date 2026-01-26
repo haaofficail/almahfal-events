@@ -155,6 +155,20 @@
       "when": 1769426404947,
       "tag": "0021_cold_gravity",
       "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "5",
+      "when": 1769427803524,
+      "tag": "0022_curved_jazinda",
+      "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "5",
+      "when": 1769427885930,
+      "tag": "0023_silly_roughhouse",
+      "breakpoints": true
     }
   ]
 }

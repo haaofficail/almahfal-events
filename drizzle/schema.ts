@@ -13,7 +13,7 @@ export const users = mysqlTable("users", {
   password: varchar("password", { length: 255 }), // كلمة المرور المشفرة
   isPhoneVerified: boolean("isPhoneVerified").default(false), // هل تم التحقق من الهاتف
   loginMethod: varchar("loginMethod", { length: 64 }).default("phone"),
-  role: mysqlEnum("role", ["user", "admin"]).default("user").notNull(),
+  role: mysqlEnum("role", ["user", "provider", "admin"]).default("user").notNull(), // user = عميل, provider = مقدم خدمة, admin = مدير
   referralCode: varchar("referralCode", { length: 20 }).unique(),
   referredBy: int("referredBy"),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
@@ -66,6 +66,7 @@ export type InsertCategory = typeof categories.$inferInsert;
  */
 export const services = mysqlTable("services", {
   id: int("id").autoincrement().primaryKey(),
+  userId: int("userId"), // معرف مقدم الخدمة (اختياري للتوافق مع البيانات القديمة)
   categoryId: int("categoryId").notNull(),
   title: varchar("title", { length: 200 }).notNull(),
   description: text("description").notNull(),

@@ -350,45 +350,67 @@ export default function PlanEvent() {
       <div className="container pt-20 pb-32">
         <div className="max-w-2xl mx-auto">
           
-          {/* المرحلة 1: اختيار نوع المناسبة */}
-          <div className="mb-8">
-            <div className="flex items-center gap-2 mb-3">
-              <div className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${selectedTemplateId ? 'bg-green-500 text-white' : 'bg-foreground text-background'}`}>
-                {selectedTemplateId ? <Check className="w-4 h-4" /> : '1'}
+          {/* المرحلة 1: اختيار نوع المناسبة - تظهر فقط إذا لم يتم اختيار قالب من URL */}
+          {!urlTemplateId && (
+            <div className="mb-8">
+              <div className="flex items-center gap-2 mb-3">
+                <div className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${selectedTemplateId ? 'bg-green-500 text-white' : 'bg-foreground text-background'}`}>
+                  {selectedTemplateId ? <Check className="w-4 h-4" /> : '1'}
+                </div>
+                <label className="text-sm font-medium">نوع المناسبة</label>
+                {!selectedTemplateId && (
+                  <span className="text-xs text-amber-500 flex items-center gap-1">
+                    <AlertCircle className="w-3 h-3" />
+                    مطلوب
+                  </span>
+                )}
               </div>
-              <label className="text-sm font-medium">نوع المناسبة</label>
-              {!selectedTemplateId && (
-                <span className="text-xs text-amber-500 flex items-center gap-1">
-                  <AlertCircle className="w-3 h-3" />
-                  مطلوب
-                </span>
-              )}
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                {templates?.map((template) => {
+                  const TemplateIcon = templateIcons[template.name] || Heart;
+                  const isSelected = selectedTemplateId === template.id;
+                  return (
+                    <button
+                      key={template.id}
+                      onClick={() => handleSelectTemplate(template.id)}
+                      className={`
+                        flex flex-col items-center gap-2 p-4 rounded-lg border transition-all
+                        ${isSelected 
+                          ? "border-foreground bg-foreground/5 ring-2 ring-foreground/20" 
+                          : "border-border/50 hover:border-foreground/30"
+                        }
+                      `}
+                    >
+                      <TemplateIcon className={`w-6 h-6 ${isSelected ? "text-foreground" : "text-muted-foreground"}`} />
+                      <span className={`text-sm ${isSelected ? "font-medium" : "text-muted-foreground"}`}>
+                        {template.name}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-              {templates?.map((template) => {
-                const TemplateIcon = templateIcons[template.name] || Heart;
-                const isSelected = selectedTemplateId === template.id;
-                return (
-                  <button
-                    key={template.id}
-                    onClick={() => handleSelectTemplate(template.id)}
-                    className={`
-                      flex flex-col items-center gap-2 p-4 rounded-lg border transition-all
-                      ${isSelected 
-                        ? "border-foreground bg-foreground/5 ring-2 ring-foreground/20" 
-                        : "border-border/50 hover:border-foreground/30"
-                      }
-                    `}
-                  >
-                    <TemplateIcon className={`w-6 h-6 ${isSelected ? "text-foreground" : "text-muted-foreground"}`} />
-                    <span className={`text-sm ${isSelected ? "font-medium" : "text-muted-foreground"}`}>
-                      {template.name}
-                    </span>
+          )}
+
+          {/* عرض نوع المناسبة المختارة إذا تم الدخول بقالب من URL */}
+          {urlTemplateId && selectedTemplate && (
+            <div className="mb-6 p-4 rounded-xl bg-gradient-to-l from-[#8B1538]/10 to-transparent border border-[#8B1538]/20">
+              <div className="flex items-center gap-3">
+                <div className="w-12 h-12 rounded-full bg-[#8B1538]/10 flex items-center justify-center">
+                  <Icon className="w-6 h-6 text-[#8B1538]" />
+                </div>
+                <div>
+                  <h2 className="font-bold text-lg text-foreground">{selectedTemplate.name}</h2>
+                  <p className="text-sm text-muted-foreground">خطط مناسبتك بكل سهولة</p>
+                </div>
+                <Link href="/plan" className="mr-auto">
+                  <button className="text-xs text-muted-foreground hover:text-foreground underline">
+                    تغيير النوع
                   </button>
-                );
-              })}
+                </Link>
+              </div>
             </div>
-          </div>
+          )}
 
           {/* باقي المراحل تظهر فقط بعد اختيار النوع */}
           {selectedTemplateId && (
