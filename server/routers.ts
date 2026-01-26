@@ -26,6 +26,7 @@ import { pricingRouter } from "./routers-pricing";
 import { customAuthRouter } from "./routers-auth-custom";
 import { vendorRouter } from "./routers-vendor";
 import { vendorNotificationsRouter } from "./routers-vendor-notifications";
+import { mahfalAuthRouter } from "./routers-mahfal-auth";
 
 // Admin procedure - يتحقق من أن المستخدم مسؤول
 const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
@@ -49,6 +50,9 @@ export const appRouter = router({
   
   // نظام المصادقة المخصص (SMS OTP)
   customAuth: customAuthRouter,
+  
+  // بوابة دخول محفل الخاصة
+  mahfalAuth: mahfalAuthRouter,
 
   services: router({
     list: publicProcedure

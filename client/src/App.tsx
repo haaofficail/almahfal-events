@@ -73,6 +73,9 @@ import AdminAllBookings from "./pages/admin/AdminAllBookings";
 import AdminPayments from "./pages/admin/AdminPayments";
 import AdminSubscriptions from "./pages/admin/AdminSubscriptions";
 import AdminReportsDashboard from "./pages/admin/AdminReportsDashboard";
+// بوابة دخول محفل الخاصة
+import MahfalLogin from "./pages/auth/MahfalLogin";
+import MahfalRegister from "./pages/auth/MahfalRegister";
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
@@ -153,6 +156,10 @@ function Router() {
       <Route path="/e/:slug" component={PublicEventPage} />
       <Route path="/login" component={Login} />
       <Route path="/register" component={Register} />
+      
+      {/* بوابة دخول محفل الخاصة */}
+      <Route path="/auth/login" component={MahfalLogin} />
+      <Route path="/auth/register" component={MahfalRegister} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />
