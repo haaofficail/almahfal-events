@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 import { useAuth } from "@/_core/hooks/useAuth";
+import { toArabicNumber } from "@/lib/arabicNumbers";
 
 // ألوان وأيقونات المناسبات
 const templateStyles: Record<string, { icon: any; emoji: string }> = {
@@ -27,6 +28,27 @@ const templateStyles: Record<string, { icon: any; emoji: string }> = {
 const getTemplateStyle = (name: string) => {
   return templateStyles[name] || { icon: Calendar, emoji: "✨" };
 };
+
+// مكون جرس الإشعارات
+function NotificationBell() {
+  const { data: unreadCount } = trpc.notifications.getUnreadCount.useQuery();
+  const count = unreadCount?.count || 0;
+  
+  return (
+    <Link href="/notifications">
+      <div className="relative">
+        <div className="w-10 h-10 rounded-full bg-[#F5F5F5] flex items-center justify-center">
+          <Bell className="w-5 h-5 text-[#666]" />
+        </div>
+        {count > 0 && (
+          <span className="absolute -top-1 -right-1 min-w-5 h-5 px-1 bg-[#8B1538] rounded-full text-white text-xs flex items-center justify-center font-bold">
+            {toArabicNumber(count > 99 ? 99 : count)}{count > 99 ? '+' : ''}
+          </span>
+        )}
+      </div>
+    </Link>
+  );
+}
 
 // مكون بطاقة المنشأة
 function FacilityCard({ facility, featured = false }: { facility: any; featured?: boolean }) {
@@ -96,16 +118,7 @@ export default function Home() {
         <div className="px-5 py-4">
           <div className="flex items-center justify-between">
             <img src="/logo.png" alt="محفل®" className="h-12 w-auto" />
-            {user && (
-              <Link href="/notifications">
-                <div className="relative">
-                  <div className="w-10 h-10 rounded-full bg-[#F5F5F5] flex items-center justify-center">
-                    <Bell className="w-5 h-5 text-[#666]" />
-                  </div>
-                  <span className="absolute -top-1 -right-1 w-5 h-5 bg-[#8B1538] rounded-full text-white text-xs flex items-center justify-center font-bold">5</span>
-                </div>
-              </Link>
-            )}
+            {user && <NotificationBell />}
           </div>
         </div>
         

@@ -14,6 +14,7 @@ import Booking from "./pages/Booking";
 import Payment from "./pages/Payment";
 import Dashboard from "./pages/Dashboard";
 import NotificationSettings from "./pages/NotificationSettings";
+import Notifications from "./pages/Notifications";
 import Admin from "./pages/Admin";
 import AdminServices from "./pages/AdminServices";
 import AdminBookings from "./pages/AdminBookings";
@@ -51,20 +52,45 @@ import Register from "./pages/Register";
 import Marketplace from "./pages/Marketplace";
 import FacilityProfile from "./pages/FacilityProfile";
 
+// لوحة المورد الجديدة
+import VendorDashboard from "./pages/vendor/VendorDashboard";
+import VendorCustomers from "./pages/vendor/VendorCustomers";
+import VendorAddService from "./pages/vendor/VendorAddService";
+import VendorBookings from "./pages/vendor/VendorBookings";
+import VendorMore from "./pages/vendor/VendorMore";
+import VendorOffers from "./pages/vendor/VendorOffers";
+import VendorInvoices from "./pages/vendor/VendorInvoices";
+import VendorReports from "./pages/vendor/VendorReports";
+import VendorSubscription from "./pages/vendor/VendorSubscription";
+import VendorActivityLog from "./pages/vendor/VendorActivityLog";
+import VendorSettings from "./pages/vendor/VendorSettings";
+
+// لوحة الأدمن الجديدة
+import AdminDashboardNew from "./pages/admin/AdminDashboardNew";
+import AdminUsersManagement from "./pages/admin/AdminUsersManagement";
+import AdminFacilitiesManagement from "./pages/admin/AdminFacilitiesManagement";
+import AdminAllBookings from "./pages/admin/AdminAllBookings";
+import AdminPayments from "./pages/admin/AdminPayments";
+import AdminSubscriptions from "./pages/admin/AdminSubscriptions";
+import AdminReportsDashboard from "./pages/admin/AdminReportsDashboard";
+
 function Router() {
   // make sure to consider if you need authentication for certain routes
   return (
     <Switch>
-        <Route path="/" component={Home} />
-        <Route path="/about" component={About} />
-        <Route path="/gallery" component={Gallery} />
+      <Route path="/" component={Home} />
+      <Route path="/about" component={About} />
+      <Route path="/gallery" component={Gallery} />
       <Route path="/services" component={Services} />
       <Route path="/search" component={Services} />
       <Route path="/service/:id" component={ServiceDetail} />
       <Route path="/booking/:id" component={Booking} />
       <Route path="/payment/:id" component={Payment} />
       <Route path="/dashboard" component={Dashboard} />
+      <Route path="/notifications" component={Notifications} />
       <Route path="/notifications/settings" component={NotificationSettings} />
+      
+      {/* لوحة الأدمن القديمة */}
       <Route path="/admin" component={Admin} />
       <Route path="/admin/services" component={AdminServices} />
       <Route path="/admin/bookings" component={AdminBookings} />
@@ -72,12 +98,36 @@ function Router() {
       <Route path="/admin/coupons" component={AdminCoupons} />
       <Route path="/admin/reports" component={AdminReports} />
       <Route path="/admin/customer/:userId" component={CustomerProfile} />
-        <Route path="/loyalty" component={Loyalty} />
-        <Route path="/referrals" component={Referrals} />
-        <Route path="/admin/rewards" component={AdminRewards} />
-        <Route path="/admin/referrals" component={AdminReferrals} />
-        <Route path="/admin/categories" component={AdminCategories} />
-        <Route path="/admin/notifications" component={AdminNotifications} />
+      <Route path="/admin/rewards" component={AdminRewards} />
+      <Route path="/admin/referrals" component={AdminReferrals} />
+      <Route path="/admin/categories" component={AdminCategories} />
+      <Route path="/admin/notifications" component={AdminNotifications} />
+      
+      {/* لوحة الأدمن الجديدة */}
+      <Route path="/admin/dashboard" component={AdminDashboardNew} />
+      <Route path="/admin/users-management" component={AdminUsersManagement} />
+      <Route path="/admin/facilities" component={AdminFacilitiesManagement} />
+      <Route path="/admin/all-bookings" component={AdminAllBookings} />
+      <Route path="/admin/payments" component={AdminPayments} />
+      <Route path="/admin/subscriptions" component={AdminSubscriptions} />
+      <Route path="/admin/reports-dashboard" component={AdminReportsDashboard} />
+      <Route path="/admin/settings" component={AdminDashboardNew} />
+      
+      {/* لوحة المورد الجديدة */}
+      <Route path="/vendor" component={VendorDashboard} />
+      <Route path="/vendor/customers" component={VendorCustomers} />
+      <Route path="/vendor/add" component={VendorAddService} />
+      <Route path="/vendor/bookings" component={VendorBookings} />
+      <Route path="/vendor/more" component={VendorMore} />
+      <Route path="/vendor/offers" component={VendorOffers} />
+      <Route path="/vendor/invoices" component={VendorInvoices} />
+      <Route path="/vendor/reports" component={VendorReports} />
+      <Route path="/vendor/subscription" component={VendorSubscription} />
+      <Route path="/vendor/activity-log" component={VendorActivityLog} />
+      <Route path="/vendor/settings" component={VendorSettings} />
+      
+      <Route path="/loyalty" component={Loyalty} />
+      <Route path="/referrals" component={Referrals} />
       <Route path="/booking-details/:id" component={BookingDetails} />
       <Route path="/privacy" component={PrivacyPolicy} />
       <Route path="/terms" component={TermsOfService} />
