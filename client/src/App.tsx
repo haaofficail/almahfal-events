@@ -2,6 +2,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
 import BookingDetails from "@/pages/BookingDetails";
+import BookingDetailsNew from "@/pages/BookingDetailsNew";
 import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
@@ -89,6 +90,7 @@ function Router() {
       <Route path="/search" component={Services} />
       <Route path="/service/:id" component={ServiceDetail} />
       <Route path="/booking/:id" component={Booking} />
+      <Route path="/booking-details/:id" component={BookingDetailsNew} />
       <Route path="/book/:id" component={BookingNew} />
       <Route path="/payment/:id" component={Payment} />
       <Route path="/dashboard" component={Dashboard} />

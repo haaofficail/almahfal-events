@@ -28,6 +28,9 @@ import { vendorRouter } from "./routers-vendor";
 import { vendorNotificationsRouter } from "./routers-vendor-notifications";
 import { mahfalAuthRouter } from "./routers-mahfal-auth";
 import { bookingRouter } from "./routers-booking";
+import { remindersRouter } from "./routers-reminders";
+import { vendorBookingRouter } from "./routers-vendor-booking";
+import { aiRouter } from "./routers-ai";
 
 // Admin procedure - يتحقق من أن المستخدم مسؤول
 const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
@@ -57,6 +60,15 @@ export const appRouter = router({
 
   // نظام الحجز الكامل مع منع تضارب التواريخ
   booking: bookingRouter,
+
+  // نظام التذكيرات والإشعارات التلقائية
+  reminders: remindersRouter,
+
+  // إدارة حجوزات المورد
+  vendorBooking: vendorBookingRouter,
+
+  // الذكاء الاصطناعي والتنبيهات الذكية
+  ai: aiRouter,
 
   services: router({
     list: publicProcedure
