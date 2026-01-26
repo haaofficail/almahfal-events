@@ -6,6 +6,25 @@ import { Search, Star, MapPin, ArrowRight, Filter, X, ChevronLeft } from "lucide
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
 
+// صور افتراضية حسب الفئة
+const categoryDefaultImages: Record<string, string> = {
+  "نقل وسيارات": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=600&q=80",
+  "فرق موسيقية": "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600&q=80",
+  "إضاءة وصوتيات": "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=600&q=80",
+  "ديكور وتجهيزات": "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=600&q=80",
+  "زهور وتنسيقات": "https://images.unsplash.com/photo-1487530811176-3780de880c2d?w=600&q=80",
+  "ضيافة وطعام": "https://images.unsplash.com/photo-1555244162-803834f70033?w=600&q=80",
+  "تصوير فوتوغرافي": "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=600&q=80",
+  "قاعات ومناسبات": "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=600&q=80",
+  "معدات أفراح": "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=600&q=80",
+  "رحلات وتخييم": "https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=600&q=80",
+  "أثاث وفرش": "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&q=80",
+  "حفلات ومناسبات": "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=600&q=80",
+  "خدمات إضافية": "https://images.unsplash.com/photo-1511578314322-379afb476865?w=600&q=80",
+};
+
+const defaultImage = "https://images.unsplash.com/photo-1511578314322-379afb476865?w=600&q=80";
+
 export default function Services() {
   const [, navigate] = useLocation();
   const [searchQuery, setSearchQuery] = useState("");
@@ -102,61 +121,73 @@ export default function Services() {
             <p className="text-muted-foreground">لا توجد خدمات متاحة</p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {services.map((service) => (
-              <Link key={service.id} href={`/service/${service.id}`}>
-                <div className="bg-white rounded-2xl border border-border/50 overflow-hidden hover:shadow-lg hover:border-primary/30 transition-all cursor-pointer group">
-                  {/* صورة الخدمة */}
-                  <div className="aspect-[4/3] bg-muted relative overflow-hidden">
-                    {service.primaryImage ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {services.map((service) => {
+              // الحصول على اسم الفئة للصورة الافتراضية
+              const categoryName = categories.find(c => c.id === service.categoryId)?.nameAr || "";
+              const imageUrl = service.primaryImage || categoryDefaultImages[categoryName] || defaultImage;
+              
+              return (
+                <Link key={service.id} href={`/service/${service.id}`}>
+                  <div className="bg-white rounded-2xl shadow-sm border border-border/30 overflow-hidden hover:shadow-xl hover:border-primary/40 transition-all duration-300 cursor-pointer group">
+                    {/* صورة الخدمة */}
+                    <div className="aspect-[16/10] bg-gradient-to-br from-muted to-muted/50 relative overflow-hidden">
                       <img 
-                        src={service.primaryImage} 
+                        src={imageUrl} 
                         alt={service.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                        onError={(e) => {
+                          (e.target as HTMLImageElement).src = defaultImage;
+                        }}
                       />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center text-muted-foreground">
-                        لا توجد صورة
+                      {/* تدرج للقراءة */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                      
+                      {/* التقييم */}
+                      <div className="absolute top-3 left-3 bg-white/95 backdrop-blur-sm rounded-lg px-2.5 py-1.5 flex items-center gap-1.5 shadow-sm">
+                        <Star className="w-4 h-4 text-amber-500 fill-amber-500" />
+                        <span className="text-sm font-bold">{Number(service.rating || 0).toFixed(1)}</span>
                       </div>
-                    )}
-                    {/* التقييم */}
-                    {service.rating && (
-                      <div className="absolute top-3 left-3 bg-white/90 backdrop-blur-sm rounded-full px-2 py-1 flex items-center gap-1">
-                        <Star className="w-4 h-4 text-yellow-500 fill-yellow-500" />
-                        <span className="text-sm font-medium">{service.rating}</span>
+                      
+                      {/* الفئة */}
+                      {categoryName && (
+                        <div className="absolute top-3 right-3 bg-primary/90 backdrop-blur-sm text-white rounded-lg px-2.5 py-1 text-xs font-medium">
+                          {categoryName}
+                        </div>
+                      )}
+                      
+                      {/* اسم الخدمة على الصورة */}
+                      <div className="absolute bottom-0 left-0 right-0 p-4">
+                        <h3 className="font-bold text-lg text-white line-clamp-1 drop-shadow-lg">{service.title}</h3>
+                        {service.city && (
+                          <p className="text-white/90 text-sm flex items-center gap-1 mt-1">
+                            <MapPin className="w-3.5 h-3.5" />
+                            {service.city}
+                          </p>
+                        )}
                       </div>
-                    )}
-                  </div>
+                    </div>
 
-                  {/* تفاصيل الخدمة */}
-                  <div className="p-4">
-                    <h3 className="font-bold text-lg mb-1 line-clamp-1">{service.title}</h3>
-                    
-                    {/* الموقع */}
-                    {service.city && (
-                      <p className="text-muted-foreground text-sm flex items-center gap-1 mb-3">
-                        <MapPin className="w-4 h-4" />
-                        {service.city}
-                      </p>
-                    )}
-
-                    {/* السعر والزر */}
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <span className="text-2xl font-bold text-primary">
-                          {Number(service.pricePerDay)?.toLocaleString()}
-                        </span>
-                        <span className="text-muted-foreground text-sm mr-1">ر.س</span>
+                    {/* تفاصيل الخدمة */}
+                    <div className="p-4">
+                      {/* السعر والزر */}
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-baseline gap-1">
+                          <span className="text-2xl font-bold text-primary">
+                            {Number(service.pricePerDay)?.toLocaleString('ar-SA')}
+                          </span>
+                          <span className="text-muted-foreground text-sm">ر.س</span>
+                        </div>
+                        <Button size="sm" className="gap-1 rounded-lg bg-primary hover:bg-primary/90">
+                          التفاصيل
+                          <ChevronLeft className="w-4 h-4" />
+                        </Button>
                       </div>
-                      <Button size="sm" className="gap-1">
-                        التفاصيل
-                        <ChevronLeft className="w-4 h-4" />
-                      </Button>
                     </div>
                   </div>
-                </div>
-              </Link>
-            ))}
+                </Link>
+              );
+            })}
           </div>
         )}
       </div>

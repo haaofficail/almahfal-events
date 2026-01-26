@@ -291,27 +291,46 @@ export default function EventDetail() {
           )}
 
           {/* الإحصائيات */}
-          <div className="grid grid-cols-3 gap-4 mb-8">
-            <div className="text-center">
-              <p className="text-3xl font-light">{event.stats.progressPercent}%</p>
-              <p className="text-xs text-muted-foreground">مكتمل</p>
+          <div className="grid grid-cols-3 gap-3 mb-6">
+            <div className="bg-gradient-to-br from-[#8B1538]/10 to-[#8B1538]/5 rounded-2xl p-4 text-center border border-[#8B1538]/10">
+              <div className="relative w-16 h-16 mx-auto mb-2">
+                <svg className="w-full h-full transform -rotate-90">
+                  <circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" strokeWidth="4" className="text-[#8B1538]/20" />
+                  <circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" strokeWidth="4" className="text-[#8B1538]" 
+                    strokeDasharray={`${event.stats.progressPercent * 1.76} 176`} strokeLinecap="round" />
+                </svg>
+                <span className="absolute inset-0 flex items-center justify-center text-lg font-bold text-[#8B1538]">
+                  {event.stats.progressPercent}%
+                </span>
+              </div>
+              <p className="text-xs font-medium text-muted-foreground">مكتمل</p>
             </div>
-            <div className="text-center">
-              <p className="text-3xl font-light">{event.stats.completedTasks}/{event.stats.totalTasks}</p>
-              <p className="text-xs text-muted-foreground">مهمة</p>
+            <div className="bg-gradient-to-br from-blue-50 to-blue-100/50 rounded-2xl p-4 text-center border border-blue-100">
+              <div className="w-16 h-16 mx-auto mb-2 rounded-full bg-blue-500/10 flex items-center justify-center">
+                <span className="text-2xl font-bold text-blue-600">{event.stats.completedTasks}/{event.stats.totalTasks}</span>
+              </div>
+              <p className="text-xs font-medium text-muted-foreground">مهمة</p>
             </div>
-            <div className="text-center">
-              <p className="text-3xl font-light">{(event.stats.totalCost / 1000).toFixed(0)}k</p>
-              <p className="text-xs text-muted-foreground">ر.س</p>
+            <div className="bg-gradient-to-br from-green-50 to-green-100/50 rounded-2xl p-4 text-center border border-green-100">
+              <div className="w-16 h-16 mx-auto mb-2 rounded-full bg-green-500/10 flex items-center justify-center">
+                <span className="text-xl font-bold text-green-600">{(event.stats.totalCost / 1000).toFixed(0)}k</span>
+              </div>
+              <p className="text-xs font-medium text-muted-foreground">ر.س</p>
             </div>
           </div>
 
           {/* شريط التقدم */}
-          <div className="h-1 bg-border/50 rounded-full mb-8 overflow-hidden">
-            <div 
-              className="h-full bg-foreground rounded-full transition-all duration-500"
-              style={{ width: `${event.stats.progressPercent}%` }}
-            />
+          <div className="mb-6">
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-xs text-muted-foreground">التقدم العام</span>
+              <span className="text-xs font-medium text-[#8B1538]">{event.stats.progressPercent}%</span>
+            </div>
+            <div className="h-2 bg-gray-100 rounded-full overflow-hidden">
+              <div 
+                className="h-full bg-gradient-to-r from-[#8B1538] to-[#B91C4C] rounded-full transition-all duration-500"
+                style={{ width: `${event.stats.progressPercent}%` }}
+              />
+            </div>
           </div>
 
           {/* التبويبات */}
@@ -332,36 +351,49 @@ export default function EventDetail() {
 
           {/* المحتوى */}
           {activeTab === "tasks" ? (
-            <div className="space-y-2">
+            <div className="space-y-3">
               {Object.entries(tasksByCategory).map(([category, tasks]) => {
                 const isExpanded = expandedCategories.has(category) || expandedCategories.has("all");
                 const completedInCategory = tasks.filter(t => t.status === "completed").length;
+                const categoryTotal = tasks.reduce((sum, t) => sum + (Number(t.estimatedCost) || 0), 0);
 
                 return (
-                  <div key={category} className="border border-border/30 rounded-lg overflow-hidden">
+                  <div key={category} className="rounded-xl overflow-hidden border-2 border-gray-100 bg-white shadow-sm">
                     <button
                       onClick={() => toggleCategory(category)}
-                      className="w-full flex items-center justify-between p-4 hover:bg-muted/30 transition-colors"
+                      className="w-full flex items-center justify-between p-4 hover:bg-gray-50 transition-colors"
                     >
                       <div className="flex items-center gap-3">
-                        <span className="font-medium">{category}</span>
+                        <div className={`w-8 h-8 rounded-lg flex items-center justify-center transition-colors ${
+                          isExpanded ? "bg-[#8B1538] text-white" : "bg-gray-100 text-gray-600"
+                        }`}>
+                          {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+                        </div>
+                        <div className="text-right">
+                          <span className="font-bold text-sm block">{category}</span>
+                          <span className="text-xs text-muted-foreground">
+                            {completedInCategory}/{tasks.length} مهمة
+                          </span>
+                        </div>
+                      </div>
+                      <div className="text-left">
+                        <span className="text-sm font-bold text-[#8B1538] block">
+                          {categoryTotal.toLocaleString('ar-SA')} ر.س
+                        </span>
                         <span className="text-xs text-muted-foreground">
-                          {completedInCategory}/{tasks.length}
+                          {isExpanded ? "اضغط للإغلاق" : "اضغط للتفاصيل"}
                         </span>
                       </div>
-                      {isExpanded ? (
-                        <ChevronUp className="w-4 h-4 text-muted-foreground" />
-                      ) : (
-                        <ChevronDown className="w-4 h-4 text-muted-foreground" />
-                      )}
                     </button>
 
                     {isExpanded && (
-                      <div className="border-t border-border/30">
+                      <div className="border-t-2 border-gray-100 bg-gray-50/30">
                         {tasks.map((task, index) => (
                           <div
                             key={task.id}
-                            className={`flex items-center gap-3 p-4 ${index !== tasks.length - 1 ? 'border-b border-border/20' : ''}`}
+                            className={`flex items-center gap-3 p-4 bg-white transition-all hover:bg-gray-50 ${
+                              index !== tasks.length - 1 ? 'border-b border-gray-100' : ''
+                            } ${task.status === "completed" ? 'bg-green-50/50' : ''}`}
                           >
                             <button
                               onClick={() => {
@@ -370,15 +402,15 @@ export default function EventDetail() {
                                 }
                               }}
                               className={`
-                                flex-shrink-0 w-5 h-5 rounded border transition-all
+                                flex-shrink-0 w-6 h-6 rounded-lg border-2 transition-all flex items-center justify-center
                                 ${task.status === "completed" 
-                                  ? "bg-foreground border-foreground" 
-                                  : "border-border hover:border-foreground/50"
+                                  ? "bg-green-500 border-green-500 shadow-md" 
+                                  : "border-gray-300 hover:border-[#8B1538]/50"
                                 }
                               `}
                             >
                               {task.status === "completed" && (
-                                <Check className="w-full h-full text-background p-0.5" />
+                                <Check className="w-4 h-4 text-white" />
                               )}
                             </button>
 

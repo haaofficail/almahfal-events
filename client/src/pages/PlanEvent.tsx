@@ -26,6 +26,17 @@ const templateIcons: Record<string, any> = {
   "حفل عيد ميلاد": Cake,
 };
 
+// نطاقات الميزانية المقترحة حسب نوع المناسبة (لكل شخص)
+const costPerPerson: Record<string, { economy: number; balanced: number; luxury: number }> = {
+  "حفل زفاف": { economy: 800, balanced: 1500, luxury: 3000 },
+  "عزاء": { economy: 100, balanced: 200, luxury: 400 },
+  "حفل تخرج": { economy: 300, balanced: 600, luxury: 1200 },
+  "عقد قران": { economy: 400, balanced: 800, luxury: 1500 },
+  "حفل مولود": { economy: 150, balanced: 300, luxury: 600 },
+  "حفل عيد ميلاد": { economy: 100, balanced: 200, luxury: 400 },
+  "حفلة شواء": { economy: 50, balanced: 100, luxury: 200 },
+};
+
 // نطاقات الميزانية المقترحة حسب نوع المناسبة
 const budgetRanges: Record<string, { min: number; max: number; suggested: number }> = {
   "حفل زفاف": { min: 50000, max: 500000, suggested: 150000 },
@@ -34,6 +45,7 @@ const budgetRanges: Record<string, { min: number; max: number; suggested: number
   "عقد قران": { min: 20000, max: 150000, suggested: 50000 },
   "حفل مولود": { min: 5000, max: 50000, suggested: 15000 },
   "حفل عيد ميلاد": { min: 3000, max: 30000, suggested: 10000 },
+  "حفلة شواء": { min: 1000, max: 20000, suggested: 5000 },
 };
 
 // اقتراحات عدد الأشخاص
@@ -181,13 +193,28 @@ export default function PlanEvent() {
     }
   }, [customTasks]);
 
-  // التكلفة التقريبية
+  // حساب التكلفة لكل شخص حسب نوع المناسبة ومستوى الخدمة
+  const perPersonCost = useMemo(() => {
+    if (!selectedTemplate) return 0;
+    const costs = costPerPerson[selectedTemplate.name];
+    if (!costs) return 100; // قيمة افتراضية
+    if (serviceLevel === 'economy') return costs.economy;
+    if (serviceLevel === 'luxury') return costs.luxury;
+    return costs.balanced;
+  }, [selectedTemplate, serviceLevel]);
+
+  // التكلفة التقريبية (مهام + تكلفة الضيوف)
   const estimatedCost = useMemo(() => {
-    if (customTasks.length === 0) return 0;
-    return customTasks
+    // تكلفة المهام المختارة
+    const tasksCost = customTasks.length === 0 ? 0 : customTasks
       .filter(t => selectedTasks.has(t.id))
       .reduce((sum, t) => sum + (taskCosts[t.id] ?? t.estimatedCost), 0);
-  }, [customTasks, selectedTasks, taskCosts]);
+    
+    // تكلفة الضيوف (عدد الضيوف × التكلفة لكل شخص)
+    const guestsCost = guestCount * perPersonCost;
+    
+    return tasksCost + guestsCost;
+  }, [customTasks, selectedTasks, taskCosts, guestCount, perPersonCost]);
 
   // نطاق الميزانية المقترح
   const suggestedBudgetRange = useMemo(() => {
@@ -457,149 +484,231 @@ export default function PlanEvent() {
                 </div>
 
                 {/* عدد الأشخاص */}
-                <div className="mb-4">
-                  <label className="text-sm text-muted-foreground mb-2 block flex items-center gap-2">
+                <div className="mb-6">
+                  <label className="text-sm text-muted-foreground mb-3 block flex items-center gap-2">
                     <Users className="w-4 h-4" />
                     عدد الضيوف المتوقع
+                    <span className="text-xs text-[#8B1538] font-medium mr-auto">
+                      ({perPersonCost.toLocaleString('ar-SA')} ر.س / شخص)
+                    </span>
                   </label>
-                  <div className="flex flex-wrap gap-2">
+                  <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
                     {guestSuggestions.map((count) => (
                       <button
                         key={count}
                         onClick={() => setGuestCount(count)}
-                        className={`px-4 py-2 rounded-lg border text-sm transition-all ${
+                        className={`relative px-4 py-3 rounded-xl text-sm font-medium transition-all ${
                           guestCount === count
-                            ? "border-foreground bg-foreground text-background"
-                            : "border-border/50 hover:border-foreground/30"
+                            ? "bg-gradient-to-br from-[#8B1538] to-[#6B102B] text-white shadow-lg shadow-[#8B1538]/20 scale-105"
+                            : "bg-white border-2 border-gray-200 hover:border-[#8B1538]/30 hover:bg-[#8B1538]/5"
                         }`}
                       >
-                        {count}
+                        <span className="text-lg">{count}</span>
+                        {guestCount === count && (
+                          <div className="absolute -top-1 -right-1 w-4 h-4 bg-green-500 rounded-full flex items-center justify-center">
+                            <Check className="w-3 h-3 text-white" />
+                          </div>
+                        )}
                       </button>
                     ))}
+                  </div>
+                  <div className="mt-3 flex items-center gap-2">
+                    <span className="text-xs text-muted-foreground">عدد مخصص:</span>
                     <input
                       type="number"
                       value={guestCount}
                       onChange={(e) => setGuestCount(parseInt(e.target.value) || 0)}
-                      className="w-20 px-3 py-2 rounded-lg border border-border/50 bg-background text-sm focus:outline-none focus:border-foreground/30"
+                      className="w-24 px-3 py-2 rounded-lg border-2 border-gray-200 bg-white text-sm font-medium focus:outline-none focus:border-[#8B1538]/50 transition-colors"
                       placeholder="آخر"
                     />
+                    <span className="text-xs text-muted-foreground">شخص</span>
+                  </div>
+                  {/* عرض تكلفة الضيوف */}
+                  <div className="mt-3 p-3 rounded-lg bg-[#8B1538]/5 border border-[#8B1538]/10">
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm text-muted-foreground">تكلفة الضيوف التقديرية:</span>
+                      <span className="text-lg font-bold text-[#8B1538]">
+                        {(guestCount * perPersonCost).toLocaleString('ar-SA')} ر.س
+                      </span>
+                    </div>
                   </div>
                 </div>
 
                 {/* مستوى الخدمة */}
                 <div>
-                  <label className="text-sm text-muted-foreground mb-2 block flex items-center gap-2">
+                  <label className="text-sm text-muted-foreground mb-3 block flex items-center gap-2">
                     <Sparkles className="w-4 h-4" />
                     مستوى الخدمة
                   </label>
-                  <div className="grid grid-cols-3 gap-2">
-                    {serviceLevels.map((level) => (
-                      <button
-                        key={level.id}
-                        onClick={() => setServiceLevel(level.id)}
-                        className={`px-4 py-3 rounded-lg border text-sm transition-all ${
-                          serviceLevel === level.id
-                            ? "border-foreground bg-foreground text-background"
-                            : "border-border/50 hover:border-foreground/30"
-                        }`}
-                      >
-                        {level.name}
-                      </button>
-                    ))}
+                  <div className="grid grid-cols-3 gap-3">
+                    {serviceLevels.map((level) => {
+                      const isSelected = serviceLevel === level.id;
+                      const levelIcons = {
+                        economy: "💰",
+                        balanced: "⭐",
+                        luxury: "💎"
+                      };
+                      const levelColors = {
+                        economy: "from-green-500 to-green-600",
+                        balanced: "from-blue-500 to-blue-600",
+                        luxury: "from-purple-500 to-purple-600"
+                      };
+                      return (
+                        <button
+                          key={level.id}
+                          onClick={() => setServiceLevel(level.id)}
+                          className={`relative px-4 py-4 rounded-xl text-sm font-medium transition-all ${
+                            isSelected
+                              ? `bg-gradient-to-br ${levelColors[level.id as keyof typeof levelColors]} text-white shadow-lg scale-105`
+                              : "bg-white border-2 border-gray-200 hover:border-gray-300 hover:shadow-md"
+                          }`}
+                        >
+                          <div className="flex flex-col items-center gap-1">
+                            <span className="text-2xl">{levelIcons[level.id as keyof typeof levelIcons]}</span>
+                            <span className="font-bold">{level.name}</span>
+                          </div>
+                          {isSelected && (
+                            <div className="absolute -top-1 -right-1 w-5 h-5 bg-white rounded-full flex items-center justify-center shadow-md">
+                              <Check className="w-3 h-3 text-green-500" />
+                            </div>
+                          )}
+                        </button>
+                      );
+                    })}
                   </div>
-                  <p className="text-xs text-muted-foreground mt-2">
-                    {serviceLevel === "economy" && "خيارات اقتصادية مع جودة مقبولة"}
-                    {serviceLevel === "balanced" && "توازن بين الجودة والسعر"}
-                    {serviceLevel === "luxury" && "أفضل الخيارات والخدمات الفاخرة"}
-                  </p>
+                  <div className="mt-3 p-3 rounded-lg bg-muted/50 border border-border/30">
+                    <p className="text-sm text-center">
+                      {serviceLevel === "economy" && (
+                        <span className="flex items-center justify-center gap-2">
+                          <span className="text-green-600 font-medium">خيارات اقتصادية</span>
+                          <span className="text-muted-foreground">- جودة مقبولة بأسعار مناسبة</span>
+                        </span>
+                      )}
+                      {serviceLevel === "balanced" && (
+                        <span className="flex items-center justify-center gap-2">
+                          <span className="text-blue-600 font-medium">توازن مثالي</span>
+                          <span className="text-muted-foreground">- جودة عالية بسعر معقول</span>
+                        </span>
+                      )}
+                      {serviceLevel === "luxury" && (
+                        <span className="flex items-center justify-center gap-2">
+                          <span className="text-purple-600 font-medium">فاخر ومميز</span>
+                          <span className="text-muted-foreground">- أفضل الخيارات والخدمات</span>
+                        </span>
+                      )}
+                    </p>
+                  </div>
                 </div>
               </div>
 
               {/* المرحلة 3: المهام */}
-              <div className="mb-8">
+              <div className="mb-8 p-4 rounded-xl bg-white border-2 border-gray-100 shadow-sm">
                 <div className="flex items-center justify-between mb-4">
-                  <div className="flex items-center gap-2">
-                    <div className="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold bg-foreground text-background">
+                  <div className="flex items-center gap-3">
+                    <div className="w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold bg-gradient-to-br from-[#8B1538] to-[#6B102B] text-white shadow-md">
                       3
                     </div>
                     <div>
-                      <h2 className="text-sm font-medium">المهام المقترحة</h2>
-                      <p className="text-xs text-muted-foreground">{selectedTasks.size} مهمة مختارة من {customTasks.length}</p>
+                      <h2 className="text-base font-bold">المهام المقترحة</h2>
+                      <p className="text-xs text-muted-foreground">
+                        <span className="text-[#8B1538] font-medium">{selectedTasks.size}</span> مهمة مختارة من {customTasks.length}
+                      </p>
                     </div>
                   </div>
                   <button
                     onClick={() => setIsAddDialogOpen(true)}
-                    className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
+                    className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#8B1538]/10 text-[#8B1538] text-sm font-medium hover:bg-[#8B1538]/20 transition-colors"
                   >
                     <Plus className="w-4 h-4" />
-                    إضافة
+                    إضافة مهمة
                   </button>
                 </div>
 
-                {/* قائمة المهام */}
-                <div className="space-y-2">
+                {/* قائمة المهام - مفتوحة دائماً */}
+                <div className="space-y-3">
                   {Object.entries(tasksByCategory).map(([category, tasks]) => {
                     const isExpanded = expandedCategories.has(category);
                     const selectedInCategory = tasks.filter(t => selectedTasks.has(t.id)).length;
+                    const categoryTotal = tasks.reduce((sum, t) => selectedTasks.has(t.id) ? sum + (taskCosts[t.id] ?? t.estimatedCost) : sum, 0);
 
                     return (
-                      <div key={category} className="border border-border/30 rounded-lg overflow-hidden">
+                      <div key={category} className="rounded-xl overflow-hidden border-2 border-gray-100 bg-gray-50/50">
                         <button
                           onClick={() => toggleCategory(category)}
-                          className="w-full flex items-center justify-between p-3 bg-muted/30 hover:bg-muted/50 transition-colors"
+                          className="w-full flex items-center justify-between p-4 hover:bg-gray-100/50 transition-colors"
                         >
-                          <div className="flex items-center gap-2">
-                            {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-                            <span className="font-medium text-sm">{category}</span>
-                            <span className="text-xs text-muted-foreground">{selectedInCategory}/{tasks.length}</span>
+                          <div className="flex items-center gap-3">
+                            <div className={`w-8 h-8 rounded-lg flex items-center justify-center transition-colors ${
+                              isExpanded ? "bg-[#8B1538] text-white" : "bg-gray-200 text-gray-600"
+                            }`}>
+                              {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+                            </div>
+                            <div className="text-right">
+                              <span className="font-bold text-sm block">{category}</span>
+                              <span className="text-xs text-muted-foreground">
+                                {selectedInCategory}/{tasks.length} مهمة
+                              </span>
+                            </div>
+                          </div>
+                          <div className="text-left">
+                            <span className="text-sm font-bold text-[#8B1538] block">
+                              {categoryTotal.toLocaleString('ar-SA')} ر.س
+                            </span>
+                            <span className="text-xs text-muted-foreground">
+                              {isExpanded ? "اضغط للإغلاق" : "اضغط للتفاصيل"}
+                            </span>
                           </div>
                         </button>
 
                         {isExpanded && (
-                          <div className="divide-y divide-border/30">
-                            {tasks.map((task) => {
+                          <div className="border-t-2 border-gray-100 bg-white">
+                            {tasks.map((task, index) => {
                               const isSelected = selectedTasks.has(task.id);
                               return (
                                 <div
                                   key={task.id}
-                                  className={`flex items-center gap-3 p-3 transition-colors ${
-                                    isSelected ? "bg-background" : "bg-muted/10"
-                                  }`}
+                                  className={`flex items-center gap-3 p-4 transition-all ${
+                                    index !== tasks.length - 1 ? "border-b border-gray-100" : ""
+                                  } ${isSelected ? "bg-[#8B1538]/5" : "hover:bg-gray-50"}`}
                                 >
                                   <button
                                     onClick={() => toggleTask(task.id)}
-                                    className={`w-5 h-5 rounded border-2 flex items-center justify-center transition-colors ${
+                                    className={`w-6 h-6 rounded-lg border-2 flex items-center justify-center transition-all ${
                                       isSelected
-                                        ? "bg-foreground border-foreground text-background"
-                                        : "border-border hover:border-foreground/50"
+                                        ? "bg-[#8B1538] border-[#8B1538] text-white shadow-md"
+                                        : "border-gray-300 hover:border-[#8B1538]/50"
                                     }`}
                                   >
-                                    {isSelected && <Check className="w-3 h-3" />}
+                                    {isSelected && <Check className="w-4 h-4" />}
                                   </button>
 
                                   <div className="flex-1 min-w-0">
-                                    <p className={`text-sm ${isSelected ? "font-medium" : "text-muted-foreground"}`}>
+                                    <p className={`text-sm ${
+                                      isSelected ? "font-bold text-foreground" : "text-muted-foreground"
+                                    }`}>
                                       {task.name}
                                     </p>
                                   </div>
 
-                                  <div className="flex items-center gap-2">
-                                    <div className="text-sm text-muted-foreground">
-                                      {(taskCosts[task.id] ?? task.estimatedCost).toLocaleString()}
-                                    </div>
+                                  <div className="flex items-center gap-3">
+                                    <span className={`text-sm font-medium px-2 py-1 rounded-lg ${
+                                      isSelected ? "bg-[#8B1538]/10 text-[#8B1538]" : "bg-gray-100 text-gray-500"
+                                    }`}>
+                                      {(taskCosts[task.id] ?? task.estimatedCost).toLocaleString('ar-SA')} ر.س
+                                    </span>
 
                                     <button
                                       onClick={() => handleEditTask(task)}
-                                      className="p-1 text-muted-foreground hover:text-foreground transition-colors"
+                                      className="p-2 rounded-lg text-gray-400 hover:text-[#8B1538] hover:bg-[#8B1538]/10 transition-colors"
                                     >
-                                      <Edit2 className="w-3.5 h-3.5" />
+                                      <Edit2 className="w-4 h-4" />
                                     </button>
 
                                     <button
                                       onClick={() => handleDeleteTask(task.id)}
-                                      className="p-1 text-muted-foreground hover:text-red-500 transition-colors"
+                                      className="p-2 rounded-lg text-gray-400 hover:text-red-500 hover:bg-red-50 transition-colors"
                                     >
-                                      <Trash2 className="w-3.5 h-3.5" />
+                                      <Trash2 className="w-4 h-4" />
                                     </button>
                                   </div>
                                 </div>

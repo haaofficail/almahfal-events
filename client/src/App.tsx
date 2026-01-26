@@ -50,6 +50,7 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Marketplace from "./pages/Marketplace";
 import FacilityProfile from "./pages/FacilityProfile";
+import AppShell from "./components/AppShell";
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
@@ -124,7 +125,9 @@ function App() {
       >
         <TooltipProvider>
           <Toaster />
-          <Router />
+          <AppShell>
+            <Router />
+          </AppShell>
         </TooltipProvider>
       </ThemeProvider>
     </ErrorBoundary>
