@@ -1,0 +1,8 @@
+{
+  "query": "ALTER TABLE facilities \nADD COLUMN IF NOT EXISTS slug VARCHAR(255) UNIQUE,\nADD COLUMN IF NOT EXISTS categoryId INT;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute ALTER TABLE facilities \nADD COLUMN IF NOT EXISTS slug VARCHAR(255) UNIQUE,\nADD COLUMN IF NOT EXISTS categoryId INT;",
+  "returncode": 1,
+  "logs": [
+    "ERROR 8200 (HY000) at line 1: unsupported add column 'slug' constraint UNIQUE KEY when altering 'RJ75q8zpdyiixTqpSiryPH.facilities'"
+  ]
+}

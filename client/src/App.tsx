@@ -49,6 +49,7 @@ import PublicEventPage from "./pages/PublicEventPage";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Marketplace from "./pages/Marketplace";
+import FacilityProfile from "./pages/FacilityProfile";
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
@@ -85,6 +86,7 @@ function Router() {
       <Route path="/plan/:templateId" component={PlanEvent} />
       <Route path="/directory" component={Directory} />
       <Route path="/marketplace" component={Marketplace} />
+      <Route path="/facility/:id" component={FacilityProfile} />
       <Route path="/my-events" component={ClientDashboard} />
       <Route path="/events/new" component={CreateEvent} />
       <Route path="/events/:id" component={EventDetail} />

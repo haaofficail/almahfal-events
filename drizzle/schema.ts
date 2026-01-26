@@ -67,6 +67,7 @@ export type InsertCategory = typeof categories.$inferInsert;
 export const services = mysqlTable("services", {
   id: int("id").autoincrement().primaryKey(),
   userId: int("userId"), // معرف مقدم الخدمة (اختياري للتوافق مع البيانات القديمة)
+  facilityId: int("facilityId"), // ربط بالمنشأة
   categoryId: int("categoryId").notNull(),
   title: varchar("title", { length: 200 }).notNull(),
   description: text("description").notNull(),
@@ -558,18 +559,31 @@ export const facilities = mysqlTable("facilities", {
   ownerId: int("ownerId").notNull(), // صاحب المنشأة (user)
   name: varchar("name", { length: 255 }).notNull(),
   nameEn: varchar("nameEn", { length: 255 }),
+  slug: varchar("slug", { length: 255 }).unique(), // رابط مختصر للمنشأة
   description: text("description"),
+  shortDescription: varchar("shortDescription", { length: 300 }), // وصف مختصر للبطاقة
   logo: varchar("logo", { length: 500 }),
   coverImage: varchar("coverImage", { length: 500 }),
+  gallery: text("gallery"), // JSON array لمعرض الأعمال
   phone: varchar("phone", { length: 20 }),
+  whatsapp: varchar("whatsapp", { length: 20 }), // رقم الواتساب
   email: varchar("email", { length: 255 }),
   website: varchar("website", { length: 255 }),
+  instagram: varchar("instagram", { length: 100 }), // حساب انستغرام
+  twitter: varchar("twitter", { length: 100 }), // حساب تويتر
   address: text("address"),
   city: varchar("city", { length: 100 }),
+  region: varchar("region", { length: 100 }), // المنطقة
   latitude: varchar("latitude", { length: 50 }),
   longitude: varchar("longitude", { length: 50 }),
   commercialRegister: varchar("commercialRegister", { length: 50 }),
   taxNumber: varchar("taxNumber", { length: 50 }),
+  categoryId: int("categoryId"), // التصنيف الرئيسي للمنشأة
+  rating: decimal("rating", { precision: 3, scale: 2 }).default("0.00"), // التقييم العام
+  totalReviews: int("totalReviews").default(0), // عدد التقييمات
+  totalBookings: int("totalBookings").default(0), // عدد الحجوزات
+  isVerified: boolean("isVerified").default(false), // موثقة
+  isFeatured: boolean("isFeatured").default(false), // مميزة
   isActive: boolean("isActive").default(true).notNull(),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().notNull(),

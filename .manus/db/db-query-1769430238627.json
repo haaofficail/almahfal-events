@@ -1,0 +1,47 @@
+{
+  "query": "SHOW CREATE TABLE facilities;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute SHOW CREATE TABLE facilities;",
+  "rows": [
+    {
+      "Table": "facilities",
+      "Create Table": "CREATE TABLE `facilities` ("
+    }
+  ],
+  "messages": [
+    "  `id` int(11) NOT NULL AUTO_INCREMENT,",
+    "  `ownerId` int(11) NOT NULL,",
+    "  `name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,",
+    "  `nameEn` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,",
+    "  `description` text COLLATE utf8mb4_unicode_ci DEFAULT NULL,",
+    "  `logo` varchar(500) COLLATE utf8mb4_unicode_ci DEFAULT NULL,",
+    "  `coverImage` varchar(500) COLLATE utf8mb4_unicode_ci DEFAULT NULL,",
+    "  `phone` varchar(20) COLLATE utf8mb4_unicode_ci DEFAULT NULL,",
+    "  `email` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,",
+    "  `website` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,",
+    "  `address` text COLLATE utf8mb4_unicode_ci DEFAULT NULL,",
+    "  `city` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,",
+    "  `latitude` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,",
+    "  `longitude` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,",
+    "  `commercialRegister` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,",
+    "  `taxNumber` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,",
+    "  `isActive` tinyint(1) NOT NULL DEFAULT '1',",
+    "  `createdAt` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,",
+    "  `updatedAt` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,",
+    "  `shortDescription` varchar(300) COLLATE utf8mb4_unicode_ci DEFAULT NULL,",
+    "  `gallery` text COLLATE utf8mb4_unicode_ci DEFAULT NULL,",
+    "  `whatsapp` varchar(20) COLLATE utf8mb4_unicode_ci DEFAULT NULL,",
+    "  `instagram` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,",
+    "  `twitter` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,",
+    "  `region` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,",
+    "  `rating` decimal(3,2) DEFAULT '0.00',",
+    "  `totalReviews` int(11) DEFAULT '0',",
+    "  `totalBookings` int(11) DEFAULT '0',",
+    "  `isVerified` tinyint(1) DEFAULT '0',",
+    "  `isFeatured` tinyint(1) DEFAULT '0',",
+    "  PRIMARY KEY (`id`) /*T![clustered_index] CLUSTERED */",
+    ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci AUTO_INCREMENT=30001"
+  ],
+  "stdout": "Table\tCreate Table\nfacilities\tCREATE TABLE `facilities` (\n  `id` int(11) NOT NULL AUTO_INCREMENT,\n  `ownerId` int(11) NOT NULL,\n  `name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,\n  `nameEn` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,\n  `description` text COLLATE utf8mb4_unicode_ci DEFAULT NULL,\n  `logo` varchar(500) COLLATE utf8mb4_unicode_ci DEFAULT NULL,\n  `coverImage` varchar(500) COLLATE utf8mb4_unicode_ci DEFAULT NULL,\n  `phone` varchar(20) COLLATE utf8mb4_unicode_ci DEFAULT NULL,\n  `email` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,\n  `website` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,\n  `address` text COLLATE utf8mb4_unicode_ci DEFAULT NULL,\n  `city` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,\n  `latitude` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,\n  `longitude` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,\n  `commercialRegister` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,\n  `taxNumber` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,\n  `isActive` tinyint(1) NOT NULL DEFAULT '1',\n  `createdAt` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  `updatedAt` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  `shortDescription` varchar(300) COLLATE utf8mb4_unicode_ci DEFAULT NULL,\n  `gallery` text COLLATE utf8mb4_unicode_ci DEFAULT NULL,\n  `whatsapp` varchar(20) COLLATE utf8mb4_unicode_ci DEFAULT NULL,\n  `instagram` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,\n  `twitter` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,\n  `region` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,\n  `rating` decimal(3,2) DEFAULT '0.00',\n  `totalReviews` int(11) DEFAULT '0',\n  `totalBookings` int(11) DEFAULT '0',\n  `isVerified` tinyint(1) DEFAULT '0',\n  `isFeatured` tinyint(1) DEFAULT '0',\n  PRIMARY KEY (`id`) /*T![clustered_index] CLUSTERED */\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci AUTO_INCREMENT=30001\n",
+  "stderr": "",
+  "execution_time_ms": 1820
+}

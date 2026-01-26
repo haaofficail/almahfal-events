@@ -1,11 +1,12 @@
 import { z } from "zod";
-import { router, protectedProcedure } from "./_core/trpc";
+import { router, protectedProcedure, publicProcedure } from "./_core/trpc";
 import { getDb } from "./db";
 import { 
   facilities, facilityRoles, permissions, rolePermissions, 
-  facilityEmployees, facilityServices, services, facilityAvailability
+  facilityEmployees, facilityServices, services, facilityAvailability,
+  categories, serviceImages, reviews, users
 } from "../drizzle/schema";
-import { eq, and, desc } from "drizzle-orm";
+import { eq, and, desc, like, or, sql, inArray, isNotNull } from "drizzle-orm";
 import { getAllPermissions, PERMISSION_CATEGORIES } from "./permissions";
 
 export const facilitiesRouter = router({
@@ -680,5 +681,242 @@ export const facilitiesRouter = router({
         .where(eq(facilityAvailability.id, input.availabilityId));
       
       return { message: "تم حذف التوفر بنجاح" };
+    }),
+
+  // ============================================
+  // السوق العام - Public Marketplace
+  // ============================================
+  
+  // عرض جميع المنشآت النشطة (عام)
+  getAll: publicProcedure
+    .input(z.object({
+      categoryId: z.number().optional(),
+      city: z.string().optional(),
+      search: z.string().optional(),
+      featured: z.boolean().optional(),
+      verified: z.boolean().optional(),
+      limit: z.number().default(20),
+      offset: z.number().default(0),
+    }))
+    .query(async ({ input }) => {
+      const db = await getDb();
+      if (!db) throw new Error("Database connection failed");
+      
+      const { categoryId, city, search, featured, verified, limit, offset } = input;
+      
+      // بناء شروط الفلترة
+      const conditions = [eq(facilities.isActive, true)];
+      
+      if (categoryId) {
+        conditions.push(eq(facilities.categoryId, categoryId));
+      }
+      
+      if (city) {
+        conditions.push(eq(facilities.city, city));
+      }
+      
+      if (featured) {
+        conditions.push(eq(facilities.isFeatured, true));
+      }
+      
+      if (verified) {
+        conditions.push(eq(facilities.isVerified, true));
+      }
+      
+      if (search) {
+        conditions.push(
+          or(
+            like(facilities.name, `%${search}%`),
+            like(facilities.description, `%${search}%`)
+          )!
+        );
+      }
+      
+      // جلب المنشآت
+      const facilitiesList = await db.select()
+        .from(facilities)
+        .where(and(...conditions))
+        .orderBy(desc(facilities.rating))
+        .limit(limit)
+        .offset(offset);
+      
+      // جلب عدد الخدمات لكل منشأة
+      const facilitiesWithServices = await Promise.all(
+        facilitiesList.map(async (facility) => {
+          const servicesCount = await db.select({ count: sql<number>`count(*)` })
+            .from(services)
+            .where(eq(services.facilityId, facility.id));
+          
+          return {
+            ...facility,
+            servicesCount: Number(servicesCount[0]?.count || 0),
+          };
+        })
+      );
+      
+      // جلب العدد الإجمالي
+      const [totalResult] = await db.select({ count: sql<number>`count(*)` })
+        .from(facilities)
+        .where(and(...conditions));
+      
+      return {
+        facilities: facilitiesWithServices,
+        total: Number(totalResult?.count || 0),
+        hasMore: (offset + limit) < Number(totalResult?.count || 0),
+      };
+    }),
+  
+  // عرض تفاصيل منشأة معينة (عام)
+  getPublicProfile: publicProcedure
+    .input(z.object({
+      facilityId: z.number().optional(),
+      slug: z.string().optional(),
+    }))
+    .query(async ({ input }) => {
+      const db = await getDb();
+      if (!db) throw new Error("Database connection failed");
+      
+      if (!input.facilityId && !input.slug) {
+        throw new Error("يجب تحديد معرف المنشأة أو الرابط المختصر");
+      }
+      
+      const condition = input.facilityId 
+        ? eq(facilities.id, input.facilityId)
+        : eq(facilities.slug, input.slug!);
+      
+      const [facility] = await db.select()
+        .from(facilities)
+        .where(and(condition, eq(facilities.isActive, true)));
+      
+      if (!facility) {
+        throw new Error("المنشأة غير موجودة");
+      }
+      
+      // جلب التصنيف
+      let category = null;
+      if (facility.categoryId) {
+        const [cat] = await db.select()
+          .from(categories)
+          .where(eq(categories.id, facility.categoryId));
+        category = cat;
+      }
+      
+      // جلب خدمات المنشأة
+      const facilityServicesList = await db.select({
+        service: services,
+      })
+        .from(services)
+        .where(and(
+          eq(services.facilityId, facility.id),
+          eq(services.isAvailable, true)
+        ))
+        .orderBy(desc(services.rating));
+      
+      // جلب صور الخدمات
+      const servicesWithImages = await Promise.all(
+        facilityServicesList.map(async (item) => {
+          const images = await db.select()
+            .from(serviceImages)
+            .where(eq(serviceImages.serviceId, item.service.id))
+            .orderBy(desc(serviceImages.isPrimary), serviceImages.displayOrder);
+          
+          return {
+            ...item.service,
+            images,
+          };
+        })
+      );
+      
+      // جلب آخر التقييمات
+      const facilityReviews = await db.select({
+        review: reviews,
+        user: {
+          id: users.id,
+          name: users.name,
+          avatar: users.avatar,
+        },
+        service: {
+          id: services.id,
+          title: services.title,
+        },
+      })
+        .from(reviews)
+        .innerJoin(users, eq(reviews.userId, users.id))
+        .innerJoin(services, eq(reviews.serviceId, services.id))
+        .where(eq(services.facilityId, facility.id))
+        .orderBy(desc(reviews.createdAt))
+        .limit(10);
+      
+      // جلب صاحب المنشأة
+      const [owner] = await db.select({
+        id: users.id,
+        name: users.name,
+        avatar: users.avatar,
+      })
+        .from(users)
+        .where(eq(users.id, facility.ownerId));
+      
+      return {
+        ...facility,
+        category,
+        owner,
+        services: servicesWithImages,
+        reviews: facilityReviews.map(r => ({
+          ...r.review,
+          user: r.user,
+          service: r.service,
+        })),
+        gallery: facility.gallery ? JSON.parse(facility.gallery) : [],
+      };
+    }),
+  
+  // جلب المدن المتاحة
+  getCities: publicProcedure
+    .query(async () => {
+      const db = await getDb();
+      if (!db) throw new Error("Database connection failed");
+      
+      const citiesList = await db.selectDistinct({ city: facilities.city })
+        .from(facilities)
+        .where(and(
+          eq(facilities.isActive, true),
+          isNotNull(facilities.city)
+        ));
+      
+      return citiesList
+        .filter(c => c.city)
+        .map(c => c.city!);
+    }),
+  
+  // جلب المنشآت المميزة
+  getFeatured: publicProcedure
+    .input(z.object({ limit: z.number().default(6) }).optional())
+    .query(async ({ input }) => {
+      const db = await getDb();
+      if (!db) throw new Error("Database connection failed");
+      
+      const limit = input?.limit || 6;
+      
+      const featuredFacilities = await db.select({
+        id: facilities.id,
+        name: facilities.name,
+        slug: facilities.slug,
+        shortDescription: facilities.shortDescription,
+        logo: facilities.logo,
+        coverImage: facilities.coverImage,
+        city: facilities.city,
+        rating: facilities.rating,
+        totalReviews: facilities.totalReviews,
+        isVerified: facilities.isVerified,
+      })
+        .from(facilities)
+        .where(and(
+          eq(facilities.isActive, true),
+          eq(facilities.isFeatured, true)
+        ))
+        .orderBy(desc(facilities.rating))
+        .limit(limit);
+      
+      return featuredFacilities;
     }),
 });

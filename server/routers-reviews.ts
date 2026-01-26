@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { publicProcedure, protectedProcedure, router } from "./_core/trpc";
 import { getDb } from "./db";
-import { reviews, reviewImages, services, users } from "../drizzle/schema";
+import { reviews, reviewImages, services, users, bookings } from "../drizzle/schema";
 import { eq, desc, and, sql } from "drizzle-orm";
 import { TRPCError } from "@trpc/server";
 import { storagePut } from "./storage";
@@ -80,11 +80,11 @@ export const reviewsRouter = router({
       };
     }),
 
-  // Create a new review
+  // Create a new review (requires completed booking)
   create: protectedProcedure
     .input(z.object({
       serviceId: z.number(),
-      bookingId: z.number().optional(),
+      bookingId: z.number(), // الآن مطلوب
       rating: z.number().min(1).max(5),
       comment: z.string().optional(),
       images: z.array(z.object({
@@ -98,13 +98,34 @@ export const reviewsRouter = router({
 
       const { serviceId, bookingId, rating, comment, images } = input;
 
-      // Check if user already reviewed this service
+      // التحقق من وجود حجز مكتمل للمستخدم
+      const [completedBooking] = await db
+        .select()
+        .from(bookings)
+        .where(
+          and(
+            eq(bookings.id, bookingId),
+            eq(bookings.userId, ctx.user.id),
+            eq(bookings.serviceId, serviceId),
+            eq(bookings.status, "completed")
+          )
+        )
+        .limit(1);
+
+      if (!completedBooking) {
+        throw new TRPCError({
+          code: "FORBIDDEN",
+          message: "يمكنك التقييم فقط بعد إتمام الحجز",
+        });
+      }
+
+      // Check if user already reviewed this booking
       const existingReview = await db
         .select()
         .from(reviews)
         .where(
           and(
-            eq(reviews.serviceId, serviceId),
+            eq(reviews.bookingId, bookingId),
             eq(reviews.userId, ctx.user.id)
           )
         )
@@ -113,7 +134,7 @@ export const reviewsRouter = router({
       if (existingReview.length > 0) {
         throw new TRPCError({
           code: "BAD_REQUEST",
-          message: "لقد قمت بتقييم هذه الخدمة مسبقاً",
+          message: "لقد قمت بتقييم هذا الحجز مسبقاً",
         });
       }
 

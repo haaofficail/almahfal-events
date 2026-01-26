@@ -1,0 +1,106 @@
+{
+  "query": "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'facilities' ORDER BY ORDINAL_POSITION;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'facilities' ORDER BY ORDINAL_POSITION;",
+  "rows": [
+    {
+      "COLUMN_NAME": "id"
+    },
+    {
+      "COLUMN_NAME": "ownerId"
+    },
+    {
+      "COLUMN_NAME": "name"
+    },
+    {
+      "COLUMN_NAME": "nameEn"
+    },
+    {
+      "COLUMN_NAME": "description"
+    },
+    {
+      "COLUMN_NAME": "logo"
+    },
+    {
+      "COLUMN_NAME": "coverImage"
+    },
+    {
+      "COLUMN_NAME": "phone"
+    },
+    {
+      "COLUMN_NAME": "email"
+    },
+    {
+      "COLUMN_NAME": "website"
+    },
+    {
+      "COLUMN_NAME": "address"
+    },
+    {
+      "COLUMN_NAME": "city"
+    },
+    {
+      "COLUMN_NAME": "latitude"
+    },
+    {
+      "COLUMN_NAME": "longitude"
+    },
+    {
+      "COLUMN_NAME": "commercialRegister"
+    },
+    {
+      "COLUMN_NAME": "taxNumber"
+    },
+    {
+      "COLUMN_NAME": "isActive"
+    },
+    {
+      "COLUMN_NAME": "createdAt"
+    },
+    {
+      "COLUMN_NAME": "updatedAt"
+    },
+    {
+      "COLUMN_NAME": "shortDescription"
+    },
+    {
+      "COLUMN_NAME": "gallery"
+    },
+    {
+      "COLUMN_NAME": "whatsapp"
+    },
+    {
+      "COLUMN_NAME": "instagram"
+    },
+    {
+      "COLUMN_NAME": "twitter"
+    },
+    {
+      "COLUMN_NAME": "region"
+    },
+    {
+      "COLUMN_NAME": "rating"
+    },
+    {
+      "COLUMN_NAME": "totalReviews"
+    },
+    {
+      "COLUMN_NAME": "totalBookings"
+    },
+    {
+      "COLUMN_NAME": "isVerified"
+    },
+    {
+      "COLUMN_NAME": "isFeatured"
+    },
+    {
+      "COLUMN_NAME": "slug"
+    },
+    {
+      "COLUMN_NAME": "categoryId"
+    }
+  ],
+  "messages": [],
+  "stdout": "COLUMN_NAME\nid\nownerId\nname\nnameEn\ndescription\nlogo\ncoverImage\nphone\nemail\nwebsite\naddress\ncity\nlatitude\nlongitude\ncommercialRegister\ntaxNumber\nisActive\ncreatedAt\nupdatedAt\nshortDescription\ngallery\nwhatsapp\ninstagram\ntwitter\nregion\nrating\ntotalReviews\ntotalBookings\nisVerified\nisFeatured\nslug\ncategoryId\n",
+  "stderr": "",
+  "execution_time_ms": 1644
+}

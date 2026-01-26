@@ -169,6 +169,13 @@
       "when": 1769427885930,
       "tag": "0023_silly_roughhouse",
       "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "5",
+      "when": 1769429244226,
+      "tag": "0024_daffy_gamma_corps",
+      "breakpoints": true
     }
   ]
 }

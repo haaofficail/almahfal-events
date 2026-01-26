@@ -526,6 +526,56 @@ export const appRouter = router({
       const { bookings } = await import("../drizzle/schema");
       return await db_instance.select().from(bookings).orderBy(bookings.createdAt);
     }),
+    
+    // جلب الحجوزات المكتملة للتقييم
+    getCompletedForReview: protectedProcedure
+      .input(z.object({ serviceId: z.number() }))
+      .query(async ({ ctx, input }) => {
+        const db_instance = await db.getDb();
+        if (!db_instance) return [];
+        const { bookings, reviews } = await import("../drizzle/schema");
+        const { eq, and, sql } = await import("drizzle-orm");
+        
+        // جلب الحجوزات المكتملة للمستخدم لهذه الخدمة
+        const completedBookings = await db_instance
+          .select({
+            id: bookings.id,
+            startDate: bookings.startDate,
+            endDate: bookings.endDate,
+            status: bookings.status,
+          })
+          .from(bookings)
+          .where(
+            and(
+              eq(bookings.userId, ctx.user.id),
+              eq(bookings.serviceId, input.serviceId),
+              eq(bookings.status, 'completed')
+            )
+          );
+        
+        // التحقق من الحجوزات التي تم تقييمها
+        const bookingsWithReviewStatus = await Promise.all(
+          completedBookings.map(async (booking) => {
+            const existingReview = await db_instance
+              .select({ id: reviews.id })
+              .from(reviews)
+              .where(
+                and(
+                  eq(reviews.bookingId, booking.id),
+                  eq(reviews.userId, ctx.user.id)
+                )
+              )
+              .limit(1);
+            
+            return {
+              ...booking,
+              hasReview: existingReview.length > 0,
+            };
+          })
+        );
+        
+        return bookingsWithReviewStatus;
+      }),
   }),
 
   payments: router({
