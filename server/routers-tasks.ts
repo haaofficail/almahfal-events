@@ -80,6 +80,16 @@ export const tasksRouter = router({
       eventDate: z.string().optional(),
       location: z.string().optional(),
       budget: z.number().optional(),
+      // المهام المختارة من القالب المحلي
+      selectedTasks: z.array(z.object({
+        id: z.string(),
+        name: z.string(),
+        category: z.string(),
+        isRequired: z.boolean(),
+        daysBeforeEvent: z.number(),
+        estimatedCost: z.number().optional(),
+        notes: z.string().optional(),
+      })).optional(),
     }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
@@ -97,8 +107,30 @@ export const tasksRouter = router({
       
       const eventId = result.insertId;
       
-      // إذا تم اختيار قالب، إنشاء المهام الافتراضية
-      if (input.templateId) {
+      // إنشاء المهام من القالب المحلي إذا تم تمريرها
+      if (input.selectedTasks && input.selectedTasks.length > 0) {
+        let sortOrder = 0;
+        for (const task of input.selectedTasks) {
+          let dueDate: Date | undefined;
+          if (input.eventDate && task.daysBeforeEvent) {
+            dueDate = new Date(input.eventDate);
+            dueDate.setDate(dueDate.getDate() - task.daysBeforeEvent);
+          }
+          
+          await db.insert(clientTasks).values({
+            eventId,
+            userId: ctx.user.id,
+            name: task.name,
+            description: task.notes || undefined,
+            category: task.category,
+            estimatedCost: task.estimatedCost?.toString(),
+            dueDate,
+            sortOrder: sortOrder++,
+          });
+        }
+      }
+      // إذا تم اختيار قالب من قاعدة البيانات، إنشاء المهام الافتراضية
+      else if (input.templateId) {
         const defaultTasks = await db.select()
           .from(templateTasks)
           .where(eq(templateTasks.templateId, input.templateId));

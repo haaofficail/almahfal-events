@@ -40,6 +40,45 @@ export default function PlanTemplateDetails() {
   // حالة تعديل المهام
   const [customTaskCosts, setCustomTaskCosts] = useState<Record<string, number>>({});
   const [showLoginPrompt, setShowLoginPrompt] = useState(false);
+  
+  // المهام المحذوفة (أرشيف)
+  const [archivedTasks, setArchivedTasks] = useState<Set<string>>(new Set());
+  
+  // المهام المخصصة الجديدة
+  const [customTasks, setCustomTasks] = useState<TemplateTask[]>([]);
+  
+  // نافذة إضافة مهمة جديدة
+  const [showAddTaskDialog, setShowAddTaskDialog] = useState(false);
+  const [newTaskName, setNewTaskName] = useState("");
+  const [newTaskCategory, setNewTaskCategory] = useState("other");
+  const [newTaskCost, setNewTaskCost] = useState(0);
+  const [newTaskNotes, setNewTaskNotes] = useState("");
+  
+  // نافذة تعديل مهمة
+  const [showEditTaskDialog, setShowEditTaskDialog] = useState(false);
+  const [editingTask, setEditingTask] = useState<TemplateTask | null>(null);
+  const [editTaskName, setEditTaskName] = useState("");
+  const [editTaskCost, setEditTaskCost] = useState(0);
+  const [editTaskNotes, setEditTaskNotes] = useState("");
+  
+  // mutation لإنشاء المناسبة
+  const createEventMutation = trpc.tasks.createEvent.useMutation({
+    onSuccess: (data) => {
+      localStorage.removeItem("selectedTemplate");
+      // حفظ المهام المختارة والمحذوفة
+      localStorage.setItem("pendingEventTasks", JSON.stringify({
+        eventId: data.id,
+        selectedTasks: Array.from(selectedTasks),
+        archivedTasks: Array.from(archivedTasks),
+        customCosts: customTaskCosts,
+      }));
+      navigate(`/events/${data.id}`);
+    },
+    onError: (error) => {
+      console.error("Error creating event:", error);
+      setIsSaving(false);
+    },
+  });
 
   // استرجاع القالب من localStorage
   useEffect(() => {
@@ -73,17 +112,29 @@ export default function PlanTemplateDetails() {
     }
   }, []);
 
-  // تجميع المهام حسب الفئة
+  // تجميع المهام حسب الفئة (بما فيها المهام المخصصة)
   const tasksByCategory = useMemo(() => {
     if (!template) return {};
     const grouped: Record<string, TemplateTask[]> = {};
-    template.tasks.forEach(task => {
+    
+    // إضافة مهام القالب (باستثناء المحذوفة)
+    template.tasks
+      .filter(task => !archivedTasks.has(task.id))
+      .forEach(task => {
+        const category = task.category || "أخرى";
+        if (!grouped[category]) grouped[category] = [];
+        grouped[category].push(task);
+      });
+    
+    // إضافة المهام المخصصة
+    customTasks.forEach(task => {
       const category = task.category || "أخرى";
       if (!grouped[category]) grouped[category] = [];
       grouped[category].push(task);
     });
+    
     return grouped;
-  }, [template]);
+  }, [template, customTasks, archivedTasks]);
 
   // أسماء الفئات بالعربي
   const categoryNames: Record<string, string> = {
@@ -200,33 +251,104 @@ export default function PlanTemplateDetails() {
 
     setIsSaving(true);
 
-    const selectedTasksList = template.tasks
-      .filter(t => selectedTasks.has(t.id))
-      .map(t => ({
-        name: t.name,
-        category: t.category,
-        estimatedCost: customTaskCosts[t.id] || t.estimatedCost?.min || 0,
-        notes: t.notes || "",
-        daysBeforeEvent: t.daysBeforeEvent || 0,
+    // تجميع المهام المختارة (بما فيها المهام المخصصة)
+    const allTasks = [...template.tasks, ...customTasks];
+    const tasksToCreate = allTasks
+      .filter(task => selectedTasks.has(task.id) && !archivedTasks.has(task.id))
+      .map(task => ({
+        id: task.id,
+        name: task.name,
+        category: task.category,
+        isRequired: task.isRequired,
+        daysBeforeEvent: task.daysBeforeEvent,
+        estimatedCost: customTaskCosts[task.id] || task.estimatedCost?.min || 0,
+        notes: task.notes,
       }));
 
-    // حفظ الخطة في localStorage والانتقال لصفحة التخطيط القديمة
-    const planData = {
+    // إنشاء المناسبة في قاعدة البيانات
+    createEventMutation.mutate({
       name: eventName,
-      eventType: template.name,
-      eventDate: eventDate || null,
-      guestCount,
+      description: template.description,
+      eventDate: eventDate || undefined,
       budget: totalCost,
-      tasks: selectedTasksList,
-    };
-    localStorage.setItem("pendingPlan", JSON.stringify(planData));
-    localStorage.removeItem("selectedTemplate");
+      selectedTasks: tasksToCreate,
+    });
+  };
+  
+  // حذف مهمة (أرشفة)
+  const handleArchiveTask = (taskId: string) => {
+    setArchivedTasks(prev => new Set(Array.from(prev).concat(taskId)));
+    setSelectedTasks(prev => {
+      const newSet = new Set(prev);
+      newSet.delete(taskId);
+      return newSet;
+    });
+  };
+  
+  // استعادة مهمة من الأرشيف
+  const handleRestoreTask = (taskId: string) => {
+    setArchivedTasks(prev => {
+      const newSet = new Set(prev);
+      newSet.delete(taskId);
+      return newSet;
+    });
+    setSelectedTasks(prev => new Set(Array.from(prev).concat(taskId)));
+  };
+  
+  // إضافة مهمة مخصصة جديدة
+  const handleAddCustomTask = () => {
+    if (!newTaskName.trim()) return;
     
-    // الانتقال لصفحة المناسبات
-    setTimeout(() => {
-      setIsSaving(false);
-      navigate("/my-events");
-    }, 500);
+    const newTask: TemplateTask = {
+      id: `custom-${Date.now()}`,
+      name: newTaskName.trim(),
+      category: newTaskCategory,
+      isRequired: false,
+      priority: 2,
+      daysBeforeEvent: 7,
+      estimatedCost: { min: newTaskCost, max: newTaskCost },
+      notes: newTaskNotes.trim() || undefined,
+    };
+    
+    setCustomTasks(prev => [...prev, newTask]);
+    setSelectedTasks(prev => new Set(Array.from(prev).concat(newTask.id)));
+    setCustomTaskCosts(prev => ({ ...prev, [newTask.id]: newTaskCost }));
+    
+    // إعادة تعيين الحقول
+    setNewTaskName("");
+    setNewTaskCategory("other");
+    setNewTaskCost(0);
+    setNewTaskNotes("");
+    setShowAddTaskDialog(false);
+  };
+  
+  // فتح نافذة تعديل مهمة
+  const handleOpenEditTask = (task: TemplateTask) => {
+    setEditingTask(task);
+    setEditTaskName(task.name);
+    setEditTaskCost(customTaskCosts[task.id] || task.estimatedCost?.min || 0);
+    setEditTaskNotes(task.notes || "");
+    setShowEditTaskDialog(true);
+  };
+  
+  // حفظ تعديلات المهمة
+  const handleSaveEditTask = () => {
+    if (!editingTask) return;
+    
+    // تحديث التكلفة
+    setCustomTaskCosts(prev => ({ ...prev, [editingTask.id]: editTaskCost }));
+    
+    // إذا كانت مهمة مخصصة، تحديث الاسم والملاحظات
+    if (editingTask.id.startsWith('custom-')) {
+      setCustomTasks(prev => prev.map(t => 
+        t.id === editingTask.id 
+          ? { ...t, name: editTaskName, notes: editTaskNotes || undefined, estimatedCost: { min: editTaskCost, max: editTaskCost } }
+          : t
+      ));
+    }
+    
+    setShowEditTaskDialog(false);
+    setEditingTask(null);
   };
 
   // تنسيق الأرقام
@@ -520,7 +642,7 @@ export default function PlanTemplateDetails() {
                             : "border-gray-100 hover:border-gray-200"
                         } ${task.isRequired ? "cursor-default" : ""}`}
                       >
-                        <div className="flex items-start gap-3">
+                          <div className="flex items-start gap-3">
                           <div className={`w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 ${
                             selectedTasks.has(task.id)
                               ? "bg-[#8B1538] text-white"
@@ -555,6 +677,31 @@ export default function PlanTemplateDetails() {
                               )}
                             </div>
                           </div>
+                          {/* أزرار التعديل والحذف */}
+                          <div className="flex items-center gap-1">
+                            <button
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                handleOpenEditTask(task);
+                              }}
+                              className="p-1.5 rounded-lg hover:bg-blue-50 text-gray-400 hover:text-blue-500 transition-colors"
+                              title="تعديل المهمة"
+                            >
+                              <Edit2 className="w-4 h-4" />
+                            </button>
+                            {!task.isRequired && (
+                              <button
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  handleArchiveTask(task.id);
+                                }}
+                                className="p-1.5 rounded-lg hover:bg-red-50 text-gray-400 hover:text-red-500 transition-colors"
+                                title="حذف المهمة"
+                              >
+                                <Trash2 className="w-4 h-4" />
+                              </button>
+                            )}
+                          </div>
                         </div>
                       </div>
                     ))}
@@ -563,7 +710,56 @@ export default function PlanTemplateDetails() {
               </div>
             ))}
           </div>
+          
+          {/* زر إضافة مهمة جديدة */}
+          <button
+            onClick={() => setShowAddTaskDialog(true)}
+            className="w-full mt-4 p-3 rounded-xl border-2 border-dashed border-gray-300 text-gray-500 hover:border-[#8B1538] hover:text-[#8B1538] transition-colors flex items-center justify-center gap-2"
+          >
+            <Plus className="w-5 h-5" />
+            إضافة مهمة جديدة
+          </button>
         </div>
+
+        {/* قسم الأرشيف - المهام المحذوفة */}
+        {archivedTasks.size > 0 && (
+          <div className="bg-gray-50 rounded-2xl p-5 border border-gray-200 mb-6">
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-sm font-bold text-gray-600 flex items-center gap-2">
+                <Trash2 className="w-4 h-4" />
+                المهام المحذوفة (أرشيف)
+              </h3>
+              <Badge variant="secondary" className="text-xs">
+                {archivedTasks.size} مهمة
+              </Badge>
+            </div>
+            <div className="space-y-2">
+              {template.tasks
+                .filter(task => archivedTasks.has(task.id))
+                .map(task => (
+                  <div
+                    key={task.id}
+                    className="p-3 rounded-lg bg-white border border-gray-200 flex items-center justify-between"
+                  >
+                    <div className="flex-1">
+                      <span className="text-sm text-gray-500 line-through">{task.name}</span>
+                      {task.estimatedCost && (
+                        <span className="text-xs text-gray-400 mr-2">
+                          ({formatNumber(task.estimatedCost.min)} ر.س)
+                        </span>
+                      )}
+                    </div>
+                    <button
+                      onClick={() => handleRestoreTask(task.id)}
+                      className="px-3 py-1.5 text-xs bg-[#8B1538] text-white rounded-lg hover:bg-[#6B1028] transition-colors"
+                    >
+                      استعادة
+                    </button>
+                  </div>
+                ))}
+            </div>
+          </div>
+        )}
 
         {/* نصائح القالب */}
         {template.tips && template.tips.length > 0 && (
@@ -632,6 +828,124 @@ export default function PlanTemplateDetails() {
                 تسجيل الدخول
               </Button>
             </a>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* نافذة إضافة مهمة جديدة */}
+      <Dialog open={showAddTaskDialog} onOpenChange={setShowAddTaskDialog}>
+        <DialogContent className="sm:max-w-md" dir="rtl">
+          <DialogHeader>
+            <DialogTitle>إضافة مهمة جديدة</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-4 mt-4">
+            <div>
+              <label className="text-sm font-medium text-gray-700 mb-1 block">اسم المهمة *</label>
+              <Input
+                value={newTaskName}
+                onChange={(e) => setNewTaskName(e.target.value)}
+                placeholder="مثال: حجز المصور"
+                className="text-right"
+              />
+            </div>
+            <div>
+              <label className="text-sm font-medium text-gray-700 mb-1 block">الفئة</label>
+              <Select value={newTaskCategory} onValueChange={setNewTaskCategory}>
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {Object.entries(categoryNames).map(([key, name]) => (
+                    <SelectItem key={key} value={key}>{name}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <div>
+              <label className="text-sm font-medium text-gray-700 mb-1 block">التكلفة التقريبية (ر.س)</label>
+              <Input
+                type="number"
+                value={newTaskCost}
+                onChange={(e) => setNewTaskCost(Number(e.target.value))}
+                placeholder="0"
+                className="text-right"
+              />
+            </div>
+            <div>
+              <label className="text-sm font-medium text-gray-700 mb-1 block">ملاحظات (اختياري)</label>
+              <Textarea
+                value={newTaskNotes}
+                onChange={(e) => setNewTaskNotes(e.target.value)}
+                placeholder="أي تفاصيل إضافية..."
+                className="text-right"
+                rows={2}
+              />
+            </div>
+          </div>
+          <DialogFooter className="flex gap-2 mt-4">
+            <Button variant="outline" onClick={() => setShowAddTaskDialog(false)}>
+              إلغاء
+            </Button>
+            <Button 
+              onClick={handleAddCustomTask}
+              disabled={!newTaskName.trim()}
+              className="bg-[#8B1538] hover:bg-[#6B1028]"
+            >
+              إضافة
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* نافذة تعديل مهمة */}
+      <Dialog open={showEditTaskDialog} onOpenChange={setShowEditTaskDialog}>
+        <DialogContent className="sm:max-w-md" dir="rtl">
+          <DialogHeader>
+            <DialogTitle>تعديل المهمة</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-4 mt-4">
+            <div>
+              <label className="text-sm font-medium text-gray-700 mb-1 block">اسم المهمة</label>
+              <Input
+                value={editTaskName}
+                onChange={(e) => setEditTaskName(e.target.value)}
+                disabled={editingTask ? !editingTask.id.startsWith('custom-') : false}
+                className="text-right"
+              />
+              {editingTask && !editingTask.id.startsWith('custom-') && (
+                <p className="text-xs text-gray-400 mt-1">لا يمكن تعديل اسم المهام الأساسية</p>
+              )}
+            </div>
+            <div>
+              <label className="text-sm font-medium text-gray-700 mb-1 block">التكلفة (ر.س)</label>
+              <Input
+                type="number"
+                value={editTaskCost}
+                onChange={(e) => setEditTaskCost(Number(e.target.value))}
+                className="text-right"
+              />
+            </div>
+            <div>
+              <label className="text-sm font-medium text-gray-700 mb-1 block">ملاحظات</label>
+              <Textarea
+                value={editTaskNotes}
+                onChange={(e) => setEditTaskNotes(e.target.value)}
+                disabled={editingTask ? !editingTask.id.startsWith('custom-') : false}
+                className="text-right"
+                rows={2}
+              />
+            </div>
+          </div>
+          <DialogFooter className="flex gap-2 mt-4">
+            <Button variant="outline" onClick={() => setShowEditTaskDialog(false)}>
+              إلغاء
+            </Button>
+            <Button 
+              onClick={handleSaveEditTask}
+              className="bg-[#8B1538] hover:bg-[#6B1028]"
+            >
+              حفظ
+            </Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
