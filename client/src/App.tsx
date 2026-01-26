@@ -66,6 +66,7 @@ import VendorReports from "./pages/vendor/VendorReports";
 import VendorSubscription from "./pages/vendor/VendorSubscription";
 import VendorActivityLog from "./pages/vendor/VendorActivityLog";
 import VendorSettings from "./pages/vendor/VendorSettings";
+import VendorAlerts from "./pages/vendor/VendorAlerts";
 
 // لوحة الأدمن الجديدة
 import AdminDashboardNew from "./pages/admin/AdminDashboardNew";
@@ -132,6 +133,7 @@ function Router() {
       <Route path="/vendor/subscription" component={VendorSubscription} />
       <Route path="/vendor/activity-log" component={VendorActivityLog} />
       <Route path="/vendor/settings" component={VendorSettings} />
+      <Route path="/vendor/alerts" component={VendorAlerts} />
       
       <Route path="/loyalty" component={Loyalty} />
       <Route path="/referrals" component={Referrals} />

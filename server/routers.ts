@@ -31,6 +31,7 @@ import { bookingRouter } from "./routers-booking";
 import { remindersRouter } from "./routers-reminders";
 import { vendorBookingRouter } from "./routers-vendor-booking";
 import { aiRouter } from "./routers-ai";
+import { invoicePdfRouter } from "./routers-invoice-pdf";
 
 // Admin procedure - يتحقق من أن المستخدم مسؤول
 const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
@@ -69,6 +70,9 @@ export const appRouter = router({
 
   // الذكاء الاصطناعي والتنبيهات الذكية
   ai: aiRouter,
+
+  // تصدير الفواتير PDF
+  invoicePdf: invoicePdfRouter,
 
   services: router({
     list: publicProcedure
