@@ -136,6 +136,13 @@ export const marketplaceRouter = router({
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "فشل الاتصال بقاعدة البيانات" });
       
+      // التحقق من الاشتراك الأساسي واشتراك السوق
+      const { canAddMarketplaceOffer } = await import("./subscription-middleware");
+      const subscriptionCheck = await canAddMarketplaceOffer(ctx.user.id);
+      if (!subscriptionCheck.allowed) {
+        throw new TRPCError({ code: "FORBIDDEN", message: subscriptionCheck.message });
+      }
+      
       // التحقق من أن المستخدم مقدم خدمة
       const [user] = await db.select().from(users).where(eq(users.id, ctx.user.id)).limit(1);
       if (!user || user.role !== "provider") {
@@ -270,14 +277,15 @@ export const marketplaceRouter = router({
           break;
       }
       
-      // إنشاء الاشتراك (بانتظار الدفع)
+      // إنشاء الاشتراك (بانتظار الدفع - لن يتفعل حتى يتم تأكيد الدفع عبر Webhook)
+      // للديمو: يمكن تفعيله يدوياً من لوحة الأدمن
       const result = await db.insert(marketplaceSubscriptions).values({
         userId: ctx.user.id,
         facilityId: facility.id,
         price,
         startDate: new Date(),
         endDate,
-        status: "pending",
+        status: "pending", // سيتغير إلى active عبر Webhook بعد تأكيد الدفع
         autoRenew: false,
       });
       

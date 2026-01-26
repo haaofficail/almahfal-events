@@ -118,11 +118,12 @@ export const subscriptionsRouter = router({
       
       const paymentId = (payment as any).insertId;
       
-      // إنشاء الاشتراك
+      // إنشاء الاشتراك (دائماً pending حتى يتم تأكيد الدفع عبر Webhook)
+      // للديمو: يمكن تفعيله يدوياً من لوحة الأدمن أو عبر activateSubscription API
       const [subscription] = await db.insert(userSubscriptions).values({
         userId: ctx.user.id,
         planId: input.planId,
-        status: input.paymentId ? "active" : (plan.trialDays && plan.trialDays > 0 ? "trial" : "pending"),
+        status: "pending", // سيتغير إلى active عبر Webhook بعد تأكيد الدفع
         startDate: startDate,
         endDate: endDate,
         autoRenew: input.autoRenew,
@@ -402,5 +403,28 @@ export const subscriptionsRouter = router({
         .where(eq(userSubscriptions.id, input.subscriptionId));
       
       return { success: true, message: "تم تحديث حالة الاشتراك" };
+    }),
+
+  // تحديث حالة اشتراك سوق العروض (للأدمن)
+  updateMarketplaceSubscriptionStatus: protectedProcedure
+    .input(z.object({
+      subscriptionId: z.number(),
+      status: z.enum(["active", "expired", "cancelled", "pending"]),
+    }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "فشل الاتصال بقاعدة البيانات" });
+      
+      // التحقق من صلاحية الأدمن
+      const [user] = await db.select().from(users).where(eq(users.id, ctx.user.id)).limit(1);
+      if (!user || user.role !== "admin") {
+        throw new TRPCError({ code: "FORBIDDEN", message: "غير مصرح لك بهذا الإجراء" });
+      }
+      
+      await db.update(marketplaceSubscriptions)
+        .set({ status: input.status })
+        .where(eq(marketplaceSubscriptions.id, input.subscriptionId));
+      
+      return { success: true, message: "تم تحديث حالة اشتراك سوق العروض" };
     }),
 });

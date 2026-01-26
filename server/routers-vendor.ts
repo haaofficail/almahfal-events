@@ -242,6 +242,15 @@ export const vendorRouter = router({
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
 
       const userId = ctx.user.id;
+      
+      // التحقق من الاشتراك النشط عند تأكيد الحجز (استقبال الحجوزات)
+      if (input.status === "confirmed") {
+        const { canReceiveBookings } = await import("./subscription-middleware");
+        const subscriptionCheck = await canReceiveBookings(userId);
+        if (!subscriptionCheck.allowed) {
+          throw new TRPCError({ code: "FORBIDDEN", message: subscriptionCheck.message });
+        }
+      }
 
       // التحقق من ملكية الحجز
       const [booking] = await db.select().from(bookings).where(eq(bookings.id, input.bookingId)).limit(1);

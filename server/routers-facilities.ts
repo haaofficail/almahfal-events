@@ -32,6 +32,13 @@ export const facilitiesRouter = router({
       const db = await getDb();
       if (!db) throw new Error("Database connection failed");
       
+      // التحقق من الاشتراك النشط لإنشاء منشأة
+      const { canAddService } = await import("./subscription-middleware");
+      const subscriptionCheck = await canAddService(ctx.user.id);
+      if (!subscriptionCheck.allowed) {
+        throw new Error(subscriptionCheck.message);
+      }
+      
       const [result] = await db.insert(facilities).values({
         ownerId: ctx.user.id,
         name: input.name,
@@ -510,6 +517,13 @@ export const facilitiesRouter = router({
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new Error("Database connection failed");
+      
+      // التحقق من الاشتراك النشط
+      const { canAddService } = await import("./subscription-middleware");
+      const subscriptionCheck = await canAddService(ctx.user.id);
+      if (!subscriptionCheck.allowed) {
+        throw new Error(subscriptionCheck.message);
+      }
       
       const [facility] = await db.select()
         .from(facilities)
