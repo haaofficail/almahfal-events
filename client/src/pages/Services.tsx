@@ -1,8 +1,10 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Badge } from "@/components/ui/badge";
 import { trpc } from "@/lib/trpc";
-import { Search, Star, MapPin, ArrowRight, Filter, X, ChevronLeft } from "lucide-react";
+import { 
+  Search, Star, MapPin, Filter, X, ChevronLeft,
+  Home, ShoppingBag, User, Bell, Plus, Sparkles
+} from "lucide-react";
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
 
@@ -38,54 +40,117 @@ export default function Services() {
   });
 
   return (
-    <div className="min-h-screen bg-background" dir="rtl">
-      {/* Header - بسيط وثابت */}
-      <header className="bg-white border-b border-border/50 sticky top-0 z-50">
-        <div className="container">
-          <div className="flex items-center justify-between h-16">
-            <Button variant="ghost" size="sm" className="gap-2" onClick={() => window.history.back()}>
-              <ArrowRight className="w-4 h-4" />
-              رجوع
-            </Button>
-            <h1 className="font-bold">موردو محفل</h1>
-            <Button 
-              variant="ghost" 
-              size="sm" 
-              className="gap-2"
-              onClick={() => setShowFilters(!showFilters)}
-            >
-              <Filter className="w-4 h-4" />
-            </Button>
+    <div className="min-h-screen bg-[#FAFAFA]" dir="rtl">
+      {/* Header العلوي الفاخر */}
+      <header className="bg-white sticky top-0 z-50 shadow-sm">
+        <div className="px-5 py-4">
+          <div className="flex items-center justify-between">
+            {/* الشعار */}
+            <Link href="/">
+              <img 
+                src="/logo.png" 
+                alt="محفل®" 
+                className="h-10 w-auto"
+              />
+            </Link>
+            
+            {/* عنوان الصفحة */}
+            <h1 className="font-bold text-xl text-[#1A1A1A]">موردو محفل</h1>
+            
+            {/* الإشعارات */}
+            <Link href="/notifications">
+              <div className="relative">
+                <div className="w-10 h-10 rounded-full bg-[#F5F5F5] flex items-center justify-center">
+                  <Bell className="w-5 h-5 text-[#666]" />
+                </div>
+                <span className="absolute -top-1 -right-1 w-5 h-5 bg-[#8B1538] rounded-full text-white text-xs flex items-center justify-center font-bold">
+                  5
+                </span>
+              </div>
+            </Link>
+          </div>
+        </div>
+        
+        {/* التنقل العلوي بدوائر */}
+        <div className="px-5 pb-4">
+          <div className="flex items-center justify-center gap-6">
+            <Link href="/">
+              <div className="flex flex-col items-center gap-1.5 group">
+                <div className="w-12 h-12 rounded-full bg-[#F5F5F5] flex items-center justify-center group-hover:bg-[#8B1538]/10 transition-colors">
+                  <Home className="w-5 h-5 text-[#666] group-hover:text-[#8B1538]" />
+                </div>
+                <span className="text-xs text-[#666] group-hover:text-[#8B1538]">الرئيسية</span>
+              </div>
+            </Link>
+            
+            {/* السوق - الصفحة الحالية */}
+            <div className="flex flex-col items-center gap-1.5">
+              <div className="w-12 h-12 rounded-full bg-[#8B1538]/10 flex items-center justify-center">
+                <ShoppingBag className="w-5 h-5 text-[#8B1538]" />
+              </div>
+              <span className="text-xs text-[#8B1538] font-medium">السوق</span>
+            </div>
+            
+            {/* زر إضافة مناسبة */}
+            <Link href="/plan">
+              <div className="flex flex-col items-center gap-1.5">
+                <div className="w-14 h-14 rounded-full bg-[#8B1538] flex items-center justify-center shadow-lg shadow-[#8B1538]/30 hover:shadow-[#8B1538]/50 hover:scale-105 transition-all">
+                  <Plus className="w-7 h-7 text-white" />
+                </div>
+                <span className="text-xs text-[#8B1538] font-medium">جديد</span>
+              </div>
+            </Link>
+            
+            <Link href="/my-events">
+              <div className="flex flex-col items-center gap-1.5 group">
+                <div className="w-12 h-12 rounded-full bg-[#F5F5F5] flex items-center justify-center group-hover:bg-[#8B1538]/10 transition-colors">
+                  <Sparkles className="w-5 h-5 text-[#666] group-hover:text-[#8B1538]" />
+                </div>
+                <span className="text-xs text-[#666] group-hover:text-[#8B1538]">مناسباتي</span>
+              </div>
+            </Link>
+            
+            <Link href="/dashboard">
+              <div className="flex flex-col items-center gap-1.5 group">
+                <div className="w-12 h-12 rounded-full bg-[#F5F5F5] flex items-center justify-center group-hover:bg-[#8B1538]/10 transition-colors">
+                  <User className="w-5 h-5 text-[#666] group-hover:text-[#8B1538]" />
+                </div>
+                <span className="text-xs text-[#666] group-hover:text-[#8B1538]">حسابي</span>
+              </div>
+            </Link>
           </div>
         </div>
       </header>
 
       {/* شريط البحث */}
-      <div className="bg-white border-b border-border/50 py-4">
-        <div className="container">
+      <div className="bg-white border-b border-[#EEE] py-4">
+        <div className="px-5">
           <div className="relative max-w-lg mx-auto">
-            <Search className="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
+            <Search className="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[#999]" />
             <Input
               placeholder="ابحث عن خدمة..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="pr-12 py-6 rounded-xl border-border/50"
+              className="pr-12 py-6 rounded-xl border-[#EEE] bg-[#F5F5F5] focus:bg-white"
             />
           </div>
+          <p className="text-xs text-[#999] text-center mt-2">
+            ابحث عن مقدمي الخدمات حسب الاسم أو نوع الخدمة
+          </p>
         </div>
       </div>
 
       {/* الفئات */}
-      <div className="bg-muted/30 py-4 overflow-x-auto">
-        <div className="container">
+      <div className="bg-[#F5F5F5] py-4 overflow-x-auto">
+        <div className="px-5">
           <div className="flex gap-2 pb-2">
             <button
               onClick={() => setCategoryId(undefined)}
               className={`
-                px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors
+                px-5 py-2.5 rounded-full text-sm font-medium whitespace-nowrap transition-all
                 ${categoryId === undefined 
-                  ? "bg-primary text-white" 
-                  : "bg-white border border-border/50 hover:border-primary/30"
+                  ? "bg-[#8B1538] text-white shadow-md" 
+                  : "bg-white text-[#666] shadow-sm hover:shadow-md"
                 }
               `}
             >
@@ -96,10 +161,10 @@ export default function Services() {
                 key={category.id}
                 onClick={() => setCategoryId(category.id)}
                 className={`
-                  px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors
+                  px-5 py-2.5 rounded-full text-sm font-medium whitespace-nowrap transition-all
                   ${categoryId === category.id 
-                    ? "bg-primary text-white" 
-                    : "bg-white border border-border/50 hover:border-primary/30"
+                    ? "bg-[#8B1538] text-white shadow-md" 
+                    : "bg-white text-[#666] shadow-sm hover:shadow-md"
                   }
                 `}
               >
@@ -111,14 +176,28 @@ export default function Services() {
       </div>
 
       {/* قائمة الخدمات */}
-      <div className="container py-6">
+      <div className="px-5 py-6">
+        {/* نص توضيحي */}
+        <div className="mb-4">
+          <p className="text-sm text-[#666]">
+            {services.length > 0 
+              ? `تم العثور على ${services.length} مقدم خدمة. اختر من القائمة أدناه.`
+              : "لا توجد خدمات متاحة حالياً."
+            }
+          </p>
+        </div>
+
         {isLoading ? (
           <div className="flex items-center justify-center py-20">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#8B1538]"></div>
           </div>
         ) : services.length === 0 ? (
           <div className="text-center py-20">
-            <p className="text-muted-foreground">لا توجد خدمات متاحة</p>
+            <div className="w-20 h-20 bg-[#F5F5F5] rounded-full flex items-center justify-center mx-auto mb-4">
+              <ShoppingBag className="w-10 h-10 text-[#CCC]" />
+            </div>
+            <p className="text-[#666]">لا توجد خدمات متاحة</p>
+            <p className="text-xs text-[#999] mt-2">جرب البحث بكلمات مختلفة أو اختر فئة أخرى</p>
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -129,9 +208,9 @@ export default function Services() {
               
               return (
                 <Link key={service.id} href={`/service/${service.id}`}>
-                  <div className="bg-white rounded-2xl shadow-sm border border-border/30 overflow-hidden hover:shadow-xl hover:border-primary/40 transition-all duration-300 cursor-pointer group">
+                  <div className="bg-white rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 cursor-pointer group overflow-hidden">
                     {/* صورة الخدمة */}
-                    <div className="aspect-[16/10] bg-gradient-to-br from-muted to-muted/50 relative overflow-hidden">
+                    <div className="aspect-[16/10] bg-[#F5F5F5] relative overflow-hidden">
                       <img 
                         src={imageUrl} 
                         alt={service.title}
@@ -151,7 +230,7 @@ export default function Services() {
                       
                       {/* الفئة */}
                       {categoryName && (
-                        <div className="absolute top-3 right-3 bg-primary/90 backdrop-blur-sm text-white rounded-lg px-2.5 py-1 text-xs font-medium">
+                        <div className="absolute top-3 right-3 bg-[#8B1538]/90 backdrop-blur-sm text-white rounded-lg px-2.5 py-1 text-xs font-medium">
                           {categoryName}
                         </div>
                       )}
@@ -173,12 +252,12 @@ export default function Services() {
                       {/* السعر والزر */}
                       <div className="flex items-center justify-between">
                         <div className="flex items-baseline gap-1">
-                          <span className="text-2xl font-bold text-primary">
+                          <span className="text-2xl font-bold text-[#8B1538]">
                             {Number(service.pricePerDay)?.toLocaleString('ar-SA')}
                           </span>
-                          <span className="text-muted-foreground text-sm">ر.س</span>
+                          <span className="text-[#999] text-sm">ر.س</span>
                         </div>
-                        <Button size="sm" className="gap-1 rounded-lg bg-primary hover:bg-primary/90">
+                        <Button size="sm" className="gap-1 rounded-lg bg-[#8B1538] hover:bg-[#6D102C]">
                           التفاصيل
                           <ChevronLeft className="w-4 h-4" />
                         </Button>
@@ -196,7 +275,7 @@ export default function Services() {
       {showFilters && (
         <div className="fixed inset-0 bg-black/50 z-50 flex items-end md:items-center justify-center">
           <div className="bg-white rounded-t-2xl md:rounded-2xl w-full max-w-md max-h-[80vh] overflow-y-auto">
-            <div className="p-4 border-b border-border/50 flex items-center justify-between sticky top-0 bg-white">
+            <div className="p-4 border-b border-[#EEE] flex items-center justify-between sticky top-0 bg-white">
               <h3 className="font-bold text-lg">الفلاتر</h3>
               <Button variant="ghost" size="sm" onClick={() => setShowFilters(false)}>
                 <X className="w-5 h-5" />
@@ -205,11 +284,11 @@ export default function Services() {
             <div className="p-4 space-y-4">
               {/* الفئات */}
               <div>
-                <label className="text-sm font-medium text-muted-foreground mb-2 block">الفئة</label>
+                <label className="text-sm font-medium text-[#666] mb-2 block">الفئة</label>
                 <div className="flex flex-wrap gap-2">
                   <button
                     onClick={() => setCategoryId(undefined)}
-                    className={`px-3 py-1.5 rounded-full text-sm ${categoryId === undefined ? "bg-primary text-white" : "bg-muted"}`}
+                    className={`px-3 py-1.5 rounded-full text-sm ${categoryId === undefined ? "bg-[#8B1538] text-white" : "bg-[#F5F5F5] text-[#666]"}`}
                   >
                     الكل
                   </button>
@@ -217,7 +296,7 @@ export default function Services() {
                     <button
                       key={category.id}
                       onClick={() => setCategoryId(category.id)}
-                      className={`px-3 py-1.5 rounded-full text-sm ${categoryId === category.id ? "bg-primary text-white" : "bg-muted"}`}
+                      className={`px-3 py-1.5 rounded-full text-sm ${categoryId === category.id ? "bg-[#8B1538] text-white" : "bg-[#F5F5F5] text-[#666]"}`}
                     >
                       {category.nameAr}
                     </button>
@@ -225,7 +304,7 @@ export default function Services() {
                 </div>
               </div>
 
-              <Button className="w-full" onClick={() => setShowFilters(false)}>
+              <Button className="w-full bg-[#8B1538] hover:bg-[#6D102C]" onClick={() => setShowFilters(false)}>
                 تطبيق
               </Button>
             </div>
