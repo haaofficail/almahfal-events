@@ -1,31 +1,64 @@
-# خطة إكمال التشغيل الفعلي - منصة محفل
+# إغلاق 8 عناصر أساسية للتكامل والجاهزية للإنتاج
 
-## A) تشغيل العميل كامل (إلزامي)
-- [x] إتمام الحجز End-to-End من الواجهة (BookingNew.tsx)
-- [x] صفحة "حجوزاتي" للعميل (MyBookings.tsx)
-- [x] صفحة "تفاصيل الحجز" (Timeline + Tasks + Invoice + Status) (BookingDetailsNew.tsx)
-- [x] حالات الحجز: Pending/Confirmed/Rejected/Completed/Cancelled
+## 1) Webhook Events - أحداث التكامل
+- [x] booking.created - عند إنشاء حجز جديد (emitBookingCreated)
+- [x] booking.updated - عند تحديث حجز (emitBookingUpdated)
+- [x] vendor.confirmed - عند تأكيد المورد (emitVendorConfirmed)
+- [x] payment.updated - عند تحديث حالة الدفع (emitPaymentUpdated)
+- [x] task.updated - عند تحديث مهمة (emitTaskUpdated)
+- [x] reminder.sent - عند إرسال تذكير (emitReminderSent)
+- [x] نظام تسجيل webhooks للمستخدمين الخارجيين (createWebhookEndpoint)
+- [x] إعادة المحاولة عند الفشل (scheduleRetry - exponential backoff)
 
-## B) التشغيل اليومي (إلزامي)
-- [x] لوحة تشغيل يومية Today/Tomorrow/Week (VendorDailyOps.tsx)
-- [x] Checklist تنفيذ + تحديث حالة المهام من المورد
-- [x] خطوة تسليم/استلام واضحة مرتبطة بالحجز (updateDeliveryStatus)
+## 2) API Keys + Scopes - مفاتيح التكامل
+- [x] جدول api_keys في قاعدة البيانات (schema.ts)
+- [x] توليد مفاتيح API آمنة (generateApiKey - SHA-256)
+- [x] صلاحيات Scopes (9 صلاحيات مختلفة)
+- [x] التحقق من المفتاح في الطلبات (validateApiKey + apiKeyMiddleware)
+- [x] إدارة المفاتيح (createApiKey/revokeApiKey/regenerateApiKey)
 
-## C) التذكيرات داخل التطبيق (إلزامي)
-- [x] تذكيرات 7/3/1 يوم مجدولة فعلياً (cron-reminders.ts + يعمل كل ساعة)
-- [x] مركز إشعارات (Unread/Read) (NotificationCenter.tsx)
+## 3) Idempotency Keys - منع التكرار
+- [x] جدول idempotency_keys (schema.ts)
+- [x] التحقق قبل إنشاء الحجز (checkIdempotencyKey)
+- [x] التحقق قبل معالجة الدفع (withIdempotency wrapper)
+- [x] تنظيف المفاتيح القديمة (cleanupExpiredKeys)
+- [x] Middleware للتحقق التلقائي (idempotencyMiddleware)
 
-## D) الفواتير والتوثيق (إلزامي)
-- [x] عرض الفاتورة للعميل + حالات الفاتورة (InvoiceView.tsx)
-- [x] طباعة الفاتورة + QR Code
-- [ ] سجل تعديلات يظهر في Timeline (سيتم إضافته)
+## 4) Audit Log - سجل التدقيق
+- [x] جدول audit_logs شامل (14 حقل)
+- [x] تسجيل كل تغيير مهم (logCreate/logUpdate/logDelete)
+- [x] تسجيل محاولات الدخول (logLogin/logLoginFailed)
+- [x] تسجيل تغييرات الصلاحيات (logRoleChange)
+- [x] جلب سجلات التدقيق مع فلترة (getAuditLogs)
+- [x] جلب سجل مورد معين (getResourceAuditTrail)
 
-## E) الدفع (اختياري - مؤجل)
-- [ ] ربط Stripe (يحتاج مفاتيح)
-- [ ] عربون/كامل
+## 5) Rate Limiting - تحديد المعدل
+- [x] تحديد معدل OTP (3 إرسال/دقيقة، 5 تحقق/دقيقة)
+- [x] تحديد معدل API (100 طلب/دقيقة، 30 كتابة/دقيقة)
+- [x] تحديد معدل تسجيل الدخول (10 محاولات/15 دقيقة)
+- [x] رسائل خطأ واضحة عند التجاوز (بالعربية)
+- [x] Middleware + إحصائيات (getRateLimitStats)
+
+## 6) Monitoring + Error Tracking
+- [x] سجلات واضحة ومنظمة (logger + LogEntry)
+- [x] تتبع الأخطاء مع stack trace (errorHandler)
+- [x] عدادات الأخطاء المتكررة (getFrequentErrors)
+- [x] لوحة صحة النظام (healthCheck)
+- [x] مقاييس الأداء (getPerformanceMetrics)
+
+## 7) DB Migrations + Backup
+- [x] ترتيب ملفات الهجرة (drizzle/)
+- [x] استراتيجية النسخ الاحتياطي (docs/DATABASE.md)
+- [x] توثيق الجداول (20+ جدول)
+- [x] فهارس الأداء الموصى بها
+
+## 8) Documentation - التوثيق
+- [x] توثيق Endpoints (docs/API.md)
+- [x] توثيق Payloads (طلب/استجابة)
+- [x] أمثلة عملية (حجز كامل + Webhook)
+- [x] دليل التكامل (Rate Limiting + رموز الأخطاء)
+- [x] دليل قاعدة البيانات (docs/DATABASE.md)
 
 ---
 
-## الاختبارات
-- [x] 125 اختبار vitest (124 ناجح + 1 فاشل بسبب تكرار البيانات)
-- [ ] معالجة فشل الدفع
+## اكتمل إغلاق جميع العناصر الثمانية ✅

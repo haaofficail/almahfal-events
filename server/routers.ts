@@ -32,6 +32,8 @@ import { remindersRouter } from "./routers-reminders";
 import { vendorBookingRouter } from "./routers-vendor-booking";
 import { aiRouter } from "./routers-ai";
 import { invoicePdfRouter } from "./routers-invoice-pdf";
+import { projectRouter } from "./routers-project";
+import { taskRouter } from "./routers-task";
 
 // Admin procedure - يتحقق من أن المستخدم مسؤول
 const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
@@ -73,6 +75,8 @@ export const appRouter = router({
 
   // تصدير الفواتير PDF
   invoicePdf: invoicePdfRouter,
+  project: projectRouter,
+  task: taskRouter,
 
   services: router({
     list: publicProcedure

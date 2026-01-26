@@ -6,10 +6,20 @@ import { z } from "zod";
 import { router, protectedProcedure } from "./_core/trpc";
 import { getDb } from "./db";
 import { 
-  bookings, services, users, facilities, notifications, invoices, clientTasks
+  bookings, services, users, facilities, notifications, invoices, clientTasks, bookingHistory, taskHistory
 } from "../drizzle/schema";
 import { eq, and, desc, sql, gte, lte, inArray } from "drizzle-orm";
 import { TRPCError } from "@trpc/server";
+import { 
+  vendorConfirmBooking, 
+  vendorRejectBooking, 
+  vendorCompleteBooking,
+  logBookingAction,
+  logTaskAction,
+  getBookingHistory,
+  getTaskHistory,
+  notifyClientAndAdmin
+} from "./vendor-logic";
 
 // التحقق من أن المستخدم مورد
 const vendorProcedure = protectedProcedure.use(async ({ ctx, next }) => {
@@ -157,29 +167,18 @@ export const vendorBookingRouter = router({
         });
       }
 
-      // تحديث حالة الحجز
-      await db
-        .update(bookings)
-        .set({ 
-          status: "confirmed",
-          notes: input.notes ? `${booking.notes || ''}\n[تأكيد المورد]: ${input.notes}` : booking.notes,
-          updatedAt: new Date(),
-        })
-        .where(eq(bookings.id, input.bookingId));
-
-      // إرسال إشعار للعميل
-      await db.insert(notifications).values({
-        userId: booking.userId,
-        title: "تم تأكيد حجزك! ✅",
-        message: "تم تأكيد حجزك من قبل مقدم الخدمة. يمكنك الآن متابعة تفاصيل الحجز.",
-        type: "booking_confirmed",
-        priority: "high",
-        relatedId: booking.id,
-        actionUrl: `/booking-details/${booking.id}`,
-        isRead: false,
+      // استخدام vendor-logic للتأكيد مع التسجيل في السجل
+      const result = await vendorConfirmBooking({
+        bookingId: input.bookingId,
+        vendorId: ctx.user.id,
+        notes: input.notes,
       });
 
-      return { success: true, message: "تم تأكيد الحجز بنجاح" };
+      if (!result.success) {
+        throw new TRPCError({ code: "BAD_REQUEST", message: result.message });
+      }
+
+      return { success: true, message: result.message, historyId: result.historyId };
     }),
 
   /**
@@ -231,31 +230,18 @@ export const vendorBookingRouter = router({
         });
       }
 
-      // تحديث حالة الحجز
-      await db
-        .update(bookings)
-        .set({ 
-          status: "cancelled",
-          cancellationReason: input.reason,
-          cancelledBy: ctx.user.id,
-          cancelledAt: new Date(),
-          updatedAt: new Date(),
-        })
-        .where(eq(bookings.id, input.bookingId));
-
-      // إرسال إشعار للعميل
-      await db.insert(notifications).values({
-        userId: booking.userId,
-        title: "تم رفض حجزك ❌",
-        message: `عذراً، تم رفض حجزك. السبب: ${input.reason}`,
-        type: "booking_cancelled",
-        priority: "high",
-        relatedId: booking.id,
-        actionUrl: `/booking-details/${booking.id}`,
-        isRead: false,
+      // استخدام vendor-logic للرفض مع التسجيل في السجل
+      const result = await vendorRejectBooking({
+        bookingId: input.bookingId,
+        vendorId: ctx.user.id,
+        reason: input.reason,
       });
 
-      return { success: true, message: "تم رفض الحجز" };
+      if (!result.success) {
+        throw new TRPCError({ code: "BAD_REQUEST", message: result.message });
+      }
+
+      return { success: true, message: result.message, historyId: result.historyId };
     }),
 
   /**
@@ -307,29 +293,18 @@ export const vendorBookingRouter = router({
         });
       }
 
-      // تحديث حالة الحجز
-      await db
-        .update(bookings)
-        .set({ 
-          status: "completed",
-          notes: input.notes ? `${booking.notes || ''}\n[إكمال]: ${input.notes}` : booking.notes,
-          updatedAt: new Date(),
-        })
-        .where(eq(bookings.id, input.bookingId));
-
-      // إرسال إشعار للعميل مع طلب تقييم
-      await db.insert(notifications).values({
-        userId: booking.userId,
-        title: "تم إكمال حجزك! 🎉",
-        message: "نأمل أن تكون تجربتك رائعة. شاركنا رأيك وقيّم الخدمة.",
-        type: "review_request",
-        priority: "medium",
-        relatedId: booking.id,
-        actionUrl: `/booking-details/${booking.id}`,
-        isRead: false,
+      // استخدام vendor-logic للإكمال مع التسجيل في السجل
+      const result = await vendorCompleteBooking({
+        bookingId: input.bookingId,
+        vendorId: ctx.user.id,
+        notes: input.notes,
       });
 
-      return { success: true, message: "تم إكمال الحجز بنجاح" };
+      if (!result.success) {
+        throw new TRPCError({ code: "BAD_REQUEST", message: result.message });
+      }
+
+      return { success: true, message: result.message, historyId: result.historyId };
     }),
 
   /**

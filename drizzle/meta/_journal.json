@@ -176,6 +176,13 @@
       "when": 1769429244226,
       "tag": "0024_daffy_gamma_corps",
       "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "5",
+      "when": 1769454542794,
+      "tag": "0026_shallow_terror",
+      "breakpoints": true
     }
   ]
 }

@@ -1121,3 +1121,205 @@ export const taskCategoryMappings = mysqlTable("task_category_mappings", {
 
 export type TaskCategoryMapping = typeof taskCategoryMappings.$inferSelect;
 export type InsertTaskCategoryMapping = typeof taskCategoryMappings.$inferInsert;
+
+
+// ============================================
+// سجل تعديلات الحجز (Booking History)
+// ============================================
+
+/**
+ * Booking History table - سجل جميع التعديلات على الحجز
+ */
+export const bookingHistory = mysqlTable("booking_history", {
+  id: int("id").autoincrement().primaryKey(),
+  bookingId: int("booking_id").notNull(),
+  
+  // نوع الإجراء
+  action: mysqlEnum("action", [
+    "created",           // إنشاء الحجز
+    "confirmed",         // تأكيد تشغيلي من المورد
+    "rejected",          // رفض من المورد
+    "completed",         // إكمال من المورد
+    "cancelled",         // إلغاء
+    "modified",          // تعديل بيانات
+    "payment_received",  // استلام دفعة
+    "payment_refunded",  // استرداد
+    "task_added",        // إضافة مهمة
+    "task_updated",      // تحديث مهمة
+    "note_added",        // إضافة ملاحظة
+  ]).notNull(),
+  
+  // من قام بالإجراء
+  performedBy: int("performed_by").notNull(), // userId
+  performedByRole: mysqlEnum("performed_by_role", ["user", "provider", "admin"]).notNull(),
+  
+  // تفاصيل الإجراء
+  previousValue: text("previous_value"), // JSON للقيمة السابقة
+  newValue: text("new_value"), // JSON للقيمة الجديدة
+  notes: text("notes"), // ملاحظات إضافية
+  
+  // معلومات إضافية
+  ipAddress: varchar("ip_address", { length: 45 }),
+  userAgent: text("user_agent"),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export type BookingHistory = typeof bookingHistory.$inferSelect;
+export type InsertBookingHistory = typeof bookingHistory.$inferInsert;
+
+// ============================================
+// سجل تعديلات المهام (Task History)
+// ============================================
+
+/**
+ * Task History table - سجل جميع التعديلات على المهام
+ */
+export const taskHistory = mysqlTable("task_history", {
+  id: int("id").autoincrement().primaryKey(),
+  taskId: int("task_id").notNull(),
+  
+  // نوع الإجراء
+  action: mysqlEnum("action", [
+    "created",           // إنشاء المهمة
+    "status_changed",    // تغيير الحالة
+    "assigned",          // إسناد لشخص
+    "unassigned",        // إلغاء الإسناد
+    "due_date_changed",  // تغيير تاريخ الاستحقاق
+    "note_added",        // إضافة ملاحظة
+    "attachment_added",  // إضافة مرفق
+    "completed",         // إكمال
+    "blocked",           // حظر/تعليق
+    "unblocked",         // إلغاء الحظر
+  ]).notNull(),
+  
+  // من قام بالإجراء
+  performedBy: int("performed_by").notNull(),
+  performedByRole: mysqlEnum("performed_by_role", ["user", "provider", "admin"]).notNull(),
+  
+  // تفاصيل الإجراء
+  previousValue: text("previous_value"),
+  newValue: text("new_value"),
+  notes: text("notes"),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export type TaskHistory = typeof taskHistory.$inferSelect;
+export type InsertTaskHistory = typeof taskHistory.$inferInsert;
+
+
+// ===== جداول Webhook =====
+
+// نقاط نهاية Webhook
+export const webhookEndpoints = mysqlTable("webhook_endpoints", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("user_id").notNull(),
+  url: varchar("url", { length: 500 }).notNull(),
+  secret: varchar("secret", { length: 100 }).notNull(),
+  events: text("events").notNull(), // JSON array of event types
+  description: varchar("description", { length: 255 }),
+  isActive: boolean("is_active").default(true).notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+export type WebhookEndpoint = typeof webhookEndpoints.$inferSelect;
+export type InsertWebhookEndpoint = typeof webhookEndpoints.$inferInsert;
+
+// سجل Webhook
+export const webhookLogs = mysqlTable("webhook_logs", {
+  id: int("id").autoincrement().primaryKey(),
+  endpointId: int("endpoint_id").notNull(),
+  eventId: varchar("event_id", { length: 100 }).notNull(),
+  eventType: varchar("event_type", { length: 50 }).notNull(),
+  payload: text("payload").notNull(),
+  statusCode: int("status_code").notNull(),
+  responseBody: text("response_body"),
+  duration: int("duration").notNull(), // بالميلي ثانية
+  success: boolean("success").notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+export type WebhookLog = typeof webhookLogs.$inferSelect;
+export type InsertWebhookLog = typeof webhookLogs.$inferInsert;
+
+// ===== جداول API Keys =====
+
+// مفاتيح API
+export const apiKeys = mysqlTable("api_keys", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("user_id").notNull(),
+  name: varchar("name", { length: 100 }).notNull(),
+  keyHash: varchar("key_hash", { length: 64 }).notNull(), // SHA-256 hash
+  keyPrefix: varchar("key_prefix", { length: 12 }).notNull(), // أول 8 أحرف للعرض
+  scopes: text("scopes").notNull(), // JSON array of scopes
+  lastUsedAt: timestamp("last_used_at"),
+  expiresAt: timestamp("expires_at"),
+  isActive: boolean("is_active").default(true).notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+export type ApiKey = typeof apiKeys.$inferSelect;
+export type InsertApiKey = typeof apiKeys.$inferInsert;
+
+// ===== جداول Idempotency =====
+
+// مفاتيح Idempotency
+export const idempotencyKeys = mysqlTable("idempotency_keys", {
+  id: int("id").autoincrement().primaryKey(),
+  key: varchar("key", { length: 100 }).notNull().unique(),
+  userId: int("user_id").notNull(),
+  endpoint: varchar("endpoint", { length: 100 }).notNull(),
+  requestHash: varchar("request_hash", { length: 64 }).notNull(),
+  responseStatus: int("response_status"),
+  responseBody: text("response_body"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  expiresAt: timestamp("expires_at").notNull(),
+});
+export type IdempotencyKey = typeof idempotencyKeys.$inferSelect;
+export type InsertIdempotencyKey = typeof idempotencyKeys.$inferInsert;
+
+// ===== جداول Audit Log =====
+
+// سجل التدقيق
+export const auditLogs = mysqlTable("audit_logs", {
+  id: int("id").autoincrement().primaryKey(),
+  
+  // من قام بالإجراء
+  userId: int("user_id"),
+  userRole: varchar("user_role", { length: 20 }),
+  userIp: varchar("user_ip", { length: 45 }),
+  userAgent: varchar("user_agent", { length: 500 }),
+  
+  // نوع الإجراء
+  action: varchar("action", { length: 50 }).notNull(),
+  resource: varchar("resource", { length: 50 }).notNull(), // booking, user, payment, etc.
+  resourceId: int("resource_id"),
+  
+  // التفاصيل
+  previousValue: text("previous_value"), // JSON
+  newValue: text("new_value"), // JSON
+  metadata: text("metadata"), // JSON للمعلومات الإضافية
+  
+  // النتيجة
+  success: boolean("success").default(true).notNull(),
+  errorMessage: text("error_message"),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+export type AuditLog = typeof auditLogs.$inferSelect;
+export type InsertAuditLog = typeof auditLogs.$inferInsert;
+
+// ===== جداول Rate Limiting =====
+
+// سجل Rate Limiting
+export const rateLimitLogs = mysqlTable("rate_limit_logs", {
+  id: int("id").autoincrement().primaryKey(),
+  identifier: varchar("identifier", { length: 100 }).notNull(), // IP أو userId
+  endpoint: varchar("endpoint", { length: 100 }).notNull(),
+  requestCount: int("request_count").default(1).notNull(),
+  windowStart: timestamp("window_start").notNull(),
+  windowEnd: timestamp("window_end").notNull(),
+  blocked: boolean("blocked").default(false).notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+export type RateLimitLog = typeof rateLimitLogs.$inferSelect;
+export type InsertRateLimitLog = typeof rateLimitLogs.$inferInsert;
