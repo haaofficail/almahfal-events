@@ -127,28 +127,32 @@ export default function Home() {
               </div>
             </Link>
 
-            {/* الحجوزات */}
-            <Link href="/services">
-              <div className="group bg-white rounded-2xl p-6 border-2 border-gray-100 hover:border-[#8B1538] hover:shadow-lg transition-all duration-200 cursor-pointer h-full">
-                <div className="w-14 h-14 rounded-xl bg-[#8B1538] flex items-center justify-center mb-4">
+            {/* الحجز المباشر */}
+            <Link href="/directory">
+              <div className="group bg-white rounded-2xl p-6 border-2 border-green-200 hover:border-green-500 hover:shadow-lg transition-all duration-200 cursor-pointer h-full relative overflow-hidden">
+                {/* شارة الحجز المباشر */}
+                <div className="absolute top-3 left-3 bg-green-500 text-white text-xs px-2 py-1 rounded-full font-medium">
+                  بدون مهام
+                </div>
+                <div className="w-14 h-14 rounded-xl bg-green-500 flex items-center justify-center mb-4">
                   <Calendar className="w-7 h-7 text-white" />
                 </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-2 group-hover:text-[#8B1538]">الحجوزات</h3>
+                <h3 className="text-xl font-bold text-gray-900 mb-2 group-hover:text-green-600">احجز مباشرة</h3>
                 <p className="text-gray-500 text-sm leading-relaxed">
-                  احجز القاعات والخدمات مباشرة مع تأكيد فوري وأسعار واضحة.
+                  احجز من الموردين فوراً بدون إنشاء مناسبة أو مهام. قاعات، مصورين، ضيافة وأكثر.
                 </p>
               </div>
             </Link>
 
             {/* الدليل */}
-            <Link href="/directory">
+            <Link href="/services">
               <div className="group bg-white rounded-2xl p-6 border-2 border-gray-100 hover:border-[#8B1538] hover:shadow-lg transition-all duration-200 cursor-pointer h-full">
                 <div className="w-14 h-14 rounded-xl bg-[#8B1538] flex items-center justify-center mb-4">
                   <Store className="w-7 h-7 text-white" />
                 </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-2 group-hover:text-[#8B1538]">دليل المتاجر</h3>
+                <h3 className="text-xl font-bold text-gray-900 mb-2 group-hover:text-[#8B1538]">تصفح الخدمات</h3>
                 <p className="text-gray-500 text-sm leading-relaxed">
-                  اكتشف أفضل الموردين والمتاجر لكل ما تحتاجه لمناسبتك.
+                  استعرض جميع الخدمات والموردين مع التقييمات والأسعار.
                 </p>
               </div>
             </Link>

@@ -96,11 +96,20 @@ export default function Directory() {
       <section className="bg-gradient-to-b from-amber-50 to-background py-12">
         <div className="container">
           <div className="max-w-2xl mx-auto text-center">
+            {/* شارة الحجز المباشر */}
+            <div className="inline-flex items-center gap-2 bg-green-100 text-green-700 px-4 py-2 rounded-full text-sm font-medium mb-4">
+              <Sparkles className="w-4 h-4" />
+              احجز مباشرة بدون إنشاء مناسبة
+            </div>
+            
             <h1 className="text-3xl font-bold text-foreground mb-4">
-              اكتشف أفضل الموردين لمناسبتك
+              احجز من الموردين مباشرة
             </h1>
-            <p className="text-muted-foreground mb-8">
-              دليل شامل لكل ما تحتاجه من خدمات ومنتجات للمناسبات
+            <p className="text-muted-foreground mb-4">
+              تصفح واحجز أي خدمة فوراً - قاعات، مصورين، ضيافة وأكثر
+            </p>
+            <p className="text-sm text-muted-foreground/80 mb-8">
+              لا تحتاج لإنشاء مناسبة أو مهام - فقط اختر الخدمة واحجز!
             </p>
 
             {/* شريط البحث */}
@@ -247,11 +256,18 @@ export default function Directory() {
 
                       <div className="flex items-center gap-2 mt-4">
                         <Button 
-                          className="flex-1" 
+                          className="flex-1 bg-primary hover:bg-primary/90" 
+                          size="sm"
+                          onClick={() => navigate(`/booking/${service.id}`)}
+                        >
+                          احجز الآن
+                        </Button>
+                        <Button 
+                          variant="outline"
                           size="sm"
                           onClick={() => navigate(`/service/${service.id}`)}
                         >
-                          عرض التفاصيل
+                          التفاصيل
                         </Button>
                         {service.supplierPhone && (
                           <Button 
