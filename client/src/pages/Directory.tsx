@@ -1,14 +1,15 @@
 import { useState } from "react";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { trpc } from "@/lib/trpc";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Skeleton } from "@/components/ui/skeleton";
 import { 
-  ArrowRight, Search, MapPin, Star, Phone, ExternalLink,
+  ArrowRight, Search, MapPin, Star, Phone,
   Store, Building2, Camera, Utensils, Music, Flower2,
-  Car, Gift, Sparkles, Filter
+  Car, Gift, Sparkles
 } from "lucide-react";
 
 // أيقونات التصنيفات
@@ -36,101 +37,42 @@ const categoryColors: Record<string, string> = {
   "ديكور": "#F97316",
 };
 
-// بيانات تجريبية للمتاجر
-const mockStores = [
-  {
-    id: 1,
-    name: "قاعة الماسة",
-    category: "قاعات",
-    city: "الرياض",
-    rating: 4.8,
-    reviewCount: 124,
-    priceRange: "$$$$",
-    image: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=400",
-    description: "قاعة فاخرة للمناسبات الكبيرة",
-  },
-  {
-    id: 2,
-    name: "استوديو لحظة",
-    category: "تصوير",
-    city: "جدة",
-    rating: 4.9,
-    reviewCount: 89,
-    priceRange: "$$$",
-    image: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=400",
-    description: "تصوير احترافي للمناسبات",
-  },
-  {
-    id: 3,
-    name: "ضيافة الكرم",
-    category: "ضيافة",
-    city: "الرياض",
-    rating: 4.7,
-    reviewCount: 156,
-    priceRange: "$$",
-    image: "https://images.unsplash.com/photo-1555244162-803834f70033?w=400",
-    description: "خدمات ضيافة متكاملة",
-  },
-  {
-    id: 4,
-    name: "زهور الربيع",
-    category: "زهور",
-    city: "الدمام",
-    rating: 4.6,
-    reviewCount: 67,
-    priceRange: "$$",
-    image: "https://images.unsplash.com/photo-1487530811176-3780de880c2d?w=400",
-    description: "تنسيق زهور وديكورات",
-  },
-  {
-    id: 5,
-    name: "ليموزين VIP",
-    category: "نقل",
-    city: "الرياض",
-    rating: 4.5,
-    reviewCount: 45,
-    priceRange: "$$$",
-    image: "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=400",
-    description: "سيارات فاخرة للمناسبات",
-  },
-  {
-    id: 6,
-    name: "هدايا السعادة",
-    category: "هدايا",
-    city: "جدة",
-    rating: 4.8,
-    reviewCount: 78,
-    priceRange: "$$",
-    image: "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=400",
-    description: "هدايا وتوزيعات مميزة",
-  },
-];
-
-const categories = [
-  { id: "all", name: "الكل", icon: Store },
-  { id: "قاعات", name: "قاعات", icon: Building2 },
-  { id: "تصوير", name: "تصوير", icon: Camera },
-  { id: "ضيافة", name: "ضيافة", icon: Utensils },
-  { id: "زهور", name: "زهور", icon: Flower2 },
-  { id: "نقل", name: "نقل", icon: Car },
-  { id: "هدايا", name: "هدايا", icon: Gift },
-  { id: "ديكور", name: "ديكور", icon: Sparkles },
+const defaultCategories = [
+  { id: 0, name: "الكل", icon: Store },
+  { id: 1, name: "قاعات", icon: Building2 },
+  { id: 2, name: "تصوير", icon: Camera },
+  { id: 3, name: "ضيافة", icon: Utensils },
+  { id: 4, name: "زهور", icon: Flower2 },
+  { id: 5, name: "نقل", icon: Car },
+  { id: 6, name: "هدايا", icon: Gift },
+  { id: 7, name: "ديكور", icon: Sparkles },
 ];
 
 const cities = ["الكل", "الرياض", "جدة", "الدمام", "مكة", "المدينة"];
 
 export default function Directory() {
+  const [, navigate] = useLocation();
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState("all");
+  const [selectedCategory, setSelectedCategory] = useState<number>(0);
   const [selectedCity, setSelectedCity] = useState("الكل");
 
-  // تصفية المتاجر
-  const filteredStores = mockStores.filter(store => {
-    const matchesSearch = store.name.includes(searchQuery) || store.description.includes(searchQuery);
-    const matchesCategory = selectedCategory === "all" || store.category === selectedCategory;
-    const matchesCity = selectedCity === "الكل" || store.city === selectedCity;
-    return matchesSearch && matchesCategory && matchesCity;
+  // جلب التصنيفات من قاعدة البيانات
+  const { data: dbCategories } = trpc.categories.getAll.useQuery();
+  
+  // جلب الخدمات من قاعدة البيانات
+  const { data: servicesData, isLoading } = trpc.services.list.useQuery({
+    categoryId: selectedCategory > 0 ? selectedCategory : undefined,
+    city: selectedCity !== "الكل" ? selectedCity : undefined,
+    search: searchQuery || undefined,
   });
+
+  // دمج التصنيفات
+  const categories = dbCategories?.length ? [
+    { id: 0, name: "الكل", nameAr: "الكل" },
+    ...dbCategories
+  ] : defaultCategories;
+
+  const services = servicesData || [];
 
   return (
     <div className="min-h-screen bg-background" dir="rtl">
@@ -179,8 +121,8 @@ export default function Directory() {
       <section className="py-6 border-b border-border/50">
         <div className="container">
           <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-hide">
-            {categories.map((category) => {
-              const Icon = category.icon;
+            {categories.map((category: any) => {
+              const Icon = categoryIcons[category.name] || categoryIcons[category.nameAr] || categoryIcons.default;
               const isActive = selectedCategory === category.id;
               return (
                 <button
@@ -195,7 +137,7 @@ export default function Directory() {
                   `}
                 >
                   <Icon className="w-4 h-4" />
-                  {category.name}
+                  {category.nameAr || category.name}
                 </button>
               );
             })}
@@ -225,65 +167,101 @@ export default function Directory() {
         </div>
       </section>
 
-      {/* قائمة المتاجر */}
+      {/* قائمة الخدمات */}
       <section className="py-8">
         <div className="container">
           <div className="flex items-center justify-between mb-6">
             <h2 className="font-bold text-lg">
-              {filteredStores.length} متجر
+              {services.length} خدمة
             </h2>
           </div>
 
-          {filteredStores.length > 0 ? (
+          {isLoading ? (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filteredStores.map((store) => {
-                const CategoryIcon = categoryIcons[store.category] || categoryIcons.default;
-                const categoryColor = categoryColors[store.category] || "#6B7280";
+              {[1, 2, 3, 4, 5, 6].map((i) => (
+                <Card key={i} className="overflow-hidden">
+                  <Skeleton className="h-48 w-full" />
+                  <CardContent className="p-4">
+                    <Skeleton className="h-6 w-3/4 mb-2" />
+                    <Skeleton className="h-4 w-full mb-3" />
+                    <Skeleton className="h-10 w-full" />
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          ) : services.length > 0 ? (
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {services.map((service: any) => {
+                const categoryName = service.categoryName || "خدمات";
+                const CategoryIcon = categoryIcons[categoryName] || categoryIcons.default;
+                const categoryColor = categoryColors[categoryName] || "#6B7280";
                 
                 return (
-                  <Card key={store.id} className="group overflow-hidden hover:shadow-lg transition-all">
-                    {/* صورة المتجر */}
-                    <div className="relative h-48 overflow-hidden">
-                      <img 
-                        src={store.image} 
-                        alt={store.name}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                      />
+                  <Card key={service.id} className="group overflow-hidden hover:shadow-lg transition-all">
+                    {/* صورة الخدمة */}
+                    <div className="relative h-48 overflow-hidden bg-muted">
+                      {service.mainImage ? (
+                        <img 
+                          src={service.mainImage} 
+                          alt={service.title}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        />
+                      ) : (
+                        <div className="w-full h-full flex items-center justify-center">
+                          <CategoryIcon className="w-16 h-16 text-muted-foreground/30" />
+                        </div>
+                      )}
                       <Badge 
                         className="absolute top-3 right-3"
                         style={{ backgroundColor: categoryColor }}
                       >
-                        {store.category}
+                        {categoryName}
                       </Badge>
                     </div>
 
                     <CardContent className="p-4">
                       <div className="flex items-start justify-between mb-2">
-                        <h3 className="font-bold text-lg">{store.name}</h3>
+                        <h3 className="font-bold text-lg">{service.title}</h3>
                         <div className="flex items-center gap-1 text-amber-500">
                           <Star className="w-4 h-4 fill-current" />
-                          <span className="font-medium">{store.rating}</span>
-                          <span className="text-muted-foreground text-sm">({store.reviewCount})</span>
+                          <span className="font-medium">{service.averageRating || "جديد"}</span>
+                          {service.reviewCount > 0 && (
+                            <span className="text-muted-foreground text-sm">({service.reviewCount})</span>
+                          )}
                         </div>
                       </div>
 
-                      <p className="text-muted-foreground text-sm mb-3">{store.description}</p>
+                      <p className="text-muted-foreground text-sm mb-3 line-clamp-2">
+                        {service.description || service.supplierName}
+                      </p>
 
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2 text-sm text-muted-foreground">
                           <MapPin className="w-4 h-4" />
-                          {store.city}
+                          {service.city}
                         </div>
-                        <span className="text-sm font-medium text-primary">{store.priceRange}</span>
+                        <span className="text-sm font-bold text-primary">
+                          {Number(service.pricePerDay).toLocaleString()} ر.س
+                        </span>
                       </div>
 
                       <div className="flex items-center gap-2 mt-4">
-                        <Button className="flex-1" size="sm">
+                        <Button 
+                          className="flex-1" 
+                          size="sm"
+                          onClick={() => navigate(`/service/${service.id}`)}
+                        >
                           عرض التفاصيل
                         </Button>
-                        <Button variant="outline" size="sm">
-                          <Phone className="w-4 h-4" />
-                        </Button>
+                        {service.supplierPhone && (
+                          <Button 
+                            variant="outline" 
+                            size="sm"
+                            onClick={() => window.open(`tel:${service.supplierPhone}`, '_self')}
+                          >
+                            <Phone className="w-4 h-4" />
+                          </Button>
+                        )}
                       </div>
                     </CardContent>
                   </Card>
