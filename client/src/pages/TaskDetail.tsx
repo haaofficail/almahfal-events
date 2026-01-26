@@ -409,7 +409,10 @@ export default function TaskDetail() {
             <>
               {/* خيارات التنفيذ */}
               <div className="space-y-3">
-                <h3 className="font-medium text-muted-foreground text-sm mb-4">كيف تريد تنفيذ هذه المهمة؟</h3>
+                <h3 className="font-medium text-muted-foreground text-sm mb-2">كيف تريد تنفيذ هذه المهمة؟</h3>
+                <p className="text-xs text-muted-foreground/70 mb-4">
+                  اختر طريقة التنفيذ المناسبة لك. إذا اخترت "جهة خارجية" ستحتاج لإدخال بيانات المورد لإكمال المهمة.
+                </p>
                 
                 {/* عبر محفل */}
                 <button
@@ -423,7 +426,7 @@ export default function TaskDetail() {
                       </div>
                       <div>
                         <h3 className="font-bold text-lg">اختر من محفل</h3>
-                        <p className="text-muted-foreground text-sm">تصفح الموردين المعتمدين</p>
+                        <p className="text-muted-foreground text-sm">تصفح واحجز من موردي محفل المعتمدين</p>
                       </div>
                     </div>
                     <ChevronLeft className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
@@ -442,7 +445,7 @@ export default function TaskDetail() {
                       </div>
                       <div>
                         <h3 className="font-bold text-lg">جهة خارجية</h3>
-                        <p className="text-muted-foreground text-sm">أضف بيانات المورد يدوياً</p>
+                        <p className="text-muted-foreground text-sm">أدخل بيانات المورد والفاتورة يدوياً</p>
                       </div>
                     </div>
                     <ChevronLeft className="w-5 h-5 text-muted-foreground group-hover:text-blue-600 transition-colors" />
@@ -462,7 +465,7 @@ export default function TaskDetail() {
                       </div>
                       <div>
                         <h3 className="font-bold text-lg">أنجزتها بنفسي</h3>
-                        <p className="text-muted-foreground text-sm">تعليم المهمة كمكتملة</p>
+                        <p className="text-muted-foreground text-sm">أكملت هذه المهمة بدون مورد</p>
                       </div>
                     </div>
                     <ChevronLeft className="w-5 h-5 text-muted-foreground group-hover:text-green-600 transition-colors" />

@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { TimeRemainingCompact } from "@/components/TimeRemaining";
 import { useToast } from "@/contexts/ToastContext";
+import { toArabicNumber, formatPriceArabic, formatNumberArabic } from "@/lib/arabicNumbers";
 
 export default function EventDetail() {
   const { id } = useParams<{ id: string }>();
@@ -273,17 +274,17 @@ export default function EventDetail() {
               <p className="text-xs text-muted-foreground mb-3">الوقت المتبقي</p>
               <div className="flex items-center justify-center gap-4">
                 <div>
-                  <span className="text-4xl font-light">{countdown.days}</span>
+                  <span className="text-4xl font-light">{toArabicNumber(countdown.days)}</span>
                   <span className="text-xs text-muted-foreground mr-1">يوم</span>
                 </div>
                 <span className="text-2xl text-muted-foreground/30">:</span>
                 <div>
-                  <span className="text-4xl font-light">{countdown.hours}</span>
+                  <span className="text-4xl font-light">{toArabicNumber(countdown.hours)}</span>
                   <span className="text-xs text-muted-foreground mr-1">ساعة</span>
                 </div>
                 <span className="text-2xl text-muted-foreground/30">:</span>
                 <div>
-                  <span className="text-4xl font-light">{countdown.minutes}</span>
+                  <span className="text-4xl font-light">{toArabicNumber(countdown.minutes)}</span>
                   <span className="text-xs text-muted-foreground mr-1">دقيقة</span>
                 </div>
               </div>
@@ -300,20 +301,20 @@ export default function EventDetail() {
                     strokeDasharray={`${event.stats.progressPercent * 1.76} 176`} strokeLinecap="round" />
                 </svg>
                 <span className="absolute inset-0 flex items-center justify-center text-lg font-bold text-[#8B1538]">
-                  {event.stats.progressPercent}%
+                  {toArabicNumber(event.stats.progressPercent)}٪
                 </span>
               </div>
               <p className="text-xs font-medium text-muted-foreground">مكتمل</p>
             </div>
             <div className="bg-gradient-to-br from-blue-50 to-blue-100/50 rounded-2xl p-4 text-center border border-blue-100">
               <div className="w-16 h-16 mx-auto mb-2 rounded-full bg-blue-500/10 flex items-center justify-center">
-                <span className="text-2xl font-bold text-blue-600">{event.stats.completedTasks}/{event.stats.totalTasks}</span>
+                <span className="text-2xl font-bold text-blue-600">{toArabicNumber(event.stats.completedTasks)}/{toArabicNumber(event.stats.totalTasks)}</span>
               </div>
               <p className="text-xs font-medium text-muted-foreground">مهمة</p>
             </div>
             <div className="bg-gradient-to-br from-green-50 to-green-100/50 rounded-2xl p-4 text-center border border-green-100">
               <div className="w-16 h-16 mx-auto mb-2 rounded-full bg-green-500/10 flex items-center justify-center">
-                <span className="text-xl font-bold text-green-600">{(event.stats.totalCost / 1000).toFixed(0)}k</span>
+                <span className="text-xl font-bold text-green-600">{formatNumberArabic(Math.round(event.stats.totalCost / 1000))}ألف</span>
               </div>
               <p className="text-xs font-medium text-muted-foreground">ر.س</p>
             </div>
@@ -323,7 +324,7 @@ export default function EventDetail() {
           <div className="mb-6">
             <div className="flex items-center justify-between mb-2">
               <span className="text-xs text-muted-foreground">التقدم العام</span>
-              <span className="text-xs font-medium text-[#8B1538]">{event.stats.progressPercent}%</span>
+              <span className="text-xs font-medium text-[#8B1538]">{toArabicNumber(event.stats.progressPercent)}٪</span>
             </div>
             <div className="h-2 bg-gray-100 rounded-full overflow-hidden">
               <div 
@@ -372,13 +373,13 @@ export default function EventDetail() {
                         <div className="text-right">
                           <span className="font-bold text-sm block">{category}</span>
                           <span className="text-xs text-muted-foreground">
-                            {completedInCategory}/{tasks.length} مهمة
+                            {toArabicNumber(completedInCategory)}/{toArabicNumber(tasks.length)} مهمة
                           </span>
                         </div>
                       </div>
                       <div className="text-left">
                         <span className="text-sm font-bold text-[#8B1538] block">
-                          {categoryTotal.toLocaleString('ar-SA')} ر.س
+                          {formatNumberArabic(categoryTotal)} ر.س
                         </span>
                         <span className="text-xs text-muted-foreground">
                           {isExpanded ? "اضغط للإغلاق" : "اضغط للتفاصيل"}
@@ -433,7 +434,7 @@ export default function EventDetail() {
                                 )}
                                 {task.estimatedCost && Number(task.estimatedCost) > 0 && (
                                   <span className="text-xs text-muted-foreground">
-                                    {Number(task.estimatedCost).toLocaleString()} ر.س
+                                    {formatNumberArabic(Number(task.estimatedCost))} ر.س
                                   </span>
                                 )}
                                 {task.externalVendorName && (
@@ -443,7 +444,7 @@ export default function EventDetail() {
                                 )}
                                 {task.paidAmount && Number(task.paidAmount) > 0 && (
                                   <span className="text-xs text-green-600">
-                                    · عربون: {Number(task.paidAmount).toLocaleString()}
+                                    · عربون: {formatNumberArabic(Number(task.paidAmount))}
                                   </span>
                                 )}
                                 {task.externalVendorPhone && (

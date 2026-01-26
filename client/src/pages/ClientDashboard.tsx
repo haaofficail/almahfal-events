@@ -5,6 +5,7 @@ import {
   Plus, Calendar, ChevronLeft, Sparkles, CheckCircle2,
   Home, ShoppingBag, User, Bell
 } from "lucide-react";
+import { toArabicNumber, formatNumberArabic, formatDaysLeftArabic, formatTaskCountArabic } from "@/lib/arabicNumbers";
 
 // دالة لتحديد لون الإنجاز
 function getProgressColor(progress: number) {
@@ -49,7 +50,7 @@ export default function ClientDashboard() {
                   <Bell className="w-5 h-5 text-[#666]" />
                 </div>
                 <span className="absolute -top-1 -right-1 w-5 h-5 bg-[#8B1538] rounded-full text-white text-xs flex items-center justify-center font-bold">
-                  5
+                  ٥
                 </span>
               </div>
             </Link>
@@ -149,7 +150,7 @@ export default function ClientDashboard() {
         ) : (
           <div className="space-y-4">
             <p className="text-xs text-[#999] mb-2">
-              لديك {events.length} مناسبة. اضغط على أي مناسبة لعرض التفاصيل وإدارة المهام.
+              لديك {toArabicNumber(events.length)} مناسبة. اضغط على أي مناسبة لعرض التفاصيل وإدارة المهام.
             </p>
             
             {events.map((event) => {
@@ -177,7 +178,7 @@ export default function ClientDashboard() {
                           {progress === 100 ? (
                             <CheckCircle2 className="w-7 h-7 text-green-600" />
                           ) : (
-                            <span className={`text-lg font-bold ${colors.text}`}>{progress}%</span>
+                            <span className={`text-lg font-bold ${colors.text}`}>{toArabicNumber(progress)}٪</span>
                           )}
                         </div>
                         
@@ -185,7 +186,7 @@ export default function ClientDashboard() {
                         <div>
                           <h3 className="font-bold text-lg text-[#1A1A1A]">{event.name}</h3>
                           <p className="text-sm text-[#666]">
-                            {completedTasks} من {totalTasks} مهمة مكتملة
+                            {formatTaskCountArabic(completedTasks, totalTasks)} مكتملة
                           </p>
                         </div>
                       </div>
@@ -194,7 +195,7 @@ export default function ClientDashboard() {
                       <div className="flex items-center gap-3">
                         {daysLeft !== null && daysLeft > 0 && (
                           <div className="text-left">
-                            <p className="text-2xl font-bold text-[#8B1538]">{daysLeft}</p>
+                            <p className="text-2xl font-bold text-[#8B1538]">{toArabicNumber(daysLeft)}</p>
                             <p className="text-xs text-[#999]">يوم متبقي</p>
                           </div>
                         )}

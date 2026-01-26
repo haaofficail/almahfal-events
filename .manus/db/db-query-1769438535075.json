@@ -1,0 +1,190 @@
+{
+  "query": "SELECT id, template_id, name, category, estimated_cost, cost_economy, cost_premium FROM template_tasks LIMIT 20;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute SELECT id, template_id, name, category, estimated_cost, cost_economy, cost_premium FROM template_tasks LIMIT 20;",
+  "rows": [
+    {
+      "id": "30054",
+      "template_id": "30007",
+      "name": "حجز قاعة الزفاف",
+      "category": "المكان",
+      "estimated_cost": "50000.00",
+      "cost_economy": "25000.00",
+      "cost_premium": "120000.00"
+    },
+    {
+      "id": "30055",
+      "template_id": "30007",
+      "name": "حجز قاعة الاستقبال (للرجال)",
+      "category": "المكان",
+      "estimated_cost": "25000.00",
+      "cost_economy": "12000.00",
+      "cost_premium": "60000.00"
+    },
+    {
+      "id": "30056",
+      "template_id": "30007",
+      "name": "اختيار المصور والمصورة",
+      "category": "التصوير",
+      "estimated_cost": "15000.00",
+      "cost_economy": "8000.00",
+      "cost_premium": "35000.00"
+    },
+    {
+      "id": "30057",
+      "template_id": "30007",
+      "name": "حجز فرقة شيلات أو منشد",
+      "category": "الترفيه",
+      "estimated_cost": "8000.00",
+      "cost_economy": "4000.00",
+      "cost_premium": "20000.00"
+    },
+    {
+      "id": "30058",
+      "template_id": "30007",
+      "name": "اختيار فستان العروس",
+      "category": "الملابس",
+      "estimated_cost": "20000.00",
+      "cost_economy": "8000.00",
+      "cost_premium": "60000.00"
+    },
+    {
+      "id": "30059",
+      "template_id": "30007",
+      "name": "اختيار ثوب العريس",
+      "category": "الملابس",
+      "estimated_cost": "5000.00",
+      "cost_economy": "2000.00",
+      "cost_premium": "15000.00"
+    },
+    {
+      "id": "30060",
+      "template_id": "30007",
+      "name": "حجز كوافيرة ومكياج",
+      "category": "التجميل",
+      "estimated_cost": "8000.00",
+      "cost_economy": "3000.00",
+      "cost_premium": "20000.00"
+    },
+    {
+      "id": "30061",
+      "template_id": "30007",
+      "name": "تجهيز بطاقات الدعوة",
+      "category": "الدعوات",
+      "estimated_cost": "3000.00",
+      "cost_economy": "1000.00",
+      "cost_premium": "8000.00"
+    },
+    {
+      "id": "30062",
+      "template_id": "30007",
+      "name": "حجز الضيافة والبوفيه",
+      "category": "الطعام",
+      "estimated_cost": "35000.00",
+      "cost_economy": "15000.00",
+      "cost_premium": "80000.00"
+    },
+    {
+      "id": "30063",
+      "template_id": "30007",
+      "name": "تجهيز كيكة الزفاف",
+      "category": "الطعام",
+      "estimated_cost": "5000.00",
+      "cost_economy": "2000.00",
+      "cost_premium": "15000.00"
+    },
+    {
+      "id": "30064",
+      "template_id": "30007",
+      "name": "حجز الزهور والكوش",
+      "category": "الديكور",
+      "estimated_cost": "15000.00",
+      "cost_economy": "5000.00",
+      "cost_premium": "40000.00"
+    },
+    {
+      "id": "30065",
+      "template_id": "30007",
+      "name": "تجهيز الشبكة والمهر",
+      "category": "المتطلبات",
+      "estimated_cost": "50000.00",
+      "cost_economy": "20000.00",
+      "cost_premium": "150000.00"
+    },
+    {
+      "id": "30066",
+      "template_id": "30007",
+      "name": "حجز سيارة الزفاف",
+      "category": "النقل",
+      "estimated_cost": "3000.00",
+      "cost_economy": "1000.00",
+      "cost_premium": "10000.00"
+    },
+    {
+      "id": "30067",
+      "template_id": "30007",
+      "name": "تجهيز هدايا الضيوف",
+      "category": "الهدايا",
+      "estimated_cost": "5000.00",
+      "cost_economy": "2000.00",
+      "cost_premium": "15000.00"
+    },
+    {
+      "id": "30068",
+      "template_id": "30007",
+      "name": "حجز شقة أو جناح ليلة الزفاف",
+      "category": "الإقامة",
+      "estimated_cost": "3000.00",
+      "cost_economy": "1000.00",
+      "cost_premium": "10000.00"
+    },
+    {
+      "id": "30069",
+      "template_id": "30008",
+      "name": "تجهيز مكان العزاء",
+      "category": "المكان",
+      "estimated_cost": "0.00",
+      "cost_economy": "600.00",
+      "cost_premium": "1800.00"
+    },
+    {
+      "id": "30070",
+      "template_id": "30008",
+      "name": "إبلاغ الأقارب والمعارف",
+      "category": "التواصل",
+      "estimated_cost": "0.00",
+      "cost_economy": "600.00",
+      "cost_premium": "1800.00"
+    },
+    {
+      "id": "30071",
+      "template_id": "30008",
+      "name": "تجهيز القهوة والتمر",
+      "category": "الضيافة",
+      "estimated_cost": "2500.00",
+      "cost_economy": "1000.00",
+      "cost_premium": "6000.00"
+    },
+    {
+      "id": "30072",
+      "template_id": "30008",
+      "name": "ترتيب وجبات الغداء/العشاء",
+      "category": "الطعام",
+      "estimated_cost": "3000.00",
+      "cost_economy": "1800.00",
+      "cost_premium": "5400.00"
+    },
+    {
+      "id": "30073",
+      "template_id": "30008",
+      "name": "تنسيق مع المسجد للصلاة",
+      "category": "الإجراءات",
+      "estimated_cost": "0.00",
+      "cost_economy": "600.00",
+      "cost_premium": "1800.00"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\ttemplate_id\tname\tcategory\testimated_cost\tcost_economy\tcost_premium\n30054\t30007\tحجز قاعة الزفاف\tالمكان\t50000.00\t25000.00\t120000.00\n30055\t30007\tحجز قاعة الاستقبال (للرجال)\tالمكان\t25000.00\t12000.00\t60000.00\n30056\t30007\tاختيار المصور والمصورة\tالتصوير\t15000.00\t8000.00\t35000.00\n30057\t30007\tحجز فرقة شيلات أو منشد\tالترفيه\t8000.00\t4000.00\t20000.00\n30058\t30007\tاختيار فستان العروس\tالملابس\t20000.00\t8000.00\t60000.00\n30059\t30007\tاختيار ثوب العريس\tالملابس\t5000.00\t2000.00\t15000.00\n30060\t30007\tحجز كوافيرة ومكياج\tالتجميل\t8000.00\t3000.00\t20000.00\n30061\t30007\tتجهيز بطاقات الدعوة\tالدعوات\t3000.00\t1000.00\t8000.00\n30062\t30007\tحجز الضيافة والبوفيه\tالطعام\t35000.00\t15000.00\t80000.00\n30063\t30007\tتجهيز كيكة الزفاف\tالطعام\t5000.00\t2000.00\t15000.00\n30064\t30007\tحجز الزهور والكوش\tالديكور\t15000.00\t5000.00\t40000.00\n30065\t30007\tتجهيز الشبكة والمهر\tالمتطلبات\t50000.00\t20000.00\t150000.00\n30066\t30007\tحجز سيارة الزفاف\tالنقل\t3000.00\t1000.00\t10000.00\n30067\t30007\tتجهيز هدايا الضيوف\tالهدايا\t5000.00\t2000.00\t15000.00\n30068\t30007\tحجز شقة أو جناح ليلة الزفاف\tالإقامة\t3000.00\t1000.00\t10000.00\n30069\t30008\tتجهيز مكان العزاء\tالمكان\t0.00\t600.00\t1800.00\n30070\t30008\tإبلاغ الأقارب والمعارف\tالتواصل\t0.00\t600.00\t1800.00\n30071\t30008\tتجهيز القهوة والتمر\tالضيافة\t2500.00\t1000.00\t6000.00\n30072\t30008\tترتيب وجبات الغداء/العشاء\tالطعام\t3000.00\t1800.00\t5400.00\n30073\t30008\tتنسيق مع المسجد للصلاة\tالإجراءات\t0.00\t600.00\t1800.00\n",
+  "stderr": "",
+  "execution_time_ms": 1533
+}
