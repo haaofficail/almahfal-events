@@ -5,12 +5,14 @@ import { int, mysqlEnum, mysqlTable, text, timestamp, varchar, decimal, boolean,
  */
 export const users = mysqlTable("users", {
   id: int("id").autoincrement().primaryKey(),
-  openId: varchar("openId", { length: 64 }).notNull().unique(),
+  openId: varchar("openId", { length: 64 }).unique(),
   name: text("name"),
-  email: varchar("email", { length: 320 }),
-  phone: varchar("phone", { length: 20 }),
+  email: varchar("email", { length: 320 }).unique(),
+  phone: varchar("phone", { length: 20 }).unique(),
   avatar: text("avatar"),
-  loginMethod: varchar("loginMethod", { length: 64 }),
+  password: varchar("password", { length: 255 }), // كلمة المرور المشفرة
+  isPhoneVerified: boolean("isPhoneVerified").default(false), // هل تم التحقق من الهاتف
+  loginMethod: varchar("loginMethod", { length: 64 }).default("phone"),
   role: mysqlEnum("role", ["user", "admin"]).default("user").notNull(),
   referralCode: varchar("referralCode", { length: 20 }).unique(),
   referredBy: int("referredBy"),
@@ -21,6 +23,23 @@ export const users = mysqlTable("users", {
 
 export type User = typeof users.$inferSelect;
 export type InsertUser = typeof users.$inferInsert;
+
+/**
+ * OTP verification codes table
+ */
+export const otpCodes = mysqlTable("otp_codes", {
+  id: int("id").autoincrement().primaryKey(),
+  phone: varchar("phone", { length: 20 }).notNull(),
+  code: varchar("code", { length: 6 }).notNull(),
+  type: mysqlEnum("type", ["register", "login", "reset"]).notNull(),
+  expiresAt: timestamp("expiresAt").notNull(),
+  isUsed: boolean("isUsed").default(false),
+  attempts: int("attempts").default(0),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type OtpCode = typeof otpCodes.$inferSelect;
+export type InsertOtpCode = typeof otpCodes.$inferInsert;
 
 /**
  * Categories table for service classification

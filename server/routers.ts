@@ -23,6 +23,7 @@ import { reviewsRouter } from "./routers-reviews";
 import { locationsRouter, eventShareRouter } from "./routers-locations";
 import { suggestionsRouter } from "./routers-suggestions";
 import { pricingRouter } from "./routers-pricing";
+import { customAuthRouter } from "./routers-auth-custom";
 
 // Admin procedure - يتحقق من أن المستخدم مسؤول
 const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
@@ -43,6 +44,9 @@ export const appRouter = router({
       return { success: true } as const;
     }),
   }),
+  
+  // نظام المصادقة المخصص (SMS OTP)
+  customAuth: customAuthRouter,
 
   services: router({
     list: publicProcedure

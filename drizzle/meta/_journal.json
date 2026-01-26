@@ -127,6 +127,20 @@
       "when": 1769367777238,
       "tag": "0017_futuristic_lyja",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "5",
+      "when": 1769410892587,
+      "tag": "0018_wandering_dreadnoughts",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "5",
+      "when": 1769411381184,
+      "tag": "0019_rich_proteus",
+      "breakpoints": true
     }
   ]
 }

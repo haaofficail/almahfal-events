@@ -46,6 +46,8 @@ import TaskDetail from "./pages/TaskDetail";
 import PlanEvent from "./pages/PlanEvent";
 import Directory from "./pages/Directory";
 import PublicEventPage from "./pages/PublicEventPage";
+import Login from "./pages/Login";
+import Register from "./pages/Register";
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
@@ -95,6 +97,8 @@ function Router() {
       <Route path="/facility/:id/pricing" component={FacilityPricing} />
       <Route path="/task/:id" component={TaskDetail} />
       <Route path="/e/:slug" component={PublicEventPage} />
+      <Route path="/login" component={Login} />
+      <Route path="/register" component={Register} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />

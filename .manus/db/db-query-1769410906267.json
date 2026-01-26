@@ -1,0 +1,9 @@
+{
+  "query": "UPDATE users SET email = CONCAT(email, '_', id) WHERE email IS NOT NULL AND email != '' AND id NOT IN (SELECT MIN(id) FROM (SELECT * FROM users) AS t GROUP BY email);",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute UPDATE users SET email = CONCAT(email, '_', id) WHERE email IS NOT NULL AND email != '' AND id NOT IN (SELECT MIN(id) FROM (SELECT * FROM users) AS t GROUP BY email);",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 1578
+}
