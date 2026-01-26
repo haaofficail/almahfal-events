@@ -1,10 +1,11 @@
 import { useState } from "react";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { trpc } from "@/lib/trpc";
+import { useAuth } from "@/_core/hooks/useAuth";
 import { 
-  Search, MapPin, Star, Filter, Building2, CheckCircle, 
-  ArrowRight, Grid3X3, List, X, Sparkles, Users,
-  Camera, Music, Utensils, Palette, Car, Gift, Cake, Flower2
+  Search, MapPin, Star, Building2, CheckCircle, 
+  Grid3X3, List, X, Sparkles, Users, Bell,
+  Camera, Music, Utensils, Palette, Car, Gift, Cake, Flower2, Home
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -33,11 +34,29 @@ const categoryIcons: Record<string, any> = {
   "زهور": Flower2,
 };
 
+// Navigation items
+const navItems = [
+  { id: 'home', label: 'الرئيسية', icon: Home, href: '/' },
+  { id: 'marketplace', label: 'السوق', icon: Building2, href: '/marketplace' },
+  { id: 'new', label: 'جديد', icon: null, href: '/plan' },
+  { id: 'events', label: 'مناسباتي', icon: Sparkles, href: '/my-events' },
+  { id: 'account', label: 'حسابي', icon: Users, href: '/dashboard' },
+];
+
 export default function Marketplace() {
+  const [location] = useLocation();
+  const { user } = useAuth();
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCity, setSelectedCity] = useState<string>("");
   const [selectedCategory, setSelectedCategory] = useState<number | undefined>();
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
+  
+  // جلب عدد الإشعارات
+  const { data: notificationsData } = trpc.notifications.getUnreadCount.useQuery(
+    undefined,
+    { enabled: !!user }
+  );
+  const notificationsCount = notificationsData?.count ?? 0;
   
   // جلب الفئات
   const { data: categoriesData } = trpc.categories.getAll.useQuery();
@@ -66,33 +85,91 @@ export default function Marketplace() {
   const hasActiveFilters = searchQuery || selectedCity || selectedCategory;
   
   return (
-    <div className="min-h-screen bg-background" dir="rtl">
+    <div className="min-h-screen bg-[#FAFAFA]" dir="rtl">
       {/* Header */}
-      <header className="sticky top-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border/30">
-        <div className="container">
-          <div className="flex items-center justify-between h-14">
+      <header className="bg-white sticky top-0 z-50 shadow-sm">
+        <div className="px-5 py-4">
+          <div className="flex items-center justify-between">
+            {/* Logo */}
             <Link href="/">
-              <button className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors">
-                <ArrowRight className="w-4 h-4" />
-                الرئيسية
-              </button>
+              <img src="/logo.png" alt="محفل®" className="h-12 w-auto" />
             </Link>
             
-            <h1 className="text-lg font-bold text-[#8B1538]">سوق مقدمي الخدمات</h1>
+            {/* Page Title */}
+            <h1 className="text-lg font-bold text-[#1A1A1A]">السوق</h1>
             
-            <div className="w-16" />
+            {/* Notifications */}
+            {user && (
+              <Link href="/notifications">
+                <div className="relative">
+                  <div className="w-10 h-10 rounded-full bg-[#F5F5F5] flex items-center justify-center">
+                    <Bell className="w-5 h-5 text-[#666]" />
+                  </div>
+                  {notificationsCount && notificationsCount > 0 && (
+                    <span className="absolute -top-1 -right-1 w-5 h-5 bg-[#8B1538] text-white text-xs rounded-full flex items-center justify-center font-medium">
+                      {notificationsCount > 9 ? '9+' : notificationsCount}
+                    </span>
+                  )}
+                </div>
+              </Link>
+            )}
           </div>
         </div>
+        
+        {/* Navigation */}
+        <nav className="px-5 pb-4">
+          <div className="flex items-center justify-center gap-2">
+            {navItems.map((item) => {
+              const isActive = item.href === '/marketplace';
+              const isNew = item.id === 'new';
+              
+              if (isNew) {
+                return (
+                  <Link key={item.id} href={item.href}>
+                    <div className="w-12 h-12 rounded-full bg-[#8B1538] flex items-center justify-center shadow-lg mx-2">
+                      <span className="text-white text-2xl font-light">+</span>
+                    </div>
+                  </Link>
+                );
+              }
+              
+              const Icon = item.icon;
+              return (
+                <Link key={item.id} href={item.href}>
+                  <div className={`flex flex-col items-center gap-1 px-3 py-2 rounded-xl transition-all ${
+                    isActive 
+                      ? 'bg-[#8B1538]/10' 
+                      : 'hover:bg-gray-100'
+                  }`}>
+                    <div className={`w-10 h-10 rounded-full flex items-center justify-center ${
+                      isActive 
+                        ? 'bg-[#8B1538] text-white' 
+                        : 'bg-[#F5F5F5] text-[#666]'
+                    }`}>
+                      {Icon && <Icon className="w-5 h-5" />}
+                    </div>
+                    <span className={`text-xs font-medium ${
+                      isActive ? 'text-[#8B1538]' : 'text-[#666]'
+                    }`}>
+                      {item.label}
+                    </span>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </nav>
       </header>
       
       {/* Hero Section */}
       <section className="bg-gradient-to-b from-[#8B1538]/5 to-transparent py-8">
-        <div className="container">
+        <div className="px-5">
           <div className="text-center mb-6">
-            <h2 className="text-2xl font-bold text-foreground mb-2">
-              اعثر على أفضل مقدمي الخدمات
+            <p className="text-sm text-[#8B1538] mb-2">اكتشف أفضل مقدمي الخدمات</p>
+            <h2 className="text-2xl font-bold text-[#1A1A1A] mb-2">
+              سوق مقدمي الخدمات
             </h2>
-            <p className="text-muted-foreground">
+            <p className="text-[#666] text-sm">
               منشآت موثوقة تقدم خدمات احترافية لمناسباتك
             </p>
           </div>
@@ -100,13 +177,13 @@ export default function Marketplace() {
           {/* Search Bar */}
           <div className="max-w-2xl mx-auto">
             <div className="relative">
-              <Search className="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
+              <Search className="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[#999]" />
               <Input
                 type="text"
-                placeholder="ابحث عن منشأة..."
+                placeholder="ابحث عن منشأة أو خدمة..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pr-12 pl-4 py-6 text-lg rounded-xl border-border/50 focus:border-[#8B1538]/30"
+                className="w-full pr-12 pl-4 py-6 text-base rounded-2xl border-0 bg-white shadow-sm focus:ring-2 focus:ring-[#8B1538]/20"
               />
             </div>
           </div>
@@ -114,15 +191,15 @@ export default function Marketplace() {
       </section>
       
       {/* Categories */}
-      <section className="py-6 border-b border-border/30">
-        <div className="container">
+      <section className="py-4 border-b border-gray-100">
+        <div className="px-5">
           <div className="flex items-center gap-3 overflow-x-auto pb-2 scrollbar-hide">
             <button
               onClick={() => setSelectedCategory(undefined)}
-              className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all ${
+              className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium whitespace-nowrap transition-all ${
                 !selectedCategory
-                  ? "bg-[#8B1538] text-white"
-                  : "bg-muted/50 text-muted-foreground hover:bg-muted"
+                  ? "bg-[#8B1538] text-white shadow-md"
+                  : "bg-white text-[#666] shadow-sm hover:shadow-md"
               }`}
             >
               الكل
@@ -133,10 +210,10 @@ export default function Marketplace() {
                 <button
                   key={category.id}
                   onClick={() => setSelectedCategory(category.id)}
-                  className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all ${
+                  className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium whitespace-nowrap transition-all ${
                     selectedCategory === category.id
-                      ? "bg-[#8B1538] text-white"
-                      : "bg-muted/50 text-muted-foreground hover:bg-muted"
+                      ? "bg-[#8B1538] text-white shadow-md"
+                      : "bg-white text-[#666] shadow-sm hover:shadow-md"
                   }`}
                 >
                   <Icon className="w-4 h-4" />
@@ -148,13 +225,13 @@ export default function Marketplace() {
         </div>
       </section>
       
-      <main className="container py-6">
+      <main className="px-5 py-6">
         {/* Filters Row */}
         <div className="flex items-center justify-between gap-4 mb-6">
           <div className="flex items-center gap-2">
             <Select value={selectedCity} onValueChange={setSelectedCity}>
-              <SelectTrigger className="w-[140px]">
-                <MapPin className="w-4 h-4 ml-2" />
+              <SelectTrigger className="w-[140px] bg-white border-0 shadow-sm rounded-xl">
+                <MapPin className="w-4 h-4 ml-2 text-[#8B1538]" />
                 <SelectValue placeholder="المدينة" />
               </SelectTrigger>
               <SelectContent>
@@ -166,25 +243,30 @@ export default function Marketplace() {
             </Select>
             
             {hasActiveFilters && (
-              <Button variant="ghost" size="sm" onClick={clearFilters} className="text-muted-foreground">
+              <Button 
+                variant="ghost" 
+                size="sm" 
+                onClick={clearFilters} 
+                className="text-[#8B1538] hover:bg-[#8B1538]/10"
+              >
                 <X className="w-4 h-4 ml-1" />
-                مسح الفلاتر
+                مسح
               </Button>
             )}
           </div>
           
           <div className="flex items-center gap-2">
             {facilitiesData && (
-              <span className="text-sm text-muted-foreground">
+              <span className="text-sm text-[#666]">
                 {facilitiesData.total} منشأة
               </span>
             )}
             
-            <div className="hidden md:flex items-center gap-1 border rounded-lg p-1">
+            <div className="hidden md:flex items-center gap-1 bg-white rounded-xl p-1 shadow-sm">
               <Button 
                 variant={viewMode === "grid" ? "secondary" : "ghost"} 
                 size="icon"
-                className="h-8 w-8"
+                className={`h-8 w-8 rounded-lg ${viewMode === "grid" ? "bg-[#8B1538] text-white" : ""}`}
                 onClick={() => setViewMode("grid")}
               >
                 <Grid3X3 className="w-4 h-4" />
@@ -192,7 +274,7 @@ export default function Marketplace() {
               <Button 
                 variant={viewMode === "list" ? "secondary" : "ghost"} 
                 size="icon"
-                className="h-8 w-8"
+                className={`h-8 w-8 rounded-lg ${viewMode === "list" ? "bg-[#8B1538] text-white" : ""}`}
                 onClick={() => setViewMode("list")}
               >
                 <List className="w-4 h-4" />
@@ -206,8 +288,9 @@ export default function Marketplace() {
           <section className="mb-10">
             <div className="flex items-center gap-2 mb-4">
               <Sparkles className="w-5 h-5 text-amber-500" />
-              <h2 className="text-xl font-bold">مقدمو خدمات مميزون</h2>
+              <h2 className="text-lg font-bold text-[#1A1A1A]">مقدمو خدمات مميزون</h2>
             </div>
+            <p className="text-sm text-[#666] mb-4">منشآت موثوقة ومعتمدة تقدم خدمات عالية الجودة</p>
             
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
               {featuredFacilities.map((facility) => (
@@ -220,9 +303,16 @@ export default function Marketplace() {
         {/* All Facilities */}
         <section>
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-xl font-bold">
-              {hasActiveFilters ? 'نتائج البحث' : 'جميع مقدمي الخدمات'}
-            </h2>
+            <div>
+              <h2 className="text-lg font-bold text-[#1A1A1A]">
+                {hasActiveFilters ? 'نتائج البحث' : 'جميع مقدمي الخدمات'}
+              </h2>
+              <p className="text-sm text-[#666]">
+                {hasActiveFilters 
+                  ? 'المنشآت التي تطابق معايير البحث' 
+                  : 'تصفح جميع المنشآت المسجلة في المنصة'}
+              </p>
+            </div>
           </div>
           
           {isLoading ? (
@@ -238,36 +328,41 @@ export default function Marketplace() {
               ))}
             </div>
           ) : (
-            <Card>
-              <CardContent className="p-12 text-center">
-                <Building2 className="w-16 h-16 text-muted-foreground/30 mx-auto mb-4" />
-                <h3 className="text-lg font-medium mb-2">لا توجد منشآت</h3>
-                <p className="text-muted-foreground mb-4">
-                  {hasActiveFilters 
-                    ? "لم نجد منشآت تطابق معايير البحث" 
-                    : "لا توجد منشآت مسجلة حالياً"}
-                </p>
-                {hasActiveFilters && (
-                  <Button variant="outline" onClick={clearFilters}>
-                    مسح الفلاتر
-                  </Button>
-                )}
-              </CardContent>
-            </Card>
+            <div className="bg-white rounded-2xl shadow-sm p-12 text-center">
+              <Building2 className="w-16 h-16 text-[#DDD] mx-auto mb-4" />
+              <h3 className="text-lg font-medium text-[#1A1A1A] mb-2">لا توجد منشآت</h3>
+              <p className="text-[#666] mb-4">
+                {hasActiveFilters 
+                  ? "لم نجد منشآت تطابق معايير البحث. جرب تغيير الفلاتر." 
+                  : "لا توجد منشآت مسجلة حالياً في المنصة."}
+              </p>
+              {hasActiveFilters && (
+                <Button 
+                  variant="outline" 
+                  onClick={clearFilters}
+                  className="border-[#8B1538] text-[#8B1538] hover:bg-[#8B1538]/10"
+                >
+                  مسح الفلاتر
+                </Button>
+              )}
+            </div>
           )}
         </section>
         
         {/* CTA Section */}
-        <section className="mt-12 py-12 bg-gradient-to-b from-transparent to-[#8B1538]/5 rounded-2xl">
+        <section className="mt-12 py-10 bg-white rounded-2xl shadow-sm">
           <div className="max-w-2xl mx-auto text-center px-4">
-            <h3 className="text-xl font-bold text-foreground mb-3">
+            <div className="w-16 h-16 rounded-full bg-[#8B1538]/10 flex items-center justify-center mx-auto mb-4">
+              <Building2 className="w-8 h-8 text-[#8B1538]" />
+            </div>
+            <h3 className="text-xl font-bold text-[#1A1A1A] mb-3">
               هل أنت مقدم خدمة؟
             </h3>
-            <p className="text-muted-foreground mb-6">
-              انضم إلينا واعرض خدماتك لآلاف العملاء المحتملين
+            <p className="text-[#666] mb-6">
+              انضم إلى منصة محفل واعرض خدماتك لآلاف العملاء المحتملين. سجل الآن واحصل على فرصة للوصول إلى جمهور أوسع.
             </p>
             <Link href="/provider/register">
-              <Button className="bg-[#8B1538] hover:bg-[#6d1029] text-white px-8">
+              <Button className="bg-[#8B1538] hover:bg-[#6d1029] text-white px-8 py-6 rounded-xl shadow-lg">
                 سجل كمقدم خدمة
               </Button>
             </Link>
@@ -301,73 +396,65 @@ function FacilityCard({ facility, viewMode = "grid", featured }: FacilityCardPro
   if (viewMode === "list") {
     return (
       <Link href={`/facility/${facility.id}`}>
-        <Card className="overflow-hidden hover:shadow-lg transition-all cursor-pointer group">
-          <CardContent className="p-0">
-            <div className="flex gap-4">
-              {/* Image */}
-              <div className="w-32 h-32 flex-shrink-0 relative overflow-hidden">
-                {facility.coverImage || facility.logo ? (
-                  <img 
-                    src={facility.coverImage || facility.logo || ""} 
-                    alt={facility.name}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
-                ) : (
-                  <div className="w-full h-full bg-muted flex items-center justify-center">
-                    <Building2 className="w-8 h-8 text-muted-foreground/30" />
-                  </div>
-                )}
-              </div>
-              
-              {/* Content */}
-              <div className="flex-1 py-4 pl-4">
-                <div className="flex items-start justify-between gap-2">
-                  <div>
-                    <div className="flex items-center gap-2 mb-1">
-                      <h3 className="font-bold group-hover:text-[#8B1538] transition-colors">
-                        {facility.name}
-                      </h3>
-                      {facility.isVerified && (
-                        <CheckCircle className="w-4 h-4 text-blue-500 fill-blue-500" />
-                      )}
-                    </div>
-                    {facility.city && (
-                      <p className="text-sm text-muted-foreground flex items-center gap-1">
-                        <MapPin className="w-3 h-3" />
-                        {facility.city}
-                      </p>
+        <div className="bg-white rounded-2xl shadow-sm overflow-hidden hover:shadow-md transition-all cursor-pointer group">
+          <div className="flex gap-4">
+            {/* Image */}
+            <div className="w-32 h-32 flex-shrink-0 relative overflow-hidden">
+              {facility.coverImage || facility.logo ? (
+                <img 
+                  src={facility.coverImage || facility.logo || ""} 
+                  alt={facility.name}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                />
+              ) : (
+                <div className="w-full h-full bg-gradient-to-br from-[#8B1538]/10 to-[#8B1538]/5 flex items-center justify-center">
+                  <Building2 className="w-8 h-8 text-[#8B1538]/30" />
+                </div>
+              )}
+            </div>
+            
+            {/* Content */}
+            <div className="flex-1 py-4 pl-4">
+              <div className="flex items-start justify-between gap-2">
+                <div>
+                  <div className="flex items-center gap-2 mb-1">
+                    <h3 className="font-bold text-[#1A1A1A] group-hover:text-[#8B1538] transition-colors">
+                      {facility.name}
+                    </h3>
+                    {facility.isVerified && (
+                      <CheckCircle className="w-4 h-4 text-blue-500 fill-blue-500" />
                     )}
                   </div>
-                  
-                  <div className="flex items-center gap-1 bg-amber-50 px-2 py-1 rounded">
-                    <Star className="w-4 h-4 fill-amber-400 text-amber-400" />
-                    <span className="font-medium">{Number(facility.rating || 0).toFixed(1)}</span>
-                    <span className="text-xs text-muted-foreground">({facility.totalReviews})</span>
-                  </div>
+                  {facility.city && (
+                    <p className="text-sm text-[#666] flex items-center gap-1">
+                      <MapPin className="w-3 h-3" />
+                      {facility.city}
+                    </p>
+                  )}
                 </div>
                 
-                {facility.shortDescription && (
-                  <p className="text-sm text-muted-foreground mt-2 line-clamp-2">
-                    {facility.shortDescription}
-                  </p>
-                )}
-                
-                {facility.servicesCount !== undefined && (
-                  <Badge variant="secondary" className="mt-2">
-                    {facility.servicesCount} خدمة
-                  </Badge>
-                )}
+                <div className="flex items-center gap-1 bg-amber-50 px-2 py-1 rounded-lg">
+                  <Star className="w-4 h-4 fill-amber-400 text-amber-400" />
+                  <span className="font-medium text-[#1A1A1A]">{Number(facility.rating || 0).toFixed(1)}</span>
+                  <span className="text-xs text-[#666]">({facility.totalReviews})</span>
+                </div>
               </div>
+              
+              {facility.shortDescription && (
+                <p className="text-sm text-[#666] mt-2 line-clamp-2">
+                  {facility.shortDescription}
+                </p>
+              )}
             </div>
-          </CardContent>
-        </Card>
+          </div>
+        </div>
       </Link>
     );
   }
   
   return (
     <Link href={`/facility/${facility.id}`}>
-      <Card className={`overflow-hidden hover:shadow-lg transition-all cursor-pointer group h-full ${featured ? 'ring-2 ring-amber-400/50' : ''}`}>
+      <div className={`bg-white rounded-2xl shadow-sm overflow-hidden hover:shadow-md transition-all cursor-pointer group h-full ${featured ? 'ring-2 ring-amber-400/50' : ''}`}>
         {/* Cover Image */}
         <div className="aspect-[16/10] relative overflow-hidden">
           {facility.coverImage ? (
@@ -396,7 +483,7 @@ function FacilityCard({ facility, viewMode = "grid", featured }: FacilityCardPro
           {/* Featured Badge */}
           {featured && (
             <div className="absolute top-3 right-3">
-              <Badge className="bg-amber-500 hover:bg-amber-500">
+              <Badge className="bg-amber-500 hover:bg-amber-500 shadow-md">
                 <Sparkles className="w-3 h-3 ml-1" />
                 مميز
               </Badge>
@@ -406,7 +493,7 @@ function FacilityCard({ facility, viewMode = "grid", featured }: FacilityCardPro
           {/* Verified Badge */}
           {facility.isVerified && !featured && (
             <div className="absolute top-3 right-3">
-              <Badge className="bg-blue-500 hover:bg-blue-500">
+              <Badge className="bg-blue-500 hover:bg-blue-500 shadow-md">
                 <CheckCircle className="w-3 h-3 ml-1" />
                 موثق
               </Badge>
@@ -414,10 +501,10 @@ function FacilityCard({ facility, viewMode = "grid", featured }: FacilityCardPro
           )}
         </div>
         
-        <CardContent className="p-4">
+        <div className="p-4">
           <div className="flex items-start justify-between gap-2 mb-2">
             <div className="flex items-center gap-2">
-              <h3 className="font-bold group-hover:text-[#8B1538] transition-colors line-clamp-1">
+              <h3 className="font-bold text-[#1A1A1A] group-hover:text-[#8B1538] transition-colors line-clamp-1">
                 {facility.name}
               </h3>
               {facility.isVerified && (
@@ -427,7 +514,7 @@ function FacilityCard({ facility, viewMode = "grid", featured }: FacilityCardPro
           </div>
           
           {facility.shortDescription && (
-            <p className="text-sm text-muted-foreground line-clamp-2 mb-3">
+            <p className="text-sm text-[#666] line-clamp-2 mb-3">
               {facility.shortDescription}
             </p>
           )}
@@ -435,12 +522,12 @@ function FacilityCard({ facility, viewMode = "grid", featured }: FacilityCardPro
           <div className="flex items-center justify-between text-sm">
             <div className="flex items-center gap-1">
               <Star className="w-4 h-4 fill-amber-400 text-amber-400" />
-              <span className="font-medium">{Number(facility.rating || 0).toFixed(1)}</span>
-              <span className="text-muted-foreground">({facility.totalReviews || 0})</span>
+              <span className="font-medium text-[#1A1A1A]">{Number(facility.rating || 0).toFixed(1)}</span>
+              <span className="text-[#666]">({facility.totalReviews || 0})</span>
             </div>
             
             {facility.city && (
-              <span className="text-muted-foreground flex items-center gap-1">
+              <span className="text-[#666] flex items-center gap-1">
                 <MapPin className="w-3 h-3" />
                 {facility.city}
               </span>
@@ -448,14 +535,14 @@ function FacilityCard({ facility, viewMode = "grid", featured }: FacilityCardPro
           </div>
           
           {facility.servicesCount !== undefined && facility.servicesCount > 0 && (
-            <div className="mt-3 pt-3 border-t">
-              <Badge variant="secondary" className="text-xs">
+            <div className="mt-3 pt-3 border-t border-gray-100">
+              <Badge variant="secondary" className="text-xs bg-[#8B1538]/10 text-[#8B1538] hover:bg-[#8B1538]/20">
                 {facility.servicesCount} خدمة متاحة
               </Badge>
             </div>
           )}
-        </CardContent>
-      </Card>
+        </div>
+      </div>
     </Link>
   );
 }
@@ -463,29 +550,27 @@ function FacilityCard({ facility, viewMode = "grid", featured }: FacilityCardPro
 function FacilityCardSkeleton({ viewMode = "grid" }: { viewMode?: "grid" | "list" }) {
   if (viewMode === "list") {
     return (
-      <Card>
-        <CardContent className="p-0">
-          <div className="flex gap-4">
-            <Skeleton className="w-32 h-32 flex-shrink-0" />
-            <div className="flex-1 py-4 pl-4 space-y-3">
-              <Skeleton className="h-5 w-32" />
-              <Skeleton className="h-4 w-24" />
-              <Skeleton className="h-4 w-full" />
-            </div>
+      <div className="bg-white rounded-2xl shadow-sm overflow-hidden">
+        <div className="flex gap-4">
+          <Skeleton className="w-32 h-32 flex-shrink-0" />
+          <div className="flex-1 py-4 pl-4 space-y-3">
+            <Skeleton className="h-5 w-32" />
+            <Skeleton className="h-4 w-24" />
+            <Skeleton className="h-4 w-full" />
           </div>
-        </CardContent>
-      </Card>
+        </div>
+      </div>
     );
   }
   
   return (
-    <Card className="overflow-hidden">
+    <div className="bg-white rounded-2xl shadow-sm overflow-hidden">
       <Skeleton className="aspect-[16/10]" />
-      <CardContent className="p-4 space-y-3">
+      <div className="p-4 space-y-3">
         <Skeleton className="h-5 w-32" />
         <Skeleton className="h-4 w-full" />
         <Skeleton className="h-4 w-24" />
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   );
 }

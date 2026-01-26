@@ -1,10 +1,11 @@
-import { useParams, Link } from "wouter";
+import { useParams, Link, useLocation } from "wouter";
 import { trpc } from "@/lib/trpc";
+import { useAuth } from "@/_core/hooks/useAuth";
 import { 
   Star, MapPin, Phone, Mail, Globe, MessageCircle, 
   Instagram, Twitter, CheckCircle, ArrowRight, Calendar,
   Building2, Users, Award, Clock, ChevronLeft, ChevronRight,
-  Heart, Share2, ExternalLink
+  Heart, Share2, ExternalLink, Bell, Home, Sparkles
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -12,9 +13,27 @@ import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useState } from "react";
 
+// Navigation items
+const navItems = [
+  { id: 'home', label: 'الرئيسية', icon: Home, href: '/' },
+  { id: 'marketplace', label: 'السوق', icon: Building2, href: '/marketplace' },
+  { id: 'new', label: 'جديد', icon: null, href: '/plan' },
+  { id: 'events', label: 'مناسباتي', icon: Sparkles, href: '/my-events' },
+  { id: 'account', label: 'حسابي', icon: Users, href: '/dashboard' },
+];
+
 export default function FacilityProfile() {
   const { id } = useParams<{ id: string }>();
+  const [location] = useLocation();
+  const { user } = useAuth();
   const facilityId = parseInt(id || "0");
+  
+  // جلب عدد الإشعارات
+  const { data: notificationsData } = trpc.notifications.getUnreadCount.useQuery(
+    undefined,
+    { enabled: !!user }
+  );
+  const notificationsCount = notificationsData?.count ?? 0;
   
   const { data: facility, isLoading, error } = trpc.facilities.getPublicProfile.useQuery(
     { facilityId },
@@ -54,31 +73,77 @@ export default function FacilityProfile() {
     : facility.services.slice(0, 6);
   
   return (
-    <div className="min-h-screen bg-background" dir="rtl">
-      {/* Header Navigation */}
-      <header className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border/30">
-        <div className="container">
-          <div className="flex items-center justify-between h-14">
-            <Link href="/marketplace">
-              <button className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors">
-                <ArrowRight className="w-4 h-4" />
-                العودة للسوق
-              </button>
+    <div className="min-h-screen bg-[#FAFAFA]" dir="rtl">
+      {/* Header */}
+      <header className="bg-white sticky top-0 z-50 shadow-sm">
+        <div className="px-5 py-4">
+          <div className="flex items-center justify-between">
+            {/* Logo */}
+            <Link href="/">
+              <img src="/logo.png" alt="محفل®" className="h-12 w-auto" />
             </Link>
             
+            {/* Page Title */}
+            <h1 className="text-lg font-bold text-[#1A1A1A]">تفاصيل المنشأة</h1>
+            
+            {/* Actions */}
             <div className="flex items-center gap-2">
-              <Button variant="ghost" size="icon">
-                <Heart className="w-5 h-5" />
+              <Button variant="ghost" size="icon" className="rounded-full bg-[#F5F5F5]">
+                <Heart className="w-5 h-5 text-[#666]" />
               </Button>
-              <Button variant="ghost" size="icon">
-                <Share2 className="w-5 h-5" />
+              <Button variant="ghost" size="icon" className="rounded-full bg-[#F5F5F5]">
+                <Share2 className="w-5 h-5 text-[#666]" />
               </Button>
             </div>
           </div>
         </div>
+        
+        {/* Navigation */}
+        <nav className="px-5 pb-4">
+          <div className="flex items-center justify-center gap-2">
+            {navItems.map((item) => {
+              const isActive = item.href === '/marketplace';
+              const isNew = item.id === 'new';
+              
+              if (isNew) {
+                return (
+                  <Link key={item.id} href={item.href}>
+                    <div className="w-12 h-12 rounded-full bg-[#8B1538] flex items-center justify-center shadow-lg mx-2">
+                      <span className="text-white text-2xl font-light">+</span>
+                    </div>
+                  </Link>
+                );
+              }
+              
+              const Icon = item.icon;
+              return (
+                <Link key={item.id} href={item.href}>
+                  <div className={`flex flex-col items-center gap-1 px-3 py-2 rounded-xl transition-all ${
+                    isActive 
+                      ? 'bg-[#8B1538]/10' 
+                      : 'hover:bg-gray-100'
+                  }`}>
+                    <div className={`w-10 h-10 rounded-full flex items-center justify-center ${
+                      isActive 
+                        ? 'bg-[#8B1538] text-white' 
+                        : 'bg-[#F5F5F5] text-[#666]'
+                    }`}>
+                      {Icon && <Icon className="w-5 h-5" />}
+                    </div>
+                    <span className={`text-xs font-medium ${
+                      isActive ? 'text-[#8B1538]' : 'text-[#666]'
+                    }`}>
+                      {item.label}
+                    </span>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </nav>
       </header>
       
-      <main className="pt-14">
+      <main>
         {/* Hero Section with Cover Image */}
         <section className="relative h-[300px] md:h-[400px] overflow-hidden">
           {allImages.length > 0 ? (
@@ -503,7 +568,7 @@ function FacilityProfileSkeleton() {
         </div>
       </header>
       
-      <main className="pt-14">
+      <main>
         <Skeleton className="h-[300px] md:h-[400px] w-full" />
         
         <div className="container relative -mt-24 z-10 pb-8">
