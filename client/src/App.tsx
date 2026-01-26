@@ -15,8 +15,11 @@ import Booking from "./pages/Booking";
 import BookingNew from "./pages/BookingNew";
 import Payment from "./pages/Payment";
 import Dashboard from "./pages/Dashboard";
+import MyBookings from "./pages/MyBookings";
 import NotificationSettings from "./pages/NotificationSettings";
 import Notifications from "./pages/Notifications";
+import NotificationCenter from "./pages/NotificationCenter";
+import InvoiceView from "./pages/InvoiceView";
 import Admin from "./pages/Admin";
 import AdminServices from "./pages/AdminServices";
 import AdminBookings from "./pages/AdminBookings";
@@ -67,6 +70,7 @@ import VendorSubscription from "./pages/vendor/VendorSubscription";
 import VendorActivityLog from "./pages/vendor/VendorActivityLog";
 import VendorSettings from "./pages/vendor/VendorSettings";
 import VendorAlerts from "./pages/vendor/VendorAlerts";
+import VendorDailyOps from "./pages/vendor/VendorDailyOps";
 
 // لوحة الأدمن الجديدة
 import AdminDashboardNew from "./pages/admin/AdminDashboardNew";
@@ -95,7 +99,10 @@ function Router() {
       <Route path="/book/:id" component={BookingNew} />
       <Route path="/payment/:id" component={Payment} />
       <Route path="/dashboard" component={Dashboard} />
+      <Route path="/my-bookings" component={MyBookings} />
       <Route path="/notifications" component={Notifications} />
+      <Route path="/notification-center" component={NotificationCenter} />
+      <Route path="/invoice/:id" component={InvoiceView} />
       <Route path="/notifications/settings" component={NotificationSettings} />
       
       {/* لوحة الأدمن القديمة */}
@@ -134,6 +141,7 @@ function Router() {
       <Route path="/vendor/activity-log" component={VendorActivityLog} />
       <Route path="/vendor/settings" component={VendorSettings} />
       <Route path="/vendor/alerts" component={VendorAlerts} />
+      <Route path="/vendor/daily" component={VendorDailyOps} />
       
       <Route path="/loyalty" component={Loyalty} />
       <Route path="/referrals" component={Referrals} />

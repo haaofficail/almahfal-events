@@ -571,4 +571,181 @@ export const vendorBookingRouter = router({
         daysUntil: Math.ceil((booking.startDate - now) / (1000 * 60 * 60 * 24)),
       }));
     }),
+
+  /**
+   * الحصول على الحجوزات حسب نطاق التاريخ
+   */
+  getByDateRange: vendorProcedure
+    .input(z.object({
+      startDate: z.number(),
+      endDate: z.number(),
+    }))
+    .query(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
+
+      // الحصول على منشأة المورد
+      const [facility] = await db
+        .select()
+        .from(facilities)
+        .where(eq(facilities.ownerId, ctx.user.id))
+        .limit(1);
+
+      if (!facility) {
+        return [];
+      }
+
+      // الحصول على خدمات المنشأة
+      const facilityServices = await db
+        .select({ id: services.id })
+        .from(services)
+        .where(eq(services.facilityId, facility.id));
+
+      const serviceIds = facilityServices.map(s => s.id);
+
+      if (serviceIds.length === 0) {
+        return [];
+      }
+
+      // الحصول على الحجوزات في النطاق المحدد
+      const results = await db
+        .select({
+          booking: bookings,
+          service: services,
+          customer: users,
+        })
+        .from(bookings)
+        .innerJoin(services, eq(bookings.serviceId, services.id))
+        .innerJoin(users, eq(bookings.userId, users.id))
+        .where(
+          and(
+            inArray(bookings.serviceId, serviceIds),
+            gte(bookings.startDate, input.startDate),
+            lte(bookings.startDate, input.endDate),
+            eq(bookings.status, 'confirmed')
+          )
+        )
+        .orderBy(bookings.startDate);
+
+      // جلب المهام لكل حجز
+      const bookingIds = results.map(r => r.booking.id);
+      let tasksMap: Record<number, any[]> = {};
+      
+      if (bookingIds.length > 0) {
+        const tasks = await db
+          .select()
+          .from(clientTasks)
+          .where(inArray(clientTasks.mahfalBookingId, bookingIds));
+        
+        tasksMap = tasks.reduce((acc, task) => {
+          const bid = task.mahfalBookingId!;
+          if (!acc[bid]) acc[bid] = [];
+          acc[bid].push({
+            id: task.id,
+            name: task.name,
+            status: task.status,
+            dueDate: task.dueDate ? new Date(task.dueDate).getTime() : null,
+          });
+          return acc;
+        }, {} as Record<number, any[]>);
+      }
+
+      return results.map(r => ({
+        id: r.booking.id,
+        serviceName: r.service.title,
+        customerName: r.customer.name,
+        customerPhone: r.customer.email, // TODO: إضافة حقل الهاتف
+        startDate: typeof r.booking.startDate === 'number' ? r.booking.startDate : new Date(r.booking.startDate).getTime(),
+        endDate: typeof r.booking.endDate === 'number' ? r.booking.endDate : new Date(r.booking.endDate).getTime(),
+        status: r.booking.status,
+        totalPrice: r.booking.totalPrice,
+        location: r.service.city,
+        deliveryStarted: (r.booking as any).deliveryStarted || false,
+        deliveryCompleted: (r.booking as any).deliveryCompleted || false,
+        tasks: tasksMap[r.booking.id] || [],
+      }));
+    }),
+
+  /**
+   * تحديث حالة المهمة (نسخة مبسطة)
+   */
+  updateTaskStatus: vendorProcedure
+    .input(z.object({
+      taskId: z.number(),
+      status: z.enum(["pending", "completed"]),
+    }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
+
+      await db
+        .update(clientTasks)
+        .set({
+          status: input.status,
+          completedAt: input.status === "completed" ? new Date() : null,
+          updatedAt: new Date(),
+        })
+        .where(eq(clientTasks.id, input.taskId));
+
+      return { success: true };
+    }),
+
+  /**
+   * تحديث حالة التسليم
+   */
+  updateDeliveryStatus: vendorProcedure
+    .input(z.object({
+      bookingId: z.number(),
+      type: z.enum(["start", "complete"]),
+    }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
+
+      const [booking] = await db
+        .select()
+        .from(bookings)
+        .where(eq(bookings.id, input.bookingId))
+        .limit(1);
+
+      if (!booking) {
+        throw new TRPCError({ code: "NOT_FOUND", message: "الحجز غير موجود" });
+      }
+
+      // تحديث حالة التسليم
+      if (input.type === 'start') {
+        // بدء التسليم - إضافة إشعار للعميل
+        await db.insert(notifications).values({
+          userId: booking.userId,
+          type: 'system',
+          title: 'بدء التسليم',
+          message: `تم بدء تسليم حجزك رقم ${booking.id}`,
+          isRead: false,
+          relatedId: booking.id,
+          createdAt: new Date(),
+        });
+      } else {
+        // إكمال التسليم - تحديث حالة الحجز
+        await db
+          .update(bookings)
+          .set({
+            status: 'completed',
+            updatedAt: new Date(),
+          })
+          .where(eq(bookings.id, input.bookingId));
+
+        // إشعار العميل
+        await db.insert(notifications).values({
+          userId: booking.userId,
+          type: 'booking_confirmed',
+          title: 'تم الاستلام',
+          message: `تم استلام حجزك رقم ${booking.id} بنجاح`,
+          isRead: false,
+          relatedId: booking.id,
+          createdAt: new Date(),
+        });
+      }
+
+      return { success: true };
+    }),
 });

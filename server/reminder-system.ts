@@ -7,6 +7,14 @@ import { getDb } from "./db";
 import { bookings, users, services, notifications } from "../drizzle/schema";
 import { eq, and, gte, lte, sql } from "drizzle-orm";
 
+// فترات التذكير (7 أيام، 3 أيام، يوم واحد)
+export const REMINDER_INTERVALS = [
+  { days: 7, type: "week_before", title: "اقترب موعد مناسبتك! 🎉", message: "باقي أسبوع على مناسبتك" },
+  { days: 3, type: "three_days", title: "تذكير: مناسبتك بعد 3 أيام", message: "مناسبتك ستكون بعد 3 أيام" },
+  { days: 1, type: "day_before", title: "غداً مناسبتك! 🌟", message: "غداً موعد مناسبتك" },
+  { days: 0, type: "same_day", title: "اليوم مناسبتك! 🎊", message: "اليوم هو يوم مناسبتك" },
+];
+
 // قوالب الرسائل
 export const REMINDER_TEMPLATES = {
   week_before: {
