@@ -8,12 +8,12 @@ import { trpc } from "@/lib/trpc";
 import { 
   CreditCard, Smartphone, CheckCircle, 
   ArrowRight, Download, Printer,
-  Calendar, MapPin, User, Mail, Clock,
-  Receipt, Building2, Phone, Shield,
-  Sparkles
+  Calendar, MapPin, User, Mail,
+  Receipt, Building2, MessageCircle,
+  Sparkles, QrCode, Loader2
 } from "lucide-react";
-import { useState } from "react";
-import { Link, useParams, useLocation } from "wouter";
+import { useState, useEffect, useRef } from "react";
+import { Link, useParams } from "wouter";
 import { toast } from "sonner";
 
 // تحويل الأرقام للعربية
@@ -22,15 +22,27 @@ function toArabicNumber(num: number): string {
   return num.toFixed(2).toString().split('').map(d => arabicDigits[parseInt(d)] || d).join('');
 }
 
+// تنسيق التاريخ بالهجري
+function formatHijriDate(date: Date | number): string {
+  const d = new Date(date);
+  return d.toLocaleDateString('ar-SA-u-ca-islamic', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric'
+  });
+}
+
 export default function Payment() {
   const { id } = useParams(); // booking ID
-  const [, setLocation] = useLocation();
   const { user } = useAuth();
+  const invoiceRef = useRef<HTMLDivElement>(null);
   
-  const [paymentMethod, setPaymentMethod] = useState<string>("credit_card");
+  const [paymentMethod, setPaymentMethod] = useState<string>("mada");
   const [isProcessing, setIsProcessing] = useState(false);
   const [paymentComplete, setPaymentComplete] = useState(false);
   const [transactionId, setTransactionId] = useState<string>("");
+  const [qrCodeUrl, setQrCodeUrl] = useState<string>("");
+  const [isGeneratingPDF, setIsGeneratingPDF] = useState(false);
 
   const { data: booking, isLoading } = trpc.bookings.getById.useQuery(
     { id: Number(id) },
@@ -47,12 +59,28 @@ export default function Payment() {
       setTransactionId(data.transactionId);
       setPaymentComplete(true);
       toast.success("تم الدفع بنجاح!");
+      // توليد QR Code
+      generateQRCode(data.transactionId);
     },
     onError: (error) => {
       toast.error(error.message || "حدث خطأ أثناء معالجة الدفع");
       setIsProcessing(false);
     },
   });
+
+  // توليد QR Code
+  const generateQRCode = async (txnId: string) => {
+    const qrData = JSON.stringify({
+      inv: `INV-${booking?.id}`,
+      txn: txnId,
+      amt: booking?.totalPrice,
+      date: new Date().toISOString()
+    });
+    
+    // استخدام API خارجي لتوليد QR
+    const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(qrData)}&color=8B1538`;
+    setQrCodeUrl(qrUrl);
+  };
 
   if (isLoading) {
     return (
@@ -98,8 +126,327 @@ export default function Payment() {
     window.print();
   };
 
-  const handleDownloadInvoice = () => {
-    toast.info("قريباً سيتم إضافة ميزة تحميل PDF");
+  const handleDownloadPDF = async () => {
+    setIsGeneratingPDF(true);
+    
+    try {
+      // فتح نافذة طباعة للحفظ كـ PDF
+      const printWindow = window.open('', '_blank');
+      if (printWindow) {
+        printWindow.document.write(generateInvoiceHTML());
+        printWindow.document.close();
+        
+        // انتظار تحميل الصور
+        setTimeout(() => {
+          printWindow.print();
+          setIsGeneratingPDF(false);
+        }, 1000);
+      }
+    } catch (error) {
+      toast.error("حدث خطأ أثناء إنشاء PDF");
+      setIsGeneratingPDF(false);
+    }
+  };
+
+  const handleSendWhatsApp = () => {
+    if (!user.phone) {
+      toast.error("لا يوجد رقم هاتف مسجل");
+      return;
+    }
+
+    const message = `
+مرحباً ${user.name} 👋
+
+تم تأكيد حجزك بنجاح! ✅
+
+📋 رقم الحجز: #${booking.id}
+🏛️ الخدمة: ${service?.title || "خدمة"}
+📍 الموقع: ${service?.city || ""}
+📅 من: ${formatHijriDate(booking.startDate)}
+📅 إلى: ${formatHijriDate(booking.endDate)}
+💰 المبلغ المدفوع: ${Number(booking.totalPrice).toLocaleString('ar-SA')} ر.س
+
+رقم المعاملة: ${transactionId}
+
+شكراً لاختياركم منصة محفل 🎉
+    `.trim();
+
+    let phone = user.phone.replace(/\s+/g, '').replace(/[^0-9+]/g, '');
+    if (phone.startsWith('0')) {
+      phone = '966' + phone.substring(1);
+    } else if (phone.startsWith('+')) {
+      phone = phone.substring(1);
+    }
+
+    const whatsappUrl = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+    window.open(whatsappUrl, '_blank');
+    toast.success("جاري فتح واتساب...");
+  };
+
+  // توليد HTML للفاتورة
+  const generateInvoiceHTML = () => {
+    const days = Math.ceil((booking.endDate - booking.startDate) / (1000 * 60 * 60 * 24)) + 1;
+    
+    return `
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>فاتورة #${booking.id}</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap');
+    
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background: #f5f5f5;
+      padding: 20px;
+    }
+    
+    .invoice {
+      max-width: 600px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    }
+    
+    .header {
+      background: linear-gradient(135deg, #8B1538 0%, #5c0f26 100%);
+      color: white;
+      padding: 30px;
+      text-align: center;
+    }
+    
+    .logo { width: 100px; margin-bottom: 15px; }
+    .header h1 { font-size: 24px; margin-bottom: 5px; }
+    .header p { opacity: 0.9; font-size: 14px; }
+    
+    .invoice-number {
+      background: rgba(255,255,255,0.2);
+      padding: 8px 20px;
+      border-radius: 20px;
+      display: inline-block;
+      margin-top: 15px;
+    }
+    
+    .success-badge {
+      background: #10b981;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 18px;
+    }
+    
+    .content { padding: 25px; }
+    
+    .section {
+      background: #f8f9fa;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 15px;
+    }
+    
+    .section-title {
+      color: #8B1538;
+      font-weight: 700;
+      font-size: 16px;
+      margin-bottom: 15px;
+      padding-right: 12px;
+      border-right: 4px solid #8B1538;
+    }
+    
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid #e5e5e5;
+    }
+    
+    .info-row:last-child { border-bottom: none; }
+    .info-label { color: #666; font-size: 14px; }
+    .info-value { font-weight: 600; font-size: 14px; }
+    .info-value.highlight { color: #8B1538; }
+    
+    .dates-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+    
+    .date-box {
+      background: white;
+      padding: 12px;
+      border-radius: 8px;
+      text-align: center;
+    }
+    
+    .date-box .label { font-size: 11px; color: #888; margin-bottom: 5px; }
+    .date-box .value { font-weight: 700; color: #8B1538; font-size: 12px; }
+    
+    .total-section {
+      background: linear-gradient(135deg, rgba(139,21,56,0.1) 0%, rgba(139,21,56,0.05) 100%);
+      border: 2px solid #8B1538;
+    }
+    
+    .total-amount { text-align: center; padding: 15px 0; }
+    .total-label { font-size: 14px; color: #666; margin-bottom: 5px; }
+    .total-value { font-size: 32px; font-weight: 800; color: #8B1538; }
+    
+    .qr-section {
+      text-align: center;
+      padding: 20px;
+      background: #f8f9fa;
+      border-radius: 12px;
+      margin-top: 15px;
+    }
+    
+    .qr-code {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 10px;
+      background: white;
+      padding: 10px;
+      border-radius: 10px;
+    }
+    
+    .qr-code img { width: 100%; height: 100%; }
+    .qr-text { font-size: 12px; color: #888; }
+    
+    .footer {
+      background: #1a1a1a;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    
+    .footer p { font-size: 13px; margin-bottom: 5px; }
+    .footer .contact { opacity: 0.7; font-size: 12px; }
+    
+    @media print {
+      body { background: white; padding: 0; }
+      .invoice { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="invoice">
+    <div class="header">
+      <img src="/mahfal-logo-white.png" alt="محفل" class="logo" onerror="this.style.display='none'">
+      <h1>فاتورة الحجز</h1>
+      <p>منصة حجوزات الفعاليات والمناسبات</p>
+      <div class="invoice-number">رقم الحجز: #${booking.id}</div>
+    </div>
+    
+    <div class="success-badge">✓ تم الدفع بنجاح</div>
+    
+    <div class="content">
+      <div class="section">
+        <div class="info-row">
+          <span class="info-label">رقم المعاملة</span>
+          <span class="info-value" style="font-family: monospace; font-size: 11px;">${transactionId}</span>
+        </div>
+      </div>
+      
+      <div class="section">
+        <div class="section-title">معلومات العميل</div>
+        <div class="info-row">
+          <span class="info-label">الاسم</span>
+          <span class="info-value">${user.name}</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">البريد</span>
+          <span class="info-value">${user.email}</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">التاريخ</span>
+          <span class="info-value">${formatHijriDate(new Date())}</span>
+        </div>
+      </div>
+      
+      <div class="section">
+        <div class="section-title">تفاصيل الخدمة</div>
+        <div class="info-row">
+          <span class="info-label">الخدمة</span>
+          <span class="info-value highlight">${service?.title || "خدمة"}</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">المورّد</span>
+          <span class="info-value">${service?.supplierName || ""}</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">الموقع</span>
+          <span class="info-value">${service?.city || ""}</span>
+        </div>
+      </div>
+      
+      <div class="section">
+        <div class="section-title">تفاصيل الحجز</div>
+        <div class="dates-grid">
+          <div class="date-box">
+            <div class="label">من</div>
+            <div class="value">${formatHijriDate(booking.startDate)}</div>
+          </div>
+          <div class="date-box">
+            <div class="label">إلى</div>
+            <div class="value">${formatHijriDate(booking.endDate)}</div>
+          </div>
+          <div class="date-box">
+            <div class="label">عدد الأيام</div>
+            <div class="value">${days} يوم</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="section">
+        <div class="section-title">تفاصيل الدفع</div>
+        <div class="info-row">
+          <span class="info-label">المبلغ الإجمالي</span>
+          <span class="info-value">${Number(booking.totalPrice).toLocaleString('ar-SA')} ر.س</span>
+        </div>
+        ${booking.deposit ? `
+        <div class="info-row">
+          <span class="info-label">التأمين</span>
+          <span class="info-value">${Number(booking.deposit).toLocaleString('ar-SA')} ر.س</span>
+        </div>
+        ` : ''}
+        <div class="info-row">
+          <span class="info-label">طريقة الدفع</span>
+          <span class="info-value">${paymentMethod === "credit_card" ? "بطاقة ائتمان" : paymentMethod === "mada" ? "مدى" : "Apple Pay"}</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">حالة الدفع</span>
+          <span class="info-value" style="color: #10b981;">✓ مدفوع</span>
+        </div>
+      </div>
+      
+      <div class="section total-section">
+        <div class="total-amount">
+          <div class="total-label">المبلغ المدفوع</div>
+          <div class="total-value">${Number(booking.totalPrice).toLocaleString('ar-SA')} ر.س</div>
+        </div>
+      </div>
+      
+      <div class="qr-section">
+        <div class="qr-code">
+          <img src="${qrCodeUrl}" alt="QR Code">
+        </div>
+        <p class="qr-text">امسح للتحقق من صحة الفاتورة</p>
+      </div>
+    </div>
+    
+    <div class="footer">
+      <p>شكراً لاستخدامكم منصة المحفل</p>
+      <p class="contact">للاستفسارات: info@almahfal.com | +966 50 123 4567</p>
+    </div>
+  </div>
+</body>
+</html>
+    `;
   };
 
   // حساب عدد الأيام
@@ -108,7 +455,7 @@ export default function Payment() {
   if (paymentComplete) {
     return (
       <div className="min-h-screen bg-gradient-to-b from-green-50 to-white print:bg-white">
-        {/* Header - يختفي عند الطباعة */}
+        {/* Header */}
         <header className="bg-[#8B1538] text-white shadow-lg print:hidden">
           <div className="container py-4">
             <div className="flex items-center justify-between">
@@ -131,18 +478,32 @@ export default function Payment() {
                 <Button 
                   variant="ghost" 
                   size="sm"
-                  onClick={handleDownloadInvoice}
+                  onClick={handleDownloadPDF}
+                  disabled={isGeneratingPDF}
                   className="text-white hover:bg-white/10"
                 >
-                  <Download className="w-4 h-4 ml-2" />
+                  {isGeneratingPDF ? (
+                    <Loader2 className="w-4 h-4 ml-2 animate-spin" />
+                  ) : (
+                    <Download className="w-4 h-4 ml-2" />
+                  )}
                   PDF
+                </Button>
+                <Button 
+                  variant="ghost" 
+                  size="sm"
+                  onClick={handleSendWhatsApp}
+                  className="text-white hover:bg-white/10 bg-green-600 hover:bg-green-700"
+                >
+                  <MessageCircle className="w-4 h-4 ml-2" />
+                  واتساب
                 </Button>
               </div>
             </div>
           </div>
         </header>
 
-        <div className="container py-6 md:py-10 max-w-2xl mx-auto px-4">
+        <div className="container py-6 md:py-10 max-w-2xl mx-auto px-4" ref={invoiceRef}>
           {/* رسالة النجاح */}
           <div className="text-center mb-8 print:mb-6">
             <div className="relative inline-block mb-4">
@@ -165,25 +526,23 @@ export default function Payment() {
 
           {/* الفاتورة */}
           <div className="bg-white rounded-2xl shadow-xl overflow-hidden print:shadow-none print:rounded-none">
-            {/* رأس الفاتورة */}
+            {/* رأس الفاتورة مع الشعار */}
             <div className="bg-gradient-to-l from-[#8B1538] to-[#6d1029] text-white p-6 print:bg-[#8B1538]">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
-                    <Receipt className="w-7 h-7" />
-                  </div>
+                  <img 
+                    src="/mahfal-logo-white.png" 
+                    alt="محفل" 
+                    className="h-12 w-auto"
+                    onError={(e) => { e.currentTarget.style.display = 'none' }}
+                  />
                   <div>
                     <h2 className="text-xl font-bold">فاتورة الحجز</h2>
                     <p className="text-white/80 text-sm">رقم الحجز: #{booking.id}</p>
                   </div>
                 </div>
                 <div className="text-left">
-                  <img 
-                    src="/logo-white.png" 
-                    alt="محفل" 
-                    className="h-10 hidden print:block"
-                    onError={(e) => { e.currentTarget.style.display = 'none' }}
-                  />
+                  <Receipt className="w-10 h-10 opacity-50" />
                 </div>
               </div>
             </div>
@@ -208,7 +567,7 @@ export default function Payment() {
                   <div className="flex items-center gap-2 md:col-span-2">
                     <Calendar className="w-4 h-4 text-gray-400" />
                     <span className="text-gray-500">التاريخ:</span>
-                    <span className="font-medium">{new Date().toLocaleDateString('ar-SA')}</span>
+                    <span className="font-medium">{formatHijriDate(new Date())}</span>
                   </div>
                 </div>
               </div>
@@ -247,14 +606,14 @@ export default function Payment() {
                 <div className="grid grid-cols-3 gap-4 text-center">
                   <div className="bg-white rounded-lg p-3 shadow-sm">
                     <p className="text-xs text-gray-500 mb-1">من</p>
-                    <p className="font-bold text-[#8B1538]">
-                      {new Date(booking.startDate).toLocaleDateString('ar-SA')}
+                    <p className="font-bold text-[#8B1538] text-sm">
+                      {formatHijriDate(booking.startDate)}
                     </p>
                   </div>
                   <div className="bg-white rounded-lg p-3 shadow-sm">
                     <p className="text-xs text-gray-500 mb-1">إلى</p>
-                    <p className="font-bold text-[#8B1538]">
-                      {new Date(booking.endDate).toLocaleDateString('ar-SA')}
+                    <p className="font-bold text-[#8B1538] text-sm">
+                      {formatHijriDate(booking.endDate)}
                     </p>
                   </div>
                   <div className="bg-white rounded-lg p-3 shadow-sm">
@@ -299,7 +658,7 @@ export default function Payment() {
               </div>
 
               {/* المبلغ المدفوع */}
-              <div className="bg-gradient-to-l from-[#8B1538]/10 to-[#8B1538]/5 rounded-xl p-5">
+              <div className="bg-gradient-to-l from-[#8B1538]/10 to-[#8B1538]/5 rounded-xl p-5 border-2 border-[#8B1538]">
                 <div className="flex justify-between items-center">
                   <span className="font-bold text-lg text-gray-900">المبلغ المدفوع</span>
                   <div className="text-left">
@@ -307,6 +666,20 @@ export default function Payment() {
                     <span className="text-gray-500 mr-2">ر.س</span>
                   </div>
                 </div>
+              </div>
+
+              {/* QR Code */}
+              <div className="bg-gray-50 rounded-xl p-6 text-center">
+                <div className="w-32 h-32 mx-auto mb-3 bg-white rounded-lg p-2 shadow-sm">
+                  {qrCodeUrl ? (
+                    <img src={qrCodeUrl} alt="QR Code" className="w-full h-full" />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center">
+                      <QrCode className="w-16 h-16 text-[#8B1538]/30" />
+                    </div>
+                  )}
+                </div>
+                <p className="text-gray-500 text-sm">امسح للتحقق من صحة الفاتورة</p>
               </div>
 
               {/* تذييل الفاتورة */}
@@ -319,18 +692,29 @@ export default function Payment() {
             </div>
           </div>
 
-          {/* أزرار الإجراءات - للموبايل */}
-          <div className="mt-6 grid grid-cols-2 gap-3 print:hidden">
-            <Link href="/my-bookings" className="block">
-              <Button variant="outline" className="w-full">
-                حجوزاتي
-              </Button>
-            </Link>
-            <Link href="/" className="block">
-              <Button className="w-full bg-[#8B1538] hover:bg-[#6d1029]">
-                الرئيسية
-              </Button>
-            </Link>
+          {/* أزرار الإجراءات */}
+          <div className="mt-6 space-y-3 print:hidden">
+            {/* زر واتساب كبير */}
+            <Button 
+              onClick={handleSendWhatsApp}
+              className="w-full bg-green-600 hover:bg-green-700 text-white py-6 text-lg"
+            >
+              <MessageCircle className="w-6 h-6 ml-2" />
+              إرسال الفاتورة عبر واتساب
+            </Button>
+            
+            <div className="grid grid-cols-2 gap-3">
+              <Link href="/my-bookings" className="block">
+                <Button variant="outline" className="w-full">
+                  حجوزاتي
+                </Button>
+              </Link>
+              <Link href="/" className="block">
+                <Button className="w-full bg-[#8B1538] hover:bg-[#6d1029]">
+                  الرئيسية
+                </Button>
+              </Link>
+            </div>
           </div>
         </div>
       </div>
