@@ -31,6 +31,7 @@ export default function PlanTemplateDetails() {
   const [eventName, setEventName] = useState("");
   const [eventDate, setEventDate] = useState("");
   const [guestCount, setGuestCount] = useState(50);
+  const [budget, setBudget] = useState(0); // الميزانية الافتراضية
   
   // المهام المختارة
   const [selectedTasks, setSelectedTasks] = useState<Set<string>>(new Set());
@@ -48,6 +49,8 @@ export default function PlanTemplateDetails() {
         const parsed = JSON.parse(savedTemplate);
         setTemplate(parsed);
         setEventName(parsed.name);
+        // لا نعين ميزانية افتراضية - العميل يختار بنفسه
+        setBudget(0);
         // تحديد جميع المهام الإلزامية افتراضياً
         const requiredTasks = new Set<string>(
           parsed.tasks.filter((t: TemplateTask) => t.isRequired).map((t: TemplateTask) => t.id)
@@ -316,6 +319,160 @@ export default function PlanTemplateDetails() {
                   className="rounded-xl"
                 />
               </div>
+            </div>
+            
+            {/* الميزانية */}
+            <div className="space-y-4">
+              <label className="text-sm font-medium text-gray-700 block">حدد ميزانيتك</label>
+              
+              {/* المستويات الثلاثة */}
+              <div className="grid grid-cols-3 gap-2">
+                <button
+                  type="button"
+                  onClick={() => setBudget(template.estimatedBudget.min)}
+                  className={`p-3 rounded-xl border-2 transition-all text-center ${
+                    budget === template.estimatedBudget.min
+                      ? "border-[#8B1538] bg-[#8B1538]/5"
+                      : "border-gray-200 hover:border-gray-300"
+                  }`}
+                >
+                  <span className="text-lg mb-1 block">💰</span>
+                  <span className="text-xs font-medium text-gray-700 block">اقتصادية</span>
+                  <span className="text-xs text-gray-500 block">{formatNumber(template.estimatedBudget.min)} ر.س</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setBudget(Math.round((template.estimatedBudget.min + template.estimatedBudget.max) / 2))}
+                  className={`p-3 rounded-xl border-2 transition-all text-center ${
+                    budget === Math.round((template.estimatedBudget.min + template.estimatedBudget.max) / 2)
+                      ? "border-[#8B1538] bg-[#8B1538]/5"
+                      : "border-gray-200 hover:border-gray-300"
+                  }`}
+                >
+                  <span className="text-lg mb-1 block">⚖️</span>
+                  <span className="text-xs font-medium text-gray-700 block">متوازنة</span>
+                  <span className="text-xs text-gray-500 block">{formatNumber(Math.round((template.estimatedBudget.min + template.estimatedBudget.max) / 2))} ر.س</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setBudget(template.estimatedBudget.max)}
+                  className={`p-3 rounded-xl border-2 transition-all text-center ${
+                    budget === template.estimatedBudget.max
+                      ? "border-[#8B1538] bg-[#8B1538]/5"
+                      : "border-gray-200 hover:border-gray-300"
+                  }`}
+                >
+                  <span className="text-lg mb-1 block">✨</span>
+                  <span className="text-xs font-medium text-gray-700 block">مميزة</span>
+                  <span className="text-xs text-gray-500 block">{formatNumber(template.estimatedBudget.max)} ر.س</span>
+                </button>
+              </div>
+
+              {/* إدخال مخصص */}
+              <div>
+                <label className="text-xs text-gray-500 mb-1 block">أو أدخل ميزانية مخصصة:</label>
+                <div className="relative">
+                  <Input
+                    type="number"
+                    value={budget || ""}
+                    onChange={(e) => setBudget(parseInt(e.target.value) || 0)}
+                    className="rounded-xl pl-16"
+                    placeholder="أدخل ميزانيتك"
+                  />
+                  <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-gray-400">ر.س</span>
+                </div>
+              </div>
+
+              {/* المستشار الذكي */}
+              {budget > 0 && (
+                <div className={`p-4 rounded-xl border ${
+                  budget < template.estimatedBudget.min
+                    ? "bg-red-50 border-red-200"
+                    : budget <= Math.round((template.estimatedBudget.min + template.estimatedBudget.max) / 2)
+                    ? "bg-amber-50 border-amber-200"
+                    : budget <= template.estimatedBudget.max
+                    ? "bg-green-50 border-green-200"
+                    : "bg-blue-50 border-blue-200"
+                }`}>
+                  <div className="flex items-start gap-3">
+                    <div className={`w-10 h-10 rounded-full flex items-center justify-center text-lg ${
+                      budget < template.estimatedBudget.min
+                        ? "bg-red-100"
+                        : budget <= Math.round((template.estimatedBudget.min + template.estimatedBudget.max) / 2)
+                        ? "bg-amber-100"
+                        : budget <= template.estimatedBudget.max
+                        ? "bg-green-100"
+                        : "bg-blue-100"
+                    }`}>
+                      {budget < template.estimatedBudget.min ? "🚨" : budget <= Math.round((template.estimatedBudget.min + template.estimatedBudget.max) / 2) ? "💡" : budget <= template.estimatedBudget.max ? "✅" : "🌟"}
+                    </div>
+                    <div className="flex-1">
+                      <p className={`text-sm font-medium ${
+                        budget < template.estimatedBudget.min
+                          ? "text-red-700"
+                          : budget <= Math.round((template.estimatedBudget.min + template.estimatedBudget.max) / 2)
+                          ? "text-amber-700"
+                          : budget <= template.estimatedBudget.max
+                          ? "text-green-700"
+                          : "text-blue-700"
+                      }`}>
+                        {budget < template.estimatedBudget.min
+                          ? "ميزانية أقل من السوق"
+                          : budget <= Math.round((template.estimatedBudget.min + template.estimatedBudget.max) / 2)
+                          ? "ميزانية اقتصادية"
+                          : budget <= template.estimatedBudget.max
+                          ? "ميزانية مناسبة"
+                          : "ميزانية ممتازة"
+                        }
+                      </p>
+                      <p className={`text-xs mt-1 ${
+                        budget < template.estimatedBudget.min
+                          ? "text-red-600"
+                          : budget <= Math.round((template.estimatedBudget.min + template.estimatedBudget.max) / 2)
+                          ? "text-amber-600"
+                          : budget <= template.estimatedBudget.max
+                          ? "text-green-600"
+                          : "text-blue-600"
+                      }`}>
+                        {budget < template.estimatedBudget.min
+                          ? `ميزانيتك أقل من الحد الأدنى لهذا النوع (${formatNumber(template.estimatedBudget.min)} ر.س). قد تحتاج لتقليل بعض المهام أو البحث عن بدائل أقل تكلفة.`
+                          : budget <= Math.round((template.estimatedBudget.min + template.estimatedBudget.max) / 2)
+                          ? "ميزانية جيدة للأساسيات. يمكنك تغطية المهام الرئيسية مع بعض التوفير."
+                          : budget <= template.estimatedBudget.max
+                          ? "ميزانية مثالية لهذا النوع من المناسبات. يمكنك تغطية جميع المهام بجودة عالية."
+                          : "ميزانية ممتازة! يمكنك إضافة لمسات إضافية وخدمات مميزة لجعل مناسبتك استثنائية."
+                        }
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* مقارنة التكلفة بالميزانية */}
+              {budget > 0 && totalCost > 0 && (
+                <div className={`p-3 rounded-lg ${
+                  totalCost > budget ? "bg-red-50" : "bg-green-50"
+                }`}>
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm text-gray-600">التكلفة الحالية:</span>
+                    <span className={`text-sm font-bold ${
+                      totalCost > budget ? "text-red-600" : "text-green-600"
+                    }`}>{formatNumber(totalCost)} ر.س</span>
+                  </div>
+                  <div className="flex items-center justify-between mt-1">
+                    <span className="text-sm text-gray-600">الميزانية:</span>
+                    <span className="text-sm font-bold text-gray-700">{formatNumber(budget)} ر.س</span>
+                  </div>
+                  <div className="flex items-center justify-between mt-1 pt-1 border-t border-gray-200">
+                    <span className="text-sm text-gray-600">{totalCost > budget ? "الفرق:" : "المتبقي:"}</span>
+                    <span className={`text-sm font-bold ${
+                      totalCost > budget ? "text-red-600" : "text-green-600"
+                    }`}>
+                      {totalCost > budget ? "+" : ""}{formatNumber(Math.abs(budget - totalCost))} ر.س
+                    </span>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         </div>
