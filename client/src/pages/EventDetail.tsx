@@ -11,6 +11,7 @@ import {
   ChevronDown, ChevronUp,
   Edit2, Trash2, UserPlus, Circle, Share2
 } from "lucide-react";
+import { TimeRemainingCompact } from "@/components/TimeRemaining";
 import { useToast } from "@/contexts/ToastContext";
 
 export default function EventDetail() {
@@ -393,7 +394,11 @@ export default function EventDetail() {
                                   <span className="text-[10px] bg-blue-50 text-blue-600 px-1.5 py-0.5 rounded">خارجي</span>
                                 )}
                               </div>
-                              <div className="flex items-center gap-2 mt-0.5">
+                              <div className="flex items-center gap-2 mt-0.5 flex-wrap">
+                                {/* عداد الوقت المتبقي */}
+                                {task.dueDate && task.status !== "completed" && (
+                                  <TimeRemainingCompact dueDate={task.dueDate} completedAt={task.completedAt} />
+                                )}
                                 {task.estimatedCost && Number(task.estimatedCost) > 0 && (
                                   <span className="text-xs text-muted-foreground">
                                     {Number(task.estimatedCost).toLocaleString()} ر.س

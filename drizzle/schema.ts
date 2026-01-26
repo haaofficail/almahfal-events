@@ -808,7 +808,9 @@ export const templateTasks = mysqlTable("template_tasks", {
   description: text("description"),
   category: varchar("category", { length: 100 }), // تصنيف المهمة (ديكور، طعام، ملابس، إلخ)
   defaultDaysBeforeEvent: int("default_days_before_event"), // عدد الأيام قبل المناسبة
-  estimatedCost: decimal("estimated_cost", { precision: 10, scale: 2 }),
+  estimatedCost: decimal("estimated_cost", { precision: 10, scale: 2 }), // السعر المتوسط (الافتراضي)
+  costEconomy: decimal("cost_economy", { precision: 10, scale: 2 }), // السعر الاقتصادي (بسيط)
+  costPremium: decimal("cost_premium", { precision: 10, scale: 2 }), // السعر الفاخر
   sortOrder: int("sort_order").default(0),
   isRequired: boolean("is_required").default(false),
   createdAt: timestamp("created_at").defaultNow(),
@@ -862,6 +864,7 @@ export const clientTasks = mysqlTable("client_tasks", {
   
   // المواعيد
   dueDate: timestamp("due_date"),
+  deliveryDate: timestamp("delivery_date"), // تاريخ استلام الطلب من المورد
   completedAt: timestamp("completed_at"),
   
   // الحالة

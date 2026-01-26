@@ -130,14 +130,22 @@ export default function PlanEvent() {
   // تهيئة المهام المخصصة من القالب
   useEffect(() => {
     if (templateTasks && templateTasks.length > 0) {
-      const levelMultiplier = serviceLevels.find(l => l.id === serviceLevel)?.multiplier || 1;
-      setCustomTasks(templateTasks.map(t => ({
-        id: t.id,
-        name: t.name,
-        description: t.description || "",
-        category: t.category || "أخرى",
-        estimatedCost: Math.round((Number(t.estimatedCost) || 0) * levelMultiplier),
-      })));
+      setCustomTasks(templateTasks.map(t => {
+        // اختيار السعر حسب مستوى الخدمة
+        let cost = Number(t.estimatedCost) || 0;
+        if (serviceLevel === 'economy' && t.costEconomy) {
+          cost = Number(t.costEconomy);
+        } else if (serviceLevel === 'luxury' && t.costPremium) {
+          cost = Number(t.costPremium);
+        }
+        return {
+          id: t.id,
+          name: t.name,
+          description: t.description || "",
+          category: t.category || "أخرى",
+          estimatedCost: Math.round(cost),
+        };
+      }));
     }
   }, [templateTasks, selectedTemplateId, serviceLevel]);
 
@@ -563,44 +571,126 @@ export default function PlanEvent() {
                 </div>
               </div>
 
-              {/* المرحلة 4: الميزانية */}
-              <div className="mb-8 p-4 rounded-lg bg-muted/30 border border-border/30">
+              {/* المرحلة 4: الميزانية الذكية */}
+              <div className="mb-8 p-4 rounded-xl bg-gradient-to-br from-slate-50 to-slate-100 border border-slate-200">
                 <div className="flex items-center gap-2 mb-4">
                   <div className="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold bg-foreground text-background">
                     4
                   </div>
-                  <label className="text-sm font-medium">الميزانية</label>
+                  <label className="text-sm font-medium">الميزانية الذكية</label>
                 </div>
 
-                {/* التكلفة التقديرية */}
-                <div className={`p-4 rounded-lg mb-4 ${
-                  budgetStatus === "over" ? "bg-red-50 border border-red-200" :
-                  budgetStatus === "under" ? "bg-amber-50 border border-amber-200" :
-                  "bg-green-50 border border-green-200"
-                }`}>
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-sm text-muted-foreground">التكلفة التقديرية</span>
-                    <span className={`text-xl font-bold ${
-                      budgetStatus === "over" ? "text-red-600" :
-                      budgetStatus === "under" ? "text-amber-600" :
-                      "text-green-600"
+                {/* شريط التقدم البصري */}
+                <div className="mb-4">
+                  <div className="relative h-8 bg-slate-200 rounded-full overflow-hidden">
+                    {/* شريط التكلفة */}
+                    <div 
+                      className={`absolute top-0 right-0 h-full rounded-full transition-all duration-500 ${
+                        estimatedCost > budget ? 'bg-gradient-to-l from-red-500 to-red-400' :
+                        estimatedCost > budget * 0.8 ? 'bg-gradient-to-l from-amber-500 to-amber-400' :
+                        'bg-gradient-to-l from-green-500 to-green-400'
+                      }`}
+                      style={{ width: `${Math.min((estimatedCost / budget) * 100, 100)}%` }}
+                    />
+                    {/* خط الميزانية */}
+                    <div className="absolute top-0 left-0 h-full w-1 bg-slate-800" style={{ left: '100%', transform: 'translateX(-100%)' }} />
+                    {/* النسبة المئوية */}
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <span className="text-sm font-bold text-white drop-shadow-md">
+                        {Math.round((estimatedCost / budget) * 100)}%
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* الأرقام الرئيسية */}
+                <div className="grid grid-cols-2 gap-3 mb-4">
+                  {/* التكلفة التقديرية */}
+                  <div className={`p-3 rounded-lg text-center ${
+                    estimatedCost > budget ? 'bg-red-100 border border-red-200' :
+                    estimatedCost > budget * 0.8 ? 'bg-amber-100 border border-amber-200' :
+                    'bg-green-100 border border-green-200'
+                  }`}>
+                    <p className="text-xs text-muted-foreground mb-1">التكلفة التقديرية</p>
+                    <p className={`text-lg font-bold ${
+                      estimatedCost > budget ? 'text-red-600' :
+                      estimatedCost > budget * 0.8 ? 'text-amber-600' :
+                      'text-green-600'
                     }`}>
                       {estimatedCost.toLocaleString()} ر.س
-                    </span>
-                  </div>
-                  {budgetStatus === "over" && (
-                    <p className="text-xs text-red-600 flex items-center gap-1">
-                      <TrendingUp className="w-3 h-3" />
-                      التكلفة تتجاوز الميزانية المحددة. يمكنك تقليل المهام أو زيادة الميزانية.
                     </p>
+                  </div>
+                  {/* الميزانية */}
+                  <div className="p-3 rounded-lg text-center bg-slate-100 border border-slate-200">
+                    <p className="text-xs text-muted-foreground mb-1">الميزانية</p>
+                    <p className="text-lg font-bold text-slate-800">{budget.toLocaleString()} ر.س</p>
+                  </div>
+                </div>
+
+                {/* التحليل الذكي */}
+                <div className={`p-3 rounded-lg mb-4 ${
+                  estimatedCost > budget ? 'bg-red-50 border border-red-200' :
+                  estimatedCost > budget * 0.8 ? 'bg-amber-50 border border-amber-200' :
+                  'bg-green-50 border border-green-200'
+                }`}>
+                  {estimatedCost > budget ? (
+                    <div className="flex items-start gap-2">
+                      <AlertCircle className="w-4 h-4 text-red-500 mt-0.5 flex-shrink-0" />
+                      <div>
+                        <p className="text-sm font-medium text-red-700">
+                          تجاوزت الميزانية بـ {(estimatedCost - budget).toLocaleString()} ر.س
+                        </p>
+                        <p className="text-xs text-red-600 mt-1">
+                          اقتراح: ألغِ بعض المهام الاختيارية أو زِد الميزانية
+                        </p>
+                      </div>
+                    </div>
+                  ) : estimatedCost > budget * 0.8 ? (
+                    <div className="flex items-start gap-2">
+                      <TrendingUp className="w-4 h-4 text-amber-500 mt-0.5 flex-shrink-0" />
+                      <div>
+                        <p className="text-sm font-medium text-amber-700">
+                          اقتربت من الحد الأقصى - باقي {(budget - estimatedCost).toLocaleString()} ر.س
+                        </p>
+                        <p className="text-xs text-amber-600 mt-1">
+                          تنبيه: احتفظ بهامش للطوارئ
+                        </p>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="flex items-start gap-2">
+                      <Sparkles className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                      <div>
+                        <p className="text-sm font-medium text-green-700">
+                          ممتاز! باقي لك {(budget - estimatedCost).toLocaleString()} ر.س
+                        </p>
+                        <p className="text-xs text-green-600 mt-1">
+                          يمكنك إضافة مهام إضافية أو تحسين الخدمات
+                        </p>
+                      </div>
+                    </div>
                   )}
                 </div>
 
-                {/* شريط الميزانية */}
+                {/* شريط تعديل الميزانية */}
                 <div>
                   <div className="flex items-center justify-between mb-2">
-                    <label className="text-sm text-muted-foreground">الميزانية المحددة</label>
-                    <span className="text-lg font-semibold">{budget.toLocaleString()} ر.س</span>
+                    <label className="text-xs text-muted-foreground">تعديل الميزانية</label>
+                    <div className="flex items-center gap-2">
+                      <button 
+                        onClick={() => setBudget(Math.max(budget - 5000, suggestedBudgetRange?.min || 5000))}
+                        className="w-6 h-6 rounded-full bg-slate-200 hover:bg-slate-300 flex items-center justify-center text-sm font-bold"
+                      >
+                        -
+                      </button>
+                      <span className="text-sm font-medium w-24 text-center">{budget.toLocaleString()}</span>
+                      <button 
+                        onClick={() => setBudget(Math.min(budget + 5000, suggestedBudgetRange?.max || 500000))}
+                        className="w-6 h-6 rounded-full bg-slate-200 hover:bg-slate-300 flex items-center justify-center text-sm font-bold"
+                      >
+                        +
+                      </button>
+                    </div>
                   </div>
                   <input
                     type="range"
@@ -609,17 +699,12 @@ export default function PlanEvent() {
                     step="5000"
                     value={budget}
                     onChange={(e) => setBudget(parseInt(e.target.value))}
-                    className="w-full h-2 bg-border rounded-full appearance-none cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-foreground"
+                    className="w-full h-2 bg-slate-200 rounded-full appearance-none cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-foreground [&::-webkit-slider-thumb]:shadow-md"
                   />
                   <div className="flex justify-between mt-1">
-                    <span className="text-xs text-muted-foreground">{(suggestedBudgetRange?.min || 5000).toLocaleString()}</span>
-                    <span className="text-xs text-muted-foreground">{(suggestedBudgetRange?.max || 500000).toLocaleString()}</span>
+                    <span className="text-[10px] text-muted-foreground">{(suggestedBudgetRange?.min || 5000).toLocaleString()}</span>
+                    <span className="text-[10px] text-muted-foreground">{(suggestedBudgetRange?.max || 500000).toLocaleString()}</span>
                   </div>
-                  {suggestedBudgetRange && (
-                    <p className="text-xs text-muted-foreground mt-2 text-center">
-                      النطاق المقترح لـ{selectedTemplate?.name}: {suggestedBudgetRange.min.toLocaleString()} - {suggestedBudgetRange.max.toLocaleString()} ر.س
-                    </p>
-                  )}
                 </div>
               </div>
             </>

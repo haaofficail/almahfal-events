@@ -10,14 +10,9 @@ import {
   ArrowRight, Check, Store, User, Building2, Phone, 
   FileText, Sparkles, ChevronLeft, Loader2, CheckCircle2,
   Receipt, CreditCard, Calendar, Bell, Upload, Image,
-  Clock, AlertCircle, Wallet, Percent
+  Clock, AlertCircle, Wallet, Percent, Timer
 } from "lucide-react";
 import { useToast } from "@/contexts/ToastContext";
-
-// حساب ضريبة القيمة المضافة
-const VAT_RATE = 0.15;
-const calculateVAT = (amount: number) => amount * VAT_RATE;
-const calculateTotal = (amount: number) => amount + calculateVAT(amount);
 
 export default function TaskDetail() {
   const { id } = useParams<{ id: string }>();
@@ -37,7 +32,11 @@ export default function TaskDetail() {
     depositPaid: false,
     invoiceNumber: "",
     notes: "",
+    deliveryDate: "", // تاريخ استلام الطلب
   });
+
+  // عداد الوقت المتبقي للمهمة
+  const [countdown, setCountdown] = useState({ days: 0, hours: 0, minutes: 0, isOverdue: false });
 
   const taskId = parseInt(id || "0");
   
@@ -46,6 +45,36 @@ export default function TaskDetail() {
     { taskId },
     { enabled: taskId > 0 }
   );
+
+  // حساب العداد التنازلي
+  useEffect(() => {
+    const task = taskData?.task;
+    if (!task?.dueDate) return;
+    
+    const calculateCountdown = () => {
+      const dueTime = new Date(task.dueDate!).getTime();
+      const now = Date.now();
+      const diff = dueTime - now;
+      
+      if (diff <= 0) {
+        const overdueDiff = Math.abs(diff);
+        const days = Math.floor(overdueDiff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((overdueDiff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        setCountdown({ days, hours, minutes: 0, isOverdue: true });
+        return;
+      }
+      
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      
+      setCountdown({ days, hours, minutes, isOverdue: false });
+    };
+    
+    calculateCountdown();
+    const interval = setInterval(calculateCountdown, 60000); // تحديث كل دقيقة
+    return () => clearInterval(interval);
+  }, [taskData?.task?.dueDate]);
 
   // تحديث البيانات عند التحميل
   useEffect(() => {
@@ -60,6 +89,7 @@ export default function TaskDetail() {
         depositPaid: t.paymentStatus === "partial" || t.paymentStatus === "paid",
         invoiceNumber: t.externalInvoiceNumber || "",
         notes: t.notes || "",
+        deliveryDate: t.deliveryDate ? new Date(t.deliveryDate).toISOString().split('T')[0] : "",
       });
       // إذا كان هناك بيانات مورد، اعرض التفاصيل
       if (t.executionType === "external" || t.executionType === "mahfal") {
@@ -117,6 +147,7 @@ export default function TaskDetail() {
       paidAmount: deposit,
       paymentStatus: deposit && cost ? (deposit >= cost ? "paid" : "partial") : "unpaid",
       notes: externalData.notes || undefined,
+      deliveryDate: externalData.deliveryDate || undefined,
     });
   };
 
@@ -148,12 +179,10 @@ export default function TaskDetail() {
   const task = taskData?.task;
   const event = taskData?.event;
 
-  // حسابات التكلفة
+  // حسابات التكلفة (بدون ضريبة)
   const cost = parseFloat(externalData.cost) || 0;
-  const vat = calculateVAT(cost);
-  const total = calculateTotal(cost);
   const deposit = parseFloat(externalData.deposit) || 0;
-  const remaining = total - deposit;
+  const remaining = cost - deposit;
 
   return (
     <div className="min-h-screen bg-background" dir="rtl">
@@ -190,6 +219,45 @@ export default function TaskDetail() {
                   {task.status === "completed" ? "مكتمل" : task.status === "in_progress" ? "قيد التنفيذ" : "معلق"}
                 </Badge>
               </div>
+
+              {/* عداد الوقت المتبقي للمهمة */}
+              {task.dueDate && task.status !== "completed" && (
+                <div className={`mb-4 p-4 rounded-xl ${countdown.isOverdue ? 'bg-red-50 border border-red-200' : 'bg-amber-50 border border-amber-200'}`}>
+                  <div className="flex items-center gap-2 mb-2">
+                    <Timer className={`w-5 h-5 ${countdown.isOverdue ? 'text-red-600' : 'text-amber-600'}`} />
+                    <span className={`font-medium text-sm ${countdown.isOverdue ? 'text-red-700' : 'text-amber-700'}`}>
+                      {countdown.isOverdue ? 'متأخر!' : 'الوقت المتبقي للإنجاز'}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-center gap-4">
+                    <div className="text-center">
+                      <span className={`text-3xl font-bold ${countdown.isOverdue ? 'text-red-600' : 'text-amber-600'}`}>
+                        {countdown.days}
+                      </span>
+                      <span className={`text-xs block ${countdown.isOverdue ? 'text-red-500' : 'text-amber-500'}`}>يوم</span>
+                    </div>
+                    <span className={`text-2xl ${countdown.isOverdue ? 'text-red-300' : 'text-amber-300'}`}>:</span>
+                    <div className="text-center">
+                      <span className={`text-3xl font-bold ${countdown.isOverdue ? 'text-red-600' : 'text-amber-600'}`}>
+                        {countdown.hours}
+                      </span>
+                      <span className={`text-xs block ${countdown.isOverdue ? 'text-red-500' : 'text-amber-500'}`}>ساعة</span>
+                    </div>
+                    {!countdown.isOverdue && (
+                      <>
+                        <span className="text-2xl text-amber-300">:</span>
+                        <div className="text-center">
+                          <span className="text-3xl font-bold text-amber-600">{countdown.minutes}</span>
+                          <span className="text-xs text-amber-500 block">دقيقة</span>
+                        </div>
+                      </>
+                    )}
+                  </div>
+                  <p className={`text-xs text-center mt-2 ${countdown.isOverdue ? 'text-red-500' : 'text-amber-500'}`}>
+                    الموعد النهائي: {new Date(task.dueDate).toLocaleDateString('ar-SA', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
+                  </p>
+                </div>
+              )}
               
               {/* معلومات إضافية */}
               <div className="grid grid-cols-2 gap-3 text-sm">
@@ -276,99 +344,55 @@ export default function TaskDetail() {
                   <Receipt className="w-5 h-5 text-primary" />
                   <h3 className="font-bold">التكاليف والدفعات</h3>
                 </div>
-                
+
                 <div className="space-y-3">
-                  {/* السعر الأساسي */}
-                  <div className="flex items-center justify-between">
-                    <span className="text-muted-foreground">السعر الأساسي</span>
-                    <span className="font-medium">{cost.toLocaleString()} ر.س</span>
-                  </div>
-                  
-                  {/* ضريبة القيمة المضافة */}
-                  <div className="flex items-center justify-between text-sm">
-                    <span className="text-muted-foreground flex items-center gap-1">
-                      <Percent className="w-3 h-3" />
-                      ضريبة القيمة المضافة (15%)
-                    </span>
-                    <span>{vat.toLocaleString()} ر.س</span>
-                  </div>
-                  
-                  <div className="border-t border-border/50 pt-3">
-                    <div className="flex items-center justify-between font-bold">
-                      <span>الإجمالي</span>
-                      <span className="text-primary">{total.toLocaleString()} ر.س</span>
-                    </div>
-                  </div>
-                  
-                  {/* العربون المدفوع */}
-                  <div className="bg-green-50 rounded-lg p-3 mt-3">
-                    <div className="flex items-center justify-between mb-2">
-                      <span className="text-green-700 flex items-center gap-1">
-                        <CreditCard className="w-4 h-4" />
-                        العربون المدفوع
-                      </span>
-                      <span className="font-bold text-green-700">{deposit.toLocaleString()} ر.س</span>
-                    </div>
-                    <div className="flex items-center justify-between text-sm">
-                      <span className="text-muted-foreground">المتبقي</span>
-                      <span className={remaining > 0 ? "text-orange-600 font-medium" : "text-green-600 font-medium"}>
-                        {remaining.toLocaleString()} ر.س
-                      </span>
-                    </div>
+                  {/* السعر */}
+                  <div className="flex justify-between items-center">
+                    <span className="text-muted-foreground">السعر</span>
+                    <span className="font-bold text-lg">{cost.toLocaleString()} ر.س</span>
                   </div>
 
-                  {/* حالة الدفع */}
-                  <div className="flex items-center gap-2 mt-2">
-                    <Badge variant={
-                      task.paymentStatus === "paid" ? "default" :
-                      task.paymentStatus === "partial" ? "secondary" : "outline"
-                    }>
-                      {task.paymentStatus === "paid" ? "مدفوع بالكامل" :
-                       task.paymentStatus === "partial" ? "دفعة جزئية" : "غير مدفوع"}
-                    </Badge>
+                  {/* العربون */}
+                  <div className="flex justify-between items-center">
+                    <span className="text-muted-foreground">المدفوع</span>
+                    <span className="text-green-600 font-medium">{deposit.toLocaleString()} ر.س</span>
                   </div>
+
+                  {/* المتبقي */}
+                  {remaining > 0 && (
+                    <div className="flex justify-between items-center pt-2 border-t border-border/50">
+                      <span className="text-orange-600 font-medium">المتبقي</span>
+                      <span className="text-orange-600 font-bold">{remaining.toLocaleString()} ر.س</span>
+                    </div>
+                  )}
+
+                  {/* تاريخ الاستلام */}
+                  {task.deliveryDate && (
+                    <div className="flex justify-between items-center pt-2 border-t border-border/50">
+                      <span className="text-muted-foreground flex items-center gap-1">
+                        <Calendar className="w-4 h-4" />
+                        تاريخ الاستلام
+                      </span>
+                      <span className="font-medium">{new Date(task.deliveryDate).toLocaleDateString('ar-SA')}</span>
+                    </div>
+                  )}
                 </div>
 
-                {/* زر تحديث الدفع */}
                 <Button 
                   variant="outline" 
                   size="sm" 
                   className="w-full mt-4"
                   onClick={() => setIsInvoiceOpen(true)}
                 >
-                  <Wallet className="w-4 h-4 ml-2" />
                   تحديث الدفعات
                 </Button>
               </div>
 
-              {/* رقم الفاتورة */}
-              {task.externalInvoiceNumber && (
-                <div className="bg-white rounded-2xl border border-border/50 p-5">
-                  <div className="flex items-center gap-2 mb-2">
-                    <FileText className="w-5 h-5 text-primary" />
-                    <h3 className="font-bold">رقم الفاتورة</h3>
-                  </div>
-                  <p className="text-lg font-mono bg-muted/30 rounded-lg p-3 text-center">
-                    {task.externalInvoiceNumber}
-                  </p>
-                </div>
-              )}
-
-              {/* ملاحظات */}
-              {task.notes && (
-                <div className="bg-white rounded-2xl border border-border/50 p-5">
-                  <div className="flex items-center gap-2 mb-2">
-                    <AlertCircle className="w-5 h-5 text-primary" />
-                    <h3 className="font-bold">ملاحظات</h3>
-                  </div>
-                  <p className="text-muted-foreground text-sm">{task.notes}</p>
-                </div>
-              )}
-
               {/* زر إكمال المهمة */}
               {task.status !== "completed" && (
                 <Button 
-                  className="w-full h-12"
+                  className="w-full" 
+                  size="lg"
                   onClick={handleManual}
                   disabled={completeTask.isPending}
                 >
@@ -377,26 +401,20 @@ export default function TaskDetail() {
                   ) : (
                     <CheckCircle2 className="w-4 h-4 ml-2" />
                   )}
-                  تعليم المهمة كمكتملة
+                  تعليم كمكتمل
                 </Button>
               )}
             </div>
           ) : (
-            /* خيارات التنفيذ */
             <>
-              <div className="text-center mb-8">
-                <div className="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
-                  <Sparkles className="w-8 h-8 text-primary" />
-                </div>
-                <h2 className="text-2xl font-bold mb-2">كيف تريد تنفيذ هذه المهمة؟</h2>
-                <p className="text-muted-foreground">اختر الطريقة المناسبة لك</p>
-              </div>
-
-              <div className="space-y-4">
-                {/* خيار 1: عبر محفل */}
+              {/* خيارات التنفيذ */}
+              <div className="space-y-3">
+                <h3 className="font-medium text-muted-foreground text-sm mb-4">كيف تريد تنفيذ هذه المهمة؟</h3>
+                
+                {/* عبر محفل */}
                 <button
                   onClick={handleMahfal}
-                  className="w-full bg-white border-2 border-primary/20 hover:border-primary rounded-2xl p-6 text-right transition-all group"
+                  className="w-full bg-white rounded-2xl border border-border/50 p-5 text-right hover:border-primary/50 hover:shadow-md transition-all group"
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-4">
@@ -404,23 +422,18 @@ export default function TaskDetail() {
                         <Store className="w-7 h-7 text-primary" />
                       </div>
                       <div>
-                        <h3 className="font-bold text-lg">عبر محفل</h3>
-                        <p className="text-muted-foreground text-sm">احجز من موردي محفل المعتمدين</p>
+                        <h3 className="font-bold text-lg">اختر من محفل</h3>
+                        <p className="text-muted-foreground text-sm">تصفح الموردين المعتمدين</p>
                       </div>
                     </div>
                     <ChevronLeft className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
                   </div>
-                  <div className="mt-4 flex items-center gap-2">
-                    <Badge variant="secondary" className="text-xs">فاتورة تلقائية</Badge>
-                    <Badge variant="secondary" className="text-xs">ضمان الجودة</Badge>
-                    <Badge variant="secondary" className="text-xs">+15% ضريبة</Badge>
-                  </div>
                 </button>
 
-                {/* خيار 2: جهة خارجية */}
+                {/* جهة خارجية */}
                 <button
                   onClick={handleExternal}
-                  className="w-full bg-white border-2 border-border/50 hover:border-blue-300 rounded-2xl p-6 text-right transition-all group"
+                  className="w-full bg-white rounded-2xl border border-border/50 p-5 text-right hover:border-blue-500/50 hover:shadow-md transition-all group"
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-4">
@@ -429,22 +442,18 @@ export default function TaskDetail() {
                       </div>
                       <div>
                         <h3 className="font-bold text-lg">جهة خارجية</h3>
-                        <p className="text-muted-foreground text-sm">سجّل بيانات مورد خارجي</p>
+                        <p className="text-muted-foreground text-sm">أضف بيانات المورد يدوياً</p>
                       </div>
                     </div>
                     <ChevronLeft className="w-5 h-5 text-muted-foreground group-hover:text-blue-600 transition-colors" />
                   </div>
-                  <div className="mt-4 flex items-center gap-2">
-                    <Badge variant="secondary" className="text-xs">تتبع العربون</Badge>
-                    <Badge variant="secondary" className="text-xs">حفظ الفواتير</Badge>
-                    <Badge variant="secondary" className="text-xs">رقم الجوال</Badge>
-                  </div>
                 </button>
 
-                {/* خيار 3: يدوي */}
+                {/* أنجزتها بنفسي */}
                 <button
                   onClick={handleManual}
-                  className="w-full bg-white border-2 border-border/50 hover:border-green-300 rounded-2xl p-6 text-right transition-all group"
+                  disabled={completeTask.isPending}
+                  className="w-full bg-white rounded-2xl border border-border/50 p-5 text-right hover:border-green-500/50 hover:shadow-md transition-all group disabled:opacity-50"
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-4">
@@ -507,6 +516,23 @@ export default function TaskDetail() {
               </div>
             </div>
 
+            {/* تاريخ الاستلام */}
+            <div className="space-y-3 pt-3 border-t border-border/50">
+              <h4 className="font-medium text-sm text-muted-foreground flex items-center gap-2">
+                <Calendar className="w-4 h-4" />
+                موعد الاستلام
+              </h4>
+              <div>
+                <label className="text-sm font-medium mb-1.5 block">تاريخ استلام الطلب</label>
+                <Input
+                  type="date"
+                  value={externalData.deliveryDate}
+                  onChange={(e) => setExternalData({ ...externalData, deliveryDate: e.target.value })}
+                />
+                <p className="text-xs text-muted-foreground mt-1">متى ستستلم الخدمة/المنتج من المورد؟</p>
+              </div>
+            </div>
+
             {/* بيانات الفاتورة */}
             <div className="space-y-3 pt-3 border-t border-border/50">
               <h4 className="font-medium text-sm text-muted-foreground">التكاليف والدفعات</h4>
@@ -531,20 +557,24 @@ export default function TaskDetail() {
                 </div>
               </div>
               
-              {/* حساب الضريبة */}
+              {/* ملخص التكلفة (بدون ضريبة) */}
               {parseFloat(externalData.cost) > 0 && (
                 <div className="bg-muted/30 rounded-lg p-3 text-sm space-y-1">
                   <div className="flex justify-between">
-                    <span>السعر الأساسي</span>
+                    <span>السعر</span>
                     <span>{parseFloat(externalData.cost).toLocaleString()} ر.س</span>
                   </div>
-                  <div className="flex justify-between text-muted-foreground">
-                    <span>ضريبة القيمة المضافة (15%)</span>
-                    <span>{calculateVAT(parseFloat(externalData.cost)).toLocaleString()} ر.س</span>
-                  </div>
+                  {parseFloat(externalData.deposit) > 0 && (
+                    <div className="flex justify-between text-green-600">
+                      <span>المدفوع (العربون)</span>
+                      <span>- {parseFloat(externalData.deposit).toLocaleString()} ر.س</span>
+                    </div>
+                  )}
                   <div className="flex justify-between font-bold border-t border-border/50 pt-1 mt-1">
-                    <span>الإجمالي</span>
-                    <span className="text-primary">{calculateTotal(parseFloat(externalData.cost)).toLocaleString()} ر.س</span>
+                    <span>المتبقي</span>
+                    <span className="text-primary">
+                      {(parseFloat(externalData.cost) - (parseFloat(externalData.deposit) || 0)).toLocaleString()} ر.س
+                    </span>
                   </div>
                 </div>
               )}
@@ -599,8 +629,7 @@ export default function TaskDetail() {
           <div className="space-y-4 mt-4">
             <div className="bg-muted/30 rounded-lg p-4 text-center">
               <p className="text-sm text-muted-foreground mb-1">الإجمالي المطلوب</p>
-              <p className="text-2xl font-bold text-primary">{total.toLocaleString()} ر.س</p>
-              <p className="text-xs text-muted-foreground mt-1">شامل ضريبة القيمة المضافة</p>
+              <p className="text-2xl font-bold text-primary">{cost.toLocaleString()} ر.س</p>
             </div>
             
             <div>
@@ -616,7 +645,7 @@ export default function TaskDetail() {
             <div className="flex justify-between text-sm p-3 bg-orange-50 rounded-lg">
               <span className="text-orange-700">المتبقي</span>
               <span className="font-bold text-orange-700">
-                {(total - (parseFloat(externalData.deposit) || 0)).toLocaleString()} ر.س
+                {(cost - (parseFloat(externalData.deposit) || 0)).toLocaleString()} ر.س
               </span>
             </div>
 

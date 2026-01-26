@@ -47,7 +47,19 @@ export const tasksRouter = router({
       const db = await getDb();
       if (!db) throw new Error("Database connection failed");
       
-      const tasks = await db.select()
+      const tasks = await db.select({
+        id: templateTasks.id,
+        templateId: templateTasks.templateId,
+        name: templateTasks.name,
+        description: templateTasks.description,
+        category: templateTasks.category,
+        defaultDaysBeforeEvent: templateTasks.defaultDaysBeforeEvent,
+        estimatedCost: templateTasks.estimatedCost,
+        costEconomy: templateTasks.costEconomy,
+        costPremium: templateTasks.costPremium,
+        sortOrder: templateTasks.sortOrder,
+        isRequired: templateTasks.isRequired,
+      })
         .from(templateTasks)
         .where(eq(templateTasks.templateId, input.templateId))
         .orderBy(templateTasks.sortOrder);
@@ -350,6 +362,7 @@ export const tasksRouter = router({
       
       // المواعيد والحالة
       dueDate: z.string().optional(),
+      deliveryDate: z.string().optional(), // تاريخ استلام الطلب
       status: z.enum(["pending", "in_progress", "completed", "cancelled"]).optional(),
       priority: z.enum(["low", "medium", "high"]).optional(),
       
@@ -387,6 +400,7 @@ export const tasksRouter = router({
           actualCost: cleanedData.actualCost?.toString(),
           paidAmount: cleanedData.paidAmount?.toString(),
           dueDate: cleanedData.dueDate ? new Date(cleanedData.dueDate as string) : undefined,
+          deliveryDate: cleanedData.deliveryDate ? new Date(cleanedData.deliveryDate as string) : undefined,
           completedAt: cleanedData.status === "completed" ? new Date() : undefined,
           updatedAt: new Date(),
         })

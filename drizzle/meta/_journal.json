@@ -141,6 +141,20 @@
       "when": 1769411381184,
       "tag": "0019_rich_proteus",
       "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "5",
+      "when": 1769425042973,
+      "tag": "0020_wooden_revanche",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "5",
+      "when": 1769426404947,
+      "tag": "0021_cold_gravity",
+      "breakpoints": true
     }
   ]
 }
