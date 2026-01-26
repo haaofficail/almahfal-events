@@ -43,130 +43,123 @@
 }
 
 :root {
-  /* ═══════════════════════════════════════════════════════════════
-     محفل® - Minimal Luxury Design System
-     ═══════════════════════════════════════════════════════════════
-     فلسفة التصميم: الفخامة في البساطة
-     - ألوان محدودة وراقية
-     - مساحات بيضاء واسعة
-     - خطوط أنيقة ورفيعة
-     - تفاصيل دقيقة ومدروسة
-     ═══════════════════════════════════════════════════════════════ */
+  /* محفل® - السهل الممتنع */
+  /* لوحة ألوان: أبيض، أسود، والأحمر العنابي المميز */
   
-  /* اللون الأساسي - أسود فاخر */
-  --primary: oklch(0.15 0 0);
-  --primary-foreground: oklch(1 0 0);
+  --mahfal-maroon: oklch(0.35 0.15 15); /* #8B1538 - الأحمر العنابي */
+  --mahfal-maroon-light: oklch(0.45 0.12 15); /* أفتح قليلاً */
+  --mahfal-maroon-dark: oklch(0.28 0.15 15); /* أغمق قليلاً */
   
-  /* اللون الثانوي - رمادي دافئ */
-  --secondary: oklch(0.97 0.005 60);
-  --secondary-foreground: oklch(0.25 0 0);
+  --primary: oklch(0.35 0.15 15); /* العنابي */
+  --primary-foreground: oklch(1 0 0); /* أبيض */
   
-  /* الألوان الصامتة */
-  --muted: oklch(0.96 0.003 60);
-  --muted-foreground: oklch(0.55 0 0);
+  --secondary: oklch(0.97 0.005 15); /* رمادي فاتح بلمسة دافئة */
+  --secondary-foreground: oklch(0.15 0 0);
   
-  /* لون التمييز - ذهبي راقي */
-  --accent: oklch(0.75 0.12 85);
-  --accent-foreground: oklch(0.15 0 0);
+  --muted: oklch(0.96 0.003 15); /* رمادي ناعم */
+  --muted-foreground: oklch(0.45 0 0); /* رمادي متوسط */
   
-  /* الزوايا - ناعمة جداً */
-  --radius: 0.5rem;
+  --accent: oklch(0.35 0.15 15); /* العنابي */
+  --accent-foreground: oklch(1 0 0);
   
-  /* الخلفية - أبيض دافئ */
-  --background: oklch(0.995 0.002 60);
-  --foreground: oklch(0.15 0 0);
+  --radius: 0.75rem; /* زوايا ناعمة */
   
-  /* البطاقات */
+  --background: oklch(1 0 0); /* أبيض نقي */
+  --foreground: oklch(0.15 0 0); /* أسود للنص */
+  
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.15 0 0);
   
-  /* النوافذ المنبثقة */
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.15 0 0);
   
-  /* لون الخطر */
-  --destructive: oklch(0.55 0.18 25);
+  --destructive: oklch(0.55 0.20 25);
   --destructive-foreground: oklch(1 0 0);
   
-  /* الحدود - رقيقة جداً */
-  --border: oklch(0.94 0.005 60);
-  --input: oklch(0.97 0.003 60);
-  --ring: oklch(0.15 0 0);
+  --border: oklch(0.92 0 0); /* حدود رقيقة */
+  --input: oklch(0.97 0 0);
+  --ring: oklch(0.35 0.15 15); /* العنابي */
   
-  /* الشريط الجانبي */
-  --sidebar-primary: oklch(0.15 0 0);
+  --sidebar-primary: oklch(0.35 0.15 15);
   --sidebar-primary-foreground: oklch(1 0 0);
-  --sidebar: oklch(0.995 0.002 60);
+  --sidebar: oklch(0.99 0 0);
   --sidebar-foreground: oklch(0.15 0 0);
-  --sidebar-accent: oklch(0.97 0.005 60);
+  --sidebar-accent: oklch(0.97 0.005 15);
   --sidebar-accent-foreground: oklch(0.15 0 0);
-  --sidebar-border: oklch(0.94 0.005 60);
-  --sidebar-ring: oklch(0.15 0 0);
+  --sidebar-border: oklch(0.94 0 0);
+  --sidebar-ring: oklch(0.35 0.15 15);
   
-  /* الرسوم البيانية */
-  --chart-1: oklch(0.15 0 0);
-  --chart-2: oklch(0.35 0 0);
-  --chart-3: oklch(0.55 0 0);
-  --chart-4: oklch(0.75 0 0);
-  --chart-5: oklch(0.90 0 0);
+  --chart-1: oklch(0.35 0.15 15); /* العنابي */
+  --chart-2: oklch(0.45 0.12 15); /* عنابي فاتح */
+  --chart-3: oklch(0.28 0.15 15); /* عنابي غامق */
+  --chart-4: oklch(0.55 0.08 15); /* وردي */
+  --chart-5: oklch(0.75 0.04 15); /* وردي فاتح */
+  
+  /* ألوان الحالة (Functional Status Colors) */
+  --status-success: oklch(0.65 0.18 145); /* أخضر - متاح / مؤكد */
+  --status-success-bg: oklch(0.95 0.05 145); /* خلفية أخضر فاتح */
+  --status-error: oklch(0.55 0.22 25); /* أحمر - غير متاح / مرفوض */
+  --status-error-bg: oklch(0.95 0.05 25); /* خلفية أحمر فاتح */
+  --status-warning: oklch(0.75 0.15 85); /* أصفر/برتقالي - قيد المراجعة */
+  --status-warning-bg: oklch(0.97 0.05 85); /* خلفية أصفر فاتح */
+  --status-info: oklch(0.55 0.15 250); /* أزرق - معلومة / إرشاد */
+  --status-info-bg: oklch(0.95 0.05 250); /* خلفية أزرق فاتح */
 }
 
 .dark {
-  --primary: oklch(0.95 0 0);
+  --primary: oklch(0.55 0.12 15); /* عنابي فاتح للوضع الليلي */
   --primary-foreground: oklch(0.1 0 0);
-  --background: oklch(0.10 0.005 60);
+  --background: oklch(0.12 0.01 15);
   --foreground: oklch(0.95 0 0);
-  --card: oklch(0.13 0.005 60);
+  --card: oklch(0.15 0.01 15);
   --card-foreground: oklch(0.95 0 0);
-  --popover: oklch(0.13 0.005 60);
+  --popover: oklch(0.15 0.01 15);
   --popover-foreground: oklch(0.95 0 0);
-  --secondary: oklch(0.18 0.005 60);
+  --secondary: oklch(0.2 0.01 15);
   --secondary-foreground: oklch(0.9 0 0);
-  --muted: oklch(0.22 0.005 60);
+  --muted: oklch(0.25 0.01 15);
   --muted-foreground: oklch(0.6 0 0);
-  --accent: oklch(0.75 0.12 85);
-  --accent-foreground: oklch(0.1 0 0);
-  --destructive: oklch(0.6 0.18 25);
+  --accent: oklch(0.45 0.12 15);
+  --accent-foreground: oklch(1 0 0);
+  --destructive: oklch(0.6 0.2 25);
   --destructive-foreground: oklch(1 0 0);
-  --border: oklch(0.22 0.005 60);
-  --input: oklch(0.18 0.005 60);
-  --ring: oklch(0.95 0 0);
-  --sidebar: oklch(0.10 0.005 60);
+  --border: oklch(0.25 0.01 15);
+  --input: oklch(0.2 0.01 15);
+  --ring: oklch(0.45 0.12 15);
+  --sidebar: oklch(0.12 0.01 15);
   --sidebar-foreground: oklch(0.95 0 0);
-  --sidebar-accent: oklch(0.18 0.005 60);
+  --sidebar-accent: oklch(0.2 0.01 15);
   --sidebar-accent-foreground: oklch(0.95 0 0);
-  --sidebar-border: oklch(0.22 0.005 60);
-  --sidebar-ring: oklch(0.95 0 0);
-  --chart-1: oklch(0.95 0 0);
-  --chart-2: oklch(0.75 0 0);
-  --chart-3: oklch(0.55 0 0);
-  --chart-4: oklch(0.35 0 0);
-  --chart-5: oklch(0.25 0 0);
+  --sidebar-border: oklch(0.25 0.01 15);
+  --sidebar-ring: oklch(0.45 0.12 15);
+  --chart-1: oklch(0.55 0.12 15);
+  --chart-2: oklch(0.45 0.10 15);
+  --chart-3: oklch(0.65 0.08 15);
+  --chart-4: oklch(0.75 0.06 15);
+  --chart-5: oklch(0.85 0.04 15);
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
-  
   body {
     @apply bg-background text-foreground antialiased;
     direction: rtl;
     font-family: 'IBM Plex Sans Arabic', 'Inter', system-ui, sans-serif;
-    font-weight: 400;
-    letter-spacing: 0.01em;
-    line-height: 1.7;
+    letter-spacing: -0.01em;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
   
   h1, h2, h3, h4, h5, h6 {
     font-family: 'IBM Plex Sans Arabic', 'Inter', system-ui, sans-serif;
-    font-weight: 500;
-    letter-spacing: -0.01em;
-    line-height: 1.3;
+    font-weight: 600;
+    letter-spacing: -0.02em;
   }
   
+  /* تأثيرات ناعمة */
   a, button {
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: all 0.2s ease;
   }
   
   button:not(:disabled),
@@ -181,12 +174,9 @@
     @apply cursor-pointer;
   }
   
+  /* تحسين التركيز */
   :focus-visible {
-    @apply outline-none ring-1 ring-foreground/20 ring-offset-2 ring-offset-background;
-  }
-  
-  ::selection {
-    background-color: oklch(0.15 0 0 / 0.1);
+    @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-background;
   }
 }
 
@@ -213,34 +203,135 @@
 
   @media (min-width: 1024px) {
     .container {
-      padding-left: 4rem;
-      padding-right: 4rem;
+      padding-left: 3rem;
+      padding-right: 3rem;
       max-width: 1200px;
     }
   }
+  
 }
 
-/* Safe Areas for Mobile */
-.safe-area-top {
-  padding-top: env(safe-area-inset-top, 0);
-}
-
-.safe-area-bottom {
-  padding-bottom: env(safe-area-inset-bottom, 0);
-}
-
-/* Animations */
-@keyframes fade-in {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
+@layer utilities {
+  /* مساحات تنفس */
+  .section-spacing {
+    @apply py-16 md:py-24;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+  
+  /* ألوان الحالة */
+  .status-success {
+    color: var(--status-success);
+    background-color: var(--status-success-bg);
   }
-}
-
-.animate-fade-in {
-  animation: fade-in 0.5s ease-out forwards;
+  .status-error {
+    color: var(--status-error);
+    background-color: var(--status-error-bg);
+  }
+  .status-warning {
+    color: var(--status-warning);
+    background-color: var(--status-warning-bg);
+  }
+  .status-info {
+    color: var(--status-info);
+    background-color: var(--status-info-bg);
+  }
+  
+  /* بطاقات الدعوة الفاخرة */
+  .invitation-card {
+    @apply relative bg-card rounded-2xl border border-border/50 overflow-hidden;
+    @apply transition-all duration-300 hover:shadow-xl hover:border-primary/30 hover:-translate-y-1;
+    box-shadow: 0 4px 20px -4px rgba(0,0,0,0.08);
+  }
+  .invitation-card-header {
+    @apply p-4 border-b border-border/50 bg-gradient-to-l from-primary/5 to-transparent;
+  }
+  .invitation-card-body {
+    @apply p-4 space-y-3;
+  }
+  
+  /* نص متدرج */
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-l from-foreground to-muted-foreground;
+  }
+  
+  /* خط فاصل أنيق */
+  .divider {
+    @apply h-px bg-gradient-to-l from-transparent via-border to-transparent;
+  }
+  
+  /* Safe Area للأجهزة الحديثة */
+  .safe-area-top {
+    padding-top: env(safe-area-inset-top, 0);
+  }
+  .safe-area-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0);
+  }
+  
+  /* بطاقات فاخرة */
+  .luxury-card {
+    @apply relative bg-card rounded-2xl border border-border/50 overflow-hidden;
+    box-shadow: 0 4px 20px -4px rgba(0,0,0,0.08), 0 0 0 1px rgba(0,0,0,0.02);
+    @apply transition-all duration-300 hover:shadow-2xl hover:border-primary/20 hover:-translate-y-0.5;
+  }
+  
+  /* أزرار فاخرة */
+  .luxury-button {
+    @apply relative overflow-hidden rounded-xl font-medium;
+    @apply transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5;
+  }
+  .luxury-button-primary {
+    @apply relative overflow-hidden rounded-xl font-medium;
+    @apply transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5;
+    @apply bg-gradient-to-br from-primary to-primary/90 text-primary-foreground;
+    @apply hover:shadow-primary/30;
+  }
+  
+  /* تأثير الزجاج */
+  .glass {
+    @apply bg-background/80 backdrop-blur-xl border border-border/50;
+  }
+  
+  /* تأثير التوهج */
+  .glow {
+    box-shadow: 0 0 40px -10px var(--primary);
+  }
+  .glow-sm {
+    box-shadow: 0 0 20px -5px var(--primary);
+  }
+  
+  /* شريط تقدم فاخر */
+  .progress-luxury {
+    @apply h-2 bg-muted rounded-full overflow-hidden;
+  }
+  .progress-luxury-bar {
+    @apply h-full rounded-full bg-gradient-to-l from-primary to-primary/70;
+    @apply transition-all duration-500 ease-out;
+  }
+  
+  /* أيقونة دائرية فاخرة */
+  .icon-circle {
+    @apply w-12 h-12 rounded-2xl flex items-center justify-center;
+    @apply bg-gradient-to-br from-primary/10 to-primary/5 border border-primary/10;
+  }
+  
+  /* شارة فاخرة */
+  .badge-luxury {
+    @apply px-3 py-1 rounded-full text-xs font-medium;
+    @apply bg-gradient-to-r from-primary/10 to-primary/5 text-primary border border-primary/20;
+  }
+  
+  /* تأثير الضغط */
+  .press-effect {
+    @apply active:scale-[0.98] transition-transform;
+  }
+  
+  /* تأثير اللمعان */
+  .shimmer {
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
 }
