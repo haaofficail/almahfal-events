@@ -11,6 +11,7 @@ import Gallery from "@/pages/Gallery";
 import Services from "./pages/Services";
 import ServiceDetail from "./pages/ServiceDetail";
 import Booking from "./pages/Booking";
+import BookingNew from "./pages/BookingNew";
 import Payment from "./pages/Payment";
 import Dashboard from "./pages/Dashboard";
 import NotificationSettings from "./pages/NotificationSettings";
@@ -88,6 +89,7 @@ function Router() {
       <Route path="/search" component={Services} />
       <Route path="/service/:id" component={ServiceDetail} />
       <Route path="/booking/:id" component={Booking} />
+      <Route path="/book/:id" component={BookingNew} />
       <Route path="/payment/:id" component={Payment} />
       <Route path="/dashboard" component={Dashboard} />
       <Route path="/notifications" component={Notifications} />

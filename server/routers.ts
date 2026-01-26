@@ -27,6 +27,7 @@ import { customAuthRouter } from "./routers-auth-custom";
 import { vendorRouter } from "./routers-vendor";
 import { vendorNotificationsRouter } from "./routers-vendor-notifications";
 import { mahfalAuthRouter } from "./routers-mahfal-auth";
+import { bookingRouter } from "./routers-booking";
 
 // Admin procedure - يتحقق من أن المستخدم مسؤول
 const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
@@ -53,6 +54,9 @@ export const appRouter = router({
   
   // بوابة دخول محفل الخاصة
   mahfalAuth: mahfalAuthRouter,
+
+  // نظام الحجز الكامل مع منع تضارب التواريخ
+  booking: bookingRouter,
 
   services: router({
     list: publicProcedure
