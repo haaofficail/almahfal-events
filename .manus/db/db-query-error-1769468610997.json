@@ -1,0 +1,8 @@
+{
+  "query": "\n-- إنشاء حسابات الديمو\nINSERT INTO users (phone, name, email, role, createdAt, updatedAt, lastSignedIn) \nVALUES \n  ('0500000001', 'مدير النظام', 'admin@mahfal.sa', 'admin', NOW(), NOW(), NOW()),\n  ('0500000002', 'قصر الأفراح الملكي', 'royal@mahfal.sa', 'provider', NOW(), NOW(), NOW()),\n  ('0500000003', 'استوديو الذكريات', 'studio@mahfal.sa', 'provider', NOW(), NOW(), NOW()),\n  ('0500000004', 'مطابخ الضيافة', 'catering@mahfal.sa', 'provider', NOW(), NOW(), NOW()),\n  ('0500000005', 'أحمد العميل', 'ahmed@mahfal.sa', 'user', NOW(), NOW(), NOW()),\n  ('0500000006', 'سارة العميلة', 'sara@mahfal.sa', 'user', NOW(), NOW(), NOW())\nON DUPLICATE KEY UPDATE name = VALUES(name);\n",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute \n-- إنشاء حسابات الديمو\nINSERT INTO users (phone, name, email, role, createdAt, updatedAt, lastSignedIn) \nVALUES \n  ('0500000001', 'مدير النظام', 'admin@mahfal.sa', 'admin', NOW(), NOW(), NOW()),\n  ('0500000002', 'قصر الأفراح الملكي', 'royal@mahfal.sa', 'provider', NOW(), NOW(), NOW()),\n  ('0500000003', 'استوديو الذكريات', 'studio@mahfal.sa', 'provider', NOW(), NOW(), NOW()),\n  ('0500000004', 'مطابخ الضيافة', 'catering@mahfal.sa', 'provider', NOW(), NOW(), NOW()),\n  ('0500000005', 'أحمد العميل', 'ahmed@mahfal.sa', 'user', NOW(), NOW(), NOW()),\n  ('0500000006', 'سارة العميلة', 'sara@mahfal.sa', 'user', NOW(), NOW(), NOW())\nON DUPLICATE KEY UPDATE name = VALUES(name);\n",
+  "returncode": 1,
+  "logs": [
+    "ERROR 1265 (01000) at line 3: Data truncated for column 'role' at row 2"
+  ]
+}

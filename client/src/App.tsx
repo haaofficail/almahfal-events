@@ -89,6 +89,10 @@ import AdminReportsDashboard from "./pages/admin/AdminReportsDashboard";
 // بوابة دخول محفل الخاصة
 import MahfalLogin from "./pages/auth/MahfalLogin";
 import MahfalRegister from "./pages/auth/MahfalRegister";
+import AdminDashboard from "./pages/admin/AdminDashboard";
+import Subscriptions from "./pages/Subscriptions";
+import ProviderGuide from "./pages/ProviderGuide";
+import OffersMarketplace from "./pages/OffersMarketplace";
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
@@ -134,6 +138,10 @@ function Router() {
       <Route path="/admin/subscriptions" component={AdminSubscriptions} />
       <Route path="/admin/reports-dashboard" component={AdminReportsDashboard} />
       <Route path="/admin/settings" component={AdminDashboardNew} />
+      <Route path="/admin/panel" component={AdminDashboard} />
+      <Route path="/subscriptions" component={Subscriptions} />
+      <Route path="/provider-guide" component={ProviderGuide} />
+      <Route path="/offers" component={OffersMarketplace} />
       
       {/* لوحة المورد الجديدة */}
       <Route path="/vendor" component={VendorDashboard} />

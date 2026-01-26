@@ -1323,3 +1323,132 @@ export const rateLimitLogs = mysqlTable("rate_limit_logs", {
 });
 export type RateLimitLog = typeof rateLimitLogs.$inferSelect;
 export type InsertRateLimitLog = typeof rateLimitLogs.$inferInsert;
+
+
+// ============================================
+// نظام الاشتراكات والخطط
+// ============================================
+
+/**
+ * خطط الاشتراك
+ */
+export const subscriptionPlans = mysqlTable("subscription_plans", {
+  id: int("id").autoincrement().primaryKey(),
+  name: varchar("name", { length: 100 }).notNull(),
+  nameAr: varchar("name_ar", { length: 100 }).notNull(),
+  description: text("description"),
+  descriptionAr: text("description_ar"),
+  targetRole: mysqlEnum("target_role", ["provider", "user", "all"]).notNull(), // لمن هذه الخطة
+  price: decimal("price", { precision: 10, scale: 2 }).notNull(), // السعر الشهري
+  yearlyPrice: decimal("yearly_price", { precision: 10, scale: 2 }), // السعر السنوي (خصم)
+  currency: varchar("currency", { length: 10 }).default("SAR").notNull(),
+  features: text("features"), // JSON: قائمة الميزات
+  limits: text("limits"), // JSON: الحدود (عدد الخدمات، عدد الحجوزات، إلخ)
+  isPopular: boolean("is_popular").default(false),
+  isActive: boolean("is_active").default(true).notNull(),
+  displayOrder: int("display_order").default(0),
+  trialDays: int("trial_days").default(0), // أيام التجربة المجانية
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
+export type SubscriptionPlan = typeof subscriptionPlans.$inferSelect;
+export type InsertSubscriptionPlan = typeof subscriptionPlans.$inferInsert;
+
+/**
+ * اشتراكات المستخدمين
+ */
+export const userSubscriptions = mysqlTable("user_subscriptions", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("user_id").notNull(),
+  planId: int("plan_id").notNull(),
+  status: mysqlEnum("status", ["active", "expired", "cancelled", "pending", "trial"]).default("pending").notNull(),
+  startDate: timestamp("start_date").notNull(),
+  endDate: timestamp("end_date").notNull(),
+  autoRenew: boolean("auto_renew").default(false),
+  billingCycle: mysqlEnum("billing_cycle", ["monthly", "yearly"]).default("monthly").notNull(),
+  lastPaymentId: int("last_payment_id"), // آخر عملية دفع
+  nextPaymentDate: timestamp("next_payment_date"),
+  cancelledAt: timestamp("cancelled_at"),
+  cancelReason: text("cancel_reason"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
+export type UserSubscription = typeof userSubscriptions.$inferSelect;
+export type InsertUserSubscription = typeof userSubscriptions.$inferInsert;
+
+/**
+ * مدفوعات الاشتراكات
+ */
+export const subscriptionPayments = mysqlTable("subscription_payments", {
+  id: int("id").autoincrement().primaryKey(),
+  subscriptionId: int("subscription_id").notNull(),
+  userId: int("user_id").notNull(),
+  planId: int("plan_id").notNull(),
+  amount: decimal("amount", { precision: 10, scale: 2 }).notNull(),
+  currency: varchar("currency", { length: 10 }).default("SAR").notNull(),
+  status: mysqlEnum("status", ["pending", "completed", "failed", "refunded"]).default("pending").notNull(),
+  paymentMethod: varchar("payment_method", { length: 50 }),
+  transactionId: varchar("transaction_id", { length: 255 }),
+  gatewayResponse: text("gateway_response"), // JSON: رد بوابة الدفع
+  invoiceNumber: varchar("invoice_number", { length: 50 }),
+  paidAt: timestamp("paid_at"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export type SubscriptionPayment = typeof subscriptionPayments.$inferSelect;
+export type InsertSubscriptionPayment = typeof subscriptionPayments.$inferInsert;
+
+// ============================================
+// سوق العروض المدفوع
+// ============================================
+
+/**
+ * اشتراكات سوق العروض
+ */
+export const marketplaceSubscriptions = mysqlTable("marketplace_subscriptions", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("user_id").notNull(), // مقدم الخدمة
+  facilityId: int("facility_id"), // المنشأة (اختياري)
+  status: mysqlEnum("status", ["active", "expired", "cancelled", "pending"]).default("pending").notNull(),
+  startDate: timestamp("start_date").notNull(),
+  endDate: timestamp("end_date").notNull(),
+  autoRenew: boolean("auto_renew").default(false),
+  price: decimal("price", { precision: 10, scale: 2 }).notNull(),
+  lastPaymentId: int("last_payment_id"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
+export type MarketplaceSubscription = typeof marketplaceSubscriptions.$inferSelect;
+export type InsertMarketplaceSubscription = typeof marketplaceSubscriptions.$inferInsert;
+
+/**
+ * عروض السوق
+ */
+export const marketplaceOffers = mysqlTable("marketplace_offers", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("user_id").notNull(), // مقدم الخدمة
+  facilityId: int("facility_id"), // المنشأة
+  serviceId: int("service_id"), // الخدمة المرتبطة
+  title: varchar("title", { length: 200 }).notNull(),
+  description: text("description"),
+  originalPrice: decimal("original_price", { precision: 10, scale: 2 }),
+  discountedPrice: decimal("discounted_price", { precision: 10, scale: 2 }).notNull(),
+  discountPercent: int("discount_percent"),
+  validFrom: timestamp("valid_from").notNull(),
+  validUntil: timestamp("valid_until").notNull(),
+  maxRedemptions: int("max_redemptions"), // الحد الأقصى للاستخدام
+  currentRedemptions: int("current_redemptions").default(0),
+  terms: text("terms"), // الشروط والأحكام
+  images: text("images"), // JSON: قائمة الصور
+  isActive: boolean("is_active").default(true).notNull(),
+  isFeatured: boolean("is_featured").default(false),
+  viewCount: int("view_count").default(0),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
+export type MarketplaceOffer = typeof marketplaceOffers.$inferSelect;
+export type InsertMarketplaceOffer = typeof marketplaceOffers.$inferInsert;

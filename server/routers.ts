@@ -35,6 +35,8 @@ import { invoicePdfRouter } from "./routers-invoice-pdf";
 import { projectRouter } from "./routers-project";
 import { taskRouter } from "./routers-task";
 import { smsRouter } from "./routers-sms";
+import { subscriptionsRouter } from "./routers-subscriptions";
+import { marketplaceRouter } from "./routers-marketplace";
 
 // Admin procedure - يتحقق من أن المستخدم مسؤول
 const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
@@ -79,6 +81,12 @@ export const appRouter = router({
   project: projectRouter,
   task: taskRouter,
   sms: smsRouter,
+
+  // نظام الاشتراكات والخطط
+  subscriptions: subscriptionsRouter,
+
+  // سوق العروض
+  marketplace: marketplaceRouter,
 
   services: router({
     list: publicProcedure

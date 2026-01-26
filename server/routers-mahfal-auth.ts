@@ -5,11 +5,26 @@ import { users, otpCodes, facilities } from "../drizzle/schema";
 import { eq, and, desc, gte } from "drizzle-orm";
 import { TRPCError } from "@trpc/server";
 import * as bcrypt from "bcryptjs";
-import * as jwt from "jsonwebtoken";
+import jwt from "jsonwebtoken";
 import { ENV } from "./_core/env";
 
+// أرقام الديمو التي تستخدم OTP ثابت (1234)
+const DEMO_PHONES = [
+  "966500000001", // أدمن
+  "966500000002", // مقدم خدمة 1
+  "966500000003", // مقدم خدمة 2
+  "966500000004", // مقدم خدمة 3
+  "966500000005", // عميل 1
+  "966500000006", // عميل 2
+];
+const DEMO_OTP = "123456"; // OTP ثابت للديمو
+
 // توليد رمز OTP عشوائي من 6 أرقام
-function generateOTP(): string {
+function generateOTP(phone: string): string {
+  // إذا كان رقم ديمو، استخدم OTP ثابت
+  if (DEMO_PHONES.includes(phone)) {
+    return DEMO_OTP;
+  }
   return Math.floor(100000 + Math.random() * 900000).toString();
 }
 
@@ -78,7 +93,7 @@ export const mahfalAuthRouter = router({
         throw new TRPCError({ code: "TOO_MANY_REQUESTS", message: "تم تجاوز الحد المسموح. حاول بعد ساعة." });
       }
       
-      const otp = generateOTP();
+      const otp = generateOTP(formattedPhone);
       const expiresAt = new Date(Date.now() + 5 * 60 * 1000);
       
       await db.insert(otpCodes).values({
@@ -262,4 +277,49 @@ export const mahfalAuthRouter = router({
   logout: protectedProcedure.mutation(async () => {
     return { success: true, message: "تم تسجيل الخروج" };
   }),
+
+  // الحصول على جميع المستخدمين (للأدمن)
+  getAllUsers: protectedProcedure.query(async ({ ctx }) => {
+    const db = await getDb();
+    if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "فشل الاتصال بقاعدة البيانات" });
+    
+    // التحقق من صلاحية الأدمن
+    const [currentUser] = await db.select().from(users).where(eq(users.id, ctx.user.id)).limit(1);
+    if (!currentUser || currentUser.role !== "admin") {
+      throw new TRPCError({ code: "FORBIDDEN", message: "غير مصرح لك بهذا الإجراء" });
+    }
+    
+    const allUsers = await db.select({
+      id: users.id,
+      name: users.name,
+      phone: users.phone,
+      email: users.email,
+      role: users.role,
+      avatar: users.avatar,
+      createdAt: users.createdAt,
+    }).from(users).orderBy(desc(users.createdAt));
+    
+    return allUsers;
+  }),
+
+  // تحديث دور المستخدم (للأدمن)
+  updateUserRole: protectedProcedure
+    .input(z.object({
+      userId: z.number(),
+      role: z.enum(["user", "provider", "admin"]),
+    }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "فشل الاتصال بقاعدة البيانات" });
+      
+      // التحقق من صلاحية الأدمن
+      const [currentUser] = await db.select().from(users).where(eq(users.id, ctx.user.id)).limit(1);
+      if (!currentUser || currentUser.role !== "admin") {
+        throw new TRPCError({ code: "FORBIDDEN", message: "غير مصرح لك بهذا الإجراء" });
+      }
+      
+      await db.update(users).set({ role: input.role }).where(eq(users.id, input.userId));
+      
+      return { success: true, message: "تم تحديث دور المستخدم بنجاح" };
+    }),
 });

@@ -1,0 +1,292 @@
+import { z } from "zod";
+import { publicProcedure, protectedProcedure, router } from "./_core/trpc";
+import { getDb } from "./db";
+import { marketplaceOffers, marketplaceSubscriptions, facilities, users } from "../drizzle/schema";
+import { eq, and, desc, gte, like, sql, or } from "drizzle-orm";
+import { TRPCError } from "@trpc/server";
+
+export const marketplaceRouter = router({
+  // الحصول على العروض
+  getOffers: publicProcedure
+    .input(z.object({
+      category: z.string().optional(),
+      search: z.string().optional(),
+      sortBy: z.enum(["newest", "discount", "price_low", "price_high", "rating"]).optional(),
+      page: z.number().default(1),
+      limit: z.number().default(12),
+    }))
+    .query(async ({ input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "فشل الاتصال بقاعدة البيانات" });
+      
+      const now = new Date();
+      const offset = (input.page - 1) * input.limit;
+      
+      // الحصول على العروض مع المنشآت
+      const offers = await db
+        .select({
+          id: marketplaceOffers.id,
+          title: marketplaceOffers.title,
+          description: marketplaceOffers.description,
+          originalPrice: marketplaceOffers.originalPrice,
+          discountedPrice: marketplaceOffers.discountedPrice,
+          validFrom: marketplaceOffers.validFrom,
+          validUntil: marketplaceOffers.validUntil,
+          terms: marketplaceOffers.terms,
+          images: marketplaceOffers.images,
+          isActive: marketplaceOffers.isActive,
+          isFeatured: marketplaceOffers.isFeatured,
+          createdAt: marketplaceOffers.createdAt,
+          facilityId: marketplaceOffers.facilityId,
+          facilityName: facilities.name,
+          facilityRating: facilities.rating,
+        })
+        .from(marketplaceOffers)
+        .leftJoin(facilities, eq(marketplaceOffers.facilityId, facilities.id))
+        .where(
+          and(
+            eq(marketplaceOffers.isActive, true),
+            gte(marketplaceOffers.validUntil, now)
+          )
+        )
+        .orderBy(desc(marketplaceOffers.createdAt))
+        .limit(input.limit)
+        .offset(offset);
+      
+      // تحويل النتائج
+      const items = offers.map(offer => ({
+        ...offer,
+        facility: offer.facilityName ? {
+          id: offer.facilityId,
+          name: offer.facilityName,
+          rating: offer.facilityRating,
+        } : null,
+      }));
+      
+      // الحصول على العدد الكلي
+      const countResult = await db
+        .select({ count: sql<number>`count(*)` })
+        .from(marketplaceOffers)
+        .where(eq(marketplaceOffers.isActive, true));
+      
+      const total = countResult[0]?.count || 0;
+      
+      return {
+        items,
+        total,
+        page: input.page,
+        limit: input.limit,
+        totalPages: Math.ceil(total / input.limit),
+      };
+    }),
+  
+  // الحصول على العروض المميزة
+  getFeaturedOffers: publicProcedure.query(async () => {
+    const db = await getDb();
+    if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "فشل الاتصال بقاعدة البيانات" });
+    
+    const now = new Date();
+    
+    const offers = await db
+      .select({
+        id: marketplaceOffers.id,
+        title: marketplaceOffers.title,
+        description: marketplaceOffers.description,
+        originalPrice: marketplaceOffers.originalPrice,
+        discountedPrice: marketplaceOffers.discountedPrice,
+        validUntil: marketplaceOffers.validUntil,
+        images: marketplaceOffers.images,
+        facilityId: marketplaceOffers.facilityId,
+        facilityName: facilities.name,
+        facilityRating: facilities.rating,
+      })
+      .from(marketplaceOffers)
+      .leftJoin(facilities, eq(marketplaceOffers.facilityId, facilities.id))
+      .where(
+        and(
+          eq(marketplaceOffers.isActive, true),
+          eq(marketplaceOffers.isFeatured, true),
+          gte(marketplaceOffers.validUntil, now)
+        )
+      )
+      .orderBy(desc(marketplaceOffers.createdAt))
+      .limit(6);
+    
+    return offers.map(offer => ({
+      ...offer,
+      facility: offer.facilityName ? {
+        id: offer.facilityId,
+        name: offer.facilityName,
+        rating: offer.facilityRating,
+      } : null,
+    }));
+  }),
+  
+  // إنشاء عرض جديد (لمقدمي الخدمات)
+  createOffer: protectedProcedure
+    .input(z.object({
+      title: z.string().min(3),
+      description: z.string().min(10),
+      originalPrice: z.number().positive(),
+      discountedPrice: z.number().positive(),
+      validUntil: z.date().optional(),
+      terms: z.string().optional(),
+    }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "فشل الاتصال بقاعدة البيانات" });
+      
+      // التحقق من أن المستخدم مقدم خدمة
+      const [user] = await db.select().from(users).where(eq(users.id, ctx.user.id)).limit(1);
+      if (!user || user.role !== "provider") {
+        throw new TRPCError({ code: "FORBIDDEN", message: "يجب أن تكون مقدم خدمة لإنشاء عروض" });
+      }
+      
+      // الحصول على المنشأة
+      const [facility] = await db.select().from(facilities).where(eq(facilities.ownerId, ctx.user.id)).limit(1);
+      if (!facility) {
+        throw new TRPCError({ code: "NOT_FOUND", message: "لم يتم العثور على منشأتك" });
+      }
+      
+      // التحقق من اشتراك سوق العروض
+      const [subscription] = await db
+        .select()
+        .from(marketplaceSubscriptions)
+        .where(
+          and(
+            eq(marketplaceSubscriptions.facilityId, facility.id),
+            eq(marketplaceSubscriptions.status, "active"),
+            gte(marketplaceSubscriptions.endDate, new Date())
+          )
+        )
+        .limit(1);
+      
+      if (!subscription) {
+        throw new TRPCError({ code: "FORBIDDEN", message: "يجب الاشتراك في سوق العروض لإنشاء عروض" });
+      }
+      
+      // إنشاء العرض
+      const result = await db.insert(marketplaceOffers).values({
+        userId: ctx.user.id,
+        facilityId: facility.id,
+        title: input.title,
+        description: input.description,
+        originalPrice: input.originalPrice.toString(),
+        discountedPrice: input.discountedPrice.toString(),
+        validFrom: new Date(),
+        validUntil: input.validUntil || new Date(Date.now() + 30 * 24 * 60 * 60 * 1000),
+        terms: input.terms,
+        isActive: true,
+        isFeatured: false,
+      });
+      
+      const insertId = result[0]?.insertId;
+      
+      return { success: true, message: "تم إنشاء العرض بنجاح", offerId: insertId };
+    }),
+  
+  // الحصول على عروض المنشأة
+  getMyOffers: protectedProcedure.query(async ({ ctx }) => {
+    const db = await getDb();
+    if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "فشل الاتصال بقاعدة البيانات" });
+    
+    const [facility] = await db.select().from(facilities).where(eq(facilities.ownerId, ctx.user.id)).limit(1);
+    if (!facility) {
+      return [];
+    }
+    
+    const offers = await db
+      .select()
+      .from(marketplaceOffers)
+      .where(eq(marketplaceOffers.facilityId, facility.id))
+      .orderBy(desc(marketplaceOffers.createdAt));
+    
+    return offers;
+  }),
+  
+  // التحقق من اشتراك سوق العروض
+  checkMarketplaceSubscription: protectedProcedure.query(async ({ ctx }) => {
+    const db = await getDb();
+    if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "فشل الاتصال بقاعدة البيانات" });
+    
+    const [facility] = await db.select().from(facilities).where(eq(facilities.ownerId, ctx.user.id)).limit(1);
+    if (!facility) {
+      return { hasSubscription: false, subscription: null };
+    }
+    
+    const [subscription] = await db
+      .select()
+      .from(marketplaceSubscriptions)
+      .where(eq(marketplaceSubscriptions.facilityId, facility.id))
+      .orderBy(desc(marketplaceSubscriptions.endDate))
+      .limit(1);
+    
+    if (!subscription) {
+      return { hasSubscription: false, subscription: null };
+    }
+    
+    const isActive = subscription.status === "active" && new Date(subscription.endDate) >= new Date();
+    
+    return {
+      hasSubscription: isActive,
+      subscription: {
+        ...subscription,
+        daysRemaining: isActive ? Math.ceil((new Date(subscription.endDate).getTime() - Date.now()) / (1000 * 60 * 60 * 24)) : 0,
+      },
+    };
+  }),
+  
+  // الاشتراك في سوق العروض
+  subscribeToMarketplace: protectedProcedure
+    .input(z.object({
+      planType: z.enum(["monthly", "quarterly", "yearly"]),
+    }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "فشل الاتصال بقاعدة البيانات" });
+      
+      const [facility] = await db.select().from(facilities).where(eq(facilities.ownerId, ctx.user.id)).limit(1);
+      if (!facility) {
+        throw new TRPCError({ code: "NOT_FOUND", message: "لم يتم العثور على منشأتك" });
+      }
+      
+      // حساب تاريخ الانتهاء والسعر
+      const now = new Date();
+      let endDate: Date;
+      let price: string;
+      
+      switch (input.planType) {
+        case "monthly":
+          endDate = new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000);
+          price = "99";
+          break;
+        case "quarterly":
+          endDate = new Date(now.getTime() + 90 * 24 * 60 * 60 * 1000);
+          price = "249";
+          break;
+        case "yearly":
+          endDate = new Date(now.getTime() + 365 * 24 * 60 * 60 * 1000);
+          price = "799";
+          break;
+      }
+      
+      // إنشاء الاشتراك (بانتظار الدفع)
+      const result = await db.insert(marketplaceSubscriptions).values({
+        userId: ctx.user.id,
+        facilityId: facility.id,
+        price,
+        startDate: new Date(),
+        endDate,
+        status: "pending",
+        autoRenew: false,
+      });
+      
+      const insertId = result[0]?.insertId;
+      
+      return { 
+        success: true, 
+        message: "تم إنشاء طلب الاشتراك، يرجى إتمام الدفع",
+        subscriptionId: insertId,
+      };
+    }),
+});
