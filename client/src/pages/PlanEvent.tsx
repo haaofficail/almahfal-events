@@ -14,6 +14,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/contexts/ToastContext";
+import { SmartTips } from "@/components/SmartTips";
 
 // أيقونات القوالب
 const templateIcons: Record<string, any> = {
@@ -409,6 +410,25 @@ export default function PlanEvent() {
                   </button>
                 </Link>
               </div>
+            </div>
+          )}
+
+          {/* نصائح ذكية */}
+          {selectedTemplateId && (
+            <div className="mb-6">
+              <SmartTips 
+                categories={[
+                  selectedTemplate?.name?.includes("زفاف") ? "wedding" : 
+                  selectedTemplate?.name?.includes("تخرج") ? "graduation" : "planning",
+                  "budget"
+                ]}
+                context={{
+                  budgetExceeded: estimatedCost > budget,
+                  eventType: selectedTemplate?.name
+                }}
+                variant="banner"
+                maxTips={2}
+              />
             </div>
           )}
 

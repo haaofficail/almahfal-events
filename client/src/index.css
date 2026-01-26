@@ -94,6 +94,16 @@
   --chart-3: oklch(0.28 0.15 15); /* عنابي غامق */
   --chart-4: oklch(0.55 0.08 15); /* وردي */
   --chart-5: oklch(0.75 0.04 15); /* وردي فاتح */
+  
+  /* ألوان الحالة (Functional Status Colors) */
+  --status-success: oklch(0.65 0.18 145); /* أخضر - متاح / مؤكد */
+  --status-success-bg: oklch(0.95 0.05 145); /* خلفية أخضر فاتح */
+  --status-error: oklch(0.55 0.22 25); /* أحمر - غير متاح / مرفوض */
+  --status-error-bg: oklch(0.95 0.05 25); /* خلفية أحمر فاتح */
+  --status-warning: oklch(0.75 0.15 85); /* أصفر/برتقالي - قيد المراجعة */
+  --status-warning-bg: oklch(0.97 0.05 85); /* خلفية أصفر فاتح */
+  --status-info: oklch(0.55 0.15 250); /* أزرق - معلومة / إرشاد */
+  --status-info-bg: oklch(0.95 0.05 250); /* خلفية أزرق فاتح */
 }
 
 .dark {
@@ -205,6 +215,36 @@
   /* مساحات تنفس */
   .section-spacing {
     @apply py-16 md:py-24;
+  }
+  
+  /* ألوان الحالة */
+  .status-success {
+    color: var(--status-success);
+    background-color: var(--status-success-bg);
+  }
+  .status-error {
+    color: var(--status-error);
+    background-color: var(--status-error-bg);
+  }
+  .status-warning {
+    color: var(--status-warning);
+    background-color: var(--status-warning-bg);
+  }
+  .status-info {
+    color: var(--status-info);
+    background-color: var(--status-info-bg);
+  }
+  
+  /* بطاقات الدعوة */
+  .invitation-card {
+    @apply relative bg-card rounded-xl border border-border shadow-sm overflow-hidden;
+    @apply transition-all duration-300 hover:shadow-lg hover:border-primary/20;
+  }
+  .invitation-card-header {
+    @apply p-4 border-b border-border bg-gradient-to-l from-primary/5 to-transparent;
+  }
+  .invitation-card-body {
+    @apply p-4 space-y-3;
   }
   
   /* نص متدرج */
