@@ -24,6 +24,8 @@ import { locationsRouter, eventShareRouter } from "./routers-locations";
 import { suggestionsRouter } from "./routers-suggestions";
 import { pricingRouter } from "./routers-pricing";
 import { customAuthRouter } from "./routers-auth-custom";
+import { vendorRouter } from "./routers-vendor";
+import { vendorNotificationsRouter } from "./routers-vendor-notifications";
 
 // Admin procedure - يتحقق من أن المستخدم مسؤول
 const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
@@ -697,6 +699,10 @@ export const appRouter = router({
 
   // Pricing router (الأسعار المرنة)
   pricing: pricingRouter,
+
+  // Vendor router (لوحة المورد)
+  vendor: vendorRouter,
+  vendorNotifications: vendorNotificationsRouter,
 });
 
 export type AppRouter = typeof appRouter;

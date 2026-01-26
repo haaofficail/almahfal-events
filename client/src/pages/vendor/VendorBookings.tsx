@@ -1,14 +1,16 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
+import { trpc } from "@/lib/trpc";
 import { 
   Home, Users, Plus, Calendar, MoreHorizontal, 
   Search, Filter, Clock, CheckCircle2, XCircle,
   ArrowLeft, Phone, ChevronDown, Check, X,
-  Play, AlertCircle
+  Play, AlertCircle, Loader2
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { toArabicNumber } from "@/lib/arabicNumbers";
+import { useToast } from "@/contexts/ToastContext";
 
 // مكون التنقل السفلي
 function BottomNav() {
@@ -69,14 +71,27 @@ const bookingStatuses = [
   { id: 'cancelled', label: 'ملغي', color: 'bg-red-100 text-red-700', icon: XCircle },
 ];
 
+// تنسيق التاريخ
+function formatDate(dateValue: any) {
+  if (!dateValue) return '';
+  const date = new Date(typeof dateValue === 'number' ? dateValue : dateValue);
+  return date.toLocaleDateString('ar-SA', { day: 'numeric', month: 'long', year: 'numeric' });
+}
+
+function formatTime(dateValue: any) {
+  if (!dateValue) return '';
+  const date = new Date(typeof dateValue === 'number' ? dateValue : dateValue);
+  return date.toLocaleTimeString('ar-SA', { hour: 'numeric', minute: '2-digit', hour12: true });
+}
+
 // مكون بطاقة الحجز
-function BookingCard({ booking, onAccept, onReject, onUpdateStatus }: { 
+function BookingCard({ booking, onAccept, onReject, onUpdateStatus, isUpdating }: { 
   booking: any; 
   onAccept: () => void;
   onReject: () => void;
   onUpdateStatus: (status: string) => void;
+  isUpdating: boolean;
 }) {
-  const [showActions, setShowActions] = useState(false);
   const status = bookingStatuses.find(s => s.id === booking.status);
   
   return (
@@ -96,14 +111,16 @@ function BookingCard({ booking, onAccept, onReject, onUpdateStatus }: {
         {/* معلومات العميل */}
         <div className="flex items-center gap-3 mt-3">
           <div className="w-10 h-10 rounded-full bg-[#8B1538]/10 flex items-center justify-center">
-            <span className="text-[#8B1538] font-bold">{booking.customerName.charAt(0)}</span>
+            <span className="text-[#8B1538] font-bold">{booking.customerName?.charAt(0) || '؟'}</span>
           </div>
           <div className="flex-1">
             <p className="font-medium text-[#1A1A1A]">{booking.customerName}</p>
-            <div className="flex items-center gap-1 text-sm text-gray-500">
-              <Phone className="w-3 h-3" />
-              <span dir="ltr">{booking.customerPhone}</span>
-            </div>
+            {booking.customerPhone && (
+              <div className="flex items-center gap-1 text-sm text-gray-500">
+                <Phone className="w-3 h-3" />
+                <span dir="ltr">{booking.customerPhone}</span>
+              </div>
+            )}
           </div>
         </div>
       </div>
@@ -113,19 +130,21 @@ function BookingCard({ booking, onAccept, onReject, onUpdateStatus }: {
         <div className="grid grid-cols-2 gap-4 text-sm">
           <div>
             <span className="text-gray-500">التاريخ</span>
-            <p className="font-medium text-[#1A1A1A]">{booking.date}</p>
+            <p className="font-medium text-[#1A1A1A]">{formatDate(booking.startDate)}</p>
           </div>
           <div>
             <span className="text-gray-500">الوقت</span>
-            <p className="font-medium text-[#1A1A1A]">{booking.time}</p>
+            <p className="font-medium text-[#1A1A1A]">{formatTime(booking.startDate)}</p>
           </div>
           <div>
             <span className="text-gray-500">المبلغ</span>
-            <p className="font-bold text-[#8B1538]">{toArabicNumber(booking.amount)} ر.س</p>
+            <p className="font-bold text-[#8B1538]">{toArabicNumber(parseFloat(booking.totalPrice || '0'))} ر.س</p>
           </div>
           <div>
-            <span className="text-gray-500">مقدم الخدمة</span>
-            <p className="font-medium text-[#1A1A1A]">{booking.provider}</p>
+            <span className="text-gray-500">حالة الدفع</span>
+            <p className={`font-medium ${booking.paymentStatus === 'paid' ? 'text-green-600' : 'text-amber-600'}`}>
+              {booking.paymentStatus === 'paid' ? 'مدفوع' : 'غير مدفوع'}
+            </p>
           </div>
         </div>
 
@@ -144,13 +163,19 @@ function BookingCard({ booking, onAccept, onReject, onUpdateStatus }: {
           <div className="flex gap-3">
             <Button 
               onClick={onAccept}
+              disabled={isUpdating}
               className="flex-1 bg-green-600 hover:bg-green-700 rounded-xl"
             >
-              <Check className="w-4 h-4 ml-1" />
-              قبول
+              {isUpdating ? <Loader2 className="w-4 h-4 animate-spin" /> : (
+                <>
+                  <Check className="w-4 h-4 ml-1" />
+                  قبول
+                </>
+              )}
             </Button>
             <Button 
               onClick={onReject}
+              disabled={isUpdating}
               variant="outline"
               className="flex-1 border-red-200 text-red-600 hover:bg-red-50 rounded-xl"
             >
@@ -161,18 +186,28 @@ function BookingCard({ booking, onAccept, onReject, onUpdateStatus }: {
         ) : booking.status === 'confirmed' ? (
           <Button 
             onClick={() => onUpdateStatus('in_progress')}
+            disabled={isUpdating}
             className="w-full bg-purple-600 hover:bg-purple-700 rounded-xl"
           >
-            <Play className="w-4 h-4 ml-1" />
-            بدء التنفيذ
+            {isUpdating ? <Loader2 className="w-4 h-4 animate-spin" /> : (
+              <>
+                <Play className="w-4 h-4 ml-1" />
+                بدء التنفيذ
+              </>
+            )}
           </Button>
         ) : booking.status === 'in_progress' ? (
           <Button 
             onClick={() => onUpdateStatus('completed')}
+            disabled={isUpdating}
             className="w-full bg-green-600 hover:bg-green-700 rounded-xl"
           >
-            <CheckCircle2 className="w-4 h-4 ml-1" />
-            إتمام الحجز
+            {isUpdating ? <Loader2 className="w-4 h-4 animate-spin" /> : (
+              <>
+                <CheckCircle2 className="w-4 h-4 ml-1" />
+                إتمام الحجز
+              </>
+            )}
           </Button>
         ) : (
           <Link href={`/vendor/bookings/${booking.id}`}>
@@ -187,105 +222,61 @@ function BookingCard({ booking, onAccept, onReject, onUpdateStatus }: {
 }
 
 export default function VendorBookings() {
+  const toast = useToast();
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedStatus, setSelectedStatus] = useState("all");
+  const [currentPage, setCurrentPage] = useState(1);
+  const [updatingId, setUpdatingId] = useState<number | null>(null);
   
-  // بيانات تجريبية للحجوزات
-  const [bookings, setBookings] = useState([
-    { 
-      id: 1001, 
-      serviceName: 'استقبال مواليد - تصميم منزلي', 
-      customerName: 'أحمد محمد العمري', 
-      customerPhone: '+966 50 123 4567',
-      status: 'pending', 
-      date: '٢٦ يناير ٢٠٢٦', 
-      time: '٤:٠٠ م',
-      amount: 800,
-      provider: 'القيروان أحمد',
-      notes: 'أرجو التواصل قبل الموعد بساعة'
+  const utils = trpc.useUtils();
+  
+  // جلب الحجوزات من قاعدة البيانات
+  const { data: bookingsData, isLoading } = trpc.vendor.getBookings.useQuery({
+    status: selectedStatus as any,
+    search: searchQuery || undefined,
+    limit: 20,
+    page: currentPage
+  });
+
+  // mutation لتحديث حالة الحجز
+  const updateStatusMutation = trpc.vendor.updateBookingStatus.useMutation({
+    onSuccess: () => {
+      utils.vendor.getBookings.invalidate();
+      utils.vendor.getStats.invalidate();
+      toast.success("تم التحديث", "تم تحديث حالة الحجز بنجاح");
+      setUpdatingId(null);
     },
-    { 
-      id: 1002, 
-      serviceName: 'تصوير حفل زفاف', 
-      customerName: 'سارة علي السعيد', 
-      customerPhone: '+966 55 987 6543',
-      status: 'confirmed', 
-      date: '٢٨ يناير ٢٠٢٦', 
-      time: '٧:٠٠ م',
-      amount: 3500,
-      provider: 'خالد - شرق الرياض',
-      notes: ''
-    },
-    { 
-      id: 1003, 
-      serviceName: 'قاعة احتفالات VIP', 
-      customerName: 'خالد عبدالله الفهد', 
-      customerPhone: '+966 54 456 7890',
-      status: 'in_progress', 
-      date: '٢٥ يناير ٢٠٢٦', 
-      time: '٦:٠٠ م',
-      amount: 5000,
-      provider: 'صهيب',
-      notes: 'نحتاج تنسيق زهور إضافي'
-    },
-    { 
-      id: 1004, 
-      serviceName: 'تنسيق زهور', 
-      customerName: 'نورة سعد القحطاني', 
-      customerPhone: '+966 56 321 0987',
-      status: 'completed', 
-      date: '٢٠ يناير ٢٠٢٦', 
-      time: '٢:٠٠ م',
-      amount: 1200,
-      provider: 'خيمة شعبية',
-      notes: ''
-    },
-    { 
-      id: 1005, 
-      serviceName: 'حفل تخرج', 
-      customerName: 'محمد فهد الدوسري', 
-      customerPhone: '+966 59 654 3210',
-      status: 'cancelled', 
-      date: '١٥ يناير ٢٠٢٦', 
-      time: '٥:٠٠ م',
-      amount: 2500,
-      provider: 'عبدالعزيز القيروان كامب',
-      notes: 'تم الإلغاء بسبب ظروف طارئة'
-    },
-  ]);
+    onError: (error) => {
+      toast.error("خطأ", error.message || "حدث خطأ أثناء تحديث الحجز");
+      setUpdatingId(null);
+    }
+  });
 
   const handleAccept = (id: number) => {
-    setBookings(prev => prev.map(b => 
-      b.id === id ? { ...b, status: 'confirmed' } : b
-    ));
+    setUpdatingId(id);
+    updateStatusMutation.mutate({ bookingId: id, status: 'confirmed' });
   };
 
   const handleReject = (id: number) => {
-    setBookings(prev => prev.map(b => 
-      b.id === id ? { ...b, status: 'cancelled' } : b
-    ));
+    setUpdatingId(id);
+    updateStatusMutation.mutate({ bookingId: id, status: 'cancelled' });
   };
 
   const handleUpdateStatus = (id: number, status: string) => {
-    setBookings(prev => prev.map(b => 
-      b.id === id ? { ...b, status } : b
-    ));
+    setUpdatingId(id);
+    updateStatusMutation.mutate({ bookingId: id, status: status as any });
   };
 
-  const filteredBookings = bookings.filter(b => {
-    const matchesSearch = b.serviceName.includes(searchQuery) || 
-      b.customerName.includes(searchQuery) ||
-      b.id.toString().includes(searchQuery);
-    const matchesStatus = selectedStatus === 'all' || b.status === selectedStatus;
-    return matchesSearch && matchesStatus;
-  });
-
-  // إحصائيات سريعة
+  const bookings = bookingsData?.bookings || [];
+  // حساب الإحصائيات من البيانات
+  const allBookings = bookingsData?.bookings || [];
   const stats = {
-    pending: bookings.filter(b => b.status === 'pending').length,
-    confirmed: bookings.filter(b => b.status === 'confirmed').length,
-    in_progress: bookings.filter(b => b.status === 'in_progress').length,
-    completed: bookings.filter(b => b.status === 'completed').length,
+    pending: allBookings.filter((b: any) => b.status === 'pending').length,
+    confirmed: allBookings.filter((b: any) => b.status === 'confirmed').length,
+    in_progress: allBookings.filter((b: any) => b.status === 'in_progress').length,
+    completed: allBookings.filter((b: any) => b.status === 'completed').length,
+    cancelled: allBookings.filter((b: any) => b.status === 'cancelled').length,
+    total: bookingsData?.total || 0
   };
 
   return (
@@ -318,7 +309,10 @@ export default function VendorBookings() {
             {bookingStatuses.map((status) => (
               <button
                 key={status.id}
-                onClick={() => setSelectedStatus(status.id)}
+                onClick={() => {
+                  setSelectedStatus(status.id);
+                  setCurrentPage(1);
+                }}
                 className={`
                   px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all
                   ${selectedStatus === status.id 
@@ -329,7 +323,7 @@ export default function VendorBookings() {
                 {status.label}
                 {status.id !== 'all' && (
                   <span className="mr-1">
-                    ({toArabicNumber(bookings.filter(b => b.status === status.id).length)})
+                    ({toArabicNumber((stats as any)[status.id] || 0)})
                   </span>
                 )}
               </button>
@@ -361,21 +355,66 @@ export default function VendorBookings() {
 
         {/* قائمة الحجوزات */}
         <div className="space-y-4">
-          {filteredBookings.length === 0 ? (
+          {isLoading ? (
+            // Skeleton loading
+            Array(3).fill(0).map((_, i) => (
+              <div key={i} className="bg-white rounded-xl p-4 shadow-sm animate-pulse">
+                <div className="h-5 bg-gray-200 rounded w-1/2 mb-3" />
+                <div className="h-4 bg-gray-100 rounded w-1/3 mb-2" />
+                <div className="h-10 bg-gray-100 rounded w-full" />
+              </div>
+            ))
+          ) : bookings.length === 0 ? (
             <div className="text-center py-12">
               <Calendar className="w-16 h-16 mx-auto text-gray-300 mb-4" />
               <p className="text-gray-500">لا توجد حجوزات</p>
+              {selectedStatus !== 'all' && (
+                <button 
+                  onClick={() => setSelectedStatus('all')}
+                  className="mt-2 text-[#8B1538] text-sm"
+                >
+                  عرض جميع الحجوزات
+                </button>
+              )}
             </div>
           ) : (
-            filteredBookings.map((booking) => (
-              <BookingCard 
-                key={booking.id} 
-                booking={booking}
-                onAccept={() => handleAccept(booking.id)}
-                onReject={() => handleReject(booking.id)}
-                onUpdateStatus={(status) => handleUpdateStatus(booking.id, status)}
-              />
-            ))
+            <>
+              {bookings.map((booking: any) => (
+                <BookingCard 
+                  key={booking.id} 
+                  booking={booking}
+                  onAccept={() => handleAccept(booking.id)}
+                  onReject={() => handleReject(booking.id)}
+                  onUpdateStatus={(status) => handleUpdateStatus(booking.id, status)}
+                  isUpdating={updatingId === booking.id}
+                />
+              ))}
+              
+              {/* Pagination */}
+              {bookingsData && bookingsData.pages > 1 && (
+                <div className="flex justify-center gap-2 mt-6">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    disabled={currentPage === 1}
+                    onClick={() => setCurrentPage(p => p - 1)}
+                  >
+                    السابق
+                  </Button>
+                  <span className="px-4 py-2 text-sm">
+                    {toArabicNumber(currentPage)} / {toArabicNumber(bookingsData.pages)}
+                  </span>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    disabled={currentPage === bookingsData.pages}
+                    onClick={() => setCurrentPage(p => p + 1)}
+                  >
+                    التالي
+                  </Button>
+                </div>
+              )}
+            </>
           )}
         </div>
       </main>

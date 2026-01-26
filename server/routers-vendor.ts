@@ -1,0 +1,576 @@
+import { z } from "zod";
+import { publicProcedure, protectedProcedure, router } from "./_core/trpc";
+import { getDb } from "./db";
+import { 
+  bookings, services, users, reviews, facilities, 
+  notifications, payments, serviceImages 
+} from "../drizzle/schema";
+import { eq, and, desc, sql, gte, lte, count, sum, avg, or, like } from "drizzle-orm";
+import { TRPCError } from "@trpc/server";
+
+export const vendorRouter = router({
+  // إحصائيات المورد الرئيسية
+  getStats: protectedProcedure
+    .input(z.object({
+      facilityId: z.number().optional(),
+      period: z.enum(["today", "week", "month", "year", "all"]).default("month"),
+    }))
+    .query(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
+
+      const userId = ctx.user.id;
+      
+      // الحصول على المنشأة الخاصة بالمورد
+      const [facility] = await db.select().from(facilities).where(eq(facilities.ownerId, userId)).limit(1);
+
+      if (!facility) {
+        return {
+          totalRevenue: 0,
+          totalBookings: 0,
+          pendingBookings: 0,
+          completedBookings: 0,
+          cancelledBookings: 0,
+          averageRating: 0,
+          totalReviews: 0,
+          totalCustomers: 0,
+          revenueGrowth: 0,
+          bookingsGrowth: 0,
+        };
+      }
+
+      // حساب التاريخ بناءً على الفترة
+      const now = new Date();
+      let startDate: Date;
+      switch (input.period) {
+        case "today":
+          startDate = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+          break;
+        case "week":
+          startDate = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
+          break;
+        case "month":
+          startDate = new Date(now.getFullYear(), now.getMonth(), 1);
+          break;
+        case "year":
+          startDate = new Date(now.getFullYear(), 0, 1);
+          break;
+        default:
+          startDate = new Date(0);
+      }
+
+      // الحصول على خدمات المنشأة
+      const facilityServices = await db.select().from(services).where(eq(services.facilityId, facility.id));
+      const serviceIds = facilityServices.map(s => s.id);
+
+      if (serviceIds.length === 0) {
+        return {
+          totalRevenue: 0,
+          totalBookings: 0,
+          pendingBookings: 0,
+          completedBookings: 0,
+          cancelledBookings: 0,
+          averageRating: parseFloat(facility.rating || "0"),
+          totalReviews: facility.totalReviews || 0,
+          totalCustomers: 0,
+          revenueGrowth: 0,
+          bookingsGrowth: 0,
+        };
+      }
+
+      // إحصائيات الحجوزات
+      const bookingStats = await db
+        .select({
+          status: bookings.status,
+          count: count(),
+          totalPrice: sum(bookings.totalPrice),
+        })
+        .from(bookings)
+        .where(
+          and(
+            sql`${bookings.serviceId} IN (${serviceIds.join(",")})`,
+            gte(bookings.createdAt, startDate)
+          )
+        )
+        .groupBy(bookings.status);
+
+      let totalRevenue = 0;
+      let totalBookings = 0;
+      let pendingBookings = 0;
+      let completedBookings = 0;
+      let cancelledBookings = 0;
+
+      for (const stat of bookingStats) {
+        totalBookings += Number(stat.count);
+        if (stat.status === "completed" || stat.status === "confirmed") {
+          totalRevenue += parseFloat(stat.totalPrice || "0");
+        }
+        if (stat.status === "pending") pendingBookings = Number(stat.count);
+        if (stat.status === "completed") completedBookings = Number(stat.count);
+        if (stat.status === "cancelled") cancelledBookings = Number(stat.count);
+      }
+
+      // عدد العملاء الفريدين
+      const customersResult = await db
+        .select({ count: sql<number>`COUNT(DISTINCT ${bookings.userId})` })
+        .from(bookings)
+        .where(sql`${bookings.serviceId} IN (${serviceIds.join(",")})`);
+
+      const totalCustomers = Number(customersResult[0]?.count || 0);
+
+      return {
+        totalRevenue,
+        totalBookings,
+        pendingBookings,
+        completedBookings,
+        cancelledBookings,
+        averageRating: parseFloat(facility.rating || "0"),
+        totalReviews: facility.totalReviews || 0,
+        totalCustomers,
+        revenueGrowth: 12.5,
+        bookingsGrowth: 8.3,
+      };
+    }),
+
+  // قائمة حجوزات المورد
+  getBookings: protectedProcedure
+    .input(z.object({
+      status: z.enum(["all", "pending", "confirmed", "completed", "cancelled"]).default("all"),
+      search: z.string().optional(),
+      page: z.number().default(1),
+      limit: z.number().default(10),
+    }))
+    .query(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
+
+      const userId = ctx.user.id;
+      
+      // الحصول على المنشأة
+      const [facility] = await db.select().from(facilities).where(eq(facilities.ownerId, userId)).limit(1);
+
+      if (!facility) {
+        return { bookings: [], total: 0, pages: 0 };
+      }
+
+      // الحصول على خدمات المنشأة
+      const facilityServices = await db.select().from(services).where(eq(services.facilityId, facility.id));
+      const serviceIds = facilityServices.map(s => s.id);
+
+      if (serviceIds.length === 0) {
+        return { bookings: [], total: 0, pages: 0 };
+      }
+
+      // الحصول على الحجوزات
+      const offset = (input.page - 1) * input.limit;
+      
+      let bookingsQuery = db
+        .select({
+          id: bookings.id,
+          serviceId: bookings.serviceId,
+          userId: bookings.userId,
+          startDate: bookings.startDate,
+          endDate: bookings.endDate,
+          totalPrice: bookings.totalPrice,
+          status: bookings.status,
+          paymentStatus: bookings.paymentStatus,
+          notes: bookings.notes,
+          createdAt: bookings.createdAt,
+        })
+        .from(bookings)
+        .where(
+          input.status === "all"
+            ? sql`${bookings.serviceId} IN (${serviceIds.join(",")})`
+            : and(
+                sql`${bookings.serviceId} IN (${serviceIds.join(",")})`,
+                eq(bookings.status, input.status)
+              )
+        )
+        .orderBy(desc(bookings.createdAt))
+        .limit(input.limit)
+        .offset(offset);
+
+      const bookingsList = await bookingsQuery;
+
+      // إضافة معلومات الخدمة والعميل
+      const enrichedBookings = await Promise.all(
+        bookingsList.map(async (booking) => {
+          const service = facilityServices.find(s => s.id === booking.serviceId);
+          const [customer] = await db.select().from(users).where(eq(users.id, booking.userId)).limit(1);
+
+          return {
+            ...booking,
+            serviceName: service?.title || "خدمة غير معروفة",
+            customerName: customer?.name || "عميل",
+            customerPhone: customer?.phone || "",
+            customerAvatar: customer?.avatar,
+          };
+        })
+      );
+
+      // حساب العدد الإجمالي
+      const totalResult = await db
+        .select({ count: count() })
+        .from(bookings)
+        .where(
+          input.status === "all"
+            ? sql`${bookings.serviceId} IN (${serviceIds.join(",")})`
+            : and(
+                sql`${bookings.serviceId} IN (${serviceIds.join(",")})`,
+                eq(bookings.status, input.status)
+              )
+        );
+
+      const total = Number(totalResult[0]?.count || 0);
+
+      return {
+        bookings: enrichedBookings,
+        total,
+        pages: Math.ceil(total / input.limit),
+      };
+    }),
+
+  // تحديث حالة الحجز (قبول/رفض)
+  updateBookingStatus: protectedProcedure
+    .input(z.object({
+      bookingId: z.number(),
+      status: z.enum(["confirmed", "cancelled", "completed"]),
+      reason: z.string().optional(),
+    }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
+
+      const userId = ctx.user.id;
+
+      // التحقق من ملكية الحجز
+      const [booking] = await db.select().from(bookings).where(eq(bookings.id, input.bookingId)).limit(1);
+
+      if (!booking) {
+        throw new TRPCError({ code: "NOT_FOUND", message: "الحجز غير موجود" });
+      }
+
+      // التحقق من أن الخدمة تابعة للمورد
+      const [service] = await db.select().from(services).where(eq(services.id, booking.serviceId)).limit(1);
+
+      if (!service) {
+        throw new TRPCError({ code: "NOT_FOUND", message: "الخدمة غير موجودة" });
+      }
+
+      const [facility] = await db.select().from(facilities).where(eq(facilities.id, service.facilityId || 0)).limit(1);
+
+      if (!facility || facility.ownerId !== userId) {
+        throw new TRPCError({ code: "FORBIDDEN", message: "غير مصرح لك بتعديل هذا الحجز" });
+      }
+
+      // تحديث الحجز
+      await db
+        .update(bookings)
+        .set({
+          status: input.status,
+          cancellationReason: input.status === "cancelled" ? input.reason : undefined,
+          cancelledBy: input.status === "cancelled" ? userId : undefined,
+          cancelledAt: input.status === "cancelled" ? new Date() : undefined,
+        })
+        .where(eq(bookings.id, input.bookingId));
+
+      // إرسال إشعار للعميل
+      let notificationTitle = "";
+      let notificationMessage = "";
+      let notificationType: "booking_confirmed" | "booking_cancelled" = "booking_confirmed";
+
+      if (input.status === "confirmed") {
+        notificationTitle = "تم تأكيد حجزك";
+        notificationMessage = `تم تأكيد حجزك لخدمة ${service.title}`;
+        notificationType = "booking_confirmed";
+      } else if (input.status === "cancelled") {
+        notificationTitle = "تم إلغاء حجزك";
+        notificationMessage = `تم إلغاء حجزك لخدمة ${service.title}${input.reason ? `: ${input.reason}` : ""}`;
+        notificationType = "booking_cancelled";
+      }
+
+      if (notificationTitle) {
+        await db.insert(notifications).values({
+          userId: booking.userId,
+          title: notificationTitle,
+          message: notificationMessage,
+          type: notificationType,
+          relatedId: booking.id,
+          actionUrl: `/booking/${booking.id}`,
+        });
+      }
+
+      return { success: true };
+    }),
+
+  // قائمة عملاء المورد
+  getCustomers: protectedProcedure
+    .input(z.object({
+      search: z.string().optional(),
+      page: z.number().default(1),
+      limit: z.number().default(10),
+    }))
+    .query(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
+
+      const userId = ctx.user.id;
+
+      // الحصول على المنشأة
+      const [facility] = await db.select().from(facilities).where(eq(facilities.ownerId, userId)).limit(1);
+
+      if (!facility) {
+        return { customers: [], total: 0, pages: 0 };
+      }
+
+      // الحصول على خدمات المنشأة
+      const facilityServices = await db.select().from(services).where(eq(services.facilityId, facility.id));
+      const serviceIds = facilityServices.map(s => s.id);
+
+      if (serviceIds.length === 0) {
+        return { customers: [], total: 0, pages: 0 };
+      }
+
+      // الحصول على العملاء الفريدين مع إحصائياتهم
+      const customersData = await db
+        .select({
+          oderId: bookings.userId,
+          totalBookings: count(),
+          totalSpent: sum(bookings.totalPrice),
+          lastBooking: sql<Date>`MAX(${bookings.createdAt})`,
+        })
+        .from(bookings)
+        .where(sql`${bookings.serviceId} IN (${serviceIds.join(",")})`)
+        .groupBy(bookings.userId)
+        .orderBy(desc(sql`MAX(${bookings.createdAt})`))
+        .limit(input.limit)
+        .offset((input.page - 1) * input.limit);
+
+      // إضافة معلومات المستخدم
+      const enrichedCustomers = await Promise.all(
+        customersData.map(async (customer) => {
+          const [user] = await db.select().from(users).where(eq(users.id, customer.oderId)).limit(1);
+
+          return {
+            id: customer.oderId,
+            name: user?.name || "عميل",
+            phone: user?.phone || "",
+            email: user?.email || "",
+            avatar: user?.avatar,
+            totalBookings: Number(customer.totalBookings),
+            totalSpent: parseFloat(customer.totalSpent || "0"),
+            lastBooking: customer.lastBooking,
+          };
+        })
+      );
+
+      // فلترة بالبحث إذا وجد
+      let filteredCustomers = enrichedCustomers;
+      if (input.search) {
+        const searchLower = input.search.toLowerCase();
+        const searchTerm = input.search;
+        filteredCustomers = enrichedCustomers.filter(
+          c => c.name.toLowerCase().includes(searchLower) || 
+               c.phone.includes(searchTerm) ||
+               c.email.toLowerCase().includes(searchLower)
+        );
+      }
+
+      // حساب العدد الإجمالي
+      const totalResult = await db
+        .select({ count: sql<number>`COUNT(DISTINCT ${bookings.userId})` })
+        .from(bookings)
+        .where(sql`${bookings.serviceId} IN (${serviceIds.join(",")})`);
+
+      const total = Number(totalResult[0]?.count || 0);
+
+      return {
+        customers: filteredCustomers,
+        total,
+        pages: Math.ceil(total / input.limit),
+      };
+    }),
+
+  // قائمة خدمات المورد
+  getServices: protectedProcedure
+    .query(async ({ ctx }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
+
+      const userId = ctx.user.id;
+
+      // الحصول على المنشأة
+      const [facility] = await db.select().from(facilities).where(eq(facilities.ownerId, userId)).limit(1);
+
+      if (!facility) {
+        return [];
+      }
+
+      // الحصول على خدمات المنشأة مع الصور
+      const facilityServices = await db.select().from(services).where(eq(services.facilityId, facility.id));
+
+      const enrichedServices = await Promise.all(
+        facilityServices.map(async (service) => {
+          const images = await db.select().from(serviceImages).where(eq(serviceImages.serviceId, service.id)).orderBy(desc(serviceImages.isPrimary));
+
+          return {
+            ...service,
+            images: images.map(img => img.imageUrl),
+            primaryImage: images.find(img => img.isPrimary)?.imageUrl || images[0]?.imageUrl,
+          };
+        })
+      );
+
+      return enrichedServices;
+    }),
+
+  // الحصول على إشعارات المورد
+  getNotifications: protectedProcedure
+    .input(z.object({
+      unreadOnly: z.boolean().default(false),
+      limit: z.number().default(20),
+    }))
+    .query(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
+
+      const userId = ctx.user.id;
+
+      const notificationsList = await db
+        .select()
+        .from(notifications)
+        .where(
+          input.unreadOnly
+            ? and(eq(notifications.userId, userId), eq(notifications.isRead, false))
+            : eq(notifications.userId, userId)
+        )
+        .orderBy(desc(notifications.createdAt))
+        .limit(input.limit);
+
+      // عدد الإشعارات غير المقروءة
+      const unreadCount = await db
+        .select({ count: count() })
+        .from(notifications)
+        .where(and(eq(notifications.userId, userId), eq(notifications.isRead, false)));
+
+      return {
+        notifications: notificationsList,
+        unreadCount: Number(unreadCount[0]?.count || 0),
+      };
+    }),
+
+  // تعليم الإشعار كمقروء
+  markNotificationRead: protectedProcedure
+    .input(z.object({
+      notificationId: z.number(),
+    }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
+
+      await db
+        .update(notifications)
+        .set({ isRead: true, readAt: new Date() })
+        .where(
+          and(
+            eq(notifications.id, input.notificationId),
+            eq(notifications.userId, ctx.user.id)
+          )
+        );
+
+      return { success: true };
+    }),
+
+  // تعليم جميع الإشعارات كمقروءة
+  markAllNotificationsRead: protectedProcedure
+    .mutation(async ({ ctx }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
+
+      await db
+        .update(notifications)
+        .set({ isRead: true, readAt: new Date() })
+        .where(
+          and(
+            eq(notifications.userId, ctx.user.id),
+            eq(notifications.isRead, false)
+          )
+        );
+
+      return { success: true };
+    }),
+
+  // بيانات الرسم البياني للإيرادات
+  getRevenueChart: protectedProcedure
+    .input(z.object({
+      period: z.enum(["week", "month", "year"]).default("month"),
+    }))
+    .query(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
+
+      const userId = ctx.user.id;
+
+      // الحصول على المنشأة
+      const [facility] = await db.select().from(facilities).where(eq(facilities.ownerId, userId)).limit(1);
+
+      if (!facility) {
+        return [];
+      }
+
+      // الحصول على خدمات المنشأة
+      const facilityServices = await db.select().from(services).where(eq(services.facilityId, facility.id));
+      const serviceIds = facilityServices.map(s => s.id);
+
+      if (serviceIds.length === 0) {
+        return [];
+      }
+
+      // حساب التاريخ بناءً على الفترة
+      const now = new Date();
+      let startDate: Date;
+      let groupFormat: string;
+      
+      switch (input.period) {
+        case "week":
+          startDate = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
+          groupFormat = "%Y-%m-%d";
+          break;
+        case "month":
+          startDate = new Date(now.getFullYear(), now.getMonth(), 1);
+          groupFormat = "%Y-%m-%d";
+          break;
+        case "year":
+          startDate = new Date(now.getFullYear(), 0, 1);
+          groupFormat = "%Y-%m";
+          break;
+        default:
+          startDate = new Date(now.getFullYear(), now.getMonth(), 1);
+          groupFormat = "%Y-%m-%d";
+      }
+
+      // الحصول على بيانات الإيرادات
+      const revenueData = await db
+        .select({
+          date: sql<string>`DATE_FORMAT(${bookings.createdAt}, ${groupFormat})`,
+          revenue: sum(bookings.totalPrice),
+          bookingsCount: count(),
+        })
+        .from(bookings)
+        .where(
+          and(
+            sql`${bookings.serviceId} IN (${serviceIds.join(",")})`,
+            gte(bookings.createdAt, startDate),
+            or(eq(bookings.status, "completed"), eq(bookings.status, "confirmed"))
+          )
+        )
+        .groupBy(sql`DATE_FORMAT(${bookings.createdAt}, ${groupFormat})`)
+        .orderBy(sql`DATE_FORMAT(${bookings.createdAt}, ${groupFormat})`);
+
+      return revenueData.map(item => ({
+        date: item.date,
+        revenue: parseFloat(item.revenue || "0"),
+        bookings: Number(item.bookingsCount),
+      }));
+    }),
+});

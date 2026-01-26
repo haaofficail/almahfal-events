@@ -5,7 +5,7 @@ import {
   Home, Users, Plus, Calendar, MoreHorizontal, 
   Bell, User, TrendingUp, DollarSign, Star,
   ArrowUp, ArrowDown, Clock, CheckCircle2,
-  Package, ChevronLeft
+  Package, ChevronLeft, Loader2
 } from "lucide-react";
 import { toArabicNumber } from "@/lib/arabicNumbers";
 
@@ -64,13 +64,15 @@ function StatCard({
   value, 
   change, 
   icon: Icon, 
-  color 
+  color,
+  isLoading = false
 }: { 
   title: string; 
   value: string | number; 
   change?: number; 
   icon: any; 
   color: string;
+  isLoading?: boolean;
 }) {
   return (
     <div className="bg-white rounded-2xl p-4 shadow-sm">
@@ -85,9 +87,13 @@ function StatCard({
           </div>
         )}
       </div>
-      <div className="text-2xl font-bold text-[#1A1A1A] mb-1">
-        {typeof value === 'number' ? toArabicNumber(value) : value}
-      </div>
+      {isLoading ? (
+        <div className="h-8 bg-gray-100 rounded animate-pulse mb-1" />
+      ) : (
+        <div className="text-2xl font-bold text-[#1A1A1A] mb-1">
+          {typeof value === 'number' ? toArabicNumber(value) : value}
+        </div>
+      )}
       <div className="text-sm text-gray-500">{title}</div>
     </div>
   );
@@ -110,6 +116,13 @@ function BookingCard({ booking }: { booking: any }) {
     completed: 'مكتمل',
     cancelled: 'ملغي',
   };
+
+  // تنسيق التاريخ
+  const formatDate = (dateValue: any) => {
+    if (!dateValue) return '';
+    const date = new Date(typeof dateValue === 'number' ? dateValue : dateValue);
+    return date.toLocaleDateString('ar-SA', { day: 'numeric', month: 'long' });
+  };
   
   return (
     <Link href={`/vendor/bookings/${booking.id}`}>
@@ -126,10 +139,10 @@ function BookingCard({ booking }: { booking: any }) {
         <div className="flex items-center justify-between text-sm">
           <div className="flex items-center gap-1 text-gray-500">
             <Clock className="w-4 h-4" />
-            <span>{booking.date}</span>
+            <span>{formatDate(booking.startDate || booking.createdAt)}</span>
           </div>
           <div className="font-bold text-[#8B1538]">
-            {toArabicNumber(booking.amount)} ر.س
+            {toArabicNumber(parseFloat(booking.totalPrice || '0'))} ر.س
           </div>
         </div>
       </div>
@@ -141,24 +154,41 @@ export default function VendorDashboard() {
   const { user } = useAuth();
   const { data: myFacilities } = trpc.facilities.getMyFacilities.useQuery();
   
-  // بيانات تجريبية للإحصائيات
-  const stats = {
-    totalBookings: 156,
-    monthlyRevenue: 45600,
-    averageRating: 4.8,
-    pendingBookings: 12,
-  };
+  // جلب الإحصائيات الحقيقية
+  const { data: stats, isLoading: statsLoading } = trpc.vendor.getStats.useQuery({
+    period: "month"
+  });
   
-  // بيانات تجريبية للحجوزات الأخيرة
-  const recentBookings = [
-    { id: 1, serviceName: 'استقبال مواليد', customerName: 'أحمد محمد', status: 'pending', date: '٢٦ يناير', amount: 800 },
-    { id: 2, serviceName: 'تصوير حفل زفاف', customerName: 'سارة علي', status: 'confirmed', date: '٢٨ يناير', amount: 3500 },
-    { id: 3, serviceName: 'قاعة احتفالات', customerName: 'خالد العمري', status: 'in_progress', date: '٢٥ يناير', amount: 5000 },
-    { id: 4, serviceName: 'تنسيق زهور', customerName: 'نورة السعيد', status: 'completed', date: '٢٠ يناير', amount: 1200 },
-  ];
+  // جلب الحجوزات الأخيرة
+  const { data: bookingsData, isLoading: bookingsLoading } = trpc.vendor.getBookings.useQuery({
+    status: "all",
+    limit: 5,
+    page: 1
+  });
+
+  // جلب الإشعارات
+  const { data: notificationsData } = trpc.vendor.getNotifications.useQuery({
+    unreadOnly: true,
+    limit: 10
+  });
+
+  // جلب بيانات الرسم البياني
+  const { data: chartData } = trpc.vendor.getRevenueChart.useQuery({
+    period: "week"
+  });
 
   const facilities = myFacilities ? [...(myFacilities.owned || []), ...(myFacilities.employed || [])] : [];
   const currentFacility = facilities[0];
+  const recentBookings = bookingsData?.bookings || [];
+  const unreadCount = notificationsData?.unreadCount || 0;
+
+  // حساب أعلى قيمة للرسم البياني
+  const maxRevenue = chartData ? Math.max(...chartData.map(d => d.revenue), 1) : 1;
+  const chartDays = chartData?.map(d => {
+    const date = new Date(d.date);
+    const dayNames = ['أ', 'ا', 'ث', 'أ', 'خ', 'ج', 'س'];
+    return dayNames[date.getDay()];
+  }) || ['س', 'أ', 'ث', 'أ', 'خ', 'ج', 'س'];
 
   return (
     <div className="min-h-screen bg-[#FAFAFA] pb-24" dir="rtl">
@@ -183,9 +213,11 @@ export default function VendorDashboard() {
               <Link href="/vendor/notifications">
                 <div className="relative w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center">
                   <Bell className="w-5 h-5 text-gray-600" />
-                  <span className="absolute -top-1 -right-1 w-5 h-5 bg-[#8B1538] rounded-full text-white text-xs flex items-center justify-center">
-                    {toArabicNumber(3)}
-                  </span>
+                  {unreadCount > 0 && (
+                    <span className="absolute -top-1 -right-1 w-5 h-5 bg-[#8B1538] rounded-full text-white text-xs flex items-center justify-center">
+                      {toArabicNumber(unreadCount > 9 ? 9 : unreadCount)}{unreadCount > 9 ? '+' : ''}
+                    </span>
+                  )}
                 </div>
               </Link>
               <Link href="/vendor/profile">
@@ -205,74 +237,115 @@ export default function VendorDashboard() {
           <div className="grid grid-cols-2 gap-4">
             <StatCard 
               title="إجمالي الحجوزات" 
-              value={stats.totalBookings} 
-              change={12}
+              value={stats?.totalBookings || 0} 
+              change={stats?.bookingsGrowth}
               icon={Calendar} 
-              color="bg-blue-500" 
+              color="bg-blue-500"
+              isLoading={statsLoading}
             />
             <StatCard 
               title="الإيرادات الشهرية" 
-              value={`${toArabicNumber(stats.monthlyRevenue)} ر.س`} 
-              change={8}
+              value={`${toArabicNumber(stats?.totalRevenue || 0)} ر.س`} 
+              change={stats?.revenueGrowth}
               icon={DollarSign} 
-              color="bg-green-500" 
+              color="bg-green-500"
+              isLoading={statsLoading}
             />
             <StatCard 
               title="متوسط التقييم" 
-              value={toArabicNumber(stats.averageRating)} 
+              value={toArabicNumber(stats?.averageRating || 0)} 
               icon={Star} 
-              color="bg-amber-500" 
+              color="bg-amber-500"
+              isLoading={statsLoading}
             />
             <StatCard 
               title="حجوزات معلقة" 
-              value={stats.pendingBookings} 
+              value={stats?.pendingBookings || 0} 
               icon={Clock} 
-              color="bg-purple-500" 
+              color="bg-purple-500"
+              isLoading={statsLoading}
             />
           </div>
         </section>
 
-        {/* رسم بياني بسيط */}
+        {/* رسم بياني */}
         <section className="bg-white rounded-2xl p-5 shadow-sm">
           <div className="flex items-center justify-between mb-4">
             <h3 className="font-bold text-[#1A1A1A]">أداء الأسبوع</h3>
-            <span className="text-sm text-[#8B1538]">عرض التفاصيل</span>
+            <Link href="/vendor/reports">
+              <span className="text-sm text-[#8B1538]">عرض التفاصيل</span>
+            </Link>
           </div>
           <div className="flex items-end justify-between h-32 gap-2">
-            {['س', 'أ', 'ث', 'أ', 'خ', 'ج', 'س'].map((day, i) => {
-              const heights = [40, 65, 55, 80, 70, 90, 60];
+            {(chartData || Array(7).fill({ revenue: 0 })).map((day, i) => {
+              const height = maxRevenue > 0 ? (day.revenue / maxRevenue) * 100 : 10;
               return (
                 <div key={i} className="flex-1 flex flex-col items-center gap-2">
                   <div 
                     className="w-full bg-[#8B1538]/20 rounded-t-lg transition-all hover:bg-[#8B1538]/40"
-                    style={{ height: `${heights[i]}%` }}
+                    style={{ height: `${Math.max(height, 5)}%` }}
                   />
-                  <span className="text-xs text-gray-500">{day}</span>
+                  <span className="text-xs text-gray-500">{chartDays[i] || ''}</span>
                 </div>
               );
             })}
           </div>
         </section>
 
-        {/* آخر الحجوزات */}
-        <section>
-          <div className="flex items-center justify-between mb-4">
-            <h2 className="text-lg font-bold text-[#1A1A1A]">آخر الحجوزات</h2>
-            <Link href="/vendor/bookings">
-              <span className="text-sm text-[#8B1538] flex items-center gap-1">
-                عرض الكل
-                <ChevronLeft className="w-4 h-4" />
-              </span>
-            </Link>
+        {/* إحصائيات إضافية */}
+        <section className="grid grid-cols-3 gap-3">
+          <div className="bg-white rounded-xl p-4 text-center shadow-sm">
+            <div className="text-2xl font-bold text-[#8B1538]">{toArabicNumber(stats?.completedBookings || 0)}</div>
+            <div className="text-xs text-gray-500 mt-1">مكتمل</div>
           </div>
-          <div className="space-y-3">
-            {recentBookings.map((booking) => (
-              <BookingCard key={booking.id} booking={booking} />
-            ))}
+          <div className="bg-white rounded-xl p-4 text-center shadow-sm">
+            <div className="text-2xl font-bold text-amber-600">{toArabicNumber(stats?.pendingBookings || 0)}</div>
+            <div className="text-xs text-gray-500 mt-1">معلق</div>
+          </div>
+          <div className="bg-white rounded-xl p-4 text-center shadow-sm">
+            <div className="text-2xl font-bold text-blue-600">{toArabicNumber(stats?.totalCustomers || 0)}</div>
+            <div className="text-xs text-gray-500 mt-1">عملاء</div>
           </div>
         </section>
 
-        {/* إجراءات سريعة */}
+        {/* الحجوزات الأخيرة */}
+        <section>
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="text-lg font-bold text-[#1A1A1A]">الحجوزات الأخيرة</h2>
+            <Link href="/vendor/bookings">
+              <span className="text-sm text-[#8B1538]">عرض الكل</span>
+            </Link>
+          </div>
+          
+          {bookingsLoading ? (
+            <div className="space-y-3">
+              {[1, 2, 3].map(i => (
+                <div key={i} className="bg-white rounded-xl p-4 shadow-sm animate-pulse">
+                  <div className="h-5 bg-gray-200 rounded w-1/2 mb-2" />
+                  <div className="h-4 bg-gray-100 rounded w-1/3" />
+                </div>
+              ))}
+            </div>
+          ) : recentBookings.length > 0 ? (
+            <div className="space-y-3">
+              {recentBookings.map((booking: any) => (
+                <BookingCard key={booking.id} booking={booking} />
+              ))}
+            </div>
+          ) : (
+            <div className="bg-white rounded-xl p-8 text-center shadow-sm">
+              <Calendar className="w-12 h-12 text-gray-300 mx-auto mb-3" />
+              <p className="text-gray-500">لا توجد حجوزات حتى الآن</p>
+              <Link href="/vendor/add">
+                <button className="mt-4 px-6 py-2 bg-[#8B1538] text-white rounded-lg text-sm">
+                  أضف خدمتك الأولى
+                </button>
+              </Link>
+            </div>
+          )}
+        </section>
+
+        {/* روابط سريعة */}
         <section>
           <h2 className="text-lg font-bold text-[#1A1A1A] mb-4">إجراءات سريعة</h2>
           <div className="grid grid-cols-2 gap-3">
@@ -283,16 +356,27 @@ export default function VendorDashboard() {
               </div>
             </Link>
             <Link href="/vendor/offers">
-              <div className="bg-white rounded-xl p-4 shadow-sm border border-gray-100">
-                <Package className="w-6 h-6 mb-2 text-[#8B1538]" />
+              <div className="bg-white rounded-xl p-4 shadow-sm">
+                <TrendingUp className="w-6 h-6 mb-2 text-[#8B1538]" />
                 <span className="font-medium text-[#1A1A1A]">إنشاء عرض</span>
+              </div>
+            </Link>
+            <Link href="/vendor/invoices">
+              <div className="bg-white rounded-xl p-4 shadow-sm">
+                <Package className="w-6 h-6 mb-2 text-[#8B1538]" />
+                <span className="font-medium text-[#1A1A1A]">الفواتير</span>
+              </div>
+            </Link>
+            <Link href="/vendor/reports">
+              <div className="bg-white rounded-xl p-4 shadow-sm">
+                <TrendingUp className="w-6 h-6 mb-2 text-[#8B1538]" />
+                <span className="font-medium text-[#1A1A1A]">التقارير</span>
               </div>
             </Link>
           </div>
         </section>
       </main>
 
-      {/* التنقل السفلي */}
       <BottomNav />
     </div>
   );

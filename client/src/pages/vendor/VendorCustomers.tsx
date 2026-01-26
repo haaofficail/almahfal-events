@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { useAuth } from "@/_core/hooks/useAuth";
+import { trpc } from "@/lib/trpc";
 import { 
   Home, Users, Plus, Calendar, MoreHorizontal, 
   Search, Phone, Mail, ChevronLeft, Star,
-  ArrowLeft
+  ArrowLeft, Loader2
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { toArabicNumber } from "@/lib/arabicNumbers";
@@ -65,26 +66,41 @@ function CustomerCard({ customer }: { customer: any }) {
       <div className="bg-white rounded-xl p-4 shadow-sm hover:shadow-md transition-shadow">
         <div className="flex items-start gap-3">
           <div className="w-12 h-12 rounded-full bg-[#8B1538]/10 flex items-center justify-center flex-shrink-0">
-            <span className="text-[#8B1538] font-bold text-lg">
-              {customer.name.charAt(0)}
-            </span>
+            {customer.avatar ? (
+              <img src={customer.avatar} alt={customer.name} className="w-full h-full rounded-full object-cover" />
+            ) : (
+              <span className="text-[#8B1538] font-bold text-lg">
+                {customer.name?.charAt(0) || '؟'}
+              </span>
+            )}
           </div>
           <div className="flex-1 min-w-0">
             <div className="flex items-center justify-between mb-1">
               <h4 className="font-bold text-[#1A1A1A] truncate">{customer.name}</h4>
               <ChevronLeft className="w-5 h-5 text-gray-400 flex-shrink-0" />
             </div>
-            <div className="flex items-center gap-2 text-sm text-gray-500 mb-2">
-              <Phone className="w-4 h-4" />
-              <span dir="ltr">{customer.phone}</span>
-            </div>
+            {customer.phone && (
+              <div className="flex items-center gap-2 text-sm text-gray-500 mb-2">
+                <Phone className="w-4 h-4" />
+                <span dir="ltr">{customer.phone}</span>
+              </div>
+            )}
             <div className="flex items-center justify-between">
               <span className="text-xs text-gray-500">
-                {toArabicNumber(customer.bookingsCount)} حجز
+                {toArabicNumber(customer.bookingsCount || 0)} حجز
               </span>
-              <div className="flex items-center gap-1">
-                <Star className="w-4 h-4 text-amber-500 fill-amber-500" />
-                <span className="text-sm font-medium">{toArabicNumber(customer.rating)}</span>
+              <div className="flex items-center gap-2">
+                {customer.totalSpent > 0 && (
+                  <span className="text-xs text-green-600 font-medium">
+                    {toArabicNumber(customer.totalSpent)} ر.س
+                  </span>
+                )}
+                {customer.averageRating > 0 && (
+                  <div className="flex items-center gap-1">
+                    <Star className="w-4 h-4 text-amber-500 fill-amber-500" />
+                    <span className="text-sm font-medium">{toArabicNumber(customer.averageRating.toFixed(1))}</span>
+                  </div>
+                )}
               </div>
             </div>
           </div>
@@ -96,20 +112,27 @@ function CustomerCard({ customer }: { customer: any }) {
 
 export default function VendorCustomers() {
   const [searchQuery, setSearchQuery] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
   
-  // بيانات تجريبية للعملاء
-  const customers = [
-    { id: 1, name: 'أحمد محمد العمري', phone: '+966 50 123 4567', bookingsCount: 5, rating: 4.8, totalSpent: 15000 },
-    { id: 2, name: 'سارة علي السعيد', phone: '+966 55 987 6543', bookingsCount: 3, rating: 5.0, totalSpent: 8500 },
-    { id: 3, name: 'خالد عبدالله الفهد', phone: '+966 54 456 7890', bookingsCount: 8, rating: 4.5, totalSpent: 25000 },
-    { id: 4, name: 'نورة سعد القحطاني', phone: '+966 56 321 0987', bookingsCount: 2, rating: 4.9, totalSpent: 6000 },
-    { id: 5, name: 'محمد فهد الدوسري', phone: '+966 59 654 3210', bookingsCount: 12, rating: 4.7, totalSpent: 42000 },
-    { id: 6, name: 'فاطمة أحمد الشمري', phone: '+966 58 789 0123', bookingsCount: 4, rating: 5.0, totalSpent: 12000 },
-  ];
-  
-  const filteredCustomers = customers.filter(c => 
-    c.name.includes(searchQuery) || c.phone.includes(searchQuery)
-  );
+  // جلب العملاء من قاعدة البيانات
+  const { data: customersData, isLoading } = trpc.vendor.getCustomers.useQuery({
+    search: searchQuery || undefined,
+    limit: 20,
+    page: currentPage
+  });
+
+  const customers = customersData?.customers || [];
+  // حساب الإحصائيات من البيانات
+  const allCustomers = customersData?.customers || [];
+  const stats = {
+    total: customersData?.total || 0,
+    newThisMonth: allCustomers.filter((c: any) => {
+      const lastMonth = new Date();
+      lastMonth.setMonth(lastMonth.getMonth() - 1);
+      return new Date(c.lastBooking) > lastMonth;
+    }).length,
+    vipCount: allCustomers.filter((c: any) => c.totalSpent > 10000).length
+  };
 
   return (
     <div className="min-h-screen bg-[#FAFAFA] pb-24" dir="rtl">
@@ -142,30 +165,78 @@ export default function VendorCustomers() {
         {/* إحصائيات سريعة */}
         <div className="grid grid-cols-3 gap-3 mb-6">
           <div className="bg-white rounded-xl p-3 text-center shadow-sm">
-            <div className="text-2xl font-bold text-[#8B1538]">{toArabicNumber(customers.length)}</div>
+            <div className="text-2xl font-bold text-[#8B1538]">{toArabicNumber(stats.total)}</div>
             <div className="text-xs text-gray-500">إجمالي العملاء</div>
           </div>
           <div className="bg-white rounded-xl p-3 text-center shadow-sm">
-            <div className="text-2xl font-bold text-green-600">{toArabicNumber(3)}</div>
+            <div className="text-2xl font-bold text-green-600">{toArabicNumber(stats.newThisMonth)}</div>
             <div className="text-xs text-gray-500">عملاء جدد</div>
           </div>
           <div className="bg-white rounded-xl p-3 text-center shadow-sm">
-            <div className="text-2xl font-bold text-blue-600">{toArabicNumber(2)}</div>
+            <div className="text-2xl font-bold text-blue-600">{toArabicNumber(stats.vipCount)}</div>
             <div className="text-xs text-gray-500">عملاء VIP</div>
           </div>
         </div>
 
         {/* قائمة العملاء */}
         <div className="space-y-3">
-          {filteredCustomers.length === 0 ? (
+          {isLoading ? (
+            // Skeleton loading
+            Array(5).fill(0).map((_, i) => (
+              <div key={i} className="bg-white rounded-xl p-4 shadow-sm animate-pulse">
+                <div className="flex items-start gap-3">
+                  <div className="w-12 h-12 rounded-full bg-gray-200" />
+                  <div className="flex-1">
+                    <div className="h-5 bg-gray-200 rounded w-1/2 mb-2" />
+                    <div className="h-4 bg-gray-100 rounded w-1/3" />
+                  </div>
+                </div>
+              </div>
+            ))
+          ) : customers.length === 0 ? (
             <div className="text-center py-12">
               <Users className="w-16 h-16 mx-auto text-gray-300 mb-4" />
-              <p className="text-gray-500">لا يوجد عملاء مطابقين للبحث</p>
+              <p className="text-gray-500">
+                {searchQuery ? 'لا يوجد عملاء مطابقين للبحث' : 'لا يوجد عملاء حتى الآن'}
+              </p>
+              {searchQuery && (
+                <button 
+                  onClick={() => setSearchQuery('')}
+                  className="mt-2 text-[#8B1538] text-sm"
+                >
+                  مسح البحث
+                </button>
+              )}
             </div>
           ) : (
-            filteredCustomers.map((customer) => (
-              <CustomerCard key={customer.id} customer={customer} />
-            ))
+            <>
+              {customers.map((customer: any) => (
+                <CustomerCard key={customer.id} customer={customer} />
+              ))}
+              
+              {/* Pagination */}
+              {customersData && customersData.pages > 1 && (
+                <div className="flex justify-center gap-2 mt-6">
+                  <button
+                    disabled={currentPage === 1}
+                    onClick={() => setCurrentPage(p => p - 1)}
+                    className="px-4 py-2 text-sm bg-white rounded-lg shadow-sm disabled:opacity-50"
+                  >
+                    السابق
+                  </button>
+                  <span className="px-4 py-2 text-sm">
+                    {toArabicNumber(currentPage)} / {toArabicNumber(customersData.pages)}
+                  </span>
+                  <button
+                    disabled={currentPage === customersData.pages}
+                    onClick={() => setCurrentPage(p => p + 1)}
+                    className="px-4 py-2 text-sm bg-white rounded-lg shadow-sm disabled:opacity-50"
+                  >
+                    التالي
+                  </button>
+                </div>
+              )}
+            </>
           )}
         </div>
       </main>

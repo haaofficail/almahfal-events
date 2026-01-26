@@ -9,7 +9,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { 
   ArrowRight, Plus, Check, Calendar,
   ChevronDown, ChevronUp,
-  Edit2, Trash2, UserPlus, Circle, Share2
+  Edit2, Trash2, UserPlus, Circle, Share2, ClipboardEdit
 } from "lucide-react";
 import { TimeRemainingCompact } from "@/components/TimeRemaining";
 import { useToast } from "@/contexts/ToastContext";
@@ -460,6 +460,14 @@ export default function EventDetail() {
                             </Link>
 
                             <div className="flex items-center gap-1">
+                              <Link href={`/task/${task.id}`}>
+                                <button
+                                  className="p-1.5 text-[#8B1538] hover:bg-[#8B1538]/10 rounded-lg transition-colors"
+                                  title="إدخال البيانات"
+                                >
+                                  <ClipboardEdit className="w-4 h-4" />
+                                </button>
+                              </Link>
                               <button
                                 onClick={() => {
                                   setSelectedTask(task);
