@@ -79,3 +79,26 @@
 ---
 
 ## اكتمل الأمر التنفيذي بالكامل ✅
+
+
+---
+
+## المرحلة التالية: اختبار End-to-End + SMS/WhatsApp
+
+### اختبار End-to-End
+- [x] اختبار دورة الحجز الكاملة (إنشاء → تأكيد → إكمال) ✅
+- [x] اختبار منع تضارب التواريخ ✅
+- [x] اختبار التذكيرات التلقائية ✅
+- [x] اختبار الصلاحيات (عميل A لا يرى حجز عميل B) ✅
+- [x] اختبار الفواتير وسجل التعديلات ✅
+
+**29 اختبار ناجح (e2e-tests.test.ts)**
+
+### SMS/WhatsApp عبر Unifonic
+- [x] إنشاء نظام إرسال SMS (sms-whatsapp-system.ts)
+- [x] إنشاء نظام إرسال WhatsApp
+- [x] ربط التذكيرات بـ SMS/WhatsApp (sendReminderNotification)
+- [x] قوالب رسائل جاهزة (MessageTemplates)
+- [x] إجراءات tRPC (routers-sms.ts)
+
+**ملاحظة:** يحتاج تفعيل UNIFONIC_APP_SID من Settings → Secrets
