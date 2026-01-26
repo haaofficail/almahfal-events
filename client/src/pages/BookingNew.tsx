@@ -25,7 +25,8 @@ import {
   Clock,
   MapPin,
   User,
-  Phone
+  Phone,
+  ShoppingCart
 } from "lucide-react";
 import { useState, useMemo, useEffect } from "react";
 import { Link, useParams, useLocation } from "wouter";
@@ -246,6 +247,7 @@ export default function BookingNew() {
   const days = calculateDays();
   const total = calculateTotal();
   const isAvailable = availabilityData?.available ?? true;
+  const canBook = startDate && endDate && isAvailable && !isSubmitting && !isCheckingAvailability;
 
   if (isLoading) {
     return (
@@ -276,7 +278,7 @@ export default function BookingNew() {
   }
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background pb-32 lg:pb-8">
       {/* Header */}
       <header className="bg-[#8B1538] text-white shadow-lg">
         <div className="container py-4">
@@ -316,24 +318,16 @@ export default function BookingNew() {
                         />
                       ) : (
                         <div className="w-full h-full flex items-center justify-center">
-                          <CalendarDays className="w-10 h-10 text-[#8B1538]/40" />
+                          <Sparkles className="w-10 h-10 text-[#8B1538]/40" />
                         </div>
                       )}
                     </div>
                     <div className="flex-1">
-                      <h3 className="font-bold text-xl mb-2">{service.title}</h3>
-                      <p className="text-sm text-muted-foreground line-clamp-2 mb-3">{service.description}</p>
-                      <div className="flex flex-wrap gap-4 text-sm">
-                        <div className="flex items-center gap-1 text-muted-foreground">
-                          <MapPin className="w-4 h-4" />
-                          {service.city}
-                        </div>
-                        <div className="flex items-center gap-1 text-muted-foreground">
-                          <User className="w-4 h-4" />
-                          {service.supplierName}
-                        </div>
-                      </div>
-                      <p className="text-[#8B1538] font-bold text-xl mt-3">
+                      <h3 className="text-xl font-bold mb-2">{service.title}</h3>
+                      <p className="text-muted-foreground text-sm line-clamp-2 mb-3">
+                        {service.description}
+                      </p>
+                      <p className="text-2xl font-bold text-[#8B1538]">
                         {toArabicNumber(Number(service.pricePerDay))} ر.س / يوم
                       </p>
                     </div>
@@ -610,8 +604,8 @@ export default function BookingNew() {
               </Card>
             </div>
 
-            {/* ملخص الحجز */}
-            <div className="lg:col-span-1">
+            {/* ملخص الحجز - للشاشات الكبيرة */}
+            <div className="lg:col-span-1 hidden lg:block">
               <Card className="sticky top-4 border-0 shadow-xl">
                 <CardHeader className="bg-gradient-to-r from-[#8B1538] to-[#6B1028] text-white rounded-t-xl">
                   <CardTitle className="text-white">ملخص الحجز</CardTitle>
@@ -743,7 +737,7 @@ export default function BookingNew() {
                         className="w-full h-14 text-lg bg-[#8B1538] hover:bg-[#6B1028]"
                         size="lg"
                         onClick={handleSubmit}
-                        disabled={!isAvailable || isSubmitting || isCheckingAvailability}
+                        disabled={!canBook}
                       >
                         {isSubmitting ? (
                           <>
@@ -771,6 +765,71 @@ export default function BookingNew() {
               </Card>
             </div>
           </div>
+        </div>
+      </div>
+
+      {/* شريط الحجز الثابت للموبايل */}
+      <div className="fixed bottom-0 left-0 right-0 bg-white border-t-2 border-gray-100 shadow-2xl lg:hidden z-50">
+        <div className="container py-4">
+          {startDate && endDate ? (
+            <div className="space-y-3">
+              {/* ملخص سريع */}
+              <div className="flex items-center justify-between text-sm">
+                <div className="flex items-center gap-4">
+                  <div>
+                    <span className="text-muted-foreground">المدة: </span>
+                    <span className="font-medium">{toArabicNumber(days)} يوم</span>
+                  </div>
+                  <div className="h-4 w-px bg-gray-300" />
+                  <div>
+                    <span className="text-muted-foreground">من </span>
+                    <span className="font-medium">{format(startDate, 'dd/MM', { locale: ar })}</span>
+                    <span className="text-muted-foreground"> إلى </span>
+                    <span className="font-medium">{format(endDate, 'dd/MM', { locale: ar })}</span>
+                  </div>
+                </div>
+              </div>
+              
+              {/* السعر وزر الحجز */}
+              <div className="flex items-center gap-4">
+                <div className="flex-1">
+                  <p className="text-xs text-muted-foreground">المجموع</p>
+                  <p className="text-2xl font-bold text-[#8B1538]">
+                    {toArabicNumber(total)} <span className="text-sm font-normal">ر.س</span>
+                  </p>
+                </div>
+                <Button
+                  className="flex-1 h-14 text-lg bg-[#8B1538] hover:bg-[#6B1028]"
+                  size="lg"
+                  onClick={handleSubmit}
+                  disabled={!canBook}
+                >
+                  {isSubmitting ? (
+                    <>
+                      <div className="animate-spin w-5 h-5 border-2 border-white border-t-transparent rounded-full ml-2" />
+                      جاري المعالجة...
+                    </>
+                  ) : (
+                    <>
+                      <ShoppingCart className="w-5 h-5 ml-2" />
+                      تأكيد الحجز
+                    </>
+                  )}
+                </Button>
+              </div>
+            </div>
+          ) : (
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="font-medium">اختر التواريخ</p>
+                <p className="text-sm text-muted-foreground">حدد تاريخ البداية والنهاية للمتابعة</p>
+              </div>
+              <div className="flex items-center gap-2 text-[#8B1538]">
+                <CalendarIcon className="w-6 h-6" />
+                <span className="text-lg font-bold">{toArabicNumber(Number(service.pricePerDay))} ر.س/يوم</span>
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </div>
