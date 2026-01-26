@@ -16,6 +16,7 @@ import BookingNew from "./pages/BookingNew";
 import Payment from "./pages/Payment";
 import Dashboard from "./pages/Dashboard";
 import MyBookings from "./pages/MyBookings";
+import MyProjects from "./pages/MyProjects";
 import NotificationSettings from "./pages/NotificationSettings";
 import Notifications from "./pages/Notifications";
 import NotificationCenter from "./pages/NotificationCenter";
@@ -71,6 +72,7 @@ import VendorActivityLog from "./pages/vendor/VendorActivityLog";
 import VendorSettings from "./pages/vendor/VendorSettings";
 import VendorAlerts from "./pages/vendor/VendorAlerts";
 import VendorDailyOps from "./pages/vendor/VendorDailyOps";
+import VendorProjects from "./pages/vendor/VendorProjects";
 
 // لوحة الأدمن الجديدة
 import AdminDashboardNew from "./pages/admin/AdminDashboardNew";
@@ -100,6 +102,7 @@ function Router() {
       <Route path="/payment/:id" component={Payment} />
       <Route path="/dashboard" component={Dashboard} />
       <Route path="/my-bookings" component={MyBookings} />
+      <Route path="/my-projects" component={MyProjects} />
       <Route path="/notifications" component={Notifications} />
       <Route path="/notification-center" component={NotificationCenter} />
       <Route path="/invoice/:id" component={InvoiceView} />
@@ -142,6 +145,7 @@ function Router() {
       <Route path="/vendor/settings" component={VendorSettings} />
       <Route path="/vendor/alerts" component={VendorAlerts} />
       <Route path="/vendor/daily" component={VendorDailyOps} />
+      <Route path="/vendor/projects" component={VendorProjects} />
       
       <Route path="/loyalty" component={Loyalty} />
       <Route path="/referrals" component={Referrals} />
