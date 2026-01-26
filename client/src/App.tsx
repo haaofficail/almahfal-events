@@ -93,6 +93,7 @@ import AdminDashboard from "./pages/admin/AdminDashboard";
 import Subscriptions from "./pages/Subscriptions";
 import ProviderGuide from "./pages/ProviderGuide";
 import OffersMarketplace from "./pages/OffersMarketplace";
+import MySubscription from "./pages/MySubscription";
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
@@ -142,6 +143,7 @@ function Router() {
       <Route path="/subscriptions" component={Subscriptions} />
       <Route path="/provider-guide" component={ProviderGuide} />
       <Route path="/offers" component={OffersMarketplace} />
+      <Route path="/my-subscription" component={MySubscription} />
       
       {/* لوحة المورد الجديدة */}
       <Route path="/vendor" component={VendorDashboard} />

@@ -8,6 +8,7 @@ import { appRouter } from "../routers";
 import { createContext } from "./context";
 import { serveStatic, setupVite } from "./vite";
 import { startReminderCron } from "../cron-reminders";
+import { startSubscriptionNotificationCron } from "../subscription-notifications";
 
 function isPortAvailable(port: number): Promise<boolean> {
   return new Promise(resolve => {
@@ -63,6 +64,9 @@ async function startServer() {
     
     // بدء نظام التذكيرات المجدولة
     startReminderCron();
+    
+    // بدء نظام إشعارات الاشتراكات
+    startSubscriptionNotificationCron();
   });
 }
 
