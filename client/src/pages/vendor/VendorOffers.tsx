@@ -1,15 +1,33 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
+import { trpc } from "@/lib/trpc";
 import { 
   Home, Users, Plus, Calendar, MoreHorizontal, 
   ArrowLeft, Percent, Tag, Clock, Trash2, Edit2,
-  ToggleLeft, ToggleRight, Copy, CheckCircle2
+  Copy, Loader2, AlertCircle
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { toArabicNumber } from "@/lib/arabicNumbers";
 import { toast } from "sonner";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 // مكون التنقل السفلي
 function BottomNav() {
@@ -61,44 +79,68 @@ function BottomNav() {
 }
 
 // مكون بطاقة العرض
-function OfferCard({ offer, onToggle, onDelete }: { offer: any; onToggle: () => void; onDelete: () => void }) {
+function OfferCard({ offer, onToggle, onDelete, onEdit }: { 
+  offer: any; 
+  onToggle: () => void; 
+  onDelete: () => void;
+  onEdit: () => void;
+}) {
+  const validUntil = new Date(offer.validUntil);
+  const isExpired = validUntil < new Date();
+  const daysLeft = Math.ceil((validUntil.getTime() - Date.now()) / (1000 * 60 * 60 * 24));
+  
   return (
     <div className="bg-white rounded-xl shadow-sm overflow-hidden">
       <div className="p-4">
         <div className="flex items-start justify-between mb-3">
           <div className="flex items-center gap-3">
-            <div className={`w-12 h-12 rounded-xl ${offer.active ? 'bg-green-100' : 'bg-gray-100'} flex items-center justify-center`}>
-              <Percent className={`w-6 h-6 ${offer.active ? 'text-green-600' : 'text-gray-400'}`} />
+            <div className={`w-12 h-12 rounded-xl ${offer.isActive && !isExpired ? 'bg-green-100' : 'bg-gray-100'} flex items-center justify-center`}>
+              <Percent className={`w-6 h-6 ${offer.isActive && !isExpired ? 'text-green-600' : 'text-gray-400'}`} />
             </div>
             <div>
-              <h4 className="font-bold text-[#1A1A1A]">{offer.name}</h4>
-              <p className="text-sm text-gray-500">{offer.description}</p>
+              <h4 className="font-bold text-[#1A1A1A]">{offer.title}</h4>
+              <p className="text-sm text-gray-500 line-clamp-1">{offer.description || 'بدون وصف'}</p>
             </div>
           </div>
-          <Switch checked={offer.active} onCheckedChange={onToggle} />
+          <Switch 
+            checked={offer.isActive} 
+            onCheckedChange={onToggle}
+            disabled={isExpired}
+          />
         </div>
         
         <div className="grid grid-cols-3 gap-3 mb-3">
           <div className="bg-gray-50 rounded-lg p-2 text-center">
             <span className="text-xs text-gray-500">نسبة الخصم</span>
-            <p className="font-bold text-[#8B1538]">{toArabicNumber(offer.discount)}٪</p>
+            <p className="font-bold text-[#8B1538]">
+              {offer.discountPercent ? `${toArabicNumber(offer.discountPercent)}٪` : '-'}
+            </p>
           </div>
           <div className="bg-gray-50 rounded-lg p-2 text-center">
             <span className="text-xs text-gray-500">الاستخدام</span>
-            <p className="font-bold text-[#1A1A1A]">{toArabicNumber(offer.used)} / {toArabicNumber(offer.limit)}</p>
+            <p className="font-bold text-[#1A1A1A]">
+              {toArabicNumber(offer.currentRedemptions || 0)} / {offer.maxRedemptions ? toArabicNumber(offer.maxRedemptions) : '∞'}
+            </p>
           </div>
           <div className="bg-gray-50 rounded-lg p-2 text-center">
-            <span className="text-xs text-gray-500">ينتهي في</span>
-            <p className="font-bold text-[#1A1A1A]">{offer.endDate}</p>
+            <span className="text-xs text-gray-500">{isExpired ? 'انتهى' : 'متبقي'}</span>
+            <p className={`font-bold ${isExpired ? 'text-red-600' : 'text-[#1A1A1A]'}`}>
+              {isExpired ? 'منتهي' : `${toArabicNumber(daysLeft)} يوم`}
+            </p>
           </div>
         </div>
         
         <div className="flex items-center gap-2">
-          <Button variant="outline" size="sm" className="flex-1 rounded-lg">
+          <Button variant="outline" size="sm" className="flex-1 rounded-lg" onClick={onEdit}>
             <Edit2 className="w-4 h-4 ml-1" />
             تعديل
           </Button>
-          <Button variant="outline" size="sm" onClick={onDelete} className="text-red-600 border-red-200 hover:bg-red-50 rounded-lg">
+          <Button 
+            variant="outline" 
+            size="sm" 
+            onClick={onDelete} 
+            className="text-red-600 border-red-200 hover:bg-red-50 rounded-lg"
+          >
             <Trash2 className="w-4 h-4" />
           </Button>
         </div>
@@ -108,17 +150,25 @@ function OfferCard({ offer, onToggle, onDelete }: { offer: any; onToggle: () => 
 }
 
 // مكون بطاقة الكوبون
-function CouponCard({ coupon, onCopy }: { coupon: any; onCopy: () => void }) {
+function CouponCard({ coupon, onCopy, onToggle, onDelete }: { 
+  coupon: any; 
+  onCopy: () => void;
+  onToggle: () => void;
+  onDelete: () => void;
+}) {
+  const validUntil = new Date(coupon.validUntil);
+  const isExpired = validUntil < new Date();
+  
   return (
     <div className="bg-white rounded-xl shadow-sm overflow-hidden">
       <div className="p-4">
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-xl bg-purple-100 flex items-center justify-center">
-              <Tag className="w-6 h-6 text-purple-600" />
+            <div className={`w-12 h-12 rounded-xl ${coupon.isActive && !isExpired ? 'bg-purple-100' : 'bg-gray-100'} flex items-center justify-center`}>
+              <Tag className={`w-6 h-6 ${coupon.isActive && !isExpired ? 'text-purple-600' : 'text-gray-400'}`} />
             </div>
             <div>
-              <h4 className="font-bold text-[#1A1A1A]">{coupon.name}</h4>
+              <h4 className="font-bold text-[#1A1A1A]">{coupon.description || 'كوبون خصم'}</h4>
               <div className="flex items-center gap-2">
                 <code className="bg-gray-100 px-2 py-0.5 rounded text-sm font-mono">{coupon.code}</code>
                 <button onClick={onCopy} className="text-[#8B1538]">
@@ -127,22 +177,53 @@ function CouponCard({ coupon, onCopy }: { coupon: any; onCopy: () => void }) {
               </div>
             </div>
           </div>
-          <span className={`px-2 py-1 rounded-full text-xs font-medium ${coupon.active ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500'}`}>
-            {coupon.active ? 'نشط' : 'غير نشط'}
-          </span>
+          <div className="flex flex-col items-end gap-2">
+            <span className={`px-2 py-1 rounded-full text-xs font-medium ${
+              coupon.isActive && !isExpired ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500'
+            }`}>
+              {isExpired ? 'منتهي' : coupon.isActive ? 'نشط' : 'غير نشط'}
+            </span>
+            <Switch 
+              checked={coupon.isActive} 
+              onCheckedChange={onToggle}
+              disabled={isExpired}
+            />
+          </div>
         </div>
         
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-3 gap-3">
           <div className="bg-gray-50 rounded-lg p-2 text-center">
             <span className="text-xs text-gray-500">الخصم</span>
             <p className="font-bold text-[#8B1538]">
-              {coupon.type === 'percentage' ? `${toArabicNumber(coupon.value)}٪` : `${toArabicNumber(coupon.value)} ر.س`}
+              {coupon.discountType === 'percentage' 
+                ? `${toArabicNumber(Number(coupon.discountValue))}٪` 
+                : `${toArabicNumber(Number(coupon.discountValue))} ر.س`}
             </p>
           </div>
           <div className="bg-gray-50 rounded-lg p-2 text-center">
             <span className="text-xs text-gray-500">الاستخدام</span>
-            <p className="font-bold text-[#1A1A1A]">{toArabicNumber(coupon.used)} مرة</p>
+            <p className="font-bold text-[#1A1A1A]">
+              {toArabicNumber(coupon.usageCount)} / {coupon.usageLimit ? toArabicNumber(coupon.usageLimit) : '∞'}
+            </p>
           </div>
+          <div className="bg-gray-50 rounded-lg p-2 text-center">
+            <span className="text-xs text-gray-500">الصلاحية</span>
+            <p className="font-bold text-[#1A1A1A] text-xs">
+              {new Date(coupon.validUntil).toLocaleDateString('ar-SA')}
+            </p>
+          </div>
+        </div>
+        
+        <div className="flex items-center gap-2 mt-3">
+          <Button 
+            variant="outline" 
+            size="sm" 
+            onClick={onDelete} 
+            className="text-red-600 border-red-200 hover:bg-red-50 rounded-lg w-full"
+          >
+            <Trash2 className="w-4 h-4 ml-1" />
+            حذف
+          </Button>
         </div>
       </div>
     </div>
@@ -154,32 +235,66 @@ export default function VendorOffers() {
   const [showAddOffer, setShowAddOffer] = useState(false);
   const [showAddCoupon, setShowAddCoupon] = useState(false);
   
-  // بيانات تجريبية للعروض
-  const [offers, setOffers] = useState([
-    { id: 1, name: 'عرض الشتاء', description: 'خصم على جميع الخدمات', discount: 20, used: 45, limit: 100, endDate: '٣٠ يناير', active: true },
-    { id: 2, name: 'عرض العملاء الجدد', description: 'خصم للحجز الأول', discount: 15, used: 23, limit: 50, endDate: '١٥ فبراير', active: true },
-    { id: 3, name: 'عرض نهاية الأسبوع', description: 'خصم الجمعة والسبت', discount: 10, used: 12, limit: 30, endDate: '٢٨ يناير', active: false },
-  ]);
+  // جلب العروض
+  const { data: offers, isLoading: offersLoading, refetch: refetchOffers } = trpc.marketplace.getMyOffers.useQuery();
   
-  // بيانات تجريبية للكوبونات
-  const [coupons, setCoupons] = useState([
-    { id: 1, name: 'كوبون VIP', code: 'VIP2026', type: 'percentage', value: 25, used: 8, active: true },
-    { id: 2, name: 'كوبون الافتتاح', code: 'OPEN100', type: 'fixed', value: 100, used: 34, active: true },
-    { id: 3, name: 'كوبون الأصدقاء', code: 'FRIEND15', type: 'percentage', value: 15, used: 56, active: false },
-  ]);
-
-  const toggleOffer = (id: number) => {
-    setOffers(prev => prev.map(o => o.id === id ? { ...o, active: !o.active } : o));
-  };
-
-  const deleteOffer = (id: number) => {
-    setOffers(prev => prev.filter(o => o.id !== id));
-    toast.success('تم حذف العرض بنجاح');
-  };
+  // جلب حالة الاشتراك في سوق العروض
+  const { data: subscription } = trpc.marketplace.checkMarketplaceSubscription.useQuery();
+  
+  // Mutations للعروض
+  const createOffer = trpc.marketplace.createOffer.useMutation({
+    onSuccess: () => {
+      toast.success('تم إنشاء العرض بنجاح');
+      setShowAddOffer(false);
+      refetchOffers();
+    },
+    onError: (error) => {
+      toast.error(error.message || 'حدث خطأ أثناء إنشاء العرض');
+    }
+  });
+  
+  // بيانات العرض الجديد
+  const [newOffer, setNewOffer] = useState({
+    title: '',
+    description: '',
+    originalPrice: '',
+    discountedPrice: '',
+    terms: '',
+    validDays: '30',
+  });
+  
+  // بيانات الكوبون الجديد
+  const [newCoupon, setNewCoupon] = useState({
+    code: '',
+    description: '',
+    discountType: 'percentage' as 'percentage' | 'fixed',
+    discountValue: '',
+    usageLimit: '',
+    validDays: '30',
+  });
 
   const copyCoupon = (code: string) => {
     navigator.clipboard.writeText(code);
     toast.success('تم نسخ الكوبون');
+  };
+
+  const handleCreateOffer = () => {
+    if (!newOffer.title || !newOffer.originalPrice || !newOffer.discountedPrice) {
+      toast.error('يرجى ملء جميع الحقول المطلوبة');
+      return;
+    }
+    
+    const validUntil = new Date();
+    validUntil.setDate(validUntil.getDate() + parseInt(newOffer.validDays));
+    
+    createOffer.mutate({
+      title: newOffer.title,
+      description: newOffer.description,
+      originalPrice: parseFloat(newOffer.originalPrice),
+      discountedPrice: parseFloat(newOffer.discountedPrice),
+      terms: newOffer.terms,
+      validUntil,
+    });
   };
 
   return (
@@ -225,24 +340,62 @@ export default function VendorOffers() {
       <main className="px-5 py-6">
         {activeTab === 'offers' ? (
           <div className="space-y-4">
+            {/* تنبيه الاشتراك */}
+            {!subscription?.hasSubscription && (
+              <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 flex items-start gap-3">
+                <AlertCircle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
+                <div>
+                  <p className="text-sm text-amber-800 font-medium">اشترك في سوق العروض</p>
+                  <p className="text-xs text-amber-700 mt-1">
+                    للوصول إلى المزيد من العملاء وعرض خدماتك في سوق العروض، يرجى الاشتراك أولاً.
+                  </p>
+                  <Link href="/vendor/marketplace-subscription">
+                    <Button size="sm" className="mt-2 bg-amber-600 hover:bg-amber-700">
+                      اشترك الآن
+                    </Button>
+                  </Link>
+                </div>
+              </div>
+            )}
+            
             {/* زر إضافة عرض */}
             <Button 
-              onClick={() => setShowAddOffer(true)}
+              onClick={() => {
+                if (!subscription?.hasSubscription) {
+                  toast.error('يجب الاشتراك في سوق العروض أولاً');
+                  return;
+                }
+                setShowAddOffer(true);
+              }}
               className="w-full bg-[#8B1538] hover:bg-[#6B0F2B] rounded-xl py-6"
+              disabled={!subscription?.hasSubscription}
             >
               <Plus className="w-5 h-5 ml-2" />
               إنشاء عرض جديد
             </Button>
             
             {/* قائمة العروض */}
-            {offers.map((offer) => (
-              <OfferCard 
-                key={offer.id} 
-                offer={offer}
-                onToggle={() => toggleOffer(offer.id)}
-                onDelete={() => deleteOffer(offer.id)}
-              />
-            ))}
+            {offersLoading ? (
+              <div className="flex items-center justify-center py-12">
+                <Loader2 className="w-8 h-8 animate-spin text-[#8B1538]" />
+              </div>
+            ) : offers && offers.length > 0 ? (
+              offers.map((offer) => (
+                <OfferCard 
+                  key={offer.id} 
+                  offer={offer}
+                  onToggle={() => toast.info('قريباً...')}
+                  onDelete={() => toast.info('قريباً...')}
+                  onEdit={() => toast.info('قريباً...')}
+                />
+              ))
+            ) : (
+              <div className="text-center py-12">
+                <Percent className="w-16 h-16 text-gray-300 mx-auto mb-4" />
+                <p className="text-gray-500">لا توجد عروض حالياً</p>
+                <p className="text-sm text-gray-400 mt-1">أنشئ عرضاً جديداً لجذب المزيد من العملاء</p>
+              </div>
+            )}
           </div>
         ) : (
           <div className="space-y-4">
@@ -255,102 +408,151 @@ export default function VendorOffers() {
               إنشاء كوبون جديد
             </Button>
             
-            {/* قائمة الكوبونات */}
-            {coupons.map((coupon) => (
-              <CouponCard 
-                key={coupon.id} 
-                coupon={coupon}
-                onCopy={() => copyCoupon(coupon.code)}
-              />
-            ))}
+            {/* رسالة توضيحية */}
+            <div className="bg-blue-50 border border-blue-200 rounded-xl p-4">
+              <p className="text-sm text-blue-800">
+                <strong>ملاحظة:</strong> إدارة الكوبونات متاحة حالياً من لوحة تحكم المدير فقط. 
+                تواصل مع الإدارة لإنشاء كوبونات خصم لمنشأتك.
+              </p>
+            </div>
+            
+            {/* قائمة الكوبونات - فارغة حالياً */}
+            <div className="text-center py-12">
+              <Tag className="w-16 h-16 text-gray-300 mx-auto mb-4" />
+              <p className="text-gray-500">لا توجد كوبونات حالياً</p>
+              <p className="text-sm text-gray-400 mt-1">تواصل مع الإدارة لإنشاء كوبونات خصم</p>
+            </div>
           </div>
         )}
       </main>
 
       {/* نافذة إضافة عرض */}
-      {showAddOffer && (
-        <div className="fixed inset-0 bg-black/50 z-50 flex items-end">
-          <div className="bg-white w-full rounded-t-3xl p-5 max-h-[80vh] overflow-y-auto">
-            <div className="flex items-center justify-between mb-6">
-              <h3 className="text-lg font-bold text-[#1A1A1A]">إنشاء عرض جديد</h3>
-              <button onClick={() => setShowAddOffer(false)} className="text-gray-500">✕</button>
+      <Dialog open={showAddOffer} onOpenChange={setShowAddOffer}>
+        <DialogContent className="sm:max-w-md" dir="rtl">
+          <DialogHeader>
+            <DialogTitle>إنشاء عرض جديد</DialogTitle>
+            <DialogDescription>
+              أضف عرضاً جديداً لجذب المزيد من العملاء
+            </DialogDescription>
+          </DialogHeader>
+          
+          <div className="space-y-4 py-4">
+            <div className="space-y-2">
+              <Label>عنوان العرض *</Label>
+              <Input
+                placeholder="مثال: خصم 20% على جميع الخدمات"
+                value={newOffer.title}
+                onChange={(e) => setNewOffer({...newOffer, title: e.target.value})}
+              />
             </div>
             
-            <div className="space-y-4">
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">اسم العرض</label>
-                <Input placeholder="مثال: عرض الشتاء" className="rounded-xl" />
+            <div className="space-y-2">
+              <Label>وصف العرض</Label>
+              <Textarea
+                placeholder="وصف تفصيلي للعرض..."
+                value={newOffer.description}
+                onChange={(e) => setNewOffer({...newOffer, description: e.target.value})}
+                rows={3}
+              />
+            </div>
+            
+            <div className="grid grid-cols-2 gap-4">
+              <div className="space-y-2">
+                <Label>السعر الأصلي *</Label>
+                <Input
+                  type="number"
+                  placeholder="1000"
+                  value={newOffer.originalPrice}
+                  onChange={(e) => setNewOffer({...newOffer, originalPrice: e.target.value})}
+                  dir="ltr"
+                />
               </div>
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">وصف العرض</label>
-                <Input placeholder="مثال: خصم على جميع الخدمات" className="rounded-xl" />
+              <div className="space-y-2">
+                <Label>السعر بعد الخصم *</Label>
+                <Input
+                  type="number"
+                  placeholder="800"
+                  value={newOffer.discountedPrice}
+                  onChange={(e) => setNewOffer({...newOffer, discountedPrice: e.target.value})}
+                  dir="ltr"
+                />
               </div>
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">نسبة الخصم ٪</label>
-                  <Input type="number" placeholder="20" className="rounded-xl" />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">الحد الأقصى</label>
-                  <Input type="number" placeholder="100" className="rounded-xl" />
-                </div>
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">تاريخ الانتهاء</label>
-                <Input type="date" className="rounded-xl" />
-              </div>
-              
-              <Button className="w-full bg-[#8B1538] hover:bg-[#6B0F2B] rounded-xl py-6 mt-4">
-                إنشاء العرض
-              </Button>
+            </div>
+            
+            <div className="space-y-2">
+              <Label>مدة صلاحية العرض</Label>
+              <Select 
+                value={newOffer.validDays} 
+                onValueChange={(value) => setNewOffer({...newOffer, validDays: value})}
+              >
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="7">أسبوع واحد</SelectItem>
+                  <SelectItem value="14">أسبوعين</SelectItem>
+                  <SelectItem value="30">شهر واحد</SelectItem>
+                  <SelectItem value="60">شهرين</SelectItem>
+                  <SelectItem value="90">ثلاثة أشهر</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            
+            <div className="space-y-2">
+              <Label>الشروط والأحكام</Label>
+              <Textarea
+                placeholder="شروط استخدام العرض..."
+                value={newOffer.terms}
+                onChange={(e) => setNewOffer({...newOffer, terms: e.target.value})}
+                rows={2}
+              />
             </div>
           </div>
-        </div>
-      )}
+          
+          <DialogFooter className="gap-2">
+            <Button variant="outline" onClick={() => setShowAddOffer(false)}>
+              إلغاء
+            </Button>
+            <Button 
+              onClick={handleCreateOffer}
+              disabled={createOffer.isPending}
+              className="bg-[#8B1538] hover:bg-[#6B0F2B]"
+            >
+              {createOffer.isPending ? (
+                <Loader2 className="w-4 h-4 animate-spin" />
+              ) : (
+                'إنشاء العرض'
+              )}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
 
       {/* نافذة إضافة كوبون */}
-      {showAddCoupon && (
-        <div className="fixed inset-0 bg-black/50 z-50 flex items-end">
-          <div className="bg-white w-full rounded-t-3xl p-5 max-h-[80vh] overflow-y-auto">
-            <div className="flex items-center justify-between mb-6">
-              <h3 className="text-lg font-bold text-[#1A1A1A]">إنشاء كوبون جديد</h3>
-              <button onClick={() => setShowAddCoupon(false)} className="text-gray-500">✕</button>
-            </div>
-            
-            <div className="space-y-4">
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">اسم الكوبون</label>
-                <Input placeholder="مثال: كوبون VIP" className="rounded-xl" />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">كود الكوبون</label>
-                <Input placeholder="مثال: VIP2026" className="rounded-xl font-mono" />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">نوع الخصم</label>
-                <div className="grid grid-cols-2 gap-3">
-                  <button className="p-3 border-2 border-[#8B1538] rounded-xl text-[#8B1538] font-medium">
-                    نسبة مئوية ٪
-                  </button>
-                  <button className="p-3 border-2 border-gray-200 rounded-xl text-gray-600 font-medium">
-                    مبلغ ثابت
-                  </button>
-                </div>
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">قيمة الخصم</label>
-                <Input type="number" placeholder="25" className="rounded-xl" />
-              </div>
-              
-              <Button className="w-full bg-[#8B1538] hover:bg-[#6B0F2B] rounded-xl py-6 mt-4">
-                إنشاء الكوبون
-              </Button>
-            </div>
+      <Dialog open={showAddCoupon} onOpenChange={setShowAddCoupon}>
+        <DialogContent className="sm:max-w-md" dir="rtl">
+          <DialogHeader>
+            <DialogTitle>إنشاء كوبون جديد</DialogTitle>
+            <DialogDescription>
+              هذه الميزة متاحة من لوحة تحكم المدير فقط
+            </DialogDescription>
+          </DialogHeader>
+          
+          <div className="py-8 text-center">
+            <Tag className="w-16 h-16 text-gray-300 mx-auto mb-4" />
+            <p className="text-gray-600">
+              لإنشاء كوبونات خصم، يرجى التواصل مع إدارة المنصة
+            </p>
           </div>
-        </div>
-      )}
+          
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setShowAddCoupon(false)} className="w-full">
+              إغلاق
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
 
-      {/* التنقل السفلي */}
       <BottomNav />
     </div>
   );

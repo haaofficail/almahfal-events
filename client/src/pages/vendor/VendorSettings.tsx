@@ -1,10 +1,11 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
+import { trpc } from "@/lib/trpc";
 import { 
   Home, Users, Plus, Calendar, MoreHorizontal, 
   ArrowLeft, User, Building2, CreditCard, Bell,
   Shield, HelpCircle, LogOut, ChevronLeft,
-  Camera, Phone, Mail, MapPin, Clock, Globe
+  Camera, Phone, Mail, MapPin, Clock, Globe, Loader2, Trash2
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -80,7 +81,7 @@ function SettingItem({ icon: Icon, title, description, onClick, hasArrow = true 
 }
 
 // مكون التبديل
-function SettingToggle({ icon: Icon, title, description, checked, onChange }: any) {
+function SettingToggle({ icon: Icon, title, description, checked, onChange, disabled }: any) {
   return (
     <div className="flex items-center gap-4 p-4 bg-white rounded-xl shadow-sm">
       <div className="w-12 h-12 rounded-xl bg-gray-100 flex items-center justify-center">
@@ -90,7 +91,7 @@ function SettingToggle({ icon: Icon, title, description, checked, onChange }: an
         <p className="font-medium text-[#1A1A1A]">{title}</p>
         {description && <p className="text-sm text-gray-500">{description}</p>}
       </div>
-      <Switch checked={checked} onCheckedChange={onChange} />
+      <Switch checked={checked} onCheckedChange={onChange} disabled={disabled} />
     </div>
   );
 }
@@ -99,32 +100,105 @@ export default function VendorSettings() {
   const [, navigate] = useLocation();
   const [activeSection, setActiveSection] = useState<string | null>(null);
   
-  // إعدادات الإشعارات
-  const [notifications, setNotifications] = useState({
-    newBookings: true,
-    bookingReminders: true,
-    payments: true,
-    reviews: true,
-    marketing: false,
+  // جلب بيانات البروفايل
+  const { data: profile, isLoading: profileLoading, refetch: refetchProfile } = trpc.vendorProfile.getProfile.useQuery();
+  
+  // جلب الحسابات البنكية
+  const { data: bankAccounts, isLoading: bankLoading, refetch: refetchBank } = trpc.vendorProfile.getBankAccounts.useQuery();
+  
+  // جلب إعدادات الإشعارات
+  const { data: notificationPrefs, isLoading: notifLoading, refetch: refetchNotif } = trpc.notifications.getMyPreferences.useQuery();
+  
+  // Mutations
+  const updateProfile = trpc.vendorProfile.upsertProfile.useMutation({
+    onSuccess: () => {
+      toast.success('تم حفظ التغييرات بنجاح');
+      refetchProfile();
+      setActiveSection(null);
+    },
+    onError: (error) => {
+      toast.error(error.message || 'حدث خطأ أثناء الحفظ');
+    }
+  });
+  
+  const addBankAccount = trpc.vendorProfile.addBankAccount.useMutation({
+    onSuccess: () => {
+      toast.success('تم إضافة الحساب البنكي بنجاح');
+      refetchBank();
+      setActiveSection(null);
+    },
+    onError: (error) => {
+      toast.error(error.message || 'حدث خطأ أثناء الإضافة');
+    }
+  });
+  
+  const deleteBankAccount = trpc.vendorProfile.deleteBankAccount.useMutation({
+    onSuccess: () => {
+      toast.success('تم حذف الحساب البنكي');
+      refetchBank();
+    },
+    onError: (error) => {
+      toast.error(error.message || 'حدث خطأ أثناء الحذف');
+    }
+  });
+  
+  const updateNotifications = trpc.notifications.updateMyPreferences.useMutation({
+    onSuccess: () => {
+      toast.success('تم حفظ إعدادات الإشعارات');
+      refetchNotif();
+    },
+    onError: (error) => {
+      toast.error(error.message || 'حدث خطأ أثناء الحفظ');
+    }
+  });
+  
+  const logout = trpc.auth.logout.useMutation({
+    onSuccess: () => {
+      toast.success('تم تسجيل الخروج بنجاح');
+      navigate('/');
+    },
+    onError: () => {
+      navigate('/');
+    }
   });
 
-  // بيانات الملف الشخصي
-  const [profile, setProfile] = useState({
-    name: 'قاعة الفرح للاحتفالات',
-    phone: '+966 50 123 4567',
-    email: 'info@alfarah.com',
-    address: 'الرياض - حي النخيل',
-    workingHours: '٩:٠٠ ص - ١١:٠٠ م',
-    website: 'www.alfarah.com',
+  // بيانات الملف الشخصي المحلية
+  const [localProfile, setLocalProfile] = useState({
+    businessNameAr: '',
+    businessPhone: '',
+    businessEmail: '',
+    businessAddress: '',
+    businessCity: '',
+    businessWebsite: '',
+    businessType: 'individual' as 'individual' | 'establishment' | 'company' | 'nonprofit',
+    workingHours: {} as Record<string, { open: string; close: string; closed?: boolean }>,
+  });
+  
+  // بيانات الحساب البنكي الجديد
+  const [newBankAccount, setNewBankAccount] = useState({
+    bankName: '',
+    accountHolderName: '',
+    iban: '',
+    isPrimary: true,
   });
 
-  // بيانات الحساب البنكي
-  const [bankInfo, setBankInfo] = useState({
-    bankName: 'بنك الراجحي',
-    accountName: 'مؤسسة الفرح للاحتفالات',
-    iban: 'SA0380000000608010167519',
-  });
+  // تحديث البيانات المحلية عند جلب البيانات
+  useEffect(() => {
+    if (profile) {
+      setLocalProfile({
+        businessNameAr: profile.businessNameAr || '',
+        businessPhone: profile.businessPhone || '',
+        businessEmail: profile.businessEmail || '',
+        businessAddress: profile.businessAddress || '',
+        businessCity: profile.businessCity || '',
+        businessWebsite: profile.businessWebsite || '',
+        businessType: profile.businessType || 'individual',
+        workingHours: profile.workingHours || {},
+      });
+    }
+  }, [profile]);
 
+  // قسم بيانات المنشأة
   if (activeSection === 'profile') {
     return (
       <div className="min-h-screen bg-[#FAFAFA] pb-24" dir="rtl">
@@ -140,88 +214,123 @@ export default function VendorSettings() {
         </header>
 
         <main className="px-5 py-6 space-y-4">
-          {/* صورة المنشأة */}
-          <div className="bg-white rounded-xl p-5 shadow-sm">
-            <div className="flex items-center gap-4">
-              <div className="relative">
-                <div className="w-20 h-20 rounded-xl bg-[#8B1538]/10 flex items-center justify-center">
-                  <Building2 className="w-10 h-10 text-[#8B1538]" />
+          {profileLoading ? (
+            <div className="flex items-center justify-center py-12">
+              <Loader2 className="w-8 h-8 animate-spin text-[#8B1538]" />
+            </div>
+          ) : (
+            <>
+              {/* صورة المنشأة */}
+              <div className="bg-white rounded-xl p-5 shadow-sm">
+                <div className="flex items-center gap-4">
+                  <div className="relative">
+                    <div className="w-20 h-20 rounded-xl bg-[#8B1538]/10 flex items-center justify-center overflow-hidden">
+                      {profile?.logo ? (
+                        <img src={profile.logo} alt="Logo" className="w-full h-full object-cover" />
+                      ) : (
+                        <Building2 className="w-10 h-10 text-[#8B1538]" />
+                      )}
+                    </div>
+                    <button className="absolute -bottom-1 -right-1 w-8 h-8 rounded-full bg-[#8B1538] flex items-center justify-center">
+                      <Camera className="w-4 h-4 text-white" />
+                    </button>
+                  </div>
+                  <div>
+                    <p className="font-medium text-[#1A1A1A]">صورة المنشأة</p>
+                    <p className="text-sm text-gray-500">اضغط لتغيير الصورة</p>
+                  </div>
                 </div>
-                <button className="absolute -bottom-1 -right-1 w-8 h-8 rounded-full bg-[#8B1538] flex items-center justify-center">
-                  <Camera className="w-4 h-4 text-white" />
-                </button>
               </div>
-              <div>
-                <p className="font-medium text-[#1A1A1A]">صورة المنشأة</p>
-                <p className="text-sm text-gray-500">اضغط لتغيير الصورة</p>
+
+              {/* بيانات المنشأة */}
+              <div className="bg-white rounded-xl p-5 shadow-sm space-y-4">
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">اسم المنشأة</label>
+                  <Input 
+                    value={localProfile.businessNameAr} 
+                    onChange={(e) => setLocalProfile({...localProfile, businessNameAr: e.target.value})}
+                    className="rounded-xl"
+                    placeholder="أدخل اسم المنشأة"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">رقم الجوال</label>
+                  <Input 
+                    value={localProfile.businessPhone} 
+                    onChange={(e) => setLocalProfile({...localProfile, businessPhone: e.target.value})}
+                    className="rounded-xl"
+                    dir="ltr"
+                    placeholder="+966 5x xxx xxxx"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">البريد الإلكتروني</label>
+                  <Input 
+                    value={localProfile.businessEmail} 
+                    onChange={(e) => setLocalProfile({...localProfile, businessEmail: e.target.value})}
+                    className="rounded-xl"
+                    dir="ltr"
+                    placeholder="info@example.com"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">المدينة</label>
+                  <Input 
+                    value={localProfile.businessCity} 
+                    onChange={(e) => setLocalProfile({...localProfile, businessCity: e.target.value})}
+                    className="rounded-xl"
+                    placeholder="الرياض"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">العنوان</label>
+                  <Input 
+                    value={localProfile.businessAddress} 
+                    onChange={(e) => setLocalProfile({...localProfile, businessAddress: e.target.value})}
+                    className="rounded-xl"
+                    placeholder="حي النخيل، شارع الملك فهد"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">الموقع الإلكتروني</label>
+                  <Input 
+                    value={localProfile.businessWebsite} 
+                    onChange={(e) => setLocalProfile({...localProfile, businessWebsite: e.target.value})}
+                    className="rounded-xl"
+                    dir="ltr"
+                    placeholder="www.example.com"
+                  />
+                </div>
               </div>
-            </div>
-          </div>
 
-          {/* بيانات المنشأة */}
-          <div className="bg-white rounded-xl p-5 shadow-sm space-y-4">
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">اسم المنشأة</label>
-              <Input 
-                value={profile.name} 
-                onChange={(e) => setProfile({...profile, name: e.target.value})}
-                className="rounded-xl"
-              />
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">رقم الجوال</label>
-              <Input 
-                value={profile.phone} 
-                onChange={(e) => setProfile({...profile, phone: e.target.value})}
-                className="rounded-xl"
-                dir="ltr"
-              />
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">البريد الإلكتروني</label>
-              <Input 
-                value={profile.email} 
-                onChange={(e) => setProfile({...profile, email: e.target.value})}
-                className="rounded-xl"
-                dir="ltr"
-              />
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">العنوان</label>
-              <Input 
-                value={profile.address} 
-                onChange={(e) => setProfile({...profile, address: e.target.value})}
-                className="rounded-xl"
-              />
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">ساعات العمل</label>
-              <Input 
-                value={profile.workingHours} 
-                onChange={(e) => setProfile({...profile, workingHours: e.target.value})}
-                className="rounded-xl"
-              />
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">الموقع الإلكتروني</label>
-              <Input 
-                value={profile.website} 
-                onChange={(e) => setProfile({...profile, website: e.target.value})}
-                className="rounded-xl"
-                dir="ltr"
-              />
-            </div>
-          </div>
-
-          <Button 
-            onClick={() => {
-              toast.success('تم حفظ التغييرات بنجاح');
-              setActiveSection(null);
-            }}
-            className="w-full bg-[#8B1538] hover:bg-[#6B0F2B] rounded-xl py-6"
-          >
-            حفظ التغييرات
-          </Button>
+              <Button 
+                onClick={() => {
+                  if (!localProfile.businessNameAr) {
+                    toast.error('اسم المنشأة مطلوب');
+                    return;
+                  }
+                  updateProfile.mutate({
+                    businessNameAr: localProfile.businessNameAr,
+                    businessPhone: localProfile.businessPhone,
+                    businessEmail: localProfile.businessEmail,
+                    businessAddress: localProfile.businessAddress,
+                    businessCity: localProfile.businessCity,
+                    businessWebsite: localProfile.businessWebsite,
+                    businessType: localProfile.businessType,
+                    workingHours: localProfile.workingHours,
+                  });
+                }}
+                disabled={updateProfile.isPending}
+                className="w-full bg-[#8B1538] hover:bg-[#6B0F2B] rounded-xl py-6"
+              >
+                {updateProfile.isPending ? (
+                  <Loader2 className="w-5 h-5 animate-spin" />
+                ) : (
+                  'حفظ التغييرات'
+                )}
+              </Button>
+            </>
+          )}
         </main>
 
         <BottomNav />
@@ -229,6 +338,7 @@ export default function VendorSettings() {
     );
   }
 
+  // قسم الحساب البنكي
   if (activeSection === 'bank') {
     return (
       <div className="min-h-screen bg-[#FAFAFA] pb-24" dir="rtl">
@@ -244,49 +354,109 @@ export default function VendorSettings() {
         </header>
 
         <main className="px-5 py-6 space-y-4">
-          <div className="bg-amber-50 border border-amber-200 rounded-xl p-4">
-            <p className="text-sm text-amber-800">
-              تأكد من صحة بيانات الحساب البنكي لاستلام المدفوعات بشكل صحيح
-            </p>
-          </div>
+          {bankLoading ? (
+            <div className="flex items-center justify-center py-12">
+              <Loader2 className="w-8 h-8 animate-spin text-[#8B1538]" />
+            </div>
+          ) : (
+            <>
+              <div className="bg-amber-50 border border-amber-200 rounded-xl p-4">
+                <p className="text-sm text-amber-800">
+                  تأكد من صحة بيانات الحساب البنكي لاستلام المدفوعات بشكل صحيح
+                </p>
+              </div>
 
-          <div className="bg-white rounded-xl p-5 shadow-sm space-y-4">
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">اسم البنك</label>
-              <Input 
-                value={bankInfo.bankName} 
-                onChange={(e) => setBankInfo({...bankInfo, bankName: e.target.value})}
-                className="rounded-xl"
-              />
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">اسم صاحب الحساب</label>
-              <Input 
-                value={bankInfo.accountName} 
-                onChange={(e) => setBankInfo({...bankInfo, accountName: e.target.value})}
-                className="rounded-xl"
-              />
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">رقم الآيبان (IBAN)</label>
-              <Input 
-                value={bankInfo.iban} 
-                onChange={(e) => setBankInfo({...bankInfo, iban: e.target.value})}
-                className="rounded-xl font-mono"
-                dir="ltr"
-              />
-            </div>
-          </div>
+              {/* الحسابات البنكية الموجودة */}
+              {bankAccounts && bankAccounts.length > 0 && (
+                <div className="space-y-3">
+                  <h3 className="text-sm font-medium text-gray-500">الحسابات المسجلة</h3>
+                  {bankAccounts.map((account) => (
+                    <div key={account.id} className="bg-white rounded-xl p-4 shadow-sm">
+                      <div className="flex items-start justify-between">
+                        <div>
+                          <p className="font-medium text-[#1A1A1A]">{account.bankName}</p>
+                          <p className="text-sm text-gray-500">{account.accountHolderName}</p>
+                          <p className="text-xs text-gray-400 font-mono mt-1" dir="ltr">{account.iban}</p>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          {account.isPrimary && (
+                            <span className="px-2 py-1 bg-green-100 text-green-700 text-xs rounded-full">أساسي</span>
+                          )}
+                          <button 
+                            onClick={() => {
+                              if (confirm('هل تريد حذف هذا الحساب البنكي؟')) {
+                                deleteBankAccount.mutate({ id: account.id });
+                              }
+                            }}
+                            className="p-2 text-red-500 hover:bg-red-50 rounded-lg"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
 
-          <Button 
-            onClick={() => {
-              toast.success('تم حفظ بيانات الحساب البنكي');
-              setActiveSection(null);
-            }}
-            className="w-full bg-[#8B1538] hover:bg-[#6B0F2B] rounded-xl py-6"
-          >
-            حفظ التغييرات
-          </Button>
+              {/* إضافة حساب جديد */}
+              <div className="bg-white rounded-xl p-5 shadow-sm space-y-4">
+                <h3 className="font-medium text-[#1A1A1A]">إضافة حساب بنكي جديد</h3>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">اسم البنك</label>
+                  <Input 
+                    value={newBankAccount.bankName} 
+                    onChange={(e) => setNewBankAccount({...newBankAccount, bankName: e.target.value})}
+                    className="rounded-xl"
+                    placeholder="بنك الراجحي"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">اسم صاحب الحساب</label>
+                  <Input 
+                    value={newBankAccount.accountHolderName} 
+                    onChange={(e) => setNewBankAccount({...newBankAccount, accountHolderName: e.target.value})}
+                    className="rounded-xl"
+                    placeholder="الاسم كما هو مسجل في البنك"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">رقم الآيبان (IBAN)</label>
+                  <Input 
+                    value={newBankAccount.iban} 
+                    onChange={(e) => setNewBankAccount({...newBankAccount, iban: e.target.value.toUpperCase()})}
+                    className="rounded-xl font-mono"
+                    dir="ltr"
+                    placeholder="SA0000000000000000000000"
+                    maxLength={24}
+                  />
+                  <p className="text-xs text-gray-400 mt-1">يبدأ بـ SA متبوعاً بـ 22 رقم</p>
+                </div>
+              </div>
+
+              <Button 
+                onClick={() => {
+                  if (!newBankAccount.bankName || !newBankAccount.accountHolderName || !newBankAccount.iban) {
+                    toast.error('جميع الحقول مطلوبة');
+                    return;
+                  }
+                  if (!/^SA\d{22}$/.test(newBankAccount.iban)) {
+                    toast.error('صيغة IBAN غير صحيحة');
+                    return;
+                  }
+                  addBankAccount.mutate(newBankAccount);
+                }}
+                disabled={addBankAccount.isPending}
+                className="w-full bg-[#8B1538] hover:bg-[#6B0F2B] rounded-xl py-6"
+              >
+                {addBankAccount.isPending ? (
+                  <Loader2 className="w-5 h-5 animate-spin" />
+                ) : (
+                  'إضافة الحساب البنكي'
+                )}
+              </Button>
+            </>
+          )}
         </main>
 
         <BottomNav />
@@ -294,6 +464,7 @@ export default function VendorSettings() {
     );
   }
 
+  // قسم الإشعارات
   if (activeSection === 'notifications') {
     return (
       <div className="min-h-screen bg-[#FAFAFA] pb-24" dir="rtl">
@@ -309,41 +480,80 @@ export default function VendorSettings() {
         </header>
 
         <main className="px-5 py-6 space-y-4">
-          <SettingToggle 
-            icon={Calendar}
-            title="الحجوزات الجديدة"
-            description="إشعار عند استلام حجز جديد"
-            checked={notifications.newBookings}
-            onChange={(checked: boolean) => setNotifications({...notifications, newBookings: checked})}
-          />
-          <SettingToggle 
-            icon={Clock}
-            title="تذكيرات الحجوزات"
-            description="تذكير قبل موعد الحجز"
-            checked={notifications.bookingReminders}
-            onChange={(checked: boolean) => setNotifications({...notifications, bookingReminders: checked})}
-          />
-          <SettingToggle 
-            icon={CreditCard}
-            title="المدفوعات"
-            description="إشعار عند استلام دفعة"
-            checked={notifications.payments}
-            onChange={(checked: boolean) => setNotifications({...notifications, payments: checked})}
-          />
-          <SettingToggle 
-            icon={Users}
-            title="التقييمات"
-            description="إشعار عند استلام تقييم جديد"
-            checked={notifications.reviews}
-            onChange={(checked: boolean) => setNotifications({...notifications, reviews: checked})}
-          />
-          <SettingToggle 
-            icon={Bell}
-            title="العروض والتسويق"
-            description="إشعارات عن العروض والتحديثات"
-            checked={notifications.marketing}
-            onChange={(checked: boolean) => setNotifications({...notifications, marketing: checked})}
-          />
+          {notifLoading ? (
+            <div className="flex items-center justify-center py-12">
+              <Loader2 className="w-8 h-8 animate-spin text-[#8B1538]" />
+            </div>
+          ) : (
+            <>
+              <SettingToggle 
+                icon={Calendar}
+                title="الحجوزات الجديدة"
+                description="إشعار عند استلام حجز جديد"
+                checked={notificationPrefs?.emailBookings ?? true}
+                disabled={updateNotifications.isPending}
+                onChange={(checked: boolean) => updateNotifications.mutate({ emailBookings: checked })}
+              />
+              <SettingToggle 
+                icon={Clock}
+                title="تذكيرات الحجوزات"
+                description="تذكير قبل موعد الحجز"
+                checked={notificationPrefs?.emailReminders ?? true}
+                disabled={updateNotifications.isPending}
+                onChange={(checked: boolean) => updateNotifications.mutate({ emailReminders: checked })}
+              />
+              <SettingToggle 
+                icon={CreditCard}
+                title="المدفوعات"
+                description="إشعار عند استلام دفعة"
+                checked={notificationPrefs?.emailPayments ?? true}
+                disabled={updateNotifications.isPending}
+                onChange={(checked: boolean) => updateNotifications.mutate({ emailPayments: checked })}
+              />
+              <SettingToggle 
+                icon={Users}
+                title="التقييمات"
+                description="إشعار عند استلام تقييم جديد"
+                checked={notificationPrefs?.pushBookings ?? true}
+                disabled={updateNotifications.isPending}
+                onChange={(checked: boolean) => updateNotifications.mutate({ pushBookings: checked })}
+              />
+              <SettingToggle 
+                icon={Bell}
+                title="العروض والتسويق"
+                description="إشعارات عن العروض والتحديثات"
+                checked={notificationPrefs?.emailPromotions ?? false}
+                disabled={updateNotifications.isPending}
+                onChange={(checked: boolean) => updateNotifications.mutate({ emailPromotions: checked })}
+              />
+              
+              {/* WhatsApp */}
+              <div className="pt-4">
+                <h3 className="text-sm font-medium text-gray-500 mb-3">واتساب</h3>
+                <SettingToggle 
+                  icon={Phone}
+                  title="إشعارات الواتساب"
+                  description="استلام الإشعارات عبر الواتساب"
+                  checked={notificationPrefs?.whatsappEnabled ?? true}
+                  disabled={updateNotifications.isPending}
+                  onChange={(checked: boolean) => updateNotifications.mutate({ whatsappEnabled: checked })}
+                />
+              </div>
+              
+              {/* SMS */}
+              <div className="pt-4">
+                <h3 className="text-sm font-medium text-gray-500 mb-3">رسائل SMS</h3>
+                <SettingToggle 
+                  icon={Mail}
+                  title="إشعارات SMS"
+                  description="استلام الإشعارات عبر الرسائل النصية"
+                  checked={notificationPrefs?.smsEnabled ?? false}
+                  disabled={updateNotifications.isPending}
+                  onChange={(checked: boolean) => updateNotifications.mutate({ smsEnabled: checked })}
+                />
+              </div>
+            </>
+          )}
         </main>
 
         <BottomNav />
@@ -351,6 +561,7 @@ export default function VendorSettings() {
     );
   }
 
+  // الصفحة الرئيسية للإعدادات
   return (
     <div className="min-h-screen bg-[#FAFAFA] pb-24" dir="rtl">
       {/* Header */}
@@ -375,13 +586,13 @@ export default function VendorSettings() {
             <SettingItem 
               icon={Building2}
               title="بيانات المنشأة"
-              description="الاسم، العنوان، ساعات العمل"
+              description={profile?.businessNameAr || "الاسم، العنوان، ساعات العمل"}
               onClick={() => setActiveSection('profile')}
             />
             <SettingItem 
               icon={CreditCard}
               title="الحساب البنكي"
-              description="بيانات استلام المدفوعات"
+              description={bankAccounts?.length ? `${bankAccounts.length} حساب مسجل` : "بيانات استلام المدفوعات"}
               onClick={() => setActiveSection('bank')}
             />
             <SettingItem 
@@ -422,13 +633,21 @@ export default function VendorSettings() {
         {/* تسجيل الخروج */}
         <button 
           onClick={() => {
-            toast.info('جاري تسجيل الخروج...');
-            navigate('/');
+            if (confirm('هل تريد تسجيل الخروج؟')) {
+              logout.mutate();
+            }
           }}
+          disabled={logout.isPending}
           className="w-full flex items-center justify-center gap-2 p-4 bg-red-50 text-red-600 rounded-xl font-medium"
         >
-          <LogOut className="w-5 h-5" />
-          تسجيل الخروج
+          {logout.isPending ? (
+            <Loader2 className="w-5 h-5 animate-spin" />
+          ) : (
+            <>
+              <LogOut className="w-5 h-5" />
+              تسجيل الخروج
+            </>
+          )}
         </button>
       </main>
 
