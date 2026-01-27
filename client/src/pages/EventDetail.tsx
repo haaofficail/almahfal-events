@@ -294,9 +294,9 @@ export default function EventDetail() {
             </div>
           )}
 
-          {/* الإحصائيات */}
+          {/* الإحصائيات - ثيم موحد عنابي */}
           <div className="grid grid-cols-3 gap-3 mb-6">
-            <div className="bg-gradient-to-br from-[#8B1538]/10 to-[#8B1538]/5 rounded-2xl p-4 text-center border border-[#8B1538]/10">
+            <div className="bg-gradient-to-br from-[#8B1538]/5 to-[#8B1538]/10 rounded-2xl p-4 text-center border border-[#8B1538]/10">
               <div className="relative w-16 h-16 mx-auto mb-2">
                 <svg className="w-full h-full transform -rotate-90">
                   <circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" strokeWidth="4" className="text-[#8B1538]/20" />
@@ -309,15 +309,15 @@ export default function EventDetail() {
               </div>
               <p className="text-xs font-medium text-muted-foreground">مكتمل</p>
             </div>
-            <div className="bg-gradient-to-br from-blue-50 to-blue-100/50 rounded-2xl p-4 text-center border border-blue-100">
-              <div className="w-16 h-16 mx-auto mb-2 rounded-full bg-blue-500/10 flex items-center justify-center">
-                <span className="text-2xl font-bold text-blue-600">{toArabicNumber(event.stats.completedTasks)}/{toArabicNumber(event.stats.totalTasks)}</span>
+            <div className="bg-gradient-to-br from-[#8B1538]/5 to-[#8B1538]/10 rounded-2xl p-4 text-center border border-[#8B1538]/10">
+              <div className="w-16 h-16 mx-auto mb-2 rounded-full bg-[#8B1538]/10 flex items-center justify-center">
+                <span className="text-2xl font-bold text-[#8B1538]">{toArabicNumber(event.stats.completedTasks)}/{toArabicNumber(event.stats.totalTasks)}</span>
               </div>
               <p className="text-xs font-medium text-muted-foreground">مهمة</p>
             </div>
-            <div className="bg-gradient-to-br from-green-50 to-green-100/50 rounded-2xl p-4 text-center border border-green-100">
-              <div className="w-16 h-16 mx-auto mb-2 rounded-full bg-green-500/10 flex items-center justify-center">
-                <span className="text-xl font-bold text-green-600">{formatNumberArabic(Math.round(event.stats.totalCost / 1000))}ألف</span>
+            <div className="bg-gradient-to-br from-[#8B1538]/5 to-[#8B1538]/10 rounded-2xl p-4 text-center border border-[#8B1538]/10">
+              <div className="w-16 h-16 mx-auto mb-2 rounded-full bg-[#8B1538]/10 flex items-center justify-center">
+                <span className="text-xl font-bold text-[#8B1538]">{formatNumberArabic(Math.round(event.stats.totalCost / 1000))}ألف</span>
               </div>
               <p className="text-xs font-medium text-muted-foreground">ر.س</p>
             </div>
@@ -371,7 +371,7 @@ export default function EventDetail() {
                     >
                       <div className="flex items-center gap-3">
                         <div className={`w-10 h-10 rounded-xl flex items-center justify-center transition-colors ${
-                          isExpanded ? config.color + " text-white shadow-md" : "bg-gray-100 text-gray-600"
+                          isExpanded ? "bg-[#8B1538] text-white shadow-md" : "bg-[#8B1538]/10 text-[#8B1538]"
                         }`}>
                           <CategoryIcon className="w-5 h-5" />
                         </div>
@@ -406,7 +406,7 @@ export default function EventDetail() {
                             key={task.id}
                             className={`flex items-center gap-3 p-4 bg-white transition-all hover:bg-gray-50 ${
                               index !== tasks.length - 1 ? 'border-b border-gray-100' : ''
-                            } ${task.status === "completed" ? 'bg-green-50/50' : ''}`}
+                            } ${task.status === "completed" ? 'bg-[#8B1538]/5' : ''}`}
                           >
                             <button
                               onClick={() => {
@@ -417,7 +417,7 @@ export default function EventDetail() {
                               className={`
                                 flex-shrink-0 w-6 h-6 rounded-lg border-2 transition-all flex items-center justify-center
                                 ${task.status === "completed" 
-                                  ? "bg-green-500 border-green-500 shadow-md" 
+                                  ? "bg-[#8B1538] border-[#8B1538] shadow-md" 
                                   : "border-gray-300 hover:border-[#8B1538]/50"
                                 }
                               `}
