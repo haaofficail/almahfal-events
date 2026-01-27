@@ -8,15 +8,18 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { Input } from "@/components/ui/input";
 import { trpc } from "@/lib/trpc";
-import { Users, Shield, User, ArrowRight, AlertCircle, Eye } from "lucide-react";
+import { Users, Shield, User, ArrowRight, AlertCircle, Eye, Search, UserCheck, UserX } from "lucide-react";
 import { useState } from "react";
 import { Link, Redirect } from "wouter";
 import { toast } from "sonner";
+import { Badge } from "@/components/ui/badge";
 
 export default function AdminUsers() {
   const { user, loading } = useAuth();
   const [roleFilter, setRoleFilter] = useState<string>("all");
+  const [searchQuery, setSearchQuery] = useState("");
   
   const { data: users, refetch } = trpc.admin.getAllUsers.useQuery();
   
@@ -32,7 +35,7 @@ export default function AdminUsers() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
+      <div className="min-h-screen bg-muted/30 flex items-center justify-center">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
           <p className="text-muted-foreground">جاري التحميل...</p>
@@ -60,50 +63,97 @@ export default function AdminUsers() {
   };
 
   const filteredUsers = users?.filter((u: any) => {
-    if (roleFilter === "all") return true;
-    return u.role === roleFilter;
+    const matchesRole = roleFilter === "all" || u.role === roleFilter;
+    const matchesSearch = !searchQuery || 
+      u.name?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      u.email?.toLowerCase().includes(searchQuery.toLowerCase());
+    return matchesRole && matchesSearch;
   });
 
-  const getRoleBadgeClass = (role: string) => {
-    return role === 'admin' ? 'bg-purple-100 text-purple-800' : 'bg-blue-100 text-blue-800';
-  };
-
-  const getRoleText = (role: string) => {
-    return role === 'admin' ? 'مسؤول' : 'مستخدم';
+  // Calculate stats
+  const stats = {
+    total: users?.length || 0,
+    admins: users?.filter((u: any) => u.role === 'admin').length || 0,
+    users: users?.filter((u: any) => u.role === 'user').length || 0,
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-muted/30">
       {/* Header */}
-      <header className="bg-primary text-primary-foreground shadow-saudi">
+      <header className="bg-card border-b border-border sticky top-0 z-50">
         <div className="container py-4">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <Users className="w-8 h-8" />
+            <div className="flex items-center gap-4">
+              <div className="w-10 h-10 rounded-xl bg-purple-100 flex items-center justify-center">
+                <Users className="w-5 h-5 text-purple-600" />
+              </div>
               <div>
-                <h1 className="text-2xl font-bold">إدارة المستخدمين</h1>
-                <p className="text-sm opacity-90">عرض وإدارة حسابات المستخدمين</p>
+                <h1 className="text-xl font-bold text-foreground">إدارة المستخدمين</h1>
+                <p className="text-sm text-muted-foreground">عرض وإدارة حسابات المستخدمين</p>
               </div>
             </div>
-            <div className="flex items-center gap-4">
-              <Link href="/admin">
-                <Button variant="ghost" className="text-primary-foreground hover:bg-primary-foreground/10">
-                  <ArrowRight className="w-4 h-4 ml-2" />
-                  العودة للوحة الإدارة
-                </Button>
-              </Link>
-            </div>
+            <Link href="/admin">
+              <Button variant="ghost" className="gap-2">
+                <ArrowRight className="w-4 h-4" />
+                العودة للوحة الإدارة
+              </Button>
+            </Link>
           </div>
         </div>
       </header>
 
       <div className="container py-8">
-        {/* الفلترة */}
-        <div className="mb-6 flex items-center gap-4">
-          <label className="text-sm font-medium">تصفية حسب الصلاحية:</label>
+        {/* Stats */}
+        <div className="grid grid-cols-3 gap-4 mb-6">
+          <Card className="border-0 shadow-sm cursor-pointer hover:shadow-md transition-shadow" onClick={() => setRoleFilter("all")}>
+            <CardContent className="p-4">
+              <div className="flex items-center justify-between mb-2">
+                <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
+                  <Users className="w-5 h-5 text-primary" />
+                </div>
+              </div>
+              <p className="text-sm text-muted-foreground mb-1">إجمالي المستخدمين</p>
+              <p className="text-2xl font-bold text-foreground">{stats.total}</p>
+            </CardContent>
+          </Card>
+          <Card className="border-0 shadow-sm cursor-pointer hover:shadow-md transition-shadow" onClick={() => setRoleFilter("admin")}>
+            <CardContent className="p-4">
+              <div className="flex items-center justify-between mb-2">
+                <div className="w-10 h-10 rounded-xl bg-purple-100 flex items-center justify-center">
+                  <Shield className="w-5 h-5 text-purple-600" />
+                </div>
+              </div>
+              <p className="text-sm text-muted-foreground mb-1">المسؤولون</p>
+              <p className="text-2xl font-bold text-foreground">{stats.admins}</p>
+            </CardContent>
+          </Card>
+          <Card className="border-0 shadow-sm cursor-pointer hover:shadow-md transition-shadow" onClick={() => setRoleFilter("user")}>
+            <CardContent className="p-4">
+              <div className="flex items-center justify-between mb-2">
+                <div className="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center">
+                  <User className="w-5 h-5 text-blue-600" />
+                </div>
+              </div>
+              <p className="text-sm text-muted-foreground mb-1">المستخدمون</p>
+              <p className="text-2xl font-bold text-foreground">{stats.users}</p>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Filters */}
+        <div className="flex flex-col sm:flex-row gap-4 mb-6">
+          <div className="relative flex-1">
+            <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+            <Input 
+              placeholder="البحث في المستخدمين..." 
+              className="pr-10"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+            />
+          </div>
           <Select value={roleFilter} onValueChange={setRoleFilter}>
             <SelectTrigger className="w-48">
-              <SelectValue />
+              <SelectValue placeholder="تصفية حسب الصلاحية" />
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="all">جميع المستخدمين</SelectItem>
@@ -111,53 +161,54 @@ export default function AdminUsers() {
               <SelectItem value="admin">مسؤولون</SelectItem>
             </SelectContent>
           </Select>
-          <div className="mr-auto text-sm text-muted-foreground">
-            عدد المستخدمين: {filteredUsers?.length || 0}
-          </div>
         </div>
 
-        {/* قائمة المستخدمين */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {filteredUsers && filteredUsers.length > 0 ? (
-            filteredUsers.map((u: any) => (
-              <Card key={u.id}>
-                <CardHeader>
-                  <div className="flex items-start justify-between">
-                    <div className="flex items-center gap-3">
-                      <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
+        {/* Users List */}
+        <Card className="border-0 shadow-sm">
+          <CardHeader className="pb-4">
+            <CardTitle className="text-lg">قائمة المستخدمين</CardTitle>
+            <CardDescription>عرض {filteredUsers?.length || 0} مستخدم</CardDescription>
+          </CardHeader>
+          <CardContent>
+            {filteredUsers && filteredUsers.length > 0 ? (
+              <div className="space-y-4">
+                {filteredUsers.map((u: any) => (
+                  <div 
+                    key={u.id} 
+                    className="flex items-center justify-between p-4 rounded-xl bg-muted/50 hover:bg-muted transition-colors"
+                  >
+                    <div className="flex items-center gap-4">
+                      <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${
+                        u.role === 'admin' ? 'bg-purple-100' : 'bg-blue-100'
+                      }`}>
                         {u.role === 'admin' ? (
-                          <Shield className="w-6 h-6 text-primary" />
+                          <Shield className="w-6 h-6 text-purple-600" />
                         ) : (
-                          <User className="w-6 h-6 text-primary" />
+                          <User className="w-6 h-6 text-blue-600" />
                         )}
                       </div>
-                      <div className="flex-1">
-                        <CardTitle className="text-lg">{u.name || 'مستخدم'}</CardTitle>
-                        <CardDescription>
-                          <div className="mt-2 space-y-1">
-                            <p className="text-sm">{u.email}</p>
-                            <p className="text-sm text-muted-foreground">
-                              طريقة الدخول: {u.loginMethod || 'غير محدد'}
-                            </p>
-                            <p className="text-sm text-muted-foreground">
-                              آخر دخول: {new Date(u.lastSignedIn).toLocaleDateString('ar-SA')}
-                            </p>
-                          </div>
-                        </CardDescription>
+                      <div>
+                        <div className="flex items-center gap-2 mb-1">
+                          <span className="font-medium text-foreground">{u.name || 'مستخدم'}</span>
+                          {u.id === user.id && (
+                            <Badge variant="outline" className="text-xs">أنت</Badge>
+                          )}
+                          <Badge className={u.role === 'admin' ? 'bg-purple-100 text-purple-800 hover:bg-purple-100' : 'bg-blue-100 text-blue-800 hover:bg-blue-100'}>
+                            {u.role === 'admin' ? 'مسؤول' : 'مستخدم'}
+                          </Badge>
+                        </div>
+                        <p className="text-sm text-muted-foreground">{u.email}</p>
+                        <div className="flex items-center gap-4 mt-1 text-xs text-muted-foreground">
+                          <span>طريقة الدخول: {u.loginMethod || 'غير محدد'}</span>
+                          <span>آخر دخول: {new Date(u.lastSignedIn).toLocaleDateString('ar-SA')}</span>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                </CardHeader>
-                <CardContent>
-                  <div className="flex items-center justify-between">
-                    <span className={`px-3 py-1 rounded-full text-sm ${getRoleBadgeClass(u.role)}`}>
-                      {getRoleText(u.role)}
-                    </span>
                     <div className="flex items-center gap-2">
                       <Link href={`/admin/customer/${u.id}`}>
-                        <Button variant="outline" size="sm">
-                          <Eye className="w-4 h-4 ml-1" />
-                          عرض الملف
+                        <Button variant="outline" size="sm" className="gap-1">
+                          <Eye className="w-4 h-4" />
+                          عرض
                         </Button>
                       </Link>
                       {u.id !== user.id && (
@@ -166,34 +217,33 @@ export default function AdminUsers() {
                           onValueChange={(newRole) => handleRoleChange(u.id, newRole)}
                           disabled={updateUserRole.isPending}
                         >
-                          <SelectTrigger className="w-40">
+                          <SelectTrigger className="w-32">
                             <SelectValue />
                           </SelectTrigger>
                           <SelectContent>
-                            <SelectItem value="user">مستخدم عادي</SelectItem>
+                            <SelectItem value="user">مستخدم</SelectItem>
                             <SelectItem value="admin">مسؤول</SelectItem>
                           </SelectContent>
                         </Select>
                       )}
-                      {u.id === user.id && (
-                        <span className="text-sm text-muted-foreground">(أنت)</span>
-                      )}
                     </div>
                   </div>
-                </CardContent>
-              </Card>
-            ))
-          ) : (
-            <Card className="col-span-2">
-              <CardContent className="text-center py-12">
-                <AlertCircle className="w-12 h-12 mx-auto mb-4 text-muted-foreground" />
+                ))}
+              </div>
+            ) : (
+              <div className="text-center py-12">
+                <div className="w-16 h-16 rounded-2xl bg-muted mx-auto mb-4 flex items-center justify-center">
+                  <AlertCircle className="w-8 h-8 text-muted-foreground" />
+                </div>
                 <p className="text-muted-foreground">
-                  {roleFilter === "all" ? "لا يوجد مستخدمون حالياً" : `لا يوجد ${getRoleText(roleFilter)}ون`}
+                  {roleFilter === "all" && !searchQuery 
+                    ? "لا يوجد مستخدمون حالياً" 
+                    : "لا توجد نتائج مطابقة للبحث"}
                 </p>
-              </CardContent>
-            </Card>
-          )}
-        </div>
+              </div>
+            )}
+          </CardContent>
+        </Card>
       </div>
     </div>
   );

@@ -20,16 +20,18 @@ import {
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { trpc } from "@/lib/trpc";
-import { Edit, Package, Plus, Trash2, ArrowRight } from "lucide-react";
+import { Edit, Package, Plus, Trash2, ArrowRight, Search, Filter, MoreVertical } from "lucide-react";
 import { useState } from "react";
 import { Link, Redirect } from "wouter";
 import { toast } from "sonner";
+import { Badge } from "@/components/ui/badge";
 
 export default function AdminServices() {
   const { user, loading } = useAuth();
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
   const [selectedService, setSelectedService] = useState<any>(null);
+  const [searchQuery, setSearchQuery] = useState("");
   
   const { data: services, refetch } = trpc.services.list.useQuery({});
   const { data: categories } = trpc.categories.getAll.useQuery();
@@ -69,7 +71,7 @@ export default function AdminServices() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
+      <div className="min-h-screen bg-muted/30 flex items-center justify-center">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
           <p className="text-muted-foreground">جاري التحميل...</p>
@@ -127,103 +129,164 @@ export default function AdminServices() {
     }
   };
 
+  // Filter services based on search query
+  const filteredServices = services?.filter((service: any) => 
+    service.name?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    service.description?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    service.city?.toLowerCase().includes(searchQuery.toLowerCase())
+  ) || [];
+
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-muted/30">
       {/* Header */}
-      <header className="bg-primary text-primary-foreground shadow-saudi">
+      <header className="bg-card border-b border-border sticky top-0 z-50">
         <div className="container py-4">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <Package className="w-8 h-8" />
+            <div className="flex items-center gap-4">
+              <div className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center">
+                <Package className="w-5 h-5 text-primary-foreground" />
+              </div>
               <div>
-                <h1 className="text-2xl font-bold">إدارة الخدمات</h1>
-                <p className="text-sm opacity-90">إضافة وتعديل وحذف الخدمات</p>
+                <h1 className="text-xl font-bold text-foreground">إدارة الخدمات</h1>
+                <p className="text-sm text-muted-foreground">إضافة وتعديل وحذف الخدمات</p>
               </div>
             </div>
-            <div className="flex items-center gap-4">
-              <Link href="/admin">
-                <Button variant="ghost" className="text-primary-foreground hover:bg-primary-foreground/10">
-                  <ArrowRight className="w-4 h-4 ml-2" />
-                  العودة للوحة الإدارة
-                </Button>
-              </Link>
-            </div>
+            <Link href="/admin">
+              <Button variant="ghost" className="gap-2">
+                <ArrowRight className="w-4 h-4" />
+                العودة للوحة الإدارة
+              </Button>
+            </Link>
           </div>
         </div>
       </header>
 
       <div className="container py-8">
-        {/* إضافة خدمة جديدة */}
-        <div className="mb-6">
-          <Button onClick={() => setIsAddDialogOpen(true)} size="lg">
-            <Plus className="w-5 h-5 ml-2" />
+        {/* Actions Bar */}
+        <div className="flex flex-col sm:flex-row gap-4 mb-6">
+          <div className="relative flex-1">
+            <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+            <Input 
+              placeholder="البحث في الخدمات..." 
+              className="pr-10"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+            />
+          </div>
+          <Button onClick={() => setIsAddDialogOpen(true)} className="gap-2">
+            <Plus className="w-4 h-4" />
             إضافة خدمة جديدة
           </Button>
         </div>
 
+        {/* Stats */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+          <Card className="border-0 shadow-sm">
+            <CardContent className="p-4">
+              <p className="text-sm text-muted-foreground mb-1">إجمالي الخدمات</p>
+              <p className="text-2xl font-bold text-foreground">{services?.length || 0}</p>
+            </CardContent>
+          </Card>
+          <Card className="border-0 shadow-sm">
+            <CardContent className="p-4">
+              <p className="text-sm text-muted-foreground mb-1">الفئات</p>
+              <p className="text-2xl font-bold text-foreground">{categories?.length || 0}</p>
+            </CardContent>
+          </Card>
+          <Card className="border-0 shadow-sm">
+            <CardContent className="p-4">
+              <p className="text-sm text-muted-foreground mb-1">نتائج البحث</p>
+              <p className="text-2xl font-bold text-foreground">{filteredServices.length}</p>
+            </CardContent>
+          </Card>
+          <Card className="border-0 shadow-sm">
+            <CardContent className="p-4">
+              <p className="text-sm text-muted-foreground mb-1">المدن</p>
+              <p className="text-2xl font-bold text-foreground">
+                {new Set(services?.map((s: any) => s.city).filter(Boolean)).size || 0}
+              </p>
+            </CardContent>
+          </Card>
+        </div>
+
         {/* قائمة الخدمات */}
-        <div className="grid grid-cols-1 gap-6">
-          {services && services.length > 0 ? (
-            services.map((service: any) => (
-              <Card key={service.id}>
-                <CardHeader>
-                  <div className="flex items-start justify-between">
+        <Card className="border-0 shadow-sm">
+          <CardHeader className="pb-4">
+            <CardTitle className="text-lg">قائمة الخدمات</CardTitle>
+            <CardDescription>جميع الخدمات المتاحة في المنصة</CardDescription>
+          </CardHeader>
+          <CardContent>
+            {filteredServices.length > 0 ? (
+              <div className="space-y-4">
+                {filteredServices.map((service: any) => (
+                  <div 
+                    key={service.id} 
+                    className="flex items-start justify-between p-4 rounded-xl bg-muted/50 hover:bg-muted transition-colors"
+                  >
                     <div className="flex-1">
-                      <CardTitle>{service.name}</CardTitle>
-                      <CardDescription className="mt-2">
+                      <div className="flex items-center gap-2 mb-2">
+                        <h3 className="font-medium text-foreground">{service.name}</h3>
+                        <Badge variant="secondary" className="text-xs">
+                          {service.categoryName}
+                        </Badge>
+                      </div>
+                      <p className="text-sm text-muted-foreground line-clamp-2 mb-3">
                         {service.description}
-                      </CardDescription>
-                      <div className="flex items-center gap-4 mt-4 text-sm">
+                      </p>
+                      <div className="flex flex-wrap items-center gap-4 text-sm">
                         <span className="text-muted-foreground">
-                          الفئة: {service.categoryName}
-                        </span>
-                        <span className="text-muted-foreground">
-                          المدينة: {service.city}
+                          المدينة: <span className="text-foreground">{service.city}</span>
                         </span>
                         <span className="font-bold text-primary">
                           {service.price} ر.س
                         </span>
                         <span className="text-muted-foreground">
-                          السعة: {service.capacity} شخص
+                          السعة: <span className="text-foreground">{service.capacity} شخص</span>
                         </span>
                       </div>
                     </div>
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-2 mr-4">
                       <Button
                         variant="outline"
-                        size="icon"
+                        size="sm"
                         onClick={() => {
                           setSelectedService(service);
                           setIsEditDialogOpen(true);
                         }}
+                        className="gap-1"
                       >
                         <Edit className="w-4 h-4" />
+                        تعديل
                       </Button>
                       <Button
-                        variant="destructive"
-                        size="icon"
+                        variant="outline"
+                        size="sm"
                         onClick={() => handleDeleteService(service.id)}
+                        className="gap-1 text-destructive hover:text-destructive"
                       >
                         <Trash2 className="w-4 h-4" />
+                        حذف
                       </Button>
                     </div>
                   </div>
-                </CardHeader>
-              </Card>
-            ))
-          ) : (
-            <Card>
-              <CardContent className="text-center py-12">
-                <Package className="w-12 h-12 mx-auto mb-4 text-muted-foreground" />
-                <p className="text-muted-foreground">لا توجد خدمات حالياً</p>
-                <Button onClick={() => setIsAddDialogOpen(true)} className="mt-4">
-                  <Plus className="w-4 h-4 ml-2" />
+                ))}
+              </div>
+            ) : (
+              <div className="text-center py-12">
+                <div className="w-16 h-16 rounded-2xl bg-muted mx-auto mb-4 flex items-center justify-center">
+                  <Package className="w-8 h-8 text-muted-foreground" />
+                </div>
+                <p className="text-muted-foreground mb-4">
+                  {searchQuery ? "لا توجد نتائج مطابقة للبحث" : "لا توجد خدمات حالياً"}
+                </p>
+                <Button onClick={() => setIsAddDialogOpen(true)} className="gap-2">
+                  <Plus className="w-4 h-4" />
                   إضافة أول خدمة
                 </Button>
-              </CardContent>
-            </Card>
-          )}
-        </div>
+              </div>
+            )}
+          </CardContent>
+        </Card>
       </div>
 
       {/* Dialog إضافة خدمة */}

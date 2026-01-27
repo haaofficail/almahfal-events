@@ -183,7 +183,7 @@ export default function AdminDashboard() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50" dir="rtl">
+    <div className="min-h-screen bg-muted/30" dir="rtl">
       {/* Mobile Sidebar Overlay */}
       {sidebarOpen && (
         <div 
@@ -193,15 +193,15 @@ export default function AdminDashboard() {
       )}
       
       {/* Sidebar */}
-      <aside className={`fixed top-0 right-0 h-full w-64 bg-white border-l shadow-lg z-50 transform transition-transform duration-300 lg:translate-x-0 ${sidebarOpen ? 'translate-x-0' : 'translate-x-full lg:translate-x-0'}`}>
+      <aside className={`fixed top-0 right-0 h-full w-64 bg-card border-l border-border shadow-lg z-50 transform transition-transform duration-300 lg:translate-x-0 ${sidebarOpen ? 'translate-x-0' : 'translate-x-full lg:translate-x-0'}`}>
         <div className="p-6 border-b">
           <div className="flex items-center justify-between">
-            <h1 className="text-xl font-bold text-[#7c1d47]">لوحة التحكم</h1>
+            <h1 className="text-xl font-bold text-primary">لوحة التحكم</h1>
             <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setSidebarOpen(false)}>
               <X className="w-5 h-5" />
             </Button>
           </div>
-          <p className="text-sm text-gray-500 mt-1">منصة محفل</p>
+          <p className="text-sm text-muted-foreground mt-1">منصة محفل</p>
         </div>
         
         <nav className="p-4 space-y-2">
@@ -249,12 +249,12 @@ export default function AdminDashboard() {
         
         <div className="absolute bottom-0 right-0 left-0 p-4 border-t">
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 rounded-full bg-[#7c1d47] flex items-center justify-center text-white font-bold">
+            <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white font-bold">
               {user?.name?.charAt(0) || "A"}
             </div>
             <div>
               <p className="font-medium text-sm">{user?.name}</p>
-              <p className="text-xs text-gray-500">{user?.phone}</p>
+              <p className="text-xs text-muted-foreground">{user?.phone}</p>
             </div>
           </div>
           <div className="flex gap-2">
@@ -273,7 +273,7 @@ export default function AdminDashboard() {
       {/* Main Content */}
       <main className="lg:mr-64">
         {/* Header */}
-        <header className="bg-white border-b px-4 lg:px-6 py-4 sticky top-0 z-30">
+        <header className="bg-card border-b border-border px-4 lg:px-6 py-4 sticky top-0 z-30">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
               <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setSidebarOpen(true)}>
@@ -305,10 +305,10 @@ export default function AdminDashboard() {
                   <CardContent className="p-4">
                     <div className="flex items-center justify-between">
                       <div>
-                        <p className="text-sm text-gray-500">إجمالي المستخدمين</p>
+                        <p className="text-sm text-muted-foreground">إجمالي المستخدمين</p>
                         <p className="text-2xl font-bold">{totalUsers}</p>
                       </div>
-                      <Users className="w-8 h-8 text-[#7c1d47]" />
+                      <Users className="w-8 h-8 text-primary" />
                     </div>
                   </CardContent>
                 </Card>
@@ -317,7 +317,7 @@ export default function AdminDashboard() {
                   <CardContent className="p-4">
                     <div className="flex items-center justify-between">
                       <div>
-                        <p className="text-sm text-gray-500">مقدمي الخدمات</p>
+                        <p className="text-sm text-muted-foreground">مقدمي الخدمات</p>
                         <p className="text-2xl font-bold">{activeProviders}</p>
                       </div>
                       <UserCheck className="w-8 h-8 text-green-500" />
@@ -329,7 +329,7 @@ export default function AdminDashboard() {
                   <CardContent className="p-4">
                     <div className="flex items-center justify-between">
                       <div>
-                        <p className="text-sm text-gray-500">العملاء</p>
+                        <p className="text-sm text-muted-foreground">العملاء</p>
                         <p className="text-2xl font-bold">{activeClients}</p>
                       </div>
                       <UserX className="w-8 h-8 text-blue-500" />
@@ -341,7 +341,7 @@ export default function AdminDashboard() {
                   <CardContent className="p-4">
                     <div className="flex items-center justify-between">
                       <div>
-                        <p className="text-sm text-gray-500">اشتراكات نشطة</p>
+                        <p className="text-sm text-muted-foreground">اشتراكات نشطة</p>
                         <p className="text-2xl font-bold">{activeSubscriptions}</p>
                       </div>
                       <CreditCard className="w-8 h-8 text-orange-500" />
@@ -359,7 +359,7 @@ export default function AdminDashboard() {
                         <CheckCircle className="w-6 h-6 text-green-600" />
                       </div>
                       <div>
-                        <p className="text-sm text-gray-500">اشتراكات نشطة</p>
+                        <p className="text-sm text-muted-foreground">اشتراكات نشطة</p>
                         <p className="text-xl font-bold">{activeSubscriptions}</p>
                       </div>
                     </div>
@@ -373,7 +373,7 @@ export default function AdminDashboard() {
                         <Clock className="w-6 h-6 text-yellow-600" />
                       </div>
                       <div>
-                        <p className="text-sm text-gray-500">قيد الانتظار</p>
+                        <p className="text-sm text-muted-foreground">قيد الانتظار</p>
                         <p className="text-xl font-bold">{pendingSubscriptions}</p>
                       </div>
                     </div>
@@ -387,7 +387,7 @@ export default function AdminDashboard() {
                         <XCircle className="w-6 h-6 text-red-600" />
                       </div>
                       <div>
-                        <p className="text-sm text-gray-500">منتهية</p>
+                        <p className="text-sm text-muted-foreground">منتهية</p>
                         <p className="text-xl font-bold">{expiredSubscriptions}</p>
                       </div>
                     </div>
@@ -574,7 +574,7 @@ export default function AdminDashboard() {
                       ))}
                       {(!subscriptions || subscriptions.length === 0) && (
                         <TableRow>
-                          <TableCell colSpan={6} className="text-center py-8 text-gray-500">
+                          <TableCell colSpan={6} className="text-center py-8 text-muted-foreground">
                             لا توجد اشتراكات
                           </TableCell>
                         </TableRow>
@@ -628,7 +628,7 @@ export default function AdminDashboard() {
                 {plans?.map((plan) => (
                   <Card key={plan.id} className={plan.isPopular ? "border-[#7c1d47] border-2" : ""}>
                     {plan.isPopular && (
-                      <div className="bg-[#7c1d47] text-white text-center py-1 text-sm font-medium">
+                      <div className="bg-primary text-white text-center py-1 text-sm font-medium">
                         الأكثر شعبية
                       </div>
                     )}
@@ -641,7 +641,7 @@ export default function AdminDashboard() {
                         {plan.price} <span className="text-sm font-normal">ر.س/شهرياً</span>
                       </div>
                       {plan.yearlyPrice && (
-                        <p className="text-sm text-gray-500 mb-4">
+                        <p className="text-sm text-muted-foreground mb-4">
                           أو {plan.yearlyPrice} ر.س/سنوياً
                         </p>
                       )}
@@ -679,15 +679,15 @@ export default function AdminDashboard() {
           {selectedUser && (
             <div className="space-y-4">
               <div>
-                <p className="text-sm text-gray-500">الاسم</p>
+                <p className="text-sm text-muted-foreground">الاسم</p>
                 <p className="font-medium">{selectedUser.name || "غير محدد"}</p>
               </div>
               <div>
-                <p className="text-sm text-gray-500">رقم الجوال</p>
+                <p className="text-sm text-muted-foreground">رقم الجوال</p>
                 <p className="font-medium" dir="ltr">{selectedUser.phone}</p>
               </div>
               <div>
-                <p className="text-sm text-gray-500 mb-2">الدور</p>
+                <p className="text-sm text-muted-foreground mb-2">الدور</p>
                 <Select 
                   value={selectedUser.role} 
                   onValueChange={(value) => setSelectedUser({ ...selectedUser, role: value })}
@@ -737,15 +737,15 @@ export default function AdminDashboard() {
           {selectedSubscription && (
             <div className="space-y-4">
               <div>
-                <p className="text-sm text-gray-500">المستخدم</p>
+                <p className="text-sm text-muted-foreground">المستخدم</p>
                 <p className="font-medium">{selectedSubscription.user?.name || "غير محدد"}</p>
               </div>
               <div>
-                <p className="text-sm text-gray-500">الخطة</p>
+                <p className="text-sm text-muted-foreground">الخطة</p>
                 <p className="font-medium">{selectedSubscription.plan?.nameAr || "غير محدد"}</p>
               </div>
               <div>
-                <p className="text-sm text-gray-500 mb-2">الحالة</p>
+                <p className="text-sm text-muted-foreground mb-2">الحالة</p>
                 <Select 
                   value={selectedSubscription.status} 
                   onValueChange={(value) => setSelectedSubscription({ ...selectedSubscription, status: value })}
