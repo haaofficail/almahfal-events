@@ -197,11 +197,18 @@ export default function PlanTemplateDetails() {
     vip: "كبار الشخصيات",
     reception: "الاستقبال",
     permits: "التصاريح",
+    supplies: "المستلزمات",
     budget: "الميزانية",
     contracts: "العقود",
     insurance: "التأمين",
     weather: "الطقس",
     backup: "الخطة البديلة",
+    personal: "الشخصي",
+    social: "الاجتماعي",
+    corporate: "الشركات",
+    planning: "التخطيط",
+    outdoor: "الأنشطة الخارجية",
+    national: "الوطني",
   };
 
   // حساب التكلفة الإجمالية

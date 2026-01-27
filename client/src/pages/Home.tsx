@@ -106,7 +106,6 @@ export default function Home() {
   
   const { data: templates } = trpc.tasks.getTemplates.useQuery();
   const { data: facilities } = trpc.facilities.getAll.useQuery({ limit: 10 });
-  const { data: userEvents } = trpc.tasks.getMyEvents.useQuery(undefined, { enabled: !!user });
 
   const mainTemplates = templates?.slice(0, 6) || [];
   const featuredFacilities = facilities?.facilities?.filter((f: any) => f.isFeatured)?.slice(0, 2) || [];
@@ -178,50 +177,6 @@ export default function Home() {
           </h1>
           <p className="text-[#666] text-sm">خطط، نظم، ونفذ مناسباتك الخاصة مع أفضل مقدمي الخدمات</p>
         </div>
-
-        {user && userEvents && userEvents.length > 0 && (
-          <section className="mb-8">
-            <div className="flex items-center justify-between mb-4">
-              <div>
-                <p className="text-xs text-[#999]">مناسباتك</p>
-                <h2 className="text-lg font-bold text-[#1A1A1A]">المناسبات القادمة</h2>
-              </div>
-              <Link href="/my-events">
-                <Button variant="ghost" size="sm" className="text-[#8B1538]">
-                  عرض الكل <ArrowLeft className="w-4 h-4 mr-1" />
-                </Button>
-              </Link>
-            </div>
-            <p className="text-xs text-[#999] mb-3">تابع تقدم مناسباتك وأكمل المهام المتبقية</p>
-            <div className="space-y-3">
-              {userEvents.slice(0, 2).map((event: any) => {
-                const progress = event.stats?.progressPercent || 0;
-                const progressColor = progress < 33 ? "bg-gray-400" : progress < 67 ? "bg-orange-400" : "bg-green-500";
-                const progressBg = progress < 33 ? "bg-gray-100" : progress < 67 ? "bg-orange-50" : "bg-green-50";
-                const textColor = progress < 33 ? "text-gray-600" : progress < 67 ? "text-orange-600" : "text-green-600";
-                
-                return (
-                  <Link key={event.id} href={`/events/${event.id}`}>
-                    <div className="bg-white rounded-2xl p-4 shadow-sm hover:shadow-md transition-all">
-                      <div className="flex items-center gap-4">
-                        <div className={`w-12 h-12 rounded-full ${progressBg} flex items-center justify-center`}>
-                          <span className={`text-sm font-bold ${textColor}`}>{progress}%</span>
-                        </div>
-                        <div className="flex-1">
-                          <h3 className="font-bold text-[#1A1A1A]">{event.name}</h3>
-                          <p className="text-sm text-[#666]">{event.stats?.completedTasks || 0} من {event.stats?.totalTasks || 0} مهمة</p>
-                        </div>
-                      </div>
-                      <div className={`h-1.5 rounded-full ${progressBg} mt-3 overflow-hidden`}>
-                        <div className={`h-full rounded-full ${progressColor}`} style={{ width: `${progress}%` }} />
-                      </div>
-                    </div>
-                  </Link>
-                );
-              })}
-            </div>
-          </section>
-        )}
 
         <section className="mb-8">
           <div className="flex items-center justify-between mb-4">
