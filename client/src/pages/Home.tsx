@@ -224,7 +224,7 @@ export default function Home() {
               const style = getTemplateStyle(template.name);
               const IconComponent = style.icon;
               return (
-                <Link key={template.id} href={`/plan/${template.id}`}>
+                <Link key={template.id} href={`/plan?template=${template.id}`}>
                   <div className="bg-white rounded-2xl p-4 shadow-sm hover:shadow-md transition-all text-center">
                     <div className="w-12 h-12 rounded-xl bg-[#8B1538]/10 flex items-center justify-center mx-auto mb-2">
                       <IconComponent className="w-6 h-6 text-[#8B1538]" />
