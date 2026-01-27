@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { 
-  ArrowRight, Plus, Trash2, Check, Sparkles,
-  Calendar, Users, DollarSign, ListTodo, ChevronDown, ChevronUp
+  ArrowRight, Plus, Sparkles,
+  Calendar, Users, DollarSign, ListTodo
 } from "lucide-react";
+import TaskListUnified, { UnifiedTask, getCategoryConfig, categoryConfig } from "@/components/TaskListUnified";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
@@ -206,94 +207,76 @@ export default function PlanCustom() {
           </div>
         </div>
 
-        {/* المهام المقترحة */}
+        {/* المهام المقترحة - التصميم الموحد */}
         <div className="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm mb-6">
           <h2 className="font-bold text-gray-900 mb-4 flex items-center gap-2">
             <ListTodo className="w-5 h-5 text-[#8B1538]" />
             اختر المهام المطلوبة
           </h2>
           
-          <div className="space-y-3">
+          {/* أزرار إضافة سريعة */}
+          <div className="mb-4 space-y-3">
             {taskCategories.map((category) => {
-              const isExpanded = expandedCategories.has(category.id);
-              const categoryTasks = tasks.filter(t => t.category === category.id);
-              
+              const config = getCategoryConfig(category.id);
+              const CategoryIcon = config.icon;
               return (
-                <div key={category.id} className="border border-gray-100 rounded-xl overflow-hidden">
-                  <button
-                    onClick={() => toggleCategory(category.id)}
-                    className="w-full flex items-center justify-between p-3 bg-gray-50 hover:bg-gray-100 transition-colors"
-                  >
-                    <div className="flex items-center gap-2">
-                      <span className="font-medium text-gray-700">{category.name}</span>
-                      {categoryTasks.length > 0 && (
-                        <span className="text-xs px-2 py-0.5 rounded-full bg-[#8B1538] text-white">
-                          {categoryTasks.length}
-                        </span>
-                      )}
+                <div key={category.id} className="p-3 rounded-xl border border-gray-100 bg-gray-50/50">
+                  <div className="flex items-center gap-2 mb-2">
+                    <div className={`w-6 h-6 rounded-lg flex items-center justify-center ${config.color} text-white`}>
+                      <CategoryIcon className="w-3.5 h-3.5" />
                     </div>
-                    {isExpanded ? (
-                      <ChevronUp className="w-5 h-5 text-gray-400" />
-                    ) : (
-                      <ChevronDown className="w-5 h-5 text-gray-400" />
-                    )}
-                  </button>
-                  
-                  {isExpanded && (
-                    <div className="p-3 space-y-2">
-                      {/* المهام المقترحة */}
-                      <div className="flex flex-wrap gap-2">
-                        {category.tasks.map((taskName) => {
-                          const isAdded = tasks.some(t => t.name === taskName);
-                          return (
-                            <button
-                              key={taskName}
-                              onClick={() => handleAddSuggestedTask(taskName, category.id)}
-                              disabled={isAdded}
-                              className={`px-3 py-1.5 rounded-full text-sm transition-all ${
-                                isAdded
-                                  ? "bg-green-100 text-green-700 cursor-default"
-                                  : "bg-gray-100 text-gray-600 hover:bg-[#8B1538]/10 hover:text-[#8B1538]"
-                              }`}
-                            >
-                              {isAdded ? <Check className="w-3 h-3 inline ml-1" /> : <Plus className="w-3 h-3 inline ml-1" />}
-                              {taskName}
-                            </button>
-                          );
-                        })}
-                      </div>
-                      
-                      {/* المهام المضافة مع التكلفة */}
-                      {categoryTasks.length > 0 && (
-                        <div className="mt-3 pt-3 border-t border-gray-100 space-y-2">
-                          {categoryTasks.map((task) => (
-                            <div key={task.id} className="flex items-center gap-3 p-2 rounded-lg bg-green-50">
-                              <Check className="w-4 h-4 text-green-600 flex-shrink-0" />
-                              <span className="flex-1 text-sm text-gray-700">{task.name}</span>
-                              <Input
-                                type="number"
-                                value={task.estimatedCost || ""}
-                                onChange={(e) => handleUpdateTaskCost(task.id, parseInt(e.target.value) || 0)}
-                                placeholder="التكلفة"
-                                className="w-24 h-8 text-sm rounded-lg"
-                              />
-                              <span className="text-xs text-gray-400">ر.س</span>
-                              <button
-                                onClick={() => handleDeleteTask(task.id)}
-                                className="p-1 text-red-400 hover:text-red-600 transition-colors"
-                              >
-                                <Trash2 className="w-4 h-4" />
-                              </button>
-                            </div>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  )}
+                    <span className="font-medium text-sm text-gray-700">{category.name}</span>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {category.tasks.map((taskName) => {
+                      const isAdded = tasks.some(t => t.name === taskName);
+                      return (
+                        <button
+                          key={taskName}
+                          onClick={() => handleAddSuggestedTask(taskName, category.id)}
+                          disabled={isAdded}
+                          className={`px-3 py-1.5 rounded-full text-xs transition-all ${
+                            isAdded
+                              ? "bg-[#8B1538] text-white cursor-default"
+                              : "bg-white text-gray-600 hover:bg-[#8B1538]/10 hover:text-[#8B1538] border border-gray-200"
+                          }`}
+                        >
+                          {isAdded ? "✓" : "+"} {taskName}
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
               );
             })}
           </div>
+
+          {/* قائمة المهام المضافة */}
+          {tasks.length > 0 && (
+            <div className="mt-4 pt-4 border-t border-gray-200">
+              <h3 className="text-sm font-bold text-gray-700 mb-3">المهام المضافة ({tasks.length})</h3>
+              <TaskListUnified
+                tasks={tasks.map(task => ({
+                  id: task.id,
+                  name: task.name,
+                  category: task.category,
+                  estimatedCost: task.estimatedCost,
+                }))}
+                mode="manage"
+                onDeleteTask={(taskId) => handleDeleteTask(Number(taskId))}
+                onEditTask={(task) => {
+                  const original = tasks.find(t => t.id === task.id);
+                  if (original) {
+                    setNewTaskName(original.name);
+                    setNewTaskCategory(original.category);
+                    setNewTaskCost(original.estimatedCost);
+                  }
+                }}
+                showCost={true}
+                showActions={true}
+              />
+            </div>
+          )}
         </div>
 
         {/* إضافة مهمة مخصصة */}

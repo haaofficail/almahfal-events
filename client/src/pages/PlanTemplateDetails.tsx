@@ -5,10 +5,10 @@ import { Button } from "@/components/ui/button";
 import { Link, useLocation } from "wouter";
 import { 
   ArrowRight, Check, Calendar, 
-  ChevronDown, ChevronUp,
   Clock, DollarSign, Users, Sparkles,
-  Edit2, Plus, Trash2, AlertCircle, CheckCircle2
+  Plus, AlertCircle, CheckCircle2, Trash2
 } from "lucide-react";
+import TaskListUnified, { UnifiedTask, getCategoryConfig } from "@/components/TaskListUnified";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -599,7 +599,7 @@ export default function PlanTemplateDetails() {
           </div>
         </div>
 
-        {/* قائمة المهام */}
+        {/* قائمة المهام - التصميم الموحد */}
         <div className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 mb-6">
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-lg font-bold text-gray-900">قائمة المهام</h2>
@@ -608,108 +608,29 @@ export default function PlanTemplateDetails() {
             </Badge>
           </div>
 
-          <div className="space-y-3">
-            {Object.entries(tasksByCategory).map(([category, tasks]) => (
-              <div key={category} className="border border-gray-100 rounded-xl overflow-hidden">
-                <button
-                  onClick={() => toggleCategory(category)}
-                  className="w-full flex items-center justify-between p-4 bg-gray-50 hover:bg-gray-100 transition-colors"
-                >
-                  <div className="flex items-center gap-3">
-                    <span className="font-medium text-gray-900">
-                      {categoryNames[category] || category}
-                    </span>
-                    <Badge variant="outline" className="text-xs">
-                      {tasks.filter(t => selectedTasks.has(t.id)).length} / {tasks.length}
-                    </Badge>
-                  </div>
-                  {expandedCategories.has(category) ? (
-                    <ChevronUp className="w-5 h-5 text-gray-400" />
-                  ) : (
-                    <ChevronDown className="w-5 h-5 text-gray-400" />
-                  )}
-                </button>
-
-                {expandedCategories.has(category) && (
-                  <div className="p-3 space-y-2">
-                    {tasks.map(task => (
-                      <div
-                        key={task.id}
-                        onClick={() => toggleTask(task.id, task.isRequired)}
-                        className={`p-3 rounded-lg border-2 transition-all cursor-pointer ${
-                          selectedTasks.has(task.id)
-                            ? "border-[#8B1538] bg-[#8B1538]/5"
-                            : "border-gray-100 hover:border-gray-200"
-                        } ${task.isRequired ? "cursor-default" : ""}`}
-                      >
-                          <div className="flex items-start gap-3">
-                          <div className={`w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 ${
-                            selectedTasks.has(task.id)
-                              ? "bg-[#8B1538] text-white"
-                              : "border-2 border-gray-300"
-                          }`}>
-                            {selectedTasks.has(task.id) && <Check className="w-3 h-3" />}
-                          </div>
-                          <div className="flex-1 min-w-0">
-                            <div className="flex items-center gap-2 mb-1">
-                              <span className="font-medium text-gray-900 text-sm">{task.name}</span>
-                              {task.isRequired && (
-                                <Badge variant="destructive" className="text-[10px] px-1.5 py-0">
-                                  إلزامي
-                                </Badge>
-                              )}
-                            </div>
-                            {task.notes && (
-                              <p className="text-xs text-gray-500 mb-2">{task.notes}</p>
-                            )}
-                            <div className="flex items-center gap-3 text-xs text-gray-400">
-                              {task.daysBeforeEvent && (
-                                <span className="flex items-center gap-1">
-                                  <Clock className="w-3 h-3" />
-                                  قبل {task.daysBeforeEvent} يوم
-                                </span>
-                              )}
-                              {task.estimatedCost && (
-                                <span className="flex items-center gap-1 text-green-600">
-                                  <DollarSign className="w-3 h-3" />
-                                  {formatNumber(task.estimatedCost.min)} - {formatNumber(task.estimatedCost.max)} ر.س
-                                </span>
-                              )}
-                            </div>
-                          </div>
-                          {/* أزرار التعديل والحذف */}
-                          <div className="flex items-center gap-1">
-                            <button
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                handleOpenEditTask(task);
-                              }}
-                              className="p-1.5 rounded-lg hover:bg-blue-50 text-gray-400 hover:text-blue-500 transition-colors"
-                              title="تعديل المهمة"
-                            >
-                              <Edit2 className="w-4 h-4" />
-                            </button>
-                            {!task.isRequired && (
-                              <button
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  handleArchiveTask(task.id);
-                                }}
-                                className="p-1.5 rounded-lg hover:bg-red-50 text-gray-400 hover:text-red-500 transition-colors"
-                                title="حذف المهمة"
-                              >
-                                <Trash2 className="w-4 h-4" />
-                              </button>
-                            )}
-                          </div>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
+          <TaskListUnified
+            tasks={[...template.tasks, ...customTasks]
+              .filter(task => !archivedTasks.has(task.id))
+              .map(task => ({
+                id: task.id,
+                name: task.name,
+                category: task.category,
+                estimatedCost: customTaskCosts[task.id] || task.estimatedCost?.min || 0,
+                isRequired: task.isRequired,
+                notes: task.notes,
+                daysBeforeEvent: task.daysBeforeEvent,
+              }))}
+            mode="select"
+            selectedTasks={selectedTasks}
+            onToggleTask={(taskId, isRequired) => toggleTask(String(taskId), isRequired || false)}
+            onEditTask={(task) => {
+              const originalTask = [...template.tasks, ...customTasks].find(t => t.id === task.id);
+              if (originalTask) handleOpenEditTask(originalTask);
+            }}
+            onDeleteTask={(taskId) => handleArchiveTask(String(taskId))}
+            showCost={true}
+            showActions={true}
+          />
           
           {/* زر إضافة مهمة جديدة */}
           <button
