@@ -25,6 +25,24 @@ const formatNumber = (num: number) => {
   return Math.round(num).toLocaleString("ar-SA");
 };
 
+// تحويل الأرقام العربية للإنجليزية
+const convertArabicToEnglishNumbers = (str: string): string => {
+  const arabicNumbers = '٠١٢٣٤٥٦٧٨٩';
+  const englishNumbers = '0123456789';
+  let result = str;
+  for (let i = 0; i < arabicNumbers.length; i++) {
+    result = result.replace(new RegExp(arabicNumbers[i], 'g'), englishNumbers[i]);
+  }
+  return result;
+};
+
+// معالجة إدخال الأرقام (تقبل عربي وإنجليزي)
+const parseNumberInput = (value: string): number => {
+  const converted = convertArabicToEnglishNumbers(value);
+  const cleaned = converted.replace(/[^0-9.]/g, '');
+  return parseFloat(cleaned) || 0;
+};
+
 // ألوان الفئات للرسم البياني
 const categoryColors: Record<string, string> = {
   venue: "#8B1538",
@@ -97,6 +115,134 @@ export default function PlanTemplateDetails() {
     }
     
     return Math.round(price);
+  };
+
+  // خوارزمية النصائح الذكية المتغيرة
+  const generateSmartTips = () => {
+    const tips: { type: 'saving' | 'upgrade' | 'info' | 'warning'; text: string; action?: () => void; savings?: number }[] = [];
+    
+    // حساب التكلفة الحالية
+    const currentCost = defaultServices
+      .filter(s => selectedServices.has(s.id))
+      .reduce((sum, s) => sum + getServicePrice(s, 'avg'), 0);
+    
+    const budgetDiff = smartBudgetAmount - currentCost;
+    const isOverBudget = budgetDiff < 0;
+    
+    // اقتراحات التوفير إذا تجاوز الميزانية
+    if (isOverBudget) {
+      // ترتيب الخدمات غير الأساسية حسب السعر (الأغلى أولاً)
+      const nonEssentialSelected = defaultServices
+        .filter(s => selectedServices.has(s.id) && !s.essential)
+        .map(s => ({ ...s, avgPrice: getServicePrice(s, 'avg') }))
+        .sort((a, b) => b.avgPrice - a.avgPrice);
+      
+      let remainingToSave = Math.abs(budgetDiff);
+      
+      for (const service of nonEssentialSelected) {
+        if (remainingToSave <= 0) break;
+        
+        const savingAmount = service.avgPrice;
+        const wouldReachBudget = savingAmount >= remainingToSave;
+        
+        tips.push({
+          type: 'saving',
+          text: wouldReachBudget 
+            ? `لو ألغيت ${service.name} توفر ${formatNumber(savingAmount)} ر.س وتوصل لميزانيتك ✓`
+            : `لو ألغيت ${service.name} توفر ${formatNumber(savingAmount)} ر.س`,
+          savings: savingAmount,
+          action: () => {
+            setSelectedServices(prev => {
+              const newSet = new Set(prev);
+              newSet.delete(service.id);
+              return newSet;
+            });
+          }
+        });
+        
+        remainingToSave -= savingAmount;
+      }
+      
+      // نصيحة تقليل الضيوف إذا كانت الضيافة مختارة
+      if (selectedServices.has('catering') && guestCount > 30) {
+        const cateringService = defaultServices.find(s => s.id === 'catering')!;
+        const savingPerGuest = (cateringService.minPrice + cateringService.maxPrice) / 2 * (isPeakSeason ? 1.25 : 1);
+        const guestsToReduce = Math.min(20, Math.ceil(Math.abs(budgetDiff) / savingPerGuest));
+        const potentialSaving = Math.round(guestsToReduce * savingPerGuest);
+        
+        if (potentialSaving > 0) {
+          tips.push({
+            type: 'saving',
+            text: `لو قللت ${guestsToReduce} ضيف توفر ~${formatNumber(potentialSaving)} ر.س`,
+            savings: potentialSaving,
+            action: () => setGuestCount(Math.max(10, guestCount - guestsToReduce))
+          });
+        }
+      }
+      
+      // نصيحة إلغاء موسم الذروة
+      if (isPeakSeason) {
+        const savingFromPeak = Math.round(currentCost * 0.2); // 20% توفير
+        tips.push({
+          type: 'saving',
+          text: `لو غيرت موعد الحفل لغير موسم الذروة توفر ~${formatNumber(savingFromPeak)} ر.س`,
+          savings: savingFromPeak,
+          action: () => setIsPeakSeason(false)
+        });
+      }
+    }
+    
+    // اقتراحات الترقية إذا في ميزانية متبقية
+    if (!isOverBudget && budgetDiff > 1000) {
+      const unselectedServices = defaultServices
+        .filter(s => !selectedServices.has(s.id))
+        .map(s => ({ ...s, avgPrice: getServicePrice(s, 'avg') }))
+        .filter(s => s.avgPrice <= budgetDiff)
+        .sort((a, b) => a.avgPrice - b.avgPrice);
+      
+      for (const service of unselectedServices.slice(0, 3)) {
+        tips.push({
+          type: 'upgrade',
+          text: `لو زدت ${formatNumber(service.avgPrice)} ر.س تقدر تضيف ${service.name} ${service.icon}`,
+          action: () => {
+            setSelectedServices(prev => {
+              const newSet = new Set(prev);
+              newSet.add(service.id);
+              return newSet;
+            });
+          }
+        });
+      }
+    }
+    
+    // نصائح معلوماتية
+    if (currentCost > 0) {
+      const costPerGuest = Math.round(currentCost / guestCount);
+      const avgCostPerGuest = isPeakSeason ? 375 : 300; // متوسط السوق
+      
+      if (costPerGuest > avgCostPerGuest * 1.5) {
+        tips.push({
+          type: 'info',
+          text: `التكلفة للضيف (${formatNumber(costPerGuest)} ر.س) أعلى من متوسط السوق (${formatNumber(avgCostPerGuest)} ر.س)`
+        });
+      } else if (costPerGuest < avgCostPerGuest * 0.7) {
+        tips.push({
+          type: 'info',
+          text: `ميزانيتك اقتصادية جداً! التكلفة للضيف ${formatNumber(costPerGuest)} ر.س`
+        });
+      }
+    }
+    
+    // تحذير إذا لم يختر خدمات أساسية
+    const missingEssentials = defaultServices.filter(s => s.essential && !selectedServices.has(s.id));
+    if (missingEssentials.length > 0 && selectedServices.size > 0) {
+      tips.push({
+        type: 'warning',
+        text: `لم تختر: ${missingEssentials.map(s => s.name).join('، ')}`
+      });
+    }
+    
+    return tips;
   };
   
   // بيانات المناسبة
@@ -193,9 +339,16 @@ export default function PlanTemplateDetails() {
     technical: "الصوت والإضاءة",
     catering: "الضيافة والطعام",
     photography: "التصوير والتوثيق",
+    videography: "تصوير الفيديو",
     entertainment: "الترفيه والموسيقى",
     attire: "الملابس والمظهر",
+    attire_bride: "فستان العروس",
+    attire_groom: "بدلة العريس",
+    makeup: "المكياج والتسريحة",
     transport: "النقل والمواصلات",
+    invitations: "الدعوات والبطاقات",
+    cake: "كيكة الزفاف",
+    honeymoon: "شهر العسل",
     gifts: "الهدايا والتذكارات",
     admin: "الإدارة والتنظيم",
     other: "أخرى",
@@ -238,7 +391,6 @@ export default function PlanTemplateDetails() {
     setup: "التجهيز",
     cleaning: "التنظيف",
     documentation: "التوثيق",
-    invitations: "الدعوات",
     seating: "الجلوس",
     parking: "المواقف",
     security: "الأمن",
@@ -814,45 +966,86 @@ export default function PlanTemplateDetails() {
             <label className="text-sm font-medium text-gray-700 mb-3 block">كم ميزانيتك للمناسبة؟</label>
             <div className="relative mb-4">
               <Input
-                type="number"
+                type="text"
+                inputMode="numeric"
                 value={smartBudgetAmount || ""}
-                onChange={(e) => setSmartBudgetAmount(parseInt(e.target.value) || 0)}
+                onChange={(e) => setSmartBudgetAmount(parseNumberInput(e.target.value))}
                 className="rounded-xl text-2xl font-bold text-center h-16 pr-4 pl-16"
                 placeholder="0"
               />
               <span className="absolute left-4 top-1/2 -translate-y-1/2 text-lg text-gray-400">ر.س</span>
             </div>
 
-            {/* اقتراحات سريعة */}
-            <div className="grid grid-cols-3 gap-2 mb-4">
-              <button
-                onClick={() => setSmartBudgetAmount(50000)}
-                className={`p-3 rounded-xl border-2 transition-all text-center ${
-                  smartBudgetAmount === 50000 ? "border-[#8B1538] bg-[#8B1538]/5" : "border-gray-200"
-                }`}
-              >
-                <span className="text-sm font-bold text-gray-700">50,000</span>
-                <span className="text-xs text-gray-500 block">ر.س</span>
-              </button>
-              <button
-                onClick={() => setSmartBudgetAmount(100000)}
-                className={`p-3 rounded-xl border-2 transition-all text-center ${
-                  smartBudgetAmount === 100000 ? "border-[#8B1538] bg-[#8B1538]/5" : "border-gray-200"
-                }`}
-              >
-                <span className="text-sm font-bold text-gray-700">100,000</span>
-                <span className="text-xs text-gray-500 block">ر.س</span>
-              </button>
-              <button
-                onClick={() => setSmartBudgetAmount(200000)}
-                className={`p-3 rounded-xl border-2 transition-all text-center ${
-                  smartBudgetAmount === 200000 ? "border-[#8B1538] bg-[#8B1538]/5" : "border-gray-200"
-                }`}
-              >
-                <span className="text-sm font-bold text-gray-700">200,000</span>
-                <span className="text-xs text-gray-500 block">ر.س</span>
-              </button>
-            </div>
+            {/* اقتراحات سريعة ذكية حسب نوع المناسبة */}
+            {template && (() => {
+              const min = template.estimatedBudget.min;
+              const max = template.estimatedBudget.max;
+              const mid = Math.round((min + max) / 2);
+              const budgetSuggestions = [
+                { amount: min, label: 'بسيط', color: 'text-green-600' },
+                { amount: mid, label: 'متوسط', color: 'text-blue-600' },
+                { amount: max, label: 'فاخر', color: 'text-purple-600' },
+              ];
+              return (
+                <div className="grid grid-cols-3 gap-2 mb-4">
+                  {budgetSuggestions.map((suggestion) => (
+                    <button
+                      key={suggestion.amount}
+                      onClick={() => setSmartBudgetAmount(suggestion.amount)}
+                      className={`p-3 rounded-xl border-2 transition-all text-center ${
+                        smartBudgetAmount === suggestion.amount ? "border-[#8B1538] bg-[#8B1538]/5" : "border-gray-200"
+                      }`}
+                    >
+                      <span className="text-sm font-bold text-gray-700">{formatNumber(suggestion.amount)}</span>
+                      <span className="text-xs text-gray-500 block">ر.س</span>
+                      <span className={`text-xs ${suggestion.color} block mt-1`}>{suggestion.label}</span>
+                    </button>
+                  ))}
+                </div>
+              );
+            })()}
+            
+            {/* رسالة ذكية توضح مستوى الميزانية */}
+            {template && smartBudgetAmount > 0 && (() => {
+              const min = template.estimatedBudget.min;
+              const max = template.estimatedBudget.max;
+              const mid = (min + max) / 2;
+              let level = '';
+              let levelColor = '';
+              let message = '';
+              
+              if (smartBudgetAmount < min * 0.7) {
+                level = 'محدودة جداً';
+                levelColor = 'text-red-600 bg-red-50';
+                message = `ميزانيتك أقل من المتوسط لهذا النوع من المناسبات. الحد الأدنى المقترح: ${formatNumber(min)} ر.س`;
+              } else if (smartBudgetAmount < min) {
+                level = 'اقتصادية';
+                levelColor = 'text-orange-600 bg-orange-50';
+                message = 'ميزانية مقبولة مع بعض التنازلات. سنقترح لك الأساسيات فقط.';
+              } else if (smartBudgetAmount <= mid) {
+                level = 'متوازنة';
+                levelColor = 'text-green-600 bg-green-50';
+                message = 'ميزانية جيدة تغطي معظم الاحتياجات الأساسية والإضافية.';
+              } else if (smartBudgetAmount <= max) {
+                level = 'مميزة';
+                levelColor = 'text-blue-600 bg-blue-50';
+                message = 'ميزانية ممتازة تسمح بإضافة لمسات فاخرة ومميزة.';
+              } else {
+                level = 'فاخرة جداً';
+                levelColor = 'text-purple-600 bg-purple-50';
+                message = 'ميزانية استثنائية! يمكنك الحصول على أفضل الخدمات والتجارب.';
+              }
+              
+              return (
+                <div className={`p-3 rounded-xl mb-4 ${levelColor}`}>
+                  <div className="flex items-center gap-2 mb-1">
+                    <Sparkles className="w-4 h-4" />
+                    <span className="font-bold text-sm">مستوى الميزانية: {level}</span>
+                  </div>
+                  <p className="text-xs opacity-80">{message}</p>
+                </div>
+              );
+            })()}
 
             {/* عدد الضيوف */}
             <div className="mb-4">
@@ -861,11 +1054,11 @@ export default function PlanTemplateDetails() {
                 عدد الضيوف المتوقع
               </label>
               <Input
-                type="number"
+                type="text"
+                inputMode="numeric"
                 value={guestCount}
-                onChange={(e) => setGuestCount(parseInt(e.target.value) || 0)}
-                className="rounded-xl"
-                placeholder="50"
+                onChange={(e) => setGuestCount(parseNumberInput(e.target.value))}
+                className="text-center text-lg font-bold h-12 bg-white/50"
               />
             </div>
 
@@ -982,6 +1175,67 @@ export default function PlanTemplateDetails() {
               </div>
             </div>
           </div>
+
+          {/* النصائح الذكية المتغيرة */}
+          {(() => {
+            const tips = generateSmartTips();
+            if (tips.length === 0) return null;
+            
+            return (
+              <div className="mb-4 space-y-2">
+                <div className="flex items-center gap-2 mb-2">
+                  <Lightbulb className="w-4 h-4 text-[#8B1538]" />
+                  <span className="text-sm font-bold text-gray-900">نصائح ذكية</span>
+                </div>
+                {tips.slice(0, 4).map((tip, index) => (
+                  <div
+                    key={index}
+                    className={`p-3 rounded-xl border-2 transition-all ${
+                      tip.type === 'saving' 
+                        ? 'bg-green-50 border-green-200' 
+                        : tip.type === 'upgrade'
+                        ? 'bg-blue-50 border-blue-200'
+                        : tip.type === 'warning'
+                        ? 'bg-red-50 border-red-200'
+                        : 'bg-gray-50 border-gray-200'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="flex items-center gap-2 flex-1">
+                        {tip.type === 'saving' && <TrendingDown className="w-4 h-4 text-green-600 flex-shrink-0" />}
+                        {tip.type === 'upgrade' && <TrendingUp className="w-4 h-4 text-blue-600 flex-shrink-0" />}
+                        {tip.type === 'warning' && <AlertCircle className="w-4 h-4 text-red-600 flex-shrink-0" />}
+                        {tip.type === 'info' && <Lightbulb className="w-4 h-4 text-gray-600 flex-shrink-0" />}
+                        <span className={`text-sm ${
+                          tip.type === 'saving' ? 'text-green-800' 
+                          : tip.type === 'upgrade' ? 'text-blue-800'
+                          : tip.type === 'warning' ? 'text-red-800'
+                          : 'text-gray-800'
+                        }`}>
+                          {tip.text}
+                        </span>
+                      </div>
+                      {tip.action && (
+                        <button
+                          onClick={tip.action}
+                          className={`px-3 py-1 rounded-lg text-xs font-bold transition-colors flex-shrink-0 ${
+                            tip.type === 'saving' 
+                              ? 'bg-green-600 hover:bg-green-700 text-white' 
+                              : 'bg-blue-600 hover:bg-blue-700 text-white'
+                          }`}
+                        >
+                          {tip.type === 'saving' ? 'تطبيق' : 'إضافة'}
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                ))}
+                {tips.length > 4 && (
+                  <p className="text-xs text-gray-500 text-center">و{tips.length - 4} نصائح أخرى...</p>
+                )}
+              </div>
+            );
+          })()}
 
           {/* عنوان القائمة */}
           <div className="flex items-center justify-between mb-3">
@@ -1295,10 +1549,11 @@ export default function PlanTemplateDetails() {
                   <span className="text-xs text-[#8B1538]">(يؤثر على التكلفة)</span>
                 </label>
                 <Input
-                  type="number"
+                  type="text"
+                  inputMode="numeric"
                   value={guestCount}
-                  onChange={(e) => setGuestCount(parseInt(e.target.value) || 0)}
-                  className="rounded-xl"
+                  onChange={(e) => setGuestCount(parseNumberInput(e.target.value))}
+                  className="w-24 text-center"
                 />
               </div>
             </div>
@@ -1383,9 +1638,10 @@ export default function PlanTemplateDetails() {
                 {/* إدخال مخصص */}
                 <div className="relative">
                   <Input
-                    type="number"
+                    type="text"
+                    inputMode="numeric"
                     value={budget || ""}
-                    onChange={(e) => setBudget(parseInt(e.target.value) || 0)}
+                    onChange={(e) => setBudget(parseNumberInput(e.target.value))}
                     className="rounded-xl pl-16"
                     placeholder="أو أدخل ميزانية مخصصة"
                   />
@@ -1871,9 +2127,10 @@ export default function PlanTemplateDetails() {
             <div>
               <label className="text-sm font-medium text-gray-700 mb-1 block">التكلفة التقريبية (ر.س)</label>
               <Input
-                type="number"
+                type="text"
+                inputMode="numeric"
                 value={newTaskCost}
-                onChange={(e) => setNewTaskCost(Number(e.target.value))}
+                onChange={(e) => setNewTaskCost(parseNumberInput(e.target.value))}
                 placeholder="0"
                 className="text-right"
               />
@@ -1926,9 +2183,10 @@ export default function PlanTemplateDetails() {
             <div>
               <label className="text-sm font-medium text-gray-700 mb-1 block">التكلفة (ر.س)</label>
               <Input
-                type="number"
+                type="text"
+                inputMode="numeric"
                 value={editTaskCost}
-                onChange={(e) => setEditTaskCost(Number(e.target.value))}
+                onChange={(e) => setEditTaskCost(parseNumberInput(e.target.value))}
                 className="text-right"
               />
             </div>
