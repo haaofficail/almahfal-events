@@ -3,7 +3,7 @@ import { ArrowRight, FileText, Sparkles, ChevronLeft } from "lucide-react";
 
 export default function PlanChoice() {
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#FDF8F3] to-white" dir="rtl">
+    <div className="min-h-screen bg-[#FAFAFA]" dir="rtl">
       {/* Header */}
       <header className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-sm border-b border-gray-100">
         <div className="container">
