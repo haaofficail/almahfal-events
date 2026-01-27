@@ -991,3 +991,135 @@
 - [ ] Notifications - الإشعارات (فحص وتفعيل)
 - [ ] Payment - الدفع (فحص وتفعيل)
 
+
+
+---
+
+## لوحة تحكم الأدمن المتقدمة (Professional Admin Panel)
+
+### 1) قاعدة البيانات - جداول جديدة
+- [x] جدول vendor_verifications - التحقق من هوية الموردين (KYC)
+- [x] جدول vendor_classifications - تصنيف الموردين (ذهبي، فضي، برونزي)
+- [x] جدول vendor_performance_metrics - مقاييس أداء الموردين
+- [x] جدول subscription_features - ميزات الباقات
+- [x] جدول subscription_usage - استخدام الميزات
+- [x] جدول subscription_invoices - فواتير الاشتراكات
+- [x] جدول commission_tiers - مستويات العمولات
+- [x] جدول vendor_commission_rates - نسب عمولة الموردين
+- [x] جدول financial_transactions - المعاملات المالية
+- [x] جدول platform_revenue - إيرادات المنصة
+- [x] جدول system_settings - إعدادات النظام
+- [x] جدول system_maintenance - صيانة النظام
+- [x] جدول disputes - النزاعات
+- [x] جدول dispute_messages - رسائل النزاعات
+- [x] جدول admin_notification_templates - قوالب الإشعارات
+- [x] جدول broadcast_messages - الرسائل الجماعية
+- [x] جدول admin_activity_log - سجل نشاط الأدمن
+- [x] جدول admin_roles - أدوار الأدمن
+- [x] جدول admin_permissions - صلاحيات الأدمن
+- [x] جدول role_permissions - ربط الأدوار بالصلاحيات
+
+### 2) APIs - إدارة الموردين (adminVendors)
+- [x] listVendors - قائمة الموردين مع فلترة متقدمة
+- [x] getVendorDetails - تفاصيل المورد الكاملة
+- [x] processApproval - الموافقة/الرفض على طلبات التسجيل
+- [x] suspend - تعليق حساب المورد
+- [x] unsuspend - إلغاء تعليق حساب المورد
+- [x] verifyVendor - التحقق من هوية المورد (KYC)
+- [x] updateClassification - تحديث تصنيف المورد
+- [x] getPerformanceMetrics - مقاييس أداء المورد
+- [x] getVerificationRequests - طلبات التحقق المعلقة
+
+### 3) APIs - إدارة الاشتراكات (adminSubscriptions)
+- [x] listPlans - قائمة الباقات
+- [x] createPlan - إنشاء باقة جديدة
+- [x] updatePlan - تحديث باقة
+- [x] deletePlan - حذف باقة
+- [x] listSubscriptions - قائمة الاشتراكات
+- [x] getSubscriptionDetails - تفاصيل اشتراك
+- [x] cancelSubscription - إلغاء اشتراك
+- [x] extendSubscription - تمديد اشتراك
+- [x] getUsageStats - إحصائيات الاستخدام
+
+### 4) APIs - التقارير والإحصائيات (adminReports)
+- [x] getDashboardStats - إحصائيات لوحة التحكم
+- [x] getRevenueStats - إحصائيات الإيرادات
+- [x] getBookingStats - إحصائيات الحجوزات
+- [x] getVendorStats - إحصائيات الموردين
+- [x] getUserStats - إحصائيات المستخدمين
+- [x] getGeoStats - إحصائيات جغرافية
+- [x] exportReport - تصدير التقارير
+
+### 5) APIs - الإدارة المالية (adminFinance)
+- [x] getDashboard - لوحة التحكم المالية
+- [x] listWithdrawals - قائمة طلبات السحب
+- [x] processWithdrawal - معالجة طلب سحب
+- [x] listTransactions - قائمة المعاملات
+- [x] getVendorBalance - رصيد المورد
+- [x] adjustBalance - تعديل الرصيد
+- [x] getCommissionSettings - إعدادات العمولات
+- [x] updateCommissionSettings - تحديث إعدادات العمولات
+
+### 6) APIs - إعدادات النظام (adminSettings)
+- [x] getSettings - جلب الإعدادات
+- [x] updateSettings - تحديث الإعدادات
+- [x] getMaintenanceStatus - حالة الصيانة
+- [x] toggleMaintenance - تفعيل/تعطيل الصيانة
+- [x] getSystemHealth - صحة النظام
+- [x] clearCache - مسح الذاكرة المؤقتة
+
+### 7) APIs - التقييمات والشكاوى (adminReviews)
+- [x] listReviews - قائمة التقييمات
+- [x] getReviewDetails - تفاصيل التقييم
+- [x] moderateReview - إدارة التقييم (موافقة/رفض)
+- [x] deleteReview - حذف التقييم
+- [x] listComplaints - قائمة الشكاوى
+- [x] getComplaintDetails - تفاصيل الشكوى
+- [x] resolveComplaint - حل الشكوى
+- [x] escalateComplaint - تصعيد الشكوى
+- [x] listDisputes - قائمة النزاعات
+- [x] resolveDispute - حل النزاع
+
+### 8) APIs - الإشعارات والتواصل (adminNotifications)
+- [x] listTemplates - قائمة قوالب الإشعارات
+- [x] createTemplate - إنشاء قالب
+- [x] updateTemplate - تحديث قالب
+- [x] deleteTemplate - حذف قالب
+- [x] sendBroadcast - إرسال رسالة جماعية
+- [x] listBroadcasts - قائمة الرسائل الجماعية
+- [x] getNotificationStats - إحصائيات الإشعارات
+
+### 9) APIs - سجل النشاط والأمان (adminActivity)
+- [x] getAdminActivityLog - سجل نشاط الأدمن
+- [x] getSecurityAlerts - تنبيهات الأمان
+- [x] listRoles - قائمة الأدوار
+- [x] createRole - إنشاء دور
+- [x] updateRole - تحديث دور
+- [x] deleteRole - حذف دور
+- [x] listPermissions - قائمة الصلاحيات
+- [x] assignPermissions - تعيين صلاحيات
+
+### 10) واجهات المستخدم
+- [x] AdminDashboardAdvanced - لوحة التحكم الرئيسية المتقدمة
+- [x] AdminVendorsManagement - إدارة الموردين
+- [x] AdminSubscriptionsAdvanced - إدارة الاشتراكات المتقدمة
+- [x] AdminFinanceAdvanced - الإدارة المالية المتقدمة
+- [x] AdminReportsAdvanced - التقارير والإحصائيات المتقدمة
+- [x] AdminSettingsAdvanced - إعدادات النظام المتقدمة
+- [x] AdminReviewsAdvanced - التقييمات والشكاوى
+- [x] AdminNotificationsAdvanced - الإشعارات والتواصل
+- [x] AdminActivityAdvanced - سجل النشاط والأمان
+
+### 11) المسارات (Routes)
+- [x] /admin/advanced - لوحة التحكم المتقدمة
+- [x] /admin/vendors - إدارة الموردين
+- [x] /admin/subscriptions-advanced - إدارة الاشتراكات المتقدمة
+- [x] /admin/finance - الإدارة المالية
+- [x] /admin/reports-advanced - التقارير المتقدمة
+- [x] /admin/settings-advanced - الإعدادات المتقدمة
+- [x] /admin/reviews - التقييمات والشكاوى
+- [x] /admin/notifications-advanced - الإشعارات والتواصل
+- [x] /admin/activity - سجل النشاط والأمان
+
+---
+

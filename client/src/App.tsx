@@ -98,6 +98,17 @@ import MahfalRegister from "./pages/auth/MahfalRegister";
 import AdminDashboard from "./pages/admin/AdminDashboard";
 import AdminLogin from "./pages/admin/AdminLogin";
 import AdminWithdrawals from "./pages/AdminWithdrawals";
+
+// لوحة الأدمن المتقدمة
+import AdminDashboardAdvanced from "./pages/admin/AdminDashboardAdvanced";
+import AdminVendorsManagement from "./pages/admin/AdminVendorsManagement";
+import AdminSubscriptionsAdvanced from "./pages/admin/AdminSubscriptionsAdvanced";
+import AdminFinanceAdvanced from "./pages/admin/AdminFinanceAdvanced";
+import AdminReportsAdvanced from "./pages/admin/AdminReportsAdvanced";
+import AdminSettingsAdvanced from "./pages/admin/AdminSettingsAdvanced";
+import AdminReviewsAdvanced from "./pages/admin/AdminReviewsAdvanced";
+import AdminNotificationsAdvanced from "./pages/admin/AdminNotificationsAdvanced";
+import AdminActivityAdvanced from "./pages/admin/AdminActivityAdvanced";
 import VendorFinance from "./pages/VendorFinance";
 import Subscriptions from "./pages/Subscriptions";
 import ProviderGuide from "./pages/ProviderGuide";
@@ -157,6 +168,17 @@ function Router() {
       <Route path="/admin/settings" component={AdminDashboard} />
       <Route path="/admin/panel" component={AdminDashboard} />
       <Route path="/admin/withdrawals" component={AdminWithdrawals} />
+      
+      {/* لوحة الأدمن المتقدمة */}
+      <Route path="/admin/advanced" component={AdminDashboardAdvanced} />
+      <Route path="/admin/vendors" component={AdminVendorsManagement} />
+      <Route path="/admin/subscriptions-advanced" component={AdminSubscriptionsAdvanced} />
+      <Route path="/admin/finance" component={AdminFinanceAdvanced} />
+      <Route path="/admin/reports-advanced" component={AdminReportsAdvanced} />
+      <Route path="/admin/settings-advanced" component={AdminSettingsAdvanced} />
+      <Route path="/admin/reviews" component={AdminReviewsAdvanced} />
+      <Route path="/admin/notifications-advanced" component={AdminNotificationsAdvanced} />
+      <Route path="/admin/activity" component={AdminActivityAdvanced} />
       <Route path="/subscriptions" component={Subscriptions} />
       <Route path="/provider-guide" component={ProviderGuide} />
       <Route path="/offers" component={OffersMarketplace} />

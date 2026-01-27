@@ -12,6 +12,8 @@ export const users = mysqlTable("users", {
   avatar: text("avatar"),
   password: varchar("password", { length: 255 }), // كلمة المرور المشفرة
   isPhoneVerified: boolean("isPhoneVerified").default(false), // هل تم التحقق من الهاتف
+  isActive: boolean("isActive").default(true).notNull(), // هل الحساب نشط
+  isVerified: boolean("isVerified").default(false).notNull(), // هل الحساب موثق
   loginMethod: varchar("loginMethod", { length: 64 }).default("phone"),
   role: mysqlEnum("role", ["user", "provider", "admin"]).default("user").notNull(), // user = عميل, provider = مقدم خدمة, admin = مدير
   referralCode: varchar("referralCode", { length: 20 }).unique(),
@@ -2685,3 +2687,900 @@ export const paymentReminders = mysqlTable("payment_reminders", {
 
 export type PaymentReminder = typeof paymentReminders.$inferSelect;
 export type InsertPaymentReminder = typeof paymentReminders.$inferInsert;
+
+
+// ============================================
+// نظام الأدمن المتقدم (Advanced Admin System)
+// ============================================
+
+/**
+ * Admin Roles - أدوار المسؤولين
+ */
+export const adminRoles = mysqlTable("admin_roles", {
+  id: int("id").autoincrement().primaryKey(),
+  name: varchar("name", { length: 100 }).notNull().unique(),
+  nameAr: varchar("name_ar", { length: 100 }).notNull(),
+  description: text("description"),
+  
+  // الصلاحيات (JSON)
+  permissions: json("permissions").$type<{
+    // إدارة الموردين
+    vendors_view?: boolean;
+    vendors_create?: boolean;
+    vendors_edit?: boolean;
+    vendors_delete?: boolean;
+    vendors_approve?: boolean;
+    vendors_suspend?: boolean;
+    
+    // إدارة الاشتراكات
+    subscriptions_view?: boolean;
+    subscriptions_create?: boolean;
+    subscriptions_edit?: boolean;
+    subscriptions_cancel?: boolean;
+    subscriptions_extend?: boolean;
+    
+    // إدارة الخدمات
+    services_view?: boolean;
+    services_approve?: boolean;
+    services_edit?: boolean;
+    services_delete?: boolean;
+    services_feature?: boolean;
+    
+    // إدارة المالية
+    finance_view?: boolean;
+    finance_withdrawals?: boolean;
+    finance_refunds?: boolean;
+    finance_commissions?: boolean;
+    
+    // إدارة التقارير
+    reports_view?: boolean;
+    reports_export?: boolean;
+    
+    // إدارة النظام
+    settings_view?: boolean;
+    settings_edit?: boolean;
+    
+    // إدارة المستخدمين
+    users_view?: boolean;
+    users_edit?: boolean;
+    users_delete?: boolean;
+    
+    // إدارة الشكاوى
+    complaints_view?: boolean;
+    complaints_resolve?: boolean;
+    
+    // إدارة التقييمات
+    reviews_view?: boolean;
+    reviews_moderate?: boolean;
+    reviews_delete?: boolean;
+    
+    // إدارة الإشعارات
+    notifications_send?: boolean;
+    notifications_broadcast?: boolean;
+    
+    // سجل النشاط
+    audit_view?: boolean;
+    
+    // إدارة المسؤولين
+    admins_manage?: boolean;
+  }>(),
+  
+  isSystem: boolean("is_system").default(false), // دور نظامي لا يمكن حذفه
+  isActive: boolean("is_active").default(true),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+
+export type AdminRole = typeof adminRoles.$inferSelect;
+export type InsertAdminRole = typeof adminRoles.$inferInsert;
+
+/**
+ * Admin Users - المسؤولين
+ */
+export const adminUsers = mysqlTable("admin_users", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("user_id").notNull().unique(), // ربط بجدول users
+  roleId: int("role_id").notNull(), // الدور
+  
+  // معلومات إضافية
+  department: varchar("department", { length: 100 }),
+  jobTitle: varchar("job_title", { length: 100 }),
+  
+  // إعدادات الإشعارات
+  notifyOnNewVendor: boolean("notify_on_new_vendor").default(true),
+  notifyOnWithdrawal: boolean("notify_on_withdrawal").default(true),
+  notifyOnComplaint: boolean("notify_on_complaint").default(true),
+  
+  // الحالة
+  isActive: boolean("is_active").default(true),
+  lastActiveAt: timestamp("last_active_at"),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+
+export type AdminUser = typeof adminUsers.$inferSelect;
+export type InsertAdminUser = typeof adminUsers.$inferInsert;
+
+/**
+ * Vendor Approval Requests - طلبات الموافقة على الموردين
+ */
+export const vendorApprovalRequests = mysqlTable("vendor_approval_requests", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("user_id").notNull(), // المورد المتقدم
+  facilityId: int("facility_id"), // المنشأة إن وجدت
+  
+  // نوع الطلب
+  requestType: mysqlEnum("request_type", [
+    "new_registration", // تسجيل جديد
+    "reactivation", // إعادة تفعيل
+    "upgrade", // ترقية الباقة
+    "verification" // طلب توثيق
+  ]).notNull(),
+  
+  // البيانات المقدمة
+  businessName: varchar("business_name", { length: 255 }),
+  businessType: varchar("business_type", { length: 100 }),
+  commercialRegister: varchar("commercial_register", { length: 50 }),
+  taxNumber: varchar("tax_number", { length: 50 }),
+  city: varchar("city", { length: 100 }),
+  
+  // المستندات (JSON)
+  documents: json("documents").$type<Array<{
+    type: string;
+    url: string;
+    name: string;
+    uploadedAt: string;
+  }>>(),
+  
+  // الحالة
+  status: mysqlEnum("status", [
+    "pending", // قيد الانتظار
+    "under_review", // قيد المراجعة
+    "approved", // موافق عليه
+    "rejected", // مرفوض
+    "needs_info" // يحتاج معلومات إضافية
+  ]).default("pending").notNull(),
+  
+  // المراجعة
+  reviewedBy: int("reviewed_by"), // الأدمن الذي راجع
+  reviewedAt: timestamp("reviewed_at"),
+  reviewNotes: text("review_notes"),
+  rejectionReason: text("rejection_reason"),
+  
+  // الأولوية
+  priority: mysqlEnum("priority", ["low", "normal", "high", "urgent"]).default("normal"),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+
+export type VendorApprovalRequest = typeof vendorApprovalRequests.$inferSelect;
+export type InsertVendorApprovalRequest = typeof vendorApprovalRequests.$inferInsert;
+
+/**
+ * Service Approval Queue - قائمة انتظار الموافقة على الخدمات
+ */
+export const serviceApprovalQueue = mysqlTable("service_approval_queue", {
+  id: int("id").autoincrement().primaryKey(),
+  serviceId: int("service_id").notNull(),
+  vendorId: int("vendor_id").notNull(),
+  
+  // نوع الطلب
+  requestType: mysqlEnum("request_type", [
+    "new_service", // خدمة جديدة
+    "update", // تحديث
+    "reactivation" // إعادة تفعيل
+  ]).notNull(),
+  
+  // الحالة
+  status: mysqlEnum("status", [
+    "pending",
+    "under_review",
+    "approved",
+    "rejected",
+    "needs_changes"
+  ]).default("pending").notNull(),
+  
+  // المراجعة
+  reviewedBy: int("reviewed_by"),
+  reviewedAt: timestamp("reviewed_at"),
+  reviewNotes: text("review_notes"),
+  rejectionReason: text("rejection_reason"),
+  
+  // التغييرات المطلوبة
+  requestedChanges: json("requested_changes").$type<Array<{
+    field: string;
+    issue: string;
+    suggestion?: string;
+  }>>(),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+
+export type ServiceApprovalQueue = typeof serviceApprovalQueue.$inferSelect;
+export type InsertServiceApprovalQueue = typeof serviceApprovalQueue.$inferInsert;
+
+/**
+ * Complaints - الشكاوى والنزاعات
+ */
+export const complaints = mysqlTable("complaints", {
+  id: int("id").autoincrement().primaryKey(),
+  
+  // الأطراف
+  complainantId: int("complainant_id").notNull(), // المشتكي
+  complainantType: mysqlEnum("complainant_type", ["customer", "vendor"]).notNull(),
+  againstId: int("against_id").notNull(), // المشتكى ضده
+  againstType: mysqlEnum("against_type", ["customer", "vendor", "platform"]).notNull(),
+  
+  // الحجز المرتبط
+  bookingId: int("booking_id"),
+  serviceId: int("service_id"),
+  
+  // تفاصيل الشكوى
+  category: mysqlEnum("category", [
+    "service_quality", // جودة الخدمة
+    "payment_issue", // مشكلة دفع
+    "no_show", // عدم الحضور
+    "late_arrival", // تأخر
+    "damage", // ضرر
+    "fraud", // احتيال
+    "communication", // تواصل
+    "cancellation", // إلغاء
+    "other" // أخرى
+  ]).notNull(),
+  
+  subject: varchar("subject", { length: 255 }).notNull(),
+  description: text("description").notNull(),
+  
+  // المرفقات
+  attachments: json("attachments").$type<Array<{
+    type: string;
+    url: string;
+    name: string;
+  }>>(),
+  
+  // الحالة
+  status: mysqlEnum("status", [
+    "open", // مفتوحة
+    "in_progress", // قيد المعالجة
+    "awaiting_response", // بانتظار رد
+    "escalated", // مصعّدة
+    "resolved", // محلولة
+    "closed" // مغلقة
+  ]).default("open").notNull(),
+  
+  // الأولوية
+  priority: mysqlEnum("priority", ["low", "normal", "high", "critical"]).default("normal"),
+  
+  // المعالجة
+  assignedTo: int("assigned_to"), // الأدمن المسؤول
+  assignedAt: timestamp("assigned_at"),
+  
+  // القرار
+  resolution: mysqlEnum("resolution", [
+    "favor_complainant", // لصالح المشتكي
+    "favor_defendant", // لصالح المشتكى ضده
+    "mutual_agreement", // اتفاق متبادل
+    "no_action", // لا إجراء
+    "refund_issued", // تم الاسترداد
+    "warning_issued", // تم إصدار تحذير
+    "account_suspended" // تم تعليق الحساب
+  ]),
+  resolutionNotes: text("resolution_notes"),
+  resolvedBy: int("resolved_by"),
+  resolvedAt: timestamp("resolved_at"),
+  
+  // SLA
+  slaDeadline: timestamp("sla_deadline"),
+  slaBreached: boolean("sla_breached").default(false),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+
+export type Complaint = typeof complaints.$inferSelect;
+export type InsertComplaint = typeof complaints.$inferInsert;
+
+/**
+ * Complaint Messages - رسائل الشكاوى
+ */
+export const complaintMessages = mysqlTable("complaint_messages", {
+  id: int("id").autoincrement().primaryKey(),
+  complaintId: int("complaint_id").notNull(),
+  
+  senderId: int("sender_id").notNull(),
+  senderType: mysqlEnum("sender_type", ["complainant", "defendant", "admin", "system"]).notNull(),
+  
+  message: text("message").notNull(),
+  
+  // المرفقات
+  attachments: json("attachments").$type<Array<{
+    type: string;
+    url: string;
+    name: string;
+  }>>(),
+  
+  isInternal: boolean("is_internal").default(false), // ملاحظة داخلية للأدمن فقط
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export type ComplaintMessage = typeof complaintMessages.$inferSelect;
+export type InsertComplaintMessage = typeof complaintMessages.$inferInsert;
+
+/**
+ * System Settings - إعدادات النظام
+ */
+export const systemSettings = mysqlTable("system_settings", {
+  id: int("id").autoincrement().primaryKey(),
+  
+  // المفتاح والقيمة
+  settingKey: varchar("setting_key", { length: 100 }).notNull().unique(),
+  settingValue: text("setting_value"),
+  settingType: mysqlEnum("setting_type", ["string", "number", "boolean", "json"]).default("string"),
+  
+  // التصنيف
+  category: varchar("category", { length: 50 }).notNull(), // general, payment, notification, etc.
+  
+  // الوصف
+  label: varchar("label", { length: 255 }),
+  labelAr: varchar("label_ar", { length: 255 }),
+  description: text("description"),
+  
+  // القيود
+  isEditable: boolean("is_editable").default(true),
+  isPublic: boolean("is_public").default(false), // هل يظهر للمستخدمين
+  
+  // آخر تعديل
+  lastModifiedBy: int("last_modified_by"),
+  lastModifiedAt: timestamp("last_modified_at"),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export type SystemSetting = typeof systemSettings.$inferSelect;
+export type InsertSystemSetting = typeof systemSettings.$inferInsert;
+
+/**
+ * Broadcast Messages - الرسائل الجماعية
+ */
+export const broadcastMessages = mysqlTable("broadcast_messages", {
+  id: int("id").autoincrement().primaryKey(),
+  
+  // المرسل
+  sentBy: int("sent_by").notNull(),
+  
+  // الهدف
+  targetAudience: mysqlEnum("target_audience", [
+    "all_users",
+    "all_vendors",
+    "all_customers",
+    "active_vendors",
+    "inactive_vendors",
+    "premium_vendors",
+    "custom_segment"
+  ]).notNull(),
+  
+  // الشريحة المخصصة
+  customSegment: json("custom_segment").$type<{
+    cities?: string[];
+    categories?: number[];
+    subscriptionPlans?: number[];
+    minBookings?: number;
+    maxBookings?: number;
+    registeredAfter?: string;
+    registeredBefore?: string;
+  }>(),
+  
+  // المحتوى
+  title: varchar("title", { length: 255 }).notNull(),
+  message: text("message").notNull(),
+  
+  // القنوات
+  channels: json("channels").$type<{
+    inApp?: boolean;
+    sms?: boolean;
+    email?: boolean;
+    whatsapp?: boolean;
+    push?: boolean;
+  }>(),
+  
+  // الجدولة
+  scheduledAt: timestamp("scheduled_at"),
+  sentAt: timestamp("sent_at"),
+  
+  // الإحصائيات
+  totalRecipients: int("total_recipients").default(0),
+  deliveredCount: int("delivered_count").default(0),
+  readCount: int("read_count").default(0),
+  clickCount: int("click_count").default(0),
+  
+  // الحالة
+  status: mysqlEnum("status", [
+    "draft",
+    "scheduled",
+    "sending",
+    "sent",
+    "cancelled",
+    "failed"
+  ]).default("draft").notNull(),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+
+export type BroadcastMessage = typeof broadcastMessages.$inferSelect;
+export type InsertBroadcastMessage = typeof broadcastMessages.$inferInsert;
+
+/**
+ * Admin Activity Log - سجل نشاط المسؤولين
+ */
+export const adminActivityLog = mysqlTable("admin_activity_log", {
+  id: int("id").autoincrement().primaryKey(),
+  
+  adminId: int("admin_id").notNull(),
+  
+  // نوع النشاط
+  activityType: varchar("activity_type", { length: 100 }).notNull(),
+  activityCategory: varchar("activity_category", { length: 50 }).notNull(),
+  
+  // التفاصيل
+  description: text("description").notNull(),
+  
+  // الكيان المتأثر
+  entityType: varchar("entity_type", { length: 50 }), // user, vendor, service, booking, etc.
+  entityId: int("entity_id"),
+  
+  // البيانات
+  oldData: json("old_data").$type<Record<string, any>>(),
+  newData: json("new_data").$type<Record<string, any>>(),
+  
+  // معلومات الجلسة
+  ipAddress: varchar("ip_address", { length: 45 }),
+  userAgent: text("user_agent"),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export type AdminActivityLog = typeof adminActivityLog.$inferSelect;
+export type InsertAdminActivityLog = typeof adminActivityLog.$inferInsert;
+
+/**
+ * Commission Settings - إعدادات العمولات
+ */
+export const commissionSettings = mysqlTable("commission_settings", {
+  id: int("id").autoincrement().primaryKey(),
+  
+  // نوع العمولة
+  commissionType: mysqlEnum("commission_type", [
+    "global", // عمولة عامة
+    "category", // حسب الفئة
+    "vendor", // حسب المورد
+    "subscription_plan" // حسب باقة الاشتراك
+  ]).notNull(),
+  
+  // المرجع
+  categoryId: int("category_id"),
+  vendorId: int("vendor_id"),
+  subscriptionPlanId: int("subscription_plan_id"),
+  
+  // نسبة العمولة
+  commissionRate: decimal("commission_rate", { precision: 5, scale: 2 }).notNull(), // النسبة المئوية
+  
+  // حدود
+  minCommission: decimal("min_commission", { precision: 10, scale: 2 }), // الحد الأدنى
+  maxCommission: decimal("max_commission", { precision: 10, scale: 2 }), // الحد الأقصى
+  
+  // الفترة
+  validFrom: timestamp("valid_from"),
+  validUntil: timestamp("valid_until"),
+  
+  isActive: boolean("is_active").default(true),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+
+export type CommissionSetting = typeof commissionSettings.$inferSelect;
+export type InsertCommissionSetting = typeof commissionSettings.$inferInsert;
+
+/**
+ * Platform Statistics - إحصائيات المنصة
+ */
+export const platformStatistics = mysqlTable("platform_statistics", {
+  id: int("id").autoincrement().primaryKey(),
+  
+  // الفترة
+  periodType: mysqlEnum("period_type", ["daily", "weekly", "monthly", "yearly"]).notNull(),
+  periodDate: timestamp("period_date").notNull(),
+  
+  // إحصائيات المستخدمين
+  totalUsers: int("total_users").default(0),
+  newUsers: int("new_users").default(0),
+  activeUsers: int("active_users").default(0),
+  
+  // إحصائيات الموردين
+  totalVendors: int("total_vendors").default(0),
+  newVendors: int("new_vendors").default(0),
+  activeVendors: int("active_vendors").default(0),
+  verifiedVendors: int("verified_vendors").default(0),
+  
+  // إحصائيات الخدمات
+  totalServices: int("total_services").default(0),
+  newServices: int("new_services").default(0),
+  activeServices: int("active_services").default(0),
+  
+  // إحصائيات الحجوزات
+  totalBookings: int("total_bookings").default(0),
+  completedBookings: int("completed_bookings").default(0),
+  cancelledBookings: int("cancelled_bookings").default(0),
+  
+  // إحصائيات المالية
+  totalRevenue: decimal("total_revenue", { precision: 14, scale: 2 }).default("0.00"),
+  totalCommissions: decimal("total_commissions", { precision: 14, scale: 2 }).default("0.00"),
+  totalWithdrawals: decimal("total_withdrawals", { precision: 14, scale: 2 }).default("0.00"),
+  totalRefunds: decimal("total_refunds", { precision: 14, scale: 2 }).default("0.00"),
+  
+  // إحصائيات الاشتراكات
+  activeSubscriptions: int("active_subscriptions").default(0),
+  newSubscriptions: int("new_subscriptions").default(0),
+  cancelledSubscriptions: int("cancelled_subscriptions").default(0),
+  subscriptionRevenue: decimal("subscription_revenue", { precision: 14, scale: 2 }).default("0.00"),
+  
+  // إحصائيات التقييمات
+  totalReviews: int("total_reviews").default(0),
+  averageRating: decimal("average_rating", { precision: 3, scale: 2 }),
+  
+  // إحصائيات الشكاوى
+  totalComplaints: int("total_complaints").default(0),
+  resolvedComplaints: int("resolved_complaints").default(0),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export type PlatformStatistic = typeof platformStatistics.$inferSelect;
+export type InsertPlatformStatistic = typeof platformStatistics.$inferInsert;
+
+/**
+ * Vendor Warnings - تحذيرات الموردين
+ */
+export const vendorWarnings = mysqlTable("vendor_warnings", {
+  id: int("id").autoincrement().primaryKey(),
+  
+  vendorId: int("vendor_id").notNull(),
+  
+  // نوع التحذير
+  warningType: mysqlEnum("warning_type", [
+    "policy_violation", // مخالفة السياسات
+    "quality_issue", // مشكلة جودة
+    "customer_complaint", // شكوى عميل
+    "payment_issue", // مشكلة دفع
+    "late_delivery", // تأخر
+    "no_show", // عدم الحضور
+    "fraud_suspicion", // اشتباه احتيال
+    "other" // أخرى
+  ]).notNull(),
+  
+  // التفاصيل
+  reason: text("reason").notNull(),
+  
+  // المرجع
+  complaintId: int("complaint_id"),
+  bookingId: int("booking_id"),
+  
+  // الإجراء
+  actionTaken: mysqlEnum("action_taken", [
+    "warning_only", // تحذير فقط
+    "temporary_suspension", // تعليق مؤقت
+    "feature_restriction", // تقييد ميزات
+    "fine", // غرامة
+    "permanent_ban" // حظر دائم
+  ]).default("warning_only"),
+  
+  suspensionDays: int("suspension_days"),
+  fineAmount: decimal("fine_amount", { precision: 10, scale: 2 }),
+  
+  // الحالة
+  isAcknowledged: boolean("is_acknowledged").default(false),
+  acknowledgedAt: timestamp("acknowledged_at"),
+  
+  // من أصدر التحذير
+  issuedBy: int("issued_by").notNull(),
+  
+  // انتهاء التحذير
+  expiresAt: timestamp("expires_at"),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export type VendorWarning = typeof vendorWarnings.$inferSelect;
+export type InsertVendorWarning = typeof vendorWarnings.$inferInsert;
+
+/**
+ * Review Moderation - مراجعة التقييمات
+ */
+export const reviewModeration = mysqlTable("review_moderation", {
+  id: int("id").autoincrement().primaryKey(),
+  
+  reviewId: int("review_id").notNull(),
+  
+  // سبب المراجعة
+  flagReason: mysqlEnum("flag_reason", [
+    "spam", // سبام
+    "inappropriate", // محتوى غير لائق
+    "fake", // تقييم مزيف
+    "offensive", // مسيء
+    "irrelevant", // غير ذي صلة
+    "vendor_report", // بلاغ من المورد
+    "auto_flagged" // تم وضع علامة تلقائياً
+  ]).notNull(),
+  
+  flaggedBy: int("flagged_by"), // من أبلغ (null = تلقائي)
+  flagNotes: text("flag_notes"),
+  
+  // الحالة
+  status: mysqlEnum("status", [
+    "pending", // قيد الانتظار
+    "approved", // موافق عليه
+    "rejected", // مرفوض (حذف التقييم)
+    "edited" // تم تعديله
+  ]).default("pending").notNull(),
+  
+  // المراجعة
+  moderatedBy: int("moderated_by"),
+  moderatedAt: timestamp("moderated_at"),
+  moderationNotes: text("moderation_notes"),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export type ReviewModeration = typeof reviewModeration.$inferSelect;
+export type InsertReviewModeration = typeof reviewModeration.$inferInsert;
+
+/**
+ * Content Pages - صفحات المحتوى
+ */
+export const contentPages = mysqlTable("content_pages", {
+  id: int("id").autoincrement().primaryKey(),
+  
+  // المعرف
+  slug: varchar("slug", { length: 100 }).notNull().unique(),
+  
+  // المحتوى
+  titleAr: varchar("title_ar", { length: 255 }).notNull(),
+  titleEn: varchar("title_en", { length: 255 }),
+  contentAr: text("content_ar").notNull(),
+  contentEn: text("content_en"),
+  
+  // SEO
+  metaTitleAr: varchar("meta_title_ar", { length: 255 }),
+  metaTitleEn: varchar("meta_title_en", { length: 255 }),
+  metaDescriptionAr: text("meta_description_ar"),
+  metaDescriptionEn: text("meta_description_en"),
+  
+  // الحالة
+  isPublished: boolean("is_published").default(true),
+  
+  // آخر تعديل
+  lastModifiedBy: int("last_modified_by"),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+
+export type ContentPage = typeof contentPages.$inferSelect;
+export type InsertContentPage = typeof contentPages.$inferInsert;
+
+/**
+ * Banners - البانرات الإعلانية
+ */
+export const banners = mysqlTable("banners", {
+  id: int("id").autoincrement().primaryKey(),
+  
+  // المعلومات
+  title: varchar("title", { length: 255 }).notNull(),
+  description: text("description"),
+  
+  // الصور
+  imageUrl: text("image_url").notNull(),
+  mobileImageUrl: text("mobile_image_url"),
+  
+  // الرابط
+  linkUrl: text("link_url"),
+  linkTarget: mysqlEnum("link_target", ["_self", "_blank"]).default("_self"),
+  
+  // الموقع
+  position: mysqlEnum("position", [
+    "home_hero", // البانر الرئيسي
+    "home_middle", // وسط الصفحة الرئيسية
+    "category_top", // أعلى صفحة الفئة
+    "search_results", // نتائج البحث
+    "checkout", // صفحة الدفع
+    "popup" // نافذة منبثقة
+  ]).notNull(),
+  
+  // الترتيب
+  sortOrder: int("sort_order").default(0),
+  
+  // الجدولة
+  startDate: timestamp("start_date"),
+  endDate: timestamp("end_date"),
+  
+  // الاستهداف
+  targetCities: json("target_cities").$type<string[]>(),
+  targetCategories: json("target_categories").$type<number[]>(),
+  
+  // الإحصائيات
+  impressions: int("impressions").default(0),
+  clicks: int("clicks").default(0),
+  
+  // الحالة
+  isActive: boolean("is_active").default(true),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+
+export type Banner = typeof banners.$inferSelect;
+export type InsertBanner = typeof banners.$inferInsert;
+
+/**
+ * Vendor Tiers - مستويات الموردين
+ */
+export const vendorTiers = mysqlTable("vendor_tiers", {
+  id: int("id").autoincrement().primaryKey(),
+  
+  name: varchar("name", { length: 100 }).notNull(),
+  nameAr: varchar("name_ar", { length: 100 }).notNull(),
+  
+  // الأيقونة واللون
+  icon: varchar("icon", { length: 50 }),
+  color: varchar("color", { length: 20 }),
+  
+  // متطلبات الوصول
+  minBookings: int("min_bookings").default(0),
+  minRevenue: decimal("min_revenue", { precision: 12, scale: 2 }),
+  minRating: decimal("min_rating", { precision: 3, scale: 2 }),
+  minMonthsActive: int("min_months_active").default(0),
+  
+  // المزايا
+  commissionDiscount: decimal("commission_discount", { precision: 5, scale: 2 }), // خصم على العمولة
+  prioritySupport: boolean("priority_support").default(false),
+  featuredListing: boolean("featured_listing").default(false),
+  verifiedBadge: boolean("verified_badge").default(false),
+  
+  // الترتيب
+  sortOrder: int("sort_order").default(0),
+  
+  isActive: boolean("is_active").default(true),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export type VendorTier = typeof vendorTiers.$inferSelect;
+export type InsertVendorTier = typeof vendorTiers.$inferInsert;
+
+/**
+ * Vendor Tier History - سجل مستويات الموردين
+ */
+export const vendorTierHistory = mysqlTable("vendor_tier_history", {
+  id: int("id").autoincrement().primaryKey(),
+  
+  vendorId: int("vendor_id").notNull(),
+  
+  previousTierId: int("previous_tier_id"),
+  newTierId: int("new_tier_id").notNull(),
+  
+  reason: mysqlEnum("reason", [
+    "promotion", // ترقية
+    "demotion", // تنزيل
+    "manual", // يدوي
+    "initial" // أولي
+  ]).notNull(),
+  
+  notes: text("notes"),
+  changedBy: int("changed_by"), // null = تلقائي
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export type VendorTierHistory = typeof vendorTierHistory.$inferSelect;
+export type InsertVendorTierHistory = typeof vendorTierHistory.$inferInsert;
+
+/**
+ * Feature Flags - أعلام الميزات
+ */
+export const featureFlags = mysqlTable("feature_flags", {
+  id: int("id").autoincrement().primaryKey(),
+  
+  // المفتاح
+  flagKey: varchar("flag_key", { length: 100 }).notNull().unique(),
+  
+  // الوصف
+  name: varchar("name", { length: 255 }).notNull(),
+  description: text("description"),
+  
+  // الحالة
+  isEnabled: boolean("is_enabled").default(false),
+  
+  // الاستهداف
+  targetType: mysqlEnum("target_type", [
+    "all", // الجميع
+    "percentage", // نسبة مئوية
+    "users", // مستخدمين محددين
+    "vendors", // موردين محددين
+    "cities", // مدن محددة
+    "subscription_plans" // باقات محددة
+  ]).default("all"),
+  
+  targetPercentage: int("target_percentage"),
+  targetIds: json("target_ids").$type<number[]>(),
+  targetCities: json("target_cities").$type<string[]>(),
+  
+  // الجدولة
+  enabledAt: timestamp("enabled_at"),
+  disabledAt: timestamp("disabled_at"),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+
+export type FeatureFlag = typeof featureFlags.$inferSelect;
+export type InsertFeatureFlag = typeof featureFlags.$inferInsert;
+
+/**
+ * Admin Notification Templates - قوالب الإشعارات المتقدمة للأدمن
+ */
+export const adminNotificationTemplates = mysqlTable("admin_notification_templates", {
+  id: int("id").autoincrement().primaryKey(),
+  
+  // المعرف
+  templateKey: varchar("template_key", { length: 100 }).notNull().unique(),
+  
+  // النوع
+  templateType: mysqlEnum("template_type", [
+    "booking_confirmation",
+    "booking_reminder",
+    "booking_cancelled",
+    "payment_received",
+    "payment_reminder",
+    "subscription_expiring",
+    "subscription_expired",
+    "new_review",
+    "complaint_update",
+    "vendor_approved",
+    "vendor_suspended",
+    "promotional",
+    "system_announcement"
+  ]).notNull(),
+  
+  // المحتوى
+  titleAr: varchar("title_ar", { length: 255 }).notNull(),
+  titleEn: varchar("title_en", { length: 255 }),
+  bodyAr: text("body_ar").notNull(),
+  bodyEn: text("body_en"),
+  
+  // المتغيرات المتاحة
+  availableVariables: json("available_variables").$type<string[]>(),
+  
+  // القنوات
+  channels: json("channels").$type<{
+    inApp?: boolean;
+    sms?: boolean;
+    email?: boolean;
+    whatsapp?: boolean;
+    push?: boolean;
+  }>(),
+  
+  isActive: boolean("is_active").default(true),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+
+export type AdminNotificationTemplate = typeof adminNotificationTemplates.$inferSelect;
+export type InsertAdminNotificationTemplate = typeof adminNotificationTemplates.$inferInsert;
+

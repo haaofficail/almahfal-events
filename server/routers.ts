@@ -42,6 +42,14 @@ import { icalRouter } from "./routers-ical";
 import { vendorProfileRouter, customerProfileRouter } from "./routers-profiles";
 import { micrositeRouter, externalBookingsRouter, distancePricingRouter, publicBookingRouter } from "./routers-microsite";
 import { depositSettingsRouter, installmentsRouter, depositCalculatorRouter } from "./routers-deposit";
+import { adminVendorsRouter } from "./routers-admin-vendors";
+import { adminSubscriptionsRouter } from "./routers-admin-subscriptions";
+import { adminReportsRouter } from "./routers-admin-reports";
+import { adminFinanceAdvancedRouter } from "./routers-admin-finance";
+import { adminSettingsRouter } from "./routers-admin-settings";
+import { adminReviewsRouter } from "./routers-admin-reviews";
+import { adminNotificationsRouter } from "./routers-admin-notifications";
+import { adminActivityRouter } from "./routers-admin-activity";
 
 // Admin procedure - يتحقق من أن المستخدم مسؤول
 const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
@@ -780,6 +788,24 @@ export const appRouter = router({
   depositSettings: depositSettingsRouter,
   installments: installmentsRouter,
   depositCalculator: depositCalculatorRouter,
+
+  // ============ لوحة تحكم الأدمن المتقدمة ============
+  // إدارة الموردين والمنشآت
+  adminVendors: adminVendorsRouter,
+  // إدارة الاشتراكات المتقدمة
+  adminSubscriptions: adminSubscriptionsRouter,
+  // التقارير والإحصائيات المتقدمة
+  adminReports: adminReportsRouter,
+  // الإدارة المالية المتقدمة
+  adminFinanceAdvanced: adminFinanceAdvancedRouter,
+  // إعدادات النظام
+  adminSettings: adminSettingsRouter,
+  // التقييمات والشكاوى والنزاعات
+  adminReviews: adminReviewsRouter,
+  // الإشعارات والتواصل الجماعي
+  adminNotifications: adminNotificationsRouter,
+  // سجل النشاط والأمان
+  adminActivity: adminActivityRouter,
 });
 
 export type AppRouter = typeof appRouter;
