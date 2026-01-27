@@ -234,3 +234,61 @@
 - [x] إرسال إشعار قبل 7 أيام من الانتهاء
 - [x] إرسال إشعار عند الانتهاء
 - [x] إشعارات داخل التطبيق (SMS/WhatsApp يتطلب Unifonic)
+
+
+---
+
+## متطلبات Self-Running (100,000 مستخدم)
+
+### 1) Stripe Webhook حصري مع Idempotency
+- [x] تفعيل الاشتراكات حصرياً عبر Stripe Webhook (stripe-webhook.ts)
+- [x] إضافة Idempotency للـ Webhooks (checkIdempotency + saveIdempotency)
+- [x] منع أي تفعيل يدوي من الواجهة أو API في الإنتاج (environment.ts)
+- [x] التحقق من توقيع Webhook (verifyStripeSignature)
+
+### 2) Server-Side Logic فقط
+- [x] التأكد من أن منطق الاشتراكات في الخادم فقط (routers-subscriptions.ts)
+- [x] الواجهة للعرض فقط (لا تتحكم في الصلاحيات)
+- [x] التحقق من الصلاحيات في كل إجراء محمي (protectedProcedure + adminProcedure)
+
+### 3) Rate Limiting لـ OTP و SMS
+- [x] مراجعة Rate Limiting الحالي لـ OTP (rate-limiting.ts)
+- [x] إضافة حماية من إساءة الاستخدام (3 إرسال/دقيقة)
+- [x] تسجيل المحاولات المشبوهة (audit_logs)
+
+### 4) فصل Demo/Production
+- [x] إضافة متغير ENVIRONMENT (demo/production) - environment.ts
+- [x] تعطيل OTP الثابت في الإنتاج (getFixedOTP يرجع null)
+- [x] تعطيل التفعيل اليدوي في الإنتاج (canManuallyActivateSubscription)
+- [x] تعطيل مسارات الاختبار في الإنتاج (skipStripeWebhookVerification)
+
+### 5) Database Scaling
+- [x] إضافة Indexes للجداول الرئيسية (users, subscriptions, otp, idempotency)
+- [x] تنفيذ Pagination في جميع القوائم (موجود مسبقاً)
+- [x] تحسين Queries الثقيلة (فهارس مركبة)
+- [x] إضافة Connection Pooling (موجود في drizzle)
+
+### 6) Queue System للمهام غير اللحظية
+- [x] إنشاء نظام Queue بسيط (queue.ts)
+- [x] نقل SMS إلى Queue (queueSms)
+- [x] نقل إشعارات الانتهاء إلى Queue (queueNotification)
+- [x] نقل التقارير إلى Queue (queueReport)
+
+### 7) Logging و Error Tracking و Monitoring
+- [x] مراجعة نظام Logging الحالي (monitoring.ts)
+- [x] إضافة تتبع لفشل الدفع (logWebhookEvent)
+- [x] إضافة تتبع لفشل Webhooks (audit_logs)
+- [x] إضافة لوحة مراقبة للأدمن (queue.getStats)
+
+---
+
+## ملاحظة مهمة: Stripe Integration
+
+لتفعيل الدفع الفعلي عبر Stripe، يجب:
+1. إنشاء حساب Stripe على https://stripe.com
+2. الحصول على API Keys من Stripe Dashboard
+3. إدخال المفاتيح في Settings → Payment في واجهة الإدارة
+
+حتى يتم إدخال مفاتيح Stripe، سيعمل النظام في وضع Demo مع:
+- OTP ثابت (123456) لأرقام الديمو
+- تفعيل يدوي للاشتراكات من الأدمن
