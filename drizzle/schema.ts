@@ -1772,3 +1772,444 @@ export const icalExportTokens = mysqlTable("ical_export_tokens", {
 
 export type IcalExportToken = typeof icalExportTokens.$inferSelect;
 export type InsertIcalExportToken = typeof icalExportTokens.$inferInsert;
+
+
+// ============================================
+// بروفايلات احترافية متكاملة
+// ============================================
+
+/**
+ * Vendor Profiles - بروفايل المورد التجاري الاحترافي
+ */
+export const vendorProfiles = mysqlTable("vendor_profiles", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("user_id").notNull().unique(), // ربط مع جدول المستخدمين
+  
+  // البيانات التجارية الأساسية
+  businessNameAr: varchar("business_name_ar", { length: 200 }).notNull(), // اسم المنشأة بالعربي
+  businessNameEn: varchar("business_name_en", { length: 200 }), // اسم المنشأة بالإنجليزي
+  businessType: mysqlEnum("business_type", [
+    "individual", // فرد
+    "establishment", // مؤسسة فردية
+    "company", // شركة
+    "nonprofit" // جمعية خيرية
+  ]).default("individual").notNull(),
+  
+  // السجل التجاري
+  commercialRegNumber: varchar("commercial_reg_number", { length: 20 }), // رقم السجل التجاري
+  commercialRegExpiry: timestamp("commercial_reg_expiry"), // تاريخ انتهاء السجل
+  commercialRegFile: text("commercial_reg_file"), // رابط ملف السجل
+  
+  // الرخصة البلدية
+  municipalLicenseNumber: varchar("municipal_license_number", { length: 50 }),
+  municipalLicenseExpiry: timestamp("municipal_license_expiry"),
+  municipalLicenseFile: text("municipal_license_file"),
+  
+  // بيانات الاتصال التجارية
+  businessPhone: varchar("business_phone", { length: 20 }),
+  businessEmail: varchar("business_email", { length: 320 }),
+  businessWebsite: varchar("business_website", { length: 500 }),
+  
+  // العنوان التجاري
+  businessAddress: text("business_address"),
+  businessCity: varchar("business_city", { length: 100 }),
+  businessDistrict: varchar("business_district", { length: 100 }),
+  businessPostalCode: varchar("business_postal_code", { length: 10 }),
+  businessCountry: varchar("business_country", { length: 50 }).default("SA"),
+  
+  // الموقع الجغرافي
+  latitude: decimal("latitude", { precision: 10, scale: 8 }),
+  longitude: decimal("longitude", { precision: 11, scale: 8 }),
+  
+  // ساعات العمل (JSON)
+  workingHours: json("working_hours").$type<{
+    sunday?: { open: string; close: string; closed?: boolean };
+    monday?: { open: string; close: string; closed?: boolean };
+    tuesday?: { open: string; close: string; closed?: boolean };
+    wednesday?: { open: string; close: string; closed?: boolean };
+    thursday?: { open: string; close: string; closed?: boolean };
+    friday?: { open: string; close: string; closed?: boolean };
+    saturday?: { open: string; close: string; closed?: boolean };
+  }>(),
+  
+  // وسائل التواصل الاجتماعي (JSON)
+  socialMedia: json("social_media").$type<{
+    instagram?: string;
+    twitter?: string;
+    snapchat?: string;
+    tiktok?: string;
+    facebook?: string;
+    linkedin?: string;
+    youtube?: string;
+  }>(),
+  
+  // الشعار والهوية
+  logo: text("logo"),
+  coverImage: text("cover_image"),
+  brandColors: json("brand_colors").$type<{
+    primary?: string;
+    secondary?: string;
+  }>(),
+  
+  // نسبة اكتمال البروفايل
+  completionPercentage: int("completion_percentage").default(0),
+  
+  // الحالة
+  isVerified: boolean("is_verified").default(false),
+  verifiedAt: timestamp("verified_at"),
+  verifiedBy: int("verified_by"),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+
+export type VendorProfile = typeof vendorProfiles.$inferSelect;
+export type InsertVendorProfile = typeof vendorProfiles.$inferInsert;
+
+/**
+ * Vendor Tax Settings - إعدادات ضريبة القيمة المضافة
+ */
+export const vendorTaxSettings = mysqlTable("vendor_tax_settings", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("user_id").notNull().unique(),
+  
+  // التسجيل الضريبي
+  isVatRegistered: boolean("is_vat_registered").default(false).notNull(),
+  vatNumber: varchar("vat_number", { length: 15 }), // الرقم الضريبي (15 رقم)
+  vatCertificateFile: text("vat_certificate_file"), // شهادة التسجيل الضريبي
+  vatCertificateExpiry: timestamp("vat_certificate_expiry"),
+  
+  // إعدادات الضريبة
+  vatRate: decimal("vat_rate", { precision: 5, scale: 2 }).default("15.00"), // نسبة الضريبة (15%)
+  pricesIncludeVat: boolean("prices_include_vat").default(true), // الأسعار شاملة الضريبة
+  
+  // ZATCA Integration
+  zatcaIntegrationEnabled: boolean("zatca_integration_enabled").default(false),
+  zatcaDeviceId: varchar("zatca_device_id", { length: 100 }),
+  zatcaSecurityToken: text("zatca_security_token"), // مشفر
+  zatcaLastSyncAt: timestamp("zatca_last_sync_at"),
+  
+  // إعدادات الفاتورة
+  invoicePrefix: varchar("invoice_prefix", { length: 10 }).default("INV"),
+  invoiceNextNumber: int("invoice_next_number").default(1),
+  invoiceNotes: text("invoice_notes"), // ملاحظات تظهر في كل فاتورة
+  invoiceTerms: text("invoice_terms"), // شروط الدفع
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+
+export type VendorTaxSettings = typeof vendorTaxSettings.$inferSelect;
+export type InsertVendorTaxSettings = typeof vendorTaxSettings.$inferInsert;
+
+/**
+ * Vendor Bank Accounts - الحسابات البنكية للمورد
+ */
+export const vendorBankAccounts = mysqlTable("vendor_bank_accounts", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("user_id").notNull(),
+  
+  // معلومات البنك
+  bankName: varchar("bank_name", { length: 100 }).notNull(),
+  bankNameEn: varchar("bank_name_en", { length: 100 }),
+  bankCode: varchar("bank_code", { length: 10 }), // رمز البنك (SWIFT/BIC)
+  
+  // معلومات الحساب
+  accountHolderName: varchar("account_holder_name", { length: 200 }).notNull(),
+  accountNumber: varchar("account_number", { length: 30 }),
+  iban: varchar("iban", { length: 34 }).notNull(), // SA + 22 رقم
+  
+  // الحالة
+  isPrimary: boolean("is_primary").default(false),
+  isVerified: boolean("is_verified").default(false),
+  verifiedAt: timestamp("verified_at"),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+
+export type VendorBankAccount = typeof vendorBankAccounts.$inferSelect;
+export type InsertVendorBankAccount = typeof vendorBankAccounts.$inferInsert;
+
+/**
+ * Vendor Documents - وثائق المورد
+ */
+export const vendorDocuments = mysqlTable("vendor_documents", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("user_id").notNull(),
+  
+  // نوع الوثيقة
+  documentType: mysqlEnum("document_type", [
+    "commercial_register", // السجل التجاري
+    "municipal_license", // الرخصة البلدية
+    "vat_certificate", // شهادة ضريبة القيمة المضافة
+    "national_id", // الهوية الوطنية
+    "freelance_certificate", // وثيقة العمل الحر
+    "insurance_certificate", // شهادة التأمين
+    "health_certificate", // الشهادة الصحية
+    "civil_defense_certificate", // شهادة الدفاع المدني
+    "other" // أخرى
+  ]).notNull(),
+  
+  // معلومات الوثيقة
+  documentName: varchar("document_name", { length: 200 }).notNull(),
+  documentNumber: varchar("document_number", { length: 50 }),
+  issueDate: timestamp("issue_date"),
+  expiryDate: timestamp("expiry_date"),
+  issuingAuthority: varchar("issuing_authority", { length: 200 }),
+  
+  // الملف
+  fileUrl: text("file_url").notNull(),
+  fileType: varchar("file_type", { length: 50 }), // pdf, jpg, png
+  fileSize: int("file_size"), // بالبايت
+  
+  // الحالة
+  status: mysqlEnum("status", ["pending", "approved", "rejected", "expired"]).default("pending").notNull(),
+  rejectionReason: text("rejection_reason"),
+  reviewedBy: int("reviewed_by"),
+  reviewedAt: timestamp("reviewed_at"),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+
+export type VendorDocument = typeof vendorDocuments.$inferSelect;
+export type InsertVendorDocument = typeof vendorDocuments.$inferInsert;
+
+/**
+ * Vendor Integrations - تكاملات المورد مع المنصات الخارجية
+ */
+export const vendorIntegrations = mysqlTable("vendor_integrations", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("user_id").notNull(),
+  
+  // نوع التكامل
+  integrationType: mysqlEnum("integration_type", [
+    "accounting_qoyod", // قيود
+    "accounting_daftra", // دفترة
+    "accounting_wafeq", // وافق
+    "payment_moyasar", // ميسر
+    "payment_tap", // تاب
+    "payment_hyperpay", // هايبر باي
+    "sms_unifonic", // يونيفونك
+    "whatsapp_business", // واتساب للأعمال
+    "google_calendar", // تقويم جوجل
+    "zapier", // زابير
+    "other"
+  ]).notNull(),
+  
+  // معلومات التكامل
+  integrationName: varchar("integration_name", { length: 100 }).notNull(),
+  
+  // بيانات الاعتماد (مشفرة)
+  credentials: text("credentials"), // JSON مشفر
+  
+  // إعدادات التكامل
+  settings: json("settings").$type<Record<string, any>>(),
+  
+  // الحالة
+  isActive: boolean("is_active").default(true).notNull(),
+  lastSyncAt: timestamp("last_sync_at"),
+  lastSyncStatus: mysqlEnum("last_sync_status", ["success", "failed", "pending"]),
+  lastSyncError: text("last_sync_error"),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+
+export type VendorIntegration = typeof vendorIntegrations.$inferSelect;
+export type InsertVendorIntegration = typeof vendorIntegrations.$inferInsert;
+
+/**
+ * Customer Profiles - بروفايل العميل الاحترافي
+ */
+export const customerProfiles = mysqlTable("customer_profiles", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("user_id").notNull().unique(),
+  
+  // البيانات الشخصية
+  fullNameAr: varchar("full_name_ar", { length: 200 }),
+  fullNameEn: varchar("full_name_en", { length: 200 }),
+  gender: mysqlEnum("gender", ["male", "female"]),
+  dateOfBirth: timestamp("date_of_birth"),
+  nationalId: varchar("national_id", { length: 10 }), // رقم الهوية
+  
+  // بيانات الاتصال
+  secondaryPhone: varchar("secondary_phone", { length: 20 }),
+  whatsappNumber: varchar("whatsapp_number", { length: 20 }),
+  
+  // التفضيلات
+  preferredLanguage: mysqlEnum("preferred_language", ["ar", "en"]).default("ar"),
+  preferredContactMethod: mysqlEnum("preferred_contact_method", ["phone", "whatsapp", "email", "sms"]).default("whatsapp"),
+  
+  // إعدادات الإشعارات
+  notificationSettings: json("notification_settings").$type<{
+    bookingConfirmation?: boolean;
+    bookingReminders?: boolean;
+    promotions?: boolean;
+    newsletter?: boolean;
+  }>(),
+  
+  // نسبة اكتمال البروفايل
+  completionPercentage: int("completion_percentage").default(0),
+  
+  // الملاحظات (للأدمن)
+  internalNotes: text("internal_notes"),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+
+export type CustomerProfile = typeof customerProfiles.$inferSelect;
+export type InsertCustomerProfile = typeof customerProfiles.$inferInsert;
+
+/**
+ * Customer Addresses - عناوين العميل
+ */
+export const customerAddresses = mysqlTable("customer_addresses", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("user_id").notNull(),
+  
+  // نوع العنوان
+  addressType: mysqlEnum("address_type", ["home", "work", "event", "other"]).default("home").notNull(),
+  addressLabel: varchar("address_label", { length: 100 }), // تسمية مخصصة
+  
+  // العنوان
+  addressLine1: text("address_line1").notNull(),
+  addressLine2: text("address_line2"),
+  city: varchar("city", { length: 100 }).notNull(),
+  district: varchar("district", { length: 100 }),
+  postalCode: varchar("postal_code", { length: 10 }),
+  country: varchar("country", { length: 50 }).default("SA"),
+  
+  // الموقع الجغرافي
+  latitude: decimal("latitude", { precision: 10, scale: 8 }),
+  longitude: decimal("longitude", { precision: 11, scale: 8 }),
+  
+  // تعليمات التوصيل
+  deliveryInstructions: text("delivery_instructions"),
+  
+  // الحالة
+  isPrimary: boolean("is_primary").default(false),
+  isActive: boolean("is_active").default(true),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+
+export type CustomerAddress = typeof customerAddresses.$inferSelect;
+export type InsertCustomerAddress = typeof customerAddresses.$inferInsert;
+
+/**
+ * Customer Preferences - تفضيلات العميل للمناسبات
+ */
+export const customerPreferences = mysqlTable("customer_preferences", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("user_id").notNull().unique(),
+  
+  // تفضيلات المناسبات
+  preferredEventTypes: json("preferred_event_types").$type<string[]>(), // أنواع المناسبات المفضلة
+  preferredVendors: json("preferred_vendors").$type<number[]>(), // الموردين المفضلين
+  preferredCities: json("preferred_cities").$type<string[]>(), // المدن المفضلة
+  
+  // نطاق الميزانية
+  budgetRangeMin: decimal("budget_range_min", { precision: 10, scale: 2 }),
+  budgetRangeMax: decimal("budget_range_max", { precision: 10, scale: 2 }),
+  
+  // تفضيلات الأسلوب
+  stylePreferences: json("style_preferences").$type<{
+    colors?: string[];
+    themes?: string[];
+    atmosphere?: string; // formal, casual, luxury
+  }>(),
+  
+  // قيود غذائية
+  dietaryRestrictions: json("dietary_restrictions").$type<string[]>(),
+  
+  // ملاحظات خاصة
+  specialRequirements: text("special_requirements"),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+
+export type CustomerPreference = typeof customerPreferences.$inferSelect;
+export type InsertCustomerPreference = typeof customerPreferences.$inferInsert;
+
+/**
+ * Tax Invoices - الفواتير الضريبية المتوافقة مع ZATCA
+ */
+export const taxInvoices = mysqlTable("tax_invoices", {
+  id: int("id").autoincrement().primaryKey(),
+  
+  // رقم الفاتورة
+  invoiceNumber: varchar("invoice_number", { length: 50 }).notNull().unique(),
+  
+  // الأطراف
+  vendorId: int("vendor_id").notNull(), // المورد (البائع)
+  customerId: int("customer_id").notNull(), // العميل (المشتري)
+  bookingId: int("booking_id"), // الحجز المرتبط (اختياري)
+  
+  // نوع الفاتورة
+  invoiceType: mysqlEnum("invoice_type", [
+    "standard", // فاتورة عادية
+    "simplified", // فاتورة مبسطة
+    "credit_note", // إشعار دائن
+    "debit_note" // إشعار مدين
+  ]).default("simplified").notNull(),
+  
+  // المبالغ
+  subtotal: decimal("subtotal", { precision: 10, scale: 2 }).notNull(), // المجموع قبل الضريبة
+  discountAmount: decimal("discount_amount", { precision: 10, scale: 2 }).default("0.00"),
+  vatRate: decimal("vat_rate", { precision: 5, scale: 2 }).default("15.00"),
+  vatAmount: decimal("vat_amount", { precision: 10, scale: 2 }).notNull(), // مبلغ الضريبة
+  totalAmount: decimal("total_amount", { precision: 10, scale: 2 }).notNull(), // الإجمالي شامل الضريبة
+  
+  // العملة
+  currency: varchar("currency", { length: 3 }).default("SAR"),
+  
+  // التواريخ
+  issueDate: timestamp("issue_date").defaultNow().notNull(),
+  dueDate: timestamp("due_date"),
+  
+  // حالة الدفع
+  paymentStatus: mysqlEnum("payment_status", [
+    "pending", // في الانتظار
+    "paid", // مدفوعة
+    "partial", // مدفوعة جزئياً
+    "overdue", // متأخرة
+    "cancelled", // ملغاة
+    "refunded" // مستردة
+  ]).default("pending").notNull(),
+  paidAmount: decimal("paid_amount", { precision: 10, scale: 2 }).default("0.00"),
+  paidAt: timestamp("paid_at"),
+  
+  // بيانات ZATCA
+  zatcaQrCode: text("zatca_qr_code"), // رمز QR للفاتورة الإلكترونية
+  zatcaInvoiceHash: varchar("zatca_invoice_hash", { length: 64 }),
+  zatcaSubmittedAt: timestamp("zatca_submitted_at"),
+  zatcaStatus: mysqlEnum("zatca_status", ["pending", "submitted", "accepted", "rejected"]),
+  
+  // البنود (JSON)
+  lineItems: json("line_items").$type<Array<{
+    description: string;
+    quantity: number;
+    unitPrice: number;
+    totalPrice: number;
+    vatRate?: number;
+    vatAmount?: number;
+  }>>(),
+  
+  // ملاحظات
+  notes: text("notes"),
+  terms: text("terms"),
+  
+  // ملف PDF
+  pdfUrl: text("pdf_url"),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+
+export type TaxInvoice = typeof taxInvoices.$inferSelect;
+export type InsertTaxInvoice = typeof taxInvoices.$inferInsert;

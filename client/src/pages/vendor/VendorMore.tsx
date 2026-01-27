@@ -252,9 +252,10 @@ export default function VendorMore() {
           <div className="space-y-3">
             <MenuItem 
               icon={Building2} 
-              label="بيانات المنشأة" 
-              description="الاسم، الوصف، الصور"
-              href="/vendor/settings/facility"
+              label="بروفايل المنشأة" 
+              description="البيانات، الضريبة، التكاملات"
+              href="/vendor/profile"
+              badge="جديد"
               color="text-rose-600"
             />
             <MenuItem 
