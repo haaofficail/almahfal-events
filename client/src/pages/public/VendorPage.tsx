@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useParams } from "wouter";
+import { useParams, Link } from "wouter";
 import { trpc } from "@/lib/trpc";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -10,6 +10,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Calendar } from "@/components/ui/calendar";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { toast } from "sonner";
 import { 
   MapPin, 
@@ -22,7 +23,16 @@ import {
   MessageCircle,
   Share2,
   ChevronLeft,
-  ChevronRight
+  ChevronRight,
+  Users,
+  Award,
+  Shield,
+  Heart,
+  Tag,
+  Percent,
+  Image as ImageIcon,
+  Grid3X3,
+  List
 } from "lucide-react";
 import { ar } from "date-fns/locale";
 import { format } from "date-fns";
@@ -33,12 +43,15 @@ export default function VendorPage() {
   const [selectedService, setSelectedService] = useState<number | null>(null);
   const [bookingDialogOpen, setBookingDialogOpen] = useState(false);
   const [galleryIndex, setGalleryIndex] = useState(0);
+  const [activeTab, setActiveTab] = useState("services");
+  const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
   
   // Form state
   const [customerName, setCustomerName] = useState("");
   const [customerPhone, setCustomerPhone] = useState("");
   const [customerEmail, setCustomerEmail] = useState("");
   const [notes, setNotes] = useState("");
+  const [guestCount, setGuestCount] = useState("");
 
   // Fetch vendor page data
   const { data, isLoading, error } = trpc.microsite.getPublicPage.useQuery(
@@ -55,7 +68,7 @@ export default function VendorPage() {
   // Create booking mutation
   const createBooking = trpc.publicBooking.createBooking.useMutation({
     onSuccess: (result) => {
-      toast.success("تم إرسال طلب الحجز بنجاح!");
+      toast.success("تم إرسال طلب الحجز بنجاح! سنتواصل معك قريباً");
       setBookingDialogOpen(false);
       
       // Reset form
@@ -63,6 +76,7 @@ export default function VendorPage() {
       setCustomerPhone("");
       setCustomerEmail("");
       setNotes("");
+      setGuestCount("");
       setSelectedDate(undefined);
       setSelectedService(null);
 
@@ -115,7 +129,7 @@ export default function VendorPage() {
   if (isLoading) {
     return (
       <div className="min-h-screen bg-gray-50">
-        <Skeleton className="h-64 w-full" />
+        <Skeleton className="h-80 w-full" />
         <div className="container py-8">
           <Skeleton className="h-8 w-64 mb-4" />
           <Skeleton className="h-4 w-full mb-2" />
@@ -131,9 +145,12 @@ export default function VendorPage() {
         <Card className="max-w-md">
           <CardContent className="pt-6 text-center">
             <h2 className="text-xl font-bold mb-2">الصفحة غير موجودة</h2>
-            <p className="text-muted-foreground">
+            <p className="text-muted-foreground mb-4">
               عذراً، لم نتمكن من العثور على هذه الصفحة
             </p>
+            <Link href="/">
+              <Button>العودة للرئيسية</Button>
+            </Link>
           </CardContent>
         </Card>
       </div>
@@ -142,11 +159,13 @@ export default function VendorPage() {
 
   const { microsite, facility, services } = data;
   const galleryUrls = (microsite.galleryUrls as string[]) || [];
+  const offers = (data as any).offers || [];
+  const reviews = (data as any).reviews || [];
 
   return (
     <div className="min-h-screen bg-gray-50" dir="rtl">
-      {/* Cover Image */}
-      <div className="relative h-64 md:h-80 bg-gradient-to-br from-primary/20 to-primary/5">
+      {/* Hero Section with Cover Image */}
+      <div className="relative h-72 md:h-96 bg-gradient-to-br from-[#7c1d47] to-[#5c1535]">
         {microsite.coverUrl ? (
           <img 
             src={microsite.coverUrl} 
@@ -154,36 +173,56 @@ export default function VendorPage() {
             className="w-full h-full object-cover"
           />
         ) : (
-          <div className="w-full h-full bg-gradient-to-br from-amber-100 to-amber-50" />
+          <div className="w-full h-full bg-gradient-to-br from-[#7c1d47] to-[#5c1535]" />
         )}
         
-        {/* Share button */}
-        <Button
-          variant="secondary"
-          size="icon"
-          className="absolute top-4 left-4"
-          onClick={handleShare}
-        >
-          <Share2 className="h-4 w-4" />
-        </Button>
+        {/* Overlay */}
+        <div className="absolute inset-0 bg-black/30" />
+        
+        {/* Top Actions */}
+        <div className="absolute top-4 left-4 right-4 flex justify-between items-center z-10">
+          <Link href="/">
+            <Button variant="secondary" size="sm" className="bg-white/90 hover:bg-white">
+              <ChevronRight className="h-4 w-4 ml-1" />
+              الرئيسية
+            </Button>
+          </Link>
+          <div className="flex gap-2">
+            <Button
+              variant="secondary"
+              size="icon"
+              className="bg-white/90 hover:bg-white"
+              onClick={handleShare}
+            >
+              <Share2 className="h-4 w-4" />
+            </Button>
+            <Button
+              variant="secondary"
+              size="icon"
+              className="bg-white/90 hover:bg-white"
+            >
+              <Heart className="h-4 w-4" />
+            </Button>
+          </div>
+        </div>
       </div>
 
-      {/* Profile Section */}
-      <div className="container -mt-16 relative z-10">
-        <Card className="overflow-hidden">
-          <CardContent className="pt-6">
+      {/* Profile Card - Overlapping */}
+      <div className="container max-w-6xl mx-auto px-4 -mt-24 relative z-10">
+        <Card className="overflow-hidden shadow-xl">
+          <CardContent className="p-6 md:p-8">
             <div className="flex flex-col md:flex-row gap-6">
               {/* Logo */}
-              <div className="flex-shrink-0">
+              <div className="flex-shrink-0 -mt-16 md:-mt-20">
                 {microsite.logoUrl ? (
                   <img 
                     src={microsite.logoUrl} 
                     alt={microsite.displayName || ""} 
-                    className="w-24 h-24 md:w-32 md:h-32 rounded-xl object-cover border-4 border-white shadow-lg"
+                    className="w-28 h-28 md:w-36 md:h-36 rounded-2xl object-cover border-4 border-white shadow-lg bg-white"
                   />
                 ) : (
-                  <div className="w-24 h-24 md:w-32 md:h-32 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center border-4 border-white shadow-lg">
-                    <span className="text-3xl md:text-4xl font-bold text-white">
+                  <div className="w-28 h-28 md:w-36 md:h-36 rounded-2xl bg-gradient-to-br from-[#7c1d47] to-[#9c2d5a] flex items-center justify-center border-4 border-white shadow-lg">
+                    <span className="text-4xl md:text-5xl font-bold text-white">
                       {(microsite.displayName || facility?.name || "م").charAt(0)}
                     </span>
                   </div>
@@ -192,46 +231,72 @@ export default function VendorPage() {
 
               {/* Info */}
               <div className="flex-1">
-                <div className="flex items-start justify-between">
+                <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
                   <div>
-                    <h1 className="text-2xl md:text-3xl font-bold flex items-center gap-2">
-                      {microsite.displayName || facility?.name}
+                    <div className="flex items-center gap-3 flex-wrap">
+                      <h1 className="text-2xl md:text-3xl font-bold text-gray-900">
+                        {microsite.displayName || facility?.name}
+                      </h1>
                       {microsite.isVerified && (
-                        <CheckCircle2 className="h-6 w-6 text-blue-500" />
+                        <Badge className="bg-blue-500 hover:bg-blue-600">
+                          <Shield className="h-3 w-3 ml-1" />
+                          موثوق من محفل
+                        </Badge>
                       )}
-                    </h1>
-                    <p className="text-muted-foreground mt-1">
+                    </div>
+                    <p className="text-gray-600 mt-2 text-lg">
                       {microsite.shortDescription || facility?.shortDescription}
                     </p>
+                    
+                    {/* Location */}
+                    {facility?.city && (
+                      <div className="flex items-center gap-2 mt-3 text-gray-500">
+                        <MapPin className="h-4 w-4" />
+                        <span>{facility.city}</span>
+                        {facility.address && <span>- {facility.address}</span>}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Stats */}
+                  <div className="flex items-center gap-6 bg-gray-50 rounded-xl p-4">
+                    {facility?.rating && Number(facility.rating) > 0 && (
+                      <div className="text-center">
+                        <div className="flex items-center gap-1 justify-center">
+                          <Star className="h-5 w-5 text-yellow-500 fill-yellow-500" />
+                          <span className="text-2xl font-bold">{facility.rating}</span>
+                        </div>
+                        <span className="text-xs text-gray-500">{facility.totalReviews} تقييم</span>
+                      </div>
+                    )}
+                    {facility?.totalBookings && facility.totalBookings > 0 && (
+                      <div className="text-center border-r pr-6">
+                        <div className="flex items-center gap-1 justify-center">
+                          <Users className="h-5 w-5 text-[#7c1d47]" />
+                          <span className="text-2xl font-bold">{facility.totalBookings}+</span>
+                        </div>
+                        <span className="text-xs text-gray-500">حجز مكتمل</span>
+                      </div>
+                    )}
+                    <div className="text-center border-r pr-6">
+                      <div className="flex items-center gap-1 justify-center">
+                        <Award className="h-5 w-5 text-green-600" />
+                        <span className="text-2xl font-bold">{services.length}</span>
+                      </div>
+                      <span className="text-xs text-gray-500">خدمة</span>
+                    </div>
                   </div>
                 </div>
 
-                {/* Stats */}
-                <div className="flex items-center gap-4 mt-4">
-                  {facility?.rating && Number(facility.rating) > 0 && (
-                    <div className="flex items-center gap-1">
-                      <Star className="h-5 w-5 text-yellow-500 fill-yellow-500" />
-                      <span className="font-semibold">{facility.rating}</span>
-                      <span className="text-muted-foreground">({facility.totalReviews} تقييم)</span>
-                    </div>
-                  )}
-                  {facility?.totalBookings && facility.totalBookings > 0 && (
-                    <Badge variant="secondary">
-                      {facility.totalBookings}+ حجز
-                    </Badge>
-                  )}
-                </div>
-
                 {/* Contact buttons */}
-                <div className="flex flex-wrap gap-2 mt-4">
+                <div className="flex flex-wrap gap-3 mt-6">
                   {microsite.whatsappNumber && (
                     <Button
-                      variant="default"
                       className="bg-green-600 hover:bg-green-700"
                       onClick={() => window.open(`https://wa.me/${microsite.whatsappNumber?.replace(/\D/g, '')}`, '_blank')}
                     >
                       <MessageCircle className="h-4 w-4 ml-2" />
-                      واتساب
+                      تواصل واتساب
                     </Button>
                   )}
                   {microsite.phoneNumber && (
@@ -240,7 +305,7 @@ export default function VendorPage() {
                       onClick={() => window.open(`tel:${microsite.phoneNumber}`, '_self')}
                     >
                       <Phone className="h-4 w-4 ml-2" />
-                      اتصال
+                      اتصال مباشر
                     </Button>
                   )}
                   {microsite.email && (
@@ -249,7 +314,7 @@ export default function VendorPage() {
                       onClick={() => window.open(`mailto:${microsite.email}`, '_self')}
                     >
                       <Mail className="h-4 w-4 ml-2" />
-                      بريد
+                      بريد إلكتروني
                     </Button>
                   )}
                 </div>
@@ -260,187 +325,458 @@ export default function VendorPage() {
       </div>
 
       {/* Main Content */}
-      <div className="container py-8">
+      <div className="container max-w-6xl mx-auto px-4 py-8">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {/* Left Column - Services & Info */}
+          {/* Left Column - Main Content */}
           <div className="lg:col-span-2 space-y-6">
-            {/* Description */}
-            {microsite.description && (
-              <Card>
-                <CardHeader>
-                  <CardTitle>عن المنشأة</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-muted-foreground whitespace-pre-wrap">
-                    {microsite.description}
-                  </p>
-                </CardContent>
-              </Card>
-            )}
+            {/* Tabs Navigation */}
+            <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+              <TabsList className="w-full justify-start bg-white border rounded-lg p-1 h-auto flex-wrap">
+                <TabsTrigger value="services" className="data-[state=active]:bg-[#7c1d47] data-[state=active]:text-white">
+                  الخدمات
+                </TabsTrigger>
+                <TabsTrigger value="gallery" className="data-[state=active]:bg-[#7c1d47] data-[state=active]:text-white">
+                  معرض الأعمال
+                </TabsTrigger>
+                <TabsTrigger value="offers" className="data-[state=active]:bg-[#7c1d47] data-[state=active]:text-white">
+                  العروض
+                </TabsTrigger>
+                <TabsTrigger value="reviews" className="data-[state=active]:bg-[#7c1d47] data-[state=active]:text-white">
+                  التقييمات
+                </TabsTrigger>
+                <TabsTrigger value="about" className="data-[state=active]:bg-[#7c1d47] data-[state=active]:text-white">
+                  عن المنشأة
+                </TabsTrigger>
+              </TabsList>
 
-            {/* Gallery */}
-            {galleryUrls.length > 0 && (
-              <Card>
-                <CardHeader>
-                  <CardTitle>معرض الأعمال</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="relative">
-                    <img 
-                      src={galleryUrls[galleryIndex]} 
-                      alt={`صورة ${galleryIndex + 1}`}
-                      className="w-full h-64 md:h-96 object-cover rounded-lg"
-                    />
-                    {galleryUrls.length > 1 && (
-                      <>
-                        <Button
-                          variant="secondary"
-                          size="icon"
-                          className="absolute right-2 top-1/2 -translate-y-1/2"
-                          onClick={() => setGalleryIndex(i => i === 0 ? galleryUrls.length - 1 : i - 1)}
-                        >
-                          <ChevronRight className="h-4 w-4" />
-                        </Button>
-                        <Button
-                          variant="secondary"
-                          size="icon"
-                          className="absolute left-2 top-1/2 -translate-y-1/2"
-                          onClick={() => setGalleryIndex(i => i === galleryUrls.length - 1 ? 0 : i + 1)}
-                        >
-                          <ChevronLeft className="h-4 w-4" />
-                        </Button>
-                        <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex gap-1">
-                          {galleryUrls.map((_, i) => (
-                            <button
-                              key={i}
-                              className={`w-2 h-2 rounded-full transition-colors ${
-                                i === galleryIndex ? 'bg-white' : 'bg-white/50'
-                              }`}
-                              onClick={() => setGalleryIndex(i)}
-                            />
-                          ))}
-                        </div>
-                      </>
-                    )}
+              {/* Services Tab */}
+              <TabsContent value="services" className="mt-6">
+                <div className="flex items-center justify-between mb-4">
+                  <h2 className="text-xl font-bold">الخدمات المتاحة</h2>
+                  <div className="flex gap-2">
+                    <Button
+                      variant={viewMode === "grid" ? "default" : "outline"}
+                      size="icon"
+                      onClick={() => setViewMode("grid")}
+                      className={viewMode === "grid" ? "bg-[#7c1d47]" : ""}
+                    >
+                      <Grid3X3 className="h-4 w-4" />
+                    </Button>
+                    <Button
+                      variant={viewMode === "list" ? "default" : "outline"}
+                      size="icon"
+                      onClick={() => setViewMode("list")}
+                      className={viewMode === "list" ? "bg-[#7c1d47]" : ""}
+                    >
+                      <List className="h-4 w-4" />
+                    </Button>
                   </div>
-                </CardContent>
-              </Card>
-            )}
+                </div>
 
-            {/* Services */}
-            {services.length > 0 && (
-              <Card>
-                <CardHeader>
-                  <CardTitle>الخدمات</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="grid gap-4">
+                {services.length === 0 ? (
+                  <Card className="p-8 text-center">
+                    <p className="text-gray-500">لا توجد خدمات متاحة حالياً</p>
+                  </Card>
+                ) : viewMode === "grid" ? (
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {services.map((service) => (
                       <Card 
                         key={service.id} 
-                        className={`cursor-pointer transition-all ${
+                        className={`cursor-pointer transition-all hover:shadow-lg ${
                           selectedService === service.id 
-                            ? 'ring-2 ring-primary' 
-                            : 'hover:shadow-md'
+                            ? 'ring-2 ring-[#7c1d47] shadow-lg' 
+                            : ''
                         }`}
                         onClick={() => setSelectedService(
                           selectedService === service.id ? null : service.id
                         )}
                       >
+                        {(service as any).imageUrl && (
+                          <div className="h-40 bg-gray-100">
+                            <img 
+                              src={(service as any).imageUrl} 
+                              alt={service.title}
+                              className="w-full h-full object-cover"
+                            />
+                          </div>
+                        )}
                         <CardContent className="p-4">
-                          <div className="flex justify-between items-start">
+                          <div className="flex justify-between items-start mb-2">
+                            <h3 className="font-bold text-lg">{service.title}</h3>
+                            {selectedService === service.id && (
+                              <CheckCircle2 className="h-5 w-5 text-[#7c1d47]" />
+                            )}
+                          </div>
+                          <p className="text-gray-600 text-sm line-clamp-2 mb-3">
+                            {service.description}
+                          </p>
+                          <div className="flex items-center justify-between">
                             <div>
-                              <h3 className="font-semibold">{service.title}</h3>
-                              <p className="text-sm text-muted-foreground line-clamp-2">
-                                {service.description}
-                              </p>
+                              <span className="text-2xl font-bold text-[#7c1d47]">
+                                {Number(service.pricePerDay).toLocaleString()}
+                              </span>
+                              <span className="text-gray-500 text-sm mr-1">ر.س</span>
                             </div>
-                            <div className="text-left">
-                              <p className="font-bold text-lg text-primary">
-                                {Number(service.pricePerDay).toLocaleString()} ر.س
-                              </p>
-                              <p className="text-xs text-muted-foreground">لليوم</p>
+                            <Badge variant="secondary" className="bg-green-100 text-green-700">
+                              متاح للحجز
+                            </Badge>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="space-y-3">
+                    {services.map((service) => (
+                      <Card 
+                        key={service.id} 
+                        className={`cursor-pointer transition-all hover:shadow-md ${
+                          selectedService === service.id 
+                            ? 'ring-2 ring-[#7c1d47]' 
+                            : ''
+                        }`}
+                        onClick={() => setSelectedService(
+                          selectedService === service.id ? null : service.id
+                        )}
+                      >
+                        <CardContent className="p-4 flex items-center gap-4">
+                          {(service as any).imageUrl && (
+                            <img 
+                              src={(service as any).imageUrl} 
+                              alt={service.title}
+                              className="w-20 h-20 rounded-lg object-cover"
+                            />
+                          )}
+                          <div className="flex-1">
+                            <h3 className="font-bold">{service.title}</h3>
+                            <p className="text-gray-600 text-sm line-clamp-1">
+                              {service.description}
+                            </p>
+                          </div>
+                          <div className="text-left">
+                            <span className="text-xl font-bold text-[#7c1d47]">
+                              {Number(service.pricePerDay).toLocaleString()}
+                            </span>
+                            <span className="text-gray-500 text-sm mr-1">ر.س</span>
+                          </div>
+                          {selectedService === service.id && (
+                            <CheckCircle2 className="h-5 w-5 text-[#7c1d47]" />
+                          )}
+                        </CardContent>
+                      </Card>
+                    ))}
+                  </div>
+                )}
+              </TabsContent>
+
+              {/* Gallery Tab */}
+              <TabsContent value="gallery" className="mt-6">
+                <h2 className="text-xl font-bold mb-4">معرض الأعمال</h2>
+                {galleryUrls.length === 0 ? (
+                  <Card className="p-8 text-center">
+                    <ImageIcon className="h-12 w-12 mx-auto text-gray-300 mb-3" />
+                    <p className="text-gray-500">لا توجد صور في المعرض</p>
+                  </Card>
+                ) : (
+                  <div className="space-y-4">
+                    {/* Main Image */}
+                    <div className="relative rounded-xl overflow-hidden">
+                      <img 
+                        src={galleryUrls[galleryIndex]} 
+                        alt={`صورة ${galleryIndex + 1}`}
+                        className="w-full h-80 md:h-[500px] object-cover"
+                      />
+                      {galleryUrls.length > 1 && (
+                        <>
+                          <Button
+                            variant="secondary"
+                            size="icon"
+                            className="absolute right-4 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white"
+                            onClick={() => setGalleryIndex(i => i === 0 ? galleryUrls.length - 1 : i - 1)}
+                          >
+                            <ChevronRight className="h-5 w-5" />
+                          </Button>
+                          <Button
+                            variant="secondary"
+                            size="icon"
+                            className="absolute left-4 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white"
+                            onClick={() => setGalleryIndex(i => i === galleryUrls.length - 1 ? 0 : i + 1)}
+                          >
+                            <ChevronLeft className="h-5 w-5" />
+                          </Button>
+                          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 bg-black/50 text-white px-3 py-1 rounded-full text-sm">
+                            {galleryIndex + 1} / {galleryUrls.length}
+                          </div>
+                        </>
+                      )}
+                    </div>
+                    {/* Thumbnails */}
+                    {galleryUrls.length > 1 && (
+                      <div className="flex gap-2 overflow-x-auto pb-2">
+                        {galleryUrls.map((url, i) => (
+                          <button
+                            key={i}
+                            className={`flex-shrink-0 w-20 h-20 rounded-lg overflow-hidden border-2 transition-all ${
+                              i === galleryIndex ? 'border-[#7c1d47]' : 'border-transparent opacity-70 hover:opacity-100'
+                            }`}
+                            onClick={() => setGalleryIndex(i)}
+                          >
+                            <img src={url} alt="" className="w-full h-full object-cover" />
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )}
+              </TabsContent>
+
+              {/* Offers Tab */}
+              <TabsContent value="offers" className="mt-6">
+                <h2 className="text-xl font-bold mb-4">العروض الخاصة</h2>
+                {offers.length === 0 ? (
+                  <Card className="p-8 text-center">
+                    <Tag className="h-12 w-12 mx-auto text-gray-300 mb-3" />
+                    <p className="text-gray-500">لا توجد عروض حالياً</p>
+                  </Card>
+                ) : (
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {offers.map((offer: any) => (
+                      <Card key={offer.id} className="overflow-hidden border-[#7c1d47]/20">
+                        {offer.imageUrl && (
+                          <div className="h-40 bg-gray-100 relative">
+                            <img 
+                              src={offer.imageUrl} 
+                              alt={offer.title}
+                              className="w-full h-full object-cover"
+                            />
+                            {offer.discountPercentage && (
+                              <Badge className="absolute top-3 left-3 bg-red-500">
+                                <Percent className="h-3 w-3 ml-1" />
+                                {offer.discountPercentage}% خصم
+                              </Badge>
+                            )}
+                          </div>
+                        )}
+                        <CardContent className="p-4">
+                          <h3 className="font-bold mb-2">{offer.title}</h3>
+                          <p className="text-gray-600 text-sm mb-3">{offer.description}</p>
+                          <div className="flex items-center justify-between">
+                            <div>
+                              {offer.originalPrice && (
+                                <span className="text-gray-400 line-through text-sm ml-2">
+                                  {offer.originalPrice} ر.س
+                                </span>
+                              )}
+                              <span className="text-[#7c1d47] font-bold text-lg">
+                                {offer.discountedPrice || offer.price} ر.س
+                              </span>
+                            </div>
+                            {offer.validUntil && (
+                              <span className="text-xs text-gray-500">
+                                حتى {new Date(offer.validUntil).toLocaleDateString("ar-SA")}
+                              </span>
+                            )}
+                          </div>
+                        </CardContent>
+                      </Card>
+                    ))}
+                  </div>
+                )}
+              </TabsContent>
+
+              {/* Reviews Tab */}
+              <TabsContent value="reviews" className="mt-6">
+                <div className="flex items-center justify-between mb-4">
+                  <h2 className="text-xl font-bold">تقييمات العملاء</h2>
+                  {facility?.rating && (
+                    <div className="flex items-center gap-2 bg-yellow-50 px-4 py-2 rounded-lg">
+                      <Star className="h-6 w-6 text-yellow-500 fill-yellow-500" />
+                      <span className="text-2xl font-bold">{facility.rating}</span>
+                      <span className="text-gray-500">/ 5</span>
+                    </div>
+                  )}
+                </div>
+                {reviews.length === 0 ? (
+                  <Card className="p-8 text-center">
+                    <Star className="h-12 w-12 mx-auto text-gray-300 mb-3" />
+                    <p className="text-gray-500">لا توجد تقييمات بعد</p>
+                  </Card>
+                ) : (
+                  <div className="space-y-4">
+                    {reviews.map((review: any) => (
+                      <Card key={review.id}>
+                        <CardContent className="p-4">
+                          <div className="flex items-start gap-4">
+                            <div className="w-12 h-12 rounded-full bg-[#7c1d47]/10 flex items-center justify-center">
+                              <span className="text-[#7c1d47] font-bold">
+                                {review.customerName?.charAt(0) || "م"}
+                              </span>
+                            </div>
+                            <div className="flex-1">
+                              <div className="flex items-center justify-between">
+                                <h4 className="font-semibold">{review.customerName}</h4>
+                                <div className="flex items-center gap-1">
+                                  {[...Array(5)].map((_, i) => (
+                                    <Star 
+                                      key={i} 
+                                      className={`h-4 w-4 ${
+                                        i < review.rating 
+                                          ? 'text-yellow-500 fill-yellow-500' 
+                                          : 'text-gray-300'
+                                      }`} 
+                                    />
+                                  ))}
+                                </div>
+                              </div>
+                              <p className="text-gray-600 mt-2">{review.comment}</p>
+                              <span className="text-xs text-gray-400 mt-2 block">
+                                {new Date(review.createdAt).toLocaleDateString("ar-SA")}
+                              </span>
                             </div>
                           </div>
                         </CardContent>
                       </Card>
                     ))}
                   </div>
-                </CardContent>
-              </Card>
-            )}
+                )}
+              </TabsContent>
 
-            {/* Location */}
-            {facility?.address && (
-              <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <MapPin className="h-5 w-5" />
-                    الموقع
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-muted-foreground">{facility.address}</p>
-                  {facility.city && (
-                    <Badge variant="outline" className="mt-2">{facility.city}</Badge>
-                  )}
-                </CardContent>
-              </Card>
-            )}
+              {/* About Tab */}
+              <TabsContent value="about" className="mt-6">
+                <h2 className="text-xl font-bold mb-4">عن المنشأة</h2>
+                <Card>
+                  <CardContent className="p-6 space-y-6">
+                    {/* Description */}
+                    {microsite.description && (
+                      <div>
+                        <h3 className="font-semibold mb-2">نبذة عنا</h3>
+                        <p className="text-gray-600 whitespace-pre-wrap leading-relaxed">
+                          {microsite.description}
+                        </p>
+                      </div>
+                    )}
+
+                    {/* Working Hours */}
+                    {microsite.workingHours && (
+                      <div>
+                        <h3 className="font-semibold mb-3 flex items-center gap-2">
+                          <Clock className="h-5 w-5 text-[#7c1d47]" />
+                          ساعات العمل
+                        </h3>
+                        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                          {Object.entries(microsite.workingHours as Record<string, { start: string; end: string; isOpen: boolean }>).map(([day, hours]) => {
+                            const dayNames: Record<string, string> = {
+                              sunday: "الأحد",
+                              monday: "الإثنين",
+                              tuesday: "الثلاثاء",
+                              wednesday: "الأربعاء",
+                              thursday: "الخميس",
+                              friday: "الجمعة",
+                              saturday: "السبت"
+                            };
+                            return (
+                              <div key={day} className={`p-3 rounded-lg text-center ${
+                                hours.isOpen ? 'bg-green-50' : 'bg-red-50'
+                              }`}>
+                                <span className="block font-medium text-sm">{dayNames[day]}</span>
+                                <span className={`text-sm ${hours.isOpen ? 'text-green-700' : 'text-red-600'}`}>
+                                  {hours.isOpen ? `${hours.start} - ${hours.end}` : "مغلق"}
+                                </span>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Cancellation Policy */}
+                    {microsite.cancellationPolicy && (
+                      <div className="p-4 bg-yellow-50 rounded-lg">
+                        <h3 className="font-semibold mb-2">سياسة الإلغاء</h3>
+                        <p className="text-gray-600 text-sm">
+                          {microsite.cancellationPolicy}
+                        </p>
+                      </div>
+                    )}
+                  </CardContent>
+                </Card>
+              </TabsContent>
+            </Tabs>
           </div>
 
-          {/* Right Column - Booking */}
+          {/* Right Column - Booking Widget */}
           <div className="space-y-6">
-            <Card className="sticky top-4">
-              <CardHeader>
+            <Card className="sticky top-4 shadow-lg border-[#7c1d47]/20">
+              <CardHeader className="bg-gradient-to-l from-[#7c1d47] to-[#9c2d5a] text-white rounded-t-lg">
                 <CardTitle className="flex items-center gap-2">
                   <CalendarIcon className="h-5 w-5" />
                   احجز الآن
                 </CardTitle>
-                <CardDescription>
-                  اختر التاريخ المناسب لك
+                <CardDescription className="text-white/80">
+                  اختر التاريخ والخدمة المناسبة لك
                 </CardDescription>
               </CardHeader>
-              <CardContent className="space-y-4">
+              <CardContent className="p-4 space-y-4">
+                {/* Selected Service */}
+                {selectedService && services.find(s => s.id === selectedService) && (
+                  <div className="p-3 bg-[#7c1d47]/5 rounded-lg border border-[#7c1d47]/20">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="text-sm text-gray-500">الخدمة المختارة</p>
+                        <p className="font-semibold">
+                          {services.find(s => s.id === selectedService)?.title}
+                        </p>
+                      </div>
+                      <p className="text-[#7c1d47] font-bold">
+                        {Number(services.find(s => s.id === selectedService)?.pricePerDay).toLocaleString()} ر.س
+                      </p>
+                    </div>
+                  </div>
+                )}
+
+                {/* Calendar */}
                 <Calendar
                   mode="single"
                   selected={selectedDate}
                   onSelect={setSelectedDate}
                   locale={ar}
                   disabled={(date) => date < new Date()}
-                  className="rounded-md border"
+                  className="rounded-lg border"
                 />
 
+                {/* Availability Status */}
                 {selectedDate && availability && (
-                  <div className={`p-3 rounded-lg ${
+                  <div className={`p-3 rounded-lg flex items-center gap-2 ${
                     availability.available 
                       ? 'bg-green-50 text-green-700' 
                       : 'bg-red-50 text-red-700'
                   }`}>
                     {availability.available ? (
-                      <div className="flex items-center gap-2">
-                        <CheckCircle2 className="h-4 w-4" />
-                        <span>متاح - {availability.remainingSlots} موعد متبقي</span>
-                      </div>
+                      <>
+                        <CheckCircle2 className="h-5 w-5" />
+                        <span>متاح للحجز - {availability.remainingSlots} موعد متبقي</span>
+                      </>
                     ) : (
                       <span>{availability.reason}</span>
                     )}
                   </div>
                 )}
 
+                {/* Book Button */}
                 <Dialog open={bookingDialogOpen} onOpenChange={setBookingDialogOpen}>
                   <DialogTrigger asChild>
                     <Button 
-                      className="w-full" 
+                      className="w-full bg-[#7c1d47] hover:bg-[#5c1535] text-lg py-6" 
                       size="lg"
                       disabled={!selectedDate || (availability && !availability.available)}
                     >
+                      <CalendarIcon className="h-5 w-5 ml-2" />
                       متابعة الحجز
                     </Button>
                   </DialogTrigger>
                   <DialogContent className="sm:max-w-md" dir="rtl">
                     <DialogHeader>
-                      <DialogTitle>إكمال الحجز</DialogTitle>
+                      <DialogTitle className="text-xl">إكمال الحجز</DialogTitle>
                       <DialogDescription>
                         {selectedDate && format(selectedDate, "EEEE، d MMMM yyyy", { locale: ar })}
                       </DialogDescription>
@@ -479,30 +815,54 @@ export default function VendorPage() {
                         />
                       </div>
                       <div className="space-y-2">
-                        <Label htmlFor="notes">ملاحظات (اختياري)</Label>
+                        <Label htmlFor="guests">عدد الضيوف (اختياري)</Label>
+                        <Input
+                          id="guests"
+                          type="number"
+                          value={guestCount}
+                          onChange={(e) => setGuestCount(e.target.value)}
+                          placeholder="مثال: 50"
+                        />
+                      </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="notes">ملاحظات إضافية (اختياري)</Label>
                         <Textarea
                           id="notes"
                           value={notes}
                           onChange={(e) => setNotes(e.target.value)}
-                          placeholder="أي تفاصيل إضافية..."
+                          placeholder="أي تفاصيل إضافية تود إضافتها..."
                           rows={3}
                         />
                       </div>
 
-                      {selectedService && services.find(s => s.id === selectedService) && (
-                        <div className="p-3 bg-muted rounded-lg">
-                          <p className="text-sm text-muted-foreground">الخدمة المختارة:</p>
-                          <p className="font-semibold">
-                            {services.find(s => s.id === selectedService)?.title}
-                          </p>
-                          <p className="text-primary font-bold">
-                            {Number(services.find(s => s.id === selectedService)?.pricePerDay).toLocaleString()} ر.س
-                          </p>
+                      {/* Summary */}
+                      <div className="p-4 bg-gray-50 rounded-lg space-y-2">
+                        <div className="flex justify-between text-sm">
+                          <span className="text-gray-500">التاريخ</span>
+                          <span className="font-medium">
+                            {selectedDate && format(selectedDate, "d MMMM yyyy", { locale: ar })}
+                          </span>
                         </div>
-                      )}
+                        {selectedService && services.find(s => s.id === selectedService) && (
+                          <>
+                            <div className="flex justify-between text-sm">
+                              <span className="text-gray-500">الخدمة</span>
+                              <span className="font-medium">
+                                {services.find(s => s.id === selectedService)?.title}
+                              </span>
+                            </div>
+                            <div className="flex justify-between pt-2 border-t">
+                              <span className="font-semibold">الإجمالي</span>
+                              <span className="font-bold text-[#7c1d47]">
+                                {Number(services.find(s => s.id === selectedService)?.pricePerDay).toLocaleString()} ر.س
+                              </span>
+                            </div>
+                          </>
+                        )}
+                      </div>
 
                       <Button 
-                        className="w-full" 
+                        className="w-full bg-[#7c1d47] hover:bg-[#5c1535]" 
                         size="lg"
                         onClick={handleBooking}
                         disabled={createBooking.isPending}
@@ -513,45 +873,16 @@ export default function VendorPage() {
                   </DialogContent>
                 </Dialog>
 
-                {/* Working Hours */}
-                {microsite.workingHours && (
-                  <div className="pt-4 border-t">
-                    <h4 className="font-semibold mb-2 flex items-center gap-2">
-                      <Clock className="h-4 w-4" />
-                      ساعات العمل
-                    </h4>
-                    <div className="text-sm space-y-1">
-                      {Object.entries(microsite.workingHours as Record<string, { start: string; end: string; isOpen: boolean }>).map(([day, hours]) => {
-                        const dayNames: Record<string, string> = {
-                          sunday: "الأحد",
-                          monday: "الإثنين",
-                          tuesday: "الثلاثاء",
-                          wednesday: "الأربعاء",
-                          thursday: "الخميس",
-                          friday: "الجمعة",
-                          saturday: "السبت"
-                        };
-                        return (
-                          <div key={day} className="flex justify-between">
-                            <span className="text-muted-foreground">{dayNames[day]}</span>
-                            <span className={hours.isOpen ? "" : "text-red-500"}>
-                              {hours.isOpen ? `${hours.start} - ${hours.end}` : "مغلق"}
-                            </span>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </div>
-                )}
-
-                {/* Cancellation Policy */}
-                {microsite.cancellationPolicy && (
-                  <div className="pt-4 border-t">
-                    <h4 className="font-semibold mb-2">سياسة الإلغاء</h4>
-                    <p className="text-sm text-muted-foreground">
-                      {microsite.cancellationPolicy}
-                    </p>
-                  </div>
+                {/* Quick Contact */}
+                {microsite.whatsappNumber && (
+                  <Button
+                    variant="outline"
+                    className="w-full border-green-500 text-green-600 hover:bg-green-50"
+                    onClick={() => window.open(`https://wa.me/${microsite.whatsappNumber?.replace(/\D/g, '')}`, '_blank')}
+                  >
+                    <MessageCircle className="h-4 w-4 ml-2" />
+                    استفسار عبر واتساب
+                  </Button>
                 )}
               </CardContent>
             </Card>
@@ -559,10 +890,28 @@ export default function VendorPage() {
         </div>
       </div>
 
-      {/* Footer */}
-      <footer className="bg-white border-t py-6 mt-8">
-        <div className="container text-center text-sm text-muted-foreground">
-          <p>مدعوم من منصة محفل</p>
+      {/* Footer - Mahfal Branding */}
+      <footer className="bg-white border-t mt-12">
+        <div className="container max-w-6xl mx-auto px-4 py-8">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-[#7c1d47] to-[#9c2d5a] flex items-center justify-center">
+                <span className="text-white font-bold text-lg">م</span>
+              </div>
+              <div>
+                <p className="font-bold text-gray-900">منصة محفل</p>
+                <p className="text-sm text-gray-500">لإدارة الحجوزات والمناسبات</p>
+              </div>
+            </div>
+            <div className="flex items-center gap-4 text-sm text-gray-500">
+              <Link href="/" className="hover:text-[#7c1d47]">الرئيسية</Link>
+              <Link href="/offers" className="hover:text-[#7c1d47]">العروض</Link>
+              <Link href="/vendor/register" className="hover:text-[#7c1d47]">انضم كمقدم خدمة</Link>
+            </div>
+            <p className="text-sm text-gray-400">
+              © {new Date().getFullYear()} محفل - جميع الحقوق محفوظة
+            </p>
+          </div>
         </div>
       </footer>
     </div>

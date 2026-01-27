@@ -1,0 +1,28 @@
+{
+  "query": "SHOW TABLES LIKE '%user%';",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute SHOW TABLES LIKE '%user%';",
+  "rows": [
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH (%user%)": "admin_users"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH (%user%)": "userOnlineStatus"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH (%user%)": "userRewards"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH (%user%)": "user_sessions"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH (%user%)": "user_subscriptions"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH (%user%)": "users"
+    }
+  ],
+  "messages": [],
+  "stdout": "Tables_in_RJ75q8zpdyiixTqpSiryPH (%user%)\nadmin_users\nuserOnlineStatus\nuserRewards\nuser_sessions\nuser_subscriptions\nusers\n",
+  "stderr": "",
+  "execution_time_ms": 1504
+}

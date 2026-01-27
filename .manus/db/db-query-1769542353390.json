@@ -1,0 +1,16 @@
+{
+  "query": "SHOW TABLES LIKE '%micro%';",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute SHOW TABLES LIKE '%micro%';",
+  "rows": [
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH (%micro%)": "microsite_services"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH (%micro%)": "vendor_microsites"
+    }
+  ],
+  "messages": [],
+  "stdout": "Tables_in_RJ75q8zpdyiixTqpSiryPH (%micro%)\nmicrosite_services\nvendor_microsites\n",
+  "stderr": "",
+  "execution_time_ms": 1507
+}

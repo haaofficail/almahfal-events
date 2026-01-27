@@ -1,0 +1,451 @@
+{
+  "query": "SHOW TABLES;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute SHOW TABLES;",
+  "rows": [
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "__drizzle_migrations"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "admin_activity_log"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "admin_balance_adjustments"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "admin_notification_templates"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "admin_roles"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "admin_users"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "api_keys"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "audit_logs"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "auto_messages"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "banners"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "blocked_dates"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "blocked_ips"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "bookingAddons"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "booking_checklist_items"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "booking_source_stats"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "bookings"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "broadcast_messages"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "budget_drafts"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "bulk_notifications"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "categories"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "cities"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "client_events"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "client_tasks"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "commission_settings"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "complaint_messages"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "complaint_responses"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "complaints"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "content_pages"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "contracts"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "conversations"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "couponUsage"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "coupons"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "customer_addresses"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "customer_preferences"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "customer_profiles"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "dispute_messages"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "disputes"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "distance_pricing_settings"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "dynamic_pricing"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "event_members"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "event_share_settings"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "event_templates"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "external_bookings"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "facilities"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "facilityAvailability"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "facilityEmployees"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "facilityRoles"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "facilityServices"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "feature_flags"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "ical_blocked_dates"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "ical_export_tokens"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "ical_feeds"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "idempotency_keys"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "internal_messages"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "inventory_items"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "inventory_transactions"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "invoiceItems"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "invoice_payments"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "invoices"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "login_history"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "loyaltyPoints"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "loyaltyTransactions"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "loyalty_points"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "loyalty_programs"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "marketplace_offers"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "marketplace_subscriptions"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "messageTemplates"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "message_logs"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "message_templates"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "messages"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "microsite_services"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "notificationLogs"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "notificationPreferences"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "notificationTemplates"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "notifications"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "otp_codes"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "page_views"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "payment_installments"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "payment_reminders"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "payments"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "peak_pricing"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "permissions"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "platform_statistics"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "pushSubscriptions"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "quoteItems"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "quotes"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "rate_limit_logs"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "referral_programs"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "referrals"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "refund_requests"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "regions"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "reviewImages"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "review_moderation"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "review_replies"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "review_reports"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "review_responses"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "reviews"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "revoked_tokens"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "rewards"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "rolePermissions"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "seasonal_pricing"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "serviceAddons"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "serviceImages"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "serviceTags"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "service_addons"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "service_approval_queue"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "service_availability"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "service_checklists"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "service_packages"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "services"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "staff_schedules"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "subscription_payments"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "subscription_plans"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "system_settings"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "task_assignments"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "task_attachments"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "task_categories"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "task_category_mappings"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "task_invoices"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "task_offer_links"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "task_reminders"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "tax_invoices"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "template_tasks"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "userOnlineStatus"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "userRewards"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "user_sessions"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "user_subscriptions"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "users"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "vendor_approval_requests"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "vendor_balances"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "vendor_bank_accounts"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "vendor_deposit_settings"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "vendor_documents"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "vendor_integrations"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "vendor_microsites"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "vendor_profiles"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "vendor_staff"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "vendor_tax_settings"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "vendor_tier_history"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "vendor_tiers"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "vendor_transactions"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "vendor_warnings"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "waitlist"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "webhook_endpoints"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "webhook_logs"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "weekday_pricing"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH": "withdrawal_requests"
+    }
+  ],
+  "messages": [],
+  "stdout": "Tables_in_RJ75q8zpdyiixTqpSiryPH\n__drizzle_migrations\nadmin_activity_log\nadmin_balance_adjustments\nadmin_notification_templates\nadmin_roles\nadmin_users\napi_keys\naudit_logs\nauto_messages\nbanners\nblocked_dates\nblocked_ips\nbookingAddons\nbooking_checklist_items\nbooking_source_stats\nbookings\nbroadcast_messages\nbudget_drafts\nbulk_notifications\ncategories\ncities\nclient_events\nclient_tasks\ncommission_settings\ncomplaint_messages\ncomplaint_responses\ncomplaints\ncontent_pages\ncontracts\nconversations\ncouponUsage\ncoupons\ncustomer_addresses\ncustomer_preferences\ncustomer_profiles\ndispute_messages\ndisputes\ndistance_pricing_settings\ndynamic_pricing\nevent_members\nevent_share_settings\nevent_templates\nexternal_bookings\nfacilities\nfacilityAvailability\nfacilityEmployees\nfacilityRoles\nfacilityServices\nfeature_flags\nical_blocked_dates\nical_export_tokens\nical_feeds\nidempotency_keys\ninternal_messages\ninventory_items\ninventory_transactions\ninvoiceItems\ninvoice_payments\ninvoices\nlogin_history\nloyaltyPoints\nloyaltyTransactions\nloyalty_points\nloyalty_programs\nmarketplace_offers\nmarketplace_subscriptions\nmessageTemplates\nmessage_logs\nmessage_templates\nmessages\nmicrosite_services\nnotificationLogs\nnotificationPreferences\nnotificationTemplates\nnotifications\notp_codes\npage_views\npayment_installments\npayment_reminders\npayments\npeak_pricing\npermissions\nplatform_statistics\npushSubscriptions\nquoteItems\nquotes\nrate_limit_logs\nreferral_programs\nreferrals\nrefund_requests\nregions\nreviewImages\nreview_moderation\nreview_replies\nreview_reports\nreview_responses\nreviews\nrevoked_tokens\nrewards\nrolePermissions\nseasonal_pricing\nserviceAddons\nserviceImages\nserviceTags\nservice_addons\nservice_approval_queue\nservice_availability\nservice_checklists\nservice_packages\nservices\nstaff_schedules\nsubscription_payments\nsubscription_plans\nsystem_settings\ntask_assignments\ntask_attachments\ntask_categories\ntask_category_mappings\ntask_invoices\ntask_offer_links\ntask_reminders\ntax_invoices\ntemplate_tasks\nuserOnlineStatus\nuserRewards\nuser_sessions\nuser_subscriptions\nusers\nvendor_approval_requests\nvendor_balances\nvendor_bank_accounts\nvendor_deposit_settings\nvendor_documents\nvendor_integrations\nvendor_microsites\nvendor_profiles\nvendor_staff\nvendor_tax_settings\nvendor_tier_history\nvendor_tiers\nvendor_transactions\nvendor_warnings\nwaitlist\nwebhook_endpoints\nwebhook_logs\nweekday_pricing\nwithdrawal_requests\n",
+  "stderr": "",
+  "execution_time_ms": 1532
+}
