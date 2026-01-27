@@ -38,6 +38,8 @@ export const categoryConfig: Record<string, { icon: any; name: string; color: st
   outdoor: { icon: MapPin, name: "الأنشطة الخارجية", color: "bg-green-500" },
   national: { icon: Sparkles, name: "الوطني", color: "bg-emerald-600" },
   family: { icon: Users, name: "العائلة", color: "bg-rose-400" },
+  volunteers: { icon: Users, name: "المتطوعون", color: "bg-teal-500" },
+  documentation: { icon: ClipboardList, name: "التوثيق", color: "bg-slate-500" },
   // الفئات العربية
   "المكان": { icon: MapPin, name: "المكان", color: "bg-blue-500" },
   "المكان والقاعة": { icon: MapPin, name: "المكان والقاعة", color: "bg-blue-500" },

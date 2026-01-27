@@ -6,7 +6,10 @@ import { Link, useLocation } from "wouter";
 import { 
   ArrowRight, Check, Calendar, 
   Clock, DollarSign, Users, Sparkles,
-  Plus, AlertCircle, CheckCircle2, Trash2
+  Plus, AlertCircle, CheckCircle2, Trash2,
+  Wallet, Target, TrendingUp, TrendingDown,
+  Lightbulb, ChevronDown, ChevronUp, PieChart,
+  Zap, Calculator, Settings2
 } from "lucide-react";
 import TaskListUnified, { UnifiedTask, getCategoryConfig } from "@/components/TaskListUnified";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
@@ -16,6 +19,31 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Badge } from "@/components/ui/badge";
 import { EventTemplate, TemplateTask } from "../../../shared/template-types";
 
+// تنسيق الأرقام
+const formatNumber = (num: number) => {
+  return Math.round(num).toLocaleString("ar-SA");
+};
+
+// ألوان الفئات للرسم البياني
+const categoryColors: Record<string, string> = {
+  venue: "#8B1538",
+  catering: "#D4A574",
+  food: "#D4A574",
+  drinks: "#8B7355",
+  decor: "#C9A86C",
+  flowers: "#E8B4B8",
+  photography: "#6B8E9F",
+  documentation: "#6B8E9F",
+  entertainment: "#9B7EBD",
+  technical: "#5C6BC0",
+  transport: "#607D8B",
+  attire: "#AB47BC",
+  gifts: "#FF7043",
+  admin: "#78909C",
+  coordination: "#78909C",
+  other: "#9E9E9E",
+};
+
 export default function PlanTemplateDetails() {
   const { user } = useAuth();
   const [, navigate] = useLocation();
@@ -24,14 +52,14 @@ export default function PlanTemplateDetails() {
   // القالب المختار
   const [template, setTemplate] = useState<EventTemplate | null>(null);
   
-  // المرحلة الحالية
-  const [currentStep, setCurrentStep] = useState<1 | 2 | 3>(1);
+  // نوع التخطيط: بميزانية مسبقة أو بدون
+  const [planningMode, setPlanningMode] = useState<"with-budget" | "without-budget" | null>(null);
   
   // بيانات المناسبة
   const [eventName, setEventName] = useState("");
   const [eventDate, setEventDate] = useState("");
   const [guestCount, setGuestCount] = useState(50);
-  const [budget, setBudget] = useState(0); // الميزانية الافتراضية
+  const [budget, setBudget] = useState(0);
   
   // المهام المختارة
   const [selectedTasks, setSelectedTasks] = useState<Set<string>>(new Set());
@@ -61,11 +89,16 @@ export default function PlanTemplateDetails() {
   const [editTaskCost, setEditTaskCost] = useState(0);
   const [editTaskNotes, setEditTaskNotes] = useState("");
   
+  // عرض تفاصيل الميزانية
+  const [showBudgetDetails, setShowBudgetDetails] = useState(false);
+  
+  // أنيميشن الأرقام
+  const [animatedCost, setAnimatedCost] = useState(0);
+  
   // mutation لإنشاء المناسبة
   const createEventMutation = trpc.tasks.createEvent.useMutation({
     onSuccess: (data) => {
       localStorage.removeItem("selectedTemplate");
-      // حفظ المهام المختارة والمحذوفة
       localStorage.setItem("pendingEventTasks", JSON.stringify({
         eventId: data.id,
         selectedTasks: Array.from(selectedTasks),
@@ -88,21 +121,12 @@ export default function PlanTemplateDetails() {
         const parsed = JSON.parse(savedTemplate);
         setTemplate(parsed);
         setEventName(parsed.name);
-        // لا نعين ميزانية افتراضية - العميل يختار بنفسه
         setBudget(0);
-        // تحديد جميع المهام افتراضياً
         const allTasks = new Set<string>(
           parsed.tasks.map((t: TemplateTask) => t.id)
         );
         setSelectedTasks(allTasks);
-        // توسيع جميع الفئات
-        const categories = new Set<string>(parsed.tasks.map((t: TemplateTask) => t.category));
-        // تهيئة التكاليف
-        const costs: Record<string, number> = {};
-        parsed.tasks.forEach((t: TemplateTask) => {
-          costs[t.id] = t.estimatedCost?.min || 0;
-        });
-        setCustomTaskCosts(costs);
+        setCustomTaskCosts({});
       } catch (e) {
         console.error("Error parsing template:", e);
         navigate("/plan/templates");
@@ -111,30 +135,6 @@ export default function PlanTemplateDetails() {
       navigate("/plan/templates");
     }
   }, []);
-
-  // تجميع المهام حسب الفئة (بما فيها المهام المخصصة)
-  const tasksByCategory = useMemo(() => {
-    if (!template) return {};
-    const grouped: Record<string, TemplateTask[]> = {};
-    
-    // إضافة مهام القالب (باستثناء المحذوفة)
-    template.tasks
-      .filter(task => !archivedTasks.has(task.id))
-      .forEach(task => {
-        const category = task.category || "أخرى";
-        if (!grouped[category]) grouped[category] = [];
-        grouped[category].push(task);
-      });
-    
-    // إضافة المهام المخصصة
-    customTasks.forEach(task => {
-      const category = task.category || "أخرى";
-      if (!grouped[category]) grouped[category] = [];
-      grouped[category].push(task);
-    });
-    
-    return grouped;
-  }, [template, customTasks, archivedTasks]);
 
   // أسماء الفئات بالعربي
   const categoryNames: Record<string, string> = {
@@ -211,13 +211,11 @@ export default function PlanTemplateDetails() {
     national: "الوطني",
   };
 
-  // حساب التكلفة بناءً على عدد الضيوف
   // الفئات التي تتأثر بعدد الضيوف
   const guestDependentCategories = ['catering', 'food', 'drinks', 'desserts', 'الضيافة', 'الضيافة والطعام', 'الطعام', 'المشروبات'];
   
   // حساب التكلفة المعدلة بناءً على عدد الضيوف
   const getAdjustedCost = (task: TemplateTask): number => {
-    // إذا كان هناك تكلفة مخصصة، استخدمها
     if (customTaskCosts[task.id] !== undefined) {
       return customTaskCosts[task.id];
     }
@@ -225,9 +223,7 @@ export default function PlanTemplateDetails() {
     const baseCost = task.estimatedCost?.min || 0;
     const baseGuests = template?.estimatedGuests?.min || 50;
     
-    // إذا كانت المهمة تتأثر بعدد الضيوف
     if (guestDependentCategories.includes(task.category.toLowerCase())) {
-      // حساب التكلفة للشخص الواحد ثم ضربها في عدد الضيوف
       const costPerGuest = baseCost / baseGuests;
       return Math.round(costPerGuest * guestCount);
     }
@@ -238,10 +234,121 @@ export default function PlanTemplateDetails() {
   // حساب التكلفة الإجمالية
   const totalCost = useMemo(() => {
     if (!template) return 0;
-    return template.tasks
-      .filter(t => selectedTasks.has(t.id))
+    const allTasks = [...template.tasks, ...customTasks];
+    return allTasks
+      .filter(t => selectedTasks.has(t.id) && !archivedTasks.has(t.id))
       .reduce((sum, t) => sum + getAdjustedCost(t), 0);
-  }, [template, selectedTasks, customTaskCosts, guestCount]);
+  }, [template, selectedTasks, customTaskCosts, guestCount, customTasks, archivedTasks]);
+
+  // أنيميشن للتكلفة
+  useEffect(() => {
+    const duration = 400;
+    const steps = 15;
+    const stepDuration = duration / steps;
+    const diff = totalCost - animatedCost;
+    const step = diff / steps;
+    
+    let currentStep = 0;
+    const interval = setInterval(() => {
+      currentStep++;
+      if (currentStep >= steps) {
+        setAnimatedCost(totalCost);
+        clearInterval(interval);
+      } else {
+        setAnimatedCost(prev => prev + step);
+      }
+    }, stepDuration);
+
+    return () => clearInterval(interval);
+  }, [totalCost]);
+
+  // حساب التكاليف حسب الفئة
+  const categoryCosts = useMemo(() => {
+    if (!template) return [];
+    const allTasks = [...template.tasks, ...customTasks];
+    const costs: Record<string, { cost: number; count: number }> = {};
+    
+    allTasks
+      .filter(t => selectedTasks.has(t.id) && !archivedTasks.has(t.id))
+      .forEach(task => {
+        const category = task.category || "other";
+        if (!costs[category]) {
+          costs[category] = { cost: 0, count: 0 };
+        }
+        costs[category].cost += getAdjustedCost(task);
+        costs[category].count++;
+      });
+    
+    return Object.entries(costs)
+      .map(([category, data]) => ({
+        category,
+        categoryName: categoryNames[category] || category,
+        cost: data.cost,
+        taskCount: data.count,
+      }))
+      .sort((a, b) => b.cost - a.cost);
+  }, [template, selectedTasks, customTaskCosts, guestCount, customTasks, archivedTasks]);
+
+  // حالة الميزانية
+  const budgetStatus = useMemo(() => {
+    if (budget === 0 || planningMode === "without-budget") {
+      return { status: "none" as const, percentage: 0, remaining: 0 };
+    }
+    
+    const percentage = (totalCost / budget) * 100;
+    const remaining = budget - totalCost;
+    
+    if (percentage <= 70) {
+      return { status: "excellent" as const, percentage, remaining };
+    } else if (percentage <= 90) {
+      return { status: "good" as const, percentage, remaining };
+    } else if (percentage <= 100) {
+      return { status: "warning" as const, percentage, remaining };
+    } else {
+      return { status: "exceeded" as const, percentage, remaining };
+    }
+  }, [budget, totalCost, planningMode]);
+
+  // التوصيات الذكية
+  const smartRecommendations = useMemo(() => {
+    const recommendations: { type: "save" | "warning" | "tip"; text: string }[] = [];
+    
+    if (categoryCosts.length > 0) {
+      const topCategory = categoryCosts[0];
+      if (topCategory && totalCost > 0 && topCategory.cost > totalCost * 0.4) {
+        recommendations.push({
+          type: "tip",
+          text: `فئة "${topCategory.categoryName}" تستهلك ${Math.round((topCategory.cost / totalCost) * 100)}% من التكلفة. يمكنك مراجعة البدائل.`,
+        });
+      }
+    }
+
+    if (budgetStatus.status === "exceeded") {
+      recommendations.push({
+        type: "warning",
+        text: `تجاوزت الميزانية بـ ${formatNumber(Math.abs(budgetStatus.remaining))} ر.س. راجع المهام الاختيارية.`,
+      });
+    }
+
+    if (guestCount > 0 && totalCost > 0) {
+      const costPerGuest = totalCost / guestCount;
+      if (costPerGuest > 500) {
+        recommendations.push({
+          type: "tip",
+          text: `التكلفة للضيف الواحد ${formatNumber(Math.round(costPerGuest))} ر.س. المتوسط 200-400 ر.س.`,
+        });
+      }
+    }
+
+    if (budgetStatus.status === "excellent" && budgetStatus.remaining > 5000) {
+      recommendations.push({
+        type: "save",
+        text: `لديك ${formatNumber(budgetStatus.remaining)} ر.س متبقية. يمكنك إضافة لمسات إضافية!`,
+      });
+    }
+
+    return recommendations;
+  }, [categoryCosts, totalCost, budget, guestCount, budgetStatus]);
 
   // تبديل اختيار مهمة
   const toggleTask = (taskId: string) => {
@@ -256,20 +363,7 @@ export default function PlanTemplateDetails() {
     });
   };
 
-  // تبديل توسيع فئة
-  const toggleCategory = (category: string) => {
-    setExpandedCategories(prev => {
-      const newSet = new Set(prev);
-      if (newSet.has(category)) {
-        newSet.delete(category);
-      } else {
-        newSet.add(category);
-      }
-      return newSet;
-    });
-  };
-
-  // حفظ المشروع - سنستخدم localStorage مؤقتاً
+  // حفظ المشروع
   const [isSaving, setIsSaving] = useState(false);
 
   const handleCreateProject = () => {
@@ -281,7 +375,6 @@ export default function PlanTemplateDetails() {
 
     setIsSaving(true);
 
-    // تجميع المهام المختارة (بما فيها المهام المخصصة)
     const allTasks = [...template.tasks, ...customTasks];
     const tasksToCreate = allTasks
       .filter(task => selectedTasks.has(task.id) && !archivedTasks.has(task.id))
@@ -294,12 +387,11 @@ export default function PlanTemplateDetails() {
         notes: task.notes,
       }));
 
-    // إنشاء المناسبة في قاعدة البيانات
     createEventMutation.mutate({
       name: eventName,
       description: template.description,
       eventDate: eventDate || undefined,
-      budget: totalCost,
+      budget: planningMode === "with-budget" ? budget : totalCost,
       selectedTasks: tasksToCreate,
     });
   };
@@ -342,7 +434,6 @@ export default function PlanTemplateDetails() {
     setSelectedTasks(prev => new Set(Array.from(prev).concat(newTask.id)));
     setCustomTaskCosts(prev => ({ ...prev, [newTask.id]: newTaskCost }));
     
-    // إعادة تعيين الحقول
     setNewTaskName("");
     setNewTaskCategory("other");
     setNewTaskCost(0);
@@ -354,7 +445,7 @@ export default function PlanTemplateDetails() {
   const handleOpenEditTask = (task: TemplateTask) => {
     setEditingTask(task);
     setEditTaskName(task.name);
-    setEditTaskCost(customTaskCosts[task.id] || task.estimatedCost?.min || 0);
+    setEditTaskCost(customTaskCosts[task.id] ?? getAdjustedCost(task));
     setEditTaskNotes(task.notes || "");
     setShowEditTaskDialog(true);
   };
@@ -363,10 +454,8 @@ export default function PlanTemplateDetails() {
   const handleSaveEditTask = () => {
     if (!editingTask) return;
     
-    // تحديث التكلفة
     setCustomTaskCosts(prev => ({ ...prev, [editingTask.id]: editTaskCost }));
     
-    // إذا كانت مهمة مخصصة، تحديث الاسم والملاحظات
     if (editingTask.id.startsWith('custom-')) {
       setCustomTasks(prev => prev.map(t => 
         t.id === editingTask.id 
@@ -379,10 +468,18 @@ export default function PlanTemplateDetails() {
     setEditingTask(null);
   };
 
-  // تنسيق الأرقام
-  const formatNumber = (num: number) => {
-    return num.toLocaleString("ar-SA");
+
+
+  // ألوان حالة الميزانية
+  const statusColors = {
+    none: { bg: "bg-gray-100", text: "text-gray-600", bar: "bg-gray-300", border: "border-gray-200" },
+    excellent: { bg: "bg-green-50", text: "text-green-700", bar: "bg-green-500", border: "border-green-200" },
+    good: { bg: "bg-blue-50", text: "text-blue-700", bar: "bg-blue-500", border: "border-blue-200" },
+    warning: { bg: "bg-amber-50", text: "text-amber-700", bar: "bg-amber-500", border: "border-amber-200" },
+    exceeded: { bg: "bg-red-50", text: "text-red-700", bar: "bg-red-500", border: "border-red-200" },
   };
+
+  const colors = statusColors[budgetStatus.status];
 
   if (!template) {
     return (
@@ -392,18 +489,152 @@ export default function PlanTemplateDetails() {
     );
   }
 
+  // شاشة اختيار نوع التخطيط
+  if (planningMode === null) {
+    return (
+      <div className="min-h-screen bg-[#FAFAFA]" dir="rtl">
+        {/* Header */}
+        <header className="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-sm border-b border-gray-100">
+          <div className="container">
+            <div className="flex items-center justify-between h-14">
+              <Link href="/plan/templates">
+                <button className="flex items-center gap-2 text-sm text-gray-500 hover:text-gray-900 transition-colors">
+                  <ArrowRight className="w-4 h-4" />
+                  رجوع
+                </button>
+              </Link>
+              <div className="text-center">
+                <span className="text-sm font-bold text-[#8B1538]">{template.name}</span>
+              </div>
+              <div className="w-16" />
+            </div>
+          </div>
+        </header>
+
+        <div className="container pt-24 px-5 pb-10">
+          {/* معلومات القالب */}
+          <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 mb-8">
+            <div className="flex items-start gap-4">
+              <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-[#8B1538] to-[#6B1028] flex items-center justify-center">
+                <Sparkles className="w-8 h-8 text-white" />
+              </div>
+              <div className="flex-1">
+                <h1 className="text-2xl font-bold text-gray-900 mb-2">{template.name}</h1>
+                <p className="text-sm text-gray-500 mb-3">{template.description}</p>
+                <div className="flex flex-wrap gap-2">
+                  <Badge variant="secondary" className="bg-[#8B1538]/10 text-[#8B1538]">
+                    <Clock className="w-3 h-3 ml-1" />
+                    {template.tasks.length} مهمة
+                  </Badge>
+                  <Badge variant="secondary" className="bg-green-100 text-green-700">
+                    <DollarSign className="w-3 h-3 ml-1" />
+                    {formatNumber(template.estimatedBudget.min)} - {formatNumber(template.estimatedBudget.max)} ر.س
+                  </Badge>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* اختيار نوع التخطيط */}
+          <div className="mb-6">
+            <h2 className="text-xl font-bold text-gray-900 mb-2 text-center">كيف تريد التخطيط؟</h2>
+            <p className="text-sm text-gray-500 text-center mb-6">اختر الطريقة المناسبة لك</p>
+          </div>
+
+          <div className="grid gap-4">
+            {/* التخطيط بميزانية مسبقة */}
+            <button
+              onClick={() => setPlanningMode("with-budget")}
+              className="bg-white rounded-2xl p-6 shadow-sm border-2 border-gray-100 hover:border-[#8B1538] transition-all text-right group"
+            >
+              <div className="flex items-start gap-4">
+                <div className="w-14 h-14 rounded-xl bg-[#8B1538]/10 flex items-center justify-center group-hover:bg-[#8B1538] transition-colors">
+                  <Target className="w-7 h-7 text-[#8B1538] group-hover:text-white transition-colors" />
+                </div>
+                <div className="flex-1">
+                  <h3 className="text-lg font-bold text-gray-900 mb-1">لدي ميزانية محددة</h3>
+                  <p className="text-sm text-gray-500 mb-3">
+                    حدد ميزانيتك أولاً، ثم اختر المهام مع مراقبة الاستهلاك والتوصيات الذكية
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    <Badge variant="secondary" className="bg-green-100 text-green-700 text-xs">
+                      <CheckCircle2 className="w-3 h-3 ml-1" />
+                      تتبع الميزانية
+                    </Badge>
+                    <Badge variant="secondary" className="bg-amber-100 text-amber-700 text-xs">
+                      <Lightbulb className="w-3 h-3 ml-1" />
+                      توصيات ذكية
+                    </Badge>
+                    <Badge variant="secondary" className="bg-red-100 text-red-700 text-xs">
+                      <AlertCircle className="w-3 h-3 ml-1" />
+                      تنبيهات التجاوز
+                    </Badge>
+                  </div>
+                </div>
+                <ArrowRight className="w-5 h-5 text-gray-300 group-hover:text-[#8B1538] rotate-180 transition-colors" />
+              </div>
+            </button>
+
+            {/* التخطيط بدون ميزانية */}
+            <button
+              onClick={() => setPlanningMode("without-budget")}
+              className="bg-white rounded-2xl p-6 shadow-sm border-2 border-gray-100 hover:border-[#8B1538] transition-all text-right group"
+            >
+              <div className="flex items-start gap-4">
+                <div className="w-14 h-14 rounded-xl bg-[#8B1538]/10 flex items-center justify-center group-hover:bg-[#8B1538] transition-colors">
+                  <Calculator className="w-7 h-7 text-[#8B1538] group-hover:text-white transition-colors" />
+                </div>
+                <div className="flex-1">
+                  <h3 className="text-lg font-bold text-gray-900 mb-1">أريد معرفة التكلفة أولاً</h3>
+                  <p className="text-sm text-gray-500 mb-3">
+                    اختر المهام التي تريدها وسنحسب لك التكلفة الإجمالية تلقائياً
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    <Badge variant="secondary" className="bg-blue-100 text-blue-700 text-xs">
+                      <Calculator className="w-3 h-3 ml-1" />
+                      حساب تلقائي
+                    </Badge>
+                    <Badge variant="secondary" className="bg-purple-100 text-purple-700 text-xs">
+                      <Settings2 className="w-3 h-3 ml-1" />
+                      مرونة كاملة
+                    </Badge>
+                  </div>
+                </div>
+                <ArrowRight className="w-5 h-5 text-gray-300 group-hover:text-[#8B1538] rotate-180 transition-colors" />
+              </div>
+            </button>
+          </div>
+
+          {/* معلومات إضافية */}
+          <div className="mt-8 p-4 rounded-xl bg-[#8B1538]/5 border border-[#8B1538]/10">
+            <div className="flex items-start gap-3">
+              <Zap className="w-5 h-5 text-[#8B1538] flex-shrink-0 mt-0.5" />
+              <div>
+                <p className="text-sm font-medium text-[#8B1538] mb-1">نصيحة ذكية</p>
+                <p className="text-xs text-gray-600">
+                  إذا كنت غير متأكد من الميزانية، ابدأ بدون تحديدها. يمكنك دائماً تعديل اختياراتك لاحقاً.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
-    <div className="min-h-screen bg-[#FAFAFA] pb-32" dir="rtl">
+    <div className="min-h-screen bg-[#FAFAFA] pb-40" dir="rtl">
       {/* Header */}
       <header className="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-sm border-b border-gray-100">
         <div className="container">
           <div className="flex items-center justify-between h-14">
-            <Link href="/plan/templates">
-              <button className="flex items-center gap-2 text-sm text-gray-500 hover:text-gray-900 transition-colors">
-                <ArrowRight className="w-4 h-4" />
-                رجوع
-              </button>
-            </Link>
+            <button 
+              onClick={() => setPlanningMode(null)}
+              className="flex items-center gap-2 text-sm text-gray-500 hover:text-gray-900 transition-colors"
+            >
+              <ArrowRight className="w-4 h-4" />
+              رجوع
+            </button>
             <div className="text-center">
               <span className="text-sm font-bold text-[#8B1538]">{template.name}</span>
               <span className="text-xs text-gray-400 block">{template.tasks.length} مهمة</span>
@@ -414,29 +645,6 @@ export default function PlanTemplateDetails() {
       </header>
 
       <div className="container pt-20 px-5">
-        {/* معلومات القالب */}
-        <div className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 mb-6">
-          <div className="flex items-start gap-4">
-            <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-[#8B1538] to-[#6B1028] flex items-center justify-center">
-              <Sparkles className="w-7 h-7 text-white" />
-            </div>
-            <div className="flex-1">
-              <h1 className="text-xl font-bold text-gray-900 mb-1">{template.name}</h1>
-              <p className="text-sm text-gray-500 mb-3">{template.description}</p>
-              <div className="flex flex-wrap gap-2">
-                <Badge variant="secondary" className="bg-[#8B1538]/10 text-[#8B1538]">
-                  <Clock className="w-3 h-3 ml-1" />
-                  {template.tasks.length} مهمة
-                </Badge>
-                <Badge variant="secondary" className="bg-green-100 text-green-700">
-                  <DollarSign className="w-3 h-3 ml-1" />
-                  {formatNumber(template.estimatedBudget.min)} - {formatNumber(template.estimatedBudget.max)} ر.س
-                </Badge>
-              </div>
-            </div>
-          </div>
-        </div>
-
         {/* بيانات المناسبة */}
         <div className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 mb-6">
           <h2 className="text-lg font-bold text-gray-900 mb-4">بيانات المناسبة</h2>
@@ -461,7 +669,10 @@ export default function PlanTemplateDetails() {
                 />
               </div>
               <div>
-                <label className="text-sm text-gray-600 mb-1 block">عدد الضيوف</label>
+                <label className="text-sm text-gray-600 mb-1 flex items-center gap-1">
+                  عدد الضيوف
+                  <span className="text-xs text-[#8B1538]">(يؤثر على التكلفة)</span>
+                </label>
                 <Input
                   type="number"
                   value={guestCount}
@@ -470,169 +681,362 @@ export default function PlanTemplateDetails() {
                 />
               </div>
             </div>
-            
-            {/* الميزانية */}
-            <div className="space-y-4">
-              <label className="text-sm font-medium text-gray-700 block">حدد ميزانيتك</label>
-              
-              {/* المستويات الثلاثة */}
-              <div className="grid grid-cols-3 gap-2">
-                <button
-                  type="button"
-                  onClick={() => setBudget(template.estimatedBudget.min)}
-                  className={`p-3 rounded-xl border-2 transition-all text-center ${
-                    budget === template.estimatedBudget.min
-                      ? "border-[#8B1538] bg-[#8B1538]/5"
-                      : "border-gray-200 hover:border-gray-300"
-                  }`}
-                >
-                  <span className="text-lg mb-1 block">💰</span>
-                  <span className="text-xs font-medium text-gray-700 block">اقتصادية</span>
-                  <span className="text-xs text-gray-500 block">{formatNumber(template.estimatedBudget.min)} ر.س</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setBudget(Math.round((template.estimatedBudget.min + template.estimatedBudget.max) / 2))}
-                  className={`p-3 rounded-xl border-2 transition-all text-center ${
-                    budget === Math.round((template.estimatedBudget.min + template.estimatedBudget.max) / 2)
-                      ? "border-[#8B1538] bg-[#8B1538]/5"
-                      : "border-gray-200 hover:border-gray-300"
-                  }`}
-                >
-                  <span className="text-lg mb-1 block">⚖️</span>
-                  <span className="text-xs font-medium text-gray-700 block">متوازنة</span>
-                  <span className="text-xs text-gray-500 block">{formatNumber(Math.round((template.estimatedBudget.min + template.estimatedBudget.max) / 2))} ر.س</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setBudget(template.estimatedBudget.max)}
-                  className={`p-3 rounded-xl border-2 transition-all text-center ${
-                    budget === template.estimatedBudget.max
-                      ? "border-[#8B1538] bg-[#8B1538]/5"
-                      : "border-gray-200 hover:border-gray-300"
-                  }`}
-                >
-                  <span className="text-lg mb-1 block">✨</span>
-                  <span className="text-xs font-medium text-gray-700 block">مميزة</span>
-                  <span className="text-xs text-gray-500 block">{formatNumber(template.estimatedBudget.max)} ر.س</span>
-                </button>
-              </div>
+          </div>
+        </div>
 
-              {/* إدخال مخصص */}
-              <div>
-                <label className="text-xs text-gray-500 mb-1 block">أو أدخل ميزانية مخصصة:</label>
+        {/* قسم الميزانية - يظهر فقط في وضع الميزانية المسبقة */}
+        {planningMode === "with-budget" && (
+          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 mb-6 overflow-hidden">
+            {/* عنوان القسم */}
+            <div className="p-4 border-b border-gray-100 bg-gradient-to-l from-[#8B1538]/5 to-transparent">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <div className="w-10 h-10 rounded-xl bg-[#8B1538] flex items-center justify-center">
+                    <Wallet className="w-5 h-5 text-white" />
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-gray-900">لوحة الميزانية الذكية</h3>
+                    <p className="text-xs text-gray-500">تحليل وتوصيات فورية</p>
+                  </div>
+                </div>
+                {budget > 0 && (
+                  <Badge 
+                    variant="secondary" 
+                    className={`${colors.bg} ${colors.text} border-0`}
+                  >
+                    {budgetStatus.status === "excellent" && "ممتاز"}
+                    {budgetStatus.status === "good" && "جيد"}
+                    {budgetStatus.status === "warning" && "تحذير"}
+                    {budgetStatus.status === "exceeded" && "تجاوز"}
+                  </Badge>
+                )}
+              </div>
+            </div>
+
+            <div className="p-4">
+              {/* اختيار الميزانية */}
+              <div className="mb-4">
+                <label className="text-sm font-medium text-gray-700 mb-2 block">حدد ميزانيتك</label>
+                <div className="grid grid-cols-3 gap-2 mb-3">
+                  <button
+                    type="button"
+                    onClick={() => setBudget(template.estimatedBudget.min)}
+                    className={`p-3 rounded-xl border-2 transition-all text-center ${
+                      budget === template.estimatedBudget.min
+                        ? "border-[#8B1538] bg-[#8B1538]/5"
+                        : "border-gray-200 hover:border-gray-300"
+                    }`}
+                  >
+                    <span className="text-lg mb-1 block">💰</span>
+                    <span className="text-xs font-medium text-gray-700 block">اقتصادية</span>
+                    <span className="text-xs text-gray-500 block">{formatNumber(template.estimatedBudget.min)} ر.س</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setBudget(Math.round((template.estimatedBudget.min + template.estimatedBudget.max) / 2))}
+                    className={`p-3 rounded-xl border-2 transition-all text-center ${
+                      budget === Math.round((template.estimatedBudget.min + template.estimatedBudget.max) / 2)
+                        ? "border-[#8B1538] bg-[#8B1538]/5"
+                        : "border-gray-200 hover:border-gray-300"
+                    }`}
+                  >
+                    <span className="text-lg mb-1 block">⚖️</span>
+                    <span className="text-xs font-medium text-gray-700 block">متوازنة</span>
+                    <span className="text-xs text-gray-500 block">{formatNumber(Math.round((template.estimatedBudget.min + template.estimatedBudget.max) / 2))} ر.س</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setBudget(template.estimatedBudget.max)}
+                    className={`p-3 rounded-xl border-2 transition-all text-center ${
+                      budget === template.estimatedBudget.max
+                        ? "border-[#8B1538] bg-[#8B1538]/5"
+                        : "border-gray-200 hover:border-gray-300"
+                    }`}
+                  >
+                    <span className="text-lg mb-1 block">✨</span>
+                    <span className="text-xs font-medium text-gray-700 block">مميزة</span>
+                    <span className="text-xs text-gray-500 block">{formatNumber(template.estimatedBudget.max)} ر.س</span>
+                  </button>
+                </div>
+
+                {/* إدخال مخصص */}
                 <div className="relative">
                   <Input
                     type="number"
                     value={budget || ""}
                     onChange={(e) => setBudget(parseInt(e.target.value) || 0)}
                     className="rounded-xl pl-16"
-                    placeholder="أدخل ميزانيتك"
+                    placeholder="أو أدخل ميزانية مخصصة"
                   />
                   <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-gray-400">ر.س</span>
                 </div>
               </div>
 
-              {/* المستشار الذكي */}
+              {/* الأرقام الرئيسية */}
               {budget > 0 && (
-                <div className={`p-4 rounded-xl border ${
-                  budget < template.estimatedBudget.min
-                    ? "bg-red-50 border-red-200"
-                    : budget <= Math.round((template.estimatedBudget.min + template.estimatedBudget.max) / 2)
-                    ? "bg-amber-50 border-amber-200"
-                    : budget <= template.estimatedBudget.max
-                    ? "bg-green-50 border-green-200"
-                    : "bg-blue-50 border-blue-200"
-                }`}>
-                  <div className="flex items-start gap-3">
-                    <div className={`w-10 h-10 rounded-full flex items-center justify-center text-lg ${
-                      budget < template.estimatedBudget.min
-                        ? "bg-red-100"
-                        : budget <= Math.round((template.estimatedBudget.min + template.estimatedBudget.max) / 2)
-                        ? "bg-amber-100"
-                        : budget <= template.estimatedBudget.max
-                        ? "bg-green-100"
-                        : "bg-blue-100"
-                    }`}>
-                      {budget < template.estimatedBudget.min ? "🚨" : budget <= Math.round((template.estimatedBudget.min + template.estimatedBudget.max) / 2) ? "💡" : budget <= template.estimatedBudget.max ? "✅" : "🌟"}
+                <>
+                  <div className="grid grid-cols-3 gap-3 mb-4">
+                    <div className="text-center p-3 rounded-xl bg-gray-50">
+                      <span className="text-xs text-gray-500 block mb-1">التكلفة</span>
+                      <span className="text-lg font-bold text-[#8B1538] block transition-all duration-300">
+                        {formatNumber(animatedCost)}
+                      </span>
+                      <span className="text-xs text-gray-400">ر.س</span>
                     </div>
-                    <div className="flex-1">
-                      <p className={`text-sm font-medium ${
-                        budget < template.estimatedBudget.min
-                          ? "text-red-700"
-                          : budget <= Math.round((template.estimatedBudget.min + template.estimatedBudget.max) / 2)
-                          ? "text-amber-700"
-                          : budget <= template.estimatedBudget.max
-                          ? "text-green-700"
-                          : "text-blue-700"
-                      }`}>
-                        {budget < template.estimatedBudget.min
-                          ? "ميزانية أقل من السوق"
-                          : budget <= Math.round((template.estimatedBudget.min + template.estimatedBudget.max) / 2)
-                          ? "ميزانية اقتصادية"
-                          : budget <= template.estimatedBudget.max
-                          ? "ميزانية مناسبة"
-                          : "ميزانية ممتازة"
-                        }
-                      </p>
-                      <p className={`text-xs mt-1 ${
-                        budget < template.estimatedBudget.min
-                          ? "text-red-600"
-                          : budget <= Math.round((template.estimatedBudget.min + template.estimatedBudget.max) / 2)
-                          ? "text-amber-600"
-                          : budget <= template.estimatedBudget.max
-                          ? "text-green-600"
-                          : "text-blue-600"
-                      }`}>
-                        {budget < template.estimatedBudget.min
-                          ? `ميزانيتك أقل من الحد الأدنى لهذا النوع (${formatNumber(template.estimatedBudget.min)} ر.س). قد تحتاج لتقليل بعض المهام أو البحث عن بدائل أقل تكلفة.`
-                          : budget <= Math.round((template.estimatedBudget.min + template.estimatedBudget.max) / 2)
-                          ? "ميزانية جيدة للأساسيات. يمكنك تغطية المهام الرئيسية مع بعض التوفير."
-                          : budget <= template.estimatedBudget.max
-                          ? "ميزانية مثالية لهذا النوع من المناسبات. يمكنك تغطية جميع المهام بجودة عالية."
-                          : "ميزانية ممتازة! يمكنك إضافة لمسات إضافية وخدمات مميزة لجعل مناسبتك استثنائية."
-                        }
-                      </p>
+                    
+                    <div className="text-center p-3 rounded-xl bg-gray-50">
+                      <span className="text-xs text-gray-500 block mb-1">الميزانية</span>
+                      <span className="text-lg font-bold text-gray-900 block">
+                        {formatNumber(budget)}
+                      </span>
+                      <span className="text-xs text-gray-400">ر.س</span>
+                    </div>
+                    
+                    <div className={`text-center p-3 rounded-xl ${colors.bg}`}>
+                      <span className="text-xs text-gray-500 block mb-1">
+                        {budgetStatus.remaining >= 0 ? "المتبقي" : "الفرق"}
+                      </span>
+                      <span className={`text-lg font-bold ${colors.text} block`}>
+                        {formatNumber(Math.abs(budgetStatus.remaining))}
+                      </span>
+                      <span className="text-xs text-gray-400">ر.س</span>
                     </div>
                   </div>
+
+                  {/* شريط التقدم */}
+                  <div className="mb-4">
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="text-xs text-gray-500">نسبة الاستهلاك</span>
+                      <span className={`text-xs font-bold ${colors.text}`}>
+                        {Math.min(Math.round(budgetStatus.percentage), 150)}%
+                      </span>
+                    </div>
+                    <div className="h-3 bg-gray-100 rounded-full overflow-hidden">
+                      <div 
+                        className={`h-full ${colors.bar} rounded-full transition-all duration-500 ease-out`}
+                        style={{ width: `${Math.min(budgetStatus.percentage, 100)}%` }}
+                      />
+                    </div>
+                    {budgetStatus.percentage > 100 && (
+                      <div className="flex items-center gap-1 mt-2 text-red-600">
+                        <AlertCircle className="w-3 h-3" />
+                        <span className="text-xs">تجاوز بنسبة {Math.round(budgetStatus.percentage - 100)}%</span>
+                      </div>
+                    )}
+                  </div>
+                </>
+              )}
+
+              {/* التكلفة للضيف */}
+              {guestCount > 0 && totalCost > 0 && (
+                <div className="flex items-center justify-between p-3 rounded-xl bg-[#8B1538]/5 mb-4">
+                  <div className="flex items-center gap-2">
+                    <Users className="w-4 h-4 text-[#8B1538]" />
+                    <span className="text-sm text-gray-700">التكلفة للضيف الواحد</span>
+                  </div>
+                  <span className="text-sm font-bold text-[#8B1538]">
+                    {formatNumber(Math.round(totalCost / guestCount))} ر.س
+                  </span>
                 </div>
               )}
 
-              {/* مقارنة التكلفة بالميزانية */}
-              {budget > 0 && totalCost > 0 && (
-                <div className={`p-3 rounded-lg ${
-                  totalCost > budget ? "bg-red-50" : "bg-green-50"
-                }`}>
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm text-gray-600">التكلفة الحالية:</span>
-                    <span className={`text-sm font-bold ${
-                      totalCost > budget ? "text-red-600" : "text-green-600"
-                    }`}>{formatNumber(totalCost)} ر.س</span>
+              {/* التوصيات الذكية */}
+              {smartRecommendations.length > 0 && (
+                <div className="space-y-2 mb-4">
+                  <div className="flex items-center gap-2 mb-2">
+                    <Zap className="w-4 h-4 text-[#8B1538]" />
+                    <span className="text-sm font-bold text-gray-700">توصيات ذكية</span>
                   </div>
-                  <div className="flex items-center justify-between mt-1">
-                    <span className="text-sm text-gray-600">الميزانية:</span>
-                    <span className="text-sm font-bold text-gray-700">{formatNumber(budget)} ر.س</span>
+                  {smartRecommendations.map((rec, index) => (
+                    <div 
+                      key={index}
+                      className={`p-3 rounded-xl flex items-start gap-2 ${
+                        rec.type === "warning" ? "bg-red-50" :
+                        rec.type === "save" ? "bg-green-50" : "bg-amber-50"
+                      }`}
+                    >
+                      {rec.type === "warning" ? (
+                        <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5 text-red-600" />
+                      ) : rec.type === "save" ? (
+                        <CheckCircle2 className="w-4 h-4 flex-shrink-0 mt-0.5 text-green-600" />
+                      ) : (
+                        <Lightbulb className="w-4 h-4 flex-shrink-0 mt-0.5 text-amber-600" />
+                      )}
+                      <span className={`text-xs ${
+                        rec.type === "warning" ? "text-red-700" :
+                        rec.type === "save" ? "text-green-700" : "text-amber-700"
+                      }`}>
+                        {rec.text}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {/* زر عرض التفاصيل */}
+              <button
+                onClick={() => setShowBudgetDetails(!showBudgetDetails)}
+                className="w-full flex items-center justify-center gap-2 p-2 rounded-xl border border-gray-200 text-sm text-gray-600 hover:bg-gray-50 transition-colors"
+              >
+                <PieChart className="w-4 h-4" />
+                {showBudgetDetails ? "إخفاء التفاصيل" : "عرض توزيع التكاليف"}
+                {showBudgetDetails ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+              </button>
+
+              {/* تفاصيل التكاليف حسب الفئة */}
+              {showBudgetDetails && categoryCosts.length > 0 && (
+                <div className="mt-4 pt-4 border-t border-gray-100">
+                  <h4 className="text-sm font-bold text-gray-700 mb-3 flex items-center gap-2">
+                    <PieChart className="w-4 h-4 text-[#8B1538]" />
+                    توزيع التكاليف حسب الفئة
+                  </h4>
+                  
+                  {/* الرسم البياني المصغر */}
+                  <div className="flex h-4 rounded-full overflow-hidden mb-4">
+                    {categoryCosts
+                      .filter(c => c.cost > 0)
+                      .map((cat) => (
+                        <div
+                          key={cat.category}
+                          className="h-full transition-all duration-500"
+                          style={{
+                            width: `${(cat.cost / totalCost) * 100}%`,
+                            backgroundColor: categoryColors[cat.category] || categoryColors.other,
+                          }}
+                          title={`${cat.categoryName}: ${formatNumber(cat.cost)} ر.س`}
+                        />
+                      ))}
                   </div>
-                  <div className="flex items-center justify-between mt-1 pt-1 border-t border-gray-200">
-                    <span className="text-sm text-gray-600">{totalCost > budget ? "الفرق:" : "المتبقي:"}</span>
-                    <span className={`text-sm font-bold ${
-                      totalCost > budget ? "text-red-600" : "text-green-600"
-                    }`}>
-                      {totalCost > budget ? "+" : ""}{formatNumber(Math.abs(budget - totalCost))} ر.س
-                    </span>
+
+                  {/* قائمة الفئات */}
+                  <div className="space-y-2 max-h-48 overflow-y-auto">
+                    {categoryCosts
+                      .filter(c => c.cost > 0)
+                      .map((cat) => (
+                        <div 
+                          key={cat.category}
+                          className="flex items-center justify-between p-2 rounded-lg hover:bg-gray-50"
+                        >
+                          <div className="flex items-center gap-2">
+                            <div 
+                              className="w-3 h-3 rounded-full"
+                              style={{ backgroundColor: categoryColors[cat.category] || categoryColors.other }}
+                            />
+                            <span className="text-sm text-gray-700">{cat.categoryName}</span>
+                            <Badge variant="secondary" className="text-xs">
+                              {cat.taskCount} مهمة
+                            </Badge>
+                          </div>
+                          <div className="text-left">
+                            <span className="text-sm font-bold text-gray-900">
+                              {formatNumber(cat.cost)} ر.س
+                            </span>
+                            <span className="text-xs text-gray-400 block">
+                              {Math.round((cat.cost / totalCost) * 100)}%
+                            </span>
+                          </div>
+                        </div>
+                      ))}
                   </div>
                 </div>
               )}
             </div>
           </div>
-        </div>
+        )}
 
-        {/* قائمة المهام - التصميم الموحد */}
+        {/* ملخص التكلفة - يظهر في وضع بدون ميزانية */}
+        {planningMode === "without-budget" && (
+          <div className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 mb-6">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="w-10 h-10 rounded-xl bg-[#8B1538] flex items-center justify-center">
+                <Calculator className="w-5 h-5 text-white" />
+              </div>
+              <div>
+                <h3 className="font-bold text-gray-900">ملخص التكلفة</h3>
+                <p className="text-xs text-gray-500">يتم تحديثها تلقائياً</p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-4 mb-4">
+              <div className="text-center p-4 rounded-xl bg-[#8B1538]/5">
+                <span className="text-xs text-gray-500 block mb-1">التكلفة الإجمالية</span>
+                <span className="text-2xl font-bold text-[#8B1538] block transition-all duration-300">
+                  {formatNumber(animatedCost)}
+                </span>
+                <span className="text-xs text-gray-400">ر.س</span>
+              </div>
+              
+              {guestCount > 0 && totalCost > 0 && (
+                <div className="text-center p-4 rounded-xl bg-gray-50">
+                  <span className="text-xs text-gray-500 block mb-1">التكلفة للضيف</span>
+                  <span className="text-2xl font-bold text-gray-900 block">
+                    {formatNumber(Math.round(totalCost / guestCount))}
+                  </span>
+                  <span className="text-xs text-gray-400">ر.س</span>
+                </div>
+              )}
+            </div>
+
+            {/* زر عرض التفاصيل */}
+            <button
+              onClick={() => setShowBudgetDetails(!showBudgetDetails)}
+              className="w-full flex items-center justify-center gap-2 p-2 rounded-xl border border-gray-200 text-sm text-gray-600 hover:bg-gray-50 transition-colors"
+            >
+              <PieChart className="w-4 h-4" />
+              {showBudgetDetails ? "إخفاء التفاصيل" : "عرض توزيع التكاليف"}
+              {showBudgetDetails ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+            </button>
+
+            {/* تفاصيل التكاليف */}
+            {showBudgetDetails && categoryCosts.length > 0 && (
+              <div className="mt-4 pt-4 border-t border-gray-100">
+                <div className="flex h-4 rounded-full overflow-hidden mb-4">
+                  {categoryCosts
+                    .filter(c => c.cost > 0)
+                    .map((cat) => (
+                      <div
+                        key={cat.category}
+                        className="h-full transition-all duration-500"
+                        style={{
+                          width: `${(cat.cost / totalCost) * 100}%`,
+                          backgroundColor: categoryColors[cat.category] || categoryColors.other,
+                        }}
+                      />
+                    ))}
+                </div>
+
+                <div className="space-y-2 max-h-48 overflow-y-auto">
+                  {categoryCosts
+                    .filter(c => c.cost > 0)
+                    .map((cat) => (
+                      <div 
+                        key={cat.category}
+                        className="flex items-center justify-between p-2 rounded-lg hover:bg-gray-50"
+                      >
+                        <div className="flex items-center gap-2">
+                          <div 
+                            className="w-3 h-3 rounded-full"
+                            style={{ backgroundColor: categoryColors[cat.category] || categoryColors.other }}
+                          />
+                          <span className="text-sm text-gray-700">{cat.categoryName}</span>
+                        </div>
+                        <span className="text-sm font-bold text-gray-900">
+                          {formatNumber(cat.cost)} ر.س
+                        </span>
+                      </div>
+                    ))}
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* قائمة المهام */}
         <div className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 mb-6">
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-lg font-bold text-gray-900">قائمة المهام</h2>
             <Badge variant="secondary">
-              {selectedTasks.size} / {template.tasks.length} مختارة
+              {selectedTasks.size - archivedTasks.size} / {template.tasks.length + customTasks.length} مختارة
             </Badge>
           </div>
 
@@ -669,7 +1073,7 @@ export default function PlanTemplateDetails() {
           </button>
         </div>
 
-        {/* قسم الأرشيف - المهام المحذوفة */}
+        {/* قسم الأرشيف */}
         {archivedTasks.size > 0 && (
           <div className="bg-gray-50 rounded-2xl p-5 border border-gray-200 mb-6">
             <div className="flex items-center justify-between mb-4">
@@ -682,7 +1086,7 @@ export default function PlanTemplateDetails() {
               </Badge>
             </div>
             <div className="space-y-2">
-              {template.tasks
+              {[...template.tasks, ...customTasks]
                 .filter(task => archivedTasks.has(task.id))
                 .map(task => (
                   <div
@@ -729,21 +1133,45 @@ export default function PlanTemplateDetails() {
       </div>
 
       {/* شريط التكلفة والحفظ */}
-      <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 p-4 shadow-lg">
-        <div className="container">
+      <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 shadow-lg">
+        <div className="container p-4">
+          {/* معلومات الميزانية */}
           <div className="flex items-center justify-between mb-3">
             <div>
               <span className="text-sm text-gray-500">التكلفة التقريبية</span>
               <p className="text-xl font-bold text-[#8B1538]">{formatNumber(totalCost)} ر.س</p>
             </div>
-            <div className="text-left">
-              <span className="text-sm text-gray-500">المهام المختارة</span>
-              <p className="text-lg font-bold text-gray-900">{selectedTasks.size} مهمة</p>
-            </div>
+            {planningMode === "with-budget" && budget > 0 && (
+              <div className="text-left">
+                <span className="text-sm text-gray-500">
+                  {budgetStatus.remaining >= 0 ? "المتبقي" : "التجاوز"}
+                </span>
+                <p className={`text-lg font-bold ${budgetStatus.remaining >= 0 ? "text-green-600" : "text-red-600"}`}>
+                  {budgetStatus.remaining >= 0 ? "" : "+"}{formatNumber(Math.abs(budgetStatus.remaining))} ر.س
+                </p>
+              </div>
+            )}
+            {planningMode === "without-budget" && (
+              <div className="text-left">
+                <span className="text-sm text-gray-500">المهام المختارة</span>
+                <p className="text-lg font-bold text-gray-900">{selectedTasks.size - archivedTasks.size} مهمة</p>
+              </div>
+            )}
           </div>
+          
+          {/* شريط التقدم للميزانية */}
+          {planningMode === "with-budget" && budget > 0 && (
+            <div className="h-2 bg-gray-100 rounded-full overflow-hidden mb-3">
+              <div 
+                className={`h-full ${colors.bar} rounded-full transition-all duration-500`}
+                style={{ width: `${Math.min(budgetStatus.percentage, 100)}%` }}
+              />
+            </div>
+          )}
+          
           <Button
             onClick={handleCreateProject}
-            disabled={isSaving || selectedTasks.size === 0}
+            disabled={isSaving || (selectedTasks.size - archivedTasks.size) === 0}
             className="w-full h-12 bg-[#8B1538] hover:bg-[#6B1028] text-white rounded-xl text-base font-medium"
           >
             {isSaving ? (
