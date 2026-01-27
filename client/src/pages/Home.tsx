@@ -11,22 +11,22 @@ import { trpc } from "@/lib/trpc";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { toArabicNumber } from "@/lib/arabicNumbers";
 
-// ألوان وأيقونات المناسبات
-const templateStyles: Record<string, { icon: any; emoji: string }> = {
-  "حفل زفاف": { icon: Heart, emoji: "💍" },
-  "حفل خطوبة": { icon: Gem, emoji: "💐" },
-  "حفل تخرج": { icon: GraduationCap, emoji: "🎓" },
-  "عقد قران": { icon: Gem, emoji: "📜" },
-  "حفل مولود": { icon: Baby, emoji: "👶" },
-  "حفل عيد ميلاد": { icon: Cake, emoji: "🎂" },
-  "عزاء": { icon: Flower2, emoji: "🕊️" },
-  "اجتماع عمل": { icon: Briefcase, emoji: "💼" },
-  "عزيمة": { icon: UtensilsCrossed, emoji: "🍽️" },
-  "كشتة": { icon: Tent, emoji: "⛺" },
+// أيقونات المناسبات بتصميم راقي موحد
+const templateStyles: Record<string, { icon: any }> = {
+  "حفل زفاف": { icon: Gem },
+  "حفل خطوبة": { icon: Heart },
+  "حفل تخرج": { icon: GraduationCap },
+  "عقد قران": { icon: Gem },
+  "حفل مولود": { icon: Baby },
+  "حفل عيد ميلاد": { icon: Cake },
+  "عزاء": { icon: Flower2 },
+  "اجتماع عمل": { icon: Briefcase },
+  "عزيمة": { icon: UtensilsCrossed },
+  "كشتة": { icon: Tent },
 };
 
 const getTemplateStyle = (name: string) => {
-  return templateStyles[name] || { icon: Calendar, emoji: "✨" };
+  return templateStyles[name] || { icon: Calendar };
 };
 
 // مكون جرس الإشعارات
@@ -222,10 +222,13 @@ export default function Home() {
           <div className="grid grid-cols-3 gap-3">
             {mainTemplates.map((template) => {
               const style = getTemplateStyle(template.name);
+              const IconComponent = style.icon;
               return (
                 <Link key={template.id} href={`/plan/${template.id}`}>
                   <div className="bg-white rounded-2xl p-4 shadow-sm hover:shadow-md transition-all text-center">
-                    <div className="text-2xl mb-2">{style.emoji}</div>
+                    <div className="w-12 h-12 rounded-xl bg-[#8B1538]/10 flex items-center justify-center mx-auto mb-2">
+                      <IconComponent className="w-6 h-6 text-[#8B1538]" />
+                    </div>
                     <h3 className="font-medium text-[#1A1A1A] text-sm">{template.name}</h3>
                   </div>
                 </Link>

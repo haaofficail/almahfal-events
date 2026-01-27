@@ -211,13 +211,37 @@ export default function PlanTemplateDetails() {
     national: "الوطني",
   };
 
+  // حساب التكلفة بناءً على عدد الضيوف
+  // الفئات التي تتأثر بعدد الضيوف
+  const guestDependentCategories = ['catering', 'food', 'drinks', 'desserts', 'الضيافة', 'الضيافة والطعام', 'الطعام', 'المشروبات'];
+  
+  // حساب التكلفة المعدلة بناءً على عدد الضيوف
+  const getAdjustedCost = (task: TemplateTask): number => {
+    // إذا كان هناك تكلفة مخصصة، استخدمها
+    if (customTaskCosts[task.id] !== undefined) {
+      return customTaskCosts[task.id];
+    }
+    
+    const baseCost = task.estimatedCost?.min || 0;
+    const baseGuests = template?.estimatedGuests?.min || 50;
+    
+    // إذا كانت المهمة تتأثر بعدد الضيوف
+    if (guestDependentCategories.includes(task.category.toLowerCase())) {
+      // حساب التكلفة للشخص الواحد ثم ضربها في عدد الضيوف
+      const costPerGuest = baseCost / baseGuests;
+      return Math.round(costPerGuest * guestCount);
+    }
+    
+    return baseCost;
+  };
+
   // حساب التكلفة الإجمالية
   const totalCost = useMemo(() => {
     if (!template) return 0;
     return template.tasks
       .filter(t => selectedTasks.has(t.id))
-      .reduce((sum, t) => sum + (customTaskCosts[t.id] || t.estimatedCost?.min || 0), 0);
-  }, [template, selectedTasks, customTaskCosts]);
+      .reduce((sum, t) => sum + getAdjustedCost(t), 0);
+  }, [template, selectedTasks, customTaskCosts, guestCount]);
 
   // تبديل اختيار مهمة
   const toggleTask = (taskId: string) => {
@@ -266,7 +290,7 @@ export default function PlanTemplateDetails() {
         name: task.name,
         category: task.category,
         daysBeforeEvent: task.daysBeforeEvent,
-        estimatedCost: customTaskCosts[task.id] || task.estimatedCost?.min || 0,
+        estimatedCost: getAdjustedCost(task),
         notes: task.notes,
       }));
 
@@ -619,7 +643,7 @@ export default function PlanTemplateDetails() {
                 id: task.id,
                 name: task.name,
                 category: task.category,
-                estimatedCost: customTaskCosts[task.id] || task.estimatedCost?.min || 0,
+                estimatedCost: getAdjustedCost(task),
                 notes: task.notes,
                 daysBeforeEvent: task.daysBeforeEvent,
               }))}

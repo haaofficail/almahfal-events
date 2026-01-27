@@ -4,7 +4,9 @@ import {
   ArrowRight, Heart, Users, Building2, Landmark, 
   GraduationCap, Tent, Flag, Moon, Trophy, Gift,
   Sparkles, Search, ChevronDown, ChevronLeft,
-  Star, Clock, DollarSign, Palette
+  Star, Clock, DollarSign, Palette, Utensils,
+  Baby, Cake, Sun, Briefcase, Presentation,
+  BookOpen, PartyPopper, Coffee, Gem, Crown
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -17,8 +19,9 @@ import {
 } from "../../../shared/templates";
 import { EventTemplate } from "../../../shared/template-types";
 
-// أيقونات الفئات
-const categoryIcons: Record<string, any> = {
+// أيقونات الفئات والقوالب - جميع الأيقونات المستخدمة
+const templateIcons: Record<string, any> = {
+  // أيقونات الفئات
   Heart: Heart,
   Users: Users,
   Tent: Tent,
@@ -30,6 +33,62 @@ const categoryIcons: Record<string, any> = {
   Landmark: Landmark,
   GraduationCap: GraduationCap,
   Palette: Palette,
+  // أيقونات القوالب
+  Utensils: Utensils,
+  Baby: Baby,
+  Cake: Cake,
+  Sun: Sun,
+  Briefcase: Briefcase,
+  Presentation: Presentation,
+  BookOpen: BookOpen,
+  PartyPopper: PartyPopper,
+  Coffee: Coffee,
+  Gem: Gem,
+  Crown: Crown,
+  Gift: Gift,
+  Sparkles: Sparkles,
+  // أيقونات إضافية للقوالب
+  Star: Star,
+};
+
+// دالة للحصول على أيقونة القالب
+const getTemplateIcon = (iconName: string) => {
+  return templateIcons[iconName] || Sparkles;
+};
+
+// خريطة ألوان Tailwind إلى CSS
+const colorMap: Record<string, { from: string; to: string }> = {
+  'from-rose-500 to-pink-600': { from: '#f43f5e', to: '#db2777' },
+  'from-amber-500 to-orange-500': { from: '#f59e0b', to: '#f97316' },
+  'from-orange-500 to-amber-500': { from: '#f97316', to: '#f59e0b' },
+  'from-indigo-500 to-purple-600': { from: '#6366f1', to: '#9333ea' },
+  'from-sky-600 to-blue-700': { from: '#0284c7', to: '#1d4ed8' },
+  'from-blue-600 to-indigo-700': { from: '#2563eb', to: '#4338ca' },
+  'from-pink-500 to-rose-600': { from: '#ec4899', to: '#e11d48' },
+  'from-blue-500 to-indigo-600': { from: '#3b82f6', to: '#4f46e5' },
+  'from-amber-500 to-orange-600': { from: '#f59e0b', to: '#ea580c' },
+  'from-green-500 to-emerald-600': { from: '#22c55e', to: '#059669' },
+  'from-emerald-500 to-teal-600': { from: '#10b981', to: '#0d9488' },
+  'from-yellow-500 to-amber-600': { from: '#eab308', to: '#d97706' },
+  'from-purple-500 to-violet-600': { from: '#a855f7', to: '#7c3aed' },
+  'from-slate-500 to-gray-600': { from: '#64748b', to: '#4b5563' },
+  'from-cyan-500 to-blue-600': { from: '#06b6d4', to: '#2563eb' },
+  'from-indigo-500 to-blue-600': { from: '#6366f1', to: '#2563eb' },
+  'from-red-500 to-rose-600': { from: '#ef4444', to: '#e11d48' },
+  'from-violet-500 to-purple-600': { from: '#8b5cf6', to: '#9333ea' },
+  'from-teal-700 to-cyan-800': { from: '#0f766e', to: '#155e75' },
+  'from-red-600 to-rose-700': { from: '#dc2626', to: '#be123c' },
+  'from-blue-800 to-indigo-900': { from: '#1e40af', to: '#312e81' },
+};
+
+// دالة للحصول على ألوان CSS من ألوان Tailwind
+const getGradientStyle = (color: string) => {
+  const colors = colorMap[color];
+  if (colors) {
+    return { background: `linear-gradient(to bottom right, ${colors.from}, ${colors.to})` };
+  }
+  // لون افتراضي
+  return { background: 'linear-gradient(to bottom right, #8B1538, #6B0F2B)' };
 };
 
 export default function PlanTemplates() {
@@ -141,18 +200,20 @@ export default function PlanTemplates() {
             {/* القوالب الشائعة */}
             <div className="mb-8">
               <h2 className="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
-                <Star className="w-5 h-5 text-amber-500" />
+                <Star className="w-5 h-5 text-[#8B1538]" />
                 الأكثر استخداماً
               </h2>
               <div className="grid grid-cols-2 gap-3">
-                {popularTemplates.slice(0, 6).map((template) => (
+                {popularTemplates.slice(0, 6).map((template) => {
+                  const PopularIcon = getTemplateIcon(template.icon);
+                  return (
                   <button
                     key={template.id}
                     onClick={() => handleSelectTemplate(template)}
                     className="group relative flex flex-col items-center gap-3 p-5 rounded-2xl bg-white border-2 border-gray-100 hover:border-[#8B1538]/30 hover:shadow-xl transition-all"
                   >
-                    <div className={`w-14 h-14 rounded-xl bg-gradient-to-br ${template.color} flex items-center justify-center shadow-lg`}>
-                      <Sparkles className="w-7 h-7 text-white" />
+                    <div className="w-14 h-14 rounded-xl bg-[#8B1538]/10 flex items-center justify-center">
+                      <PopularIcon className="w-7 h-7 text-[#8B1538]" />
                     </div>
                     <span className="text-sm font-bold text-gray-800 group-hover:text-[#8B1538] transition-colors">
                       {template.name}
@@ -161,7 +222,8 @@ export default function PlanTemplates() {
                       {template.tasks.length} مهمة
                     </span>
                   </button>
-                ))}
+                  );
+                })}
               </div>
             </div>
 
@@ -178,7 +240,7 @@ export default function PlanTemplates() {
             {showAllCategories && (
               <div className="space-y-3">
                 {templateCategories.map((category) => {
-                  const CategoryIcon = categoryIcons[category.icon] || Sparkles;
+                  const CategoryIcon = templateIcons[category.icon] || Sparkles;
                   const isExpanded = expandedCategory === category.id;
                   
                   return (
@@ -188,8 +250,8 @@ export default function PlanTemplates() {
                         className="w-full flex items-center justify-between p-4 hover:bg-gray-50 transition-colors"
                       >
                         <div className="flex items-center gap-3">
-                          <div className={`w-10 h-10 rounded-lg bg-gradient-to-br ${category.color} flex items-center justify-center`}>
-                            <CategoryIcon className="w-5 h-5 text-white" />
+                          <div className="w-10 h-10 rounded-lg bg-[#8B1538]/10 flex items-center justify-center">
+                            <CategoryIcon className="w-5 h-5 text-[#8B1538]" />
                           </div>
                           <div className="text-right">
                             <span className="font-bold text-gray-800">{category.name}</span>
@@ -219,17 +281,17 @@ export default function PlanTemplates() {
             )}
 
             {/* رابط التصميم المخصص */}
-            <div className="mt-8 p-4 rounded-xl bg-gradient-to-r from-purple-50 to-blue-50 border border-purple-100">
+            <div className="mt-8 p-4 rounded-xl bg-[#8B1538]/5 border border-[#8B1538]/20 border-dashed">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500 to-indigo-600 flex items-center justify-center">
-                  <Sparkles className="w-6 h-6 text-white" />
+                <div className="w-12 h-12 rounded-xl bg-[#8B1538]/10 flex items-center justify-center">
+                  <Sparkles className="w-6 h-6 text-[#8B1538]" />
                 </div>
                 <div className="flex-1">
                   <p className="font-bold text-gray-700">لم تجد ما تبحث عنه؟</p>
                   <p className="text-xs text-gray-500">صمم مناسبتك بنفسك من الصفر</p>
                 </div>
                 <Link href="/plan/custom">
-                  <button className="px-4 py-2 rounded-lg bg-purple-500 text-white text-sm font-medium hover:bg-purple-600 transition-colors">
+                  <button className="px-4 py-2 rounded-lg bg-[#8B1538] text-white text-sm font-medium hover:bg-[#6B0F2B] transition-colors">
                     تصميم مخصص
                   </button>
                 </Link>
@@ -254,14 +316,16 @@ function TemplateCard({
   formatBudget: (min: number, max: number) => string;
   compact?: boolean;
 }) {
+  const TemplateIcon = getTemplateIcon(template.icon);
+  
   if (compact) {
     return (
       <button
         onClick={() => onSelect(template)}
         className="w-full flex items-center gap-3 p-3 rounded-lg bg-gray-50 hover:bg-[#8B1538]/10 transition-colors text-right"
       >
-        <div className={`w-10 h-10 rounded-lg bg-gradient-to-br ${template.color} flex items-center justify-center flex-shrink-0`}>
-          <Sparkles className="w-5 h-5 text-white" />
+        <div className="w-10 h-10 rounded-lg bg-[#8B1538]/10 flex items-center justify-center flex-shrink-0">
+          <TemplateIcon className="w-5 h-5 text-[#8B1538]" />
         </div>
         <div className="flex-1 min-w-0">
           <span className="text-sm font-medium text-gray-700 block truncate">{template.name}</span>
@@ -278,8 +342,8 @@ function TemplateCard({
       className="w-full p-4 rounded-xl bg-white border-2 border-gray-100 hover:border-[#8B1538]/30 hover:shadow-lg transition-all text-right"
     >
       <div className="flex items-start gap-3">
-        <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${template.color} flex items-center justify-center flex-shrink-0`}>
-          <Sparkles className="w-6 h-6 text-white" />
+        <div className="w-12 h-12 rounded-xl bg-[#8B1538]/10 flex items-center justify-center flex-shrink-0">
+          <TemplateIcon className="w-6 h-6 text-[#8B1538]" />
         </div>
         <div className="flex-1 min-w-0">
           <h3 className="font-bold text-gray-800 truncate">{template.name}</h3>
