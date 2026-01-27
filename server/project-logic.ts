@@ -30,7 +30,7 @@ export interface Project {
   
   // الحالات
   status: "pending" | "confirmed" | "cancelled" | "completed";
-  paymentStatus: "pending" | "paid" | "refunded";
+  paymentStatus: "pending" | "deposit_paid" | "paid" | "refunded";
   
   // معلومات إضافية
   notes: string | null;

@@ -41,6 +41,7 @@ import { vendorFinanceRouter, adminFinanceRouter } from "./routers-vendor-financ
 import { icalRouter } from "./routers-ical";
 import { vendorProfileRouter, customerProfileRouter } from "./routers-profiles";
 import { micrositeRouter, externalBookingsRouter, distancePricingRouter, publicBookingRouter } from "./routers-microsite";
+import { depositSettingsRouter, installmentsRouter, depositCalculatorRouter } from "./routers-deposit";
 
 // Admin procedure - يتحقق من أن المستخدم مسؤول
 const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
@@ -764,6 +765,11 @@ export const appRouter = router({
   // Vendor router (لوحة المورد)
   vendor: vendorRouter,
   vendorNotifications: vendorNotificationsRouter,
+
+  // Deposit router (نظام العربون)
+  depositSettings: depositSettingsRouter,
+  installments: installmentsRouter,
+  depositCalculator: depositCalculatorRouter,
 });
 
 export type AppRouter = typeof appRouter;

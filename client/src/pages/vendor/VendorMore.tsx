@@ -275,6 +275,14 @@ export default function VendorMore() {
               color="text-cyan-600"
             />
             <MenuItem 
+              icon={CreditCard} 
+              label="إعدادات العربون" 
+              description="الدفع الجزئي والأقساط"
+              href="/vendor/deposit-settings"
+              badge="جديد"
+              color="text-emerald-600"
+            />
+            <MenuItem 
               icon={Bell} 
               label="الإشعارات" 
               description="إعدادات التنبيهات"

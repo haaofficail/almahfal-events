@@ -81,6 +81,7 @@ import VendorCalendarSync from "./pages/vendor/CalendarSync";
 import VendorProfile from "./pages/vendor/VendorProfile";
 import MicrositeSettings from "./pages/vendor/MicrositeSettings";
 import ExternalBookings from "./pages/vendor/ExternalBookings";
+import DepositSettings from "./pages/vendor/DepositSettings";
 import CustomerProfilePage from "./pages/customer/CustomerProfile";
 
 // لوحة الأدمن الجديدة
@@ -179,6 +180,7 @@ function Router() {
       <Route path="/vendor/profile" component={VendorProfile} />
       <Route path="/vendor/microsite" component={MicrositeSettings} />
       <Route path="/vendor/external-bookings" component={ExternalBookings} />
+      <Route path="/vendor/deposit-settings" component={DepositSettings} />
       <Route path="/customer/profile" component={CustomerProfilePage} />
       
       <Route path="/loyalty" component={Loyalty} />

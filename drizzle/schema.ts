@@ -164,8 +164,23 @@ export const bookings = mysqlTable("bookings", {
   endDate: bigint("endDate", { mode: "number" }).notNull(), // Unix timestamp in milliseconds
   totalPrice: decimal("totalPrice", { precision: 10, scale: 2 }).notNull(),
   deposit: decimal("deposit", { precision: 10, scale: 2 }),
+  
+  // نظام العربون
+  depositRequired: boolean("depositRequired").default(false), // هل يتطلب عربون
+  depositAmount: decimal("depositAmount", { precision: 10, scale: 2 }), // مبلغ العربون
+  depositPercentage: int("depositPercentage"), // نسبة العربون (10, 25, 50, etc)
+  depositPaid: boolean("depositPaid").default(false), // هل تم دفع العربون
+  depositPaidAt: timestamp("depositPaidAt"), // تاريخ دفع العربون
+  depositPaymentId: varchar("depositPaymentId", { length: 100 }), // معرف عملية الدفع للعربون
+  remainingAmount: decimal("remainingAmount", { precision: 10, scale: 2 }), // المبلغ المتبقي
+  remainingDueDate: timestamp("remainingDueDate"), // موعد سداد المتبقي
+  remainingPaid: boolean("remainingPaid").default(false), // هل تم دفع المتبقي
+  remainingPaidAt: timestamp("remainingPaidAt"), // تاريخ دفع المتبقي
+  remainingPaymentId: varchar("remainingPaymentId", { length: 100 }), // معرف عملية الدفع للمتبقي
+  remainingPaymentMethod: mysqlEnum("remainingPaymentMethod", ["online", "cash", "transfer"]), // طريقة دفع المتبقي
+  
   status: mysqlEnum("status", ["pending", "confirmed", "cancelled", "completed"]).default("pending").notNull(),
-  paymentStatus: mysqlEnum("paymentStatus", ["pending", "paid", "refunded"]).default("pending").notNull(),
+  paymentStatus: mysqlEnum("paymentStatus", ["pending", "deposit_paid", "paid", "refunded"]).default("pending").notNull(),
   notes: text("notes"),
   cancellationReason: text("cancellationReason"),
   cancelledBy: int("cancelledBy"), // userId who cancelled
@@ -2522,3 +2537,151 @@ export const bookingSourceStats = mysqlTable("booking_source_stats", {
 
 export type BookingSourceStat = typeof bookingSourceStats.$inferSelect;
 export type InsertBookingSourceStat = typeof bookingSourceStats.$inferInsert;
+
+
+// ============================================
+// نظام العربون والدفعات الجزئية (Deposit System)
+// ============================================
+
+/**
+ * Vendor Deposit Settings - إعدادات العربون للمورد
+ */
+export const vendorDepositSettings = mysqlTable("vendor_deposit_settings", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("user_id").notNull().unique(),
+  
+  // هل مفعل
+  isEnabled: boolean("is_enabled").default(false).notNull(),
+  
+  // نسبة العربون
+  depositPercentage: int("deposit_percentage").default(25).notNull(), // 10, 25, 50, 100
+  
+  // خيارات مخصصة
+  allowCustomPercentage: boolean("allow_custom_percentage").default(false),
+  minPercentage: int("min_percentage").default(10),
+  maxPercentage: int("max_percentage").default(50),
+  
+  // موعد سداد المتبقي
+  remainingDueType: mysqlEnum("remaining_due_type", [
+    "before_event", // قبل الموعد بأيام
+    "on_arrival", // عند الحضور
+    "after_event", // بعد الموعد
+    "custom" // تاريخ مخصص
+  ]).default("before_event").notNull(),
+  remainingDueDays: int("remaining_due_days").default(3), // عدد الأيام قبل الموعد
+  
+  // طرق دفع المتبقي المسموحة
+  allowOnlinePayment: boolean("allow_online_payment").default(true),
+  allowCashPayment: boolean("allow_cash_payment").default(true),
+  allowBankTransfer: boolean("allow_bank_transfer").default(true),
+  
+  // سياسة استرداد العربون
+  refundPolicy: mysqlEnum("refund_policy", [
+    "full_refund", // استرداد كامل
+    "partial_refund", // استرداد جزئي
+    "no_refund" // بدون استرداد
+  ]).default("partial_refund").notNull(),
+  refundPercentage: int("refund_percentage").default(50), // نسبة الاسترداد
+  refundDeadlineDays: int("refund_deadline_days").default(7), // آخر موعد للاسترداد قبل الحدث
+  
+  // إشعارات
+  sendReminderBeforeDue: boolean("send_reminder_before_due").default(true),
+  reminderDaysBefore: int("reminder_days_before").default(2), // إرسال تذكير قبل موعد السداد
+  
+  // ملاحظات تظهر للعميل
+  depositTerms: text("deposit_terms"),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+
+export type VendorDepositSetting = typeof vendorDepositSettings.$inferSelect;
+export type InsertVendorDepositSetting = typeof vendorDepositSettings.$inferInsert;
+
+/**
+ * Payment Installments - الدفعات المتعددة
+ */
+export const paymentInstallments = mysqlTable("payment_installments", {
+  id: int("id").autoincrement().primaryKey(),
+  bookingId: int("booking_id").notNull(),
+  externalBookingId: int("external_booking_id"), // للحجوزات الخارجية
+  
+  // نوع الدفعة
+  installmentType: mysqlEnum("installment_type", [
+    "deposit", // عربون
+    "remaining", // المتبقي
+    "partial", // دفعة جزئية
+    "full" // دفع كامل
+  ]).notNull(),
+  
+  // المبلغ
+  amount: decimal("amount", { precision: 10, scale: 2 }).notNull(),
+  currency: varchar("currency", { length: 3 }).default("SAR"),
+  
+  // موعد الاستحقاق
+  dueDate: timestamp("due_date"),
+  
+  // حالة الدفع
+  status: mysqlEnum("status", [
+    "pending", // في الانتظار
+    "paid", // مدفوعة
+    "overdue", // متأخرة
+    "cancelled", // ملغاة
+    "refunded" // مستردة
+  ]).default("pending").notNull(),
+  
+  // تفاصيل الدفع
+  paidAt: timestamp("paid_at"),
+  paymentMethod: mysqlEnum("payment_method", ["stripe", "cash", "bank_transfer", "other"]),
+  paymentReference: varchar("payment_reference", { length: 100 }), // Stripe Payment Intent ID أو رقم التحويل
+  
+  // للدفع النقدي/التحويل
+  receivedBy: int("received_by"), // userId الذي استلم الدفعة
+  receiptUrl: text("receipt_url"), // صورة إيصال التحويل
+  
+  // الاسترداد
+  refundedAt: timestamp("refunded_at"),
+  refundAmount: decimal("refund_amount", { precision: 10, scale: 2 }),
+  refundReason: text("refund_reason"),
+  
+  // ملاحظات
+  notes: text("notes"),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+
+export type PaymentInstallment = typeof paymentInstallments.$inferSelect;
+export type InsertPaymentInstallment = typeof paymentInstallments.$inferInsert;
+
+/**
+ * Payment Reminders - تذكيرات الدفع
+ */
+export const paymentReminders = mysqlTable("payment_reminders", {
+  id: int("id").autoincrement().primaryKey(),
+  installmentId: int("installment_id").notNull(),
+  bookingId: int("booking_id").notNull(),
+  
+  // نوع التذكير
+  reminderType: mysqlEnum("reminder_type", [
+    "upcoming", // موعد قريب
+    "due_today", // مستحق اليوم
+    "overdue" // متأخر
+  ]).notNull(),
+  
+  // القناة
+  channel: mysqlEnum("channel", ["sms", "whatsapp", "email", "push"]).notNull(),
+  
+  // الحالة
+  scheduledAt: timestamp("scheduled_at").notNull(),
+  sentAt: timestamp("sent_at"),
+  status: mysqlEnum("status", ["scheduled", "sent", "failed", "cancelled"]).default("scheduled").notNull(),
+  
+  // رسالة مخصصة
+  customMessage: text("custom_message"),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export type PaymentReminder = typeof paymentReminders.$inferSelect;
+export type InsertPaymentReminder = typeof paymentReminders.$inferInsert;
