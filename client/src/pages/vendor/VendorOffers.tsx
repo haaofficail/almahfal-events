@@ -253,6 +253,38 @@ export default function VendorOffers() {
     }
   });
   
+  const toggleOffer = trpc.marketplace.toggleOffer.useMutation({
+    onSuccess: (data) => {
+      toast.success(data.message);
+      refetchOffers();
+    },
+    onError: (error) => {
+      toast.error(error.message || 'حدث خطأ');
+    }
+  });
+  
+  const deleteOffer = trpc.marketplace.deleteOffer.useMutation({
+    onSuccess: () => {
+      toast.success('تم حذف العرض بنجاح');
+      refetchOffers();
+    },
+    onError: (error) => {
+      toast.error(error.message || 'حدث خطأ أثناء حذف العرض');
+    }
+  });
+  
+  const [editingOffer, setEditingOffer] = useState<any>(null);
+  const updateOffer = trpc.marketplace.updateOffer.useMutation({
+    onSuccess: () => {
+      toast.success('تم تحديث العرض بنجاح');
+      setEditingOffer(null);
+      refetchOffers();
+    },
+    onError: (error) => {
+      toast.error(error.message || 'حدث خطأ أثناء تحديث العرض');
+    }
+  });
+  
   // بيانات العرض الجديد
   const [newOffer, setNewOffer] = useState({
     title: '',
@@ -384,9 +416,13 @@ export default function VendorOffers() {
                 <OfferCard 
                   key={offer.id} 
                   offer={offer}
-                  onToggle={() => toast.info('قريباً...')}
-                  onDelete={() => toast.info('قريباً...')}
-                  onEdit={() => toast.info('قريباً...')}
+                  onToggle={() => toggleOffer.mutate({ offerId: offer.id })}
+                  onDelete={() => {
+                    if (confirm('هل أنت متأكد من حذف هذا العرض؟')) {
+                      deleteOffer.mutate({ offerId: offer.id });
+                    }
+                  }}
+                  onEdit={() => setEditingOffer(offer)}
                 />
               ))
             ) : (
@@ -522,6 +558,100 @@ export default function VendorOffers() {
                 <Loader2 className="w-4 h-4 animate-spin" />
               ) : (
                 'إنشاء العرض'
+              )}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* نافذة تعديل العرض */}
+      <Dialog open={!!editingOffer} onOpenChange={(open) => !open && setEditingOffer(null)}>
+        <DialogContent className="sm:max-w-md" dir="rtl">
+          <DialogHeader>
+            <DialogTitle>تعديل العرض</DialogTitle>
+            <DialogDescription>
+              قم بتعديل بيانات العرض
+            </DialogDescription>
+          </DialogHeader>
+          
+          {editingOffer && (
+            <div className="space-y-4 py-4">
+              <div className="space-y-2">
+                <Label>عنوان العرض *</Label>
+                <Input
+                  placeholder="مثال: خصم 20% على جميع الخدمات"
+                  value={editingOffer.title}
+                  onChange={(e) => setEditingOffer({...editingOffer, title: e.target.value})}
+                />
+              </div>
+              
+              <div className="space-y-2">
+                <Label>وصف العرض</Label>
+                <Textarea
+                  placeholder="وصف مختصر للعرض..."
+                  value={editingOffer.description || ''}
+                  onChange={(e) => setEditingOffer({...editingOffer, description: e.target.value})}
+                  rows={2}
+                />
+              </div>
+              
+              <div className="grid grid-cols-2 gap-3">
+                <div className="space-y-2">
+                  <Label>السعر الأصلي *</Label>
+                  <Input
+                    type="number"
+                    placeholder="0"
+                    value={editingOffer.originalPrice}
+                    onChange={(e) => setEditingOffer({...editingOffer, originalPrice: e.target.value})}
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label>السعر بعد الخصم *</Label>
+                  <Input
+                    type="number"
+                    placeholder="0"
+                    value={editingOffer.discountedPrice}
+                    onChange={(e) => setEditingOffer({...editingOffer, discountedPrice: e.target.value})}
+                  />
+                </div>
+              </div>
+              
+              <div className="space-y-2">
+                <Label>الشروط والأحكام</Label>
+                <Textarea
+                  placeholder="شروط استخدام العرض..."
+                  value={editingOffer.terms || ''}
+                  onChange={(e) => setEditingOffer({...editingOffer, terms: e.target.value})}
+                  rows={2}
+                />
+              </div>
+            </div>
+          )}
+          
+          <DialogFooter className="gap-2">
+            <Button variant="outline" onClick={() => setEditingOffer(null)}>
+              إلغاء
+            </Button>
+            <Button 
+              onClick={() => {
+                if (editingOffer) {
+                  updateOffer.mutate({
+                    offerId: editingOffer.id,
+                    title: editingOffer.title,
+                    description: editingOffer.description,
+                    originalPrice: parseFloat(editingOffer.originalPrice),
+                    discountedPrice: parseFloat(editingOffer.discountedPrice),
+                    terms: editingOffer.terms,
+                  });
+                }
+              }}
+              disabled={updateOffer.isPending}
+              className="bg-[#8B1538] hover:bg-[#6B0F2B]"
+            >
+              {updateOffer.isPending ? (
+                <Loader2 className="w-4 h-4 animate-spin" />
+              ) : (
+                'حفظ التعديلات'
               )}
             </Button>
           </DialogFooter>

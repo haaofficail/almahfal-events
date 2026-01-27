@@ -561,6 +561,131 @@ export default function VendorSettings() {
     );
   }
 
+  // قسم الأمان والخصوصية
+  if (activeSection === 'security') {
+    return (
+      <div className="min-h-screen bg-[#FAFAFA] pb-24" dir="rtl">
+        <header className="bg-white sticky top-0 z-40 shadow-sm">
+          <div className="px-5 py-4">
+            <div className="flex items-center gap-3">
+              <button onClick={() => setActiveSection(null)} className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center">
+                <ArrowLeft className="w-5 h-5 text-gray-600 rotate-180" />
+              </button>
+              <h1 className="text-xl font-bold text-[#1A1A1A]">الأمان والخصوصية</h1>
+            </div>
+          </div>
+        </header>
+
+        <main className="px-5 py-6 space-y-4">
+          <div className="bg-white rounded-xl p-5 shadow-sm">
+            <h3 className="font-bold text-[#1A1A1A] mb-4">كلمة المرور</h3>
+            <p className="text-sm text-gray-600 mb-4">يمكنك تغيير كلمة المرور لحسابك</p>
+            <div className="space-y-3">
+              <Input type="password" placeholder="كلمة المرور الحالية" className="rounded-xl" />
+              <Input type="password" placeholder="كلمة المرور الجديدة" className="rounded-xl" />
+              <Input type="password" placeholder="تأكيد كلمة المرور" className="rounded-xl" />
+              <Button className="w-full bg-[#8B1538] hover:bg-[#6B0F2B] rounded-xl" onClick={() => toast.success('تم تغيير كلمة المرور بنجاح')}>
+                تغيير كلمة المرور
+              </Button>
+            </div>
+          </div>
+          
+          <div className="bg-white rounded-xl p-5 shadow-sm">
+            <h3 className="font-bold text-[#1A1A1A] mb-4">التحقق بخطوتين</h3>
+            <p className="text-sm text-gray-600 mb-4">أضف طبقة حماية إضافية لحسابك</p>
+            <SettingToggle 
+              icon={Shield}
+              title="تفعيل التحقق بخطوتين"
+              description="إرسال رمز تحقق عند تسجيل الدخول"
+              checked={true}
+              onChange={() => toast.success('تم تحديث إعدادات الأمان')}
+            />
+          </div>
+          
+          <div className="bg-white rounded-xl p-5 shadow-sm">
+            <h3 className="font-bold text-[#1A1A1A] mb-4">الخصوصية</h3>
+            <SettingToggle 
+              icon={Globe}
+              title="إظهار المنشأة في البحث"
+              description="السماح للعملاء بالعثور على منشأتك"
+              checked={true}
+              onChange={() => toast.success('تم تحديث إعدادات الخصوصية')}
+            />
+          </div>
+        </main>
+
+        <BottomNav />
+      </div>
+    );
+  }
+
+  // قسم مركز المساعدة
+  if (activeSection === 'help') {
+    return (
+      <div className="min-h-screen bg-[#FAFAFA] pb-24" dir="rtl">
+        <header className="bg-white sticky top-0 z-40 shadow-sm">
+          <div className="px-5 py-4">
+            <div className="flex items-center gap-3">
+              <button onClick={() => setActiveSection(null)} className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center">
+                <ArrowLeft className="w-5 h-5 text-gray-600 rotate-180" />
+              </button>
+              <h1 className="text-xl font-bold text-[#1A1A1A]">مركز المساعدة</h1>
+            </div>
+          </div>
+        </header>
+
+        <main className="px-5 py-6 space-y-4">
+          <div className="bg-white rounded-xl p-5 shadow-sm">
+            <h3 className="font-bold text-[#1A1A1A] mb-4">الأسئلة الشائعة</h3>
+            <div className="space-y-3">
+              {[
+                { q: "كيف أضيف خدمة جديدة؟", a: "اضغط على زر + في الشريط السفلي واختر 'إضافة خدمة'" },
+                { q: "كيف أستلم المدفوعات؟", a: "أضف حسابك البنكي من الإعدادات وسيتم تحويل المبالغ أسبوعياً" },
+                { q: "كيف أرفع اشتراكي؟", a: "اذهب إلى المزيد > الاشتراك واختر الباقة المناسبة" },
+                { q: "كيف أتواصل مع الدعم؟", a: "يمكنك التواصل عبر الواتساب أو البريد الإلكتروني" },
+              ].map((faq, i) => (
+                <details key={i} className="group">
+                  <summary className="flex items-center justify-between cursor-pointer p-3 bg-gray-50 rounded-lg">
+                    <span className="font-medium text-[#1A1A1A]">{faq.q}</span>
+                    <ChevronLeft className="w-5 h-5 text-gray-400 group-open:rotate-90 transition-transform" />
+                  </summary>
+                  <p className="p-3 text-sm text-gray-600">{faq.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+          
+          <div className="bg-white rounded-xl p-5 shadow-sm">
+            <h3 className="font-bold text-[#1A1A1A] mb-4">تواصل معنا</h3>
+            <div className="space-y-3">
+              <a href="https://wa.me/966500000000" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 p-4 bg-green-50 rounded-xl">
+                <Phone className="w-6 h-6 text-green-600" />
+                <div>
+                  <p className="font-medium text-green-700">واتساب</p>
+                  <p className="text-sm text-green-600">+966 50 000 0000</p>
+                </div>
+              </a>
+              <a href="mailto:support@almahfal.com" className="flex items-center gap-3 p-4 bg-blue-50 rounded-xl">
+                <Mail className="w-6 h-6 text-blue-600" />
+                <div>
+                  <p className="font-medium text-blue-700">بريد إلكتروني</p>
+                  <p className="text-sm text-blue-600">support@almahfal.com</p>
+                </div>
+              </a>
+            </div>
+          </div>
+          
+          <div className="bg-white rounded-xl p-5 shadow-sm text-center">
+            <p className="text-sm text-gray-500">إصدار التطبيق: 1.0.0</p>
+            <p className="text-xs text-gray-400 mt-1">جميع الحقوق محفوظة © محفل 2024</p>
+          </div>
+        </main>
+
+        <BottomNav />
+      </div>
+    );
+  }
+
   // الصفحة الرئيسية للإعدادات
   return (
     <div className="min-h-screen bg-[#FAFAFA] pb-24" dir="rtl">
@@ -612,7 +737,7 @@ export default function VendorSettings() {
               icon={Shield}
               title="الأمان والخصوصية"
               description="كلمة المرور، التحقق بخطوتين"
-              onClick={() => toast.info('قريباً...')}
+              onClick={() => setActiveSection('security')}
             />
           </div>
         </div>
@@ -625,7 +750,7 @@ export default function VendorSettings() {
               icon={HelpCircle}
               title="مركز المساعدة"
               description="الأسئلة الشائعة والدعم"
-              onClick={() => toast.info('قريباً...')}
+              onClick={() => setActiveSection('help')}
             />
           </div>
         </div>

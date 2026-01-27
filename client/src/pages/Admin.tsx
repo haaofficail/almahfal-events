@@ -21,7 +21,7 @@ import { Link, Redirect } from "wouter";
 
 export default function Admin() {
   const { user, loading } = useAuth();
-  const { data: stats } = trpc.admin.stats.useQuery();
+  const { data: stats } = trpc.admin.getStats.useQuery();
 
   if (loading) {
     return (

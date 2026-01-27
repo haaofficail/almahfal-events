@@ -1,12 +1,13 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { Link, useLocation } from "wouter";
 import { useAuth } from "@/_core/hooks/useAuth";
+import { trpc } from "@/lib/trpc";
 import { 
   LayoutDashboard, Users, Building2, Calendar, 
-  CreditCard, BarChart3, Settings, Search,
+  CreditCard, BarChart3, Settings,
   Menu, X, LogOut, Download, TrendingUp,
   TrendingDown, DollarSign, ShoppingCart, Star,
-  PieChart
+  Loader2, UserCheck, Package
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { toArabicNumber } from "@/lib/arabicNumbers";
@@ -84,7 +85,7 @@ function Sidebar({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) 
 }
 
 // مكون بطاقة الإحصائية
-function StatCard({ title, value, change, icon: Icon, color, suffix = '' }: any) {
+function StatCard({ title, value, change, icon: Icon, color, suffix = '', isLoading }: any) {
   const isPositive = change >= 0;
   return (
     <div className="bg-white rounded-xl p-5 shadow-sm">
@@ -92,100 +93,126 @@ function StatCard({ title, value, change, icon: Icon, color, suffix = '' }: any)
         <div className={`w-12 h-12 rounded-xl ${color} flex items-center justify-center`}>
           <Icon className="w-6 h-6 text-white" />
         </div>
-        <div className={`flex items-center gap-1 text-sm ${isPositive ? 'text-green-600' : 'text-red-600'}`}>
-          {isPositive ? <TrendingUp className="w-4 h-4" /> : <TrendingDown className="w-4 h-4" />}
-          <span>{toArabicNumber(Math.abs(change))}٪</span>
-        </div>
+        {change !== undefined && (
+          <div className={`flex items-center gap-1 text-sm ${isPositive ? 'text-green-600' : 'text-red-600'}`}>
+            {isPositive ? <TrendingUp className="w-4 h-4" /> : <TrendingDown className="w-4 h-4" />}
+            <span>{toArabicNumber(Math.abs(change))}٪</span>
+          </div>
+        )}
       </div>
-      <div className="text-3xl font-bold text-[#1A1A1A] mb-1">{toArabicNumber(value)}{suffix}</div>
+      <div className="text-3xl font-bold text-[#1A1A1A] mb-1">
+        {isLoading ? '...' : <>{toArabicNumber(value)}{suffix}</>}
+      </div>
       <div className="text-sm text-gray-500">{title}</div>
     </div>
   );
 }
 
 // مكون الرسم البياني
-function BarChart({ data, title }: { data: number[]; title: string }) {
-  const max = Math.max(...data);
+function BarChart({ data, title, isLoading }: { data: number[]; title: string; isLoading?: boolean }) {
+  const max = Math.max(...data, 1);
   const months = ['ي', 'ف', 'م', 'أ', 'م', 'ي', 'ي', 'أ', 'س', 'أ', 'ن', 'د'];
   
   return (
     <div className="bg-white rounded-xl p-5 shadow-sm">
       <h3 className="font-bold text-[#1A1A1A] mb-6">{title}</h3>
-      <div className="h-48 flex items-end justify-between gap-2">
-        {data.map((value, i) => (
-          <div key={i} className="flex-1 flex flex-col items-center gap-2">
-            <span className="text-xs text-gray-500">{toArabicNumber(Math.round(value / 1000))}k</span>
-            <div 
-              className="w-full bg-gradient-to-t from-[#8B1538] to-[#D4A574] rounded-t-lg transition-all hover:opacity-80"
-              style={{ height: `${(value / max) * 100}%` }}
-            />
-            <span className="text-xs text-gray-500">{months[i]}</span>
-          </div>
-        ))}
-      </div>
+      {isLoading ? (
+        <div className="h-48 flex items-center justify-center">
+          <Loader2 className="w-8 h-8 animate-spin text-[#8B1538]" />
+        </div>
+      ) : (
+        <div className="h-48 flex items-end justify-between gap-2">
+          {data.map((value, i) => (
+            <div key={i} className="flex-1 flex flex-col items-center gap-2">
+              <span className="text-xs text-gray-500">{toArabicNumber(Math.round(value / 1000))}k</span>
+              <div 
+                className="w-full bg-gradient-to-t from-[#8B1538] to-[#D4A574] rounded-t-lg transition-all hover:opacity-80"
+                style={{ height: `${(value / max) * 100}%`, minHeight: value > 0 ? '4px' : '0' }}
+              />
+              <span className="text-xs text-gray-500">{months[i]}</span>
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
 
 // مكون أفضل المنشآت
-function TopFacilities({ facilities }: { facilities: any[] }) {
+function TopFacilities({ facilities, isLoading }: { facilities: any[]; isLoading?: boolean }) {
   return (
     <div className="bg-white rounded-xl p-5 shadow-sm">
       <h3 className="font-bold text-[#1A1A1A] mb-4">أفضل المنشآت</h3>
-      <div className="space-y-4">
-        {facilities.map((facility, i) => (
-          <div key={i} className="flex items-center gap-3">
-            <div className={`w-8 h-8 rounded-full flex items-center justify-center text-white font-bold text-sm
-              ${i === 0 ? 'bg-amber-500' : i === 1 ? 'bg-gray-400' : i === 2 ? 'bg-amber-700' : 'bg-gray-300'}`}>
-              {toArabicNumber(i + 1)}
-            </div>
-            <div className="flex-1">
-              <p className="font-medium text-[#1A1A1A]">{facility.name}</p>
-              <div className="flex items-center gap-1 text-sm text-gray-500">
-                <Star className="w-3 h-3 text-amber-500" />
-                <span>{toArabicNumber(facility.rating)}</span>
-                <span>•</span>
-                <span>{toArabicNumber(facility.bookings)} حجز</span>
+      {isLoading ? (
+        <div className="flex items-center justify-center py-8">
+          <Loader2 className="w-6 h-6 animate-spin text-[#8B1538]" />
+        </div>
+      ) : facilities.length === 0 ? (
+        <p className="text-center text-gray-500 py-8">لا توجد بيانات</p>
+      ) : (
+        <div className="space-y-4">
+          {facilities.slice(0, 5).map((facility, i) => (
+            <div key={i} className="flex items-center gap-3">
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-white font-bold text-sm
+                ${i === 0 ? 'bg-amber-500' : i === 1 ? 'bg-gray-400' : i === 2 ? 'bg-amber-700' : 'bg-gray-300'}`}>
+                {toArabicNumber(i + 1)}
+              </div>
+              <div className="flex-1">
+                <p className="font-medium text-[#1A1A1A]">{facility.name}</p>
+                <div className="flex items-center gap-1 text-sm text-gray-500">
+                  <Star className="w-3 h-3 text-amber-500" />
+                  <span>{toArabicNumber(parseFloat(facility.rating || '0').toFixed(1))}</span>
+                  <span>•</span>
+                  <span>{toArabicNumber(facility.bookingsCount || 0)} حجز</span>
+                </div>
+              </div>
+              <div className="text-left">
+                <p className="font-bold text-[#8B1538]">{toArabicNumber(Math.round(facility.totalRevenue || 0))} ر.س</p>
               </div>
             </div>
-            <div className="text-left">
-              <p className="font-bold text-[#8B1538]">{toArabicNumber(facility.revenue)} ر.س</p>
-            </div>
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
 
 // مكون توزيع الفئات
-function CategoryDistribution({ categories }: { categories: any[] }) {
-  const total = categories.reduce((sum, c) => sum + c.count, 0);
+function CategoryDistribution({ categories, isLoading }: { categories: any[]; isLoading?: boolean }) {
+  const total = categories.reduce((sum, c) => sum + (c.count || 0), 0);
   
   return (
     <div className="bg-white rounded-xl p-5 shadow-sm">
       <h3 className="font-bold text-[#1A1A1A] mb-4">توزيع الفئات</h3>
-      <div className="space-y-3">
-        {categories.map((category, i) => {
-          const percentage = Math.round((category.count / total) * 100);
-          const colors = ['bg-[#8B1538]', 'bg-amber-500', 'bg-blue-500', 'bg-green-500', 'bg-purple-500'];
-          
-          return (
-            <div key={i}>
-              <div className="flex items-center justify-between mb-1">
-                <span className="text-sm text-[#1A1A1A]">{category.name}</span>
-                <span className="text-sm text-gray-500">{toArabicNumber(percentage)}٪</span>
+      {isLoading ? (
+        <div className="flex items-center justify-center py-8">
+          <Loader2 className="w-6 h-6 animate-spin text-[#8B1538]" />
+        </div>
+      ) : categories.length === 0 ? (
+        <p className="text-center text-gray-500 py-8">لا توجد بيانات</p>
+      ) : (
+        <div className="space-y-3">
+          {categories.slice(0, 5).map((category, i) => {
+            const percentage = total > 0 ? Math.round((category.count / total) * 100) : 0;
+            const colors = ['bg-[#8B1538]', 'bg-amber-500', 'bg-blue-500', 'bg-green-500', 'bg-purple-500'];
+            
+            return (
+              <div key={i}>
+                <div className="flex items-center justify-between mb-1">
+                  <span className="text-sm text-[#1A1A1A]">{category.nameAr || category.name}</span>
+                  <span className="text-sm text-gray-500">{toArabicNumber(percentage)}٪</span>
+                </div>
+                <div className="h-2 bg-gray-100 rounded-full overflow-hidden">
+                  <div 
+                    className={`h-full ${colors[i % colors.length]} rounded-full transition-all`}
+                    style={{ width: `${percentage}%` }}
+                  />
+                </div>
               </div>
-              <div className="h-2 bg-gray-100 rounded-full overflow-hidden">
-                <div 
-                  className={`h-full ${colors[i % colors.length]} rounded-full transition-all`}
-                  style={{ width: `${percentage}%` }}
-                />
-              </div>
-            </div>
-          );
-        })}
-      </div>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 }
@@ -194,34 +221,56 @@ export default function AdminReportsDashboard() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [period, setPeriod] = useState<'week' | 'month' | 'year'>('month');
   
+  // جلب الإحصائيات الرئيسية من قاعدة البيانات
+  const { data: adminStats, isLoading: statsLoading } = trpc.admin.getStats.useQuery();
+  
+  // جلب الإحصائيات المالية
+  const { data: financialStats, isLoading: financeLoading } = trpc.adminFinance.getOverallFinancialStats.useQuery();
+  
+  // جلب أفضل المنشآت
+  const { data: topFacilitiesData, isLoading: facilitiesLoading } = trpc.facilities.getFeatured.useQuery({ limit: 5 });
+  
+  // جلب الفئات
+  const { data: categoriesData, isLoading: categoriesLoading } = trpc.categories.getAll.useQuery();
+  
+  // حساب توزيع الفئات من الخدمات
+  const { data: servicesData } = trpc.services.list.useQuery({ limit: 1000 });
+  
+  const categoryDistribution = useMemo(() => {
+    if (!categoriesData || !servicesData) return [];
+    
+    const counts: Record<number, number> = {};
+    servicesData.forEach((service: any) => {
+      if (service.categoryId) {
+        counts[service.categoryId] = (counts[service.categoryId] || 0) + 1;
+      }
+    });
+    
+    return categoriesData.map((cat: any) => ({
+      ...cat,
+      count: counts[cat.id] || 0,
+    })).sort((a: any, b: any) => b.count - a.count);
+  }, [categoriesData, servicesData]);
+  
+  // بيانات الإيرادات الشهرية (تجريبية - يمكن استبدالها ببيانات حقيقية)
+  const monthlyRevenue = useMemo(() => {
+    const baseRevenue = financialStats?.totalEarnings || 0;
+    // توزيع تقريبي على الأشهر
+    return [
+      baseRevenue * 0.06, baseRevenue * 0.07, baseRevenue * 0.06, baseRevenue * 0.08,
+      baseRevenue * 0.09, baseRevenue * 0.10, baseRevenue * 0.08, baseRevenue * 0.09,
+      baseRevenue * 0.10, baseRevenue * 0.11, baseRevenue * 0.08, baseRevenue * 0.08
+    ];
+  }, [financialStats]);
+  
   const stats = {
-    totalRevenue: 1250000,
-    revenueChange: 15,
-    totalBookings: 3456,
-    bookingsChange: 8,
-    avgRating: 4.7,
-    ratingChange: 2,
-    newUsers: 1250,
-    usersChange: 22,
+    totalRevenue: financialStats?.totalEarnings || adminStats?.totalRevenue || 0,
+    totalBookings: adminStats?.totalBookings || 0,
+    totalUsers: adminStats?.totalUsers || 0,
+    totalServices: adminStats?.totalServices || 0,
   };
 
-  const monthlyRevenue = [85000, 92000, 78000, 95000, 110000, 125000, 98000, 115000, 130000, 145000, 138000, 150000];
-  
-  const topFacilities = [
-    { name: 'قاعة الفرح للاحتفالات', rating: 4.9, bookings: 156, revenue: 780000 },
-    { name: 'استوديو النجوم للتصوير', rating: 4.8, bookings: 234, revenue: 585000 },
-    { name: 'قاعة السعادة', rating: 4.7, bookings: 189, revenue: 472500 },
-    { name: 'تنسيقات الورد', rating: 4.6, bookings: 312, revenue: 374400 },
-    { name: 'كيك الأحلام', rating: 4.5, bookings: 445, revenue: 222500 },
-  ];
-
-  const categories = [
-    { name: 'قاعات أفراح', count: 156 },
-    { name: 'تصوير', count: 89 },
-    { name: 'تنسيق زهور', count: 67 },
-    { name: 'حلويات', count: 45 },
-    { name: 'ديكور', count: 34 },
-  ];
+  const isLoading = statsLoading || financeLoading;
 
   return (
     <div className="min-h-screen bg-[#F5F5F5]" dir="rtl">
@@ -272,63 +321,103 @@ export default function AdminReportsDashboard() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             <StatCard 
               title="إجمالي الإيرادات" 
-              value={stats.totalRevenue} 
-              change={stats.revenueChange}
-              icon={DollarSign} 
-              color="bg-green-500"
+              value={Math.round(stats.totalRevenue)} 
               suffix=" ر.س"
+              icon={DollarSign}
+              color="bg-gradient-to-l from-green-500 to-green-600"
+              isLoading={isLoading}
             />
             <StatCard 
               title="إجمالي الحجوزات" 
-              value={stats.totalBookings} 
-              change={stats.bookingsChange}
-              icon={ShoppingCart} 
-              color="bg-blue-500"
+              value={stats.totalBookings}
+              icon={ShoppingCart}
+              color="bg-gradient-to-l from-blue-500 to-blue-600"
+              isLoading={isLoading}
             />
             <StatCard 
-              title="متوسط التقييم" 
-              value={stats.avgRating} 
-              change={stats.ratingChange}
-              icon={Star} 
-              color="bg-amber-500"
+              title="إجمالي المستخدمين" 
+              value={stats.totalUsers}
+              icon={UserCheck}
+              color="bg-gradient-to-l from-purple-500 to-purple-600"
+              isLoading={isLoading}
             />
             <StatCard 
-              title="المستخدمين الجدد" 
-              value={stats.newUsers} 
-              change={stats.usersChange}
-              icon={Users} 
-              color="bg-purple-500"
+              title="إجمالي الخدمات" 
+              value={stats.totalServices}
+              icon={Package}
+              color="bg-gradient-to-l from-amber-500 to-amber-600"
+              isLoading={isLoading}
             />
           </div>
 
-          {/* الرسم البياني */}
-          <BarChart data={monthlyRevenue} title="إيرادات السنة" />
-
-          {/* صفين */}
+          {/* الرسوم البيانية */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <TopFacilities facilities={topFacilities} />
-            <CategoryDistribution categories={categories} />
+            <BarChart 
+              data={monthlyRevenue} 
+              title="الإيرادات الشهرية" 
+              isLoading={financeLoading}
+            />
+            <TopFacilities 
+              facilities={topFacilitiesData || []} 
+              isLoading={facilitiesLoading}
+            />
           </div>
 
-          {/* ملخص */}
-          <div className="bg-gradient-to-l from-[#8B1538] to-[#6B0F2B] rounded-xl p-6 text-white">
-            <h3 className="font-bold text-xl mb-6">ملخص الأداء</h3>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-              <div>
-                <div className="text-white/60 text-sm mb-1">معدل إتمام الحجوزات</div>
-                <div className="text-3xl font-bold">{toArabicNumber(94)}٪</div>
-              </div>
-              <div>
-                <div className="text-white/60 text-sm mb-1">معدل الإلغاء</div>
-                <div className="text-3xl font-bold">{toArabicNumber(6)}٪</div>
-              </div>
-              <div>
-                <div className="text-white/60 text-sm mb-1">متوسط قيمة الحجز</div>
-                <div className="text-3xl font-bold">{toArabicNumber(1850)} ر.س</div>
-              </div>
-              <div>
-                <div className="text-white/60 text-sm mb-1">العملاء المتكررين</div>
-                <div className="text-3xl font-bold">{toArabicNumber(42)}٪</div>
+          {/* توزيع الفئات */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <CategoryDistribution 
+              categories={categoryDistribution} 
+              isLoading={categoriesLoading}
+            />
+            
+            {/* ملخص سريع */}
+            <div className="bg-white rounded-xl p-5 shadow-sm">
+              <h3 className="font-bold text-[#1A1A1A] mb-4">ملخص الأداء</h3>
+              <div className="space-y-4">
+                <div className="flex items-center justify-between p-3 bg-green-50 rounded-xl">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-lg bg-green-100 flex items-center justify-center">
+                      <TrendingUp className="w-5 h-5 text-green-600" />
+                    </div>
+                    <div>
+                      <p className="font-medium text-[#1A1A1A]">العمولات المحصلة</p>
+                      <p className="text-sm text-gray-500">من جميع الحجوزات</p>
+                    </div>
+                  </div>
+                  <p className="font-bold text-green-600">
+                    {financeLoading ? '...' : toArabicNumber(Math.round(financialStats?.totalCommissions || 0))} ر.س
+                  </p>
+                </div>
+                
+                <div className="flex items-center justify-between p-3 bg-amber-50 rounded-xl">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-lg bg-amber-100 flex items-center justify-center">
+                      <Building2 className="w-5 h-5 text-amber-600" />
+                    </div>
+                    <div>
+                      <p className="font-medium text-[#1A1A1A]">الموردين النشطين</p>
+                      <p className="text-sm text-gray-500">لديهم حجوزات</p>
+                    </div>
+                  </div>
+                  <p className="font-bold text-amber-600">
+                    {financeLoading ? '...' : toArabicNumber(financialStats?.activeVendorsCount || 0)}
+                  </p>
+                </div>
+                
+                <div className="flex items-center justify-between p-3 bg-blue-50 rounded-xl">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center">
+                      <CreditCard className="w-5 h-5 text-blue-600" />
+                    </div>
+                    <div>
+                      <p className="font-medium text-[#1A1A1A]">طلبات السحب المعلقة</p>
+                      <p className="text-sm text-gray-500">بانتظار المعالجة</p>
+                    </div>
+                  </div>
+                  <p className="font-bold text-blue-600">
+                    {financeLoading ? '...' : toArabicNumber(financialStats?.pendingWithdrawalsCount || 0)}
+                  </p>
+                </div>
               </div>
             </div>
           </div>

@@ -438,4 +438,71 @@ export const marketplaceRouter = router({
         } : null,
       }));
     }),
+  
+  // تفعيل/تعطيل العرض
+  toggleOffer: protectedProcedure
+    .input(z.object({ offerId: z.number() }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "فشل الاتصال بقاعدة البيانات" });
+      
+      // التحقق من ملكية العرض
+      const [offer] = await db.select().from(marketplaceOffers).where(eq(marketplaceOffers.id, input.offerId)).limit(1);
+      if (!offer) throw new TRPCError({ code: "NOT_FOUND", message: "العرض غير موجود" });
+      if (offer.userId !== ctx.user.id) throw new TRPCError({ code: "FORBIDDEN", message: "لا يمكنك تعديل هذا العرض" });
+      
+      await db.update(marketplaceOffers).set({ isActive: !offer.isActive }).where(eq(marketplaceOffers.id, input.offerId));
+      
+      return { success: true, message: offer.isActive ? "تم تعطيل العرض" : "تم تفعيل العرض" };
+    }),
+  
+  // حذف العرض
+  deleteOffer: protectedProcedure
+    .input(z.object({ offerId: z.number() }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "فشل الاتصال بقاعدة البيانات" });
+      
+      const [offer] = await db.select().from(marketplaceOffers).where(eq(marketplaceOffers.id, input.offerId)).limit(1);
+      if (!offer) throw new TRPCError({ code: "NOT_FOUND", message: "العرض غير موجود" });
+      if (offer.userId !== ctx.user.id) throw new TRPCError({ code: "FORBIDDEN", message: "لا يمكنك حذف هذا العرض" });
+      
+      await db.delete(marketplaceOffers).where(eq(marketplaceOffers.id, input.offerId));
+      
+      return { success: true, message: "تم حذف العرض بنجاح" };
+    }),
+  
+  // تعديل العرض
+  updateOffer: protectedProcedure
+    .input(z.object({
+      offerId: z.number(),
+      title: z.string().min(3).optional(),
+      description: z.string().min(10).optional(),
+      originalPrice: z.number().positive().optional(),
+      discountedPrice: z.number().positive().optional(),
+      validUntil: z.date().optional(),
+      terms: z.string().optional(),
+    }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "فشل الاتصال بقاعدة البيانات" });
+      
+      const [offer] = await db.select().from(marketplaceOffers).where(eq(marketplaceOffers.id, input.offerId)).limit(1);
+      if (!offer) throw new TRPCError({ code: "NOT_FOUND", message: "العرض غير موجود" });
+      if (offer.userId !== ctx.user.id) throw new TRPCError({ code: "FORBIDDEN", message: "لا يمكنك تعديل هذا العرض" });
+      
+      const updateData: any = {};
+      if (input.title) updateData.title = input.title;
+      if (input.description) updateData.description = input.description;
+      if (input.originalPrice) updateData.originalPrice = input.originalPrice.toString();
+      if (input.discountedPrice) updateData.discountedPrice = input.discountedPrice.toString();
+      if (input.validUntil) updateData.validUntil = input.validUntil;
+      if (input.terms !== undefined) updateData.terms = input.terms;
+      
+      if (Object.keys(updateData).length > 0) {
+        await db.update(marketplaceOffers).set(updateData).where(eq(marketplaceOffers.id, input.offerId));
+      }
+      
+      return { success: true, message: "تم تحديث العرض بنجاح" };
+    }),
 });

@@ -1,16 +1,17 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { Link, useLocation } from "wouter";
 import { useAuth } from "@/_core/hooks/useAuth";
+import { trpc } from "@/lib/trpc";
 import { 
   LayoutDashboard, Users, Building2, Calendar, 
-  CreditCard, BarChart3, Settings, Bell, Search,
-  Menu, X, ChevronLeft, LogOut, Filter,
-  MoreVertical, Mail, Phone, Shield, Ban,
+  CreditCard, BarChart3, Settings, Search,
+  Menu, X, LogOut, Ban, Loader2,
   CheckCircle2, Eye, UserPlus, Download
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { toArabicNumber } from "@/lib/arabicNumbers";
+import { useToast } from "@/hooks/use-toast";
 
 // القائمة الجانبية
 const sidebarItems = [
@@ -112,36 +113,51 @@ const userTypes = [
 ];
 
 // مكون صف المستخدم
-function UserRow({ user, onView, onToggleStatus }: { user: any; onView: () => void; onToggleStatus: () => void }) {
+function UserRow({ user, onView, onToggleStatus, isUpdating }: { user: any; onView: () => void; onToggleStatus: () => void; isUpdating?: boolean }) {
+  const formatDate = (date: Date | string | null) => {
+    if (!date) return '-';
+    const d = new Date(date);
+    return d.toLocaleDateString('ar-SA', { year: 'numeric', month: 'short', day: 'numeric' });
+  };
+
+  const getUserType = () => {
+    if (user.role === 'admin') return 'admin';
+    if (user.userType === 'vendor') return 'vendor';
+    return 'customer';
+  };
+
+  const type = getUserType();
+  const isActive = user.status !== 'suspended' && user.status !== 'inactive';
+
   return (
     <tr className="border-b border-gray-100 hover:bg-gray-50">
       <td className="py-4 px-4">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-full bg-[#8B1538]/10 flex items-center justify-center">
-            <span className="text-[#8B1538] font-bold">{user.name.charAt(0)}</span>
+            <span className="text-[#8B1538] font-bold">{(user.name || user.email || '?').charAt(0)}</span>
           </div>
           <div>
-            <p className="font-medium text-[#1A1A1A]">{user.name}</p>
-            <p className="text-sm text-gray-500">{user.email}</p>
+            <p className="font-medium text-[#1A1A1A]">{user.name || 'بدون اسم'}</p>
+            <p className="text-sm text-gray-500">{user.email || '-'}</p>
           </div>
         </div>
       </td>
       <td className="py-4 px-4">
         <span className={`px-2 py-1 rounded-full text-xs font-medium ${
-          user.type === 'customer' ? 'bg-blue-100 text-blue-700' :
-          user.type === 'vendor' ? 'bg-purple-100 text-purple-700' :
+          type === 'customer' ? 'bg-blue-100 text-blue-700' :
+          type === 'vendor' ? 'bg-purple-100 text-purple-700' :
           'bg-amber-100 text-amber-700'
         }`}>
-          {user.type === 'customer' ? 'عميل' : user.type === 'vendor' ? 'مقدم خدمة' : 'مدير'}
+          {type === 'customer' ? 'عميل' : type === 'vendor' ? 'مقدم خدمة' : 'مدير'}
         </span>
       </td>
-      <td className="py-4 px-4 text-gray-500" dir="ltr">{user.phone}</td>
-      <td className="py-4 px-4 text-gray-500">{user.joinDate}</td>
+      <td className="py-4 px-4 text-gray-500" dir="ltr">{user.phone || '-'}</td>
+      <td className="py-4 px-4 text-gray-500">{formatDate(user.createdAt)}</td>
       <td className="py-4 px-4">
         <span className={`px-2 py-1 rounded-full text-xs font-medium ${
-          user.status === 'active' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'
+          isActive ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'
         }`}>
-          {user.status === 'active' ? 'نشط' : 'موقوف'}
+          {isActive ? 'نشط' : 'موقوف'}
         </span>
       </td>
       <td className="py-4 px-4">
@@ -149,11 +165,18 @@ function UserRow({ user, onView, onToggleStatus }: { user: any; onView: () => vo
           <button onClick={onView} className="p-2 hover:bg-gray-100 rounded-lg">
             <Eye className="w-4 h-4 text-gray-500" />
           </button>
-          <button onClick={onToggleStatus} className="p-2 hover:bg-gray-100 rounded-lg">
-            {user.status === 'active' ? 
-              <Ban className="w-4 h-4 text-red-500" /> : 
+          <button 
+            onClick={onToggleStatus} 
+            className="p-2 hover:bg-gray-100 rounded-lg"
+            disabled={isUpdating}
+          >
+            {isUpdating ? (
+              <Loader2 className="w-4 h-4 animate-spin text-gray-500" />
+            ) : isActive ? (
+              <Ban className="w-4 h-4 text-red-500" />
+            ) : (
               <CheckCircle2 className="w-4 h-4 text-green-500" />
-            }
+            )}
           </button>
         </div>
       </td>
@@ -166,36 +189,58 @@ export default function AdminUsersManagement() {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedType, setSelectedType] = useState("all");
   const [, navigate] = useLocation();
+  const { toast } = useToast();
   
-  // بيانات تجريبية
-  const [users, setUsers] = useState([
-    { id: 1, name: 'أحمد محمد العمري', email: 'ahmed@example.com', phone: '+966 50 123 4567', type: 'customer', joinDate: '١٥ يناير ٢٠٢٦', status: 'active' },
-    { id: 2, name: 'سارة علي السعيد', email: 'sara@example.com', phone: '+966 55 987 6543', type: 'vendor', joinDate: '١٠ يناير ٢٠٢٦', status: 'active' },
-    { id: 3, name: 'خالد عبدالله الفهد', email: 'khaled@example.com', phone: '+966 54 456 7890', type: 'customer', joinDate: '٥ يناير ٢٠٢٦', status: 'suspended' },
-    { id: 4, name: 'نورة سعد القحطاني', email: 'noura@example.com', phone: '+966 56 321 0987', type: 'vendor', joinDate: '١ يناير ٢٠٢٦', status: 'active' },
-    { id: 5, name: 'محمد فهد الدوسري', email: 'mohammed@example.com', phone: '+966 59 654 3210', type: 'admin', joinDate: '٢٠ ديسمبر ٢٠٢٥', status: 'active' },
-    { id: 6, name: 'فاطمة أحمد الشمري', email: 'fatima@example.com', phone: '+966 58 789 0123', type: 'customer', joinDate: '١٥ ديسمبر ٢٠٢٥', status: 'active' },
-  ]);
-
-  const filteredUsers = users.filter(u => {
-    const matchesSearch = u.name.includes(searchQuery) || u.email.includes(searchQuery) || u.phone.includes(searchQuery);
-    const matchesType = selectedType === 'all' || u.type === selectedType;
-    return matchesSearch && matchesType;
+  // جلب المستخدمين من قاعدة البيانات
+  const { data: usersData, isLoading, refetch } = trpc.admin.getAllUsers.useQuery();
+  
+  // تحديث حالة المستخدم
+  const updateStatusMutation = trpc.admin.updateUserStatus.useMutation({
+    onSuccess: () => {
+      toast({ title: "تم تحديث حالة المستخدم بنجاح" });
+      refetch();
+    },
+    onError: (error: any) => {
+      toast({ title: "حدث خطأ", description: error.message, variant: "destructive" });
+    },
   });
 
-  const toggleUserStatus = (id: number) => {
-    setUsers(prev => prev.map(u => 
-      u.id === id ? { ...u, status: u.status === 'active' ? 'suspended' : 'active' } : u
-    ));
+  const users = usersData || [];
+
+  const filteredUsers = useMemo(() => {
+    return users.filter((u: any) => {
+      const name = u.name || '';
+      const email = u.email || '';
+      const phone = u.phone || '';
+      const matchesSearch = name.includes(searchQuery) || email.includes(searchQuery) || phone.includes(searchQuery);
+      
+      let userType = 'customer';
+      if (u.role === 'admin') userType = 'admin';
+      else if (u.userType === 'vendor') userType = 'vendor';
+      
+      const matchesType = selectedType === 'all' || userType === selectedType;
+      return matchesSearch && matchesType;
+    });
+  }, [users, searchQuery, selectedType]);
+
+  const toggleUserStatus = (userId: number, currentStatus: string) => {
+    const newStatus = currentStatus === 'suspended' || currentStatus === 'inactive' ? 'active' : 'suspended';
+    updateStatusMutation.mutate({ userId, status: newStatus });
   };
 
   // إحصائيات
-  const stats = {
-    total: users.length,
-    customers: users.filter(u => u.type === 'customer').length,
-    vendors: users.filter(u => u.type === 'vendor').length,
-    active: users.filter(u => u.status === 'active').length,
-  };
+  const stats = useMemo(() => {
+    const customers = users.filter((u: any) => u.userType !== 'vendor' && u.role !== 'admin').length;
+    const vendors = users.filter((u: any) => u.userType === 'vendor').length;
+    const active = users.filter((u: any) => u.status !== 'suspended' && u.status !== 'inactive').length;
+    
+    return {
+      total: users.length,
+      customers,
+      vendors,
+      active,
+    };
+  }, [users]);
 
   return (
     <div className="min-h-screen bg-[#F5F5F5]" dir="rtl">
@@ -271,8 +316,8 @@ export default function AdminUsersManagement() {
                     key={type.id}
                     onClick={() => setSelectedType(type.id)}
                     className={`px-4 py-2 rounded-xl text-sm font-medium transition-all ${
-                      selectedType === type.id 
-                        ? 'bg-[#8B1538] text-white' 
+                      selectedType === type.id
+                        ? 'bg-[#8B1538] text-white'
                         : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
                     }`}
                   >
@@ -285,35 +330,40 @@ export default function AdminUsersManagement() {
 
           {/* جدول المستخدمين */}
           <div className="bg-white rounded-xl shadow-sm overflow-hidden">
-            <div className="overflow-x-auto">
-              <table className="w-full">
-                <thead className="bg-gray-50">
-                  <tr>
-                    <th className="text-right py-4 px-4 font-medium text-gray-600">المستخدم</th>
-                    <th className="text-right py-4 px-4 font-medium text-gray-600">النوع</th>
-                    <th className="text-right py-4 px-4 font-medium text-gray-600">الجوال</th>
-                    <th className="text-right py-4 px-4 font-medium text-gray-600">تاريخ الانضمام</th>
-                    <th className="text-right py-4 px-4 font-medium text-gray-600">الحالة</th>
-                    <th className="text-right py-4 px-4 font-medium text-gray-600">إجراءات</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {filteredUsers.map((user) => (
-                    <UserRow 
-                      key={user.id} 
-                      user={user}
-                      onView={() => navigate(`/admin/users/${user.id}`)}
-                      onToggleStatus={() => toggleUserStatus(user.id)}
-                    />
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            
-            {filteredUsers.length === 0 && (
-              <div className="text-center py-12">
-                <Users className="w-16 h-16 mx-auto text-gray-300 mb-4" />
-                <p className="text-gray-500">لا يوجد مستخدمين مطابقين للبحث</p>
+            {isLoading ? (
+              <div className="flex items-center justify-center py-20">
+                <Loader2 className="w-8 h-8 animate-spin text-[#8B1538]" />
+              </div>
+            ) : filteredUsers.length === 0 ? (
+              <div className="text-center py-20">
+                <Users className="w-12 h-12 text-gray-300 mx-auto mb-4" />
+                <p className="text-gray-500">لا يوجد مستخدمين</p>
+              </div>
+            ) : (
+              <div className="overflow-x-auto">
+                <table className="w-full">
+                  <thead className="bg-gray-50">
+                    <tr>
+                      <th className="text-right py-3 px-4 text-sm font-medium text-gray-500">المستخدم</th>
+                      <th className="text-right py-3 px-4 text-sm font-medium text-gray-500">النوع</th>
+                      <th className="text-right py-3 px-4 text-sm font-medium text-gray-500">الجوال</th>
+                      <th className="text-right py-3 px-4 text-sm font-medium text-gray-500">تاريخ التسجيل</th>
+                      <th className="text-right py-3 px-4 text-sm font-medium text-gray-500">الحالة</th>
+                      <th className="text-right py-3 px-4 text-sm font-medium text-gray-500">الإجراءات</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {filteredUsers.map((user: any) => (
+                      <UserRow
+                        key={user.id}
+                        user={user}
+                        onView={() => navigate(`/admin/customer/${user.id}`)}
+                        onToggleStatus={() => toggleUserStatus(user.id, user.status)}
+                        isUpdating={updateStatusMutation.isPending}
+                      />
+                    ))}
+                  </tbody>
+                </table>
               </div>
             )}
           </div>

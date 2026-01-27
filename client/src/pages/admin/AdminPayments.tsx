@@ -1,16 +1,27 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { Link, useLocation } from "wouter";
 import { useAuth } from "@/_core/hooks/useAuth";
+import { trpc } from "@/lib/trpc";
 import { 
   LayoutDashboard, Users, Building2, Calendar, 
   CreditCard, BarChart3, Settings, Search,
   Menu, X, LogOut, Eye, CheckCircle2, Clock,
   Download, DollarSign, TrendingUp, ArrowUpRight,
-  ArrowDownRight, Wallet, Receipt
+  ArrowDownRight, Wallet, Receipt, Loader2, XCircle
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { toArabicNumber } from "@/lib/arabicNumbers";
+import { toast } from "sonner";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { Textarea } from "@/components/ui/textarea";
 
 // القائمة الجانبية
 const sidebarItems = [
@@ -87,68 +98,109 @@ function Sidebar({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) 
 // أنواع المعاملات
 const transactionTypes = [
   { id: 'all', label: 'الكل' },
-  { id: 'payment', label: 'مدفوعات' },
-  { id: 'commission', label: 'عمولات' },
-  { id: 'withdrawal', label: 'سحب' },
-  { id: 'refund', label: 'استرداد' },
+  { id: 'pending', label: 'معلق', color: 'bg-amber-100 text-amber-700' },
+  { id: 'processing', label: 'قيد المعالجة', color: 'bg-blue-100 text-blue-700' },
+  { id: 'completed', label: 'مكتمل', color: 'bg-green-100 text-green-700' },
+  { id: 'rejected', label: 'مرفوض', color: 'bg-red-100 text-red-700' },
 ];
 
 export default function AdminPayments() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedType, setSelectedType] = useState("all");
+  const [selectedRequest, setSelectedRequest] = useState<any>(null);
+  const [showProcessDialog, setShowProcessDialog] = useState(false);
+  const [transactionRef, setTransactionRef] = useState("");
+  const [rejectionReason, setRejectionReason] = useState("");
   
-  const transactions = [
-    { id: 'TXN001', type: 'payment', from: 'أحمد محمد', to: 'قاعة الفرح', amount: 15000, commission: 750, date: '٢٦ يناير ٢٠٢٦', status: 'completed' },
-    { id: 'TXN002', type: 'commission', from: 'استوديو النجوم', to: 'محفل', amount: 175, commission: 0, date: '٢٥ يناير ٢٠٢٦', status: 'completed' },
-    { id: 'TXN003', type: 'withdrawal', from: 'تنسيقات الورد', to: 'بنك الراجحي', amount: 5000, commission: 0, date: '٢٤ يناير ٢٠٢٦', status: 'pending' },
-    { id: 'TXN004', type: 'payment', from: 'سارة علي', to: 'استوديو النجوم', amount: 3500, commission: 175, date: '٢٣ يناير ٢٠٢٦', status: 'completed' },
-    { id: 'TXN005', type: 'refund', from: 'قاعة السعادة', to: 'محمد فهد', amount: 2000, commission: 0, date: '٢٢ يناير ٢٠٢٦', status: 'completed' },
-    { id: 'TXN006', type: 'withdrawal', from: 'قاعة الفرح', to: 'بنك الأهلي', amount: 12000, commission: 0, date: '٢١ يناير ٢٠٢٦', status: 'completed' },
-  ];
-
-  const filteredTransactions = transactions.filter(t => {
-    const matchesSearch = t.from.includes(searchQuery) || t.to.includes(searchQuery) || t.id.includes(searchQuery);
-    const matchesType = selectedType === 'all' || t.type === selectedType;
-    return matchesSearch && matchesType;
+  // جلب الإحصائيات المالية العامة
+  const { data: financialStats, isLoading: statsLoading } = trpc.adminFinance.getOverallFinancialStats.useQuery();
+  
+  // جلب طلبات السحب
+  const { data: withdrawalRequests, isLoading: requestsLoading, refetch } = trpc.adminFinance.getAllWithdrawalRequests.useQuery({
+    page: 1,
+    limit: 50,
+    status: selectedType === 'all' ? undefined : selectedType as any,
+  });
+  
+  // معالجة طلب السحب
+  const processWithdrawalMutation = trpc.adminFinance.processWithdrawal.useMutation({
+    onSuccess: (data) => {
+      toast.success(data.message);
+      refetch();
+      setShowProcessDialog(false);
+      setTransactionRef("");
+      setRejectionReason("");
+    },
+    onError: (error) => {
+      toast.error(error.message || "فشل معالجة الطلب");
+    },
   });
 
+  const filteredRequests = useMemo(() => {
+    if (!withdrawalRequests) return [];
+    
+    return withdrawalRequests.filter((r: any) => {
+      const matchesSearch = 
+        r.vendor?.name?.toLowerCase().includes(searchQuery.toLowerCase()) || 
+        r.bankAccountNumber?.includes(searchQuery) ||
+        r.id?.toString().includes(searchQuery);
+      return matchesSearch;
+    });
+  }, [withdrawalRequests, searchQuery]);
+
   const stats = {
-    totalRevenue: 1250000,
-    totalCommissions: 62500,
-    pendingWithdrawals: 25000,
-    monthlyGrowth: 15,
+    totalRevenue: financialStats?.totalEarnings || 0,
+    totalCommissions: financialStats?.totalCommissions || 0,
+    pendingWithdrawals: financialStats?.pendingWithdrawalsAmount || 0,
+    pendingCount: financialStats?.pendingWithdrawalsCount || 0,
+    totalWithdrawn: financialStats?.totalWithdrawn || 0,
+    activeVendors: financialStats?.activeVendorsCount || 0,
   };
 
-  const getTypeIcon = (type: string) => {
-    switch (type) {
-      case 'payment': return <ArrowDownRight className="w-4 h-4 text-green-600" />;
-      case 'commission': return <DollarSign className="w-4 h-4 text-[#8B1538]" />;
-      case 'withdrawal': return <ArrowUpRight className="w-4 h-4 text-blue-600" />;
-      case 'refund': return <ArrowUpRight className="w-4 h-4 text-red-600" />;
-      default: return <DollarSign className="w-4 h-4" />;
-    }
+  const getStatusStyle = (status: string) => {
+    const s = transactionTypes.find(t => t.id === status);
+    return s?.color || 'bg-gray-100 text-gray-700';
   };
 
-  const getTypeLabel = (type: string) => {
-    switch (type) {
-      case 'payment': return 'دفع';
-      case 'commission': return 'عمولة';
-      case 'withdrawal': return 'سحب';
-      case 'refund': return 'استرداد';
-      default: return type;
-    }
+  const getStatusLabel = (status: string) => {
+    const s = transactionTypes.find(t => t.id === status);
+    return s?.label || status;
+  };
+  
+  const formatDate = (date: Date | string | null) => {
+    if (!date) return '-';
+    const d = new Date(date);
+    return d.toLocaleDateString('ar-SA', { 
+      year: 'numeric', 
+      month: 'short', 
+      day: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit'
+    });
+  };
+  
+  const handleApprove = () => {
+    if (!selectedRequest) return;
+    
+    processWithdrawalMutation.mutate({
+      requestId: selectedRequest.id,
+      action: 'approve',
+      transactionReference: transactionRef || undefined,
+    });
+  };
+  
+  const handleReject = () => {
+    if (!selectedRequest) return;
+    
+    processWithdrawalMutation.mutate({
+      requestId: selectedRequest.id,
+      action: 'reject',
+      rejectionReason: rejectionReason || undefined,
+    });
   };
 
-  const getTypeColor = (type: string) => {
-    switch (type) {
-      case 'payment': return 'bg-green-100 text-green-700';
-      case 'commission': return 'bg-[#8B1538]/10 text-[#8B1538]';
-      case 'withdrawal': return 'bg-blue-100 text-blue-700';
-      case 'refund': return 'bg-red-100 text-red-700';
-      default: return 'bg-gray-100 text-gray-700';
-    }
-  };
+  const isLoading = statsLoading || requestsLoading;
 
   return (
     <div className="min-h-screen bg-[#F5F5F5]" dir="rtl">
@@ -164,7 +216,7 @@ export default function AdminPayments() {
                 </button>
                 <div>
                   <h1 className="text-xl font-bold text-[#1A1A1A]">إدارة المدفوعات</h1>
-                  <p className="text-sm text-gray-500">تتبع جميع المعاملات المالية</p>
+                  <p className="text-sm text-gray-500">تتبع جميع المعاملات المالية وطلبات السحب</p>
                 </div>
               </div>
               <Button variant="outline" className="rounded-xl">
@@ -185,10 +237,11 @@ export default function AdminPayments() {
                 </div>
                 <div className="flex items-center gap-1 text-green-100">
                   <TrendingUp className="w-4 h-4" />
-                  <span className="text-sm">+{toArabicNumber(stats.monthlyGrowth)}٪</span>
                 </div>
               </div>
-              <div className="text-3xl font-bold mb-1">{toArabicNumber(stats.totalRevenue)}</div>
+              <div className="text-3xl font-bold mb-1">
+                {statsLoading ? '...' : toArabicNumber(Math.round(stats.totalRevenue).toLocaleString())}
+              </div>
               <div className="text-green-100">إجمالي الإيرادات (ر.س)</div>
             </div>
 
@@ -198,7 +251,9 @@ export default function AdminPayments() {
                   <Receipt className="w-6 h-6" />
                 </div>
               </div>
-              <div className="text-3xl font-bold mb-1">{toArabicNumber(stats.totalCommissions)}</div>
+              <div className="text-3xl font-bold mb-1">
+                {statsLoading ? '...' : toArabicNumber(Math.round(stats.totalCommissions).toLocaleString())}
+              </div>
               <div className="text-white/80">إجمالي العمولات (ر.س)</div>
             </div>
 
@@ -207,8 +262,13 @@ export default function AdminPayments() {
                 <div className="w-12 h-12 rounded-xl bg-amber-100 flex items-center justify-center">
                   <Clock className="w-6 h-6 text-amber-600" />
                 </div>
+                <span className="text-xs bg-amber-100 text-amber-700 px-2 py-1 rounded-full">
+                  {toArabicNumber(stats.pendingCount)} طلب
+                </span>
               </div>
-              <div className="text-3xl font-bold text-[#1A1A1A] mb-1">{toArabicNumber(stats.pendingWithdrawals)}</div>
+              <div className="text-3xl font-bold text-[#1A1A1A] mb-1">
+                {statsLoading ? '...' : toArabicNumber(Math.round(stats.pendingWithdrawals).toLocaleString())}
+              </div>
               <div className="text-gray-500">طلبات سحب معلقة (ر.س)</div>
             </div>
 
@@ -218,8 +278,10 @@ export default function AdminPayments() {
                   <Wallet className="w-6 h-6 text-blue-600" />
                 </div>
               </div>
-              <div className="text-3xl font-bold text-[#1A1A1A] mb-1">{toArabicNumber(5)}٪</div>
-              <div className="text-gray-500">نسبة العمولة</div>
+              <div className="text-3xl font-bold text-[#1A1A1A] mb-1">
+                {statsLoading ? '...' : toArabicNumber(Math.round(stats.totalWithdrawn).toLocaleString())}
+              </div>
+              <div className="text-gray-500">إجمالي المسحوبات (ر.س)</div>
             </div>
           </div>
 
@@ -229,7 +291,7 @@ export default function AdminPayments() {
               <div className="relative flex-1">
                 <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
                 <Input
-                  placeholder="بحث برقم المعاملة أو الاسم..."
+                  placeholder="بحث برقم الطلب أو اسم المورد..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   className="pr-10 bg-gray-50 border-0 rounded-xl"
@@ -253,63 +315,175 @@ export default function AdminPayments() {
             </div>
           </div>
 
-          {/* جدول المعاملات */}
+          {/* جدول طلبات السحب */}
           <div className="bg-white rounded-xl shadow-sm overflow-hidden">
-            <div className="overflow-x-auto">
-              <table className="w-full">
-                <thead className="bg-gray-50">
-                  <tr>
-                    <th className="text-right py-4 px-4 font-medium text-gray-600">رقم المعاملة</th>
-                    <th className="text-right py-4 px-4 font-medium text-gray-600">النوع</th>
-                    <th className="text-right py-4 px-4 font-medium text-gray-600">من</th>
-                    <th className="text-right py-4 px-4 font-medium text-gray-600">إلى</th>
-                    <th className="text-right py-4 px-4 font-medium text-gray-600">المبلغ</th>
-                    <th className="text-right py-4 px-4 font-medium text-gray-600">العمولة</th>
-                    <th className="text-right py-4 px-4 font-medium text-gray-600">التاريخ</th>
-                    <th className="text-right py-4 px-4 font-medium text-gray-600">الحالة</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {filteredTransactions.map((txn) => (
-                    <tr key={txn.id} className="border-b border-gray-100 hover:bg-gray-50">
-                      <td className="py-4 px-4 font-mono text-sm text-[#8B1538]">{txn.id}</td>
-                      <td className="py-4 px-4">
-                        <div className="flex items-center gap-2">
-                          <span className={`p-1.5 rounded-lg ${getTypeColor(txn.type)}`}>
-                            {getTypeIcon(txn.type)}
-                          </span>
-                          <span className="text-[#1A1A1A]">{getTypeLabel(txn.type)}</span>
-                        </div>
-                      </td>
-                      <td className="py-4 px-4 text-gray-600">{txn.from}</td>
-                      <td className="py-4 px-4 text-gray-600">{txn.to}</td>
-                      <td className="py-4 px-4 font-medium text-[#1A1A1A]">{toArabicNumber(txn.amount)} ر.س</td>
-                      <td className="py-4 px-4 text-[#8B1538]">
-                        {txn.commission > 0 ? `${toArabicNumber(txn.commission)} ر.س` : '-'}
-                      </td>
-                      <td className="py-4 px-4 text-gray-500">{txn.date}</td>
-                      <td className="py-4 px-4">
-                        <span className={`px-3 py-1 rounded-full text-xs font-medium ${
-                          txn.status === 'completed' ? 'bg-green-100 text-green-700' : 'bg-amber-100 text-amber-700'
-                        }`}>
-                          {txn.status === 'completed' ? 'مكتمل' : 'معلق'}
-                        </span>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+            <div className="p-4 border-b border-gray-100">
+              <h2 className="font-bold text-[#1A1A1A]">طلبات السحب</h2>
             </div>
+            
+            {isLoading ? (
+              <div className="flex items-center justify-center py-20">
+                <Loader2 className="w-8 h-8 animate-spin text-[#8B1538]" />
+              </div>
+            ) : (
+              <div className="overflow-x-auto">
+                <table className="w-full">
+                  <thead className="bg-gray-50">
+                    <tr>
+                      <th className="text-right py-4 px-4 font-medium text-gray-600">رقم الطلب</th>
+                      <th className="text-right py-4 px-4 font-medium text-gray-600">المورد</th>
+                      <th className="text-right py-4 px-4 font-medium text-gray-600">البنك</th>
+                      <th className="text-right py-4 px-4 font-medium text-gray-600">رقم الحساب</th>
+                      <th className="text-right py-4 px-4 font-medium text-gray-600">المبلغ</th>
+                      <th className="text-right py-4 px-4 font-medium text-gray-600">التاريخ</th>
+                      <th className="text-right py-4 px-4 font-medium text-gray-600">الحالة</th>
+                      <th className="text-right py-4 px-4 font-medium text-gray-600">إجراءات</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {filteredRequests.map((request: any) => (
+                      <tr key={request.id} className="border-b border-gray-100 hover:bg-gray-50">
+                        <td className="py-4 px-4 font-medium text-[#8B1538]">#{toArabicNumber(request.id)}</td>
+                        <td className="py-4 px-4 text-[#1A1A1A]">{request.vendor?.name || 'غير معروف'}</td>
+                        <td className="py-4 px-4 text-gray-600">{request.bankName || '-'}</td>
+                        <td className="py-4 px-4 text-gray-500 font-mono text-sm">{request.bankAccountNumber || '-'}</td>
+                        <td className="py-4 px-4 font-bold text-[#1A1A1A]">
+                          {toArabicNumber(Math.round(parseFloat(request.amount || '0')).toLocaleString())} ر.س
+                        </td>
+                        <td className="py-4 px-4 text-gray-500 text-sm">{formatDate(request.createdAt)}</td>
+                        <td className="py-4 px-4">
+                          <span className={`px-3 py-1 rounded-full text-xs font-medium ${getStatusStyle(request.status)}`}>
+                            {getStatusLabel(request.status)}
+                          </span>
+                        </td>
+                        <td className="py-4 px-4">
+                          {(request.status === 'pending' || request.status === 'processing') && (
+                            <Button 
+                              variant="ghost" 
+                              size="sm" 
+                              className="rounded-lg"
+                              onClick={() => {
+                                setSelectedRequest(request);
+                                setShowProcessDialog(true);
+                              }}
+                            >
+                              <Eye className="w-4 h-4" />
+                            </Button>
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
 
-            {filteredTransactions.length === 0 && (
+            {!isLoading && filteredRequests.length === 0 && (
               <div className="text-center py-12">
                 <CreditCard className="w-16 h-16 mx-auto text-gray-300 mb-4" />
-                <p className="text-gray-500">لا توجد معاملات مطابقة للبحث</p>
+                <p className="text-gray-500">لا توجد طلبات سحب</p>
               </div>
             )}
           </div>
         </main>
       </div>
+      
+      {/* Dialog لمعالجة طلب السحب */}
+      <Dialog open={showProcessDialog} onOpenChange={setShowProcessDialog}>
+        <DialogContent className="sm:max-w-md" dir="rtl">
+          <DialogHeader>
+            <DialogTitle>معالجة طلب السحب #{selectedRequest?.id}</DialogTitle>
+            <DialogDescription>
+              مراجعة وتأكيد أو رفض طلب السحب
+            </DialogDescription>
+          </DialogHeader>
+          
+          {selectedRequest && (
+            <div className="space-y-4">
+              <div className="grid grid-cols-2 gap-4 text-sm bg-gray-50 p-4 rounded-xl">
+                <div>
+                  <span className="text-gray-500">المورد:</span>
+                  <p className="font-medium">{selectedRequest.vendor?.name || 'غير معروف'}</p>
+                </div>
+                <div>
+                  <span className="text-gray-500">المبلغ:</span>
+                  <p className="font-bold text-[#8B1538]">
+                    {toArabicNumber(Math.round(parseFloat(selectedRequest.amount || '0')))} ر.س
+                  </p>
+                </div>
+                <div>
+                  <span className="text-gray-500">البنك:</span>
+                  <p className="font-medium">{selectedRequest.bankName || '-'}</p>
+                </div>
+                <div>
+                  <span className="text-gray-500">صاحب الحساب:</span>
+                  <p className="font-medium">{selectedRequest.bankAccountName || '-'}</p>
+                </div>
+                <div className="col-span-2">
+                  <span className="text-gray-500">رقم الحساب / IBAN:</span>
+                  <p className="font-mono text-sm">{selectedRequest.bankIban || selectedRequest.bankAccountNumber || '-'}</p>
+                </div>
+              </div>
+              
+              <div>
+                <label className="text-sm text-gray-500 mb-2 block">رقم مرجع التحويل (اختياري):</label>
+                <Input
+                  placeholder="أدخل رقم مرجع التحويل البنكي"
+                  value={transactionRef}
+                  onChange={(e) => setTransactionRef(e.target.value)}
+                  className="rounded-xl"
+                />
+              </div>
+              
+              <div>
+                <label className="text-sm text-gray-500 mb-2 block">سبب الرفض (في حالة الرفض):</label>
+                <Textarea
+                  placeholder="أدخل سبب رفض الطلب..."
+                  value={rejectionReason}
+                  onChange={(e) => setRejectionReason(e.target.value)}
+                  className="rounded-xl"
+                  rows={3}
+                />
+              </div>
+            </div>
+          )}
+          
+          <DialogFooter className="flex gap-2">
+            <Button 
+              variant="outline" 
+              onClick={() => setShowProcessDialog(false)}
+              className="flex-1"
+            >
+              إلغاء
+            </Button>
+            <Button 
+              variant="destructive"
+              onClick={handleReject}
+              disabled={processWithdrawalMutation.isPending}
+              className="flex-1"
+            >
+              {processWithdrawalMutation.isPending ? (
+                <Loader2 className="w-4 h-4 animate-spin ml-2" />
+              ) : (
+                <XCircle className="w-4 h-4 ml-2" />
+              )}
+              رفض
+            </Button>
+            <Button 
+              onClick={handleApprove}
+              disabled={processWithdrawalMutation.isPending}
+              className="flex-1 bg-green-600 hover:bg-green-700"
+            >
+              {processWithdrawalMutation.isPending ? (
+                <Loader2 className="w-4 h-4 animate-spin ml-2" />
+              ) : (
+                <CheckCircle2 className="w-4 h-4 ml-2" />
+              )}
+              موافقة
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { useAuth } from "@/_core/hooks/useAuth";
+import { trpc } from "@/lib/trpc";
 import { 
   LayoutDashboard, Users, Building2, Calendar, 
   CreditCard, BarChart3, Settings, Search,
   Menu, X, LogOut, Filter, Eye, Star,
-  CheckCircle2, XCircle, MapPin, Phone, Clock
+  CheckCircle2, XCircle, MapPin, Phone, Clock, Loader2
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -94,47 +95,38 @@ function Sidebar({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) 
 // حالات المنشآت
 const facilityStatuses = [
   { id: 'all', label: 'الكل' },
-  { id: 'pending', label: 'بانتظار الموافقة' },
-  { id: 'approved', label: 'موافق عليها' },
-  { id: 'rejected', label: 'مرفوضة' },
-  { id: 'suspended', label: 'موقوفة' },
+  { id: 'active', label: 'نشطة' },
+  { id: 'inactive', label: 'غير نشطة' },
+  { id: 'featured', label: 'مميزة' },
+  { id: 'verified', label: 'موثقة' },
 ];
 
 // مكون بطاقة المنشأة
-function FacilityCard({ facility, onApprove, onReject, onView }: { 
+function FacilityCard({ facility, onView }: { 
   facility: any; 
-  onApprove: () => void; 
-  onReject: () => void;
   onView: () => void;
 }) {
-  const statusColors: Record<string, string> = {
-    pending: 'bg-amber-100 text-amber-700',
-    approved: 'bg-green-100 text-green-700',
-    rejected: 'bg-red-100 text-red-700',
-    suspended: 'bg-gray-100 text-gray-700',
-  };
-
-  const statusLabels: Record<string, string> = {
-    pending: 'بانتظار الموافقة',
-    approved: 'موافق عليها',
-    rejected: 'مرفوضة',
-    suspended: 'موقوفة',
-  };
-
   return (
     <div className="bg-white rounded-xl shadow-sm overflow-hidden">
       <div className="aspect-video bg-gray-100 relative">
-        {facility.image ? (
-          <img src={facility.image} alt={facility.name} className="w-full h-full object-cover" />
+        {facility.coverImage || facility.logo ? (
+          <img src={facility.coverImage || facility.logo} alt={facility.name} className="w-full h-full object-cover" />
         ) : (
           <div className="w-full h-full flex items-center justify-center">
             <Building2 className="w-12 h-12 text-gray-300" />
           </div>
         )}
-        <span className={`absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-medium ${statusColors[facility.status]}`}>
-          {statusLabels[facility.status]}
-        </span>
-        {facility.verified && (
+        <div className="absolute top-3 right-3 flex gap-2">
+          {facility.isActive ? (
+            <span className="px-3 py-1 rounded-full text-xs font-medium bg-green-100 text-green-700">نشطة</span>
+          ) : (
+            <span className="px-3 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-700">غير نشطة</span>
+          )}
+          {facility.isFeatured && (
+            <span className="px-3 py-1 rounded-full text-xs font-medium bg-amber-100 text-amber-700">مميزة</span>
+          )}
+        </div>
+        {facility.isVerified && (
           <div className="absolute top-3 left-3 bg-blue-500 text-white p-1.5 rounded-full">
             <CheckCircle2 className="w-4 h-4" />
           </div>
@@ -143,44 +135,32 @@ function FacilityCard({ facility, onApprove, onReject, onView }: {
       
       <div className="p-4">
         <h3 className="font-bold text-[#1A1A1A] mb-1">{facility.name}</h3>
-        <p className="text-sm text-gray-500 mb-3">{facility.category}</p>
+        <p className="text-sm text-gray-500 mb-3 line-clamp-2">{facility.shortDescription || facility.description || 'لا يوجد وصف'}</p>
         
         <div className="space-y-2 mb-4">
           <div className="flex items-center gap-2 text-sm text-gray-500">
             <MapPin className="w-4 h-4" />
-            <span>{facility.location}</span>
+            <span>{facility.city || 'غير محدد'}</span>
           </div>
           <div className="flex items-center gap-2 text-sm text-gray-500">
             <Phone className="w-4 h-4" />
-            <span dir="ltr">{facility.phone}</span>
+            <span dir="ltr">{facility.phone || 'غير محدد'}</span>
           </div>
           <div className="flex items-center gap-2 text-sm text-gray-500">
             <Star className="w-4 h-4 text-amber-500" />
-            <span>{toArabicNumber(facility.rating)} ({toArabicNumber(facility.reviews)} تقييم)</span>
+            <span>{toArabicNumber(facility.rating || 0)} ({toArabicNumber(facility.totalReviews || 0)} تقييم)</span>
           </div>
           <div className="flex items-center gap-2 text-sm text-gray-500">
             <Clock className="w-4 h-4" />
-            <span>انضم في {facility.joinDate}</span>
+            <span>انضم في {facility.createdAt ? new Date(facility.createdAt).toLocaleDateString('ar-SA') : 'غير محدد'}</span>
           </div>
         </div>
 
         <div className="flex items-center gap-2">
           <Button onClick={onView} variant="outline" size="sm" className="flex-1 rounded-lg">
             <Eye className="w-4 h-4 ml-1" />
-            عرض
+            عرض التفاصيل
           </Button>
-          {facility.status === 'pending' && (
-            <>
-              <Button onClick={onApprove} size="sm" className="flex-1 bg-green-600 hover:bg-green-700 rounded-lg">
-                <CheckCircle2 className="w-4 h-4 ml-1" />
-                قبول
-              </Button>
-              <Button onClick={onReject} size="sm" variant="outline" className="flex-1 text-red-600 border-red-200 rounded-lg">
-                <XCircle className="w-4 h-4 ml-1" />
-                رفض
-              </Button>
-            </>
-          )}
         </div>
       </div>
     </div>
@@ -193,36 +173,32 @@ export default function AdminFacilitiesManagement() {
   const [selectedStatus, setSelectedStatus] = useState("all");
   const [, navigate] = useLocation();
   
-  const [facilities, setFacilities] = useState([
-    { id: 1, name: 'قاعة الفرح للاحتفالات', category: 'قاعات أفراح', location: 'الرياض - حي النخيل', phone: '+966 50 123 4567', rating: 4.8, reviews: 156, status: 'pending', joinDate: '٢٠ يناير ٢٠٢٦', verified: false },
-    { id: 2, name: 'استوديو النجوم للتصوير', category: 'تصوير', location: 'جدة - حي الروضة', phone: '+966 55 987 6543', rating: 4.9, reviews: 89, status: 'approved', joinDate: '١٥ يناير ٢٠٢٦', verified: true },
-    { id: 3, name: 'تنسيقات الورد', category: 'تنسيق زهور', location: 'الدمام - حي الفيصلية', phone: '+966 54 456 7890', rating: 4.7, reviews: 67, status: 'pending', joinDate: '١٠ يناير ٢٠٢٦', verified: false },
-    { id: 4, name: 'قاعة السعادة', category: 'قاعات أفراح', location: 'الرياض - حي العليا', phone: '+966 56 321 0987', rating: 4.5, reviews: 234, status: 'approved', joinDate: '٥ يناير ٢٠٢٦', verified: true },
-    { id: 5, name: 'كيك الأحلام', category: 'حلويات', location: 'جدة - حي السلامة', phone: '+966 59 654 3210', rating: 4.6, reviews: 45, status: 'rejected', joinDate: '١ يناير ٢٠٢٦', verified: false },
-    { id: 6, name: 'ديكورات الفخامة', category: 'ديكور', location: 'الرياض - حي الملقا', phone: '+966 58 789 0123', rating: 4.4, reviews: 78, status: 'suspended', joinDate: '٢٥ ديسمبر ٢٠٢٥', verified: false },
-  ]);
-
-  const filteredFacilities = facilities.filter(f => {
-    const matchesSearch = f.name.includes(searchQuery) || f.category.includes(searchQuery) || f.location.includes(searchQuery);
-    const matchesStatus = selectedStatus === 'all' || f.status === selectedStatus;
-    return matchesSearch && matchesStatus;
+  // جلب المنشآت من قاعدة البيانات
+  const { data: facilitiesData, isLoading, refetch } = trpc.facilities.getAll.useQuery({
+    search: searchQuery || undefined,
+    featured: selectedStatus === 'featured' ? true : undefined,
+    verified: selectedStatus === 'verified' ? true : undefined,
+    limit: 100,
+    offset: 0,
   });
 
-  const handleApprove = (id: number) => {
-    setFacilities(prev => prev.map(f => f.id === id ? { ...f, status: 'approved' } : f));
-    toast.success('تم قبول المنشأة بنجاح');
-  };
-
-  const handleReject = (id: number) => {
-    setFacilities(prev => prev.map(f => f.id === id ? { ...f, status: 'rejected' } : f));
-    toast.error('تم رفض المنشأة');
-  };
+  const facilities = facilitiesData?.facilities || [];
+  
+  // فلترة إضافية حسب الحالة
+  const filteredFacilities = facilities.filter((f: any) => {
+    if (selectedStatus === 'all') return true;
+    if (selectedStatus === 'active') return f.isActive;
+    if (selectedStatus === 'inactive') return !f.isActive;
+    if (selectedStatus === 'featured') return f.isFeatured;
+    if (selectedStatus === 'verified') return f.isVerified;
+    return true;
+  });
 
   const stats = {
-    total: facilities.length,
-    pending: facilities.filter(f => f.status === 'pending').length,
-    approved: facilities.filter(f => f.status === 'approved').length,
-    rejected: facilities.filter(f => f.status === 'rejected').length,
+    total: facilitiesData?.total || 0,
+    active: facilities.filter((f: any) => f.isActive).length,
+    featured: facilities.filter((f: any) => f.isFeatured).length,
+    verified: facilities.filter((f: any) => f.isVerified).length,
   };
 
   return (
@@ -254,41 +230,40 @@ export default function AdminFacilitiesManagement() {
               <div className="text-sm text-gray-500">إجمالي المنشآت</div>
             </div>
             <div className="bg-white rounded-xl p-4 shadow-sm">
-              <div className="text-2xl font-bold text-amber-600">{toArabicNumber(stats.pending)}</div>
-              <div className="text-sm text-gray-500">بانتظار الموافقة</div>
+              <div className="text-2xl font-bold text-green-600">{toArabicNumber(stats.active)}</div>
+              <div className="text-sm text-gray-500">منشآت نشطة</div>
             </div>
             <div className="bg-white rounded-xl p-4 shadow-sm">
-              <div className="text-2xl font-bold text-green-600">{toArabicNumber(stats.approved)}</div>
-              <div className="text-sm text-gray-500">موافق عليها</div>
+              <div className="text-2xl font-bold text-amber-600">{toArabicNumber(stats.featured)}</div>
+              <div className="text-sm text-gray-500">منشآت مميزة</div>
             </div>
             <div className="bg-white rounded-xl p-4 shadow-sm">
-              <div className="text-2xl font-bold text-red-600">{toArabicNumber(stats.rejected)}</div>
-              <div className="text-sm text-gray-500">مرفوضة</div>
+              <div className="text-2xl font-bold text-blue-600">{toArabicNumber(stats.verified)}</div>
+              <div className="text-sm text-gray-500">منشآت موثقة</div>
             </div>
           </div>
 
-          {/* البحث والفلاتر */}
+          {/* البحث والفلترة */}
           <div className="bg-white rounded-xl p-4 shadow-sm">
             <div className="flex flex-col md:flex-row gap-4">
               <div className="relative flex-1">
                 <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
                 <Input
-                  placeholder="بحث بالاسم أو الفئة أو الموقع..."
+                  placeholder="البحث عن منشأة..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="pr-10 bg-gray-50 border-0 rounded-xl"
+                  className="pr-10 rounded-lg"
                 />
               </div>
-              <div className="flex gap-2 overflow-x-auto">
+              <div className="flex gap-2 overflow-x-auto pb-2 md:pb-0">
                 {facilityStatuses.map((status) => (
                   <button
                     key={status.id}
                     onClick={() => setSelectedStatus(status.id)}
-                    className={`px-4 py-2 rounded-xl text-sm font-medium whitespace-nowrap transition-all ${
-                      selectedStatus === status.id 
+                    className={`px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors
+                      ${selectedStatus === status.id 
                         ? 'bg-[#8B1538] text-white' 
-                        : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-                    }`}
+                        : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}`}
                   >
                     {status.label}
                   </button>
@@ -298,22 +273,25 @@ export default function AdminFacilitiesManagement() {
           </div>
 
           {/* قائمة المنشآت */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {filteredFacilities.map((facility) => (
-              <FacilityCard 
-                key={facility.id} 
-                facility={facility}
-                onApprove={() => handleApprove(facility.id)}
-                onReject={() => handleReject(facility.id)}
-                onView={() => navigate(`/admin/facilities/${facility.id}`)}
-              />
-            ))}
-          </div>
-
-          {filteredFacilities.length === 0 && (
-            <div className="text-center py-12 bg-white rounded-xl">
-              <Building2 className="w-16 h-16 mx-auto text-gray-300 mb-4" />
-              <p className="text-gray-500">لا توجد منشآت مطابقة للبحث</p>
+          {isLoading ? (
+            <div className="flex items-center justify-center py-12">
+              <Loader2 className="w-8 h-8 animate-spin text-[#8B1538]" />
+            </div>
+          ) : filteredFacilities.length === 0 ? (
+            <div className="bg-white rounded-xl p-12 text-center shadow-sm">
+              <Building2 className="w-16 h-16 mx-auto mb-4 text-gray-300" />
+              <h3 className="text-lg font-bold text-gray-900 mb-2">لا توجد منشآت</h3>
+              <p className="text-gray-500">لم يتم العثور على منشآت تطابق معايير البحث</p>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {filteredFacilities.map((facility: any) => (
+                <FacilityCard
+                  key={facility.id}
+                  facility={facility}
+                  onView={() => navigate(`/vendor/${facility.slug || facility.id}`)}
+                />
+              ))}
             </div>
           )}
         </main>

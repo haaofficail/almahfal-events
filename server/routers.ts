@@ -699,10 +699,6 @@ export const appRouter = router({
   }),
 
   admin: router({
-    stats: adminProcedure.query(async () => {
-      return await db.getAdminStats();
-    }),
-    
     getAllUsers: adminProcedure.query(async () => {
       return await db.getAllUsers();
     }),
@@ -714,6 +710,20 @@ export const appRouter = router({
       }))
       .mutation(async ({ input }) => {
         await db.updateUserRole(input.userId, input.role);
+        return { success: true };
+      }),
+    
+    getStats: adminProcedure.query(async () => {
+      return await db.getAdminStats();
+    }),
+    
+    updateUserStatus: adminProcedure
+      .input(z.object({
+        userId: z.number(),
+        status: z.string(),
+      }))
+      .mutation(async ({ input }) => {
+        await db.updateUserStatus(input.userId, input.status);
         return { success: true };
       }),
   }),

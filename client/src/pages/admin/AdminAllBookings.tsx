@@ -1,15 +1,25 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { Link, useLocation } from "wouter";
 import { useAuth } from "@/_core/hooks/useAuth";
+import { trpc } from "@/lib/trpc";
 import { 
   LayoutDashboard, Users, Building2, Calendar, 
   CreditCard, BarChart3, Settings, Search,
   Menu, X, LogOut, Eye, CheckCircle2, XCircle,
-  Clock, AlertCircle, Download
+  Clock, AlertCircle, Download, Loader2
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { toArabicNumber } from "@/lib/arabicNumbers";
+import { toast } from "sonner";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 
 // القائمة الجانبية
 const sidebarItems = [
@@ -96,29 +106,71 @@ export default function AdminAllBookings() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedStatus, setSelectedStatus] = useState("all");
+  const [selectedBooking, setSelectedBooking] = useState<any>(null);
+  const [showStatusDialog, setShowStatusDialog] = useState(false);
+  const [newStatus, setNewStatus] = useState<string>("");
   
-  const bookings = [
-    { id: 10001, customer: 'أحمد محمد', facility: 'قاعة الفرح', service: 'حفل زفاف', date: '٢٨ يناير ٢٠٢٦', time: '٦:٠٠ م', amount: 15000, status: 'pending' },
-    { id: 10002, customer: 'سارة علي', facility: 'استوديو النجوم', service: 'تصوير', date: '٣٠ يناير ٢٠٢٦', time: '١٠:٠٠ ص', amount: 3500, status: 'confirmed' },
-    { id: 10003, customer: 'خالد عبدالله', facility: 'تنسيقات الورد', service: 'تنسيق زهور', date: '٢٥ يناير ٢٠٢٦', time: '٢:٠٠ م', amount: 1200, status: 'completed' },
-    { id: 10004, customer: 'نورة سعد', facility: 'قاعة السعادة', service: 'حفل تخرج', date: '١ فبراير ٢٠٢٦', time: '٤:٠٠ م', amount: 8000, status: 'confirmed' },
-    { id: 10005, customer: 'محمد فهد', facility: 'كيك الأحلام', service: 'كيك مناسبات', date: '٢٠ يناير ٢٠٢٦', time: '١٢:٠٠ م', amount: 500, status: 'cancelled' },
-    { id: 10006, customer: 'فاطمة أحمد', facility: 'ديكورات الفخامة', service: 'ديكور حفل', date: '٢٦ يناير ٢٠٢٦', time: '٩:٠٠ ص', amount: 4500, status: 'completed' },
-  ];
-
-  const filteredBookings = bookings.filter(b => {
-    const matchesSearch = b.customer.includes(searchQuery) || b.facility.includes(searchQuery) || b.id.toString().includes(searchQuery);
-    const matchesStatus = selectedStatus === 'all' || b.status === selectedStatus;
-    return matchesSearch && matchesStatus;
+  // جلب جميع الحجوزات من قاعدة البيانات
+  const { data: allBookings, isLoading, refetch } = trpc.bookings.listAll.useQuery();
+  
+  // جلب جميع المستخدمين للحصول على أسماء العملاء
+  const { data: allUsers } = trpc.admin.getAllUsers.useQuery();
+  
+  // جلب جميع الخدمات للحصول على أسماء الخدمات
+  const { data: allServices } = trpc.services.list.useQuery({});
+  
+  // mutation لتحديث حالة الحجز
+  const updateStatusMutation = trpc.bookings.updateStatus.useMutation({
+    onSuccess: () => {
+      toast.success("تم تحديث حالة الحجز بنجاح");
+      refetch();
+      setShowStatusDialog(false);
+    },
+    onError: (error) => {
+      toast.error(error.message || "فشل تحديث حالة الحجز");
+    },
   });
+  
+  // دمج البيانات مع أسماء العملاء والخدمات
+  const enrichedBookings = useMemo(() => {
+    if (!allBookings) return [];
+    
+    return allBookings.map((booking: any) => {
+      const customer = allUsers?.find((u: any) => u.id === booking.userId);
+      const service = allServices?.find((s: any) => s.id === booking.serviceId);
+      
+      return {
+        ...booking,
+        customerName: customer?.name || 'عميل غير معروف',
+        customerPhone: customer?.phone || '',
+        serviceName: service?.title || 'خدمة غير معروفة',
+        facilityName: service?.supplierName || 'منشأة غير معروفة',
+      };
+    });
+  }, [allBookings, allUsers, allServices]);
 
-  const stats = {
-    total: bookings.length,
-    pending: bookings.filter(b => b.status === 'pending').length,
-    confirmed: bookings.filter(b => b.status === 'confirmed').length,
-    completed: bookings.filter(b => b.status === 'completed').length,
-    totalAmount: bookings.filter(b => b.status !== 'cancelled').reduce((sum, b) => sum + b.amount, 0),
-  };
+  const filteredBookings = useMemo(() => {
+    return enrichedBookings.filter((b: any) => {
+      const matchesSearch = 
+        b.customerName?.toLowerCase().includes(searchQuery.toLowerCase()) || 
+        b.facilityName?.toLowerCase().includes(searchQuery.toLowerCase()) || 
+        b.id?.toString().includes(searchQuery);
+      const matchesStatus = selectedStatus === 'all' || b.status === selectedStatus;
+      return matchesSearch && matchesStatus;
+    });
+  }, [enrichedBookings, searchQuery, selectedStatus]);
+
+  const stats = useMemo(() => {
+    const total = enrichedBookings.length;
+    const pending = enrichedBookings.filter((b: any) => b.status === 'pending').length;
+    const confirmed = enrichedBookings.filter((b: any) => b.status === 'confirmed').length;
+    const completed = enrichedBookings.filter((b: any) => b.status === 'completed').length;
+    const totalAmount = enrichedBookings
+      .filter((b: any) => b.status !== 'cancelled')
+      .reduce((sum: number, b: any) => sum + parseFloat(b.totalPrice || '0'), 0);
+    
+    return { total, pending, confirmed, completed, totalAmount };
+  }, [enrichedBookings]);
 
   const getStatusStyle = (status: string) => {
     const s = bookingStatuses.find(bs => bs.id === status);
@@ -128,6 +180,34 @@ export default function AdminAllBookings() {
   const getStatusLabel = (status: string) => {
     const s = bookingStatuses.find(bs => bs.id === status);
     return s?.label || status;
+  };
+  
+  const formatDate = (timestamp: number | string | null) => {
+    if (!timestamp) return '-';
+    const date = new Date(Number(timestamp));
+    return date.toLocaleDateString('ar-SA', { 
+      year: 'numeric', 
+      month: 'short', 
+      day: 'numeric' 
+    });
+  };
+  
+  const formatTime = (timestamp: number | string | null) => {
+    if (!timestamp) return '';
+    const date = new Date(Number(timestamp));
+    return date.toLocaleTimeString('ar-SA', { 
+      hour: '2-digit', 
+      minute: '2-digit' 
+    });
+  };
+  
+  const handleUpdateStatus = () => {
+    if (!selectedBooking || !newStatus) return;
+    
+    updateStatusMutation.mutate({
+      id: selectedBooking.id,
+      status: newStatus as any,
+    });
   };
 
   return (
@@ -175,7 +255,7 @@ export default function AdminAllBookings() {
               <div className="text-sm text-gray-500">مكتمل</div>
             </div>
             <div className="bg-white rounded-xl p-4 shadow-sm">
-              <div className="text-2xl font-bold text-[#8B1538]">{toArabicNumber(stats.totalAmount)}</div>
+              <div className="text-2xl font-bold text-[#8B1538]">{toArabicNumber(Math.round(stats.totalAmount).toLocaleString())}</div>
               <div className="text-sm text-gray-500">إجمالي المبالغ (ر.س)</div>
             </div>
           </div>
@@ -212,49 +292,68 @@ export default function AdminAllBookings() {
 
           {/* جدول الحجوزات */}
           <div className="bg-white rounded-xl shadow-sm overflow-hidden">
-            <div className="overflow-x-auto">
-              <table className="w-full">
-                <thead className="bg-gray-50">
-                  <tr>
-                    <th className="text-right py-4 px-4 font-medium text-gray-600">رقم الحجز</th>
-                    <th className="text-right py-4 px-4 font-medium text-gray-600">العميل</th>
-                    <th className="text-right py-4 px-4 font-medium text-gray-600">المنشأة</th>
-                    <th className="text-right py-4 px-4 font-medium text-gray-600">الخدمة</th>
-                    <th className="text-right py-4 px-4 font-medium text-gray-600">التاريخ</th>
-                    <th className="text-right py-4 px-4 font-medium text-gray-600">المبلغ</th>
-                    <th className="text-right py-4 px-4 font-medium text-gray-600">الحالة</th>
-                    <th className="text-right py-4 px-4 font-medium text-gray-600">إجراءات</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {filteredBookings.map((booking) => (
-                    <tr key={booking.id} className="border-b border-gray-100 hover:bg-gray-50">
-                      <td className="py-4 px-4 font-medium text-[#8B1538]">#{toArabicNumber(booking.id)}</td>
-                      <td className="py-4 px-4 text-[#1A1A1A]">{booking.customer}</td>
-                      <td className="py-4 px-4 text-gray-600">{booking.facility}</td>
-                      <td className="py-4 px-4 text-gray-600">{booking.service}</td>
-                      <td className="py-4 px-4 text-gray-500">
-                        <div>{booking.date}</div>
-                        <div className="text-xs">{booking.time}</div>
-                      </td>
-                      <td className="py-4 px-4 font-medium text-[#1A1A1A]">{toArabicNumber(booking.amount)} ر.س</td>
-                      <td className="py-4 px-4">
-                        <span className={`px-3 py-1 rounded-full text-xs font-medium ${getStatusStyle(booking.status)}`}>
-                          {getStatusLabel(booking.status)}
-                        </span>
-                      </td>
-                      <td className="py-4 px-4">
-                        <Button variant="ghost" size="sm" className="rounded-lg">
-                          <Eye className="w-4 h-4" />
-                        </Button>
-                      </td>
+            {isLoading ? (
+              <div className="flex items-center justify-center py-20">
+                <Loader2 className="w-8 h-8 animate-spin text-[#8B1538]" />
+              </div>
+            ) : (
+              <div className="overflow-x-auto">
+                <table className="w-full">
+                  <thead className="bg-gray-50">
+                    <tr>
+                      <th className="text-right py-4 px-4 font-medium text-gray-600">رقم الحجز</th>
+                      <th className="text-right py-4 px-4 font-medium text-gray-600">العميل</th>
+                      <th className="text-right py-4 px-4 font-medium text-gray-600">المنشأة</th>
+                      <th className="text-right py-4 px-4 font-medium text-gray-600">الخدمة</th>
+                      <th className="text-right py-4 px-4 font-medium text-gray-600">التاريخ</th>
+                      <th className="text-right py-4 px-4 font-medium text-gray-600">المبلغ</th>
+                      <th className="text-right py-4 px-4 font-medium text-gray-600">الحالة</th>
+                      <th className="text-right py-4 px-4 font-medium text-gray-600">إجراءات</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                  </thead>
+                  <tbody>
+                    {filteredBookings.map((booking: any) => (
+                      <tr key={booking.id} className="border-b border-gray-100 hover:bg-gray-50">
+                        <td className="py-4 px-4 font-medium text-[#8B1538]">#{toArabicNumber(booking.id)}</td>
+                        <td className="py-4 px-4 text-[#1A1A1A]">{booking.customerName}</td>
+                        <td className="py-4 px-4 text-gray-600">{booking.facilityName}</td>
+                        <td className="py-4 px-4 text-gray-600">{booking.serviceName}</td>
+                        <td className="py-4 px-4 text-gray-500">
+                          <div>{formatDate(booking.startDate)}</div>
+                          <div className="text-xs">{formatTime(booking.startDate)}</div>
+                        </td>
+                        <td className="py-4 px-4 font-medium text-[#1A1A1A]">
+                          {toArabicNumber(Math.round(parseFloat(booking.totalPrice || '0')).toLocaleString())} ر.س
+                        </td>
+                        <td className="py-4 px-4">
+                          <span className={`px-3 py-1 rounded-full text-xs font-medium ${getStatusStyle(booking.status)}`}>
+                            {getStatusLabel(booking.status)}
+                          </span>
+                        </td>
+                        <td className="py-4 px-4">
+                          <div className="flex gap-2">
+                            <Button 
+                              variant="ghost" 
+                              size="sm" 
+                              className="rounded-lg"
+                              onClick={() => {
+                                setSelectedBooking(booking);
+                                setNewStatus(booking.status);
+                                setShowStatusDialog(true);
+                              }}
+                            >
+                              <Eye className="w-4 h-4" />
+                            </Button>
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
 
-            {filteredBookings.length === 0 && (
+            {!isLoading && filteredBookings.length === 0 && (
               <div className="text-center py-12">
                 <Calendar className="w-16 h-16 mx-auto text-gray-300 mb-4" />
                 <p className="text-gray-500">لا توجد حجوزات مطابقة للبحث</p>
@@ -263,6 +362,76 @@ export default function AdminAllBookings() {
           </div>
         </main>
       </div>
+      
+      {/* Dialog لتحديث حالة الحجز */}
+      <Dialog open={showStatusDialog} onOpenChange={setShowStatusDialog}>
+        <DialogContent className="sm:max-w-md" dir="rtl">
+          <DialogHeader>
+            <DialogTitle>تفاصيل الحجز #{selectedBooking?.id}</DialogTitle>
+            <DialogDescription>
+              يمكنك تحديث حالة الحجز من هنا
+            </DialogDescription>
+          </DialogHeader>
+          
+          {selectedBooking && (
+            <div className="space-y-4">
+              <div className="grid grid-cols-2 gap-4 text-sm">
+                <div>
+                  <span className="text-gray-500">العميل:</span>
+                  <p className="font-medium">{selectedBooking.customerName}</p>
+                </div>
+                <div>
+                  <span className="text-gray-500">الخدمة:</span>
+                  <p className="font-medium">{selectedBooking.serviceName}</p>
+                </div>
+                <div>
+                  <span className="text-gray-500">التاريخ:</span>
+                  <p className="font-medium">{formatDate(selectedBooking.startDate)}</p>
+                </div>
+                <div>
+                  <span className="text-gray-500">المبلغ:</span>
+                  <p className="font-medium">{toArabicNumber(Math.round(parseFloat(selectedBooking.totalPrice || '0')))} ر.س</p>
+                </div>
+              </div>
+              
+              <div>
+                <label className="text-sm text-gray-500 mb-2 block">تحديث الحالة:</label>
+                <div className="flex gap-2 flex-wrap">
+                  {bookingStatuses.filter(s => s.id !== 'all').map((status) => (
+                    <button
+                      key={status.id}
+                      onClick={() => setNewStatus(status.id)}
+                      className={`px-4 py-2 rounded-xl text-sm font-medium transition-all ${
+                        newStatus === status.id 
+                          ? 'bg-[#8B1538] text-white' 
+                          : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                      }`}
+                    >
+                      {status.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
+          
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setShowStatusDialog(false)}>
+              إلغاء
+            </Button>
+            <Button 
+              onClick={handleUpdateStatus}
+              disabled={updateStatusMutation.isPending || newStatus === selectedBooking?.status}
+              className="bg-[#8B1538] hover:bg-[#6B0F2B]"
+            >
+              {updateStatusMutation.isPending ? (
+                <Loader2 className="w-4 h-4 animate-spin ml-2" />
+              ) : null}
+              حفظ التغييرات
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

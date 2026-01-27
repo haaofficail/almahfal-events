@@ -979,15 +979,22 @@ function IntegrationsTab({ integrations, onRefetch }: {
                       size="sm"
                       onClick={() => {
                         if (active) {
-                          // فتح إعدادات التكامل
-                          toast.info("قريباً: إعدادات التكامل");
+                          // حذف التكامل
+                          if (confirm('هل تريد إلغاء ربط ' + integration.label + '؟')) {
+                            deleteIntegration.mutate({ id: active.id });
+                          }
                         } else {
                           // ربط التكامل
-                          toast.info("قريباً: ربط التكامل");
+                          upsertIntegration.mutate({
+                            integrationType: integration.value as any,
+                            integrationName: integration.label,
+                            isActive: true,
+                          });
                         }
                       }}
+                      disabled={upsertIntegration.isPending || deleteIntegration.isPending}
                     >
-                      {active ? "إعدادات" : "ربط"}
+                      {active ? "إلغاء الربط" : "ربط"}
                       <ChevronRight className="w-4 h-4 mr-1" />
                     </Button>
                   </div>
