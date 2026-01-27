@@ -1,0 +1,70 @@
+{
+  "query": "SELECT id, phone, name, role FROM users ORDER BY id DESC LIMIT 10;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute SELECT id, phone, name, role FROM users ORDER BY id DESC LIMIT 10;",
+  "rows": [
+    {
+      "id": "570161",
+      "phone": "966500000000",
+      "name": "مستخدم تجريبي",
+      "role": "user"
+    },
+    {
+      "id": "570160",
+      "phone": "966500000001",
+      "name": "مورد تجريبي",
+      "role": "provider"
+    },
+    {
+      "id": "570159",
+      "phone": "966555555555",
+      "name": "مدير النظام",
+      "role": "admin"
+    },
+    {
+      "id": "540251",
+      "phone": "966500000006",
+      "name": "سارة العميلة",
+      "role": "user"
+    },
+    {
+      "id": "540250",
+      "phone": "966500000005",
+      "name": "أحمد العميل",
+      "role": "user"
+    },
+    {
+      "id": "540249",
+      "phone": "966500000004",
+      "name": "مطابخ الضيافة",
+      "role": "provider"
+    },
+    {
+      "id": "540248",
+      "phone": "966500000003",
+      "name": "استوديو الذكريات",
+      "role": "provider"
+    },
+    {
+      "id": "540247",
+      "phone": "966500000002",
+      "name": "قصر الأفراح الملكي",
+      "role": "provider"
+    },
+    {
+      "id": "540246",
+      "phone": "966500000001",
+      "name": "مدير النظام",
+      "role": "admin"
+    },
+    {
+      "id": "330043",
+      "phone": "966578638801",
+      "name": "وفاء الشهراني",
+      "role": "user"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\tphone\tname\trole\n570161\t966500000000\tمستخدم تجريبي\tuser\n570160\t966500000001\tمورد تجريبي\tprovider\n570159\t966555555555\tمدير النظام\tadmin\n540251\t966500000006\tسارة العميلة\tuser\n540250\t966500000005\tأحمد العميل\tuser\n540249\t966500000004\tمطابخ الضيافة\tprovider\n540248\t966500000003\tاستوديو الذكريات\tprovider\n540247\t966500000002\tقصر الأفراح الملكي\tprovider\n540246\t966500000001\tمدير النظام\tadmin\n330043\t966578638801\tوفاء الشهراني\tuser\n",
+  "stderr": "",
+  "execution_time_ms": 1511
+}

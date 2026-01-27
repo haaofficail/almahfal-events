@@ -37,7 +37,7 @@ export default function Login() {
         break;
       case 'provider':
         toast.success('مرحباً بك مقدم الخدمة');
-        setLocation('/vendor/dashboard');
+        setLocation('/vendor');
         break;
       default:
         toast.success('تم تسجيل الدخول بنجاح');
