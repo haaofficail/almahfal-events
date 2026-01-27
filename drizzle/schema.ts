@@ -1528,9 +1528,15 @@ export const marketplaceOffers = mysqlTable("marketplace_offers", {
   currentRedemptions: int("current_redemptions").default(0),
   terms: text("terms"), // الشروط والأحكام
   images: text("images"), // JSON: قائمة الصور
+  imageUrl: text("image_url"), // صورة العرض الرئيسية
   isActive: boolean("is_active").default(true).notNull(),
   isFeatured: boolean("is_featured").default(false),
   viewCount: int("view_count").default(0),
+  // حالة الموافقة من الأدمن
+  status: mysqlEnum("status", ["pending", "approved", "rejected"]).default("pending").notNull(),
+  moderatedBy: int("moderated_by"), // الأدمن الذي راجع العرض
+  moderatedAt: timestamp("moderated_at"), // تاريخ المراجعة
+  rejectionReason: text("rejection_reason"), // سبب الرفض
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
 });

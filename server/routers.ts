@@ -48,9 +48,9 @@ import { adminReportsRouter } from "./routers-admin-reports";
 import { adminFinanceAdvancedRouter } from "./routers-admin-finance";
 import { adminSettingsRouter } from "./routers-admin-settings";
 import { adminReviewsRouter } from "./routers-admin-reviews";
+import { offersRouter } from "./routers-offers";
 import { adminNotificationsRouter } from "./routers-admin-notifications";
 import { adminActivityRouter } from "./routers-admin-activity";
-import { offersRouter } from "./routers-offers";
 
 // Admin procedure - يتحقق من أن المستخدم مسؤول
 const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
@@ -769,6 +769,9 @@ export const appRouter = router({
   // Reviews router
   reviews: reviewsRouter,
 
+  // Offers router - نظام العروض الخاصة
+  offers: offersRouter,
+
   // Locations router (مناطق ومدن السعودية)
   locations: locationsRouter,
 
@@ -807,9 +810,6 @@ export const appRouter = router({
   adminNotifications: adminNotificationsRouter,
   // سجل النشاط والأمان
   adminActivity: adminActivityRouter,
-  
-  // العروض الخاصة
-  offers: offersRouter,
 });
 
 export type AppRouter = typeof appRouter;

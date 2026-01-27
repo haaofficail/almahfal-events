@@ -1,0 +1,9 @@
+{
+  "query": "ALTER TABLE reviews ADD COLUMN IF NOT EXISTS facilityId INT; ALTER TABLE reviews ADD COLUMN IF NOT EXISTS responseAt TIMESTAMP; ALTER TABLE reviews ADD COLUMN IF NOT EXISTS status ENUM('pending', 'approved', 'rejected') DEFAULT 'pending'; ALTER TABLE reviews ADD COLUMN IF NOT EXISTS moderatedBy INT; ALTER TABLE reviews ADD COLUMN IF NOT EXISTS moderatedAt TIMESTAMP; ALTER TABLE reviews ADD COLUMN IF NOT EXISTS rejectionReason TEXT; ALTER TABLE reviews ADD COLUMN IF NOT EXISTS isVerifiedPurchase BOOLEAN DEFAULT FALSE; ALTER TABLE reviews ADD COLUMN IF NOT EXISTS helpfulCount INT DEFAULT 0; ALTER TABLE reviews ADD COLUMN IF NOT EXISTS reportCount INT DEFAULT 0;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute ALTER TABLE reviews ADD COLUMN IF NOT EXISTS facilityId INT; ALTER TABLE reviews ADD COLUMN IF NOT EXISTS responseAt TIMESTAMP; ALTER TABLE reviews ADD COLUMN IF NOT EXISTS status ENUM('pending', 'approved', 'rejected') DEFAULT 'pending'; ALTER TABLE reviews ADD COLUMN IF NOT EXISTS moderatedBy INT; ALTER TABLE reviews ADD COLUMN IF NOT EXISTS moderatedAt TIMESTAMP; ALTER TABLE reviews ADD COLUMN IF NOT EXISTS rejectionReason TEXT; ALTER TABLE reviews ADD COLUMN IF NOT EXISTS isVerifiedPurchase BOOLEAN DEFAULT FALSE; ALTER TABLE reviews ADD COLUMN IF NOT EXISTS helpfulCount INT DEFAULT 0; ALTER TABLE reviews ADD COLUMN IF NOT EXISTS reportCount INT DEFAULT 0;",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 7037
+}

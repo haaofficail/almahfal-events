@@ -1,341 +1,34 @@
 import { z } from "zod";
-import { publicProcedure, protectedProcedure, router } from "./_core/trpc";
+import { router, publicProcedure, protectedProcedure } from "./_core/trpc";
 import { getDb } from "./db";
-import { marketplaceOffers, facilities, services, users } from "../drizzle/schema";
-import { eq, desc, and, sql, gte, lte, or } from "drizzle-orm";
+import { marketplaceOffers, facilities, users, services } from "../drizzle/schema";
+import { eq, and, desc, gte, sql, or, like } from "drizzle-orm";
 import { TRPCError } from "@trpc/server";
 
+// ============================================
+// Offers Router - نظام العروض الخاصة المتكامل
+// ============================================
+
 export const offersRouter = router({
-  // ============ Public Functions ============
+  // ============================================
+  // APIs للمورد
+  // ============================================
 
-  // Get all active offers (for marketplace)
-  getActive: publicProcedure
-    .input(z.object({
-      limit: z.number().optional().default(20),
-      offset: z.number().optional().default(0),
-      category: z.string().optional(),
-      city: z.string().optional(),
-      minDiscount: z.number().optional(),
-      sortBy: z.enum(["recent", "discount", "popular"]).optional().default("recent"),
-    }))
-    .query(async ({ input }) => {
-      const db = await getDb();
-      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
-
-      const { limit, offset, minDiscount, sortBy } = input;
-      const now = new Date();
-
-      const conditions = [
-        eq(marketplaceOffers.isActive, true),
-        lte(marketplaceOffers.validFrom, now),
-        gte(marketplaceOffers.validUntil, now),
-      ];
-
-      if (minDiscount) {
-        conditions.push(gte(marketplaceOffers.discountPercent, minDiscount));
-      }
-
-      let orderBy;
-      if (sortBy === "discount") {
-        orderBy = desc(marketplaceOffers.discountPercent);
-      } else if (sortBy === "popular") {
-        orderBy = desc(marketplaceOffers.viewCount);
-      } else {
-        orderBy = desc(marketplaceOffers.createdAt);
-      }
-
-      const offers = await db
-        .select({
-          id: marketplaceOffers.id,
-          userId: marketplaceOffers.userId,
-          facilityId: marketplaceOffers.facilityId,
-          serviceId: marketplaceOffers.serviceId,
-          title: marketplaceOffers.title,
-          description: marketplaceOffers.description,
-          originalPrice: marketplaceOffers.originalPrice,
-          discountedPrice: marketplaceOffers.discountedPrice,
-          discountPercent: marketplaceOffers.discountPercent,
-          validFrom: marketplaceOffers.validFrom,
-          validUntil: marketplaceOffers.validUntil,
-          maxRedemptions: marketplaceOffers.maxRedemptions,
-          currentRedemptions: marketplaceOffers.currentRedemptions,
-          terms: marketplaceOffers.terms,
-          images: marketplaceOffers.images,
-          isFeatured: marketplaceOffers.isFeatured,
-          viewCount: marketplaceOffers.viewCount,
-          createdAt: marketplaceOffers.createdAt,
-          facilityName: facilities.name,
-          facilityLogo: facilities.logo,
-          facilityCity: facilities.city,
-        })
-        .from(marketplaceOffers)
-        .leftJoin(facilities, eq(marketplaceOffers.facilityId, facilities.id))
-        .where(and(...conditions))
-        .orderBy(orderBy)
-        .limit(limit)
-        .offset(offset);
-
-      const [{ count }] = await db
-        .select({ count: sql<number>`count(*)` })
-        .from(marketplaceOffers)
-        .where(and(...conditions));
-
-      return {
-        offers,
-        total: count,
-        hasMore: offset + limit < count,
-      };
-    }),
-
-  // Get featured offers (for homepage)
-  getFeatured: publicProcedure
-    .input(z.object({
-      limit: z.number().optional().default(6),
-    }))
-    .query(async ({ input }) => {
-      const db = await getDb();
-      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
-
-      const { limit } = input;
-      const now = new Date();
-
-      const offers = await db
-        .select({
-          id: marketplaceOffers.id,
-          title: marketplaceOffers.title,
-          description: marketplaceOffers.description,
-          originalPrice: marketplaceOffers.originalPrice,
-          discountedPrice: marketplaceOffers.discountedPrice,
-          discountPercent: marketplaceOffers.discountPercent,
-          validUntil: marketplaceOffers.validUntil,
-          images: marketplaceOffers.images,
-          facilityName: facilities.name,
-          facilityLogo: facilities.logo,
-        })
-        .from(marketplaceOffers)
-        .leftJoin(facilities, eq(marketplaceOffers.facilityId, facilities.id))
-        .where(and(
-          eq(marketplaceOffers.isActive, true),
-          eq(marketplaceOffers.isFeatured, true),
-          lte(marketplaceOffers.validFrom, now),
-          gte(marketplaceOffers.validUntil, now),
-        ))
-        .orderBy(desc(marketplaceOffers.createdAt))
-        .limit(limit);
-
-      return offers;
-    }),
-
-  // Get offer by ID
-  getById: publicProcedure
-    .input(z.object({
-      offerId: z.number(),
-    }))
-    .query(async ({ input }) => {
-      const db = await getDb();
-      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
-
-      const { offerId } = input;
-
-      // Increment view count
-      await db
-        .update(marketplaceOffers)
-        .set({ viewCount: sql`${marketplaceOffers.viewCount} + 1` })
-        .where(eq(marketplaceOffers.id, offerId));
-
-      const [offer] = await db
-        .select({
-          id: marketplaceOffers.id,
-          userId: marketplaceOffers.userId,
-          facilityId: marketplaceOffers.facilityId,
-          serviceId: marketplaceOffers.serviceId,
-          title: marketplaceOffers.title,
-          description: marketplaceOffers.description,
-          originalPrice: marketplaceOffers.originalPrice,
-          discountedPrice: marketplaceOffers.discountedPrice,
-          discountPercent: marketplaceOffers.discountPercent,
-          validFrom: marketplaceOffers.validFrom,
-          validUntil: marketplaceOffers.validUntil,
-          maxRedemptions: marketplaceOffers.maxRedemptions,
-          currentRedemptions: marketplaceOffers.currentRedemptions,
-          terms: marketplaceOffers.terms,
-          images: marketplaceOffers.images,
-          isActive: marketplaceOffers.isActive,
-          isFeatured: marketplaceOffers.isFeatured,
-          viewCount: marketplaceOffers.viewCount,
-          createdAt: marketplaceOffers.createdAt,
-          facilityName: facilities.name,
-          facilityLogo: facilities.logo,
-          facilityCity: facilities.city,
-          facilityPhone: facilities.phone,
-          facilitySlug: facilities.slug,
-          serviceName: services.title,
-          servicePrice: services.pricePerDay,
-        })
-        .from(marketplaceOffers)
-        .leftJoin(facilities, eq(marketplaceOffers.facilityId, facilities.id))
-        .leftJoin(services, eq(marketplaceOffers.serviceId, services.id))
-        .where(eq(marketplaceOffers.id, offerId))
-        .limit(1);
-
-      if (!offer) {
-        throw new TRPCError({ code: "NOT_FOUND", message: "العرض غير موجود" });
-      }
-
-      return offer;
-    }),
-
-  // Get offers by facility (for vendor public page)
-  getByFacilityId: publicProcedure
-    .input(z.object({
-      facilityId: z.number(),
-      limit: z.number().optional().default(10),
-    }))
-    .query(async ({ input }) => {
-      const db = await getDb();
-      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
-
-      const { facilityId, limit } = input;
-      const now = new Date();
-
-      const offers = await db
-        .select({
-          id: marketplaceOffers.id,
-          title: marketplaceOffers.title,
-          description: marketplaceOffers.description,
-          originalPrice: marketplaceOffers.originalPrice,
-          discountedPrice: marketplaceOffers.discountedPrice,
-          discountPercent: marketplaceOffers.discountPercent,
-          validFrom: marketplaceOffers.validFrom,
-          validUntil: marketplaceOffers.validUntil,
-          images: marketplaceOffers.images,
-          terms: marketplaceOffers.terms,
-          serviceName: services.title,
-        })
-        .from(marketplaceOffers)
-        .leftJoin(services, eq(marketplaceOffers.serviceId, services.id))
-        .where(and(
-          eq(marketplaceOffers.facilityId, facilityId),
-          eq(marketplaceOffers.isActive, true),
-          lte(marketplaceOffers.validFrom, now),
-          gte(marketplaceOffers.validUntil, now),
-        ))
-        .orderBy(desc(marketplaceOffers.discountPercent))
-        .limit(limit);
-
-      return offers;
-    }),
-
-  // ============ Vendor Functions ============
-
-  // Get vendor's offers
-  getForVendor: protectedProcedure
-    .input(z.object({
-      status: z.enum(["all", "active", "expired", "upcoming"]).optional().default("all"),
-      limit: z.number().optional().default(20),
-      offset: z.number().optional().default(0),
-    }))
-    .query(async ({ input, ctx }) => {
-      const db = await getDb();
-      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
-
-      if (ctx.user.role !== "provider" && ctx.user.role !== "admin") {
-        throw new TRPCError({ code: "FORBIDDEN", message: "صلاحيات المورد مطلوبة" });
-      }
-
-      const { status, limit, offset } = input;
-      const now = new Date();
-
-      const conditions = [eq(marketplaceOffers.userId, ctx.user.id)];
-
-      if (status === "active") {
-        conditions.push(
-          eq(marketplaceOffers.isActive, true),
-          lte(marketplaceOffers.validFrom, now),
-          gte(marketplaceOffers.validUntil, now)
-        );
-      } else if (status === "expired") {
-        conditions.push(lte(marketplaceOffers.validUntil, now));
-      } else if (status === "upcoming") {
-        conditions.push(gte(marketplaceOffers.validFrom, now));
-      }
-
-      const offers = await db
-        .select({
-          id: marketplaceOffers.id,
-          title: marketplaceOffers.title,
-          description: marketplaceOffers.description,
-          originalPrice: marketplaceOffers.originalPrice,
-          discountedPrice: marketplaceOffers.discountedPrice,
-          discountPercent: marketplaceOffers.discountPercent,
-          validFrom: marketplaceOffers.validFrom,
-          validUntil: marketplaceOffers.validUntil,
-          maxRedemptions: marketplaceOffers.maxRedemptions,
-          currentRedemptions: marketplaceOffers.currentRedemptions,
-          isActive: marketplaceOffers.isActive,
-          isFeatured: marketplaceOffers.isFeatured,
-          viewCount: marketplaceOffers.viewCount,
-          createdAt: marketplaceOffers.createdAt,
-          serviceName: services.title,
-        })
-        .from(marketplaceOffers)
-        .leftJoin(services, eq(marketplaceOffers.serviceId, services.id))
-        .where(and(...conditions))
-        .orderBy(desc(marketplaceOffers.createdAt))
-        .limit(limit)
-        .offset(offset);
-
-      const [{ count }] = await db
-        .select({ count: sql<number>`count(*)` })
-        .from(marketplaceOffers)
-        .where(and(...conditions));
-
-      // Get stats
-      const allVendorOffers = await db
-        .select({
-          id: marketplaceOffers.id,
-          isActive: marketplaceOffers.isActive,
-          validFrom: marketplaceOffers.validFrom,
-          validUntil: marketplaceOffers.validUntil,
-          viewCount: marketplaceOffers.viewCount,
-          currentRedemptions: marketplaceOffers.currentRedemptions,
-        })
-        .from(marketplaceOffers)
-        .where(eq(marketplaceOffers.userId, ctx.user.id));
-
-      const stats = {
-        total: allVendorOffers.length,
-        active: allVendorOffers.filter(o => o.isActive && o.validFrom <= now && o.validUntil >= now).length,
-        expired: allVendorOffers.filter(o => o.validUntil < now).length,
-        upcoming: allVendorOffers.filter(o => o.validFrom > now).length,
-        totalViews: allVendorOffers.reduce((sum, o) => sum + (o.viewCount || 0), 0),
-        totalRedemptions: allVendorOffers.reduce((sum, o) => sum + (o.currentRedemptions || 0), 0),
-      };
-
-      return {
-        offers,
-        total: count,
-        hasMore: offset + limit < count,
-        stats,
-      };
-    }),
-
-  // Create a new offer
+  // إنشاء عرض جديد
   create: protectedProcedure
     .input(z.object({
-      serviceId: z.number().optional(),
-      title: z.string().min(5),
+      title: z.string().min(3).max(200),
       description: z.string().optional(),
-      originalPrice: z.number().optional(),
-      discountedPrice: z.number(),
-      discountPercent: z.number().min(1).max(100).optional(),
-      validFrom: z.string(),
-      validUntil: z.string(),
-      maxRedemptions: z.number().optional(),
+      originalPrice: z.number().positive().optional(),
+      discountedPrice: z.number().positive(),
+      discountPercent: z.number().min(0).max(100).optional(),
+      validUntil: z.date(),
+      maxRedemptions: z.number().positive().optional(),
       terms: z.string().optional(),
-      images: z.array(z.string()).optional(),
+      imageUrl: z.string().optional(),
+      serviceId: z.number().optional(),
     }))
-    .mutation(async ({ input, ctx }) => {
+    .mutation(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
 
@@ -343,7 +36,7 @@ export const offersRouter = router({
         throw new TRPCError({ code: "FORBIDDEN", message: "صلاحيات المورد مطلوبة" });
       }
 
-      // Get vendor's facility
+      // الحصول على منشأة المورد
       const [facility] = await db
         .select({ id: facilities.id })
         .from(facilities)
@@ -354,59 +47,58 @@ export const offersRouter = router({
         throw new TRPCError({ code: "BAD_REQUEST", message: "يجب إنشاء منشأة أولاً" });
       }
 
-      // Calculate discount percent if not provided
+      // حساب نسبة الخصم إذا لم تُعطى
       let discountPercent = input.discountPercent;
       if (!discountPercent && input.originalPrice) {
         discountPercent = Math.round(((input.originalPrice - input.discountedPrice) / input.originalPrice) * 100);
       }
 
-      const [offer] = await db.insert(marketplaceOffers).values({
-        userId: ctx.user.id,
-        facilityId: facility.id,
-        serviceId: input.serviceId || null,
-        title: input.title,
-        description: input.description || null,
-        originalPrice: input.originalPrice?.toString() || null,
-        discountedPrice: input.discountedPrice.toString(),
-        discountPercent: discountPercent || null,
-        validFrom: new Date(input.validFrom),
-        validUntil: new Date(input.validUntil),
-        maxRedemptions: input.maxRedemptions || null,
-        terms: input.terms || null,
-        images: input.images ? JSON.stringify(input.images) : null,
-        isActive: true,
-      });
+      const [result] = await db
+        .insert(marketplaceOffers)
+        .values({
+          userId: ctx.user.id,
+          facilityId: facility.id,
+          serviceId: input.serviceId,
+          title: input.title,
+          description: input.description,
+          originalPrice: input.originalPrice?.toString(),
+          discountedPrice: input.discountedPrice.toString(),
+          discountPercent,
+          validFrom: new Date(),
+          validUntil: input.validUntil,
+          maxRedemptions: input.maxRedemptions,
+          terms: input.terms,
+          imageUrl: input.imageUrl,
+          status: "pending", // يحتاج موافقة الأدمن
+        });
 
-      return { success: true, offerId: offer.insertId, message: "تم إنشاء العرض بنجاح" };
+      return { success: true, id: result.insertId, message: "تم إنشاء العرض بنجاح وهو قيد المراجعة" };
     }),
 
-  // Update an offer
+  // تحديث عرض
   update: protectedProcedure
     .input(z.object({
-      offerId: z.number(),
-      title: z.string().min(5).optional(),
+      id: z.number(),
+      title: z.string().min(3).max(200).optional(),
       description: z.string().optional(),
-      originalPrice: z.number().optional(),
-      discountedPrice: z.number().optional(),
-      discountPercent: z.number().min(1).max(100).optional(),
-      validFrom: z.string().optional(),
-      validUntil: z.string().optional(),
-      maxRedemptions: z.number().optional(),
+      originalPrice: z.number().positive().optional(),
+      discountedPrice: z.number().positive().optional(),
+      discountPercent: z.number().min(0).max(100).optional(),
+      validUntil: z.date().optional(),
+      maxRedemptions: z.number().positive().optional(),
       terms: z.string().optional(),
-      images: z.array(z.string()).optional(),
+      imageUrl: z.string().optional(),
       isActive: z.boolean().optional(),
     }))
-    .mutation(async ({ input, ctx }) => {
+    .mutation(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
 
-      const { offerId, ...updateData } = input;
-
-      // Check ownership
+      // التحقق من ملكية العرض
       const [offer] = await db
-        .select({ userId: marketplaceOffers.userId })
+        .select()
         .from(marketplaceOffers)
-        .where(eq(marketplaceOffers.id, offerId))
+        .where(eq(marketplaceOffers.id, input.id))
         .limit(1);
 
       if (!offer) {
@@ -414,46 +106,43 @@ export const offersRouter = router({
       }
 
       if (offer.userId !== ctx.user.id && ctx.user.role !== "admin") {
-        throw new TRPCError({ code: "FORBIDDEN", message: "ليس لديك صلاحية لتعديل هذا العرض" });
+        throw new TRPCError({ code: "FORBIDDEN", message: "لا يمكنك تعديل هذا العرض" });
       }
 
-      const updates: Record<string, unknown> = {};
-      if (updateData.title) updates.title = updateData.title;
-      if (updateData.description !== undefined) updates.description = updateData.description;
-      if (updateData.originalPrice !== undefined) updates.originalPrice = updateData.originalPrice.toString();
-      if (updateData.discountedPrice !== undefined) updates.discountedPrice = updateData.discountedPrice.toString();
-      if (updateData.discountPercent !== undefined) updates.discountPercent = updateData.discountPercent;
-      if (updateData.validFrom) updates.validFrom = new Date(updateData.validFrom);
-      if (updateData.validUntil) updates.validUntil = new Date(updateData.validUntil);
-      if (updateData.maxRedemptions !== undefined) updates.maxRedemptions = updateData.maxRedemptions;
-      if (updateData.terms !== undefined) updates.terms = updateData.terms;
-      if (updateData.images) updates.images = JSON.stringify(updateData.images);
-      if (updateData.isActive !== undefined) updates.isActive = updateData.isActive;
+      const updateData: any = { updatedAt: new Date() };
+      if (input.title) updateData.title = input.title;
+      if (input.description !== undefined) updateData.description = input.description;
+      if (input.originalPrice) updateData.originalPrice = input.originalPrice.toString();
+      if (input.discountedPrice) updateData.discountedPrice = input.discountedPrice.toString();
+      if (input.discountPercent !== undefined) updateData.discountPercent = input.discountPercent;
+      if (input.validUntil) updateData.validUntil = input.validUntil;
+      if (input.maxRedemptions !== undefined) updateData.maxRedemptions = input.maxRedemptions;
+      if (input.terms !== undefined) updateData.terms = input.terms;
+      if (input.imageUrl !== undefined) updateData.imageUrl = input.imageUrl;
+      if (input.isActive !== undefined) updateData.isActive = input.isActive;
+
+      // إعادة العرض للمراجعة عند التعديل
+      updateData.status = "pending";
 
       await db
         .update(marketplaceOffers)
-        .set(updates)
-        .where(eq(marketplaceOffers.id, offerId));
+        .set(updateData)
+        .where(eq(marketplaceOffers.id, input.id));
 
-      return { success: true, message: "تم تحديث العرض بنجاح" };
+      return { success: true, message: "تم تحديث العرض وهو قيد المراجعة" };
     }),
 
-  // Delete an offer
+  // حذف عرض
   delete: protectedProcedure
-    .input(z.object({
-      offerId: z.number(),
-    }))
-    .mutation(async ({ input, ctx }) => {
+    .input(z.object({ id: z.number() }))
+    .mutation(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
 
-      const { offerId } = input;
-
-      // Check ownership
       const [offer] = await db
-        .select({ userId: marketplaceOffers.userId })
+        .select()
         .from(marketplaceOffers)
-        .where(eq(marketplaceOffers.id, offerId))
+        .where(eq(marketplaceOffers.id, input.id))
         .limit(1);
 
       if (!offer) {
@@ -461,85 +150,36 @@ export const offersRouter = router({
       }
 
       if (offer.userId !== ctx.user.id && ctx.user.role !== "admin") {
-        throw new TRPCError({ code: "FORBIDDEN", message: "ليس لديك صلاحية لحذف هذا العرض" });
+        throw new TRPCError({ code: "FORBIDDEN", message: "لا يمكنك حذف هذا العرض" });
       }
 
-      await db.delete(marketplaceOffers).where(eq(marketplaceOffers.id, offerId));
+      await db.delete(marketplaceOffers).where(eq(marketplaceOffers.id, input.id));
 
-      return { success: true, message: "تم حذف العرض بنجاح" };
+      return { success: true, message: "تم حذف العرض" };
     }),
 
-  // Toggle offer status
-  toggleStatus: protectedProcedure
+  // جلب عروض المورد
+  getMyOffers: protectedProcedure
     .input(z.object({
-      offerId: z.number(),
-    }))
-    .mutation(async ({ input, ctx }) => {
+      status: z.enum(["all", "pending", "approved", "rejected"]).optional(),
+      limit: z.number().min(1).max(50).default(20),
+      offset: z.number().min(0).default(0),
+    }).optional())
+    .query(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
 
-      const { offerId } = input;
+      const limit = input?.limit || 20;
+      const offset = input?.offset || 0;
 
-      // Check ownership
-      const [offer] = await db
-        .select({ userId: marketplaceOffers.userId, isActive: marketplaceOffers.isActive })
-        .from(marketplaceOffers)
-        .where(eq(marketplaceOffers.id, offerId))
-        .limit(1);
-
-      if (!offer) {
-        throw new TRPCError({ code: "NOT_FOUND", message: "العرض غير موجود" });
-      }
-
-      if (offer.userId !== ctx.user.id && ctx.user.role !== "admin") {
-        throw new TRPCError({ code: "FORBIDDEN", message: "ليس لديك صلاحية لتعديل هذا العرض" });
-      }
-
-      await db
-        .update(marketplaceOffers)
-        .set({ isActive: !offer.isActive })
-        .where(eq(marketplaceOffers.id, offerId));
-
-      return { success: true, isActive: !offer.isActive };
-    }),
-
-  // ============ Admin Functions ============
-
-  // Get all offers for admin
-  getAllForAdmin: protectedProcedure
-    .input(z.object({
-      status: z.enum(["all", "active", "inactive", "expired"]).optional().default("all"),
-      limit: z.number().optional().default(20),
-      offset: z.number().optional().default(0),
-    }))
-    .query(async ({ input, ctx }) => {
-      const db = await getDb();
-      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
-
-      if (ctx.user.role !== "admin") {
-        throw new TRPCError({ code: "FORBIDDEN", message: "صلاحيات الأدمن مطلوبة" });
-      }
-
-      const { status, limit, offset } = input;
-      const now = new Date();
-
-      const conditions = [];
-      if (status === "active") {
-        conditions.push(
-          eq(marketplaceOffers.isActive, true),
-          lte(marketplaceOffers.validFrom, now),
-          gte(marketplaceOffers.validUntil, now)
-        );
-      } else if (status === "inactive") {
-        conditions.push(eq(marketplaceOffers.isActive, false));
-      } else if (status === "expired") {
-        conditions.push(lte(marketplaceOffers.validUntil, now));
+      const conditions = [eq(marketplaceOffers.userId, ctx.user.id)];
+      if (input?.status && input.status !== "all") {
+        conditions.push(eq(marketplaceOffers.status, input.status));
       }
 
       const offers = await db
         .select({
           id: marketplaceOffers.id,
-          userId: marketplaceOffers.userId,
           title: marketplaceOffers.title,
           description: marketplaceOffers.description,
           originalPrice: marketplaceOffers.originalPrice,
@@ -550,8 +190,83 @@ export const offersRouter = router({
           maxRedemptions: marketplaceOffers.maxRedemptions,
           currentRedemptions: marketplaceOffers.currentRedemptions,
           isActive: marketplaceOffers.isActive,
-          isFeatured: marketplaceOffers.isFeatured,
-          viewCount: marketplaceOffers.viewCount,
+          status: marketplaceOffers.status,
+          rejectionReason: marketplaceOffers.rejectionReason,
+          imageUrl: marketplaceOffers.imageUrl,
+          createdAt: marketplaceOffers.createdAt,
+        })
+        .from(marketplaceOffers)
+        .where(and(...conditions))
+        .orderBy(desc(marketplaceOffers.createdAt))
+        .limit(limit)
+        .offset(offset);
+
+      // إحصائيات
+      const [stats] = await db
+        .select({
+          total: sql<number>`COUNT(*)`,
+          pending: sql<number>`SUM(CASE WHEN status = 'pending' THEN 1 ELSE 0 END)`,
+          approved: sql<number>`SUM(CASE WHEN status = 'approved' THEN 1 ELSE 0 END)`,
+          rejected: sql<number>`SUM(CASE WHEN status = 'rejected' THEN 1 ELSE 0 END)`,
+        })
+        .from(marketplaceOffers)
+        .where(eq(marketplaceOffers.userId, ctx.user.id));
+
+      return {
+        offers,
+        stats: {
+          total: Number(stats?.total || 0),
+          pending: Number(stats?.pending || 0),
+          approved: Number(stats?.approved || 0),
+          rejected: Number(stats?.rejected || 0),
+        },
+        hasMore: offers.length === limit,
+      };
+    }),
+
+  // ============================================
+  // APIs للأدمن
+  // ============================================
+
+  // قائمة جميع العروض للأدمن
+  adminList: protectedProcedure
+    .input(z.object({
+      status: z.enum(["all", "pending", "approved", "rejected"]).optional(),
+      search: z.string().optional(),
+      limit: z.number().min(1).max(100).default(20),
+      offset: z.number().min(0).default(0),
+    }).optional())
+    .query(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
+
+      if (ctx.user.role !== "admin") {
+        throw new TRPCError({ code: "FORBIDDEN", message: "صلاحيات الأدمن مطلوبة" });
+      }
+
+      const limit = input?.limit || 20;
+      const offset = input?.offset || 0;
+
+      const conditions: any[] = [];
+      if (input?.status && input.status !== "all") {
+        conditions.push(eq(marketplaceOffers.status, input.status));
+      }
+      if (input?.search) {
+        conditions.push(like(marketplaceOffers.title, `%${input.search}%`));
+      }
+
+      const offers = await db
+        .select({
+          id: marketplaceOffers.id,
+          title: marketplaceOffers.title,
+          description: marketplaceOffers.description,
+          originalPrice: marketplaceOffers.originalPrice,
+          discountedPrice: marketplaceOffers.discountedPrice,
+          discountPercent: marketplaceOffers.discountPercent,
+          validUntil: marketplaceOffers.validUntil,
+          isActive: marketplaceOffers.isActive,
+          status: marketplaceOffers.status,
+          imageUrl: marketplaceOffers.imageUrl,
           createdAt: marketplaceOffers.createdAt,
           facilityName: facilities.name,
           vendorName: users.name,
@@ -564,24 +279,32 @@ export const offersRouter = router({
         .limit(limit)
         .offset(offset);
 
-      const [{ count }] = await db
-        .select({ count: sql<number>`count(*)` })
-        .from(marketplaceOffers)
-        .where(conditions.length > 0 ? and(...conditions) : undefined);
+      // إحصائيات
+      const [stats] = await db
+        .select({
+          total: sql<number>`COUNT(*)`,
+          pending: sql<number>`SUM(CASE WHEN status = 'pending' THEN 1 ELSE 0 END)`,
+          approved: sql<number>`SUM(CASE WHEN status = 'approved' THEN 1 ELSE 0 END)`,
+          rejected: sql<number>`SUM(CASE WHEN status = 'rejected' THEN 1 ELSE 0 END)`,
+        })
+        .from(marketplaceOffers);
 
       return {
         offers,
-        total: count,
-        hasMore: offset + limit < count,
+        stats: {
+          total: Number(stats?.total || 0),
+          pending: Number(stats?.pending || 0),
+          approved: Number(stats?.approved || 0),
+          rejected: Number(stats?.rejected || 0),
+        },
+        hasMore: offers.length === limit,
       };
     }),
 
-  // Toggle featured status (admin only)
-  toggleFeatured: protectedProcedure
-    .input(z.object({
-      offerId: z.number(),
-    }))
-    .mutation(async ({ input, ctx }) => {
+  // موافقة على عرض
+  approve: protectedProcedure
+    .input(z.object({ id: z.number() }))
+    .mutation(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
 
@@ -589,23 +312,139 @@ export const offersRouter = router({
         throw new TRPCError({ code: "FORBIDDEN", message: "صلاحيات الأدمن مطلوبة" });
       }
 
-      const { offerId } = input;
+      await db
+        .update(marketplaceOffers)
+        .set({
+          status: "approved",
+          moderatedBy: ctx.user.id,
+          moderatedAt: new Date(),
+          rejectionReason: null,
+        })
+        .where(eq(marketplaceOffers.id, input.id));
+
+      return { success: true, message: "تم الموافقة على العرض" };
+    }),
+
+  // رفض عرض
+  reject: protectedProcedure
+    .input(z.object({
+      id: z.number(),
+      reason: z.string().min(3),
+    }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
+
+      if (ctx.user.role !== "admin") {
+        throw new TRPCError({ code: "FORBIDDEN", message: "صلاحيات الأدمن مطلوبة" });
+      }
+
+      await db
+        .update(marketplaceOffers)
+        .set({
+          status: "rejected",
+          moderatedBy: ctx.user.id,
+          moderatedAt: new Date(),
+          rejectionReason: input.reason,
+        })
+        .where(eq(marketplaceOffers.id, input.id));
+
+      return { success: true, message: "تم رفض العرض" };
+    }),
+
+  // ============================================
+  // APIs عامة
+  // ============================================
+
+  // جلب العروض النشطة في السوق
+  getPublicOffers: publicProcedure
+    .input(z.object({
+      limit: z.number().min(1).max(50).default(20),
+      offset: z.number().min(0).default(0),
+      categoryId: z.number().optional(),
+    }).optional())
+    .query(async ({ input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
+
+      const limit = input?.limit || 20;
+      const offset = input?.offset || 0;
+
+      const offers = await db
+        .select({
+          id: marketplaceOffers.id,
+          title: marketplaceOffers.title,
+          description: marketplaceOffers.description,
+          originalPrice: marketplaceOffers.originalPrice,
+          discountedPrice: marketplaceOffers.discountedPrice,
+          discountPercent: marketplaceOffers.discountPercent,
+          validUntil: marketplaceOffers.validUntil,
+          imageUrl: marketplaceOffers.imageUrl,
+          terms: marketplaceOffers.terms,
+          facilityId: marketplaceOffers.facilityId,
+          facilityName: facilities.name,
+          facilityLogo: facilities.logo,
+        })
+        .from(marketplaceOffers)
+        .leftJoin(facilities, eq(marketplaceOffers.facilityId, facilities.id))
+        .where(and(
+          eq(marketplaceOffers.status, "approved"),
+          eq(marketplaceOffers.isActive, true),
+          gte(marketplaceOffers.validUntil, new Date())
+        ))
+        .orderBy(desc(marketplaceOffers.createdAt))
+        .limit(limit)
+        .offset(offset);
+
+      return {
+        offers,
+        hasMore: offers.length === limit,
+      };
+    }),
+
+  // جلب عرض واحد
+  getById: publicProcedure
+    .input(z.object({ id: z.number() }))
+    .query(async ({ input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
 
       const [offer] = await db
-        .select({ isFeatured: marketplaceOffers.isFeatured })
+        .select({
+          id: marketplaceOffers.id,
+          title: marketplaceOffers.title,
+          description: marketplaceOffers.description,
+          originalPrice: marketplaceOffers.originalPrice,
+          discountedPrice: marketplaceOffers.discountedPrice,
+          discountPercent: marketplaceOffers.discountPercent,
+          validFrom: marketplaceOffers.validFrom,
+          validUntil: marketplaceOffers.validUntil,
+          terms: marketplaceOffers.terms,
+          imageUrl: marketplaceOffers.imageUrl,
+          facilityId: marketplaceOffers.facilityId,
+          facilityName: facilities.name,
+          facilityLogo: facilities.logo,
+          facilitySlug: facilities.slug,
+        })
         .from(marketplaceOffers)
-        .where(eq(marketplaceOffers.id, offerId))
+        .leftJoin(facilities, eq(marketplaceOffers.facilityId, facilities.id))
+        .where(and(
+          eq(marketplaceOffers.id, input.id),
+          eq(marketplaceOffers.status, "approved"),
+          eq(marketplaceOffers.isActive, true)
+        ))
         .limit(1);
 
       if (!offer) {
         throw new TRPCError({ code: "NOT_FOUND", message: "العرض غير موجود" });
       }
 
+      // زيادة عدد المشاهدات
       await db
         .update(marketplaceOffers)
-        .set({ isFeatured: !offer.isFeatured })
-        .where(eq(marketplaceOffers.id, offerId));
+        .set({ viewCount: sql`${marketplaceOffers.viewCount} + 1` })
+        .where(eq(marketplaceOffers.id, input.id));
 
-      return { success: true, isFeatured: !offer.isFeatured };
+      return offer;
     }),
 });
