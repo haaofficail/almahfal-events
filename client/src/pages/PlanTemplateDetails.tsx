@@ -510,46 +510,134 @@ export default function PlanTemplateDetails() {
     }
   }, [budget, totalCost, planningMode]);
 
-  // التوصيات الذكية
+  // التوصيات الذكية المتغيرة
   const smartRecommendations = useMemo(() => {
-    const recommendations: { type: "save" | "warning" | "tip"; text: string }[] = [];
+    if (!template) return [];
     
+    const recommendations: { 
+      type: "save" | "warning" | "tip" | "upgrade"; 
+      text: string;
+      action?: () => void;
+      priority: number;
+    }[] = [];
+    
+    const allTasks = [...template.tasks, ...customTasks];
+    const selectedTasksList = allTasks.filter(t => selectedTasks.has(t.id) && !archivedTasks.has(t.id));
+    const unselectedTasks = allTasks.filter(t => !selectedTasks.has(t.id) && !archivedTasks.has(t.id));
+    
+    // 1. تحذير تجاوز الميزانية (أعلى أولوية)
+    if (budgetStatus.status === "exceeded") {
+      const overAmount = Math.abs(budgetStatus.remaining);
+      recommendations.push({
+        type: "warning",
+        text: `تجاوزت الميزانية بـ ${formatNumber(overAmount)} ر.س`,
+        priority: 1
+      });
+      
+      // اقتراحات التوفير - المهام الأغلى أولاً
+      const sortedByPrice = [...selectedTasksList]
+        .map(t => ({ task: t, cost: getAdjustedCost(t) }))
+        .sort((a, b) => b.cost - a.cost);
+      
+      let remainingToSave = overAmount;
+      for (const item of sortedByPrice.slice(0, 3)) {
+        if (remainingToSave <= 0) break;
+        const wouldReachBudget = item.cost >= remainingToSave;
+        recommendations.push({
+          type: "save",
+          text: wouldReachBudget 
+            ? `لو ألغيت "${item.task.name}" توفر ${formatNumber(item.cost)} ر.س وتوصل لميزانيتك ✓`
+            : `لو ألغيت "${item.task.name}" توفر ${formatNumber(item.cost)} ر.س`,
+          action: () => toggleTask(item.task.id),
+          priority: 2
+        });
+        remainingToSave -= item.cost;
+      }
+    }
+    
+    // 2. اقتراحات الترقية إذا في ميزانية متبقية
+    if (budgetStatus.remaining > 1000 && budgetStatus.status !== "exceeded") {
+      const affordableTasks = unselectedTasks
+        .map(t => ({ task: t, cost: getAdjustedCost(t) }))
+        .filter(item => item.cost > 0 && item.cost <= budgetStatus.remaining)
+        .sort((a, b) => a.cost - b.cost);
+      
+      for (const item of affordableTasks.slice(0, 2)) {
+        recommendations.push({
+          type: "upgrade",
+          text: `لو زدت ${formatNumber(item.cost)} ر.س تقدر تضيف "${item.task.name}"`,
+          action: () => toggleTask(item.task.id),
+          priority: 4
+        });
+      }
+    }
+    
+    // 3. نصيحة الفئة المستهلكة
     if (categoryCosts.length > 0) {
       const topCategory = categoryCosts[0];
       if (topCategory && totalCost > 0 && topCategory.cost > totalCost * 0.4) {
         recommendations.push({
           type: "tip",
-          text: `فئة "${topCategory.categoryName}" تستهلك ${Math.round((topCategory.cost / totalCost) * 100)}% من التكلفة. يمكنك مراجعة البدائل.`,
+          text: `فئة "${topCategory.categoryName}" تستهلك ${Math.round((topCategory.cost / totalCost) * 100)}% من التكلفة`,
+          priority: 5
         });
       }
     }
-
-    if (budgetStatus.status === "exceeded") {
-      recommendations.push({
-        type: "warning",
-        text: `تجاوزت الميزانية بـ ${formatNumber(Math.abs(budgetStatus.remaining))} ر.س. راجع المهام الاختيارية.`,
-      });
-    }
-
+    
+    // 4. نصيحة التكلفة للضيف
     if (guestCount > 0 && totalCost > 0) {
       const costPerGuest = totalCost / guestCount;
       if (costPerGuest > 500) {
         recommendations.push({
           type: "tip",
-          text: `التكلفة للضيف الواحد ${formatNumber(Math.round(costPerGuest))} ر.س. المتوسط 200-400 ر.س.`,
+          text: `التكلفة للضيف ${formatNumber(Math.round(costPerGuest))} ر.س (المتوسط 200-400 ر.س)`,
+          priority: 6
+        });
+      } else if (costPerGuest < 150 && totalCost > 0) {
+        recommendations.push({
+          type: "tip",
+          text: `ميزانية اقتصادية! التكلفة للضيف ${formatNumber(Math.round(costPerGuest))} ر.س فقط`,
+          priority: 6
         });
       }
     }
-
-    if (budgetStatus.status === "excellent" && budgetStatus.remaining > 5000) {
+    
+    // 5. نصيحة الميزانية المتبقية الكبيرة
+    if (budgetStatus.status === "excellent" && budgetStatus.remaining > 10000) {
       recommendations.push({
-        type: "save",
-        text: `لديك ${formatNumber(budgetStatus.remaining)} ر.س متبقية. يمكنك إضافة لمسات إضافية!`,
+        type: "tip",
+        text: `لديك ${formatNumber(budgetStatus.remaining)} ر.س متبقية - يمكنك إضافة لمسات إضافية!`,
+        priority: 7
       });
     }
-
-    return recommendations;
-  }, [categoryCosts, totalCost, budget, guestCount, budgetStatus]);
+    
+    // 6. نصيحة تقليل الضيوف إذا تجاوز الميزانية
+    if (budgetStatus.status === "exceeded" && guestCount > 30) {
+      const cateringTasks = selectedTasksList.filter(t => 
+        guestDependentCategories.includes(t.category.toLowerCase())
+      );
+      if (cateringTasks.length > 0) {
+        const totalCateringCost = cateringTasks.reduce((sum, t) => sum + getAdjustedCost(t), 0);
+        const costPerGuest = totalCateringCost / guestCount;
+        const guestsToReduce = Math.min(20, Math.ceil(Math.abs(budgetStatus.remaining) / costPerGuest));
+        const potentialSaving = Math.round(guestsToReduce * costPerGuest);
+        
+        if (potentialSaving > 0 && guestsToReduce > 0) {
+          recommendations.push({
+            type: "save",
+            text: `لو قللت ${guestsToReduce} ضيف توفر ~${formatNumber(potentialSaving)} ر.س`,
+            action: () => setGuestCount(Math.max(10, guestCount - guestsToReduce)),
+            priority: 3
+          });
+        }
+      }
+    }
+    
+    // ترتيب حسب الأولوية وإرجاع أهم 5 نصائح
+    return recommendations
+      .sort((a, b) => a.priority - b.priority)
+      .slice(0, 5);
+  }, [template, customTasks, selectedTasks, archivedTasks, categoryCosts, totalCost, budget, guestCount, budgetStatus]);
 
   // تبديل اختيار مهمة
   const toggleTask = (taskId: string) => {
@@ -1717,34 +1805,57 @@ export default function PlanTemplateDetails() {
                 </div>
               )}
 
-              {/* التوصيات الذكية */}
+              {/* التوصيات الذكية المتغيرة */}
               {smartRecommendations.length > 0 && (
                 <div className="space-y-2 mb-4">
                   <div className="flex items-center gap-2 mb-2">
                     <Zap className="w-4 h-4 text-[#8B1538]" />
                     <span className="text-sm font-bold text-gray-700">توصيات ذكية</span>
+                    <span className="text-xs text-gray-400">(تتغير تلقائياً)</span>
                   </div>
                   {smartRecommendations.map((rec, index) => (
                     <div 
                       key={index}
-                      className={`p-3 rounded-xl flex items-start gap-2 ${
-                        rec.type === "warning" ? "bg-red-50" :
-                        rec.type === "save" ? "bg-green-50" : "bg-amber-50"
+                      className={`p-3 rounded-xl flex items-center justify-between gap-2 transition-all duration-300 ${
+                        rec.type === "warning" ? "bg-red-50 border border-red-100" :
+                        rec.type === "save" ? "bg-green-50 border border-green-100" :
+                        rec.type === "upgrade" ? "bg-blue-50 border border-blue-100" : 
+                        "bg-amber-50 border border-amber-100"
                       }`}
                     >
-                      {rec.type === "warning" ? (
-                        <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5 text-red-600" />
-                      ) : rec.type === "save" ? (
-                        <CheckCircle2 className="w-4 h-4 flex-shrink-0 mt-0.5 text-green-600" />
-                      ) : (
-                        <Lightbulb className="w-4 h-4 flex-shrink-0 mt-0.5 text-amber-600" />
+                      <div className="flex items-start gap-2 flex-1">
+                        {rec.type === "warning" ? (
+                          <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5 text-red-600" />
+                        ) : rec.type === "save" ? (
+                          <TrendingDown className="w-4 h-4 flex-shrink-0 mt-0.5 text-green-600" />
+                        ) : rec.type === "upgrade" ? (
+                          <TrendingUp className="w-4 h-4 flex-shrink-0 mt-0.5 text-blue-600" />
+                        ) : (
+                          <Lightbulb className="w-4 h-4 flex-shrink-0 mt-0.5 text-amber-600" />
+                        )}
+                        <span className={`text-xs ${
+                          rec.type === "warning" ? "text-red-700" :
+                          rec.type === "save" ? "text-green-700" :
+                          rec.type === "upgrade" ? "text-blue-700" : 
+                          "text-amber-700"
+                        }`}>
+                          {rec.text}
+                        </span>
+                      </div>
+                      {rec.action && (
+                        <button
+                          onClick={rec.action}
+                          className={`px-3 py-1 rounded-lg text-xs font-medium transition-colors flex-shrink-0 ${
+                            rec.type === "save" 
+                              ? "bg-green-600 text-white hover:bg-green-700" 
+                              : rec.type === "upgrade"
+                              ? "bg-blue-600 text-white hover:bg-blue-700"
+                              : "bg-gray-600 text-white hover:bg-gray-700"
+                          }`}
+                        >
+                          {rec.type === "save" ? "ألغي" : rec.type === "upgrade" ? "أضف" : "تطبيق"}
+                        </button>
                       )}
-                      <span className={`text-xs ${
-                        rec.type === "warning" ? "text-red-700" :
-                        rec.type === "save" ? "text-green-700" : "text-amber-700"
-                      }`}>
-                        {rec.text}
-                      </span>
                     </div>
                   ))}
                 </div>

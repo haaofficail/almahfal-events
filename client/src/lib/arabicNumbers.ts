@@ -70,3 +70,23 @@ export function formatDaysLeftArabic(days: number): string {
 export function formatTaskCountArabic(completed: number, total: number): string {
   return `${toArabicNumber(completed)} من ${toArabicNumber(total)} مهمة`;
 }
+
+/**
+ * تحويل الأرقام العربية إلى إنجليزية
+ */
+export function fromArabicNumber(str: string): string {
+  const arabicToEnglish: Record<string, string> = {
+    '٠': '0', '١': '1', '٢': '2', '٣': '3', '٤': '4',
+    '٥': '5', '٦': '6', '٧': '7', '٨': '8', '٩': '9'
+  };
+  return str.replace(/[٠-٩]/g, (digit) => arabicToEnglish[digit] || digit);
+}
+
+/**
+ * معالجة إدخال الأرقام (تقبل عربي وإنجليزي)
+ */
+export function parseArabicNumber(value: string): number {
+  const converted = fromArabicNumber(value);
+  const cleaned = converted.replace(/[^0-9.]/g, '');
+  return parseFloat(cleaned) || 0;
+}
