@@ -39,6 +39,8 @@ import PrivacyPolicy from "./pages/PrivacyPolicy";
 import TermsOfService from "./pages/TermsOfService";
 import FAQ from "./pages/FAQ";
 import ClientDashboard from "./pages/ClientDashboard";
+import BusinessDashboard from "./pages/business/BusinessDashboard";
+import ClientPortal from "./pages/client/ClientPortal";
 import CreateEvent from "./pages/CreateEvent";
 import EventDetail from "./pages/EventDetail";
 import FacilityDashboard from "./pages/FacilityDashboard";
@@ -228,6 +230,8 @@ function Router() {
       <Route path="/marketplace" component={Marketplace} />
       <Route path="/facility/:id" component={FacilityProfile} />
       <Route path="/my-events" component={ClientDashboard} />
+      <Route path="/business" component={BusinessDashboard} />
+      <Route path="/client" component={ClientPortal} />
       <Route path="/events/new" component={CreateEvent} />
       <Route path="/events/:id" component={EventDetail} />
       <Route path="/facility/dashboard" component={FacilityDashboard} />

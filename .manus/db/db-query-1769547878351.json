@@ -1,0 +1,60 @@
+{
+  "query": "SELECT * FROM __drizzle_migrations ORDER BY created_at DESC LIMIT 10;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute SELECT * FROM __drizzle_migrations ORDER BY created_at DESC LIMIT 10;",
+  "rows": [
+    {
+      "id": "388062",
+      "hash": "f4563bd7bde416b94d45b1a3491867ff78d74083de1b07235697cd94c714bee1",
+      "created_at": "1769367777238"
+    },
+    {
+      "id": "358062",
+      "hash": "355421e6c4d982dfb84b1d3b7438f9e7429f6b14d8215b6c9d179392db89e4f6",
+      "created_at": "1769345846212"
+    },
+    {
+      "id": "325870",
+      "hash": "e715bc9dc058a06eb42351ddba69dd60e3f32d82345b2857b527e515daf21adf",
+      "created_at": "1769341264874"
+    },
+    {
+      "id": "325869",
+      "hash": "c75fd6c95d64229265d7d1faa0cd0fab51ce5e560fa860e8bbe757782194bf0f",
+      "created_at": "1769340906368"
+    },
+    {
+      "id": "295869",
+      "hash": "a26b9b99779532a02c9b4a161ae652d563217a0237597651a3bb5aebde9838c6",
+      "created_at": "1769339234909"
+    },
+    {
+      "id": "265878",
+      "hash": "ccaae5c746da445e5ea4d00dfe15d80b121aac29d955d1b7efeab4b60e02ae03",
+      "created_at": "1769337417869"
+    },
+    {
+      "id": "265877",
+      "hash": "dee347817d67540d795f550630007e86d023217ad413b6519f244345caef0845",
+      "created_at": "1769336270459"
+    },
+    {
+      "id": "265876",
+      "hash": "9b3d2628f71bc1ddf258eaf703cbb7fa695835b049e75c922606326af6b844c2",
+      "created_at": "1769334146700"
+    },
+    {
+      "id": "265875",
+      "hash": "1227bd6fba5970bdae826b6930fc63c64ab604ddc039d4fda5c7408fd21bf8b4",
+      "created_at": "1769334120750"
+    },
+    {
+      "id": "265874",
+      "hash": "e8e92f6543e729bc671c1b16f0933b26104af0f237d10c7addc98573bc16830d",
+      "created_at": "1769332301334"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\thash\tcreated_at\n388062\tf4563bd7bde416b94d45b1a3491867ff78d74083de1b07235697cd94c714bee1\t1769367777238\n358062\t355421e6c4d982dfb84b1d3b7438f9e7429f6b14d8215b6c9d179392db89e4f6\t1769345846212\n325870\te715bc9dc058a06eb42351ddba69dd60e3f32d82345b2857b527e515daf21adf\t1769341264874\n325869\tc75fd6c95d64229265d7d1faa0cd0fab51ce5e560fa860e8bbe757782194bf0f\t1769340906368\n295869\ta26b9b99779532a02c9b4a161ae652d563217a0237597651a3bb5aebde9838c6\t1769339234909\n265878\tccaae5c746da445e5ea4d00dfe15d80b121aac29d955d1b7efeab4b60e02ae03\t1769337417869\n265877\tdee347817d67540d795f550630007e86d023217ad413b6519f244345caef0845\t1769336270459\n265876\t9b3d2628f71bc1ddf258eaf703cbb7fa695835b049e75c922606326af6b844c2\t1769334146700\n265875\t1227bd6fba5970bdae826b6930fc63c64ab604ddc039d4fda5c7408fd21bf8b4\t1769334120750\n265874\te8e92f6543e729bc671c1b16f0933b26104af0f237d10c7addc98573bc16830d\t1769332301334\n",
+  "stderr": "",
+  "execution_time_ms": 1566
+}

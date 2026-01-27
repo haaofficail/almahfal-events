@@ -1,0 +1,9 @@
+{
+  "query": "CREATE TABLE IF NOT EXISTS event_templates_advanced (\n  id int AUTO_INCREMENT PRIMARY KEY,\n  name varchar(255) NOT NULL,\n  name_en varchar(255),\n  description text,\n  event_type enum('wedding','birthday','graduation','corporate','baby_shower','engagement','anniversary','other') NOT NULL,\n  cover_image varchar(500),\n  suggested_items json,\n  suggested_timeline json,\n  budget_distribution json,\n  is_active boolean DEFAULT true NOT NULL,\n  is_default boolean DEFAULT false,\n  usage_count int DEFAULT 0,\n  created_at timestamp DEFAULT CURRENT_TIMESTAMP NOT NULL,\n  updated_at timestamp DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP NOT NULL\n);",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute CREATE TABLE IF NOT EXISTS event_templates_advanced (\n  id int AUTO_INCREMENT PRIMARY KEY,\n  name varchar(255) NOT NULL,\n  name_en varchar(255),\n  description text,\n  event_type enum('wedding','birthday','graduation','corporate','baby_shower','engagement','anniversary','other') NOT NULL,\n  cover_image varchar(500),\n  suggested_items json,\n  suggested_timeline json,\n  budget_distribution json,\n  is_active boolean DEFAULT true NOT NULL,\n  is_default boolean DEFAULT false,\n  usage_count int DEFAULT 0,\n  created_at timestamp DEFAULT CURRENT_TIMESTAMP NOT NULL,\n  updated_at timestamp DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP NOT NULL\n);",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 1837
+}

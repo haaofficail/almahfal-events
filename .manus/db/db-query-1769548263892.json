@@ -1,0 +1,9 @@
+{
+  "query": "CREATE TABLE IF NOT EXISTS booked_slots (\n  id int AUTO_INCREMENT PRIMARY KEY,\n  tenant_id int NOT NULL,\n  catalog_item_id int NOT NULL,\n  booking_id int,\n  event_item_id int,\n  start_time timestamp NOT NULL,\n  end_time timestamp NOT NULL,\n  slot_type enum('booking','event','blocked','setup','teardown') DEFAULT 'booking',\n  status enum('tentative','confirmed','cancelled') DEFAULT 'tentative',\n  quantity int DEFAULT 1,\n  created_at timestamp DEFAULT CURRENT_TIMESTAMP NOT NULL,\n  updated_at timestamp DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP NOT NULL\n);",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute CREATE TABLE IF NOT EXISTS booked_slots (\n  id int AUTO_INCREMENT PRIMARY KEY,\n  tenant_id int NOT NULL,\n  catalog_item_id int NOT NULL,\n  booking_id int,\n  event_item_id int,\n  start_time timestamp NOT NULL,\n  end_time timestamp NOT NULL,\n  slot_type enum('booking','event','blocked','setup','teardown') DEFAULT 'booking',\n  status enum('tentative','confirmed','cancelled') DEFAULT 'tentative',\n  quantity int DEFAULT 1,\n  created_at timestamp DEFAULT CURRENT_TIMESTAMP NOT NULL,\n  updated_at timestamp DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP NOT NULL\n);",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 1643
+}

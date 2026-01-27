@@ -255,17 +255,24 @@
       "breakpoints": true
     },
     {
-      "idx": 37,
-      "version": "5",
-      "when": 1769544762507,
-      "tag": "0037_known_joystick",
-      "breakpoints": true
-    },
-    {
       "idx": 38,
       "version": "5",
       "when": 1769545721074,
       "tag": "0038_nostalgic_mister_sinister",
+      "breakpoints": true
+    },
+    {
+      "idx": 39,
+      "version": "5",
+      "when": 1769547798839,
+      "tag": "0039_many_blizzard",
+      "breakpoints": true
+    },
+    {
+      "idx": 40,
+      "version": "5",
+      "when": 1769550452407,
+      "tag": "0040_marvelous_expediter",
       "breakpoints": true
     }
   ]

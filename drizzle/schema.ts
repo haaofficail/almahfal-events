@@ -884,6 +884,16 @@ export const eventTemplates = mysqlTable("event_templates", {
   description: text("description"),
   icon: varchar("icon", { length: 100 }),
   color: varchar("color", { length: 20 }),
+  category: varchar("category", { length: 100 }).default("other"),
+  defaultBudget: decimal("default_budget", { precision: 12, scale: 2 }).default("0"),
+  defaultGuestCount: int("default_guest_count").default(0),
+  defaultDuration: int("default_duration").default(1),
+  tasks: json("tasks"),
+  checklist: json("checklist"),
+  suggestedServices: json("suggested_services"),
+  isPublic: boolean("is_public").default(false),
+  createdBy: int("created_by"),
+  usageCount: int("usage_count").default(0),
   isActive: boolean("is_active").default(true),
   sortOrder: int("sort_order").default(0),
   createdAt: timestamp("created_at").defaultNow(),
@@ -3603,4 +3613,763 @@ export const adminNotificationTemplates = mysqlTable("admin_notification_templat
 
 export type AdminNotificationTemplate = typeof adminNotificationTemplates.$inferSelect;
 export type InsertAdminNotificationTemplate = typeof adminNotificationTemplates.$inferInsert;
+
+
+// ============================================
+// نظام Multi-Tenant SaaS
+// ============================================
+
+/**
+ * Tenants table - الأنشطة/المستأجرين
+ * كل نشاط (صالون/قاعة/كوش/متجر) هو Tenant مستقل
+ */
+export const tenants = mysqlTable("tenants", {
+  id: int("id").autoincrement().primaryKey(),
+  ownerId: int("owner_id").notNull(), // صاحب النشاط
+  
+  // معلومات النشاط الأساسية
+  name: varchar("name", { length: 255 }).notNull(),
+  nameEn: varchar("name_en", { length: 255 }),
+  slug: varchar("slug", { length: 100 }).unique(), // رابط مختصر /b/{slug}
+  description: text("description"),
+  shortDescription: varchar("short_description", { length: 300 }),
+  
+  // نوع النشاط
+  businessType: mysqlEnum("business_type", [
+    "salon",      // صالون تجميل
+    "venue",      // قاعة/صالة/استراحة
+    "kosha",      // كوش وتنسيق
+    "catering",   // ضيافة
+    "photography",// تصوير
+    "rental",     // تأجير فرش/جلسات
+    "store",      // متجر بيع
+    "other"       // أخرى
+  ]).notNull(),
+  
+  // الهوية البصرية
+  logo: varchar("logo", { length: 500 }),
+  coverImage: varchar("cover_image", { length: 500 }),
+  themeColor: varchar("theme_color", { length: 20 }).default("#8B1538"),
+  
+  // معلومات التواصل
+  phone: varchar("phone", { length: 20 }),
+  whatsapp: varchar("whatsapp", { length: 20 }),
+  email: varchar("email", { length: 255 }),
+  website: varchar("website", { length: 255 }),
+  instagram: varchar("instagram", { length: 100 }),
+  twitter: varchar("twitter", { length: 100 }),
+  
+  // الموقع
+  address: text("address"),
+  city: varchar("city", { length: 100 }),
+  region: varchar("region", { length: 100 }),
+  latitude: decimal("latitude", { precision: 10, scale: 8 }),
+  longitude: decimal("longitude", { precision: 11, scale: 8 }),
+  
+  // معلومات تجارية
+  commercialRegister: varchar("commercial_register", { length: 50 }),
+  taxNumber: varchar("tax_number", { length: 50 }),
+  
+  // الإحصائيات
+  rating: decimal("rating", { precision: 3, scale: 2 }).default("0.00"),
+  totalReviews: int("total_reviews").default(0),
+  totalBookings: int("total_bookings").default(0),
+  
+  // الحالة
+  isVerified: boolean("is_verified").default(false),
+  isFeatured: boolean("is_featured").default(false),
+  isActive: boolean("is_active").default(true).notNull(),
+  
+  // الباقة والميزات
+  planId: int("plan_id"), // ربط بخطة الاشتراك
+  subscriptionId: int("subscription_id"), // ربط باشتراك المستخدم
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+
+export type Tenant = typeof tenants.$inferSelect;
+export type InsertTenant = typeof tenants.$inferInsert;
+
+/**
+ * Tenant Feature Flags - ميزات النشاط
+ * تحدد الميزات المتاحة لكل نشاط حسب الباقة
+ */
+export const tenantFeatures = mysqlTable("tenant_features", {
+  id: int("id").autoincrement().primaryKey(),
+  tenantId: int("tenant_id").notNull(),
+  
+  // الأوضاع الأساسية
+  privateMode: boolean("private_mode").default(true).notNull(), // إدارة خاصة
+  marketplaceEnabled: boolean("marketplace_enabled").default(false).notNull(), // ظهور في السوق
+  eventsEnabled: boolean("events_enabled").default(true).notNull(), // دعم الأحداث
+  
+  // أنواع الكتالوج
+  servicesEnabled: boolean("services_enabled").default(true).notNull(), // خدمات
+  productsEnabled: boolean("products_enabled").default(false).notNull(), // بيع منتجات
+  rentalsEnabled: boolean("rentals_enabled").default(false).notNull(), // تأجير
+  venuesEnabled: boolean("venues_enabled").default(false).notNull(), // قاعات
+  
+  // ميزات إضافية
+  teamEnabled: boolean("team_enabled").default(false).notNull(), // فريق عمل
+  invoicesEnabled: boolean("invoices_enabled").default(true).notNull(), // فواتير
+  reportsAdvanced: boolean("reports_advanced").default(false).notNull(), // تقارير متقدمة
+  apiAccess: boolean("api_access").default(false).notNull(), // وصول API
+  customBranding: boolean("custom_branding").default(false).notNull(), // تخصيص الهوية
+  multiLocation: boolean("multi_location").default(false).notNull(), // فروع متعددة
+  
+  // الحدود
+  maxServices: int("max_services").default(10), // الحد الأقصى للخدمات
+  maxProducts: int("max_products").default(20), // الحد الأقصى للمنتجات
+  maxEmployees: int("max_employees").default(3), // الحد الأقصى للموظفين
+  maxBookingsPerMonth: int("max_bookings_per_month"), // الحد الأقصى للحجوزات شهرياً
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+
+export type TenantFeature = typeof tenantFeatures.$inferSelect;
+export type InsertTenantFeature = typeof tenantFeatures.$inferInsert;
+
+/**
+ * Tenant Marketplace Settings - إعدادات السوق للنشاط
+ */
+export const tenantMarketplaceSettings = mysqlTable("tenant_marketplace_settings", {
+  id: int("id").autoincrement().primaryKey(),
+  tenantId: int("tenant_id").notNull().unique(),
+  
+  // المدن المخدومة
+  citiesServed: json("cities_served").$type<string[]>(),
+  
+  // سياسة القبول
+  autoAccept: boolean("auto_accept").default(false).notNull(), // قبول تلقائي
+  requireDeposit: boolean("require_deposit").default(true).notNull(), // يتطلب عربون
+  depositPercentage: int("deposit_percentage").default(25), // نسبة العربون
+  
+  // سياسة الإلغاء
+  cancellationPolicy: mysqlEnum("cancellation_policy", [
+    "flexible",    // مرن - إلغاء مجاني قبل 24 ساعة
+    "moderate",    // معتدل - إلغاء مجاني قبل 48 ساعة
+    "strict",      // صارم - إلغاء مجاني قبل 7 أيام
+    "super_strict" // صارم جداً - لا استرداد
+  ]).default("moderate"),
+  
+  // أوقات العمل
+  workingHours: json("working_hours").$type<{
+    [day: string]: { start: string; end: string; isOpen: boolean }
+  }>(),
+  
+  // الحد الأدنى للحجز
+  minBookingHours: int("min_booking_hours").default(1),
+  minBookingDays: int("min_booking_days").default(0),
+  
+  // الحد الأقصى للحجز المسبق
+  maxAdvanceBookingDays: int("max_advance_booking_days").default(90),
+  
+  // رسوم إضافية
+  deliveryFee: decimal("delivery_fee", { precision: 10, scale: 2 }),
+  setupFee: decimal("setup_fee", { precision: 10, scale: 2 }),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+
+export type TenantMarketplaceSetting = typeof tenantMarketplaceSettings.$inferSelect;
+export type InsertTenantMarketplaceSetting = typeof tenantMarketplaceSettings.$inferInsert;
+
+// ============================================
+// الكتالوج الموحد (Unified Catalog)
+// ============================================
+
+/**
+ * Catalog Items - عناصر الكتالوج الموحد
+ * يستخدم لجميع أنواع العناصر: خدمات، منتجات، تأجير، قاعات
+ */
+export const catalogItems = mysqlTable("catalog_items", {
+  id: int("id").autoincrement().primaryKey(),
+  tenantId: int("tenant_id").notNull(),
+  
+  // نوع العنصر
+  itemType: mysqlEnum("item_type", [
+    "service",  // خدمة زمنية
+    "product",  // منتج للبيع
+    "rental",   // عنصر للتأجير
+    "venue"     // قاعة/صالة
+  ]).notNull(),
+  
+  // المعلومات الأساسية
+  name: varchar("name", { length: 255 }).notNull(),
+  nameEn: varchar("name_en", { length: 255 }),
+  description: text("description"),
+  shortDescription: varchar("short_description", { length: 300 }),
+  
+  // التصنيف
+  categoryId: int("category_id"),
+  tags: json("tags").$type<string[]>(),
+  
+  // الأسعار
+  price: decimal("price", { precision: 10, scale: 2 }).notNull(), // السعر الأساسي
+  priceType: mysqlEnum("price_type", [
+    "fixed",      // سعر ثابت
+    "per_hour",   // بالساعة
+    "per_day",    // باليوم
+    "per_person", // للشخص
+    "custom"      // مخصص
+  ]).default("fixed"),
+  marketplacePrice: decimal("marketplace_price", { precision: 10, scale: 2 }), // سعر السوق (اختياري)
+  
+  // للخدمات الزمنية
+  duration: int("duration"), // المدة بالدقائق
+  setupTime: int("setup_time"), // وقت التركيب بالدقائق
+  teardownTime: int("teardown_time"), // وقت الفك بالدقائق
+  
+  // للقاعات
+  capacity: int("capacity"), // السعة
+  minCapacity: int("min_capacity"), // الحد الأدنى
+  area: int("area"), // المساحة بالمتر المربع
+  
+  // للمنتجات والتأجير
+  stock: int("stock"), // المخزون
+  minRentalDays: int("min_rental_days"), // الحد الأدنى لأيام التأجير
+  maxRentalDays: int("max_rental_days"), // الحد الأقصى لأيام التأجير
+  
+  // الصور
+  images: json("images").$type<{
+    url: string;
+    isPrimary: boolean;
+    order: number;
+  }[]>(),
+  
+  // الميزات
+  features: json("features").$type<string[]>(),
+  specifications: json("specifications").$type<{ [key: string]: string }>(),
+  
+  // الرؤية
+  visibility: mysqlEnum("visibility", [
+    "private",     // خاص (لا يظهر في السوق)
+    "marketplace", // يظهر في السوق فقط
+    "both"         // يظهر في كلاهما
+  ]).default("both"),
+  
+  // الحالة
+  isActive: boolean("is_active").default(true).notNull(),
+  isFeatured: boolean("is_featured").default(false),
+  
+  // الإحصائيات
+  rating: decimal("rating", { precision: 3, scale: 2 }).default("0.00"),
+  totalReviews: int("total_reviews").default(0),
+  totalBookings: int("total_bookings").default(0),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+
+export type CatalogItem = typeof catalogItems.$inferSelect;
+export type InsertCatalogItem = typeof catalogItems.$inferInsert;
+
+// ============================================
+// نظام التوفر المتقدم (Availability Engine)
+// ============================================
+
+/**
+ * Availability Rules - قواعد التوفر
+ */
+export const availabilityRules = mysqlTable("availability_rules", {
+  id: int("id").autoincrement().primaryKey(),
+  tenantId: int("tenant_id").notNull(),
+  catalogItemId: int("catalog_item_id"), // اختياري - إذا كان خاص بعنصر معين
+  
+  // نوع القاعدة
+  ruleType: mysqlEnum("rule_type", [
+    "working_hours", // ساعات العمل
+    "blackout",      // تواريخ محظورة
+    "slot",          // فترات محددة
+    "capacity"       // حد السعة
+  ]).notNull(),
+  
+  // للساعات العمل
+  dayOfWeek: int("day_of_week"), // 0-6 (الأحد-السبت)
+  startTime: varchar("start_time", { length: 10 }), // "09:00"
+  endTime: varchar("end_time", { length: 10 }), // "22:00"
+  
+  // للتواريخ المحظورة
+  startDate: timestamp("start_date"),
+  endDate: timestamp("end_date"),
+  
+  // للفترات
+  slotDuration: int("slot_duration"), // مدة الفترة بالدقائق
+  slotInterval: int("slot_interval"), // الفاصل بين الفترات
+  
+  // للسعة
+  maxBookings: int("max_bookings"), // الحد الأقصى للحجوزات
+  maxCapacity: int("max_capacity"), // الحد الأقصى للسعة
+  
+  // الحالة
+  isActive: boolean("is_active").default(true).notNull(),
+  
+  // ملاحظات
+  reason: varchar("reason", { length: 255 }), // سبب الحظر
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+
+export type AvailabilityRule = typeof availabilityRules.$inferSelect;
+export type InsertAvailabilityRule = typeof availabilityRules.$inferInsert;
+
+/**
+ * Booked Slots - الفترات المحجوزة
+ * يستخدم لمنع التعارض
+ */
+export const bookedSlots = mysqlTable("booked_slots", {
+  id: int("id").autoincrement().primaryKey(),
+  tenantId: int("tenant_id").notNull(),
+  catalogItemId: int("catalog_item_id").notNull(),
+  bookingId: int("booking_id"), // ربط بالحجز
+  eventItemId: int("event_item_id"), // ربط بعنصر الحدث
+  
+  // الوقت
+  startTime: timestamp("start_time").notNull(),
+  endTime: timestamp("end_time").notNull(),
+  
+  // نوع الحجز
+  slotType: mysqlEnum("slot_type", [
+    "booking",   // حجز عادي
+    "event",     // جزء من حدث
+    "blocked",   // محجوز يدوياً
+    "setup",     // وقت تركيب
+    "teardown"   // وقت فك
+  ]).default("booking"),
+  
+  // الحالة
+  status: mysqlEnum("status", [
+    "tentative", // مؤقت (في انتظار التأكيد)
+    "confirmed", // مؤكد
+    "cancelled"  // ملغي
+  ]).default("tentative"),
+  
+  // الكمية (للمنتجات والتأجير)
+  quantity: int("quantity").default(1),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+
+export type BookedSlot = typeof bookedSlots.$inferSelect;
+export type InsertBookedSlot = typeof bookedSlots.$inferInsert;
+
+// ============================================
+// نظام الأحداث المتكامل (Events System)
+// ============================================
+
+/**
+ * Client Events - أحداث العملاء
+ * الحدث الرئيسي الذي يجمع عناصر متعددة
+ */
+export const clientEventsAdvanced = mysqlTable("client_events_advanced", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("user_id").notNull(), // العميل
+  
+  // معلومات الحدث
+  name: varchar("name", { length: 255 }).notNull(),
+  eventType: mysqlEnum("event_type", [
+    "wedding",     // زواج
+    "birthday",    // عيد ميلاد
+    "graduation",  // تخرج
+    "corporate",   // شركات
+    "baby_shower", // استقبال مولود
+    "engagement",  // خطوبة
+    "anniversary", // ذكرى
+    "other"        // أخرى
+  ]).notNull(),
+  
+  // التاريخ والموقع
+  eventDate: timestamp("event_date").notNull(),
+  eventEndDate: timestamp("event_end_date"), // للأحداث متعددة الأيام
+  location: text("location"),
+  city: varchar("city", { length: 100 }),
+  latitude: decimal("latitude", { precision: 10, scale: 8 }),
+  longitude: decimal("longitude", { precision: 11, scale: 8 }),
+  
+  // الضيوف
+  expectedGuests: int("expected_guests"),
+  confirmedGuests: int("confirmed_guests").default(0),
+  
+  // الميزانية
+  totalBudget: decimal("total_budget", { precision: 12, scale: 2 }),
+  spentAmount: decimal("spent_amount", { precision: 12, scale: 2 }).default("0.00"),
+  
+  // القالب المستخدم
+  templateId: int("template_id"),
+  
+  // الحالة
+  status: mysqlEnum("status", [
+    "planning",    // قيد التخطيط
+    "confirmed",   // مؤكد
+    "in_progress", // قيد التنفيذ
+    "completed",   // مكتمل
+    "cancelled"    // ملغي
+  ]).default("planning"),
+  
+  // ملاحظات
+  notes: text("notes"),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+
+export type ClientEventAdvanced = typeof clientEventsAdvanced.$inferSelect;
+export type InsertClientEventAdvanced = typeof clientEventsAdvanced.$inferInsert;
+
+/**
+ * Event Items - عناصر الحدث
+ * كل عنصر مرتبط بالحدث (قاعة، خدمة، منتج)
+ */
+export const eventItems = mysqlTable("event_items", {
+  id: int("id").autoincrement().primaryKey(),
+  eventId: int("event_id").notNull(),
+  tenantId: int("tenant_id").notNull(), // النشاط المقدم للخدمة
+  catalogItemId: int("catalog_item_id").notNull(), // العنصر من الكتالوج
+  
+  // الفئة
+  category: mysqlEnum("category", [
+    "venue",       // قاعة
+    "catering",    // ضيافة
+    "decoration",  // ديكور وكوش
+    "photography", // تصوير
+    "music",       // موسيقى وصوتيات
+    "beauty",      // تجميل
+    "rental",      // تأجير
+    "other"        // أخرى
+  ]).notNull(),
+  
+  // الوقت
+  startTime: timestamp("start_time").notNull(),
+  endTime: timestamp("end_time").notNull(),
+  setupTime: timestamp("setup_time"), // وقت التركيب
+  teardownTime: timestamp("teardown_time"), // وقت الفك
+  
+  // الكمية والسعر
+  quantity: int("quantity").default(1),
+  unitPrice: decimal("unit_price", { precision: 10, scale: 2 }).notNull(),
+  totalPrice: decimal("total_price", { precision: 10, scale: 2 }).notNull(),
+  
+  // الحالة
+  status: mysqlEnum("status", [
+    "pending",     // في انتظار القبول
+    "confirmed",   // مؤكد
+    "rejected",    // مرفوض
+    "completed",   // مكتمل
+    "cancelled"    // ملغي
+  ]).default("pending"),
+  
+  // الحجز المرتبط
+  bookingId: int("booking_id"),
+  
+  // ملاحظات
+  notes: text("notes"),
+  vendorNotes: text("vendor_notes"), // ملاحظات المورد
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+
+export type EventItem = typeof eventItems.$inferSelect;
+export type InsertEventItem = typeof eventItems.$inferInsert;
+
+/**
+ * Event Timeline - الجدول الزمني للحدث
+ */
+export const eventTimeline = mysqlTable("event_timeline", {
+  id: int("id").autoincrement().primaryKey(),
+  eventId: int("event_id").notNull(),
+  eventItemId: int("event_item_id"), // ربط بعنصر الحدث (اختياري)
+  
+  // الوقت
+  time: timestamp("time").notNull(),
+  endTime: timestamp("end_time"),
+  
+  // النشاط
+  activity: varchar("activity", { length: 255 }).notNull(),
+  description: text("description"),
+  
+  // المسؤول
+  assignedToTenantId: int("assigned_to_tenant_id"),
+  assignedToName: varchar("assigned_to_name", { length: 255 }),
+  
+  // الحالة
+  status: mysqlEnum("status", [
+    "pending",     // قادم
+    "in_progress", // جاري
+    "completed",   // مكتمل
+    "skipped"      // تم تخطيه
+  ]).default("pending"),
+  
+  // الترتيب
+  sortOrder: int("sort_order").default(0),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+
+export type EventTimelineEntry = typeof eventTimeline.$inferSelect;
+export type InsertEventTimelineEntry = typeof eventTimeline.$inferInsert;
+
+/**
+ * Event Guests - قائمة المدعوين
+ */
+export const eventGuests = mysqlTable("event_guests", {
+  id: int("id").autoincrement().primaryKey(),
+  eventId: int("event_id").notNull(),
+  
+  // معلومات المدعو
+  name: varchar("name", { length: 255 }).notNull(),
+  phone: varchar("phone", { length: 20 }),
+  email: varchar("email", { length: 255 }),
+  
+  // العلاقة
+  relationship: varchar("relationship", { length: 100 }), // قريب، صديق، زميل
+  side: mysqlEnum("side", ["groom", "bride", "both", "other"]).default("both"), // جهة العريس/العروس
+  
+  // الحالة
+  status: mysqlEnum("status", [
+    "invited",   // تم الدعوة
+    "confirmed", // مؤكد الحضور
+    "declined",  // اعتذر
+    "pending"    // في الانتظار
+  ]).default("pending"),
+  
+  // عدد المرافقين
+  plusOnes: int("plus_ones").default(0),
+  confirmedPlusOnes: int("confirmed_plus_ones").default(0),
+  
+  // الطاولة
+  tableNumber: int("table_number"),
+  seatNumber: int("seat_number"),
+  
+  // الملاحظات
+  dietaryRestrictions: varchar("dietary_restrictions", { length: 255 }),
+  notes: text("notes"),
+  
+  // تتبع الدعوة
+  invitationSentAt: timestamp("invitation_sent_at"),
+  invitationMethod: mysqlEnum("invitation_method", ["sms", "whatsapp", "email", "manual"]),
+  responseAt: timestamp("response_at"),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+
+export type EventGuest = typeof eventGuests.$inferSelect;
+export type InsertEventGuest = typeof eventGuests.$inferInsert;
+
+// ============================================
+// محرك القوالب (Templates Engine)
+// ============================================
+
+/**
+ * Event Templates - قوالب الأحداث
+ */
+export const eventTemplatesAdvanced = mysqlTable("event_templates_advanced", {
+  id: int("id").autoincrement().primaryKey(),
+  
+  // معلومات القالب
+  name: varchar("name", { length: 255 }).notNull(),
+  nameEn: varchar("name_en", { length: 255 }),
+  description: text("description"),
+  
+  // نوع الحدث
+  eventType: mysqlEnum("event_type_adv", [
+    "wedding",
+    "birthday",
+    "graduation",
+    "corporate",
+    "baby_shower",
+    "engagement",
+    "anniversary",
+    "other"
+  ]).notNull(),
+  
+  // الصورة
+  coverImage: varchar("cover_image", { length: 500 }),
+  
+  // العناصر المقترحة
+  suggestedItems: json("suggested_items").$type<{
+    category: string;
+    name: string;
+    description: string;
+    budgetPercentage: number; // نسبة من الميزانية
+    isRequired: boolean;
+    sortOrder: number;
+  }[]>(),
+  
+  // الجدول الزمني المقترح
+  suggestedTimeline: json("suggested_timeline").$type<{
+    offsetMinutes: number; // الفرق عن وقت الحدث
+    activity: string;
+    duration: number; // بالدقائق
+    category: string;
+  }[]>(),
+  
+  // توزيع الميزانية المقترح
+  budgetDistribution: json("budget_distribution").$type<{
+    category: string;
+    percentage: number;
+  }[]>(),
+  
+  // الحالة
+  isActive: boolean("is_active").default(true).notNull(),
+  isDefault: boolean("is_default").default(false),
+  
+  // الإحصائيات
+  usageCount: int("usage_count").default(0),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+
+export type EventTemplate = typeof eventTemplates.$inferSelect;
+export type InsertEventTemplate = typeof eventTemplates.$inferInsert;
+
+/**
+ * Custom Templates - قوالب مخصصة للمستخدمين
+ */
+export const customTemplates = mysqlTable("custom_templates", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("user_id").notNull(),
+  baseTemplateId: int("base_template_id"), // القالب الأساسي
+  
+  // معلومات القالب
+  name: varchar("name", { length: 255 }).notNull(),
+  description: text("description"),
+  
+  // نوع الحدث
+  eventType: mysqlEnum("event_type", [
+    "wedding",
+    "birthday",
+    "graduation",
+    "corporate",
+    "baby_shower",
+    "engagement",
+    "anniversary",
+    "other"
+  ]).notNull(),
+  
+  // المحتوى المخصص
+  customItems: json("custom_items").$type<{
+    category: string;
+    name: string;
+    description: string;
+    budgetPercentage: number;
+    isRequired: boolean;
+    sortOrder: number;
+  }[]>(),
+  
+  customTimeline: json("custom_timeline").$type<{
+    offsetMinutes: number;
+    activity: string;
+    duration: number;
+    category: string;
+  }[]>(),
+  
+  customBudgetDistribution: json("custom_budget_distribution").$type<{
+    category: string;
+    percentage: number;
+  }[]>(),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+
+export type CustomTemplate = typeof customTemplates.$inferSelect;
+export type InsertCustomTemplate = typeof customTemplates.$inferInsert;
+
+// ============================================
+// الشروحات الذكية (Smart Field Guidance)
+// ============================================
+
+/**
+ * Field Guidance - شروحات الحقول
+ */
+export const fieldGuidance = mysqlTable("field_guidance", {
+  id: int("id").autoincrement().primaryKey(),
+  
+  // تحديد الحقل
+  fieldKey: varchar("field_key", { length: 100 }).notNull(), // مثل: service_name, price, duration
+  entityType: varchar("entity_type", { length: 50 }).notNull(), // مثل: service, product, venue
+  
+  // السياق
+  businessType: mysqlEnum("business_type", [
+    "salon",
+    "venue",
+    "kosha",
+    "catering",
+    "photography",
+    "rental",
+    "store",
+    "all"
+  ]).default("all"),
+  
+  mode: mysqlEnum("mode", ["private", "marketplace", "all"]).default("all"),
+  
+  // الشروحات
+  label: varchar("label", { length: 100 }).notNull(), // اسم الخانة
+  placeholder: varchar("placeholder", { length: 255 }), // مثال داخل الخانة
+  helperText: varchar("helper_text", { length: 500 }), // شرح قصير
+  example: varchar("example", { length: 255 }), // مثال قابل للنسخ
+  tooltip: text("tooltip"), // شرح مفصل
+  
+  // رسائل الخطأ
+  validationMessage: varchar("validation_message", { length: 500 }),
+  
+  // الترتيب
+  sortOrder: int("sort_order").default(0),
+  
+  isActive: boolean("is_active").default(true).notNull(),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+
+export type FieldGuidanceEntry = typeof fieldGuidance.$inferSelect;
+export type InsertFieldGuidanceEntry = typeof fieldGuidance.$inferInsert;
+
+// ============================================
+// سجل التدقيق الشامل (Audit Log)
+// ============================================
+
+/**
+ * Audit Log - سجل جميع العمليات
+ */
+export const auditLog = mysqlTable("audit_log", {
+  id: int("id").autoincrement().primaryKey(),
+  
+  // من قام بالعملية
+  userId: int("user_id"),
+  tenantId: int("tenant_id"),
+  
+  // نوع العملية
+  action: varchar("action", { length: 100 }).notNull(), // create, update, delete, view, login, etc.
+  entityType: varchar("entity_type", { length: 100 }).notNull(), // booking, service, user, etc.
+  entityId: int("entity_id"),
+  
+  // التفاصيل
+  previousValue: json("previous_value"),
+  newValue: json("new_value"),
+  metadata: json("metadata").$type<{ [key: string]: any }>(),
+  
+  // معلومات الطلب
+  ipAddress: varchar("ip_address", { length: 45 }),
+  userAgent: text("user_agent"),
+  requestId: varchar("request_id", { length: 64 }),
+  
+  // النتيجة
+  status: mysqlEnum("status", ["success", "failure", "warning"]).default("success"),
+  errorMessage: text("error_message"),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export type AuditLogEntry = typeof auditLog.$inferSelect;
+export type InsertAuditLogEntry = typeof auditLog.$inferInsert;
 

@@ -1,0 +1,64 @@
+{
+  "query": "SELECT hash FROM __drizzle_migrations ORDER BY created_at;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute SELECT hash FROM __drizzle_migrations ORDER BY created_at;",
+  "rows": [
+    {
+      "hash": "814a08e40d7fc2bcfd458759d18319198ca8ae394f2fa15617a78678e9c9c93b"
+    },
+    {
+      "hash": "bc8720d6e7811e963132aac8c839a9d66c76bbb1f6bbd7a9876be75b8d15597c"
+    },
+    {
+      "hash": "8997b2a345febf62e8dc11411043c60b6be0c60ee09882272f3c8730f419059a"
+    },
+    {
+      "hash": "f99542f542d6b1b5570db5aa015143d287e18a658ff41003288fb251d4dcb8fe"
+    },
+    {
+      "hash": "8162dca8572ddc6d239df42efac3326184e62ce9c067cad6ba5db3ad73a07fa3"
+    },
+    {
+      "hash": "f6645031f6533f18211bcc73356cabffd6514e5fb41e92279feeae863e2128a0"
+    },
+    {
+      "hash": "f9c62a03fffe0ea9ee316e2f44649a15a6702fe8418d798f873d5166921e37a1"
+    },
+    {
+      "hash": "884bfe7f626716086ce59cdb1a8c9ad08fdbd7f0ff485bbb32afd3add097a929"
+    },
+    {
+      "hash": "e8e92f6543e729bc671c1b16f0933b26104af0f237d10c7addc98573bc16830d"
+    },
+    {
+      "hash": "1227bd6fba5970bdae826b6930fc63c64ab604ddc039d4fda5c7408fd21bf8b4"
+    },
+    {
+      "hash": "9b3d2628f71bc1ddf258eaf703cbb7fa695835b049e75c922606326af6b844c2"
+    },
+    {
+      "hash": "dee347817d67540d795f550630007e86d023217ad413b6519f244345caef0845"
+    },
+    {
+      "hash": "ccaae5c746da445e5ea4d00dfe15d80b121aac29d955d1b7efeab4b60e02ae03"
+    },
+    {
+      "hash": "a26b9b99779532a02c9b4a161ae652d563217a0237597651a3bb5aebde9838c6"
+    },
+    {
+      "hash": "c75fd6c95d64229265d7d1faa0cd0fab51ce5e560fa860e8bbe757782194bf0f"
+    },
+    {
+      "hash": "e715bc9dc058a06eb42351ddba69dd60e3f32d82345b2857b527e515daf21adf"
+    },
+    {
+      "hash": "355421e6c4d982dfb84b1d3b7438f9e7429f6b14d8215b6c9d179392db89e4f6"
+    },
+    {
+      "hash": "f4563bd7bde416b94d45b1a3491867ff78d74083de1b07235697cd94c714bee1"
+    }
+  ],
+  "messages": [],
+  "stdout": "hash\n814a08e40d7fc2bcfd458759d18319198ca8ae394f2fa15617a78678e9c9c93b\nbc8720d6e7811e963132aac8c839a9d66c76bbb1f6bbd7a9876be75b8d15597c\n8997b2a345febf62e8dc11411043c60b6be0c60ee09882272f3c8730f419059a\nf99542f542d6b1b5570db5aa015143d287e18a658ff41003288fb251d4dcb8fe\n8162dca8572ddc6d239df42efac3326184e62ce9c067cad6ba5db3ad73a07fa3\nf6645031f6533f18211bcc73356cabffd6514e5fb41e92279feeae863e2128a0\nf9c62a03fffe0ea9ee316e2f44649a15a6702fe8418d798f873d5166921e37a1\n884bfe7f626716086ce59cdb1a8c9ad08fdbd7f0ff485bbb32afd3add097a929\ne8e92f6543e729bc671c1b16f0933b26104af0f237d10c7addc98573bc16830d\n1227bd6fba5970bdae826b6930fc63c64ab604ddc039d4fda5c7408fd21bf8b4\n9b3d2628f71bc1ddf258eaf703cbb7fa695835b049e75c922606326af6b844c2\ndee347817d67540d795f550630007e86d023217ad413b6519f244345caef0845\nccaae5c746da445e5ea4d00dfe15d80b121aac29d955d1b7efeab4b60e02ae03\na26b9b99779532a02c9b4a161ae652d563217a0237597651a3bb5aebde9838c6\nc75fd6c95d64229265d7d1faa0cd0fab51ce5e560fa860e8bbe757782194bf0f\ne715bc9dc058a06eb42351ddba69dd60e3f32d82345b2857b527e515daf21adf\n355421e6c4d982dfb84b1d3b7438f9e7429f6b14d8215b6c9d179392db89e4f6\nf4563bd7bde416b94d45b1a3491867ff78d74083de1b07235697cd94c714bee1\n",
+  "stderr": "",
+  "execution_time_ms": 1520
+}

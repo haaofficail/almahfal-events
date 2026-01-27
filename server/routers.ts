@@ -51,6 +51,12 @@ import { adminReviewsRouter } from "./routers-admin-reviews";
 import { offersRouter } from "./routers-offers";
 import { adminNotificationsRouter } from "./routers-admin-notifications";
 import { adminActivityRouter } from "./routers-admin-activity";
+import { portalsRouter } from "./routers-portals";
+import { catalogRouter } from "./routers-catalog";
+import { availabilityRouter } from "./routers-availability";
+import { eventsRouter } from "./routers-events";
+import { templatesRouter } from "./routers-templates";
+import { guidanceRouter } from "./routers-guidance";
 
 // Admin procedure - يتحقق من أن المستخدم مسؤول
 const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
@@ -74,6 +80,24 @@ export const appRouter = router({
   
   // نظام المصادقة المخصص (SMS OTP)
   customAuth: customAuthRouter,
+
+  // البوابات المختلفة (Client/Business/Vendor/Admin)
+  portals: portalsRouter,
+  
+  // نظام الكتالوج الموحد
+  catalog: catalogRouter,
+  
+  // نظام التوفر ومنع التعارض
+  availability: availabilityRouter,
+  
+  // نظام الأحداث المتكامل
+  events: eventsRouter,
+  
+  // محرك القوالب
+  templates: templatesRouter,
+  
+  // الشروحات الذكية
+  guidance: guidanceRouter,
   
   // بوابة دخول محفل الخاصة
   mahfalAuth: mahfalAuthRouter,

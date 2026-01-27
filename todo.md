@@ -1298,3 +1298,116 @@
 - [x] إضافة رابط العروض في القائمة الجانبية للمورد
 - [x] إضافة رابط العروض في القائمة الجانبية للأدمن
 - [x] تحديث روابط التقييمات في VendorMore لتشير إلى /vendor/reviews
+
+
+---
+
+## تحويل المنصة إلى SaaS Multi-Tenant (27 يناير 2026)
+
+### المرحلة 1: تحليل المتطلبات
+- [ ] إعداد System Map (Modules + Entities + Flows)
+- [ ] كتابة User Stories للمسارات الستة الأساسية
+- [ ] إعداد Backlog MVP مرتب بالأولوية
+
+### المرحلة 2: قاعدة البيانات Multi-Tenant
+- [ ] إضافة جدول Tenants (Business Accounts)
+- [ ] إضافة Feature Flags للباقات (Private/Marketplace/Event)
+- [ ] تحديث جميع الجداول لدعم tenant_id
+- [ ] عزل البيانات الكامل لكل Tenant
+
+### المرحلة 3: البوابات المستقلة (Portals)
+- [ ] Client Portal (العميل النهائي)
+- [ ] Business Portal (صاحب النشاط)
+- [ ] Vendor Portal (المورد/المنفذ)
+- [ ] Admin Portal (إدارة المنصة)
+- [ ] صلاحيات دقيقة RBAC + Permission Policies
+
+### المرحلة 4: الكتالوج الموحد
+- [ ] Service (خدمة زمنية)
+- [ ] Product (بيع)
+- [ ] Rental Item (تأجير)
+- [ ] Venue (قاعة/صالة/استراحة)
+- [ ] نفس الكتالوج يستخدم في: خاص + سوق + حدث
+
+### المرحلة 5: نظام التوفر ومنع التعارض
+- [ ] Working hours / blackout / slots / rules
+- [ ] منع التعارض تلقائياً
+- [ ] تقويم واضح (شهر/أسبوع/يوم)
+
+### المرحلة 6: نظام الأحداث (Events)
+- [ ] إنشاء حدث وربط عناصر متعددة
+- [ ] Timeline (تركيب/تنفيذ/فك)
+- [ ] Budget مع تنبيه التجاوز
+- [ ] Guestlist وإدارة المدعوين
+
+### المرحلة 7: محرك القوالب
+- [ ] قوالب جاهزة (زواج/عيد/عشاء/شركة)
+- [ ] اقتراح عناصر افتراضية
+- [ ] Custom Templates قابلة للحفظ
+- [ ] Data-Driven بدون تعديل كود
+
+### المرحلة 8: الشروحات الذكية
+- [ ] Placeholder + Helper + Example لكل حقل
+- [ ] Validation Messages واضحة
+- [ ] شروحات سياقية حسب نوع النشاط
+- [ ] Config-Driven (ملف إعدادات)
+
+### المرحلة 9: الاختبارات
+- [ ] Unit Tests
+- [ ] Integration Tests
+- [ ] E2E Tests للمسارات: Private + Marketplace + Event
+
+
+
+---
+
+## تحويل المنصة إلى SaaS Multi-Tenant (28 يناير 2026)
+
+### Multi-Tenant وFeature Flags
+- [x] إنشاء جدول tenants
+- [x] إنشاء جدول tenant_features
+- [x] ربط المنشآت بالـ tenants
+
+### البوابات المستقلة
+- [x] بوابة صاحب النشاط (Business Portal) - /business
+- [x] بوابة العميل (Client Portal) - /client
+- [x] تحسين بوابة المورد (Vendor Portal)
+- [x] تحسين بوابة الأدمن (Admin Portal)
+
+### الكتالوج الموحد
+- [x] إنشاء جدول catalog_items
+- [x] دعم أنواع متعددة (service/product/rental/venue)
+- [x] APIs الكتالوج (CRUD + البحث)
+
+### نظام التوفر ومنع التعارض
+- [x] إنشاء جدول availability_rules
+- [x] إنشاء جدول booked_slots
+- [x] منطق التحقق من التداخل
+- [x] APIs التوفر (قواعد + حجز فترات)
+
+### نظام الأحداث المتكامل
+- [x] تحسين جدول client_events
+- [x] إنشاء جدول event_timeline
+- [x] إنشاء جدول event_guests
+- [x] إنشاء جدول event_items
+- [x] APIs الأحداث (CRUD + Timeline + Budget + Guests)
+
+### محرك القوالب
+- [x] تحسين جدول event_templates
+- [x] APIs القوالب (CRUD)
+- [x] استخدام القالب لإنشاء حدث
+
+### الشروحات الذكية
+- [x] إنشاء جدول field_guidance
+- [x] بيانات الشروحات (50+ حقل)
+- [x] APIs الشروحات (getByField + getByCategory + search)
+
+### الاختبارات
+- [x] 323 اختبار ناجح (جميع الأنظمة)
+- [x] اختبارات نظام الكتالوج
+- [x] اختبارات نظام التوفر
+- [x] اختبارات نظام الأحداث
+- [x] اختبارات محرك القوالب
+- [x] اختبارات الشروحات الذكية
+- [x] اختبارات Multi-Tenant
+

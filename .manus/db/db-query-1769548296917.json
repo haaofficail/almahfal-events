@@ -1,0 +1,9 @@
+{
+  "query": "CREATE TABLE IF NOT EXISTS event_guests (\n  id int AUTO_INCREMENT PRIMARY KEY,\n  event_id int NOT NULL,\n  name varchar(255) NOT NULL,\n  phone varchar(20),\n  email varchar(255),\n  relationship varchar(100),\n  side enum('groom','bride','both','other') DEFAULT 'both',\n  status enum('invited','confirmed','declined','pending') DEFAULT 'pending',\n  plus_ones int DEFAULT 0,\n  confirmed_plus_ones int DEFAULT 0,\n  table_number int,\n  seat_number int,\n  dietary_restrictions varchar(255),\n  notes text,\n  invitation_sent_at timestamp,\n  invitation_method enum('sms','whatsapp','email','manual'),\n  response_at timestamp,\n  created_at timestamp DEFAULT CURRENT_TIMESTAMP NOT NULL,\n  updated_at timestamp DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP NOT NULL\n);",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute CREATE TABLE IF NOT EXISTS event_guests (\n  id int AUTO_INCREMENT PRIMARY KEY,\n  event_id int NOT NULL,\n  name varchar(255) NOT NULL,\n  phone varchar(20),\n  email varchar(255),\n  relationship varchar(100),\n  side enum('groom','bride','both','other') DEFAULT 'both',\n  status enum('invited','confirmed','declined','pending') DEFAULT 'pending',\n  plus_ones int DEFAULT 0,\n  confirmed_plus_ones int DEFAULT 0,\n  table_number int,\n  seat_number int,\n  dietary_restrictions varchar(255),\n  notes text,\n  invitation_sent_at timestamp,\n  invitation_method enum('sms','whatsapp','email','manual'),\n  response_at timestamp,\n  created_at timestamp DEFAULT CURRENT_TIMESTAMP NOT NULL,\n  updated_at timestamp DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP NOT NULL\n);",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 1936
+}
