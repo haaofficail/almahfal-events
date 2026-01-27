@@ -9,8 +9,12 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Checkbox } from "@/components/ui/checkbox";
 import { 
   Activity, Shield, Users, Lock, AlertTriangle, Eye,
   Search, Filter, RefreshCw, ChevronLeft, ChevronRight,
@@ -19,6 +23,25 @@ import {
   FileText, Trash2, Edit, Plus, Download
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+
+// قائمة الصلاحيات المتاحة
+const AVAILABLE_PERMISSIONS = [
+  { key: "users.view", label: "عرض المستخدمين", category: "المستخدمين" },
+  { key: "users.create", label: "إنشاء مستخدم", category: "المستخدمين" },
+  { key: "users.edit", label: "تعديل مستخدم", category: "المستخدمين" },
+  { key: "users.delete", label: "حذف مستخدم", category: "المستخدمين" },
+  { key: "vendors.view", label: "عرض الموردين", category: "الموردين" },
+  { key: "vendors.approve", label: "الموافقة على الموردين", category: "الموردين" },
+  { key: "vendors.suspend", label: "تعليق الموردين", category: "الموردين" },
+  { key: "bookings.view", label: "عرض الحجوزات", category: "الحجوزات" },
+  { key: "bookings.manage", label: "إدارة الحجوزات", category: "الحجوزات" },
+  { key: "finance.view", label: "عرض المالية", category: "المالية" },
+  { key: "finance.withdraw", label: "معالجة السحب", category: "المالية" },
+  { key: "settings.view", label: "عرض الإعدادات", category: "الإعدادات" },
+  { key: "settings.edit", label: "تعديل الإعدادات", category: "الإعدادات" },
+  { key: "reports.view", label: "عرض التقارير", category: "التقارير" },
+  { key: "reports.export", label: "تصدير التقارير", category: "التقارير" },
+];
 
 // مكون بطاقة سجل النشاط
 function ActivityLogCard({ log }: { log: any }) {
@@ -92,14 +115,14 @@ function PermissionCard({ permission, onEdit, onDelete }: {
               <Key className="h-5 w-5 text-purple-600" />
             </div>
             <div>
-              <h4 className="font-semibold">{permission.name}</h4>
-              <p className="text-sm text-muted-foreground">{permission.code}</p>
+              <h4 className="font-semibold">{permission.name || permission.label}</h4>
+              <p className="text-sm text-muted-foreground">{permission.code || permission.key}</p>
             </div>
           </div>
         </div>
 
         <p className="text-sm text-muted-foreground line-clamp-2 mb-3">
-          {permission.description || 'لا يوجد وصف'}
+          {permission.description || permission.category || 'لا يوجد وصف'}
         </p>
 
         <div className="flex gap-2">
@@ -224,6 +247,16 @@ export default function AdminActivityAdvanced() {
   const [page, setPage] = useState(1);
   const [actionFilter, setActionFilter] = useState("all");
   const [search, setSearch] = useState("");
+  
+  // حالة الـ Dialogs
+  const [showAddRoleDialog, setShowAddRoleDialog] = useState(false);
+  const [showAddPermissionDialog, setShowAddPermissionDialog] = useState(false);
+  const [newRoleName, setNewRoleName] = useState("");
+  const [newRoleDescription, setNewRoleDescription] = useState("");
+  const [selectedPermissions, setSelectedPermissions] = useState<string[]>([]);
+  const [newPermissionName, setNewPermissionName] = useState("");
+  const [newPermissionCode, setNewPermissionCode] = useState("");
+  const [newPermissionDescription, setNewPermissionDescription] = useState("");
 
   // جلب البيانات
   const { data: activityData, refetch: refetchActivity } = trpc.adminActivity.getAdminActivityLog.useQuery({
@@ -239,6 +272,95 @@ export default function AdminActivityAdvanced() {
   });
   const { data: stats } = trpc.adminActivity.getActivityStats.useQuery({});
 
+  // Mutations
+  const createRoleMutation = trpc.adminActivity.createRole.useMutation({
+    onSuccess: () => {
+      toast({ title: "تم بنجاح", description: "تم إنشاء الدور الجديد" });
+      setShowAddRoleDialog(false);
+      setNewRoleName("");
+      setNewRoleDescription("");
+      setSelectedPermissions([]);
+      refetchRoles();
+    },
+    onError: (error) => {
+      toast({ title: "خطأ", description: error.message, variant: "destructive" });
+    }
+  });
+
+  // ملاحظة: لا توجد procedures لإنشاء/حذف الصلاحيات في الـ router - سيتم إضافتها لاحقاً
+  // للآن سنستخدم toast لإظهار رسالة
+
+  // تصدير السجل
+  const handleExportLog = () => {
+    const logs = activityData?.logs || [];
+    if (logs.length === 0) {
+      toast({ title: "لا توجد بيانات", description: "لا توجد سجلات للتصدير" });
+      return;
+    }
+
+    // إنشاء CSV
+    const headers = ["التاريخ", "المستخدم", "النشاط", "الوصف", "IP", "الجهاز"];
+    const rows = logs.map((log: any) => [
+      new Date(log.created_at).toLocaleString('ar-SA'),
+      log.admin_name || log.user_name || 'غير معروف',
+      log.activity_type || log.action || '',
+      log.description || '',
+      log.ip_address || '',
+      log.device_type || ''
+    ]);
+
+    const csvContent = [
+      headers.join(","),
+      ...rows.map((row: string[]) => row.map(cell => `"${cell}"`).join(","))
+    ].join("\n");
+
+    // تحميل الملف
+    const blob = new Blob(["\uFEFF" + csvContent], { type: "text/csv;charset=utf-8;" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = `activity_log_${new Date().toISOString().split('T')[0]}.csv`;
+    link.click();
+
+    toast({ title: "تم التصدير", description: "تم تحميل ملف السجل بنجاح" });
+  };
+
+  // إضافة دور جديد
+  const handleAddRole = () => {
+    if (!newRoleName.trim()) {
+      toast({ title: "خطأ", description: "يرجى إدخال اسم الدور", variant: "destructive" });
+      return;
+    }
+    createRoleMutation.mutate({
+      name: newRoleName,
+      nameAr: newRoleName, // استخدام نفس الاسم للعربية
+      description: newRoleDescription,
+      permissions: selectedPermissions,
+    });
+  };
+
+  // إضافة صلاحية جديدة
+  const handleAddPermission = () => {
+    if (!newPermissionName.trim() || !newPermissionCode.trim()) {
+      toast({ title: "خطأ", description: "يرجى إدخال اسم ورمز الصلاحية", variant: "destructive" });
+      return;
+    }
+    // سيتم إضافة الـ API لاحقاً
+    toast({ title: "قيد التطوير", description: "سيتم إضافة هذه الميزة قريباً" });
+    setShowAddPermissionDialog(false);
+    setNewPermissionName("");
+    setNewPermissionCode("");
+    setNewPermissionDescription("");
+  };
+
+  // تبديل اختيار الصلاحية
+  const togglePermission = (permKey: string) => {
+    setSelectedPermissions(prev => 
+      prev.includes(permKey) 
+        ? prev.filter(p => p !== permKey)
+        : [...prev, permKey]
+    );
+  };
+
   return (
     <div className="min-h-screen bg-gray-50/50 p-6">
       {/* Header */}
@@ -247,7 +369,7 @@ export default function AdminActivityAdvanced() {
           <h1 className="text-2xl font-bold">سجل النشاط والأمان</h1>
           <p className="text-muted-foreground">مراقبة نشاط المستخدمين وإدارة الصلاحيات</p>
         </div>
-        <Button variant="outline">
+        <Button variant="outline" onClick={handleExportLog}>
           <Download className="h-4 w-4 ml-2" />
           تصدير السجل
         </Button>
@@ -260,7 +382,7 @@ export default function AdminActivityAdvanced() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-muted-foreground">إجمالي الأنشطة</p>
-                <p className="text-2xl font-bold">{stats?.total || 0}</p>
+                <p className="text-2xl font-bold">{stats?.total?.total || 0}</p>
               </div>
               <Activity className="h-8 w-8 text-primary opacity-50" />
             </div>
@@ -271,7 +393,7 @@ export default function AdminActivityAdvanced() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-muted-foreground">أنشطة اليوم</p>
-                <p className="text-2xl font-bold">{stats?.daily?.[0]?.count || 0}</p>
+                <p className="text-2xl font-bold">{Array.isArray(stats?.daily) ? stats?.daily?.[0]?.count || 0 : 0}</p>
               </div>
               <Clock className="h-8 w-8 text-blue-500 opacity-50" />
             </div>
@@ -282,7 +404,7 @@ export default function AdminActivityAdvanced() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-red-600">تنبيهات أمنية</p>
-                <p className="text-2xl font-bold text-red-700">0</p>
+                <p className="text-2xl font-bold text-red-700">{alertsData?.logs?.length || 0}</p>
               </div>
               <AlertTriangle className="h-8 w-8 text-red-500 opacity-50" />
             </div>
@@ -293,7 +415,7 @@ export default function AdminActivityAdvanced() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-muted-foreground">المستخدمين النشطين</p>
-                <p className="text-2xl font-bold">0</p>
+                <p className="text-2xl font-bold">{stats?.total?.active_admins || 0}</p>
               </div>
               <Users className="h-8 w-8 text-green-500 opacity-50" />
             </div>
@@ -362,11 +484,9 @@ export default function AdminActivityAdvanced() {
           <Card>
             <CardContent className="p-0">
               {activityData?.logs && activityData.logs.length > 0 ? (
-                <>
-                  {activityData.logs.map((log: any) => (
-                    <ActivityLogCard key={log.id} log={log} />
-                  ))}
-                </>
+                activityData.logs.map((log: any) => (
+                  <ActivityLogCard key={log.id} log={log} />
+                ))
               ) : (
                 <div className="p-12 text-center">
                   <Activity className="h-16 w-16 mx-auto mb-4 text-muted-foreground opacity-50" />
@@ -377,7 +497,6 @@ export default function AdminActivityAdvanced() {
             </CardContent>
           </Card>
 
-          {/* Pagination */}
           {activityData?.pagination && activityData.pagination.total > 0 && (
             <div className="flex items-center justify-between mt-4">
               <p className="text-sm text-muted-foreground">
@@ -438,7 +557,7 @@ export default function AdminActivityAdvanced() {
                 <div className="p-4 bg-green-50 rounded-lg">
                   <div className="flex items-center justify-between">
                     <span>محاولات تسجيل دخول ناجحة</span>
-                    <span className="font-bold text-green-700">0</span>
+                    <span className="font-bold text-green-700">{stats?.total?.total || 0}</span>
                   </div>
                 </div>
                 <div className="p-4 bg-red-50 rounded-lg">
@@ -449,14 +568,8 @@ export default function AdminActivityAdvanced() {
                 </div>
                 <div className="p-4 bg-yellow-50 rounded-lg">
                   <div className="flex items-center justify-between">
-                    <span>حسابات مقفلة</span>
-                    <span className="font-bold text-yellow-700">0</span>
-                  </div>
-                </div>
-                <div className="p-4 bg-blue-50 rounded-lg">
-                  <div className="flex items-center justify-between">
-                    <span>جلسات نشطة</span>
-                    <span className="font-bold text-blue-700">0</span>
+                    <span>المستخدمين النشطين</span>
+                    <span className="font-bold text-yellow-700">{stats?.total?.active_admins || 0}</span>
                   </div>
                 </div>
               </CardContent>
@@ -473,7 +586,7 @@ export default function AdminActivityAdvanced() {
                   <RefreshCw className="h-4 w-4 ml-2" />
                   تحديث
                 </Button>
-                <Button>
+                <Button onClick={() => setShowAddRoleDialog(true)}>
                   <Plus className="h-4 w-4 ml-2" />
                   إضافة دور جديد
                 </Button>
@@ -488,7 +601,11 @@ export default function AdminActivityAdvanced() {
                   key={role.id}
                   role={role}
                   onEdit={() => toast({ title: "قريباً", description: "ميزة التعديل قيد التطوير" })}
-                  onDelete={() => toast({ title: "قريباً", description: "ميزة الحذف قيد التطوير" })}
+                  onDelete={() => {
+                    if (confirm("هل أنت متأكد من حذف هذا الدور؟")) {
+                      toast({ title: "قيد التطوير", description: "سيتم إضافة هذه الميزة قريباً" });
+                    }
+                  }}
                 />
               ))}
             </div>
@@ -497,7 +614,11 @@ export default function AdminActivityAdvanced() {
               <CardContent className="p-12 text-center">
                 <Shield className="h-16 w-16 mx-auto mb-4 text-muted-foreground opacity-50" />
                 <h3 className="text-lg font-semibold mb-2">لا توجد أدوار</h3>
-                <p className="text-muted-foreground">لم يتم إنشاء أي أدوار بعد</p>
+                <p className="text-muted-foreground mb-4">لم يتم إنشاء أي أدوار بعد</p>
+                <Button onClick={() => setShowAddRoleDialog(true)}>
+                  <Plus className="h-4 w-4 ml-2" />
+                  إضافة دور جديد
+                </Button>
               </CardContent>
             </Card>
           )}
@@ -512,7 +633,7 @@ export default function AdminActivityAdvanced() {
                   <RefreshCw className="h-4 w-4 ml-2" />
                   تحديث
                 </Button>
-                <Button>
+                <Button onClick={() => setShowAddPermissionDialog(true)}>
                   <Plus className="h-4 w-4 ml-2" />
                   إضافة صلاحية جديدة
                 </Button>
@@ -520,30 +641,151 @@ export default function AdminActivityAdvanced() {
             </CardContent>
           </Card>
 
-          {permissionsData && Object.keys(permissionsData).length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {Object.entries(permissionsData).flatMap(([category, perms]: [string, any]) => 
-                perms.map((permission: any) => (
-                  <PermissionCard
-                    key={permission.key}
-                    permission={permission}
-                    onEdit={() => toast({ title: "قريباً", description: "ميزة التعديل قيد التطوير" })}
-                    onDelete={() => toast({ title: "قريباً", description: "ميزة الحذف قيد التطوير" })}
-                  />
-                ))
-              )}
-            </div>
-          ) : (
-            <Card>
-              <CardContent className="p-12 text-center">
-                <Key className="h-16 w-16 mx-auto mb-4 text-muted-foreground opacity-50" />
-                <h3 className="text-lg font-semibold mb-2">لا توجد صلاحيات</h3>
-                <p className="text-muted-foreground">لم يتم إنشاء أي صلاحيات بعد</p>
-              </CardContent>
-            </Card>
-          )}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {AVAILABLE_PERMISSIONS.map((permission) => (
+              <PermissionCard
+                key={permission.key}
+                permission={permission}
+                onEdit={() => toast({ title: "قريباً", description: "ميزة التعديل قيد التطوير" })}
+                onDelete={() => toast({ title: "غير مسموح", description: "لا يمكن حذف الصلاحيات الافتراضية" })}
+              />
+            ))}
+          </div>
         </TabsContent>
       </Tabs>
+
+      {/* Dialog إضافة دور جديد */}
+      <Dialog open={showAddRoleDialog} onOpenChange={setShowAddRoleDialog}>
+        <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle>إضافة دور جديد</DialogTitle>
+            <DialogDescription>
+              أنشئ دوراً جديداً وحدد الصلاحيات المرتبطة به
+            </DialogDescription>
+          </DialogHeader>
+
+          <div className="space-y-4 py-4">
+            <div className="space-y-2">
+              <Label htmlFor="roleName">اسم الدور *</Label>
+              <Input
+                id="roleName"
+                placeholder="مثال: مدير المحتوى"
+                value={newRoleName}
+                onChange={(e) => setNewRoleName(e.target.value)}
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="roleDescription">وصف الدور</Label>
+              <Textarea
+                id="roleDescription"
+                placeholder="وصف مختصر لمهام هذا الدور..."
+                value={newRoleDescription}
+                onChange={(e) => setNewRoleDescription(e.target.value)}
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label>الصلاحيات</Label>
+              <div className="border rounded-lg p-4 max-h-[300px] overflow-y-auto">
+                {Object.entries(
+                  AVAILABLE_PERMISSIONS.reduce((acc, perm) => {
+                    if (!acc[perm.category]) acc[perm.category] = [];
+                    acc[perm.category].push(perm);
+                    return acc;
+                  }, {} as Record<string, typeof AVAILABLE_PERMISSIONS>)
+                ).map(([category, perms]) => (
+                  <div key={category} className="mb-4 last:mb-0">
+                    <h4 className="font-semibold text-sm mb-2 text-muted-foreground">{category}</h4>
+                    <div className="space-y-2">
+                      {perms.map((perm) => (
+                        <div key={perm.key} className="flex items-center gap-2">
+                          <Checkbox
+                            id={perm.key}
+                            checked={selectedPermissions.includes(perm.key)}
+                            onCheckedChange={() => togglePermission(perm.key)}
+                          />
+                          <label htmlFor={perm.key} className="text-sm cursor-pointer">
+                            {perm.label}
+                          </label>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <p className="text-xs text-muted-foreground">
+                تم اختيار {selectedPermissions.length} صلاحية
+              </p>
+            </div>
+          </div>
+
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setShowAddRoleDialog(false)}>
+              إلغاء
+            </Button>
+            <Button onClick={handleAddRole} disabled={createRoleMutation.isPending}>
+              {createRoleMutation.isPending ? "جاري الإنشاء..." : "إنشاء الدور"}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* Dialog إضافة صلاحية جديدة */}
+      <Dialog open={showAddPermissionDialog} onOpenChange={setShowAddPermissionDialog}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>إضافة صلاحية جديدة</DialogTitle>
+            <DialogDescription>
+              أنشئ صلاحية جديدة يمكن تعيينها للأدوار
+            </DialogDescription>
+          </DialogHeader>
+
+          <div className="space-y-4 py-4">
+            <div className="space-y-2">
+              <Label htmlFor="permissionName">اسم الصلاحية *</Label>
+              <Input
+                id="permissionName"
+                placeholder="مثال: إدارة الحملات"
+                value={newPermissionName}
+                onChange={(e) => setNewPermissionName(e.target.value)}
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="permissionCode">رمز الصلاحية *</Label>
+              <Input
+                id="permissionCode"
+                placeholder="مثال: campaigns.manage"
+                value={newPermissionCode}
+                onChange={(e) => setNewPermissionCode(e.target.value)}
+              />
+              <p className="text-xs text-muted-foreground">
+                استخدم صيغة: category.action (مثال: users.create)
+              </p>
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="permissionDescription">وصف الصلاحية</Label>
+              <Textarea
+                id="permissionDescription"
+                placeholder="وصف مختصر لما تتيحه هذه الصلاحية..."
+                value={newPermissionDescription}
+                onChange={(e) => setNewPermissionDescription(e.target.value)}
+              />
+            </div>
+          </div>
+
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setShowAddPermissionDialog(false)}>
+              إلغاء
+            </Button>
+            <Button onClick={handleAddPermission}>
+              إنشاء الصلاحية
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

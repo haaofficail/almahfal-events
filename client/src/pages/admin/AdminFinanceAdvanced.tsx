@@ -334,7 +334,51 @@ export default function AdminFinanceAdvanced() {
           <p className="text-muted-foreground">إدارة المعاملات المالية وطلبات السحب</p>
         </div>
         <div className="flex gap-2">
-          <Button variant="outline">
+          <Button variant="outline" onClick={() => {
+            // تصدير التقرير المالي
+            const data = {
+              revenue: stats?.revenue?.total || 0,
+              commissions: stats?.commissions?.total || 0,
+              pendingWithdrawals: stats?.withdrawals?.pendingCount || 0,
+              vendorEarnings: stats?.vendorEarnings?.total || 0,
+              transactions: transactions?.payments || [],
+            };
+            
+            // إنشاء CSV
+            const headers = ["التاريخ", "النوع", "الوصف", "المبلغ", "الحالة"];
+            const rows = (data.transactions as any[]).map((t: any) => [
+              new Date(t.created_at).toLocaleString('ar-SA'),
+              t.type || '',
+              t.description || '',
+              t.amount?.toString() || '0',
+              t.status || ''
+            ]);
+            
+            // إضافة ملخص
+            const summary = [
+              [""],
+              ["=== ملخص التقرير ==="],
+              ["إجمالي الإيرادات", data.revenue.toLocaleString() + " ر.س"],
+              ["العمولات المحصلة", data.commissions.toLocaleString() + " ر.س"],
+              ["طلبات السحب المعلقة", data.pendingWithdrawals.toString()],
+              ["أرصدة الموردين", data.vendorEarnings.toLocaleString() + " ر.س"],
+            ];
+            
+            const csvContent = [
+              headers.join(","),
+              ...rows.map((row: string[]) => row.map(cell => `"${cell}"`).join(",")),
+              ...summary.map(row => row.join(","))
+            ].join("\n");
+            
+            // تحميل الملف
+            const blob = new Blob(["\uFEFF" + csvContent], { type: "text/csv;charset=utf-8;" });
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(blob);
+            link.download = `financial_report_${new Date().toISOString().split('T')[0]}.csv`;
+            link.click();
+            
+            toast({ title: "تم التصدير", description: "تم تحميل التقرير المالي بنجاح" });
+          }}>
             <Download className="h-4 w-4 ml-2" />
             تصدير التقرير
           </Button>
