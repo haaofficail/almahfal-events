@@ -7,6 +7,7 @@ import { eq, and, gt } from "drizzle-orm";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import { ENV } from "./_core/env";
+import { COOKIE_NAME } from "@shared/const";
 
 // أرقام الديمو للاختبار (رمز OTP ثابت: 123456)
 const DEMO_PHONES = [
@@ -194,12 +195,13 @@ export const customAuthRouter = router({
         { expiresIn: '30d' }
       );
 
-      // تعيين الكوكي
-      ctx.res.cookie('session', token, {
+      // تعيين الكوكي - استخدام نفس اسم الكوكي الرئيسي
+      ctx.res.cookie(COOKIE_NAME, token, {
         httpOnly: true,
         secure: process.env.NODE_ENV === 'production',
         sameSite: 'lax',
         maxAge: 30 * 24 * 60 * 60 * 1000, // 30 يوم
+        path: '/',
       });
 
       return { success: true, user: newUser[0] };
@@ -323,12 +325,13 @@ export const customAuthRouter = router({
         { expiresIn: '30d' }
       );
 
-      // تعيين الكوكي
-      ctx.res.cookie('session', token, {
+      // تعيين الكوكي - استخدام نفس اسم الكوكي الرئيسي
+      ctx.res.cookie(COOKIE_NAME, token, {
         httpOnly: true,
         secure: process.env.NODE_ENV === 'production',
         sameSite: 'lax',
         maxAge: 30 * 24 * 60 * 60 * 1000, // 30 يوم
+        path: '/',
       });
 
       return { success: true, user: user[0] };
@@ -374,12 +377,13 @@ export const customAuthRouter = router({
         { expiresIn: '30d' }
       );
 
-      // تعيين الكوكي
-      ctx.res.cookie('session', token, {
+      // تعيين الكوكي - استخدام نفس اسم الكوكي الرئيسي
+      ctx.res.cookie(COOKIE_NAME, token, {
         httpOnly: true,
         secure: process.env.NODE_ENV === 'production',
         sameSite: 'lax',
         maxAge: 30 * 24 * 60 * 60 * 1000, // 30 يوم
+        path: '/',
       });
 
       return { success: true, user: user[0] };

@@ -35,7 +35,7 @@ export default function Admin() {
   }
 
   if (!user || user.role !== 'admin') {
-    return <Redirect to="/" />;
+    return <Redirect to="/admin/login" />;
   }
 
   const statCards = [

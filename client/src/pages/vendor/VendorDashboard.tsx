@@ -1,4 +1,4 @@
-import { Link, useLocation } from "wouter";
+import { Link, useLocation, Redirect } from "wouter";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { trpc } from "@/lib/trpc";
 import { 
@@ -151,12 +151,18 @@ function BookingCard({ booking }: { booking: any }) {
 }
 
 export default function VendorDashboard() {
-  const { user } = useAuth();
-  const { data: myFacilities } = trpc.facilities.getMyFacilities.useQuery();
+  const { user, loading } = useAuth();
+  
+  // جميع الـ hooks يجب أن تكون قبل أي return
+  const { data: myFacilities } = trpc.facilities.getMyFacilities.useQuery(undefined, {
+    enabled: !!user && user.role === 'provider'
+  });
   
   // جلب الإحصائيات الحقيقية
   const { data: stats, isLoading: statsLoading } = trpc.vendor.getStats.useQuery({
     period: "month"
+  }, {
+    enabled: !!user && user.role === 'provider'
   });
   
   // جلب الحجوزات الأخيرة
@@ -164,18 +170,37 @@ export default function VendorDashboard() {
     status: "all",
     limit: 5,
     page: 1
+  }, {
+    enabled: !!user && user.role === 'provider'
   });
 
   // جلب الإشعارات
   const { data: notificationsData } = trpc.vendor.getNotifications.useQuery({
     unreadOnly: true,
     limit: 10
+  }, {
+    enabled: !!user && user.role === 'provider'
   });
 
   // جلب بيانات الرسم البياني
   const { data: chartData } = trpc.vendor.getRevenueChart.useQuery({
     period: "week"
+  }, {
+    enabled: !!user && user.role === 'provider'
   });
+
+  // حماية المسار - التوجيه لصفحة الدخول إذا لم يكن المستخدم مورد
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-[#FAFAFA]">
+        <Loader2 className="h-8 w-8 animate-spin text-[#8B1538]" />
+      </div>
+    );
+  }
+
+  if (!user || user.role !== 'provider') {
+    return <Redirect to="/vendor/login" />;
+  }
 
   const facilities = myFacilities ? [...(myFacilities.owned || []), ...(myFacilities.employed || [])] : [];
   const currentFacility = facilities[0];
@@ -282,36 +307,25 @@ export default function VendorDashboard() {
               return (
                 <div key={i} className="flex-1 flex flex-col items-center gap-2">
                   <div 
-                    className="w-full bg-[#8B1538]/20 rounded-t-lg transition-all hover:bg-[#8B1538]/40"
-                    style={{ height: `${Math.max(height, 5)}%` }}
-                  />
-                  <span className="text-xs text-gray-500">{chartDays[i] || ''}</span>
+                    className="w-full bg-[#8B1538]/20 rounded-t-lg transition-all duration-300"
+                    style={{ height: `${Math.max(height, 10)}%` }}
+                  >
+                    <div 
+                      className="w-full bg-[#8B1538] rounded-t-lg"
+                      style={{ height: '100%' }}
+                    />
+                  </div>
+                  <span className="text-xs text-gray-500">{chartDays[i]}</span>
                 </div>
               );
             })}
           </div>
         </section>
 
-        {/* إحصائيات إضافية */}
-        <section className="grid grid-cols-3 gap-3">
-          <div className="bg-white rounded-xl p-4 text-center shadow-sm">
-            <div className="text-2xl font-bold text-[#8B1538]">{toArabicNumber(stats?.completedBookings || 0)}</div>
-            <div className="text-xs text-gray-500 mt-1">مكتمل</div>
-          </div>
-          <div className="bg-white rounded-xl p-4 text-center shadow-sm">
-            <div className="text-2xl font-bold text-amber-600">{toArabicNumber(stats?.pendingBookings || 0)}</div>
-            <div className="text-xs text-gray-500 mt-1">معلق</div>
-          </div>
-          <div className="bg-white rounded-xl p-4 text-center shadow-sm">
-            <div className="text-2xl font-bold text-blue-600">{toArabicNumber(stats?.totalCustomers || 0)}</div>
-            <div className="text-xs text-gray-500 mt-1">عملاء</div>
-          </div>
-        </section>
-
         {/* الحجوزات الأخيرة */}
         <section>
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-lg font-bold text-[#1A1A1A]">الحجوزات الأخيرة</h2>
+            <h3 className="font-bold text-[#1A1A1A]">الحجوزات الأخيرة</h3>
             <Link href="/vendor/bookings">
               <span className="text-sm text-[#8B1538]">عرض الكل</span>
             </Link>
@@ -321,8 +335,8 @@ export default function VendorDashboard() {
             <div className="space-y-3">
               {[1, 2, 3].map(i => (
                 <div key={i} className="bg-white rounded-xl p-4 shadow-sm animate-pulse">
-                  <div className="h-5 bg-gray-200 rounded w-1/2 mb-2" />
-                  <div className="h-4 bg-gray-100 rounded w-1/3" />
+                  <div className="h-4 bg-gray-200 rounded w-1/2 mb-2" />
+                  <div className="h-3 bg-gray-200 rounded w-1/3" />
                 </div>
               ))}
             </div>
@@ -337,7 +351,7 @@ export default function VendorDashboard() {
               <Calendar className="w-12 h-12 text-gray-300 mx-auto mb-3" />
               <p className="text-gray-500">لا توجد حجوزات حتى الآن</p>
               <Link href="/vendor/add">
-                <button className="mt-4 px-6 py-2 bg-[#8B1538] text-white rounded-lg text-sm">
+                <button className="mt-4 px-4 py-2 bg-[#8B1538] text-white rounded-lg text-sm">
                   أضف خدمتك الأولى
                 </button>
               </Link>
@@ -345,32 +359,40 @@ export default function VendorDashboard() {
           )}
         </section>
 
-        {/* روابط سريعة */}
+        {/* إجراءات سريعة */}
         <section>
-          <h2 className="text-lg font-bold text-[#1A1A1A] mb-4">إجراءات سريعة</h2>
+          <h3 className="font-bold text-[#1A1A1A] mb-4">إجراءات سريعة</h3>
           <div className="grid grid-cols-2 gap-3">
             <Link href="/vendor/add">
-              <div className="bg-[#8B1538] rounded-xl p-4 text-white">
-                <Plus className="w-6 h-6 mb-2" />
-                <span className="font-medium">إضافة خدمة</span>
+              <div className="bg-white rounded-xl p-4 shadow-sm flex items-center gap-3 hover:shadow-md transition-shadow">
+                <div className="w-10 h-10 rounded-lg bg-[#8B1538]/10 flex items-center justify-center">
+                  <Plus className="w-5 h-5 text-[#8B1538]" />
+                </div>
+                <span className="font-medium text-[#1A1A1A]">إضافة خدمة</span>
               </div>
             </Link>
-            <Link href="/vendor/offers">
-              <div className="bg-white rounded-xl p-4 shadow-sm">
-                <TrendingUp className="w-6 h-6 mb-2 text-[#8B1538]" />
-                <span className="font-medium text-[#1A1A1A]">إنشاء عرض</span>
-              </div>
-            </Link>
-            <Link href="/vendor/invoices">
-              <div className="bg-white rounded-xl p-4 shadow-sm">
-                <Package className="w-6 h-6 mb-2 text-[#8B1538]" />
-                <span className="font-medium text-[#1A1A1A]">الفواتير</span>
+            <Link href="/vendor/customers">
+              <div className="bg-white rounded-xl p-4 shadow-sm flex items-center gap-3 hover:shadow-md transition-shadow">
+                <div className="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center">
+                  <Users className="w-5 h-5 text-blue-600" />
+                </div>
+                <span className="font-medium text-[#1A1A1A]">العملاء</span>
               </div>
             </Link>
             <Link href="/vendor/reports">
-              <div className="bg-white rounded-xl p-4 shadow-sm">
-                <TrendingUp className="w-6 h-6 mb-2 text-[#8B1538]" />
+              <div className="bg-white rounded-xl p-4 shadow-sm flex items-center gap-3 hover:shadow-md transition-shadow">
+                <div className="w-10 h-10 rounded-lg bg-green-100 flex items-center justify-center">
+                  <TrendingUp className="w-5 h-5 text-green-600" />
+                </div>
                 <span className="font-medium text-[#1A1A1A]">التقارير</span>
+              </div>
+            </Link>
+            <Link href="/vendor/settings">
+              <div className="bg-white rounded-xl p-4 shadow-sm flex items-center gap-3 hover:shadow-md transition-shadow">
+                <div className="w-10 h-10 rounded-lg bg-purple-100 flex items-center justify-center">
+                  <Package className="w-5 h-5 text-purple-600" />
+                </div>
+                <span className="font-medium text-[#1A1A1A]">الإعدادات</span>
               </div>
             </Link>
           </div>

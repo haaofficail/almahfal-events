@@ -79,6 +79,7 @@ import VendorDailyOps from "./pages/vendor/VendorDailyOps";
 import VendorProjects from "./pages/vendor/VendorProjects";
 import VendorCalendarSync from "./pages/vendor/CalendarSync";
 import VendorProfile from "./pages/vendor/VendorProfile";
+import VendorLogin from "./pages/vendor/VendorLogin";
 import MicrositeSettings from "./pages/vendor/MicrositeSettings";
 import ExternalBookings from "./pages/vendor/ExternalBookings";
 import DepositSettings from "./pages/vendor/DepositSettings";
@@ -96,6 +97,7 @@ import AdminReportsDashboard from "./pages/admin/AdminReportsDashboard";
 import MahfalLogin from "./pages/auth/MahfalLogin";
 import MahfalRegister from "./pages/auth/MahfalRegister";
 import AdminDashboard from "./pages/admin/AdminDashboard";
+import AdminLogin from "./pages/admin/AdminLogin";
 import AdminWithdrawals from "./pages/AdminWithdrawals";
 import VendorFinance from "./pages/VendorFinance";
 import Subscriptions from "./pages/Subscriptions";
@@ -132,6 +134,7 @@ function Router() {
       <Route path="/notifications/settings" component={NotificationSettings} />
       
       {/* لوحة الأدمن القديمة */}
+      <Route path="/admin/login" component={AdminLogin} />
       <Route path="/admin" component={Admin} />
       <Route path="/admin/services" component={AdminServices} />
       <Route path="/admin/bookings" component={AdminBookings} />
@@ -161,6 +164,7 @@ function Router() {
       <Route path="/my-subscription" component={MySubscription} />
       
       {/* لوحة المورد الجديدة */}
+      <Route path="/vendor/login" component={VendorLogin} />
       <Route path="/vendor" component={VendorDashboard} />
       <Route path="/vendor/customers" component={VendorCustomers} />
       <Route path="/vendor/add" component={VendorAddService} />

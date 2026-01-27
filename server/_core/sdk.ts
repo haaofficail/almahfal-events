@@ -4,6 +4,7 @@ import axios, { type AxiosInstance } from "axios";
 import { parse as parseCookieHeader } from "cookie";
 import type { Request } from "express";
 import { SignJWT, jwtVerify } from "jose";
+import jwt from "jsonwebtoken";
 import type { User } from "../../drizzle/schema";
 import * as db from "../db";
 import { ENV } from "./env";
@@ -22,6 +23,12 @@ export type SessionPayload = {
   openId: string;
   appId: string;
   name: string;
+};
+
+// نوع جلسة المصادقة المخصصة (OTP)
+type CustomSessionPayload = {
+  userId: number;
+  phone: string;
 };
 
 const EXCHANGE_TOKEN_PATH = `/webdev.v1.WebDevAuthPublicService/ExchangeToken`;
@@ -197,6 +204,24 @@ class SDKServer {
       .sign(secretKey);
   }
 
+  /**
+   * التحقق من جلسة المصادقة المخصصة (OTP)
+   * تستخدم jwt.verify بدلاً من jose
+   */
+  private verifyCustomSession(cookieValue: string): CustomSessionPayload | null {
+    try {
+      const decoded = jwt.verify(cookieValue, ENV.cookieSecret) as CustomSessionPayload;
+      if (decoded.userId && decoded.phone) {
+        console.log("[Auth] Custom session verified for userId:", decoded.userId);
+        return decoded;
+      }
+      return null;
+    } catch (error) {
+      // ليست جلسة مخصصة، سنجرب OAuth
+      return null;
+    }
+  }
+
   async verifySession(
     cookieValue: string | undefined | null
   ): Promise<{ openId: string; appId: string; name: string } | null> {
@@ -257,9 +282,28 @@ class SDKServer {
   }
 
   async authenticateRequest(req: Request): Promise<User> {
-    // Regular authentication flow
     const cookies = this.parseCookies(req.headers.cookie);
     const sessionCookie = cookies.get(COOKIE_NAME);
+    
+    if (!sessionCookie) {
+      console.warn("[Auth] Missing session cookie");
+      throw ForbiddenError("Invalid session cookie");
+    }
+
+    // أولاً: محاولة التحقق من جلسة المصادقة المخصصة (OTP)
+    const customSession = this.verifyCustomSession(sessionCookie);
+    if (customSession) {
+      console.log("[Auth] Custom OTP session detected for userId:", customSession.userId);
+      const user = await db.getUserById(customSession.userId);
+      if (user) {
+        console.log("[Auth] User found:", user.name, "Role:", user.role);
+        return user;
+      }
+      console.warn("[Auth] Custom session user not found in DB");
+      throw ForbiddenError("User not found");
+    }
+
+    // ثانياً: محاولة التحقق من جلسة OAuth
     const session = await this.verifySession(sessionCookie);
 
     if (!session) {
