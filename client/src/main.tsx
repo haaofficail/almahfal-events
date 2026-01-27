@@ -1,5 +1,6 @@
 import { trpc } from "@/lib/trpc";
 import { UNAUTHED_ERR_MSG } from '@shared/const';
+import { initSentry, captureError } from "@/lib/sentry";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { httpBatchLink, TRPCClientError } from "@trpc/client";
 import { createRoot } from "react-dom/client";
@@ -8,6 +9,9 @@ import App from "./App";
 import { getLoginUrl } from "./const";
 import "./index.css";
 import { ToastProvider } from "@/contexts/ToastContext";
+
+// Initialize Sentry for error tracking
+initSentry();
 
 const queryClient = new QueryClient();
 
@@ -27,6 +31,7 @@ queryClient.getQueryCache().subscribe(event => {
     const error = event.query.state.error;
     redirectToLoginIfUnauthorized(error);
     console.error("[API Query Error]", error);
+    if (error instanceof Error) captureError(error, { type: "query" });
   }
 });
 
@@ -35,6 +40,7 @@ queryClient.getMutationCache().subscribe(event => {
     const error = event.mutation.state.error;
     redirectToLoginIfUnauthorized(error);
     console.error("[API Mutation Error]", error);
+    if (error instanceof Error) captureError(error, { type: "mutation" });
   }
 });
 

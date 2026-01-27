@@ -15,6 +15,7 @@ import {
   FileText,
   Gift,
   UserPlus,
+  Wallet,
 } from "lucide-react";
 import { Link, Redirect } from "wouter";
 
@@ -213,6 +214,25 @@ export default function Admin() {
               <CardContent>
                 <Button variant="outline" className="w-full">
                   عرض التقارير
+                </Button>
+              </CardContent>
+            </Card>
+          </Link>
+
+          <Link href="/admin/withdrawals">
+            <Card className="cursor-pointer hover:shadow-lg transition-shadow border-orange-200">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Wallet className="w-5 h-5 text-orange-600" />
+                  طلبات السحب
+                </CardTitle>
+                <CardDescription>
+                  مراجعة ومعالجة طلبات سحب الموردين
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <Button variant="outline" className="w-full">
+                  عرض الطلبات
                 </Button>
               </CardContent>
             </Card>

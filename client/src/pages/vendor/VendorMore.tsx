@@ -181,9 +181,9 @@ export default function VendorMore() {
             />
             <MenuItem 
               icon={Wallet} 
-              label="المحفظة" 
-              description="رصيدك: ٤٥,٦٠٠ ر.س"
-              href="/vendor/wallet"
+              label="المحفظة والرصيد" 
+              description="إدارة الرصيد وطلبات السحب"
+              href="/vendor/finance"
               color="text-green-600"
             />
             <MenuItem 

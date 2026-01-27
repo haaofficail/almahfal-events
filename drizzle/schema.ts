@@ -1535,3 +1535,109 @@ export const budgetDrafts = mysqlTable("budget_drafts", {
 
 export type BudgetDraft = typeof budgetDrafts.$inferSelect;
 export type InsertBudgetDraft = typeof budgetDrafts.$inferInsert;
+
+
+/**
+ * Vendor Balance table - رصيد المورد
+ */
+export const vendorBalances = mysqlTable("vendor_balances", {
+  id: int("id").autoincrement().primaryKey(),
+  vendorId: int("vendor_id").notNull().unique(), // معرف المورد (من جدول users)
+  
+  // الأرصدة
+  availableBalance: decimal("available_balance", { precision: 12, scale: 2 }).default("0.00").notNull(), // الرصيد المتاح للسحب
+  pendingBalance: decimal("pending_balance", { precision: 12, scale: 2 }).default("0.00").notNull(), // رصيد معلق (حجوزات لم تكتمل)
+  totalEarnings: decimal("total_earnings", { precision: 12, scale: 2 }).default("0.00").notNull(), // إجمالي الأرباح
+  totalWithdrawn: decimal("total_withdrawn", { precision: 12, scale: 2 }).default("0.00").notNull(), // إجمالي المسحوب
+  totalCommission: decimal("total_commission", { precision: 12, scale: 2 }).default("0.00").notNull(), // إجمالي العمولات المدفوعة
+  
+  // إعدادات السحب
+  minimumWithdrawal: decimal("minimum_withdrawal", { precision: 10, scale: 2 }).default("100.00"), // الحد الأدنى للسحب
+  commissionRate: decimal("commission_rate", { precision: 5, scale: 2 }).default("10.00"), // نسبة العمولة (%)
+  
+  // معلومات الحساب البنكي
+  bankName: varchar("bank_name", { length: 100 }),
+  bankAccountName: varchar("bank_account_name", { length: 255 }),
+  bankAccountNumber: varchar("bank_account_number", { length: 50 }),
+  bankIban: varchar("bank_iban", { length: 50 }),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
+export type VendorBalance = typeof vendorBalances.$inferSelect;
+export type InsertVendorBalance = typeof vendorBalances.$inferInsert;
+
+/**
+ * Vendor Transactions table - معاملات المورد المالية
+ */
+export const vendorTransactions = mysqlTable("vendor_transactions", {
+  id: int("id").autoincrement().primaryKey(),
+  vendorId: int("vendor_id").notNull(),
+  
+  // نوع المعاملة
+  type: mysqlEnum("type", [
+    "booking_earning",    // أرباح من حجز
+    "commission_deducted", // خصم عمولة
+    "withdrawal",         // سحب
+    "refund",            // استرداد
+    "adjustment",        // تعديل يدوي
+    "bonus"              // مكافأة
+  ]).notNull(),
+  
+  // المبالغ
+  amount: decimal("amount", { precision: 12, scale: 2 }).notNull(), // المبلغ (موجب أو سالب)
+  balanceBefore: decimal("balance_before", { precision: 12, scale: 2 }).notNull(), // الرصيد قبل المعاملة
+  balanceAfter: decimal("balance_after", { precision: 12, scale: 2 }).notNull(), // الرصيد بعد المعاملة
+  
+  // معلومات إضافية
+  bookingId: int("booking_id"), // معرف الحجز (إذا كانت معاملة حجز)
+  withdrawalId: int("withdrawal_id"), // معرف طلب السحب
+  description: text("description"),
+  
+  // الحالة
+  status: mysqlEnum("status", ["pending", "completed", "failed", "cancelled"]).default("completed").notNull(),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export type VendorTransaction = typeof vendorTransactions.$inferSelect;
+export type InsertVendorTransaction = typeof vendorTransactions.$inferInsert;
+
+/**
+ * Withdrawal Requests table - طلبات السحب
+ */
+export const withdrawalRequests = mysqlTable("withdrawal_requests", {
+  id: int("id").autoincrement().primaryKey(),
+  vendorId: int("vendor_id").notNull(),
+  
+  // تفاصيل السحب
+  amount: decimal("amount", { precision: 12, scale: 2 }).notNull(),
+  
+  // معلومات الحساب البنكي (نسخة من وقت الطلب)
+  bankName: varchar("bank_name", { length: 100 }).notNull(),
+  bankAccountName: varchar("bank_account_name", { length: 255 }).notNull(),
+  bankAccountNumber: varchar("bank_account_number", { length: 50 }).notNull(),
+  bankIban: varchar("bank_iban", { length: 50 }),
+  
+  // الحالة
+  status: mysqlEnum("status", [
+    "pending",    // قيد الانتظار
+    "processing", // قيد المعالجة
+    "completed",  // مكتمل
+    "rejected"    // مرفوض
+  ]).default("pending").notNull(),
+  
+  // معلومات المعالجة
+  processedBy: int("processed_by"), // معرف الأدمن الذي عالج الطلب
+  processedAt: timestamp("processed_at"),
+  rejectionReason: text("rejection_reason"),
+  transactionReference: varchar("transaction_reference", { length: 100 }), // رقم مرجع التحويل
+  
+  notes: text("notes"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
+export type WithdrawalRequest = typeof withdrawalRequests.$inferSelect;
+export type InsertWithdrawalRequest = typeof withdrawalRequests.$inferInsert;

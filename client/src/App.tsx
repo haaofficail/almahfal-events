@@ -90,6 +90,8 @@ import AdminReportsDashboard from "./pages/admin/AdminReportsDashboard";
 import MahfalLogin from "./pages/auth/MahfalLogin";
 import MahfalRegister from "./pages/auth/MahfalRegister";
 import AdminDashboard from "./pages/admin/AdminDashboard";
+import AdminWithdrawals from "./pages/AdminWithdrawals";
+import VendorFinance from "./pages/VendorFinance";
 import Subscriptions from "./pages/Subscriptions";
 import ProviderGuide from "./pages/ProviderGuide";
 import OffersMarketplace from "./pages/OffersMarketplace";
@@ -140,6 +142,7 @@ function Router() {
       <Route path="/admin/reports-dashboard" component={AdminReportsDashboard} />
       <Route path="/admin/settings" component={AdminDashboardNew} />
       <Route path="/admin/panel" component={AdminDashboard} />
+      <Route path="/admin/withdrawals" component={AdminWithdrawals} />
       <Route path="/subscriptions" component={Subscriptions} />
       <Route path="/provider-guide" component={ProviderGuide} />
       <Route path="/offers" component={OffersMarketplace} />
@@ -160,6 +163,7 @@ function Router() {
       <Route path="/vendor/alerts" component={VendorAlerts} />
       <Route path="/vendor/daily" component={VendorDailyOps} />
       <Route path="/vendor/projects" component={VendorProjects} />
+      <Route path="/vendor/finance" component={VendorFinance} />
       
       <Route path="/loyalty" component={Loyalty} />
       <Route path="/referrals" component={Referrals} />
