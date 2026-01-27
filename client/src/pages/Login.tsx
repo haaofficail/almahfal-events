@@ -30,20 +30,26 @@ export default function Login() {
   // دالة التوجيه حسب الدور
   const redirectByRole = (user: { role?: string }) => {
     const role = user?.role || 'user';
+    let targetPath = '/';
+    let message = 'تم تسجيل الدخول بنجاح';
+    
     switch (role) {
       case 'admin':
-        toast.success('مرحباً بك مدير النظام');
-        setLocation('/admin');
+        targetPath = '/admin';
+        message = 'مرحباً بك مدير النظام';
         break;
       case 'provider':
-        toast.success('مرحباً بك مقدم الخدمة');
-        setLocation('/vendor');
+        targetPath = '/vendor';
+        message = 'مرحباً بك مقدم الخدمة';
         break;
       default:
-        toast.success('تم تسجيل الدخول بنجاح');
-        setLocation('/');
+        targetPath = '/dashboard';
+        message = 'تم تسجيل الدخول بنجاح';
     }
-    window.location.reload();
+    
+    toast.success(message);
+    // استخدام window.location.href للتوجيه الكامل مع تحديث الجلسة
+    window.location.href = targetPath;
   };
 
   const verifyOTPMutation = trpc.customAuth.verifyLoginOTP.useMutation({
