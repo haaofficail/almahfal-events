@@ -40,6 +40,7 @@ import { marketplaceRouter } from "./routers-marketplace";
 import { vendorFinanceRouter, adminFinanceRouter } from "./routers-vendor-finance";
 import { icalRouter } from "./routers-ical";
 import { vendorProfileRouter, customerProfileRouter } from "./routers-profiles";
+import { micrositeRouter, externalBookingsRouter, distancePricingRouter, publicBookingRouter } from "./routers-microsite";
 
 // Admin procedure - يتحقق من أن المستخدم مسؤول
 const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
@@ -103,6 +104,12 @@ export const appRouter = router({
   // بروفايلات احترافية
   vendorProfile: vendorProfileRouter,
   customerProfile: customerProfileRouter,
+
+  // الصفحة الخارجية والحجوزات الخارجية
+  microsite: micrositeRouter,
+  externalBookings: externalBookingsRouter,
+  distancePricing: distancePricingRouter,
+  publicBooking: publicBookingRouter,
 
   services: router({
     list: publicProcedure

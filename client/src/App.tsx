@@ -79,6 +79,8 @@ import VendorDailyOps from "./pages/vendor/VendorDailyOps";
 import VendorProjects from "./pages/vendor/VendorProjects";
 import VendorCalendarSync from "./pages/vendor/CalendarSync";
 import VendorProfile from "./pages/vendor/VendorProfile";
+import MicrositeSettings from "./pages/vendor/MicrositeSettings";
+import ExternalBookings from "./pages/vendor/ExternalBookings";
 import CustomerProfilePage from "./pages/customer/CustomerProfile";
 
 // لوحة الأدمن الجديدة
@@ -100,11 +102,17 @@ import ProviderGuide from "./pages/ProviderGuide";
 import OffersMarketplace from "./pages/OffersMarketplace";
 import MySubscription from "./pages/MySubscription";
 
+// الصفحة الخارجية للمورد
+import VendorPublicPage from "./pages/public/VendorPage";
+
 function Router() {
   // make sure to consider if you need authentication for certain routes
   return (
     <Switch>
       <Route path="/" component={Home} />
+      
+      {/* الصفحة الخارجية للمورد */}
+      <Route path="/b/:slug" component={VendorPublicPage} />
       <Route path="/about" component={About} />
       <Route path="/gallery" component={Gallery} />
       <Route path="/services" component={Services} />
@@ -169,6 +177,8 @@ function Router() {
       <Route path="/vendor/finance" component={VendorFinance} />
       <Route path="/vendor/calendar-sync" component={VendorCalendarSync} />
       <Route path="/vendor/profile" component={VendorProfile} />
+      <Route path="/vendor/microsite" component={MicrositeSettings} />
+      <Route path="/vendor/external-bookings" component={ExternalBookings} />
       <Route path="/customer/profile" component={CustomerProfilePage} />
       
       <Route path="/loyalty" component={Loyalty} />

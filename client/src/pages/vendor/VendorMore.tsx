@@ -5,7 +5,7 @@ import {
   ArrowLeft, Tag, FileText, BarChart3, Settings,
   CreditCard, Star, MessageSquare, HelpCircle,
   LogOut, ChevronLeft, Crown, Bell, Building2,
-  Wallet, Receipt, Gift, Percent, RefreshCw
+  Wallet, Receipt, Gift, Percent, RefreshCw, Globe
 } from "lucide-react";
 import { toArabicNumber } from "@/lib/arabicNumbers";
 
@@ -257,6 +257,22 @@ export default function VendorMore() {
               href="/vendor/profile"
               badge="جديد"
               color="text-rose-600"
+            />
+            <MenuItem 
+              icon={Globe} 
+              label="صفحتي الخارجية" 
+              description="موقعك للعملاء مع QR Code"
+              href="/vendor/microsite"
+              badge="جديد"
+              color="text-amber-600"
+            />
+            <MenuItem 
+              icon={Calendar} 
+              label="الحجوزات الخارجية" 
+              description="حجوزات من خارج المنصة"
+              href="/vendor/external-bookings"
+              badge="جديد"
+              color="text-cyan-600"
             />
             <MenuItem 
               icon={Bell} 

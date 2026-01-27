@@ -2213,3 +2213,312 @@ export const taxInvoices = mysqlTable("tax_invoices", {
 
 export type TaxInvoice = typeof taxInvoices.$inferSelect;
 export type InsertTaxInvoice = typeof taxInvoices.$inferInsert;
+
+
+// ============================================
+// نظام الصفحة الخارجية للمورد (Vendor Microsite)
+// ============================================
+
+/**
+ * Vendor Microsite Settings - إعدادات الصفحة الخارجية للمورد
+ */
+export const vendorMicrosites = mysqlTable("vendor_microsites", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("user_id").notNull().unique(),
+  facilityId: int("facility_id").notNull(),
+  
+  // الرابط المختصر
+  slug: varchar("slug", { length: 50 }).notNull().unique(), // /b/{slug}
+  
+  // المحتوى
+  displayName: varchar("display_name", { length: 200 }),
+  description: text("description"),
+  shortDescription: varchar("short_description", { length: 300 }),
+  
+  // الصور
+  logoUrl: text("logo_url"),
+  coverUrl: text("cover_url"),
+  galleryUrls: json("gallery_urls").$type<string[]>(),
+  
+  // معلومات التواصل
+  whatsappNumber: varchar("whatsapp_number", { length: 20 }),
+  phoneNumber: varchar("phone_number", { length: 20 }),
+  email: varchar("email", { length: 320 }),
+  
+  // المدن المغطاة
+  coveredCities: json("covered_cities").$type<string[]>(),
+  
+  // السياسات
+  cancellationPolicy: text("cancellation_policy"),
+  depositPercentage: int("deposit_percentage").default(50), // نسبة العربون
+  preparationTime: int("preparation_time").default(24), // وقت التحضير بالساعات
+  
+  // إعدادات التذكيرات
+  reminderSettings: json("reminder_settings").$type<Array<{
+    value: number;
+    unit: "minutes" | "hours" | "days";
+    channel: "sms" | "whatsapp" | "email";
+  }>>(),
+  
+  // إعدادات الحجز
+  autoAcceptBookings: boolean("auto_accept_bookings").default(false),
+  maxDailyBookings: int("max_daily_bookings").default(10),
+  workingHours: json("working_hours").$type<{
+    [day: string]: { start: string; end: string; isOpen: boolean };
+  }>(),
+  holidays: json("holidays").$type<string[]>(), // تواريخ الإجازات
+  
+  // حالة النشر
+  status: mysqlEnum("status", ["draft", "published", "paused"]).default("draft").notNull(),
+  publishedAt: timestamp("published_at"),
+  
+  // شارة الثقة
+  isVerified: boolean("is_verified").default(false),
+  verifiedAt: timestamp("verified_at"),
+  
+  // QR Code
+  qrCodeUrl: text("qr_code_url"),
+  
+  // إحصائيات
+  totalViews: int("total_views").default(0),
+  totalBookings: int("total_bookings").default(0),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+
+export type VendorMicrosite = typeof vendorMicrosites.$inferSelect;
+export type InsertVendorMicrosite = typeof vendorMicrosites.$inferInsert;
+
+/**
+ * Vendor Microsite Services - الخدمات المعروضة في الصفحة الخارجية
+ */
+export const micrositeServices = mysqlTable("microsite_services", {
+  id: int("id").autoincrement().primaryKey(),
+  micrositeId: int("microsite_id").notNull(),
+  serviceId: int("service_id").notNull(), // ربط بالخدمة الأصلية
+  
+  // ترتيب العرض
+  sortOrder: int("sort_order").default(0),
+  isVisible: boolean("is_visible").default(true),
+  
+  // تخصيص العرض
+  customName: varchar("custom_name", { length: 200 }),
+  customDescription: text("custom_description"),
+  customPrice: decimal("custom_price", { precision: 10, scale: 2 }),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export type MicrositeService = typeof micrositeServices.$inferSelect;
+export type InsertMicrositeService = typeof micrositeServices.$inferInsert;
+
+// ============================================
+// نظام الحجوزات الخارجية (External Bookings)
+// ============================================
+
+/**
+ * External Bookings - الحجوزات من مصادر خارجية
+ */
+export const externalBookings = mysqlTable("external_bookings", {
+  id: int("id").autoincrement().primaryKey(),
+  vendorId: int("vendor_id").notNull(),
+  facilityId: int("facility_id").notNull(),
+  
+  // مصدر الحجز
+  source: mysqlEnum("source", [
+    "qr",           // من QR Code
+    "bio",          // من Bio Link (Instagram/TikTok)
+    "link",         // من رابط مباشر
+    "manual",       // إدخال يدوي
+    "whatsapp",     // من واتساب
+    "phone",        // من اتصال هاتفي
+    "instagram",    // من إنستغرام
+    "previous_client", // عميل سابق
+    "other_platform"   // منصة أخرى
+  ]).notNull(),
+  
+  // بيانات العميل
+  customerName: varchar("customer_name", { length: 200 }).notNull(),
+  customerPhone: varchar("customer_phone", { length: 20 }).notNull(),
+  customerEmail: varchar("customer_email", { length: 320 }),
+  customerId: int("customer_id"), // إذا كان مسجل في النظام
+  
+  // تفاصيل الحجز
+  serviceId: int("service_id"),
+  serviceName: varchar("service_name", { length: 200 }),
+  
+  // التاريخ والوقت
+  bookingDate: timestamp("booking_date").notNull(),
+  startTime: varchar("start_time", { length: 10 }), // HH:mm
+  endTime: varchar("end_time", { length: 10 }),
+  
+  // المبالغ
+  totalPrice: decimal("total_price", { precision: 10, scale: 2 }).notNull(),
+  depositAmount: decimal("deposit_amount", { precision: 10, scale: 2 }).default("0.00"),
+  depositPaid: boolean("deposit_paid").default(false),
+  depositPaidAt: timestamp("deposit_paid_at"),
+  
+  // رسوم المسافة
+  distanceFee: decimal("distance_fee", { precision: 10, scale: 2 }).default("0.00"),
+  distanceKm: decimal("distance_km", { precision: 6, scale: 2 }),
+  
+  // الحالة
+  status: mysqlEnum("status", [
+    "pending",      // في الانتظار
+    "confirmed",    // مؤكد
+    "in_progress",  // قيد التنفيذ
+    "completed",    // مكتمل
+    "cancelled",    // ملغي
+    "no_show"       // لم يحضر
+  ]).default("pending").notNull(),
+  
+  // ملاحظات
+  notes: text("notes"),
+  internalNotes: text("internal_notes"), // ملاحظات داخلية للمورد
+  
+  // ربط بالحجز الداخلي (إذا تم تحويله)
+  internalBookingId: int("internal_booking_id"),
+  
+  // الفاتورة
+  invoiceId: int("invoice_id"),
+  invoiceSentAt: timestamp("invoice_sent_at"),
+  invoiceSentVia: varchar("invoice_sent_via", { length: 20 }), // whatsapp, email
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+
+export type ExternalBooking = typeof externalBookings.$inferSelect;
+export type InsertExternalBooking = typeof externalBookings.$inferInsert;
+
+// ============================================
+// نظام تسعير المسافة (Distance Pricing)
+// ============================================
+
+/**
+ * Distance Pricing Settings - إعدادات تسعير المسافة
+ */
+export const distancePricingSettings = mysqlTable("distance_pricing_settings", {
+  id: int("id").autoincrement().primaryKey(),
+  vendorId: int("vendor_id").notNull().unique(),
+  
+  // هل مفعل
+  isEnabled: boolean("is_enabled").default(false),
+  
+  // نقطة الانطلاق
+  originAddress: text("origin_address"),
+  originLat: decimal("origin_lat", { precision: 10, scale: 8 }),
+  originLng: decimal("origin_lng", { precision: 11, scale: 8 }),
+  originCity: varchar("origin_city", { length: 100 }),
+  
+  // المسافة المجانية
+  freeDistanceKm: decimal("free_distance_km", { precision: 6, scale: 2 }).default("0.00"),
+  
+  // شرائح التسعير
+  pricingTiers: json("pricing_tiers").$type<Array<{
+    fromKm: number;
+    toKm: number;
+    pricePerKm: number;
+    fixedPrice?: number; // سعر ثابت للشريحة
+  }>>(),
+  
+  // الحد الأقصى للمسافة
+  maxDistanceKm: decimal("max_distance_km", { precision: 6, scale: 2 }),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+
+export type DistancePricingSetting = typeof distancePricingSettings.$inferSelect;
+export type InsertDistancePricingSetting = typeof distancePricingSettings.$inferInsert;
+
+// ============================================
+// سجل الرسائل (Message Log)
+// ============================================
+
+/**
+ * Message Log - سجل جميع الرسائل المرسلة
+ */
+export const messageLogs = mysqlTable("message_logs", {
+  id: int("id").autoincrement().primaryKey(),
+  
+  // المرسل والمستقبل
+  vendorId: int("vendor_id"),
+  recipientPhone: varchar("recipient_phone", { length: 20 }),
+  recipientEmail: varchar("recipient_email", { length: 320 }),
+  
+  // نوع الرسالة
+  messageType: mysqlEnum("message_type", [
+    "booking_confirmation",  // تأكيد الحجز
+    "booking_reminder",      // تذكير بالحجز
+    "invoice",              // فاتورة
+    "payment_confirmation", // تأكيد الدفع
+    "cancellation",         // إلغاء
+    "custom"                // رسالة مخصصة
+  ]).notNull(),
+  
+  // القناة
+  channel: mysqlEnum("channel", ["sms", "whatsapp", "email"]).notNull(),
+  
+  // المحتوى
+  subject: varchar("subject", { length: 200 }),
+  content: text("content").notNull(),
+  
+  // الحالة
+  status: mysqlEnum("status", ["pending", "sent", "delivered", "failed"]).default("pending").notNull(),
+  sentAt: timestamp("sent_at"),
+  deliveredAt: timestamp("delivered_at"),
+  failureReason: text("failure_reason"),
+  
+  // مرجع
+  bookingId: int("booking_id"),
+  externalBookingId: int("external_booking_id"),
+  invoiceId: int("invoice_id"),
+  
+  // معرف خارجي (من مزود الخدمة)
+  externalMessageId: varchar("external_message_id", { length: 100 }),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export type MessageLog = typeof messageLogs.$inferSelect;
+export type InsertMessageLog = typeof messageLogs.$inferInsert;
+
+// ============================================
+// إحصائيات مصادر الحجوزات (Booking Source Analytics)
+// ============================================
+
+/**
+ * Booking Source Stats - إحصائيات مصادر الحجوزات
+ */
+export const bookingSourceStats = mysqlTable("booking_source_stats", {
+  id: int("id").autoincrement().primaryKey(),
+  vendorId: int("vendor_id").notNull(),
+  
+  // الفترة
+  periodType: mysqlEnum("period_type", ["daily", "weekly", "monthly"]).notNull(),
+  periodStart: timestamp("period_start").notNull(),
+  
+  // الإحصائيات حسب المصدر
+  sourceStats: json("source_stats").$type<{
+    qr: { views: number; bookings: number; revenue: number };
+    bio: { views: number; bookings: number; revenue: number };
+    link: { views: number; bookings: number; revenue: number };
+    manual: { bookings: number; revenue: number };
+    whatsapp: { bookings: number; revenue: number };
+    phone: { bookings: number; revenue: number };
+    instagram: { bookings: number; revenue: number };
+    other: { bookings: number; revenue: number };
+  }>(),
+  
+  // الإجماليات
+  totalViews: int("total_views").default(0),
+  totalBookings: int("total_bookings").default(0),
+  totalRevenue: decimal("total_revenue", { precision: 12, scale: 2 }).default("0.00"),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export type BookingSourceStat = typeof bookingSourceStats.$inferSelect;
+export type InsertBookingSourceStat = typeof bookingSourceStats.$inferInsert;
