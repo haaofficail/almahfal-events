@@ -1452,3 +1452,40 @@ export const marketplaceOffers = mysqlTable("marketplace_offers", {
 
 export type MarketplaceOffer = typeof marketplaceOffers.$inferSelect;
 export type InsertMarketplaceOffer = typeof marketplaceOffers.$inferInsert;
+
+
+// ============================================
+// ربط المهام بالعروض المختارة
+// ============================================
+
+/**
+ * جدول ربط المهام بالعروض المختارة من السوق
+ */
+export const taskOfferLinks = mysqlTable("task_offer_links", {
+  id: int("id").autoincrement().primaryKey(),
+  taskId: int("task_id").notNull(), // المهمة (client_tasks)
+  offerId: int("offer_id").notNull(), // العرض (marketplace_offers)
+  eventId: int("event_id").notNull(), // المناسبة (client_events)
+  userId: int("user_id").notNull(), // المستخدم الذي اختار العرض
+  
+  // معلومات العرض وقت الاختيار (للأرشيف)
+  offerTitle: varchar("offer_title", { length: 200 }),
+  offerPrice: decimal("offer_price", { precision: 10, scale: 2 }),
+  originalPrice: decimal("original_price", { precision: 10, scale: 2 }),
+  discountPercent: int("discount_percent"),
+  
+  // معلومات المنشأة
+  facilityId: int("facility_id"),
+  facilityName: varchar("facility_name", { length: 200 }),
+  
+  // حالة الربط
+  status: mysqlEnum("status", ["selected", "booked", "cancelled"]).default("selected").notNull(),
+  bookingId: int("booking_id"), // إذا تم الحجز
+  
+  notes: text("notes"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
+export type TaskOfferLink = typeof taskOfferLinks.$inferSelect;
+export type InsertTaskOfferLink = typeof taskOfferLinks.$inferInsert;
