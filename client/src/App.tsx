@@ -22,6 +22,7 @@ import Notifications from "./pages/Notifications";
 import NotificationCenter from "./pages/NotificationCenter";
 import InvoiceView from "./pages/InvoiceView";
 import Admin from "./pages/Admin";
+import AdminMain from "./pages/admin/AdminMain";
 import AdminServices from "./pages/AdminServices";
 import AdminBookings from "./pages/AdminBookings";
 import AdminUsers from "./pages/AdminUsers";
@@ -145,7 +146,7 @@ function Router() {
       
       {/* لوحة الأدمن القديمة */}
       <Route path="/admin/login" component={AdminLogin} />
-      <Route path="/admin" component={Admin} />
+      <Route path="/admin" component={AdminMain} />
       <Route path="/admin/services" component={AdminServices} />
       <Route path="/admin/bookings" component={AdminBookings} />
       <Route path="/admin/users" component={AdminUsers} />

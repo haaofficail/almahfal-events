@@ -161,7 +161,7 @@ export default function VendorMore() {
               icon={Gift} 
               label="كوبونات الخصم" 
               description="إنشاء كوبونات للعملاء"
-              href="/vendor/coupons"
+              href="/vendor/offers"
               badge="جديد"
               color="text-purple-600"
             />
@@ -190,7 +190,7 @@ export default function VendorMore() {
               icon={CreditCard} 
               label="الحساب البنكي" 
               description="إدارة بيانات التحويل"
-              href="/vendor/bank"
+              href="/vendor/settings"
               color="text-cyan-600"
             />
           </div>
@@ -204,21 +204,21 @@ export default function VendorMore() {
               icon={BarChart3} 
               label="تقرير المبيعات" 
               description="إحصائيات الإيرادات والحجوزات"
-              href="/vendor/reports/sales"
+              href="/vendor/reports"
               color="text-indigo-600"
             />
             <MenuItem 
               icon={Star} 
               label="تقرير التقييمات" 
               description="تقييمات العملاء وردودهم"
-              href="/vendor/reports/reviews"
+              href="/vendor/reports"
               color="text-amber-600"
             />
             <MenuItem 
               icon={FileText} 
               label="سجل العمليات" 
               description="جميع التغييرات والأنشطة"
-              href="/vendor/reports/activity"
+              href="/vendor/activity-log"
               color="text-gray-600"
             />
           </div>
@@ -232,7 +232,7 @@ export default function VendorMore() {
               icon={MessageSquare} 
               label="المحادثات" 
               description="التواصل مع العملاء"
-              href="/vendor/messages"
+              href="/vendor/bookings"
               badge={toArabicNumber(3)}
               color="text-teal-600"
             />
@@ -240,7 +240,7 @@ export default function VendorMore() {
               icon={Star} 
               label="التقييمات" 
               description="عرض والرد على التقييمات"
-              href="/vendor/reviews"
+              href="/vendor/reports"
               color="text-yellow-600"
             />
           </div>
@@ -286,7 +286,7 @@ export default function VendorMore() {
               icon={Bell} 
               label="الإشعارات" 
               description="إعدادات التنبيهات"
-              href="/vendor/settings/notifications"
+              href="/vendor/alerts"
               color="text-pink-600"
             />
             <MenuItem 
@@ -301,7 +301,7 @@ export default function VendorMore() {
               icon={HelpCircle} 
               label="المساعدة والدعم" 
               description="الأسئلة الشائعة والتواصل"
-              href="/vendor/help"
+              href="/faq"
               color="text-sky-600"
             />
           </div>
