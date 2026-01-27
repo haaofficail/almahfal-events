@@ -211,7 +211,7 @@ export default function VendorMore() {
               icon={Star} 
               label="تقرير التقييمات" 
               description="تقييمات العملاء وردودهم"
-              href="/vendor/reports"
+              href="/vendor/reviews"
               color="text-amber-600"
             />
             <MenuItem 
@@ -240,7 +240,7 @@ export default function VendorMore() {
               icon={Star} 
               label="التقييمات" 
               description="عرض والرد على التقييمات"
-              href="/vendor/reports"
+              href="/vendor/reviews"
               color="text-yellow-600"
             />
           </div>

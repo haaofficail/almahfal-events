@@ -5,11 +5,14 @@ import {
   Gem, Baby, Cake, Plus, Sparkles, Calendar,
   Flower2, Briefcase, UtensilsCrossed, Tent,
   ShoppingBag, ListTodo, Building2, BadgeCheck,
-  MapPin, Star, Store, Home as HomeIcon, User, Bell
+  MapPin, Star, Store, Home as HomeIcon, User, Bell,
+  Tag, Percent, Clock, Timer, Gift
 } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { toArabicNumber } from "@/lib/arabicNumbers";
+import { formatDistanceToNow } from "date-fns";
+import { ar } from "date-fns/locale";
 
 // أيقونات المناسبات بتصميم راقي موحد
 const templateStyles: Record<string, { icon: any }> = {
@@ -45,6 +48,75 @@ function NotificationBell() {
             {toArabicNumber(count > 99 ? 99 : count)}{count > 99 ? '+' : ''}
           </span>
         )}
+      </div>
+    </Link>
+  );
+}
+
+// مكون بطاقة العرض
+function OfferCard({ offer }: { offer: any }) {
+  const validUntil = new Date(offer.validUntil);
+  const now = new Date();
+  const daysLeft = Math.ceil((validUntil.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
+  const isExpiringSoon = daysLeft <= 3;
+
+  return (
+    <Link href={`/offer/${offer.id}`}>
+      <div className="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all cursor-pointer group relative">
+        {/* شارة الخصم */}
+        {offer.discountPercent && (
+          <div className="absolute top-3 right-3 z-10 bg-[#8B1538] text-white px-2.5 py-1 rounded-full text-sm font-bold flex items-center gap-1">
+            <Percent className="w-3.5 h-3.5" />
+            {toArabicNumber(offer.discountPercent)}%
+          </div>
+        )}
+
+        {/* صورة العرض */}
+        <div className="h-32 bg-gradient-to-br from-[#8B1538]/10 to-[#8B1538]/5 relative overflow-hidden">
+          {offer.imageUrl ? (
+            <img src={offer.imageUrl} alt={offer.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+          ) : offer.facilityLogo ? (
+            <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#8B1538]/5 to-[#8B1538]/10">
+              <img src={offer.facilityLogo} alt={offer.facilityName} className="w-16 h-16 object-contain" />
+            </div>
+          ) : (
+            <div className="w-full h-full flex items-center justify-center">
+              <Gift className="w-12 h-12 text-[#8B1538]/30" />
+            </div>
+          )}
+        </div>
+
+        <div className="p-4">
+          <h3 className="font-bold text-[#1A1A1A] mb-1 line-clamp-1">{offer.title}</h3>
+          
+          {/* اسم المنشأة */}
+          <p className="text-xs text-[#8B1538] mb-2 flex items-center gap-1">
+            <Building2 className="w-3 h-3" />
+            {offer.facilityName}
+          </p>
+
+          {/* الأسعار */}
+          <div className="flex items-center gap-2 mb-2">
+            <span className="text-lg font-bold text-[#8B1538]">
+              {toArabicNumber(parseFloat(offer.discountedPrice || 0))} ر.س
+            </span>
+            {offer.originalPrice && (
+              <span className="text-sm text-[#999] line-through">
+                {toArabicNumber(parseFloat(offer.originalPrice))} ر.س
+              </span>
+            )}
+          </div>
+
+          {/* مؤقت الانتهاء */}
+          <div className={`flex items-center gap-1 text-xs ${
+            isExpiringSoon ? 'text-red-500' : 'text-[#666]'
+          }`}>
+            <Timer className="w-3.5 h-3.5" />
+            <span>
+              ينتهي {formatDistanceToNow(validUntil, { locale: ar, addSuffix: false })}
+            </span>
+          </div>
+        </div>
       </div>
     </Link>
   );
@@ -106,10 +178,12 @@ export default function Home() {
   
   const { data: templates } = trpc.tasks.getTemplates.useQuery();
   const { data: facilities } = trpc.facilities.getAll.useQuery({ limit: 10 });
+  const { data: offersData } = trpc.offers.getPublicOffers.useQuery({ limit: 6 });
 
   const mainTemplates = templates?.slice(0, 6) || [];
   const featuredFacilities = facilities?.facilities?.filter((f: any) => f.isFeatured)?.slice(0, 2) || [];
   const allFacilities = facilities?.facilities?.slice(0, 4) || [];
+  const activeOffers = offersData?.offers || [];
 
   return (
     <div className="min-h-screen bg-[#FAFAFA]" dir="rtl">
@@ -214,6 +288,30 @@ export default function Home() {
             </div>
           )}
         </section>
+
+        {/* قسم العروض المميزة */}
+        {activeOffers.length > 0 && (
+          <section className="mb-8">
+            <div className="flex items-center justify-between mb-4">
+              <div>
+                <p className="text-xs text-[#999]">عروض حصرية</p>
+                <h2 className="text-lg font-bold text-[#1A1A1A]">عروض مميزة لا تفوتك</h2>
+              </div>
+              <Link href="/offers">
+                <Button variant="ghost" size="sm" className="text-[#8B1538]">
+                  عرض الكل <ArrowLeft className="w-4 h-4 mr-1" />
+                </Button>
+              </Link>
+            </div>
+            <p className="text-xs text-[#999] mb-3">استفد من أفضل العروض والخصومات من مقدمي الخدمات</p>
+            
+            <div className="grid grid-cols-2 gap-3">
+              {activeOffers.slice(0, 4).map((offer: any) => (
+                <OfferCard key={offer.id} offer={offer} />
+              ))}
+            </div>
+          </section>
+        )}
 
         <section>
           <div className="mb-4">

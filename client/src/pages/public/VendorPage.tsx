@@ -532,54 +532,106 @@ export default function VendorPage() {
 
               {/* Offers Tab */}
               <TabsContent value="offers" className="mt-6">
-                <h2 className="text-xl font-bold mb-4">العروض الخاصة</h2>
+                <div className="flex items-center justify-between mb-6">
+                  <div>
+                    <h2 className="text-xl font-bold">العروض الخاصة</h2>
+                    <p className="text-gray-500 text-sm">استفد من أفضل العروض والخصومات</p>
+                  </div>
+                  {offers.length > 0 && (
+                    <Badge variant="outline" className="border-[#7c1d47] text-[#7c1d47]">
+                      {offers.length} عروض متاحة
+                    </Badge>
+                  )}
+                </div>
                 {offers.length === 0 ? (
-                  <Card className="p-8 text-center">
-                    <Tag className="h-12 w-12 mx-auto text-gray-300 mb-3" />
-                    <p className="text-gray-500">لا توجد عروض حالياً</p>
+                  <Card className="p-12 text-center bg-gradient-to-br from-gray-50 to-white">
+                    <div className="w-20 h-20 rounded-full bg-[#7c1d47]/10 flex items-center justify-center mx-auto mb-4">
+                      <Tag className="h-10 w-10 text-[#7c1d47]/50" />
+                    </div>
+                    <h3 className="text-lg font-semibold text-gray-700 mb-2">لا توجد عروض حالياً</h3>
+                    <p className="text-gray-500 text-sm">تابعنا للاطلاع على أحدث العروض والخصومات</p>
                   </Card>
                 ) : (
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {offers.map((offer: any) => (
-                      <Card key={offer.id} className="overflow-hidden border-[#7c1d47]/20">
-                        {offer.imageUrl && (
-                          <div className="h-40 bg-gray-100 relative">
-                            <img 
-                              src={offer.imageUrl} 
-                              alt={offer.title}
-                              className="w-full h-full object-cover"
-                            />
-                            {offer.discountPercentage && (
-                              <Badge className="absolute top-3 left-3 bg-red-500">
-                                <Percent className="h-3 w-3 ml-1" />
-                                {offer.discountPercentage}% خصم
-                              </Badge>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    {offers.map((offer: any) => {
+                      const validUntil = new Date(offer.validUntil);
+                      const now = new Date();
+                      const daysLeft = Math.ceil((validUntil.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
+                      const isExpiringSoon = daysLeft <= 3 && daysLeft > 0;
+                      const discountPercent = offer.discountPercent || (offer.originalPrice && offer.discountedPrice 
+                        ? Math.round((1 - parseFloat(offer.discountedPrice) / parseFloat(offer.originalPrice)) * 100) 
+                        : null);
+                      
+                      return (
+                        <Card key={offer.id} className="overflow-hidden border-[#7c1d47]/20 hover:shadow-lg transition-shadow group">
+                          <div className="h-48 bg-gradient-to-br from-[#7c1d47]/10 to-[#7c1d47]/5 relative overflow-hidden">
+                            {offer.imageUrl ? (
+                              <img 
+                                src={offer.imageUrl} 
+                                alt={offer.title}
+                                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                              />
+                            ) : (
+                              <div className="w-full h-full flex items-center justify-center">
+                                <Tag className="h-16 w-16 text-[#7c1d47]/30" />
+                              </div>
+                            )}
+                            {/* شارة الخصم */}
+                            {discountPercent && (
+                              <div className="absolute top-3 right-3 bg-[#7c1d47] text-white px-3 py-1.5 rounded-full text-sm font-bold flex items-center gap-1 shadow-lg">
+                                <Percent className="h-4 w-4" />
+                                {discountPercent}% خصم
+                              </div>
+                            )}
+                            {/* مؤقت الانتهاء */}
+                            {daysLeft > 0 && (
+                              <div className={`absolute bottom-3 left-3 px-3 py-1.5 rounded-full text-xs font-medium flex items-center gap-1 ${
+                                isExpiringSoon 
+                                  ? 'bg-red-500 text-white animate-pulse' 
+                                  : 'bg-white/90 text-gray-700'
+                              }`}>
+                                <Clock className="h-3.5 w-3.5" />
+                                {isExpiringSoon ? `ينتهي خلال ${daysLeft} يوم` : `متبقي ${daysLeft} يوم`}
+                              </div>
                             )}
                           </div>
-                        )}
-                        <CardContent className="p-4">
-                          <h3 className="font-bold mb-2">{offer.title}</h3>
-                          <p className="text-gray-600 text-sm mb-3">{offer.description}</p>
-                          <div className="flex items-center justify-between">
-                            <div>
+                          <CardContent className="p-5">
+                            <h3 className="font-bold text-lg mb-2 text-gray-800">{offer.title}</h3>
+                            <p className="text-gray-600 text-sm mb-4 line-clamp-2">{offer.description || 'عرض خاص لفترة محدودة'}</p>
+                            
+                            {/* الأسعار */}
+                            <div className="flex items-center gap-3 mb-4">
+                              <span className="text-2xl font-bold text-[#7c1d47]">
+                                {parseFloat(offer.discountedPrice || 0).toLocaleString('ar-SA')} ر.س
+                              </span>
                               {offer.originalPrice && (
-                                <span className="text-gray-400 line-through text-sm ml-2">
-                                  {offer.originalPrice} ر.س
+                                <span className="text-gray-400 line-through text-sm">
+                                  {parseFloat(offer.originalPrice).toLocaleString('ar-SA')} ر.س
                                 </span>
                               )}
-                              <span className="text-[#7c1d47] font-bold text-lg">
-                                {offer.discountedPrice || offer.price} ر.س
-                              </span>
                             </div>
-                            {offer.validUntil && (
-                              <span className="text-xs text-gray-500">
-                                حتى {new Date(offer.validUntil).toLocaleDateString("ar-SA")}
-                              </span>
+                            
+                            {/* الشروط */}
+                            {offer.terms && (
+                              <p className="text-xs text-gray-500 bg-gray-50 rounded-lg p-2 mb-3">
+                                <span className="font-medium">الشروط:</span> {offer.terms}
+                              </p>
                             )}
-                          </div>
-                        </CardContent>
-                      </Card>
-                    ))}
+                            
+                            {/* زر الحجز */}
+                            <Button 
+                              className="w-full bg-[#7c1d47] hover:bg-[#5c1535] text-white"
+                              onClick={() => {
+                                setSelectedService(null);
+                                setBookingDialogOpen(true);
+                              }}
+                            >
+                              احجز الآن
+                            </Button>
+                          </CardContent>
+                        </Card>
+                      );
+                    })}
                   </div>
                 )}
               </TabsContent>
