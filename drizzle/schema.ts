@@ -1489,3 +1489,49 @@ export const taskOfferLinks = mysqlTable("task_offer_links", {
 
 export type TaskOfferLink = typeof taskOfferLinks.$inferSelect;
 export type InsertTaskOfferLink = typeof taskOfferLinks.$inferInsert;
+
+
+// ============================================
+// مسودات الميزانية والتخطيط
+// ============================================
+
+/**
+ * جدول حفظ مسودات الميزانية والتخطيط
+ */
+export const budgetDrafts = mysqlTable("budget_drafts", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("user_id").notNull(),
+  
+  // معلومات المناسبة
+  eventName: varchar("event_name", { length: 255 }),
+  eventDate: timestamp("event_date"),
+  guestCount: int("guest_count").default(50),
+  templateId: varchar("template_id", { length: 100 }), // معرف القالب المستخدم
+  templateName: varchar("template_name", { length: 255 }),
+  
+  // إعدادات الميزانية
+  budgetMode: mysqlEnum("budget_mode", ["with_budget", "without_budget"]).default("without_budget"),
+  budgetLevel: mysqlEnum("budget_level", ["economic", "balanced", "premium"]),
+  totalBudget: decimal("total_budget", { precision: 12, scale: 2 }),
+  
+  // المهام المختارة (JSON)
+  selectedTasks: text("selected_tasks"), // JSON array of task IDs and details
+  
+  // العروض المرتبطة (JSON)
+  linkedOffers: text("linked_offers"), // JSON array of offer links
+  
+  // ملخص التكاليف
+  estimatedTotal: decimal("estimated_total", { precision: 12, scale: 2 }),
+  costPerGuest: decimal("cost_per_guest", { precision: 10, scale: 2 }),
+  
+  // الحالة
+  status: mysqlEnum("status", ["draft", "converted", "archived"]).default("draft").notNull(),
+  convertedEventId: int("converted_event_id"), // إذا تم تحويلها لمناسبة
+  
+  notes: text("notes"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
+export type BudgetDraft = typeof budgetDrafts.$inferSelect;
+export type InsertBudgetDraft = typeof budgetDrafts.$inferInsert;

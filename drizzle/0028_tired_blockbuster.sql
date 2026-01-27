@@ -1,0 +1,22 @@
+CREATE TABLE `budget_drafts` (
+	`id` int AUTO_INCREMENT NOT NULL,
+	`user_id` int NOT NULL,
+	`event_name` varchar(255),
+	`event_date` timestamp,
+	`guest_count` int DEFAULT 50,
+	`template_id` varchar(100),
+	`template_name` varchar(255),
+	`budget_mode` enum('with_budget','without_budget') DEFAULT 'without_budget',
+	`budget_level` enum('economic','balanced','premium'),
+	`total_budget` decimal(12,2),
+	`selected_tasks` text,
+	`linked_offers` text,
+	`estimated_total` decimal(12,2),
+	`cost_per_guest` decimal(10,2),
+	`status` enum('draft','converted','archived') NOT NULL DEFAULT 'draft',
+	`converted_event_id` int,
+	`notes` text,
+	`created_at` timestamp NOT NULL DEFAULT (now()),
+	`updated_at` timestamp NOT NULL DEFAULT (now()),
+	CONSTRAINT `budget_drafts_id` PRIMARY KEY(`id`)
+);

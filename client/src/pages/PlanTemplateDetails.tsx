@@ -53,8 +53,13 @@ export default function PlanTemplateDetails() {
   // القالب المختار
   const [template, setTemplate] = useState<EventTemplate | null>(null);
   
-  // نوع التخطيط: بميزانية مسبقة أو بدون
-  const [planningMode, setPlanningMode] = useState<"with-budget" | "without-budget" | null>(null);
+  // نوع التخطيط: بميزانية مسبقة أو بدون أو ذكي
+  const [planningMode, setPlanningMode] = useState<"with-budget" | "without-budget" | "smart-budget" | null>(null);
+  
+  // مرحلة الميزانية الذكية
+  const [smartBudgetStep, setSmartBudgetStep] = useState<"input" | "suggestions" | "customize">("input");
+  const [smartBudgetAmount, setSmartBudgetAmount] = useState(0);
+  const [suggestedDistribution, setSuggestedDistribution] = useState<Record<string, number>>({});
   
   // بيانات المناسبة
   const [eventName, setEventName] = useState("");
@@ -609,6 +614,45 @@ export default function PlanTemplateDetails() {
                 <ArrowRight className="w-5 h-5 text-gray-300 group-hover:text-[#8B1538] rotate-180 transition-colors" />
               </div>
             </button>
+
+            {/* أحط ميزانيتي - النظام يقترح */}
+            <button
+              onClick={() => setPlanningMode("smart-budget")}
+              className="bg-gradient-to-br from-[#8B1538] to-[#6B1028] rounded-2xl p-6 shadow-lg border-2 border-[#8B1538] transition-all text-right group relative overflow-hidden"
+            >
+              <div className="absolute top-2 left-2">
+                <Badge className="bg-amber-400 text-amber-900 text-[10px] font-bold border-0">
+                  <Sparkles className="w-3 h-3 ml-1" />
+                  جديد
+                </Badge>
+              </div>
+              <div className="flex items-start gap-4">
+                <div className="w-14 h-14 rounded-xl bg-white/20 flex items-center justify-center">
+                  <Sparkles className="w-7 h-7 text-white" />
+                </div>
+                <div className="flex-1">
+                  <h3 className="text-lg font-bold text-white mb-1">أحط ميزانيتي</h3>
+                  <p className="text-sm text-white/80 mb-3">
+                    أدخل ميزانيتك وسنقترح لك أفضل توزيع والمهام المناسبة تلقائياً
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    <Badge variant="secondary" className="bg-white/20 text-white text-xs border-0">
+                      <Sparkles className="w-3 h-3 ml-1" />
+                      توزيع ذكي
+                    </Badge>
+                    <Badge variant="secondary" className="bg-white/20 text-white text-xs border-0">
+                      <Target className="w-3 h-3 ml-1" />
+                      اقتراحات مخصصة
+                    </Badge>
+                    <Badge variant="secondary" className="bg-white/20 text-white text-xs border-0">
+                      <TrendingUp className="w-3 h-3 ml-1" />
+                      تحسين التكلفة
+                    </Badge>
+                  </div>
+                </div>
+                <ArrowRight className="w-5 h-5 text-white/50 rotate-180" />
+              </div>
+            </button>
           </div>
 
           {/* معلومات إضافية */}
@@ -621,6 +665,335 @@ export default function PlanTemplateDetails() {
                   إذا كنت غير متأكد من الميزانية، ابدأ بدون تحديدها. يمكنك دائماً تعديل اختياراتك لاحقاً.
                 </p>
               </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // خوارزمية توزيع الميزانية الذكية
+  const calculateSmartDistribution = (totalBudget: number) => {
+    // نسب التوزيع المثالية حسب نوع المناسبة
+    const distributionRatios: Record<string, number> = {
+      'venue': 0.20,      // المكان والقاعة 20%
+      'catering': 0.25,   // الضيافة والطعام 25%
+      'decor': 0.10,      // الديكور 10%
+      'photography': 0.12, // التصوير 12%
+      'entertainment': 0.08, // الترفيه 8%
+      'flowers': 0.05,    // الزهور 5%
+      'attire': 0.10,     // الملابس 10%
+      'transport': 0.05,  // النقل 5%
+      'other': 0.05,      // أخرى 5%
+    };
+
+    const distribution: Record<string, number> = {};
+    Object.entries(distributionRatios).forEach(([category, ratio]) => {
+      distribution[category] = Math.round(totalBudget * ratio);
+    });
+
+    return distribution;
+  };
+
+  // اختيار المهام المناسبة للميزانية
+  const selectTasksForBudget = (distribution: Record<string, number>) => {
+    if (!template) return;
+    
+    const newSelectedTasks = new Set<string>();
+    const newCustomCosts: Record<string, number> = {};
+    
+    // تجميع المهام حسب الفئة
+    const tasksByCategory: Record<string, TemplateTask[]> = {};
+    template.tasks.forEach(task => {
+      const cat = task.category.toLowerCase();
+      if (!tasksByCategory[cat]) tasksByCategory[cat] = [];
+      tasksByCategory[cat].push(task);
+    });
+
+    // لكل فئة، اختر المهام الأساسية ضمن الميزانية
+    Object.entries(distribution).forEach(([category, categoryBudget]) => {
+      const tasks = tasksByCategory[category] || [];
+      let remainingBudget = categoryBudget;
+      
+      // رتب المهام حسب الأولوية (الأهم أولاً)
+      const sortedTasks = [...tasks].sort((a, b) => (a.priority || 3) - (b.priority || 3));
+      
+      sortedTasks.forEach(task => {
+        const taskCost = task.estimatedCost?.min || 0;
+        if (taskCost <= remainingBudget && task.priority && task.priority <= 2) {
+          newSelectedTasks.add(task.id);
+          newCustomCosts[task.id] = taskCost;
+          remainingBudget -= taskCost;
+        }
+      });
+    });
+
+    setSelectedTasks(newSelectedTasks);
+    setCustomTaskCosts(newCustomCosts);
+  };
+
+  // تطبيق الميزانية الذكية
+  const applySmartBudget = () => {
+    const distribution = calculateSmartDistribution(smartBudgetAmount);
+    setSuggestedDistribution(distribution);
+    selectTasksForBudget(distribution);
+    setBudget(smartBudgetAmount);
+    setSmartBudgetStep("suggestions");
+  };
+
+  // شاشة الميزانية الذكية
+  if (planningMode === "smart-budget" && smartBudgetStep === "input") {
+    return (
+      <div className="min-h-screen bg-gradient-to-b from-[#8B1538] to-[#6B1028]" dir="rtl">
+        {/* Header */}
+        <header className="fixed top-0 left-0 right-0 z-50">
+          <div className="container">
+            <div className="flex items-center justify-between h-14">
+              <button 
+                onClick={() => setPlanningMode(null)}
+                className="flex items-center gap-2 text-sm text-white/70 hover:text-white transition-colors"
+              >
+                <ArrowRight className="w-4 h-4" />
+                رجوع
+              </button>
+              <div className="w-16" />
+            </div>
+          </div>
+        </header>
+
+        <div className="container pt-24 px-5 pb-10">
+          {/* العنوان */}
+          <div className="text-center mb-10">
+            <div className="w-20 h-20 rounded-2xl bg-white/10 flex items-center justify-center mx-auto mb-4">
+              <Sparkles className="w-10 h-10 text-white" />
+            </div>
+            <h1 className="text-2xl font-bold text-white mb-2">أحط ميزانيتك</h1>
+            <p className="text-white/70 text-sm">وخلنا نقترح لك أفضل توزيع والمهام المناسبة</p>
+          </div>
+
+          {/* إدخال الميزانية */}
+          <div className="bg-white rounded-3xl p-6 shadow-2xl mb-6">
+            <label className="text-sm font-medium text-gray-700 mb-3 block">كم ميزانيتك للمناسبة؟</label>
+            <div className="relative mb-4">
+              <Input
+                type="number"
+                value={smartBudgetAmount || ""}
+                onChange={(e) => setSmartBudgetAmount(parseInt(e.target.value) || 0)}
+                className="rounded-xl text-2xl font-bold text-center h-16 pr-4 pl-16"
+                placeholder="0"
+              />
+              <span className="absolute left-4 top-1/2 -translate-y-1/2 text-lg text-gray-400">ر.س</span>
+            </div>
+
+            {/* اقتراحات سريعة */}
+            <div className="grid grid-cols-3 gap-2 mb-4">
+              <button
+                onClick={() => setSmartBudgetAmount(50000)}
+                className={`p-3 rounded-xl border-2 transition-all text-center ${
+                  smartBudgetAmount === 50000 ? "border-[#8B1538] bg-[#8B1538]/5" : "border-gray-200"
+                }`}
+              >
+                <span className="text-sm font-bold text-gray-700">50,000</span>
+                <span className="text-xs text-gray-500 block">ر.س</span>
+              </button>
+              <button
+                onClick={() => setSmartBudgetAmount(100000)}
+                className={`p-3 rounded-xl border-2 transition-all text-center ${
+                  smartBudgetAmount === 100000 ? "border-[#8B1538] bg-[#8B1538]/5" : "border-gray-200"
+                }`}
+              >
+                <span className="text-sm font-bold text-gray-700">100,000</span>
+                <span className="text-xs text-gray-500 block">ر.س</span>
+              </button>
+              <button
+                onClick={() => setSmartBudgetAmount(200000)}
+                className={`p-3 rounded-xl border-2 transition-all text-center ${
+                  smartBudgetAmount === 200000 ? "border-[#8B1538] bg-[#8B1538]/5" : "border-gray-200"
+                }`}
+              >
+                <span className="text-sm font-bold text-gray-700">200,000</span>
+                <span className="text-xs text-gray-500 block">ر.س</span>
+              </button>
+            </div>
+
+            {/* عدد الضيوف */}
+            <div className="mb-4">
+              <label className="text-sm text-gray-600 mb-2 flex items-center gap-1">
+                <Users className="w-4 h-4" />
+                عدد الضيوف المتوقع
+              </label>
+              <Input
+                type="number"
+                value={guestCount}
+                onChange={(e) => setGuestCount(parseInt(e.target.value) || 0)}
+                className="rounded-xl"
+                placeholder="50"
+              />
+            </div>
+
+            {/* زر المتابعة */}
+            <Button
+              onClick={applySmartBudget}
+              disabled={smartBudgetAmount < 10000}
+              className="w-full h-14 rounded-xl bg-[#8B1538] hover:bg-[#6B1028] text-white text-lg font-bold"
+            >
+              <Sparkles className="w-5 h-5 ml-2" />
+              اقترح لي التوزيع الأمثل
+            </Button>
+          </div>
+
+          {/* معلومات */}
+          <div className="bg-white/10 rounded-xl p-4">
+            <div className="flex items-start gap-3">
+              <Lightbulb className="w-5 h-5 text-amber-300 flex-shrink-0 mt-0.5" />
+              <div>
+                <p className="text-sm text-white/90 mb-1">كيف يعمل التوزيع الذكي؟</p>
+                <p className="text-xs text-white/60">
+                  نحلل ميزانيتك ونوزعها على الفئات المختلفة بناءً على أفضل الممارسات، ثم نختار لك المهام الأساسية التي تناسب هذه الميزانية.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // شاشة عرض الاقتراحات
+  if (planningMode === "smart-budget" && smartBudgetStep === "suggestions") {
+    const distributionItems = Object.entries(suggestedDistribution).map(([category, amount]) => ({
+      category,
+      categoryName: categoryNames[category] || category,
+      amount,
+      percentage: Math.round((amount / smartBudgetAmount) * 100),
+      color: categoryColors[category] || "#9E9E9E",
+    })).sort((a, b) => b.amount - a.amount);
+
+    return (
+      <div className="min-h-screen bg-[#FAFAFA]" dir="rtl">
+        {/* Header */}
+        <header className="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-sm border-b border-gray-100">
+          <div className="container">
+            <div className="flex items-center justify-between h-14">
+              <button 
+                onClick={() => setSmartBudgetStep("input")}
+                className="flex items-center gap-2 text-sm text-gray-500 hover:text-gray-900 transition-colors"
+              >
+                <ArrowRight className="w-4 h-4" />
+                رجوع
+              </button>
+              <div className="text-center">
+                <span className="text-sm font-bold text-[#8B1538]">التوزيع المقترح</span>
+              </div>
+              <div className="w-16" />
+            </div>
+          </div>
+        </header>
+
+        <div className="container pt-20 px-5 pb-32">
+          {/* ملخص الميزانية */}
+          <div className="bg-gradient-to-br from-[#8B1538] to-[#6B1028] rounded-2xl p-5 text-white mb-6">
+            <div className="flex items-center justify-between mb-4">
+              <div>
+                <p className="text-white/70 text-sm">ميزانيتك</p>
+                <p className="text-3xl font-bold">{formatNumber(smartBudgetAmount)} <span className="text-lg">ر.س</span></p>
+              </div>
+              <div className="w-14 h-14 rounded-xl bg-white/20 flex items-center justify-center">
+                <Wallet className="w-7 h-7" />
+              </div>
+            </div>
+            <div className="flex items-center gap-4 text-sm">
+              <div className="flex items-center gap-1">
+                <Users className="w-4 h-4" />
+                <span>{guestCount} ضيف</span>
+              </div>
+              <div className="flex items-center gap-1">
+                <span className="text-white/70">التكلفة/ضيف:</span>
+                <span className="font-bold">{formatNumber(Math.round(smartBudgetAmount / guestCount))} ر.س</span>
+              </div>
+            </div>
+          </div>
+
+          {/* التوزيع المقترح */}
+          <div className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 mb-6">
+            <div className="flex items-center gap-2 mb-4">
+              <PieChart className="w-5 h-5 text-[#8B1538]" />
+              <h3 className="font-bold text-gray-900">التوزيع المقترح لميزانيتك</h3>
+            </div>
+            
+            {/* شريط التوزيع */}
+            <div className="h-4 rounded-full overflow-hidden flex mb-4">
+              {distributionItems.map((item, index) => (
+                <div
+                  key={item.category}
+                  className="h-full transition-all"
+                  style={{ 
+                    width: `${item.percentage}%`, 
+                    backgroundColor: item.color,
+                    marginLeft: index > 0 ? '2px' : '0'
+                  }}
+                />
+              ))}
+            </div>
+
+            {/* تفاصيل التوزيع */}
+            <div className="space-y-3">
+              {distributionItems.map(item => (
+                <div key={item.category} className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <div 
+                      className="w-3 h-3 rounded-full"
+                      style={{ backgroundColor: item.color }}
+                    />
+                    <span className="text-sm text-gray-700">{item.categoryName}</span>
+                    <span className="text-xs text-gray-400">({item.percentage}%)</span>
+                  </div>
+                  <span className="text-sm font-bold text-gray-900">{formatNumber(item.amount)} ر.س</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* المهام المختارة */}
+          <div className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 mb-6">
+            <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="w-5 h-5 text-green-600" />
+                <h3 className="font-bold text-gray-900">المهام المقترحة</h3>
+              </div>
+              <Badge className="bg-green-100 text-green-700 border-0">
+                {selectedTasks.size} مهمة
+              </Badge>
+            </div>
+            <p className="text-sm text-gray-500 mb-4">
+              اخترنا لك المهام الأساسية التي تناسب ميزانيتك. يمكنك تعديلها في الخطوة التالية.
+            </p>
+            <div className="flex items-center justify-between p-3 rounded-xl bg-[#8B1538]/5">
+              <span className="text-sm text-gray-700">التكلفة التقديرية</span>
+              <span className="text-lg font-bold text-[#8B1538]">{formatNumber(totalCost)} ر.س</span>
+            </div>
+          </div>
+
+          {/* أزرار التحكم */}
+          <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-100 p-4">
+            <div className="container flex gap-3">
+              <Button
+                variant="outline"
+                onClick={() => setSmartBudgetStep("input")}
+                className="flex-1 h-12 rounded-xl"
+              >
+                تعديل الميزانية
+              </Button>
+              <Button
+                onClick={() => {
+                  setSmartBudgetStep("customize");
+                  setPlanningMode("with-budget");
+                }}
+                className="flex-[2] h-12 rounded-xl bg-[#8B1538] hover:bg-[#6B1028]"
+              >
+                <Check className="w-5 h-5 ml-2" />
+                موافق، ابدأ التخصيص
+              </Button>
             </div>
           </div>
         </div>
