@@ -281,6 +281,18 @@ export default function TaskListUnified({
                       {/* أزرار الإجراءات في وضع الاختيار */}
                       {showActions && mode === "select" && (
                         <div className="flex items-center gap-1">
+                          {onLinkToMarket && (
+                            <button
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                onLinkToMarket(task);
+                              }}
+                              className="p-1.5 rounded-lg hover:bg-[#8B1538]/10 text-[#8B1538] transition-colors"
+                              title="اختر عرض"
+                            >
+                              <Store className="w-4 h-4" />
+                            </button>
+                          )}
                           {onEditTask && (
                             <button
                               onClick={(e) => {

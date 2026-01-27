@@ -297,4 +297,145 @@ export const marketplaceRouter = router({
         subscriptionId: insertId,
       };
     }),
+  
+  // البحث عن العروض المناسبة لفئة مهمة معينة
+  getOffersForTaskCategory: publicProcedure
+    .input(z.object({
+      taskCategory: z.string(),
+      limit: z.number().default(6),
+    }))
+    .query(async ({ input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "فشل الاتصال بقاعدة البيانات" });
+      
+      const now = new Date();
+      
+      // خريطة ربط فئات المهام بكلمات البحث
+      const taskCategoryKeywords: Record<string, string[]> = {
+        // المكان والقاعات
+        venue: ["قاعة", "مكان", "فندق", "منتجع", "استراحة", "شاليه"],
+        // الديكور
+        decor: ["ديكور", "تزيين", "تنسيق", "أثاث"],
+        // الزهور
+        flowers: ["زهور", "ورد", "بوكيه", "تنسيق زهور"],
+        // الصوت والإضاءة
+        technical: ["صوت", "إضاءة", "سماعات", "DJ", "دي جي"],
+        technology: ["تقنية", "شاشات", "عرض"],
+        // الضيافة والطعام
+        catering: ["ضيافة", "تموين", "بوفيه", "مطبخ"],
+        food: ["طعام", "أكل", "وجبات", "مطعم", "مطبخ"],
+        drinks: ["مشروبات", "قهوة", "عصير", "شاي"],
+        // التصوير
+        media: ["تصوير", "فيديو", "مصور", "توثيق"],
+        documentation: ["تصوير", "فيديو", "توثيق"],
+        // الترفيه
+        entertainment: ["ترفيه", "فرقة", "موسيقى", "عرض"],
+        activities: ["أنشطة", "ألعاب", "ترفيه"],
+        // التنسيق
+        logistics: ["تنسيق", "تنظيم", "إدارة"],
+        coordination: ["تنسيق", "تنظيم", "منسق"],
+        // النقل
+        transport: ["نقل", "سيارات", "ليموزين", "باص"],
+        // الهدايا
+        gifts: ["هدايا", "توزيعات", "سوفنير"],
+        // العروس
+        bride: ["عروس", "مكياج", "تسريحة", "فستان"],
+        groom: ["عريس", "بدلة", "ثوب"],
+        // المعدات
+        supplies: ["مستلزمات", "أدوات"],
+        equipment: ["معدات", "خيام", "أثاث", "تأجير"],
+        // الطباعة
+        printing: ["طباعة", "دعوات", "بطاقات"],
+        signage: ["لافتات", "بنرات"],
+      };
+      
+      // الحصول على كلمات البحث للفئة
+      const keywords = taskCategoryKeywords[input.taskCategory] || [];
+      
+      if (keywords.length === 0) {
+        // إذا لم توجد كلمات محددة، نرجع أحدث العروض
+        const offers = await db
+          .select({
+            id: marketplaceOffers.id,
+            title: marketplaceOffers.title,
+            description: marketplaceOffers.description,
+            originalPrice: marketplaceOffers.originalPrice,
+            discountedPrice: marketplaceOffers.discountedPrice,
+            discountPercent: marketplaceOffers.discountPercent,
+            validUntil: marketplaceOffers.validUntil,
+            images: marketplaceOffers.images,
+            facilityId: marketplaceOffers.facilityId,
+            facilityName: facilities.name,
+            facilityRating: facilities.rating,
+            facilityCity: facilities.city,
+          })
+          .from(marketplaceOffers)
+          .leftJoin(facilities, eq(marketplaceOffers.facilityId, facilities.id))
+          .where(
+            and(
+              eq(marketplaceOffers.isActive, true),
+              gte(marketplaceOffers.validUntil, now)
+            )
+          )
+          .orderBy(desc(marketplaceOffers.isFeatured), desc(marketplaceOffers.createdAt))
+          .limit(input.limit);
+        
+        return offers.map(offer => ({
+          ...offer,
+          facility: offer.facilityName ? {
+            id: offer.facilityId,
+            name: offer.facilityName,
+            rating: offer.facilityRating,
+            city: offer.facilityCity,
+          } : null,
+        }));
+      }
+      
+      // بناء شروط البحث
+      const searchConditions = keywords.map(keyword => 
+        or(
+          like(marketplaceOffers.title, `%${keyword}%`),
+          like(marketplaceOffers.description, `%${keyword}%`),
+          like(facilities.name, `%${keyword}%`)
+        )
+      );
+      
+      // البحث عن العروض المناسبة
+      const offers = await db
+        .select({
+          id: marketplaceOffers.id,
+          title: marketplaceOffers.title,
+          description: marketplaceOffers.description,
+          originalPrice: marketplaceOffers.originalPrice,
+          discountedPrice: marketplaceOffers.discountedPrice,
+          discountPercent: marketplaceOffers.discountPercent,
+          validUntil: marketplaceOffers.validUntil,
+          images: marketplaceOffers.images,
+          facilityId: marketplaceOffers.facilityId,
+          facilityName: facilities.name,
+          facilityRating: facilities.rating,
+          facilityCity: facilities.city,
+        })
+        .from(marketplaceOffers)
+        .leftJoin(facilities, eq(marketplaceOffers.facilityId, facilities.id))
+        .where(
+          and(
+            eq(marketplaceOffers.isActive, true),
+            gte(marketplaceOffers.validUntil, now),
+            or(...searchConditions)
+          )
+        )
+        .orderBy(desc(marketplaceOffers.isFeatured), desc(facilities.rating))
+        .limit(input.limit);
+      
+      return offers.map(offer => ({
+        ...offer,
+        facility: offer.facilityName ? {
+          id: offer.facilityId,
+          name: offer.facilityName,
+          rating: offer.facilityRating,
+          city: offer.facilityCity,
+        } : null,
+      }));
+    }),
 });

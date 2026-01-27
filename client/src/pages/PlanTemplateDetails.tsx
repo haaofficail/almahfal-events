@@ -18,6 +18,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
 import { EventTemplate, TemplateTask } from "../../../shared/template-types";
+import TaskOffersSheet from "@/components/TaskOffersSheet";
 
 // تنسيق الأرقام
 const formatNumber = (num: number) => {
@@ -91,6 +92,11 @@ export default function PlanTemplateDetails() {
   
   // عرض تفاصيل الميزانية
   const [showBudgetDetails, setShowBudgetDetails] = useState(false);
+  
+  // نافذة العروض
+  const [showOffersSheet, setShowOffersSheet] = useState(false);
+  const [selectedTaskForOffer, setSelectedTaskForOffer] = useState<TemplateTask | null>(null);
+  const [taskOffers, setTaskOffers] = useState<Record<string, { offerId: number; offerTitle: string; offerPrice: number }>>({});
   
   // أنيميشن الأرقام
   const [animatedCost, setAnimatedCost] = useState(0);
@@ -1043,14 +1049,17 @@ export default function PlanTemplateDetails() {
           <TaskListUnified
             tasks={[...template.tasks, ...customTasks]
               .filter(task => !archivedTasks.has(task.id))
-              .map(task => ({
-                id: task.id,
-                name: task.name,
-                category: task.category,
-                estimatedCost: getAdjustedCost(task),
-                notes: task.notes,
-                daysBeforeEvent: task.daysBeforeEvent,
-              }))}
+              .map(task => {
+                const linkedOffer = taskOffers[task.id];
+                return {
+                  id: task.id,
+                  name: linkedOffer ? `${task.name} • ${linkedOffer.offerTitle}` : task.name,
+                  category: task.category,
+                  estimatedCost: linkedOffer ? linkedOffer.offerPrice : getAdjustedCost(task),
+                  notes: task.notes,
+                  daysBeforeEvent: task.daysBeforeEvent,
+                };
+              })}
             mode="select"
             selectedTasks={selectedTasks}
             onToggleTask={(taskId) => toggleTask(String(taskId))}
@@ -1059,6 +1068,13 @@ export default function PlanTemplateDetails() {
               if (originalTask) handleOpenEditTask(originalTask);
             }}
             onDeleteTask={(taskId) => handleArchiveTask(String(taskId))}
+            onLinkToMarket={(task) => {
+              const originalTask = [...template.tasks, ...customTasks].find(t => t.id === task.id);
+              if (originalTask) {
+                setSelectedTaskForOffer(originalTask);
+                setShowOffersSheet(true);
+              }
+            }}
             showCost={true}
             showActions={true}
           />
@@ -1325,6 +1341,34 @@ export default function PlanTemplateDetails() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
+      {/* نافذة العروض المناسبة للمهمة */}
+      {selectedTaskForOffer && (
+        <TaskOffersSheet
+          isOpen={showOffersSheet}
+          onClose={() => {
+            setShowOffersSheet(false);
+            setSelectedTaskForOffer(null);
+          }}
+          taskCategory={selectedTaskForOffer.category}
+          taskName={selectedTaskForOffer.name}
+          selectedOfferId={taskOffers[selectedTaskForOffer.id]?.offerId || null}
+          onSelectOffer={(offer) => {
+            if (selectedTaskForOffer) {
+              setTaskOffers(prev => ({
+                ...prev,
+                [selectedTaskForOffer.id]: {
+                  offerId: offer.id,
+                  offerTitle: offer.facility?.name || offer.title,
+                  offerPrice: parseFloat(offer.discountedPrice),
+                },
+              }));
+              setShowOffersSheet(false);
+              setSelectedTaskForOffer(null);
+            }
+          }}
+        />
+      )}
     </div>
   );
 }
