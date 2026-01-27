@@ -42,6 +42,50 @@ export type OtpCode = typeof otpCodes.$inferSelect;
 export type InsertOtpCode = typeof otpCodes.$inferInsert;
 
 /**
+ * User Sessions table - تتبع جلسات المستخدمين
+ */
+export const userSessions = mysqlTable("user_sessions", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("user_id").notNull(),
+  sessionId: varchar("session_id", { length: 64 }).notNull().unique(), // معرف الجلسة الفريد
+  
+  // معلومات الجهاز
+  deviceFingerprint: varchar("device_fingerprint", { length: 64 }),
+  userAgent: text("user_agent"),
+  ipAddress: varchar("ip_address", { length: 45 }),
+  deviceType: varchar("device_type", { length: 50 }), // mobile, desktop, tablet
+  
+  // حالة الجلسة
+  isActive: boolean("is_active").default(true).notNull(),
+  lastSeenAt: timestamp("last_seen_at").defaultNow().notNull(),
+  expiresAt: timestamp("expires_at").notNull(),
+  
+  // معلومات التوكن
+  refreshTokenHash: varchar("refresh_token_hash", { length: 64 }), // hash للـ refresh token
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  revokedAt: timestamp("revoked_at"),
+});
+
+export type UserSession = typeof userSessions.$inferSelect;
+export type InsertUserSession = typeof userSessions.$inferInsert;
+
+/**
+ * Revoked Tokens table - التوكنات الملغاة
+ */
+export const revokedTokens = mysqlTable("revoked_tokens", {
+  id: int("id").autoincrement().primaryKey(),
+  sessionId: varchar("session_id", { length: 64 }).notNull(),
+  userId: int("user_id").notNull(),
+  reason: varchar("reason", { length: 100 }), // logout, security, admin_revoke
+  revokedAt: timestamp("revoked_at").defaultNow().notNull(),
+  expiresAt: timestamp("expires_at").notNull(), // متى يمكن حذف السجل
+});
+
+export type RevokedToken = typeof revokedTokens.$inferSelect;
+export type InsertRevokedToken = typeof revokedTokens.$inferInsert;
+
+/**
  * Categories table for service classification
  */
 export const categories = mysqlTable("categories", {
@@ -1362,7 +1406,7 @@ export const userSubscriptions = mysqlTable("user_subscriptions", {
   id: int("id").autoincrement().primaryKey(),
   userId: int("user_id").notNull(),
   planId: int("plan_id").notNull(),
-  status: mysqlEnum("status", ["active", "expired", "cancelled", "pending", "trial"]).default("pending").notNull(),
+  status: mysqlEnum("status", ["active", "expired", "cancelled", "pending", "trial", "past_due"]).default("pending").notNull(),
   startDate: timestamp("start_date").notNull(),
   endDate: timestamp("end_date").notNull(),
   autoRenew: boolean("auto_renew").default(false),
@@ -1371,6 +1415,16 @@ export const userSubscriptions = mysqlTable("user_subscriptions", {
   nextPaymentDate: timestamp("next_payment_date"),
   cancelledAt: timestamp("cancelled_at"),
   cancelReason: text("cancel_reason"),
+  
+  // Stripe Integration Fields
+  stripeCustomerId: varchar("stripe_customer_id", { length: 100 }), // معرف العميل في Stripe
+  stripeSubscriptionId: varchar("stripe_subscription_id", { length: 100 }), // معرف الاشتراك في Stripe
+  
+  // Grace Period for past_due
+  gracePeriodEnd: timestamp("grace_period_end"), // نهاية فترة السماح
+  dunningAttempts: int("dunning_attempts").default(0), // عدد محاولات التحصيل
+  lastDunningAt: timestamp("last_dunning_at"), // آخر محاولة تحصيل
+  
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
 });

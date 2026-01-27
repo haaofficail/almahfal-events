@@ -598,3 +598,42 @@
 - [x] فحص التوفر يشمل الحجوزات المحلية والخارجية
 - [x] منع الحجوزات المتضاربة
 
+
+
+---
+
+## المواصفات التقنية الشاملة - المتطلبات الناقصة (27 يناير 2026)
+
+### 1) تحسين نظام OTP
+- [x] تشفير OTP بـ bcrypt قبل التخزين (auth-security.ts)
+- [x] التحقق من OTP بـ bcrypt.compare (auth-security.ts)
+
+### 2) نظام JWT محسن
+- [x] JWT Access Token قصير (15 دقيقة) - auth-security.ts
+- [x] Refresh Token طويل (30 يوم) - auth-security.ts
+- [x] Refresh Token Rotation - auth-security.ts
+- [x] Revocation List للـ Refresh Tokens - revokedTokens table
+- [x] جدول sessions لتتبع الجلسات - user_sessions table
+
+### 3) Device/Session Tracking
+- [x] إضافة session_id لكل جلسة - user_sessions table
+- [x] تتبع device_id (اختياري) - device_fingerprint field
+- [x] تسجيل last_seen_at - user_sessions table
+- [ ] صفحة إدارة الجلسات للمستخدم (واجهة)
+
+### 4) تحسين نظام الاشتراكات
+- [x] إضافة stripe_subscription_id للربط مع Stripe
+- [x] إضافة stripe_customer_id للربط مع Stripe
+- [x] تحسين حالة past_due مع Grace Period
+- [x] إشعارات Dunning (قبل الانتهاء، عند الفشل) - feature-gating.ts
+
+### 5) Feature Gating Middleware
+- [x] إنشاء middleware للتحقق من الاشتراك (feature-gating.ts)
+- [x] تطبيق الحدود (max_services, max_offers)
+- [x] منع الوصول للميزات المدفوعة بدون اشتراك
+
+### 6) Error Tracking (Sentry)
+- [ ] تثبيت @sentry/node
+- [ ] إعداد Sentry في الخادم
+- [ ] ربط الأخطاء بـ release version
+
