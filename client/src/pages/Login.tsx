@@ -27,11 +27,28 @@ export default function Login() {
     },
   });
 
+  // دالة التوجيه حسب الدور
+  const redirectByRole = (user: { role?: string }) => {
+    const role = user?.role || 'user';
+    switch (role) {
+      case 'admin':
+        toast.success('مرحباً بك مدير النظام');
+        setLocation('/admin');
+        break;
+      case 'provider':
+        toast.success('مرحباً بك مقدم الخدمة');
+        setLocation('/vendor/dashboard');
+        break;
+      default:
+        toast.success('تم تسجيل الدخول بنجاح');
+        setLocation('/');
+    }
+    window.location.reload();
+  };
+
   const verifyOTPMutation = trpc.customAuth.verifyLoginOTP.useMutation({
-    onSuccess: () => {
-      toast.success('تم تسجيل الدخول بنجاح');
-      setLocation('/');
-      window.location.reload();
+    onSuccess: (data) => {
+      redirectByRole(data.user);
     },
     onError: (error) => {
       toast.error(error.message);
@@ -39,10 +56,8 @@ export default function Login() {
   });
 
   const loginWithPasswordMutation = trpc.customAuth.loginWithPassword.useMutation({
-    onSuccess: () => {
-      toast.success('تم تسجيل الدخول بنجاح');
-      setLocation('/');
-      window.location.reload();
+    onSuccess: (data) => {
+      redirectByRole(data.user);
     },
     onError: (error) => {
       toast.error(error.message);
@@ -97,6 +112,17 @@ export default function Login() {
               {step === 'password' && 'أدخل كلمة المرور'}
             </CardDescription>
           </CardHeader>
+          
+          {/* معلومات الديمو */}
+          <div className="mx-4 mb-4 p-3 bg-blue-50 rounded-lg border border-blue-100">
+            <p className="text-xs text-blue-800 font-medium mb-1">للاختبار - أرقام الديمو:</p>
+            <div className="text-xs text-blue-700 space-y-0.5">
+              <p>• مدير: 0555555555</p>
+              <p>• مورد: 0500000001</p>
+              <p>• مستخدم: 0500000000</p>
+              <p className="text-blue-600 font-medium">رمز OTP: 123456 | كلمة المرور: password</p>
+            </div>
+          </div>
           <CardContent className="space-y-4">
             {step === 'phone' && (
               <form onSubmit={usePassword ? handleLoginWithPassword : handleSendOTP} className="space-y-4">

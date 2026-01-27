@@ -8,8 +8,26 @@ import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import { ENV } from "./_core/env";
 
+// أرقام الديمو للاختبار (رمز OTP ثابت: 123456)
+const DEMO_PHONES = [
+  "966500000000", // رقم ديمو عام
+  "966555555555", // رقم ديمو أدمن
+  "966500000001", // رقم ديمو مورد
+];
+const DEMO_OTP = "123456";
+
+// التحقق من رقم ديمو
+function isDemoPhone(phone: string): boolean {
+  return DEMO_PHONES.includes(phone);
+}
+
 // توليد رمز OTP عشوائي من 6 أرقام
-function generateOTP(): string {
+function generateOTP(phone: string): string {
+  // إذا كان رقم ديمو، استخدم رمز ثابت
+  if (isDemoPhone(phone)) {
+    console.log(`[OTP] رقم ديمو - الرمز: ${DEMO_OTP}`);
+    return DEMO_OTP;
+  }
   return Math.floor(100000 + Math.random() * 900000).toString();
 }
 
@@ -17,6 +35,13 @@ function generateOTP(): string {
 async function sendSMS(phone: string, message: string): Promise<boolean> {
   // في الإنتاج، استخدم خدمة SMS مثل Twilio أو Unifonic
   console.log(`[SMS] إرسال إلى ${phone}: ${message}`);
+  
+  // لأرقام الديمو، لا نرسل SMS فعلي
+  if (isDemoPhone(phone)) {
+    console.log(`[SMS] رقم ديمو - لا يتم الإرسال الفعلي`);
+    return true;
+  }
+  
   // محاكاة نجاح الإرسال
   return true;
 }
@@ -66,7 +91,7 @@ export const customAuthRouter = router({
       }
 
       // توليد رمز OTP
-      const otp = generateOTP();
+      const otp = generateOTP(formattedPhone);
       const expiresAt = new Date(Date.now() + 5 * 60 * 1000); // 5 دقائق
 
       // حذف الرموز القديمة
@@ -116,8 +141,14 @@ export const customAuthRouter = router({
       ).limit(1);
 
       if (otpRecord.length === 0) {
-        throw new TRPCError({ code: 'BAD_REQUEST', message: 'رمز التحقق غير صحيح أو منتهي الصلاحية' });
+        console.log(`[OTP] فشل التحقق - لا يوجد رمز صالح للرقم: ${formattedPhone}`);
+        throw new TRPCError({ 
+          code: 'BAD_REQUEST', 
+          message: 'رمز التحقق غير صحيح أو منتهي الصلاحية. الرجاء طلب رمز جديد.' 
+        });
       }
+
+      console.log(`[OTP] مقارنة الرمز - المدخل: ${input.code}, المحفوظ: ${otpRecord[0].code}`);
 
       if (otpRecord[0].code !== input.code) {
         // زيادة عدد المحاولات
@@ -192,7 +223,7 @@ export const customAuthRouter = router({
       }
 
       // توليد رمز OTP
-      const otp = generateOTP();
+      const otp = generateOTP(formattedPhone);
       const expiresAt = new Date(Date.now() + 5 * 60 * 1000); // 5 دقائق
 
       // حذف الرموز القديمة
@@ -240,8 +271,14 @@ export const customAuthRouter = router({
       ).limit(1);
 
       if (otpRecord.length === 0) {
-        throw new TRPCError({ code: 'BAD_REQUEST', message: 'رمز التحقق غير صحيح أو منتهي الصلاحية' });
+        console.log(`[OTP] فشل التحقق - لا يوجد رمز صالح للرقم: ${formattedPhone}`);
+        throw new TRPCError({ 
+          code: 'BAD_REQUEST', 
+          message: 'رمز التحقق غير صحيح أو منتهي الصلاحية. الرجاء طلب رمز جديد.' 
+        });
       }
+
+      console.log(`[OTP] مقارنة الرمز - المدخل: ${input.code}, المحفوظ: ${otpRecord[0].code}`);
 
       if (otpRecord[0].code !== input.code) {
         // زيادة عدد المحاولات
@@ -261,6 +298,13 @@ export const customAuthRouter = router({
 
       // جلب المستخدم
       const user = await db.select().from(users).where(eq(users.phone, formattedPhone)).limit(1);
+      
+      if (user.length === 0) {
+        console.log(`[OTP] فشل - المستخدم غير موجود: ${formattedPhone}`);
+        throw new TRPCError({ code: 'NOT_FOUND', message: 'المستخدم غير موجود' });
+      }
+
+      console.log(`[OTP] نجاح التحقق - المستخدم: ${user[0].name}, الدور: ${user[0].role}`);
 
       // تحديث الرمز كمستخدم
       await db.update(otpCodes)

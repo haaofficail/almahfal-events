@@ -16,42 +16,7 @@ import {
 import { TimeRemainingCompact } from "@/components/TimeRemaining";
 import { useToast } from "@/contexts/ToastContext";
 import { toArabicNumber, formatPriceArabic, formatNumberArabic } from "@/lib/arabicNumbers";
-
-// خريطة الفئات مع الأيقونات والأسماء العربية
-const categoryConfig: Record<string, { icon: any; name: string; color: string }> = {
-  venue: { icon: MapPin, name: "المكان والقاعة", color: "bg-blue-500" },
-  decor: { icon: Palette, name: "الديكور والتجهيزات", color: "bg-purple-500" },
-  flowers: { icon: Flower2, name: "الزهور والتنسيقات", color: "bg-pink-500" },
-  technical: { icon: Music, name: "الصوت والإضاءة", color: "bg-indigo-500" },
-  catering: { icon: Utensils, name: "الضيافة والطعام", color: "bg-orange-500" },
-  media: { icon: Camera, name: "الإعلام والتغطية", color: "bg-rose-500" },
-  entertainment: { icon: PartyPopper, name: "الترفيه والموسيقى", color: "bg-yellow-500" },
-  logistics: { icon: ClipboardList, name: "اللوجستيات", color: "bg-teal-500" },
-  transport: { icon: Car, name: "النقل والمواصلات", color: "bg-cyan-500" },
-  gifts: { icon: Gift, name: "الهدايا والتذكارات", color: "bg-emerald-500" },
-  bride: { icon: Heart, name: "العروس", color: "bg-pink-400" },
-  groom: { icon: Shirt, name: "العريس", color: "bg-slate-600" },
-  coordination: { icon: Sparkles, name: "التنسيق والإدارة", color: "bg-amber-500" },
-  guests: { icon: Users, name: "الضيوف", color: "bg-violet-500" },
-  // الفئات العربية القديمة
-  "المكان": { icon: MapPin, name: "المكان", color: "bg-blue-500" },
-  "الطعام": { icon: Utensils, name: "الطعام", color: "bg-orange-500" },
-  "الضيافة": { icon: Utensils, name: "الضيافة", color: "bg-orange-400" },
-  "التصوير": { icon: Camera, name: "التصوير", color: "bg-rose-500" },
-  "الديكور": { icon: Palette, name: "الديكور", color: "bg-purple-500" },
-  "الملابس": { icon: Shirt, name: "الملابس", color: "bg-slate-500" },
-  "التجميل": { icon: Sparkles, name: "التجميل", color: "bg-pink-400" },
-  "النقل": { icon: Car, name: "النقل", color: "bg-cyan-500" },
-  "الهدايا": { icon: Gift, name: "الهدايا", color: "bg-emerald-500" },
-  "الدعوات": { icon: Users, name: "الدعوات", color: "bg-violet-500" },
-  "الترفيه": { icon: PartyPopper, name: "الترفيه", color: "bg-yellow-500" },
-  "أخرى": { icon: Circle, name: "أخرى", color: "bg-gray-500" },
-};
-
-// دالة للحصول على إعدادات الفئة
-const getCategoryConfig = (category: string) => {
-  return categoryConfig[category] || { icon: Circle, name: category, color: "bg-gray-500" };
-};
+import { getCategoryConfig } from "@/components/TaskListUnified";
 
 export default function EventDetail() {
   const { id } = useParams<{ id: string }>();
