@@ -5,7 +5,7 @@ import {
   ArrowLeft, Tag, FileText, BarChart3, Settings,
   CreditCard, Star, MessageSquare, HelpCircle,
   LogOut, ChevronLeft, Crown, Bell, Building2,
-  Wallet, Receipt, Gift, Percent
+  Wallet, Receipt, Gift, Percent, RefreshCw
 } from "lucide-react";
 import { toArabicNumber } from "@/lib/arabicNumbers";
 
@@ -263,6 +263,14 @@ export default function VendorMore() {
               description="إعدادات التنبيهات"
               href="/vendor/settings/notifications"
               color="text-pink-600"
+            />
+            <MenuItem 
+              icon={RefreshCw} 
+              label="مزامنة التقويم" 
+              description="ربط Airbnb وقذرن"
+              href="/vendor/calendar-sync"
+              badge="جديد"
+              color="text-emerald-600"
             />
             <MenuItem 
               icon={HelpCircle} 

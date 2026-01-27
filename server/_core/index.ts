@@ -9,6 +9,8 @@ import { createContext } from "./context";
 import { serveStatic, setupVite } from "./vite";
 import { startReminderCron } from "../cron-reminders";
 import { startSubscriptionNotificationCron } from "../subscription-notifications";
+import { handleIcalExport } from "../routers-ical";
+import { startIcalSyncCron } from "../cron-ical-sync";
 
 function isPortAvailable(port: number): Promise<boolean> {
   return new Promise(resolve => {
@@ -37,6 +39,25 @@ async function startServer() {
   app.use(express.urlencoded({ limit: "50mb", extended: true }));
   // OAuth callback under /api/oauth/callback
   registerOAuthRoutes(app);
+  // iCal Export endpoint
+  app.get("/api/ical/export/:token", async (req, res) => {
+    try {
+      const { token } = req.params;
+      const icalContent = await handleIcalExport(token);
+      
+      if (!icalContent) {
+        return res.status(404).send("رابط غير صالح");
+      }
+      
+      res.setHeader("Content-Type", "text/calendar; charset=utf-8");
+      res.setHeader("Content-Disposition", 'attachment; filename="mahfal-calendar.ics"');
+      res.send(icalContent);
+    } catch (error) {
+      console.error("iCal export error:", error);
+      res.status(500).send("خطأ في تصدير التقويم");
+    }
+  });
+
   // tRPC API
   app.use(
     "/api/trpc",
@@ -67,6 +88,9 @@ async function startServer() {
     
     // بدء نظام إشعارات الاشتراكات
     startSubscriptionNotificationCron();
+    
+    // بدء نظام مزامنة iCal
+    startIcalSyncCron();
   });
 }
 

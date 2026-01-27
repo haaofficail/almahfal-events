@@ -38,6 +38,7 @@ import { smsRouter } from "./routers-sms";
 import { subscriptionsRouter } from "./routers-subscriptions";
 import { marketplaceRouter } from "./routers-marketplace";
 import { vendorFinanceRouter, adminFinanceRouter } from "./routers-vendor-finance";
+import { icalRouter } from "./routers-ical";
 
 // Admin procedure - يتحقق من أن المستخدم مسؤول
 const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
@@ -94,6 +95,9 @@ export const appRouter = router({
 
   // إدارة المالية للأدمن
   adminFinance: adminFinanceRouter,
+
+  // تكامل iCal (Airbnb, Gathern)
+  ical: icalRouter,
 
   services: router({
     list: publicProcedure

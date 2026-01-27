@@ -77,6 +77,7 @@ import VendorSettings from "./pages/vendor/VendorSettings";
 import VendorAlerts from "./pages/vendor/VendorAlerts";
 import VendorDailyOps from "./pages/vendor/VendorDailyOps";
 import VendorProjects from "./pages/vendor/VendorProjects";
+import VendorCalendarSync from "./pages/vendor/CalendarSync";
 
 // لوحة الأدمن الجديدة
 import AdminDashboardNew from "./pages/admin/AdminDashboardNew";
@@ -164,6 +165,7 @@ function Router() {
       <Route path="/vendor/daily" component={VendorDailyOps} />
       <Route path="/vendor/projects" component={VendorProjects} />
       <Route path="/vendor/finance" component={VendorFinance} />
+      <Route path="/vendor/calendar-sync" component={VendorCalendarSync} />
       
       <Route path="/loyalty" component={Loyalty} />
       <Route path="/referrals" component={Referrals} />

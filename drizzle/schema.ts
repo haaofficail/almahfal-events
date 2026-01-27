@@ -1641,3 +1641,80 @@ export const withdrawalRequests = mysqlTable("withdrawal_requests", {
 
 export type WithdrawalRequest = typeof withdrawalRequests.$inferSelect;
 export type InsertWithdrawalRequest = typeof withdrawalRequests.$inferInsert;
+
+
+// ============================================
+// تكامل iCal (Airbnb, Gathern, etc.)
+// ============================================
+
+/**
+ * iCal Feeds table - روابط iCal للاستيراد من المنصات الخارجية
+ */
+export const icalFeeds = mysqlTable("ical_feeds", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("user_id").notNull(), // المورد
+  serviceId: int("service_id"), // الخدمة (اختياري - null = جميع خدمات المورد)
+  
+  // معلومات الرابط
+  name: varchar("name", { length: 100 }).notNull(), // اسم المنصة (Airbnb, Gathern, أخرى)
+  feedUrl: text("feed_url").notNull(), // رابط iCal للاستيراد
+  
+  // حالة المزامنة
+  isActive: boolean("is_active").default(true).notNull(),
+  lastSyncAt: timestamp("last_sync_at"),
+  lastSyncStatus: mysqlEnum("last_sync_status", ["success", "failed", "pending"]).default("pending"),
+  lastSyncError: text("last_sync_error"),
+  syncCount: int("sync_count").default(0), // عدد مرات المزامنة
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+
+export type IcalFeed = typeof icalFeeds.$inferSelect;
+export type InsertIcalFeed = typeof icalFeeds.$inferInsert;
+
+/**
+ * iCal Blocked Dates table - التواريخ المحجوزة من المنصات الخارجية
+ */
+export const icalBlockedDates = mysqlTable("ical_blocked_dates", {
+  id: int("id").autoincrement().primaryKey(),
+  feedId: int("feed_id").notNull(), // رابط iCal المصدر
+  serviceId: int("service_id").notNull(), // الخدمة المحجوزة
+  
+  // معلومات الحجز الخارجي
+  externalUid: varchar("external_uid", { length: 255 }), // UID من ملف iCal
+  summary: varchar("summary", { length: 500 }), // عنوان الحدث
+  
+  // التواريخ
+  startDate: bigint("start_date", { mode: "number" }).notNull(), // Unix timestamp
+  endDate: bigint("end_date", { mode: "number" }).notNull(), // Unix timestamp
+  
+  // الحالة
+  isActive: boolean("is_active").default(true).notNull(),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+
+export type IcalBlockedDate = typeof icalBlockedDates.$inferSelect;
+export type InsertIcalBlockedDate = typeof icalBlockedDates.$inferInsert;
+
+/**
+ * iCal Export Tokens table - رموز التصدير الفريدة لكل مورد/خدمة
+ */
+export const icalExportTokens = mysqlTable("ical_export_tokens", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("user_id").notNull(), // المورد
+  serviceId: int("service_id"), // الخدمة (اختياري - null = جميع خدمات المورد)
+  
+  token: varchar("token", { length: 64 }).notNull().unique(), // رمز فريد للرابط
+  
+  isActive: boolean("is_active").default(true).notNull(),
+  accessCount: int("access_count").default(0), // عدد مرات الوصول
+  lastAccessAt: timestamp("last_access_at"),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export type IcalExportToken = typeof icalExportTokens.$inferSelect;
+export type InsertIcalExportToken = typeof icalExportTokens.$inferInsert;
