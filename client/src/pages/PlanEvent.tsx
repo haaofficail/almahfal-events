@@ -7,7 +7,8 @@ import {
   ArrowRight, Check, Calendar, 
   ChevronDown, ChevronUp,
   Heart, GraduationCap, Baby, Flower2, Cake, BookOpen, Users,
-  Edit2, Plus, Trash2, Sparkles, TrendingUp, AlertCircle
+  Edit2, Plus, Trash2, Sparkles, TrendingUp, AlertCircle, Gem,
+  Briefcase, UtensilsCrossed, Tent
 } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
@@ -16,14 +17,18 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useToast } from "@/contexts/ToastContext";
 import { SmartTips } from "@/components/SmartTips";
 
-// أيقونات القوالب
+// أيقونات القوالب - موحدة مع الصفحة الرئيسية
 const templateIcons: Record<string, any> = {
-  "حفل زفاف": Heart,
+  "حفل زفاف": Gem,
+  "حفل خطوبة": Heart,
   "عزاء": Flower2,
   "حفل تخرج": GraduationCap,
-  "عقد قران": BookOpen,
+  "عقد قران": Gem,
   "حفل مولود": Baby,
   "حفل عيد ميلاد": Cake,
+  "اجتماع عمل": Briefcase,
+  "عزيمة": UtensilsCrossed,
+  "كشتة": Tent,
 };
 
 // نطاقات الميزانية المقترحة حسب نوع المناسبة (لكل شخص)
@@ -51,11 +56,11 @@ const budgetRanges: Record<string, { min: number; max: number; suggested: number
 // اقتراحات عدد الأشخاص
 const guestSuggestions = [10, 20, 50, 100, 200, 500];
 
-// مستويات الخدمة
+// مستويات الخدمة - بدون إيموجي، بأيقونات راقية
 const serviceLevels = [
-  { id: "economy", name: "اقتصادي", multiplier: 0.7 },
-  { id: "balanced", name: "متوازن", multiplier: 1.0 },
-  { id: "luxury", name: "فاخر", multiplier: 1.5 },
+  { id: "economy", name: "اقتصادي", multiplier: 0.7, description: "خيارات مناسبة بأسعار معقولة" },
+  { id: "balanced", name: "متوازن", multiplier: 1.0, description: "جودة عالية بسعر معقول" },
+  { id: "luxury", name: "فاخر", multiplier: 1.5, description: "أفضل الخيارات والخدمات" },
 ];
 
 export default function PlanEvent() {
@@ -144,7 +149,6 @@ export default function PlanEvent() {
   useEffect(() => {
     if (templateTasks && templateTasks.length > 0) {
       setCustomTasks(templateTasks.map(t => {
-        // اختيار السعر حسب مستوى الخدمة
         let cost = Number(t.estimatedCost) || 0;
         if (serviceLevel === 'economy' && t.costEconomy) {
           cost = Number(t.costEconomy);
@@ -197,22 +201,18 @@ export default function PlanEvent() {
   const perPersonCost = useMemo(() => {
     if (!selectedTemplate) return 0;
     const costs = costPerPerson[selectedTemplate.name];
-    if (!costs) return 100; // قيمة افتراضية
+    if (!costs) return 100;
     if (serviceLevel === 'economy') return costs.economy;
     if (serviceLevel === 'luxury') return costs.luxury;
     return costs.balanced;
   }, [selectedTemplate, serviceLevel]);
 
-  // التكلفة التقريبية (مهام + تكلفة الضيوف)
+  // التكلفة التقريبية
   const estimatedCost = useMemo(() => {
-    // تكلفة المهام المختارة
     const tasksCost = customTasks.length === 0 ? 0 : customTasks
       .filter(t => selectedTasks.has(t.id))
       .reduce((sum, t) => sum + (taskCosts[t.id] ?? t.estimatedCost), 0);
-    
-    // تكلفة الضيوف (عدد الضيوف × التكلفة لكل شخص)
     const guestsCost = guestCount * perPersonCost;
-    
     return tasksCost + guestsCost;
   }, [customTasks, selectedTasks, taskCosts, guestCount, perPersonCost]);
 
@@ -221,14 +221,6 @@ export default function PlanEvent() {
     if (!selectedTemplate) return null;
     return budgetRanges[selectedTemplate.name] || null;
   }, [selectedTemplate]);
-
-  // حالة الميزانية (ضمن النطاق، أعلى، أقل)
-  const budgetStatus = useMemo(() => {
-    if (!suggestedBudgetRange) return "normal";
-    if (estimatedCost > budget * 1.1) return "over";
-    if (estimatedCost < budget * 0.5) return "under";
-    return "normal";
-  }, [estimatedCost, budget, suggestedBudgetRange]);
 
   // تعديل مهمة
   const handleEditTask = (task: typeof customTasks[0]) => {
@@ -288,615 +280,521 @@ export default function PlanEvent() {
     showToast({ type: "success", title: "تم", message: "تمت إضافة المهمة" });
   };
 
-  // الفئات المتاحة
-  const availableCategories = ["المكان", "الضيافة", "التصوير", "الديكور", "الملابس", "الطعام", "النقل", "الهدايا", "الدعوات", "التجميل", "الترفيه", "الإجراءات", "المتطلبات", "الإقامة", "أخرى"];
+  // تبديل حالة المهمة
+  const toggleTask = (taskId: number) => {
+    setSelectedTasks(prev => {
+      const newSet = new Set(prev);
+      if (newSet.has(taskId)) {
+        newSet.delete(taskId);
+      } else {
+        newSet.add(taskId);
+      }
+      return newSet;
+    });
+  };
+
+  // تبديل الفئة
+  const toggleCategory = (category: string) => {
+    setExpandedCategories(prev => {
+      const newSet = new Set(prev);
+      if (newSet.has(category)) {
+        newSet.delete(category);
+      } else {
+        newSet.add(category);
+      }
+      return newSet;
+    });
+  };
 
   // إنشاء المناسبة
   const createEvent = trpc.tasks.createEvent.useMutation({
     onSuccess: (data) => {
       localStorage.removeItem("selectedTemplateId");
-      showToast({ type: "success", title: "تم بنجاح", message: "تم إنشاء مناسبتك" });
-      navigate(`/events/${data.id}`);
+      showToast({ type: "success", title: "تم", message: "تم إنشاء المناسبة بنجاح" });
+      navigate(`/event/${data.id}`);
     },
     onError: (error) => {
       showToast({ type: "error", title: "خطأ", message: error.message });
     },
   });
 
-  // التعامل مع زر الإنشاء
   const handleCreate = () => {
     if (!user) {
       setShowLoginPrompt(true);
       return;
     }
-
     if (!selectedTemplateId) {
       showToast({ type: "error", title: "خطأ", message: "يرجى اختيار نوع المناسبة" });
       return;
     }
+    // تحضير المهام المختارة للإرسال
+    const selectedTasksData = customTasks
+      .filter(t => selectedTasks.has(t.id))
+      .map(t => ({
+        id: t.id.toString(),
+        name: t.name,
+        category: t.category,
+        daysBeforeEvent: 7, // افتراضي
+        estimatedCost: taskCosts[t.id] ?? t.estimatedCost,
+        notes: t.description,
+      }));
 
     createEvent.mutate({
       templateId: selectedTemplateId,
       name: selectedTemplate?.name || "مناسبة جديدة",
-      eventDate: eventDate || undefined,
-      budget: budget,
+      budget,
+      selectedTasks: selectedTasksData,
     });
-  };
-
-  // تبديل فئة
-  const toggleCategory = (category: string) => {
-    const newExpanded = new Set(expandedCategories);
-    if (newExpanded.has(category)) {
-      newExpanded.delete(category);
-    } else {
-      newExpanded.add(category);
-    }
-    setExpandedCategories(newExpanded);
-  };
-
-  // تبديل مهمة
-  const toggleTask = (taskId: number) => {
-    const newSelected = new Set(selectedTasks);
-    if (newSelected.has(taskId)) {
-      newSelected.delete(taskId);
-    } else {
-      newSelected.add(taskId);
-    }
-    setSelectedTasks(newSelected);
   };
 
   // اختيار قالب
   const handleSelectTemplate = (templateId: number) => {
     setSelectedTemplateId(templateId);
     localStorage.setItem("selectedTemplateId", templateId.toString());
-    setCustomTasks([]);
     setCurrentStep(2);
+    navigate(`/plan/${templateId}`);
   };
 
-  const Icon = selectedTemplate ? templateIcons[selectedTemplate.name] || Heart : Heart;
+  // الفئات المتاحة
+  const availableCategories = useMemo(() => {
+    return Object.keys(tasksByCategory);
+  }, [tasksByCategory]);
+
+  // أيقونة القالب
+  const TemplateIcon = selectedTemplate ? (templateIcons[selectedTemplate.name] || Calendar) : Calendar;
 
   return (
-    <div className="min-h-screen bg-background" dir="rtl">
+    <div className="min-h-screen bg-[#FAFAFA]" dir="rtl">
       {/* Header */}
-      <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-sm border-b border-border/30">
-        <div className="container">
-          <div className="flex items-center justify-between h-14">
-            <Link href="/">
-              <button className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors">
-                <ArrowRight className="w-4 h-4" />
-                رجوع
-              </button>
-            </Link>
-
-            <span className="text-sm font-medium">{selectedTemplate?.name || "خطط مناسبتك"}</span>
-
-            <div className="w-16" />
-          </div>
+      <header className="bg-white sticky top-0 z-50 border-b border-[#E5E5E5]">
+        <div className="px-5 py-4 flex items-center justify-between">
+          <button onClick={() => window.history.back()} className="flex items-center gap-2 text-[#666]">
+            <ArrowRight className="w-5 h-5" />
+            <span className="text-sm">رجوع</span>
+          </button>
+          <h1 className="text-lg font-bold text-[#1A1A1A]">
+            {selectedTemplate?.name || "اختر نوع المناسبة"}
+          </h1>
+          <div className="w-16" />
         </div>
       </header>
 
-      <div className="container pt-20 pb-32">
-        <div className="max-w-2xl mx-auto">
-          
-          {/* المرحلة 1: اختيار نوع المناسبة - تظهر فقط إذا لم يتم اختيار قالب من URL */}
-          {!urlTemplateId && (
-            <div className="mb-8">
-              <div className="flex items-center gap-2 mb-3">
-                <div className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${selectedTemplateId ? 'bg-green-500 text-white' : 'bg-foreground text-background'}`}>
-                  {selectedTemplateId ? <Check className="w-4 h-4" /> : '1'}
+      <main className="px-5 py-6 pb-32">
+        {/* المرحلة 1: اختيار القالب */}
+        {currentStep === 1 && (
+          <div>
+            <div className="text-center mb-6">
+              <h2 className="text-xl font-bold text-[#1A1A1A] mb-2">اختر نوع مناسبتك</h2>
+              <p className="text-sm text-[#666]">سنساعدك في التخطيط لها خطوة بخطوة</p>
+            </div>
+            <div className="grid grid-cols-3 gap-3">
+              {templates?.map((template) => {
+                const Icon = templateIcons[template.name] || Calendar;
+                return (
+                  <button
+                    key={template.id}
+                    onClick={() => handleSelectTemplate(template.id)}
+                    className="bg-white rounded-2xl p-4 shadow-sm hover:shadow-md transition-all text-center"
+                  >
+                    <div className="w-12 h-12 rounded-xl bg-[#8B1538]/10 flex items-center justify-center mx-auto mb-2">
+                      <Icon className="w-6 h-6 text-[#8B1538]" />
+                    </div>
+                    <h3 className="font-medium text-[#1A1A1A] text-sm">{template.name}</h3>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {/* المرحلة 2+: التخطيط */}
+        {currentStep >= 2 && selectedTemplate && (
+          <>
+            {/* قسم عدد الضيوف */}
+            <div className="bg-white rounded-2xl p-5 shadow-sm mb-4">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-8 h-8 rounded-full bg-[#8B1538] flex items-center justify-center">
+                  <Users className="w-4 h-4 text-white" />
                 </div>
-                <label className="text-sm font-medium">نوع المناسبة</label>
-                {!selectedTemplateId && (
-                  <span className="text-xs text-amber-500 flex items-center gap-1">
-                    <AlertCircle className="w-3 h-3" />
-                    مطلوب
-                  </span>
-                )}
+                <div>
+                  <h2 className="font-bold text-[#1A1A1A]">عدد الضيوف المتوقع</h2>
+                  <p className="text-xs text-[#999]">({perPersonCost.toLocaleString('ar-SA')} ر.س / شخص)</p>
+                </div>
               </div>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                {templates?.map((template) => {
-                  const TemplateIcon = templateIcons[template.name] || Heart;
-                  const isSelected = selectedTemplateId === template.id;
+              
+              <div className="grid grid-cols-3 gap-2 mb-4">
+                {guestSuggestions.map((count) => (
+                  <button
+                    key={count}
+                    onClick={() => setGuestCount(count)}
+                    className={`relative py-3 rounded-xl text-center font-medium transition-all ${
+                      guestCount === count
+                        ? "bg-[#8B1538] text-white shadow-lg"
+                        : "bg-[#F5F5F5] text-[#1A1A1A] hover:bg-[#8B1538]/10"
+                    }`}
+                  >
+                    {count}
+                    {guestCount === count && (
+                      <div className="absolute -top-1 -right-1 w-5 h-5 bg-green-500 rounded-full flex items-center justify-center">
+                        <Check className="w-3 h-3 text-white" />
+                      </div>
+                    )}
+                  </button>
+                ))}
+              </div>
+              
+              <div className="flex items-center gap-3">
+                <span className="text-sm text-[#666]">عدد مخصص:</span>
+                <input
+                  type="number"
+                  value={guestCount}
+                  onChange={(e) => setGuestCount(parseInt(e.target.value) || 0)}
+                  className="w-20 px-3 py-2 rounded-xl border border-[#E5E5E5] bg-white text-center font-medium focus:outline-none focus:border-[#8B1538]"
+                />
+                <span className="text-sm text-[#666]">شخص</span>
+              </div>
+              
+              <div className="mt-4 p-3 rounded-xl bg-[#8B1538]/5 border border-[#8B1538]/10">
+                <div className="flex items-center justify-between">
+                  <span className="text-sm text-[#666]">تكلفة الضيوف التقديرية:</span>
+                  <span className="text-lg font-bold text-[#8B1538]">
+                    {(guestCount * perPersonCost).toLocaleString('ar-SA')} ر.س
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* قسم مستوى الخدمة */}
+            <div className="bg-white rounded-2xl p-5 shadow-sm mb-4">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-8 h-8 rounded-full bg-[#8B1538] flex items-center justify-center">
+                  <Sparkles className="w-4 h-4 text-white" />
+                </div>
+                <h2 className="font-bold text-[#1A1A1A]">مستوى الخدمة</h2>
+              </div>
+              
+              <div className="grid grid-cols-3 gap-3">
+                {serviceLevels.map((level) => {
+                  const isSelected = serviceLevel === level.id;
+                  const levelIcons = {
+                    economy: <span className="text-lg">💰</span>,
+                    balanced: <span className="text-lg">⭐</span>,
+                    luxury: <span className="text-lg">💎</span>
+                  };
                   return (
                     <button
-                      key={template.id}
-                      onClick={() => handleSelectTemplate(template.id)}
-                      className={`
-                        flex flex-col items-center gap-2 p-4 rounded-lg border transition-all
-                        ${isSelected 
-                          ? "border-foreground bg-foreground/5 ring-2 ring-foreground/20" 
-                          : "border-border/50 hover:border-foreground/30"
-                        }
-                      `}
+                      key={level.id}
+                      onClick={() => setServiceLevel(level.id)}
+                      className={`relative p-4 rounded-xl text-center transition-all ${
+                        isSelected
+                          ? "bg-[#8B1538] text-white shadow-lg"
+                          : "bg-[#F5F5F5] text-[#1A1A1A] hover:bg-[#8B1538]/10"
+                      }`}
                     >
-                      <TemplateIcon className={`w-6 h-6 ${isSelected ? "text-foreground" : "text-muted-foreground"}`} />
-                      <span className={`text-sm ${isSelected ? "font-medium" : "text-muted-foreground"}`}>
-                        {template.name}
-                      </span>
+                      <div className="flex flex-col items-center gap-2">
+                        {levelIcons[level.id as keyof typeof levelIcons]}
+                        <span className="font-bold text-sm">{level.name}</span>
+                      </div>
+                      {isSelected && (
+                        <div className="absolute -top-1 -right-1 w-5 h-5 bg-green-500 rounded-full flex items-center justify-center">
+                          <Check className="w-3 h-3 text-white" />
+                        </div>
+                      )}
                     </button>
                   );
                 })}
               </div>
-            </div>
-          )}
-
-          {/* عرض نوع المناسبة المختارة إذا تم الدخول بقالب من URL */}
-          {urlTemplateId && selectedTemplate && (
-            <div className="mb-6 p-4 rounded-xl bg-gradient-to-l from-[#8B1538]/10 to-transparent border border-[#8B1538]/20">
-              <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-full bg-[#8B1538]/10 flex items-center justify-center">
-                  <Icon className="w-6 h-6 text-[#8B1538]" />
-                </div>
-                <div>
-                  <h2 className="font-bold text-lg text-foreground">{selectedTemplate.name}</h2>
-                  <p className="text-sm text-muted-foreground">خطط مناسبتك بكل سهولة</p>
-                </div>
-                <Link href="/plan" className="mr-auto">
-                  <button className="text-xs text-muted-foreground hover:text-foreground underline">
-                    تغيير النوع
-                  </button>
-                </Link>
+              
+              <div className="mt-4 p-3 rounded-xl bg-[#F5F5F5]">
+                <p className="text-sm text-center text-[#666]">
+                  <span className="font-medium text-[#8B1538]">
+                    {serviceLevels.find(l => l.id === serviceLevel)?.name}
+                  </span>
+                  {" - "}
+                  {serviceLevels.find(l => l.id === serviceLevel)?.description}
+                </p>
               </div>
             </div>
-          )}
 
-          {/* نصائح ذكية */}
-          {selectedTemplateId && (
-            <div className="mb-6">
-              <SmartTips 
-                categories={[
-                  selectedTemplate?.name?.includes("زفاف") ? "wedding" : 
-                  selectedTemplate?.name?.includes("تخرج") ? "graduation" : "planning",
-                  "budget"
-                ]}
-                context={{
-                  budgetExceeded: estimatedCost > budget,
-                  eventType: selectedTemplate?.name
-                }}
-                variant="banner"
-                maxTips={2}
-              />
-            </div>
-          )}
-
-          {/* باقي المراحل تظهر فقط بعد اختيار النوع */}
-          {selectedTemplateId && (
-            <>
-              {/* المرحلة 2: التفاصيل الأساسية */}
-              <div className="mb-8 p-4 rounded-lg bg-muted/30 border border-border/30">
-                <div className="flex items-center gap-2 mb-4">
-                  <div className="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold bg-foreground text-background">
-                    2
+            {/* قسم المهام */}
+            <div className="bg-white rounded-2xl p-5 shadow-sm mb-4">
+              <div className="flex items-center justify-between mb-4">
+                <div className="flex items-center gap-3">
+                  <div className="w-8 h-8 rounded-full bg-[#8B1538] flex items-center justify-center">
+                    <span className="text-white font-bold text-sm">3</span>
                   </div>
-                  <label className="text-sm font-medium">التفاصيل الأساسية</label>
-                </div>
-
-                {/* التاريخ */}
-                <div className="mb-4">
-                  <label className="text-sm text-muted-foreground mb-2 block">تاريخ المناسبة</label>
-                  <input
-                    type="date"
-                    value={eventDate}
-                    onChange={(e) => setEventDate(e.target.value)}
-                    className="w-full px-4 py-3 rounded-lg border border-border/50 bg-background focus:outline-none focus:border-foreground/30 transition-colors"
-                    min={new Date().toISOString().split('T')[0]}
-                  />
-                </div>
-
-                {/* عدد الأشخاص */}
-                <div className="mb-6">
-                  <label className="text-sm text-muted-foreground mb-3 block flex items-center gap-2">
-                    <Users className="w-4 h-4" />
-                    عدد الضيوف المتوقع
-                    <span className="text-xs text-[#8B1538] font-medium mr-auto">
-                      ({perPersonCost.toLocaleString('ar-SA')} ر.س / شخص)
-                    </span>
-                  </label>
-                  <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
-                    {guestSuggestions.map((count) => (
-                      <button
-                        key={count}
-                        onClick={() => setGuestCount(count)}
-                        className={`relative px-4 py-3 rounded-xl text-sm font-medium transition-all ${
-                          guestCount === count
-                            ? "bg-gradient-to-br from-[#8B1538] to-[#6B102B] text-white shadow-lg shadow-[#8B1538]/20 scale-105"
-                            : "bg-white border-2 border-gray-200 hover:border-[#8B1538]/30 hover:bg-[#8B1538]/5"
-                        }`}
-                      >
-                        <span className="text-lg">{count}</span>
-                        {guestCount === count && (
-                          <div className="absolute -top-1 -right-1 w-4 h-4 bg-green-500 rounded-full flex items-center justify-center">
-                            <Check className="w-3 h-3 text-white" />
-                          </div>
-                        )}
-                      </button>
-                    ))}
-                  </div>
-                  <div className="mt-3 flex items-center gap-2">
-                    <span className="text-xs text-muted-foreground">عدد مخصص:</span>
-                    <input
-                      type="number"
-                      value={guestCount}
-                      onChange={(e) => setGuestCount(parseInt(e.target.value) || 0)}
-                      className="w-24 px-3 py-2 rounded-lg border-2 border-gray-200 bg-white text-sm font-medium focus:outline-none focus:border-[#8B1538]/50 transition-colors"
-                      placeholder="آخر"
-                    />
-                    <span className="text-xs text-muted-foreground">شخص</span>
-                  </div>
-                  {/* عرض تكلفة الضيوف */}
-                  <div className="mt-3 p-3 rounded-lg bg-[#8B1538]/5 border border-[#8B1538]/10">
-                    <div className="flex items-center justify-between">
-                      <span className="text-sm text-muted-foreground">تكلفة الضيوف التقديرية:</span>
-                      <span className="text-lg font-bold text-[#8B1538]">
-                        {(guestCount * perPersonCost).toLocaleString('ar-SA')} ر.س
-                      </span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* مستوى الخدمة */}
-                <div>
-                  <label className="text-sm text-muted-foreground mb-3 block flex items-center gap-2">
-                    <Sparkles className="w-4 h-4" />
-                    مستوى الخدمة
-                  </label>
-                  <div className="grid grid-cols-3 gap-3">
-                    {serviceLevels.map((level) => {
-                      const isSelected = serviceLevel === level.id;
-                      const levelIcons = {
-                        economy: "💰",
-                        balanced: "⭐",
-                        luxury: "💎"
-                      };
-                      const levelColors = {
-                        economy: "from-green-500 to-green-600",
-                        balanced: "from-blue-500 to-blue-600",
-                        luxury: "from-purple-500 to-purple-600"
-                      };
-                      return (
-                        <button
-                          key={level.id}
-                          onClick={() => setServiceLevel(level.id)}
-                          className={`relative px-4 py-4 rounded-xl text-sm font-medium transition-all ${
-                            isSelected
-                              ? `bg-gradient-to-br ${levelColors[level.id as keyof typeof levelColors]} text-white shadow-lg scale-105`
-                              : "bg-white border-2 border-gray-200 hover:border-gray-300 hover:shadow-md"
-                          }`}
-                        >
-                          <div className="flex flex-col items-center gap-1">
-                            <span className="text-2xl">{levelIcons[level.id as keyof typeof levelIcons]}</span>
-                            <span className="font-bold">{level.name}</span>
-                          </div>
-                          {isSelected && (
-                            <div className="absolute -top-1 -right-1 w-5 h-5 bg-white rounded-full flex items-center justify-center shadow-md">
-                              <Check className="w-3 h-3 text-green-500" />
-                            </div>
-                          )}
-                        </button>
-                      );
-                    })}
-                  </div>
-                  <div className="mt-3 p-3 rounded-lg bg-muted/50 border border-border/30">
-                    <p className="text-sm text-center">
-                      {serviceLevel === "economy" && (
-                        <span className="flex items-center justify-center gap-2">
-                          <span className="text-green-600 font-medium">خيارات اقتصادية</span>
-                          <span className="text-muted-foreground">- جودة مقبولة بأسعار مناسبة</span>
-                        </span>
-                      )}
-                      {serviceLevel === "balanced" && (
-                        <span className="flex items-center justify-center gap-2">
-                          <span className="text-blue-600 font-medium">توازن مثالي</span>
-                          <span className="text-muted-foreground">- جودة عالية بسعر معقول</span>
-                        </span>
-                      )}
-                      {serviceLevel === "luxury" && (
-                        <span className="flex items-center justify-center gap-2">
-                          <span className="text-purple-600 font-medium">فاخر ومميز</span>
-                          <span className="text-muted-foreground">- أفضل الخيارات والخدمات</span>
-                        </span>
-                      )}
+                  <div>
+                    <h2 className="font-bold text-[#1A1A1A]">المهام المقترحة</h2>
+                    <p className="text-xs text-[#999]">
+                      <span className="text-[#8B1538] font-medium">{selectedTasks.size}</span> مهمة مختارة من {customTasks.length}
                     </p>
                   </div>
                 </div>
+                <button
+                  onClick={() => setIsAddDialogOpen(true)}
+                  className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#8B1538]/10 text-[#8B1538] text-sm font-medium hover:bg-[#8B1538]/20 transition-colors"
+                >
+                  <Plus className="w-4 h-4" />
+                  إضافة مهمة
+                </button>
               </div>
 
-              {/* المرحلة 3: المهام */}
-              <div className="mb-8 p-4 rounded-xl bg-white border-2 border-gray-100 shadow-sm">
-                <div className="flex items-center justify-between mb-4">
-                  <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold bg-gradient-to-br from-[#8B1538] to-[#6B102B] text-white shadow-md">
-                      3
-                    </div>
-                    <div>
-                      <h2 className="text-base font-bold">المهام المقترحة</h2>
-                      <p className="text-xs text-muted-foreground">
-                        <span className="text-[#8B1538] font-medium">{selectedTasks.size}</span> مهمة مختارة من {customTasks.length}
-                      </p>
-                    </div>
-                  </div>
-                  <button
-                    onClick={() => setIsAddDialogOpen(true)}
-                    className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#8B1538]/10 text-[#8B1538] text-sm font-medium hover:bg-[#8B1538]/20 transition-colors"
-                  >
-                    <Plus className="w-4 h-4" />
-                    إضافة مهمة
-                  </button>
-                </div>
+              <div className="space-y-3">
+                {Object.entries(tasksByCategory).map(([category, tasks]) => {
+                  const isExpanded = expandedCategories.has(category);
+                  const selectedInCategory = tasks.filter(t => selectedTasks.has(t.id)).length;
+                  const categoryTotal = tasks.reduce((sum, t) => selectedTasks.has(t.id) ? sum + (taskCosts[t.id] ?? t.estimatedCost) : sum, 0);
 
-                {/* قائمة المهام - مفتوحة دائماً */}
-                <div className="space-y-3">
-                  {Object.entries(tasksByCategory).map(([category, tasks]) => {
-                    const isExpanded = expandedCategories.has(category);
-                    const selectedInCategory = tasks.filter(t => selectedTasks.has(t.id)).length;
-                    const categoryTotal = tasks.reduce((sum, t) => selectedTasks.has(t.id) ? sum + (taskCosts[t.id] ?? t.estimatedCost) : sum, 0);
-
-                    return (
-                      <div key={category} className="rounded-xl overflow-hidden border-2 border-gray-100 bg-gray-50/50">
-                        <button
-                          onClick={() => toggleCategory(category)}
-                          className="w-full flex items-center justify-between p-4 hover:bg-gray-100/50 transition-colors"
-                        >
-                          <div className="flex items-center gap-3">
-                            <div className={`w-8 h-8 rounded-lg flex items-center justify-center transition-colors ${
-                              isExpanded ? "bg-[#8B1538] text-white" : "bg-gray-200 text-gray-600"
-                            }`}>
-                              {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-                            </div>
-                            <div className="text-right">
-                              <span className="font-bold text-sm block">{category}</span>
-                              <span className="text-xs text-muted-foreground">
-                                {selectedInCategory}/{tasks.length} مهمة
-                              </span>
-                            </div>
+                  return (
+                    <div key={category} className="rounded-xl overflow-hidden border border-[#E5E5E5]">
+                      <button
+                        onClick={() => toggleCategory(category)}
+                        className="w-full flex items-center justify-between p-4 bg-[#FAFAFA] hover:bg-[#F5F5F5] transition-colors"
+                      >
+                        <div className="flex items-center gap-3">
+                          <div className={`w-8 h-8 rounded-lg flex items-center justify-center transition-colors ${
+                            isExpanded ? "bg-[#8B1538] text-white" : "bg-[#E5E5E5] text-[#666]"
+                          }`}>
+                            {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                           </div>
-                          <div className="text-left">
-                            <span className="text-sm font-bold text-[#8B1538] block">
-                              {categoryTotal.toLocaleString('ar-SA')} ر.س
-                            </span>
-                            <span className="text-xs text-muted-foreground">
-                              {isExpanded ? "اضغط للإغلاق" : "اضغط للتفاصيل"}
+                          <div className="text-right">
+                            <span className="font-bold text-sm text-[#1A1A1A]">{category}</span>
+                            <span className="text-xs text-[#999] block">
+                              {selectedInCategory}/{tasks.length} مهمة
                             </span>
                           </div>
-                        </button>
+                        </div>
+                        <span className="text-sm font-bold text-[#8B1538]">
+                          {categoryTotal.toLocaleString('ar-SA')} ر.س
+                        </span>
+                      </button>
 
-                        {isExpanded && (
-                          <div className="border-t-2 border-gray-100 bg-white">
-                            {tasks.map((task, index) => {
-                              const isSelected = selectedTasks.has(task.id);
-                              return (
-                                <div
-                                  key={task.id}
-                                  className={`flex items-center gap-3 p-4 transition-all ${
-                                    index !== tasks.length - 1 ? "border-b border-gray-100" : ""
-                                  } ${isSelected ? "bg-[#8B1538]/5" : "hover:bg-gray-50"}`}
+                      {isExpanded && (
+                        <div className="border-t border-[#E5E5E5] bg-white">
+                          {tasks.map((task, index) => {
+                            const isSelected = selectedTasks.has(task.id);
+                            return (
+                              <div
+                                key={task.id}
+                                className={`flex items-center gap-3 p-4 transition-all ${
+                                  index !== tasks.length - 1 ? "border-b border-[#F5F5F5]" : ""
+                                } ${isSelected ? "bg-[#8B1538]/5" : "hover:bg-[#FAFAFA]"}`}
+                              >
+                                <button
+                                  onClick={() => toggleTask(task.id)}
+                                  className={`w-6 h-6 rounded-lg border-2 flex items-center justify-center transition-all ${
+                                    isSelected
+                                      ? "bg-[#8B1538] border-[#8B1538] text-white"
+                                      : "border-[#E5E5E5] hover:border-[#8B1538]/50"
+                                  }`}
                                 >
+                                  {isSelected && <Check className="w-4 h-4" />}
+                                </button>
+
+                                <div className="flex-1 min-w-0">
+                                  <p className={`text-sm ${isSelected ? "font-bold text-[#1A1A1A]" : "text-[#666]"}`}>
+                                    {task.name}
+                                  </p>
+                                </div>
+
+                                <div className="flex items-center gap-2">
+                                  <span className={`text-sm font-medium px-2 py-1 rounded-lg ${
+                                    isSelected ? "bg-[#8B1538]/10 text-[#8B1538]" : "bg-[#F5F5F5] text-[#999]"
+                                  }`}>
+                                    {(taskCosts[task.id] ?? task.estimatedCost).toLocaleString('ar-SA')} ر.س
+                                  </span>
+
                                   <button
-                                    onClick={() => toggleTask(task.id)}
-                                    className={`w-6 h-6 rounded-lg border-2 flex items-center justify-center transition-all ${
-                                      isSelected
-                                        ? "bg-[#8B1538] border-[#8B1538] text-white shadow-md"
-                                        : "border-gray-300 hover:border-[#8B1538]/50"
-                                    }`}
+                                    onClick={() => handleEditTask(task)}
+                                    className="p-2 rounded-lg text-[#999] hover:text-[#8B1538] hover:bg-[#8B1538]/10 transition-colors"
                                   >
-                                    {isSelected && <Check className="w-4 h-4" />}
+                                    <Edit2 className="w-4 h-4" />
                                   </button>
 
-                                  <div className="flex-1 min-w-0">
-                                    <p className={`text-sm ${
-                                      isSelected ? "font-bold text-foreground" : "text-muted-foreground"
-                                    }`}>
-                                      {task.name}
-                                    </p>
-                                  </div>
-
-                                  <div className="flex items-center gap-3">
-                                    <span className={`text-sm font-medium px-2 py-1 rounded-lg ${
-                                      isSelected ? "bg-[#8B1538]/10 text-[#8B1538]" : "bg-gray-100 text-gray-500"
-                                    }`}>
-                                      {(taskCosts[task.id] ?? task.estimatedCost).toLocaleString('ar-SA')} ر.س
-                                    </span>
-
-                                    <button
-                                      onClick={() => handleEditTask(task)}
-                                      className="p-2 rounded-lg text-gray-400 hover:text-[#8B1538] hover:bg-[#8B1538]/10 transition-colors"
-                                    >
-                                      <Edit2 className="w-4 h-4" />
-                                    </button>
-
-                                    <button
-                                      onClick={() => handleDeleteTask(task.id)}
-                                      className="p-2 rounded-lg text-gray-400 hover:text-red-500 hover:bg-red-50 transition-colors"
-                                    >
-                                      <Trash2 className="w-4 h-4" />
-                                    </button>
-                                  </div>
+                                  <button
+                                    onClick={() => handleDeleteTask(task.id)}
+                                    className="p-2 rounded-lg text-[#999] hover:text-red-500 hover:bg-red-50 transition-colors"
+                                  >
+                                    <Trash2 className="w-4 h-4" />
+                                  </button>
                                 </div>
-                              );
-                            })}
-                          </div>
-                        )}
-                      </div>
-                    );
-                  })}
+                              </div>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* قسم الميزانية */}
+            <div className="bg-white rounded-2xl p-5 shadow-sm">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-8 h-8 rounded-full bg-[#1A1A1A] flex items-center justify-center">
+                  <span className="text-white font-bold text-sm">4</span>
+                </div>
+                <h2 className="font-bold text-[#1A1A1A]">الميزانية الذكية</h2>
+              </div>
+
+              {/* شريط التقدم */}
+              <div className="mb-4">
+                <div className="relative h-8 bg-[#F5F5F5] rounded-full overflow-hidden">
+                  <div 
+                    className={`absolute top-0 right-0 h-full rounded-full transition-all duration-500 ${
+                      estimatedCost > budget ? 'bg-red-500' :
+                      estimatedCost > budget * 0.8 ? 'bg-amber-500' :
+                      'bg-green-500'
+                    }`}
+                    style={{ width: `${Math.min((estimatedCost / budget) * 100, 100)}%` }}
+                  />
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <span className="text-sm font-bold text-white drop-shadow-md">
+                      {Math.round((estimatedCost / budget) * 100)}%
+                    </span>
+                  </div>
                 </div>
               </div>
 
-              {/* المرحلة 4: الميزانية الذكية */}
-              <div className="mb-8 p-4 rounded-xl bg-gradient-to-br from-slate-50 to-slate-100 border border-slate-200">
-                <div className="flex items-center gap-2 mb-4">
-                  <div className="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold bg-foreground text-background">
-                    4
-                  </div>
-                  <label className="text-sm font-medium">الميزانية الذكية</label>
-                </div>
-
-                {/* شريط التقدم البصري */}
-                <div className="mb-4">
-                  <div className="relative h-8 bg-slate-200 rounded-full overflow-hidden">
-                    {/* شريط التكلفة */}
-                    <div 
-                      className={`absolute top-0 right-0 h-full rounded-full transition-all duration-500 ${
-                        estimatedCost > budget ? 'bg-gradient-to-l from-red-500 to-red-400' :
-                        estimatedCost > budget * 0.8 ? 'bg-gradient-to-l from-amber-500 to-amber-400' :
-                        'bg-gradient-to-l from-green-500 to-green-400'
-                      }`}
-                      style={{ width: `${Math.min((estimatedCost / budget) * 100, 100)}%` }}
-                    />
-                    {/* خط الميزانية */}
-                    <div className="absolute top-0 left-0 h-full w-1 bg-slate-800" style={{ left: '100%', transform: 'translateX(-100%)' }} />
-                    {/* النسبة المئوية */}
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <span className="text-sm font-bold text-white drop-shadow-md">
-                        {Math.round((estimatedCost / budget) * 100)}%
-                      </span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* الأرقام الرئيسية */}
-                <div className="grid grid-cols-2 gap-3 mb-4">
-                  {/* التكلفة التقديرية */}
-                  <div className={`p-3 rounded-lg text-center ${
-                    estimatedCost > budget ? 'bg-red-100 border border-red-200' :
-                    estimatedCost > budget * 0.8 ? 'bg-amber-100 border border-amber-200' :
-                    'bg-green-100 border border-green-200'
-                  }`}>
-                    <p className="text-xs text-muted-foreground mb-1">التكلفة التقديرية</p>
-                    <p className={`text-lg font-bold ${
-                      estimatedCost > budget ? 'text-red-600' :
-                      estimatedCost > budget * 0.8 ? 'text-amber-600' :
-                      'text-green-600'
-                    }`}>
-                      {estimatedCost.toLocaleString()} ر.س
-                    </p>
-                  </div>
-                  {/* الميزانية */}
-                  <div className="p-3 rounded-lg text-center bg-slate-100 border border-slate-200">
-                    <p className="text-xs text-muted-foreground mb-1">الميزانية</p>
-                    <p className="text-lg font-bold text-slate-800">{budget.toLocaleString()} ر.س</p>
-                  </div>
-                </div>
-
-                {/* التحليل الذكي */}
-                <div className={`p-3 rounded-lg mb-4 ${
+              {/* الأرقام */}
+              <div className="grid grid-cols-2 gap-3 mb-4">
+                <div className={`p-4 rounded-xl text-center ${
                   estimatedCost > budget ? 'bg-red-50 border border-red-200' :
                   estimatedCost > budget * 0.8 ? 'bg-amber-50 border border-amber-200' :
                   'bg-green-50 border border-green-200'
                 }`}>
-                  {estimatedCost > budget ? (
-                    <div className="flex items-start gap-2">
-                      <AlertCircle className="w-4 h-4 text-red-500 mt-0.5 flex-shrink-0" />
-                      <div>
-                        <p className="text-sm font-medium text-red-700">
-                          تجاوزت الميزانية بـ {(estimatedCost - budget).toLocaleString()} ر.س
-                        </p>
-                        <p className="text-xs text-red-600 mt-1">
-                          اقتراح: ألغِ بعض المهام الاختيارية أو زِد الميزانية
-                        </p>
-                      </div>
-                    </div>
-                  ) : estimatedCost > budget * 0.8 ? (
-                    <div className="flex items-start gap-2">
-                      <TrendingUp className="w-4 h-4 text-amber-500 mt-0.5 flex-shrink-0" />
-                      <div>
-                        <p className="text-sm font-medium text-amber-700">
-                          اقتربت من الحد الأقصى - باقي {(budget - estimatedCost).toLocaleString()} ر.س
-                        </p>
-                        <p className="text-xs text-amber-600 mt-1">
-                          تنبيه: احتفظ بهامش للطوارئ
-                        </p>
-                      </div>
-                    </div>
-                  ) : (
-                    <div className="flex items-start gap-2">
-                      <Sparkles className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
-                      <div>
-                        <p className="text-sm font-medium text-green-700">
-                          ممتاز! باقي لك {(budget - estimatedCost).toLocaleString()} ر.س
-                        </p>
-                        <p className="text-xs text-green-600 mt-1">
-                          يمكنك إضافة مهام إضافية أو تحسين الخدمات
-                        </p>
-                      </div>
-                    </div>
-                  )}
+                  <p className="text-xs text-[#666] mb-1">التكلفة التقديرية</p>
+                  <p className={`text-lg font-bold ${
+                    estimatedCost > budget ? 'text-red-600' :
+                    estimatedCost > budget * 0.8 ? 'text-amber-600' :
+                    'text-green-600'
+                  }`}>
+                    {estimatedCost.toLocaleString()} ر.س
+                  </p>
                 </div>
-
-                {/* شريط تعديل الميزانية */}
-                <div>
-                  <div className="flex items-center justify-between mb-2">
-                    <label className="text-xs text-muted-foreground">تعديل الميزانية</label>
-                    <div className="flex items-center gap-2">
-                      <button 
-                        onClick={() => setBudget(Math.max(budget - 5000, suggestedBudgetRange?.min || 5000))}
-                        className="w-6 h-6 rounded-full bg-slate-200 hover:bg-slate-300 flex items-center justify-center text-sm font-bold"
-                      >
-                        -
-                      </button>
-                      <span className="text-sm font-medium w-24 text-center">{budget.toLocaleString()}</span>
-                      <button 
-                        onClick={() => setBudget(Math.min(budget + 5000, suggestedBudgetRange?.max || 500000))}
-                        className="w-6 h-6 rounded-full bg-slate-200 hover:bg-slate-300 flex items-center justify-center text-sm font-bold"
-                      >
-                        +
-                      </button>
-                    </div>
-                  </div>
-                  <input
-                    type="range"
-                    min={suggestedBudgetRange?.min || 5000}
-                    max={suggestedBudgetRange?.max || 500000}
-                    step="5000"
-                    value={budget}
-                    onChange={(e) => setBudget(parseInt(e.target.value))}
-                    className="w-full h-2 bg-slate-200 rounded-full appearance-none cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-foreground [&::-webkit-slider-thumb]:shadow-md"
-                  />
-                  <div className="flex justify-between mt-1">
-                    <span className="text-[10px] text-muted-foreground">{(suggestedBudgetRange?.min || 5000).toLocaleString()}</span>
-                    <span className="text-[10px] text-muted-foreground">{(suggestedBudgetRange?.max || 500000).toLocaleString()}</span>
-                  </div>
+                <div className="p-4 rounded-xl text-center bg-[#F5F5F5]">
+                  <p className="text-xs text-[#666] mb-1">الميزانية</p>
+                  <p className="text-lg font-bold text-[#1A1A1A]">{budget.toLocaleString()} ر.س</p>
                 </div>
               </div>
-            </>
-          )}
-        </div>
-      </div>
+
+              {/* التحليل */}
+              <div className={`p-4 rounded-xl mb-4 ${
+                estimatedCost > budget ? 'bg-red-50 border border-red-200' :
+                estimatedCost > budget * 0.8 ? 'bg-amber-50 border border-amber-200' :
+                'bg-green-50 border border-green-200'
+              }`}>
+                {estimatedCost > budget ? (
+                  <div className="flex items-start gap-2">
+                    <AlertCircle className="w-4 h-4 text-red-500 mt-0.5 flex-shrink-0" />
+                    <div>
+                      <p className="text-sm font-medium text-red-700">
+                        تجاوزت الميزانية بـ {(estimatedCost - budget).toLocaleString()} ر.س
+                      </p>
+                      <p className="text-xs text-red-600 mt-1">
+                        اقتراح: ألغِ بعض المهام الاختيارية أو زِد الميزانية
+                      </p>
+                    </div>
+                  </div>
+                ) : estimatedCost > budget * 0.8 ? (
+                  <div className="flex items-start gap-2">
+                    <TrendingUp className="w-4 h-4 text-amber-500 mt-0.5 flex-shrink-0" />
+                    <div>
+                      <p className="text-sm font-medium text-amber-700">
+                        اقتربت من الحد الأقصى - باقي {(budget - estimatedCost).toLocaleString()} ر.س
+                      </p>
+                      <p className="text-xs text-amber-600 mt-1">
+                        تنبيه: احتفظ بهامش للطوارئ
+                      </p>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="flex items-start gap-2">
+                    <Sparkles className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                    <div>
+                      <p className="text-sm font-medium text-green-700">
+                        ممتاز! باقي لك {(budget - estimatedCost).toLocaleString()} ر.س
+                      </p>
+                      <p className="text-xs text-green-600 mt-1">
+                        يمكنك إضافة مهام إضافية أو تحسين الخدمات
+                      </p>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* شريط تعديل الميزانية */}
+              <div>
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-xs text-[#666]">تعديل الميزانية</span>
+                  <div className="flex items-center gap-2">
+                    <button 
+                      onClick={() => setBudget(Math.max(budget - 5000, suggestedBudgetRange?.min || 5000))}
+                      className="w-8 h-8 rounded-full bg-[#F5F5F5] hover:bg-[#E5E5E5] flex items-center justify-center font-bold"
+                    >
+                      -
+                    </button>
+                    <span className="text-sm font-medium w-24 text-center">{budget.toLocaleString()}</span>
+                    <button 
+                      onClick={() => setBudget(Math.min(budget + 5000, suggestedBudgetRange?.max || 500000))}
+                      className="w-8 h-8 rounded-full bg-[#F5F5F5] hover:bg-[#E5E5E5] flex items-center justify-center font-bold"
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
+                <input
+                  type="range"
+                  min={suggestedBudgetRange?.min || 5000}
+                  max={suggestedBudgetRange?.max || 500000}
+                  step="5000"
+                  value={budget}
+                  onChange={(e) => setBudget(parseInt(e.target.value))}
+                  className="w-full h-2 bg-[#E5E5E5] rounded-full appearance-none cursor-pointer accent-[#8B1538]"
+                />
+                <div className="flex justify-between mt-1">
+                  <span className="text-[10px] text-[#999]">{(suggestedBudgetRange?.min || 5000).toLocaleString()}</span>
+                  <span className="text-[10px] text-[#999]">{(suggestedBudgetRange?.max || 500000).toLocaleString()}</span>
+                </div>
+              </div>
+            </div>
+          </>
+        )}
+      </main>
 
       {/* Footer ثابت */}
-      <div className="fixed bottom-0 left-0 right-0 bg-background border-t border-border/30">
-        <div className="container py-4">
-          <div className="max-w-2xl mx-auto flex items-center justify-between">
-            <div>
-              <p className="text-xs text-muted-foreground">التكلفة التقريبية</p>
-              <p className="text-xl font-semibold">{estimatedCost.toLocaleString()} ر.س</p>
-            </div>
-            <Button
-              onClick={handleCreate}
-              disabled={createEvent.isPending || !selectedTemplateId}
-              className="px-8 rounded-full bg-foreground text-background hover:bg-foreground/90 disabled:opacity-50"
-            >
-              {createEvent.isPending ? "جاري الإنشاء..." : "ابدأ التخطيط"}
-            </Button>
+      <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-[#E5E5E5] shadow-lg">
+        <div className="px-5 py-4 flex items-center justify-between">
+          <div>
+            <p className="text-xs text-[#999]">التكلفة التقريبية</p>
+            <p className="text-xl font-bold text-[#1A1A1A]">{estimatedCost.toLocaleString()} ر.س</p>
           </div>
+          <Button
+            onClick={handleCreate}
+            disabled={createEvent.isPending || !selectedTemplateId}
+            className="px-8 rounded-full bg-[#8B1538] text-white hover:bg-[#722F37] disabled:opacity-50"
+          >
+            {createEvent.isPending ? "جاري الإنشاء..." : "ابدأ التخطيط"}
+          </Button>
         </div>
       </div>
 
       {/* نافذة تسجيل الدخول */}
       <Dialog open={showLoginPrompt} onOpenChange={setShowLoginPrompt}>
-        <DialogContent className="max-w-sm" dir="rtl">
+        <DialogContent className="max-w-sm rounded-2xl" dir="rtl">
           <DialogHeader>
-            <DialogTitle>سجّل لحفظ مناسبتك</DialogTitle>
+            <DialogTitle className="text-[#1A1A1A]">سجّل لحفظ مناسبتك</DialogTitle>
           </DialogHeader>
-          <p className="text-sm text-muted-foreground mt-2">
+          <p className="text-sm text-[#666] mt-2">
             لحفظ مناسبتك ومتابعة التخطيط، يرجى تسجيل الدخول أولاً.
           </p>
-          <DialogFooter className="mt-4">
-            <Button variant="outline" onClick={() => setShowLoginPrompt(false)}>
+          <DialogFooter className="mt-4 gap-2">
+            <Button variant="outline" onClick={() => setShowLoginPrompt(false)} className="rounded-full">
               لاحقاً
             </Button>
             <a href={getLoginUrl()}>
-              <Button>تسجيل الدخول</Button>
+              <Button className="rounded-full bg-[#8B1538] hover:bg-[#722F37]">تسجيل الدخول</Button>
             </a>
           </DialogFooter>
         </DialogContent>
@@ -904,124 +802,106 @@ export default function PlanEvent() {
 
       {/* نافذة تعديل المهمة */}
       <Dialog open={isEditDialogOpen} onOpenChange={setIsEditDialogOpen}>
-        <DialogContent className="max-w-md" dir="rtl">
+        <DialogContent className="max-w-sm rounded-2xl" dir="rtl">
           <DialogHeader>
-            <DialogTitle>تعديل المهمة</DialogTitle>
+            <DialogTitle className="text-[#1A1A1A]">تعديل المهمة</DialogTitle>
           </DialogHeader>
           {editingTask && (
             <div className="space-y-4 mt-4">
               <div>
-                <label className="text-sm text-muted-foreground mb-1.5 block">الاسم</label>
+                <label className="text-sm text-[#666] mb-1 block">اسم المهمة</label>
                 <Input
                   value={editingTask.name}
                   onChange={(e) => setEditingTask({ ...editingTask, name: e.target.value })}
+                  className="rounded-xl"
                 />
               </div>
               <div>
-                <label className="text-sm text-muted-foreground mb-1.5 block">الوصف</label>
+                <label className="text-sm text-[#666] mb-1 block">الوصف</label>
                 <Textarea
                   value={editingTask.description}
                   onChange={(e) => setEditingTask({ ...editingTask, description: e.target.value })}
-                  rows={2}
+                  className="rounded-xl"
                 />
               </div>
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <label className="text-sm text-muted-foreground mb-1.5 block">الفئة</label>
-                  <Select
-                    value={editingTask.category}
-                    onValueChange={(v) => setEditingTask({ ...editingTask, category: v })}
-                  >
-                    <SelectTrigger>
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {availableCategories.map(cat => (
-                        <SelectItem key={cat} value={cat}>{cat}</SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </div>
-                <div>
-                  <label className="text-sm text-muted-foreground mb-1.5 block">التكلفة</label>
-                  <Input
-                    type="number"
-                    value={editingTask.estimatedCost}
-                    onChange={(e) => setEditingTask({ ...editingTask, estimatedCost: parseInt(e.target.value) || 0 })}
-                  />
-                </div>
+              <div>
+                <label className="text-sm text-[#666] mb-1 block">التكلفة التقديرية</label>
+                <Input
+                  type="number"
+                  value={editingTask.estimatedCost}
+                  onChange={(e) => setEditingTask({ ...editingTask, estimatedCost: parseInt(e.target.value) || 0 })}
+                  className="rounded-xl"
+                />
               </div>
-              <DialogFooter className="gap-2 mt-6">
-                <Button variant="outline" onClick={() => setIsEditDialogOpen(false)}>
-                  إلغاء
-                </Button>
-                <Button onClick={handleSaveEdit}>
-                  حفظ
-                </Button>
-              </DialogFooter>
             </div>
           )}
+          <DialogFooter className="mt-4 gap-2">
+            <Button variant="outline" onClick={() => setIsEditDialogOpen(false)} className="rounded-full">
+              إلغاء
+            </Button>
+            <Button onClick={handleSaveEdit} className="rounded-full bg-[#8B1538] hover:bg-[#722F37]">
+              حفظ
+            </Button>
+          </DialogFooter>
         </DialogContent>
       </Dialog>
 
       {/* نافذة إضافة مهمة */}
       <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
-        <DialogContent className="max-w-md" dir="rtl">
+        <DialogContent className="max-w-sm rounded-2xl" dir="rtl">
           <DialogHeader>
-            <DialogTitle>إضافة مهمة</DialogTitle>
+            <DialogTitle className="text-[#1A1A1A]">إضافة مهمة جديدة</DialogTitle>
           </DialogHeader>
           <div className="space-y-4 mt-4">
             <div>
-              <label className="text-sm text-muted-foreground mb-1.5 block">الاسم</label>
+              <label className="text-sm text-[#666] mb-1 block">اسم المهمة</label>
               <Input
                 value={newTask.name}
                 onChange={(e) => setNewTask({ ...newTask, name: e.target.value })}
                 placeholder="مثال: حجز المصور"
+                className="rounded-xl"
               />
             </div>
             <div>
-              <label className="text-sm text-muted-foreground mb-1.5 block">الوصف</label>
+              <label className="text-sm text-[#666] mb-1 block">الفئة</label>
+              <Select value={newTask.category} onValueChange={(value) => setNewTask({ ...newTask, category: value })}>
+                <SelectTrigger className="rounded-xl">
+                  <SelectValue placeholder="اختر الفئة" />
+                </SelectTrigger>
+                <SelectContent>
+                  {availableCategories.map((cat) => (
+                    <SelectItem key={cat} value={cat}>{cat}</SelectItem>
+                  ))}
+                  <SelectItem value="أخرى">أخرى</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            <div>
+              <label className="text-sm text-[#666] mb-1 block">الوصف (اختياري)</label>
               <Textarea
                 value={newTask.description}
                 onChange={(e) => setNewTask({ ...newTask, description: e.target.value })}
-                rows={2}
+                className="rounded-xl"
               />
             </div>
-            <div className="grid grid-cols-2 gap-4">
-              <div>
-                <label className="text-sm text-muted-foreground mb-1.5 block">الفئة</label>
-                <Select
-                  value={newTask.category}
-                  onValueChange={(v) => setNewTask({ ...newTask, category: v })}
-                >
-                  <SelectTrigger>
-                    <SelectValue placeholder="اختر" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {availableCategories.map(cat => (
-                      <SelectItem key={cat} value={cat}>{cat}</SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-              <div>
-                <label className="text-sm text-muted-foreground mb-1.5 block">التكلفة</label>
-                <Input
-                  type="number"
-                  value={newTask.estimatedCost}
-                  onChange={(e) => setNewTask({ ...newTask, estimatedCost: parseInt(e.target.value) || 0 })}
-                />
-              </div>
+            <div>
+              <label className="text-sm text-[#666] mb-1 block">التكلفة التقديرية</label>
+              <Input
+                type="number"
+                value={newTask.estimatedCost}
+                onChange={(e) => setNewTask({ ...newTask, estimatedCost: parseInt(e.target.value) || 0 })}
+                className="rounded-xl"
+              />
             </div>
-            <DialogFooter className="gap-2 mt-6">
-              <Button variant="outline" onClick={() => setIsAddDialogOpen(false)}>
-                إلغاء
-              </Button>
-              <Button onClick={handleAddTask}>
-                إضافة
-              </Button>
-            </DialogFooter>
           </div>
+          <DialogFooter className="mt-4 gap-2">
+            <Button variant="outline" onClick={() => setIsAddDialogOpen(false)} className="rounded-full">
+              إلغاء
+            </Button>
+            <Button onClick={handleAddTask} className="rounded-full bg-[#8B1538] hover:bg-[#722F37]">
+              إضافة
+            </Button>
+          </DialogFooter>
         </DialogContent>
       </Dialog>
     </div>
