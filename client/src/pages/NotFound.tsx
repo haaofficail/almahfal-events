@@ -1,7 +1,6 @@
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { AlertCircle, Home } from "lucide-react";
-import { useLocation } from "wouter";
+import { Home, AlertCircle, ArrowRight } from "lucide-react";
+import { useLocation, Link } from "wouter";
 
 export default function NotFound() {
   const [, setLocation] = useLocation();
@@ -11,42 +10,76 @@ export default function NotFound() {
   };
 
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-br from-slate-50 to-slate-100">
-      <Card className="w-full max-w-lg mx-4 shadow-lg border-0 bg-white/80 backdrop-blur-sm">
-        <CardContent className="pt-8 pb-8 text-center">
-          <div className="flex justify-center mb-6">
-            <div className="relative">
-              <div className="absolute inset-0 bg-red-100 rounded-full animate-pulse" />
-              <AlertCircle className="relative h-16 w-16 text-red-500" />
-            </div>
-          </div>
+    <div className="min-h-screen w-full flex flex-col items-center justify-center bg-[#FAFAFA] px-4" dir="rtl">
+      {/* الشعار */}
+      <Link href="/">
+        <div className="mb-8">
+          <svg width="60" height="60" viewBox="0 0 100 100" className="text-[#8B1538]">
+            <path 
+              d="M50 10 L90 30 L90 70 L50 90 L10 70 L10 30 Z" 
+              fill="none" 
+              stroke="currentColor" 
+              strokeWidth="3"
+            />
+            <path 
+              d="M50 25 L75 40 L75 60 L50 75 L25 60 L25 40 Z" 
+              fill="currentColor" 
+              opacity="0.2"
+            />
+            <circle cx="50" cy="50" r="8" fill="currentColor" />
+          </svg>
+        </div>
+      </Link>
 
-          <h1 className="text-4xl font-bold text-slate-900 mb-2">404</h1>
+      {/* أيقونة الخطأ */}
+      <div className="w-20 h-20 rounded-full bg-[#8B1538]/10 flex items-center justify-center mb-6">
+        <AlertCircle className="w-10 h-10 text-[#8B1538]" />
+      </div>
 
-          <h2 className="text-xl font-semibold text-slate-700 mb-4">
-            Page Not Found
-          </h2>
+      {/* رقم الخطأ */}
+      <h1 className="text-6xl font-bold text-[#8B1538] mb-2">٤٠٤</h1>
 
-          <p className="text-slate-600 mb-8 leading-relaxed">
-            Sorry, the page you are looking for doesn't exist.
-            <br />
-            It may have been moved or deleted.
-          </p>
+      {/* العنوان */}
+      <h2 className="text-xl font-semibold text-[#1A1A1A] mb-4">
+        الصفحة غير موجودة
+      </h2>
 
-          <div
-            id="not-found-button-group"
-            className="flex flex-col sm:flex-row gap-3 justify-center"
-          >
-            <Button
-              onClick={handleGoHome}
-              className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2.5 rounded-lg transition-all duration-200 shadow-md hover:shadow-lg"
-            >
-              <Home className="w-4 h-4 mr-2" />
-              Go Home
-            </Button>
-          </div>
-        </CardContent>
-      </Card>
+      {/* الوصف */}
+      <p className="text-[#666] text-center mb-8 max-w-md leading-relaxed">
+        عذراً، الصفحة التي تبحث عنها غير موجودة.
+        <br />
+        قد تكون قد نُقلت أو حُذفت.
+      </p>
+
+      {/* الأزرار */}
+      <div className="flex flex-col sm:flex-row gap-3">
+        <Button
+          onClick={handleGoHome}
+          className="bg-[#8B1538] hover:bg-[#722F37] text-white px-8 py-3 rounded-full transition-all duration-200 shadow-lg shadow-[#8B1538]/20 hover:shadow-[#8B1538]/40 flex items-center gap-2"
+        >
+          <Home className="w-5 h-5" />
+          الرئيسية
+        </Button>
+        
+        <Button
+          onClick={() => window.history.back()}
+          variant="outline"
+          className="border-[#8B1538]/30 text-[#8B1538] hover:bg-[#8B1538]/5 px-8 py-3 rounded-full transition-all duration-200 flex items-center gap-2"
+        >
+          <ArrowRight className="w-5 h-5" />
+          رجوع
+        </Button>
+      </div>
+
+      {/* روابط مفيدة */}
+      <div className="mt-12 text-center">
+        <p className="text-sm text-[#999] mb-3">روابط مفيدة</p>
+        <div className="flex gap-4 text-sm">
+          <Link href="/" className="text-[#8B1538] hover:underline">الرئيسية</Link>
+          <Link href="/marketplace" className="text-[#8B1538] hover:underline">السوق</Link>
+          <Link href="/my-events" className="text-[#8B1538] hover:underline">مناسباتي</Link>
+        </div>
+      </div>
     </div>
   );
 }
