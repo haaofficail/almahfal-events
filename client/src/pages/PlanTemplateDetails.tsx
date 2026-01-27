@@ -57,9 +57,47 @@ export default function PlanTemplateDetails() {
   const [planningMode, setPlanningMode] = useState<"with-budget" | "without-budget" | "smart-budget" | null>(null);
   
   // مرحلة الميزانية الذكية
-  const [smartBudgetStep, setSmartBudgetStep] = useState<"input" | "suggestions" | "customize">("input");
+  const [smartBudgetStep, setSmartBudgetStep] = useState<"input" | "services" | "suggestions" | "customize">("input");
   const [smartBudgetAmount, setSmartBudgetAmount] = useState(0);
   const [suggestedDistribution, setSuggestedDistribution] = useState<Record<string, number>>({});
+  const [selectedServices, setSelectedServices] = useState<Set<string>>(new Set());
+  const [isPeakSeason, setIsPeakSeason] = useState(false);
+
+  // قائمة الخدمات الافتراضية مع أسعار السوق
+  const defaultServices = [
+    { id: 'venue', name: 'قاعة / مكان الحفل', icon: '🏛️', minPrice: 15000, maxPrice: 35000, perGuest: false, essential: true, description: 'قاعة فندقية أو صالة أفراح' },
+    { id: 'catering', name: 'ضيافة وطعام', icon: '🍽️', minPrice: 150, maxPrice: 350, perGuest: true, essential: true, description: 'بوفيه أو عشاء مع المشروبات' },
+    { id: 'photography', name: 'تصوير فوتوغرافي', icon: '📸', minPrice: 3000, maxPrice: 10000, perGuest: false, essential: true, description: 'مصور محترف + ألبوم' },
+    { id: 'videography', name: 'تصوير فيديو', icon: '🎬', minPrice: 5000, maxPrice: 18000, perGuest: false, essential: false, description: 'تصوير سينمائي + مونتاج' },
+    { id: 'decor', name: 'ديكور وتجهيزات', icon: '✨', minPrice: 5000, maxPrice: 25000, perGuest: false, essential: true, description: 'كوشة، إضاءة، طاولات' },
+    { id: 'flowers', name: 'زهور وتنسيقات', icon: '💐', minPrice: 2000, maxPrice: 10000, perGuest: false, essential: false, description: 'بوكيهات وتنسيقات زهور' },
+    { id: 'entertainment', name: 'ترفيه وموسيقى', icon: '🎵', minPrice: 3000, maxPrice: 15000, perGuest: false, essential: false, description: 'فرقة، DJ، أو عازف' },
+    { id: 'attire_bride', name: 'فستان العروس', icon: '👰', minPrice: 5000, maxPrice: 30000, perGuest: false, essential: true, description: 'فستان + إكسسوارات' },
+    { id: 'attire_groom', name: 'بدلة العريس', icon: '🤵', minPrice: 2000, maxPrice: 8000, perGuest: false, essential: true, description: 'بدلة + إكسسوارات' },
+    { id: 'makeup', name: 'مكياج وتسريحة', icon: '💄', minPrice: 1500, maxPrice: 5000, perGuest: false, essential: true, description: 'مكياج + تسريحة للعروس' },
+    { id: 'transport', name: 'نقل ومواصلات', icon: '🚗', minPrice: 1000, maxPrice: 5000, perGuest: false, essential: false, description: 'سيارة العروسين + نقل الضيوف' },
+    { id: 'invitations', name: 'دعوات وبطاقات', icon: '💌', minPrice: 500, maxPrice: 3000, perGuest: false, essential: false, description: 'تصميم وطباعة الدعوات' },
+    { id: 'cake', name: 'كيكة الزفاف', icon: '🎂', minPrice: 1000, maxPrice: 5000, perGuest: false, essential: false, description: 'كيكة مخصصة متعددة الطبقات' },
+    { id: 'gifts', name: 'هدايا وتوزيعات', icon: '🎁', minPrice: 1000, maxPrice: 5000, perGuest: false, essential: false, description: 'توزيعات للضيوف' },
+    { id: 'coordinator', name: 'منسق حفلات', icon: '📋', minPrice: 2000, maxPrice: 8000, perGuest: false, essential: false, description: 'تنسيق وإدارة يوم الحفل' },
+  ];
+
+  // حساب سعر الخدمة مع مراعاة الذروة وعدد الضيوف
+  const getServicePrice = (service: typeof defaultServices[0], type: 'min' | 'max' | 'avg') => {
+    let price = type === 'min' ? service.minPrice : type === 'max' ? service.maxPrice : (service.minPrice + service.maxPrice) / 2;
+    
+    // إذا كان السعر للضيف الواحد
+    if (service.perGuest) {
+      price = price * guestCount;
+    }
+    
+    // زيادة 25% في موسم الذروة
+    if (isPeakSeason) {
+      price = price * 1.25;
+    }
+    
+    return Math.round(price);
+  };
   
   // بيانات المناسبة
   const [eventName, setEventName] = useState("");
@@ -833,12 +871,17 @@ export default function PlanTemplateDetails() {
 
             {/* زر المتابعة */}
             <Button
-              onClick={applySmartBudget}
+              onClick={() => {
+                // تهيئة الخدمات الأساسية كمختارة افتراضياً
+                const essentialServices = new Set(defaultServices.filter(s => s.essential).map(s => s.id));
+                setSelectedServices(essentialServices);
+                setSmartBudgetStep("services");
+              }}
               disabled={smartBudgetAmount < 10000}
               className="w-full h-14 rounded-xl bg-[#8B1538] hover:bg-[#6B1028] text-white text-lg font-bold"
             >
-              <Sparkles className="w-5 h-5 ml-2" />
-              اقترح لي التوزيع الأمثل
+              <ArrowRight className="w-5 h-5 ml-2 rotate-180" />
+              التالي: اختر الخدمات
             </Button>
           </div>
 
@@ -853,6 +896,205 @@ export default function PlanTemplateDetails() {
                 </p>
               </div>
             </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // شاشة اختيار الخدمات
+  if (planningMode === "smart-budget" && smartBudgetStep === "services") {
+    // حساب التكلفة التقديرية للخدمات المختارة
+    const selectedServicesCost = defaultServices
+      .filter(s => selectedServices.has(s.id))
+      .reduce((sum, s) => sum + getServicePrice(s, 'avg'), 0);
+    
+    const budgetDiff = smartBudgetAmount - selectedServicesCost;
+    const isOverBudget = budgetDiff < 0;
+
+    return (
+      <div className="min-h-screen bg-[#FAFAFA]" dir="rtl">
+        {/* Header */}
+        <header className="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-sm border-b border-gray-100">
+          <div className="container">
+            <div className="flex items-center justify-between h-14">
+              <button 
+                onClick={() => setSmartBudgetStep("input")}
+                className="flex items-center gap-2 text-sm text-gray-500 hover:text-gray-900 transition-colors"
+              >
+                <ArrowRight className="w-4 h-4" />
+                رجوع
+              </button>
+              <div className="text-center">
+                <span className="text-sm font-bold text-[#8B1538]">اختر الخدمات</span>
+              </div>
+              <div className="w-16" />
+            </div>
+          </div>
+        </header>
+
+        <div className="container pt-20 px-5 pb-40">
+          {/* ملخص الميزانية */}
+          <div className="bg-gradient-to-br from-[#8B1538] to-[#6B1028] rounded-2xl p-5 text-white mb-4">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-white/70 text-sm">ميزانيتك</p>
+                <p className="text-2xl font-bold">{formatNumber(smartBudgetAmount)} <span className="text-sm">ر.س</span></p>
+              </div>
+              <div className="text-left">
+                <p className="text-white/70 text-sm">التكلفة التقديرية</p>
+                <p className={`text-2xl font-bold ${isOverBudget ? 'text-red-300' : 'text-green-300'}`}>
+                  {formatNumber(selectedServicesCost)} <span className="text-sm">ر.س</span>
+                </p>
+              </div>
+            </div>
+            <div className="mt-3 pt-3 border-t border-white/20 flex items-center justify-between text-sm">
+              <span className="flex items-center gap-1">
+                <Users className="w-4 h-4" />
+                {guestCount} ضيف
+              </span>
+              <span className={isOverBudget ? 'text-red-300' : 'text-green-300'}>
+                {isOverBudget ? 'تجاوزت الميزانية بـ ' : 'متبقي '}
+                {formatNumber(Math.abs(budgetDiff))} ر.س
+              </span>
+            </div>
+          </div>
+
+          {/* تنبيه موسم الذروة */}
+          <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 mb-4">
+            <div className="flex items-start gap-3">
+              <div className="w-10 h-10 rounded-full bg-amber-100 flex items-center justify-center flex-shrink-0">
+                <AlertCircle className="w-5 h-5 text-amber-600" />
+              </div>
+              <div className="flex-1">
+                <div className="flex items-center justify-between mb-1">
+                  <p className="font-bold text-amber-800">هل مناسبتك في موسم الذروة؟</p>
+                  <button
+                    onClick={() => setIsPeakSeason(!isPeakSeason)}
+                    className={`w-12 h-6 rounded-full transition-colors ${isPeakSeason ? 'bg-amber-500' : 'bg-gray-300'}`}
+                  >
+                    <div className={`w-5 h-5 rounded-full bg-white shadow transition-transform ${isPeakSeason ? 'translate-x-1' : 'translate-x-6'}`} />
+                  </button>
+                </div>
+                <p className="text-xs text-amber-700">
+                  موسم الأعراس (رجب - ذو الحجة) الأسعار أعلى بنسبة 25%
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* عنوان القائمة */}
+          <div className="flex items-center justify-between mb-3">
+            <h3 className="font-bold text-gray-900">اختر الخدمات اللي تحتاجها</h3>
+            <span className="text-sm text-gray-500">{selectedServices.size} مختارة</span>
+          </div>
+
+          {/* قائمة الخدمات */}
+          <div className="space-y-2">
+            {defaultServices.map(service => {
+              const isSelected = selectedServices.has(service.id);
+              const minPrice = getServicePrice(service, 'min');
+              const maxPrice = getServicePrice(service, 'max');
+              
+              return (
+                <button
+                  key={service.id}
+                  onClick={() => {
+                    setSelectedServices(prev => {
+                      const newSet = new Set(prev);
+                      if (newSet.has(service.id)) {
+                        newSet.delete(service.id);
+                      } else {
+                        newSet.add(service.id);
+                      }
+                      return newSet;
+                    });
+                  }}
+                  className={`w-full p-4 rounded-xl border-2 transition-all text-right ${
+                    isSelected 
+                      ? 'border-[#8B1538] bg-[#8B1538]/5' 
+                      : 'border-gray-200 bg-white hover:border-gray-300'
+                  }`}
+                >
+                  <div className="flex items-center gap-3">
+                    {/* Checkbox */}
+                    <div className={`w-6 h-6 rounded-lg border-2 flex items-center justify-center flex-shrink-0 ${
+                      isSelected ? 'bg-[#8B1538] border-[#8B1538]' : 'border-gray-300'
+                    }`}>
+                      {isSelected && <Check className="w-4 h-4 text-white" />}
+                    </div>
+                    
+                    {/* Icon */}
+                    <span className="text-2xl">{service.icon}</span>
+                    
+                    {/* Content */}
+                    <div className="flex-1">
+                      <div className="flex items-center gap-2">
+                        <span className="font-bold text-gray-900">{service.name}</span>
+                        {service.essential && (
+                          <span className="text-[10px] bg-[#8B1538]/10 text-[#8B1538] px-2 py-0.5 rounded-full">أساسي</span>
+                        )}
+                      </div>
+                      <p className="text-xs text-gray-500 mt-0.5">{service.description}</p>
+                    </div>
+                    
+                    {/* Price */}
+                    <div className="text-left">
+                      <p className="text-sm font-bold text-gray-900">
+                        {formatNumber(minPrice)} - {formatNumber(maxPrice)}
+                      </p>
+                      <p className="text-[10px] text-gray-500">
+                        {service.perGuest ? `ر.س (لـ ${guestCount} ضيف)` : 'ر.س'}
+                      </p>
+                    </div>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Footer */}
+        <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 p-4">
+          <div className="container">
+            <div className="flex items-center justify-between mb-3">
+              <div>
+                <p className="text-sm text-gray-500">التكلفة التقديرية</p>
+                <p className={`text-xl font-bold ${isOverBudget ? 'text-red-600' : 'text-gray-900'}`}>
+                  {formatNumber(selectedServicesCost)} ر.س
+                </p>
+              </div>
+              <div className="text-left">
+                <p className="text-sm text-gray-500">{isOverBudget ? 'تجاوز' : 'متبقي'}</p>
+                <p className={`text-xl font-bold ${isOverBudget ? 'text-red-600' : 'text-green-600'}`}>
+                  {formatNumber(Math.abs(budgetDiff))} ر.س
+                </p>
+              </div>
+            </div>
+            <Button
+              onClick={() => {
+                // توزيع الميزانية على الخدمات المختارة فقط
+                const distribution: Record<string, number> = {};
+                const selectedServicesList = defaultServices.filter(s => selectedServices.has(s.id));
+                const totalAvg = selectedServicesList.reduce((sum, s) => sum + getServicePrice(s, 'avg'), 0);
+                
+                selectedServicesList.forEach(service => {
+                  const serviceAvg = getServicePrice(service, 'avg');
+                  const ratio = serviceAvg / totalAvg;
+                  distribution[service.id] = Math.round(smartBudgetAmount * ratio);
+                });
+                
+                setSuggestedDistribution(distribution);
+                selectTasksForBudget(distribution);
+                setBudget(smartBudgetAmount);
+                setSmartBudgetStep("suggestions");
+              }}
+              disabled={selectedServices.size === 0}
+              className="w-full h-12 rounded-xl bg-[#8B1538] hover:bg-[#6B1028] text-white font-bold"
+            >
+              <Sparkles className="w-5 h-5 ml-2" />
+              اعرض التوزيع المقترح ({selectedServices.size} خدمة)
+            </Button>
           </div>
         </div>
       </div>
