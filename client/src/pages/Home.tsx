@@ -207,7 +207,10 @@ export default function Home() {
           ) : (
             <div className="text-center py-8 bg-white rounded-2xl">
               <Store className="w-10 h-10 text-[#CCC] mx-auto mb-3" />
-              <p className="text-[#666]">سيتم إضافة مقدمي خدمات قريباً</p>
+              <p className="text-[#666]">لا يوجد مقدمي خدمات حالياً</p>
+              <Link href="/vendor/register">
+                <Button variant="outline" size="sm" className="mt-2">انضم كمقدم خدمة</Button>
+              </Link>
             </div>
           )}
         </section>

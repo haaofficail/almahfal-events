@@ -91,8 +91,13 @@ export default function OffersMarketplace() {
       setLocation("/auth/login");
       return;
     }
-    // TODO: فتح محادثة مع مقدم الخدمة
-    toast.success("سيتم التواصل معك قريباً");
+    // فتح صفحة المنشأة للتواصل
+    if (offer.facilityId) {
+      setLocation(`/facility/${offer.facilityId}`);
+      toast.success("جاري الانتقال لصفحة مقدم الخدمة");
+    } else {
+      toast.info("يمكنك التواصل عبر الواتساب أو الهاتف الموجود في صفحة العرض");
+    }
   };
   
   const calculateDiscount = (originalPrice: number, discountedPrice: number) => {

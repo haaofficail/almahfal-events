@@ -50,7 +50,7 @@ export default function Subscriptions() {
       toast.success(data.message);
       refetchSubscription();
       setShowConfirmDialog(false);
-      // TODO: إعادة التوجيه لبوابة الدفع
+      // سيتم التوجيه لبوابة الدفع عند تفعيل Stripe
     },
     onError: (error) => {
       toast.error(error.message);

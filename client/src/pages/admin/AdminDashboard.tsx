@@ -595,9 +595,26 @@ export default function AdminDashboard() {
                   <CardDescription>إدارة العروض والاشتراكات في سوق العروض</CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <div className="text-center py-8 text-gray-500">
-                    <Store className="w-16 h-16 mx-auto mb-4 text-gray-300" />
-                    <p>سيتم إضافة إدارة سوق العروض قريباً</p>
+                  <div className="space-y-4">
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                      <div className="bg-green-50 p-4 rounded-lg text-center">
+                        <p className="text-2xl font-bold text-green-600">{subscriptions?.filter(s => s.status === 'active').length || 0}</p>
+                        <p className="text-sm text-green-700">عروض نشطة</p>
+                      </div>
+                      <div className="bg-yellow-50 p-4 rounded-lg text-center">
+                        <p className="text-2xl font-bold text-yellow-600">{subscriptions?.filter(s => s.status === 'pending').length || 0}</p>
+                        <p className="text-sm text-yellow-700">بانتظار الموافقة</p>
+                      </div>
+                      <div className="bg-gray-50 p-4 rounded-lg text-center">
+                        <p className="text-2xl font-bold text-gray-600">{subscriptions?.filter(s => s.status === 'expired').length || 0}</p>
+                        <p className="text-sm text-gray-700">منتهية</p>
+                      </div>
+                    </div>
+                    <div className="flex justify-center">
+                      <Link href="/admin/offers">
+                        <Button>إدارة سوق العروض</Button>
+                      </Link>
+                    </div>
                   </div>
                 </CardContent>
               </Card>

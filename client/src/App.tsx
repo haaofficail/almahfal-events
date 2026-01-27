@@ -86,7 +86,6 @@ import DepositSettings from "./pages/vendor/DepositSettings";
 import CustomerProfilePage from "./pages/customer/CustomerProfile";
 
 // لوحة الأدمن الجديدة
-import AdminDashboardNew from "./pages/admin/AdminDashboardNew";
 import AdminUsersManagement from "./pages/admin/AdminUsersManagement";
 import AdminFacilitiesManagement from "./pages/admin/AdminFacilitiesManagement";
 import AdminAllBookings from "./pages/admin/AdminAllBookings";
@@ -148,14 +147,14 @@ function Router() {
       <Route path="/admin/notifications" component={AdminNotifications} />
       
       {/* لوحة الأدمن الجديدة */}
-      <Route path="/admin/dashboard" component={AdminDashboardNew} />
+      <Route path="/admin/dashboard" component={AdminDashboard} />
       <Route path="/admin/users-management" component={AdminUsersManagement} />
       <Route path="/admin/facilities" component={AdminFacilitiesManagement} />
       <Route path="/admin/all-bookings" component={AdminAllBookings} />
       <Route path="/admin/payments" component={AdminPayments} />
       <Route path="/admin/subscriptions" component={AdminSubscriptions} />
       <Route path="/admin/reports-dashboard" component={AdminReportsDashboard} />
-      <Route path="/admin/settings" component={AdminDashboardNew} />
+      <Route path="/admin/settings" component={AdminDashboard} />
       <Route path="/admin/panel" component={AdminDashboard} />
       <Route path="/admin/withdrawals" component={AdminWithdrawals} />
       <Route path="/subscriptions" component={Subscriptions} />

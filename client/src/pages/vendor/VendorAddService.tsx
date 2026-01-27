@@ -221,7 +221,7 @@ export default function VendorAddService() {
                   <ArrowLeft className="w-5 h-5 text-gray-600 rotate-180" />
                 </div>
               </Link>
-              <h1 className="text-xl font-bold text-[#1A1A1A]">تعديل الحجز</h1>
+              <h1 className="text-xl font-bold text-[#1A1A1A]">إضافة خدمة جديدة</h1>
             </div>
             <div className="flex items-center gap-2">
               {currentStep > 1 && (
