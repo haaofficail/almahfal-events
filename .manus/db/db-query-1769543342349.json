@@ -1,0 +1,15 @@
+{
+  "query": "SELECT id, name, gallery FROM facilities WHERE ownerId = 570199;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute SELECT id, name, gallery FROM facilities WHERE ownerId = 570199;",
+  "rows": [
+    {
+      "id": "60001",
+      "name": "منشأة مورد ديمو",
+      "gallery": "[\"/gallery/hall-1.jpg\", \"/gallery/hall-2.jpg\", \"/gallery/hall-3.jpg\", \"/gallery/hall-4.jpg\", \"/gallery/hall-5.jpg\", \"/gallery/hall-6.jpg\"]"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\tname\tgallery\n60001\tمنشأة مورد ديمو\t[\"/gallery/hall-1.jpg\", \"/gallery/hall-2.jpg\", \"/gallery/hall-3.jpg\", \"/gallery/hall-4.jpg\", \"/gallery/hall-5.jpg\", \"/gallery/hall-6.jpg\"]\n",
+  "stderr": "",
+  "execution_time_ms": 1524
+}
