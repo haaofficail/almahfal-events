@@ -80,6 +80,7 @@ import VendorDailyOps from "./pages/vendor/VendorDailyOps";
 import VendorProjects from "./pages/vendor/VendorProjects";
 import VendorCalendarSync from "./pages/vendor/CalendarSync";
 import VendorProfile from "./pages/vendor/VendorProfile";
+import VendorReviews from "./pages/vendor/VendorReviews";
 import VendorLogin from "./pages/vendor/VendorLogin";
 import MicrositeSettings from "./pages/vendor/MicrositeSettings";
 import ExternalBookings from "./pages/vendor/ExternalBookings";
@@ -204,6 +205,7 @@ function Router() {
       <Route path="/vendor/finance" component={VendorFinance} />
       <Route path="/vendor/calendar-sync" component={VendorCalendarSync} />
       <Route path="/vendor/profile" component={VendorProfile} />
+      <Route path="/vendor/reviews" component={VendorReviews} />
       <Route path="/vendor/microsite" component={MicrositeSettings} />
       <Route path="/vendor/external-bookings" component={ExternalBookings} />
       <Route path="/vendor/deposit-settings" component={DepositSettings} />

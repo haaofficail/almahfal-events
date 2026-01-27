@@ -205,11 +205,25 @@ export type InsertBooking = typeof bookings.$inferInsert;
 export const reviews = mysqlTable("reviews", {
   id: int("id").autoincrement().primaryKey(),
   serviceId: int("serviceId").notNull(),
+  facilityId: int("facilityId"), // المنشأة
   userId: int("userId").notNull(),
   bookingId: int("bookingId"),
   rating: int("rating").notNull(), // 1-5
   comment: text("comment"),
   response: text("response"), // Supplier response
+  responseAt: timestamp("responseAt"), // تاريخ الرد
+  
+  // حالة الموافقة
+  status: mysqlEnum("status", ["pending", "approved", "rejected"]).default("pending").notNull(),
+  moderatedBy: int("moderatedBy"), // الأدمن الذي راجع التقييم
+  moderatedAt: timestamp("moderatedAt"), // تاريخ المراجعة
+  rejectionReason: text("rejectionReason"), // سبب الرفض
+  
+  // معلومات إضافية
+  isVerifiedPurchase: boolean("isVerifiedPurchase").default(false), // هل تم التحقق من الشراء
+  helpfulCount: int("helpfulCount").default(0), // عدد الإعجابات
+  reportCount: int("reportCount").default(0), // عدد البلاغات
+  
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
 });

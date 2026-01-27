@@ -50,6 +50,7 @@ import { adminSettingsRouter } from "./routers-admin-settings";
 import { adminReviewsRouter } from "./routers-admin-reviews";
 import { adminNotificationsRouter } from "./routers-admin-notifications";
 import { adminActivityRouter } from "./routers-admin-activity";
+import { offersRouter } from "./routers-offers";
 
 // Admin procedure - يتحقق من أن المستخدم مسؤول
 const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
@@ -806,6 +807,9 @@ export const appRouter = router({
   adminNotifications: adminNotificationsRouter,
   // سجل النشاط والأمان
   adminActivity: adminActivityRouter,
+  
+  // العروض الخاصة
+  offers: offersRouter,
 });
 
 export type AppRouter = typeof appRouter;

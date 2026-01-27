@@ -10,7 +10,9 @@ import {
   bookingSourceStats,
   facilities,
   services,
-  users
+  users,
+  reviews,
+  marketplaceOffers
 } from "../drizzle/schema";
 import { eq, and, desc, gte, lte, sql } from "drizzle-orm";
 import { TRPCError } from "@trpc/server";
@@ -213,13 +215,58 @@ export const micrositeRouter = router({
           eq(services.isAvailable, true)
         ));
 
+      // الحصول على التقييمات الموافق عليها
+      const approvedReviews = await db
+        .select({
+          id: reviews.id,
+          rating: reviews.rating,
+          comment: reviews.comment,
+          customerName: users.name,
+          createdAt: reviews.createdAt,
+          response: reviews.response,
+          isVerifiedPurchase: reviews.isVerifiedPurchase,
+        })
+        .from(reviews)
+        .leftJoin(users, eq(reviews.userId, users.id))
+        .where(and(
+          eq(reviews.facilityId, microsite.facilityId),
+          eq(reviews.status, "approved")
+        ))
+        .orderBy(desc(reviews.createdAt))
+        .limit(20);
+
+      // الحصول على العروض النشطة
+      const activeOffers = await db
+        .select({
+          id: marketplaceOffers.id,
+          title: marketplaceOffers.title,
+          description: marketplaceOffers.description,
+          originalPrice: marketplaceOffers.originalPrice,
+          discountedPrice: marketplaceOffers.discountedPrice,
+          discountPercent: marketplaceOffers.discountPercent,
+          imageUrl: marketplaceOffers.imageUrl,
+          validUntil: marketplaceOffers.validUntil,
+          terms: marketplaceOffers.terms,
+        })
+        .from(marketplaceOffers)
+        .where(and(
+          eq(marketplaceOffers.facilityId, microsite.facilityId),
+          eq(marketplaceOffers.isActive, true),
+          eq(marketplaceOffers.status, "approved"),
+          gte(marketplaceOffers.validUntil, new Date())
+        ))
+        .orderBy(desc(marketplaceOffers.createdAt))
+        .limit(10);
+
       return {
         microsite: {
           ...microsite,
           isVerified: facility?.isVerified ?? false
         },
         facility,
-        services: vendorServices
+        services: vendorServices,
+        reviews: approvedReviews,
+        offers: activeOffers
       };
     }),
 
