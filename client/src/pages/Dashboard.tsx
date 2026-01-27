@@ -105,6 +105,12 @@ export default function Dashboard() {
               <h1 className="text-2xl font-bold">لوحة التحكم</h1>
             </div>
             
+            <Link href="/customer/profile">
+              <Button variant="ghost" className="text-primary-foreground hover:bg-primary-foreground/10">
+                <User className="w-4 h-4 ml-2" />
+                البروفايل
+              </Button>
+            </Link>
             <Button 
               variant="ghost" 
               className="text-primary-foreground hover:bg-primary-foreground/10"
