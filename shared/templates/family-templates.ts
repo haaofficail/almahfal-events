@@ -20,99 +20,99 @@ export const weddingComplete: EventTemplate = {
   planningDays: 90,
   tasks: [
     // === المكان والقاعة ===
-    { id: "venue_search", name: "البحث عن القاعات المناسبة", category: "venue", isRequired: true, priority: 1, daysBeforeEvent: 90, estimatedCost: { min: 0, max: 0 }, notes: "زيارة 3-5 قاعات على الأقل للمقارنة" },
-    { id: "venue_booking", name: "حجز القاعة وتوقيع العقد", category: "venue", isRequired: true, priority: 1, daysBeforeEvent: 75, estimatedCost: { min: 15000, max: 80000 }, notes: "تأكد من قراءة جميع الشروط والأحكام" },
-    { id: "venue_visit", name: "زيارة القاعة للمعاينة النهائية", category: "venue", isRequired: true, priority: 2, daysBeforeEvent: 14, estimatedCost: { min: 0, max: 0 } },
-    { id: "venue_layout", name: "تحديد ترتيب الطاولات والجلسات", category: "venue", isRequired: true, priority: 2, daysBeforeEvent: 30, estimatedCost: { min: 0, max: 0 } },
+    { id: "venue_search", name: "البحث عن القاعات المناسبة", category: "venue", priority: 1, daysBeforeEvent: 90, estimatedCost: { min: 0, max: 0 }, notes: "زيارة 3-5 قاعات على الأقل للمقارنة" },
+    { id: "venue_booking", name: "حجز القاعة وتوقيع العقد", category: "venue", priority: 1, daysBeforeEvent: 75, estimatedCost: { min: 15000, max: 80000 }, notes: "تأكد من قراءة جميع الشروط والأحكام" },
+    { id: "venue_visit", name: "زيارة القاعة للمعاينة النهائية", category: "venue", priority: 2, daysBeforeEvent: 14, estimatedCost: { min: 0, max: 0 } },
+    { id: "venue_layout", name: "تحديد ترتيب الطاولات والجلسات", category: "venue", priority: 2, daysBeforeEvent: 30, estimatedCost: { min: 0, max: 0 } },
     
     // === الكوشة والديكور ===
-    { id: "kosha_design", name: "اختيار تصميم الكوشة", category: "decor", isRequired: true, priority: 1, daysBeforeEvent: 60, estimatedCost: { min: 0, max: 0 } },
-    { id: "kosha_booking", name: "حجز الكوشة مع المورد", category: "decor", isRequired: true, priority: 1, daysBeforeEvent: 45, estimatedCost: { min: 3000, max: 20000 } },
-    { id: "table_decor", name: "ديكور الطاولات (سنتربيس)", category: "decor", isRequired: true, priority: 2, daysBeforeEvent: 30, estimatedCost: { min: 2000, max: 15000 } },
-    { id: "entrance_decor", name: "تجهيز مدخل القاعة", category: "decor", isRequired: true, priority: 2, daysBeforeEvent: 30, estimatedCost: { min: 1000, max: 5000 } },
-    { id: "stage_decor", name: "ديكور المسرح والخلفية", category: "decor", isRequired: true, priority: 2, daysBeforeEvent: 30, estimatedCost: { min: 2000, max: 10000 } },
-    { id: "balloon_arch", name: "أقواس البالونات (اختياري)", category: "decor", isRequired: false, priority: 3, daysBeforeEvent: 7, estimatedCost: { min: 500, max: 3000 } },
+    { id: "kosha_design", name: "اختيار تصميم الكوشة", category: "decor", priority: 1, daysBeforeEvent: 60, estimatedCost: { min: 0, max: 0 } },
+    { id: "kosha_booking", name: "حجز الكوشة مع المورد", category: "decor", priority: 1, daysBeforeEvent: 45, estimatedCost: { min: 3000, max: 20000 } },
+    { id: "table_decor", name: "ديكور الطاولات (سنتربيس)", category: "decor", priority: 2, daysBeforeEvent: 30, estimatedCost: { min: 2000, max: 15000 } },
+    { id: "entrance_decor", name: "تجهيز مدخل القاعة", category: "decor", priority: 2, daysBeforeEvent: 30, estimatedCost: { min: 1000, max: 5000 } },
+    { id: "stage_decor", name: "ديكور المسرح والخلفية", category: "decor", priority: 2, daysBeforeEvent: 30, estimatedCost: { min: 2000, max: 10000 } },
+    { id: "balloon_arch", name: "أقواس البالونات (اختياري)", category: "decor", priority: 3, daysBeforeEvent: 7, estimatedCost: { min: 500, max: 3000 } },
     
     // === الزهور ===
-    { id: "flowers_bridal", name: "بوكيه العروس", category: "flowers", isRequired: true, priority: 1, daysBeforeEvent: 14, estimatedCost: { min: 300, max: 1500 } },
-    { id: "flowers_groom", name: "وردة العريس", category: "flowers", isRequired: true, priority: 2, daysBeforeEvent: 14, estimatedCost: { min: 50, max: 200 } },
-    { id: "flowers_tables", name: "تنسيقات زهور الطاولات", category: "flowers", isRequired: true, priority: 2, daysBeforeEvent: 14, estimatedCost: { min: 1500, max: 8000 } },
-    { id: "flowers_kosha", name: "زهور الكوشة", category: "flowers", isRequired: true, priority: 1, daysBeforeEvent: 14, estimatedCost: { min: 1000, max: 5000 } },
-    { id: "flowers_path", name: "ممر العروس بالورود", category: "flowers", isRequired: false, priority: 3, daysBeforeEvent: 7, estimatedCost: { min: 500, max: 2000 } },
+    { id: "flowers_bridal", name: "بوكيه العروس", category: "flowers", priority: 1, daysBeforeEvent: 14, estimatedCost: { min: 300, max: 1500 } },
+    { id: "flowers_groom", name: "وردة العريس", category: "flowers", priority: 2, daysBeforeEvent: 14, estimatedCost: { min: 50, max: 200 } },
+    { id: "flowers_tables", name: "تنسيقات زهور الطاولات", category: "flowers", priority: 2, daysBeforeEvent: 14, estimatedCost: { min: 1500, max: 8000 } },
+    { id: "flowers_kosha", name: "زهور الكوشة", category: "flowers", priority: 1, daysBeforeEvent: 14, estimatedCost: { min: 1000, max: 5000 } },
+    { id: "flowers_path", name: "ممر العروس بالورود", category: "flowers", priority: 3, daysBeforeEvent: 7, estimatedCost: { min: 500, max: 2000 } },
     
     // === الإضاءة والصوتيات ===
-    { id: "lighting_main", name: "إضاءة القاعة الرئيسية", category: "technical", isRequired: true, priority: 1, daysBeforeEvent: 30, estimatedCost: { min: 2000, max: 10000 } },
-    { id: "lighting_kosha", name: "إضاءة الكوشة الخاصة", category: "technical", isRequired: true, priority: 1, daysBeforeEvent: 30, estimatedCost: { min: 500, max: 3000 } },
-    { id: "lighting_effects", name: "تأثيرات إضاءة (ليزر/سبوت)", category: "technical", isRequired: false, priority: 3, daysBeforeEvent: 14, estimatedCost: { min: 1000, max: 5000 } },
-    { id: "sound_system", name: "نظام الصوت والسماعات", category: "technical", isRequired: true, priority: 1, daysBeforeEvent: 30, estimatedCost: { min: 1500, max: 6000 } },
-    { id: "microphones", name: "ميكروفونات لاسلكية", category: "technical", isRequired: true, priority: 2, daysBeforeEvent: 14, estimatedCost: { min: 300, max: 1000 } },
+    { id: "lighting_main", name: "إضاءة القاعة الرئيسية", category: "technical", priority: 1, daysBeforeEvent: 30, estimatedCost: { min: 2000, max: 10000 } },
+    { id: "lighting_kosha", name: "إضاءة الكوشة الخاصة", category: "technical", priority: 1, daysBeforeEvent: 30, estimatedCost: { min: 500, max: 3000 } },
+    { id: "lighting_effects", name: "تأثيرات إضاءة (ليزر/سبوت)", category: "technical", priority: 3, daysBeforeEvent: 14, estimatedCost: { min: 1000, max: 5000 } },
+    { id: "sound_system", name: "نظام الصوت والسماعات", category: "technical", priority: 1, daysBeforeEvent: 30, estimatedCost: { min: 1500, max: 6000 } },
+    { id: "microphones", name: "ميكروفونات لاسلكية", category: "technical", priority: 2, daysBeforeEvent: 14, estimatedCost: { min: 300, max: 1000 } },
     
     // === الضيافة والطعام ===
-    { id: "catering_search", name: "البحث عن شركات التموين", category: "catering", isRequired: true, priority: 1, daysBeforeEvent: 60, estimatedCost: { min: 0, max: 0 } },
-    { id: "catering_tasting", name: "تذوق الطعام واختيار القائمة", category: "catering", isRequired: true, priority: 1, daysBeforeEvent: 45, estimatedCost: { min: 0, max: 500 } },
-    { id: "catering_booking", name: "حجز خدمة التموين", category: "catering", isRequired: true, priority: 1, daysBeforeEvent: 30, estimatedCost: { min: 20000, max: 100000 }, notes: "يعتمد على عدد الضيوف ونوع الأطباق" },
-    { id: "catering_final", name: "تأكيد العدد النهائي للضيوف", category: "catering", isRequired: true, priority: 1, daysBeforeEvent: 7, estimatedCost: { min: 0, max: 0 } },
-    { id: "drinks_selection", name: "اختيار المشروبات والعصائر", category: "catering", isRequired: true, priority: 2, daysBeforeEvent: 30, estimatedCost: { min: 3000, max: 15000 } },
-    { id: "desserts_cake", name: "كيكة الزفاف", category: "catering", isRequired: true, priority: 1, daysBeforeEvent: 14, estimatedCost: { min: 1000, max: 5000 } },
-    { id: "desserts_table", name: "طاولة الحلويات", category: "catering", isRequired: true, priority: 2, daysBeforeEvent: 14, estimatedCost: { min: 1500, max: 6000 } },
-    { id: "coffee_corner", name: "ركن القهوة والشاي", category: "catering", isRequired: true, priority: 2, daysBeforeEvent: 14, estimatedCost: { min: 1000, max: 4000 } },
-    { id: "chocolate_fountain", name: "نافورة الشوكولاتة (اختياري)", category: "catering", isRequired: false, priority: 3, daysBeforeEvent: 7, estimatedCost: { min: 500, max: 1500 } },
+    { id: "catering_search", name: "البحث عن شركات التموين", category: "catering", priority: 1, daysBeforeEvent: 60, estimatedCost: { min: 0, max: 0 } },
+    { id: "catering_tasting", name: "تذوق الطعام واختيار القائمة", category: "catering", priority: 1, daysBeforeEvent: 45, estimatedCost: { min: 0, max: 500 } },
+    { id: "catering_booking", name: "حجز خدمة التموين", category: "catering", priority: 1, daysBeforeEvent: 30, estimatedCost: { min: 20000, max: 100000 }, notes: "يعتمد على عدد الضيوف ونوع الأطباق" },
+    { id: "catering_final", name: "تأكيد العدد النهائي للضيوف", category: "catering", priority: 1, daysBeforeEvent: 7, estimatedCost: { min: 0, max: 0 } },
+    { id: "drinks_selection", name: "اختيار المشروبات والعصائر", category: "catering", priority: 2, daysBeforeEvent: 30, estimatedCost: { min: 3000, max: 15000 } },
+    { id: "desserts_cake", name: "كيكة الزفاف", category: "catering", priority: 1, daysBeforeEvent: 14, estimatedCost: { min: 1000, max: 5000 } },
+    { id: "desserts_table", name: "طاولة الحلويات", category: "catering", priority: 2, daysBeforeEvent: 14, estimatedCost: { min: 1500, max: 6000 } },
+    { id: "coffee_corner", name: "ركن القهوة والشاي", category: "catering", priority: 2, daysBeforeEvent: 14, estimatedCost: { min: 1000, max: 4000 } },
+    { id: "chocolate_fountain", name: "نافورة الشوكولاتة (اختياري)", category: "catering", priority: 3, daysBeforeEvent: 7, estimatedCost: { min: 500, max: 1500 } },
     
     // === التصوير والتوثيق ===
-    { id: "photographer_search", name: "البحث عن مصورين", category: "media", isRequired: true, priority: 1, daysBeforeEvent: 60, estimatedCost: { min: 0, max: 0 } },
-    { id: "photographer_booking", name: "حجز المصور الفوتوغرافي", category: "media", isRequired: true, priority: 1, daysBeforeEvent: 45, estimatedCost: { min: 3000, max: 15000 } },
-    { id: "videographer_booking", name: "حجز مصور الفيديو", category: "media", isRequired: true, priority: 1, daysBeforeEvent: 45, estimatedCost: { min: 4000, max: 20000 } },
-    { id: "photo_booth", name: "ركن التصوير الفوري", category: "media", isRequired: false, priority: 3, daysBeforeEvent: 14, estimatedCost: { min: 1000, max: 4000 } },
-    { id: "drone_coverage", name: "تصوير جوي بالدرون", category: "media", isRequired: false, priority: 3, daysBeforeEvent: 14, estimatedCost: { min: 1500, max: 5000 } },
+    { id: "photographer_search", name: "البحث عن مصورين", category: "media", priority: 1, daysBeforeEvent: 60, estimatedCost: { min: 0, max: 0 } },
+    { id: "photographer_booking", name: "حجز المصور الفوتوغرافي", category: "media", priority: 1, daysBeforeEvent: 45, estimatedCost: { min: 3000, max: 15000 } },
+    { id: "videographer_booking", name: "حجز مصور الفيديو", category: "media", priority: 1, daysBeforeEvent: 45, estimatedCost: { min: 4000, max: 20000 } },
+    { id: "photo_booth", name: "ركن التصوير الفوري", category: "media", priority: 3, daysBeforeEvent: 14, estimatedCost: { min: 1000, max: 4000 } },
+    { id: "drone_coverage", name: "تصوير جوي بالدرون", category: "media", priority: 3, daysBeforeEvent: 14, estimatedCost: { min: 1500, max: 5000 } },
     
     // === الترفيه والموسيقى ===
-    { id: "band_booking", name: "حجز فرقة موسيقية/منشد", category: "entertainment", isRequired: false, priority: 2, daysBeforeEvent: 45, estimatedCost: { min: 5000, max: 30000 } },
-    { id: "dj_booking", name: "حجز دي جي", category: "entertainment", isRequired: false, priority: 2, daysBeforeEvent: 30, estimatedCost: { min: 2000, max: 8000 } },
-    { id: "playlist_prep", name: "تجهيز قائمة الأغاني", category: "entertainment", isRequired: true, priority: 3, daysBeforeEvent: 14, estimatedCost: { min: 0, max: 0 } },
-    { id: "fireworks", name: "ألعاب نارية (اختياري)", category: "entertainment", isRequired: false, priority: 3, daysBeforeEvent: 7, estimatedCost: { min: 2000, max: 10000 } },
+    { id: "band_booking", name: "حجز فرقة موسيقية/منشد", category: "entertainment", priority: 2, daysBeforeEvent: 45, estimatedCost: { min: 5000, max: 30000 } },
+    { id: "dj_booking", name: "حجز دي جي", category: "entertainment", priority: 2, daysBeforeEvent: 30, estimatedCost: { min: 2000, max: 8000 } },
+    { id: "playlist_prep", name: "تجهيز قائمة الأغاني", category: "entertainment", priority: 3, daysBeforeEvent: 14, estimatedCost: { min: 0, max: 0 } },
+    { id: "fireworks", name: "ألعاب نارية (اختياري)", category: "entertainment", priority: 3, daysBeforeEvent: 7, estimatedCost: { min: 2000, max: 10000 } },
     
     // === الدعوات والتواصل ===
-    { id: "guest_list", name: "إعداد قائمة الضيوف", category: "logistics", isRequired: true, priority: 1, daysBeforeEvent: 60, estimatedCost: { min: 0, max: 0 } },
-    { id: "invitations_design", name: "تصميم بطاقات الدعوة", category: "logistics", isRequired: true, priority: 1, daysBeforeEvent: 45, estimatedCost: { min: 500, max: 2000 } },
-    { id: "invitations_print", name: "طباعة البطاقات", category: "logistics", isRequired: true, priority: 2, daysBeforeEvent: 30, estimatedCost: { min: 500, max: 3000 } },
-    { id: "invitations_send", name: "إرسال/توزيع الدعوات", category: "logistics", isRequired: true, priority: 1, daysBeforeEvent: 21, estimatedCost: { min: 200, max: 1000 } },
-    { id: "rsvp_tracking", name: "متابعة تأكيدات الحضور", category: "logistics", isRequired: true, priority: 2, daysBeforeEvent: 14, estimatedCost: { min: 0, max: 0 } },
-    { id: "digital_invitation", name: "دعوة إلكترونية (واتساب)", category: "logistics", isRequired: false, priority: 3, daysBeforeEvent: 21, estimatedCost: { min: 100, max: 500 } },
+    { id: "guest_list", name: "إعداد قائمة الضيوف", category: "logistics", priority: 1, daysBeforeEvent: 60, estimatedCost: { min: 0, max: 0 } },
+    { id: "invitations_design", name: "تصميم بطاقات الدعوة", category: "logistics", priority: 1, daysBeforeEvent: 45, estimatedCost: { min: 500, max: 2000 } },
+    { id: "invitations_print", name: "طباعة البطاقات", category: "logistics", priority: 2, daysBeforeEvent: 30, estimatedCost: { min: 500, max: 3000 } },
+    { id: "invitations_send", name: "إرسال/توزيع الدعوات", category: "logistics", priority: 1, daysBeforeEvent: 21, estimatedCost: { min: 200, max: 1000 } },
+    { id: "rsvp_tracking", name: "متابعة تأكيدات الحضور", category: "logistics", priority: 2, daysBeforeEvent: 14, estimatedCost: { min: 0, max: 0 } },
+    { id: "digital_invitation", name: "دعوة إلكترونية (واتساب)", category: "logistics", priority: 3, daysBeforeEvent: 21, estimatedCost: { min: 100, max: 500 } },
     
     // === النقل والمواصلات ===
-    { id: "bridal_car", name: "سيارة العروس", category: "transport", isRequired: false, priority: 2, daysBeforeEvent: 14, estimatedCost: { min: 1000, max: 5000 } },
-    { id: "valet_service", name: "خدمة صف السيارات", category: "transport", isRequired: false, priority: 3, daysBeforeEvent: 7, estimatedCost: { min: 1500, max: 4000 } },
-    { id: "guest_transport", name: "نقل الضيوف (حافلات)", category: "transport", isRequired: false, priority: 3, daysBeforeEvent: 14, estimatedCost: { min: 2000, max: 8000 } },
+    { id: "bridal_car", name: "سيارة العروس", category: "transport", priority: 2, daysBeforeEvent: 14, estimatedCost: { min: 1000, max: 5000 } },
+    { id: "valet_service", name: "خدمة صف السيارات", category: "transport", priority: 3, daysBeforeEvent: 7, estimatedCost: { min: 1500, max: 4000 } },
+    { id: "guest_transport", name: "نقل الضيوف (حافلات)", category: "transport", priority: 3, daysBeforeEvent: 14, estimatedCost: { min: 2000, max: 8000 } },
     
     // === الهدايا والتوزيعات ===
-    { id: "favors_selection", name: "اختيار توزيعات الضيوف", category: "gifts", isRequired: false, priority: 3, daysBeforeEvent: 30, estimatedCost: { min: 0, max: 0 } },
-    { id: "favors_order", name: "طلب التوزيعات", category: "gifts", isRequired: false, priority: 3, daysBeforeEvent: 21, estimatedCost: { min: 2000, max: 10000 } },
-    { id: "favors_packaging", name: "تغليف التوزيعات", category: "gifts", isRequired: false, priority: 3, daysBeforeEvent: 7, estimatedCost: { min: 500, max: 2000 } },
+    { id: "favors_selection", name: "اختيار توزيعات الضيوف", category: "gifts", priority: 3, daysBeforeEvent: 30, estimatedCost: { min: 0, max: 0 } },
+    { id: "favors_order", name: "طلب التوزيعات", category: "gifts", priority: 3, daysBeforeEvent: 21, estimatedCost: { min: 2000, max: 10000 } },
+    { id: "favors_packaging", name: "تغليف التوزيعات", category: "gifts", priority: 3, daysBeforeEvent: 7, estimatedCost: { min: 500, max: 2000 } },
     
     // === العروس ===
-    { id: "dress_shopping", name: "البحث عن فستان العروس", category: "bride", isRequired: true, priority: 1, daysBeforeEvent: 90, estimatedCost: { min: 0, max: 0 } },
-    { id: "dress_purchase", name: "شراء/تفصيل الفستان", category: "bride", isRequired: true, priority: 1, daysBeforeEvent: 60, estimatedCost: { min: 5000, max: 50000 } },
-    { id: "dress_fitting", name: "قياس وتعديل الفستان", category: "bride", isRequired: true, priority: 1, daysBeforeEvent: 14, estimatedCost: { min: 500, max: 2000 } },
-    { id: "bridal_shoes", name: "حذاء العروس", category: "bride", isRequired: true, priority: 2, daysBeforeEvent: 30, estimatedCost: { min: 500, max: 3000 } },
-    { id: "bridal_accessories", name: "إكسسوارات العروس", category: "bride", isRequired: true, priority: 2, daysBeforeEvent: 30, estimatedCost: { min: 500, max: 5000 } },
-    { id: "makeup_trial", name: "تجربة المكياج", category: "bride", isRequired: true, priority: 1, daysBeforeEvent: 14, estimatedCost: { min: 300, max: 1000 } },
-    { id: "makeup_booking", name: "حجز خبيرة المكياج", category: "bride", isRequired: true, priority: 1, daysBeforeEvent: 30, estimatedCost: { min: 2000, max: 8000 } },
-    { id: "hair_styling", name: "تسريحة الشعر", category: "bride", isRequired: true, priority: 1, daysBeforeEvent: 1, estimatedCost: { min: 500, max: 2000 } },
-    { id: "henna_night", name: "ليلة الحناء", category: "bride", isRequired: false, priority: 2, daysBeforeEvent: 3, estimatedCost: { min: 1000, max: 5000 } },
-    { id: "spa_day", name: "يوم سبا للعروس", category: "bride", isRequired: false, priority: 3, daysBeforeEvent: 2, estimatedCost: { min: 500, max: 2000 } },
+    { id: "dress_shopping", name: "البحث عن فستان العروس", category: "bride", priority: 1, daysBeforeEvent: 90, estimatedCost: { min: 0, max: 0 } },
+    { id: "dress_purchase", name: "شراء/تفصيل الفستان", category: "bride", priority: 1, daysBeforeEvent: 60, estimatedCost: { min: 5000, max: 50000 } },
+    { id: "dress_fitting", name: "قياس وتعديل الفستان", category: "bride", priority: 1, daysBeforeEvent: 14, estimatedCost: { min: 500, max: 2000 } },
+    { id: "bridal_shoes", name: "حذاء العروس", category: "bride", priority: 2, daysBeforeEvent: 30, estimatedCost: { min: 500, max: 3000 } },
+    { id: "bridal_accessories", name: "إكسسوارات العروس", category: "bride", priority: 2, daysBeforeEvent: 30, estimatedCost: { min: 500, max: 5000 } },
+    { id: "makeup_trial", name: "تجربة المكياج", category: "bride", priority: 1, daysBeforeEvent: 14, estimatedCost: { min: 300, max: 1000 } },
+    { id: "makeup_booking", name: "حجز خبيرة المكياج", category: "bride", priority: 1, daysBeforeEvent: 30, estimatedCost: { min: 2000, max: 8000 } },
+    { id: "hair_styling", name: "تسريحة الشعر", category: "bride", priority: 1, daysBeforeEvent: 1, estimatedCost: { min: 500, max: 2000 } },
+    { id: "henna_night", name: "ليلة الحناء", category: "bride", priority: 2, daysBeforeEvent: 3, estimatedCost: { min: 1000, max: 5000 } },
+    { id: "spa_day", name: "يوم سبا للعروس", category: "bride", priority: 3, daysBeforeEvent: 2, estimatedCost: { min: 500, max: 2000 } },
     
     // === العريس ===
-    { id: "groom_suit", name: "بدلة العريس", category: "groom", isRequired: true, priority: 1, daysBeforeEvent: 30, estimatedCost: { min: 2000, max: 10000 } },
-    { id: "groom_shoes", name: "حذاء العريس", category: "groom", isRequired: true, priority: 2, daysBeforeEvent: 21, estimatedCost: { min: 500, max: 2000 } },
-    { id: "groom_accessories", name: "إكسسوارات العريس (ساعة/كبك)", category: "groom", isRequired: false, priority: 3, daysBeforeEvent: 14, estimatedCost: { min: 500, max: 5000 } },
-    { id: "groom_grooming", name: "حلاقة وتجهيز العريس", category: "groom", isRequired: true, priority: 2, daysBeforeEvent: 1, estimatedCost: { min: 200, max: 500 } },
+    { id: "groom_suit", name: "بدلة العريس", category: "groom", priority: 1, daysBeforeEvent: 30, estimatedCost: { min: 2000, max: 10000 } },
+    { id: "groom_shoes", name: "حذاء العريس", category: "groom", priority: 2, daysBeforeEvent: 21, estimatedCost: { min: 500, max: 2000 } },
+    { id: "groom_accessories", name: "إكسسوارات العريس (ساعة/كبك)", category: "groom", priority: 3, daysBeforeEvent: 14, estimatedCost: { min: 500, max: 5000 } },
+    { id: "groom_grooming", name: "حلاقة وتجهيز العريس", category: "groom", priority: 2, daysBeforeEvent: 1, estimatedCost: { min: 200, max: 500 } },
     
     // === التنسيق والإدارة ===
-    { id: "coordinator_hire", name: "تعيين منسق حفلات", category: "coordination", isRequired: false, priority: 2, daysBeforeEvent: 60, estimatedCost: { min: 3000, max: 15000 } },
-    { id: "timeline_prep", name: "إعداد الجدول الزمني للحفل", category: "coordination", isRequired: true, priority: 1, daysBeforeEvent: 14, estimatedCost: { min: 0, max: 0 } },
-    { id: "vendor_confirm", name: "تأكيد مع جميع الموردين", category: "coordination", isRequired: true, priority: 1, daysBeforeEvent: 3, estimatedCost: { min: 0, max: 0 } },
-    { id: "rehearsal", name: "بروفة يوم الحفل", category: "coordination", isRequired: false, priority: 2, daysBeforeEvent: 1, estimatedCost: { min: 0, max: 0 } },
-    { id: "emergency_kit", name: "تجهيز حقيبة الطوارئ", category: "coordination", isRequired: true, priority: 2, daysBeforeEvent: 3, estimatedCost: { min: 100, max: 300 }, notes: "دبابيس، مناديل، مسكنات، خيط وإبرة..." },
+    { id: "coordinator_hire", name: "تعيين منسق حفلات", category: "coordination", priority: 2, daysBeforeEvent: 60, estimatedCost: { min: 3000, max: 15000 } },
+    { id: "timeline_prep", name: "إعداد الجدول الزمني للحفل", category: "coordination", priority: 1, daysBeforeEvent: 14, estimatedCost: { min: 0, max: 0 } },
+    { id: "vendor_confirm", name: "تأكيد مع جميع الموردين", category: "coordination", priority: 1, daysBeforeEvent: 3, estimatedCost: { min: 0, max: 0 } },
+    { id: "rehearsal", name: "بروفة يوم الحفل", category: "coordination", priority: 2, daysBeforeEvent: 1, estimatedCost: { min: 0, max: 0 } },
+    { id: "emergency_kit", name: "تجهيز حقيبة الطوارئ", category: "coordination", priority: 2, daysBeforeEvent: 3, estimatedCost: { min: 100, max: 300 }, notes: "دبابيس، مناديل، مسكنات، خيط وإبرة..." },
   ],
   tips: [
     "احجز القاعة والمصور قبل 3-6 أشهر على الأقل",
@@ -147,36 +147,36 @@ export const engagementCeremony: EventTemplate = {
   planningDays: 30,
   tasks: [
     // المكان
-    { id: "venue_booking", name: "حجز المكان (قاعة/استراحة/منزل)", category: "venue", isRequired: true, priority: 1, daysBeforeEvent: 21, estimatedCost: { min: 2000, max: 15000 } },
-    { id: "venue_setup", name: "تجهيز المكان", category: "venue", isRequired: true, priority: 2, daysBeforeEvent: 1, estimatedCost: { min: 0, max: 0 } },
+    { id: "venue_booking", name: "حجز المكان (قاعة/استراحة/منزل)", category: "venue", priority: 1, daysBeforeEvent: 21, estimatedCost: { min: 2000, max: 15000 } },
+    { id: "venue_setup", name: "تجهيز المكان", category: "venue", priority: 2, daysBeforeEvent: 1, estimatedCost: { min: 0, max: 0 } },
     
     // ركن العقد
-    { id: "contract_corner", name: "تجهيز ركن العقد", category: "decor", isRequired: true, priority: 1, daysBeforeEvent: 7, estimatedCost: { min: 1000, max: 5000 } },
-    { id: "seating_arrangement", name: "ترتيب جلسة العقد", category: "decor", isRequired: true, priority: 1, daysBeforeEvent: 3, estimatedCost: { min: 500, max: 2000 } },
-    { id: "decor_flowers", name: "تنسيقات الزهور", category: "decor", isRequired: true, priority: 2, daysBeforeEvent: 3, estimatedCost: { min: 800, max: 4000 } },
-    { id: "backdrop", name: "خلفية التصوير", category: "decor", isRequired: false, priority: 3, daysBeforeEvent: 3, estimatedCost: { min: 500, max: 2000 } },
+    { id: "contract_corner", name: "تجهيز ركن العقد", category: "decor", priority: 1, daysBeforeEvent: 7, estimatedCost: { min: 1000, max: 5000 } },
+    { id: "seating_arrangement", name: "ترتيب جلسة العقد", category: "decor", priority: 1, daysBeforeEvent: 3, estimatedCost: { min: 500, max: 2000 } },
+    { id: "decor_flowers", name: "تنسيقات الزهور", category: "decor", priority: 2, daysBeforeEvent: 3, estimatedCost: { min: 800, max: 4000 } },
+    { id: "backdrop", name: "خلفية التصوير", category: "decor", priority: 3, daysBeforeEvent: 3, estimatedCost: { min: 500, max: 2000 } },
     
     // الضيافة
-    { id: "dates_coffee", name: "القهوة العربية والتمر", category: "catering", isRequired: true, priority: 1, daysBeforeEvent: 3, estimatedCost: { min: 500, max: 2000 } },
-    { id: "light_catering", name: "ضيافة خفيفة (معجنات/سندويشات)", category: "catering", isRequired: true, priority: 1, daysBeforeEvent: 3, estimatedCost: { min: 2000, max: 8000 } },
-    { id: "sweets", name: "الحلويات", category: "catering", isRequired: true, priority: 2, daysBeforeEvent: 3, estimatedCost: { min: 1000, max: 4000 } },
-    { id: "drinks", name: "المشروبات والعصائر", category: "catering", isRequired: true, priority: 2, daysBeforeEvent: 3, estimatedCost: { min: 500, max: 2000 } },
-    { id: "cake", name: "كيكة الخطوبة", category: "catering", isRequired: false, priority: 3, daysBeforeEvent: 3, estimatedCost: { min: 300, max: 1500 } },
+    { id: "dates_coffee", name: "القهوة العربية والتمر", category: "catering", priority: 1, daysBeforeEvent: 3, estimatedCost: { min: 500, max: 2000 } },
+    { id: "light_catering", name: "ضيافة خفيفة (معجنات/سندويشات)", category: "catering", priority: 1, daysBeforeEvent: 3, estimatedCost: { min: 2000, max: 8000 } },
+    { id: "sweets", name: "الحلويات", category: "catering", priority: 2, daysBeforeEvent: 3, estimatedCost: { min: 1000, max: 4000 } },
+    { id: "drinks", name: "المشروبات والعصائر", category: "catering", priority: 2, daysBeforeEvent: 3, estimatedCost: { min: 500, max: 2000 } },
+    { id: "cake", name: "كيكة الخطوبة", category: "catering", priority: 3, daysBeforeEvent: 3, estimatedCost: { min: 300, max: 1500 } },
     
     // التصوير
-    { id: "photographer", name: "حجز مصور", category: "media", isRequired: true, priority: 1, daysBeforeEvent: 14, estimatedCost: { min: 1500, max: 5000 } },
+    { id: "photographer", name: "حجز مصور", category: "media", priority: 1, daysBeforeEvent: 14, estimatedCost: { min: 1500, max: 5000 } },
     
     // المستندات
-    { id: "documents_prep", name: "تجهيز المستندات المطلوبة", category: "legal", isRequired: true, priority: 1, daysBeforeEvent: 7, estimatedCost: { min: 0, max: 0 }, notes: "الهويات، صك الولاية، شهادة الفحص الطبي" },
-    { id: "maazoun_booking", name: "حجز موعد مع المأذون", category: "legal", isRequired: true, priority: 1, daysBeforeEvent: 14, estimatedCost: { min: 500, max: 1500 } },
+    { id: "documents_prep", name: "تجهيز المستندات المطلوبة", category: "legal", priority: 1, daysBeforeEvent: 7, estimatedCost: { min: 0, max: 0 }, notes: "الهويات، صك الولاية، شهادة الفحص الطبي" },
+    { id: "maazoun_booking", name: "حجز موعد مع المأذون", category: "legal", priority: 1, daysBeforeEvent: 14, estimatedCost: { min: 500, max: 1500 } },
     
     // الدعوات
-    { id: "invitations", name: "بطاقات الدعوة", category: "logistics", isRequired: false, priority: 3, daysBeforeEvent: 14, estimatedCost: { min: 300, max: 1500 } },
-    { id: "guest_list", name: "قائمة الضيوف", category: "logistics", isRequired: true, priority: 1, daysBeforeEvent: 14, estimatedCost: { min: 0, max: 0 } },
+    { id: "invitations", name: "بطاقات الدعوة", category: "logistics", priority: 3, daysBeforeEvent: 14, estimatedCost: { min: 300, max: 1500 } },
+    { id: "guest_list", name: "قائمة الضيوف", category: "logistics", priority: 1, daysBeforeEvent: 14, estimatedCost: { min: 0, max: 0 } },
     
     // التوزيعات
-    { id: "favors", name: "توزيعات للضيوف", category: "gifts", isRequired: false, priority: 3, daysBeforeEvent: 7, estimatedCost: { min: 500, max: 3000 } },
-    { id: "rings", name: "خواتم الخطوبة", category: "gifts", isRequired: true, priority: 1, daysBeforeEvent: 7, estimatedCost: { min: 2000, max: 20000 } },
+    { id: "favors", name: "توزيعات للضيوف", category: "gifts", priority: 3, daysBeforeEvent: 7, estimatedCost: { min: 500, max: 3000 } },
+    { id: "rings", name: "خواتم الخطوبة", category: "gifts", priority: 1, daysBeforeEvent: 7, estimatedCost: { min: 2000, max: 20000 } },
   ],
   tips: [
     "تأكد من جاهزية جميع المستندات قبل موعد المأذون",
@@ -200,37 +200,37 @@ export const babyShower: EventTemplate = {
   planningDays: 14,
   tasks: [
     // المكان
-    { id: "venue", name: "تحديد مكان الحفل", category: "venue", isRequired: true, priority: 1, daysBeforeEvent: 10, estimatedCost: { min: 1000, max: 5000 } },
+    { id: "venue", name: "تحديد مكان الحفل", category: "venue", priority: 1, daysBeforeEvent: 10, estimatedCost: { min: 1000, max: 5000 } },
     
     // الديكور
-    { id: "theme_selection", name: "اختيار ثيم الحفل (ولد/بنت)", category: "decor", isRequired: true, priority: 1, daysBeforeEvent: 10, estimatedCost: { min: 0, max: 0 } },
-    { id: "balloons", name: "بالونات وتنسيقات", category: "decor", isRequired: true, priority: 1, daysBeforeEvent: 3, estimatedCost: { min: 500, max: 2000 } },
-    { id: "backdrop", name: "خلفية التصوير", category: "decor", isRequired: false, priority: 2, daysBeforeEvent: 3, estimatedCost: { min: 300, max: 1500 } },
-    { id: "table_setup", name: "تجهيز طاولة الحلويات", category: "decor", isRequired: true, priority: 2, daysBeforeEvent: 1, estimatedCost: { min: 200, max: 800 } },
-    { id: "baby_corner", name: "ركن المولود للتصوير", category: "decor", isRequired: false, priority: 3, daysBeforeEvent: 1, estimatedCost: { min: 300, max: 1000 } },
+    { id: "theme_selection", name: "اختيار ثيم الحفل (ولد/بنت)", category: "decor", priority: 1, daysBeforeEvent: 10, estimatedCost: { min: 0, max: 0 } },
+    { id: "balloons", name: "بالونات وتنسيقات", category: "decor", priority: 1, daysBeforeEvent: 3, estimatedCost: { min: 500, max: 2000 } },
+    { id: "backdrop", name: "خلفية التصوير", category: "decor", priority: 2, daysBeforeEvent: 3, estimatedCost: { min: 300, max: 1500 } },
+    { id: "table_setup", name: "تجهيز طاولة الحلويات", category: "decor", priority: 2, daysBeforeEvent: 1, estimatedCost: { min: 200, max: 800 } },
+    { id: "baby_corner", name: "ركن المولود للتصوير", category: "decor", priority: 3, daysBeforeEvent: 1, estimatedCost: { min: 300, max: 1000 } },
     
     // الضيافة
-    { id: "cake", name: "كيكة المولود", category: "catering", isRequired: true, priority: 1, daysBeforeEvent: 3, estimatedCost: { min: 300, max: 1500 } },
-    { id: "cupcakes", name: "كب كيك مزين", category: "catering", isRequired: false, priority: 2, daysBeforeEvent: 3, estimatedCost: { min: 200, max: 800 } },
-    { id: "sweets", name: "حلويات متنوعة", category: "catering", isRequired: true, priority: 2, daysBeforeEvent: 3, estimatedCost: { min: 500, max: 2000 } },
-    { id: "light_food", name: "أكل خفيف (سندويشات/معجنات)", category: "catering", isRequired: true, priority: 1, daysBeforeEvent: 3, estimatedCost: { min: 1000, max: 4000 } },
-    { id: "drinks", name: "مشروبات وعصائر", category: "catering", isRequired: true, priority: 2, daysBeforeEvent: 3, estimatedCost: { min: 300, max: 1000 } },
-    { id: "coffee", name: "قهوة وشاي", category: "catering", isRequired: true, priority: 2, daysBeforeEvent: 3, estimatedCost: { min: 200, max: 600 } },
+    { id: "cake", name: "كيكة المولود", category: "catering", priority: 1, daysBeforeEvent: 3, estimatedCost: { min: 300, max: 1500 } },
+    { id: "cupcakes", name: "كب كيك مزين", category: "catering", priority: 2, daysBeforeEvent: 3, estimatedCost: { min: 200, max: 800 } },
+    { id: "sweets", name: "حلويات متنوعة", category: "catering", priority: 2, daysBeforeEvent: 3, estimatedCost: { min: 500, max: 2000 } },
+    { id: "light_food", name: "أكل خفيف (سندويشات/معجنات)", category: "catering", priority: 1, daysBeforeEvent: 3, estimatedCost: { min: 1000, max: 4000 } },
+    { id: "drinks", name: "مشروبات وعصائر", category: "catering", priority: 2, daysBeforeEvent: 3, estimatedCost: { min: 300, max: 1000 } },
+    { id: "coffee", name: "قهوة وشاي", category: "catering", priority: 2, daysBeforeEvent: 3, estimatedCost: { min: 200, max: 600 } },
     
     // العقيقة (اختياري)
-    { id: "aqeeqah_sheep", name: "ذبيحة العقيقة", category: "religious", isRequired: false, priority: 2, daysBeforeEvent: 7, estimatedCost: { min: 1500, max: 3000 }, notes: "شاتان للولد وشاة للبنت" },
-    { id: "aqeeqah_distribution", name: "توزيع لحم العقيقة", category: "religious", isRequired: false, priority: 2, daysBeforeEvent: 1, estimatedCost: { min: 0, max: 500 } },
+    { id: "aqeeqah_sheep", name: "ذبيحة العقيقة", category: "religious", priority: 2, daysBeforeEvent: 7, estimatedCost: { min: 1500, max: 3000 }, notes: "شاتان للولد وشاة للبنت" },
+    { id: "aqeeqah_distribution", name: "توزيع لحم العقيقة", category: "religious", priority: 2, daysBeforeEvent: 1, estimatedCost: { min: 0, max: 500 } },
     
     // التصوير
-    { id: "photographer", name: "مصور الحفل", category: "media", isRequired: false, priority: 2, daysBeforeEvent: 7, estimatedCost: { min: 800, max: 3000 } },
+    { id: "photographer", name: "مصور الحفل", category: "media", priority: 2, daysBeforeEvent: 7, estimatedCost: { min: 800, max: 3000 } },
     
     // التوزيعات
-    { id: "favors", name: "توزيعات للضيوف", category: "gifts", isRequired: true, priority: 2, daysBeforeEvent: 5, estimatedCost: { min: 500, max: 2000 } },
-    { id: "thank_you_cards", name: "بطاقات شكر", category: "gifts", isRequired: false, priority: 3, daysBeforeEvent: 3, estimatedCost: { min: 100, max: 400 } },
+    { id: "favors", name: "توزيعات للضيوف", category: "gifts", priority: 2, daysBeforeEvent: 5, estimatedCost: { min: 500, max: 2000 } },
+    { id: "thank_you_cards", name: "بطاقات شكر", category: "gifts", priority: 3, daysBeforeEvent: 3, estimatedCost: { min: 100, max: 400 } },
     
     // الترفيه
-    { id: "games", name: "ألعاب ومسابقات", category: "entertainment", isRequired: false, priority: 3, daysBeforeEvent: 3, estimatedCost: { min: 200, max: 800 } },
-    { id: "gender_reveal", name: "لحظة الكشف عن الجنس (اختياري)", category: "entertainment", isRequired: false, priority: 3, daysBeforeEvent: 3, estimatedCost: { min: 200, max: 1000 } },
+    { id: "games", name: "ألعاب ومسابقات", category: "entertainment", priority: 3, daysBeforeEvent: 3, estimatedCost: { min: 200, max: 800 } },
+    { id: "gender_reveal", name: "لحظة الكشف عن الجنس (اختياري)", category: "entertainment", priority: 3, daysBeforeEvent: 3, estimatedCost: { min: 200, max: 1000 } },
   ],
   tips: [
     "اختر ثيم مناسب (أزرق للولد، وردي للبنت، أو ثيم محايد)",
@@ -254,47 +254,47 @@ export const kidsBirthday: EventTemplate = {
   planningDays: 14,
   tasks: [
     // المكان
-    { id: "venue_selection", name: "اختيار مكان الحفل", category: "venue", isRequired: true, priority: 1, daysBeforeEvent: 14, estimatedCost: { min: 500, max: 3000 }, notes: "منزل، استراحة، أو مكان ألعاب" },
+    { id: "venue_selection", name: "اختيار مكان الحفل", category: "venue", priority: 1, daysBeforeEvent: 14, estimatedCost: { min: 500, max: 3000 }, notes: "منزل، استراحة، أو مكان ألعاب" },
     
     // الثيم والديكور
-    { id: "theme_selection", name: "اختيار ثيم الحفل", category: "decor", isRequired: true, priority: 1, daysBeforeEvent: 14, estimatedCost: { min: 0, max: 0 }, notes: "شخصية كرتونية، أميرات، أبطال خارقين..." },
-    { id: "balloons", name: "بالونات", category: "decor", isRequired: true, priority: 1, daysBeforeEvent: 3, estimatedCost: { min: 300, max: 1500 } },
-    { id: "banner", name: "لافتة عيد الميلاد", category: "decor", isRequired: true, priority: 2, daysBeforeEvent: 3, estimatedCost: { min: 50, max: 300 } },
-    { id: "table_decor", name: "تزيين الطاولات", category: "decor", isRequired: true, priority: 2, daysBeforeEvent: 1, estimatedCost: { min: 200, max: 800 } },
-    { id: "backdrop", name: "خلفية التصوير", category: "decor", isRequired: false, priority: 3, daysBeforeEvent: 3, estimatedCost: { min: 200, max: 1000 } },
+    { id: "theme_selection", name: "اختيار ثيم الحفل", category: "decor", priority: 1, daysBeforeEvent: 14, estimatedCost: { min: 0, max: 0 }, notes: "شخصية كرتونية، أميرات، أبطال خارقين..." },
+    { id: "balloons", name: "بالونات", category: "decor", priority: 1, daysBeforeEvent: 3, estimatedCost: { min: 300, max: 1500 } },
+    { id: "banner", name: "لافتة عيد الميلاد", category: "decor", priority: 2, daysBeforeEvent: 3, estimatedCost: { min: 50, max: 300 } },
+    { id: "table_decor", name: "تزيين الطاولات", category: "decor", priority: 2, daysBeforeEvent: 1, estimatedCost: { min: 200, max: 800 } },
+    { id: "backdrop", name: "خلفية التصوير", category: "decor", priority: 3, daysBeforeEvent: 3, estimatedCost: { min: 200, max: 1000 } },
     
     // الكيكة والحلويات
-    { id: "birthday_cake", name: "كيكة عيد الميلاد", category: "catering", isRequired: true, priority: 1, daysBeforeEvent: 3, estimatedCost: { min: 200, max: 1000 } },
-    { id: "cupcakes", name: "كب كيك", category: "catering", isRequired: false, priority: 2, daysBeforeEvent: 3, estimatedCost: { min: 150, max: 500 } },
-    { id: "candy_bar", name: "طاولة الحلويات", category: "catering", isRequired: true, priority: 2, daysBeforeEvent: 3, estimatedCost: { min: 300, max: 1500 } },
-    { id: "popcorn_cotton", name: "فشار وغزل البنات", category: "catering", isRequired: false, priority: 3, daysBeforeEvent: 1, estimatedCost: { min: 100, max: 400 } },
+    { id: "birthday_cake", name: "كيكة عيد الميلاد", category: "catering", priority: 1, daysBeforeEvent: 3, estimatedCost: { min: 200, max: 1000 } },
+    { id: "cupcakes", name: "كب كيك", category: "catering", priority: 2, daysBeforeEvent: 3, estimatedCost: { min: 150, max: 500 } },
+    { id: "candy_bar", name: "طاولة الحلويات", category: "catering", priority: 2, daysBeforeEvent: 3, estimatedCost: { min: 300, max: 1500 } },
+    { id: "popcorn_cotton", name: "فشار وغزل البنات", category: "catering", priority: 3, daysBeforeEvent: 1, estimatedCost: { min: 100, max: 400 } },
     
     // الطعام
-    { id: "kids_food", name: "طعام الأطفال (بيتزا/برجر/ناجتس)", category: "catering", isRequired: true, priority: 1, daysBeforeEvent: 3, estimatedCost: { min: 500, max: 2000 } },
-    { id: "drinks", name: "عصائر ومشروبات", category: "catering", isRequired: true, priority: 1, daysBeforeEvent: 3, estimatedCost: { min: 200, max: 600 } },
-    { id: "adults_food", name: "طعام للكبار", category: "catering", isRequired: false, priority: 2, daysBeforeEvent: 3, estimatedCost: { min: 500, max: 2000 } },
+    { id: "kids_food", name: "طعام الأطفال (بيتزا/برجر/ناجتس)", category: "catering", priority: 1, daysBeforeEvent: 3, estimatedCost: { min: 500, max: 2000 } },
+    { id: "drinks", name: "عصائر ومشروبات", category: "catering", priority: 1, daysBeforeEvent: 3, estimatedCost: { min: 200, max: 600 } },
+    { id: "adults_food", name: "طعام للكبار", category: "catering", priority: 2, daysBeforeEvent: 3, estimatedCost: { min: 500, max: 2000 } },
     
     // الترفيه
-    { id: "entertainer", name: "مهرج/منشط حفلات", category: "entertainment", isRequired: false, priority: 2, daysBeforeEvent: 7, estimatedCost: { min: 500, max: 2000 } },
-    { id: "games", name: "ألعاب ومسابقات", category: "entertainment", isRequired: true, priority: 1, daysBeforeEvent: 3, estimatedCost: { min: 200, max: 800 } },
-    { id: "face_painting", name: "رسم على الوجوه", category: "entertainment", isRequired: false, priority: 3, daysBeforeEvent: 7, estimatedCost: { min: 300, max: 800 } },
-    { id: "bouncy_castle", name: "نطيطة/قلعة هوائية", category: "entertainment", isRequired: false, priority: 2, daysBeforeEvent: 7, estimatedCost: { min: 300, max: 1000 } },
-    { id: "pinata", name: "بينياتا", category: "entertainment", isRequired: false, priority: 3, daysBeforeEvent: 3, estimatedCost: { min: 100, max: 400 } },
+    { id: "entertainer", name: "مهرج/منشط حفلات", category: "entertainment", priority: 2, daysBeforeEvent: 7, estimatedCost: { min: 500, max: 2000 } },
+    { id: "games", name: "ألعاب ومسابقات", category: "entertainment", priority: 1, daysBeforeEvent: 3, estimatedCost: { min: 200, max: 800 } },
+    { id: "face_painting", name: "رسم على الوجوه", category: "entertainment", priority: 3, daysBeforeEvent: 7, estimatedCost: { min: 300, max: 800 } },
+    { id: "bouncy_castle", name: "نطيطة/قلعة هوائية", category: "entertainment", priority: 2, daysBeforeEvent: 7, estimatedCost: { min: 300, max: 1000 } },
+    { id: "pinata", name: "بينياتا", category: "entertainment", priority: 3, daysBeforeEvent: 3, estimatedCost: { min: 100, max: 400 } },
     
     // الدعوات
-    { id: "invitations", name: "بطاقات الدعوة", category: "logistics", isRequired: true, priority: 1, daysBeforeEvent: 10, estimatedCost: { min: 50, max: 300 } },
+    { id: "invitations", name: "بطاقات الدعوة", category: "logistics", priority: 1, daysBeforeEvent: 10, estimatedCost: { min: 50, max: 300 } },
     
     // التوزيعات
-    { id: "goodie_bags", name: "أكياس الهدايا للأطفال", category: "gifts", isRequired: true, priority: 2, daysBeforeEvent: 5, estimatedCost: { min: 300, max: 1500 } },
-    { id: "prizes", name: "جوائز المسابقات", category: "gifts", isRequired: true, priority: 2, daysBeforeEvent: 5, estimatedCost: { min: 200, max: 800 } },
+    { id: "goodie_bags", name: "أكياس الهدايا للأطفال", category: "gifts", priority: 2, daysBeforeEvent: 5, estimatedCost: { min: 300, max: 1500 } },
+    { id: "prizes", name: "جوائز المسابقات", category: "gifts", priority: 2, daysBeforeEvent: 5, estimatedCost: { min: 200, max: 800 } },
     
     // التصوير
-    { id: "photographer", name: "مصور", category: "media", isRequired: false, priority: 3, daysBeforeEvent: 7, estimatedCost: { min: 500, max: 2000 } },
+    { id: "photographer", name: "مصور", category: "media", priority: 3, daysBeforeEvent: 7, estimatedCost: { min: 500, max: 2000 } },
     
     // مستلزمات
-    { id: "party_supplies", name: "مستلزمات الحفل (صحون/أكواب/مناديل)", category: "supplies", isRequired: true, priority: 1, daysBeforeEvent: 5, estimatedCost: { min: 100, max: 500 } },
-    { id: "candles", name: "شموع عيد الميلاد", category: "supplies", isRequired: true, priority: 1, daysBeforeEvent: 3, estimatedCost: { min: 20, max: 100 } },
-    { id: "party_hats", name: "قبعات الحفل", category: "supplies", isRequired: false, priority: 3, daysBeforeEvent: 3, estimatedCost: { min: 50, max: 200 } },
+    { id: "party_supplies", name: "مستلزمات الحفل (صحون/أكواب/مناديل)", category: "supplies", priority: 1, daysBeforeEvent: 5, estimatedCost: { min: 100, max: 500 } },
+    { id: "candles", name: "شموع عيد الميلاد", category: "supplies", priority: 1, daysBeforeEvent: 3, estimatedCost: { min: 20, max: 100 } },
+    { id: "party_hats", name: "قبعات الحفل", category: "supplies", priority: 3, daysBeforeEvent: 3, estimatedCost: { min: 50, max: 200 } },
   ],
   tips: [
     "اختر ثيم يحبه الطفل",
@@ -318,15 +318,15 @@ export const adultBirthday: EventTemplate = {
   estimatedBudget: { min: 2000, max: 15000 },
   planningDays: 14,
   tasks: [
-    { id: "venue", name: "حجز المكان", category: "venue", isRequired: true, priority: 1, daysBeforeEvent: 14, estimatedCost: { min: 1000, max: 5000 } },
-    { id: "decor", name: "ديكور وبالونات", category: "decor", isRequired: true, priority: 2, daysBeforeEvent: 3, estimatedCost: { min: 500, max: 2000 } },
-    { id: "cake", name: "كيكة عيد الميلاد", category: "catering", isRequired: true, priority: 1, daysBeforeEvent: 3, estimatedCost: { min: 300, max: 1500 } },
-    { id: "dinner", name: "عشاء/بوفيه", category: "catering", isRequired: true, priority: 1, daysBeforeEvent: 7, estimatedCost: { min: 2000, max: 8000 } },
-    { id: "drinks", name: "مشروبات", category: "catering", isRequired: true, priority: 2, daysBeforeEvent: 3, estimatedCost: { min: 300, max: 1000 } },
-    { id: "music", name: "موسيقى/دي جي", category: "entertainment", isRequired: false, priority: 2, daysBeforeEvent: 7, estimatedCost: { min: 500, max: 3000 } },
-    { id: "photographer", name: "مصور", category: "media", isRequired: false, priority: 3, daysBeforeEvent: 7, estimatedCost: { min: 800, max: 3000 } },
-    { id: "invitations", name: "دعوات", category: "logistics", isRequired: true, priority: 1, daysBeforeEvent: 10, estimatedCost: { min: 100, max: 500 } },
-    { id: "surprise_element", name: "عنصر المفاجأة", category: "entertainment", isRequired: false, priority: 3, daysBeforeEvent: 3, estimatedCost: { min: 200, max: 2000 } },
+    { id: "venue", name: "حجز المكان", category: "venue", priority: 1, daysBeforeEvent: 14, estimatedCost: { min: 1000, max: 5000 } },
+    { id: "decor", name: "ديكور وبالونات", category: "decor", priority: 2, daysBeforeEvent: 3, estimatedCost: { min: 500, max: 2000 } },
+    { id: "cake", name: "كيكة عيد الميلاد", category: "catering", priority: 1, daysBeforeEvent: 3, estimatedCost: { min: 300, max: 1500 } },
+    { id: "dinner", name: "عشاء/بوفيه", category: "catering", priority: 1, daysBeforeEvent: 7, estimatedCost: { min: 2000, max: 8000 } },
+    { id: "drinks", name: "مشروبات", category: "catering", priority: 2, daysBeforeEvent: 3, estimatedCost: { min: 300, max: 1000 } },
+    { id: "music", name: "موسيقى/دي جي", category: "entertainment", priority: 2, daysBeforeEvent: 7, estimatedCost: { min: 500, max: 3000 } },
+    { id: "photographer", name: "مصور", category: "media", priority: 3, daysBeforeEvent: 7, estimatedCost: { min: 800, max: 3000 } },
+    { id: "invitations", name: "دعوات", category: "logistics", priority: 1, daysBeforeEvent: 10, estimatedCost: { min: 100, max: 500 } },
+    { id: "surprise_element", name: "عنصر المفاجأة", category: "entertainment", priority: 3, daysBeforeEvent: 3, estimatedCost: { min: 200, max: 2000 } },
   ]
 };
 
@@ -345,39 +345,39 @@ export const graduationParty: EventTemplate = {
   planningDays: 21,
   tasks: [
     // المكان
-    { id: "venue", name: "حجز المكان", category: "venue", isRequired: true, priority: 1, daysBeforeEvent: 21, estimatedCost: { min: 2000, max: 10000 } },
+    { id: "venue", name: "حجز المكان", category: "venue", priority: 1, daysBeforeEvent: 21, estimatedCost: { min: 2000, max: 10000 } },
     
     // الديكور
-    { id: "graduation_decor", name: "ديكور التخرج", category: "decor", isRequired: true, priority: 1, daysBeforeEvent: 7, estimatedCost: { min: 1000, max: 4000 } },
-    { id: "photo_corner", name: "ركن التصوير", category: "decor", isRequired: true, priority: 2, daysBeforeEvent: 3, estimatedCost: { min: 500, max: 2000 } },
-    { id: "balloons", name: "بالونات", category: "decor", isRequired: true, priority: 2, daysBeforeEvent: 1, estimatedCost: { min: 300, max: 1000 } },
-    { id: "banner", name: "لافتة التهنئة", category: "decor", isRequired: true, priority: 2, daysBeforeEvent: 3, estimatedCost: { min: 100, max: 500 } },
+    { id: "graduation_decor", name: "ديكور التخرج", category: "decor", priority: 1, daysBeforeEvent: 7, estimatedCost: { min: 1000, max: 4000 } },
+    { id: "photo_corner", name: "ركن التصوير", category: "decor", priority: 2, daysBeforeEvent: 3, estimatedCost: { min: 500, max: 2000 } },
+    { id: "balloons", name: "بالونات", category: "decor", priority: 2, daysBeforeEvent: 1, estimatedCost: { min: 300, max: 1000 } },
+    { id: "banner", name: "لافتة التهنئة", category: "decor", priority: 2, daysBeforeEvent: 3, estimatedCost: { min: 100, max: 500 } },
     
     // الضيافة
-    { id: "catering", name: "بوفيه الطعام", category: "catering", isRequired: true, priority: 1, daysBeforeEvent: 14, estimatedCost: { min: 3000, max: 12000 } },
-    { id: "graduation_cake", name: "كيكة التخرج", category: "catering", isRequired: true, priority: 1, daysBeforeEvent: 3, estimatedCost: { min: 300, max: 1500 } },
-    { id: "drinks", name: "مشروبات", category: "catering", isRequired: true, priority: 2, daysBeforeEvent: 3, estimatedCost: { min: 500, max: 1500 } },
-    { id: "coffee", name: "قهوة وشاي", category: "catering", isRequired: true, priority: 2, daysBeforeEvent: 3, estimatedCost: { min: 300, max: 800 } },
+    { id: "catering", name: "بوفيه الطعام", category: "catering", priority: 1, daysBeforeEvent: 14, estimatedCost: { min: 3000, max: 12000 } },
+    { id: "graduation_cake", name: "كيكة التخرج", category: "catering", priority: 1, daysBeforeEvent: 3, estimatedCost: { min: 300, max: 1500 } },
+    { id: "drinks", name: "مشروبات", category: "catering", priority: 2, daysBeforeEvent: 3, estimatedCost: { min: 500, max: 1500 } },
+    { id: "coffee", name: "قهوة وشاي", category: "catering", priority: 2, daysBeforeEvent: 3, estimatedCost: { min: 300, max: 800 } },
     
     // التصوير
-    { id: "photographer", name: "مصور", category: "media", isRequired: true, priority: 1, daysBeforeEvent: 14, estimatedCost: { min: 1000, max: 4000 } },
-    { id: "videographer", name: "مصور فيديو", category: "media", isRequired: false, priority: 2, daysBeforeEvent: 14, estimatedCost: { min: 1500, max: 5000 } },
+    { id: "photographer", name: "مصور", category: "media", priority: 1, daysBeforeEvent: 14, estimatedCost: { min: 1000, max: 4000 } },
+    { id: "videographer", name: "مصور فيديو", category: "media", priority: 2, daysBeforeEvent: 14, estimatedCost: { min: 1500, max: 5000 } },
     
     // الخريج
-    { id: "graduation_gown", name: "روب التخرج والقبعة", category: "graduate", isRequired: true, priority: 1, daysBeforeEvent: 7, estimatedCost: { min: 200, max: 500 } },
-    { id: "graduate_outfit", name: "ملابس الخريج", category: "graduate", isRequired: true, priority: 2, daysBeforeEvent: 7, estimatedCost: { min: 500, max: 2000 } },
-    { id: "sash", name: "وشاح التخرج", category: "graduate", isRequired: false, priority: 3, daysBeforeEvent: 7, estimatedCost: { min: 50, max: 200 } },
+    { id: "graduation_gown", name: "روب التخرج والقبعة", category: "graduate", priority: 1, daysBeforeEvent: 7, estimatedCost: { min: 200, max: 500 } },
+    { id: "graduate_outfit", name: "ملابس الخريج", category: "graduate", priority: 2, daysBeforeEvent: 7, estimatedCost: { min: 500, max: 2000 } },
+    { id: "sash", name: "وشاح التخرج", category: "graduate", priority: 3, daysBeforeEvent: 7, estimatedCost: { min: 50, max: 200 } },
     
     // الدعوات
-    { id: "invitations", name: "بطاقات الدعوة", category: "logistics", isRequired: true, priority: 1, daysBeforeEvent: 14, estimatedCost: { min: 200, max: 800 } },
-    { id: "thank_you_cards", name: "بطاقات شكر", category: "logistics", isRequired: false, priority: 3, daysBeforeEvent: 7, estimatedCost: { min: 100, max: 400 } },
+    { id: "invitations", name: "بطاقات الدعوة", category: "logistics", priority: 1, daysBeforeEvent: 14, estimatedCost: { min: 200, max: 800 } },
+    { id: "thank_you_cards", name: "بطاقات شكر", category: "logistics", priority: 3, daysBeforeEvent: 7, estimatedCost: { min: 100, max: 400 } },
     
     // التوزيعات
-    { id: "favors", name: "توزيعات للضيوف", category: "gifts", isRequired: false, priority: 3, daysBeforeEvent: 7, estimatedCost: { min: 500, max: 2000 } },
+    { id: "favors", name: "توزيعات للضيوف", category: "gifts", priority: 3, daysBeforeEvent: 7, estimatedCost: { min: 500, max: 2000 } },
     
     // الترفيه
-    { id: "slideshow", name: "عرض صور الذكريات", category: "entertainment", isRequired: false, priority: 2, daysBeforeEvent: 3, estimatedCost: { min: 0, max: 500 } },
-    { id: "speech", name: "كلمة الخريج/الأهل", category: "entertainment", isRequired: false, priority: 3, daysBeforeEvent: 1, estimatedCost: { min: 0, max: 0 } },
+    { id: "slideshow", name: "عرض صور الذكريات", category: "entertainment", priority: 2, daysBeforeEvent: 3, estimatedCost: { min: 0, max: 500 } },
+    { id: "speech", name: "كلمة الخريج/الأهل", category: "entertainment", priority: 3, daysBeforeEvent: 1, estimatedCost: { min: 0, max: 0 } },
   ],
   tips: [
     "جهز عرض صور لمراحل الدراسة",
@@ -400,19 +400,19 @@ export const quranKhatma: EventTemplate = {
   estimatedBudget: { min: 3000, max: 12000 },
   planningDays: 14,
   tasks: [
-    { id: "venue", name: "تحديد مكان الحفل", category: "venue", isRequired: true, priority: 1, daysBeforeEvent: 14, estimatedCost: { min: 1000, max: 5000 } },
-    { id: "quran_decor", name: "ديكور إسلامي", category: "decor", isRequired: true, priority: 2, daysBeforeEvent: 3, estimatedCost: { min: 500, max: 2000 } },
-    { id: "flowers", name: "تنسيقات زهور", category: "decor", isRequired: false, priority: 3, daysBeforeEvent: 1, estimatedCost: { min: 300, max: 1000 } },
-    { id: "catering", name: "ضيافة", category: "catering", isRequired: true, priority: 1, daysBeforeEvent: 7, estimatedCost: { min: 2000, max: 6000 } },
-    { id: "dates_coffee", name: "تمر وقهوة", category: "catering", isRequired: true, priority: 1, daysBeforeEvent: 3, estimatedCost: { min: 300, max: 800 } },
-    { id: "sweets", name: "حلويات", category: "catering", isRequired: true, priority: 2, daysBeforeEvent: 3, estimatedCost: { min: 500, max: 1500 } },
-    { id: "cake", name: "كيكة الختمة", category: "catering", isRequired: false, priority: 3, daysBeforeEvent: 3, estimatedCost: { min: 200, max: 800 } },
-    { id: "quran_gift", name: "مصحف هدية للحافظ", category: "gifts", isRequired: true, priority: 1, daysBeforeEvent: 7, estimatedCost: { min: 100, max: 500 } },
-    { id: "certificate", name: "شهادة إتمام الحفظ", category: "gifts", isRequired: false, priority: 2, daysBeforeEvent: 3, estimatedCost: { min: 50, max: 200 } },
-    { id: "favors", name: "توزيعات (مسابح/أذكار)", category: "gifts", isRequired: false, priority: 3, daysBeforeEvent: 5, estimatedCost: { min: 300, max: 1500 } },
-    { id: "photographer", name: "مصور", category: "media", isRequired: false, priority: 3, daysBeforeEvent: 7, estimatedCost: { min: 500, max: 2000 } },
-    { id: "recitation", name: "تلاوة من الحافظ", category: "program", isRequired: true, priority: 1, daysBeforeEvent: 1, estimatedCost: { min: 0, max: 0 } },
-    { id: "dua", name: "دعاء الختم", category: "program", isRequired: true, priority: 1, daysBeforeEvent: 1, estimatedCost: { min: 0, max: 0 } },
+    { id: "venue", name: "تحديد مكان الحفل", category: "venue", priority: 1, daysBeforeEvent: 14, estimatedCost: { min: 1000, max: 5000 } },
+    { id: "quran_decor", name: "ديكور إسلامي", category: "decor", priority: 2, daysBeforeEvent: 3, estimatedCost: { min: 500, max: 2000 } },
+    { id: "flowers", name: "تنسيقات زهور", category: "decor", priority: 3, daysBeforeEvent: 1, estimatedCost: { min: 300, max: 1000 } },
+    { id: "catering", name: "ضيافة", category: "catering", priority: 1, daysBeforeEvent: 7, estimatedCost: { min: 2000, max: 6000 } },
+    { id: "dates_coffee", name: "تمر وقهوة", category: "catering", priority: 1, daysBeforeEvent: 3, estimatedCost: { min: 300, max: 800 } },
+    { id: "sweets", name: "حلويات", category: "catering", priority: 2, daysBeforeEvent: 3, estimatedCost: { min: 500, max: 1500 } },
+    { id: "cake", name: "كيكة الختمة", category: "catering", priority: 3, daysBeforeEvent: 3, estimatedCost: { min: 200, max: 800 } },
+    { id: "quran_gift", name: "مصحف هدية للحافظ", category: "gifts", priority: 1, daysBeforeEvent: 7, estimatedCost: { min: 100, max: 500 } },
+    { id: "certificate", name: "شهادة إتمام الحفظ", category: "gifts", priority: 2, daysBeforeEvent: 3, estimatedCost: { min: 50, max: 200 } },
+    { id: "favors", name: "توزيعات (مسابح/أذكار)", category: "gifts", priority: 3, daysBeforeEvent: 5, estimatedCost: { min: 300, max: 1500 } },
+    { id: "photographer", name: "مصور", category: "media", priority: 3, daysBeforeEvent: 7, estimatedCost: { min: 500, max: 2000 } },
+    { id: "recitation", name: "تلاوة من الحافظ", category: "program", priority: 1, daysBeforeEvent: 1, estimatedCost: { min: 0, max: 0 } },
+    { id: "dua", name: "دعاء الختم", category: "program", priority: 1, daysBeforeEvent: 1, estimatedCost: { min: 0, max: 0 } },
   ]
 };
 
@@ -430,19 +430,19 @@ export const aqeeqah: EventTemplate = {
   estimatedBudget: { min: 5000, max: 20000 },
   planningDays: 7,
   tasks: [
-    { id: "sheep_purchase", name: "شراء الذبيحة", category: "religious", isRequired: true, priority: 1, daysBeforeEvent: 3, estimatedCost: { min: 1500, max: 4000 }, notes: "شاتان للولد، شاة للبنت" },
-    { id: "slaughter", name: "الذبح", category: "religious", isRequired: true, priority: 1, daysBeforeEvent: 1, estimatedCost: { min: 100, max: 300 } },
-    { id: "meat_distribution", name: "توزيع اللحم", category: "religious", isRequired: true, priority: 1, daysBeforeEvent: 1, estimatedCost: { min: 0, max: 200 } },
-    { id: "venue", name: "مكان الحفل", category: "venue", isRequired: true, priority: 1, daysBeforeEvent: 7, estimatedCost: { min: 1000, max: 5000 } },
-    { id: "catering", name: "طبخ وتقديم الطعام", category: "catering", isRequired: true, priority: 1, daysBeforeEvent: 1, estimatedCost: { min: 2000, max: 8000 } },
-    { id: "rice_dish", name: "طبق الأرز واللحم", category: "catering", isRequired: true, priority: 1, daysBeforeEvent: 1, estimatedCost: { min: 500, max: 2000 } },
-    { id: "sides", name: "أطباق جانبية", category: "catering", isRequired: true, priority: 2, daysBeforeEvent: 1, estimatedCost: { min: 500, max: 1500 } },
-    { id: "sweets", name: "حلويات", category: "catering", isRequired: true, priority: 2, daysBeforeEvent: 1, estimatedCost: { min: 500, max: 1500 } },
-    { id: "dates_coffee", name: "تمر وقهوة", category: "catering", isRequired: true, priority: 1, daysBeforeEvent: 1, estimatedCost: { min: 300, max: 800 } },
-    { id: "decor", name: "ديكور بسيط", category: "decor", isRequired: false, priority: 3, daysBeforeEvent: 1, estimatedCost: { min: 300, max: 1000 } },
-    { id: "favors", name: "توزيعات", category: "gifts", isRequired: false, priority: 3, daysBeforeEvent: 3, estimatedCost: { min: 300, max: 1500 } },
-    { id: "hair_shaving", name: "حلق شعر المولود", category: "religious", isRequired: false, priority: 2, daysBeforeEvent: 1, estimatedCost: { min: 0, max: 100 } },
-    { id: "charity", name: "صدقة بوزن الشعر فضة", category: "religious", isRequired: false, priority: 3, daysBeforeEvent: 1, estimatedCost: { min: 50, max: 200 } },
+    { id: "sheep_purchase", name: "شراء الذبيحة", category: "religious", priority: 1, daysBeforeEvent: 3, estimatedCost: { min: 1500, max: 4000 }, notes: "شاتان للولد، شاة للبنت" },
+    { id: "slaughter", name: "الذبح", category: "religious", priority: 1, daysBeforeEvent: 1, estimatedCost: { min: 100, max: 300 } },
+    { id: "meat_distribution", name: "توزيع اللحم", category: "religious", priority: 1, daysBeforeEvent: 1, estimatedCost: { min: 0, max: 200 } },
+    { id: "venue", name: "مكان الحفل", category: "venue", priority: 1, daysBeforeEvent: 7, estimatedCost: { min: 1000, max: 5000 } },
+    { id: "catering", name: "طبخ وتقديم الطعام", category: "catering", priority: 1, daysBeforeEvent: 1, estimatedCost: { min: 2000, max: 8000 } },
+    { id: "rice_dish", name: "طبق الأرز واللحم", category: "catering", priority: 1, daysBeforeEvent: 1, estimatedCost: { min: 500, max: 2000 } },
+    { id: "sides", name: "أطباق جانبية", category: "catering", priority: 2, daysBeforeEvent: 1, estimatedCost: { min: 500, max: 1500 } },
+    { id: "sweets", name: "حلويات", category: "catering", priority: 2, daysBeforeEvent: 1, estimatedCost: { min: 500, max: 1500 } },
+    { id: "dates_coffee", name: "تمر وقهوة", category: "catering", priority: 1, daysBeforeEvent: 1, estimatedCost: { min: 300, max: 800 } },
+    { id: "decor", name: "ديكور بسيط", category: "decor", priority: 3, daysBeforeEvent: 1, estimatedCost: { min: 300, max: 1000 } },
+    { id: "favors", name: "توزيعات", category: "gifts", priority: 3, daysBeforeEvent: 3, estimatedCost: { min: 300, max: 1500 } },
+    { id: "hair_shaving", name: "حلق شعر المولود", category: "religious", priority: 2, daysBeforeEvent: 1, estimatedCost: { min: 0, max: 100 } },
+    { id: "charity", name: "صدقة بوزن الشعر فضة", category: "religious", priority: 3, daysBeforeEvent: 1, estimatedCost: { min: 50, max: 200 } },
   ]
 };
 
@@ -460,20 +460,20 @@ export const condolenceCeremony: EventTemplate = {
   estimatedBudget: { min: 5000, max: 30000 },
   planningDays: 3,
   tasks: [
-    { id: "venue", name: "تجهيز مكان العزاء", category: "venue", isRequired: true, priority: 1, daysBeforeEvent: 1, estimatedCost: { min: 2000, max: 10000 } },
-    { id: "tent", name: "خيمة/سرادق (إذا لزم)", category: "venue", isRequired: false, priority: 1, daysBeforeEvent: 1, estimatedCost: { min: 2000, max: 8000 } },
-    { id: "seating", name: "كراسي وجلسات", category: "venue", isRequired: true, priority: 1, daysBeforeEvent: 1, estimatedCost: { min: 1000, max: 5000 } },
-    { id: "cooling_heating", name: "تكييف/تدفئة", category: "venue", isRequired: true, priority: 1, daysBeforeEvent: 1, estimatedCost: { min: 500, max: 2000 } },
-    { id: "coffee_arabic", name: "القهوة العربية", category: "catering", isRequired: true, priority: 1, daysBeforeEvent: 1, estimatedCost: { min: 500, max: 2000 } },
-    { id: "dates", name: "التمر", category: "catering", isRequired: true, priority: 1, daysBeforeEvent: 1, estimatedCost: { min: 200, max: 800 } },
-    { id: "water", name: "مياه", category: "catering", isRequired: true, priority: 1, daysBeforeEvent: 1, estimatedCost: { min: 100, max: 400 } },
-    { id: "tea", name: "شاي", category: "catering", isRequired: true, priority: 2, daysBeforeEvent: 1, estimatedCost: { min: 200, max: 600 } },
-    { id: "lunch_dinner", name: "وجبات للمعزين (اختياري)", category: "catering", isRequired: false, priority: 2, daysBeforeEvent: 1, estimatedCost: { min: 3000, max: 15000 } },
-    { id: "quran_readers", name: "قراء قرآن", category: "religious", isRequired: false, priority: 2, daysBeforeEvent: 1, estimatedCost: { min: 500, max: 2000 } },
-    { id: "announcement", name: "إعلان الوفاة", category: "logistics", isRequired: true, priority: 1, daysBeforeEvent: 1, estimatedCost: { min: 0, max: 500 } },
-    { id: "guest_book", name: "سجل المعزين", category: "logistics", isRequired: false, priority: 3, daysBeforeEvent: 1, estimatedCost: { min: 50, max: 200 } },
-    { id: "parking", name: "تنظيم المواقف", category: "logistics", isRequired: true, priority: 2, daysBeforeEvent: 1, estimatedCost: { min: 0, max: 500 } },
-    { id: "helpers", name: "مساعدين للخدمة", category: "logistics", isRequired: true, priority: 1, daysBeforeEvent: 1, estimatedCost: { min: 500, max: 2000 } },
+    { id: "venue", name: "تجهيز مكان العزاء", category: "venue", priority: 1, daysBeforeEvent: 1, estimatedCost: { min: 2000, max: 10000 } },
+    { id: "tent", name: "خيمة/سرادق (إذا لزم)", category: "venue", priority: 1, daysBeforeEvent: 1, estimatedCost: { min: 2000, max: 8000 } },
+    { id: "seating", name: "كراسي وجلسات", category: "venue", priority: 1, daysBeforeEvent: 1, estimatedCost: { min: 1000, max: 5000 } },
+    { id: "cooling_heating", name: "تكييف/تدفئة", category: "venue", priority: 1, daysBeforeEvent: 1, estimatedCost: { min: 500, max: 2000 } },
+    { id: "coffee_arabic", name: "القهوة العربية", category: "catering", priority: 1, daysBeforeEvent: 1, estimatedCost: { min: 500, max: 2000 } },
+    { id: "dates", name: "التمر", category: "catering", priority: 1, daysBeforeEvent: 1, estimatedCost: { min: 200, max: 800 } },
+    { id: "water", name: "مياه", category: "catering", priority: 1, daysBeforeEvent: 1, estimatedCost: { min: 100, max: 400 } },
+    { id: "tea", name: "شاي", category: "catering", priority: 2, daysBeforeEvent: 1, estimatedCost: { min: 200, max: 600 } },
+    { id: "lunch_dinner", name: "وجبات للمعزين (اختياري)", category: "catering", priority: 2, daysBeforeEvent: 1, estimatedCost: { min: 3000, max: 15000 } },
+    { id: "quran_readers", name: "قراء قرآن", category: "religious", priority: 2, daysBeforeEvent: 1, estimatedCost: { min: 500, max: 2000 } },
+    { id: "announcement", name: "إعلان الوفاة", category: "logistics", priority: 1, daysBeforeEvent: 1, estimatedCost: { min: 0, max: 500 } },
+    { id: "guest_book", name: "سجل المعزين", category: "logistics", priority: 3, daysBeforeEvent: 1, estimatedCost: { min: 50, max: 200 } },
+    { id: "parking", name: "تنظيم المواقف", category: "logistics", priority: 2, daysBeforeEvent: 1, estimatedCost: { min: 0, max: 500 } },
+    { id: "helpers", name: "مساعدين للخدمة", category: "logistics", priority: 1, daysBeforeEvent: 1, estimatedCost: { min: 500, max: 2000 } },
   ],
   tips: [
     "تأكد من وجود مكان منفصل للنساء",
@@ -496,20 +496,20 @@ export const retirementParty: EventTemplate = {
   estimatedBudget: { min: 5000, max: 20000 },
   planningDays: 21,
   tasks: [
-    { id: "venue", name: "حجز المكان", category: "venue", isRequired: true, priority: 1, daysBeforeEvent: 21, estimatedCost: { min: 2000, max: 8000 } },
-    { id: "decor", name: "ديكور الحفل", category: "decor", isRequired: true, priority: 2, daysBeforeEvent: 7, estimatedCost: { min: 1000, max: 4000 } },
-    { id: "photo_display", name: "عرض صور المسيرة المهنية", category: "decor", isRequired: true, priority: 2, daysBeforeEvent: 7, estimatedCost: { min: 300, max: 1500 } },
-    { id: "catering", name: "عشاء/غداء", category: "catering", isRequired: true, priority: 1, daysBeforeEvent: 14, estimatedCost: { min: 3000, max: 10000 } },
-    { id: "cake", name: "كيكة التقاعد", category: "catering", isRequired: true, priority: 2, daysBeforeEvent: 3, estimatedCost: { min: 300, max: 1000 } },
-    { id: "coffee", name: "قهوة وشاي", category: "catering", isRequired: true, priority: 2, daysBeforeEvent: 3, estimatedCost: { min: 300, max: 800 } },
-    { id: "retirement_gift", name: "هدية التقاعد", category: "gifts", isRequired: true, priority: 1, daysBeforeEvent: 7, estimatedCost: { min: 1000, max: 10000 } },
-    { id: "certificate", name: "شهادة تقدير", category: "gifts", isRequired: true, priority: 1, daysBeforeEvent: 7, estimatedCost: { min: 100, max: 500 } },
-    { id: "shield", name: "درع تكريمي", category: "gifts", isRequired: false, priority: 2, daysBeforeEvent: 7, estimatedCost: { min: 200, max: 1000 } },
-    { id: "speeches", name: "كلمات وخطابات", category: "program", isRequired: true, priority: 1, daysBeforeEvent: 3, estimatedCost: { min: 0, max: 0 } },
-    { id: "video_tribute", name: "فيديو تكريمي", category: "media", isRequired: false, priority: 2, daysBeforeEvent: 7, estimatedCost: { min: 500, max: 3000 } },
-    { id: "photographer", name: "مصور", category: "media", isRequired: true, priority: 2, daysBeforeEvent: 14, estimatedCost: { min: 1000, max: 3000 } },
-    { id: "invitations", name: "دعوات", category: "logistics", isRequired: true, priority: 1, daysBeforeEvent: 14, estimatedCost: { min: 200, max: 800 } },
-    { id: "guest_book", name: "سجل التوقيعات والرسائل", category: "logistics", isRequired: false, priority: 3, daysBeforeEvent: 7, estimatedCost: { min: 100, max: 300 } },
+    { id: "venue", name: "حجز المكان", category: "venue", priority: 1, daysBeforeEvent: 21, estimatedCost: { min: 2000, max: 8000 } },
+    { id: "decor", name: "ديكور الحفل", category: "decor", priority: 2, daysBeforeEvent: 7, estimatedCost: { min: 1000, max: 4000 } },
+    { id: "photo_display", name: "عرض صور المسيرة المهنية", category: "decor", priority: 2, daysBeforeEvent: 7, estimatedCost: { min: 300, max: 1500 } },
+    { id: "catering", name: "عشاء/غداء", category: "catering", priority: 1, daysBeforeEvent: 14, estimatedCost: { min: 3000, max: 10000 } },
+    { id: "cake", name: "كيكة التقاعد", category: "catering", priority: 2, daysBeforeEvent: 3, estimatedCost: { min: 300, max: 1000 } },
+    { id: "coffee", name: "قهوة وشاي", category: "catering", priority: 2, daysBeforeEvent: 3, estimatedCost: { min: 300, max: 800 } },
+    { id: "retirement_gift", name: "هدية التقاعد", category: "gifts", priority: 1, daysBeforeEvent: 7, estimatedCost: { min: 1000, max: 10000 } },
+    { id: "certificate", name: "شهادة تقدير", category: "gifts", priority: 1, daysBeforeEvent: 7, estimatedCost: { min: 100, max: 500 } },
+    { id: "shield", name: "درع تكريمي", category: "gifts", priority: 2, daysBeforeEvent: 7, estimatedCost: { min: 200, max: 1000 } },
+    { id: "speeches", name: "كلمات وخطابات", category: "program", priority: 1, daysBeforeEvent: 3, estimatedCost: { min: 0, max: 0 } },
+    { id: "video_tribute", name: "فيديو تكريمي", category: "media", priority: 2, daysBeforeEvent: 7, estimatedCost: { min: 500, max: 3000 } },
+    { id: "photographer", name: "مصور", category: "media", priority: 2, daysBeforeEvent: 14, estimatedCost: { min: 1000, max: 3000 } },
+    { id: "invitations", name: "دعوات", category: "logistics", priority: 1, daysBeforeEvent: 14, estimatedCost: { min: 200, max: 800 } },
+    { id: "guest_book", name: "سجل التوقيعات والرسائل", category: "logistics", priority: 3, daysBeforeEvent: 7, estimatedCost: { min: 100, max: 300 } },
   ]
 };
 

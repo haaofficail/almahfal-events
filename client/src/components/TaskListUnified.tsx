@@ -57,7 +57,7 @@ export interface UnifiedTask {
   category: string;
   estimatedCost?: number | { min: number; max: number };
   status?: "pending" | "in_progress" | "completed";
-  isRequired?: boolean;
+
   isSelected?: boolean;
   notes?: string;
   daysBeforeEvent?: number;
@@ -67,7 +67,7 @@ interface TaskListUnifiedProps {
   tasks: UnifiedTask[];
   mode: "select" | "manage"; // select = اختيار المهام، manage = إدارة المهام
   selectedTasks?: Set<string | number>;
-  onToggleTask?: (taskId: string | number, isRequired?: boolean) => void;
+  onToggleTask?: (taskId: string | number) => void;
   onEditTask?: (task: UnifiedTask) => void;
   onDeleteTask?: (taskId: string | number) => void;
   onCompleteTask?: (taskId: string | number) => void;
@@ -201,17 +201,16 @@ export default function TaskListUnified({
                       <button
                         onClick={() => {
                           if (mode === "select" && onToggleTask) {
-                            onToggleTask(task.id, task.isRequired);
+                            onToggleTask(task.id);
                           } else if (mode === "manage" && onCompleteTask && !isCompleted) {
                             onCompleteTask(task.id);
                           }
                         }}
-                        disabled={task.isRequired && mode === "select"}
                         className={`w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 transition-all ${
                           isCompleted || (mode === "select" && isSelected)
                             ? "bg-[#8B1538] text-white"
                             : "border-2 border-gray-300 hover:border-[#8B1538]"
-                        } ${task.isRequired && mode === "select" ? "cursor-not-allowed opacity-50" : ""}`}
+                        }`}
                       >
                         {(isCompleted || (mode === "select" && isSelected)) && <Check className="w-3 h-3" />}
                       </button>
@@ -222,11 +221,6 @@ export default function TaskListUnified({
                           <span className={`font-medium text-sm ${isCompleted ? "line-through text-gray-400" : ""}`}>
                             {task.name}
                           </span>
-                          {task.isRequired && (
-                            <span className="text-[10px] px-1.5 py-0.5 bg-red-100 text-red-600 rounded">
-                              إلزامي
-                            </span>
-                          )}
                         </div>
                         {showCost && taskCost > 0 && (
                           <span className="text-xs text-[#8B1538]">
@@ -256,7 +250,7 @@ export default function TaskListUnified({
                               <Edit2 className="w-4 h-4" />
                             </button>
                           )}
-                          {onDeleteTask && !task.isRequired && (
+                          {onDeleteTask && (
                             <button
                               onClick={() => onDeleteTask(task.id)}
                               className="p-1.5 rounded-lg hover:bg-red-50 text-gray-400 hover:text-red-500 transition-colors"
@@ -283,7 +277,7 @@ export default function TaskListUnified({
                               <Edit2 className="w-4 h-4" />
                             </button>
                           )}
-                          {onDeleteTask && !task.isRequired && (
+                          {onDeleteTask && (
                             <button
                               onClick={(e) => {
                                 e.stopPropagation();

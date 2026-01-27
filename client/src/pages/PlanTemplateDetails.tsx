@@ -90,11 +90,11 @@ export default function PlanTemplateDetails() {
         setEventName(parsed.name);
         // لا نعين ميزانية افتراضية - العميل يختار بنفسه
         setBudget(0);
-        // تحديد جميع المهام الإلزامية افتراضياً
-        const requiredTasks = new Set<string>(
-          parsed.tasks.filter((t: TemplateTask) => t.isRequired).map((t: TemplateTask) => t.id)
+        // تحديد جميع المهام افتراضياً
+        const allTasks = new Set<string>(
+          parsed.tasks.map((t: TemplateTask) => t.id)
         );
-        setSelectedTasks(requiredTasks);
+        setSelectedTasks(allTasks);
         // توسيع جميع الفئات
         const categories = new Set<string>(parsed.tasks.map((t: TemplateTask) => t.category));
         // تهيئة التكاليف
@@ -213,8 +213,7 @@ export default function PlanTemplateDetails() {
   }, [template, selectedTasks, customTaskCosts]);
 
   // تبديل اختيار مهمة
-  const toggleTask = (taskId: string, isRequired: boolean) => {
-    if (isRequired) return; // لا يمكن إلغاء المهام الإلزامية
+  const toggleTask = (taskId: string) => {
     setSelectedTasks(prev => {
       const newSet = new Set(prev);
       if (newSet.has(taskId)) {
@@ -259,7 +258,6 @@ export default function PlanTemplateDetails() {
         id: task.id,
         name: task.name,
         category: task.category,
-        isRequired: task.isRequired,
         daysBeforeEvent: task.daysBeforeEvent,
         estimatedCost: customTaskCosts[task.id] || task.estimatedCost?.min || 0,
         notes: task.notes,
@@ -303,7 +301,6 @@ export default function PlanTemplateDetails() {
       id: `custom-${Date.now()}`,
       name: newTaskName.trim(),
       category: newTaskCategory,
-      isRequired: false,
       priority: 2,
       daysBeforeEvent: 7,
       estimatedCost: { min: newTaskCost, max: newTaskCost },
@@ -616,13 +613,12 @@ export default function PlanTemplateDetails() {
                 name: task.name,
                 category: task.category,
                 estimatedCost: customTaskCosts[task.id] || task.estimatedCost?.min || 0,
-                isRequired: task.isRequired,
                 notes: task.notes,
                 daysBeforeEvent: task.daysBeforeEvent,
               }))}
             mode="select"
             selectedTasks={selectedTasks}
-            onToggleTask={(taskId, isRequired) => toggleTask(String(taskId), isRequired || false)}
+            onToggleTask={(taskId) => toggleTask(String(taskId))}
             onEditTask={(task) => {
               const originalTask = [...template.tasks, ...customTasks].find(t => t.id === task.id);
               if (originalTask) handleOpenEditTask(originalTask);

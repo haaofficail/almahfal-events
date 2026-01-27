@@ -6,7 +6,6 @@ export interface TemplateTask {
   id: string;
   name: string;
   category: string;
-  isRequired: boolean;
   priority: 1 | 2 | 3; // 1 = أساسي، 2 = مهم، 3 = اختياري
   daysBeforeEvent: number;
   estimatedCost: {

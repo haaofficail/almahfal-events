@@ -85,7 +85,6 @@ export const tasksRouter = router({
         id: z.string(),
         name: z.string(),
         category: z.string(),
-        isRequired: z.boolean(),
         daysBeforeEvent: z.number(),
         estimatedCost: z.number().optional(),
         notes: z.string().optional(),

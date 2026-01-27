@@ -1,11 +1,28 @@
+import { useState } from "react";
 import { Link } from "wouter";
 import { trpc } from "@/lib/trpc";
 import { Button } from "@/components/ui/button";
 import { 
   Plus, Calendar, ChevronLeft, Sparkles, CheckCircle2,
-  Home, ShoppingBag, User, Bell
+  Home, ShoppingBag, User, Bell, Trash2, Clock, PartyPopper,
+  AlertCircle, MoreVertical
 } from "lucide-react";
-import { toArabicNumber, formatNumberArabic, formatDaysLeftArabic, formatTaskCountArabic } from "@/lib/arabicNumbers";
+import { toArabicNumber, formatTaskCountArabic } from "@/lib/arabicNumbers";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { toast } from "sonner";
 
 // دالة لتحديد لون الإنجاز
 function getProgressColor(progress: number) {
@@ -15,7 +32,49 @@ function getProgressColor(progress: number) {
 }
 
 export default function ClientDashboard() {
-  const { data: events, isLoading } = trpc.tasks.getMyEvents.useQuery();
+  const { data: events, isLoading, refetch } = trpc.tasks.getMyEvents.useQuery();
+  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
+  const [eventToDelete, setEventToDelete] = useState<{ id: number; name: string } | null>(null);
+  const [activeTab, setActiveTab] = useState<"upcoming" | "past">("upcoming");
+
+  const deleteEventMutation = trpc.tasks.deleteEvent.useMutation({
+    onSuccess: () => {
+      toast.success("تم حذف المناسبة بنجاح");
+      refetch();
+      setDeleteDialogOpen(false);
+      setEventToDelete(null);
+    },
+    onError: (error) => {
+      toast.error(error.message || "حدث خطأ أثناء حذف المناسبة");
+    },
+  });
+
+  const handleDeleteClick = (e: React.MouseEvent, event: { id: number; name: string }) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setEventToDelete(event);
+    setDeleteDialogOpen(true);
+  };
+
+  const confirmDelete = () => {
+    if (eventToDelete) {
+      deleteEventMutation.mutate({ eventId: eventToDelete.id });
+    }
+  };
+
+  // تقسيم المناسبات إلى قادمة ومنتهية
+  const now = new Date();
+  const upcomingEvents = events?.filter(event => {
+    if (!event.eventDate) return true; // المناسبات بدون تاريخ تعتبر قادمة
+    return new Date(event.eventDate) >= now;
+  }) || [];
+  
+  const pastEvents = events?.filter(event => {
+    if (!event.eventDate) return false;
+    return new Date(event.eventDate) < now;
+  }) || [];
+
+  const displayedEvents = activeTab === "upcoming" ? upcomingEvents : pastEvents;
 
   if (isLoading) {
     return (
@@ -108,13 +167,6 @@ export default function ClientDashboard() {
       </header>
 
       <div className="px-5 py-6">
-        {/* نص توضيحي */}
-        <div className="mb-6">
-          <p className="text-[#666] text-sm leading-relaxed">
-            هنا تجد جميع مناسباتك التي أنشأتها. يمكنك متابعة تقدم كل مناسبة وإدارة المهام المتعلقة بها.
-          </p>
-        </div>
-
         {/* زر إنشاء مناسبة جديدة */}
         <Link href="/plan">
           <Button className="w-full py-6 mb-6 rounded-2xl text-lg gap-2 bg-[#8B1538] hover:bg-[#6D102C] shadow-lg shadow-[#8B1538]/20" size="lg">
@@ -122,10 +174,34 @@ export default function ClientDashboard() {
             مناسبة جديدة
           </Button>
         </Link>
-        
-        <p className="text-xs text-[#999] text-center mb-6">
-          اضغط هنا لإنشاء مناسبة جديدة وبدء التخطيط لها
-        </p>
+
+        {/* تبويبات التقسيم */}
+        {events && events.length > 0 && (
+          <div className="flex gap-2 mb-6 bg-white rounded-2xl p-1.5 shadow-sm">
+            <button
+              onClick={() => setActiveTab("upcoming")}
+              className={`flex-1 py-3 px-4 rounded-xl text-sm font-medium transition-all flex items-center justify-center gap-2 ${
+                activeTab === "upcoming"
+                  ? "bg-[#8B1538] text-white shadow-md"
+                  : "text-[#666] hover:bg-[#F5F5F5]"
+              }`}
+            >
+              <Clock className="w-4 h-4" />
+              القادمة ({toArabicNumber(upcomingEvents.length)})
+            </button>
+            <button
+              onClick={() => setActiveTab("past")}
+              className={`flex-1 py-3 px-4 rounded-xl text-sm font-medium transition-all flex items-center justify-center gap-2 ${
+                activeTab === "past"
+                  ? "bg-[#8B1538] text-white shadow-md"
+                  : "text-[#666] hover:bg-[#F5F5F5]"
+              }`}
+            >
+              <PartyPopper className="w-4 h-4" />
+              المنتهية ({toArabicNumber(pastEvents.length)})
+            </button>
+          </div>
+        )}
 
         {/* قائمة المناسبات */}
         {!events || events.length === 0 ? (
@@ -147,13 +223,35 @@ export default function ClientDashboard() {
               </Button>
             </Link>
           </div>
+        ) : displayedEvents.length === 0 ? (
+          <div className="text-center py-12">
+            <div className="w-20 h-20 bg-[#F5F5F5] rounded-full flex items-center justify-center mx-auto mb-4">
+              {activeTab === "upcoming" ? (
+                <Clock className="w-10 h-10 text-[#CCC]" />
+              ) : (
+                <PartyPopper className="w-10 h-10 text-[#CCC]" />
+              )}
+            </div>
+            <h3 className="text-lg font-bold mb-2 text-[#1A1A1A]">
+              {activeTab === "upcoming" ? "لا توجد مناسبات قادمة" : "لا توجد مناسبات منتهية"}
+            </h3>
+            <p className="text-sm text-[#666]">
+              {activeTab === "upcoming" 
+                ? "أنشئ مناسبة جديدة للبدء في التخطيط"
+                : "ستظهر هنا المناسبات التي انتهى موعدها"
+              }
+            </p>
+          </div>
         ) : (
           <div className="space-y-4">
             <p className="text-xs text-[#999] mb-2">
-              لديك {toArabicNumber(events.length)} مناسبة. اضغط على أي مناسبة لعرض التفاصيل وإدارة المهام.
+              {activeTab === "upcoming" 
+                ? `لديك ${toArabicNumber(upcomingEvents.length)} مناسبة قادمة`
+                : `لديك ${toArabicNumber(pastEvents.length)} مناسبة منتهية`
+              }
             </p>
             
-            {events.map((event) => {
+            {displayedEvents.map((event) => {
               // حساب نسبة الإنجاز
               const totalTasks = event.stats?.totalTasks || 0;
               const completedTasks = event.stats?.completedTasks || 0;
@@ -165,81 +263,165 @@ export default function ClientDashboard() {
                 ? Math.ceil((new Date(event.eventDate).getTime() - Date.now()) / (1000 * 60 * 60 * 24))
                 : null;
 
+              const isPast = daysLeft !== null && daysLeft < 0;
+
               return (
-                <Link key={event.id} href={`/events/${event.id}`}>
-                  <div className="bg-white rounded-2xl p-5 shadow-sm hover:shadow-md transition-all cursor-pointer group">
-                    <div className="flex items-center justify-between mb-4">
-                      <div className="flex items-center gap-4">
-                        {/* دائرة التقدم */}
-                        <div className={`
-                          w-14 h-14 rounded-full flex items-center justify-center
-                          ${colors.bg}
-                        `}>
-                          {progress === 100 ? (
-                            <CheckCircle2 className="w-7 h-7 text-green-600" />
-                          ) : (
-                            <span className={`text-lg font-bold ${colors.text}`}>{toArabicNumber(progress)}٪</span>
-                          )}
-                        </div>
-                        
-                        {/* اسم المناسبة */}
-                        <div>
-                          <h3 className="font-bold text-lg text-[#1A1A1A]">{event.name}</h3>
-                          <p className="text-sm text-[#666]">
-                            {formatTaskCountArabic(completedTasks, totalTasks)} مكتملة
-                          </p>
-                        </div>
-                      </div>
-
-                      {/* الأيام المتبقية والسهم */}
-                      <div className="flex items-center gap-3">
-                        {daysLeft !== null && daysLeft > 0 && (
-                          <div className="text-left">
-                            <p className="text-2xl font-bold text-[#8B1538]">{toArabicNumber(daysLeft)}</p>
-                            <p className="text-xs text-[#999]">يوم متبقي</p>
+                <div key={event.id} className="relative">
+                  <Link href={`/events/${event.id}`}>
+                    <div className={`bg-white rounded-2xl p-5 shadow-sm hover:shadow-md transition-all cursor-pointer group ${isPast ? 'opacity-75' : ''}`}>
+                      <div className="flex items-center justify-between mb-4">
+                        <div className="flex items-center gap-4">
+                          {/* دائرة التقدم */}
+                          <div className={`
+                            w-14 h-14 rounded-full flex items-center justify-center
+                            ${colors.bg}
+                          `}>
+                            {progress === 100 ? (
+                              <CheckCircle2 className="w-7 h-7 text-green-600" />
+                            ) : (
+                              <span className={`text-lg font-bold ${colors.text}`}>{toArabicNumber(progress)}٪</span>
+                            )}
                           </div>
-                        )}
-                        <ChevronLeft className="w-5 h-5 text-[#CCC] group-hover:text-[#8B1538] transition-colors" />
-                      </div>
-                    </div>
+                          
+                          {/* اسم المناسبة */}
+                          <div>
+                            <h3 className="font-bold text-lg text-[#1A1A1A]">{event.name}</h3>
+                            <p className="text-sm text-[#666]">
+                              {formatTaskCountArabic(completedTasks, totalTasks)} مكتملة
+                            </p>
+                          </div>
+                        </div>
 
-                    {/* شريط التقدم */}
-                    <div className={`h-2 rounded-full ${colors.bg} overflow-hidden`}>
-                      <div 
-                        className={`h-full rounded-full ${colors.fill} transition-all duration-500`}
-                        style={{ width: `${progress}%` }}
-                      />
-                    </div>
-
-                    {/* التاريخ */}
-                    {event.eventDate && (
-                      <div className="flex items-center gap-2 mt-3 text-sm text-[#666]">
-                        <Calendar className="w-4 h-4" />
-                        <span>موعد المناسبة: </span>
-                        {new Date(event.eventDate).toLocaleDateString("ar-SA", {
-                          weekday: "long",
-                          year: "numeric",
-                          month: "long",
-                          day: "numeric"
-                        })}
+                        {/* الأيام المتبقية والقائمة */}
+                        <div className="flex items-center gap-3">
+                          {daysLeft !== null && (
+                            <div className="text-left">
+                              {daysLeft > 0 ? (
+                                <>
+                                  <p className="text-2xl font-bold text-[#8B1538]">{toArabicNumber(daysLeft)}</p>
+                                  <p className="text-xs text-[#999]">يوم متبقي</p>
+                                </>
+                              ) : daysLeft === 0 ? (
+                                <>
+                                  <p className="text-lg font-bold text-[#8B1538]">اليوم!</p>
+                                  <p className="text-xs text-[#999]">موعد المناسبة</p>
+                                </>
+                              ) : (
+                                <>
+                                  <p className="text-lg font-bold text-gray-400">انتهت</p>
+                                  <p className="text-xs text-[#999]">منذ {toArabicNumber(Math.abs(daysLeft))} يوم</p>
+                                </>
+                              )}
+                            </div>
+                          )}
+                          
+                          {/* قائمة الخيارات */}
+                          <DropdownMenu>
+                            <DropdownMenuTrigger asChild onClick={(e) => e.preventDefault()}>
+                              <button className="w-8 h-8 rounded-full hover:bg-gray-100 flex items-center justify-center">
+                                <MoreVertical className="w-5 h-5 text-[#999]" />
+                              </button>
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent align="end" className="w-40">
+                              <DropdownMenuItem 
+                                className="text-red-600 focus:text-red-600 focus:bg-red-50 gap-2"
+                                onClick={(e) => handleDeleteClick(e, { id: event.id, name: event.name })}
+                              >
+                                <Trash2 className="w-4 h-4" />
+                                حذف المناسبة
+                              </DropdownMenuItem>
+                            </DropdownMenuContent>
+                          </DropdownMenu>
+                          
+                          <ChevronLeft className="w-5 h-5 text-[#CCC] group-hover:text-[#8B1538] transition-colors" />
+                        </div>
                       </div>
-                    )}
-                    
-                    {/* نص توضيحي للحالة */}
-                    <p className="text-xs text-[#999] mt-2">
-                      {progress === 0 && "لم تبدأ بعد - اضغط للبدء في إنجاز المهام"}
-                      {progress > 0 && progress < 33 && "في البداية - استمر في إنجاز المهام"}
-                      {progress >= 33 && progress < 67 && "تقدم جيد - أنت في المسار الصحيح"}
-                      {progress >= 67 && progress < 100 && "قاربت على الانتهاء - أحسنت!"}
-                      {progress === 100 && "مكتملة - تهانينا على إنجاز جميع المهام!"}
-                    </p>
-                  </div>
-                </Link>
+
+                      {/* شريط التقدم */}
+                      <div className={`h-2 rounded-full ${colors.bg} overflow-hidden`}>
+                        <div 
+                          className={`h-full rounded-full ${colors.fill} transition-all duration-500`}
+                          style={{ width: `${progress}%` }}
+                        />
+                      </div>
+
+                      {/* التاريخ */}
+                      {event.eventDate && (
+                        <div className="flex items-center gap-2 mt-3 text-sm text-[#666]">
+                          <Calendar className="w-4 h-4" />
+                          <span>موعد المناسبة: </span>
+                          {new Date(event.eventDate).toLocaleDateString("ar-SA", {
+                            weekday: "long",
+                            year: "numeric",
+                            month: "long",
+                            day: "numeric"
+                          })}
+                        </div>
+                      )}
+                      
+                      {/* نص توضيحي للحالة */}
+                      <p className="text-xs text-[#999] mt-2">
+                        {isPast && "مناسبة منتهية - يمكنك مراجعة التفاصيل"}
+                        {!isPast && progress === 0 && "لم تبدأ بعد - اضغط للبدء في إنجاز المهام"}
+                        {!isPast && progress > 0 && progress < 33 && "في البداية - استمر في إنجاز المهام"}
+                        {!isPast && progress >= 33 && progress < 67 && "تقدم جيد - أنت في المسار الصحيح"}
+                        {!isPast && progress >= 67 && progress < 100 && "قاربت على الانتهاء - أحسنت!"}
+                        {!isPast && progress === 100 && "مكتملة - تهانينا على إنجاز جميع المهام!"}
+                      </p>
+                    </div>
+                  </Link>
+                </div>
               );
             })}
           </div>
         )}
       </div>
+
+      {/* نافذة تأكيد الحذف */}
+      <Dialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
+        <DialogContent className="sm:max-w-md" dir="rtl">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2 text-red-600">
+              <AlertCircle className="w-5 h-5" />
+              تأكيد حذف المناسبة
+            </DialogTitle>
+            <DialogDescription className="text-right pt-2">
+              هل أنت متأكد من حذف مناسبة <strong>"{eventToDelete?.name}"</strong>؟
+              <br />
+              <span className="text-red-500 text-sm">
+                سيتم حذف جميع المهام المرتبطة بها ولا يمكن التراجع عن هذا الإجراء.
+              </span>
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter className="flex gap-2 mt-4">
+            <Button 
+              variant="outline" 
+              onClick={() => setDeleteDialogOpen(false)}
+              disabled={deleteEventMutation.isPending}
+            >
+              إلغاء
+            </Button>
+            <Button 
+              variant="destructive"
+              onClick={confirmDelete}
+              disabled={deleteEventMutation.isPending}
+              className="bg-red-600 hover:bg-red-700"
+            >
+              {deleteEventMutation.isPending ? (
+                <span className="flex items-center gap-2">
+                  <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                  جاري الحذف...
+                </span>
+              ) : (
+                <span className="flex items-center gap-2">
+                  <Trash2 className="w-4 h-4" />
+                  حذف المناسبة
+                </span>
+              )}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
