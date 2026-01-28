@@ -87,7 +87,7 @@ function WithdrawalCard({ withdrawal, onApprove, onReject, onView }: {
               <Eye className="h-4 w-4 ml-1" />
               عرض
             </Button>
-            <Button size="sm" className="flex-1 bg-green-600 hover:bg-green-700" onClick={onApprove}>
+            <Button size="sm" className="flex-1 bg-[#7c1d47] hover:bg-[#5c1535]" onClick={onApprove}>
               <CheckCircle className="h-4 w-4 ml-1" />
               موافقة
             </Button>
@@ -111,11 +111,11 @@ function WithdrawalCard({ withdrawal, onApprove, onReject, onView }: {
 // مكون بطاقة المعاملة
 function TransactionCard({ transaction }: { transaction: any }) {
   const typeColors: Record<string, string> = {
-    booking_payment: "bg-green-100 text-green-700",
-    commission: "bg-blue-100 text-blue-700",
-    withdrawal: "bg-orange-100 text-orange-700",
+    booking_payment: "bg-[#f8e8ef] text-[#7c1d47]",
+    commission: "bg-gray-100 text-gray-700",
+    withdrawal: "bg-gray-100 text-gray-700",
     refund: "bg-red-100 text-red-700",
-    subscription: "bg-purple-100 text-purple-700",
+    subscription: "bg-[#f8e8ef] text-[#7c1d47]",
   };
 
   const typeLabels: Record<string, string> = {
@@ -252,7 +252,7 @@ function WithdrawalDetailsDialog({ withdrawal, open, onClose, onApprove, onRejec
                 <Button variant="outline" onClick={() => setShowRejectForm(true)}>
                   رفض
                 </Button>
-                <Button className="bg-green-600 hover:bg-green-700" onClick={onApprove}>
+                <Button className="bg-[#7c1d47] hover:bg-[#5c1535]" onClick={onApprove}>
                   <CheckCircle className="h-4 w-4 ml-2" />
                   موافقة وتنفيذ
                 </Button>

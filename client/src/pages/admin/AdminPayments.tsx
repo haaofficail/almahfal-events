@@ -472,7 +472,7 @@ export default function AdminPayments() {
             <Button 
               onClick={handleApprove}
               disabled={processWithdrawalMutation.isPending}
-              className="flex-1 bg-green-600 hover:bg-green-700"
+              className="flex-1 bg-[#7c1d47] hover:bg-[#5c1535]"
             >
               {processWithdrawalMutation.isPending ? (
                 <Loader2 className="w-4 h-4 animate-spin ml-2" />

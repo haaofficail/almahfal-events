@@ -291,7 +291,7 @@ function NewVendors({ vendors }: { vendors: any[] }) {
                 </div>
               </div>
               <div className="flex gap-2">
-                <Button size="sm" variant="outline" className="text-green-600 border-green-300 hover:bg-green-50">
+                <Button size="sm" className="bg-[#7c1d47] hover:bg-[#5c1535] text-white">
                   قبول
                 </Button>
                 <Button size="sm" variant="outline" className="text-red-600 border-red-300 hover:bg-red-50">

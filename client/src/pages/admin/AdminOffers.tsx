@@ -161,7 +161,7 @@ function OfferRow({ offer, onApprove, onReject, onView }: {
                 size="sm" 
                 variant="outline"
                 onClick={onApprove}
-                className="text-green-600 border-green-200 hover:bg-green-50"
+                className="text-[#7c1d47] border-[#7c1d47] hover:bg-[#f8e8ef]"
               >
                 <CheckCircle className="w-4 h-4" />
               </Button>
@@ -187,7 +187,7 @@ function OfferRow({ offer, onApprove, onReject, onView }: {
                 عرض التفاصيل
               </DropdownMenuItem>
               {offer.status !== 'approved' && (
-                <DropdownMenuItem onClick={onApprove} className="text-green-600">
+                <DropdownMenuItem onClick={onApprove} className="text-[#7c1d47]">
                   <CheckCircle className="w-4 h-4 ml-2" />
                   موافقة
                 </DropdownMenuItem>
@@ -490,7 +490,7 @@ export default function AdminOffers() {
                       handleApprove(selectedOffer.id);
                       setSelectedOffer(null);
                     }}
-                    className="bg-green-600 hover:bg-green-700"
+                    className="bg-[#7c1d47] hover:bg-[#5c1535]"
                   >
                     <CheckCircle className="w-4 h-4 ml-2" />
                     موافقة

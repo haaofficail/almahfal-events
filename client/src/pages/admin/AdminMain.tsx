@@ -173,7 +173,7 @@ export default function AdminMain() {
       icon: DollarSign,
       trend: "+12.5%",
       trendUp: true,
-      color: "bg-primary/10 text-primary",
+      color: "bg-[#f8e8ef] text-[#7c1d47]",
     },
     {
       title: "الحجوزات",
@@ -181,7 +181,7 @@ export default function AdminMain() {
       icon: Calendar,
       trend: "+8.2%",
       trendUp: true,
-      color: "bg-blue-50 text-blue-600",
+      color: "bg-[#f8e8ef] text-[#7c1d47]",
     },
     {
       title: "الخدمات",
@@ -189,7 +189,7 @@ export default function AdminMain() {
       icon: Package,
       trend: "+3",
       trendUp: true,
-      color: "bg-green-50 text-green-600",
+      color: "bg-[#f8e8ef] text-[#7c1d47]",
     },
     {
       title: "المستخدمين",
@@ -197,15 +197,15 @@ export default function AdminMain() {
       icon: Users,
       trend: "+15.3%",
       trendUp: true,
-      color: "bg-purple-50 text-purple-600",
+      color: "bg-[#f8e8ef] text-[#7c1d47]",
     },
   ];
 
   const quickActions = [
-    { title: "إضافة خدمة", icon: Package, href: "/admin/services", color: "text-primary" },
-    { title: "عرض الحجوزات", icon: Calendar, href: "/admin/bookings", color: "text-blue-600" },
-    { title: "إدارة المستخدمين", icon: Users, href: "/admin/users", color: "text-purple-600" },
-    { title: "طلبات السحب", icon: Wallet, href: "/admin/withdrawals", color: "text-amber-600" },
+    { title: "إضافة خدمة", icon: Package, href: "/admin/services", color: "text-[#7c1d47]" },
+    { title: "عرض الحجوزات", icon: Calendar, href: "/admin/bookings", color: "text-[#7c1d47]" },
+    { title: "إدارة المستخدمين", icon: Users, href: "/admin/users", color: "text-[#7c1d47]" },
+    { title: "طلبات السحب", icon: Wallet, href: "/admin/withdrawals", color: "text-[#7c1d47]" },
   ];
 
   return (
@@ -396,7 +396,7 @@ export default function AdminMain() {
                     <CardDescription>أحدث الحجوزات على المنصة</CardDescription>
                   </div>
                   <Link href="/admin/bookings">
-                    <Button variant="outline" size="sm" className="gap-1">
+                    <Button variant="outline" size="sm" className="gap-1 border-[#7c1d47] text-[#7c1d47] hover:bg-[#f8e8ef]">
                       عرض الكل
                       <ChevronLeft className="w-4 h-4" />
                     </Button>
@@ -410,7 +410,7 @@ export default function AdminMain() {
                   </div>
                   <p className="text-muted-foreground mb-4">انتقل لصفحة الحجوزات لعرض التفاصيل</p>
                   <Link href="/admin/bookings">
-                    <Button className="gap-2">
+                    <Button className="gap-2 bg-[#7c1d47] hover:bg-[#5c1535]">
                       <Calendar className="w-4 h-4" />
                       عرض الحجوزات
                     </Button>
@@ -428,7 +428,7 @@ export default function AdminMain() {
                     <CardDescription>طلبات السحب المعلقة</CardDescription>
                   </div>
                   <Link href="/admin/withdrawals">
-                    <Button variant="outline" size="sm" className="gap-1">
+                    <Button variant="outline" size="sm" className="gap-1 border-[#7c1d47] text-[#7c1d47] hover:bg-[#f8e8ef]">
                       عرض الكل
                       <ChevronLeft className="w-4 h-4" />
                     </Button>
@@ -442,7 +442,7 @@ export default function AdminMain() {
                   </div>
                   <p className="text-muted-foreground mb-4">انتقل لصفحة طلبات السحب لمراجعتها</p>
                   <Link href="/admin/withdrawals">
-                    <Button className="gap-2">
+                    <Button className="gap-2 bg-[#7c1d47] hover:bg-[#5c1535]">
                       <Wallet className="w-4 h-4" />
                       عرض الطلبات
                     </Button>

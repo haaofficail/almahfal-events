@@ -269,7 +269,7 @@ export default function AdminBookings() {
                               size="sm"
                               onClick={() => handleStatusChange(booking.id, 'confirmed')}
                               disabled={updateBookingStatus.isPending}
-                              className="gap-1"
+                              className="gap-1 bg-[#7c1d47] hover:bg-[#5c1535]"
                             >
                               <Check className="w-4 h-4" />
                               تأكيد
@@ -303,7 +303,7 @@ export default function AdminBookings() {
                             size="sm"
                             onClick={() => handleStatusChange(booking.id, 'confirmed')}
                             disabled={updateBookingStatus.isPending}
-                            className="gap-1"
+                            className="gap-1 bg-[#7c1d47] hover:bg-[#5c1535]"
                           >
                             <Check className="w-4 h-4" />
                             إعادة تأكيد
