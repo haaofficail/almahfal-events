@@ -164,7 +164,7 @@ function BookingCard({ booking, onAccept, onReject, onUpdateStatus, isUpdating }
             <Button 
               onClick={onAccept}
               disabled={isUpdating}
-              className="flex-1 bg-green-600 hover:bg-green-700 rounded-xl"
+              className="flex-1 bg-[#8B1538] hover:bg-[#6d1029] rounded-xl"
             >
               {isUpdating ? <Loader2 className="w-4 h-4 animate-spin" /> : (
                 <>
@@ -187,7 +187,7 @@ function BookingCard({ booking, onAccept, onReject, onUpdateStatus, isUpdating }
           <Button 
             onClick={() => onUpdateStatus('in_progress')}
             disabled={isUpdating}
-            className="w-full bg-purple-600 hover:bg-purple-700 rounded-xl"
+            className="w-full bg-[#8B1538] hover:bg-[#6d1029] rounded-xl"
           >
             {isUpdating ? <Loader2 className="w-4 h-4 animate-spin" /> : (
               <>
@@ -200,7 +200,7 @@ function BookingCard({ booking, onAccept, onReject, onUpdateStatus, isUpdating }
           <Button 
             onClick={() => onUpdateStatus('completed')}
             disabled={isUpdating}
-            className="w-full bg-green-600 hover:bg-green-700 rounded-xl"
+            className="w-full bg-[#8B1538] hover:bg-[#6d1029] rounded-xl"
           >
             {isUpdating ? <Loader2 className="w-4 h-4 animate-spin" /> : (
               <>

@@ -265,7 +265,7 @@ export default function VendorDashboard() {
               value={stats?.totalBookings || 0} 
               change={stats?.bookingsGrowth}
               icon={Calendar} 
-              color="bg-blue-500"
+              color="bg-[#8B1538]"
               isLoading={statsLoading}
             />
             <StatCard 
@@ -273,21 +273,21 @@ export default function VendorDashboard() {
               value={`${toArabicNumber(stats?.totalRevenue || 0)} ر.س`} 
               change={stats?.revenueGrowth}
               icon={DollarSign} 
-              color="bg-green-500"
+              color="bg-[#8B1538]/80"
               isLoading={statsLoading}
             />
             <StatCard 
               title="متوسط التقييم" 
               value={toArabicNumber(stats?.averageRating || 0)} 
               icon={Star} 
-              color="bg-amber-500"
+              color="bg-[#8B1538]/60"
               isLoading={statsLoading}
             />
             <StatCard 
               title="حجوزات معلقة" 
               value={stats?.pendingBookings || 0} 
               icon={Clock} 
-              color="bg-purple-500"
+              color="bg-[#8B1538]/40"
               isLoading={statsLoading}
             />
           </div>
@@ -373,24 +373,24 @@ export default function VendorDashboard() {
             </Link>
             <Link href="/vendor/customers">
               <div className="bg-white rounded-xl p-4 shadow-sm flex items-center gap-3 hover:shadow-md transition-shadow">
-                <div className="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center">
-                  <Users className="w-5 h-5 text-blue-600" />
+                <div className="w-10 h-10 rounded-lg bg-[#8B1538]/10 flex items-center justify-center">
+                  <Users className="w-5 h-5 text-[#8B1538]" />
                 </div>
                 <span className="font-medium text-[#1A1A1A]">العملاء</span>
               </div>
             </Link>
             <Link href="/vendor/reports">
               <div className="bg-white rounded-xl p-4 shadow-sm flex items-center gap-3 hover:shadow-md transition-shadow">
-                <div className="w-10 h-10 rounded-lg bg-green-100 flex items-center justify-center">
-                  <TrendingUp className="w-5 h-5 text-green-600" />
+                <div className="w-10 h-10 rounded-lg bg-[#8B1538]/10 flex items-center justify-center">
+                  <TrendingUp className="w-5 h-5 text-[#8B1538]" />
                 </div>
                 <span className="font-medium text-[#1A1A1A]">التقارير</span>
               </div>
             </Link>
             <Link href="/vendor/settings">
               <div className="bg-white rounded-xl p-4 shadow-sm flex items-center gap-3 hover:shadow-md transition-shadow">
-                <div className="w-10 h-10 rounded-lg bg-purple-100 flex items-center justify-center">
-                  <Package className="w-5 h-5 text-purple-600" />
+                <div className="w-10 h-10 rounded-lg bg-[#8B1538]/10 flex items-center justify-center">
+                  <Package className="w-5 h-5 text-[#8B1538]" />
                 </div>
                 <span className="font-medium text-[#1A1A1A]">الإعدادات</span>
               </div>

@@ -175,7 +175,7 @@ function DailyBookingCard({ booking, onUpdateTask, onDelivery }: {
             )}
             {booking.deliveryStarted && !booking.deliveryCompleted && (
               <Button 
-                className="flex-1 bg-green-600 hover:bg-green-700"
+                className="flex-1 bg-[#8B1538] hover:bg-[#6d1029]"
                 onClick={() => onDelivery(booking.id, 'complete')}
               >
                 <Package className="w-4 h-4 ml-2" />
