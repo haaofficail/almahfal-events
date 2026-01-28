@@ -1,4 +1,4 @@
-import { eq, desc, and, gte, lte, like, or, sql, asc, not } from "drizzle-orm";
+import { eq, desc, and, gte, lte, like, or, sql, asc, not, inArray } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
 import { 
   InsertUser, users, 
@@ -261,6 +261,20 @@ export async function updateService(id: number, service: Partial<InsertService>)
   const db = await getDb();
   if (!db) throw new Error("Database not available");
   await db.update(services).set(service).where(eq(services.id, id));
+}
+
+// التحقق من وجود حجوزات مستقبلية للخدمة
+export async function getServiceFutureBookings(serviceId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  const now = Date.now();
+  return await db.select().from(bookings)
+    .where(and(
+      eq(bookings.serviceId, serviceId),
+      gte(bookings.startDate, now),
+      inArray(bookings.status, ['pending', 'confirmed'])
+    ))
+    .orderBy(bookings.startDate);
 }
 
 export async function deleteService(id: number) {

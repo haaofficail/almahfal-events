@@ -223,11 +223,25 @@ export const appRouter = router({
         capacity: z.number().optional(),
         features: z.string().optional(),
         isAvailable: z.boolean().optional(),
+        confirmUpdate: z.boolean().optional(), // تأكيد التحديث رغم وجود حجوزات
       }))
       .mutation(async ({ input }) => {
-        const { id, ...data } = input;
+        const { id, confirmUpdate, ...data } = input;
+        
+        // التحقق من وجود حجوزات مستقبلية
+        const futureBookings = await db.getServiceFutureBookings(id);
+        
+        if (futureBookings.length > 0 && !confirmUpdate) {
+          return { 
+            success: false, 
+            requiresConfirmation: true,
+            futureBookingsCount: futureBookings.length,
+            message: `توجد ${futureBookings.length} حجوزات مستقبلية لهذه الخدمة. هل تريد المتابعة؟`
+          };
+        }
+        
         await db.updateService(id, data);
-        return { success: true };
+        return { success: true, futureBookingsCount: futureBookings.length };
       }),
     
     delete: adminProcedure

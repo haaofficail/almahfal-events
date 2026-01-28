@@ -191,7 +191,7 @@ export default function MahfalRegister() {
                   <User className="absolute right-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
                   <Input
                     type="text"
-                    placeholder="أدخل اسمك"
+                    placeholder="مثال: محمد العبدالله"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     className="pr-10"
@@ -206,7 +206,7 @@ export default function MahfalRegister() {
                   <Phone className="absolute right-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
                   <Input
                     type="tel"
-                    placeholder="05xxxxxxxx"
+                    placeholder="مثال: 0512345678"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     className="pr-10 text-left"
@@ -222,7 +222,7 @@ export default function MahfalRegister() {
                   <Lock className="absolute right-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
                   <Input
                     type={showPassword ? "text" : "password"}
-                    placeholder="••••••••"
+                    placeholder="6 أحرف على الأقل"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     className="pr-10 pl-10"
@@ -244,7 +244,7 @@ export default function MahfalRegister() {
                   <Lock className="absolute right-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
                   <Input
                     type={showPassword ? "text" : "password"}
-                    placeholder="••••••••"
+                    placeholder="6 أحرف على الأقل"
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     className="pr-10"
@@ -277,7 +277,7 @@ export default function MahfalRegister() {
                 <label className="text-sm font-medium text-gray-700">رمز التحقق</label>
                 <Input
                   type="text"
-                  placeholder="000000"
+                  placeholder="أدخل الرمز المرسل"
                   value={otp}
                   onChange={(e) => setOtp(e.target.value.replace(/\D/g, "").slice(0, 6))}
                   className="text-center text-2xl tracking-widest"

@@ -266,7 +266,7 @@ export default function VendorAddService() {
                   اسم الحجز <span className="text-red-500">*</span>
                 </label>
                 <Input
-                  placeholder="مثال: استقبال مواليد - تصميم منزلي مضيء"
+                  placeholder="مثال: تنسيق حفل زفاف كامل، تصوير فوتوغرافي احترافي"
                   value={formData.name}
                   onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
                   className="rounded-xl"
@@ -277,7 +277,7 @@ export default function VendorAddService() {
               <div className="mb-4">
                 <label className="block text-sm font-medium text-gray-700 mb-2">وصف الحجز</label>
                 <Textarea
-                  placeholder="اكتب وصفاً تفصيلياً للخدمة..."
+                  placeholder="اكتب وصفاً جذاباً يشمل: ما تقدمه، المميزات، ما يحصل عليه العميل..."
                   value={formData.description}
                   onChange={(e) => setFormData(prev => ({ ...prev, description: e.target.value }))}
                   className="rounded-xl min-h-[120px]"
@@ -293,7 +293,7 @@ export default function VendorAddService() {
                   <div className="relative">
                     <Input
                       type="number"
-                      placeholder="800.00"
+                      placeholder="مثال: 2500"
                       value={formData.price}
                       onChange={(e) => setFormData(prev => ({ ...prev, price: e.target.value }))}
                       className="rounded-xl pl-12"
@@ -397,7 +397,7 @@ export default function VendorAddService() {
               {/* البحث */}
               <div className="relative mb-4">
                 <Input
-                  placeholder="بحث..."
+                  placeholder="ابحث عن مقدم خدمة بالاسم..."
                   className="rounded-xl pr-10"
                 />
               </div>
