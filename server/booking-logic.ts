@@ -111,6 +111,7 @@ export interface CreateBookingParams {
   couponCode?: string;
   eventId?: number;
   eventName?: string;
+  providerId?: number;
 }
 
 export interface CreateBookingResult {
@@ -125,7 +126,7 @@ export async function createBooking(params: CreateBookingParams): Promise<Create
   const db = await getDb();
   if (!db) throw new Error("Database not available");
 
-  const { userId, serviceId, startDate, endDate, quantity = 1, notes, eventId, eventName } = params;
+  const { userId, serviceId, startDate, endDate, quantity = 1, notes, eventId, eventName, providerId } = params;
 
   // 1. التحقق من التوافر أولاً
   const availability = await checkServiceAvailability({ serviceId, startDate, endDate, quantity });
@@ -175,6 +176,7 @@ export async function createBooking(params: CreateBookingParams): Promise<Create
   const [bookingResult] = await db.insert(bookings).values({
     userId,
     serviceId,
+    providerId: providerId || null,
     startDate,
     endDate,
     totalPrice: totalPrice.toFixed(2),

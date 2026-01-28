@@ -96,6 +96,7 @@ import DepositSettings from "./pages/vendor/DepositSettings";
 import VendorReviews from "./pages/vendor/VendorReviews";
 import VendorWallet from "./pages/vendor/VendorWallet";
 import VendorServices from "./pages/vendor/VendorServices";
+import VendorProviders from "./pages/vendor/VendorProviders";
 import CustomerProfilePage from "./pages/customer/CustomerProfile";
 
 // لوحة الأدمن الجديدة
@@ -232,6 +233,7 @@ function Router() {
       <Route path="/vendor/reviews" component={VendorReviews} />
       <Route path="/vendor/wallet" component={VendorWallet} />
       <Route path="/vendor/services" component={VendorServices} />
+      <Route path="/vendor/providers" component={VendorProviders} />
       <Route path="/customer/profile" component={CustomerProfilePage} />
       
       <Route path="/loyalty" component={withPublicLayout(Loyalty)} />

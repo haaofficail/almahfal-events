@@ -248,15 +248,16 @@ export default function VendorAddService() {
     showOnWebsite: true,
   });
 
-  // مقدمي الخدمة التجريبيين
-  const availableProviders = [
-    { id: 1, name: 'القيروان أحمد', availability: 'الخميس و الجمعة ١١:٥٩ م - ١١:٥٩ م' },
-    { id: 2, name: 'خالد - شرق الرياض', availability: 'الخميس و الجمعة ١١:٥٩ م - ١١:٥٩ م' },
-    { id: 3, name: 'صهيب', availability: 'يومياً ١٢:٠٠ ص - ١٢:٠٠ ص' },
-    { id: 4, name: 'خيمة شعبية', availability: 'يومياً ١٢:٠٠ ص - ١٢:٠٠ ص' },
-    { id: 5, name: 'عبدالعزيز القيروان كامب', availability: 'يومياً ١٢:٠٠ ص - ١٢:٠٠ ص' },
-    { id: 6, name: 'يوسف الاسد', availability: 'يومياً ١٢:٠٠ ص - ١٢:٠٠ ص' },
-  ];
+  // جلب مقدمي الخدمة من قاعدة البيانات
+  const { data: providersData, isLoading: providersLoading } = trpc.providers.list.useQuery({});
+  const availableProviders = (providersData as any[] || []).map((p: any) => ({
+    id: p.id,
+    name: p.name,
+    nameEn: p.name_en,
+    color: p.color || '#8B5CF6',
+    availability: 'الأحد - الخميس',
+    isActive: p.is_active,
+  }));
 
   const addQuestion = (type: string) => {
     const newQuestion = {
@@ -1040,45 +1041,98 @@ export default function VendorAddService() {
             <section className="bg-white rounded-2xl p-5 shadow-sm">
               <div className="flex items-center justify-between mb-4">
                 <h2 className="font-bold text-[#1A1A1A]">اختر مقدمي الخدمة <span className="text-red-500">*</span></h2>
-                <Button size="sm" className="bg-[#1A1A1A] hover:bg-[#333] rounded-xl">
-                  <Plus className="w-4 h-4 ml-1" />
-                  إضافة مقدم خدمة
-                </Button>
+                <Link href="/vendor/providers">
+                  <Button size="sm" className="bg-[#1A1A1A] hover:bg-[#333] rounded-xl">
+                    <Plus className="w-4 h-4 ml-1" />
+                    إدارة مقدمي الخدمة
+                  </Button>
+                </Link>
               </div>
               
-              {/* البحث */}
-              <div className="relative mb-4">
-                <Input
-                  placeholder="ابحث عن مقدم خدمة بالاسم..."
-                  className="rounded-xl pr-10"
-                />
-              </div>
+              {/* حالة التحميل */}
+              {providersLoading ? (
+                <div className="text-center py-8">
+                  <div className="animate-spin h-8 w-8 border-4 border-[#8B1538] border-t-transparent rounded-full mx-auto"></div>
+                  <p className="mt-4 text-gray-500">جاري تحميل مقدمي الخدمة...</p>
+                </div>
+              ) : availableProviders.length === 0 ? (
+                <div className="text-center py-8 bg-gray-50 rounded-xl">
+                  <div className="w-16 h-16 rounded-full bg-gray-200 flex items-center justify-center mx-auto mb-4">
+                    <Users className="w-8 h-8 text-gray-400" />
+                  </div>
+                  <h3 className="font-medium text-gray-900 mb-2">لا يوجد مقدمي خدمة</h3>
+                  <p className="text-sm text-gray-500 mb-4">أضف مقدمي خدمة لربطهم بالخدمات ومنع التدبيل</p>
+                  <Link href="/vendor/providers">
+                    <Button className="bg-[#8B1538] hover:bg-[#6B1028]">
+                      <Plus className="w-4 h-4 ml-1" />
+                      إضافة مقدم خدمة
+                    </Button>
+                  </Link>
+                </div>
+              ) : (
+                <>
+                  {/* البحث */}
+                  <div className="relative mb-4">
+                    <Input
+                      placeholder="ابحث عن مقدم خدمة بالاسم..."
+                      className="rounded-xl pr-10"
+                    />
+                  </div>
 
-              {/* قائمة مقدمي الخدمة */}
-              <div className="grid grid-cols-2 gap-3">
-                {availableProviders.map((provider) => {
-                  const isSelected = formData.providers.includes(provider.id);
-                  return (
-                    <button
-                      key={provider.id}
-                      onClick={() => toggleProvider(provider.id)}
-                      className={`
-                        p-4 rounded-xl border-2 text-right transition-all
-                        ${isSelected ? 'border-[#8B1538] bg-[#8B1538]/5' : 'border-gray-200 hover:border-gray-300'}
-                      `}
-                    >
-                      <div className="flex items-center justify-between mb-2">
-                        <span className="font-medium text-[#1A1A1A]">{provider.name}</span>
-                        <span className="text-sm text-[#8B1538]">تعديل</span>
-                      </div>
-                      <div className="flex items-center gap-1 text-xs text-gray-500">
-                        <Calendar className="w-3 h-3" />
-                        <span>{provider.availability}</span>
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
+                  {/* قائمة مقدمي الخدمة */}
+                  <div className="grid grid-cols-2 gap-3">
+                    {availableProviders.filter((p: any) => p.isActive !== false).map((provider: any) => {
+                      const isSelected = formData.providers.includes(provider.id);
+                      return (
+                        <button
+                          key={provider.id}
+                          onClick={() => toggleProvider(provider.id)}
+                          className={`
+                            p-4 rounded-xl border-2 text-right transition-all relative overflow-hidden
+                            ${isSelected ? 'border-[#8B1538] bg-[#8B1538]/5' : 'border-gray-200 hover:border-gray-300'}
+                          `}
+                        >
+                          <div 
+                            className="absolute top-0 left-0 right-0 h-1"
+                            style={{ backgroundColor: provider.color }}
+                          />
+                          <div className="flex items-center gap-3 mb-2">
+                            <div 
+                              className="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold"
+                              style={{ backgroundColor: provider.color }}
+                            >
+                              {provider.name?.charAt(0)}
+                            </div>
+                            <div className="flex-1">
+                              <span className="font-medium text-[#1A1A1A] block">{provider.name}</span>
+                              {provider.nameEn && (
+                                <span className="text-xs text-gray-400">{provider.nameEn}</span>
+                              )}
+                            </div>
+                            {isSelected && (
+                              <div className="w-6 h-6 rounded-full bg-[#8B1538] flex items-center justify-center">
+                                <Check className="w-4 h-4 text-white" />
+                              </div>
+                            )}
+                          </div>
+                          <div className="flex items-center gap-1 text-xs text-gray-500">
+                            <Calendar className="w-3 h-3" />
+                            <span>{provider.availability}</span>
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                  
+                  {formData.providers.length > 0 && (
+                    <div className="mt-4 p-3 bg-green-50 rounded-xl border border-green-200">
+                      <p className="text-sm text-green-700">
+                        تم اختيار <strong>{formData.providers.length}</strong> مقدم خدمة
+                      </p>
+                    </div>
+                  )}
+                </>
+              )}
             </section>
 
             {/* إعدادات الحجز */}

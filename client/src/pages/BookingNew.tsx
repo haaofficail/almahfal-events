@@ -102,6 +102,15 @@ export default function BookingNew() {
     { enabled: !!id }
   );
 
+  // جلب مقدمي الخدمة المرتبطين بالخدمة
+  const { data: serviceProviders, isLoading: providersLoading } = trpc.providers.getByService.useQuery(
+    { serviceId: Number(id) },
+    { enabled: !!id }
+  );
+
+  // حالة اختيار مقدم الخدمة
+  const [selectedProviderId, setSelectedProviderId] = useState<number | undefined>();
+
   // حالة إجابات الأسئلة المخصصة
   const [questionAnswers, setQuestionAnswers] = useState<Record<number, string>>({});
 
@@ -250,6 +259,7 @@ export default function BookingNew() {
       eventId: linkToEvent ? selectedEventId : undefined,
       eventName: linkToEvent && !selectedEventId ? newEventName : undefined,
       generateTasks: linkToEvent,
+      providerId: selectedProviderId,
     });
   };
 
@@ -450,6 +460,81 @@ export default function BookingNew() {
                   )}
                 </CardContent>
               </Card>
+
+              {/* اختيار مقدم الخدمة */}
+              {serviceProviders && serviceProviders.length > 0 && (
+                <Card className="border-0 shadow-lg">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <User className="w-5 h-5 text-[#8B1538]" />
+                      اختر مقدم الخدمة
+                    </CardTitle>
+                    <CardDescription>
+                      اختر مقدم الخدمة المفضل لديك لضمان توفره في الموعد المحدد
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                      {serviceProviders.map((provider: any) => {
+                        const isSelected = selectedProviderId === provider.id;
+                        return (
+                          <button
+                            key={provider.id}
+                            onClick={() => setSelectedProviderId(isSelected ? undefined : provider.id)}
+                            className={`
+                              p-4 rounded-xl border-2 text-right transition-all relative overflow-hidden
+                              ${isSelected ? 'border-[#8B1538] bg-[#8B1538]/5' : 'border-gray-200 hover:border-gray-300'}
+                            `}
+                          >
+                            <div 
+                              className="absolute top-0 left-0 right-0 h-1"
+                              style={{ backgroundColor: provider.color || '#8B5CF6' }}
+                            />
+                            <div className="flex items-center gap-3 mb-2">
+                              <div 
+                                className="w-12 h-12 rounded-full flex items-center justify-center text-white font-bold text-lg"
+                                style={{ backgroundColor: provider.color || '#8B5CF6' }}
+                              >
+                                {provider.name?.charAt(0)}
+                              </div>
+                              <div className="flex-1">
+                                <span className="font-medium text-[#1A1A1A] block">{provider.name}</span>
+                                {provider.nameEn && (
+                                  <span className="text-xs text-gray-400">{provider.nameEn}</span>
+                                )}
+                              </div>
+                            </div>
+                            {provider.schedules && provider.schedules.length > 0 && (
+                              <div className="flex items-center gap-1 text-xs text-gray-500 mt-2">
+                                <Clock className="w-3 h-3" />
+                                <span>
+                                  {provider.schedules.filter((s: any) => s.isWorking).length > 0 
+                                    ? `متاح ${provider.schedules.filter((s: any) => s.isWorking).length} أيام/أسبوع`
+                                    : 'غير متاح حالياً'
+                                  }
+                                </span>
+                              </div>
+                            )}
+                            {isSelected && (
+                              <div className="absolute top-2 left-2 w-6 h-6 rounded-full bg-[#8B1538] flex items-center justify-center">
+                                <CheckCircle className="w-4 h-4 text-white" />
+                              </div>
+                            )}
+                          </button>
+                        );
+                      })}
+                    </div>
+                    
+                    {selectedProviderId && (
+                      <div className="mt-4 p-3 bg-green-50 rounded-xl border border-green-200">
+                        <p className="text-sm text-green-700">
+                          تم اختيار: <strong>{serviceProviders.find((p: any) => p.id === selectedProviderId)?.name}</strong>
+                        </p>
+                      </div>
+                    )}
+                  </CardContent>
+                </Card>
+              )}
 
               {/* ربط بمناسبة */}
               <Card className="border-0 shadow-lg">

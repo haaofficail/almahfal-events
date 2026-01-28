@@ -66,6 +66,7 @@ export const bookingRouter = router({
       eventId: z.number().optional(),
       eventName: z.string().optional(),
       generateTasks: z.boolean().optional().default(true),
+      providerId: z.number().optional(),
     }))
     .mutation(async ({ ctx, input }) => {
       const result = await createBooking({
@@ -78,6 +79,7 @@ export const bookingRouter = router({
         couponCode: input.couponCode,
         eventId: input.eventId,
         eventName: input.eventName,
+        providerId: input.providerId,
       });
 
       if (!result.success) {

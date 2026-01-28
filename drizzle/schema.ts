@@ -162,6 +162,7 @@ export const bookings = mysqlTable("bookings", {
   id: int("id").autoincrement().primaryKey(),
   serviceId: int("serviceId").notNull(),
   userId: int("userId").notNull(),
+  providerId: int("providerId"), // مقدم الخدمة المختار (لمنع التدبيل)
   startDate: bigint("startDate", { mode: "number" }).notNull(), // Unix timestamp in milliseconds
   endDate: bigint("endDate", { mode: "number" }).notNull(), // Unix timestamp in milliseconds
   totalPrice: decimal("totalPrice", { precision: 10, scale: 2 }).notNull(),
