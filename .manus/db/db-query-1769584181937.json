@@ -1,0 +1,9 @@
+{
+  "query": "\n-- حذف الصور القديمة للخدمات\nDELETE FROM serviceImages WHERE serviceId IN (SELECT id FROM services);\n\n-- إضافة صور جديدة للقاعات\nINSERT INTO serviceImages (serviceId, imageUrl, isPrimary, displayOrder) \nSELECT s.id, \n  CASE \n    WHEN s.id % 7 = 0 THEN '/services/yFSpX4eXminG.jpg'\n    WHEN s.id % 7 = 1 THEN '/services/nw2jWxemRxCe.jpg'\n    WHEN s.id % 7 = 2 THEN '/services/M6zTpIzJ6Lzu.jpg'\n    WHEN s.id % 7 = 3 THEN '/services/b2H0HyQ9nemt.jpg'\n    WHEN s.id % 7 = 4 THEN '/services/sPG1R8FuwD67.jpg'\n    WHEN s.id % 7 = 5 THEN '/services/R0JmOBY0vfZ9.jpg'\n    ELSE '/services/Xkv5rcPHQK9A.jpg'\n  END,\n  1, 0\nFROM services s \nJOIN categories c ON s.categoryId = c.id \nWHERE c.nameAr = 'قاعات ومناسبات';\n",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute \n-- حذف الصور القديمة للخدمات\nDELETE FROM serviceImages WHERE serviceId IN (SELECT id FROM services);\n\n-- إضافة صور جديدة للقاعات\nINSERT INTO serviceImages (serviceId, imageUrl, isPrimary, displayOrder) \nSELECT s.id, \n  CASE \n    WHEN s.id % 7 = 0 THEN '/services/yFSpX4eXminG.jpg'\n    WHEN s.id % 7 = 1 THEN '/services/nw2jWxemRxCe.jpg'\n    WHEN s.id % 7 = 2 THEN '/services/M6zTpIzJ6Lzu.jpg'\n    WHEN s.id % 7 = 3 THEN '/services/b2H0HyQ9nemt.jpg'\n    WHEN s.id % 7 = 4 THEN '/services/sPG1R8FuwD67.jpg'\n    WHEN s.id % 7 = 5 THEN '/services/R0JmOBY0vfZ9.jpg'\n    ELSE '/services/Xkv5rcPHQK9A.jpg'\n  END,\n  1, 0\nFROM services s \nJOIN categories c ON s.categoryId = c.id \nWHERE c.nameAr = 'قاعات ومناسبات';\n",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 1752
+}

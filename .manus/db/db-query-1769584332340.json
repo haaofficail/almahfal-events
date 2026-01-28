@@ -1,0 +1,9 @@
+{
+  "query": "\n-- تحديث مطابخ السعادة\nUPDATE facilities \nSET \n  description = 'نقدم أشهى المأكولات والضيافة العربية الأصيلة لمناسباتكم',\n  coverImage = '/services/895Db5s52MOC.webp',\n  logo = '/services/JK95pCeQ1vGR.webp'\nWHERE name = 'مطابخ السعادة';\n\n-- تحديث قاعة الماسة\nUPDATE facilities \nSET \n  coverImage = '/services/yFSpX4eXminG.jpg',\n  logo = '/services/nw2jWxemRxCe.jpg'\nWHERE name = 'قاعة الماسة';\n",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute \n-- تحديث مطابخ السعادة\nUPDATE facilities \nSET \n  description = 'نقدم أشهى المأكولات والضيافة العربية الأصيلة لمناسباتكم',\n  coverImage = '/services/895Db5s52MOC.webp',\n  logo = '/services/JK95pCeQ1vGR.webp'\nWHERE name = 'مطابخ السعادة';\n\n-- تحديث قاعة الماسة\nUPDATE facilities \nSET \n  coverImage = '/services/yFSpX4eXminG.jpg',\n  logo = '/services/nw2jWxemRxCe.jpg'\nWHERE name = 'قاعة الماسة';\n",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 1720
+}

@@ -1,0 +1,8 @@
+{
+  "query": "\n-- حذف الحجوزات المرتبطة بخدمات الاختبار أولاً\nDELETE FROM bookings WHERE service_id IN (\n  SELECT id FROM services WHERE title LIKE '%Test Service%' OR title LIKE '%خدمة تجريبية%'\n);\n\n-- حذف التقييمات المرتبطة بخدمات الاختبار\nDELETE FROM reviews WHERE service_id IN (\n  SELECT id FROM services WHERE title LIKE '%Test Service%' OR title LIKE '%خدمة تجريبية%'\n);\n\n-- حذف خدمات الاختبار\nDELETE FROM services WHERE title LIKE '%Test Service%' OR title LIKE '%خدمة تجريبية%';\n",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute \n-- حذف الحجوزات المرتبطة بخدمات الاختبار أولاً\nDELETE FROM bookings WHERE service_id IN (\n  SELECT id FROM services WHERE title LIKE '%Test Service%' OR title LIKE '%خدمة تجريبية%'\n);\n\n-- حذف التقييمات المرتبطة بخدمات الاختبار\nDELETE FROM reviews WHERE service_id IN (\n  SELECT id FROM services WHERE title LIKE '%Test Service%' OR title LIKE '%خدمة تجريبية%'\n);\n\n-- حذف خدمات الاختبار\nDELETE FROM services WHERE title LIKE '%Test Service%' OR title LIKE '%خدمة تجريبية%';\n",
+  "returncode": 1,
+  "logs": [
+    "ERROR 1054 (42S22) at line 3: Unknown column 'service_id' in 'where clause'"
+  ]
+}

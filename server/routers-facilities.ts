@@ -916,6 +916,7 @@ export const facilitiesRouter = router({
         name: facilities.name,
         slug: facilities.slug,
         shortDescription: facilities.shortDescription,
+        description: facilities.description,
         logo: facilities.logo,
         coverImage: facilities.coverImage,
         city: facilities.city,

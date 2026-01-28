@@ -1,0 +1,20 @@
+{
+  "query": "SELECT id, name, description FROM facilities WHERE name LIKE '%مطابخ%';",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute SELECT id, name, description FROM facilities WHERE name LIKE '%مطابخ%';",
+  "rows": [
+    {
+      "id": "3",
+      "name": "مطابخ السعادة",
+      "description": "نقدم أشهى المأكولات والضيافة العربية الأصيلة لمناسباتكم"
+    },
+    {
+      "id": "30003",
+      "name": "مطابخ الضيافة",
+      "description": "خدمات ضيافة متكاملة للمناسبات مع قوائم طعام متنوعة"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\tname\tdescription\n3\tمطابخ السعادة\tنقدم أشهى المأكولات والضيافة العربية الأصيلة لمناسباتكم\n30003\tمطابخ الضيافة\tخدمات ضيافة متكاملة للمناسبات مع قوائم طعام متنوعة\n",
+  "stderr": "",
+  "execution_time_ms": 1507
+}
