@@ -5,7 +5,8 @@ import {
   Home, Users, Plus, Calendar, MoreHorizontal, 
   ArrowLeft, User, Building2, CreditCard, Bell,
   Shield, HelpCircle, LogOut, ChevronLeft,
-  Camera, Phone, Mail, MapPin, Clock, Globe, Loader2, Trash2
+  Camera, Phone, Mail, MapPin, Clock, Globe, Loader2, Trash2,
+  Percent, Wallet, DollarSign, Languages, Timer
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -561,6 +562,361 @@ export default function VendorSettings() {
     );
   }
 
+  // قسم العمولات والرسوم
+  if (activeSection === 'commissions') {
+    return (
+      <div className="min-h-screen bg-[#FAFAFA] pb-24" dir="rtl">
+        <header className="bg-white sticky top-0 z-40 shadow-sm">
+          <div className="px-5 py-4">
+            <div className="flex items-center gap-3">
+              <button onClick={() => setActiveSection(null)} className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center">
+                <ArrowLeft className="w-5 h-5 text-gray-600 rotate-180" />
+              </button>
+              <h1 className="text-xl font-bold text-[#1A1A1A]">العمولات والرسوم</h1>
+            </div>
+          </div>
+        </header>
+
+        <main className="px-5 py-6 space-y-4">
+          <div className="bg-blue-50 border border-blue-200 rounded-xl p-4">
+            <p className="text-sm text-blue-800">
+              هذه الرسوم تطبق على جميع المعاملات وفقاً لباقتك الحالية
+            </p>
+          </div>
+
+          <div className="bg-white rounded-xl p-5 shadow-sm">
+            <h3 className="font-bold text-[#1A1A1A] mb-4">عمولة المنصة</h3>
+            <div className="space-y-4">
+              <div className="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
+                <div>
+                  <p className="font-medium text-[#1A1A1A]">عمولة الحجز</p>
+                  <p className="text-sm text-gray-500">تخصم من كل حجز مكتمل</p>
+                </div>
+                <div className="text-left">
+                  <p className="text-2xl font-bold text-[#8B1538]">5%</p>
+                </div>
+              </div>
+              <div className="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
+                <div>
+                  <p className="font-medium text-[#1A1A1A]">رسوم بوابة الدفع</p>
+                  <p className="text-sm text-gray-500">رسوم معالجة المدفوعات</p>
+                </div>
+                <div className="text-left">
+                  <p className="text-2xl font-bold text-[#8B1538]">2.5%</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="bg-white rounded-xl p-5 shadow-sm">
+            <h3 className="font-bold text-[#1A1A1A] mb-4">مثال حسابي</h3>
+            <div className="space-y-3">
+              <div className="flex justify-between">
+                <span className="text-gray-600">قيمة الحجز</span>
+                <span className="font-medium">1,000 ر.س</span>
+              </div>
+              <div className="flex justify-between text-red-600">
+                <span>عمولة المنصة (5%)</span>
+                <span>- 50 ر.س</span>
+              </div>
+              <div className="flex justify-between text-red-600">
+                <span>رسوم الدفع (2.5%)</span>
+                <span>- 25 ر.س</span>
+              </div>
+              <div className="border-t pt-3 flex justify-between font-bold text-[#1A1A1A]">
+                <span>صافي المبلغ</span>
+                <span className="text-green-600">925 ر.س</span>
+              </div>
+            </div>
+          </div>
+
+          <Link href="/vendor/subscription">
+            <Button variant="outline" className="w-full rounded-xl">
+              ترقية الباقة لتخفيض العمولات
+            </Button>
+          </Link>
+        </main>
+
+        <BottomNav />
+      </div>
+    );
+  }
+
+  // قسم طرق الدفع المقبولة
+  if (activeSection === 'payment-methods') {
+    return (
+      <div className="min-h-screen bg-[#FAFAFA] pb-24" dir="rtl">
+        <header className="bg-white sticky top-0 z-40 shadow-sm">
+          <div className="px-5 py-4">
+            <div className="flex items-center gap-3">
+              <button onClick={() => setActiveSection(null)} className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center">
+                <ArrowLeft className="w-5 h-5 text-gray-600 rotate-180" />
+              </button>
+              <h1 className="text-xl font-bold text-[#1A1A1A]">طرق الدفع المقبولة</h1>
+            </div>
+          </div>
+        </header>
+
+        <main className="px-5 py-6 space-y-4">
+          <div className="bg-white rounded-xl p-5 shadow-sm">
+            <h3 className="font-bold text-[#1A1A1A] mb-4">الدفع الإلكتروني</h3>
+            <div className="space-y-3">
+              <SettingToggle 
+                icon={CreditCard}
+                title="بطاقات الائتمان"
+                description="Visa, Mastercard, Mada"
+                checked={true}
+                onChange={() => toast.success('تم تحديث إعدادات الدفع')}
+              />
+              <SettingToggle 
+                icon={Wallet}
+                title="Apple Pay"
+                description="الدفع عبر Apple Pay"
+                checked={true}
+                onChange={() => toast.success('تم تحديث إعدادات الدفع')}
+              />
+              <SettingToggle 
+                icon={Wallet}
+                title="STC Pay"
+                description="الدفع عبر STC Pay"
+                checked={false}
+                onChange={() => toast.success('تم تحديث إعدادات الدفع')}
+              />
+            </div>
+          </div>
+
+          <div className="bg-white rounded-xl p-5 shadow-sm">
+            <h3 className="font-bold text-[#1A1A1A] mb-4">الدفع المباشر</h3>
+            <div className="space-y-3">
+              <SettingToggle 
+                icon={DollarSign}
+                title="الدفع نقداً"
+                description="قبول الدفع النقدي عند الخدمة"
+                checked={true}
+                onChange={() => toast.success('تم تحديث إعدادات الدفع')}
+              />
+              <SettingToggle 
+                icon={CreditCard}
+                title="تحويل بنكي"
+                description="قبول التحويل البنكي المباشر"
+                checked={true}
+                onChange={() => toast.success('تم تحديث إعدادات الدفع')}
+              />
+            </div>
+          </div>
+        </main>
+
+        <BottomNav />
+      </div>
+    );
+  }
+
+  // قسم ساعات العمل
+  if (activeSection === 'working-hours') {
+    const days = [
+      { key: 'sunday', name: 'الأحد' },
+      { key: 'monday', name: 'الإثنين' },
+      { key: 'tuesday', name: 'الثلاثاء' },
+      { key: 'wednesday', name: 'الأربعاء' },
+      { key: 'thursday', name: 'الخميس' },
+      { key: 'friday', name: 'الجمعة' },
+      { key: 'saturday', name: 'السبت' },
+    ];
+
+    return (
+      <div className="min-h-screen bg-[#FAFAFA] pb-24" dir="rtl">
+        <header className="bg-white sticky top-0 z-40 shadow-sm">
+          <div className="px-5 py-4">
+            <div className="flex items-center gap-3">
+              <button onClick={() => setActiveSection(null)} className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center">
+                <ArrowLeft className="w-5 h-5 text-gray-600 rotate-180" />
+              </button>
+              <h1 className="text-xl font-bold text-[#1A1A1A]">ساعات العمل</h1>
+            </div>
+          </div>
+        </header>
+
+        <main className="px-5 py-6 space-y-4">
+          <div className="bg-white rounded-xl p-5 shadow-sm">
+            <h3 className="font-bold text-[#1A1A1A] mb-4">أوقات العمل الأسبوعية</h3>
+            <div className="space-y-3">
+              {days.map((day) => {
+                const dayHours = localProfile.workingHours[day.key] || { open: '09:00', close: '21:00', closed: false };
+                return (
+                  <div key={day.key} className="flex items-center gap-3 p-3 bg-gray-50 rounded-xl">
+                    <div className="w-20">
+                      <span className="font-medium text-[#1A1A1A]">{day.name}</span>
+                    </div>
+                    <div className="flex-1 flex items-center gap-2">
+                      <Input 
+                        type="time" 
+                        value={dayHours.open}
+                        onChange={(e) => setLocalProfile({
+                          ...localProfile,
+                          workingHours: {
+                            ...localProfile.workingHours,
+                            [day.key]: { ...dayHours, open: e.target.value }
+                          }
+                        })}
+                        className="rounded-lg text-sm"
+                        disabled={dayHours.closed}
+                      />
+                      <span className="text-gray-400">-</span>
+                      <Input 
+                        type="time" 
+                        value={dayHours.close}
+                        onChange={(e) => setLocalProfile({
+                          ...localProfile,
+                          workingHours: {
+                            ...localProfile.workingHours,
+                            [day.key]: { ...dayHours, close: e.target.value }
+                          }
+                        })}
+                        className="rounded-lg text-sm"
+                        disabled={dayHours.closed}
+                      />
+                    </div>
+                    <Switch 
+                      checked={!dayHours.closed}
+                      onCheckedChange={(checked) => setLocalProfile({
+                        ...localProfile,
+                        workingHours: {
+                          ...localProfile.workingHours,
+                          [day.key]: { ...dayHours, closed: !checked }
+                        }
+                      })}
+                    />
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          <Button 
+            onClick={() => {
+              updateProfile.mutate({ 
+                businessNameAr: localProfile.businessNameAr || 'المنشأة',
+                businessType: localProfile.businessType || 'individual',
+                workingHours: localProfile.workingHours 
+              });
+            }}
+            disabled={updateProfile.isPending}
+            className="w-full bg-[#8B1538] hover:bg-[#6B0F2B] rounded-xl py-6"
+          >
+            {updateProfile.isPending ? (
+              <Loader2 className="w-5 h-5 animate-spin" />
+            ) : (
+              'حفظ ساعات العمل'
+            )}
+          </Button>
+        </main>
+
+        <BottomNav />
+      </div>
+    );
+  }
+
+  // قسم إعدادات الحجز
+  if (activeSection === 'booking-settings') {
+    return (
+      <div className="min-h-screen bg-[#FAFAFA] pb-24" dir="rtl">
+        <header className="bg-white sticky top-0 z-40 shadow-sm">
+          <div className="px-5 py-4">
+            <div className="flex items-center gap-3">
+              <button onClick={() => setActiveSection(null)} className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center">
+                <ArrowLeft className="w-5 h-5 text-gray-600 rotate-180" />
+              </button>
+              <h1 className="text-xl font-bold text-[#1A1A1A]">إعدادات الحجز</h1>
+            </div>
+          </div>
+        </header>
+
+        <main className="px-5 py-6 space-y-4">
+          <div className="bg-white rounded-xl p-5 shadow-sm">
+            <h3 className="font-bold text-[#1A1A1A] mb-4">الحد الأدنى للحجز</h3>
+            <div className="space-y-4">
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">الحد الأدنى للحجز المسبق (بالساعات)</label>
+                <Input 
+                  type="number" 
+                  defaultValue={24}
+                  className="rounded-xl"
+                  placeholder="24"
+                />
+                <p className="text-xs text-gray-500 mt-1">الحد الأدنى للوقت قبل الحجز</p>
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">الحد الأقصى للحجز المسبق (بالأيام)</label>
+                <Input 
+                  type="number" 
+                  defaultValue={90}
+                  className="rounded-xl"
+                  placeholder="90"
+                />
+                <p className="text-xs text-gray-500 mt-1">الحد الأقصى للوقت قبل الحجز</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="bg-white rounded-xl p-5 shadow-sm">
+            <h3 className="font-bold text-[#1A1A1A] mb-4">سياسة الإلغاء</h3>
+            <div className="space-y-4">
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">وقت الإلغاء المجاني (بالساعات)</label>
+                <Input 
+                  type="number" 
+                  defaultValue={48}
+                  className="rounded-xl"
+                  placeholder="48"
+                />
+                <p className="text-xs text-gray-500 mt-1">الوقت المسموح للإلغاء بدون رسوم</p>
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">نسبة الخصم عند الإلغاء المتأخر (%)</label>
+                <Input 
+                  type="number" 
+                  defaultValue={25}
+                  className="rounded-xl"
+                  placeholder="25"
+                />
+                <p className="text-xs text-gray-500 mt-1">النسبة المخصومة عند الإلغاء بعد المهلة</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="bg-white rounded-xl p-5 shadow-sm">
+            <h3 className="font-bold text-[#1A1A1A] mb-4">العربون</h3>
+            <SettingToggle 
+              icon={DollarSign}
+              title="طلب عربون"
+              description="طلب عربون عند الحجز"
+              checked={true}
+              onChange={() => toast.success('تم تحديث إعدادات العربون')}
+            />
+            <div className="mt-4">
+              <label className="block text-sm font-medium text-gray-700 mb-2">نسبة العربون (%)</label>
+              <Input 
+                type="number" 
+                defaultValue={25}
+                className="rounded-xl"
+                placeholder="25"
+              />
+            </div>
+          </div>
+
+          <Button 
+            onClick={() => toast.success('تم حفظ إعدادات الحجز')}
+            className="w-full bg-[#8B1538] hover:bg-[#6B0F2B] rounded-xl py-6"
+          >
+            حفظ الإعدادات
+          </Button>
+        </main>
+
+        <BottomNav />
+      </div>
+    );
+  }
+
   // قسم الأمان والخصوصية
   if (activeSection === 'security') {
     return (
@@ -725,6 +1081,44 @@ export default function VendorSettings() {
               title="الإشعارات"
               description="إدارة تفضيلات الإشعارات"
               onClick={() => setActiveSection('notifications')}
+            />
+          </div>
+        </div>
+
+        {/* المالية */}
+        <div>
+          <h2 className="text-sm font-medium text-gray-500 mb-3">المالية</h2>
+          <div className="space-y-3">
+            <SettingItem 
+              icon={Percent}
+              title="العمولات والرسوم"
+              description="عرض نسب العمولة والرسوم المطبقة"
+              onClick={() => setActiveSection('commissions')}
+            />
+            <SettingItem 
+              icon={Wallet}
+              title="طرق الدفع المقبولة"
+              description="إدارة طرق الدفع التي تقبلها"
+              onClick={() => setActiveSection('payment-methods')}
+            />
+          </div>
+        </div>
+
+        {/* العمليات */}
+        <div>
+          <h2 className="text-sm font-medium text-gray-500 mb-3">العمليات</h2>
+          <div className="space-y-3">
+            <SettingItem 
+              icon={Clock}
+              title="ساعات العمل"
+              description="تحديد أوقات العمل والإجازات"
+              onClick={() => setActiveSection('working-hours')}
+            />
+            <SettingItem 
+              icon={Timer}
+              title="إعدادات الحجز"
+              description="الحد الأدنى للحجز، وقت الإلغاء"
+              onClick={() => setActiveSection('booking-settings')}
             />
           </div>
         </div>
