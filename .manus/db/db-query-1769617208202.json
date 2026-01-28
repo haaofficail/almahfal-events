@@ -1,0 +1,94 @@
+{
+  "query": "SELECT id, name, nameAr, slug FROM categories ORDER BY id;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute SELECT id, name, nameAr, slug FROM categories ORDER BY id;",
+  "rows": [
+    {
+      "id": "1",
+      "name": "Parties & Events",
+      "nameAr": "حفلات ومناسبات",
+      "slug": "parties"
+    },
+    {
+      "id": "2",
+      "name": "Trips & Camping",
+      "nameAr": "رحلات وتخييم",
+      "slug": "trips"
+    },
+    {
+      "id": "3",
+      "name": "Furniture",
+      "nameAr": "أثاث وفرش",
+      "slug": "furniture"
+    },
+    {
+      "id": "4",
+      "name": "Wedding Equipment",
+      "nameAr": "معدات أفراح",
+      "slug": "events"
+    },
+    {
+      "id": "5",
+      "name": "Additional Services",
+      "nameAr": "خدمات إضافية",
+      "slug": "services"
+    },
+    {
+      "id": "30001",
+      "name": "Test Category",
+      "nameAr": "فئة تجريبية",
+      "slug": "test-category"
+    },
+    {
+      "id": "120002",
+      "name": "Halls",
+      "nameAr": "قاعات ومناسبات",
+      "slug": "halls"
+    },
+    {
+      "id": "120003",
+      "name": "Photography",
+      "nameAr": "تصوير فوتوغرافي",
+      "slug": "photography"
+    },
+    {
+      "id": "120004",
+      "name": "Catering",
+      "nameAr": "ضيافة وطعام",
+      "slug": "catering"
+    },
+    {
+      "id": "120005",
+      "name": "Flowers",
+      "nameAr": "زهور وتنسيقات",
+      "slug": "flowers"
+    },
+    {
+      "id": "120006",
+      "name": "Decoration",
+      "nameAr": "ديكور وتجهيزات",
+      "slug": "decoration"
+    },
+    {
+      "id": "120007",
+      "name": "Lighting",
+      "nameAr": "إضاءة وصوتيات",
+      "slug": "lighting"
+    },
+    {
+      "id": "120008",
+      "name": "Music",
+      "nameAr": "فرق موسيقية",
+      "slug": "music"
+    },
+    {
+      "id": "120009",
+      "name": "Transport",
+      "nameAr": "نقل وسيارات",
+      "slug": "transport"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\tname\tnameAr\tslug\n1\tParties & Events\tحفلات ومناسبات\tparties\n2\tTrips & Camping\tرحلات وتخييم\ttrips\n3\tFurniture\tأثاث وفرش\tfurniture\n4\tWedding Equipment\tمعدات أفراح\tevents\n5\tAdditional Services\tخدمات إضافية\tservices\n30001\tTest Category\tفئة تجريبية\ttest-category\n120002\tHalls\tقاعات ومناسبات\thalls\n120003\tPhotography\tتصوير فوتوغرافي\tphotography\n120004\tCatering\tضيافة وطعام\tcatering\n120005\tFlowers\tزهور وتنسيقات\tflowers\n120006\tDecoration\tديكور وتجهيزات\tdecoration\n120007\tLighting\tإضاءة وصوتيات\tlighting\n120008\tMusic\tفرق موسيقية\tmusic\n120009\tTransport\tنقل وسيارات\ttransport\n",
+  "stderr": "",
+  "execution_time_ms": 1534
+}
