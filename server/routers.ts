@@ -59,6 +59,7 @@ import { templatesRouter } from "./routers-templates";
 import { guidanceRouter } from "./routers-guidance";
 import { budgetDraftsRouter } from "./routers-budget-drafts";
 import { taskOffersRouter } from "./routers-task-offers";
+import { serviceAdvancedRouter } from "./routers-service-advanced";
 
 // Admin procedure - يتحقق من أن المستخدم مسؤول
 const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
@@ -133,6 +134,9 @@ export const appRouter = router({
 
   // ربط العروض بالمهام
   taskOffers: taskOffersRouter,
+
+  // الإعدادات المتقدمة للخدمات (أسئلة، خصومات، عربون، إضافات)
+  serviceAdvanced: serviceAdvancedRouter,
 
   // النظام المالي للمورد
   vendorFinance: vendorFinanceRouter,

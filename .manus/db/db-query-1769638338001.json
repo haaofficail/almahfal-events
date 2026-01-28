@@ -1,0 +1,110 @@
+{
+  "query": "SELECT id, title, pricePerDay, city, isAvailable, facilityId, userId, createdAt FROM services ORDER BY id DESC LIMIT 10;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute SELECT id, title, pricePerDay, city, isAvailable, facilityId, userId, createdAt FROM services ORDER BY id DESC LIMIT 10;",
+  "rows": [
+    {
+      "id": "540002",
+      "title": "باقة تصوير فوتوغرافي VIP للأعراس",
+      "pricePerDay": "5500.00",
+      "city": "الرياض",
+      "isAvailable": "1",
+      "facilityId": "120001",
+      "userId": "570199",
+      "createdAt": "2026-01-28 21:52:07"
+    },
+    {
+      "id": "540001",
+      "title": "تصوير فوتوغرافي احترافي للمناسبات",
+      "pricePerDay": "2500.00",
+      "city": "الرياض",
+      "isAvailable": "1",
+      "facilityId": "120001",
+      "userId": "570199",
+      "createdAt": "2026-01-28 21:43:28"
+    },
+    {
+      "id": "510608",
+      "title": "ضيافة راقية",
+      "pricePerDay": "6000.00",
+      "city": "جدة",
+      "isAvailable": "1",
+      "facilityId": "90200",
+      "userId": "1",
+      "createdAt": "2026-01-28 16:29:44"
+    },
+    {
+      "id": "510607",
+      "title": "ركن شوكولاتة",
+      "pricePerDay": "4000.00",
+      "city": "جدة",
+      "isAvailable": "1",
+      "facilityId": "90200",
+      "userId": "1",
+      "createdAt": "2026-01-28 16:29:43"
+    },
+    {
+      "id": "510606",
+      "title": "ضيافة مع تنسيق ورد",
+      "pricePerDay": "8000.00",
+      "city": "جدة",
+      "isAvailable": "1",
+      "facilityId": "90200",
+      "userId": "1",
+      "createdAt": "2026-01-28 16:29:43"
+    },
+    {
+      "id": "510605",
+      "title": "عربة عصائر",
+      "pricePerDay": "2000.00",
+      "city": "الرياض",
+      "isAvailable": "1",
+      "facilityId": "90199",
+      "userId": "1",
+      "createdAt": "2026-01-28 16:29:43"
+    },
+    {
+      "id": "510604",
+      "title": "عربة آيس كريم",
+      "pricePerDay": "2500.00",
+      "city": "الرياض",
+      "isAvailable": "1",
+      "facilityId": "90199",
+      "userId": "1",
+      "createdAt": "2026-01-28 16:29:43"
+    },
+    {
+      "id": "510603",
+      "title": "عربة قهوة",
+      "pricePerDay": "3500.00",
+      "city": "الرياض",
+      "isAvailable": "1",
+      "facilityId": "90199",
+      "userId": "1",
+      "createdAt": "2026-01-28 16:29:42"
+    },
+    {
+      "id": "510602",
+      "title": "عصائر طازجة",
+      "pricePerDay": "1500.00",
+      "city": "المدينة المنورة",
+      "isAvailable": "1",
+      "facilityId": "90198",
+      "userId": "1",
+      "createdAt": "2026-01-28 16:29:42"
+    },
+    {
+      "id": "510601",
+      "title": "قهوة وتمر",
+      "pricePerDay": "1000.00",
+      "city": "المدينة المنورة",
+      "isAvailable": "1",
+      "facilityId": "90198",
+      "userId": "1",
+      "createdAt": "2026-01-28 16:29:42"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\ttitle\tpricePerDay\tcity\tisAvailable\tfacilityId\tuserId\tcreatedAt\n540002\tباقة تصوير فوتوغرافي VIP للأعراس\t5500.00\tالرياض\t1\t120001\t570199\t2026-01-28 21:52:07\n540001\tتصوير فوتوغرافي احترافي للمناسبات\t2500.00\tالرياض\t1\t120001\t570199\t2026-01-28 21:43:28\n510608\tضيافة راقية\t6000.00\tجدة\t1\t90200\t1\t2026-01-28 16:29:44\n510607\tركن شوكولاتة\t4000.00\tجدة\t1\t90200\t1\t2026-01-28 16:29:43\n510606\tضيافة مع تنسيق ورد\t8000.00\tجدة\t1\t90200\t1\t2026-01-28 16:29:43\n510605\tعربة عصائر\t2000.00\tالرياض\t1\t90199\t1\t2026-01-28 16:29:43\n510604\tعربة آيس كريم\t2500.00\tالرياض\t1\t90199\t1\t2026-01-28 16:29:43\n510603\tعربة قهوة\t3500.00\tالرياض\t1\t90199\t1\t2026-01-28 16:29:42\n510602\tعصائر طازجة\t1500.00\tالمدينة المنورة\t1\t90198\t1\t2026-01-28 16:29:42\n510601\tقهوة وتمر\t1000.00\tالمدينة المنورة\t1\t90198\t1\t2026-01-28 16:29:42\n",
+  "stderr": "",
+  "execution_time_ms": 1539
+}

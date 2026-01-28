@@ -1,0 +1,60 @@
+{
+  "query": "SELECT id, title, isAvailable FROM services LIMIT 10;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute SELECT id, title, isAvailable FROM services LIMIT 10;",
+  "rows": [
+    {
+      "id": "1",
+      "title": "قاعة الفخامة الملكية",
+      "isAvailable": "1"
+    },
+    {
+      "id": "2",
+      "title": "كوشة الأحلام الذهبية",
+      "isAvailable": "1"
+    },
+    {
+      "id": "3",
+      "title": "قاعة النخبة للمناسبات",
+      "isAvailable": "1"
+    },
+    {
+      "id": "4",
+      "title": "خيمة عائلية فاخرة 8 أشخاص",
+      "isAvailable": "1"
+    },
+    {
+      "id": "5",
+      "title": "طقم تخييم كامل للعائلة",
+      "isAvailable": "1"
+    },
+    {
+      "id": "6",
+      "title": "خيمة VIP للرحلات الفاخرة",
+      "isAvailable": "1"
+    },
+    {
+      "id": "7",
+      "title": "طقم كراسي نابليون ذهبية (100 كرسي)",
+      "isAvailable": "1"
+    },
+    {
+      "id": "8",
+      "title": "طاولات بوفيه فاخرة (10 طاولات)",
+      "isAvailable": "1"
+    },
+    {
+      "id": "9",
+      "title": "سجاد فارسي فاخر للمناسبات",
+      "isAvailable": "1"
+    },
+    {
+      "id": "10",
+      "title": "نظام إضاءة LED احترافي",
+      "isAvailable": "1"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\ttitle\tisAvailable\n1\tقاعة الفخامة الملكية\t1\n2\tكوشة الأحلام الذهبية\t1\n3\tقاعة النخبة للمناسبات\t1\n4\tخيمة عائلية فاخرة 8 أشخاص\t1\n5\tطقم تخييم كامل للعائلة\t1\n6\tخيمة VIP للرحلات الفاخرة\t1\n7\tطقم كراسي نابليون ذهبية (100 كرسي)\t1\n8\tطاولات بوفيه فاخرة (10 طاولات)\t1\n9\tسجاد فارسي فاخر للمناسبات\t1\n10\tنظام إضاءة LED احترافي\t1\n",
+  "stderr": "",
+  "execution_time_ms": 1624
+}

@@ -4373,3 +4373,403 @@ export const auditLog = mysqlTable("audit_log", {
 export type AuditLogEntry = typeof auditLog.$inferSelect;
 export type InsertAuditLogEntry = typeof auditLog.$inferInsert;
 
+
+// ============================================
+// جداول الإعدادات المتقدمة للخدمات
+// ============================================
+
+/**
+ * الأسئلة المخصصة للخدمات
+ * تُستخدم لجمع معلومات إضافية من العميل عند الحجز
+ */
+export const serviceQuestions = mysqlTable("service_questions", {
+  id: int("id").autoincrement().primaryKey(),
+  serviceId: int("service_id").notNull(),
+  
+  // نوع السؤال
+  questionType: varchar("question_type", { length: 50 }).notNull(), // text, number, date, select, multiselect, location, image, file
+  
+  // نص السؤال
+  questionText: varchar("question_text", { length: 500 }).notNull(),
+  questionTextEn: varchar("question_text_en", { length: 500 }),
+  
+  // وصف/تلميح للسؤال
+  helpText: varchar("help_text", { length: 500 }),
+  
+  // خيارات السؤال (للقوائم المنسدلة والاختيار المتعدد) - JSON array
+  options: text("options"), // ["خيار 1", "خيار 2", ...]
+  
+  // إعدادات التحقق
+  isRequired: boolean("is_required").default(false).notNull(),
+  minValue: int("min_value"), // للأرقام
+  maxValue: int("max_value"), // للأرقام
+  minLength: int("min_length"), // للنصوص
+  maxLength: int("max_length"), // للنصوص
+  
+  // ترتيب العرض
+  displayOrder: int("display_order").default(0).notNull(),
+  isActive: boolean("is_active").default(true).notNull(),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+
+export type ServiceQuestion = typeof serviceQuestions.$inferSelect;
+export type InsertServiceQuestion = typeof serviceQuestions.$inferInsert;
+
+/**
+ * إجابات الأسئلة المخصصة للحجوزات
+ */
+export const bookingAnswers = mysqlTable("booking_answers", {
+  id: int("id").autoincrement().primaryKey(),
+  bookingId: int("booking_id").notNull(),
+  questionId: int("question_id").notNull(),
+  
+  // الإجابة (نص أو JSON للإجابات المتعددة)
+  answerText: text("answer_text"),
+  answerJson: text("answer_json"), // للإجابات المعقدة مثل الموقع أو الملفات
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export type BookingAnswer = typeof bookingAnswers.$inferSelect;
+export type InsertBookingAnswer = typeof bookingAnswers.$inferInsert;
+
+/**
+ * خصومات الخدمات
+ */
+export const serviceDiscounts = mysqlTable("service_discounts", {
+  id: int("id").autoincrement().primaryKey(),
+  serviceId: int("service_id").notNull(),
+  
+  // نوع الخصم
+  discountType: varchar("discount_type", { length: 20 }).notNull(), // percentage, fixed
+  discountValue: decimal("discount_value", { precision: 10, scale: 2 }).notNull(),
+  
+  // اسم/وصف الخصم
+  name: varchar("name", { length: 200 }),
+  description: text("description"),
+  
+  // شروط الخصم
+  minQuantity: int("min_quantity"), // الحد الأدنى للكمية
+  minDays: int("min_days"), // الحد الأدنى لأيام الحجز
+  validFrom: timestamp("valid_from"),
+  validTo: timestamp("valid_to"),
+  
+  // حدود الاستخدام
+  maxUsage: int("max_usage"), // الحد الأقصى لعدد مرات الاستخدام
+  currentUsage: int("current_usage").default(0).notNull(),
+  
+  isActive: boolean("is_active").default(true).notNull(),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+
+export type ServiceDiscount = typeof serviceDiscounts.$inferSelect;
+export type InsertServiceDiscount = typeof serviceDiscounts.$inferInsert;
+
+/**
+ * إعدادات العربون للخدمات
+ */
+export const serviceDepositSettings = mysqlTable("service_deposit_settings", {
+  id: int("id").autoincrement().primaryKey(),
+  serviceId: int("service_id").notNull().unique(),
+  
+  // تفعيل العربون
+  isEnabled: boolean("is_enabled").default(false).notNull(),
+  
+  // نوع العربون
+  depositType: varchar("deposit_type", { length: 20 }).notNull().default("percentage"), // percentage, fixed
+  depositValue: decimal("deposit_value", { precision: 10, scale: 2 }).notNull().default("0"),
+  
+  // الحد الأدنى والأقصى للعربون
+  minDeposit: decimal("min_deposit", { precision: 10, scale: 2 }),
+  maxDeposit: decimal("max_deposit", { precision: 10, scale: 2 }),
+  
+  // سياسة الاسترداد
+  refundPolicy: varchar("refund_policy", { length: 50 }).default("full"), // full, partial, none
+  refundPercentage: decimal("refund_percentage", { precision: 5, scale: 2 }).default("100"),
+  refundDeadlineHours: int("refund_deadline_hours").default(24), // ساعات قبل الموعد
+  
+  // ملاحظات للعميل
+  customerNote: text("customer_note"),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+
+export type ServiceDepositSetting = typeof serviceDepositSettings.$inferSelect;
+export type InsertServiceDepositSetting = typeof serviceDepositSettings.$inferInsert;
+
+/**
+ * إعدادات ظهور الخدمة
+ */
+export const serviceVisibilitySettings = mysqlTable("service_visibility_settings", {
+  id: int("id").autoincrement().primaryKey(),
+  serviceId: int("service_id").notNull().unique(),
+  
+  // مستوى الظهور
+  visibility: varchar("visibility", { length: 20 }).notNull().default("all"), // private, marketplace_only, all
+  
+  // إعدادات إضافية
+  showInSearch: boolean("show_in_search").default(true).notNull(),
+  showPrice: boolean("show_price").default(true).notNull(),
+  showAvailability: boolean("show_availability").default(true).notNull(),
+  
+  // SEO
+  metaTitle: varchar("meta_title", { length: 200 }),
+  metaDescription: text("meta_description"),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+
+export type ServiceVisibilitySetting = typeof serviceVisibilitySettings.$inferSelect;
+export type InsertServiceVisibilitySetting = typeof serviceVisibilitySettings.$inferInsert;
+
+/**
+ * معرض صور الخدمة المتقدم
+ */
+export const serviceGallery = mysqlTable("service_gallery", {
+  id: int("id").autoincrement().primaryKey(),
+  serviceId: int("service_id").notNull(),
+  
+  // معلومات الصورة
+  imageUrl: text("image_url").notNull(),
+  thumbnailUrl: text("thumbnail_url"),
+  
+  // وصف الصورة
+  title: varchar("title", { length: 200 }),
+  altText: varchar("alt_text", { length: 200 }),
+  caption: text("caption"),
+  
+  // نوع الصورة
+  imageType: varchar("image_type", { length: 20 }).default("gallery"), // main, gallery, detail, video_thumbnail
+  
+  // ترتيب العرض
+  displayOrder: int("display_order").default(0).notNull(),
+  isActive: boolean("is_active").default(true).notNull(),
+  
+  // أبعاد الصورة
+  width: int("width"),
+  height: int("height"),
+  fileSize: int("file_size"), // بالبايت
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export type ServiceGalleryImage = typeof serviceGallery.$inferSelect;
+export type InsertServiceGalleryImage = typeof serviceGallery.$inferInsert;
+
+/**
+ * رمز SKU والمعلومات الإضافية للخدمة
+ */
+export const serviceMetadata = mysqlTable("service_metadata", {
+  id: int("id").autoincrement().primaryKey(),
+  serviceId: int("service_id").notNull().unique(),
+  
+  // رمز SKU
+  sku: varchar("sku", { length: 100 }),
+  barcode: varchar("barcode", { length: 100 }),
+  
+  // شروط التسعير
+  pricingTerms: text("pricing_terms"),
+  
+  // معلومات إضافية
+  brand: varchar("brand", { length: 200 }),
+  model: varchar("model", { length: 200 }),
+  manufacturer: varchar("manufacturer", { length: 200 }),
+  
+  // الأبعاد والوزن
+  weight: decimal("weight", { precision: 10, scale: 2 }),
+  weightUnit: varchar("weight_unit", { length: 10 }).default("kg"),
+  length: decimal("length", { precision: 10, scale: 2 }),
+  width: decimal("width", { precision: 10, scale: 2 }),
+  height: decimal("height", { precision: 10, scale: 2 }),
+  dimensionUnit: varchar("dimension_unit", { length: 10 }).default("cm"),
+  
+  // معلومات المخزون
+  stockQuantity: int("stock_quantity"),
+  lowStockThreshold: int("low_stock_threshold"),
+  trackInventory: boolean("track_inventory").default(false).notNull(),
+  
+  // علامات وتصنيفات إضافية
+  tags: text("tags"), // JSON array
+  customAttributes: text("custom_attributes"), // JSON object
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+
+export type ServiceMetadata = typeof serviceMetadata.$inferSelect;
+export type InsertServiceMetadata = typeof serviceMetadata.$inferInsert;
+
+// ============================================
+// جداول أنواع الخدمات المختلفة
+// ============================================
+
+/**
+ * الاشتراكات
+ */
+export const subscriptionProducts = mysqlTable("subscription_products", {
+  id: int("id").autoincrement().primaryKey(),
+  facilityId: int("facility_id").notNull(),
+  userId: int("user_id").notNull(),
+  
+  // معلومات الاشتراك
+  name: varchar("name", { length: 200 }).notNull(),
+  description: text("description"),
+  
+  // التسعير
+  price: decimal("price", { precision: 10, scale: 2 }).notNull(),
+  currency: varchar("currency", { length: 3 }).default("SAR").notNull(),
+  
+  // دورة الاشتراك
+  billingCycle: varchar("billing_cycle", { length: 20 }).notNull(), // daily, weekly, monthly, quarterly, yearly
+  billingInterval: int("billing_interval").default(1).notNull(), // كل كم دورة
+  
+  // فترة تجريبية
+  trialDays: int("trial_days").default(0).notNull(),
+  
+  // إعدادات
+  isActive: boolean("is_active").default(true).notNull(),
+  visibility: varchar("visibility", { length: 20 }).default("all").notNull(),
+  
+  // صورة
+  imageUrl: text("image_url"),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+
+export type SubscriptionProduct = typeof subscriptionProducts.$inferSelect;
+export type InsertSubscriptionProduct = typeof subscriptionProducts.$inferInsert;
+
+/**
+ * المنتجات
+ */
+export const products = mysqlTable("products", {
+  id: int("id").autoincrement().primaryKey(),
+  facilityId: int("facility_id").notNull(),
+  userId: int("user_id").notNull(),
+  categoryId: int("category_id"),
+  
+  // معلومات المنتج
+  name: varchar("name", { length: 200 }).notNull(),
+  description: text("description"),
+  
+  // التسعير
+  price: decimal("price", { precision: 10, scale: 2 }).notNull(),
+  compareAtPrice: decimal("compare_at_price", { precision: 10, scale: 2 }), // السعر قبل الخصم
+  currency: varchar("currency", { length: 3 }).default("SAR").notNull(),
+  
+  // المخزون
+  sku: varchar("sku", { length: 100 }),
+  stockQuantity: int("stock_quantity").default(0).notNull(),
+  trackInventory: boolean("track_inventory").default(true).notNull(),
+  allowBackorder: boolean("allow_backorder").default(false).notNull(),
+  
+  // الشحن
+  weight: decimal("weight", { precision: 10, scale: 2 }),
+  requiresShipping: boolean("requires_shipping").default(true).notNull(),
+  
+  // إعدادات
+  isActive: boolean("is_active").default(true).notNull(),
+  visibility: varchar("visibility", { length: 20 }).default("all").notNull(),
+  
+  // صورة
+  imageUrl: text("image_url"),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+
+export type Product = typeof products.$inferSelect;
+export type InsertProduct = typeof products.$inferInsert;
+
+/**
+ * قسائم الهدايا
+ */
+export const giftCards = mysqlTable("gift_cards", {
+  id: int("id").autoincrement().primaryKey(),
+  facilityId: int("facility_id").notNull(),
+  userId: int("user_id").notNull(),
+  
+  // معلومات القسيمة
+  name: varchar("name", { length: 200 }).notNull(),
+  description: text("description"),
+  
+  // القيمة
+  amount: decimal("amount", { precision: 10, scale: 2 }).notNull(),
+  currency: varchar("currency", { length: 3 }).default("SAR").notNull(),
+  
+  // الصلاحية
+  validityDays: int("validity_days").default(365).notNull(),
+  
+  // إعدادات
+  isActive: boolean("is_active").default(true).notNull(),
+  visibility: varchar("visibility", { length: 20 }).default("all").notNull(),
+  
+  // صورة
+  imageUrl: text("image_url"),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+
+export type GiftCard = typeof giftCards.$inferSelect;
+export type InsertGiftCard = typeof giftCards.$inferInsert;
+
+/**
+ * الباقات
+ */
+export const servicePackages = mysqlTable("service_packages", {
+  id: int("id").autoincrement().primaryKey(),
+  facilityId: int("facility_id").notNull(),
+  userId: int("user_id").notNull(),
+  
+  // معلومات الباقة
+  name: varchar("name", { length: 200 }).notNull(),
+  description: text("description"),
+  
+  // التسعير
+  price: decimal("price", { precision: 10, scale: 2 }).notNull(),
+  originalPrice: decimal("original_price", { precision: 10, scale: 2 }), // السعر الأصلي قبل الخصم
+  currency: varchar("currency", { length: 3 }).default("SAR").notNull(),
+  
+  // محتوى الباقة
+  sessionsCount: int("sessions_count").default(1).notNull(), // عدد الجلسات
+  validityDays: int("validity_days").default(30).notNull(), // صلاحية الباقة بالأيام
+  
+  // إعدادات
+  isActive: boolean("is_active").default(true).notNull(),
+  visibility: varchar("visibility", { length: 20 }).default("all").notNull(),
+  
+  // صورة
+  imageUrl: text("image_url"),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+
+export type ServicePackage = typeof servicePackages.$inferSelect;
+export type InsertServicePackage = typeof servicePackages.$inferInsert;
+
+/**
+ * خدمات الباقة (الخدمات المضمنة في الباقة)
+ */
+export const packageServices = mysqlTable("package_services", {
+  id: int("id").autoincrement().primaryKey(),
+  packageId: int("package_id").notNull(),
+  serviceId: int("service_id").notNull(),
+  
+  // عدد الجلسات من هذه الخدمة
+  sessionsIncluded: int("sessions_included").default(1).notNull(),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export type PackageService = typeof packageServices.$inferSelect;
+export type InsertPackageService = typeof packageServices.$inferInsert;
+

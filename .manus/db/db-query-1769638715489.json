@@ -1,0 +1,9 @@
+{
+  "query": "CREATE TABLE IF NOT EXISTS service_gallery (\n  id INT AUTO_INCREMENT PRIMARY KEY,\n  service_id INT NOT NULL,\n  image_url TEXT NOT NULL,\n  thumbnail_url TEXT,\n  title VARCHAR(200),\n  alt_text VARCHAR(200),\n  caption TEXT,\n  image_type VARCHAR(20) DEFAULT 'gallery',\n  display_order INT DEFAULT 0 NOT NULL,\n  is_active BOOLEAN DEFAULT TRUE NOT NULL,\n  width INT,\n  height INT,\n  file_size INT,\n  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL\n);",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute CREATE TABLE IF NOT EXISTS service_gallery (\n  id INT AUTO_INCREMENT PRIMARY KEY,\n  service_id INT NOT NULL,\n  image_url TEXT NOT NULL,\n  thumbnail_url TEXT,\n  title VARCHAR(200),\n  alt_text VARCHAR(200),\n  caption TEXT,\n  image_type VARCHAR(20) DEFAULT 'gallery',\n  display_order INT DEFAULT 0 NOT NULL,\n  is_active BOOLEAN DEFAULT TRUE NOT NULL,\n  width INT,\n  height INT,\n  file_size INT,\n  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL\n);",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 1827
+}

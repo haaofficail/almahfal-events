@@ -164,12 +164,18 @@ export async function getAllServices(filters?: {
   sortBy?: 'newest' | 'rating' | 'price_asc' | 'price_desc';
   limit?: number;
   offset?: number;
+  includeUnavailable?: boolean;
 }) {
   const db = await getDb();
   if (!db) return [];
 
   let query = db.select().from(services);
   const conditions = [];
+
+  // فلتر الخدمات المتاحة فقط (افتراضياً)
+  if (!filters?.includeUnavailable) {
+    conditions.push(eq(services.isAvailable, true));
+  }
 
   if (filters?.categoryId) {
     conditions.push(eq(services.categoryId, filters.categoryId));

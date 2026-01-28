@@ -1,0 +1,9 @@
+{
+  "query": "CREATE TABLE IF NOT EXISTS service_deposit_settings (\n  id INT AUTO_INCREMENT PRIMARY KEY,\n  service_id INT NOT NULL UNIQUE,\n  is_enabled BOOLEAN DEFAULT FALSE NOT NULL,\n  deposit_type VARCHAR(20) NOT NULL DEFAULT 'percentage',\n  deposit_value DECIMAL(10,2) NOT NULL DEFAULT 0,\n  min_deposit DECIMAL(10,2),\n  max_deposit DECIMAL(10,2),\n  refund_policy VARCHAR(50) DEFAULT 'full',\n  refund_percentage DECIMAL(5,2) DEFAULT 100,\n  refund_deadline_hours INT DEFAULT 24,\n  customer_note TEXT,\n  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,\n  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP NOT NULL\n);",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute CREATE TABLE IF NOT EXISTS service_deposit_settings (\n  id INT AUTO_INCREMENT PRIMARY KEY,\n  service_id INT NOT NULL UNIQUE,\n  is_enabled BOOLEAN DEFAULT FALSE NOT NULL,\n  deposit_type VARCHAR(20) NOT NULL DEFAULT 'percentage',\n  deposit_value DECIMAL(10,2) NOT NULL DEFAULT 0,\n  min_deposit DECIMAL(10,2),\n  max_deposit DECIMAL(10,2),\n  refund_policy VARCHAR(50) DEFAULT 'full',\n  refund_percentage DECIMAL(5,2) DEFAULT 100,\n  refund_deadline_hours INT DEFAULT 24,\n  customer_note TEXT,\n  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,\n  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP NOT NULL\n);",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 1738
+}

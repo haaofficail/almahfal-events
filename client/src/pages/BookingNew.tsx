@@ -96,6 +96,15 @@ export default function BookingNew() {
     { enabled: !!id }
   );
 
+  // جلب الإعدادات المتقدمة للخدمة (أسئلة، خصومات، عربون، إضافات متقدمة)
+  const { data: advancedSettings } = trpc.serviceAdvanced.getAllAdvancedSettings.useQuery(
+    { serviceId: Number(id) },
+    { enabled: !!id }
+  );
+
+  // حالة إجابات الأسئلة المخصصة
+  const [questionAnswers, setQuestionAnswers] = useState<Record<number, string>>({});
+
   // جلب مناسبات المستخدم
   const { data: userEvents } = trpc.tasks.getMyEvents.useQuery(
     undefined,
@@ -519,6 +528,99 @@ export default function BookingNew() {
                 </CardContent>
               </Card>
 
+              {/* الأسئلة المخصصة */}
+              {advancedSettings?.questions && advancedSettings.questions.length > 0 && (
+                <Card className="border-0 shadow-lg">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <User className="w-5 h-5 text-[#8B1538]" />
+                      معلومات إضافية مطلوبة
+                    </CardTitle>
+                    <CardDescription>يرجى الإجابة على الأسئلة التالية لإتمام الحجز</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      {advancedSettings.questions.map((question: any) => (
+                        <div key={question.id} className="space-y-2">
+                          <Label className="flex items-center gap-2">
+                            {question.questionText}
+                            {question.isRequired && <span className="text-red-500">*</span>}
+                          </Label>
+                          
+                          {question.questionType === 'text' && (
+                            <Input
+                              placeholder="أدخل إجابتك"
+                              value={questionAnswers[question.id] || ''}
+                              onChange={(e) => setQuestionAnswers({
+                                ...questionAnswers,
+                                [question.id]: e.target.value
+                              })}
+                              required={question.isRequired}
+                            />
+                          )}
+                          
+                          {question.questionType === 'number' && (
+                            <Input
+                              type="number"
+                              placeholder="أدخل رقم"
+                              value={questionAnswers[question.id] || ''}
+                              onChange={(e) => setQuestionAnswers({
+                                ...questionAnswers,
+                                [question.id]: e.target.value
+                              })}
+                              required={question.isRequired}
+                            />
+                          )}
+                          
+                          {question.questionType === 'date' && (
+                            <Input
+                              type="date"
+                              value={questionAnswers[question.id] || ''}
+                              onChange={(e) => setQuestionAnswers({
+                                ...questionAnswers,
+                                [question.id]: e.target.value
+                              })}
+                              required={question.isRequired}
+                            />
+                          )}
+                          
+                          {question.questionType === 'select' && question.options && (
+                            <Select
+                              value={questionAnswers[question.id] || ''}
+                              onValueChange={(val) => setQuestionAnswers({
+                                ...questionAnswers,
+                                [question.id]: val
+                              })}
+                            >
+                              <SelectTrigger>
+                                <SelectValue placeholder="اختر إجابة" />
+                              </SelectTrigger>
+                              <SelectContent>
+                                {question.options.map((opt: string, idx: number) => (
+                                  <SelectItem key={idx} value={opt}>{opt}</SelectItem>
+                                ))}
+                              </SelectContent>
+                            </Select>
+                          )}
+                          
+                          {question.questionType === 'textarea' && (
+                            <Textarea
+                              placeholder="أدخل إجابتك"
+                              value={questionAnswers[question.id] || ''}
+                              onChange={(e) => setQuestionAnswers({
+                                ...questionAnswers,
+                                [question.id]: e.target.value
+                              })}
+                              required={question.isRequired}
+                            />
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              )}
+
               {/* الإضافات */}
               {addons && addons.length > 0 && (
                 <Card className="border-0 shadow-lg">
@@ -664,6 +766,27 @@ export default function BookingNew() {
                           <div className="flex justify-between">
                             <span className="text-muted-foreground">التأمين (مسترد)</span>
                             <span>{toArabicNumber(Number(service.deposit))} ر.س</span>
+                          </div>
+                        )}
+                        {/* عرض العربون من الإعدادات المتقدمة */}
+                        {advancedSettings?.deposit?.enabled && (
+                          <div className="flex justify-between bg-amber-50 p-2 rounded-lg">
+                            <span className="text-amber-800 font-medium">العربون المطلوب</span>
+                            <span className="font-bold text-amber-900">
+                              {advancedSettings.deposit.type === 'percentage' 
+                                ? `${toArabicNumber(Math.round(getSubtotal() * advancedSettings.deposit.value / 100))} ر.س (${toArabicNumber(advancedSettings.deposit.value)}%)`
+                                : `${toArabicNumber(advancedSettings.deposit.value)} ر.س`
+                              }
+                            </span>
+                          </div>
+                        )}
+                        {/* عرض الخصومات المتقدمة */}
+                        {advancedSettings?.discounts && advancedSettings.discounts.length > 0 && (
+                          <div className="flex justify-between bg-green-50 p-2 rounded-lg">
+                            <span className="text-green-800 font-medium">خصم خاص</span>
+                            <span className="font-bold text-green-900">
+                              -{toArabicNumber(advancedSettings.discounts[0].discountValue)} ر.س
+                            </span>
                           </div>
                         )}
                       </div>

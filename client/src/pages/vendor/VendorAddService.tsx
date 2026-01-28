@@ -352,10 +352,22 @@ export default function VendorAddService() {
   const createServiceMutation = trpc.catalog.create.useMutation({
     onSuccess: () => {
       toast.success("تم إضافة الخدمة بنجاح!");
-      navigate('/vendor/services');
     },
     onError: (error) => {
       toast.error(error.message || "حدث خطأ أثناء إضافة الخدمة");
+    }
+  });
+
+  // mutation لحفظ الإعدادات المتقدمة
+  const saveAdvancedSettingsMutation = trpc.serviceAdvanced.saveAllAdvancedSettings.useMutation({
+    onSuccess: () => {
+      toast.success("تم حفظ الإعدادات المتقدمة!");
+      navigate('/vendor/services');
+    },
+    onError: (error) => {
+      console.error('Error saving advanced settings:', error);
+      // الانتقال حتى لو فشل حفظ الإعدادات المتقدمة
+      navigate('/vendor/services');
     }
   });
 
@@ -373,11 +385,12 @@ export default function VendorAddService() {
     }
 
     try {
-      await createServiceMutation.mutateAsync({
+      // الخطوة 1: إنشاء الخدمة الأساسية
+      const result = await createServiceMutation.mutateAsync({
         type: "service",
         title: formData.name,
         description: formData.description || undefined,
-        categoryId: 1, // التصنيف الافتراضي
+        categoryId: 1,
         pricePerDay: parseFloat(formData.price),
         pricePerHour: formData.durationType === 'hour' ? parseFloat(formData.price) : undefined,
         location: "الرياض",
@@ -386,14 +399,86 @@ export default function VendorAddService() {
         supplierPhone: "0500000000",
         isAvailable: true,
         images: formData.images,
-        // TODO: سيتم إضافة الحقول المتقدمة لاحقاً في schema
-        // advancedSettings, discount, addons, questions, providers, bookingSettings
         features: [
           ...(formData.advancedSettings.deposit.enabled ? [`عربون: ${formData.advancedSettings.deposit.value}${formData.advancedSettings.deposit.type === 'percentage' ? '%' : ' ر.س'}`] : []),
           ...(formData.advancedSettings.sku ? [`SKU: ${formData.advancedSettings.sku}`] : []),
           ...(formData.discount.enabled ? [`خصم: ${formData.discount.discountedPrice} ر.س`] : []),
         ]
       });
+
+      // الخطوة 2: حفظ الإعدادات المتقدمة إذا تم إنشاء الخدمة بنجاح
+      if (result?.id) {
+        const serviceId = result.id;
+
+        // تجهيز الإعدادات المتقدمة
+        const advancedSettings: any = {
+          serviceId,
+        };
+
+        // إعدادات العربون
+        if (formData.advancedSettings.deposit.enabled) {
+          advancedSettings.deposit = {
+            enabled: true,
+            type: formData.advancedSettings.deposit.type as 'percentage' | 'fixed',
+            value: parseFloat(formData.advancedSettings.deposit.value) || 0,
+          };
+        }
+
+        // إعدادات الظهور
+        advancedSettings.visibility = {
+          visibility: formData.advancedSettings.visibility === 'both' ? 'all' : 
+                      formData.advancedSettings.visibility as 'private' | 'marketplace' | 'all',
+          showPrice: true,
+          showAvailability: true,
+          showReviews: true,
+        };
+
+        // البيانات الوصفية (SKU)
+        if (formData.advancedSettings.sku || formData.advancedSettings.pricingTerms) {
+          advancedSettings.metadata = {
+            sku: formData.advancedSettings.sku || undefined,
+            pricingTerms: formData.advancedSettings.pricingTerms || undefined,
+          };
+        }
+
+        // الخصومات
+        if (formData.discount.enabled && formData.discount.discountedPrice) {
+          const originalPrice = parseFloat(formData.price);
+          const discountedPrice = parseFloat(formData.discount.discountedPrice);
+          const discountValue = originalPrice - discountedPrice;
+          
+          advancedSettings.discounts = [{
+            discountType: 'fixed' as const,
+            discountValue: discountValue,
+            discountName: 'خصم خاص',
+            endDate: formData.discount.expiryDate || undefined,
+          }];
+        }
+
+        // الأسئلة المخصصة
+        if (formData.questions.length > 0) {
+          advancedSettings.questions = formData.questions.map(q => ({
+            questionType: q.type as any,
+            questionText: q.label,
+            isRequired: q.required,
+            options: q.options,
+          }));
+        }
+
+        // الإضافات
+        if (formData.addons.length > 0) {
+          advancedSettings.addons = formData.addons.map(addon => ({
+            name: addon.name,
+            price: addon.price,
+            isFree: addon.price === 0,
+          }));
+        }
+
+        // حفظ الإعدادات المتقدمة
+        await saveAdvancedSettingsMutation.mutateAsync(advancedSettings);
+      } else {
+        navigate('/vendor/services');
+      }
     } catch (error) {
       console.error('Error creating service:', error);
     }
