@@ -74,9 +74,9 @@ export const adminReviewsRouter = router({
         whereClause = sql`${whereClause} AND (r.comment LIKE ${`%${search}%`} OR u.name LIKE ${`%${search}%`} OR s.title LIKE ${`%${search}%`})`;
       }
       
-      let orderBy = 'r.created_at DESC';
+      let orderBy = 'r.createdAt DESC';
       switch (sortBy) {
-        case 'oldest': orderBy = 'r.created_at ASC'; break;
+        case 'oldest': orderBy = 'r.createdAt ASC'; break;
         case 'rating_high': orderBy = 'r.rating DESC'; break;
         case 'rating_low': orderBy = 'r.rating ASC'; break;
       }
@@ -91,9 +91,9 @@ export const adminReviewsRouter = router({
           s.id as service_id,
           v.name as vendor_name
         FROM reviews r
-        LEFT JOIN users u ON r.user_id = u.id
-        LEFT JOIN services s ON r.service_id = s.id
-        LEFT JOIN users v ON s.user_id = v.id
+        LEFT JOIN users u ON r.userId = u.id
+        LEFT JOIN services s ON r.serviceId = s.id
+        LEFT JOIN users v ON s.userId = v.id
         WHERE ${whereClause}
         ORDER BY ${sql.raw(orderBy)}
         LIMIT ${limit} OFFSET ${offset}
@@ -102,8 +102,8 @@ export const adminReviewsRouter = router({
       const [totalCount] = await db.execute(sql`
         SELECT COUNT(*) as count
         FROM reviews r
-        LEFT JOIN users u ON r.user_id = u.id
-        LEFT JOIN services s ON r.service_id = s.id
+        LEFT JOIN users u ON r.userId = u.id
+        LEFT JOIN services s ON r.serviceId = s.id
         WHERE ${whereClause}
       `);
       
@@ -142,10 +142,10 @@ export const adminReviewsRouter = router({
           b.start_date as booking_date,
           b.total_price as booking_amount
         FROM reviews r
-        LEFT JOIN users u ON r.user_id = u.id
-        LEFT JOIN services s ON r.service_id = s.id
-        LEFT JOIN users v ON s.user_id = v.id
-        LEFT JOIN bookings b ON r.booking_id = b.id
+        LEFT JOIN users u ON r.userId = u.id
+        LEFT JOIN services s ON r.serviceId = s.id
+        LEFT JOIN users v ON s.userId = v.id
+        LEFT JOIN bookings b ON r.bookingId = b.id
         WHERE r.id = ${input.id}
       `);
       
@@ -157,7 +157,7 @@ export const adminReviewsRouter = router({
       const userReviews = await db.execute(sql`
         SELECT id, rating, comment, created_at
         FROM reviews
-        WHERE user_id = ${(review as any)[0].user_id} AND id != ${input.id}
+        WHERE userId = ${(review as any)[0].user_id} AND id != ${input.id}
         ORDER BY created_at DESC
         LIMIT 5
       `);
@@ -179,7 +179,7 @@ export const adminReviewsRouter = router({
       
       const [review] = await db.execute(sql`
         SELECT r.*, u.name as user_name FROM reviews r
-        LEFT JOIN users u ON r.user_id = u.id
+        LEFT JOIN users u ON r.userId = u.id
         WHERE r.id = ${input.id}
       `);
       
@@ -220,7 +220,7 @@ export const adminReviewsRouter = router({
       
       const [review] = await db.execute(sql`
         SELECT r.*, u.name as user_name FROM reviews r
-        LEFT JOIN users u ON r.user_id = u.id
+        LEFT JOIN users u ON r.userId = u.id
         WHERE r.id = ${input.id}
       `);
       
@@ -261,8 +261,8 @@ export const adminReviewsRouter = router({
       
       const [review] = await db.execute(sql`
         SELECT r.*, u.name as user_name, s.id as service_id FROM reviews r
-        LEFT JOIN users u ON r.user_id = u.id
-        LEFT JOIN services s ON r.service_id = s.id
+        LEFT JOIN users u ON r.userId = u.id
+        LEFT JOIN services s ON r.serviceId = s.id
         WHERE r.id = ${input.id}
       `);
       
@@ -277,8 +277,8 @@ export const adminReviewsRouter = router({
       await db.execute(sql`
         UPDATE services s
         SET 
-          rating = COALESCE((SELECT AVG(rating) FROM reviews WHERE service_id = s.id), 0),
-          total_reviews = (SELECT COUNT(*) FROM reviews WHERE service_id = s.id)
+          rating = COALESCE((SELECT AVG(rating) FROM reviews WHERE serviceId = s.id), 0),
+          total_reviews = (SELECT COUNT(*) FROM reviews WHERE serviceId = s.id)
         WHERE s.id = ${(review as any)[0].service_id}
       `);
       
@@ -334,23 +334,35 @@ export const adminReviewsRouter = router({
     const db = await getDb();
     if (!db) throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: 'Database not available' });
     
-    const stats = await db.execute(sql`
+    // إحصائيات التقييمات
+    const [reviewStats] = await db.execute(sql`
       SELECT 
         COUNT(*) as total,
         SUM(CASE WHEN status = 'pending' THEN 1 ELSE 0 END) as pending,
         SUM(CASE WHEN status = 'approved' THEN 1 ELSE 0 END) as approved,
         SUM(CASE WHEN status = 'rejected' THEN 1 ELSE 0 END) as rejected,
-        SUM(CASE WHEN status = 'flagged' THEN 1 ELSE 0 END) as flagged,
-        AVG(rating) as avg_rating,
-        SUM(CASE WHEN rating = 5 THEN 1 ELSE 0 END) as five_star,
-        SUM(CASE WHEN rating = 4 THEN 1 ELSE 0 END) as four_star,
-        SUM(CASE WHEN rating = 3 THEN 1 ELSE 0 END) as three_star,
-        SUM(CASE WHEN rating = 2 THEN 1 ELSE 0 END) as two_star,
-        SUM(CASE WHEN rating = 1 THEN 1 ELSE 0 END) as one_star
+        AVG(rating) as avg_rating
       FROM reviews
     `);
     
-    return (stats as any)[0]?.[0] || {};
+    // إحصائيات الشكاوى
+    const [complaintStats] = await db.execute(sql`
+      SELECT COUNT(*) as open_complaints
+      FROM complaints
+      WHERE status = 'open'
+    `);
+    
+    const stats = (reviewStats as any)[0] || {};
+    const complaints = (complaintStats as any)[0] || {};
+    
+    return {
+      totalReviews: Number(stats.total) || 0,
+      pendingReviews: Number(stats.pending) || 0,
+      approvedReviews: Number(stats.approved) || 0,
+      rejectedReviews: Number(stats.rejected) || 0,
+      averageRating: Number(stats.avg_rating) || 0,
+      openComplaints: Number(complaints.open_complaints) || 0,
+    };
   }),
 
   // ===================== الشكاوى =====================
@@ -450,8 +462,8 @@ export const adminReviewsRouter = router({
         LEFT JOIN users u ON c.user_id = u.id
         LEFT JOIN users a ON c.assigned_to = a.id
         LEFT JOIN bookings b ON c.booking_id = b.id
-        LEFT JOIN services s ON b.service_id = s.id
-        LEFT JOIN users v ON s.user_id = v.id
+        LEFT JOIN services s ON b.serviceId = s.id
+        LEFT JOIN users v ON s.userId = v.id
         WHERE c.id = ${input.id}
       `);
       
@@ -682,7 +694,7 @@ export const adminReviewsRouter = router({
         LEFT JOIN users c ON d.customer_id = c.id
         LEFT JOIN users v ON d.vendor_id = v.id
         LEFT JOIN bookings b ON d.booking_id = b.id
-        LEFT JOIN services s ON b.service_id = s.id
+        LEFT JOIN services s ON b.serviceId = s.id
         WHERE ${whereClause}
         ORDER BY d.created_at DESC
         LIMIT ${limit} OFFSET ${offset}
@@ -731,7 +743,7 @@ export const adminReviewsRouter = router({
         LEFT JOIN users c ON d.customer_id = c.id
         LEFT JOIN users v ON d.vendor_id = v.id
         LEFT JOIN bookings b ON d.booking_id = b.id
-        LEFT JOIN services s ON b.service_id = s.id
+        LEFT JOIN services s ON b.serviceId = s.id
         WHERE d.id = ${input.id}
       `);
       

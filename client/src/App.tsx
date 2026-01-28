@@ -89,6 +89,7 @@ import ExternalBookings from "./pages/vendor/ExternalBookings";
 import DepositSettings from "./pages/vendor/DepositSettings";
 import VendorReviews from "./pages/vendor/VendorReviews";
 import VendorWallet from "./pages/vendor/VendorWallet";
+import VendorServices from "./pages/vendor/VendorServices";
 import CustomerProfilePage from "./pages/customer/CustomerProfile";
 
 // لوحة الأدمن الجديدة
@@ -180,6 +181,7 @@ function Router() {
       <Route path="/admin/advanced" component={AdminDashboardAdvanced} />
       <Route path="/admin/vendors" component={AdminVendorsManagement} />
       <Route path="/admin/subscriptions-advanced" component={AdminSubscriptionsAdvanced} />
+      <Route path="/admin/plans" component={AdminSubscriptionsAdvanced} />
       <Route path="/admin/finance" component={AdminFinanceAdvanced} />
       <Route path="/admin/reports-advanced" component={AdminReportsAdvanced} />
       <Route path="/admin/settings-advanced" component={AdminSettingsAdvanced} />
@@ -216,6 +218,7 @@ function Router() {
       <Route path="/vendor/deposit-settings" component={DepositSettings} />
       <Route path="/vendor/reviews" component={VendorReviews} />
       <Route path="/vendor/wallet" component={VendorWallet} />
+      <Route path="/vendor/services" component={VendorServices} />
       <Route path="/customer/profile" component={CustomerProfilePage} />
       
       <Route path="/loyalty" component={Loyalty} />

@@ -116,11 +116,11 @@ function ReviewCard({ review, onView, onApprove, onReject, onDelete }: {
         </p>
 
         <div className="flex items-center justify-between text-xs text-muted-foreground">
-          <span>{new Date(review.created_at).toLocaleDateString('ar-SA')}</span>
+          <span>{review.createdAt ? new Date(review.createdAt).toLocaleDateString('ar-SA') : 'غير محدد'}</span>
           <div className="flex items-center gap-3">
             <span className="flex items-center gap-1">
               <ThumbsUp className="h-3 w-3" />
-              {review.helpful_count || 0}
+              {review.helpfulCount || 0}
             </span>
           </div>
         </div>
