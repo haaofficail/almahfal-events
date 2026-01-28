@@ -250,6 +250,7 @@ function Router() {
       <Route path="/plan/:templateId" component={withPublicLayout(PlanEvent)} />
       <Route path="/directory" component={withPublicLayout(Directory)} />
       <Route path="/marketplace" component={withPublicLayout(Marketplace)} />
+      <Route path="/market" component={withPublicLayout(Marketplace)} />
       <Route path="/facility/:id" component={withPublicLayout(FacilityProfile)} />
       <Route path="/my-events" component={withPublicLayout(ClientDashboard)} />
       <Route path="/business" component={withPublicLayout(BusinessDashboard)} />
