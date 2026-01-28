@@ -100,45 +100,23 @@ export default function Dashboard() {
   const unreadNotifications = notifications.filter((n: any) => !n.isRead).length;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#FDF8F3] to-[#F5EDE4]" dir="rtl">
-      {/* Header */}
-      <header className="bg-white shadow-sm sticky top-0 z-50">
-        <div className="container py-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-4">
-              <Link href="/">
-                <div className="w-10 h-10 rounded-full bg-[#8B1538]/10 flex items-center justify-center hover:bg-[#8B1538]/20 transition-colors cursor-pointer">
-                  <Home className="w-5 h-5 text-[#8B1538]" />
-                </div>
-              </Link>
-              <div>
-                <h1 className="text-xl font-bold text-[#1A1A1A]">لوحة التحكم</h1>
-                <p className="text-sm text-gray-500">مرحباً، {user.name}</p>
-              </div>
-            </div>
-            
-            <div className="flex items-center gap-3">
-              <Link href="/notifications">
-                <div className="relative w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center hover:bg-gray-200 transition-colors cursor-pointer">
-                  <Bell className="w-5 h-5 text-gray-600" />
-                  {unreadNotifications > 0 && (
-                    <span className="absolute -top-1 -right-1 w-5 h-5 bg-[#8B1538] text-white text-xs rounded-full flex items-center justify-center">
-                      {unreadNotifications}
-                    </span>
-                  )}
-                </div>
-              </Link>
-              <Link href="/customer/profile">
-                <div className="w-10 h-10 rounded-full bg-[#8B1538] flex items-center justify-center text-white font-bold cursor-pointer">
-                  {user.name?.charAt(0) || 'م'}
-                </div>
-              </Link>
-            </div>
+    <div dir="rtl">
+      {/* عنوان الصفحة */}
+      <div className="bg-gradient-to-br from-[#FDF8F3] to-[#F5EDE4] px-5 py-6">
+        <div className="flex items-center justify-between mb-6">
+          <div>
+            <h1 className="text-xl font-bold text-[#1A1A1A]">لوحة التحكم</h1>
+            <p className="text-sm text-gray-500">مرحباً، {user.name}</p>
           </div>
+          <Link href="/customer/profile">
+            <div className="w-10 h-10 rounded-full bg-[#8B1538] flex items-center justify-center text-white font-bold cursor-pointer">
+              {user.name?.charAt(0) || 'م'}
+            </div>
+          </Link>
         </div>
-      </header>
+      </div>
 
-      <main className="container py-6 space-y-6">
+      <main className="px-5 py-6 space-y-6 bg-gradient-to-br from-[#FDF8F3] to-[#F5EDE4] min-h-screen">
         {/* Stats Cards */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           <Card className="bg-white border-0 shadow-sm hover:shadow-md transition-shadow">
