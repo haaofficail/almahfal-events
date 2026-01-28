@@ -1,0 +1,9 @@
+{
+  "query": "UPDATE users SET password = '$2b$10$ntQbzxN0bIUr50YT3w8SeeLCG3cSifW3jmsu7daV3MNBsHGO/dynS' WHERE id = 570199;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute UPDATE users SET password = '$2b$10$ntQbzxN0bIUr50YT3w8SeeLCG3cSifW3jmsu7daV3MNBsHGO/dynS' WHERE id = 570199;",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 1553
+}

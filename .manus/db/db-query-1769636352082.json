@@ -1,0 +1,31 @@
+{
+  "query": "SELECT f.id, f.name, f.ownerId, u.name as ownerName, u.role FROM facilities f JOIN users u ON f.ownerId = u.id WHERE u.role = 'provider' LIMIT 5;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute SELECT f.id, f.name, f.ownerId, u.name as ownerName, u.role FROM facilities f JOIN users u ON f.ownerId = u.id WHERE u.role = 'provider' LIMIT 5;",
+  "rows": [
+    {
+      "id": "30001",
+      "name": "قصر الأفراح الملكي",
+      "ownerId": "540247",
+      "ownerName": "قصر الأفراح الملكي",
+      "role": "provider"
+    },
+    {
+      "id": "30002",
+      "name": "استوديو الذكريات",
+      "ownerId": "540248",
+      "ownerName": "استوديو الذكريات",
+      "role": "provider"
+    },
+    {
+      "id": "30003",
+      "name": "مطابخ الضيافة",
+      "ownerId": "540249",
+      "ownerName": "مطابخ الضيافة",
+      "role": "provider"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\tname\townerId\townerName\trole\n30001\tقصر الأفراح الملكي\t540247\tقصر الأفراح الملكي\tprovider\n30002\tاستوديو الذكريات\t540248\tاستوديو الذكريات\tprovider\n30003\tمطابخ الضيافة\t540249\tمطابخ الضيافة\tprovider\n",
+  "stderr": "",
+  "execution_time_ms": 1581
+}

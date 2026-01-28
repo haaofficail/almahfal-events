@@ -1,11 +1,14 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { Link, useLocation } from "wouter";
+import { trpc } from "@/lib/trpc";
+import { toast } from "sonner";
 import { 
   Home, Users, Plus, Calendar, MoreHorizontal, 
   ArrowLeft, Check, ChevronDown, X, GripVertical,
   Image as ImageIcon, Upload, Trash2, Settings2,
   Hash, AlignLeft, CalendarDays, List, MapPin,
-  CheckSquare, FileImage, FileText
+  CheckSquare, FileImage, FileText, Percent, Tag,
+  DollarSign, Clock, Eye, EyeOff, ToggleLeft, ToggleRight
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -131,24 +134,101 @@ function CustomQuestion({ question, onEdit, onDelete }: { question: any; onEdit:
   );
 }
 
+// مكون الإضافة الاختيارية
+function AddonItem({ addon, onEdit, onDelete }: { addon: any; onEdit: () => void; onDelete: () => void }) {
+  return (
+    <div className="bg-white rounded-xl p-4 shadow-sm border border-gray-100">
+      <div className="flex items-center gap-3">
+        {addon.image ? (
+          <img src={addon.image} alt={addon.name} className="w-16 h-16 rounded-lg object-cover" />
+        ) : (
+          <div className="w-16 h-16 rounded-lg bg-gray-100 flex items-center justify-center">
+            <ImageIcon className="w-6 h-6 text-gray-400" />
+          </div>
+        )}
+        <div className="flex-1">
+          <h4 className="font-medium text-[#1A1A1A]">{addon.name}</h4>
+          <p className="text-sm text-[#8B1538]">
+            {addon.price > 0 ? `${addon.price} ر.س` : 'مجاني'}
+          </p>
+          <div className="flex items-center gap-2 mt-1">
+            {addon.showOnWebsite && (
+              <span className="text-xs text-green-600 flex items-center gap-1">
+                <Eye className="w-3 h-3" /> يظهر على الموقع
+              </span>
+            )}
+          </div>
+        </div>
+        <div className="flex items-center gap-2">
+          <button onClick={onEdit} className="p-2 hover:bg-gray-100 rounded-lg transition-colors">
+            <Settings2 className="w-4 h-4 text-gray-500" />
+          </button>
+          <button onClick={onDelete} className="p-2 hover:bg-red-50 rounded-lg transition-colors">
+            <Trash2 className="w-4 h-4 text-red-500" />
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function VendorAddService() {
   const [, navigate] = useLocation();
   const [currentStep, setCurrentStep] = useState(1);
   const [showQuestionTypes, setShowQuestionTypes] = useState(false);
   const [showAdvancedSettings, setShowAdvancedSettings] = useState(false);
+  const [showDiscountSettings, setShowDiscountSettings] = useState(false);
+  const [showAddonForm, setShowAddonForm] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const addonImageRef = useRef<HTMLInputElement>(null);
   
-  // بيانات النموذج
+  // بيانات النموذج الكاملة
   const [formData, setFormData] = useState({
+    // المعلومات الأساسية
     name: '',
     description: '',
     price: '',
     duration: '1',
     durationType: 'day',
-    discount: '',
+    
+    // الإعدادات المتقدمة
+    advancedSettings: {
+      deposit: {
+        enabled: false,
+        type: 'percentage', // 'percentage' | 'fixed'
+        value: '',
+      },
+      sku: '',
+      pricingTerms: '',
+      visibility: 'both', // 'private' | 'marketplace' | 'both'
+    },
+    
+    // الخصم
+    discount: {
+      enabled: false,
+      discountedPrice: '',
+      expiryDate: '',
+    },
+    
+    // الإضافات الاختيارية
+    addons: [] as {
+      id: number;
+      name: string;
+      price: number;
+      image: string;
+      showOnWebsite: boolean;
+    }[],
+    
+    // معرض الصور
     images: [] as string[],
-    addons: [] as any[],
+    
+    // الأسئلة المخصصة
     questions: [] as any[],
-    providers: [] as any[],
+    
+    // مقدمي الخدمة
+    providers: [] as number[],
+    
+    // إعدادات الحجز
     settings: {
       allowProviderSelection: false,
       restPeriod: false,
@@ -158,6 +238,14 @@ export default function VendorAddService() {
       maxPersonsPerBooking: false,
       maxPersonsCount: 5,
     }
+  });
+
+  // نموذج الإضافة الجديدة
+  const [newAddon, setNewAddon] = useState({
+    name: '',
+    price: '',
+    image: '',
+    showOnWebsite: true,
   });
 
   // مقدمي الخدمة التجريبيين
@@ -204,9 +292,111 @@ export default function VendorAddService() {
     });
   };
 
-  const handleSubmit = () => {
-    console.log('Form Data:', formData);
-    navigate('/vendor');
+  const addAddon = () => {
+    if (!newAddon.name.trim()) {
+      toast.error("يرجى إدخال اسم الإضافة");
+      return;
+    }
+    
+    const addon = {
+      id: Date.now(),
+      name: newAddon.name,
+      price: parseFloat(newAddon.price) || 0,
+      image: newAddon.image,
+      showOnWebsite: newAddon.showOnWebsite,
+    };
+    
+    setFormData(prev => ({
+      ...prev,
+      addons: [...prev.addons, addon]
+    }));
+    
+    setNewAddon({ name: '', price: '', image: '', showOnWebsite: true });
+    setShowAddonForm(false);
+    toast.success("تم إضافة الإضافة بنجاح");
+  };
+
+  const removeAddon = (id: number) => {
+    setFormData(prev => ({
+      ...prev,
+      addons: prev.addons.filter(a => a.id !== id)
+    }));
+  };
+
+  const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = e.target.files;
+    if (files) {
+      // في الإنتاج، سيتم رفع الصور إلى S3
+      // حالياً نستخدم URL مؤقت للعرض
+      Array.from(files).forEach(file => {
+        const reader = new FileReader();
+        reader.onloadend = () => {
+          setFormData(prev => ({
+            ...prev,
+            images: [...prev.images, reader.result as string]
+          }));
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+  };
+
+  const removeImage = (index: number) => {
+    setFormData(prev => ({
+      ...prev,
+      images: prev.images.filter((_, i) => i !== index)
+    }));
+  };
+
+  // mutation لإنشاء الخدمة
+  const createServiceMutation = trpc.catalog.create.useMutation({
+    onSuccess: () => {
+      toast.success("تم إضافة الخدمة بنجاح!");
+      navigate('/vendor/services');
+    },
+    onError: (error) => {
+      toast.error(error.message || "حدث خطأ أثناء إضافة الخدمة");
+    }
+  });
+
+  const handleSubmit = async () => {
+    // التحقق من الحقول المطلوبة
+    if (!formData.name.trim()) {
+      toast.error("يرجى إدخال اسم الخدمة");
+      setCurrentStep(1);
+      return;
+    }
+    if (!formData.price || parseFloat(formData.price) <= 0) {
+      toast.error("يرجى إدخال سعر صحيح");
+      setCurrentStep(1);
+      return;
+    }
+
+    try {
+      await createServiceMutation.mutateAsync({
+        type: "service",
+        title: formData.name,
+        description: formData.description || undefined,
+        categoryId: 1, // التصنيف الافتراضي
+        pricePerDay: parseFloat(formData.price),
+        pricePerHour: formData.durationType === 'hour' ? parseFloat(formData.price) : undefined,
+        location: "الرياض",
+        city: "الرياض",
+        supplierName: "مقدم الخدمة",
+        supplierPhone: "0500000000",
+        isAvailable: true,
+        images: formData.images,
+        // TODO: سيتم إضافة الحقول المتقدمة لاحقاً في schema
+        // advancedSettings, discount, addons, questions, providers, bookingSettings
+        features: [
+          ...(formData.advancedSettings.deposit.enabled ? [`عربون: ${formData.advancedSettings.deposit.value}${formData.advancedSettings.deposit.type === 'percentage' ? '%' : ' ر.س'}`] : []),
+          ...(formData.advancedSettings.sku ? [`SKU: ${formData.advancedSettings.sku}`] : []),
+          ...(formData.discount.enabled ? [`خصم: ${formData.discount.discountedPrice} ر.س`] : []),
+        ]
+      });
+    } catch (error) {
+      console.error('Error creating service:', error);
+    }
   };
 
   return (
@@ -216,12 +406,12 @@ export default function VendorAddService() {
         <div className="px-5 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <Link href="/vendor">
+              <Link href="/vendor/add">
                 <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center">
                   <ArrowLeft className="w-5 h-5 text-gray-600 rotate-180" />
                 </div>
               </Link>
-              <h1 className="text-xl font-bold text-[#1A1A1A]">إضافة خدمة جديدة</h1>
+              <h1 className="text-xl font-bold text-[#1A1A1A]">إضافة خدمة حجز</h1>
             </div>
             <div className="flex items-center gap-2">
               {currentStep > 1 && (
@@ -241,9 +431,10 @@ export default function VendorAddService() {
                     handleSubmit();
                   }
                 }}
+                disabled={createServiceMutation.isPending}
                 className="bg-[#1A1A1A] hover:bg-[#333] rounded-xl"
               >
-                {currentStep === 3 ? 'تحديث' : 'التالي'}
+                {createServiceMutation.isPending ? 'جاري الحفظ...' : currentStep === 3 ? 'حفظ' : 'التالي'}
               </Button>
             </div>
           </div>
@@ -257,6 +448,7 @@ export default function VendorAddService() {
         {/* الخطوة 1: معلومات الحجز */}
         {currentStep === 1 && (
           <div className="space-y-6">
+            {/* معلومات الحجز الأساسية */}
             <section className="bg-white rounded-2xl p-5 shadow-sm">
               <h2 className="font-bold text-[#1A1A1A] mb-4">معلومات الحجز</h2>
               
@@ -324,59 +516,434 @@ export default function VendorAddService() {
                 </div>
               </div>
 
-              {/* أزرار إضافية */}
+              {/* أزرار الإعدادات المتقدمة والخصم */}
               <div className="grid grid-cols-2 gap-3">
                 <button 
                   onClick={() => setShowAdvancedSettings(!showAdvancedSettings)}
-                  className="flex items-center justify-center gap-2 py-3 px-4 border border-gray-200 rounded-xl hover:bg-gray-50 transition-colors"
+                  className={`flex items-center justify-center gap-2 py-3 px-4 border rounded-xl transition-colors ${
+                    showAdvancedSettings ? 'border-[#8B1538] bg-[#8B1538]/5 text-[#8B1538]' : 'border-gray-200 hover:bg-gray-50'
+                  }`}
                 >
                   <Settings2 className="w-4 h-4" />
                   <span>اعدادات متقدمة</span>
                 </button>
-                <button className="flex items-center justify-center gap-2 py-3 px-4 border border-gray-200 rounded-xl hover:bg-gray-50 transition-colors">
-                  <span>٪</span>
+                <button 
+                  onClick={() => setShowDiscountSettings(!showDiscountSettings)}
+                  className={`flex items-center justify-center gap-2 py-3 px-4 border rounded-xl transition-colors ${
+                    showDiscountSettings ? 'border-[#8B1538] bg-[#8B1538]/5 text-[#8B1538]' : 'border-gray-200 hover:bg-gray-50'
+                  }`}
+                >
+                  <Percent className="w-4 h-4" />
                   <span>إضافة خصم</span>
                 </button>
               </div>
-
-              {/* زر إضافة اختيارات للعميل */}
-              <button className="mt-4 flex items-center gap-2 py-2 px-4 bg-[#1A1A1A] text-white rounded-xl">
-                <Plus className="w-4 h-4" />
-                <span>اضف اختيارات للعميل</span>
-              </button>
             </section>
 
-            {/* إضافات اختيارية */}
-            <section className="bg-[#F5F5F5] rounded-2xl p-5">
-              <h3 className="font-bold text-[#1A1A1A] mb-4">اضافات اختيارية مع الحجز</h3>
-              <div className="bg-white rounded-xl p-6 border-2 border-dashed border-gray-200 text-center">
-                <div className="w-12 h-12 rounded-full bg-gray-100 flex items-center justify-center mx-auto mb-3">
-                  <Plus className="w-6 h-6 text-gray-400" />
+            {/* الإعدادات المتقدمة */}
+            {showAdvancedSettings && (
+              <section className="bg-white rounded-2xl p-5 shadow-sm border-2 border-[#8B1538]/20">
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="font-bold text-[#1A1A1A] flex items-center gap-2">
+                    <Settings2 className="w-5 h-5 text-[#8B1538]" />
+                    إعدادات متقدمة
+                  </h3>
+                  <button onClick={() => setShowAdvancedSettings(false)}>
+                    <X className="w-5 h-5 text-gray-400" />
+                  </button>
                 </div>
-                <p className="text-gray-600 mb-1">اضف اضافات اختيارية للعميل مع الحجز (مدفوعة او مجانية)</p>
-                <p className="text-sm text-gray-400 mb-4">مثلاً: منشفة، جلسة تمدد، معدات إضافية</p>
-                <Button className="bg-[#1A1A1A] hover:bg-[#333] rounded-xl">
-                  <Plus className="w-4 h-4 ml-2" />
-                  إضافة
-                </Button>
+
+                {/* العربون/الدفعة المقدمة */}
+                <div className="mb-4 p-4 bg-gray-50 rounded-xl">
+                  <div className="flex items-center justify-between mb-3">
+                    <div>
+                      <p className="font-medium text-[#1A1A1A]">العربون (الدفعة المقدمة)</p>
+                      <p className="text-sm text-gray-500">تحديد مبلغ مقدم يدفعه العميل عند الحجز</p>
+                    </div>
+                    <Switch
+                      checked={formData.advancedSettings.deposit.enabled}
+                      onCheckedChange={(checked) => setFormData(prev => ({
+                        ...prev,
+                        advancedSettings: {
+                          ...prev.advancedSettings,
+                          deposit: { ...prev.advancedSettings.deposit, enabled: checked }
+                        }
+                      }))}
+                    />
+                  </div>
+                  
+                  {formData.advancedSettings.deposit.enabled && (
+                    <div className="space-y-3">
+                      <div className="flex gap-2">
+                        <button
+                          onClick={() => setFormData(prev => ({
+                            ...prev,
+                            advancedSettings: {
+                              ...prev.advancedSettings,
+                              deposit: { ...prev.advancedSettings.deposit, type: 'percentage' }
+                            }
+                          }))}
+                          className={`flex-1 py-2 px-4 rounded-lg border ${
+                            formData.advancedSettings.deposit.type === 'percentage' 
+                              ? 'border-[#8B1538] bg-[#8B1538]/10 text-[#8B1538]' 
+                              : 'border-gray-200'
+                          }`}
+                        >
+                          نسبة مئوية %
+                        </button>
+                        <button
+                          onClick={() => setFormData(prev => ({
+                            ...prev,
+                            advancedSettings: {
+                              ...prev.advancedSettings,
+                              deposit: { ...prev.advancedSettings.deposit, type: 'fixed' }
+                            }
+                          }))}
+                          className={`flex-1 py-2 px-4 rounded-lg border ${
+                            formData.advancedSettings.deposit.type === 'fixed' 
+                              ? 'border-[#8B1538] bg-[#8B1538]/10 text-[#8B1538]' 
+                              : 'border-gray-200'
+                          }`}
+                        >
+                          مبلغ ثابت
+                        </button>
+                      </div>
+                      <div className="relative">
+                        <Input
+                          type="number"
+                          placeholder={formData.advancedSettings.deposit.type === 'percentage' ? 'مثال: 25' : 'مثال: 500'}
+                          value={formData.advancedSettings.deposit.value}
+                          onChange={(e) => setFormData(prev => ({
+                            ...prev,
+                            advancedSettings: {
+                              ...prev.advancedSettings,
+                              deposit: { ...prev.advancedSettings.deposit, value: e.target.value }
+                            }
+                          }))}
+                          className="rounded-xl pl-12"
+                        />
+                        <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 text-sm">
+                          {formData.advancedSettings.deposit.type === 'percentage' ? '%' : 'ر.س'}
+                        </span>
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                {/* رمز SKU */}
+                <div className="mb-4">
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <Tag className="w-4 h-4 inline ml-1" />
+                    رمز SKU (اختياري)
+                  </label>
+                  <Input
+                    placeholder="مثال: SRV-001"
+                    value={formData.advancedSettings.sku}
+                    onChange={(e) => setFormData(prev => ({
+                      ...prev,
+                      advancedSettings: { ...prev.advancedSettings, sku: e.target.value }
+                    }))}
+                    className="rounded-xl"
+                  />
+                  <p className="text-xs text-gray-400 mt-1">رمز فريد للخدمة لتسهيل التتبع والإدارة</p>
+                </div>
+
+                {/* شروط التسعير */}
+                <div className="mb-4">
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <DollarSign className="w-4 h-4 inline ml-1" />
+                    شروط التسعير (اختياري)
+                  </label>
+                  <Textarea
+                    placeholder="مثال: السعر يشمل التنقل داخل الرياض، رسوم إضافية للمناطق البعيدة..."
+                    value={formData.advancedSettings.pricingTerms}
+                    onChange={(e) => setFormData(prev => ({
+                      ...prev,
+                      advancedSettings: { ...prev.advancedSettings, pricingTerms: e.target.value }
+                    }))}
+                    className="rounded-xl min-h-[80px]"
+                  />
+                </div>
+
+                {/* الرؤية */}
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <Eye className="w-4 h-4 inline ml-1" />
+                    ظهور الخدمة
+                  </label>
+                  <div className="grid grid-cols-3 gap-2">
+                    {[
+                      { value: 'private', label: 'خاص', icon: EyeOff },
+                      { value: 'marketplace', label: 'السوق فقط', icon: Eye },
+                      { value: 'both', label: 'الكل', icon: Eye },
+                    ].map((option) => {
+                      const Icon = option.icon;
+                      return (
+                        <button
+                          key={option.value}
+                          onClick={() => setFormData(prev => ({
+                            ...prev,
+                            advancedSettings: { ...prev.advancedSettings, visibility: option.value }
+                          }))}
+                          className={`flex flex-col items-center gap-1 py-3 px-2 rounded-xl border transition-colors ${
+                            formData.advancedSettings.visibility === option.value
+                              ? 'border-[#8B1538] bg-[#8B1538]/10 text-[#8B1538]'
+                              : 'border-gray-200 hover:bg-gray-50'
+                          }`}
+                        >
+                          <Icon className="w-5 h-5" />
+                          <span className="text-sm">{option.label}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              </section>
+            )}
+
+            {/* إعدادات الخصم */}
+            {showDiscountSettings && (
+              <section className="bg-white rounded-2xl p-5 shadow-sm border-2 border-green-200">
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="font-bold text-[#1A1A1A] flex items-center gap-2">
+                    <Percent className="w-5 h-5 text-green-600" />
+                    إضافة خصم
+                  </h3>
+                  <button onClick={() => setShowDiscountSettings(false)}>
+                    <X className="w-5 h-5 text-gray-400" />
+                  </button>
+                </div>
+
+                <div className="space-y-4">
+                  {/* السعر بعد الخصم */}
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                      السعر بعد الخصم <span className="text-red-500">*</span>
+                    </label>
+                    <div className="relative">
+                      <Input
+                        type="number"
+                        placeholder="مثال: 2000"
+                        value={formData.discount.discountedPrice}
+                        onChange={(e) => setFormData(prev => ({
+                          ...prev,
+                          discount: { ...prev.discount, discountedPrice: e.target.value, enabled: true }
+                        }))}
+                        className="rounded-xl pl-12"
+                      />
+                      <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 text-sm">ر.س</span>
+                    </div>
+                    {formData.price && formData.discount.discountedPrice && (
+                      <p className="text-sm text-green-600 mt-1">
+                        نسبة الخصم: {Math.round((1 - parseFloat(formData.discount.discountedPrice) / parseFloat(formData.price)) * 100)}%
+                      </p>
+                    )}
+                  </div>
+
+                  {/* تاريخ انتهاء الخصم */}
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                      تاريخ انتهاء الخصم (اختياري)
+                    </label>
+                    <Input
+                      type="date"
+                      value={formData.discount.expiryDate}
+                      onChange={(e) => setFormData(prev => ({
+                        ...prev,
+                        discount: { ...prev.discount, expiryDate: e.target.value }
+                      }))}
+                      className="rounded-xl"
+                    />
+                    <p className="text-xs text-gray-400 mt-1">اتركه فارغاً إذا كان الخصم دائم</p>
+                  </div>
+                </div>
+              </section>
+            )}
+
+            {/* إضافات اختيارية مع الحجز */}
+            <section className="bg-[#F5F5F5] rounded-2xl p-5">
+              <div className="flex items-center justify-between mb-4">
+                <h3 className="font-bold text-[#1A1A1A]">إضافات اختيارية مع الحجز</h3>
+                {formData.addons.length > 0 && (
+                  <span className="text-sm text-gray-500">{formData.addons.length} إضافة</span>
+                )}
               </div>
+
+              {/* قائمة الإضافات */}
+              {formData.addons.length > 0 && (
+                <div className="space-y-3 mb-4">
+                  {formData.addons.map((addon) => (
+                    <AddonItem
+                      key={addon.id}
+                      addon={addon}
+                      onEdit={() => {}}
+                      onDelete={() => removeAddon(addon.id)}
+                    />
+                  ))}
+                </div>
+              )}
+
+              {/* نموذج إضافة جديدة */}
+              {showAddonForm ? (
+                <div className="bg-white rounded-xl p-4 border-2 border-[#8B1538]/20">
+                  <h4 className="font-medium text-[#1A1A1A] mb-3">إضافة جديدة</h4>
+                  <div className="space-y-3">
+                    <Input
+                      placeholder="اسم الإضافة (مثال: منشفة، معدات إضافية)"
+                      value={newAddon.name}
+                      onChange={(e) => setNewAddon(prev => ({ ...prev, name: e.target.value }))}
+                      className="rounded-xl"
+                    />
+                    <div className="relative">
+                      <Input
+                        type="number"
+                        placeholder="السعر (اتركه 0 للمجاني)"
+                        value={newAddon.price}
+                        onChange={(e) => setNewAddon(prev => ({ ...prev, price: e.target.value }))}
+                        className="rounded-xl pl-12"
+                      />
+                      <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 text-sm">ر.س</span>
+                    </div>
+                    
+                    {/* رفع صورة الإضافة */}
+                    <div>
+                      <label className="block text-sm text-gray-600 mb-2">صورة الإضافة (اختياري)</label>
+                      <input
+                        type="file"
+                        ref={addonImageRef}
+                        accept="image/*"
+                        className="hidden"
+                        onChange={(e) => {
+                          const file = e.target.files?.[0];
+                          if (file) {
+                            const reader = new FileReader();
+                            reader.onloadend = () => {
+                              setNewAddon(prev => ({ ...prev, image: reader.result as string }));
+                            };
+                            reader.readAsDataURL(file);
+                          }
+                        }}
+                      />
+                      {newAddon.image ? (
+                        <div className="relative w-20 h-20">
+                          <img src={newAddon.image} alt="صورة الإضافة" className="w-full h-full rounded-lg object-cover" />
+                          <button
+                            onClick={() => setNewAddon(prev => ({ ...prev, image: '' }))}
+                            className="absolute -top-2 -right-2 w-6 h-6 bg-red-500 text-white rounded-full flex items-center justify-center"
+                          >
+                            <X className="w-4 h-4" />
+                          </button>
+                        </div>
+                      ) : (
+                        <button
+                          onClick={() => addonImageRef.current?.click()}
+                          className="w-20 h-20 rounded-lg border-2 border-dashed border-gray-200 flex flex-col items-center justify-center hover:border-[#8B1538] transition-colors"
+                        >
+                          <ImageIcon className="w-6 h-6 text-gray-400" />
+                          <span className="text-xs text-gray-400 mt-1">رفع</span>
+                        </button>
+                      )}
+                    </div>
+
+                    {/* إظهار على الموقع */}
+                    <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                      <span className="text-sm text-gray-700">إظهار على الموقع</span>
+                      <Switch
+                        checked={newAddon.showOnWebsite}
+                        onCheckedChange={(checked) => setNewAddon(prev => ({ ...prev, showOnWebsite: checked }))}
+                      />
+                    </div>
+
+                    <div className="flex gap-2">
+                      <Button onClick={addAddon} className="flex-1 bg-[#8B1538] hover:bg-[#6B1028] rounded-xl">
+                        إضافة
+                      </Button>
+                      <Button 
+                        variant="outline" 
+                        onClick={() => {
+                          setShowAddonForm(false);
+                          setNewAddon({ name: '', price: '', image: '', showOnWebsite: true });
+                        }}
+                        className="rounded-xl"
+                      >
+                        إلغاء
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <div 
+                  onClick={() => setShowAddonForm(true)}
+                  className="bg-white rounded-xl p-6 border-2 border-dashed border-gray-200 text-center cursor-pointer hover:border-[#8B1538] transition-colors"
+                >
+                  <div className="w-12 h-12 rounded-full bg-gray-100 flex items-center justify-center mx-auto mb-3">
+                    <Plus className="w-6 h-6 text-gray-400" />
+                  </div>
+                  <p className="text-gray-600 mb-1">أضف إضافات اختيارية للعميل مع الحجز (مدفوعة أو مجانية)</p>
+                  <p className="text-sm text-gray-400">مثلاً: منشفة، جلسة تمدد، معدات إضافية</p>
+                </div>
+              )}
             </section>
 
             {/* معرض الصور */}
             <section className="bg-[#F5F5F5] rounded-2xl p-5">
               <div className="flex items-center justify-between mb-4">
                 <h3 className="font-bold text-[#1A1A1A]">معرض الصور</h3>
-                <button className="text-sm text-gray-500 flex items-center gap-1">
-                  <Trash2 className="w-4 h-4" />
-                  مسح الكل
-                </button>
+                {formData.images.length > 0 && (
+                  <button 
+                    onClick={() => setFormData(prev => ({ ...prev, images: [] }))}
+                    className="text-sm text-red-500 flex items-center gap-1 hover:text-red-600"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                    مسح الكل
+                  </button>
+                )}
               </div>
+              
+              <input
+                type="file"
+                ref={fileInputRef}
+                accept="image/*"
+                multiple
+                className="hidden"
+                onChange={handleImageUpload}
+              />
+              
               <div className="flex gap-3 overflow-x-auto pb-2">
-                <div className="w-24 h-24 rounded-xl bg-white border-2 border-dashed border-gray-200 flex flex-col items-center justify-center flex-shrink-0 cursor-pointer hover:border-[#8B1538] transition-colors">
+                {/* الصور المرفوعة */}
+                {formData.images.map((image, index) => (
+                  <div key={index} className="relative w-24 h-24 flex-shrink-0">
+                    <img 
+                      src={image} 
+                      alt={`صورة ${index + 1}`} 
+                      className="w-full h-full rounded-xl object-cover"
+                    />
+                    <button
+                      onClick={() => removeImage(index)}
+                      className="absolute -top-2 -right-2 w-6 h-6 bg-red-500 text-white rounded-full flex items-center justify-center shadow-lg"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
+                    {index === 0 && (
+                      <span className="absolute bottom-1 right-1 text-xs bg-[#8B1538] text-white px-2 py-0.5 rounded">
+                        رئيسية
+                      </span>
+                    )}
+                  </div>
+                ))}
+                
+                {/* زر إضافة صورة */}
+                <div 
+                  onClick={() => fileInputRef.current?.click()}
+                  className="w-24 h-24 rounded-xl bg-white border-2 border-dashed border-gray-200 flex flex-col items-center justify-center flex-shrink-0 cursor-pointer hover:border-[#8B1538] transition-colors"
+                >
                   <Plus className="w-6 h-6 text-gray-400" />
                   <span className="text-xs text-gray-400 mt-1">إضافة المزيد</span>
                 </div>
               </div>
+              
+              <p className="text-xs text-gray-400 mt-2">
+                الصورة الأولى ستكون الصورة الرئيسية للخدمة
+              </p>
             </section>
           </div>
         )}
@@ -465,7 +1032,21 @@ export default function VendorAddService() {
                       }))}
                     />
                   </div>
-                  <p className="text-xs text-gray-400">خصص الوقت الفاصل بين الحجوزات مثلاً حلاقة ١٥ دقيقة، صالون متنقل ٣٠ دقيقة</p>
+                  {formData.settings.restPeriod && (
+                    <div className="mt-3">
+                      <Input
+                        type="number"
+                        placeholder="عدد الدقائق"
+                        value={formData.settings.restPeriodMinutes}
+                        onChange={(e) => setFormData(prev => ({
+                          ...prev,
+                          settings: { ...prev.settings, restPeriodMinutes: parseInt(e.target.value) || 30 }
+                        }))}
+                        className="rounded-xl"
+                      />
+                    </div>
+                  )}
+                  <p className="text-xs text-gray-400 mt-2">خصص الوقت الفاصل بين الحجوزات مثلاً حلاقة ١٥ دقيقة، صالون متنقل ٣٠ دقيقة</p>
                 </div>
 
                 {/* تخصيص عدد الحجوزات المتزامنة */}
@@ -495,14 +1076,13 @@ export default function VendorAddService() {
                       className="rounded-xl"
                     />
                   )}
-                  <p className="text-xs text-gray-400 mt-2">مقدمي الخدمة المحددين يمكنهم خدمة عميلين كحد أقصى</p>
                 </div>
 
                 {/* تخصيص عدد الأشخاص */}
                 <div className="bg-white rounded-xl p-4">
                   <div className="flex items-center justify-between mb-2">
                     <div>
-                      <p className="font-medium text-[#1A1A1A]">تخصيص عدد الاشخاص المسموح اضافتهم لكل حجز</p>
+                      <p className="font-medium text-[#1A1A1A]">تخصيص عدد الأشخاص المسموح إضافتهم لكل حجز</p>
                       <p className="text-sm text-gray-500">(اختياري)</p>
                     </div>
                     <Switch
@@ -513,7 +1093,20 @@ export default function VendorAddService() {
                       }))}
                     />
                   </div>
-                  <p className="text-xs text-gray-400">مثال: العميل يستطيع الحجز حتى ٥ اشخاص</p>
+                  {formData.settings.maxPersonsPerBooking && (
+                    <div className="mt-3">
+                      <Input
+                        type="number"
+                        value={formData.settings.maxPersonsCount}
+                        onChange={(e) => setFormData(prev => ({
+                          ...prev,
+                          settings: { ...prev.settings, maxPersonsCount: parseInt(e.target.value) || 5 }
+                        }))}
+                        className="rounded-xl"
+                      />
+                    </div>
+                  )}
+                  <p className="text-xs text-gray-400 mt-2">مثال: العميل يستطيع الحجز حتى ٥ أشخاص</p>
                 </div>
               </div>
             </section>
@@ -526,8 +1119,10 @@ export default function VendorAddService() {
             <section className="bg-white rounded-2xl p-5 shadow-sm">
               <div className="flex items-center justify-between mb-4">
                 <h2 className="font-bold text-[#1A1A1A]">الأسئلة المخصصة</h2>
-                <span className="text-sm text-gray-500">الحقول</span>
-                <span className="text-sm text-gray-500">ترتيب ↕</span>
+                <div className="flex items-center gap-4">
+                  <span className="text-sm text-gray-500">الحقول</span>
+                  <span className="text-sm text-gray-500">ترتيب ↕</span>
+                </div>
               </div>
 
               {/* قائمة الأسئلة */}
@@ -557,6 +1152,56 @@ export default function VendorAddService() {
                 <Plus className="w-4 h-4 ml-2" />
                 إضافة سؤال مخصص
               </Button>
+            </section>
+
+            {/* ملخص الخدمة */}
+            <section className="bg-[#8B1538]/5 rounded-2xl p-5 border border-[#8B1538]/20">
+              <h3 className="font-bold text-[#8B1538] mb-4">ملخص الخدمة</h3>
+              <div className="space-y-2 text-sm">
+                <div className="flex justify-between">
+                  <span className="text-gray-600">اسم الخدمة:</span>
+                  <span className="font-medium">{formData.name || '-'}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-gray-600">السعر:</span>
+                  <span className="font-medium">{formData.price ? `${formData.price} ر.س` : '-'}</span>
+                </div>
+                {formData.discount.enabled && formData.discount.discountedPrice && (
+                  <div className="flex justify-between text-green-600">
+                    <span>السعر بعد الخصم:</span>
+                    <span className="font-medium">{formData.discount.discountedPrice} ر.س</span>
+                  </div>
+                )}
+                <div className="flex justify-between">
+                  <span className="text-gray-600">المدة:</span>
+                  <span className="font-medium">{formData.duration} {formData.durationType === 'hour' ? 'ساعة' : 'يوم'}</span>
+                </div>
+                {formData.advancedSettings.deposit.enabled && (
+                  <div className="flex justify-between">
+                    <span className="text-gray-600">العربون:</span>
+                    <span className="font-medium">
+                      {formData.advancedSettings.deposit.value}
+                      {formData.advancedSettings.deposit.type === 'percentage' ? '%' : ' ر.س'}
+                    </span>
+                  </div>
+                )}
+                <div className="flex justify-between">
+                  <span className="text-gray-600">الإضافات:</span>
+                  <span className="font-medium">{formData.addons.length} إضافة</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-gray-600">الصور:</span>
+                  <span className="font-medium">{formData.images.length} صورة</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-gray-600">مقدمي الخدمة:</span>
+                  <span className="font-medium">{formData.providers.length} مقدم</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-gray-600">الأسئلة:</span>
+                  <span className="font-medium">{formData.questions.length} سؤال</span>
+                </div>
+              </div>
             </section>
 
             {/* نافذة اختيار نوع السؤال */}
@@ -595,6 +1240,22 @@ export default function VendorAddService() {
 
       {/* التنقل السفلي */}
       <BottomNav />
+
+      <style>{`
+        @keyframes slide-up {
+          from {
+            transform: translateY(100%);
+            opacity: 0;
+          }
+          to {
+            transform: translateY(0);
+            opacity: 1;
+          }
+        }
+        .animate-slide-up {
+          animation: slide-up 0.3s ease-out;
+        }
+      `}</style>
     </div>
   );
 }

@@ -71,6 +71,7 @@ import FacilityProfile from "./pages/FacilityProfile";
 import VendorDashboard from "./pages/vendor/VendorDashboard";
 import VendorCustomers from "./pages/vendor/VendorCustomers";
 import VendorAddService from "./pages/vendor/VendorAddService";
+import VendorAddMenu from "./pages/vendor/VendorAddMenu";
 import VendorBookings from "./pages/vendor/VendorBookings";
 import VendorMore from "./pages/vendor/VendorMore";
 import VendorOffers from "./pages/vendor/VendorOffers";
@@ -201,7 +202,8 @@ function Router() {
       <Route path="/vendor/login" component={VendorLogin} />
       <Route path="/vendor" component={VendorDashboard} />
       <Route path="/vendor/customers" component={VendorCustomers} />
-      <Route path="/vendor/add" component={VendorAddService} />
+      <Route path="/vendor/add" component={VendorAddMenu} />
+      <Route path="/vendor/add/service" component={VendorAddService} />
       <Route path="/vendor/bookings" component={VendorBookings} />
       <Route path="/vendor/more" component={VendorMore} />
       <Route path="/vendor/offers" component={VendorOffers} />

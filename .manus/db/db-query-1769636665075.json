@@ -1,0 +1,50 @@
+{
+  "query": "SELECT s.id, s.title, s.description, s.pricePerDay, s.facilityId, f.name as facilityName \nFROM services s \nLEFT JOIN facilities f ON s.facilityId = f.id \nWHERE s.title LIKE '%تصوير%' \nORDER BY s.createdAt DESC \nLIMIT 5;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute SELECT s.id, s.title, s.description, s.pricePerDay, s.facilityId, f.name as facilityName \nFROM services s \nLEFT JOIN facilities f ON s.facilityId = f.id \nWHERE s.title LIKE '%تصوير%' \nORDER BY s.createdAt DESC \nLIMIT 5;",
+  "rows": [
+    {
+      "id": "540001",
+      "title": "تصوير فوتوغرافي احترافي للمناسبات",
+      "description": "خدمة تصوير فوتوغرافي احترافية تشمل: تصوير المناسبات والحفلات، تصوير بورتريه، تصوير منتجات، مع معدات احترافية وفريق متخصص. نقدم لكم صور عالية الجودة مع تعديل احترافي وتسليم سريع.",
+      "pricePerDay": "2500.00",
+      "facilityId": "120001",
+      "facilityName": "منشأة مورد ديمو"
+    },
+    {
+      "id": "510530",
+      "title": "خلفيات تصوير",
+      "description": "تصميم خلفيات تصوير",
+      "pricePerDay": "3000.00",
+      "facilityId": "90174",
+      "facilityName": "لمسات إبداعية"
+    },
+    {
+      "id": "510487",
+      "title": "تصوير بورتريه",
+      "description": "تصوير بورتريه احترافي",
+      "pricePerDay": "2500.00",
+      "facilityId": "90160",
+      "facilityName": "استوديو فوكس"
+    },
+    {
+      "id": "510486",
+      "title": "تصوير ماكرو",
+      "description": "تصوير تفاصيل دقيقة للمجوهرات والأكسسوارات",
+      "pricePerDay": "5000.00",
+      "facilityId": "90160",
+      "facilityName": "استوديو فوكس"
+    },
+    {
+      "id": "510488",
+      "title": "تصوير معماري",
+      "description": "تصوير معماري للقاعات",
+      "pricePerDay": "4000.00",
+      "facilityId": "90160",
+      "facilityName": "استوديو فوكس"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\ttitle\tdescription\tpricePerDay\tfacilityId\tfacilityName\n540001\tتصوير فوتوغرافي احترافي للمناسبات\tخدمة تصوير فوتوغرافي احترافية تشمل: تصوير المناسبات والحفلات، تصوير بورتريه، تصوير منتجات، مع معدات احترافية وفريق متخصص. نقدم لكم صور عالية الجودة مع تعديل احترافي وتسليم سريع.\t2500.00\t120001\tمنشأة مورد ديمو\n510530\tخلفيات تصوير\tتصميم خلفيات تصوير\t3000.00\t90174\tلمسات إبداعية\n510487\tتصوير بورتريه\tتصوير بورتريه احترافي\t2500.00\t90160\tاستوديو فوكس\n510486\tتصوير ماكرو\tتصوير تفاصيل دقيقة للمجوهرات والأكسسوارات\t5000.00\t90160\tاستوديو فوكس\n510488\tتصوير معماري\tتصوير معماري للقاعات\t4000.00\t90160\tاستوديو فوكس\n",
+  "stderr": "",
+  "execution_time_ms": 1549
+}

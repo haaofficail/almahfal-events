@@ -1,0 +1,19 @@
+{
+  "query": "SELECT s.id, s.title, s.pricePerDay, s.facilityId, s.userId, s.isAvailable, s.createdAt\nFROM services s \nWHERE s.title = 'تصوير فوتوغرافي احترافي للمناسبات';",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute SELECT s.id, s.title, s.pricePerDay, s.facilityId, s.userId, s.isAvailable, s.createdAt\nFROM services s \nWHERE s.title = 'تصوير فوتوغرافي احترافي للمناسبات';",
+  "rows": [
+    {
+      "id": "540001",
+      "title": "تصوير فوتوغرافي احترافي للمناسبات",
+      "pricePerDay": "2500.00",
+      "facilityId": "120001",
+      "userId": "570199",
+      "isAvailable": "1",
+      "createdAt": "2026-01-28 21:43:28"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\ttitle\tpricePerDay\tfacilityId\tuserId\tisAvailable\tcreatedAt\n540001\tتصوير فوتوغرافي احترافي للمناسبات\t2500.00\t120001\t570199\t1\t2026-01-28 21:43:28\n",
+  "stderr": "",
+  "execution_time_ms": 1540
+}
