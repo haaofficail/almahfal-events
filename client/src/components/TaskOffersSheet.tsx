@@ -3,7 +3,8 @@ import { trpc } from "@/lib/trpc";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Star, MapPin, Clock, Tag, ExternalLink, Check, Sparkles } from "lucide-react";
+import { Star, MapPin, Clock, Tag, ExternalLink, Check, Sparkles, ShoppingCart } from "lucide-react";
+import { useLocation } from "wouter";
 
 interface TaskOffer {
   id: number;
@@ -185,21 +186,34 @@ export default function TaskOffersSheet({
                         )}
                       </div>
 
-                      <Button
-                        size="sm"
-                        variant={isSelected ? "default" : "outline"}
-                        className={isSelected ? "bg-[#8B1538] hover:bg-[#6d102c]" : ""}
-                        onClick={() => onSelectOffer(offer)}
-                      >
-                        {isSelected ? (
-                          <>
-                            <Check className="w-4 h-4 ml-1" />
-                            تم الاختيار
-                          </>
-                        ) : (
-                          "اختيار"
+                      <div className="flex gap-2">
+                        <Button
+                          size="sm"
+                          variant={isSelected ? "default" : "outline"}
+                          className={isSelected ? "bg-[#8B1538] hover:bg-[#6d102c]" : ""}
+                          onClick={() => onSelectOffer(offer)}
+                        >
+                          {isSelected ? (
+                            <>
+                              <Check className="w-4 h-4 ml-1" />
+                              تم الاختيار
+                            </>
+                          ) : (
+                            "اختيار"
+                          )}
+                        </Button>
+                        {offer.facility?.id && (
+                          <Button
+                            size="sm"
+                            variant="default"
+                            className="bg-green-600 hover:bg-green-700"
+                            onClick={() => window.location.href = `/booking/${offer.facility?.id}`}
+                          >
+                            <ShoppingCart className="w-4 h-4 ml-1" />
+                            احجز
+                          </Button>
                         )}
-                      </Button>
+                      </div>
                     </div>
                   </div>
                 </div>

@@ -58,6 +58,7 @@ import PlanChoice from "./pages/PlanChoice";
 import PlanTemplates from "./pages/PlanTemplates";
 import PlanCustom from "./pages/PlanCustom";
 import PlanTemplateDetails from "./pages/PlanTemplateDetails";
+import BudgetDrafts from "./pages/BudgetDrafts";
 import Directory from "./pages/Directory";
 import PublicEventPage from "./pages/PublicEventPage";
 import Login from "./pages/Login";
@@ -87,6 +88,7 @@ import MicrositeSettings from "./pages/vendor/MicrositeSettings";
 import ExternalBookings from "./pages/vendor/ExternalBookings";
 import DepositSettings from "./pages/vendor/DepositSettings";
 import VendorReviews from "./pages/vendor/VendorReviews";
+import VendorWallet from "./pages/vendor/VendorWallet";
 import CustomerProfilePage from "./pages/customer/CustomerProfile";
 
 // لوحة الأدمن الجديدة
@@ -213,6 +215,7 @@ function Router() {
       <Route path="/vendor/external-bookings" component={ExternalBookings} />
       <Route path="/vendor/deposit-settings" component={DepositSettings} />
       <Route path="/vendor/reviews" component={VendorReviews} />
+      <Route path="/vendor/wallet" component={VendorWallet} />
       <Route path="/customer/profile" component={CustomerProfilePage} />
       
       <Route path="/loyalty" component={Loyalty} />
@@ -225,6 +228,7 @@ function Router() {
       <Route path="/plan/templates" component={PlanTemplates} />
       <Route path="/plan/custom" component={PlanCustom} />
       <Route path="/plan/details" component={PlanTemplateDetails} />
+      <Route path="/plan/drafts" component={BudgetDrafts} />
       <Route path="/plan/:templateId" component={PlanEvent} />
       <Route path="/directory" component={Directory} />
       <Route path="/marketplace" component={Marketplace} />

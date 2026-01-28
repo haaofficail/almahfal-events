@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { ArrowRight, FileText, Sparkles, ChevronLeft } from "lucide-react";
+import { ArrowRight, FileText, Sparkles, ChevronLeft, FolderOpen } from "lucide-react";
 
 export default function PlanChoice() {
   return (
@@ -93,8 +93,21 @@ export default function PlanChoice() {
           </Link>
         </div>
 
+        {/* رابط المسودات المحفوظة */}
+        <div className="max-w-md mx-auto mt-6">
+          <Link href="/plan/drafts">
+            <div className="group flex items-center justify-between p-4 rounded-xl bg-gray-50 hover:bg-gray-100 border border-gray-200 transition-all cursor-pointer">
+              <div className="flex items-center gap-3">
+                <FolderOpen className="w-5 h-5 text-gray-500" />
+                <span className="text-sm font-medium text-gray-700">المسودات المحفوظة</span>
+              </div>
+              <ChevronLeft className="w-4 h-4 text-gray-400 group-hover:text-gray-600 transition-colors" />
+            </div>
+          </Link>
+        </div>
+
         {/* نصيحة */}
-        <div className="max-w-md mx-auto mt-8 p-4 rounded-xl bg-blue-50 border border-blue-100">
+        <div className="max-w-md mx-auto mt-6 p-4 rounded-xl bg-blue-50 border border-blue-100">
           <p className="text-sm text-blue-700 text-center">
             💡 <span className="font-medium">نصيحة:</span> إذا كنت غير متأكد، ابدأ بالقوالب الجاهزة ويمكنك تعديلها لاحقاً
           </p>

@@ -570,3 +570,184 @@ export async function updateBookingStatus(bookingId: number, status: "pending" |
     .set({ status, updatedAt: new Date() })
     .where(eq(bookings.id, bookingId));
 }
+
+
+// ============================================
+// Vendor Balance & Transactions
+// ============================================
+
+import { vendorBalances, vendorTransactions, InsertVendorBalance, InsertVendorTransaction } from "../drizzle/schema";
+
+/**
+ * Get vendor balance
+ */
+export async function getVendorBalance(vendorId: number) {
+  const db = await getDb();
+  if (!db) return null;
+
+  const [balance] = await db
+    .select()
+    .from(vendorBalances)
+    .where(eq(vendorBalances.vendorId, vendorId))
+    .limit(1);
+
+  return balance || null;
+}
+
+/**
+ * Create or update vendor balance
+ */
+export async function upsertVendorBalance(vendorId: number, amount: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  const existing = await getVendorBalance(vendorId);
+  
+  if (existing) {
+    await db
+      .update(vendorBalances)
+      .set({ 
+        availableBalance: (parseFloat(existing.availableBalance || "0") + amount).toString(),
+        totalEarnings: (parseFloat(existing.totalEarnings || "0") + (amount > 0 ? amount : 0)).toString(),
+        updatedAt: new Date()
+      })
+      .where(eq(vendorBalances.vendorId, vendorId));
+  } else {
+    await db.insert(vendorBalances).values({
+      vendorId,
+      availableBalance: amount.toString(),
+      pendingBalance: "0",
+      totalEarnings: (amount > 0 ? amount : 0).toString(),
+      totalWithdrawn: "0"
+    });
+  }
+}
+
+/**
+ * Get vendor transactions
+ */
+export async function getVendorTransactions(vendorId: number, limit = 50) {
+  const db = await getDb();
+  if (!db) return [];
+
+  return await db
+    .select()
+    .from(vendorTransactions)
+    .where(eq(vendorTransactions.vendorId, vendorId))
+    .orderBy(desc(vendorTransactions.createdAt))
+    .limit(limit);
+}
+
+/**
+ * Create vendor transaction
+ */
+export async function createVendorTransaction(transaction: InsertVendorTransaction) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  const result = await db.insert(vendorTransactions).values(transaction);
+  return result;
+}
+
+/**
+ * Request withdrawal
+ */
+export async function requestWithdrawal(vendorId: number, amount: number, bankInfo: string) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  // Check available balance
+  const balance = await getVendorBalance(vendorId);
+  if (!balance || parseFloat(balance.availableBalance || "0") < amount) {
+    throw new Error("الرصيد غير كافي");
+  }
+
+  // Create withdrawal transaction
+  await createVendorTransaction({
+    vendorId,
+    type: "withdrawal",
+    amount: amount.toString(),
+    balanceBefore: balance.availableBalance || "0",
+    balanceAfter: (parseFloat(balance.availableBalance || "0") - amount).toString(),
+    status: "pending",
+    description: `طلب سحب - ${bankInfo}`
+  });
+
+  // Update balance (move to pending)
+  await db
+    .update(vendorBalances)
+    .set({
+      availableBalance: (parseFloat(balance.availableBalance || "0") - amount).toString(),
+      pendingBalance: (parseFloat(balance.pendingBalance || "0") + amount).toString(),
+      updatedAt: new Date()
+    })
+    .where(eq(vendorBalances.vendorId, vendorId));
+
+  return { success: true };
+}
+
+/**
+ * Get pending withdrawals for admin
+ */
+export async function getPendingWithdrawals() {
+  const db = await getDb();
+  if (!db) return [];
+
+  return await db
+    .select()
+    .from(vendorTransactions)
+    .where(and(
+      eq(vendorTransactions.type, "withdrawal"),
+      eq(vendorTransactions.status, "pending")
+    )!)
+    .orderBy(desc(vendorTransactions.createdAt));
+}
+
+/**
+ * Process withdrawal (admin)
+ */
+export async function processWithdrawal(transactionId: number, newStatus: "completed" | "cancelled") {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  const [transaction] = await db
+    .select()
+    .from(vendorTransactions)
+    .where(eq(vendorTransactions.id, transactionId))
+    .limit(1);
+
+  if (!transaction) throw new Error("المعاملة غير موجودة");
+
+  // Update transaction status
+  await db
+    .update(vendorTransactions)
+    .set({ status: newStatus })
+    .where(eq(vendorTransactions.id, transactionId));
+
+  // Update vendor balance
+  const balance = await getVendorBalance(transaction.vendorId);
+  if (balance) {
+    if (newStatus === "completed") {
+      await db
+        .update(vendorBalances)
+        .set({
+          pendingBalance: (parseFloat(balance.pendingBalance || "0") - parseFloat(transaction.amount)).toString(),
+          totalWithdrawn: (parseFloat(balance.totalWithdrawn || "0") + parseFloat(transaction.amount)).toString(),
+          updatedAt: new Date()
+        })
+        .where(eq(vendorBalances.vendorId, transaction.vendorId));
+    } else {
+      // Rejected - return to available
+      await db
+        .update(vendorBalances)
+        .set({
+          pendingBalance: (parseFloat(balance.pendingBalance || "0") - parseFloat(transaction.amount)).toString(),
+          availableBalance: (parseFloat(balance.availableBalance || "0") + parseFloat(transaction.amount)).toString(),
+          updatedAt: new Date()
+        })
+        .where(eq(vendorBalances.vendorId, transaction.vendorId));
+    }
+  }
+
+  return { success: true };
+}

@@ -57,6 +57,7 @@ import { availabilityRouter } from "./routers-availability";
 import { eventsRouter } from "./routers-events";
 import { templatesRouter } from "./routers-templates";
 import { guidanceRouter } from "./routers-guidance";
+import { budgetDraftsRouter } from "./routers-budget-drafts";
 
 // Admin procedure - يتحقق من أن المستخدم مسؤول
 const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
@@ -98,6 +99,9 @@ export const appRouter = router({
   
   // الشروحات الذكية
   guidance: guidanceRouter,
+  
+  // مسودات الميزانية
+  budgetDrafts: budgetDraftsRouter,
   
   // بوابة دخول محفل الخاصة
   mahfalAuth: mahfalAuthRouter,

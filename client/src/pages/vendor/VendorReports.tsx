@@ -1,4 +1,5 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useCallback } from "react";
+import { toast } from "sonner";
 import { Link, useLocation } from "wouter";
 import { 
   Home, Users, Plus, Calendar, MoreHorizontal, 
@@ -276,6 +277,65 @@ export default function VendorReports() {
   
   const isLoading = statsLoading || chartLoading || bookingsLoading;
 
+  // وظيفة تصدير التقرير
+  const handleExport = useCallback(() => {
+    if (isLoading) {
+      toast.error("يرجى الانتظار حتى اكتمال تحميل البيانات");
+      return;
+    }
+
+    try {
+      // إعداد بيانات التقرير
+      const periodLabel = period === 'week' ? 'الأسبوع' : period === 'month' ? 'الشهر' : 'السنة';
+      const reportDate = new Date().toLocaleDateString('ar-SA');
+      
+      // إنشاء محتوى CSV
+      let csvContent = "\uFEFF"; // BOM for Arabic support
+      csvContent += `تقرير أداء ${periodLabel}\n`;
+      csvContent += `تاريخ التقرير: ${reportDate}\n\n`;
+      
+      // الإحصائيات الرئيسية
+      csvContent += "الإحصائيات الرئيسية\n";
+      csvContent += "البند,القيمة\n";
+      csvContent += `الإيرادات,${stats?.totalRevenue || 0} ر.س\n`;
+      csvContent += `الحجوزات,${stats?.totalBookings || 0}\n`;
+      csvContent += `متوسط التقييم,${stats?.averageRating || 0}\n`;
+      csvContent += `العملاء,${stats?.totalCustomers || 0}\n\n`;
+      
+      // ملخص الأداء
+      csvContent += "ملخص الأداء\n";
+      csvContent += "البند,النسبة\n";
+      csvContent += `معدل إتمام الحجوزات,${additionalStats.completionRate.toFixed(1)}%\n`;
+      csvContent += `معدل الإلغاء,${additionalStats.cancellationRate.toFixed(1)}%\n`;
+      csvContent += `متوسط قيمة الحجز,${Math.round(additionalStats.avgBookingValue)} ر.س\n`;
+      csvContent += `العملاء المتكررين,${additionalStats.repeatCustomerRate.toFixed(1)}%\n\n`;
+      
+      // أفضل الخدمات
+      if (topServices.length > 0) {
+        csvContent += "أفضل الخدمات\n";
+        csvContent += "الخدمة,عدد الحجوزات,الإيرادات\n";
+        topServices.forEach(service => {
+          csvContent += `${service.name},${service.bookings},${Math.round(service.revenue)} ر.س\n`;
+        });
+      }
+      
+      // إنشاء وتحميل الملف
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      const url = URL.createObjectURL(blob);
+      link.setAttribute('href', url);
+      link.setAttribute('download', `تقرير_الأداء_${periodLabel}_${reportDate.replace(/\//g, '-')}.csv`);
+      link.style.visibility = 'hidden';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      
+      toast.success("تم تصدير التقرير بنجاح");
+    } catch (error) {
+      toast.error("حدث خطأ أثناء تصدير التقرير");
+    }
+  }, [stats, additionalStats, topServices, period, isLoading]);
+
   return (
     <div className="min-h-screen bg-[#FAFAFA] pb-24" dir="rtl">
       {/* Header */}
@@ -290,8 +350,14 @@ export default function VendorReports() {
               </Link>
               <h1 className="text-xl font-bold text-[#1A1A1A]">التقارير</h1>
             </div>
-            <Button variant="outline" size="sm" className="rounded-xl">
-              <Download className="w-4 h-4 ml-1" />
+<Button 
+              variant="outline" 
+              size="sm" 
+              className="rounded-xl"
+              onClick={handleExport}
+              disabled={isLoading}
+            >
+              <Download className="w-4 h-4 ml-2" />
               تصدير
             </Button>
           </div>

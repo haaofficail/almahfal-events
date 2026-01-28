@@ -183,7 +183,7 @@ export default function VendorMore() {
               icon={Wallet} 
               label="المحفظة والرصيد" 
               description="إدارة الرصيد وطلبات السحب"
-              href="/vendor/finance"
+              href="/vendor/wallet"
               color="text-green-600"
             />
             <MenuItem 
