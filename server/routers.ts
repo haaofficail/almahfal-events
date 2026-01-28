@@ -58,6 +58,7 @@ import { eventsRouter } from "./routers-events";
 import { templatesRouter } from "./routers-templates";
 import { guidanceRouter } from "./routers-guidance";
 import { budgetDraftsRouter } from "./routers-budget-drafts";
+import { taskOffersRouter } from "./routers-task-offers";
 
 // Admin procedure - يتحقق من أن المستخدم مسؤول
 const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
@@ -129,6 +130,9 @@ export const appRouter = router({
 
   // سوق العروض
   marketplace: marketplaceRouter,
+
+  // ربط العروض بالمهام
+  taskOffers: taskOffersRouter,
 
   // النظام المالي للمورد
   vendorFinance: vendorFinanceRouter,

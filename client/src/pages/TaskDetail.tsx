@@ -13,6 +13,7 @@ import {
   Clock, AlertCircle, Wallet, Percent, Timer
 } from "lucide-react";
 import { useToast } from "@/contexts/ToastContext";
+import TaskOffersSheet from "@/components/TaskOffersSheet";
 
 export default function TaskDetail() {
   const { id } = useParams<{ id: string }>();
@@ -116,9 +117,37 @@ export default function TaskDetail() {
     },
   });
 
-  // اختيار عبر محفل
+  // نافذة العروض
+  const [isOffersOpen, setIsOffersOpen] = useState(false);
+  const [selectedOffer, setSelectedOffer] = useState<any>(null);
+
+  // اختيار عبر محفل - فتح نافذة العروض
   const handleMahfal = () => {
-    navigate("/directory");
+    setIsOffersOpen(true);
+  };
+
+  // ربط العرض بالمهمة
+  const linkOffer = trpc.taskOffers.linkOfferToTask.useMutation({
+    onSuccess: () => {
+      showToast({ type: "success", title: "تم", message: "تم ربط العرض بالمهمة بنجاح" });
+      refetch();
+    },
+    onError: (error) => {
+      showToast({ type: "error", title: "خطأ", message: error.message });
+    },
+  });
+
+  // معالجة اختيار العرض
+  const handleSelectOffer = (offer: any) => {
+    setSelectedOffer(offer);
+    if (taskData?.task?.eventId) {
+      linkOffer.mutate({
+        taskId,
+        offerId: offer.id,
+        eventId: taskData.task.eventId,
+      });
+    }
+    setIsOffersOpen(false);
   };
 
   // اختيار جهة خارجية
@@ -666,6 +695,18 @@ export default function TaskDetail() {
           </div>
         </DialogContent>
       </Dialog>
+
+      {/* نافذة العروض */}
+      {taskData?.task && (
+        <TaskOffersSheet
+          isOpen={isOffersOpen}
+          onClose={() => setIsOffersOpen(false)}
+          taskCategory={taskData.task.category || ""}
+          taskName={taskData.task.name}
+          onSelectOffer={handleSelectOffer}
+          selectedOfferId={selectedOffer?.id}
+        />
+      )}
     </div>
   );
 }
