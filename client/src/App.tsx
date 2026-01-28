@@ -5,6 +5,7 @@ import BookingDetails from "@/pages/BookingDetails";
 import BookingDetailsNew from "@/pages/BookingDetailsNew";
 import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
+import { withPublicLayout } from "./components/PublicLayout";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "@/pages/Home";
 import About from "@/pages/About";
@@ -130,26 +131,26 @@ function Router() {
   // make sure to consider if you need authentication for certain routes
   return (
     <Switch>
-      <Route path="/" component={Home} />
+      <Route path="/" component={withPublicLayout(Home)} />
       
       {/* الصفحة الخارجية للمورد */}
       <Route path="/b/:slug" component={VendorPublicPage} />
-      <Route path="/about" component={About} />
-      <Route path="/gallery" component={Gallery} />
-      <Route path="/services" component={Services} />
-      <Route path="/search" component={Services} />
-      <Route path="/service/:id" component={ServiceDetail} />
-      <Route path="/booking/:id" component={Booking} />
-      <Route path="/booking-details/:id" component={BookingDetailsNew} />
-      <Route path="/book/:id" component={BookingNew} />
-      <Route path="/payment/:id" component={Payment} />
-      <Route path="/dashboard" component={Dashboard} />
-      <Route path="/my-bookings" component={MyBookings} />
-      <Route path="/my-projects" component={MyProjects} />
-      <Route path="/notifications" component={Notifications} />
-      <Route path="/notification-center" component={NotificationCenter} />
-      <Route path="/invoice/:id" component={InvoiceView} />
-      <Route path="/notifications/settings" component={NotificationSettings} />
+      <Route path="/about" component={withPublicLayout(About)} />
+      <Route path="/gallery" component={withPublicLayout(Gallery)} />
+      <Route path="/services" component={withPublicLayout(Services)} />
+      <Route path="/search" component={withPublicLayout(Services)} />
+      <Route path="/service/:id" component={withPublicLayout(ServiceDetail)} />
+      <Route path="/booking/:id" component={withPublicLayout(Booking)} />
+      <Route path="/booking-details/:id" component={withPublicLayout(BookingDetailsNew)} />
+      <Route path="/book/:id" component={withPublicLayout(BookingNew)} />
+      <Route path="/payment/:id" component={withPublicLayout(Payment)} />
+      <Route path="/dashboard" component={withPublicLayout(Dashboard)} />
+      <Route path="/my-bookings" component={withPublicLayout(MyBookings)} />
+      <Route path="/my-projects" component={withPublicLayout(MyProjects)} />
+      <Route path="/notifications" component={withPublicLayout(Notifications)} />
+      <Route path="/notification-center" component={withPublicLayout(NotificationCenter)} />
+      <Route path="/invoice/:id" component={withPublicLayout(InvoiceView)} />
+      <Route path="/notifications/settings" component={withPublicLayout(NotificationSettings)} />
       
       {/* لوحة الأدمن القديمة */}
       <Route path="/admin/login" component={AdminLogin} />
@@ -189,10 +190,10 @@ function Router() {
       <Route path="/admin/notifications-advanced" component={AdminNotificationsAdvanced} />
       <Route path="/admin/activity" component={AdminActivityAdvanced} />
       <Route path="/admin/offers" component={AdminOffers} />
-      <Route path="/subscriptions" component={Subscriptions} />
-      <Route path="/provider-guide" component={ProviderGuide} />
-      <Route path="/offers" component={OffersMarketplace} />
-      <Route path="/my-subscription" component={MySubscription} />
+      <Route path="/subscriptions" component={withPublicLayout(Subscriptions)} />
+      <Route path="/provider-guide" component={withPublicLayout(ProviderGuide)} />
+      <Route path="/offers" component={withPublicLayout(OffersMarketplace)} />
+      <Route path="/my-subscription" component={withPublicLayout(MySubscription)} />
       
       {/* لوحة المورد الجديدة */}
       <Route path="/vendor/login" component={VendorLogin} />
@@ -221,37 +222,37 @@ function Router() {
       <Route path="/vendor/services" component={VendorServices} />
       <Route path="/customer/profile" component={CustomerProfilePage} />
       
-      <Route path="/loyalty" component={Loyalty} />
-      <Route path="/referrals" component={Referrals} />
+      <Route path="/loyalty" component={withPublicLayout(Loyalty)} />
+      <Route path="/referrals" component={withPublicLayout(Referrals)} />
       <Route path="/booking-details/:id" component={BookingDetails} />
-      <Route path="/privacy" component={PrivacyPolicy} />
-      <Route path="/terms" component={TermsOfService} />
-      <Route path="/faq" component={FAQ} />
-      <Route path="/plan" component={PlanChoice} />
-      <Route path="/plan/templates" component={PlanTemplates} />
-      <Route path="/plan/custom" component={PlanCustom} />
-      <Route path="/plan/details" component={PlanTemplateDetails} />
-      <Route path="/plan/drafts" component={BudgetDrafts} />
-      <Route path="/plan/:templateId" component={PlanEvent} />
-      <Route path="/directory" component={Directory} />
-      <Route path="/marketplace" component={Marketplace} />
-      <Route path="/facility/:id" component={FacilityProfile} />
-      <Route path="/my-events" component={ClientDashboard} />
-      <Route path="/business" component={BusinessDashboard} />
-      <Route path="/client" component={ClientPortal} />
-      <Route path="/events/new" component={CreateEvent} />
-      <Route path="/events/:id" component={EventDetail} />
-      <Route path="/facility/dashboard" component={FacilityDashboard} />
-      <Route path="/facility/:id/employees" component={FacilityEmployees} />
-      <Route path="/facility/:id/roles" component={FacilityRoles} />
-      <Route path="/facility/:id/services" component={FacilityServices} />
-      <Route path="/facility/:id/availability" component={FacilityAvailability} />
-      <Route path="/facility/:id/bookings" component={FacilityBookings} />
-      <Route path="/facility/:id/invoices" component={FacilityInvoices} />
-      <Route path="/facility/:id/messages" component={FacilityMessages} />
-      <Route path="/facility/:id/pricing" component={FacilityPricing} />
-      <Route path="/task/:id" component={TaskDetail} />
-      <Route path="/e/:slug" component={PublicEventPage} />
+      <Route path="/privacy" component={withPublicLayout(PrivacyPolicy)} />
+      <Route path="/terms" component={withPublicLayout(TermsOfService)} />
+      <Route path="/faq" component={withPublicLayout(FAQ)} />
+      <Route path="/plan" component={withPublicLayout(PlanChoice)} />
+      <Route path="/plan/templates" component={withPublicLayout(PlanTemplates)} />
+      <Route path="/plan/custom" component={withPublicLayout(PlanCustom)} />
+      <Route path="/plan/details" component={withPublicLayout(PlanTemplateDetails)} />
+      <Route path="/plan/drafts" component={withPublicLayout(BudgetDrafts)} />
+      <Route path="/plan/:templateId" component={withPublicLayout(PlanEvent)} />
+      <Route path="/directory" component={withPublicLayout(Directory)} />
+      <Route path="/marketplace" component={withPublicLayout(Marketplace)} />
+      <Route path="/facility/:id" component={withPublicLayout(FacilityProfile)} />
+      <Route path="/my-events" component={withPublicLayout(ClientDashboard)} />
+      <Route path="/business" component={withPublicLayout(BusinessDashboard)} />
+      <Route path="/client" component={withPublicLayout(ClientPortal)} />
+      <Route path="/events/new" component={withPublicLayout(CreateEvent)} />
+      <Route path="/events/:id" component={withPublicLayout(EventDetail)} />
+      <Route path="/facility/dashboard" component={withPublicLayout(FacilityDashboard)} />
+      <Route path="/facility/:id/employees" component={withPublicLayout(FacilityEmployees)} />
+      <Route path="/facility/:id/roles" component={withPublicLayout(FacilityRoles)} />
+      <Route path="/facility/:id/services" component={withPublicLayout(FacilityServices)} />
+      <Route path="/facility/:id/availability" component={withPublicLayout(FacilityAvailability)} />
+      <Route path="/facility/:id/bookings" component={withPublicLayout(FacilityBookings)} />
+      <Route path="/facility/:id/invoices" component={withPublicLayout(FacilityInvoices)} />
+      <Route path="/facility/:id/messages" component={withPublicLayout(FacilityMessages)} />
+      <Route path="/facility/:id/pricing" component={withPublicLayout(FacilityPricing)} />
+      <Route path="/task/:id" component={withPublicLayout(TaskDetail)} />
+      <Route path="/e/:slug" component={withPublicLayout(PublicEventPage)} />
       <Route path="/login" component={Login} />
       <Route path="/register" component={Register} />
       

@@ -186,63 +186,7 @@ export default function Home() {
   const activeOffers = offersData?.offers || [];
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA]" dir="rtl">
-      <header className="bg-white sticky top-0 z-50 shadow-sm">
-        <div className="px-5 py-4">
-          <div className="flex items-center justify-between">
-            <img src="/logo.png" alt="محفل®" className="h-12 w-auto" />
-            {user && <NotificationBell />}
-          </div>
-        </div>
-        
-        <div className="px-5 pb-4">
-          <div className="flex items-center justify-center gap-6">
-            <div className="flex flex-col items-center gap-1.5">
-              <div className="w-12 h-12 rounded-full bg-[#8B1538]/10 flex items-center justify-center">
-                <HomeIcon className="w-5 h-5 text-[#8B1538]" />
-              </div>
-              <span className="text-xs text-[#8B1538] font-medium">الرئيسية</span>
-            </div>
-            
-            <Link href="/marketplace">
-              <div className="flex flex-col items-center gap-1.5 group">
-                <div className="w-12 h-12 rounded-full bg-[#F5F5F5] flex items-center justify-center group-hover:bg-[#8B1538]/10 transition-colors">
-                  <ShoppingBag className="w-5 h-5 text-[#666] group-hover:text-[#8B1538]" />
-                </div>
-                <span className="text-xs text-[#666] group-hover:text-[#8B1538]">السوق</span>
-              </div>
-            </Link>
-            
-            <Link href="/plan">
-              <div className="flex flex-col items-center gap-1.5">
-                <div className="w-14 h-14 rounded-full bg-[#8B1538] flex items-center justify-center shadow-lg shadow-[#8B1538]/30 hover:shadow-[#8B1538]/50 hover:scale-105 transition-all">
-                  <Plus className="w-7 h-7 text-white" />
-                </div>
-                <span className="text-xs text-[#8B1538] font-medium">جديد</span>
-              </div>
-            </Link>
-            
-            <Link href="/my-events">
-              <div className="flex flex-col items-center gap-1.5 group">
-                <div className="w-12 h-12 rounded-full bg-[#F5F5F5] flex items-center justify-center group-hover:bg-[#8B1538]/10 transition-colors">
-                  <ListTodo className="w-5 h-5 text-[#666] group-hover:text-[#8B1538]" />
-                </div>
-                <span className="text-xs text-[#666] group-hover:text-[#8B1538]">مناسباتي</span>
-              </div>
-            </Link>
-            
-            <Link href="/dashboard">
-              <div className="flex flex-col items-center gap-1.5 group">
-                <div className="w-12 h-12 rounded-full bg-[#F5F5F5] flex items-center justify-center group-hover:bg-[#8B1538]/10 transition-colors">
-                  <User className="w-5 h-5 text-[#666] group-hover:text-[#8B1538]" />
-                </div>
-                <span className="text-xs text-[#666] group-hover:text-[#8B1538]">حسابي</span>
-              </div>
-            </Link>
-          </div>
-        </div>
-      </header>
-
+    <>
       <main className="px-5 py-6">
         <div className="text-center mb-8">
           <p className="text-[#999] text-sm mb-2">منصة تنظيم المناسبات</p>
@@ -348,6 +292,6 @@ export default function Home() {
           </Link>
         </section>
       </main>
-    </div>
+    </>
   );
 }

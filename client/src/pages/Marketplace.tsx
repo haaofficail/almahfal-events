@@ -85,82 +85,7 @@ export default function Marketplace() {
   const hasActiveFilters = searchQuery || selectedCity || selectedCategory;
   
   return (
-    <div className="min-h-screen bg-[#FAFAFA]" dir="rtl">
-      {/* Header */}
-      <header className="bg-white sticky top-0 z-50 shadow-sm">
-        <div className="px-5 py-4">
-          <div className="flex items-center justify-between">
-            {/* Logo */}
-            <Link href="/">
-              <img src="/logo.png" alt="محفل®" className="h-12 w-auto" />
-            </Link>
-            
-            {/* Page Title */}
-            <h1 className="text-lg font-bold text-[#1A1A1A]">السوق</h1>
-            
-            {/* Notifications */}
-            {user && (
-              <Link href="/notifications">
-                <div className="relative">
-                  <div className="w-10 h-10 rounded-full bg-[#F5F5F5] flex items-center justify-center">
-                    <Bell className="w-5 h-5 text-[#666]" />
-                  </div>
-                  {notificationsCount && notificationsCount > 0 && (
-                    <span className="absolute -top-1 -right-1 w-5 h-5 bg-[#8B1538] text-white text-xs rounded-full flex items-center justify-center font-medium">
-                      {notificationsCount > 9 ? '9+' : notificationsCount}
-                    </span>
-                  )}
-                </div>
-              </Link>
-            )}
-          </div>
-        </div>
-        
-        {/* Navigation */}
-        <nav className="px-5 pb-4">
-          <div className="flex items-center justify-center gap-2">
-            {navItems.map((item) => {
-              const isActive = item.href === '/marketplace';
-              const isNew = item.id === 'new';
-              
-              if (isNew) {
-                return (
-                  <Link key={item.id} href={item.href}>
-                    <div className="w-12 h-12 rounded-full bg-[#8B1538] flex items-center justify-center shadow-lg mx-2">
-                      <span className="text-white text-2xl font-light">+</span>
-                    </div>
-                  </Link>
-                );
-              }
-              
-              const Icon = item.icon;
-              return (
-                <Link key={item.id} href={item.href}>
-                  <div className={`flex flex-col items-center gap-1 px-3 py-2 rounded-xl transition-all ${
-                    isActive 
-                      ? 'bg-[#8B1538]/10' 
-                      : 'hover:bg-gray-100'
-                  }`}>
-                    <div className={`w-10 h-10 rounded-full flex items-center justify-center ${
-                      isActive 
-                        ? 'bg-[#8B1538] text-white' 
-                        : 'bg-[#F5F5F5] text-[#666]'
-                    }`}>
-                      {Icon && <Icon className="w-5 h-5" />}
-                    </div>
-                    <span className={`text-xs font-medium ${
-                      isActive ? 'text-[#8B1538]' : 'text-[#666]'
-                    }`}>
-                      {item.label}
-                    </span>
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
-        </nav>
-      </header>
-      
+    <>
       {/* Hero Section */}
       <section className="bg-gradient-to-b from-[#8B1538]/5 to-transparent py-8">
         <div className="px-5">
@@ -377,7 +302,7 @@ export default function Marketplace() {
           </div>
         </section>
       </main>
-    </div>
+    </>
   );
 }
 
