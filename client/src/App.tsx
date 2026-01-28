@@ -123,6 +123,7 @@ import Subscriptions from "./pages/Subscriptions";
 import ProviderGuide from "./pages/ProviderGuide";
 import OffersMarketplace from "./pages/OffersMarketplace";
 import MySubscription from "./pages/MySubscription";
+import Settings from "./pages/Settings";
 
 // الصفحة الخارجية للمورد
 import VendorPublicPage from "./pages/public/VendorPage";
@@ -194,6 +195,7 @@ function Router() {
       <Route path="/provider-guide" component={withPublicLayout(ProviderGuide)} />
       <Route path="/offers" component={withPublicLayout(OffersMarketplace)} />
       <Route path="/my-subscription" component={withPublicLayout(MySubscription)} />
+      <Route path="/settings" component={withPublicLayout(Settings)} />
       
       {/* لوحة المورد الجديدة */}
       <Route path="/vendor/login" component={VendorLogin} />

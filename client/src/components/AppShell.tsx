@@ -32,11 +32,15 @@ export function AppShell({
   const [location] = useLocation();
   const { user } = useAuth();
 
+  // إخفاء مناسباتي عن الأدمن والمورد - فقط العملاء يرونها
+  const isAdminOrVendor = user?.role === 'admin' || user?.role === 'provider';
+
   const navItems = [
     { href: "/", icon: Home, label: "الرئيسية", active: location === "/" },
     { href: "/marketplace", icon: ShoppingBag, label: "السوق", active: location.startsWith("/marketplace") || location.startsWith("/facility") },
     { href: "/plan", icon: Plus, label: "جديد", isMain: true },
-    { href: "/my-events", icon: ListTodo, label: "مناسباتي", active: location.startsWith("/my-events") || location.startsWith("/event") },
+    // إخفاء مناسباتي عن الأدمن والمورد
+    ...(isAdminOrVendor ? [] : [{ href: "/my-events", icon: ListTodo, label: "مناسباتي", active: location.startsWith("/my-events") || location.startsWith("/event") }]),
     { href: "/dashboard", icon: User, label: "حسابي", active: location.startsWith("/dashboard") },
   ];
 
