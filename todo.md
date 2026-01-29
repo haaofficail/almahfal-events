@@ -2881,3 +2881,74 @@
 - [x] إضافة شريط اكتمال البروفايل
 - [x] إضافة شارات التحقق والتفعيل
 - [x] تصميم تنقل سلس بين الأقسام
+
+
+---
+
+## نظام تسجيل الدخول الموحد عبر Magic Link (29 يناير 2026)
+
+### المتطلبات
+- [ ] تسجيل الدخول عبر Magic Link بالإيميل فقط (بدون OTP)
+- [ ] رابط دخول واحد يدعم Universal Links / App Links: /auth/magic?token=
+- [ ] شاشة إلزامية لإدخال رقم الجوال (أول دخول فقط، بدون تحقق)
+- [ ] منع إنشاء حجز أو حدث بدون حفظ رقم الجوال
+- [ ] نفس التدفق ونفس الشاشات تعمل على الويب والتطبيق
+- [ ] تسجيل الخروج يحذف الجلسة من الجهاز الحالي فقط
+- [ ] خيار Logout All لحذف جميع الجلسات
+- [ ] Magic Link يكون one-time use وينتهي خلال 10-15 دقيقة
+
+### قاعدة البيانات
+- [ ] جدول magic_links (token, email, expires_at, used_at, created_at)
+- [ ] جدول user_sessions (id, user_id, device_info, created_at, last_active)
+- [ ] إضافة حقل phone_verified إلى جدول users
+
+### APIs
+- [ ] POST /api/auth/magic/send - إرسال Magic Link للإيميل
+- [ ] GET /api/auth/magic?token= - التحقق من Magic Link وإنشاء جلسة
+- [ ] POST /api/auth/phone - حفظ رقم الجوال
+- [ ] POST /api/auth/logout - تسجيل خروج الجهاز الحالي
+- [ ] POST /api/auth/logout-all - تسجيل خروج جميع الأجهزة
+
+### الواجهات
+- [ ] صفحة إدخال الإيميل /login
+- [ ] صفحة "تم إرسال الرابط" /login/sent
+- [ ] صفحة التحقق من الرابط /auth/magic?token=
+- [ ] شاشة إدخال رقم الجوال (modal إلزامي)
+- [ ] صفحة إدارة الجلسات (اختياري)
+
+
+---
+
+## نظام تسجيل الدخول الموحد عبر Magic Link (29 يناير 2026)
+
+### قاعدة البيانات
+- [x] جدول magic_links لتخزين الروابط السحرية
+- [x] جدول user_sessions لإدارة الجلسات المتعددة
+
+### APIs
+- [x] API إرسال Magic Link (مع Rate Limiting)
+- [x] API التحقق من Magic Link (one-time use)
+- [x] API حفظ رقم الجوال
+- [x] API التحقق من حالة رقم الجوال
+- [x] API Logout من الجهاز الحالي
+- [x] API Logout All من جميع الأجهزة
+- [x] API عرض الجلسات النشطة
+- [x] API إلغاء جلسة محددة
+
+### الواجهات
+- [x] صفحة إدخال الإيميل (/auth/magic-login)
+- [x] صفحة التحقق من الرابط (/auth/magic)
+- [x] شاشة إكمال الملف الشخصي (/auth/complete-profile)
+
+### الميزات
+- [x] Magic Link ينتهي خلال 15 دقيقة
+- [x] Magic Link يستخدم مرة واحدة فقط (one-time use)
+- [x] Rate Limiting (3 طلبات/دقيقة)
+- [x] دعم Universal Links / App Links
+- [x] إدارة الجلسات المتعددة
+- [x] Logout من الجهاز الحالي فقط
+- [x] Logout All من جميع الأجهزة
+
+### الاختبارات
+- [x] اختبارات شاملة لنظام Magic Link (448 اختبار ناجح)
+

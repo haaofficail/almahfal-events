@@ -67,6 +67,7 @@ import { marketplaceAdminRouter } from "./routers-marketplace-admin";
 import { favoritesRouter, calendarRouter } from "./routers-favorites";
 import { messagesRouter } from "./routers-messages";
 import { customFieldsRouter } from "./routers-custom-fields";
+import { magicLinkRouter } from "./routers-magic-link";
 
 // Admin procedure - يتحقق من أن المستخدم مسؤول
 const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
@@ -120,6 +121,9 @@ export const appRouter = router({
   
   // بوابة دخول محفل الخاصة
   mahfalAuth: mahfalAuthRouter,
+  
+  // نظام Magic Link للتسجيل الموحد
+  magicLink: magicLinkRouter,
 
   // نظام الحجز الكامل مع منع تضارب التواريخ
   booking: bookingRouter,

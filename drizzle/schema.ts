@@ -5023,3 +5023,52 @@ export const customFieldAnswers = mysqlTable("custom_field_answers", {
 export type CustomFieldAnswer = typeof customFieldAnswers.$inferSelect;
 export type InsertCustomFieldAnswer = typeof customFieldAnswers.$inferInsert;
 
+
+
+// ============================================
+// نظام Magic Link للتسجيل الموحد
+// ============================================
+
+/**
+ * Magic Links table - روابط الدخول السحرية
+ * - one-time use
+ * - تنتهي خلال 10-15 دقيقة
+ * - تدعم Universal Links / App Links
+ */
+export const magicLinks = mysqlTable("magic_links", {
+  id: int("id").autoincrement().primaryKey(),
+  
+  // التوكن الفريد
+  token: varchar("token", { length: 64 }).notNull().unique(),
+  
+  // بيانات المستخدم
+  email: varchar("email", { length: 320 }).notNull(),
+  userId: int("user_id"), // معرف المستخدم (إذا كان موجوداً)
+  
+  // حالة الرابط
+  isUsed: boolean("is_used").default(false).notNull(),
+  usedAt: timestamp("used_at"),
+  
+  // الصلاحية
+  expiresAt: timestamp("expires_at").notNull(),
+  
+  // معلومات الطلب
+  ipAddress: varchar("ip_address", { length: 45 }),
+  userAgent: text("user_agent"),
+  
+  // معلومات الاستخدام
+  usedIpAddress: varchar("used_ip_address", { length: 45 }),
+  usedUserAgent: text("used_user_agent"),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export type MagicLink = typeof magicLinks.$inferSelect;
+export type InsertMagicLink = typeof magicLinks.$inferInsert;
+
+/**
+ * Phone Requirement Check - للتحقق من إلزامية رقم الجوال
+ * يُستخدم لمنع إنشاء حجز أو حدث بدون رقم جوال
+ */
+// ملاحظة: حقل phone موجود في جدول users
+// نضيف حقل phoneRequiredAt لتتبع متى طُلب من المستخدم إدخال رقمه

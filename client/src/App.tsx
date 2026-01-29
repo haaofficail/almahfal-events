@@ -131,6 +131,11 @@ import AdminReportsDashboard from "./pages/admin/AdminReportsDashboard";
 // بوابة دخول محفل الخاصة
 import MahfalLogin from "./pages/auth/MahfalLogin";
 import MahfalRegister from "./pages/auth/MahfalRegister";
+
+// نظام Magic Link للتسجيل الموحد
+import MagicLinkLogin from "./pages/auth/MagicLinkLogin";
+import MagicLinkVerify from "./pages/auth/MagicLinkVerify";
+import CompleteProfile from "./pages/auth/CompleteProfile";
 import AdminDashboard from "./pages/admin/AdminDashboard";
 import AdminLogin from "./pages/admin/AdminLogin";
 import AdminWithdrawals from "./pages/AdminWithdrawals";
@@ -325,6 +330,11 @@ function Router() {
       {/* بوابة دخول محفل الخاصة */}
       <Route path="/auth/login" component={MahfalLogin} />
       <Route path="/auth/register" component={MahfalRegister} />
+      
+      {/* نظام Magic Link للتسجيل الموحد */}
+      <Route path="/auth/magic-login" component={MagicLinkLogin} />
+      <Route path="/auth/magic" component={MagicLinkVerify} />
+      <Route path="/auth/complete-profile" component={CompleteProfile} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />
