@@ -235,7 +235,7 @@ export default function NasaqLanding() {
 
             {/* CTA */}
             <div className="flex items-center gap-2">
-              <Link href="/login">
+              <Link href="/vendor/login">
                 <Button variant="ghost" size="sm" className="text-[#57534E] text-sm">
                   دخول
                 </Button>
