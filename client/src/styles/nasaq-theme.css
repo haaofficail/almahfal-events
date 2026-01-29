@@ -1,746 +1,591 @@
-/* 
- * نسق - هوية مستقلة مطورة
- * نظام إدارة الأعمال للموردين
- * تدرجات لونية متنوعة ومريحة للعين
+/**
+ * ═══════════════════════════════════════════════════════════════════════════════
+ * نَسق - الهوية البصرية الرسمية
+ * Nasaq Official Visual Identity
+ * ═══════════════════════════════════════════════════════════════════════════════
  * 
- * الألوان مستوحاة من الشعار مع تطوير إبداعي:
- * - تدرجات متعددة الاتجاهات
- * - ألوان هادئة ومريحة للعين
- * - تناغم بصري فاخر
+ * الألوان مستخرجة من الشعار المعتمد:
+ * - البنفسجي الأساسي: #8B5CF6 (Violet-500)
+ * - الأزرق الهادئ: #6366F1 (Indigo-500)
+ * - البنفسجي الداكن: #7C3AED (Violet-600)
+ * - الأزرق الداكن: #4F46E5 (Indigo-600)
+ * 
+ * الأسلوب: SaaS حديث | Minimal | راقٍ
+ * مستوحى من: Notion, Linear, Vercel
+ * 
+ * ═══════════════════════════════════════════════════════════════════════════════
  */
 
+/* ═══════════════════════════════════════════════════════════════════════════════
+   CSS Variables - المتغيرات
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
 :root {
-  /* ===== الألوان الأساسية - متنوعة ومريحة ===== */
+  /* Primary Colors - الألوان الأساسية */
+  --nasaq-violet: #8B5CF6;
+  --nasaq-indigo: #6366F1;
+  --nasaq-violet-dark: #7C3AED;
+  --nasaq-indigo-dark: #4F46E5;
+  --nasaq-violet-light: #A78BFA;
+  --nasaq-indigo-light: #818CF8;
   
-  /* البنفسجي الناعم (Soft Indigo) */
-  --nasaq-indigo: #667eea;
-  --nasaq-indigo-light: #a5b4fc;
-  --nasaq-indigo-dark: #4f46e5;
+  /* Background Colors - ألوان الخلفية */
+  --nasaq-bg-warm: #FAFAF9;
+  --nasaq-bg-violet: #FAF5FF;
+  --nasaq-bg-indigo: #EEF2FF;
   
-  /* البنفسجي الملكي (Royal Purple) */
-  --nasaq-purple: #764ba2;
-  --nasaq-purple-light: #c4b5fd;
-  --nasaq-purple-dark: #5b21b6;
+  /* Text Colors - ألوان النص */
+  --nasaq-text-primary: #1C1917;
+  --nasaq-text-secondary: #44403C;
+  --nasaq-text-muted: #78716C;
+  --nasaq-text-subtle: #A8A29E;
   
-  /* الوردي الناعم (Soft Pink) */
-  --nasaq-pink: #f093fb;
-  --nasaq-pink-light: #fce7f3;
-  --nasaq-pink-dark: #db2777;
+  /* Border Colors - ألوان الحدود */
+  --nasaq-border: rgba(139, 92, 246, 0.06);
+  --nasaq-border-light: rgba(139, 92, 246, 0.08);
+  --nasaq-border-accent: #E9D5FF;
   
-  /* الأزرق السماوي (Sky Blue) */
-  --nasaq-sky: #4facfe;
-  --nasaq-sky-light: #bae6fd;
-  --nasaq-sky-dark: #0284c7;
+  /* Shadow Colors - ألوان الظلال */
+  --nasaq-shadow-sm: 0 2px 8px rgba(139, 92, 246, 0.04);
+  --nasaq-shadow-md: 0 4px 16px rgba(139, 92, 246, 0.08);
+  --nasaq-shadow-lg: 0 8px 32px rgba(139, 92, 246, 0.12);
+  --nasaq-shadow-glow: 0 4px 16px rgba(139, 92, 246, 0.25);
   
-  /* الفيروزي (Teal) */
-  --nasaq-teal: #14b8a6;
-  --nasaq-teal-light: #99f6e4;
-  --nasaq-teal-dark: #0d9488;
+  /* Gradients - التدرجات */
+  --nasaq-gradient: linear-gradient(to left, #8B5CF6, #6366F1);
+  --nasaq-gradient-hover: linear-gradient(to left, #7C3AED, #4F46E5);
+  --nasaq-gradient-soft: linear-gradient(135deg, rgba(139, 92, 246, 0.08), rgba(99, 102, 241, 0.03));
+  --nasaq-gradient-bg: linear-gradient(to bottom right, #FAF5FF, #EEF2FF, #FAFAF9);
   
-  /* العنبري (Amber) */
-  --nasaq-amber: #f59e0b;
-  --nasaq-amber-light: #fef3c7;
-  --nasaq-amber-dark: #d97706;
-  
-  /* ===== التدرجات المتنوعة - مريحة للعين ===== */
-  
-  /* التدرج الرئيسي - قطري */
-  --nasaq-gradient-main: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
-  
-  /* تدرج الهيدر - أفقي */
-  --nasaq-gradient-header: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
-  
-  /* تدرج ناعم - عمودي */
-  --nasaq-gradient-soft: linear-gradient(180deg, #ffecd2 0%, #fcb69f 100%);
-  
-  /* تدرج بارد - قطري معكوس */
-  --nasaq-gradient-cool: linear-gradient(120deg, #a1c4fd 0%, #c2e9fb 100%);
-  
-  /* تدرج دافئ - قطري */
-  --nasaq-gradient-warm: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%);
-  
-  /* تدرج طبيعي - من الأسفل للأعلى */
-  --nasaq-gradient-nature: linear-gradient(to top, #c1dfc4 0%, #deecdd 100%);
-  
-  /* تدرج الغروب - قطري */
-  --nasaq-gradient-sunset: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
-  
-  /* تدرج المحيط - أفقي */
-  --nasaq-gradient-ocean: linear-gradient(to right, #4facfe 0%, #00f2fe 100%);
-  
-  /* تدرج الخوخ - عمودي */
-  --nasaq-gradient-peach: linear-gradient(to top, #ffecd2 0%, #fcb69f 100%);
-  
-  /* تدرج الورد - قطري */
-  --nasaq-gradient-rose: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%);
-  
-  /* تدرج اللافندر - أفقي */
-  --nasaq-gradient-lavender: linear-gradient(to right, #e0c3fc 0%, #8ec5fc 100%);
-  
-  /* تدرج النعناع - عمودي */
-  --nasaq-gradient-mint: linear-gradient(to bottom, #d4fc79 0%, #96e6a1 100%);
-  
-  /* ===== الألوان الأساسية للواجهة ===== */
-  --nasaq-primary: var(--nasaq-indigo);
-  --nasaq-primary-light: var(--nasaq-indigo-light);
-  --nasaq-primary-dark: var(--nasaq-indigo-dark);
-  --nasaq-accent: var(--nasaq-pink);
-  --nasaq-accent-light: var(--nasaq-pink-light);
-  
-  /* ===== الخلفيات - أنيقة وهادئة ===== */
-  --nasaq-bg: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
-  --nasaq-bg-solid: #f8fafc;
-  --nasaq-bg-card: #ffffff;
-  --nasaq-bg-muted: #f1f5f9;
-  --nasaq-bg-subtle: #fafbfc;
-  
-  /* خلفية متدرجة فاخرة */
-  --nasaq-gradient-hero: var(--nasaq-gradient-main);
-  --nasaq-gradient-glass: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.85) 100%);
-  
-  /* ===== النصوص ===== */
-  --nasaq-text: #1e293b;
-  --nasaq-text-muted: #64748b;
-  --nasaq-text-light: #94a3b8;
-  --nasaq-text-on-gradient: #ffffff;
-  
-  /* ===== الحدود ===== */
-  --nasaq-border: #e2e8f0;
-  --nasaq-border-light: #f1f5f9;
-  --nasaq-border-accent: #c7d2fe;
-  
-  /* ===== ألوان الحالة - متناسقة مع الهوية ===== */
-  --nasaq-success: #10b981;
-  --nasaq-success-light: #d1fae5;
-  --nasaq-warning: #f59e0b;
-  --nasaq-warning-light: #fef3c7;
-  --nasaq-error: #ef4444;
-  --nasaq-error-light: #fee2e2;
-  --nasaq-info: #3b82f6;
-  --nasaq-info-light: #dbeafe;
-  
-  /* ===== الظلال - أنيقة مع لمسة لونية ===== */
-  --nasaq-shadow-sm: 0 1px 3px rgba(100, 116, 139, 0.1);
-  --nasaq-shadow: 0 4px 12px rgba(100, 116, 139, 0.12);
-  --nasaq-shadow-lg: 0 8px 24px rgba(100, 116, 139, 0.15);
-  --nasaq-shadow-xl: 0 12px 40px rgba(100, 116, 139, 0.18);
-  --nasaq-shadow-glow: 0 0 20px rgba(102, 126, 234, 0.25);
-  --nasaq-shadow-pink: 0 4px 16px rgba(240, 147, 251, 0.25);
-  --nasaq-shadow-indigo: 0 4px 16px rgba(102, 126, 234, 0.25);
-  
-  /* ===== الأبعاد - أنيقة ومضغوطة ===== */
-  --nasaq-radius-sm: 8px;
-  --nasaq-radius: 12px;
-  --nasaq-radius-lg: 16px;
-  --nasaq-radius-xl: 24px;
-  --nasaq-radius-2xl: 32px;
-  --nasaq-spacing-xs: 0.25rem;
-  --nasaq-spacing-sm: 0.5rem;
-  --nasaq-spacing: 0.75rem;
-  --nasaq-spacing-lg: 1rem;
-  --nasaq-spacing-xl: 1.5rem;
-  --nasaq-spacing-2xl: 2rem;
-  
-  /* ===== Surface Colors ===== */
-  --nasaq-surface: #ffffff;
-  --nasaq-surface-hover: #f8fafc;
+  /* Spacing - المسافات */
+  --nasaq-radius-sm: 0.5rem;
+  --nasaq-radius-md: 0.75rem;
+  --nasaq-radius-lg: 1rem;
+  --nasaq-radius-xl: 1.5rem;
+  --nasaq-radius-full: 9999px;
 }
 
-/* ===== التدرجات الجاهزة ===== */
-.nasaq-gradient {
-  background: var(--nasaq-gradient-main);
+/* ═══════════════════════════════════════════════════════════════════════════════
+   Base Styles - الأنماط الأساسية
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+.nasaq-page {
+  background-color: var(--nasaq-bg-warm);
+  color: var(--nasaq-text-primary);
+  min-height: 100vh;
 }
 
-.nasaq-gradient-header {
-  background: var(--nasaq-gradient-header);
+/* ═══════════════════════════════════════════════════════════════════════════════
+   Typography - الخطوط
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+.nasaq-heading {
+  color: var(--nasaq-text-primary);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
 }
 
-.nasaq-gradient-soft {
-  background: var(--nasaq-gradient-soft);
-}
-
-.nasaq-gradient-cool {
-  background: var(--nasaq-gradient-cool);
-}
-
-.nasaq-gradient-warm {
-  background: var(--nasaq-gradient-warm);
-}
-
-.nasaq-gradient-ocean {
-  background: var(--nasaq-gradient-ocean);
-}
-
-.nasaq-gradient-sunset {
-  background: var(--nasaq-gradient-sunset);
-}
-
-.nasaq-gradient-text {
-  background: var(--nasaq-gradient-main);
+.nasaq-heading-gradient {
+  background: var(--nasaq-gradient);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
-.nasaq-gradient-border {
-  position: relative;
-  background: var(--nasaq-bg-card);
-  border-radius: var(--nasaq-radius);
+.nasaq-text {
+  color: var(--nasaq-text-secondary);
 }
 
-.nasaq-gradient-border::before {
-  content: '';
-  position: absolute;
-  inset: -2px;
-  background: var(--nasaq-gradient-main);
-  border-radius: calc(var(--nasaq-radius) + 2px);
-  z-index: -1;
+.nasaq-text-muted {
+  color: var(--nasaq-text-muted);
 }
 
-/* ===== بطاقات نسق - أنيقة وفاخرة ===== */
+.nasaq-text-subtle {
+  color: var(--nasaq-text-subtle);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   Buttons - الأزرار
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+.nasaq-btn-primary {
+  background: var(--nasaq-gradient);
+  color: white;
+  border: none;
+  border-radius: var(--nasaq-radius-full);
+  padding: 0.75rem 1.5rem;
+  font-weight: 500;
+  box-shadow: var(--nasaq-shadow-glow);
+  transition: all 0.2s ease;
+}
+
+.nasaq-btn-primary:hover {
+  background: var(--nasaq-gradient-hover);
+  box-shadow: 0 8px 24px rgba(139, 92, 246, 0.35);
+  transform: translateY(-1px);
+}
+
+.nasaq-btn-secondary {
+  background: transparent;
+  color: var(--nasaq-violet);
+  border: 2px solid var(--nasaq-border-accent);
+  border-radius: var(--nasaq-radius-full);
+  padding: 0.75rem 1.5rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.nasaq-btn-secondary:hover {
+  background: var(--nasaq-bg-violet);
+  border-color: var(--nasaq-violet-light);
+}
+
+.nasaq-btn-ghost {
+  background: transparent;
+  color: var(--nasaq-text-secondary);
+  border: none;
+  padding: 0.5rem 1rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.nasaq-btn-ghost:hover {
+  color: var(--nasaq-violet);
+  background: var(--nasaq-bg-violet);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   Cards - البطاقات
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
 .nasaq-card {
-  background: var(--nasaq-bg-card);
-  border: 1px solid var(--nasaq-border-light);
-  border-radius: var(--nasaq-radius);
-  padding: var(--nasaq-spacing-lg);
+  background: white;
+  border: 1px solid var(--nasaq-border);
+  border-radius: var(--nasaq-radius-xl);
   box-shadow: var(--nasaq-shadow-sm);
   transition: all 0.3s ease;
 }
 
 .nasaq-card:hover {
-  box-shadow: var(--nasaq-shadow);
-  border-color: var(--nasaq-border);
+  box-shadow: var(--nasaq-shadow-md);
   transform: translateY(-2px);
 }
 
-.nasaq-card-sm {
-  background: var(--nasaq-bg-card);
-  border: 1px solid var(--nasaq-border-light);
-  border-radius: var(--nasaq-radius);
-  padding: var(--nasaq-spacing);
-  box-shadow: var(--nasaq-shadow-sm);
-  transition: all 0.3s ease;
-}
-
-.nasaq-card-sm:hover {
-  box-shadow: var(--nasaq-shadow);
-  transform: translateY(-1px);
-}
-
-.nasaq-card-glass {
-  background: var(--nasaq-gradient-glass);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255,255,255,0.5);
-}
-
-.nasaq-card-gradient {
-  background: var(--nasaq-gradient-main);
-  color: var(--nasaq-text-on-gradient);
+.nasaq-card-elevated {
+  background: white;
   border: none;
+  border-radius: var(--nasaq-radius-xl);
+  box-shadow: var(--nasaq-shadow-lg);
 }
 
-/* ===== بطاقات بتدرجات متنوعة ===== */
-.nasaq-card-indigo {
-  background: linear-gradient(135deg, rgba(102, 126, 234, 0.08) 0%, rgba(118, 75, 162, 0.08) 100%);
-  border-color: rgba(102, 126, 234, 0.2);
-}
+/* ═══════════════════════════════════════════════════════════════════════════════
+   Badges - الشارات
+   ═══════════════════════════════════════════════════════════════════════════════ */
 
-.nasaq-card-pink {
-  background: linear-gradient(135deg, rgba(240, 147, 251, 0.08) 0%, rgba(245, 87, 108, 0.08) 100%);
-  border-color: rgba(240, 147, 251, 0.2);
-}
-
-.nasaq-card-ocean {
-  background: linear-gradient(135deg, rgba(79, 172, 254, 0.08) 0%, rgba(0, 242, 254, 0.08) 100%);
-  border-color: rgba(79, 172, 254, 0.2);
-}
-
-.nasaq-card-sunset {
-  background: linear-gradient(135deg, rgba(250, 112, 154, 0.08) 0%, rgba(254, 225, 64, 0.08) 100%);
-  border-color: rgba(250, 112, 154, 0.2);
-}
-
-/* ===== بطاقات الإحصائيات - مضغوطة وأنيقة ===== */
-.nasaq-stat-card {
-  background: var(--nasaq-bg-card);
-  border: 1px solid var(--nasaq-border-light);
-  border-radius: var(--nasaq-radius);
-  padding: var(--nasaq-spacing);
-  display: flex;
-  align-items: center;
-  gap: var(--nasaq-spacing);
-  transition: all 0.3s ease;
-}
-
-.nasaq-stat-card:hover {
-  box-shadow: var(--nasaq-shadow);
-  transform: translateY(-2px);
-}
-
-.nasaq-stat-icon {
-  width: 48px;
-  height: 48px;
-  border-radius: var(--nasaq-radius);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.nasaq-stat-icon-indigo {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
-  box-shadow: var(--nasaq-shadow-indigo);
-}
-
-.nasaq-stat-icon-pink {
-  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-  color: white;
-  box-shadow: var(--nasaq-shadow-pink);
-}
-
-.nasaq-stat-icon-ocean {
-  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-  color: white;
-  box-shadow: 0 4px 16px rgba(79, 172, 254, 0.25);
-}
-
-.nasaq-stat-icon-sunset {
-  background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
-  color: white;
-  box-shadow: 0 4px 16px rgba(250, 112, 154, 0.25);
-}
-
-.nasaq-stat-content {
-  flex: 1;
-  min-width: 0;
-}
-
-.nasaq-stat-value {
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: var(--nasaq-text);
-  line-height: 1.2;
-}
-
-.nasaq-stat-label {
-  font-size: 0.8rem;
-  color: var(--nasaq-text-muted);
-  line-height: 1.4;
-  margin-top: 2px;
-}
-
-/* ===== الأزرار - أنيقة مع تدرجات ===== */
-.nasaq-btn {
-  background: var(--nasaq-gradient-main);
-  color: white;
-  border: none;
-  border-radius: var(--nasaq-radius);
-  padding: var(--nasaq-spacing) var(--nasaq-spacing-lg);
-  font-size: 0.9rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  box-shadow: var(--nasaq-shadow-sm);
-}
-
-.nasaq-btn:hover {
-  box-shadow: var(--nasaq-shadow-glow);
-  transform: translateY(-2px);
-}
-
-.nasaq-btn:active {
-  transform: translateY(0);
-}
-
-.nasaq-btn-outline {
-  background: transparent;
-  color: var(--nasaq-indigo);
-  border: 2px solid var(--nasaq-indigo);
-  box-shadow: none;
-}
-
-.nasaq-btn-outline:hover {
-  background: var(--nasaq-gradient-main);
-  color: white;
-  border-color: transparent;
-}
-
-.nasaq-btn-ghost {
-  background: transparent;
-  color: var(--nasaq-text-muted);
-  box-shadow: none;
-}
-
-.nasaq-btn-ghost:hover {
-  background: var(--nasaq-bg-muted);
-  color: var(--nasaq-text);
-}
-
-.nasaq-btn-sm {
-  padding: var(--nasaq-spacing-sm) var(--nasaq-spacing);
-  font-size: 0.8rem;
-}
-
-.nasaq-btn-lg {
-  padding: var(--nasaq-spacing-lg) var(--nasaq-spacing-xl);
-  font-size: 1rem;
-}
-
-/* ===== Header أنيق ===== */
-.nasaq-header {
-  background: var(--nasaq-bg-card);
-  border-bottom: 1px solid var(--nasaq-border-light);
-  padding: var(--nasaq-spacing) var(--nasaq-spacing-lg);
-  box-shadow: var(--nasaq-shadow-sm);
-}
-
-.nasaq-header-gradient {
-  background: var(--nasaq-gradient-header);
-  border-bottom: none;
-  color: white;
-}
-
-/* ===== التنقل السفلي ===== */
-.nasaq-bottom-nav {
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(12px);
-  border-top: 1px solid var(--nasaq-border-light);
-  padding: var(--nasaq-spacing-sm) 0;
-  box-shadow: 0 -4px 20px rgba(100, 116, 139, 0.1);
-}
-
-.nasaq-nav-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 3px;
-  color: var(--nasaq-text-muted);
-  font-size: 0.7rem;
-  padding: var(--nasaq-spacing-xs) var(--nasaq-spacing-sm);
-  transition: all 0.3s ease;
-  border-radius: var(--nasaq-radius-sm);
-}
-
-.nasaq-nav-item.active {
-  color: var(--nasaq-indigo);
-}
-
-.nasaq-nav-item.active .nasaq-nav-icon {
-  background: var(--nasaq-gradient-main);
-  color: white;
-  border-radius: var(--nasaq-radius);
-  padding: 8px;
-  box-shadow: var(--nasaq-shadow-glow);
-}
-
-.nasaq-nav-item:hover {
-  color: var(--nasaq-indigo-light);
-}
-
-/* ===== شارات الحالة ===== */
 .nasaq-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 6px 12px;
-  border-radius: 20px;
-  font-size: 0.75rem;
-  font-weight: 600;
-}
-
-.nasaq-badge-success {
-  background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
-  color: #065f46;
-}
-
-.nasaq-badge-warning {
-  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
-  color: #92400e;
-}
-
-.nasaq-badge-error {
-  background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
-  color: #991b1b;
-}
-
-.nasaq-badge-info {
-  background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
-  color: #1e40af;
+  background: var(--nasaq-bg-violet);
+  color: var(--nasaq-violet-dark);
+  border: 1px solid rgba(233, 213, 255, 0.5);
+  border-radius: var(--nasaq-radius-full);
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
 }
 
 .nasaq-badge-gradient {
-  background: var(--nasaq-gradient-main);
+  background: var(--nasaq-gradient);
   color: white;
+  border: none;
+  border-radius: var(--nasaq-radius-full);
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
 }
 
-/* ===== حقول الإدخال ===== */
+/* ═══════════════════════════════════════════════════════════════════════════════
+   Inputs - حقول الإدخال
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
 .nasaq-input {
-  width: 100%;
-  padding: var(--nasaq-spacing) var(--nasaq-spacing-lg);
-  border: 1px solid var(--nasaq-border);
-  border-radius: var(--nasaq-radius);
-  font-size: 0.9rem;
-  transition: all 0.3s ease;
-  background: var(--nasaq-bg-card);
-}
-
-.nasaq-input:focus {
-  outline: none;
-  border-color: var(--nasaq-indigo);
-  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.15);
-}
-
-.nasaq-input::placeholder {
-  color: var(--nasaq-text-light);
-}
-
-/* ===== القوائم ===== */
-.nasaq-list-item {
-  display: flex;
-  align-items: center;
-  gap: var(--nasaq-spacing);
-  padding: var(--nasaq-spacing);
-  border-radius: var(--nasaq-radius);
+  background: white;
+  border: 1px solid #E7E5E4;
+  border-radius: var(--nasaq-radius-lg);
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
   transition: all 0.2s ease;
 }
 
-.nasaq-list-item:hover {
-  background: var(--nasaq-bg-muted);
+.nasaq-input:focus {
+  border-color: var(--nasaq-violet);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
 }
 
-.nasaq-list-item-active {
-  background: linear-gradient(135deg, rgba(102, 126, 234, 0.08) 0%, rgba(118, 75, 162, 0.08) 100%);
-  border-right: 3px solid var(--nasaq-indigo);
+.nasaq-input::placeholder {
+  color: var(--nasaq-text-subtle);
 }
 
-/* ===== الفواصل ===== */
-.nasaq-divider {
-  height: 1px;
-  background: var(--nasaq-border-light);
-  margin: var(--nasaq-spacing-lg) 0;
-}
-
-.nasaq-divider-gradient {
-  height: 2px;
-  background: var(--nasaq-gradient-main);
-  opacity: 0.3;
-}
-
-/* ===== التحريكات ===== */
-@keyframes nasaq-pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.6; }
-}
-
-@keyframes nasaq-shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
-}
-
-@keyframes nasaq-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-5px); }
-}
-
-.nasaq-shimmer {
-  background: linear-gradient(
-    90deg,
-    var(--nasaq-bg-muted) 25%,
-    var(--nasaq-bg-card) 50%,
-    var(--nasaq-bg-muted) 75%
-  );
-  background-size: 200% 100%;
-  animation: nasaq-shimmer 1.5s infinite;
-}
-
-.nasaq-float {
-  animation: nasaq-float 3s ease-in-out infinite;
-}
-
-/* ===== الشعار ===== */
-.nasaq-logo {
-  width: 40px;
-  height: 40px;
-  border-radius: var(--nasaq-radius-sm);
-  object-fit: contain;
-}
-
-.nasaq-logo-lg {
-  width: 64px;
-  height: 64px;
-}
-
-.nasaq-logo-xl {
-  width: 96px;
-  height: 96px;
-}
-
-/* ===== أيقونات مع خلفية متدرجة ===== */
-.nasaq-icon-box {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: var(--nasaq-radius);
-  background: var(--nasaq-gradient-cool);
-}
-
-.nasaq-icon-box-gradient {
-  background: var(--nasaq-gradient-main);
-  color: white;
-  box-shadow: var(--nasaq-shadow-glow);
-}
-
-.nasaq-icon-box-indigo {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
-}
-
-.nasaq-icon-box-pink {
-  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-  color: white;
-}
-
-.nasaq-icon-box-ocean {
-  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-  color: white;
-}
-
-.nasaq-icon-box-sunset {
-  background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
-  color: white;
-}
-
-/* ===== التبويبات ===== */
-.nasaq-tabs {
-  display: flex;
-  gap: var(--nasaq-spacing-sm);
-  border-bottom: 1px solid var(--nasaq-border-light);
-  padding-bottom: var(--nasaq-spacing-sm);
-}
-
-.nasaq-tab {
-  padding: var(--nasaq-spacing-sm) var(--nasaq-spacing);
-  color: var(--nasaq-text-muted);
-  font-size: 0.85rem;
-  font-weight: 500;
-  border-bottom: 2px solid transparent;
-  transition: all 0.3s ease;
+.nasaq-select {
+  background: white;
+  border: 1px solid #E7E5E4;
+  border-radius: var(--nasaq-radius-lg);
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  transition: all 0.2s ease;
   cursor: pointer;
 }
 
-.nasaq-tab:hover {
-  color: var(--nasaq-text);
+.nasaq-select:focus {
+  border-color: var(--nasaq-violet);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
 }
 
-.nasaq-tab.active {
-  color: var(--nasaq-indigo);
-  border-bottom-color: var(--nasaq-indigo);
-}
+/* ═══════════════════════════════════════════════════════════════════════════════
+   Icons - الأيقونات
+   ═══════════════════════════════════════════════════════════════════════════════ */
 
-/* ===== الرسوم البيانية ===== */
-.nasaq-progress {
-  height: 8px;
-  background: var(--nasaq-bg-muted);
-  border-radius: 4px;
-  overflow: hidden;
-}
-
-.nasaq-progress-bar {
-  height: 100%;
-  background: var(--nasaq-gradient-main);
-  border-radius: 4px;
-  transition: width 0.5s ease;
-}
-
-/* ===== أعمدة الرسم البياني بتدرجات متنوعة ===== */
-.nasaq-chart-bar {
-  border-radius: var(--nasaq-radius-sm) var(--nasaq-radius-sm) 0 0;
+.nasaq-icon-box {
+  background: var(--nasaq-gradient-soft);
+  border-radius: var(--nasaq-radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
   transition: all 0.3s ease;
 }
 
-.nasaq-chart-bar:nth-child(1) { background: linear-gradient(180deg, #667eea 0%, #764ba2 100%); }
-.nasaq-chart-bar:nth-child(2) { background: linear-gradient(180deg, #f093fb 0%, #f5576c 100%); }
-.nasaq-chart-bar:nth-child(3) { background: linear-gradient(180deg, #4facfe 0%, #00f2fe 100%); }
-.nasaq-chart-bar:nth-child(4) { background: linear-gradient(180deg, #fa709a 0%, #fee140 100%); }
-.nasaq-chart-bar:nth-child(5) { background: linear-gradient(180deg, #a8edea 0%, #fed6e3 100%); }
-.nasaq-chart-bar:nth-child(6) { background: linear-gradient(180deg, #d299c2 0%, #fef9d7 100%); }
-.nasaq-chart-bar:nth-child(7) { background: linear-gradient(180deg, #667eea 0%, #764ba2 100%); }
-
-.nasaq-chart-bar:hover {
-  transform: scaleY(1.05);
-  box-shadow: var(--nasaq-shadow);
+.nasaq-icon-box:hover,
+.nasaq-icon-box-active {
+  background: var(--nasaq-gradient);
 }
 
-/* ===== خلفيات الصفحات ===== */
-.nasaq-page-bg {
-  background: var(--nasaq-bg);
-  min-height: 100vh;
-}
-
-.nasaq-page-bg-gradient {
-  background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 50%, #e2e8f0 100%);
-  min-height: 100vh;
-}
-
-/* ===== تأثيرات الزجاج ===== */
-.nasaq-glass {
-  background: rgba(255, 255, 255, 0.8);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.5);
-}
-
-.nasaq-glass-dark {
-  background: rgba(30, 41, 59, 0.8);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+.nasaq-icon-box:hover svg,
+.nasaq-icon-box-active svg {
   color: white;
 }
 
-/* ===== مؤشرات التحميل ===== */
-.nasaq-spinner {
-  width: 40px;
-  height: 40px;
-  border: 3px solid var(--nasaq-border);
-  border-top-color: var(--nasaq-indigo);
-  border-radius: 50%;
-  animation: spin 1s linear infinite;
+.nasaq-icon-box svg {
+  color: var(--nasaq-violet);
+  transition: color 0.3s ease;
 }
 
-@keyframes spin {
-  to { transform: rotate(360deg); }
+/* ═══════════════════════════════════════════════════════════════════════════════
+   Navigation - التنقل
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+.nasaq-nav {
+  background: rgba(250, 250, 249, 0.9);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--nasaq-border);
+  box-shadow: var(--nasaq-shadow-sm);
 }
 
-/* ===== تلميحات الأدوات ===== */
-.nasaq-tooltip {
-  background: var(--nasaq-text);
-  color: white;
-  padding: var(--nasaq-spacing-sm) var(--nasaq-spacing);
-  border-radius: var(--nasaq-radius-sm);
-  font-size: 0.8rem;
-  box-shadow: var(--nasaq-shadow-lg);
+.nasaq-nav-link {
+  color: var(--nasaq-text-secondary);
+  font-weight: 500;
+  font-size: 0.9375rem;
+  transition: color 0.2s ease;
 }
 
-/* ===== الإشعارات ===== */
-.nasaq-notification {
-  background: var(--nasaq-bg-card);
+.nasaq-nav-link:hover,
+.nasaq-nav-link-active {
+  color: var(--nasaq-violet);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   Sidebar - الشريط الجانبي
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+.nasaq-sidebar {
+  background: white;
+  border-left: 1px solid var(--nasaq-border);
+  box-shadow: var(--nasaq-shadow-sm);
+}
+
+.nasaq-sidebar-item {
+  color: var(--nasaq-text-muted);
+  padding: 0.75rem 1rem;
+  border-radius: var(--nasaq-radius-md);
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.nasaq-sidebar-item:hover {
+  color: var(--nasaq-violet);
+  background: var(--nasaq-bg-violet);
+}
+
+.nasaq-sidebar-item-active {
+  color: var(--nasaq-violet);
+  background: var(--nasaq-bg-violet);
+  font-weight: 500;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   Stats Cards - بطاقات الإحصائيات
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+.nasaq-stat-card {
+  background: var(--nasaq-gradient-soft);
   border: 1px solid var(--nasaq-border-light);
-  border-radius: var(--nasaq-radius);
-  padding: var(--nasaq-spacing-lg);
-  box-shadow: var(--nasaq-shadow-lg);
-  border-right: 4px solid var(--nasaq-indigo);
+  border-radius: var(--nasaq-radius-lg);
+  padding: 1.25rem;
+  transition: all 0.2s ease;
 }
 
-.nasaq-notification-success {
-  border-right-color: var(--nasaq-success);
+.nasaq-stat-card:hover {
+  box-shadow: var(--nasaq-shadow-md);
 }
 
-.nasaq-notification-warning {
-  border-right-color: var(--nasaq-warning);
+.nasaq-stat-value {
+  font-size: 1.875rem;
+  font-weight: 700;
+  color: var(--nasaq-text-primary);
 }
 
-.nasaq-notification-error {
-  border-right-color: var(--nasaq-error);
+.nasaq-stat-label {
+  font-size: 0.875rem;
+  color: var(--nasaq-violet);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   Tables - الجداول
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+.nasaq-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.nasaq-table th {
+  background: var(--nasaq-bg-violet);
+  color: var(--nasaq-text-secondary);
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding: 1rem;
+  text-align: right;
+  border-bottom: 1px solid var(--nasaq-border);
+}
+
+.nasaq-table td {
+  padding: 1rem;
+  border-bottom: 1px solid var(--nasaq-border);
+  color: var(--nasaq-text-secondary);
+}
+
+.nasaq-table tr:hover td {
+  background: var(--nasaq-bg-warm);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   Sections - الأقسام
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+.nasaq-section {
+  padding: 6rem 0;
+}
+
+.nasaq-section-gradient {
+  background: var(--nasaq-gradient);
+}
+
+.nasaq-section-soft {
+  background: var(--nasaq-gradient-bg);
+}
+
+.nasaq-section-white {
+  background: white;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   Hero Section - القسم الرئيسي
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+.nasaq-hero {
+  position: relative;
+  overflow: hidden;
+  padding-top: 8rem;
+  padding-bottom: 6rem;
+}
+
+.nasaq-hero-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom right, #FAF5FF, #EEF2FF, #FAFAF9);
+}
+
+.nasaq-hero-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+}
+
+.nasaq-hero-blob-1 {
+  top: 5rem;
+  right: 2.5rem;
+  width: 500px;
+  height: 500px;
+  background: rgba(139, 92, 246, 0.05);
+}
+
+.nasaq-hero-blob-2 {
+  bottom: 5rem;
+  left: 2.5rem;
+  width: 400px;
+  height: 400px;
+  background: rgba(99, 102, 241, 0.05);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   Dashboard Preview - معاينة لوحة التحكم
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+.nasaq-dashboard-preview {
+  background: white;
+  border: 1px solid var(--nasaq-border);
+  border-radius: var(--nasaq-radius-xl);
+  box-shadow: var(--nasaq-shadow-md);
+  overflow: hidden;
+}
+
+.nasaq-dashboard-header {
+  background: var(--nasaq-gradient);
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   Footer - التذييل
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+.nasaq-footer {
+  background: #1C1917;
+  padding: 4rem 0 2rem;
+}
+
+.nasaq-footer-link {
+  color: #A8A29E;
+  transition: color 0.2s ease;
+}
+
+.nasaq-footer-link:hover {
+  color: white;
+}
+
+.nasaq-footer-social {
+  width: 2.5rem;
+  height: 2.5rem;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: var(--nasaq-radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  transition: all 0.2s ease;
+}
+
+.nasaq-footer-social:hover {
+  background: var(--nasaq-violet);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   Animations - الحركات
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+@keyframes nasaq-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes nasaq-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes nasaq-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.nasaq-animate-fade-in {
+  animation: nasaq-fade-in 0.5s ease-out;
+}
+
+.nasaq-animate-slide-up {
+  animation: nasaq-slide-up 0.6s ease-out;
+}
+
+.nasaq-animate-pulse {
+  animation: nasaq-pulse 2s ease-in-out infinite;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   Utilities - الأدوات المساعدة
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+.nasaq-gradient-text {
+  background: var(--nasaq-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.nasaq-gradient-bg {
+  background: var(--nasaq-gradient);
+}
+
+.nasaq-gradient-border {
+  border: 2px solid transparent;
+  background: linear-gradient(white, white) padding-box,
+              var(--nasaq-gradient) border-box;
+}
+
+.nasaq-glass {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(12px);
+}
+
+.nasaq-divider {
+  height: 1px;
+  background: var(--nasaq-border);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   Responsive - التجاوب
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+@media (max-width: 768px) {
+  .nasaq-section {
+    padding: 4rem 0;
+  }
+  
+  .nasaq-hero {
+    padding-top: 6rem;
+    padding-bottom: 4rem;
+  }
+  
+  .nasaq-heading {
+    font-size: 2.5rem;
+  }
 }

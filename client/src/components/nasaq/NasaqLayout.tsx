@@ -1,3 +1,15 @@
+/**
+ * ═══════════════════════════════════════════════════════════════════════════════
+ * نَسق - مكون التخطيط الرئيسي
+ * Nasaq Layout Component
+ * ═══════════════════════════════════════════════════════════════════════════════
+ * 
+ * الهوية البصرية: تدرج بنفسجي (#8B5CF6) ↔ أزرق هادئ (#6366F1)
+ * الأسلوب: SaaS حديث | Minimal | راقٍ
+ * 
+ * ═══════════════════════════════════════════════════════════════════════════════
+ */
+
 import { ReactNode } from "react";
 import { Link, useLocation } from "wouter";
 import { 
@@ -23,37 +35,56 @@ interface NasaqLayoutProps {
   customHeader?: ReactNode;
 }
 
-// ألوان نسق الجديدة - تدرجات متنوعة ومريحة للعين
+// ═══════════════════════════════════════════════════════════════════════════════
+// ألوان نسق الرسمية - مستخرجة من الشعار المعتمد
+// ═══════════════════════════════════════════════════════════════════════════════
+
 const nasaqColors = {
-  // الألوان الأساسية
-  indigo: "#667eea",
-  purple: "#764ba2",
-  pink: "#f093fb",
-  sky: "#4facfe",
+  // الألوان الأساسية من الشعار
+  violet: "#8B5CF6",
+  indigo: "#6366F1",
+  violetDark: "#7C3AED",
+  indigoDark: "#4F46E5",
+  violetLight: "#A78BFA",
+  indigoLight: "#818CF8",
   
-  // التدرجات المتنوعة
-  gradient: "linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%)",
-  gradientHeader: "linear-gradient(90deg, #667eea 0%, #764ba2 100%)",
-  gradientSoft: "linear-gradient(135deg, rgba(102, 126, 234, 0.08) 0%, rgba(118, 75, 162, 0.08) 100%)",
-  gradientCool: "linear-gradient(120deg, #a1c4fd 0%, #c2e9fb 100%)",
-  gradientWarm: "linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%)",
-  
-  // الألوان الأساسية للواجهة
-  primary: "#667eea",
-  primaryDark: "#4f46e5",
-  secondary: "#64748b",
-  accent: "#f093fb",
+  // التدرجات الرسمية
+  gradient: "linear-gradient(to left, #8B5CF6, #6366F1)",
+  gradientHover: "linear-gradient(to left, #7C3AED, #4F46E5)",
+  gradientSoft: "linear-gradient(135deg, rgba(139, 92, 246, 0.08), rgba(99, 102, 241, 0.03))",
+  gradientBg: "linear-gradient(to bottom right, #FAF5FF, #EEF2FF, #FAFAF9)",
   
   // الخلفيات
-  background: "#f8fafc",
-  card: "#ffffff",
-  border: "#e2e8f0",
-  borderLight: "#f1f5f9",
+  bgWarm: "#FAFAF9",
+  bgViolet: "#FAF5FF",
+  bgIndigo: "#EEF2FF",
+  card: "#FFFFFF",
+  
+  // الحدود
+  border: "rgba(139, 92, 246, 0.06)",
+  borderLight: "rgba(139, 92, 246, 0.08)",
+  borderAccent: "#E9D5FF",
   
   // النصوص
-  text: "#1e293b",
-  textMuted: "#64748b",
-  textLight: "#94a3b8",
+  textPrimary: "#1C1917",
+  textSecondary: "#44403C",
+  textMuted: "#78716C",
+  textSubtle: "#A8A29E",
+  
+  // الظلال
+  shadowSm: "0 2px 8px rgba(139, 92, 246, 0.04)",
+  shadowMd: "0 4px 16px rgba(139, 92, 246, 0.08)",
+  shadowLg: "0 8px 32px rgba(139, 92, 246, 0.12)",
+  shadowGlow: "0 4px 16px rgba(139, 92, 246, 0.25)",
+  
+  // التوافق مع الأسماء القديمة
+  primary: "#8B5CF6",
+  primaryDark: "#4F46E5",
+  secondary: "#64748b",
+  accent: "#7C3AED",
+  background: "#FAFAF9",
+  text: "#1C1917",
+  textLight: "#A8A29E",
 };
 
 // شريط التنقل السفلي
@@ -80,7 +111,7 @@ export function NasaqLayout({
   return (
     <div 
       className="min-h-screen flex flex-col"
-      style={{ backgroundColor: nasaqColors.background }}
+      style={{ backgroundColor: nasaqColors.bgWarm }}
     >
       {/* Custom Header */}
       {customHeader}
@@ -88,10 +119,12 @@ export function NasaqLayout({
       {/* Header */}
       {!hideHeader && title && (
         <header 
-          className="sticky top-0 z-40 border-b px-4 py-3 shadow-sm"
+          className="sticky top-0 z-40 border-b px-4 py-3"
           style={{ 
-            backgroundColor: nasaqColors.card,
-            borderColor: nasaqColors.borderLight 
+            backgroundColor: "rgba(250, 250, 249, 0.9)",
+            backdropFilter: "blur(12px)",
+            borderColor: nasaqColors.border,
+            boxShadow: nasaqColors.shadowSm
           }}
         >
           <div className="flex items-center justify-between">
@@ -99,17 +132,20 @@ export function NasaqLayout({
               {showBackButton && backUrl && (
                 <Link href={backUrl}>
                   <button 
-                    className="p-2 rounded-lg hover:bg-slate-100 transition-colors"
-                    style={{ color: nasaqColors.purple }}
+                    className="w-9 h-9 rounded-xl flex items-center justify-center transition-all"
+                    style={{
+                      background: nasaqColors.gradientSoft,
+                      color: nasaqColors.violet
+                    }}
                   >
-                    <ChevronRight className="h-5 w-5" />
+                    <ChevronRight className="w-5 h-5" />
                   </button>
                 </Link>
               )}
               <div>
                 <h1 
                   className="text-lg font-bold"
-                  style={{ color: nasaqColors.text }}
+                  style={{ color: nasaqColors.textPrimary }}
                 >
                   {title}
                 </h1>
@@ -123,47 +159,31 @@ export function NasaqLayout({
                 )}
               </div>
             </div>
-            <div className="flex items-center gap-2">
-              {actions}
-              <Link href="/vendor/alerts">
-                <button 
-                  className="p-2 rounded-lg hover:bg-slate-100 transition-colors relative"
-                  style={{ color: nasaqColors.secondary }}
-                >
-                  <Bell className="h-5 w-5" />
-                  <span 
-                    className="absolute top-1 right-1 w-2 h-2 rounded-full" 
-                    style={{ backgroundColor: nasaqColors.indigo }}
-                  />
-                </button>
-              </Link>
-              <Link href="/vendor/settings">
-                <button 
-                  className="p-2 rounded-lg hover:bg-slate-100 transition-colors"
-                  style={{ color: nasaqColors.secondary }}
-                >
-                  <Settings className="h-5 w-5" />
-                </button>
-              </Link>
-            </div>
+            {actions && (
+              <div className="flex items-center gap-2">
+                {actions}
+              </div>
+            )}
           </div>
         </header>
       )}
 
       {/* Main Content */}
-      <main className="flex-1 pb-20">
+      <main className="flex-1 pb-24">
         {children}
       </main>
 
       {/* Bottom Navigation */}
       <nav 
-        className="fixed bottom-0 left-0 right-0 border-t z-50 shadow-lg"
+        className="fixed bottom-0 left-0 right-0 z-50 border-t"
         style={{ 
-          backgroundColor: nasaqColors.card,
-          borderColor: nasaqColors.borderLight 
+          backgroundColor: "rgba(255, 255, 255, 0.95)",
+          backdropFilter: "blur(12px)",
+          borderColor: nasaqColors.border,
+          boxShadow: "0 -4px 16px rgba(139, 92, 246, 0.04)"
         }}
       >
-        <div className="flex items-center justify-around py-2">
+        <div className="flex items-center justify-around h-16 max-w-lg mx-auto px-2">
           {bottomNavItems.map((item) => {
             const isActive = location === item.path || 
               (item.path !== "/vendor" && location.startsWith(item.path));
@@ -173,10 +193,13 @@ export function NasaqLayout({
               return (
                 <Link key={item.path} href={item.path}>
                   <button 
-                    className="flex flex-col items-center justify-center -mt-6 w-14 h-14 rounded-full shadow-lg transition-transform hover:scale-105"
-                    style={{ background: nasaqColors.gradient }}
+                    className="w-14 h-14 -mt-6 rounded-2xl flex items-center justify-center transition-all hover:scale-105"
+                    style={{
+                      background: nasaqColors.gradient,
+                      boxShadow: nasaqColors.shadowGlow
+                    }}
                   >
-                    <Icon className="h-6 w-6 text-white" />
+                    <Icon className="w-7 h-7 text-white" />
                   </button>
                 </Link>
               );
@@ -186,21 +209,23 @@ export function NasaqLayout({
               <Link key={item.path} href={item.path}>
                 <button 
                   className={cn(
-                    "flex flex-col items-center gap-1 px-3 py-2 rounded-lg transition-colors",
-                    isActive ? "" : "hover:bg-slate-50"
+                    "flex flex-col items-center justify-center gap-1 py-2 px-3 rounded-xl transition-all",
+                    isActive ? "scale-105" : "hover:scale-105"
                   )}
-                  style={isActive ? { background: nasaqColors.gradientSoft } : {}}
+                  style={{
+                    background: isActive ? nasaqColors.gradientSoft : "transparent"
+                  }}
                 >
                   <Icon 
-                    className="h-5 w-5" 
+                    className="w-5 h-5 transition-colors"
                     style={{ 
-                      color: isActive ? nasaqColors.purple : nasaqColors.secondary 
+                      color: isActive ? nasaqColors.violet : nasaqColors.textMuted 
                     }}
                   />
                   <span 
-                    className="text-xs font-medium"
+                    className="text-[10px] font-medium transition-colors"
                     style={{ 
-                      color: isActive ? nasaqColors.purple : nasaqColors.textMuted 
+                      color: isActive ? nasaqColors.violet : nasaqColors.textMuted 
                     }}
                   >
                     {item.label}
@@ -216,3 +241,4 @@ export function NasaqLayout({
 }
 
 export { nasaqColors };
+export default NasaqLayout;

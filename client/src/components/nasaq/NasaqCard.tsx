@@ -1,6 +1,22 @@
+/**
+ * ═══════════════════════════════════════════════════════════════════════════════
+ * نَسق - مكونات البطاقات
+ * Nasaq Card Components
+ * ═══════════════════════════════════════════════════════════════════════════════
+ * 
+ * الهوية البصرية: تدرج بنفسجي (#8B5CF6) ↔ أزرق هادئ (#6366F1)
+ * الأسلوب: SaaS حديث | Minimal | راقٍ
+ * 
+ * ═══════════════════════════════════════════════════════════════════════════════
+ */
+
 import { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { nasaqColors } from "./NasaqLayout";
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// البطاقة الأساسية
+// ═══════════════════════════════════════════════════════════════════════════════
 
 interface NasaqCardProps {
   children: ReactNode;
@@ -29,14 +45,15 @@ export function NasaqCard({
   return (
     <div 
       className={cn(
-        "rounded-xl border transition-all",
+        "rounded-2xl border transition-all",
         paddingClasses[padding],
-        hover && "cursor-pointer hover:shadow-md",
+        hover && "cursor-pointer hover:shadow-md hover:-translate-y-0.5",
         className
       )}
       style={{ 
-        backgroundColor: nasaqColors.card,
-        borderColor: nasaqColors.border,
+        backgroundColor: "#FFFFFF",
+        borderColor: "rgba(139, 92, 246, 0.06)",
+        boxShadow: "0 2px 8px rgba(139, 92, 246, 0.04)",
         ...style
       }}
       onClick={onClick}
@@ -46,7 +63,10 @@ export function NasaqCard({
   );
 }
 
-// بطاقة إحصائية صغيرة بألوان نسق الجديدة
+// ═══════════════════════════════════════════════════════════════════════════════
+// بطاقة الإحصائيات
+// ═══════════════════════════════════════════════════════════════════════════════
+
 interface NasaqStatCardProps {
   icon: ReactNode;
   label: string;
@@ -54,16 +74,35 @@ interface NasaqStatCardProps {
   subtitle?: string;
   trend?: "up" | "down" | "neutral";
   trendValue?: string;
-  color?: "coral" | "violet" | "fuchsia" | "amber";
+  color?: "violet" | "indigo" | "purple" | "amber";
 }
 
+// ألوان البطاقات - مستوحاة من الشعار الرسمي
 const colorMap = {
-  coral: { bg: "rgba(102, 126, 234, 0.1)", text: "#667eea", icon: "#667eea", gradient: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)" },
-  violet: { bg: "rgba(118, 75, 162, 0.1)", text: "#764ba2", icon: "#764ba2", gradient: "linear-gradient(135deg, #764ba2 0%, #f093fb 100%)" },
-  fuchsia: { bg: "rgba(240, 147, 251, 0.1)", text: "#f093fb", icon: "#f093fb", gradient: "linear-gradient(135deg, #f093fb 0%, #f5576c 100%)" },
-  amber: { bg: "rgba(245, 158, 11, 0.1)", text: "#F59E0B", icon: "#F59E0B", gradient: "linear-gradient(135deg, #fa709a 0%, #fee140 100%)" },
-  ocean: { bg: "rgba(79, 172, 254, 0.1)", text: "#4facfe", icon: "#4facfe", gradient: "linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)" },
-  sunset: { bg: "rgba(250, 112, 154, 0.1)", text: "#fa709a", icon: "#fa709a", gradient: "linear-gradient(135deg, #fa709a 0%, #fee140 100%)" },
+  violet: { 
+    bg: "rgba(139, 92, 246, 0.08)", 
+    text: "#8B5CF6", 
+    icon: "#8B5CF6", 
+    gradient: "linear-gradient(to left, #8B5CF6, #6366F1)" 
+  },
+  indigo: { 
+    bg: "rgba(99, 102, 241, 0.08)", 
+    text: "#6366F1", 
+    icon: "#6366F1", 
+    gradient: "linear-gradient(to left, #6366F1, #4F46E5)" 
+  },
+  purple: { 
+    bg: "rgba(124, 58, 237, 0.08)", 
+    text: "#7C3AED", 
+    icon: "#7C3AED", 
+    gradient: "linear-gradient(to left, #7C3AED, #6366F1)" 
+  },
+  amber: { 
+    bg: "rgba(245, 158, 11, 0.08)", 
+    text: "#F59E0B", 
+    icon: "#F59E0B", 
+    gradient: "linear-gradient(to left, #F59E0B, #D97706)" 
+  },
 };
 
 export function NasaqStatCard({ 
@@ -80,10 +119,13 @@ export function NasaqStatCard({
   return (
     <NasaqCard 
       className="flex items-start gap-3"
-      style={{ background: `linear-gradient(135deg, ${colors.bg} 0%, transparent 100%)` }}
+      style={{ 
+        background: `linear-gradient(135deg, ${colors.bg} 0%, transparent 100%)`,
+        borderColor: "rgba(139, 92, 246, 0.08)"
+      }}
     >
       <div 
-        className="p-2 rounded-lg"
+        className="p-2.5 rounded-xl"
         style={{ backgroundColor: colors.bg }}
       >
         <div style={{ color: colors.icon }}>
@@ -93,127 +135,246 @@ export function NasaqStatCard({
       <div className="flex-1 min-w-0">
         <p 
           className="text-xs font-medium truncate"
-          style={{ color: nasaqColors.textMuted }}
+          style={{ color: "#78716C" }}
         >
           {label}
         </p>
         <p 
           className="text-xl font-bold mt-0.5"
-          style={{ color: nasaqColors.text }}
+          style={{ color: "#1C1917" }}
         >
           {value}
         </p>
         {subtitle && (
           <p 
             className="text-xs mt-0.5"
-            style={{ color: nasaqColors.textMuted }}
+            style={{ color: "#A8A29E" }}
           >
             {subtitle}
           </p>
         )}
         {trend && trendValue && (
-          <p className={cn(
-            "text-xs mt-1 font-medium",
-            trend === "up" && "text-emerald-600",
-            trend === "down" && "text-red-600",
-            trend === "neutral" && "text-slate-500"
-          )}>
-            {trend === "up" && "↑"}
-            {trend === "down" && "↓"}
-            {trendValue}
-          </p>
+          <div className="flex items-center gap-1 mt-1">
+            <span 
+              className={cn(
+                "text-xs font-medium",
+                trend === "up" ? "text-emerald-600" : 
+                trend === "down" ? "text-red-500" : "text-gray-500"
+              )}
+            >
+              {trend === "up" ? "↑" : trend === "down" ? "↓" : "→"} {trendValue}
+            </span>
+          </div>
         )}
       </div>
     </NasaqCard>
   );
 }
 
-// بطاقة قائمة
-interface NasaqListCardProps {
-  items: {
-    id: string | number;
-    title: string;
-    subtitle?: string;
-    icon?: ReactNode;
-    badge?: string;
-    badgeColor?: "coral" | "violet" | "fuchsia" | "amber";
-    onClick?: () => void;
-  }[];
-  emptyMessage?: string;
-  emptyIcon?: ReactNode;
+// ═══════════════════════════════════════════════════════════════════════════════
+// بطاقة الميزة
+// ═══════════════════════════════════════════════════════════════════════════════
+
+interface NasaqFeatureCardProps {
+  icon: ReactNode;
+  title: string;
+  description: string;
+  onClick?: () => void;
 }
 
-export function NasaqListCard({ items, emptyMessage, emptyIcon }: NasaqListCardProps) {
-  if (items.length === 0) {
+export function NasaqFeatureCard({ 
+  icon, 
+  title, 
+  description,
+  onClick 
+}: NasaqFeatureCardProps) {
+  return (
+    <NasaqCard 
+      hover={!!onClick}
+      onClick={onClick}
+      className="group"
+    >
+      <div 
+        className="w-12 h-12 rounded-xl flex items-center justify-center mb-3 transition-all group-hover:scale-105"
+        style={{ 
+          background: "linear-gradient(135deg, rgba(139, 92, 246, 0.08), rgba(99, 102, 241, 0.03))" 
+        }}
+      >
+        <div style={{ color: "#8B5CF6" }}>
+          {icon}
+        </div>
+      </div>
+      <h3 
+        className="font-semibold mb-1"
+        style={{ color: "#1C1917" }}
+      >
+        {title}
+      </h3>
+      <p 
+        className="text-sm"
+        style={{ color: "#78716C" }}
+      >
+        {description}
+      </p>
+    </NasaqCard>
+  );
+}
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// بطاقة الإجراء السريع
+// ═══════════════════════════════════════════════════════════════════════════════
+
+interface NasaqActionCardProps {
+  icon: ReactNode;
+  label: string;
+  onClick?: () => void;
+  variant?: "default" | "gradient";
+}
+
+export function NasaqActionCard({ 
+  icon, 
+  label, 
+  onClick,
+  variant = "default"
+}: NasaqActionCardProps) {
+  if (variant === "gradient") {
     return (
-      <NasaqCard className="flex flex-col items-center justify-center py-8">
-        {emptyIcon && (
-          <div 
-            className="mb-3"
-            style={{ color: nasaqColors.textMuted }}
-          >
-            {emptyIcon}
-          </div>
-        )}
-        <p 
-          className="text-sm"
-          style={{ color: nasaqColors.textMuted }}
-        >
-          {emptyMessage || "لا توجد بيانات"}
-        </p>
-      </NasaqCard>
+      <button
+        onClick={onClick}
+        className="flex flex-col items-center gap-2 p-4 rounded-2xl transition-all hover:scale-105"
+        style={{
+          background: "linear-gradient(to left, #8B5CF6, #6366F1)",
+          boxShadow: "0 4px 16px rgba(139, 92, 246, 0.25)"
+        }}
+      >
+        <div className="text-white">
+          {icon}
+        </div>
+        <span className="text-sm font-medium text-white">
+          {label}
+        </span>
+      </button>
     );
   }
 
   return (
-    <NasaqCard padding="none" className="divide-y divide-slate-100">
-      {items.map((item) => {
-        const badgeColors = item.badgeColor ? colorMap[item.badgeColor] : colorMap.violet;
-        
-        return (
-          <div 
-            key={item.id}
-            className={cn(
-              "flex items-center gap-3 p-4",
-              item.onClick && "cursor-pointer hover:bg-slate-50 transition-colors"
-            )}
-            onClick={item.onClick}
+    <button
+      onClick={onClick}
+      className="flex flex-col items-center gap-2 p-4 rounded-2xl border transition-all hover:scale-105"
+      style={{
+        backgroundColor: "#FFFFFF",
+        borderColor: "rgba(139, 92, 246, 0.06)",
+        boxShadow: "0 2px 8px rgba(139, 92, 246, 0.04)"
+      }}
+    >
+      <div 
+        className="w-10 h-10 rounded-xl flex items-center justify-center"
+        style={{ 
+          background: "linear-gradient(135deg, rgba(139, 92, 246, 0.08), rgba(99, 102, 241, 0.03))" 
+        }}
+      >
+        <div style={{ color: "#8B5CF6" }}>
+          {icon}
+        </div>
+      </div>
+      <span 
+        className="text-sm font-medium"
+        style={{ color: "#44403C" }}
+      >
+        {label}
+      </span>
+    </button>
+  );
+}
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// بطاقة الحجز
+// ═══════════════════════════════════════════════════════════════════════════════
+
+interface NasaqBookingCardProps {
+  customerName: string;
+  serviceName: string;
+  date: string;
+  time: string;
+  status: "pending" | "confirmed" | "completed" | "cancelled";
+  amount?: string;
+  onClick?: () => void;
+}
+
+const statusConfig = {
+  pending: { label: "قيد الانتظار", bg: "rgba(245, 158, 11, 0.1)", text: "#F59E0B" },
+  confirmed: { label: "مؤكد", bg: "rgba(16, 185, 129, 0.1)", text: "#10B981" },
+  completed: { label: "مكتمل", bg: "rgba(139, 92, 246, 0.1)", text: "#8B5CF6" },
+  cancelled: { label: "ملغي", bg: "rgba(239, 68, 68, 0.1)", text: "#EF4444" },
+};
+
+export function NasaqBookingCard({ 
+  customerName, 
+  serviceName, 
+  date, 
+  time, 
+  status,
+  amount,
+  onClick 
+}: NasaqBookingCardProps) {
+  const statusInfo = statusConfig[status];
+
+  return (
+    <NasaqCard 
+      hover={!!onClick}
+      onClick={onClick}
+      className="flex items-center justify-between"
+    >
+      <div className="flex-1 min-w-0">
+        <h4 
+          className="font-semibold truncate"
+          style={{ color: "#1C1917" }}
+        >
+          {customerName}
+        </h4>
+        <p 
+          className="text-sm truncate"
+          style={{ color: "#78716C" }}
+        >
+          {serviceName}
+        </p>
+        <div className="flex items-center gap-2 mt-1">
+          <span 
+            className="text-xs"
+            style={{ color: "#A8A29E" }}
           >
-            {item.icon && (
-              <div 
-                className="p-2 rounded-lg"
-                style={{ backgroundColor: `${nasaqColors.purple}10`, color: nasaqColors.purple }}
-              >
-                {item.icon}
-              </div>
-            )}
-            <div className="flex-1 min-w-0">
-              <p 
-                className="font-medium truncate"
-                style={{ color: nasaqColors.text }}
-              >
-                {item.title}
-              </p>
-              {item.subtitle && (
-                <p 
-                  className="text-sm truncate"
-                  style={{ color: nasaqColors.textMuted }}
-                >
-                  {item.subtitle}
-                </p>
-              )}
-            </div>
-            {item.badge && (
-              <span 
-                className="px-2 py-1 rounded-full text-xs font-medium"
-                style={{ backgroundColor: badgeColors.bg, color: badgeColors.text }}
-              >
-                {item.badge}
-              </span>
-            )}
-          </div>
-        );
-      })}
+            {date}
+          </span>
+          <span style={{ color: "#E7E5E4" }}>•</span>
+          <span 
+            className="text-xs"
+            style={{ color: "#A8A29E" }}
+          >
+            {time}
+          </span>
+        </div>
+      </div>
+      <div className="flex flex-col items-end gap-2">
+        <span 
+          className="text-xs font-medium px-2.5 py-1 rounded-full"
+          style={{ 
+            backgroundColor: statusInfo.bg, 
+            color: statusInfo.text 
+          }}
+        >
+          {statusInfo.label}
+        </span>
+        {amount && (
+          <span 
+            className="text-sm font-semibold"
+            style={{ color: "#8B5CF6" }}
+          >
+            {amount}
+          </span>
+        )}
+      </div>
     </NasaqCard>
   );
 }
+
+export default NasaqCard;
