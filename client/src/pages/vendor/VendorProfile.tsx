@@ -1,119 +1,886 @@
 /**
- * VendorProfile.tsx
- * صفحة بروفايل المورد الاحترافي
+ * ═══════════════════════════════════════════════════════════════════════════════
+ * نَسق - بروفايل المورد الاحترافي
+ * Nasaq - Professional Vendor Profile
+ * ═══════════════════════════════════════════════════════════════════════════════
+ * تصميم احترافي شامل مع ثيم نسق البنفسجي
  */
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { Link } from "wouter";
 import { trpc } from "@/lib/trpc";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { useAuth } from "@/_core/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Switch } from "@/components/ui/switch";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
-import { Separator } from "@/components/ui/separator";
 import { toast } from "sonner";
 import { 
-  Building2, 
-  FileText, 
-  CreditCard, 
-  Link2, 
-  Receipt, 
-  Upload,
-  Plus,
-  Trash2,
-  CheckCircle2,
-  AlertCircle,
-  Clock,
-  ExternalLink,
-  ChevronRight,
-  ArrowRight
+  Building2, FileText, CreditCard, Link2, Receipt, Upload, Plus, Trash2,
+  CheckCircle2, AlertCircle, Clock, ExternalLink, ChevronRight, ArrowLeft,
+  User, Phone, Mail, Globe, MapPin, Shield, Camera, Edit3, Save, X,
+  Briefcase, Hash, Calendar, Star, Award, TrendingUp, Eye, EyeOff,
+  Lock, Bell, Smartphone, Wallet, Percent, Settings, HelpCircle,
+  ChevronDown, ChevronUp, Check, AlertTriangle, Info, Sparkles
 } from "lucide-react";
+import { toArabicNumber } from "@/lib/arabicNumbers";
 
-// أنواع الأعمال
+// ═══════════════════════════════════════════════════════════════════════════════
+// الثوابت والبيانات
+// ═══════════════════════════════════════════════════════════════════════════════
+
 const BUSINESS_TYPES = [
-  { value: "individual", label: "فرد / مستقل" },
-  { value: "establishment", label: "مؤسسة فردية" },
-  { value: "company", label: "شركة" },
-  { value: "nonprofit", label: "منظمة غير ربحية" },
+  { value: "individual", label: "فرد / مستقل", icon: User },
+  { value: "establishment", label: "مؤسسة فردية", icon: Briefcase },
+  { value: "company", label: "شركة", icon: Building2 },
+  { value: "nonprofit", label: "منظمة غير ربحية", icon: Award },
 ];
 
-// البنوك السعودية
 const SAUDI_BANKS = [
-  { code: "RJHI", name: "مصرف الراجحي", nameEn: "Al Rajhi Bank" },
-  { code: "ALBI", name: "البنك الأهلي", nameEn: "SNB" },
-  { code: "SABB", name: "البنك السعودي البريطاني", nameEn: "SABB" },
-  { code: "RIBL", name: "بنك الرياض", nameEn: "Riyad Bank" },
-  { code: "ARNB", name: "البنك العربي الوطني", nameEn: "ANB" },
-  { code: "BSFR", name: "بنك البلاد", nameEn: "Bank Albilad" },
-  { code: "ALIN", name: "بنك الإنماء", nameEn: "Alinma Bank" },
-  { code: "BJAZ", name: "بنك الجزيرة", nameEn: "Bank AlJazira" },
-  { code: "SIBC", name: "البنك السعودي للاستثمار", nameEn: "SAIB" },
-  { code: "FRAB", name: "البنك الفرنسي", nameEn: "Banque Saudi Fransi" },
+  { code: "RJHI", name: "مصرف الراجحي", nameEn: "Al Rajhi Bank", color: "#004B87" },
+  { code: "ALBI", name: "البنك الأهلي", nameEn: "SNB", color: "#006B3F" },
+  { code: "SABB", name: "البنك السعودي البريطاني", nameEn: "SABB", color: "#00A3E0" },
+  { code: "RIBL", name: "بنك الرياض", nameEn: "Riyad Bank", color: "#003366" },
+  { code: "ARNB", name: "البنك العربي الوطني", nameEn: "ANB", color: "#C8102E" },
+  { code: "BSFR", name: "بنك البلاد", nameEn: "Bank Albilad", color: "#00843D" },
+  { code: "ALIN", name: "بنك الإنماء", nameEn: "Alinma Bank", color: "#6B2C91" },
+  { code: "BJAZ", name: "بنك الجزيرة", nameEn: "Bank AlJazira", color: "#003087" },
+  { code: "SIBC", name: "البنك السعودي للاستثمار", nameEn: "SAIB", color: "#00529B" },
+  { code: "FRAB", name: "البنك الفرنسي", nameEn: "Banque Saudi Fransi", color: "#E4002B" },
 ];
 
-// أنواع الوثائق
 const DOCUMENT_TYPES = [
-  { value: "commercial_register", label: "السجل التجاري" },
-  { value: "municipal_license", label: "رخصة البلدية" },
-  { value: "vat_certificate", label: "شهادة ضريبة القيمة المضافة" },
-  { value: "national_id", label: "الهوية الوطنية" },
-  { value: "freelance_certificate", label: "وثيقة العمل الحر" },
-  { value: "insurance_certificate", label: "شهادة التأمين" },
-  { value: "health_certificate", label: "الشهادة الصحية" },
-  { value: "civil_defense_certificate", label: "شهادة الدفاع المدني" },
-  { value: "other", label: "أخرى" },
+  { value: "commercial_register", label: "السجل التجاري", icon: FileText, required: true },
+  { value: "municipal_license", label: "رخصة البلدية", icon: Building2, required: false },
+  { value: "vat_certificate", label: "شهادة ضريبة القيمة المضافة", icon: Receipt, required: true },
+  { value: "national_id", label: "الهوية الوطنية", icon: User, required: true },
+  { value: "freelance_certificate", label: "وثيقة العمل الحر", icon: Briefcase, required: false },
+  { value: "insurance_certificate", label: "شهادة التأمين", icon: Shield, required: false },
 ];
 
-// أنواع التكاملات
-const INTEGRATION_TYPES = [
-  { value: "accounting_qoyod", label: "قيود", category: "accounting", logo: "🧾" },
-  { value: "accounting_daftra", label: "دفترة", category: "accounting", logo: "📒" },
-  { value: "accounting_wafeq", label: "وافق", category: "accounting", logo: "✅" },
-  { value: "payment_moyasar", label: "ميسر", category: "payment", logo: "💳" },
-  { value: "payment_tap", label: "تاب", category: "payment", logo: "💰" },
-  { value: "payment_hyperpay", label: "هايبرباي", category: "payment", logo: "💵" },
-  { value: "sms_unifonic", label: "يونيفونك", category: "communication", logo: "📱" },
-  { value: "whatsapp_business", label: "واتساب بزنس", category: "communication", logo: "💬" },
-  { value: "google_calendar", label: "تقويم جوجل", category: "calendar", logo: "📅" },
-  { value: "zapier", label: "زابير", category: "automation", logo: "⚡" },
+const PROFILE_SECTIONS = [
+  { id: "personal", label: "البيانات الشخصية", icon: User, color: "#8B5CF6" },
+  { id: "business", label: "بيانات المنشأة", icon: Building2, color: "#6366F1" },
+  { id: "contact", label: "معلومات التواصل", icon: Phone, color: "#EC4899" },
+  { id: "address", label: "العنوان", icon: MapPin, color: "#10B981" },
+  { id: "tax", label: "الضريبة", icon: Receipt, color: "#F59E0B" },
+  { id: "bank", label: "الحساب البنكي", icon: CreditCard, color: "#3B82F6" },
+  { id: "documents", label: "الوثائق", icon: FileText, color: "#EF4444" },
+  { id: "security", label: "الأمان", icon: Shield, color: "#14B8A6" },
 ];
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// المكون الرئيسي
+// ═══════════════════════════════════════════════════════════════════════════════
 
 export default function VendorProfile() {
-  const [activeTab, setActiveTab] = useState("business");
+  const { user } = useAuth();
+  const [activeSection, setActiveSection] = useState("personal");
+  const [isEditing, setIsEditing] = useState(false);
   
   // جلب البيانات
   const { data: profile, isLoading: profileLoading, refetch: refetchProfile } = trpc.vendorProfile.getProfile.useQuery();
   const { data: taxSettings, refetch: refetchTax } = trpc.vendorProfile.getTaxSettings.useQuery();
   const { data: bankAccounts, refetch: refetchBanks } = trpc.vendorProfile.getBankAccounts.useQuery();
   const { data: documents, refetch: refetchDocs } = trpc.vendorProfile.getDocuments.useQuery();
-  const { data: integrations, refetch: refetchIntegrations } = trpc.vendorProfile.getIntegrations.useQuery();
+  const { data: myFacilities } = trpc.facilities.getMyFacilities.useQuery();
 
-  // Mutations
+  // حساب نسبة الاكتمال
+  const calculateCompletion = () => {
+    let score = 0;
+    let total = 100;
+    
+    // البيانات الشخصية (15%)
+    if (user?.name) score += 8;
+    if (user?.phone) score += 7;
+    
+    // بيانات المنشأة (25%)
+    if (profile?.businessNameAr) score += 10;
+    if (profile?.businessType) score += 5;
+    if (profile?.commercialRegNumber) score += 10;
+    
+    // معلومات التواصل (15%)
+    if (profile?.businessPhone) score += 5;
+    if (profile?.businessEmail) score += 5;
+    if (profile?.businessWebsite) score += 5;
+    
+    // العنوان (10%)
+    if (profile?.businessCity) score += 5;
+    if (profile?.businessAddress) score += 5;
+    
+    // الضريبة (15%)
+    if (taxSettings?.vatNumber) score += 15;
+    
+    // الحساب البنكي (10%)
+    if (bankAccounts && bankAccounts.length > 0) score += 10;
+    
+    // الوثائق (10%)
+    if (documents && documents.length >= 2) score += 10;
+    else if (documents && documents.length === 1) score += 5;
+    
+    return Math.min(score, 100);
+  };
+
+  const completionPercentage = calculateCompletion();
+  const facilities = myFacilities ? [...(myFacilities.owned || []), ...(myFacilities.employed || [])] : [];
+  const currentFacility = facilities[0];
+
+  if (profileLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-[#FAFAF9]">
+        <div className="text-center">
+          <div className="w-12 h-12 border-4 border-[#8B5CF6] border-t-transparent rounded-full animate-spin mx-auto mb-4" />
+          <p className="text-[#78716C]">جاري تحميل البروفايل...</p>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-[#FAFAF9] pb-32" dir="rtl">
+      {/* ═══════════════════════════════════════════════════════════════════════
+          Header - الهيدر
+          ═══════════════════════════════════════════════════════════════════════ */}
+      <header className="sticky top-0 z-40">
+        <div 
+          className="px-5 py-4"
+          style={{ background: 'linear-gradient(to left, #8B5CF6, #6366F1)' }}
+        >
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <Link href="/vendor">
+                <button className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center backdrop-blur-sm hover:bg-white/30 transition-colors">
+                  <ArrowLeft className="w-5 h-5 text-white" />
+                </button>
+              </Link>
+              <div>
+                <h1 className="font-bold text-white text-lg">البروفايل</h1>
+                <p className="text-sm text-white/80">إدارة بياناتك الشخصية والمنشأة</p>
+              </div>
+            </div>
+            <button
+              onClick={() => setIsEditing(!isEditing)}
+              className={`px-4 py-2 rounded-xl font-medium transition-all ${
+                isEditing 
+                  ? 'bg-white text-[#8B5CF6]' 
+                  : 'bg-white/20 text-white hover:bg-white/30'
+              }`}
+            >
+              {isEditing ? (
+                <span className="flex items-center gap-2">
+                  <X className="w-4 h-4" />
+                  إلغاء
+                </span>
+              ) : (
+                <span className="flex items-center gap-2">
+                  <Edit3 className="w-4 h-4" />
+                  تعديل
+                </span>
+              )}
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* ═══════════════════════════════════════════════════════════════════════
+          Profile Card - بطاقة البروفايل
+          ═══════════════════════════════════════════════════════════════════════ */}
+      <div className="px-5 -mt-4">
+        <div className="bg-white rounded-2xl shadow-lg overflow-hidden">
+          {/* صورة الغلاف */}
+          <div 
+            className="h-24 relative"
+            style={{ background: 'linear-gradient(135deg, #8B5CF6 0%, #6366F1 50%, #EC4899 100%)' }}
+          >
+            <div className="absolute inset-0 bg-[url('/pattern.svg')] opacity-10" />
+          </div>
+          
+          {/* معلومات المستخدم */}
+          <div className="px-5 pb-5 -mt-12 relative">
+            {/* صورة البروفايل */}
+            <div className="relative inline-block">
+              <div className="w-24 h-24 rounded-2xl bg-white shadow-lg flex items-center justify-center border-4 border-white overflow-hidden">
+                {currentFacility?.logo ? (
+                  <img src={currentFacility.logo} alt="" className="w-full h-full object-cover" />
+                ) : (
+                  <div 
+                    className="w-full h-full flex items-center justify-center text-3xl font-bold text-white"
+                    style={{ background: 'linear-gradient(135deg, #8B5CF6, #6366F1)' }}
+                  >
+                    {(currentFacility?.name || user?.name || 'م').charAt(0)}
+                  </div>
+                )}
+              </div>
+              {isEditing && (
+                <button className="absolute -bottom-1 -left-1 w-8 h-8 rounded-full bg-[#8B5CF6] text-white flex items-center justify-center shadow-lg hover:bg-[#7C3AED] transition-colors">
+                  <Camera className="w-4 h-4" />
+                </button>
+              )}
+            </div>
+            
+            {/* الاسم والمعلومات */}
+            <div className="mt-3">
+              <h2 className="text-xl font-bold text-[#1C1917]">
+                {currentFacility?.name || user?.name || 'اسم المنشأة'}
+              </h2>
+              <p className="text-[#78716C] text-sm mt-1">
+                {profile?.businessType ? BUSINESS_TYPES.find(t => t.value === profile.businessType)?.label : 'نوع المنشأة'}
+              </p>
+              
+              {/* شارات */}
+              <div className="flex flex-wrap gap-2 mt-3">
+                {taxSettings?.vatNumber && (
+                  <Badge className="bg-[#10B981]/10 text-[#10B981] border-0">
+                    <CheckCircle2 className="w-3 h-3 ml-1" />
+                    مسجل في الضريبة
+                  </Badge>
+                )}
+                {bankAccounts && bankAccounts.length > 0 && (
+                  <Badge className="bg-[#3B82F6]/10 text-[#3B82F6] border-0">
+                    <CreditCard className="w-3 h-3 ml-1" />
+                    حساب بنكي مفعل
+                  </Badge>
+                )}
+                {documents && documents.length >= 2 && (
+                  <Badge className="bg-[#8B5CF6]/10 text-[#8B5CF6] border-0">
+                    <FileText className="w-3 h-3 ml-1" />
+                    وثائق مكتملة
+                  </Badge>
+                )}
+              </div>
+            </div>
+            
+            {/* شريط الاكتمال */}
+            <div className="mt-4 p-4 rounded-xl bg-[#FAF5FF] border border-[#E9D5FF]/50">
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-sm font-medium text-[#1C1917]">اكتمال البروفايل</span>
+                <span className="text-sm font-bold text-[#8B5CF6]">{toArabicNumber(completionPercentage)}٪</span>
+              </div>
+              <div className="h-2 bg-[#E9D5FF]/50 rounded-full overflow-hidden">
+                <div 
+                  className="h-full rounded-full transition-all duration-500"
+                  style={{ 
+                    width: `${completionPercentage}%`,
+                    background: completionPercentage === 100 
+                      ? 'linear-gradient(to left, #10B981, #059669)' 
+                      : 'linear-gradient(to left, #8B5CF6, #6366F1)'
+                  }}
+                />
+              </div>
+              {completionPercentage < 100 && (
+                <p className="text-xs text-[#78716C] mt-2 flex items-center gap-1">
+                  <Info className="w-3 h-3" />
+                  أكمل بياناتك لزيادة ثقة العملاء وتفعيل جميع المميزات
+                </p>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* ═══════════════════════════════════════════════════════════════════════
+          Navigation - التنقل بين الأقسام
+          ═══════════════════════════════════════════════════════════════════════ */}
+      <div className="px-5 mt-5">
+        <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
+          {PROFILE_SECTIONS.map((section) => {
+            const Icon = section.icon;
+            const isActive = activeSection === section.id;
+            return (
+              <button
+                key={section.id}
+                onClick={() => setActiveSection(section.id)}
+                className={`flex items-center gap-2 px-4 py-2.5 rounded-xl whitespace-nowrap transition-all ${
+                  isActive 
+                    ? 'bg-white shadow-md border border-[#E9D5FF]' 
+                    : 'bg-white/50 border border-transparent hover:bg-white hover:border-[#F5F5F4]'
+                }`}
+              >
+                <div 
+                  className={`w-8 h-8 rounded-lg flex items-center justify-center transition-all ${
+                    isActive ? '' : 'opacity-60'
+                  }`}
+                  style={{ background: isActive ? `${section.color}15` : '#F5F5F4' }}
+                >
+                  <Icon className="w-4 h-4" style={{ color: isActive ? section.color : '#78716C' }} />
+                </div>
+                <span className={`text-sm font-medium ${isActive ? 'text-[#1C1917]' : 'text-[#78716C]'}`}>
+                  {section.label}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* ═══════════════════════════════════════════════════════════════════════
+          Content - المحتوى
+          ═══════════════════════════════════════════════════════════════════════ */}
+      <div className="px-5 mt-5">
+        {activeSection === "personal" && (
+          <PersonalSection user={user} isEditing={isEditing} />
+        )}
+        {activeSection === "business" && (
+          <BusinessSection profile={profile} isEditing={isEditing} onRefetch={refetchProfile} />
+        )}
+        {activeSection === "contact" && (
+          <ContactSection profile={profile} isEditing={isEditing} onRefetch={refetchProfile} />
+        )}
+        {activeSection === "address" && (
+          <AddressSection profile={profile} isEditing={isEditing} onRefetch={refetchProfile} />
+        )}
+        {activeSection === "tax" && (
+          <TaxSection settings={taxSettings} isEditing={isEditing} onRefetch={refetchTax} />
+        )}
+        {activeSection === "bank" && (
+          <BankSection accounts={bankAccounts || []} isEditing={isEditing} onRefetch={refetchBanks} />
+        )}
+        {activeSection === "documents" && (
+          <DocumentsSection documents={documents || []} isEditing={isEditing} onRefetch={refetchDocs} />
+        )}
+        {activeSection === "security" && (
+          <SecuritySection user={user} isEditing={isEditing} />
+        )}
+      </div>
+
+      {/* ═══════════════════════════════════════════════════════════════════════
+          Bottom Navigation
+          ═══════════════════════════════════════════════════════════════════════ */}
+      <BottomNav />
+    </div>
+  );
+}
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// قسم البيانات الشخصية
+// ═══════════════════════════════════════════════════════════════════════════════
+
+function PersonalSection({ user, isEditing }: { user: any; isEditing: boolean }) {
+  return (
+    <div className="space-y-4">
+      <SectionCard 
+        title="البيانات الشخصية" 
+        description="معلوماتك الأساسية كمالك للمنشأة"
+        icon={User}
+        color="#8B5CF6"
+      >
+        <div className="space-y-4">
+          <InfoRow 
+            label="الاسم الكامل" 
+            value={user?.name || 'غير محدد'} 
+            icon={User}
+            isEditing={isEditing}
+          />
+          <InfoRow 
+            label="رقم الجوال" 
+            value={user?.phone || 'غير محدد'} 
+            icon={Phone}
+            isEditing={isEditing}
+            dir="ltr"
+          />
+          <InfoRow 
+            label="البريد الإلكتروني" 
+            value={user?.email || 'غير محدد'} 
+            icon={Mail}
+            isEditing={isEditing}
+            dir="ltr"
+          />
+          <InfoRow 
+            label="تاريخ الانضمام" 
+            value={user?.createdAt ? new Date(user.createdAt).toLocaleDateString('ar-SA') : 'غير محدد'} 
+            icon={Calendar}
+            readonly
+          />
+        </div>
+      </SectionCard>
+      
+      <SectionCard 
+        title="حالة الحساب" 
+        description="معلومات التحقق والتفعيل"
+        icon={Shield}
+        color="#10B981"
+      >
+        <div className="space-y-3">
+          <StatusRow 
+            label="تحقق رقم الجوال" 
+            status={user?.phone ? 'verified' : 'pending'}
+          />
+          <StatusRow 
+            label="تحقق البريد الإلكتروني" 
+            status={user?.email ? 'verified' : 'pending'}
+          />
+          <StatusRow 
+            label="حالة الحساب" 
+            status="active"
+          />
+        </div>
+      </SectionCard>
+    </div>
+  );
+}
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// قسم بيانات المنشأة
+// ═══════════════════════════════════════════════════════════════════════════════
+
+function BusinessSection({ profile, isEditing, onRefetch }: { profile: any; isEditing: boolean; onRefetch: () => void }) {
+  const [formData, setFormData] = useState({
+    businessNameAr: profile?.businessNameAr || "",
+    businessNameEn: profile?.businessNameEn || "",
+    businessType: profile?.businessType || "individual",
+    commercialRegNumber: profile?.commercialRegNumber || "",
+  });
+
   const upsertProfile = trpc.vendorProfile.upsertProfile.useMutation({
     onSuccess: () => {
       toast.success("تم حفظ بيانات المنشأة");
-      refetchProfile();
+      onRefetch();
     },
     onError: (err) => toast.error(err.message),
+  });
+
+  useEffect(() => {
+    if (profile) {
+      setFormData({
+        businessNameAr: profile.businessNameAr || "",
+        businessNameEn: profile.businessNameEn || "",
+        businessType: profile.businessType || "individual",
+        commercialRegNumber: profile.commercialRegNumber || "",
+      });
+    }
+  }, [profile]);
+
+  const handleSave = () => {
+    upsertProfile.mutate(formData);
+  };
+
+  return (
+    <div className="space-y-4">
+      <SectionCard 
+        title="بيانات المنشأة" 
+        description="المعلومات الرسمية لمنشأتك"
+        icon={Building2}
+        color="#6366F1"
+        onSave={isEditing ? handleSave : undefined}
+        isSaving={upsertProfile.isPending}
+      >
+        <div className="space-y-4">
+          {isEditing ? (
+            <>
+              <div>
+                <Label className="text-[#57534E] text-sm mb-2 block">اسم المنشأة (عربي) *</Label>
+                <Input 
+                  value={formData.businessNameAr}
+                  onChange={(e) => setFormData({ ...formData, businessNameAr: e.target.value })}
+                  placeholder="مثال: شركة الفعاليات المتميزة"
+                  className="bg-[#FAFAF9] border-[#E7E5E4] focus:border-[#8B5CF6] focus:ring-[#8B5CF6]/20"
+                />
+              </div>
+              <div>
+                <Label className="text-[#57534E] text-sm mb-2 block">اسم المنشأة (إنجليزي)</Label>
+                <Input 
+                  value={formData.businessNameEn}
+                  onChange={(e) => setFormData({ ...formData, businessNameEn: e.target.value })}
+                  placeholder="e.g. Premium Events Co."
+                  dir="ltr"
+                  className="bg-[#FAFAF9] border-[#E7E5E4] focus:border-[#8B5CF6] focus:ring-[#8B5CF6]/20"
+                />
+              </div>
+              <div>
+                <Label className="text-[#57534E] text-sm mb-2 block">نوع المنشأة *</Label>
+                <Select 
+                  value={formData.businessType}
+                  onValueChange={(value) => setFormData({ ...formData, businessType: value })}
+                >
+                  <SelectTrigger className="bg-[#FAFAF9] border-[#E7E5E4]">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {BUSINESS_TYPES.map((type) => (
+                      <SelectItem key={type.value} value={type.value}>
+                        <div className="flex items-center gap-2">
+                          <type.icon className="w-4 h-4" />
+                          {type.label}
+                        </div>
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+              <div>
+                <Label className="text-[#57534E] text-sm mb-2 block">رقم السجل التجاري</Label>
+                <Input 
+                  value={formData.commercialRegNumber}
+                  onChange={(e) => setFormData({ ...formData, commercialRegNumber: e.target.value })}
+                  placeholder="1010XXXXXX"
+                  dir="ltr"
+                  className="bg-[#FAFAF9] border-[#E7E5E4] focus:border-[#8B5CF6] focus:ring-[#8B5CF6]/20"
+                />
+              </div>
+            </>
+          ) : (
+            <>
+              <InfoRow 
+                label="اسم المنشأة (عربي)" 
+                value={profile?.businessNameAr || 'غير محدد'} 
+                icon={Building2}
+              />
+              <InfoRow 
+                label="اسم المنشأة (إنجليزي)" 
+                value={profile?.businessNameEn || 'غير محدد'} 
+                icon={Globe}
+                dir="ltr"
+              />
+              <InfoRow 
+                label="نوع المنشأة" 
+                value={BUSINESS_TYPES.find(t => t.value === profile?.businessType)?.label || 'غير محدد'} 
+                icon={Briefcase}
+              />
+              <InfoRow 
+                label="رقم السجل التجاري" 
+                value={profile?.commercialRegNumber || 'غير محدد'} 
+                icon={Hash}
+                dir="ltr"
+              />
+            </>
+          )}
+        </div>
+      </SectionCard>
+    </div>
+  );
+}
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// قسم معلومات التواصل
+// ═══════════════════════════════════════════════════════════════════════════════
+
+function ContactSection({ profile, isEditing, onRefetch }: { profile: any; isEditing: boolean; onRefetch: () => void }) {
+  const [formData, setFormData] = useState({
+    businessPhone: profile?.businessPhone || "",
+    businessEmail: profile?.businessEmail || "",
+    businessWebsite: profile?.businessWebsite || "",
+  });
+
+  const upsertProfile = trpc.vendorProfile.upsertProfile.useMutation({
+    onSuccess: () => {
+      toast.success("تم حفظ معلومات التواصل");
+      onRefetch();
+    },
+    onError: (err) => toast.error(err.message),
+  });
+
+  useEffect(() => {
+    if (profile) {
+      setFormData({
+        businessPhone: profile.businessPhone || "",
+        businessEmail: profile.businessEmail || "",
+        businessWebsite: profile.businessWebsite || "",
+      });
+    }
+  }, [profile]);
+
+  const handleSave = () => {
+    upsertProfile.mutate(formData);
+  };
+
+  return (
+    <SectionCard 
+      title="معلومات التواصل" 
+      description="طرق التواصل مع منشأتك"
+      icon={Phone}
+      color="#EC4899"
+      onSave={isEditing ? handleSave : undefined}
+      isSaving={upsertProfile.isPending}
+    >
+      <div className="space-y-4">
+        {isEditing ? (
+          <>
+            <div>
+              <Label className="text-[#57534E] text-sm mb-2 block">رقم الجوال / الهاتف</Label>
+              <Input 
+                value={formData.businessPhone}
+                onChange={(e) => setFormData({ ...formData, businessPhone: e.target.value })}
+                placeholder="05XXXXXXXX"
+                dir="ltr"
+                className="bg-[#FAFAF9] border-[#E7E5E4] focus:border-[#EC4899] focus:ring-[#EC4899]/20"
+              />
+            </div>
+            <div>
+              <Label className="text-[#57534E] text-sm mb-2 block">البريد الإلكتروني</Label>
+              <Input 
+                type="email"
+                value={formData.businessEmail}
+                onChange={(e) => setFormData({ ...formData, businessEmail: e.target.value })}
+                placeholder="info@example.com"
+                dir="ltr"
+                className="bg-[#FAFAF9] border-[#E7E5E4] focus:border-[#EC4899] focus:ring-[#EC4899]/20"
+              />
+            </div>
+            <div>
+              <Label className="text-[#57534E] text-sm mb-2 block">الموقع الإلكتروني</Label>
+              <Input 
+                value={formData.businessWebsite}
+                onChange={(e) => setFormData({ ...formData, businessWebsite: e.target.value })}
+                placeholder="https://example.com"
+                dir="ltr"
+                className="bg-[#FAFAF9] border-[#E7E5E4] focus:border-[#EC4899] focus:ring-[#EC4899]/20"
+              />
+            </div>
+          </>
+        ) : (
+          <>
+            <InfoRow 
+              label="رقم الجوال / الهاتف" 
+              value={profile?.businessPhone || 'غير محدد'} 
+              icon={Phone}
+              dir="ltr"
+            />
+            <InfoRow 
+              label="البريد الإلكتروني" 
+              value={profile?.businessEmail || 'غير محدد'} 
+              icon={Mail}
+              dir="ltr"
+            />
+            <InfoRow 
+              label="الموقع الإلكتروني" 
+              value={profile?.businessWebsite || 'غير محدد'} 
+              icon={Globe}
+              dir="ltr"
+              isLink={!!profile?.businessWebsite}
+            />
+          </>
+        )}
+      </div>
+    </SectionCard>
+  );
+}
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// قسم العنوان
+// ═══════════════════════════════════════════════════════════════════════════════
+
+function AddressSection({ profile, isEditing, onRefetch }: { profile: any; isEditing: boolean; onRefetch: () => void }) {
+  const [formData, setFormData] = useState({
+    businessCity: profile?.businessCity || "",
+    businessDistrict: profile?.businessDistrict || "",
+    businessAddress: profile?.businessAddress || "",
+    businessPostalCode: profile?.businessPostalCode || "",
+  });
+
+  const upsertProfile = trpc.vendorProfile.upsertProfile.useMutation({
+    onSuccess: () => {
+      toast.success("تم حفظ العنوان");
+      onRefetch();
+    },
+    onError: (err) => toast.error(err.message),
+  });
+
+  useEffect(() => {
+    if (profile) {
+      setFormData({
+        businessCity: profile.businessCity || "",
+        businessDistrict: profile.businessDistrict || "",
+        businessAddress: profile.businessAddress || "",
+        businessPostalCode: profile.businessPostalCode || "",
+      });
+    }
+  }, [profile]);
+
+  const handleSave = () => {
+    upsertProfile.mutate(formData);
+  };
+
+  return (
+    <SectionCard 
+      title="العنوان" 
+      description="موقع منشأتك"
+      icon={MapPin}
+      color="#10B981"
+      onSave={isEditing ? handleSave : undefined}
+      isSaving={upsertProfile.isPending}
+    >
+      <div className="space-y-4">
+        {isEditing ? (
+          <>
+            <div>
+              <Label className="text-[#57534E] text-sm mb-2 block">المدينة</Label>
+              <Input 
+                value={formData.businessCity}
+                onChange={(e) => setFormData({ ...formData, businessCity: e.target.value })}
+                placeholder="الرياض"
+                className="bg-[#FAFAF9] border-[#E7E5E4] focus:border-[#10B981] focus:ring-[#10B981]/20"
+              />
+            </div>
+            <div>
+              <Label className="text-[#57534E] text-sm mb-2 block">الحي</Label>
+              <Input 
+                value={formData.businessDistrict}
+                onChange={(e) => setFormData({ ...formData, businessDistrict: e.target.value })}
+                placeholder="حي العليا"
+                className="bg-[#FAFAF9] border-[#E7E5E4] focus:border-[#10B981] focus:ring-[#10B981]/20"
+              />
+            </div>
+            <div>
+              <Label className="text-[#57534E] text-sm mb-2 block">العنوان التفصيلي</Label>
+              <Textarea 
+                value={formData.businessAddress}
+                onChange={(e) => setFormData({ ...formData, businessAddress: e.target.value })}
+                placeholder="شارع العليا، مبنى رقم 123"
+                className="bg-[#FAFAF9] border-[#E7E5E4] focus:border-[#10B981] focus:ring-[#10B981]/20"
+              />
+            </div>
+            <div>
+              <Label className="text-[#57534E] text-sm mb-2 block">الرمز البريدي</Label>
+              <Input 
+                value={formData.businessPostalCode}
+                onChange={(e) => setFormData({ ...formData, businessPostalCode: e.target.value })}
+                placeholder="12345"
+                dir="ltr"
+                className="bg-[#FAFAF9] border-[#E7E5E4] focus:border-[#10B981] focus:ring-[#10B981]/20"
+              />
+            </div>
+          </>
+        ) : (
+          <>
+            <InfoRow label="المدينة" value={profile?.businessCity || 'غير محدد'} icon={MapPin} />
+            <InfoRow label="الحي" value={profile?.businessDistrict || 'غير محدد'} icon={MapPin} />
+            <InfoRow label="العنوان التفصيلي" value={profile?.businessAddress || 'غير محدد'} icon={MapPin} />
+            <InfoRow label="الرمز البريدي" value={profile?.businessPostalCode || 'غير محدد'} icon={Hash} dir="ltr" />
+          </>
+        )}
+      </div>
+    </SectionCard>
+  );
+}
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// قسم الضريبة
+// ═══════════════════════════════════════════════════════════════════════════════
+
+function TaxSection({ settings, isEditing, onRefetch }: { settings: any; isEditing: boolean; onRefetch: () => void }) {
+  const [formData, setFormData] = useState({
+    vatNumber: settings?.vatNumber || "",
+    vatRate: settings?.vatRate || 15,
+    isVatExempt: settings?.isVatExempt || false,
   });
 
   const updateTaxSettings = trpc.vendorProfile.updateTaxSettings.useMutation({
     onSuccess: () => {
       toast.success("تم حفظ إعدادات الضريبة");
-      refetchTax();
+      onRefetch();
     },
     onError: (err) => toast.error(err.message),
+  });
+
+  useEffect(() => {
+    if (settings) {
+      setFormData({
+        vatNumber: settings.vatNumber || "",
+        vatRate: settings.vatRate || 15,
+        isVatExempt: settings.isVatExempt || false,
+      });
+    }
+  }, [settings]);
+
+  const handleSave = () => {
+    updateTaxSettings.mutate(formData);
+  };
+
+  return (
+    <SectionCard 
+      title="إعدادات الضريبة" 
+      description="بيانات ضريبة القيمة المضافة"
+      icon={Receipt}
+      color="#F59E0B"
+      onSave={isEditing ? handleSave : undefined}
+      isSaving={updateTaxSettings.isPending}
+    >
+      <div className="space-y-4">
+        {isEditing ? (
+          <>
+            <div>
+              <Label className="text-[#57534E] text-sm mb-2 block">الرقم الضريبي</Label>
+              <Input 
+                value={formData.vatNumber}
+                onChange={(e) => setFormData({ ...formData, vatNumber: e.target.value })}
+                placeholder="300XXXXXXXXX003"
+                dir="ltr"
+                className="bg-[#FAFAF9] border-[#E7E5E4] focus:border-[#F59E0B] focus:ring-[#F59E0B]/20"
+              />
+              <p className="text-xs text-[#78716C] mt-1">الرقم الضريبي المكون من 15 رقم</p>
+            </div>
+            <div>
+              <Label className="text-[#57534E] text-sm mb-2 block">نسبة الضريبة (%)</Label>
+              <Input 
+                type="number"
+                value={formData.vatRate}
+                onChange={(e) => setFormData({ ...formData, vatRate: Number(e.target.value) })}
+                min={0}
+                max={100}
+                dir="ltr"
+                className="bg-[#FAFAF9] border-[#E7E5E4] focus:border-[#F59E0B] focus:ring-[#F59E0B]/20"
+              />
+            </div>
+            <div className="flex items-center justify-between p-3 rounded-xl bg-[#FAFAF9]">
+              <div>
+                <p className="font-medium text-[#1C1917]">معفى من الضريبة</p>
+                <p className="text-xs text-[#78716C]">تفعيل هذا الخيار إذا كانت منشأتك معفاة</p>
+              </div>
+              <Switch 
+                checked={formData.isVatExempt}
+                onCheckedChange={(checked) => setFormData({ ...formData, isVatExempt: checked })}
+              />
+            </div>
+          </>
+        ) : (
+          <>
+            <InfoRow 
+              label="الرقم الضريبي" 
+              value={settings?.vatNumber || 'غير مسجل'} 
+              icon={Hash}
+              dir="ltr"
+            />
+            <InfoRow 
+              label="نسبة الضريبة" 
+              value={settings?.vatRate ? `${settings.vatRate}%` : '15%'} 
+              icon={Percent}
+            />
+            <InfoRow 
+              label="حالة التسجيل" 
+              value={settings?.vatNumber ? 'مسجل في الضريبة' : 'غير مسجل'} 
+              icon={settings?.vatNumber ? CheckCircle2 : AlertCircle}
+              valueColor={settings?.vatNumber ? '#10B981' : '#F59E0B'}
+            />
+          </>
+        )}
+      </div>
+    </SectionCard>
+  );
+}
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// قسم الحساب البنكي
+// ═══════════════════════════════════════════════════════════════════════════════
+
+function BankSection({ accounts, isEditing, onRefetch }: { accounts: any[]; isEditing: boolean; onRefetch: () => void }) {
+  const [showAddForm, setShowAddForm] = useState(false);
+  const [newAccount, setNewAccount] = useState({
+    bankCode: "",
+    accountHolderName: "",
+    iban: "",
+    isPrimary: accounts.length === 0,
   });
 
   const addBankAccount = trpc.vendorProfile.addBankAccount.useMutation({
     onSuccess: () => {
       toast.success("تم إضافة الحساب البنكي");
-      refetchBanks();
+      setShowAddForm(false);
+      setNewAccount({ bankCode: "", accountHolderName: "", iban: "", isPrimary: false });
+      onRefetch();
     },
     onError: (err) => toast.error(err.message),
   });
@@ -121,907 +888,497 @@ export default function VendorProfile() {
   const deleteBankAccount = trpc.vendorProfile.deleteBankAccount.useMutation({
     onSuccess: () => {
       toast.success("تم حذف الحساب البنكي");
-      refetchBanks();
+      onRefetch();
     },
   });
 
-  // حساب نسبة الاكتمال الإجمالية
-  const calculateOverallCompletion = () => {
-    let total = 0;
-    let completed = 0;
-
-    // بيانات المنشأة (40%)
-    if (profile) {
-      total += 40;
-      completed += (profile.completionPercentage || 0) * 0.4;
-    } else {
-      total += 40;
-    }
-
-    // إعدادات الضريبة (20%)
-    total += 20;
-    if (taxSettings?.vatNumber) completed += 20;
-
-    // الحسابات البنكية (20%)
-    total += 20;
-    if (bankAccounts && bankAccounts.length > 0) completed += 20;
-
-    // الوثائق (20%)
-    total += 20;
-    if (documents && documents.length >= 2) completed += 20;
-    else if (documents && documents.length === 1) completed += 10;
-
-    return Math.round((completed / total) * 100);
-  };
-
-  const overallCompletion = calculateOverallCompletion();
-
-  if (profileLoading) {
-    return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
-        <div className="animate-spin w-8 h-8 border-4 border-primary border-t-transparent rounded-full" />
-      </div>
-    );
-  }
-
   return (
-    <div className="min-h-screen bg-background pb-24">
-      {/* Header */}
-      <div className="bg-gradient-to-br from-primary/10 via-primary/5 to-background p-6">
-        <h1 className="text-2xl font-bold">بروفايل المنشأة</h1>
-        <p className="text-muted-foreground mt-1">أكمل بياناتك للحصول على أفضل تجربة</p>
-        
-        {/* Progress */}
-        <div className="mt-4 bg-card rounded-xl p-4 shadow-sm">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-sm font-medium">اكتمال البروفايل</span>
-            <span className="text-sm font-bold text-primary">{overallCompletion}%</span>
-          </div>
-          <Progress value={overallCompletion} className="h-2" />
-          
-          {overallCompletion < 100 && (
-            <div className="mt-3 flex items-center gap-2 text-sm text-amber-600">
-              <AlertCircle className="w-4 h-4" />
-              <span>أكمل بياناتك لزيادة ثقة العملاء</span>
+    <div className="space-y-4">
+      <SectionCard 
+        title="الحسابات البنكية" 
+        description="حسابات استقبال المدفوعات"
+        icon={CreditCard}
+        color="#3B82F6"
+      >
+        {accounts.length === 0 ? (
+          <div className="text-center py-8">
+            <div className="w-16 h-16 rounded-2xl bg-[#3B82F6]/10 flex items-center justify-center mx-auto mb-4">
+              <CreditCard className="w-8 h-8 text-[#3B82F6]" />
             </div>
-          )}
-        </div>
-      </div>
-
-      {/* Tabs */}
-      <div className="px-4 -mt-2">
-        <Tabs value={activeTab} onValueChange={setActiveTab}>
-          <TabsList className="w-full grid grid-cols-5 h-auto p-1">
-            <TabsTrigger value="business" className="flex flex-col gap-1 py-2">
-              <Building2 className="w-4 h-4" />
-              <span className="text-xs">المنشأة</span>
-            </TabsTrigger>
-            <TabsTrigger value="tax" className="flex flex-col gap-1 py-2">
-              <Receipt className="w-4 h-4" />
-              <span className="text-xs">الضريبة</span>
-            </TabsTrigger>
-            <TabsTrigger value="bank" className="flex flex-col gap-1 py-2">
-              <CreditCard className="w-4 h-4" />
-              <span className="text-xs">البنك</span>
-            </TabsTrigger>
-            <TabsTrigger value="documents" className="flex flex-col gap-1 py-2">
-              <FileText className="w-4 h-4" />
-              <span className="text-xs">الوثائق</span>
-            </TabsTrigger>
-            <TabsTrigger value="integrations" className="flex flex-col gap-1 py-2">
-              <Link2 className="w-4 h-4" />
-              <span className="text-xs">التكاملات</span>
-            </TabsTrigger>
-          </TabsList>
-
-          {/* بيانات المنشأة */}
-          <TabsContent value="business" className="mt-4">
-            <BusinessInfoTab 
-              profile={profile} 
-              onSave={(data) => upsertProfile.mutate(data)}
-              isLoading={upsertProfile.isPending}
-            />
-          </TabsContent>
-
-          {/* إعدادات الضريبة */}
-          <TabsContent value="tax" className="mt-4">
-            <TaxSettingsTab 
-              settings={taxSettings} 
-              onSave={(data) => updateTaxSettings.mutate(data)}
-              isLoading={updateTaxSettings.isPending}
-            />
-          </TabsContent>
-
-          {/* الحسابات البنكية */}
-          <TabsContent value="bank" className="mt-4">
-            <BankAccountsTab 
-              accounts={bankAccounts || []} 
-              onAdd={(data) => addBankAccount.mutate(data)}
-              onDelete={(id) => deleteBankAccount.mutate({ id })}
-              isLoading={addBankAccount.isPending}
-            />
-          </TabsContent>
-
-          {/* الوثائق */}
-          <TabsContent value="documents" className="mt-4">
-            <DocumentsTab 
-              documents={documents || []} 
-              onRefetch={refetchDocs}
-            />
-          </TabsContent>
-
-          {/* التكاملات */}
-          <TabsContent value="integrations" className="mt-4">
-            <IntegrationsTab 
-              integrations={integrations || []} 
-              onRefetch={refetchIntegrations}
-            />
-          </TabsContent>
-        </Tabs>
-      </div>
-    </div>
-  );
-}
-
-// ============================================
-// تبويب بيانات المنشأة
-// ============================================
-
-function BusinessInfoTab({ profile, onSave, isLoading }: { 
-  profile: any; 
-  onSave: (data: any) => void;
-  isLoading: boolean;
-}) {
-  const [formData, setFormData] = useState({
-    businessNameAr: profile?.businessNameAr || "",
-    businessNameEn: profile?.businessNameEn || "",
-    businessType: profile?.businessType || "individual",
-    commercialRegNumber: profile?.commercialRegNumber || "",
-    businessPhone: profile?.businessPhone || "",
-    businessEmail: profile?.businessEmail || "",
-    businessWebsite: profile?.businessWebsite || "",
-    businessAddress: profile?.businessAddress || "",
-    businessCity: profile?.businessCity || "",
-    businessDistrict: profile?.businessDistrict || "",
-    businessPostalCode: profile?.businessPostalCode || "",
-  });
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    onSave(formData);
-  };
-
-  return (
-    <form onSubmit={handleSubmit} className="space-y-4">
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-lg">معلومات المنشأة الأساسية</CardTitle>
-          <CardDescription>بيانات منشأتك التي ستظهر للعملاء</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="grid grid-cols-1 gap-4">
-            <div>
-              <Label>اسم المنشأة (عربي) *</Label>
-              <Input 
-                value={formData.businessNameAr}
-                onChange={(e) => setFormData({ ...formData, businessNameAr: e.target.value })}
-                placeholder="مثال: شركة الفعاليات المتميزة"
-                required
-              />
-            </div>
-            
-            <div>
-              <Label>اسم المنشأة (إنجليزي)</Label>
-              <Input 
-                value={formData.businessNameEn}
-                onChange={(e) => setFormData({ ...formData, businessNameEn: e.target.value })}
-                placeholder="e.g. Premium Events Co."
-                dir="ltr"
-              />
-            </div>
-
-            <div>
-              <Label>نوع المنشأة *</Label>
-              <Select 
-                value={formData.businessType}
-                onValueChange={(value) => setFormData({ ...formData, businessType: value })}
+            <h3 className="font-medium text-[#1C1917] mb-1">لا توجد حسابات بنكية</h3>
+            <p className="text-sm text-[#78716C] mb-4">أضف حسابك البنكي لاستقبال المدفوعات</p>
+            {isEditing && (
+              <Button 
+                onClick={() => setShowAddForm(true)}
+                className="bg-[#3B82F6] hover:bg-[#2563EB]"
               >
-                <SelectTrigger>
-                  <SelectValue />
+                <Plus className="w-4 h-4 ml-2" />
+                إضافة حساب بنكي
+              </Button>
+            )}
+          </div>
+        ) : (
+          <div className="space-y-3">
+            {accounts.map((account) => {
+              const bank = SAUDI_BANKS.find(b => b.code === account.bankCode);
+              return (
+                <div 
+                  key={account.id}
+                  className="flex items-center justify-between p-4 rounded-xl bg-[#FAFAF9] border border-[#F5F5F4]"
+                >
+                  <div className="flex items-center gap-3">
+                    <div 
+                      className="w-12 h-12 rounded-xl flex items-center justify-center text-white font-bold"
+                      style={{ background: bank?.color || '#3B82F6' }}
+                    >
+                      {bank?.code?.substring(0, 2) || 'BK'}
+                    </div>
+                    <div>
+                      <p className="font-medium text-[#1C1917]">{bank?.name || account.bankCode}</p>
+                      <p className="text-sm text-[#78716C] font-mono" dir="ltr">{account.iban}</p>
+                      {account.isPrimary && (
+                        <Badge className="mt-1 bg-[#3B82F6]/10 text-[#3B82F6] border-0">
+                          الحساب الرئيسي
+                        </Badge>
+                      )}
+                    </div>
+                  </div>
+                  {isEditing && (
+                    <Button 
+                      variant="ghost" 
+                      size="icon"
+                      className="text-red-500 hover:text-red-600 hover:bg-red-50"
+                      onClick={() => deleteBankAccount.mutate({ id: account.id })}
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </Button>
+                  )}
+                </div>
+              );
+            })}
+            {isEditing && (
+              <Button 
+                variant="outline" 
+                className="w-full mt-3 border-dashed"
+                onClick={() => setShowAddForm(true)}
+              >
+                <Plus className="w-4 h-4 ml-2" />
+                إضافة حساب آخر
+              </Button>
+            )}
+          </div>
+        )}
+      </SectionCard>
+
+      {/* نموذج إضافة حساب */}
+      {showAddForm && (
+        <SectionCard 
+          title="إضافة حساب بنكي" 
+          description="أدخل بيانات الحساب البنكي"
+          icon={Plus}
+          color="#3B82F6"
+        >
+          <div className="space-y-4">
+            <div>
+              <Label className="text-[#57534E] text-sm mb-2 block">البنك *</Label>
+              <Select 
+                value={newAccount.bankCode}
+                onValueChange={(value) => setNewAccount({ ...newAccount, bankCode: value })}
+              >
+                <SelectTrigger className="bg-[#FAFAF9] border-[#E7E5E4]">
+                  <SelectValue placeholder="اختر البنك" />
                 </SelectTrigger>
                 <SelectContent>
-                  {BUSINESS_TYPES.map((type) => (
-                    <SelectItem key={type.value} value={type.value}>
-                      {type.label}
+                  {SAUDI_BANKS.map((bank) => (
+                    <SelectItem key={bank.code} value={bank.code}>
+                      <div className="flex items-center gap-2">
+                        <div 
+                          className="w-6 h-6 rounded flex items-center justify-center text-white text-xs font-bold"
+                          style={{ background: bank.color }}
+                        >
+                          {bank.code.substring(0, 2)}
+                        </div>
+                        {bank.name}
+                      </div>
                     </SelectItem>
                   ))}
                 </SelectContent>
               </Select>
             </div>
-
             <div>
-              <Label>رقم السجل التجاري</Label>
+              <Label className="text-[#57534E] text-sm mb-2 block">اسم صاحب الحساب *</Label>
               <Input 
-                value={formData.commercialRegNumber}
-                onChange={(e) => setFormData({ ...formData, commercialRegNumber: e.target.value })}
-                placeholder="1010XXXXXX"
-                dir="ltr"
+                value={newAccount.accountHolderName}
+                onChange={(e) => setNewAccount({ ...newAccount, accountHolderName: e.target.value })}
+                placeholder="الاسم كما هو في البنك"
+                className="bg-[#FAFAF9] border-[#E7E5E4]"
               />
             </div>
+            <div>
+              <Label className="text-[#57534E] text-sm mb-2 block">رقم الآيبان (IBAN) *</Label>
+              <Input 
+                value={newAccount.iban}
+                onChange={(e) => setNewAccount({ ...newAccount, iban: e.target.value.toUpperCase() })}
+                placeholder="SA0000000000000000000000"
+                dir="ltr"
+                className="bg-[#FAFAF9] border-[#E7E5E4] font-mono"
+              />
+            </div>
+            <div className="flex items-center justify-between p-3 rounded-xl bg-[#FAFAF9]">
+              <div>
+                <p className="font-medium text-[#1C1917]">حساب رئيسي</p>
+                <p className="text-xs text-[#78716C]">استخدم هذا الحساب لاستقبال المدفوعات</p>
+              </div>
+              <Switch 
+                checked={newAccount.isPrimary}
+                onCheckedChange={(checked) => setNewAccount({ ...newAccount, isPrimary: checked })}
+              />
+            </div>
+            <div className="flex gap-3">
+              <Button 
+                className="flex-1 bg-[#3B82F6] hover:bg-[#2563EB]"
+                onClick={() => addBankAccount.mutate(newAccount)}
+                disabled={addBankAccount.isPending || !newAccount.bankCode || !newAccount.iban}
+              >
+                {addBankAccount.isPending ? 'جاري الحفظ...' : 'حفظ الحساب'}
+              </Button>
+              <Button 
+                variant="outline" 
+                onClick={() => setShowAddForm(false)}
+              >
+                إلغاء
+              </Button>
+            </div>
           </div>
-        </CardContent>
-      </Card>
-
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-lg">معلومات التواصل</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div>
-            <Label>رقم الجوال / الهاتف</Label>
-            <Input 
-              value={formData.businessPhone}
-              onChange={(e) => setFormData({ ...formData, businessPhone: e.target.value })}
-              placeholder="05XXXXXXXX"
-              dir="ltr"
-            />
-          </div>
-
-          <div>
-            <Label>البريد الإلكتروني</Label>
-            <Input 
-              type="email"
-              value={formData.businessEmail}
-              onChange={(e) => setFormData({ ...formData, businessEmail: e.target.value })}
-              placeholder="info@example.com"
-              dir="ltr"
-            />
-          </div>
-
-          <div>
-            <Label>الموقع الإلكتروني</Label>
-            <Input 
-              value={formData.businessWebsite}
-              onChange={(e) => setFormData({ ...formData, businessWebsite: e.target.value })}
-              placeholder="https://example.com"
-              dir="ltr"
-            />
-          </div>
-        </CardContent>
-      </Card>
-
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-lg">العنوان</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div>
-            <Label>المدينة</Label>
-            <Input 
-              value={formData.businessCity}
-              onChange={(e) => setFormData({ ...formData, businessCity: e.target.value })}
-              placeholder="الرياض"
-            />
-          </div>
-
-          <div>
-            <Label>الحي</Label>
-            <Input 
-              value={formData.businessDistrict}
-              onChange={(e) => setFormData({ ...formData, businessDistrict: e.target.value })}
-              placeholder="حي العليا"
-            />
-          </div>
-
-          <div>
-            <Label>العنوان التفصيلي</Label>
-            <Textarea 
-              value={formData.businessAddress}
-              onChange={(e) => setFormData({ ...formData, businessAddress: e.target.value })}
-              placeholder="شارع العليا، مبنى رقم 123"
-            />
-          </div>
-
-          <div>
-            <Label>الرمز البريدي</Label>
-            <Input 
-              value={formData.businessPostalCode}
-              onChange={(e) => setFormData({ ...formData, businessPostalCode: e.target.value })}
-              placeholder="12345"
-              dir="ltr"
-            />
-          </div>
-        </CardContent>
-      </Card>
-
-      <Button type="submit" className="w-full" disabled={isLoading}>
-        {isLoading ? "جاري الحفظ..." : "حفظ البيانات"}
-      </Button>
-    </form>
+        </SectionCard>
+      )}
+    </div>
   );
 }
 
-// ============================================
-// تبويب إعدادات الضريبة
-// ============================================
+// ═══════════════════════════════════════════════════════════════════════════════
+// قسم الوثائق
+// ═══════════════════════════════════════════════════════════════════════════════
 
-function TaxSettingsTab({ settings, onSave, isLoading }: {
-  settings: any;
-  onSave: (data: any) => void;
-  isLoading: boolean;
-}) {
-  const [formData, setFormData] = useState({
-    isVatRegistered: settings?.isVatRegistered || false,
-    vatNumber: settings?.vatNumber || "",
-    vatRate: parseFloat(settings?.vatRate || "15"),
-    pricesIncludeVat: settings?.pricesIncludeVat ?? true,
-    invoicePrefix: settings?.invoicePrefix || "INV",
-    invoiceNotes: settings?.invoiceNotes || "",
-    invoiceTerms: settings?.invoiceTerms || "",
-  });
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    onSave(formData);
-  };
-
+function DocumentsSection({ documents, isEditing, onRefetch }: { documents: any[]; isEditing: boolean; onRefetch: () => void }) {
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-lg">التسجيل في ضريبة القيمة المضافة</CardTitle>
-          <CardDescription>
-            إذا كانت إيراداتك السنوية تتجاوز 375,000 ريال، يجب التسجيل في ضريبة القيمة المضافة
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <Label>مسجل في ضريبة القيمة المضافة</Label>
-              <p className="text-sm text-muted-foreground">هل منشأتك مسجلة في هيئة الزكاة والضريبة؟</p>
-            </div>
-            <Switch 
-              checked={formData.isVatRegistered}
-              onCheckedChange={(checked) => setFormData({ ...formData, isVatRegistered: checked })}
-            />
-          </div>
-
-          {formData.isVatRegistered && (
-            <>
-              <Separator />
-              
-              <div>
-                <Label>الرقم الضريبي *</Label>
-                <Input 
-                  value={formData.vatNumber}
-                  onChange={(e) => setFormData({ ...formData, vatNumber: e.target.value })}
-                  placeholder="3XXXXXXXXXXXXX3"
-                  maxLength={15}
-                  dir="ltr"
-                />
-                <p className="text-xs text-muted-foreground mt-1">
-                  الرقم الضريبي يتكون من 15 رقم ويبدأ وينتهي بـ 3
-                </p>
-              </div>
-
-              <div>
-                <Label>نسبة الضريبة (%)</Label>
-                <Input 
-                  type="number"
-                  value={formData.vatRate}
-                  onChange={(e) => setFormData({ ...formData, vatRate: parseFloat(e.target.value) })}
-                  min={0}
-                  max={100}
-                  step={0.01}
-                />
-              </div>
-
-              <div className="flex items-center justify-between">
-                <div>
-                  <Label>الأسعار شاملة الضريبة</Label>
-                  <p className="text-sm text-muted-foreground">هل أسعارك المعروضة تشمل الضريبة؟</p>
-                </div>
-                <Switch 
-                  checked={formData.pricesIncludeVat}
-                  onCheckedChange={(checked) => setFormData({ ...formData, pricesIncludeVat: checked })}
-                />
-              </div>
-            </>
-          )}
-        </CardContent>
-      </Card>
-
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-lg">إعدادات الفواتير</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div>
-            <Label>بادئة رقم الفاتورة</Label>
-            <Input 
-              value={formData.invoicePrefix}
-              onChange={(e) => setFormData({ ...formData, invoicePrefix: e.target.value })}
-              placeholder="INV"
-              maxLength={10}
-              dir="ltr"
-            />
-            <p className="text-xs text-muted-foreground mt-1">
-              مثال: INV-0001، FAT-0001
-            </p>
-          </div>
-
-          <div>
-            <Label>ملاحظات الفاتورة الافتراضية</Label>
-            <Textarea 
-              value={formData.invoiceNotes}
-              onChange={(e) => setFormData({ ...formData, invoiceNotes: e.target.value })}
-              placeholder="ملاحظات تظهر في أسفل الفاتورة..."
-              rows={3}
-            />
-          </div>
-
-          <div>
-            <Label>شروط وأحكام الفاتورة</Label>
-            <Textarea 
-              value={formData.invoiceTerms}
-              onChange={(e) => setFormData({ ...formData, invoiceTerms: e.target.value })}
-              placeholder="شروط الدفع والإلغاء..."
-              rows={3}
-            />
-          </div>
-        </CardContent>
-      </Card>
-
-      {/* ZATCA Info */}
-      <Card className="border-blue-200 bg-blue-50/50">
-        <CardContent className="pt-4">
-          <div className="flex gap-3">
-            <div className="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0">
-              <Receipt className="w-5 h-5 text-blue-600" />
-            </div>
-            <div>
-              <h4 className="font-medium text-blue-900">الفوترة الإلكترونية (فاتورة)</h4>
-              <p className="text-sm text-blue-700 mt-1">
-                نظام محفل متوافق مع متطلبات هيئة الزكاة والضريبة والجمارك للفوترة الإلكترونية.
-                سيتم إنشاء رمز QR تلقائياً لكل فاتورة.
-              </p>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
-
-      <Button type="submit" className="w-full" disabled={isLoading}>
-        {isLoading ? "جاري الحفظ..." : "حفظ الإعدادات"}
-      </Button>
-    </form>
-  );
-}
-
-// ============================================
-// تبويب الحسابات البنكية
-// ============================================
-
-function BankAccountsTab({ accounts, onAdd, onDelete, isLoading }: {
-  accounts: any[];
-  onAdd: (data: any) => void;
-  onDelete: (id: number) => void;
-  isLoading: boolean;
-}) {
-  const [showForm, setShowForm] = useState(false);
-  const [formData, setFormData] = useState({
-    bankName: "",
-    bankNameEn: "",
-    bankCode: "",
-    accountHolderName: "",
-    accountNumber: "",
-    iban: "",
-    isPrimary: false,
-  });
-
-  const handleBankSelect = (code: string) => {
-    const bank = SAUDI_BANKS.find(b => b.code === code);
-    if (bank) {
-      setFormData({
-        ...formData,
-        bankCode: code,
-        bankName: bank.name,
-        bankNameEn: bank.nameEn,
-      });
-    }
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    onAdd(formData);
-    setShowForm(false);
-    setFormData({
-      bankName: "",
-      bankNameEn: "",
-      bankCode: "",
-      accountHolderName: "",
-      accountNumber: "",
-      iban: "",
-      isPrimary: false,
-    });
-  };
-
-  return (
-    <div className="space-y-4">
-      {/* الحسابات الموجودة */}
-      {accounts.map((account) => (
-        <Card key={account.id}>
-          <CardContent className="pt-4">
-            <div className="flex items-start justify-between">
-              <div className="flex gap-3">
-                <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
-                  <CreditCard className="w-5 h-5 text-primary" />
+    <SectionCard 
+      title="الوثائق والمستندات" 
+      description="الوثائق الرسمية لمنشأتك"
+      icon={FileText}
+      color="#EF4444"
+    >
+      <div className="space-y-3">
+        {DOCUMENT_TYPES.map((docType) => {
+          const uploadedDoc = documents.find(d => d.documentType === docType.value);
+          const Icon = docType.icon;
+          
+          return (
+            <div 
+              key={docType.value}
+              className={`flex items-center justify-between p-4 rounded-xl border transition-all ${
+                uploadedDoc 
+                  ? 'bg-[#10B981]/5 border-[#10B981]/20' 
+                  : 'bg-[#FAFAF9] border-[#F5F5F4]'
+              }`}
+            >
+              <div className="flex items-center gap-3">
+                <div 
+                  className={`w-10 h-10 rounded-lg flex items-center justify-center ${
+                    uploadedDoc ? 'bg-[#10B981]/10' : 'bg-[#F5F5F4]'
+                  }`}
+                >
+                  <Icon className={`w-5 h-5 ${uploadedDoc ? 'text-[#10B981]' : 'text-[#78716C]'}`} />
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <h4 className="font-medium">{account.bankName}</h4>
-                    {account.isPrimary && (
-                      <Badge variant="secondary" className="text-xs">أساسي</Badge>
+                    <p className="font-medium text-[#1C1917]">{docType.label}</p>
+                    {docType.required && (
+                      <Badge variant="outline" className="text-xs border-[#EF4444]/30 text-[#EF4444]">
+                        مطلوب
+                      </Badge>
                     )}
                   </div>
-                  <p className="text-sm text-muted-foreground">{account.accountHolderName}</p>
-                  <p className="text-sm font-mono text-muted-foreground mt-1" dir="ltr">
-                    {account.iban}
-                  </p>
+                  {uploadedDoc ? (
+                    <p className="text-xs text-[#10B981] flex items-center gap-1 mt-1">
+                      <CheckCircle2 className="w-3 h-3" />
+                      تم الرفع
+                    </p>
+                  ) : (
+                    <p className="text-xs text-[#78716C] mt-1">لم يتم الرفع بعد</p>
+                  )}
                 </div>
               </div>
-              <Button 
-                variant="ghost" 
-                size="icon"
-                onClick={() => onDelete(account.id)}
-              >
-                <Trash2 className="w-4 h-4 text-destructive" />
-              </Button>
-            </div>
-          </CardContent>
-        </Card>
-      ))}
-
-      {/* نموذج إضافة حساب جديد */}
-      {showForm ? (
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-lg">إضافة حساب بنكي</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div>
-                <Label>البنك *</Label>
-                <Select 
-                  value={formData.bankCode}
-                  onValueChange={handleBankSelect}
+              {isEditing && (
+                <Button 
+                  variant={uploadedDoc ? "outline" : "default"}
+                  size="sm"
+                  className={uploadedDoc ? '' : 'bg-[#EF4444] hover:bg-[#DC2626]'}
                 >
-                  <SelectTrigger>
-                    <SelectValue placeholder="اختر البنك" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {SAUDI_BANKS.map((bank) => (
-                      <SelectItem key={bank.code} value={bank.code}>
-                        {bank.name}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-
-              <div>
-                <Label>اسم صاحب الحساب *</Label>
-                <Input 
-                  value={formData.accountHolderName}
-                  onChange={(e) => setFormData({ ...formData, accountHolderName: e.target.value })}
-                  placeholder="كما هو مسجل في البنك"
-                  required
-                />
-              </div>
-
-              <div>
-                <Label>رقم الآيبان (IBAN) *</Label>
-                <Input 
-                  value={formData.iban}
-                  onChange={(e) => setFormData({ ...formData, iban: e.target.value.toUpperCase() })}
-                  placeholder="SA0000000000000000000000"
-                  maxLength={24}
-                  dir="ltr"
-                  required
-                />
-              </div>
-
-              <div>
-                <Label>رقم الحساب (اختياري)</Label>
-                <Input 
-                  value={formData.accountNumber}
-                  onChange={(e) => setFormData({ ...formData, accountNumber: e.target.value })}
-                  placeholder="رقم الحساب بدون الآيبان"
-                  dir="ltr"
-                />
-              </div>
-
-              <div className="flex items-center gap-2">
-                <Switch 
-                  checked={formData.isPrimary}
-                  onCheckedChange={(checked) => setFormData({ ...formData, isPrimary: checked })}
-                />
-                <Label>تعيين كحساب أساسي</Label>
-              </div>
-
-              <div className="flex gap-2">
-                <Button type="submit" disabled={isLoading} className="flex-1">
-                  {isLoading ? "جاري الإضافة..." : "إضافة الحساب"}
+                  <Upload className="w-4 h-4 ml-1" />
+                  {uploadedDoc ? 'تحديث' : 'رفع'}
                 </Button>
-                <Button type="button" variant="outline" onClick={() => setShowForm(false)}>
-                  إلغاء
-                </Button>
+              )}
+            </div>
+          );
+        })}
+      </div>
+      
+      {/* ملاحظة */}
+      <div className="mt-4 p-4 rounded-xl bg-[#FEF3C7] border border-[#FCD34D]/30">
+        <div className="flex gap-3">
+          <AlertTriangle className="w-5 h-5 text-[#F59E0B] flex-shrink-0 mt-0.5" />
+          <div>
+            <p className="font-medium text-[#92400E]">ملاحظة مهمة</p>
+            <p className="text-sm text-[#A16207] mt-1">
+              رفع الوثائق المطلوبة يساعد في تفعيل حسابك بشكل كامل وزيادة ثقة العملاء في منشأتك.
+            </p>
+          </div>
+        </div>
+      </div>
+    </SectionCard>
+  );
+}
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// قسم الأمان
+// ═══════════════════════════════════════════════════════════════════════════════
+
+function SecuritySection({ user, isEditing }: { user: any; isEditing: boolean }) {
+  return (
+    <div className="space-y-4">
+      <SectionCard 
+        title="إعدادات الأمان" 
+        description="حماية حسابك"
+        icon={Shield}
+        color="#14B8A6"
+      >
+        <div className="space-y-4">
+          <div className="flex items-center justify-between p-4 rounded-xl bg-[#FAFAF9] border border-[#F5F5F4]">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-lg bg-[#14B8A6]/10 flex items-center justify-center">
+                <Lock className="w-5 h-5 text-[#14B8A6]" />
               </div>
-            </form>
-          </CardContent>
-        </Card>
-      ) : (
-        <Button 
-          variant="outline" 
-          className="w-full h-14 border-dashed"
-          onClick={() => setShowForm(true)}
-        >
-          <Plus className="w-5 h-5 ml-2" />
-          إضافة حساب بنكي
-        </Button>
-      )}
+              <div>
+                <p className="font-medium text-[#1C1917]">تغيير كلمة المرور</p>
+                <p className="text-xs text-[#78716C]">قم بتغيير كلمة المرور بشكل دوري</p>
+              </div>
+            </div>
+            <ChevronRight className="w-5 h-5 text-[#A8A29E]" />
+          </div>
+          
+          <div className="flex items-center justify-between p-4 rounded-xl bg-[#FAFAF9] border border-[#F5F5F4]">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-lg bg-[#14B8A6]/10 flex items-center justify-center">
+                <Smartphone className="w-5 h-5 text-[#14B8A6]" />
+              </div>
+              <div>
+                <p className="font-medium text-[#1C1917]">التحقق بخطوتين</p>
+                <p className="text-xs text-[#78716C]">أضف طبقة حماية إضافية</p>
+              </div>
+            </div>
+            <Switch />
+          </div>
+          
+          <div className="flex items-center justify-between p-4 rounded-xl bg-[#FAFAF9] border border-[#F5F5F4]">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-lg bg-[#14B8A6]/10 flex items-center justify-center">
+                <Bell className="w-5 h-5 text-[#14B8A6]" />
+              </div>
+              <div>
+                <p className="font-medium text-[#1C1917]">إشعارات تسجيل الدخول</p>
+                <p className="text-xs text-[#78716C]">تنبيهك عند تسجيل دخول جديد</p>
+              </div>
+            </div>
+            <Switch defaultChecked />
+          </div>
+        </div>
+      </SectionCard>
+      
+      <SectionCard 
+        title="سجل النشاط" 
+        description="آخر عمليات تسجيل الدخول"
+        icon={Clock}
+        color="#6366F1"
+      >
+        <div className="space-y-3">
+          <div className="flex items-center justify-between p-3 rounded-lg bg-[#FAFAF9]">
+            <div>
+              <p className="text-sm font-medium text-[#1C1917]">تسجيل دخول ناجح</p>
+              <p className="text-xs text-[#78716C]">الآن - الرياض، السعودية</p>
+            </div>
+            <Badge className="bg-[#10B981]/10 text-[#10B981] border-0">نشط</Badge>
+          </div>
+        </div>
+      </SectionCard>
     </div>
   );
 }
 
-// ============================================
-// تبويب الوثائق
-// ============================================
+// ═══════════════════════════════════════════════════════════════════════════════
+// المكونات المساعدة
+// ═══════════════════════════════════════════════════════════════════════════════
 
-function DocumentsTab({ documents, onRefetch }: {
-  documents: any[];
-  onRefetch: () => void;
+function SectionCard({ 
+  title, 
+  description, 
+  icon: Icon, 
+  color, 
+  children,
+  onSave,
+  isSaving
+}: { 
+  title: string; 
+  description: string; 
+  icon: any; 
+  color: string; 
+  children: React.ReactNode;
+  onSave?: () => void;
+  isSaving?: boolean;
 }) {
-  const uploadDocument = trpc.vendorProfile.uploadDocument.useMutation({
-    onSuccess: () => {
-      toast.success("تم رفع الوثيقة");
-      onRefetch();
-    },
-    onError: (err) => toast.error(err.message),
-  });
-
-  const deleteDocument = trpc.vendorProfile.deleteDocument.useMutation({
-    onSuccess: () => {
-      toast.success("تم حذف الوثيقة");
-      onRefetch();
-    },
-  });
-
-  const getStatusBadge = (status: string) => {
-    switch (status) {
-      case "approved":
-        return <Badge className="bg-green-100 text-green-700"><CheckCircle2 className="w-3 h-3 ml-1" />معتمدة</Badge>;
-      case "rejected":
-        return <Badge variant="destructive"><AlertCircle className="w-3 h-3 ml-1" />مرفوضة</Badge>;
-      case "expired":
-        return <Badge variant="secondary"><Clock className="w-3 h-3 ml-1" />منتهية</Badge>;
-      default:
-        return <Badge variant="outline"><Clock className="w-3 h-3 ml-1" />قيد المراجعة</Badge>;
-    }
-  };
-
   return (
-    <div className="space-y-4">
-      {/* الوثائق المطلوبة */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-lg">الوثائق المطلوبة</CardTitle>
-          <CardDescription>ارفع وثائقك لتوثيق منشأتك وزيادة ثقة العملاء</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-3">
-          {DOCUMENT_TYPES.slice(0, 4).map((docType) => {
-            const existingDoc = documents.find(d => d.documentType === docType.value);
-            return (
-              <div 
-                key={docType.value}
-                className="flex items-center justify-between p-3 rounded-lg border bg-card"
-              >
-                <div className="flex items-center gap-3">
-                  <div className={`w-10 h-10 rounded-full flex items-center justify-center ${
-                    existingDoc ? 'bg-green-100' : 'bg-muted'
-                  }`}>
-                    <FileText className={`w-5 h-5 ${existingDoc ? 'text-green-600' : 'text-muted-foreground'}`} />
-                  </div>
-                  <div>
-                    <p className="font-medium">{docType.label}</p>
-                    {existingDoc && (
-                      <div className="flex items-center gap-2 mt-1">
-                        {getStatusBadge(existingDoc.status)}
-                      </div>
-                    )}
-                  </div>
-                </div>
-                {existingDoc ? (
-                  <Button variant="ghost" size="sm" asChild>
-                    <a href={existingDoc.fileUrl} target="_blank" rel="noopener noreferrer">
-                      <ExternalLink className="w-4 h-4" />
-                    </a>
-                  </Button>
-                ) : (
-                  <Button variant="outline" size="sm">
-                    <Upload className="w-4 h-4 ml-1" />
-                    رفع
-                  </Button>
-                )}
-              </div>
-            );
-          })}
-        </CardContent>
-      </Card>
-
-      {/* الوثائق المرفوعة */}
-      {documents.length > 0 && (
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-lg">الوثائق المرفوعة</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-3">
-            {documents.map((doc) => (
-              <div 
-                key={doc.id}
-                className="flex items-center justify-between p-3 rounded-lg border"
-              >
-                <div className="flex items-center gap-3">
-                  <FileText className="w-5 h-5 text-muted-foreground" />
-                  <div>
-                    <p className="font-medium">{doc.documentName}</p>
-                    <div className="flex items-center gap-2 mt-1">
-                      {getStatusBadge(doc.status)}
-                      {doc.expiryDate && (
-                        <span className="text-xs text-muted-foreground">
-                          تنتهي: {new Date(doc.expiryDate).toLocaleDateString('ar-SA')}
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                </div>
-                <div className="flex items-center gap-1">
-                  <Button variant="ghost" size="icon" asChild>
-                    <a href={doc.fileUrl} target="_blank" rel="noopener noreferrer">
-                      <ExternalLink className="w-4 h-4" />
-                    </a>
-                  </Button>
-                  <Button 
-                    variant="ghost" 
-                    size="icon"
-                    onClick={() => deleteDocument.mutate({ id: doc.id })}
-                  >
-                    <Trash2 className="w-4 h-4 text-destructive" />
-                  </Button>
-                </div>
-              </div>
-            ))}
-          </CardContent>
-        </Card>
-      )}
-    </div>
-  );
-}
-
-// ============================================
-// تبويب التكاملات
-// ============================================
-
-function IntegrationsTab({ integrations, onRefetch }: {
-  integrations: any[];
-  onRefetch: () => void;
-}) {
-  const upsertIntegration = trpc.vendorProfile.upsertIntegration.useMutation({
-    onSuccess: () => {
-      toast.success("تم حفظ التكامل");
-      onRefetch();
-    },
-    onError: (err) => toast.error(err.message),
-  });
-
-  const deleteIntegration = trpc.vendorProfile.deleteIntegration.useMutation({
-    onSuccess: () => {
-      toast.success("تم حذف التكامل");
-      onRefetch();
-    },
-  });
-
-  const categories = [
-    { key: "accounting", label: "برامج المحاسبة", description: "ربط الفواتير مع برنامج المحاسبة" },
-    { key: "payment", label: "بوابات الدفع", description: "استقبال المدفوعات الإلكترونية" },
-    { key: "communication", label: "التواصل", description: "إرسال الرسائل والإشعارات" },
-    { key: "calendar", label: "التقويم", description: "مزامنة المواعيد والحجوزات" },
-    { key: "automation", label: "الأتمتة", description: "ربط مع تطبيقات أخرى" },
-  ];
-
-  return (
-    <div className="space-y-4">
-      {categories.map((category) => {
-        const categoryIntegrations = INTEGRATION_TYPES.filter(i => i.category === category.key);
-        const activeIntegrations = integrations.filter(i => 
-          categoryIntegrations.some(ci => ci.value === i.integrationType)
-        );
-
-        return (
-          <Card key={category.key}>
-            <CardHeader>
-              <CardTitle className="text-lg">{category.label}</CardTitle>
-              <CardDescription>{category.description}</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-3">
-              {categoryIntegrations.map((integration) => {
-                const active = activeIntegrations.find(a => a.integrationType === integration.value);
-                return (
-                  <div 
-                    key={integration.value}
-                    className="flex items-center justify-between p-3 rounded-lg border"
-                  >
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-lg bg-muted flex items-center justify-center text-xl">
-                        {integration.logo}
-                      </div>
-                      <div>
-                        <p className="font-medium">{integration.label}</p>
-                        {active && (
-                          <Badge variant="secondary" className="mt-1">
-                            <CheckCircle2 className="w-3 h-3 ml-1" />
-                            متصل
-                          </Badge>
-                        )}
-                      </div>
-                    </div>
-                    <Button 
-                      variant={active ? "outline" : "default"}
-                      size="sm"
-                      onClick={() => {
-                        if (active) {
-                          // حذف التكامل
-                          if (confirm('هل تريد إلغاء ربط ' + integration.label + '؟')) {
-                            deleteIntegration.mutate({ id: active.id });
-                          }
-                        } else {
-                          // ربط التكامل
-                          upsertIntegration.mutate({
-                            integrationType: integration.value as any,
-                            integrationName: integration.label,
-                            isActive: true,
-                          });
-                        }
-                      }}
-                      disabled={upsertIntegration.isPending || deleteIntegration.isPending}
-                    >
-                      {active ? "إلغاء الربط" : "ربط"}
-                      <ChevronRight className="w-4 h-4 mr-1" />
-                    </Button>
-                  </div>
-                );
-              })}
-            </CardContent>
-          </Card>
-        );
-      })}
-
-      {/* معلومات إضافية */}
-      <Card className="border-amber-200 bg-amber-50/50">
-        <CardContent className="pt-4">
-          <div className="flex gap-3">
-            <div className="w-10 h-10 rounded-full bg-amber-100 flex items-center justify-center flex-shrink-0">
-              <Link2 className="w-5 h-5 text-amber-600" />
+    <div className="bg-white rounded-2xl shadow-sm border border-[#F5F5F4] overflow-hidden">
+      <div className="p-5 border-b border-[#F5F5F4]">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div 
+              className="w-10 h-10 rounded-xl flex items-center justify-center"
+              style={{ background: `${color}15` }}
+            >
+              <Icon className="w-5 h-5" style={{ color }} />
             </div>
             <div>
-              <h4 className="font-medium text-amber-900">تكاملات قادمة</h4>
-              <p className="text-sm text-amber-700 mt-1">
-                نعمل على إضافة المزيد من التكاملات مع المنصات السعودية والعالمية.
-                إذا كنت تحتاج تكامل معين، تواصل معنا.
-              </p>
+              <h3 className="font-bold text-[#1C1917]">{title}</h3>
+              <p className="text-xs text-[#78716C]">{description}</p>
             </div>
           </div>
-        </CardContent>
-      </Card>
+          {onSave && (
+            <Button 
+              size="sm"
+              onClick={onSave}
+              disabled={isSaving}
+              className="bg-[#8B5CF6] hover:bg-[#7C3AED]"
+            >
+              {isSaving ? (
+                <span className="flex items-center gap-2">
+                  <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                  جاري الحفظ
+                </span>
+              ) : (
+                <span className="flex items-center gap-2">
+                  <Save className="w-4 h-4" />
+                  حفظ
+                </span>
+              )}
+            </Button>
+          )}
+        </div>
+      </div>
+      <div className="p-5">
+        {children}
+      </div>
     </div>
+  );
+}
+
+function InfoRow({ 
+  label, 
+  value, 
+  icon: Icon, 
+  dir = 'rtl',
+  isEditing = false,
+  readonly = false,
+  isLink = false,
+  valueColor
+}: { 
+  label: string; 
+  value: string; 
+  icon: any; 
+  dir?: 'rtl' | 'ltr';
+  isEditing?: boolean;
+  readonly?: boolean;
+  isLink?: boolean;
+  valueColor?: string;
+}) {
+  return (
+    <div className="flex items-center justify-between py-3 border-b border-[#F5F5F4] last:border-0">
+      <div className="flex items-center gap-2 text-[#78716C]">
+        <Icon className="w-4 h-4" />
+        <span className="text-sm">{label}</span>
+      </div>
+      {isLink && value !== 'غير محدد' ? (
+        <a 
+          href={value.startsWith('http') ? value : `https://${value}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-sm font-medium text-[#8B5CF6] hover:underline flex items-center gap-1"
+          dir={dir}
+        >
+          {value}
+          <ExternalLink className="w-3 h-3" />
+        </a>
+      ) : (
+        <span 
+          className="text-sm font-medium" 
+          dir={dir}
+          style={{ color: valueColor || (value === 'غير محدد' ? '#A8A29E' : '#1C1917') }}
+        >
+          {value}
+        </span>
+      )}
+    </div>
+  );
+}
+
+function StatusRow({ label, status }: { label: string; status: 'verified' | 'pending' | 'active' }) {
+  const statusConfig = {
+    verified: { label: 'تم التحقق', color: '#10B981', bg: '#10B981/10', icon: CheckCircle2 },
+    pending: { label: 'قيد الانتظار', color: '#F59E0B', bg: '#F59E0B/10', icon: Clock },
+    active: { label: 'نشط', color: '#10B981', bg: '#10B981/10', icon: CheckCircle2 },
+  };
+  
+  const config = statusConfig[status];
+  const Icon = config.icon;
+  
+  return (
+    <div className="flex items-center justify-between py-3 border-b border-[#F5F5F4] last:border-0">
+      <span className="text-sm text-[#78716C]">{label}</span>
+      <Badge 
+        className="border-0"
+        style={{ background: `${config.color}15`, color: config.color }}
+      >
+        <Icon className="w-3 h-3 ml-1" />
+        {config.label}
+      </Badge>
+    </div>
+  );
+}
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// التنقل السفلي
+// ═══════════════════════════════════════════════════════════════════════════════
+
+function BottomNav() {
+  return (
+    <nav className="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-lg border-t border-[#F5F5F4] z-30 safe-area-bottom">
+      <div className="flex items-center justify-around py-3 px-4">
+        {[
+          { path: "/vendor", icon: Building2, label: "الرئيسية" },
+          { path: "/vendor/customers", icon: User, label: "العملاء" },
+          { path: "/vendor/bookings", icon: Calendar, label: "الحجوزات" },
+          { path: "/vendor/more", icon: Settings, label: "المزيد" },
+        ].map((item) => {
+          const Icon = item.icon;
+          return (
+            <Link key={item.path} href={item.path}>
+              <div className="flex flex-col items-center py-1 px-4 rounded-xl">
+                <Icon className="w-6 h-6 text-[#A8A29E]" />
+                <span className="text-xs mt-1 text-[#A8A29E]">{item.label}</span>
+              </div>
+            </Link>
+          );
+        })}
+      </div>
+    </nav>
   );
 }

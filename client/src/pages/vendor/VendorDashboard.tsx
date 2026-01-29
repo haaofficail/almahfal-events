@@ -131,9 +131,9 @@ function StatCard({
       accent: "#667eea"
     },
     { 
-      bg: "linear-gradient(135deg, #f093fb15 0%, #f5576c15 100%)", 
-      iconBg: "linear-gradient(135deg, #f093fb 0%, #f5576c 100%)",
-      accent: "#f093fb"
+      bg: "linear-gradient(135deg, #A78BFA15 0%, #818CF815 100%)", 
+      iconBg: "linear-gradient(135deg, #A78BFA 0%, #818CF8 100%)",
+      accent: "#A78BFA"
     },
     { 
       bg: "linear-gradient(135deg, #4facfe15 0%, #00f2fe15 100%)", 
@@ -141,9 +141,9 @@ function StatCard({
       accent: "#4facfe"
     },
     { 
-      bg: "linear-gradient(135deg, #fa709a15 0%, #fee14015 100%)", 
-      iconBg: "linear-gradient(135deg, #fa709a 0%, #fee140 100%)",
-      accent: "#fa709a"
+      bg: "linear-gradient(135deg, #10B98115 0%, #34D39915 100%)", 
+      iconBg: "linear-gradient(135deg, #10B981 0%, #34D399 100%)",
+      accent: "#10B981"
     },
   ];
   const gradient = gradients[gradientIndex % gradients.length];
@@ -292,13 +292,13 @@ export default function VendorDashboard() {
 
   // ألوان متدرجة للرسم البياني
   const chartColors = [
-    'linear-gradient(180deg, #667eea 0%, #764ba2 100%)',
-    'linear-gradient(180deg, #f093fb 0%, #f5576c 100%)',
+    'linear-gradient(180deg, #8B5CF6 0%, #6366F1 100%)',
+    'linear-gradient(180deg, #A78BFA 0%, #818CF8 100%)',
     'linear-gradient(180deg, #4facfe 0%, #00f2fe 100%)',
-    'linear-gradient(180deg, #fa709a 0%, #fee140 100%)',
-    'linear-gradient(180deg, #a8edea 0%, #fed6e3 100%)',
-    'linear-gradient(180deg, #d299c2 0%, #fef9d7 100%)',
-    'linear-gradient(180deg, #667eea 0%, #764ba2 100%)',
+    'linear-gradient(180deg, #10B981 0%, #34D399 100%)',
+    'linear-gradient(180deg, #C4B5FD 0%, #A5B4FC 100%)',
+    'linear-gradient(180deg, #7C3AED 0%, #4F46E5 100%)',
+    'linear-gradient(180deg, #8B5CF6 0%, #6366F1 100%)',
   ];
 
   return (
@@ -329,7 +329,7 @@ export default function VendorDashboard() {
                   {unreadCount > 0 && (
                     <span 
                       className="absolute -top-1 -right-1 w-5 h-5 rounded-full text-white text-xs font-bold flex items-center justify-center shadow-lg"
-                      style={{ background: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)' }}
+                      style={{ background: 'linear-gradient(135deg, #8B5CF6 0%, #6366F1 100%)' }}
                     >
                       {toArabicNumber(unreadCount > 9 ? 9 : unreadCount)}{unreadCount > 9 ? '+' : ''}
                     </span>
@@ -449,13 +449,13 @@ export default function VendorDashboard() {
         <section>
           <div className="flex items-center justify-between mb-4">
             <h3 className="font-bold text-gray-800 flex items-center gap-2">
-              <span className="w-1 h-6 rounded-full" style={{ background: 'linear-gradient(180deg, #f093fb 0%, #f5576c 100%)' }} />
+              <span className="w-1 h-6 rounded-full" style={{ background: 'linear-gradient(180deg, #8B5CF6 0%, #6366F1 100%)' }} />
               آخر الحجوزات
             </h3>
             <Link href="/vendor/bookings">
               <span 
                 className="text-sm font-medium px-3 py-1 rounded-full"
-                style={{ background: 'linear-gradient(135deg, #f093fb15 0%, #f5576c15 100%)', color: '#f5576c' }}
+                style={{ background: 'linear-gradient(135deg, #8B5CF615 0%, #6366F115 100%)', color: '#8B5CF6' }}
               >
                 عرض الكل
               </span>
@@ -480,7 +480,7 @@ export default function VendorDashboard() {
           ) : (
             <div 
               className="rounded-2xl p-8 text-center shadow-sm border border-white/50"
-              style={{ background: 'linear-gradient(135deg, #fbc2eb15 0%, #a6c1ee15 100%)' }}
+              style={{ background: 'linear-gradient(135deg, #8B5CF608 0%, #6366F108 100%)' }}
             >
               <Calendar className="w-14 h-14 text-violet-300 mx-auto mb-4" />
               <p className="text-gray-600 mb-4">لا توجد حجوزات</p>
@@ -505,9 +505,9 @@ export default function VendorDashboard() {
           <div className="grid grid-cols-2 gap-4">
             {[
               { href: "/vendor/add", icon: Plus, label: "إضافة خدمة", gradient: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)" },
-              { href: "/vendor/customers", icon: Users, label: "العملاء", gradient: "linear-gradient(135deg, #f093fb 0%, #f5576c 100%)" },
+              { href: "/vendor/customers", icon: Users, label: "العملاء", gradient: "linear-gradient(135deg, #A78BFA 0%, #818CF8 100%)" },
               { href: "/vendor/reports", icon: TrendingUp, label: "التقارير", gradient: "linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)" },
-              { href: "/vendor/settings", icon: Package, label: "الإعدادات", gradient: "linear-gradient(135deg, #fa709a 0%, #fee140 100%)" },
+              { href: "/vendor/settings", icon: Package, label: "الإعدادات", gradient: "linear-gradient(135deg, #10B981 0%, #34D399 100%)" },
             ].map((action, i) => (
               <Link key={i} href={action.href}>
                 <div className="bg-white rounded-2xl p-4 shadow-sm flex items-center gap-4 hover:shadow-lg transition-all border border-gray-100/50 hover:border-violet-200 group">

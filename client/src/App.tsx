@@ -7,6 +7,7 @@ import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { withPublicLayout } from "./components/PublicLayout";
 import { ThemeProvider } from "./contexts/ThemeContext";
+import { withAdminGuard, withVendorGuard, withClientGuard } from "./components/guards/withGuard";
 import Home from "@/pages/Home";
 import About from "@/pages/About";
 import Gallery from "@/pages/Gallery";
@@ -194,98 +195,94 @@ function Router() {
       <Route path="/invoice/:id" component={withPublicLayout(InvoiceView)} />
       <Route path="/notifications/settings" component={withPublicLayout(NotificationSettings)} />
       
-      {/* لوحة الأدمن القديمة */}
+      {/* لوحة الأدمن - محمية بنظام AdminGuard */}
       <Route path="/admin/login" component={AdminLogin} />
-      <Route path="/admin" component={AdminMain} />
-      <Route path="/admin/services" component={AdminServices} />
-      <Route path="/admin/bookings" component={AdminBookings} />
-      <Route path="/admin/users" component={AdminUsers} />
-      <Route path="/admin/coupons" component={AdminCoupons} />
-      <Route path="/admin/reports" component={AdminReports} />
-      <Route path="/admin/customer/:userId" component={CustomerProfile} />
-      <Route path="/admin/rewards" component={AdminRewards} />
-      <Route path="/admin/referrals" component={AdminReferrals} />
-      <Route path="/admin/categories" component={AdminCategories} />
-      <Route path="/admin/notifications" component={AdminNotifications} />
-      
-      {/* لوحة الأدمن الجديدة */}
-      <Route path="/admin/dashboard" component={AdminDashboard} />
-      <Route path="/admin/users-management" component={AdminUsersManagement} />
-      <Route path="/admin/facilities" component={AdminFacilitiesManagement} />
-      <Route path="/admin/all-bookings" component={AdminAllBookings} />
-      <Route path="/admin/payments" component={AdminPayments} />
-      <Route path="/admin/subscriptions" component={AdminSubscriptions} />
-      <Route path="/admin/reports-dashboard" component={AdminReportsDashboard} />
-      <Route path="/admin/settings" component={AdminDashboard} />
-      <Route path="/admin/panel" component={AdminDashboard} />
-      <Route path="/admin/withdrawals" component={AdminWithdrawals} />
-      
-      {/* لوحة الأدمن المتقدمة */}
-      <Route path="/admin/advanced" component={AdminDashboardAdvanced} />
-      <Route path="/admin/vendors" component={AdminVendorsManagement} />
-      <Route path="/admin/subscriptions-advanced" component={AdminSubscriptionsAdvanced} />
-      <Route path="/admin/plans" component={AdminSubscriptionsAdvanced} />
-      <Route path="/admin/finance" component={AdminFinanceAdvanced} />
-      <Route path="/admin/reports-advanced" component={AdminReportsAdvanced} />
-      <Route path="/admin/settings-advanced" component={AdminSettingsAdvanced} />
-      <Route path="/admin/reviews" component={AdminReviewsAdvanced} />
-      <Route path="/admin/notifications-advanced" component={AdminNotificationsAdvanced} />
-      <Route path="/admin/activity" component={AdminActivityAdvanced} />
-      <Route path="/admin/offers" component={AdminOffers} />
-      <Route path="/admin/vendor-registrations" component={AdminVendorRegistrations} />
-      <Route path="/admin/marketplace" component={AdminMarketplaceControl} />
+      <Route path="/admin" component={withAdminGuard(AdminMain)} />
+      <Route path="/admin/services" component={withAdminGuard(AdminServices)} />
+      <Route path="/admin/bookings" component={withAdminGuard(AdminBookings)} />
+      <Route path="/admin/users" component={withAdminGuard(AdminUsers)} />
+      <Route path="/admin/coupons" component={withAdminGuard(AdminCoupons)} />
+      <Route path="/admin/reports" component={withAdminGuard(AdminReports)} />
+      <Route path="/admin/customer/:userId" component={withAdminGuard(CustomerProfile)} />
+      <Route path="/admin/rewards" component={withAdminGuard(AdminRewards)} />
+      <Route path="/admin/referrals" component={withAdminGuard(AdminReferrals)} />
+      <Route path="/admin/categories" component={withAdminGuard(AdminCategories)} />
+      <Route path="/admin/notifications" component={withAdminGuard(AdminNotifications)} />
+      <Route path="/admin/dashboard" component={withAdminGuard(AdminDashboard)} />
+      <Route path="/admin/users-management" component={withAdminGuard(AdminUsersManagement)} />
+      <Route path="/admin/facilities" component={withAdminGuard(AdminFacilitiesManagement)} />
+      <Route path="/admin/all-bookings" component={withAdminGuard(AdminAllBookings)} />
+      <Route path="/admin/payments" component={withAdminGuard(AdminPayments)} />
+      <Route path="/admin/subscriptions" component={withAdminGuard(AdminSubscriptions)} />
+      <Route path="/admin/reports-dashboard" component={withAdminGuard(AdminReportsDashboard)} />
+      <Route path="/admin/settings" component={withAdminGuard(AdminDashboard)} />
+      <Route path="/admin/panel" component={withAdminGuard(AdminDashboard)} />
+      <Route path="/admin/withdrawals" component={withAdminGuard(AdminWithdrawals)} />
+      <Route path="/admin/advanced" component={withAdminGuard(AdminDashboardAdvanced)} />
+      <Route path="/admin/vendors" component={withAdminGuard(AdminVendorsManagement)} />
+      <Route path="/admin/subscriptions-advanced" component={withAdminGuard(AdminSubscriptionsAdvanced)} />
+      <Route path="/admin/plans" component={withAdminGuard(AdminSubscriptionsAdvanced)} />
+      <Route path="/admin/finance" component={withAdminGuard(AdminFinanceAdvanced)} />
+      <Route path="/admin/reports-advanced" component={withAdminGuard(AdminReportsAdvanced)} />
+      <Route path="/admin/settings-advanced" component={withAdminGuard(AdminSettingsAdvanced)} />
+      <Route path="/admin/reviews" component={withAdminGuard(AdminReviewsAdvanced)} />
+      <Route path="/admin/notifications-advanced" component={withAdminGuard(AdminNotificationsAdvanced)} />
+      <Route path="/admin/activity" component={withAdminGuard(AdminActivityAdvanced)} />
+      <Route path="/admin/offers" component={withAdminGuard(AdminOffers)} />
+      <Route path="/admin/vendor-registrations" component={withAdminGuard(AdminVendorRegistrations)} />
+      <Route path="/admin/marketplace" component={withAdminGuard(AdminMarketplaceControl)} />
       <Route path="/subscriptions" component={withPublicLayout(Subscriptions)} />
       <Route path="/provider-guide" component={withPublicLayout(ProviderGuide)} />
       <Route path="/offers" component={withPublicLayout(OffersMarketplace)} />
       <Route path="/my-subscription" component={withPublicLayout(MySubscription)} />
       <Route path="/settings" component={withPublicLayout(Settings)} />
       
-      {/* لوحة المورد الجديدة */}
+      {/* لوحة المورد (نسق) - محمية بنظام VendorGuard */}
       <Route path="/vendor/login" component={VendorLogin} />
       <Route path="/vendor/register" component={VendorRegister} />
-      <Route path="/vendor" component={VendorDashboardGrid} />
-      <Route path="/vendor-nasaq" component={VendorDashboardNasaq} />
-      <Route path="/vendor-old" component={VendorDashboard} />
-      <Route path="/vendor/customers" component={VendorCustomers} />
-      <Route path="/vendor/add" component={VendorAddMenu} />
-      <Route path="/vendor/add/service" component={VendorAddService} />
-      <Route path="/vendor/add/subscription" component={VendorAddSubscription} />
-      <Route path="/vendor/add/product" component={VendorAddProduct} />
-      <Route path="/vendor/add/gift-card" component={VendorAddGiftCard} />
-      <Route path="/vendor/add/package" component={VendorAddPackage} />
-      <Route path="/vendor/bookings" component={VendorBookings} />
-      <Route path="/vendor/more" component={VendorMore} />
-      <Route path="/vendor/offers" component={VendorOffers} />
-      <Route path="/vendor/invoices" component={VendorInvoices} />
-      <Route path="/vendor/reports" component={VendorReports} />
-      <Route path="/vendor/subscription" component={VendorSubscription} />
-      <Route path="/vendor/activity-log" component={VendorActivityLog} />
-      <Route path="/vendor/settings" component={VendorSettings} />
-      <Route path="/vendor/alerts" component={VendorAlerts} />
-      <Route path="/vendor/daily" component={VendorDailyOps} />
-      <Route path="/vendor/projects" component={VendorProjects} />
-      <Route path="/vendor/finance" component={VendorFinance} />
-      <Route path="/vendor/calendar-sync" component={VendorCalendarSync} />
-      <Route path="/vendor/profile" component={VendorProfile} />
-      <Route path="/vendor/microsite" component={MicrositeSettings} />
-      <Route path="/vendor/external-bookings" component={ExternalBookings} />
-      <Route path="/vendor/deposit-settings" component={DepositSettings} />
-      <Route path="/vendor/reviews" component={VendorReviews} />
-      <Route path="/vendor/wallet" component={VendorWallet} />
-      <Route path="/vendor/services" component={VendorServices} />
-      <Route path="/vendor/providers" component={VendorProviders} />
-      <Route path="/vendor/messages" component={VendorMessages} />
-      <Route path="/vendor/settings/facility" component={VendorFacilitySettings} />
-      <Route path="/vendor/settings/bank" component={VendorBankSettings} />
-      <Route path="/vendor/settings/notifications" component={VendorNotificationSettings} />
-      <Route path="/vendor/settings/commissions" component={VendorCommissionsSettings} />
-      <Route path="/vendor/settings/payment-methods" component={VendorPaymentMethodsSettings} />
-      <Route path="/vendor/settings/working-hours" component={VendorWorkingHoursSettings} />
-      <Route path="/vendor/settings/booking" component={VendorBookingSettings} />
-      <Route path="/vendor/settings/security" component={VendorSecuritySettings} />
-      <Route path="/vendor/help" component={VendorHelpCenter} />
-      <Route path="/vendor/addons" component={VendorAddons} />
-      <Route path="/vendor/custom-fields" component={VendorCustomFields} />
+      <Route path="/vendor" component={withVendorGuard(VendorDashboardGrid)} />
+      <Route path="/vendor-nasaq" component={withVendorGuard(VendorDashboardNasaq)} />
+      <Route path="/vendor-old" component={withVendorGuard(VendorDashboard)} />
+      <Route path="/vendor/customers" component={withVendorGuard(VendorCustomers)} />
+      <Route path="/vendor/add" component={withVendorGuard(VendorAddMenu)} />
+      <Route path="/vendor/add/service" component={withVendorGuard(VendorAddService)} />
+      <Route path="/vendor/add/subscription" component={withVendorGuard(VendorAddSubscription)} />
+      <Route path="/vendor/add/product" component={withVendorGuard(VendorAddProduct)} />
+      <Route path="/vendor/add/gift-card" component={withVendorGuard(VendorAddGiftCard)} />
+      <Route path="/vendor/add/package" component={withVendorGuard(VendorAddPackage)} />
+      <Route path="/vendor/bookings" component={withVendorGuard(VendorBookings)} />
+      <Route path="/vendor/more" component={withVendorGuard(VendorMore)} />
+      <Route path="/vendor/offers" component={withVendorGuard(VendorOffers)} />
+      <Route path="/vendor/invoices" component={withVendorGuard(VendorInvoices)} />
+      <Route path="/vendor/reports" component={withVendorGuard(VendorReports)} />
+      <Route path="/vendor/subscription" component={withVendorGuard(VendorSubscription)} />
+      <Route path="/vendor/activity-log" component={withVendorGuard(VendorActivityLog)} />
+      <Route path="/vendor/settings" component={withVendorGuard(VendorSettings)} />
+      <Route path="/vendor/alerts" component={withVendorGuard(VendorAlerts)} />
+      <Route path="/vendor/daily" component={withVendorGuard(VendorDailyOps)} />
+      <Route path="/vendor/projects" component={withVendorGuard(VendorProjects)} />
+      <Route path="/vendor/finance" component={withVendorGuard(VendorFinance)} />
+      <Route path="/vendor/calendar-sync" component={withVendorGuard(VendorCalendarSync)} />
+      <Route path="/vendor/profile" component={withVendorGuard(VendorProfile)} />
+      <Route path="/vendor/microsite" component={withVendorGuard(MicrositeSettings)} />
+      <Route path="/vendor/external-bookings" component={withVendorGuard(ExternalBookings)} />
+      <Route path="/vendor/deposit-settings" component={withVendorGuard(DepositSettings)} />
+      <Route path="/vendor/reviews" component={withVendorGuard(VendorReviews)} />
+      <Route path="/vendor/wallet" component={withVendorGuard(VendorWallet)} />
+      <Route path="/vendor/services" component={withVendorGuard(VendorServices)} />
+      <Route path="/vendor/providers" component={withVendorGuard(VendorProviders)} />
+      <Route path="/vendor/messages" component={withVendorGuard(VendorMessages)} />
+      <Route path="/vendor/settings/facility" component={withVendorGuard(VendorFacilitySettings)} />
+      <Route path="/vendor/settings/bank" component={withVendorGuard(VendorBankSettings)} />
+      <Route path="/vendor/settings/notifications" component={withVendorGuard(VendorNotificationSettings)} />
+      <Route path="/vendor/settings/commissions" component={withVendorGuard(VendorCommissionsSettings)} />
+      <Route path="/vendor/settings/payment-methods" component={withVendorGuard(VendorPaymentMethodsSettings)} />
+      <Route path="/vendor/settings/working-hours" component={withVendorGuard(VendorWorkingHoursSettings)} />
+      <Route path="/vendor/settings/booking" component={withVendorGuard(VendorBookingSettings)} />
+      <Route path="/vendor/settings/security" component={withVendorGuard(VendorSecuritySettings)} />
+      <Route path="/vendor/help" component={withVendorGuard(VendorHelpCenter)} />
+      <Route path="/vendor/addons" component={withVendorGuard(VendorAddons)} />
+      <Route path="/vendor/custom-fields" component={withVendorGuard(VendorCustomFields)} />
       <Route path="/booking-review/:id" component={withPublicLayout(BookingReview)} />
       <Route path="/customer/profile" component={CustomerProfilePage} />
       

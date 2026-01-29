@@ -36,23 +36,23 @@ const toArabicNumber = (num: number): string => {
   return num.toString().replace(/\d/g, (d) => arabicDigits[parseInt(d)]);
 };
 
-// تدرجات متنوعة للبطاقات
+// تدرجات متنوعة للبطاقات - ألوان نسق الرسمية (بنفسجي)
 const CARD_GRADIENTS = [
-  { bg: 'linear-gradient(135deg, rgba(102, 126, 234, 0.08) 0%, rgba(118, 75, 162, 0.08) 100%)', icon: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)' },
-  { bg: 'linear-gradient(135deg, rgba(240, 147, 251, 0.08) 0%, rgba(245, 87, 108, 0.08) 100%)', icon: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)' },
+  { bg: 'linear-gradient(135deg, rgba(139, 92, 246, 0.08) 0%, rgba(99, 102, 241, 0.08) 100%)', icon: 'linear-gradient(135deg, #8B5CF6 0%, #6366F1 100%)' },
+  { bg: 'linear-gradient(135deg, rgba(167, 139, 250, 0.08) 0%, rgba(129, 140, 248, 0.08) 100%)', icon: 'linear-gradient(135deg, #A78BFA 0%, #818CF8 100%)' },
   { bg: 'linear-gradient(135deg, rgba(79, 172, 254, 0.08) 0%, rgba(0, 242, 254, 0.08) 100%)', icon: 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)' },
-  { bg: 'linear-gradient(135deg, rgba(250, 112, 154, 0.08) 0%, rgba(254, 225, 64, 0.08) 100%)', icon: 'linear-gradient(135deg, #fa709a 0%, #fee140 100%)' },
+  { bg: 'linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(52, 211, 153, 0.08) 100%)', icon: 'linear-gradient(135deg, #10B981 0%, #34D399 100%)' },
 ];
 
-// تدرجات أعمدة الرسم البياني
+// تدرجات أعمدة الرسم البياني - ألوان نسق الرسمية (بنفسجي)
 const CHART_GRADIENTS = [
-  'linear-gradient(180deg, #667eea 0%, #764ba2 100%)',
-  'linear-gradient(180deg, #f093fb 0%, #f5576c 100%)',
+  'linear-gradient(180deg, #8B5CF6 0%, #6366F1 100%)',
+  'linear-gradient(180deg, #A78BFA 0%, #818CF8 100%)',
   'linear-gradient(180deg, #4facfe 0%, #00f2fe 100%)',
-  'linear-gradient(180deg, #fa709a 0%, #fee140 100%)',
-  'linear-gradient(180deg, #a8edea 0%, #fed6e3 100%)',
-  'linear-gradient(180deg, #d299c2 0%, #fef9d7 100%)',
-  'linear-gradient(180deg, #667eea 0%, #764ba2 100%)',
+  'linear-gradient(180deg, #10B981 0%, #34D399 100%)',
+  'linear-gradient(180deg, #C4B5FD 0%, #A5B4FC 100%)',
+  'linear-gradient(180deg, #7C3AED 0%, #4F46E5 100%)',
+  'linear-gradient(180deg, #8B5CF6 0%, #6366F1 100%)',
 ];
 
 export default function VendorDashboardNasaq() {
@@ -353,14 +353,14 @@ export default function VendorDashboardNasaq() {
                 <h3 className="font-bold text-gray-800 flex items-center gap-2">
                   <span 
                     className="w-1 h-5 rounded-full"
-                    style={{ background: 'linear-gradient(180deg, #f093fb 0%, #f5576c 100%)' }}
+                    style={{ background: 'linear-gradient(180deg, #8B5CF6 0%, #6366F1 100%)' }}
                   />
                   آخر الحجوزات
                 </h3>
                 <Link href="/vendor/bookings">
                   <span 
                     className="text-sm font-medium px-3 py-1.5 rounded-lg transition-all hover:shadow-sm"
-                    style={{ background: 'linear-gradient(135deg, rgba(240, 147, 251, 0.1) 0%, rgba(245, 87, 108, 0.1) 100%)', color: '#f5576c' }}
+                    style={{ background: 'linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(99, 102, 241, 0.1) 100%)', color: '#8B5CF6' }}
                   >
                     عرض الكل
                   </span>
@@ -373,7 +373,7 @@ export default function VendorDashboardNasaq() {
               ) : recentBookings.length === 0 ? (
                 <div 
                   className="text-center py-8 rounded-xl"
-                  style={{ background: 'linear-gradient(135deg, rgba(251, 194, 235, 0.1) 0%, rgba(166, 193, 238, 0.1) 100%)' }}
+                  style={{ background: 'linear-gradient(135deg, rgba(139, 92, 246, 0.05) 0%, rgba(99, 102, 241, 0.05) 100%)' }}
                 >
                   <Calendar className="w-12 h-12 mx-auto mb-3 text-indigo-300" />
                   <p className="text-gray-500">لا توجد حجوزات</p>
