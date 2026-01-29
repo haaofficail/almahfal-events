@@ -295,6 +295,13 @@
       "when": 1769645392047,
       "tag": "0043_loose_dragon_lord",
       "breakpoints": true
+    },
+    {
+      "idx": 44,
+      "version": "5",
+      "when": 1769667079521,
+      "tag": "0044_happy_hannibal_king",
+      "breakpoints": true
     }
   ]
 }

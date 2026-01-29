@@ -719,7 +719,11 @@ export const facilitiesRouter = router({
       const { categoryId, city, search, featured, verified, limit, offset } = input;
       
       // بناء شروط الفلترة
-      const conditions = [eq(facilities.isActive, true)];
+      // عرض المنشآت المفعلة في السوق فقط (marketplaceEnabled = true)
+      const conditions = [
+        eq(facilities.isActive, true),
+        eq(facilities.marketplaceEnabled, true)
+      ];
       
       if (categoryId) {
         conditions.push(eq(facilities.categoryId, categoryId));
@@ -927,7 +931,8 @@ export const facilitiesRouter = router({
         .from(facilities)
         .where(and(
           eq(facilities.isActive, true),
-          eq(facilities.isFeatured, true)
+          eq(facilities.isFeatured, true),
+          eq(facilities.marketplaceEnabled, true) // عرض المنشآت المفعلة في السوق فقط
         ))
         .orderBy(desc(facilities.rating))
         .limit(limit);

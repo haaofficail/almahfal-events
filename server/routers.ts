@@ -62,6 +62,7 @@ import { taskOffersRouter } from "./routers-task-offers";
 import { serviceAdvancedRouter } from "./routers-service-advanced";
 import { providersRouter } from "./routers-providers";
 import { vendorRegistrationRouter } from "./routers-vendor-registration";
+import { marketplaceAdminRouter } from "./routers-marketplace-admin";
 
 // Admin procedure - يتحقق من أن المستخدم مسؤول
 const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
@@ -868,6 +869,8 @@ export const appRouter = router({
   adminNotifications: adminNotificationsRouter,
   // سجل النشاط والأمان
   adminActivity: adminActivityRouter,
+  // إدارة عرض المنشآت في السوق
+  marketplaceAdmin: marketplaceAdminRouter,
 });
 
 export type AppRouter = typeof appRouter;

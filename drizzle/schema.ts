@@ -660,6 +660,9 @@ export const facilities = mysqlTable("facilities", {
   totalBookings: int("totalBookings").default(0), // عدد الحجوزات
   isVerified: boolean("isVerified").default(false), // موثقة
   isFeatured: boolean("isFeatured").default(false), // مميزة
+  marketplaceEnabled: boolean("marketplaceEnabled").default(false), // هل يظهر في السوق (يتحكم به الأدمن)
+  marketplaceEnabledAt: timestamp("marketplaceEnabledAt"), // تاريخ تفعيل العرض في السوق
+  marketplaceEnabledBy: int("marketplaceEnabledBy"), // الأدمن الذي فعل العرض
   isActive: boolean("isActive").default(true).notNull(),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().notNull(),
@@ -1434,6 +1437,7 @@ export const subscriptionPlans = mysqlTable("subscription_plans", {
   isActive: boolean("is_active").default(true).notNull(),
   displayOrder: int("display_order").default(0),
   trialDays: int("trial_days").default(0), // أيام التجربة المجانية
+  marketplaceAccess: boolean("marketplace_access").default(false), // هل يسمح بالعرض في السوق
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
 });
