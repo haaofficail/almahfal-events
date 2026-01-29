@@ -127,6 +127,7 @@ import AdminOffers from "./pages/admin/AdminOffers";
 import VendorFinance from "./pages/VendorFinance";
 import Subscriptions from "./pages/Subscriptions";
 import ProviderGuide from "./pages/ProviderGuide";
+import VendorLanding from "./pages/VendorLanding";
 import OffersMarketplace from "./pages/OffersMarketplace";
 import MySubscription from "./pages/MySubscription";
 import Settings from "./pages/Settings";
@@ -139,6 +140,11 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={withPublicLayout(Home)} />
+      
+      {/* صفحة الهبوط للموردين */}
+      <Route path="/join" component={VendorLanding} />
+      <Route path="/vendors" component={VendorLanding} />
+      <Route path="/partner" component={VendorLanding} />
       
       {/* الصفحة الخارجية للمورد */}
       <Route path="/b/:slug" component={VendorPublicPage} />
