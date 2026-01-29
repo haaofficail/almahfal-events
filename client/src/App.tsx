@@ -5,6 +5,8 @@ import BookingDetails from "@/pages/BookingDetails";
 import BookingDetailsNew from "@/pages/BookingDetailsNew";
 import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
+import NotificationPrompt from "./components/NotificationPrompt";
+import { SEOHead, createWebsiteSchema } from "./components/SEOHead";
 import { withPublicLayout } from "./components/PublicLayout";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import { withAdminGuard, withVendorGuard, withClientGuard } from "./components/guards/withGuard";
@@ -355,8 +357,10 @@ function App() {
         // switchable
       >
         <TooltipProvider>
+          <SEOHead schema={createWebsiteSchema()} />
           <Toaster />
           <Router />
+          <NotificationPrompt />
         </TooltipProvider>
       </ThemeProvider>
     </ErrorBoundary>

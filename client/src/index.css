@@ -324,6 +324,45 @@
     @apply active:scale-[0.98] transition-transform;
   }
   
+  /* ===== Accessibility Styles ===== */
+  
+  /* Skip Link للتنقل السريع */
+  .skip-link {
+    @apply absolute -top-10 left-0 z-[9999] px-4 py-2 bg-primary text-primary-foreground;
+    @apply focus:top-0 transition-all duration-200;
+  }
+  
+  /* تحسين التركيز للعناصر التفاعلية */
+  .focus-ring {
+    @apply focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2;
+  }
+  
+  /* إخفاء بصري مع الحفاظ على قارئ الشاشة */
+  .sr-only {
+    @apply absolute w-px h-px p-0 -m-px overflow-hidden whitespace-nowrap border-0;
+    clip: rect(0, 0, 0, 0);
+  }
+  
+  /* تقليل الحركة للمستخدمين الحساسين */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+  
+  /* تحسين التباين العالي */
+  @media (prefers-contrast: high) {
+    :root {
+      --border: oklch(0.5 0 0);
+    }
+    .dark {
+      --border: oklch(0.7 0 0);
+    }
+  }
+  
   /* تأثير اللمعان */
   .shimmer {
     background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
