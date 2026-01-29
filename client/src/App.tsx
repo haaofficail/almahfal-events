@@ -66,6 +66,7 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Marketplace from "./pages/Marketplace";
 import FacilityProfile from "./pages/FacilityProfile";
+import FacilityRedirect from "./pages/FacilityRedirect";
 
 // لوحة المورد الجديدة
 import VendorDashboard from "./pages/vendor/VendorDashboard";
@@ -265,15 +266,16 @@ function Router() {
       <Route path="/client" component={withPublicLayout(ClientPortal)} />
       <Route path="/events/new" component={withPublicLayout(CreateEvent)} />
       <Route path="/events/:id" component={withPublicLayout(EventDetail)} />
-      <Route path="/facility/dashboard" component={withPublicLayout(FacilityDashboard)} />
-      <Route path="/facility/:id/employees" component={withPublicLayout(FacilityEmployees)} />
-      <Route path="/facility/:id/roles" component={withPublicLayout(FacilityRoles)} />
-      <Route path="/facility/:id/services" component={withPublicLayout(FacilityServices)} />
-      <Route path="/facility/:id/availability" component={withPublicLayout(FacilityAvailability)} />
-      <Route path="/facility/:id/bookings" component={withPublicLayout(FacilityBookings)} />
-      <Route path="/facility/:id/invoices" component={withPublicLayout(FacilityInvoices)} />
-      <Route path="/facility/:id/messages" component={withPublicLayout(FacilityMessages)} />
-      <Route path="/facility/:id/pricing" component={withPublicLayout(FacilityPricing)} />
+      {/* مسارات facility القديمة - توجيه إلى بوابة المورد */}
+      <Route path="/facility/dashboard" component={FacilityRedirect} />
+      <Route path="/facility/:id/employees" component={FacilityRedirect} />
+      <Route path="/facility/:id/roles" component={FacilityRedirect} />
+      <Route path="/facility/:id/services" component={FacilityRedirect} />
+      <Route path="/facility/:id/availability" component={FacilityRedirect} />
+      <Route path="/facility/:id/bookings" component={FacilityRedirect} />
+      <Route path="/facility/:id/invoices" component={FacilityRedirect} />
+      <Route path="/facility/:id/messages" component={FacilityRedirect} />
+      <Route path="/facility/:id/pricing" component={FacilityRedirect} />
       <Route path="/task/:id" component={withPublicLayout(TaskDetail)} />
       <Route path="/e/:slug" component={withPublicLayout(PublicEventPage)} />
       <Route path="/login" component={Login} />
