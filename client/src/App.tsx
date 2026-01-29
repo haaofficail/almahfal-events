@@ -70,6 +70,8 @@ import FacilityRedirect from "./pages/FacilityRedirect";
 
 // لوحة المورد الجديدة
 import VendorDashboard from "./pages/vendor/VendorDashboard";
+import VendorDashboardNew from "./pages/vendor/VendorDashboardNew";
+import VendorDashboardNasaq from "./pages/vendor/VendorDashboardNasaq";
 import VendorCustomers from "./pages/vendor/VendorCustomers";
 import VendorAddService from "./pages/vendor/VendorAddService";
 import VendorAddMenu from "./pages/vendor/VendorAddMenu";
@@ -131,6 +133,7 @@ import VendorFinance from "./pages/VendorFinance";
 import Subscriptions from "./pages/Subscriptions";
 import ProviderGuide from "./pages/ProviderGuide";
 import VendorLanding from "./pages/VendorLanding";
+import NasaqLanding from "./pages/NasaqLanding";
 import OffersMarketplace from "./pages/OffersMarketplace";
 import MySubscription from "./pages/MySubscription";
 import Settings from "./pages/Settings";
@@ -145,9 +148,11 @@ function Router() {
       <Route path="/" component={withPublicLayout(Home)} />
       
       {/* صفحة الهبوط للموردين */}
-      <Route path="/join" component={VendorLanding} />
-      <Route path="/vendors" component={VendorLanding} />
-      <Route path="/partner" component={VendorLanding} />
+      <Route path="/join" component={NasaqLanding} />
+      <Route path="/nasaq" component={NasaqLanding} />
+      <Route path="/vendors" component={NasaqLanding} />
+      <Route path="/partner" component={NasaqLanding} />
+      <Route path="/vendor-landing" component={VendorLanding} />
       
       {/* الصفحة الخارجية للمورد */}
       <Route path="/b/:slug" component={VendorPublicPage} />
@@ -216,7 +221,8 @@ function Router() {
       
       {/* لوحة المورد الجديدة */}
       <Route path="/vendor/login" component={VendorLogin} />
-      <Route path="/vendor" component={VendorDashboard} />
+      <Route path="/vendor" component={VendorDashboardNasaq} />
+      <Route path="/vendor-old" component={VendorDashboard} />
       <Route path="/vendor/customers" component={VendorCustomers} />
       <Route path="/vendor/add" component={VendorAddMenu} />
       <Route path="/vendor/add/service" component={VendorAddService} />
