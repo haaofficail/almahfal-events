@@ -4774,3 +4774,67 @@ export const packageServices = mysqlTable("package_services", {
 export type PackageService = typeof packageServices.$inferSelect;
 export type InsertPackageService = typeof packageServices.$inferInsert;
 
+
+/**
+ * طلبات تسجيل الموردين
+ * Vendor Registration Requests
+ */
+export const vendorRegistrations = mysqlTable("vendor_registrations", {
+  id: int("id").autoincrement().primaryKey(),
+  
+  // معلومات المنشأة
+  businessName: varchar("business_name", { length: 200 }).notNull(),
+  businessType: mysqlEnum("business_type", [
+    "halls", // قاعات ومناسبات
+    "catering", // ضيافة وتموين
+    "photography", // تصوير وفيديو
+    "decoration", // ديكور وتنسيق
+    "entertainment", // ترفيه وفعاليات
+    "other" // أخرى
+  ]).notNull(),
+  city: varchar("city", { length: 100 }).notNull(),
+  
+  // معلومات المسؤول
+  ownerName: varchar("owner_name", { length: 200 }).notNull(),
+  phone: varchar("phone", { length: 20 }).notNull(),
+  email: varchar("email", { length: 320 }).notNull(),
+  
+  // الباقة المختارة
+  selectedPlan: mysqlEnum("selected_plan", [
+    "basic", // الباقة الأساسية - مجانية
+    "professional", // الباقة الاحترافية - 199 ر.س/شهر
+    "premium" // الباقة المميزة - 499 ر.س/شهر
+  ]).default("basic").notNull(),
+  
+  // حالة الطلب
+  status: mysqlEnum("status", [
+    "pending", // قيد المراجعة
+    "approved", // تمت الموافقة
+    "rejected", // مرفوض
+    "converted" // تم تحويله لحساب
+  ]).default("pending").notNull(),
+  
+  // معلومات المراجعة
+  reviewedBy: int("reviewed_by"), // الأدمن الذي راجع الطلب
+  reviewedAt: timestamp("reviewed_at"),
+  rejectionReason: text("rejection_reason"),
+  
+  // معلومات الحساب المنشأ
+  createdUserId: int("created_user_id"), // معرف المستخدم المنشأ
+  createdFacilityId: int("created_facility_id"), // معرف المنشأة المنشأة
+  
+  // ملاحظات
+  notes: text("notes"),
+  adminNotes: text("admin_notes"),
+  
+  // معلومات إضافية
+  source: varchar("source", { length: 50 }).default("landing_page"), // مصدر التسجيل
+  ipAddress: varchar("ip_address", { length: 45 }),
+  userAgent: text("user_agent"),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+
+export type VendorRegistration = typeof vendorRegistrations.$inferSelect;
+export type InsertVendorRegistration = typeof vendorRegistrations.$inferInsert;

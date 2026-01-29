@@ -288,6 +288,13 @@
       "when": 1769642286561,
       "tag": "0042_hesitant_morph",
       "breakpoints": true
+    },
+    {
+      "idx": 43,
+      "version": "5",
+      "when": 1769645392047,
+      "tag": "0043_loose_dragon_lord",
+      "breakpoints": true
     }
   ]
 }

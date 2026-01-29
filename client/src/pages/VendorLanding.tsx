@@ -1,5 +1,8 @@
 import { useState } from "react";
 import { Link } from "wouter";
+import { trpc } from "@/lib/trpc";
+import { useToast } from "@/hooks/use-toast";
+import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -255,6 +258,91 @@ const faqs = [
 export default function VendorLanding() {
   const [selectedPlan, setSelectedPlan] = useState<string | null>(null);
   const [currentTestimonial, setCurrentTestimonial] = useState(0);
+  const { toast } = useToast();
+  
+  // حالة النموذج
+  const [formData, setFormData] = useState({
+    businessName: "",
+    businessType: "" as "halls" | "catering" | "photography" | "decoration" | "entertainment" | "other" | "",
+    city: "",
+    ownerName: "",
+    phone: "",
+    email: "",
+    termsAccepted: false,
+  });
+  const [registrationSuccess, setRegistrationSuccess] = useState<{ id: number } | null>(null);
+  
+  // Mutation للتسجيل
+  const registerMutation = trpc.vendorRegistration.register.useMutation({
+    onSuccess: (data) => {
+      setRegistrationSuccess({ id: data.registrationId });
+      toast({
+        title: "تم استلام طلبك بنجاح! 🎉",
+        description: `رقم الطلب: #${data.registrationId}. سنتواصل معك قريباً.`,
+      });
+      // إعادة تعيين النموذج
+      setFormData({
+        businessName: "",
+        businessType: "",
+        city: "",
+        ownerName: "",
+        phone: "",
+        email: "",
+        termsAccepted: false,
+      });
+      setSelectedPlan(null);
+    },
+    onError: (error) => {
+      toast({
+        title: "خطأ في التسجيل",
+        description: error.message,
+        variant: "destructive",
+      });
+    },
+  });
+  
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    // التحقق من الحقول المطلوبة
+    if (!formData.businessName || !formData.businessType || !formData.city || 
+        !formData.ownerName || !formData.phone || !formData.email) {
+      toast({
+        title: "يرجى ملء جميع الحقول المطلوبة",
+        variant: "destructive",
+      });
+      return;
+    }
+    
+    if (!formData.termsAccepted) {
+      toast({
+        title: "يرجى الموافقة على الشروط والأحكام",
+        variant: "destructive",
+      });
+      return;
+    }
+    
+    // التحقق من رقم الجوال
+    if (!/^05\d{8}$/.test(formData.phone)) {
+      toast({
+        title: "رقم الجوال غير صحيح",
+        description: "يجب أن يبدأ بـ 05 ويتكون من 10 أرقام",
+        variant: "destructive",
+      });
+      return;
+    }
+    
+    // إرسال الطلب
+    registerMutation.mutate({
+      businessName: formData.businessName,
+      businessType: formData.businessType as "halls" | "catering" | "photography" | "decoration" | "entertainment" | "other",
+      city: formData.city,
+      ownerName: formData.ownerName,
+      phone: formData.phone,
+      email: formData.email,
+      selectedPlan: (selectedPlan as "basic" | "professional" | "premium") || "basic",
+    });
+  };
 
   const nextTestimonial = () => {
     setCurrentTestimonial((prev) => (prev + 1) % testimonials.length);
@@ -708,7 +796,31 @@ export default function VendorLanding() {
 
             <Card className="border-0 shadow-2xl">
               <CardContent className="p-8 md:p-12">
-                <form className="space-y-6">
+                {registrationSuccess ? (
+                  <div className="text-center py-12">
+                    <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                      <CheckCircle2 className="w-10 h-10 text-green-600" />
+                    </div>
+                    <h3 className="text-2xl font-bold text-gray-900 mb-4">تم استلام طلبك بنجاح!</h3>
+                    <p className="text-gray-600 mb-2">رقم الطلب: <span className="font-bold text-[#7c1d3e]">#{registrationSuccess.id}</span></p>
+                    <p className="text-gray-600 mb-8">سنتواصل معك خلال 24 ساعة لإكمال إجراءات التسجيل</p>
+                    <div className="flex gap-4 justify-center">
+                      <Button 
+                        onClick={() => setRegistrationSuccess(null)}
+                        variant="outline"
+                        className="border-[#7c1d3e] text-[#7c1d3e]"
+                      >
+                        تسجيل منشأة أخرى
+                      </Button>
+                      <Link href="/">
+                        <Button className="bg-[#7c1d3e] hover:bg-[#5c1630]">
+                          العودة للرئيسية
+                        </Button>
+                      </Link>
+                    </div>
+                  </div>
+                ) : (
+                <form className="space-y-6" onSubmit={handleSubmit}>
                   <div className="grid md:grid-cols-2 gap-6">
                     <div className="space-y-2">
                       <Label htmlFor="businessName" className="text-gray-700 font-medium">اسم المنشأة *</Label>
@@ -716,6 +828,9 @@ export default function VendorLanding() {
                         id="businessName" 
                         placeholder="مثال: قاعة الماسة للاحتفالات"
                         className="h-12 border-gray-300 focus:border-[#7c1d3e] focus:ring-[#7c1d3e]"
+                        value={formData.businessName}
+                        onChange={(e) => setFormData({ ...formData, businessName: e.target.value })}
+                        disabled={registerMutation.isPending}
                       />
                     </div>
                     <div className="space-y-2">
@@ -723,9 +838,12 @@ export default function VendorLanding() {
                       <select 
                         id="businessType"
                         className="w-full h-12 px-4 border border-gray-300 rounded-md focus:border-[#7c1d3e] focus:ring-[#7c1d3e] bg-white"
+                        value={formData.businessType}
+                        onChange={(e) => setFormData({ ...formData, businessType: e.target.value as any })}
+                        disabled={registerMutation.isPending}
                       >
                         <option value="">اختر نوع النشاط</option>
-                        <option value="venue">قاعات ومناسبات</option>
+                        <option value="halls">قاعات ومناسبات</option>
                         <option value="catering">ضيافة وتموين</option>
                         <option value="photography">تصوير وفيديو</option>
                         <option value="decoration">ديكور وتنسيق</option>
@@ -742,6 +860,9 @@ export default function VendorLanding() {
                         id="ownerName" 
                         placeholder="الاسم الكامل"
                         className="h-12 border-gray-300 focus:border-[#7c1d3e] focus:ring-[#7c1d3e]"
+                        value={formData.ownerName}
+                        onChange={(e) => setFormData({ ...formData, ownerName: e.target.value })}
+                        disabled={registerMutation.isPending}
                       />
                     </div>
                     <div className="space-y-2">
@@ -751,6 +872,9 @@ export default function VendorLanding() {
                         placeholder="05xxxxxxxx"
                         className="h-12 border-gray-300 focus:border-[#7c1d3e] focus:ring-[#7c1d3e]"
                         dir="ltr"
+                        value={formData.phone}
+                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                        disabled={registerMutation.isPending}
                       />
                     </div>
                   </div>
@@ -763,6 +887,9 @@ export default function VendorLanding() {
                       placeholder="example@domain.com"
                       className="h-12 border-gray-300 focus:border-[#7c1d3e] focus:ring-[#7c1d3e]"
                       dir="ltr"
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      disabled={registerMutation.isPending}
                     />
                   </div>
 
@@ -771,6 +898,9 @@ export default function VendorLanding() {
                     <select 
                       id="city"
                       className="w-full h-12 px-4 border border-gray-300 rounded-md focus:border-[#7c1d3e] focus:ring-[#7c1d3e] bg-white"
+                      value={formData.city}
+                      onChange={(e) => setFormData({ ...formData, city: e.target.value })}
+                      disabled={registerMutation.isPending}
                     >
                       <option value="">اختر المدينة</option>
                       <option value="riyadh">الرياض</option>
@@ -812,6 +942,9 @@ export default function VendorLanding() {
                       type="checkbox" 
                       id="terms" 
                       className="mt-1 w-5 h-5 text-[#7c1d3e] border-gray-300 rounded focus:ring-[#7c1d3e]"
+                      checked={formData.termsAccepted}
+                      onChange={(e) => setFormData({ ...formData, termsAccepted: e.target.checked })}
+                      disabled={registerMutation.isPending}
                     />
                     <label htmlFor="terms" className="text-gray-600 text-sm">
                       أوافق على{" "}
@@ -824,9 +957,19 @@ export default function VendorLanding() {
                   <Button 
                     type="submit" 
                     className="w-full h-14 text-lg bg-[#7c1d3e] hover:bg-[#5c1630] text-white"
+                    disabled={registerMutation.isPending}
                   >
-                    <Rocket className="w-5 h-5 ml-2" />
-                    سجّل منشأتك الآن
+                    {registerMutation.isPending ? (
+                      <>
+                        <Loader2 className="w-5 h-5 ml-2 animate-spin" />
+                        جاري التسجيل...
+                      </>
+                    ) : (
+                      <>
+                        <Rocket className="w-5 h-5 ml-2" />
+                        سجّل منشأتك الآن
+                      </>
+                    )}
                   </Button>
 
                   <p className="text-center text-gray-500 text-sm">
@@ -836,6 +979,7 @@ export default function VendorLanding() {
                     </Link>
                   </p>
                 </form>
+                )}
               </CardContent>
             </Card>
           </div>

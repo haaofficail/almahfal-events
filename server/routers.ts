@@ -61,6 +61,7 @@ import { budgetDraftsRouter } from "./routers-budget-drafts";
 import { taskOffersRouter } from "./routers-task-offers";
 import { serviceAdvancedRouter } from "./routers-service-advanced";
 import { providersRouter } from "./routers-providers";
+import { vendorRegistrationRouter } from "./routers-vendor-registration";
 
 // Admin procedure - يتحقق من أن المستخدم مسؤول
 const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
@@ -96,6 +97,9 @@ export const appRouter = router({
   
   // نظام مقدمي الخدمة
   providers: providersRouter,
+  
+  // نظام تسجيل الموردين
+  vendorRegistration: vendorRegistrationRouter,
   
   // نظام الأحداث المتكامل
   events: eventsRouter,
