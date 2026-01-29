@@ -2385,3 +2385,36 @@
 ### الاختبارات
 - [x] 398 اختبار ناجح
 - [x] لا توجد أخطاء TypeScript
+
+
+---
+
+## تطبيق هوية نسق على جميع صفحات المورد (29 يناير 2026)
+
+### صفحات الحجوزات والعملاء
+- [ ] VendorBookings.tsx - صفحة الحجوزات
+- [ ] VendorCustomers.tsx - صفحة العملاء
+- [ ] VendorBookingDetails.tsx - تفاصيل الحجز
+
+### صفحات المنتجات والمخزون
+- [ ] VendorProducts.tsx - صفحة المنتجات
+- [ ] VendorInventory.tsx - صفحة المخزون
+- [ ] VendorAddProduct.tsx - إضافة منتج
+
+### صفحات المالية
+- [ ] VendorFinance.tsx - صفحة المالية
+- [ ] VendorInvoices.tsx - الفواتير
+- [ ] VendorWallet.tsx - المحفظة
+
+### صفحات الإعدادات والمزيد
+- [ ] VendorSettings.tsx - الإعدادات
+- [ ] VendorMore.tsx - صفحة المزيد
+- [ ] VendorOffers.tsx - العروض والخصومات
+- [ ] VendorReports.tsx - التقارير
+- [ ] VendorCommunication.tsx - التواصل
+
+### المكونات المشتركة
+- [ ] إنشاء NasaqLayout.tsx - تخطيط موحد لجميع صفحات نسق
+- [ ] إنشاء NasaqCard.tsx - بطاقة موحدة بهوية نسق
+- [ ] إنشاء NasaqHeader.tsx - رأس موحد
+- [ ] إنشاء NasaqBottomNav.tsx - شريط تنقل سفلي موحد

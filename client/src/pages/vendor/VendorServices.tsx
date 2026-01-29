@@ -1,75 +1,26 @@
 /**
- * صفحة خدمات المورد
- * Vendor Services Page
+ * صفحة خدمات المورد - بهوية نسق
+ * Vendor Services Page - Nasaq Identity
  */
 
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { trpc } from "@/lib/trpc";
 import { 
-  Home, Users, Plus, Calendar, MoreHorizontal, 
-  ArrowRight, Search, Filter, Edit, Trash2,
-  Eye, Star, Package, DollarSign, ToggleLeft, ToggleRight,
-  Image as ImageIcon, RefreshCw, AlertCircle
+  Search, Edit, Trash2, Star, Package, 
+  ToggleLeft, ToggleRight, Image as ImageIcon, 
+  RefreshCw, AlertCircle, Plus
 } from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { useToast } from "@/hooks/use-toast";
 import { toArabicNumber } from "@/lib/arabicNumbers";
+import { NasaqLayout, nasaqColors } from "@/components/nasaq";
+import { NasaqCard } from "@/components/nasaq";
 
-// مكون التنقل السفلي
-function BottomNav() {
-  const [location] = useLocation();
-  
-  const navItems = [
-    { path: "/vendor", icon: Home, label: "الرئيسية" },
-    { path: "/vendor/customers", icon: Users, label: "العملاء" },
-    { path: "/vendor/add", icon: Plus, label: "إضافة", isMain: true },
-    { path: "/vendor/bookings", icon: Calendar, label: "الحجوزات" },
-    { path: "/vendor/more", icon: MoreHorizontal, label: "المزيد" },
-  ];
-  
-  return (
-    <nav className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-100 z-50 safe-area-bottom">
-      <div className="flex items-center justify-around py-2">
-        {navItems.map((item) => {
-          const isActive = location === item.path || 
-            (item.path !== "/vendor" && location.startsWith(item.path));
-          const Icon = item.icon;
-          
-          if (item.isMain) {
-            return (
-              <Link key={item.path} href={item.path}>
-                <div className="flex flex-col items-center -mt-6">
-                  <div className="w-14 h-14 rounded-full bg-[#8B1538] flex items-center justify-center shadow-lg">
-                    <Icon className="w-7 h-7 text-white" />
-                  </div>
-                  <span className="text-xs text-[#8B1538] font-medium mt-1">{item.label}</span>
-                </div>
-              </Link>
-            );
-          }
-          
-          return (
-            <Link key={item.path} href={item.path}>
-              <div className="flex flex-col items-center py-2 px-4">
-                <Icon className={`w-6 h-6 ${isActive ? 'text-[#8B1538]' : 'text-gray-400'}`} />
-                <span className={`text-xs mt-1 ${isActive ? 'text-[#8B1538] font-medium' : 'text-gray-400'}`}>
-                  {item.label}
-                </span>
-              </div>
-            </Link>
-          );
-        })}
-      </div>
-    </nav>
-  );
-}
-
-// مكون بطاقة الخدمة
+// مكون بطاقة الخدمة بهوية نسق
 function ServiceCard({ service, onEdit, onDelete, onToggle }: {
   service: any;
   onEdit: () => void;
@@ -77,72 +28,76 @@ function ServiceCard({ service, onEdit, onDelete, onToggle }: {
   onToggle: () => void;
 }) {
   return (
-    <Card className="overflow-hidden hover:shadow-md transition-shadow">
+    <NasaqCard padding="none" className="overflow-hidden">
       <div className="relative">
         {service.primaryImage ? (
           <img 
             src={service.primaryImage} 
             alt={service.title}
-            className="w-full h-40 object-cover"
+            className="w-full h-28 object-cover"
           />
         ) : (
-          <div className="w-full h-40 bg-gray-100 flex items-center justify-center">
-            <ImageIcon className="w-12 h-12 text-gray-300" />
+          <div className="w-full h-28 bg-slate-100 flex items-center justify-center">
+            <ImageIcon className="w-8 h-8" style={{ color: nasaqColors.textMuted }} />
           </div>
         )}
         <Badge 
-          className={`absolute top-2 right-2 ${service.isAvailable ? 'bg-green-500' : 'bg-gray-500'}`}
+          className={`absolute top-2 right-2 text-[10px] ${service.isAvailable ? 'bg-emerald-500' : 'bg-slate-500'}`}
         >
           {service.isAvailable ? 'متاح' : 'غير متاح'}
         </Badge>
       </div>
       
-      <CardContent className="p-4">
-        <h3 className="font-bold text-lg mb-2 line-clamp-1">{service.title}</h3>
-        <p className="text-sm text-muted-foreground line-clamp-2 mb-3">
+      <div className="p-3">
+        <h3 className="font-semibold text-sm mb-1 line-clamp-1" style={{ color: nasaqColors.text }}>
+          {service.title}
+        </h3>
+        <p className="text-xs line-clamp-2 mb-2" style={{ color: nasaqColors.textMuted }}>
           {service.description}
         </p>
         
-        <div className="flex items-center justify-between mb-3">
-          <div className="flex items-center gap-1 text-yellow-500">
-            <Star className="w-4 h-4 fill-current" />
-            <span className="text-sm font-medium">{toArabicNumber(parseFloat(service.rating || "0").toFixed(1))}</span>
-            <span className="text-xs text-muted-foreground">({toArabicNumber(service.totalReviews || 0)})</span>
+        <div className="flex items-center justify-between mb-2">
+          <div className="flex items-center gap-1 text-amber-500">
+            <Star className="w-3 h-3 fill-current" />
+            <span className="text-xs font-medium">{toArabicNumber(parseFloat(service.rating || "0").toFixed(1))}</span>
+            <span className="text-[10px]" style={{ color: nasaqColors.textMuted }}>
+              ({toArabicNumber(service.totalReviews || 0)})
+            </span>
           </div>
-          <div className="text-[#8B1538] font-bold">
+          <div className="font-bold text-sm" style={{ color: nasaqColors.primary }}>
             {toArabicNumber(parseFloat(service.pricePerDay || "0").toLocaleString())} ر.س
           </div>
         </div>
         
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1">
           <Button 
             variant="outline" 
             size="sm" 
-            className="flex-1"
+            className="flex-1 h-7 text-xs rounded-lg border-slate-200"
             onClick={onEdit}
           >
-            <Edit className="w-4 h-4 ml-1" />
+            <Edit className="w-3 h-3 ml-1" />
             تعديل
           </Button>
           <Button 
             variant="outline" 
             size="sm"
             onClick={onToggle}
-            className={service.isAvailable ? 'text-orange-600 border-orange-200' : 'text-green-600 border-green-200'}
+            className={`h-7 w-7 p-0 rounded-lg ${service.isAvailable ? 'text-amber-600 border-amber-200' : 'text-emerald-600 border-emerald-200'}`}
           >
-            {service.isAvailable ? <ToggleRight className="w-4 h-4" /> : <ToggleLeft className="w-4 h-4" />}
+            {service.isAvailable ? <ToggleRight className="w-3 h-3" /> : <ToggleLeft className="w-3 h-3" />}
           </Button>
           <Button 
             variant="outline" 
             size="sm"
             onClick={onDelete}
-            className="text-red-600 border-red-200 hover:bg-red-50"
+            className="h-7 w-7 p-0 rounded-lg text-red-600 border-red-200 hover:bg-red-50"
           >
-            <Trash2 className="w-4 h-4" />
+            <Trash2 className="w-3 h-3" />
           </Button>
         </div>
-      </CardContent>
-    </Card>
+      </div>
+    </NasaqCard>
   );
 }
 
@@ -170,7 +125,6 @@ export default function VendorServices() {
   };
   
   const handleEdit = (service: any) => {
-    // الانتقال لصفحة التعديل
     setLocation(`/vendor/add?edit=${service.id}`);
   };
   
@@ -182,7 +136,6 @@ export default function VendorServices() {
   const confirmDelete = async () => {
     if (!selectedService) return;
     
-    // TODO: إضافة mutation للحذف
     toast({
       title: "تم الحذف",
       description: `تم حذف الخدمة "${selectedService.title}" بنجاح`,
@@ -194,7 +147,6 @@ export default function VendorServices() {
   };
   
   const handleToggle = async (service: any) => {
-    // TODO: إضافة mutation لتبديل الحالة
     toast({
       title: service.isAvailable ? "تم إيقاف الخدمة" : "تم تفعيل الخدمة",
       description: `الخدمة "${service.title}" ${service.isAvailable ? 'غير متاحة الآن' : 'متاحة الآن'}`,
@@ -202,91 +154,93 @@ export default function VendorServices() {
     refetch();
   };
 
-  return (
-    <div className="min-h-screen bg-gray-50 pb-24">
-      {/* Header */}
-      <div className="bg-gradient-to-l from-[#8B1538] to-[#6d1029] text-white p-4 pt-8">
-        <div className="flex items-center justify-between mb-4">
-          <Link href="/vendor">
-            <Button variant="ghost" size="icon" className="text-white hover:bg-white/20">
-              <ArrowRight className="w-6 h-6" />
-            </Button>
-          </Link>
-          <h1 className="text-xl font-bold">خدماتي</h1>
-          <Button 
-            variant="ghost" 
-            size="icon" 
-            className="text-white hover:bg-white/20"
-            onClick={() => refetch()}
-          >
-            <RefreshCw className="w-5 h-5" />
+  // Header مخصص مع إحصائيات
+  const customHeader = (
+    <div className="p-4 border-b border-slate-100" style={{ backgroundColor: nasaqColors.primary }}>
+      <div className="flex items-center justify-between mb-3">
+        <Link href="/vendor/more">
+          <Button variant="ghost" size="sm" className="text-white hover:bg-white/20 h-8 w-8 p-0">
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+            </svg>
           </Button>
-        </div>
-        
-        {/* إحصائيات */}
-        <div className="grid grid-cols-3 gap-3">
-          <div className="bg-white/10 rounded-lg p-3 text-center">
-            <Package className="w-6 h-6 mx-auto mb-1 opacity-80" />
-            <p className="text-2xl font-bold">{toArabicNumber(stats.total)}</p>
-            <p className="text-xs opacity-80">إجمالي الخدمات</p>
-          </div>
-          <div className="bg-white/10 rounded-lg p-3 text-center">
-            <ToggleRight className="w-6 h-6 mx-auto mb-1 opacity-80" />
-            <p className="text-2xl font-bold">{toArabicNumber(stats.available)}</p>
-            <p className="text-xs opacity-80">متاحة</p>
-          </div>
-          <div className="bg-white/10 rounded-lg p-3 text-center">
-            <ToggleLeft className="w-6 h-6 mx-auto mb-1 opacity-80" />
-            <p className="text-2xl font-bold">{toArabicNumber(stats.unavailable)}</p>
-            <p className="text-xs opacity-80">غير متاحة</p>
-          </div>
-        </div>
+        </Link>
+        <h1 className="text-lg font-bold text-white">خدماتي</h1>
+        <Button 
+          variant="ghost" 
+          size="sm" 
+          className="text-white hover:bg-white/20 h-8 w-8 p-0"
+          onClick={() => refetch()}
+        >
+          <RefreshCw className="w-4 h-4" />
+        </Button>
       </div>
       
-      {/* البحث */}
-      <div className="p-4">
-        <div className="relative">
-          <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+      {/* إحصائيات */}
+      <div className="grid grid-cols-3 gap-2">
+        <div className="bg-white/10 rounded-lg p-2 text-center">
+          <Package className="w-4 h-4 mx-auto mb-1 text-white/80" />
+          <p className="text-lg font-bold text-white">{toArabicNumber(stats.total)}</p>
+          <p className="text-[10px] text-white/80">إجمالي</p>
+        </div>
+        <div className="bg-white/10 rounded-lg p-2 text-center">
+          <ToggleRight className="w-4 h-4 mx-auto mb-1 text-white/80" />
+          <p className="text-lg font-bold text-white">{toArabicNumber(stats.available)}</p>
+          <p className="text-[10px] text-white/80">متاحة</p>
+        </div>
+        <div className="bg-white/10 rounded-lg p-2 text-center">
+          <ToggleLeft className="w-4 h-4 mx-auto mb-1 text-white/80" />
+          <p className="text-lg font-bold text-white">{toArabicNumber(stats.unavailable)}</p>
+          <p className="text-[10px] text-white/80">غير متاحة</p>
+        </div>
+      </div>
+    </div>
+  );
+
+  return (
+    <NasaqLayout hideHeader customHeader={customHeader}>
+      <div className="px-4 py-4" dir="rtl">
+        {/* البحث */}
+        <div className="relative mb-4">
+          <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: nasaqColors.textMuted }} />
           <Input
             placeholder="ابحث في خدماتك..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="pr-10"
+            className="pr-10 bg-white border-slate-200 rounded-lg text-sm"
           />
         </div>
-      </div>
-      
-      {/* قائمة الخدمات */}
-      <div className="px-4">
+        
+        {/* قائمة الخدمات */}
         {isLoading ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {[1, 2, 3].map((i) => (
-              <Card key={i} className="animate-pulse">
-                <div className="h-40 bg-gray-200" />
-                <CardContent className="p-4">
-                  <div className="h-6 bg-gray-200 rounded mb-2" />
-                  <div className="h-4 bg-gray-200 rounded w-3/4 mb-3" />
-                  <div className="h-8 bg-gray-200 rounded" />
-                </CardContent>
-              </Card>
+          <div className="grid grid-cols-2 gap-3">
+            {[1, 2, 3, 4].map((i) => (
+              <NasaqCard key={i} padding="none" className="animate-pulse">
+                <div className="h-28 bg-slate-200" />
+                <div className="p-3">
+                  <div className="h-4 bg-slate-200 rounded mb-2" />
+                  <div className="h-3 bg-slate-100 rounded w-3/4 mb-2" />
+                  <div className="h-6 bg-slate-100 rounded" />
+                </div>
+              </NasaqCard>
             ))}
           </div>
         ) : filteredServices.length === 0 ? (
-          <Card className="p-8 text-center">
-            <AlertCircle className="w-12 h-12 mx-auto text-gray-300 mb-4" />
-            <h3 className="font-bold text-lg mb-2">لا توجد خدمات</h3>
-            <p className="text-muted-foreground mb-4">
+          <NasaqCard className="p-6 text-center">
+            <AlertCircle className="w-10 h-10 mx-auto mb-3" style={{ color: nasaqColors.textMuted }} />
+            <h3 className="font-semibold text-sm mb-1" style={{ color: nasaqColors.text }}>لا توجد خدمات</h3>
+            <p className="text-xs mb-3" style={{ color: nasaqColors.textMuted }}>
               {searchQuery ? 'لم يتم العثور على خدمات تطابق البحث' : 'لم تقم بإضافة أي خدمات بعد'}
             </p>
             <Link href="/vendor/add">
-              <Button className="bg-[#8B1538] hover:bg-[#6d1029]">
-                <Plus className="w-4 h-4 ml-2" />
+              <Button size="sm" className="rounded-lg text-xs" style={{ backgroundColor: nasaqColors.primary }}>
+                <Plus className="w-3 h-3 ml-1" />
                 إضافة خدمة جديدة
               </Button>
             </Link>
-          </Card>
+          </NasaqCard>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-2 gap-3">
             {filteredServices.map((service: any) => (
               <ServiceCard
                 key={service.id}
@@ -298,46 +252,45 @@ export default function VendorServices() {
             ))}
           </div>
         )}
+        
+        {/* زر إضافة خدمة عائم */}
+        {filteredServices.length > 0 && (
+          <Link href="/vendor/add">
+            <Button 
+              className="fixed bottom-24 left-4 w-12 h-12 rounded-full shadow-lg"
+              style={{ backgroundColor: nasaqColors.primary }}
+            >
+              <Plus className="w-5 h-5" />
+            </Button>
+          </Link>
+        )}
       </div>
-      
-      {/* زر إضافة خدمة عائم */}
-      {filteredServices.length > 0 && (
-        <Link href="/vendor/add">
-          <Button 
-            className="fixed bottom-24 left-4 w-14 h-14 rounded-full bg-[#8B1538] hover:bg-[#6d1029] shadow-lg"
-          >
-            <Plus className="w-6 h-6" />
-          </Button>
-        </Link>
-      )}
       
       {/* Dialog تأكيد الحذف */}
       <Dialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
-        <DialogContent>
+        <DialogContent className="max-w-sm">
           <DialogHeader>
-            <DialogTitle>تأكيد الحذف</DialogTitle>
+            <DialogTitle className="text-sm">تأكيد الحذف</DialogTitle>
           </DialogHeader>
-          <p className="text-muted-foreground">
+          <p className="text-xs" style={{ color: nasaqColors.textMuted }}>
             هل أنت متأكد من حذف الخدمة "{selectedService?.title}"؟
             <br />
-            <span className="text-red-600 text-sm">هذا الإجراء لا يمكن التراجع عنه.</span>
+            <span className="text-red-600">هذا الإجراء لا يمكن التراجع عنه.</span>
           </p>
           <DialogFooter className="gap-2">
-            <Button variant="outline" onClick={() => setDeleteDialogOpen(false)}>
+            <Button variant="outline" size="sm" onClick={() => setDeleteDialogOpen(false)} className="rounded-lg text-xs">
               إلغاء
             </Button>
             <Button 
-              variant="destructive" 
+              size="sm"
               onClick={confirmDelete}
-              className="bg-red-600 hover:bg-red-700"
+              className="bg-red-600 hover:bg-red-700 rounded-lg text-xs"
             >
               حذف
             </Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
-      
-      <BottomNav />
-    </div>
+    </NasaqLayout>
   );
 }

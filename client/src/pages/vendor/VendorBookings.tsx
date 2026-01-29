@@ -1,74 +1,25 @@
 import { useState } from "react";
-import { Link, useLocation } from "wouter";
+import { Link } from "wouter";
 import { trpc } from "@/lib/trpc";
 import { 
-  Home, Users, Plus, Calendar, MoreHorizontal, 
-  Search, Filter, Clock, CheckCircle2, XCircle,
-  ArrowLeft, Phone, ChevronDown, Check, X,
-  Play, AlertCircle, Loader2
+  Search, Clock, CheckCircle2, XCircle,
+  Phone, Check, X, Play, AlertCircle, Loader2, Calendar
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { toArabicNumber } from "@/lib/arabicNumbers";
 import { useToast } from "@/contexts/ToastContext";
-
-// مكون التنقل السفلي
-function BottomNav() {
-  const [location] = useLocation();
-  
-  const navItems = [
-    { path: "/vendor", icon: Home, label: "الرئيسية" },
-    { path: "/vendor/customers", icon: Users, label: "العملاء" },
-    { path: "/vendor/add", icon: Plus, label: "إضافة", isMain: true },
-    { path: "/vendor/bookings", icon: Calendar, label: "الحجوزات" },
-    { path: "/vendor/more", icon: MoreHorizontal, label: "المزيد" },
-  ];
-  
-  return (
-    <nav className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-100 z-50 safe-area-bottom">
-      <div className="flex items-center justify-around py-2">
-        {navItems.map((item) => {
-          const isActive = location === item.path || 
-            (item.path !== "/vendor" && location.startsWith(item.path));
-          const Icon = item.icon;
-          
-          if (item.isMain) {
-            return (
-              <Link key={item.path} href={item.path}>
-                <div className="flex flex-col items-center -mt-6">
-                  <div className="w-14 h-14 rounded-full bg-[#8B1538] flex items-center justify-center shadow-lg">
-                    <Icon className="w-7 h-7 text-white" />
-                  </div>
-                  <span className="text-xs text-[#8B1538] font-medium mt-1">{item.label}</span>
-                </div>
-              </Link>
-            );
-          }
-          
-          return (
-            <Link key={item.path} href={item.path}>
-              <div className="flex flex-col items-center py-2 px-4">
-                <Icon className={`w-6 h-6 ${isActive ? 'text-[#8B1538]' : 'text-gray-400'}`} />
-                <span className={`text-xs mt-1 ${isActive ? 'text-[#8B1538] font-medium' : 'text-gray-400'}`}>
-                  {item.label}
-                </span>
-              </div>
-            </Link>
-          );
-        })}
-      </div>
-    </nav>
-  );
-}
+import { NasaqLayout, nasaqColors } from "@/components/nasaq";
+import { NasaqCard } from "@/components/nasaq";
 
 // حالات الحجز
 const bookingStatuses = [
-  { id: 'all', label: 'الكل', color: 'bg-gray-100 text-gray-700' },
-  { id: 'pending', label: 'جديد', color: 'bg-amber-100 text-amber-700', icon: AlertCircle },
-  { id: 'confirmed', label: 'مؤكد', color: 'bg-blue-100 text-blue-700', icon: Check },
-  { id: 'in_progress', label: 'قيد التنفيذ', color: 'bg-purple-100 text-purple-700', icon: Play },
-  { id: 'completed', label: 'مكتمل', color: 'bg-green-100 text-green-700', icon: CheckCircle2 },
-  { id: 'cancelled', label: 'ملغي', color: 'bg-red-100 text-red-700', icon: XCircle },
+  { id: 'all', label: 'الكل', color: 'bg-slate-100 text-slate-700' },
+  { id: 'pending', label: 'جديد', color: 'bg-amber-50 text-amber-700', icon: AlertCircle },
+  { id: 'confirmed', label: 'مؤكد', color: 'bg-blue-50 text-blue-700', icon: Check },
+  { id: 'in_progress', label: 'قيد التنفيذ', color: 'bg-violet-50 text-violet-700', icon: Play },
+  { id: 'completed', label: 'مكتمل', color: 'bg-emerald-50 text-emerald-700', icon: CheckCircle2 },
+  { id: 'cancelled', label: 'ملغي', color: 'bg-red-50 text-red-700', icon: XCircle },
 ];
 
 // تنسيق التاريخ
@@ -84,7 +35,7 @@ function formatTime(dateValue: any) {
   return date.toLocaleTimeString('ar-SA', { hour: 'numeric', minute: '2-digit', hour12: true });
 }
 
-// مكون بطاقة الحجز
+// مكون بطاقة الحجز بهوية نسق
 function BookingCard({ booking, onAccept, onReject, onUpdateStatus, isUpdating }: { 
   booking: any; 
   onAccept: () => void;
@@ -95,28 +46,37 @@ function BookingCard({ booking, onAccept, onReject, onUpdateStatus, isUpdating }
   const status = bookingStatuses.find(s => s.id === booking.status);
   
   return (
-    <div className="bg-white rounded-xl shadow-sm overflow-hidden">
+    <NasaqCard padding="none" className="overflow-hidden">
       {/* Header */}
-      <div className="p-4 border-b border-gray-100">
+      <div className="p-3 border-b border-slate-100">
         <div className="flex items-start justify-between mb-2">
           <div>
-            <h4 className="font-bold text-[#1A1A1A]">{booking.serviceName}</h4>
-            <p className="text-sm text-gray-500">#{toArabicNumber(booking.id)}</p>
+            <h4 className="font-semibold text-sm" style={{ color: nasaqColors.text }}>
+              {booking.serviceName}
+            </h4>
+            <p className="text-xs" style={{ color: nasaqColors.textMuted }}>
+              #{toArabicNumber(booking.id)}
+            </p>
           </div>
-          <span className={`px-3 py-1 rounded-full text-xs font-medium ${status?.color}`}>
+          <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${status?.color}`}>
             {status?.label}
           </span>
         </div>
         
         {/* معلومات العميل */}
-        <div className="flex items-center gap-3 mt-3">
-          <div className="w-10 h-10 rounded-full bg-[#8B1538]/10 flex items-center justify-center">
-            <span className="text-[#8B1538] font-bold">{booking.customerName?.charAt(0) || '؟'}</span>
+        <div className="flex items-center gap-2 mt-2">
+          <div 
+            className="w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold"
+            style={{ backgroundColor: '#e2e8f0', color: nasaqColors.primary }}
+          >
+            {booking.customerName?.charAt(0) || '؟'}
           </div>
-          <div className="flex-1">
-            <p className="font-medium text-[#1A1A1A]">{booking.customerName}</p>
+          <div className="flex-1 min-w-0">
+            <p className="font-medium text-sm truncate" style={{ color: nasaqColors.text }}>
+              {booking.customerName}
+            </p>
             {booking.customerPhone && (
-              <div className="flex items-center gap-1 text-sm text-gray-500">
+              <div className="flex items-center gap-1 text-xs" style={{ color: nasaqColors.textMuted }}>
                 <Phone className="w-3 h-3" />
                 <span dir="ltr">{booking.customerPhone}</span>
               </div>
@@ -126,23 +86,25 @@ function BookingCard({ booking, onAccept, onReject, onUpdateStatus, isUpdating }
       </div>
 
       {/* التفاصيل */}
-      <div className="p-4 bg-gray-50">
-        <div className="grid grid-cols-2 gap-4 text-sm">
+      <div className="p-3 bg-slate-50">
+        <div className="grid grid-cols-2 gap-3 text-xs">
           <div>
-            <span className="text-gray-500">التاريخ</span>
-            <p className="font-medium text-[#1A1A1A]">{formatDate(booking.startDate)}</p>
+            <span style={{ color: nasaqColors.textMuted }}>التاريخ</span>
+            <p className="font-medium" style={{ color: nasaqColors.text }}>{formatDate(booking.startDate)}</p>
           </div>
           <div>
-            <span className="text-gray-500">الوقت</span>
-            <p className="font-medium text-[#1A1A1A]">{formatTime(booking.startDate)}</p>
+            <span style={{ color: nasaqColors.textMuted }}>الوقت</span>
+            <p className="font-medium" style={{ color: nasaqColors.text }}>{formatTime(booking.startDate)}</p>
           </div>
           <div>
-            <span className="text-gray-500">المبلغ</span>
-            <p className="font-bold text-[#8B1538]">{toArabicNumber(parseFloat(booking.totalPrice || '0'))} ر.س</p>
+            <span style={{ color: nasaqColors.textMuted }}>المبلغ</span>
+            <p className="font-bold" style={{ color: nasaqColors.primary }}>
+              {toArabicNumber(parseFloat(booking.totalPrice || '0'))} ر.س
+            </p>
           </div>
           <div>
-            <span className="text-gray-500">حالة الدفع</span>
-            <p className={`font-medium ${booking.paymentStatus === 'paid' ? 'text-green-600' : 'text-amber-600'}`}>
+            <span style={{ color: nasaqColors.textMuted }}>حالة الدفع</span>
+            <p className={`font-medium ${booking.paymentStatus === 'paid' ? 'text-emerald-600' : 'text-amber-600'}`}>
               {booking.paymentStatus === 'paid' ? 'مدفوع' : 'غير مدفوع'}
             </p>
           </div>
@@ -150,25 +112,27 @@ function BookingCard({ booking, onAccept, onReject, onUpdateStatus, isUpdating }
 
         {/* ملاحظات العميل */}
         {booking.notes && (
-          <div className="mt-3 p-3 bg-white rounded-lg">
-            <span className="text-xs text-gray-500">ملاحظات العميل:</span>
-            <p className="text-sm text-[#1A1A1A]">{booking.notes}</p>
+          <div className="mt-2 p-2 bg-white rounded-lg">
+            <span className="text-xs" style={{ color: nasaqColors.textMuted }}>ملاحظات:</span>
+            <p className="text-xs" style={{ color: nasaqColors.text }}>{booking.notes}</p>
           </div>
         )}
       </div>
 
       {/* الإجراءات */}
-      <div className="p-4 border-t border-gray-100">
+      <div className="p-3 border-t border-slate-100">
         {booking.status === 'pending' ? (
-          <div className="flex gap-3">
+          <div className="flex gap-2">
             <Button 
               onClick={onAccept}
               disabled={isUpdating}
-              className="flex-1 bg-[#8B1538] hover:bg-[#6d1029] rounded-xl"
+              size="sm"
+              className="flex-1 rounded-lg text-xs"
+              style={{ backgroundColor: nasaqColors.primary }}
             >
-              {isUpdating ? <Loader2 className="w-4 h-4 animate-spin" /> : (
+              {isUpdating ? <Loader2 className="w-3 h-3 animate-spin" /> : (
                 <>
-                  <Check className="w-4 h-4 ml-1" />
+                  <Check className="w-3 h-3 ml-1" />
                   قبول
                 </>
               )}
@@ -177,9 +141,10 @@ function BookingCard({ booking, onAccept, onReject, onUpdateStatus, isUpdating }
               onClick={onReject}
               disabled={isUpdating}
               variant="outline"
-              className="flex-1 border-red-200 text-red-600 hover:bg-red-50 rounded-xl"
+              size="sm"
+              className="flex-1 border-red-200 text-red-600 hover:bg-red-50 rounded-lg text-xs"
             >
-              <X className="w-4 h-4 ml-1" />
+              <X className="w-3 h-3 ml-1" />
               رفض
             </Button>
           </div>
@@ -187,11 +152,13 @@ function BookingCard({ booking, onAccept, onReject, onUpdateStatus, isUpdating }
           <Button 
             onClick={() => onUpdateStatus('in_progress')}
             disabled={isUpdating}
-            className="w-full bg-[#8B1538] hover:bg-[#6d1029] rounded-xl"
+            size="sm"
+            className="w-full rounded-lg text-xs"
+            style={{ backgroundColor: nasaqColors.primary }}
           >
-            {isUpdating ? <Loader2 className="w-4 h-4 animate-spin" /> : (
+            {isUpdating ? <Loader2 className="w-3 h-3 animate-spin" /> : (
               <>
-                <Play className="w-4 h-4 ml-1" />
+                <Play className="w-3 h-3 ml-1" />
                 بدء التنفيذ
               </>
             )}
@@ -200,24 +167,26 @@ function BookingCard({ booking, onAccept, onReject, onUpdateStatus, isUpdating }
           <Button 
             onClick={() => onUpdateStatus('completed')}
             disabled={isUpdating}
-            className="w-full bg-[#8B1538] hover:bg-[#6d1029] rounded-xl"
+            size="sm"
+            className="w-full rounded-lg text-xs"
+            style={{ backgroundColor: nasaqColors.accent }}
           >
-            {isUpdating ? <Loader2 className="w-4 h-4 animate-spin" /> : (
+            {isUpdating ? <Loader2 className="w-3 h-3 animate-spin" /> : (
               <>
-                <CheckCircle2 className="w-4 h-4 ml-1" />
+                <CheckCircle2 className="w-3 h-3 ml-1" />
                 إتمام الحجز
               </>
             )}
           </Button>
         ) : (
           <Link href={`/vendor/bookings/${booking.id}`}>
-            <Button variant="outline" className="w-full rounded-xl">
+            <Button variant="outline" size="sm" className="w-full rounded-lg text-xs">
               عرض التفاصيل
             </Button>
           </Link>
         )}
       </div>
-    </div>
+    </NasaqCard>
   );
 }
 
@@ -268,7 +237,6 @@ export default function VendorBookings() {
   };
 
   const bookings = bookingsData?.bookings || [];
-  // حساب الإحصائيات من البيانات
   const allBookings = bookingsData?.bookings || [];
   const stats = {
     pending: allBookings.filter((b: any) => b.status === 'pending').length,
@@ -280,98 +248,85 @@ export default function VendorBookings() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA] pb-24" dir="rtl">
-      {/* Header */}
-      <header className="bg-white sticky top-0 z-40 shadow-sm">
-        <div className="px-5 py-4">
-          <div className="flex items-center gap-3 mb-4">
-            <Link href="/vendor">
-              <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center">
-                <ArrowLeft className="w-5 h-5 text-gray-600 rotate-180" />
-              </div>
-            </Link>
-            <h1 className="text-xl font-bold text-[#1A1A1A]">الحجوزات</h1>
-          </div>
-          
-          {/* البحث */}
-          <div className="relative mb-4">
-            <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
-            <Input
-              placeholder="بحث برقم الحجز أو اسم العميل..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="pr-10 bg-gray-50 border-0 rounded-xl"
-            />
-          </div>
-
-          {/* فلاتر الحالة */}
-          <div className="flex gap-2 overflow-x-auto pb-2 -mx-5 px-5">
-            {bookingStatuses.map((status) => (
-              <button
-                key={status.id}
-                onClick={() => {
-                  setSelectedStatus(status.id);
-                  setCurrentPage(1);
-                }}
-                className={`
-                  px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all
-                  ${selectedStatus === status.id 
-                    ? 'bg-[#8B1538] text-white' 
-                    : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}
-                `}
-              >
-                {status.label}
-                {status.id !== 'all' && (
-                  <span className="mr-1">
-                    ({toArabicNumber((stats as any)[status.id] || 0)})
-                  </span>
-                )}
-              </button>
-            ))}
-          </div>
+    <NasaqLayout title="الحجوزات" showBackButton backUrl="/vendor">
+      <div className="px-4 py-4" dir="rtl">
+        {/* البحث */}
+        <div className="relative mb-4">
+          <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: nasaqColors.textMuted }} />
+          <Input
+            placeholder="بحث برقم الحجز أو اسم العميل..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            className="pr-10 bg-white border-slate-200 rounded-lg text-sm"
+          />
         </div>
-      </header>
 
-      <main className="px-5 py-6">
+        {/* فلاتر الحالة */}
+        <div className="flex gap-2 overflow-x-auto pb-3 -mx-4 px-4 mb-4">
+          {bookingStatuses.map((status) => (
+            <button
+              key={status.id}
+              onClick={() => {
+                setSelectedStatus(status.id);
+                setCurrentPage(1);
+              }}
+              className={`
+                px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all
+                ${selectedStatus === status.id 
+                  ? 'text-white' 
+                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}
+              `}
+              style={selectedStatus === status.id ? { backgroundColor: nasaqColors.primary } : {}}
+            >
+              {status.label}
+              {status.id !== 'all' && (
+                <span className="mr-1">
+                  ({toArabicNumber((stats as any)[status.id] || 0)})
+                </span>
+              )}
+            </button>
+          ))}
+        </div>
+
         {/* إحصائيات سريعة */}
-        <div className="grid grid-cols-4 gap-2 mb-6">
-          <div className="bg-amber-50 rounded-xl p-3 text-center">
-            <div className="text-xl font-bold text-amber-600">{toArabicNumber(stats.pending)}</div>
-            <div className="text-xs text-amber-700">جديد</div>
+        <div className="grid grid-cols-4 gap-2 mb-4">
+          <div className="bg-amber-50 rounded-lg p-2 text-center">
+            <div className="text-lg font-bold text-amber-600">{toArabicNumber(stats.pending)}</div>
+            <div className="text-[10px] text-amber-700">جديد</div>
           </div>
-          <div className="bg-blue-50 rounded-xl p-3 text-center">
-            <div className="text-xl font-bold text-blue-600">{toArabicNumber(stats.confirmed)}</div>
-            <div className="text-xs text-blue-700">مؤكد</div>
+          <div className="bg-blue-50 rounded-lg p-2 text-center">
+            <div className="text-lg font-bold text-blue-600">{toArabicNumber(stats.confirmed)}</div>
+            <div className="text-[10px] text-blue-700">مؤكد</div>
           </div>
-          <div className="bg-purple-50 rounded-xl p-3 text-center">
-            <div className="text-xl font-bold text-purple-600">{toArabicNumber(stats.in_progress)}</div>
-            <div className="text-xs text-purple-700">قيد التنفيذ</div>
+          <div className="bg-violet-50 rounded-lg p-2 text-center">
+            <div className="text-lg font-bold text-violet-600">{toArabicNumber(stats.in_progress)}</div>
+            <div className="text-[10px] text-violet-700">قيد التنفيذ</div>
           </div>
-          <div className="bg-green-50 rounded-xl p-3 text-center">
-            <div className="text-xl font-bold text-green-600">{toArabicNumber(stats.completed)}</div>
-            <div className="text-xs text-green-700">مكتمل</div>
+          <div className="bg-emerald-50 rounded-lg p-2 text-center">
+            <div className="text-lg font-bold text-emerald-600">{toArabicNumber(stats.completed)}</div>
+            <div className="text-[10px] text-emerald-700">مكتمل</div>
           </div>
         </div>
 
         {/* قائمة الحجوزات */}
-        <div className="space-y-4">
+        <div className="space-y-3">
           {isLoading ? (
-            // Skeleton loading
             Array(3).fill(0).map((_, i) => (
-              <div key={i} className="bg-white rounded-xl p-4 shadow-sm animate-pulse">
-                <div className="h-5 bg-gray-200 rounded w-1/2 mb-3" />
-                <div className="h-4 bg-gray-100 rounded w-1/3 mb-2" />
-                <div className="h-10 bg-gray-100 rounded w-full" />
-              </div>
+              <NasaqCard key={i} className="animate-pulse">
+                <div className="h-4 bg-slate-200 rounded w-1/2 mb-2" />
+                <div className="h-3 bg-slate-100 rounded w-1/3 mb-2" />
+                <div className="h-8 bg-slate-100 rounded w-full" />
+              </NasaqCard>
             ))
           ) : bookings.length === 0 ? (
             <div className="text-center py-12">
-              <Calendar className="w-16 h-16 mx-auto text-gray-300 mb-4" />
-              <p className="text-gray-500">لا توجد حجوزات</p>
+              <Calendar className="w-12 h-12 mx-auto mb-3" style={{ color: nasaqColors.textMuted }} />
+              <p className="text-sm" style={{ color: nasaqColors.textMuted }}>لا توجد حجوزات</p>
               {selectedStatus !== 'all' && (
                 <button 
                   onClick={() => setSelectedStatus('all')}
-                  className="mt-2 text-[#8B1538] text-sm"
+                  className="mt-2 text-sm"
+                  style={{ color: nasaqColors.primary }}
                 >
                   عرض جميع الحجوزات
                 </button>
@@ -392,16 +347,17 @@ export default function VendorBookings() {
               
               {/* Pagination */}
               {bookingsData && bookingsData.pages > 1 && (
-                <div className="flex justify-center gap-2 mt-6">
+                <div className="flex justify-center gap-2 mt-4">
                   <Button
                     variant="outline"
                     size="sm"
                     disabled={currentPage === 1}
                     onClick={() => setCurrentPage(p => p - 1)}
+                    className="rounded-lg text-xs"
                   >
                     السابق
                   </Button>
-                  <span className="px-4 py-2 text-sm">
+                  <span className="px-3 py-1 text-xs" style={{ color: nasaqColors.textMuted }}>
                     {toArabicNumber(currentPage)} / {toArabicNumber(bookingsData.pages)}
                   </span>
                   <Button
@@ -409,6 +365,7 @@ export default function VendorBookings() {
                     size="sm"
                     disabled={currentPage === bookingsData.pages}
                     onClick={() => setCurrentPage(p => p + 1)}
+                    className="rounded-lg text-xs"
                   >
                     التالي
                   </Button>
@@ -417,10 +374,7 @@ export default function VendorBookings() {
             </>
           )}
         </div>
-      </main>
-
-      {/* التنقل السفلي */}
-      <BottomNav />
-    </div>
+      </div>
+    </NasaqLayout>
   );
 }

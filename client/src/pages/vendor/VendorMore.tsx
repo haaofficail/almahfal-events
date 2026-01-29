@@ -1,161 +1,130 @@
-import { Link, useLocation } from "wouter";
+/**
+ * صفحة المزيد للمورد - بهوية نسق
+ * Vendor More Page - Nasaq Identity
+ */
+
+import { Link } from "wouter";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { 
-  Home, Users, Plus, Calendar, MoreHorizontal, 
   ArrowLeft, Tag, FileText, BarChart3, Settings,
   CreditCard, Star, MessageSquare, HelpCircle,
   LogOut, ChevronLeft, Crown, Bell, Building2,
-  Wallet, Receipt, Gift, Percent, RefreshCw, Globe
+  Wallet, Receipt, Gift, Percent, RefreshCw, Globe,
+  Calendar, Package
 } from "lucide-react";
 import { toArabicNumber } from "@/lib/arabicNumbers";
+import { NasaqLayout, nasaqColors } from "@/components/nasaq";
 
-// مكون التنقل السفلي
-function BottomNav() {
-  const [location] = useLocation();
-  
-  const navItems = [
-    { path: "/vendor", icon: Home, label: "الرئيسية" },
-    { path: "/vendor/customers", icon: Users, label: "العملاء" },
-    { path: "/vendor/add", icon: Plus, label: "إضافة", isMain: true },
-    { path: "/vendor/bookings", icon: Calendar, label: "الحجوزات" },
-    { path: "/vendor/more", icon: MoreHorizontal, label: "المزيد" },
-  ];
-  
-  return (
-    <nav className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-100 z-50 safe-area-bottom">
-      <div className="flex items-center justify-around py-2">
-        {navItems.map((item) => {
-          const isActive = location === item.path || 
-            (item.path !== "/vendor" && location.startsWith(item.path));
-          const Icon = item.icon;
-          
-          if (item.isMain) {
-            return (
-              <Link key={item.path} href={item.path}>
-                <div className="flex flex-col items-center -mt-6">
-                  <div className="w-14 h-14 rounded-full bg-[#8B1538] flex items-center justify-center shadow-lg">
-                    <Icon className="w-7 h-7 text-white" />
-                  </div>
-                  <span className="text-xs text-[#8B1538] font-medium mt-1">{item.label}</span>
-                </div>
-              </Link>
-            );
-          }
-          
-          return (
-            <Link key={item.path} href={item.path}>
-              <div className="flex flex-col items-center py-2 px-4">
-                <Icon className={`w-6 h-6 ${isActive ? 'text-[#8B1538]' : 'text-gray-400'}`} />
-                <span className={`text-xs mt-1 ${isActive ? 'text-[#8B1538] font-medium' : 'text-gray-400'}`}>
-                  {item.label}
-                </span>
-              </div>
-            </Link>
-          );
-        })}
-      </div>
-    </nav>
-  );
-}
-
-// مكون عنصر القائمة
+// مكون عنصر القائمة بهوية نسق
 function MenuItem({ 
   icon: Icon, 
   label, 
   description, 
   href, 
   badge,
-  color = "text-gray-600"
 }: { 
   icon: any; 
   label: string; 
   description?: string;
   href: string;
   badge?: string;
-  color?: string;
 }) {
   return (
     <Link href={href}>
-      <div className="flex items-center gap-4 p-4 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow">
-        <div className={`w-12 h-12 rounded-xl bg-gray-50 flex items-center justify-center ${color}`}>
-          <Icon className="w-6 h-6" />
+      <div className="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-100 hover:border-slate-200 transition-colors">
+        <div className="w-10 h-10 rounded-lg bg-slate-50 flex items-center justify-center">
+          <Icon className="w-5 h-5" style={{ color: nasaqColors.primary }} />
         </div>
-        <div className="flex-1">
+        <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2">
-            <span className="font-medium text-[#1A1A1A]">{label}</span>
+            <span className="font-medium text-sm" style={{ color: nasaqColors.text }}>{label}</span>
             {badge && (
-              <span className="px-2 py-0.5 bg-[#8B1538] text-white text-xs rounded-full">{badge}</span>
+              <span className="px-1.5 py-0.5 text-[10px] rounded-full text-white" style={{ backgroundColor: nasaqColors.accent }}>
+                {badge}
+              </span>
             )}
           </div>
           {description && (
-            <p className="text-sm text-gray-500">{description}</p>
+            <p className="text-xs truncate" style={{ color: nasaqColors.textMuted }}>{description}</p>
           )}
         </div>
-        <ChevronLeft className="w-5 h-5 text-gray-400" />
+        <ChevronLeft className="w-4 h-4" style={{ color: nasaqColors.textMuted }} />
       </div>
     </Link>
   );
 }
 
 export default function VendorMore() {
-  const { user, logout } = useAuth();
+  const { logout } = useAuth();
 
   const handleLogout = async () => {
     await logout();
     window.location.href = '/';
   };
 
-  return (
-    <div className="min-h-screen bg-[#FAFAFA] pb-24" dir="rtl">
-      {/* Header */}
-      <header className="bg-white shadow-sm">
-        <div className="px-5 py-4">
-          <div className="flex items-center gap-3">
-            <Link href="/vendor">
-              <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center">
-                <ArrowLeft className="w-5 h-5 text-gray-600 rotate-180" />
-              </div>
-            </Link>
-            <h1 className="text-xl font-bold text-[#1A1A1A]">المزيد</h1>
+  // Header مخصص
+  const customHeader = (
+    <div className="p-4 border-b border-slate-100 bg-white">
+      <div className="flex items-center gap-3">
+        <Link href="/vendor">
+          <div className="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center">
+            <ArrowLeft className="w-4 h-4 rotate-180" style={{ color: nasaqColors.text }} />
           </div>
-        </div>
-      </header>
+        </Link>
+        <h1 className="text-lg font-bold" style={{ color: nasaqColors.text }}>المزيد</h1>
+      </div>
+    </div>
+  );
 
-      <main className="px-5 py-6 space-y-6">
+  return (
+    <NasaqLayout hideHeader customHeader={customHeader}>
+      <div className="px-4 py-4 space-y-4" dir="rtl">
         {/* بطاقة الاشتراك */}
-        <section className="bg-gradient-to-l from-[#8B1538] to-[#6B0F2B] rounded-2xl p-5 text-white">
-          <div className="flex items-center gap-3 mb-4">
-            <div className="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center">
-              <Crown className="w-6 h-6" />
+        <section className="rounded-xl p-4 text-white" style={{ background: `linear-gradient(135deg, ${nasaqColors.primary} 0%, ${nasaqColors.primaryDark} 100%)` }}>
+          <div className="flex items-center gap-3 mb-3">
+            <div className="w-10 h-10 rounded-lg bg-white/20 flex items-center justify-center">
+              <Crown className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="font-bold text-lg">الباقة الذهبية</h3>
-              <p className="text-white/80 text-sm">صالحة حتى ١٥ فبراير ٢٠٢٦</p>
+              <h3 className="font-bold text-sm">الباقة الذهبية</h3>
+              <p className="text-white/80 text-xs">صالحة حتى ١٥ فبراير ٢٠٢٦</p>
             </div>
           </div>
           <div className="flex items-center justify-between">
             <div>
-              <span className="text-white/60 text-sm">الحجوزات المتبقية</span>
-              <p className="text-2xl font-bold">{toArabicNumber(45)} / {toArabicNumber(100)}</p>
+              <span className="text-white/60 text-xs">الحجوزات المتبقية</span>
+              <p className="text-xl font-bold">{toArabicNumber(45)} / {toArabicNumber(100)}</p>
             </div>
             <Link href="/vendor/subscription">
-              <button className="px-4 py-2 bg-white text-[#8B1538] rounded-xl font-medium text-sm">
+              <button className="px-3 py-1.5 bg-white rounded-lg font-medium text-xs" style={{ color: nasaqColors.primary }}>
                 ترقية الباقة
               </button>
             </Link>
           </div>
         </section>
 
+        {/* الخدمات والمنتجات */}
+        <section>
+          <h2 className="text-sm font-bold mb-2" style={{ color: nasaqColors.text }}>الخدمات والمنتجات</h2>
+          <div className="space-y-2">
+            <MenuItem 
+              icon={Package} 
+              label="خدماتي" 
+              description="إدارة الخدمات والمنتجات"
+              href="/vendor/services"
+            />
+          </div>
+        </section>
+
         {/* العروض والخصومات */}
         <section>
-          <h2 className="text-lg font-bold text-[#1A1A1A] mb-3">العروض والخصومات</h2>
-          <div className="space-y-3">
+          <h2 className="text-sm font-bold mb-2" style={{ color: nasaqColors.text }}>العروض والخصومات</h2>
+          <div className="space-y-2">
             <MenuItem 
               icon={Percent} 
               label="العروض الموسمية" 
               description="إنشاء وإدارة العروض"
               href="/vendor/offers"
-              color="text-orange-600"
             />
             <MenuItem 
               icon={Gift} 
@@ -163,100 +132,89 @@ export default function VendorMore() {
               description="إنشاء كوبونات للعملاء"
               href="/vendor/offers"
               badge="جديد"
-              color="text-purple-600"
             />
           </div>
         </section>
 
         {/* المالية */}
         <section>
-          <h2 className="text-lg font-bold text-[#1A1A1A] mb-3">المالية</h2>
-          <div className="space-y-3">
+          <h2 className="text-sm font-bold mb-2" style={{ color: nasaqColors.text }}>المالية</h2>
+          <div className="space-y-2">
             <MenuItem 
               icon={Receipt} 
               label="الفواتير" 
               description="إنشاء وإدارة الفواتير"
               href="/vendor/invoices"
-              color="text-blue-600"
             />
             <MenuItem 
               icon={Wallet} 
               label="المحفظة والرصيد" 
               description="إدارة الرصيد وطلبات السحب"
               href="/vendor/wallet"
-              color="text-green-600"
             />
             <MenuItem 
               icon={CreditCard} 
               label="الحساب البنكي" 
               description="إدارة بيانات التحويل"
               href="/vendor/settings"
-              color="text-cyan-600"
             />
           </div>
         </section>
 
         {/* التقارير */}
         <section>
-          <h2 className="text-lg font-bold text-[#1A1A1A] mb-3">التقارير</h2>
-          <div className="space-y-3">
+          <h2 className="text-sm font-bold mb-2" style={{ color: nasaqColors.text }}>التقارير</h2>
+          <div className="space-y-2">
             <MenuItem 
               icon={BarChart3} 
               label="تقرير المبيعات" 
               description="إحصائيات الإيرادات والحجوزات"
               href="/vendor/reports"
-              color="text-indigo-600"
             />
             <MenuItem 
               icon={Star} 
               label="تقرير التقييمات" 
               description="تقييمات العملاء وردودهم"
               href="/vendor/reviews"
-              color="text-amber-600"
             />
             <MenuItem 
               icon={FileText} 
               label="سجل العمليات" 
               description="جميع التغييرات والأنشطة"
               href="/vendor/activity-log"
-              color="text-gray-600"
             />
           </div>
         </section>
 
         {/* التواصل */}
         <section>
-          <h2 className="text-lg font-bold text-[#1A1A1A] mb-3">التواصل</h2>
-          <div className="space-y-3">
+          <h2 className="text-sm font-bold mb-2" style={{ color: nasaqColors.text }}>التواصل</h2>
+          <div className="space-y-2">
             <MenuItem 
               icon={MessageSquare} 
               label="المحادثات" 
               description="التواصل مع العملاء"
               href="/vendor/bookings"
               badge={toArabicNumber(3)}
-              color="text-teal-600"
             />
             <MenuItem 
               icon={Star} 
               label="التقييمات" 
               description="عرض والرد على التقييمات"
               href="/vendor/reviews"
-              color="text-yellow-600"
             />
           </div>
         </section>
 
         {/* الإعدادات */}
         <section>
-          <h2 className="text-lg font-bold text-[#1A1A1A] mb-3">الإعدادات</h2>
-          <div className="space-y-3">
+          <h2 className="text-sm font-bold mb-2" style={{ color: nasaqColors.text }}>الإعدادات</h2>
+          <div className="space-y-2">
             <MenuItem 
               icon={Building2} 
               label="بروفايل المنشأة" 
               description="البيانات، الضريبة، التكاملات"
               href="/vendor/profile"
-              badge="جديد"
-              color="text-rose-600"
             />
             <MenuItem 
               icon={Globe} 
@@ -264,45 +222,36 @@ export default function VendorMore() {
               description="موقعك للعملاء مع QR Code"
               href="/vendor/microsite"
               badge="جديد"
-              color="text-amber-600"
             />
             <MenuItem 
               icon={Calendar} 
               label="الحجوزات الخارجية" 
               description="حجوزات من خارج المنصة"
               href="/vendor/external-bookings"
-              badge="جديد"
-              color="text-cyan-600"
             />
             <MenuItem 
               icon={CreditCard} 
               label="إعدادات العربون" 
               description="الدفع الجزئي والأقساط"
               href="/vendor/deposit-settings"
-              badge="جديد"
-              color="text-emerald-600"
             />
             <MenuItem 
               icon={Bell} 
               label="الإشعارات" 
               description="إعدادات التنبيهات"
               href="/vendor/alerts"
-              color="text-pink-600"
             />
             <MenuItem 
               icon={RefreshCw} 
               label="مزامنة التقويم" 
               description="ربط Airbnb وقذرن"
               href="/vendor/calendar-sync"
-              badge="جديد"
-              color="text-emerald-600"
             />
             <MenuItem 
               icon={HelpCircle} 
               label="المساعدة والدعم" 
               description="الأسئلة الشائعة والتواصل"
               href="/faq"
-              color="text-sky-600"
             />
           </div>
         </section>
@@ -310,23 +259,20 @@ export default function VendorMore() {
         {/* تسجيل الخروج */}
         <button 
           onClick={handleLogout}
-          className="w-full flex items-center gap-4 p-4 bg-red-50 rounded-xl text-red-600 hover:bg-red-100 transition-colors"
+          className="w-full flex items-center gap-3 p-3 bg-red-50 rounded-xl text-red-600 hover:bg-red-100 transition-colors"
         >
-          <div className="w-12 h-12 rounded-xl bg-red-100 flex items-center justify-center">
-            <LogOut className="w-6 h-6" />
+          <div className="w-10 h-10 rounded-lg bg-red-100 flex items-center justify-center">
+            <LogOut className="w-5 h-5" />
           </div>
-          <span className="font-medium">تسجيل الخروج</span>
+          <span className="font-medium text-sm">تسجيل الخروج</span>
         </button>
 
         {/* معلومات التطبيق */}
-        <div className="text-center text-sm text-gray-400 pt-4">
-          <p>محفل® للمناسبات</p>
+        <div className="text-center text-xs pt-4" style={{ color: nasaqColors.textMuted }}>
+          <p>نسق® لإدارة الأعمال</p>
           <p>الإصدار ٢.٠.٠</p>
         </div>
-      </main>
-
-      {/* التنقل السفلي */}
-      <BottomNav />
-    </div>
+      </div>
+    </NasaqLayout>
   );
 }
