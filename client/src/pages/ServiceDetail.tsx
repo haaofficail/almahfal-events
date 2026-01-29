@@ -1,12 +1,21 @@
+/**
+ * ═══════════════════════════════════════════════════════════════════════════════
+ * صفحة تفاصيل الخدمة - Mobile-First Design
+ * ═══════════════════════════════════════════════════════════════════════════════
+ * 
+ * تصميم مضغوط للجوال (80% من المستخدمين)
+ * مقاسات مريحة تعطي شعور بالسيطرة والإلمام
+ * ═══════════════════════════════════════════════════════════════════════════════
+ */
+
 import { useAuth } from "@/_core/hooks/useAuth";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
-import { Separator } from "@/components/ui/separator";
+import { Card, CardContent } from "@/components/ui/card";
 import { trpc } from "@/lib/trpc";
 import { 
   Star, MapPin, Phone, Mail, Calendar, 
-  Users, CheckCircle, ArrowRight, Clock, Maximize2
+  Users, CheckCircle, ArrowRight, Clock, Maximize2,
+  Home, Store, Plus, User
 } from "lucide-react";
 import { useState } from "react";
 import { Link, useParams } from "wouter";
@@ -15,6 +24,7 @@ import { getLoginUrl } from "@/const";
 import { ImageLightbox } from "@/components/ImageLightbox";
 import { ReviewSection } from "@/components/ReviewSection";
 import { SimilarServices } from "@/components/SimilarServices";
+import { PaymentMethodsInline, CompactPaymentBadge } from "@/components/PaymentMethodsIcons";
 
 export default function ServiceDetail() {
   const { id } = useParams();
@@ -29,10 +39,10 @@ export default function ServiceDetail() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
-        <div className="text-center space-y-4">
-          <div className="animate-spin w-12 h-12 border-4 border-primary border-t-transparent rounded-full mx-auto" />
-          <p className="text-muted-foreground">جاري التحميل...</p>
+      <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
+        <div className="text-center space-y-3">
+          <div className="animate-spin w-8 h-8 border-3 border-[#8B1538] border-t-transparent rounded-full mx-auto" />
+          <p className="text-xs text-gray-500">جاري التحميل...</p>
         </div>
       </div>
     );
@@ -40,12 +50,14 @@ export default function ServiceDetail() {
 
   if (!service) {
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
-        <Card>
-          <CardContent className="p-12 text-center">
-            <p className="text-lg text-muted-foreground">الخدمة غير موجودة</p>
+      <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center p-4">
+        <Card className="border-0 shadow-sm">
+          <CardContent className="p-8 text-center">
+            <p className="text-sm text-gray-500 mb-3">الخدمة غير موجودة</p>
             <Link href="/services">
-              <Button className="mt-4">العودة للخدمات</Button>
+              <Button size="sm" className="bg-[#8B1538] hover:bg-[#6d1029] h-8 text-xs">
+                العودة للخدمات
+              </Button>
             </Link>
           </CardContent>
         </Card>
@@ -56,10 +68,10 @@ export default function ServiceDetail() {
   const features = service.features ? JSON.parse(service.features) : [];
   const images = service.images && service.images.length > 0 
     ? service.images 
-    : [{ id: 0, imageUrl: '', isPrimary: true, displayOrder: 0 }]; // Placeholder
+    : [{ id: 0, imageUrl: '', isPrimary: true, displayOrder: 0 }];
 
   return (
-    <>
+    <div className="min-h-screen bg-[#FAFAFA]" dir="rtl">
       {/* Lightbox */}
       {lightboxOpen && images[0].imageUrl && (
         <ImageLightbox
@@ -71,316 +83,244 @@ export default function ServiceDetail() {
         />
       )}
 
-      <div className="min-h-screen bg-background">
-      {/* Header */}
-      <header className="bg-primary text-primary-foreground shadow-saudi">
-        <div className="container py-4">
+      {/* Header مضغوط */}
+      <header className="bg-white sticky top-0 z-50 shadow-sm">
+        <div className="h-11 px-3 flex items-center justify-between">
           <Link href="/services">
-            <Button variant="ghost" className="text-primary-foreground hover:bg-primary-foreground/10">
-              <ArrowRight className="w-4 h-4 ml-2" />
-              العودة للخدمات
-            </Button>
+            <button className="w-8 h-8 rounded-full flex items-center justify-center hover:bg-gray-100">
+              <ArrowRight className="w-4 h-4 text-[#333]" />
+            </button>
           </Link>
+          <h1 className="text-xs font-semibold text-[#1A1A1A] truncate max-w-[200px]">{service.title}</h1>
+          <div className="w-8" />
         </div>
       </header>
 
-      <div className="container py-8">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {/* Main Content */}
-          <div className="lg:col-span-2 space-y-6">
-            {/* Image Gallery */}
-            <Card>
-              <CardContent className="p-0">
-                <div className="relative">
-                  <Carousel className="w-full">
-                    <CarouselContent>
-                      {images.map((img, idx) => (
-                        <CarouselItem key={img.id}>
-                          <div 
-                            className="aspect-video bg-muted relative overflow-hidden cursor-pointer group"
-                            onClick={() => {
-                              setSelectedImage(idx);
-                              setLightboxOpen(true);
-                            }}
-                          >
-                            {img.imageUrl ? (
-                              <>
-                                <img 
-                                  src={img.imageUrl} 
-                                  alt={service.title}
-                                  className="w-full h-full object-cover transition-transform group-hover:scale-105"
-                                />
-                                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors flex items-center justify-center">
-                                  <div className="opacity-0 group-hover:opacity-100 transition-opacity bg-white/90 rounded-full p-3">
-                                    <Maximize2 className="w-6 h-6 text-primary" />
-                                  </div>
-                                </div>
-                              </>
-                            ) : (
-                              <div className="absolute inset-0 gradient-primary opacity-30 flex items-center justify-center">
-                                <p className="text-2xl font-bold text-primary">صورة الخدمة</p>
-                              </div>
-                            )}
-                          </div>
-                        </CarouselItem>
-                      ))}
-                    </CarouselContent>
-                    {images.length > 1 && (
-                      <>
-                        <CarouselPrevious className="right-4" />
-                        <CarouselNext className="left-4" />
-                      </>
-                    )}
-                  </Carousel>
-                </div>
-                
-                {/* Thumbnails */}
-                {images.length > 1 && (
-                  <div className="p-4 flex gap-2 overflow-x-auto">
-                    {images.map((img, idx) => (
-                      <button
-                        key={img.id}
-                        onClick={() => {
-                          setSelectedImage(idx);
-                          setLightboxOpen(true);
-                        }}
-                        className={`flex-shrink-0 w-20 h-20 rounded border-2 overflow-hidden transition-all hover:scale-105 ${
-                          selectedImage === idx ? 'border-primary' : 'border-border'
-                        }`}
-                      >
-                        {img.imageUrl ? (
-                          <img 
-                            src={img.imageUrl} 
-                            alt=""
-                            className="w-full h-full object-cover"
-                          />
-                        ) : (
-                          <div className="w-full h-full bg-muted" />
-                        )}
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </CardContent>
-            </Card>
-
-            {/* Service Info */}
-            <Card>
-              <CardHeader>
-                <div className="flex items-start justify-between gap-4">
-                  <div className="flex-1">
-                    <CardTitle className="text-3xl mb-2">{service.title}</CardTitle>
-                    <div className="flex items-center gap-4 text-sm">
-                      <div className="flex items-center gap-1 text-secondary">
-                        <Star className="w-5 h-5 fill-current" />
-                        <span className="font-bold text-lg">{service.rating}</span>
-                        <span className="text-muted-foreground">({service.totalReviews} تقييم)</span>
-                      </div>
-                      <div className="flex items-center gap-1 text-muted-foreground">
-                        <MapPin className="w-4 h-4" />
-                        <span>{service.city}</span>
-                      </div>
-                    </div>
-                  </div>
-                  
-                  {service.isAvailable ? (
-                    <div className="bg-green-100 text-green-700 px-4 py-2 rounded-full text-sm font-bold">
-                      متاح للحجز
-                    </div>
-                  ) : (
-                    <div className="bg-red-100 text-red-600 px-4 py-2 rounded-full text-sm font-bold">
-                      غير متاح
-                    </div>
-                  )}
-                </div>
-              </CardHeader>
-              
-              <CardContent className="space-y-6">
-                <div>
-                  <h4 className="font-bold text-lg mb-2">الوصف</h4>
-                  <p className="text-muted-foreground leading-relaxed">{service.description}</p>
-                </div>
-
-                <Separator />
-
-                <div className="grid grid-cols-2 gap-4">
-                  {service.capacity && (
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center">
-                        <Users className="w-5 h-5 text-primary" />
-                      </div>
-                      <div>
-                        <p className="text-sm text-muted-foreground">السعة</p>
-                        <p className="font-bold">{service.capacity} شخص</p>
-                      </div>
-                    </div>
-                  )}
-                  
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 bg-secondary/10 rounded-full flex items-center justify-center">
-                      <Calendar className="w-5 h-5 text-secondary" />
-                    </div>
-                    <div>
-                      <p className="text-sm text-muted-foreground">الحجوزات</p>
-                      <p className="font-bold">{service.totalBookings} حجز</p>
-                    </div>
-                  </div>
-                </div>
-
-                {features.length > 0 && (
-                  <>
-                    <Separator />
-                    <div>
-                      <h4 className="font-bold text-lg mb-3">المميزات</h4>
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
-                        {features.map((feature: string, idx: number) => (
-                          <div key={idx} className="flex items-center gap-2">
-                            <CheckCircle className="w-4 h-4 text-primary flex-shrink-0" />
-                            <span className="text-sm">{feature}</span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  </>
-                )}
-
-                <Separator />
-
-                {/* Supplier Info */}
-                <div>
-                  <h4 className="font-bold text-lg mb-3">معلومات المورّد</h4>
-                  <div className="space-y-2">
-                    <div className="flex items-center gap-2 text-sm">
-                      <Users className="w-4 h-4 text-muted-foreground" />
-                      <span className="font-medium">{service.supplierName}</span>
-                    </div>
-                    <div className="flex items-center gap-2 text-sm">
-                      <Phone className="w-4 h-4 text-muted-foreground" />
-                      <a href={`tel:${service.supplierPhone}`} className="text-primary hover:underline">
-                        {service.supplierPhone}
-                      </a>
-                    </div>
-                    {service.supplierEmail && (
-                      <div className="flex items-center gap-2 text-sm">
-                        <Mail className="w-4 h-4 text-muted-foreground" />
-                        <a href={`mailto:${service.supplierEmail}`} className="text-primary hover:underline">
-                          {service.supplierEmail}
-                        </a>
-                      </div>
-                    )}
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
-            {/* Map */}
-            {service.latitude && service.longitude && (
-              <Card>
-                <CardHeader>
-                  <CardTitle>الموقع</CardTitle>
-                  <p className="text-sm text-muted-foreground">{service.location}</p>
-                </CardHeader>
-                <CardContent>
-                  <div className="h-96 rounded-lg overflow-hidden">
-                    <MapView
-                      onMapReady={(map: any) => {
-                        const google = (window as any).google;
-                        const position = {
-                          lat: Number(service.latitude),
-                          lng: Number(service.longitude)
-                        };
-                        
-                        new google.maps.Marker({
-                          position,
-                          map,
-                          title: service.title
-                        });
-                        
-                        map.setCenter(position);
-                        map.setZoom(15);
-                      }}
+      <main className="pb-32">
+        {/* Image Gallery - مضغوط */}
+        <section className="relative h-48 bg-gray-100">
+          {images[0].imageUrl ? (
+            <>
+              <img 
+                src={images[selectedImage]?.imageUrl || images[0].imageUrl}
+                alt={service.title}
+                className="w-full h-full object-cover"
+                onClick={() => setLightboxOpen(true)}
+              />
+              {images.length > 1 && (
+                <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex gap-1">
+                  {images.map((_, idx) => (
+                    <button
+                      key={idx}
+                      onClick={() => setSelectedImage(idx)}
+                      className={`w-1.5 h-1.5 rounded-full transition-all ${
+                        idx === selectedImage ? 'bg-white w-3' : 'bg-white/50'
+                      }`}
                     />
+                  ))}
+                </div>
+              )}
+              <button 
+                onClick={() => setLightboxOpen(true)}
+                className="absolute bottom-2 right-2 w-7 h-7 bg-black/50 rounded-full flex items-center justify-center"
+              >
+                <Maximize2 className="w-3.5 h-3.5 text-white" />
+              </button>
+            </>
+          ) : (
+            <div className="w-full h-full bg-gradient-to-br from-[#8B1538]/10 to-[#8B1538]/5 flex items-center justify-center">
+              <Calendar className="w-12 h-12 text-[#8B1538]/30" />
+            </div>
+          )}
+        </section>
+
+        {/* Service Info - مضغوط */}
+        <section className="px-3 py-3">
+          <div className="bg-white rounded-xl shadow-sm p-3">
+            {/* Title & Rating */}
+            <div className="flex items-start justify-between gap-2 mb-2">
+              <div className="flex-1 min-w-0">
+                <h1 className="text-sm font-bold text-[#1A1A1A] mb-1">{service.title}</h1>
+                <div className="flex items-center gap-2 text-[10px] text-gray-500">
+                  {service.location && (
+                    <span className="flex items-center gap-0.5">
+                      <MapPin className="w-3 h-3" />
+                      {service.location}
+                    </span>
+                  )}
+                </div>
+              </div>
+              <div className="text-center bg-amber-50 rounded-lg px-2 py-1.5 flex-shrink-0">
+                <div className="flex items-center gap-0.5">
+                  <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+                  <span className="text-sm font-bold text-amber-600">{Number(service.rating || 0).toFixed(1)}</span>
+                </div>
+                <p className="text-[9px] text-gray-500">{service.totalReviews} تقييم</p>
+              </div>
+            </div>
+
+            {/* Description */}
+            <p className="text-[11px] text-gray-600 leading-relaxed mb-3">{service.description}</p>
+
+            {/* Stats */}
+            <div className="flex items-center gap-4 py-2 border-t border-gray-100">
+              {service.capacity && (
+                <div className="flex items-center gap-1.5">
+                  <div className="w-6 h-6 rounded-full bg-[#8B1538]/10 flex items-center justify-center">
+                    <Users className="w-3 h-3 text-[#8B1538]" />
                   </div>
-                </CardContent>
-              </Card>
+                  <div>
+                    <p className="text-[10px] font-bold leading-none">{service.capacity}</p>
+                    <p className="text-[9px] text-gray-500">شخص</p>
+                  </div>
+                </div>
+              )}
+              <div className="flex items-center gap-1.5">
+                <div className="w-6 h-6 rounded-full bg-green-500/10 flex items-center justify-center">
+                  <Calendar className="w-3 h-3 text-green-600" />
+                </div>
+                <div>
+                  <p className="text-[10px] font-bold leading-none">{service.totalBookings}</p>
+                  <p className="text-[9px] text-gray-500">حجز</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Features */}
+            {features.length > 0 && (
+              <div className="pt-2 border-t border-gray-100">
+                <h4 className="text-[10px] font-bold text-gray-700 mb-1.5">المميزات</h4>
+                <div className="flex flex-wrap gap-1">
+                  {features.slice(0, 6).map((feature: string, idx: number) => (
+                    <span key={idx} className="inline-flex items-center gap-0.5 text-[9px] bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">
+                      <CheckCircle className="w-2.5 h-2.5 text-green-600" />
+                      {feature}
+                    </span>
+                  ))}
+                </div>
+              </div>
             )}
+          </div>
+        </section>
 
-            {/* Reviews */}
-            <ReviewSection serviceId={service.id} />
+        {/* Supplier Info - مضغوط */}
+        <section className="px-3 pb-3">
+          <div className="bg-white rounded-xl shadow-sm p-3">
+            <h4 className="text-[10px] font-bold text-gray-700 mb-2">معلومات المورّد</h4>
+            <div className="space-y-1.5">
+              <div className="flex items-center gap-2 text-[10px]">
+                <Users className="w-3 h-3 text-gray-400" />
+                <span className="font-medium">{service.supplierName}</span>
+              </div>
+              <div className="flex items-center gap-2 text-[10px]">
+                <Phone className="w-3 h-3 text-gray-400" />
+                <a href={`tel:${service.supplierPhone}`} className="text-[#8B1538]">
+                  {service.supplierPhone}
+                </a>
+              </div>
+              {service.supplierEmail && (
+                <div className="flex items-center gap-2 text-[10px]">
+                  <Mail className="w-3 h-3 text-gray-400" />
+                  <a href={`mailto:${service.supplierEmail}`} className="text-[#8B1538]">
+                    {service.supplierEmail}
+                  </a>
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
 
-            {/* Similar Services */}
-            <SimilarServices categoryId={service.categoryId} currentServiceId={service.id} />
+        {/* Map - مضغوط */}
+        {service.latitude && service.longitude && (
+          <section className="px-3 pb-3">
+            <div className="bg-white rounded-xl shadow-sm overflow-hidden">
+              <div className="p-3 border-b border-gray-100">
+                <h4 className="text-[10px] font-bold text-gray-700">الموقع</h4>
+                <p className="text-[9px] text-gray-500">{service.location}</p>
+              </div>
+              <div className="h-40">
+                <MapView
+                  onMapReady={(map: any) => {
+                    const google = (window as any).google;
+                    const position = {
+                      lat: Number(service.latitude),
+                      lng: Number(service.longitude)
+                    };
+                    new google.maps.Marker({ position, map, title: service.title });
+                    map.setCenter(position);
+                    map.setZoom(15);
+                  }}
+                />
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* Reviews */}
+        <section className="px-3 pb-3">
+          <ReviewSection serviceId={service.id} />
+        </section>
+
+        {/* Similar Services */}
+        <section className="px-3 pb-3">
+          <SimilarServices categoryId={service.categoryId} currentServiceId={service.id} />
+        </section>
+      </main>
+
+      {/* Fixed Booking Bar - مضغوط */}
+      <div className="fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-gray-200 shadow-lg">
+        <div className="px-3 py-2.5">
+          <div className="flex items-center justify-between gap-3">
+            {/* Price */}
+            <div>
+              <div className="flex items-baseline gap-1">
+                <span className="text-lg font-bold text-[#8B1538]">{service.pricePerDay}</span>
+                <span className="text-[10px] text-gray-500">ر.س / يوم</span>
+              </div>
+              {service.deposit && (
+                <p className="text-[9px] text-gray-500">التأمين: {service.deposit} ر.س</p>
+              )}
+            </div>
+
+            {/* Book Button */}
+            {user ? (
+              service.isAvailable ? (
+                <Link href={`/booking/${service.id}`}>
+                  <Button className="bg-[#8B1538] hover:bg-[#6d1029] h-10 px-6 text-sm rounded-lg">
+                    <Calendar className="w-4 h-4 ml-1.5" />
+                    احجز الآن
+                  </Button>
+                </Link>
+              ) : (
+                <Button className="h-10 px-6 text-sm rounded-lg" disabled>
+                  غير متاح
+                </Button>
+              )
+            ) : (
+              <a href={getLoginUrl()}>
+                <Button className="bg-[#8B1538] hover:bg-[#6d1029] h-10 px-6 text-sm rounded-lg">
+                  سجل للحجز
+                </Button>
+              </a>
+            )}
           </div>
 
-          {/* Booking Sidebar */}
-          <div className="lg:col-span-1">
-            <Card className="sticky top-4">
-              <CardContent className="p-6 space-y-6">
-                <div>
-                  <p className="text-sm text-muted-foreground mb-1">السعر</p>
-                  <div className="flex items-baseline gap-2">
-                    <span className="text-3xl font-bold text-primary">{service.pricePerDay}</span>
-                    <span className="text-muted-foreground">ر.س / يوم</span>
-                  </div>
-                  {service.pricePerHour && (
-                    <p className="text-sm text-muted-foreground mt-1">
-                      أو {service.pricePerHour} ر.س / ساعة
-                    </p>
-                  )}
-                </div>
-
-                {service.deposit && (
-                  <div className="bg-muted/50 p-3 rounded-lg">
-                    <p className="text-sm">
-                      <span className="font-medium">التأمين:</span>{' '}
-                      <span className="text-primary font-bold">{service.deposit} ر.س</span>
-                    </p>
-                  </div>
-                )}
-
-                <Separator />
-
-                {user ? (
-                  service.isAvailable ? (
-                    <Link href={`/booking/${service.id}`}>
-                      <Button className="w-full h-12 text-lg" size="lg">
-                        <Calendar className="w-5 h-5 ml-2" />
-                        احجز الآن
-                      </Button>
-                    </Link>
-                  ) : (
-                    <Button className="w-full h-12" size="lg" disabled>
-                      غير متاح حالياً
-                    </Button>
-                  )
-                ) : (
-                  <a href={getLoginUrl()}>
-                    <Button className="w-full h-12 text-lg" size="lg">
-                      سجل دخولك للحجز
-                    </Button>
-                  </a>
-                )}
-
-                <div className="space-y-2 text-sm text-muted-foreground">
-                  <div className="flex items-center gap-2">
-                    <CheckCircle className="w-4 h-4 text-primary" />
-                    <span>تأكيد فوري</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <CheckCircle className="w-4 h-4 text-primary" />
-                    <span>إمكانية الإلغاء</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <CheckCircle className="w-4 h-4 text-primary" />
-                    <span>دفع آمن</span>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
+          {/* Trust Badges & Payment */}
+          <div className="flex items-center justify-between mt-2 pt-2 border-t border-gray-100">
+            <div className="flex items-center gap-3 text-[9px] text-green-600">
+              <span className="flex items-center gap-0.5">
+                <CheckCircle className="w-3 h-3" />
+                تأكيد فوري
+              </span>
+              <span className="flex items-center gap-0.5">
+                <CheckCircle className="w-3 h-3" />
+                إلغاء مجاني
+              </span>
+            </div>
+            <CompactPaymentBadge />
           </div>
         </div>
       </div>
     </div>
-    </>
   );
 }
