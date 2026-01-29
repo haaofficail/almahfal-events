@@ -40,10 +40,10 @@ function BottomNav() {
             return (
               <Link key={item.path} href={item.path}>
                 <div className="flex flex-col items-center -mt-6">
-                  <div className="w-14 h-14 rounded-full bg-[#8B1538] flex items-center justify-center shadow-lg">
+                  <div className="w-14 h-14 rounded-full bg-[#7B61FF] flex items-center justify-center shadow-lg">
                     <Icon className="w-7 h-7 text-white" />
                   </div>
-                  <span className="text-xs text-[#8B1538] font-medium mt-1">{item.label}</span>
+                  <span className="text-xs text-[#7B61FF] font-medium mt-1">{item.label}</span>
                 </div>
               </Link>
             );
@@ -52,8 +52,8 @@ function BottomNav() {
           return (
             <Link key={item.path} href={item.path}>
               <div className="flex flex-col items-center py-2 px-4">
-                <Icon className={`w-6 h-6 ${isActive ? 'text-[#8B1538]' : 'text-gray-400'}`} />
-                <span className={`text-xs mt-1 ${isActive ? 'text-[#8B1538] font-medium' : 'text-gray-400'}`}>
+                <Icon className={`w-6 h-6 ${isActive ? 'text-[#7B61FF]' : 'text-gray-400'}`} />
+                <span className={`text-xs mt-1 ${isActive ? 'text-[#7B61FF] font-medium' : 'text-gray-400'}`}>
                   {item.label}
                 </span>
               </div>
@@ -86,7 +86,7 @@ function StepIndicator({ currentStep, totalSteps }: { currentStep: number; total
           <div className={`
             w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium transition-all
             ${step < currentStep ? 'bg-green-500 text-white' : 
-              step === currentStep ? 'bg-[#8B1538] text-white ring-4 ring-[#8B1538]/20' : 
+              step === currentStep ? 'bg-[#7B61FF] text-white ring-4 ring-[#7B61FF]/20' : 
               'bg-gray-200 text-gray-500'}
           `}>
             {step < currentStep ? <Check className="w-4 h-4" /> : toArabicNumber(step)}
@@ -116,7 +116,7 @@ function CustomQuestion({ question, onEdit, onDelete }: { question: any; onEdit:
             <TypeIcon className="w-4 h-4 text-gray-400" />
             <span className="font-medium text-[#1A1A1A]">{question.label}:</span>
             {question.required && (
-              <span className="px-2 py-0.5 bg-[#8B1538]/10 text-[#8B1538] text-xs rounded-full">إجباري</span>
+              <span className="px-2 py-0.5 bg-[#7B61FF]/10 text-[#7B61FF] text-xs rounded-full">إجباري</span>
             )}
           </div>
           <p className="text-sm text-gray-500">{typeInfo?.label}</p>
@@ -148,7 +148,7 @@ function AddonItem({ addon, onEdit, onDelete }: { addon: any; onEdit: () => void
         )}
         <div className="flex-1">
           <h4 className="font-medium text-[#1A1A1A]">{addon.name}</h4>
-          <p className="text-sm text-[#8B1538]">
+          <p className="text-sm text-[#7B61FF]">
             {addon.price > 0 ? `${addon.price} ر.س` : 'مجاني'}
           </p>
           <div className="flex items-center gap-2 mt-1">
@@ -607,7 +607,7 @@ export default function VendorAddService() {
                 <button 
                   onClick={() => setShowAdvancedSettings(!showAdvancedSettings)}
                   className={`flex items-center justify-center gap-2 py-3 px-4 border rounded-xl transition-colors ${
-                    showAdvancedSettings ? 'border-[#8B1538] bg-[#8B1538]/5 text-[#8B1538]' : 'border-gray-200 hover:bg-gray-50'
+                    showAdvancedSettings ? 'border-[#7B61FF] bg-[#7B61FF]/5 text-[#7B61FF]' : 'border-gray-200 hover:bg-gray-50'
                   }`}
                 >
                   <Settings2 className="w-4 h-4" />
@@ -616,7 +616,7 @@ export default function VendorAddService() {
                 <button 
                   onClick={() => setShowDiscountSettings(!showDiscountSettings)}
                   className={`flex items-center justify-center gap-2 py-3 px-4 border rounded-xl transition-colors ${
-                    showDiscountSettings ? 'border-[#8B1538] bg-[#8B1538]/5 text-[#8B1538]' : 'border-gray-200 hover:bg-gray-50'
+                    showDiscountSettings ? 'border-[#7B61FF] bg-[#7B61FF]/5 text-[#7B61FF]' : 'border-gray-200 hover:bg-gray-50'
                   }`}
                 >
                   <Percent className="w-4 h-4" />
@@ -627,10 +627,10 @@ export default function VendorAddService() {
 
             {/* الإعدادات المتقدمة */}
             {showAdvancedSettings && (
-              <section className="bg-white rounded-2xl p-5 shadow-sm border-2 border-[#8B1538]/20">
+              <section className="bg-white rounded-2xl p-5 shadow-sm border-2 border-[#7B61FF]/20">
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="font-bold text-[#1A1A1A] flex items-center gap-2">
-                    <Settings2 className="w-5 h-5 text-[#8B1538]" />
+                    <Settings2 className="w-5 h-5 text-[#7B61FF]" />
                     إعدادات متقدمة
                   </h3>
                   <button onClick={() => setShowAdvancedSettings(false)}>
@@ -670,7 +670,7 @@ export default function VendorAddService() {
                           }))}
                           className={`flex-1 py-2 px-4 rounded-lg border ${
                             formData.advancedSettings.deposit.type === 'percentage' 
-                              ? 'border-[#8B1538] bg-[#8B1538]/10 text-[#8B1538]' 
+                              ? 'border-[#7B61FF] bg-[#7B61FF]/10 text-[#7B61FF]' 
                               : 'border-gray-200'
                           }`}
                         >
@@ -686,7 +686,7 @@ export default function VendorAddService() {
                           }))}
                           className={`flex-1 py-2 px-4 rounded-lg border ${
                             formData.advancedSettings.deposit.type === 'fixed' 
-                              ? 'border-[#8B1538] bg-[#8B1538]/10 text-[#8B1538]' 
+                              ? 'border-[#7B61FF] bg-[#7B61FF]/10 text-[#7B61FF]' 
                               : 'border-gray-200'
                           }`}
                         >
@@ -772,7 +772,7 @@ export default function VendorAddService() {
                           }))}
                           className={`flex flex-col items-center gap-1 py-3 px-2 rounded-xl border transition-colors ${
                             formData.advancedSettings.visibility === option.value
-                              ? 'border-[#8B1538] bg-[#8B1538]/10 text-[#8B1538]'
+                              ? 'border-[#7B61FF] bg-[#7B61FF]/10 text-[#7B61FF]'
                               : 'border-gray-200 hover:bg-gray-50'
                           }`}
                         >
@@ -870,7 +870,7 @@ export default function VendorAddService() {
 
               {/* نموذج إضافة جديدة */}
               {showAddonForm ? (
-                <div className="bg-white rounded-xl p-4 border-2 border-[#8B1538]/20">
+                <div className="bg-white rounded-xl p-4 border-2 border-[#7B61FF]/20">
                   <h4 className="font-medium text-[#1A1A1A] mb-3">إضافة جديدة</h4>
                   <div className="space-y-3">
                     <Input
@@ -922,7 +922,7 @@ export default function VendorAddService() {
                       ) : (
                         <button
                           onClick={() => addonImageRef.current?.click()}
-                          className="w-20 h-20 rounded-lg border-2 border-dashed border-gray-200 flex flex-col items-center justify-center hover:border-[#8B1538] transition-colors"
+                          className="w-20 h-20 rounded-lg border-2 border-dashed border-gray-200 flex flex-col items-center justify-center hover:border-[#7B61FF] transition-colors"
                         >
                           <ImageIcon className="w-6 h-6 text-gray-400" />
                           <span className="text-xs text-gray-400 mt-1">رفع</span>
@@ -940,7 +940,7 @@ export default function VendorAddService() {
                     </div>
 
                     <div className="flex gap-2">
-                      <Button onClick={addAddon} className="flex-1 bg-[#8B1538] hover:bg-[#6B1028] rounded-xl">
+                      <Button onClick={addAddon} className="flex-1 bg-[#7B61FF] hover:bg-[#5B41DF] rounded-xl">
                         إضافة
                       </Button>
                       <Button 
@@ -959,7 +959,7 @@ export default function VendorAddService() {
               ) : (
                 <div 
                   onClick={() => setShowAddonForm(true)}
-                  className="bg-white rounded-xl p-6 border-2 border-dashed border-gray-200 text-center cursor-pointer hover:border-[#8B1538] transition-colors"
+                  className="bg-white rounded-xl p-6 border-2 border-dashed border-gray-200 text-center cursor-pointer hover:border-[#7B61FF] transition-colors"
                 >
                   <div className="w-12 h-12 rounded-full bg-gray-100 flex items-center justify-center mx-auto mb-3">
                     <Plus className="w-6 h-6 text-gray-400" />
@@ -1010,7 +1010,7 @@ export default function VendorAddService() {
                       <X className="w-4 h-4" />
                     </button>
                     {index === 0 && (
-                      <span className="absolute bottom-1 right-1 text-xs bg-[#8B1538] text-white px-2 py-0.5 rounded">
+                      <span className="absolute bottom-1 right-1 text-xs bg-[#7B61FF] text-white px-2 py-0.5 rounded">
                         رئيسية
                       </span>
                     )}
@@ -1020,7 +1020,7 @@ export default function VendorAddService() {
                 {/* زر إضافة صورة */}
                 <div 
                   onClick={() => fileInputRef.current?.click()}
-                  className="w-24 h-24 rounded-xl bg-white border-2 border-dashed border-gray-200 flex flex-col items-center justify-center flex-shrink-0 cursor-pointer hover:border-[#8B1538] transition-colors"
+                  className="w-24 h-24 rounded-xl bg-white border-2 border-dashed border-gray-200 flex flex-col items-center justify-center flex-shrink-0 cursor-pointer hover:border-[#7B61FF] transition-colors"
                 >
                   <Plus className="w-6 h-6 text-gray-400" />
                   <span className="text-xs text-gray-400 mt-1">إضافة المزيد</span>
@@ -1052,7 +1052,7 @@ export default function VendorAddService() {
               {/* حالة التحميل */}
               {providersLoading ? (
                 <div className="text-center py-8">
-                  <div className="animate-spin h-8 w-8 border-4 border-[#8B1538] border-t-transparent rounded-full mx-auto"></div>
+                  <div className="animate-spin h-8 w-8 border-4 border-[#7B61FF] border-t-transparent rounded-full mx-auto"></div>
                   <p className="mt-4 text-gray-500">جاري تحميل مقدمي الخدمة...</p>
                 </div>
               ) : availableProviders.length === 0 ? (
@@ -1063,7 +1063,7 @@ export default function VendorAddService() {
                   <h3 className="font-medium text-gray-900 mb-2">لا يوجد مقدمي خدمة</h3>
                   <p className="text-sm text-gray-500 mb-4">أضف مقدمي خدمة لربطهم بالخدمات ومنع التدبيل</p>
                   <Link href="/vendor/providers">
-                    <Button className="bg-[#8B1538] hover:bg-[#6B1028]">
+                    <Button className="bg-[#7B61FF] hover:bg-[#5B41DF]">
                       <Plus className="w-4 h-4 ml-1" />
                       إضافة مقدم خدمة
                     </Button>
@@ -1089,7 +1089,7 @@ export default function VendorAddService() {
                           onClick={() => toggleProvider(provider.id)}
                           className={`
                             p-4 rounded-xl border-2 text-right transition-all relative overflow-hidden
-                            ${isSelected ? 'border-[#8B1538] bg-[#8B1538]/5' : 'border-gray-200 hover:border-gray-300'}
+                            ${isSelected ? 'border-[#7B61FF] bg-[#7B61FF]/5' : 'border-gray-200 hover:border-gray-300'}
                           `}
                         >
                           <div 
@@ -1110,7 +1110,7 @@ export default function VendorAddService() {
                               )}
                             </div>
                             {isSelected && (
-                              <div className="w-6 h-6 rounded-full bg-[#8B1538] flex items-center justify-center">
+                              <div className="w-6 h-6 rounded-full bg-[#7B61FF] flex items-center justify-center">
                                 <Check className="w-4 h-4 text-white" />
                               </div>
                             )}
@@ -1189,7 +1189,7 @@ export default function VendorAddService() {
                 </div>
 
                 {/* تخصيص عدد الحجوزات المتزامنة */}
-                <div className="bg-white rounded-xl p-4 border-r-4 border-[#8B1538]">
+                <div className="bg-white rounded-xl p-4 border-r-4 border-[#7B61FF]">
                   <div className="flex items-center justify-between mb-2">
                     <div>
                       <p className="font-medium text-[#1A1A1A]">تخصيص عدد الحجوزات المسموح بها في نفس الوقت</p>
@@ -1294,8 +1294,8 @@ export default function VendorAddService() {
             </section>
 
             {/* ملخص الخدمة */}
-            <section className="bg-[#8B1538]/5 rounded-2xl p-5 border border-[#8B1538]/20">
-              <h3 className="font-bold text-[#8B1538] mb-4">ملخص الخدمة</h3>
+            <section className="bg-[#7B61FF]/5 rounded-2xl p-5 border border-[#7B61FF]/20">
+              <h3 className="font-bold text-[#7B61FF] mb-4">ملخص الخدمة</h3>
               <div className="space-y-2 text-sm">
                 <div className="flex justify-between">
                   <span className="text-gray-600">اسم الخدمة:</span>
@@ -1363,7 +1363,7 @@ export default function VendorAddService() {
                           className="flex flex-col items-center gap-3 p-6 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors"
                         >
                           <div className="w-12 h-12 rounded-full bg-white flex items-center justify-center shadow-sm">
-                            <TypeIcon className="w-6 h-6 text-[#8B1538]" />
+                            <TypeIcon className="w-6 h-6 text-[#7B61FF]" />
                           </div>
                           <span className="text-sm text-[#1A1A1A] text-center">{type.label}</span>
                         </button>

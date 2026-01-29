@@ -49,10 +49,10 @@ function BottomNav() {
             return (
               <Link key={item.path} href={item.path}>
                 <div className="flex flex-col items-center -mt-6">
-                  <div className="w-14 h-14 rounded-full bg-[#8B1538] flex items-center justify-center shadow-lg">
+                  <div className="w-14 h-14 rounded-full bg-[#7B61FF] flex items-center justify-center shadow-lg">
                     <Icon className="w-7 h-7 text-white" />
                   </div>
-                  <span className="text-xs text-[#8B1538] font-medium mt-1">{item.label}</span>
+                  <span className="text-xs text-[#7B61FF] font-medium mt-1">{item.label}</span>
                 </div>
               </Link>
             );
@@ -61,8 +61,8 @@ function BottomNav() {
           return (
             <Link key={item.path} href={item.path}>
               <div className="flex flex-col items-center py-2 px-4">
-                <Icon className={`w-6 h-6 ${isActive ? 'text-[#8B1538]' : 'text-gray-400'}`} />
-                <span className={`text-xs mt-1 ${isActive ? 'text-[#8B1538] font-medium' : 'text-gray-400'}`}>
+                <Icon className={`w-6 h-6 ${isActive ? 'text-[#7B61FF]' : 'text-gray-400'}`} />
+                <span className={`text-xs mt-1 ${isActive ? 'text-[#7B61FF] font-medium' : 'text-gray-400'}`}>
                   {item.label}
                 </span>
               </div>
@@ -119,18 +119,18 @@ function OfferCard({ offer, onDelete, onEdit }: {
   return (
     <div className="bg-white rounded-2xl shadow-sm overflow-hidden border border-gray-100">
       {/* صورة العرض */}
-      <div className="h-32 bg-gradient-to-br from-[#8B1538]/10 to-[#8B1538]/5 relative overflow-hidden">
+      <div className="h-32 bg-gradient-to-br from-[#7B61FF]/10 to-[#7B61FF]/5 relative overflow-hidden">
         {offer.imageUrl ? (
           <img src={offer.imageUrl} alt={offer.title} className="w-full h-full object-cover" />
         ) : (
           <div className="w-full h-full flex items-center justify-center">
-            <Gift className="w-12 h-12 text-[#8B1538]/30" />
+            <Gift className="w-12 h-12 text-[#7B61FF]/30" />
           </div>
         )}
         
         {/* شارة الخصم */}
         {offer.discountPercent && (
-          <div className="absolute top-3 right-3 bg-[#8B1538] text-white px-3 py-1 rounded-full text-sm font-bold flex items-center gap-1">
+          <div className="absolute top-3 right-3 bg-[#7B61FF] text-white px-3 py-1 rounded-full text-sm font-bold flex items-center gap-1">
             <Percent className="w-3.5 h-3.5" />
             {toArabicNumber(offer.discountPercent)}%
           </div>
@@ -153,7 +153,7 @@ function OfferCard({ offer, onDelete, onEdit }: {
         
         {/* الأسعار */}
         <div className="flex items-center gap-3 mb-3">
-          <span className="text-xl font-bold text-[#8B1538]">
+          <span className="text-xl font-bold text-[#7B61FF]">
             {toArabicNumber(parseFloat(offer.discountedPrice || 0))} ر.س
           </span>
           {offer.originalPrice && (
@@ -362,7 +362,7 @@ export default function VendorOffersNew() {
                 onClick={() => setFilter(item.key as any)}
                 className={`px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all ${
                   filter === item.key 
-                    ? 'bg-[#8B1538] text-white' 
+                    ? 'bg-[#7B61FF] text-white' 
                     : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
                 }`}
               >
@@ -380,7 +380,7 @@ export default function VendorOffersNew() {
         {/* زر إضافة عرض */}
         <Button 
           onClick={() => setShowAddOffer(true)}
-          className="w-full bg-[#8B1538] hover:bg-[#6B0F2B] rounded-xl py-6 mb-6"
+          className="w-full bg-[#7B61FF] hover:bg-[#5B41DF] rounded-xl py-6 mb-6"
         >
           <Plus className="w-5 h-5 ml-2" />
           إنشاء عرض جديد
@@ -389,7 +389,7 @@ export default function VendorOffersNew() {
         {/* قائمة العروض */}
         {isLoading ? (
           <div className="flex items-center justify-center py-12">
-            <Loader2 className="w-8 h-8 animate-spin text-[#8B1538]" />
+            <Loader2 className="w-8 h-8 animate-spin text-[#7B61FF]" />
           </div>
         ) : filteredOffers.length > 0 ? (
           <div className="space-y-4">
@@ -421,7 +421,7 @@ export default function VendorOffersNew() {
         <DialogContent className="sm:max-w-md" dir="rtl">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              <Gift className="w-5 h-5 text-[#8B1538]" />
+              <Gift className="w-5 h-5 text-[#7B61FF]" />
               إنشاء عرض جديد
             </DialogTitle>
             <DialogDescription>
@@ -503,7 +503,7 @@ export default function VendorOffersNew() {
             <Button 
               onClick={handleCreateOffer}
               disabled={createOffer.isPending}
-              className="bg-[#8B1538] hover:bg-[#6B0F2B]"
+              className="bg-[#7B61FF] hover:bg-[#5B41DF]"
             >
               {createOffer.isPending ? (
                 <Loader2 className="w-4 h-4 animate-spin ml-2" />

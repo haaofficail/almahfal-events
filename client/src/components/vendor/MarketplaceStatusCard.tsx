@@ -55,7 +55,7 @@ export function MarketplaceStatusCard() {
     <div className={`rounded-2xl p-5 shadow-sm border ${getStatusColor()}`}>
       <div className="flex items-start gap-4">
         <div className={`w-12 h-12 rounded-xl ${getIconBgColor()} flex items-center justify-center flex-shrink-0`}>
-          <Store className="w-6 h-6 text-[#8B1538]" />
+          <Store className="w-6 h-6 text-[#7B61FF]" />
         </div>
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 mb-2">
@@ -83,7 +83,7 @@ export function MarketplaceStatusCard() {
           {/* رسالة الترقية */}
           {status.hasActiveSubscription && !status.planAllowsMarketplace && (
             <div className="mt-3">
-              <button className="text-sm text-[#8B1538] font-medium hover:underline">
+              <button className="text-sm text-[#7B61FF] font-medium hover:underline">
                 ترقية الاشتراك للظهور في السوق
               </button>
             </div>

@@ -40,7 +40,7 @@ function BottomNav() {
             return (
               <Link key={item.path} href={item.path}>
                 <div className="flex flex-col items-center -mt-5">
-                  <div className="w-14 h-14 rounded-full bg-[#8B1538] flex items-center justify-center shadow-lg">
+                  <div className="w-14 h-14 rounded-full bg-[#7B61FF] flex items-center justify-center shadow-lg">
                     <Icon className="w-7 h-7 text-white" />
                   </div>
                   <span className="text-xs text-gray-500 mt-1">{item.label}</span>
@@ -52,8 +52,8 @@ function BottomNav() {
           return (
             <Link key={item.path} href={item.path}>
               <div className="flex flex-col items-center py-1">
-                <Icon className={`w-6 h-6 ${isActive ? "text-[#8B1538]" : "text-gray-400"}`} />
-                <span className={`text-xs mt-1 ${isActive ? "text-[#8B1538] font-medium" : "text-gray-400"}`}>
+                <Icon className={`w-6 h-6 ${isActive ? "text-[#7B61FF]" : "text-gray-400"}`} />
+                <span className={`text-xs mt-1 ${isActive ? "text-[#7B61FF] font-medium" : "text-gray-400"}`}>
                   {item.label}
                 </span>
               </div>
@@ -193,7 +193,7 @@ export default function VendorWallet() {
                   رجوع
                 </button>
               </Link>
-              <span className="text-sm font-bold text-[#8B1538]">المحفظة</span>
+              <span className="text-sm font-bold text-[#7B61FF]">المحفظة</span>
               <div className="w-16" />
             </div>
           </div>
@@ -222,7 +222,7 @@ export default function VendorWallet() {
                 رجوع
               </button>
             </Link>
-            <span className="text-sm font-bold text-[#8B1538]">المحفظة</span>
+            <span className="text-sm font-bold text-[#7B61FF]">المحفظة</span>
             <div className="w-16" />
           </div>
         </div>
@@ -230,7 +230,7 @@ export default function VendorWallet() {
 
       <div className="container pt-20 pb-24 px-4 space-y-6">
         {/* بطاقة الرصيد الرئيسية */}
-        <Card className="bg-gradient-to-br from-[#8B1538] to-[#6B0F2B] text-white border-0 overflow-hidden relative">
+        <Card className="bg-gradient-to-br from-[#7B61FF] to-[#5B41DF] text-white border-0 overflow-hidden relative">
           <div className="absolute top-0 left-0 w-full h-full opacity-10">
             <div className="absolute top-4 left-4 w-32 h-32 rounded-full bg-white/20" />
             <div className="absolute bottom-4 right-4 w-24 h-24 rounded-full bg-white/20" />
@@ -269,7 +269,7 @@ export default function VendorWallet() {
         <div className="grid grid-cols-2 gap-4">
           <Dialog open={isWithdrawOpen} onOpenChange={setIsWithdrawOpen}>
             <DialogTrigger asChild>
-              <Button className="h-14 bg-[#8B1538] hover:bg-[#6B0F2B] rounded-xl">
+              <Button className="h-14 bg-[#7B61FF] hover:bg-[#5B41DF] rounded-xl">
                 <Banknote className="w-5 h-5 ml-2" />
                 طلب سحب
               </Button>
@@ -299,7 +299,7 @@ export default function VendorWallet() {
                   </p>
                 </div>
                 <Button 
-                  className="w-full bg-[#8B1538] hover:bg-[#6B0F2B]"
+                  className="w-full bg-[#7B61FF] hover:bg-[#5B41DF]"
                   onClick={handleWithdraw}
                   disabled={withdrawMutation.isPending}
                 >
@@ -358,7 +358,7 @@ export default function VendorWallet() {
                   />
                 </div>
                 <Button 
-                  className="w-full bg-[#8B1538] hover:bg-[#6B0F2B]"
+                  className="w-full bg-[#7B61FF] hover:bg-[#5B41DF]"
                   onClick={handleUpdateBank}
                   disabled={updateBankMutation.isPending}
                 >
@@ -373,7 +373,7 @@ export default function VendorWallet() {
         <Card className="border-0 shadow-sm">
           <CardHeader className="pb-3">
             <CardTitle className="text-lg flex items-center gap-2">
-              <Clock className="w-5 h-5 text-[#8B1538]" />
+              <Clock className="w-5 h-5 text-[#7B61FF]" />
               المعاملات الأخيرة
             </CardTitle>
           </CardHeader>

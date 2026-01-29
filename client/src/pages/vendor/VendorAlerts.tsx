@@ -41,10 +41,10 @@ function BottomNav() {
             return (
               <Link key={item.path} href={item.path}>
                 <div className="flex flex-col items-center -mt-6">
-                  <div className="w-14 h-14 rounded-full bg-[#8B1538] flex items-center justify-center shadow-lg">
+                  <div className="w-14 h-14 rounded-full bg-[#7B61FF] flex items-center justify-center shadow-lg">
                     <Icon className="w-7 h-7 text-white" />
                   </div>
-                  <span className="text-xs text-[#8B1538] font-medium mt-1">{item.label}</span>
+                  <span className="text-xs text-[#7B61FF] font-medium mt-1">{item.label}</span>
                 </div>
               </Link>
             );
@@ -53,8 +53,8 @@ function BottomNav() {
           return (
             <Link key={item.path} href={item.path}>
               <div className="flex flex-col items-center py-2 px-4">
-                <Icon className={`w-6 h-6 ${isActive ? 'text-[#8B1538]' : 'text-gray-400'}`} />
-                <span className={`text-xs mt-1 ${isActive ? 'text-[#8B1538] font-medium' : 'text-gray-400'}`}>
+                <Icon className={`w-6 h-6 ${isActive ? 'text-[#7B61FF]' : 'text-gray-400'}`} />
+                <span className={`text-xs mt-1 ${isActive ? 'text-[#7B61FF] font-medium' : 'text-gray-400'}`}>
                   {item.label}
                 </span>
               </div>
@@ -128,7 +128,7 @@ function AlertCard({ alert }: { alert: any }) {
                 <ul className="space-y-1">
                   {alert.suggestions.slice(0, 3).map((suggestion: string, index: number) => (
                     <li key={index} className="text-xs text-gray-600 flex items-start gap-2">
-                      <span className="text-[#8B1538]">•</span>
+                      <span className="text-[#7B61FF]">•</span>
                       {suggestion}
                     </li>
                   ))}
@@ -250,7 +250,7 @@ function PatternsAnalysis() {
     <Card className="mb-6 border-0 shadow-sm">
       <CardHeader className="pb-2">
         <CardTitle className="text-lg flex items-center gap-2">
-          <BarChart3 className="w-5 h-5 text-[#8B1538]" />
+          <BarChart3 className="w-5 h-5 text-[#7B61FF]" />
           تحليل أنماط الحجز
         </CardTitle>
       </CardHeader>
@@ -260,7 +260,7 @@ function PatternsAnalysis() {
             <h4 className="text-sm font-medium text-gray-700 mb-2">أيام الذروة</h4>
             <div className="flex flex-wrap gap-2">
               {patterns.peakDays.map((day, index) => (
-                <Badge key={index} variant="secondary" className="bg-[#8B1538]/10 text-[#8B1538]">
+                <Badge key={index} variant="secondary" className="bg-[#7B61FF]/10 text-[#7B61FF]">
                   {day}
                 </Badge>
               ))}
@@ -284,7 +284,7 @@ function PatternsAnalysis() {
         {patterns.averageLeadTime > 0 && (
           <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
             <span className="text-sm text-gray-600">متوسط وقت الحجز المسبق</span>
-            <span className="font-bold text-[#8B1538]">
+            <span className="font-bold text-[#7B61FF]">
               {toArabicNumber(Math.round(patterns.averageLeadTime))} يوم
             </span>
           </div>
@@ -356,7 +356,7 @@ export default function VendorAlerts() {
         {/* التنبيهات */}
         {isLoading ? (
           <div className="flex items-center justify-center py-12">
-            <Loader2 className="w-8 h-8 animate-spin text-[#8B1538]" />
+            <Loader2 className="w-8 h-8 animate-spin text-[#7B61FF]" />
           </div>
         ) : alerts && alerts.length > 0 ? (
           <div className="space-y-6">

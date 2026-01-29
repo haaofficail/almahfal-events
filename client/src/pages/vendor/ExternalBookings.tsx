@@ -43,10 +43,10 @@ function BottomNav() {
             return (
               <Link key={item.path} href={item.path}>
                 <div className="flex flex-col items-center -mt-6">
-                  <div className="w-14 h-14 rounded-full bg-[#8B1538] flex items-center justify-center shadow-lg">
+                  <div className="w-14 h-14 rounded-full bg-[#7B61FF] flex items-center justify-center shadow-lg">
                     <Icon className="w-7 h-7 text-white" />
                   </div>
-                  <span className="text-xs text-[#8B1538] font-medium mt-1">{item.label}</span>
+                  <span className="text-xs text-[#7B61FF] font-medium mt-1">{item.label}</span>
                 </div>
               </Link>
             );
@@ -55,8 +55,8 @@ function BottomNav() {
           return (
             <Link key={item.path} href={item.path}>
               <div className="flex flex-col items-center py-2 px-4">
-                <Icon className={`w-6 h-6 ${isActive ? 'text-[#8B1538]' : 'text-gray-400'}`} />
-                <span className={`text-xs mt-1 ${isActive ? 'text-[#8B1538] font-medium' : 'text-gray-400'}`}>
+                <Icon className={`w-6 h-6 ${isActive ? 'text-[#7B61FF]' : 'text-gray-400'}`} />
+                <span className={`text-xs mt-1 ${isActive ? 'text-[#7B61FF] font-medium' : 'text-gray-400'}`}>
                   {item.label}
                 </span>
               </div>
@@ -182,7 +182,7 @@ export default function ExternalBookings() {
   if (isLoading) {
     return (
       <div className="min-h-screen bg-gray-50 pb-20" dir="rtl">
-        <div className="bg-gradient-to-l from-[#8B1538] to-[#6d1029] text-white p-6">
+        <div className="bg-gradient-to-l from-[#7B61FF] to-[#5B41DF] text-white p-6">
           <Skeleton className="h-8 w-48 bg-white/20" />
         </div>
         <div className="container py-6 space-y-4">
@@ -198,7 +198,7 @@ export default function ExternalBookings() {
   return (
     <div className="min-h-screen bg-gray-50 pb-20" dir="rtl">
       {/* Header */}
-      <div className="bg-gradient-to-l from-[#8B1538] to-[#6d1029] text-white p-6">
+      <div className="bg-gradient-to-l from-[#7B61FF] to-[#5B41DF] text-white p-6">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             <Link href="/vendor/bookings">
@@ -425,7 +425,7 @@ export default function ExternalBookings() {
         <div className="grid grid-cols-4 gap-3 mb-6">
           <Card>
             <CardContent className="pt-4 text-center">
-              <p className="text-2xl font-bold text-[#8B1538]">
+              <p className="text-2xl font-bold text-[#7B61FF]">
                 {toArabicNumber(bookings?.bookings?.filter((b: any) => b.status === "pending").length || 0)}
               </p>
               <p className="text-xs text-muted-foreground">قيد الانتظار</p>
@@ -506,7 +506,7 @@ export default function ExternalBookings() {
                     <div className="flex gap-2 pt-3 border-t">
                       <Button 
                         size="sm" 
-                        className="flex-1 bg-[#8B1538] hover:bg-[#6d1029]"
+                        className="flex-1 bg-[#7B61FF] hover:bg-[#5B41DF]"
                         onClick={() => updateStatus.mutate({ id: booking.id, status: "confirmed" })}
                       >
                         <CheckCircle2 className="h-4 w-4 ml-1" />

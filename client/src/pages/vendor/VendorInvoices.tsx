@@ -33,10 +33,10 @@ function BottomNav() {
             return (
               <Link key={item.path} href={item.path}>
                 <div className="flex flex-col items-center -mt-6">
-                  <div className="w-14 h-14 rounded-full bg-[#8B1538] flex items-center justify-center shadow-lg">
+                  <div className="w-14 h-14 rounded-full bg-[#7B61FF] flex items-center justify-center shadow-lg">
                     <Icon className="w-7 h-7 text-white" />
                   </div>
-                  <span className="text-xs text-[#8B1538] font-medium mt-1">{item.label}</span>
+                  <span className="text-xs text-[#7B61FF] font-medium mt-1">{item.label}</span>
                 </div>
               </Link>
             );
@@ -45,8 +45,8 @@ function BottomNav() {
           return (
             <Link key={item.path} href={item.path}>
               <div className="flex flex-col items-center py-2 px-4">
-                <Icon className={`w-6 h-6 ${isActive ? 'text-[#8B1538]' : 'text-gray-400'}`} />
-                <span className={`text-xs mt-1 ${isActive ? 'text-[#8B1538] font-medium' : 'text-gray-400'}`}>
+                <Icon className={`w-6 h-6 ${isActive ? 'text-[#7B61FF]' : 'text-gray-400'}`} />
+                <span className={`text-xs mt-1 ${isActive ? 'text-[#7B61FF] font-medium' : 'text-gray-400'}`}>
                   {item.label}
                 </span>
               </div>
@@ -76,7 +76,7 @@ function InvoiceCard({ invoice }: { invoice: any }) {
         <div className="flex items-start justify-between mb-3">
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <Receipt className="w-5 h-5 text-[#8B1538]" />
+              <Receipt className="w-5 h-5 text-[#7B61FF]" />
               <span className="font-bold text-[#1A1A1A]">فاتورة #{toArabicNumber(invoice.id)}</span>
             </div>
             <p className="text-sm text-gray-500">{invoice.customerName}</p>
@@ -97,7 +97,7 @@ function InvoiceCard({ invoice }: { invoice: any }) {
           </div>
           <div className="flex items-center justify-between pt-2 border-t border-gray-200">
             <span className="text-sm text-gray-500">المبلغ الإجمالي</span>
-            <span className="font-bold text-lg text-[#8B1538]">{toArabicNumber(invoice.amount)} ر.س</span>
+            <span className="font-bold text-lg text-[#7B61FF]">{toArabicNumber(invoice.amount)} ر.س</span>
           </div>
         </div>
         
@@ -161,7 +161,7 @@ export default function VendorInvoices() {
             <Button 
               onClick={() => setShowCreateInvoice(true)}
               size="sm" 
-              className="bg-[#8B1538] hover:bg-[#6B0F2B] rounded-xl"
+              className="bg-[#7B61FF] hover:bg-[#5B41DF] rounded-xl"
             >
               <Plus className="w-4 h-4 ml-1" />
               فاتورة جديدة
@@ -188,7 +188,7 @@ export default function VendorInvoices() {
                 className={`
                   px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all
                   ${selectedStatus === status.id 
-                    ? 'bg-[#8B1538] text-white' 
+                    ? 'bg-[#7B61FF] text-white' 
                     : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}
                 `}
               >
@@ -211,7 +211,7 @@ export default function VendorInvoices() {
             <div className="text-xs text-gray-500">معلق</div>
           </div>
           <div className="bg-white rounded-xl p-3 text-center shadow-sm">
-            <div className="text-xl font-bold text-[#8B1538]">{toArabicNumber(stats.count)}</div>
+            <div className="text-xl font-bold text-[#7B61FF]">{toArabicNumber(stats.count)}</div>
             <div className="text-xs text-gray-500">عدد الفواتير</div>
           </div>
         </div>
@@ -264,7 +264,7 @@ export default function VendorInvoices() {
                 <Input placeholder="ملاحظات إضافية (اختياري)" className="rounded-xl" />
               </div>
               
-              <Button className="w-full bg-[#8B1538] hover:bg-[#6B0F2B] rounded-xl py-6 mt-4">
+              <Button className="w-full bg-[#7B61FF] hover:bg-[#5B41DF] rounded-xl py-6 mt-4">
                 إنشاء الفاتورة
               </Button>
             </div>

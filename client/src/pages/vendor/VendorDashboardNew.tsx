@@ -37,10 +37,10 @@ function BottomNav() {
             return (
               <Link key={item.path} href={item.path}>
                 <div className="flex flex-col items-center -mt-8">
-                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#8B1538] to-[#5C0D25] flex items-center justify-center shadow-xl shadow-[#8B1538]/30 rotate-45">
+                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#FF5F6D] via-[#C471ED] to-[#7B61FF] flex items-center justify-center shadow-xl shadow-[#7B61FF]/30 rotate-45">
                     <Icon className="w-7 h-7 text-white -rotate-45" />
                   </div>
-                  <span className="text-xs text-[#8B1538] font-bold mt-2">{item.label}</span>
+                  <span className="text-xs text-[#7B61FF] font-bold mt-2">{item.label}</span>
                 </div>
               </Link>
             );
@@ -48,9 +48,9 @@ function BottomNav() {
           
           return (
             <Link key={item.path} href={item.path}>
-              <div className={`flex flex-col items-center py-2 px-5 rounded-xl transition-all ${isActive ? 'bg-[#8B1538]/5' : ''}`}>
-                <Icon className={`w-6 h-6 transition-colors ${isActive ? 'text-[#8B1538]' : 'text-gray-400'}`} />
-                <span className={`text-xs mt-1 transition-colors ${isActive ? 'text-[#8B1538] font-semibold' : 'text-gray-400'}`}>
+              <div className={`flex flex-col items-center py-2 px-5 rounded-xl transition-all ${isActive ? 'bg-[#7B61FF]/5' : ''}`}>
+                <Icon className={`w-6 h-6 transition-colors ${isActive ? 'text-[#7B61FF]' : 'text-gray-400'}`} />
+                <span className={`text-xs mt-1 transition-colors ${isActive ? 'text-[#7B61FF] font-semibold' : 'text-gray-400'}`}>
                   {item.label}
                 </span>
               </div>
@@ -134,7 +134,7 @@ function EnhancedBookingCard({ booking }: { booking: any }) {
   
   return (
     <Link href={`/vendor/bookings/${booking.id}`}>
-      <div className="group bg-white rounded-2xl p-4 shadow-sm hover:shadow-lg transition-all duration-300 border border-gray-50 hover:border-[#8B1538]/20">
+      <div className="group bg-white rounded-2xl p-4 shadow-sm hover:shadow-lg transition-all duration-300 border border-gray-50 hover:border-[#7B61FF]/20">
         <div className="flex items-center gap-4">
           {/* أيقونة الحالة */}
           <div className={`w-14 h-14 rounded-2xl ${status.bg} flex items-center justify-center flex-shrink-0`}>
@@ -157,14 +157,14 @@ function EnhancedBookingCard({ booking }: { booking: any }) {
                 <Calendar className="w-4 h-4" />
                 <span>{formatDate(booking.startDate || booking.createdAt)}</span>
               </div>
-              <div className="font-bold text-[#8B1538] text-lg">
+              <div className="font-bold text-[#7B61FF] text-lg">
                 {toArabicNumber(parseFloat(booking.totalPrice || '0'))} <span className="text-xs font-normal">ر.س</span>
               </div>
             </div>
           </div>
           
           {/* سهم */}
-          <ChevronLeft className="w-5 h-5 text-gray-300 group-hover:text-[#8B1538] transition-colors flex-shrink-0" />
+          <ChevronLeft className="w-5 h-5 text-gray-300 group-hover:text-[#7B61FF] transition-colors flex-shrink-0" />
         </div>
       </div>
     </Link>
@@ -181,7 +181,7 @@ function QuickAction({ href, icon: Icon, label, description, color }: {
 }) {
   return (
     <Link href={href}>
-      <div className="group bg-white rounded-2xl p-4 shadow-sm hover:shadow-lg transition-all duration-300 border border-gray-50 hover:border-[#8B1538]/20">
+      <div className="group bg-white rounded-2xl p-4 shadow-sm hover:shadow-lg transition-all duration-300 border border-gray-50 hover:border-[#7B61FF]/20">
         <div className={`w-12 h-12 rounded-2xl ${color} flex items-center justify-center mb-3 group-hover:scale-110 transition-transform`}>
           <Icon className="w-6 h-6 text-white" />
         </div>
@@ -231,7 +231,7 @@ export default function VendorDashboardNew() {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[#FAFAFA] to-[#F0F0F0]">
         <div className="text-center">
-          <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#8B1538] to-[#5C0D25] flex items-center justify-center mx-auto mb-4 animate-pulse">
+          <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#FF5F6D] via-[#C471ED] to-[#7B61FF] flex items-center justify-center mx-auto mb-4 animate-pulse">
             <Sparkles className="w-8 h-8 text-white" />
           </div>
           <p className="text-gray-500">جاري التحميل...</p>
@@ -261,7 +261,7 @@ export default function VendorDashboardNew() {
       {/* Header الفاخر */}
       <header className="relative overflow-hidden">
         {/* خلفية متدرجة */}
-        <div className="absolute inset-0 bg-gradient-to-br from-[#8B1538] via-[#6B1030] to-[#4A0B22]" />
+        <div className="absolute inset-0 bg-gradient-to-br from-[#7B61FF] via-[#6B1030] to-[#3B21BF]" />
         <div className="absolute inset-0 opacity-30" style={{ backgroundImage: 'radial-gradient(circle at 20% 80%, rgba(255,255,255,0.1) 0%, transparent 50%), radial-gradient(circle at 80% 20%, rgba(255,255,255,0.05) 0%, transparent 50%)' }} />
         
         <div className="relative z-10 px-5 pt-6 pb-8">
@@ -305,7 +305,7 @@ export default function VendorDashboardNew() {
                 onClick={() => setActiveTab(tab.id as any)}
                 className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-xl text-sm font-semibold transition-all ${
                   activeTab === tab.id 
-                    ? 'bg-white text-[#8B1538] shadow-lg' 
+                    ? 'bg-white text-[#7B61FF] shadow-lg' 
                     : 'text-white/70 hover:text-white hover:bg-white/10'
                 }`}
               >
@@ -331,7 +331,7 @@ export default function VendorDashboardNew() {
                 subtitle="هذا الشهر"
                 change={stats?.bookingsGrowth}
                 icon={CalendarCheck} 
-                gradient="bg-gradient-to-br from-[#8B1538] to-[#5C0D25]"
+                gradient="bg-gradient-to-br from-[#FF5F6D] via-[#C471ED] to-[#7B61FF]"
                 isLoading={statsLoading}
               />
               <LuxuryStatCard 
@@ -378,7 +378,7 @@ export default function VendorDashboardNew() {
                   <p className="text-sm text-gray-500">إيرادات آخر 7 أيام</p>
                 </div>
                 <Link href="/vendor/reports">
-                  <span className="text-sm text-[#8B1538] font-semibold flex items-center gap-1">
+                  <span className="text-sm text-[#7B61FF] font-semibold flex items-center gap-1">
                     التفاصيل <ChevronLeft className="w-4 h-4" />
                   </span>
                 </Link>
@@ -390,10 +390,10 @@ export default function VendorDashboardNew() {
                   return (
                     <div key={i} className="flex-1 flex flex-col items-center gap-2">
                       <div 
-                        className={`w-full rounded-xl transition-all duration-500 ${isToday ? 'bg-gradient-to-t from-[#8B1538] to-[#B91C4A]' : 'bg-gray-100'}`}
+                        className={`w-full rounded-xl transition-all duration-500 ${isToday ? 'bg-gradient-to-t from-[#7B61FF] to-[#B91C4A]' : 'bg-gray-100'}`}
                         style={{ height: `${Math.max(height, 15)}%` }}
                       />
-                      <span className={`text-xs font-medium ${isToday ? 'text-[#8B1538]' : 'text-gray-400'}`}>
+                      <span className={`text-xs font-medium ${isToday ? 'text-[#7B61FF]' : 'text-gray-400'}`}>
                         {chartDays[i]}
                       </span>
                     </div>
@@ -409,7 +409,7 @@ export default function VendorDashboardNew() {
             <div className="flex items-center justify-between mb-4">
               <h3 className="font-bold text-[#1A1A1A] text-lg">الحجوزات الأخيرة</h3>
               <Link href="/vendor/bookings">
-                <span className="text-sm text-[#8B1538] font-semibold flex items-center gap-1">
+                <span className="text-sm text-[#7B61FF] font-semibold flex items-center gap-1">
                   عرض الكل <ChevronLeft className="w-4 h-4" />
                 </span>
               </Link>
@@ -443,7 +443,7 @@ export default function VendorDashboardNew() {
                 <h4 className="font-bold text-[#1A1A1A] mb-2">لا توجد حجوزات</h4>
                 <p className="text-gray-500 text-sm mb-4">ابدأ بإضافة خدماتك لاستقبال الحجوزات</p>
                 <Link href="/vendor/add">
-                  <button className="px-6 py-3 bg-gradient-to-r from-[#8B1538] to-[#5C0D25] text-white rounded-xl font-semibold shadow-lg shadow-[#8B1538]/30">
+                  <button className="px-6 py-3 bg-gradient-to-r from-[#7B61FF] to-[#4B31CF] text-white rounded-xl font-semibold shadow-lg shadow-[#7B61FF]/30">
                     أضف خدمتك الأولى
                   </button>
                 </Link>
@@ -459,7 +459,7 @@ export default function VendorDashboardNew() {
               icon={Plus} 
               label="إضافة خدمة" 
               description="أضف خدمة جديدة"
-              color="bg-gradient-to-br from-[#8B1538] to-[#5C0D25]"
+              color="bg-gradient-to-br from-[#FF5F6D] via-[#C471ED] to-[#7B61FF]"
             />
             <QuickAction 
               href="/vendor/customers" 

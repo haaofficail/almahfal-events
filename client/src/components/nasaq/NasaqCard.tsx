@@ -8,6 +8,7 @@ interface NasaqCardProps {
   padding?: "none" | "sm" | "md" | "lg";
   hover?: boolean;
   onClick?: () => void;
+  style?: React.CSSProperties;
 }
 
 export function NasaqCard({ 
@@ -15,7 +16,8 @@ export function NasaqCard({
   className,
   padding = "md",
   hover = false,
-  onClick
+  onClick,
+  style
 }: NasaqCardProps) {
   const paddingClasses = {
     none: "",
@@ -29,12 +31,13 @@ export function NasaqCard({
       className={cn(
         "rounded-xl border transition-all",
         paddingClasses[padding],
-        hover && "cursor-pointer hover:shadow-md hover:border-slate-300",
+        hover && "cursor-pointer hover:shadow-md",
         className
       )}
       style={{ 
         backgroundColor: nasaqColors.card,
-        borderColor: nasaqColors.border 
+        borderColor: nasaqColors.border,
+        ...style
       }}
       onClick={onClick}
     >
@@ -43,7 +46,7 @@ export function NasaqCard({
   );
 }
 
-// بطاقة إحصائية صغيرة
+// بطاقة إحصائية صغيرة بألوان نسق الجديدة
 interface NasaqStatCardProps {
   icon: ReactNode;
   label: string;
@@ -51,14 +54,14 @@ interface NasaqStatCardProps {
   subtitle?: string;
   trend?: "up" | "down" | "neutral";
   trendValue?: string;
-  color?: "primary" | "success" | "warning" | "danger";
+  color?: "coral" | "violet" | "fuchsia" | "amber";
 }
 
 const colorMap = {
-  primary: { bg: "bg-blue-50", text: "text-blue-600", icon: "#1e3a5f" },
-  success: { bg: "bg-emerald-50", text: "text-emerald-600", icon: "#059669" },
-  warning: { bg: "bg-amber-50", text: "text-amber-600", icon: "#d97706" },
-  danger: { bg: "bg-red-50", text: "text-red-600", icon: "#dc2626" },
+  coral: { bg: "#FF5F6D15", text: "#FF5F6D", icon: "#FF5F6D" },
+  violet: { bg: "#7B61FF15", text: "#7B61FF", icon: "#7B61FF" },
+  fuchsia: { bg: "#C471ED15", text: "#C471ED", icon: "#C471ED" },
+  amber: { bg: "#F59E0B15", text: "#F59E0B", icon: "#F59E0B" },
 };
 
 export function NasaqStatCard({ 
@@ -68,13 +71,19 @@ export function NasaqStatCard({
   subtitle,
   trend,
   trendValue,
-  color = "primary"
+  color = "violet"
 }: NasaqStatCardProps) {
   const colors = colorMap[color];
 
   return (
-    <NasaqCard className="flex items-start gap-3">
-      <div className={cn("p-2 rounded-lg", colors.bg)}>
+    <NasaqCard 
+      className="flex items-start gap-3"
+      style={{ background: `linear-gradient(135deg, ${colors.bg} 0%, transparent 100%)` }}
+    >
+      <div 
+        className="p-2 rounded-lg"
+        style={{ backgroundColor: colors.bg }}
+      >
         <div style={{ color: colors.icon }}>
           {icon}
         </div>
@@ -125,7 +134,7 @@ interface NasaqListCardProps {
     subtitle?: string;
     icon?: ReactNode;
     badge?: string;
-    badgeColor?: "primary" | "success" | "warning" | "danger";
+    badgeColor?: "coral" | "violet" | "fuchsia" | "amber";
     onClick?: () => void;
   }[];
   emptyMessage?: string;
@@ -157,7 +166,7 @@ export function NasaqListCard({ items, emptyMessage, emptyIcon }: NasaqListCardP
   return (
     <NasaqCard padding="none" className="divide-y divide-slate-100">
       {items.map((item) => {
-        const badgeColors = item.badgeColor ? colorMap[item.badgeColor] : colorMap.primary;
+        const badgeColors = item.badgeColor ? colorMap[item.badgeColor] : colorMap.violet;
         
         return (
           <div 
@@ -170,8 +179,8 @@ export function NasaqListCard({ items, emptyMessage, emptyIcon }: NasaqListCardP
           >
             {item.icon && (
               <div 
-                className="p-2 rounded-lg bg-slate-100"
-                style={{ color: nasaqColors.secondary }}
+                className="p-2 rounded-lg"
+                style={{ backgroundColor: `${nasaqColors.violet}10`, color: nasaqColors.violet }}
               >
                 {item.icon}
               </div>
@@ -193,11 +202,10 @@ export function NasaqListCard({ items, emptyMessage, emptyIcon }: NasaqListCardP
               )}
             </div>
             {item.badge && (
-              <span className={cn(
-                "px-2 py-1 rounded-full text-xs font-medium",
-                badgeColors.bg,
-                badgeColors.text
-              )}>
+              <span 
+                className="px-2 py-1 rounded-full text-xs font-medium"
+                style={{ backgroundColor: badgeColors.bg, color: badgeColors.text }}
+              >
                 {item.badge}
               </span>
             )}

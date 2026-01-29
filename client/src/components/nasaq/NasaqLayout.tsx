@@ -23,17 +23,33 @@ interface NasaqLayoutProps {
   customHeader?: ReactNode;
 }
 
-// ألوان نسق الهادئة
+// ألوان نسق الجديدة - التدرج الوردي-البنفسجي
 const nasaqColors = {
-  primary: "#1e3a5f", // أزرق داكن
-  primaryDark: "#0f2744", // أزرق داكن جداً
-  secondary: "#64748b", // رمادي
-  accent: "#0d9488", // أخضر هادئ
-  background: "#f8fafc", // خلفية فاتحة
+  // الألوان الأساسية
+  coral: "#FF5F6D",
+  violet: "#7B61FF",
+  fuchsia: "#C471ED",
+  
+  // التدرج
+  gradient: "linear-gradient(135deg, #FF5F6D 0%, #C471ED 50%, #7B61FF 100%)",
+  gradientSoft: "linear-gradient(135deg, #FF5F6D15 0%, #7B61FF15 100%)",
+  
+  // الألوان الأساسية للواجهة
+  primary: "#7B61FF",
+  primaryDark: "#5B41DF",
+  secondary: "#64748b",
+  accent: "#FF5F6D",
+  
+  // الخلفيات
+  background: "#FAFBFC",
   card: "#ffffff",
   border: "#e2e8f0",
+  borderLight: "#f1f5f9",
+  
+  // النصوص
   text: "#1e293b",
   textMuted: "#64748b",
+  textLight: "#94a3b8",
 };
 
 // شريط التنقل السفلي
@@ -68,10 +84,10 @@ export function NasaqLayout({
       {/* Header */}
       {!hideHeader && title && (
         <header 
-          className="sticky top-0 z-40 border-b px-4 py-3"
+          className="sticky top-0 z-40 border-b px-4 py-3 shadow-sm"
           style={{ 
             backgroundColor: nasaqColors.card,
-            borderColor: nasaqColors.border 
+            borderColor: nasaqColors.borderLight 
           }}
         >
           <div className="flex items-center justify-between">
@@ -80,7 +96,7 @@ export function NasaqLayout({
                 <Link href={backUrl}>
                   <button 
                     className="p-2 rounded-lg hover:bg-slate-100 transition-colors"
-                    style={{ color: nasaqColors.primary }}
+                    style={{ color: nasaqColors.violet }}
                   >
                     <ChevronRight className="h-5 w-5" />
                   </button>
@@ -111,7 +127,10 @@ export function NasaqLayout({
                   style={{ color: nasaqColors.secondary }}
                 >
                   <Bell className="h-5 w-5" />
-                  <span className="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full" />
+                  <span 
+                    className="absolute top-1 right-1 w-2 h-2 rounded-full" 
+                    style={{ backgroundColor: nasaqColors.coral }}
+                  />
                 </button>
               </Link>
               <Link href="/vendor/settings">
@@ -134,10 +153,10 @@ export function NasaqLayout({
 
       {/* Bottom Navigation */}
       <nav 
-        className="fixed bottom-0 left-0 right-0 border-t z-50"
+        className="fixed bottom-0 left-0 right-0 border-t z-50 shadow-lg"
         style={{ 
           backgroundColor: nasaqColors.card,
-          borderColor: nasaqColors.border 
+          borderColor: nasaqColors.borderLight 
         }}
       >
         <div className="flex items-center justify-around py-2">
@@ -151,7 +170,7 @@ export function NasaqLayout({
                 <Link key={item.path} href={item.path}>
                   <button 
                     className="flex flex-col items-center justify-center -mt-6 w-14 h-14 rounded-full shadow-lg transition-transform hover:scale-105"
-                    style={{ backgroundColor: nasaqColors.primary }}
+                    style={{ background: nasaqColors.gradient }}
                   >
                     <Icon className="h-6 w-6 text-white" />
                   </button>
@@ -164,19 +183,20 @@ export function NasaqLayout({
                 <button 
                   className={cn(
                     "flex flex-col items-center gap-1 px-3 py-2 rounded-lg transition-colors",
-                    isActive ? "bg-slate-100" : "hover:bg-slate-50"
+                    isActive ? "" : "hover:bg-slate-50"
                   )}
+                  style={isActive ? { background: nasaqColors.gradientSoft } : {}}
                 >
                   <Icon 
                     className="h-5 w-5" 
                     style={{ 
-                      color: isActive ? nasaqColors.primary : nasaqColors.secondary 
+                      color: isActive ? nasaqColors.violet : nasaqColors.secondary 
                     }}
                   />
                   <span 
                     className="text-xs font-medium"
                     style={{ 
-                      color: isActive ? nasaqColors.primary : nasaqColors.textMuted 
+                      color: isActive ? nasaqColors.violet : nasaqColors.textMuted 
                     }}
                   >
                     {item.label}

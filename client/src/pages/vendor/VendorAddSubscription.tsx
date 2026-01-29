@@ -133,14 +133,14 @@ export default function VendorAddSubscription() {
             <div key={step} className="flex items-center">
               <div className={`w-10 h-10 rounded-full flex items-center justify-center font-bold ${
                 currentStep >= step 
-                  ? 'bg-[#8B1538] text-white' 
+                  ? 'bg-[#7B61FF] text-white' 
                   : 'bg-gray-200 text-gray-500'
               }`}>
                 {currentStep > step ? <CheckCircle className="w-5 h-5" /> : step}
               </div>
               {step < 3 && (
                 <div className={`w-16 h-1 mx-2 ${
-                  currentStep > step ? 'bg-[#8B1538]' : 'bg-gray-200'
+                  currentStep > step ? 'bg-[#7B61FF]' : 'bg-gray-200'
                 }`} />
               )}
             </div>
@@ -152,7 +152,7 @@ export default function VendorAddSubscription() {
           <Card className="max-w-2xl mx-auto">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <RefreshCw className="w-5 h-5 text-[#8B1538]" />
+                <RefreshCw className="w-5 h-5 text-[#7B61FF]" />
                 معلومات الاشتراك
               </CardTitle>
               <CardDescription>أدخل المعلومات الأساسية للاشتراك</CardDescription>
@@ -208,7 +208,7 @@ export default function VendorAddSubscription() {
               </div>
 
               <div className="flex justify-end">
-                <Button onClick={() => setCurrentStep(2)} className="bg-[#8B1538] hover:bg-[#6B1028]">
+                <Button onClick={() => setCurrentStep(2)} className="bg-[#7B61FF] hover:bg-[#5B41DF]">
                   التالي
                   <ArrowLeft className="w-4 h-4 mr-2" />
                 </Button>
@@ -298,7 +298,7 @@ export default function VendorAddSubscription() {
                   <ArrowRight className="w-4 h-4 ml-2" />
                   السابق
                 </Button>
-                <Button onClick={() => setCurrentStep(3)} className="bg-[#8B1538] hover:bg-[#6B1028]">
+                <Button onClick={() => setCurrentStep(3)} className="bg-[#7B61FF] hover:bg-[#5B41DF]">
                   التالي
                   <ArrowLeft className="w-4 h-4 mr-2" />
                 </Button>
@@ -355,7 +355,7 @@ export default function VendorAddSubscription() {
                 <Button 
                   onClick={handleSubmit} 
                   disabled={isSubmitting}
-                  className="bg-[#8B1538] hover:bg-[#6B1028]"
+                  className="bg-[#7B61FF] hover:bg-[#5B41DF]"
                 >
                   {isSubmitting ? (
                     <>

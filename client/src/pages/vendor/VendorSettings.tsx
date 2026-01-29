@@ -37,10 +37,10 @@ function BottomNav() {
             return (
               <Link key={item.path} href={item.path}>
                 <div className="flex flex-col items-center -mt-6">
-                  <div className="w-14 h-14 rounded-full bg-[#8B1538] flex items-center justify-center shadow-lg">
+                  <div className="w-14 h-14 rounded-full bg-[#7B61FF] flex items-center justify-center shadow-lg">
                     <Icon className="w-7 h-7 text-white" />
                   </div>
-                  <span className="text-xs text-[#8B1538] font-medium mt-1">{item.label}</span>
+                  <span className="text-xs text-[#7B61FF] font-medium mt-1">{item.label}</span>
                 </div>
               </Link>
             );
@@ -49,8 +49,8 @@ function BottomNav() {
           return (
             <Link key={item.path} href={item.path}>
               <div className="flex flex-col items-center py-2 px-4">
-                <Icon className={`w-6 h-6 ${isActive ? 'text-[#8B1538]' : 'text-gray-400'}`} />
-                <span className={`text-xs mt-1 ${isActive ? 'text-[#8B1538] font-medium' : 'text-gray-400'}`}>
+                <Icon className={`w-6 h-6 ${isActive ? 'text-[#7B61FF]' : 'text-gray-400'}`} />
+                <span className={`text-xs mt-1 ${isActive ? 'text-[#7B61FF] font-medium' : 'text-gray-400'}`}>
                   {item.label}
                 </span>
               </div>
@@ -70,7 +70,7 @@ function SettingItem({ icon: Icon, title, description, onClick, hasArrow = true 
       className="w-full flex items-center gap-4 p-4 bg-white rounded-xl shadow-sm hover:bg-gray-50 transition-colors"
     >
       <div className="w-12 h-12 rounded-xl bg-gray-100 flex items-center justify-center">
-        <Icon className="w-6 h-6 text-[#8B1538]" />
+        <Icon className="w-6 h-6 text-[#7B61FF]" />
       </div>
       <div className="flex-1 text-right">
         <p className="font-medium text-[#1A1A1A]">{title}</p>
@@ -86,7 +86,7 @@ function SettingToggle({ icon: Icon, title, description, checked, onChange, disa
   return (
     <div className="flex items-center gap-4 p-4 bg-white rounded-xl shadow-sm">
       <div className="w-12 h-12 rounded-xl bg-gray-100 flex items-center justify-center">
-        <Icon className="w-6 h-6 text-[#8B1538]" />
+        <Icon className="w-6 h-6 text-[#7B61FF]" />
       </div>
       <div className="flex-1 text-right">
         <p className="font-medium text-[#1A1A1A]">{title}</p>
@@ -217,7 +217,7 @@ export default function VendorSettings() {
         <main className="px-5 py-6 space-y-4">
           {profileLoading ? (
             <div className="flex items-center justify-center py-12">
-              <Loader2 className="w-8 h-8 animate-spin text-[#8B1538]" />
+              <Loader2 className="w-8 h-8 animate-spin text-[#7B61FF]" />
             </div>
           ) : (
             <>
@@ -225,14 +225,14 @@ export default function VendorSettings() {
               <div className="bg-white rounded-xl p-5 shadow-sm">
                 <div className="flex items-center gap-4">
                   <div className="relative">
-                    <div className="w-20 h-20 rounded-xl bg-[#8B1538]/10 flex items-center justify-center overflow-hidden">
+                    <div className="w-20 h-20 rounded-xl bg-[#7B61FF]/10 flex items-center justify-center overflow-hidden">
                       {profile?.logo ? (
                         <img src={profile.logo} alt="Logo" className="w-full h-full object-cover" />
                       ) : (
-                        <Building2 className="w-10 h-10 text-[#8B1538]" />
+                        <Building2 className="w-10 h-10 text-[#7B61FF]" />
                       )}
                     </div>
-                    <button className="absolute -bottom-1 -right-1 w-8 h-8 rounded-full bg-[#8B1538] flex items-center justify-center">
+                    <button className="absolute -bottom-1 -right-1 w-8 h-8 rounded-full bg-[#7B61FF] flex items-center justify-center">
                       <Camera className="w-4 h-4 text-white" />
                     </button>
                   </div>
@@ -322,7 +322,7 @@ export default function VendorSettings() {
                   });
                 }}
                 disabled={updateProfile.isPending}
-                className="w-full bg-[#8B1538] hover:bg-[#6B0F2B] rounded-xl py-6"
+                className="w-full bg-[#7B61FF] hover:bg-[#5B41DF] rounded-xl py-6"
               >
                 {updateProfile.isPending ? (
                   <Loader2 className="w-5 h-5 animate-spin" />
@@ -357,7 +357,7 @@ export default function VendorSettings() {
         <main className="px-5 py-6 space-y-4">
           {bankLoading ? (
             <div className="flex items-center justify-center py-12">
-              <Loader2 className="w-8 h-8 animate-spin text-[#8B1538]" />
+              <Loader2 className="w-8 h-8 animate-spin text-[#7B61FF]" />
             </div>
           ) : (
             <>
@@ -448,7 +448,7 @@ export default function VendorSettings() {
                   addBankAccount.mutate(newBankAccount);
                 }}
                 disabled={addBankAccount.isPending}
-                className="w-full bg-[#8B1538] hover:bg-[#6B0F2B] rounded-xl py-6"
+                className="w-full bg-[#7B61FF] hover:bg-[#5B41DF] rounded-xl py-6"
               >
                 {addBankAccount.isPending ? (
                   <Loader2 className="w-5 h-5 animate-spin" />
@@ -483,7 +483,7 @@ export default function VendorSettings() {
         <main className="px-5 py-6 space-y-4">
           {notifLoading ? (
             <div className="flex items-center justify-center py-12">
-              <Loader2 className="w-8 h-8 animate-spin text-[#8B1538]" />
+              <Loader2 className="w-8 h-8 animate-spin text-[#7B61FF]" />
             </div>
           ) : (
             <>
@@ -593,7 +593,7 @@ export default function VendorSettings() {
                   <p className="text-sm text-gray-500">تخصم من كل حجز مكتمل</p>
                 </div>
                 <div className="text-left">
-                  <p className="text-2xl font-bold text-[#8B1538]">5%</p>
+                  <p className="text-2xl font-bold text-[#7B61FF]">5%</p>
                 </div>
               </div>
               <div className="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
@@ -602,7 +602,7 @@ export default function VendorSettings() {
                   <p className="text-sm text-gray-500">رسوم معالجة المدفوعات</p>
                 </div>
                 <div className="text-left">
-                  <p className="text-2xl font-bold text-[#8B1538]">2.5%</p>
+                  <p className="text-2xl font-bold text-[#7B61FF]">2.5%</p>
                 </div>
               </div>
             </div>
@@ -801,7 +801,7 @@ export default function VendorSettings() {
               });
             }}
             disabled={updateProfile.isPending}
-            className="w-full bg-[#8B1538] hover:bg-[#6B0F2B] rounded-xl py-6"
+            className="w-full bg-[#7B61FF] hover:bg-[#5B41DF] rounded-xl py-6"
           >
             {updateProfile.isPending ? (
               <Loader2 className="w-5 h-5 animate-spin" />
@@ -906,7 +906,7 @@ export default function VendorSettings() {
 
           <Button 
             onClick={() => toast.success('تم حفظ إعدادات الحجز')}
-            className="w-full bg-[#8B1538] hover:bg-[#6B0F2B] rounded-xl py-6"
+            className="w-full bg-[#7B61FF] hover:bg-[#5B41DF] rounded-xl py-6"
           >
             حفظ الإعدادات
           </Button>
@@ -940,7 +940,7 @@ export default function VendorSettings() {
               <Input type="password" placeholder="كلمة المرور الحالية" className="rounded-xl" />
               <Input type="password" placeholder="كلمة المرور الجديدة" className="rounded-xl" />
               <Input type="password" placeholder="تأكيد كلمة المرور" className="rounded-xl" />
-              <Button className="w-full bg-[#8B1538] hover:bg-[#6B0F2B] rounded-xl" onClick={() => toast.success('تم تغيير كلمة المرور بنجاح')}>
+              <Button className="w-full bg-[#7B61FF] hover:bg-[#5B41DF] rounded-xl" onClick={() => toast.success('تم تغيير كلمة المرور بنجاح')}>
                 تغيير كلمة المرور
               </Button>
             </div>

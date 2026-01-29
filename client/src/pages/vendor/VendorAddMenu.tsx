@@ -30,10 +30,10 @@ function BottomNav() {
             return (
               <Link key={item.path} href={item.path}>
                 <div className="flex flex-col items-center -mt-6">
-                  <div className="w-14 h-14 rounded-full bg-[#8B1538] flex items-center justify-center shadow-lg">
+                  <div className="w-14 h-14 rounded-full bg-[#7B61FF] flex items-center justify-center shadow-lg">
                     <Icon className="w-7 h-7 text-white" />
                   </div>
-                  <span className="text-xs text-[#8B1538] font-medium mt-1">{item.label}</span>
+                  <span className="text-xs text-[#7B61FF] font-medium mt-1">{item.label}</span>
                 </div>
               </Link>
             );
@@ -42,8 +42,8 @@ function BottomNav() {
           return (
             <Link key={item.path} href={item.path}>
               <div className="flex flex-col items-center py-2 px-4">
-                <Icon className={`w-6 h-6 ${isActive ? 'text-[#8B1538]' : 'text-gray-400'}`} />
-                <span className={`text-xs mt-1 ${isActive ? 'text-[#8B1538] font-medium' : 'text-gray-400'}`}>
+                <Icon className={`w-6 h-6 ${isActive ? 'text-[#7B61FF]' : 'text-gray-400'}`} />
+                <span className={`text-xs mt-1 ${isActive ? 'text-[#7B61FF] font-medium' : 'text-gray-400'}`}>
                   {item.label}
                 </span>
               </div>
@@ -63,7 +63,7 @@ const addMenuItems = [
     description: 'مثال: قص شعر، استشارة، .',
     icon: CalendarCheck,
     path: '/vendor/add/service',
-    color: '#8B1538'
+    color: '#7B61FF'
   },
   {
     id: 'online',
@@ -144,7 +144,7 @@ export default function VendorAddMenu() {
           <input
             type="text"
             placeholder="بحث عن خدمة"
-            className="w-full px-4 py-3 pr-10 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#8B1538]/20"
+            className="w-full px-4 py-3 pr-10 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#7B61FF]/20"
           />
           <svg className="absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
@@ -160,7 +160,7 @@ export default function VendorAddMenu() {
           <p className="text-gray-500 mb-4">ابدأ بإضافة خدمتك الأولى</p>
           <button 
             onClick={() => setShowMenu(true)}
-            className="inline-flex items-center gap-2 px-6 py-3 bg-[#8B1538] text-white rounded-xl hover:bg-[#6B1028] transition-colors"
+            className="inline-flex items-center gap-2 px-6 py-3 bg-[#7B61FF] text-white rounded-xl hover:bg-[#5B41DF] transition-colors"
           >
             <Plus className="w-5 h-5" />
             <span>إضافة خدمة</span>
@@ -215,7 +215,7 @@ export default function VendorAddMenu() {
             {/* إضافة خدمات حجز متعددة */}
             <Link href="/vendor/add/bulk-services">
               <button 
-                className="w-full flex items-center justify-center gap-2 py-3 text-[#8B1538] hover:bg-[#8B1538]/5 rounded-xl transition-colors"
+                className="w-full flex items-center justify-center gap-2 py-3 text-[#7B61FF] hover:bg-[#7B61FF]/5 rounded-xl transition-colors"
                 onClick={() => setShowMenu(false)}
               >
                 <PlusCircle className="w-5 h-5" />

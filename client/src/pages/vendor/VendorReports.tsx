@@ -34,10 +34,10 @@ function BottomNav() {
             return (
               <Link key={item.path} href={item.path}>
                 <div className="flex flex-col items-center -mt-6">
-                  <div className="w-14 h-14 rounded-full bg-[#8B1538] flex items-center justify-center shadow-lg">
+                  <div className="w-14 h-14 rounded-full bg-[#7B61FF] flex items-center justify-center shadow-lg">
                     <Icon className="w-7 h-7 text-white" />
                   </div>
-                  <span className="text-xs text-[#8B1538] font-medium mt-1">{item.label}</span>
+                  <span className="text-xs text-[#7B61FF] font-medium mt-1">{item.label}</span>
                 </div>
               </Link>
             );
@@ -46,8 +46,8 @@ function BottomNav() {
           return (
             <Link key={item.path} href={item.path}>
               <div className="flex flex-col items-center py-2 px-4">
-                <Icon className={`w-6 h-6 ${isActive ? 'text-[#8B1538]' : 'text-gray-400'}`} />
-                <span className={`text-xs mt-1 ${isActive ? 'text-[#8B1538] font-medium' : 'text-gray-400'}`}>
+                <Icon className={`w-6 h-6 ${isActive ? 'text-[#7B61FF]' : 'text-gray-400'}`} />
+                <span className={`text-xs mt-1 ${isActive ? 'text-[#7B61FF] font-medium' : 'text-gray-400'}`}>
                   {item.label}
                 </span>
               </div>
@@ -138,7 +138,7 @@ function SimpleChart({ data, label, isLoading }: { data: { date: string; revenue
               <div key={i} className="flex-1 flex flex-col items-center gap-2">
                 <span className="text-xs text-gray-500">{toArabicNumber(Math.round(value / 1000))}k</span>
                 <div 
-                  className="w-full bg-gradient-to-t from-[#8B1538] to-[#D4A574] rounded-t-lg transition-all hover:opacity-80"
+                  className="w-full bg-gradient-to-t from-[#7B61FF] to-[#D4A574] rounded-t-lg transition-all hover:opacity-80"
                   style={{ height: `${Math.max(height, 5)}%` }}
                 />
                 <span className="text-xs text-gray-500">{days[i % 7]}</span>
@@ -183,7 +183,7 @@ function TopServices({ services, isLoading }: { services: any[]; isLoading: bool
                 <p className="text-sm text-gray-500">{toArabicNumber(service.bookings)} حجز</p>
               </div>
               <div className="text-left">
-                <p className="font-bold text-[#8B1538]">{toArabicNumber(Math.round(service.revenue).toLocaleString())} ر.س</p>
+                <p className="font-bold text-[#7B61FF]">{toArabicNumber(Math.round(service.revenue).toLocaleString())} ر.س</p>
               </div>
             </div>
           ))}
@@ -374,7 +374,7 @@ export default function VendorReports() {
                 onClick={() => setPeriod(p.id as any)}
                 className={`flex-1 py-2 rounded-xl font-medium transition-all ${
                   period === p.id 
-                    ? 'bg-[#8B1538] text-white' 
+                    ? 'bg-[#7B61FF] text-white' 
                     : 'bg-gray-100 text-gray-600'
                 }`}
               >
@@ -434,7 +434,7 @@ export default function VendorReports() {
         <TopServices services={topServices} isLoading={bookingsLoading} />
 
         {/* ملخص سريع */}
-        <div className="bg-gradient-to-l from-[#8B1538] to-[#6B0F2B] rounded-xl p-5 text-white">
+        <div className="bg-gradient-to-l from-[#7B61FF] to-[#5B41DF] rounded-xl p-5 text-white">
           <h3 className="font-bold text-lg mb-4">ملخص الأداء</h3>
           {isLoading ? (
             <div className="space-y-3">
