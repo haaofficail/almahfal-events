@@ -23,6 +23,7 @@ import {
   ChevronRight
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import NasaqSupportBanner from "@/components/NasaqSupportBanner";
 
 interface NasaqLayoutProps {
   children: ReactNode;
@@ -172,6 +173,9 @@ export function NasaqLayout({
       <main className="flex-1 pb-24">
         {children}
       </main>
+
+      {/* بانر دعم نسق */}
+      <NasaqSupportBanner />
 
       {/* Bottom Navigation */}
       <nav 
