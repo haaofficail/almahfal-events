@@ -219,7 +219,7 @@ export default function NasaqLanding() {
             {/* Logo - بدون مربع */}
             <Link href="/">
               <div className="flex items-center gap-2 cursor-pointer">
-                <img src="/nasaq-logo.png" alt="نَسق" className="w-9 h-9 rounded-lg" />
+                <img src="/nasaq-logo.png" alt="نَسق" className="w-10 h-10" />
                 <span className="text-lg font-bold bg-gradient-to-l from-[#8B5CF6] to-[#6366F1] bg-clip-text text-transparent">
                   نَسق
                 </span>
@@ -616,7 +616,7 @@ export default function NasaqLanding() {
         <div className="max-w-6xl mx-auto">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-2">
-              <img src="/nasaq-logo.png" alt="نَسق" className="w-8 h-8 rounded-lg" />
+              <img src="/nasaq-logo-white.png" alt="نَسق" className="w-9 h-9" />
               <span className="font-bold">نَسق</span>
             </div>
             <div className="flex items-center gap-6 text-sm text-[#A8A29E]">

@@ -88,7 +88,7 @@ function formatCurrency(amount: number): string {
 }
 
 /**
- * توليد HTML للفاتورة الاحترافية مع شعار محفل
+ * توليد HTML للفاتورة الاحترافية مع شعار نسق
  */
 export async function generateInvoicePDFHTML(data: InvoicePDFData): Promise<string> {
   // بيانات QR للتحقق
@@ -101,7 +101,7 @@ export async function generateInvoicePDFHTML(data: InvoicePDFData): Promise<stri
   
   const qrCodeDataUrl = await generateQRCodeDataURL(qrData);
   
-  // شعار محفل بـ Base64 (سيتم تحميله من الملف)
+  // شعار نسق بـ Base64 (سيتم تحميله من الملف)
   const logoBase64 = await getLogoBase64();
 
   return `
@@ -362,9 +362,9 @@ export async function generateInvoicePDFHTML(data: InvoicePDFData): Promise<stri
   <div class="invoice">
     <!-- Header with Logo -->
     <div class="header">
-      ${logoBase64 ? `<img src="${logoBase64}" alt="محفل" class="logo">` : '<h1 style="font-size:40px;margin-bottom:10px;">محفل</h1>'}
+      ${logoBase64 ? `<img src="${logoBase64}" alt="نَسق" class="logo">` : '<h1 style="font-size:40px;margin-bottom:10px;">نَسق</h1>'}
       <h1>فاتورة الحجز</h1>
-      <p>منصة حجوزات الفعاليات والمناسبات</p>
+      <p>نظام إدارة الأعمال لمقدمي الخدمات</p>
       <div class="invoice-number">رقم الحجز: #${data.bookingId}</div>
     </div>
     
@@ -482,7 +482,7 @@ export async function generateInvoicePDFHTML(data: InvoicePDFData): Promise<stri
     
     <!-- Footer -->
     <div class="footer">
-      <p>شكراً لاستخدامكم منصة المحفل</p>
+      <p>شكراً لاستخدامكم نظام نَسق</p>
       <p class="contact">للاستفسارات: info@almahfal.com | +966 50 123 4567</p>
     </div>
   </div>
@@ -492,13 +492,13 @@ export async function generateInvoicePDFHTML(data: InvoicePDFData): Promise<stri
 }
 
 /**
- * الحصول على شعار محفل بصيغة Base64
+ * الحصول على شعار نسق بصيغة Base64
  */
 async function getLogoBase64(): Promise<string | null> {
   try {
     const fs = await import('fs/promises');
     const path = await import('path');
-    const logoPath = path.join(process.cwd(), 'client/public/mahfal-logo-white.png');
+    const logoPath = path.join(process.cwd(), 'client/public/nasaq-logo.png');
     const logoBuffer = await fs.readFile(logoPath);
     return `data:image/png;base64,${logoBuffer.toString('base64')}`;
   } catch (error) {
@@ -556,7 +556,7 @@ export async function sendInvoiceWhatsApp(
 📄 فاتورتك متاحة على الرابط التالي:
 ${invoiceUrl}
 
-شكراً لاختياركم منصة محفل 🎉
+شكراً لاختياركم نظام نَسق 🎉
 
 للاستفسارات: +966 50 123 4567
   `.trim();
