@@ -37,7 +37,7 @@ import { projectRouter } from "./routers-project";
 import { taskRouter } from "./routers-task";
 import { smsRouter } from "./routers-sms";
 import { subscriptionsRouter } from "./routers-subscriptions";
-import { marketplaceRouter } from "./routers-marketplace";
+import { marketplaceRouter, marketplaceSearchRouter } from "./routers-marketplace";
 import { vendorFinanceRouter, adminFinanceRouter } from "./routers-vendor-finance";
 import { icalRouter } from "./routers-ical";
 import { vendorProfileRouter, customerProfileRouter } from "./routers-profiles";
@@ -148,7 +148,10 @@ export const appRouter = router({
   subscriptions: subscriptionsRouter,
 
   // سوق العروض
-  marketplace: marketplaceRouter,
+  marketplace: router({
+    ...marketplaceRouter._def.procedures,
+    ...marketplaceSearchRouter._def.procedures,
+  }),
 
   // ربط العروض بالمهام
   taskOffers: taskOffersRouter,

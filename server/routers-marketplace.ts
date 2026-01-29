@@ -506,3 +506,75 @@ export const marketplaceRouter = router({
       return { success: true, message: "تم تحديث العرض بنجاح" };
     }),
 });
+
+
+// Router منفصل للبحث السريع
+export const marketplaceSearchRouter = router({
+  // البحث السريع في المنشآت والخدمات
+  search: publicProcedure
+    .input(z.object({
+      query: z.string().min(2),
+      limit: z.number().default(5),
+    }))
+    .query(async ({ input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "فشل الاتصال بقاعدة البيانات" });
+      
+      const searchTerm = `%${input.query}%`;
+      
+      // البحث في المنشآت
+      const facilitiesResults = await db
+        .select({
+          id: facilities.id,
+          name: facilities.name,
+          description: facilities.description,
+          city: facilities.city,
+          rating: facilities.rating,
+          imageUrl: facilities.coverImage,
+        })
+        .from(facilities)
+        .where(
+          and(
+            eq(facilities.isActive, true),
+            or(
+              like(facilities.name, searchTerm),
+              like(facilities.description, searchTerm),
+              like(facilities.city, searchTerm)
+            )
+          )
+        )
+        .limit(input.limit);
+      
+      // البحث في الخدمات (من العروض)
+      const servicesResults = await db
+        .select({
+          id: marketplaceOffers.id,
+          name: marketplaceOffers.title,
+          description: marketplaceOffers.description,
+          price: marketplaceOffers.discountedPrice,
+          imageUrl: sql<string>`JSON_EXTRACT(${marketplaceOffers.images}, '$[0]')`,
+          facilityName: facilities.name,
+        })
+        .from(marketplaceOffers)
+        .leftJoin(facilities, eq(marketplaceOffers.facilityId, facilities.id))
+        .where(
+          and(
+            eq(marketplaceOffers.isActive, true),
+            gte(marketplaceOffers.validUntil, new Date()),
+            or(
+              like(marketplaceOffers.title, searchTerm),
+              like(marketplaceOffers.description, searchTerm)
+            )
+          )
+        )
+        .limit(input.limit);
+      
+      return {
+        facilities: facilitiesResults,
+        services: servicesResults.map(s => ({
+          ...s,
+          price: s.price ? parseFloat(s.price) : null,
+        })),
+      };
+    }),
+});
