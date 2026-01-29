@@ -23,25 +23,29 @@ interface NasaqLayoutProps {
   customHeader?: ReactNode;
 }
 
-// ألوان نسق الجديدة - التدرج الوردي-البنفسجي
+// ألوان نسق الجديدة - تدرجات متنوعة ومريحة للعين
 const nasaqColors = {
   // الألوان الأساسية
-  coral: "#FF5F6D",
-  violet: "#7B61FF",
-  fuchsia: "#C471ED",
+  indigo: "#667eea",
+  purple: "#764ba2",
+  pink: "#f093fb",
+  sky: "#4facfe",
   
-  // التدرج
-  gradient: "linear-gradient(135deg, #FF5F6D 0%, #C471ED 50%, #7B61FF 100%)",
-  gradientSoft: "linear-gradient(135deg, #FF5F6D15 0%, #7B61FF15 100%)",
+  // التدرجات المتنوعة
+  gradient: "linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%)",
+  gradientHeader: "linear-gradient(90deg, #667eea 0%, #764ba2 100%)",
+  gradientSoft: "linear-gradient(135deg, rgba(102, 126, 234, 0.08) 0%, rgba(118, 75, 162, 0.08) 100%)",
+  gradientCool: "linear-gradient(120deg, #a1c4fd 0%, #c2e9fb 100%)",
+  gradientWarm: "linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%)",
   
   // الألوان الأساسية للواجهة
-  primary: "#7B61FF",
-  primaryDark: "#5B41DF",
+  primary: "#667eea",
+  primaryDark: "#4f46e5",
   secondary: "#64748b",
-  accent: "#FF5F6D",
+  accent: "#f093fb",
   
   // الخلفيات
-  background: "#FAFBFC",
+  background: "#f8fafc",
   card: "#ffffff",
   border: "#e2e8f0",
   borderLight: "#f1f5f9",
@@ -96,7 +100,7 @@ export function NasaqLayout({
                 <Link href={backUrl}>
                   <button 
                     className="p-2 rounded-lg hover:bg-slate-100 transition-colors"
-                    style={{ color: nasaqColors.violet }}
+                    style={{ color: nasaqColors.purple }}
                   >
                     <ChevronRight className="h-5 w-5" />
                   </button>
@@ -129,7 +133,7 @@ export function NasaqLayout({
                   <Bell className="h-5 w-5" />
                   <span 
                     className="absolute top-1 right-1 w-2 h-2 rounded-full" 
-                    style={{ backgroundColor: nasaqColors.coral }}
+                    style={{ backgroundColor: nasaqColors.indigo }}
                   />
                 </button>
               </Link>
@@ -190,13 +194,13 @@ export function NasaqLayout({
                   <Icon 
                     className="h-5 w-5" 
                     style={{ 
-                      color: isActive ? nasaqColors.violet : nasaqColors.secondary 
+                      color: isActive ? nasaqColors.purple : nasaqColors.secondary 
                     }}
                   />
                   <span 
                     className="text-xs font-medium"
                     style={{ 
-                      color: isActive ? nasaqColors.violet : nasaqColors.textMuted 
+                      color: isActive ? nasaqColors.purple : nasaqColors.textMuted 
                     }}
                   >
                     {item.label}

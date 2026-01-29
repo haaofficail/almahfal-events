@@ -58,10 +58,12 @@ interface NasaqStatCardProps {
 }
 
 const colorMap = {
-  coral: { bg: "#FF5F6D15", text: "#FF5F6D", icon: "#FF5F6D" },
-  violet: { bg: "#7B61FF15", text: "#7B61FF", icon: "#7B61FF" },
-  fuchsia: { bg: "#C471ED15", text: "#C471ED", icon: "#C471ED" },
-  amber: { bg: "#F59E0B15", text: "#F59E0B", icon: "#F59E0B" },
+  coral: { bg: "rgba(102, 126, 234, 0.1)", text: "#667eea", icon: "#667eea", gradient: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)" },
+  violet: { bg: "rgba(118, 75, 162, 0.1)", text: "#764ba2", icon: "#764ba2", gradient: "linear-gradient(135deg, #764ba2 0%, #f093fb 100%)" },
+  fuchsia: { bg: "rgba(240, 147, 251, 0.1)", text: "#f093fb", icon: "#f093fb", gradient: "linear-gradient(135deg, #f093fb 0%, #f5576c 100%)" },
+  amber: { bg: "rgba(245, 158, 11, 0.1)", text: "#F59E0B", icon: "#F59E0B", gradient: "linear-gradient(135deg, #fa709a 0%, #fee140 100%)" },
+  ocean: { bg: "rgba(79, 172, 254, 0.1)", text: "#4facfe", icon: "#4facfe", gradient: "linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)" },
+  sunset: { bg: "rgba(250, 112, 154, 0.1)", text: "#fa709a", icon: "#fa709a", gradient: "linear-gradient(135deg, #fa709a 0%, #fee140 100%)" },
 };
 
 export function NasaqStatCard({ 
@@ -180,7 +182,7 @@ export function NasaqListCard({ items, emptyMessage, emptyIcon }: NasaqListCardP
             {item.icon && (
               <div 
                 className="p-2 rounded-lg"
-                style={{ backgroundColor: `${nasaqColors.violet}10`, color: nasaqColors.violet }}
+                style={{ backgroundColor: `${nasaqColors.purple}10`, color: nasaqColors.purple }}
               >
                 {item.icon}
               </div>

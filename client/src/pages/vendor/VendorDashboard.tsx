@@ -6,17 +6,33 @@ import {
   Home, Users, Plus, Calendar, MoreHorizontal, 
   Bell, User, TrendingUp, DollarSign, Star,
   ArrowUp, ArrowDown, Clock, CheckCircle2,
-  Package, ChevronLeft, Loader2
+  Package, ChevronLeft, Loader2, Sparkles
 } from "lucide-react";
 import { toArabicNumber } from "@/lib/arabicNumbers";
 import { MarketplaceStatusCard } from "@/components/vendor/MarketplaceStatusCard";
 
-// ألوان الهوية الجديدة
+// ألوان الهوية الجديدة مع تدرجات متنوعة
 const NASAQ_COLORS = {
-  coral: "#FF5F6D",
+  // الألوان الأساسية
+  coral: "#FF6B7A",
   violet: "#7B61FF",
   fuchsia: "#C471ED",
-  gradient: "linear-gradient(135deg, #FF5F6D 0%, #C471ED 50%, #7B61FF 100%)",
+  teal: "#14B8A6",
+  amber: "#F59E0B",
+  
+  // تدرجات متنوعة الاتجاهات - مريحة للعين
+  gradientMain: "linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%)",
+  gradientSoft: "linear-gradient(180deg, #ffecd2 0%, #fcb69f 100%)",
+  gradientCool: "linear-gradient(120deg, #a1c4fd 0%, #c2e9fb 100%)",
+  gradientWarm: "linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%)",
+  gradientNature: "linear-gradient(to top, #c1dfc4 0%, #deecdd 100%)",
+  gradientSunset: "linear-gradient(135deg, #fa709a 0%, #fee140 100%)",
+  gradientOcean: "linear-gradient(to right, #4facfe 0%, #00f2fe 100%)",
+  gradientPurple: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+  gradientPeach: "linear-gradient(to top, #ffecd2 0%, #fcb69f 100%)",
+  
+  // تدرج الهيدر الجديد - أكثر أناقة
+  gradientHeader: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
 };
 
 // مكون التنقل السفلي
@@ -32,7 +48,7 @@ function BottomNav() {
   ];
   
   return (
-    <nav className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-100 z-50 safe-area-bottom shadow-lg">
+    <nav className="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-lg border-t border-gray-100/50 z-50 safe-area-bottom shadow-2xl">
       <div className="flex items-center justify-around py-2">
         {navItems.map((item) => {
           const isActive = location === item.path || 
@@ -44,12 +60,12 @@ function BottomNav() {
               <Link key={item.path} href={item.path}>
                 <div className="flex flex-col items-center -mt-6">
                   <div 
-                    className="w-14 h-14 rounded-full flex items-center justify-center shadow-lg"
-                    style={{ background: NASAQ_COLORS.gradient }}
+                    className="w-14 h-14 rounded-2xl flex items-center justify-center shadow-xl transform hover:scale-105 transition-transform"
+                    style={{ background: NASAQ_COLORS.gradientPurple }}
                   >
                     <Icon className="w-7 h-7 text-white" />
                   </div>
-                  <span className="text-xs font-medium mt-1" style={{ color: NASAQ_COLORS.violet }}>{item.label}</span>
+                  <span className="text-xs font-bold mt-1" style={{ color: NASAQ_COLORS.violet }}>{item.label}</span>
                 </div>
               </Link>
             );
@@ -57,9 +73,17 @@ function BottomNav() {
           
           return (
             <Link key={item.path} href={item.path}>
-              <div className="flex flex-col items-center py-2 px-4">
-                <Icon className={`w-6 h-6 ${isActive ? '' : 'text-gray-400'}`} style={isActive ? { color: NASAQ_COLORS.violet } : {}} />
-                <span className={`text-xs mt-1 ${isActive ? 'font-medium' : 'text-gray-400'}`} style={isActive ? { color: NASAQ_COLORS.violet } : {}}>
+              <div 
+                className={`flex flex-col items-center py-2 px-4 rounded-xl transition-all ${isActive ? 'bg-violet-50' : ''}`}
+              >
+                <Icon 
+                  className={`w-6 h-6 transition-colors ${isActive ? '' : 'text-gray-400'}`} 
+                  style={isActive ? { color: NASAQ_COLORS.violet } : {}} 
+                />
+                <span 
+                  className={`text-xs mt-1 transition-colors ${isActive ? 'font-bold' : 'text-gray-400'}`} 
+                  style={isActive ? { color: NASAQ_COLORS.violet } : {}}
+                >
                   {item.label}
                 </span>
               </div>
@@ -71,69 +95,81 @@ function BottomNav() {
   );
 }
 
-// مكون بطاقة الإحصائية
+// مكون بطاقة الإحصائية بتدرجات متنوعة
 function StatCard({ 
   title, 
   value, 
-  change, 
+  subtitle,
   icon: Icon, 
-  colorIndex = 0,
+  gradientIndex = 0,
   isLoading = false
 }: { 
   title: string; 
   value: string | number; 
-  change?: number; 
+  subtitle?: string;
   icon: any; 
-  colorIndex?: number;
+  gradientIndex?: number;
   isLoading?: boolean;
 }) {
-  const colors = [
-    { bg: "linear-gradient(135deg, #FF5F6D20 0%, #FF5F6D10 100%)", icon: "#FF5F6D", border: "#FF5F6D20" },
-    { bg: "linear-gradient(135deg, #7B61FF20 0%, #7B61FF10 100%)", icon: "#7B61FF", border: "#7B61FF20" },
-    { bg: "linear-gradient(135deg, #C471ED20 0%, #C471ED10 100%)", icon: "#C471ED", border: "#C471ED20" },
-    { bg: "linear-gradient(135deg, #F59E0B20 0%, #F59E0B10 100%)", icon: "#F59E0B", border: "#F59E0B20" },
+  // تدرجات متنوعة ومريحة للعين
+  const gradients = [
+    { 
+      bg: "linear-gradient(135deg, #667eea15 0%, #764ba215 100%)", 
+      iconBg: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+      accent: "#667eea"
+    },
+    { 
+      bg: "linear-gradient(135deg, #f093fb15 0%, #f5576c15 100%)", 
+      iconBg: "linear-gradient(135deg, #f093fb 0%, #f5576c 100%)",
+      accent: "#f093fb"
+    },
+    { 
+      bg: "linear-gradient(135deg, #4facfe15 0%, #00f2fe15 100%)", 
+      iconBg: "linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)",
+      accent: "#4facfe"
+    },
+    { 
+      bg: "linear-gradient(135deg, #fa709a15 0%, #fee14015 100%)", 
+      iconBg: "linear-gradient(135deg, #fa709a 0%, #fee140 100%)",
+      accent: "#fa709a"
+    },
   ];
-  const color = colors[colorIndex % colors.length];
+  const gradient = gradients[gradientIndex % gradients.length];
   
   return (
     <div 
-      className="rounded-2xl p-4 border transition-all hover:shadow-md"
-      style={{ background: color.bg, borderColor: color.border }}
+      className="rounded-2xl p-4 border border-white/50 transition-all hover:shadow-lg hover:scale-[1.02] backdrop-blur-sm"
+      style={{ background: gradient.bg }}
     >
       <div className="flex items-start justify-between mb-3">
         <div 
-          className="w-10 h-10 rounded-xl flex items-center justify-center"
-          style={{ background: `${color.icon}20` }}
+          className="w-11 h-11 rounded-xl flex items-center justify-center shadow-md"
+          style={{ background: gradient.iconBg }}
         >
-          <Icon className="w-5 h-5" style={{ color: color.icon }} />
+          <Icon className="w-5 h-5 text-white" />
         </div>
-        {change !== undefined && (
-          <div className={`flex items-center gap-1 text-xs ${change >= 0 ? 'text-green-600' : 'text-red-600'}`}>
-            {change >= 0 ? <ArrowUp className="w-3 h-3" /> : <ArrowDown className="w-3 h-3" />}
-            <span>{toArabicNumber(Math.abs(change))}٪</span>
-          </div>
-        )}
       </div>
       {isLoading ? (
-        <div className="h-8 bg-white/50 rounded animate-pulse mb-1" />
+        <div className="h-8 bg-white/50 rounded-lg animate-pulse mb-1" />
       ) : (
         <div className="text-2xl font-bold text-gray-800 mb-1">
           {typeof value === 'number' ? toArabicNumber(value) : value}
         </div>
       )}
       <div className="text-sm text-gray-600">{title}</div>
+      {subtitle && <div className="text-xs text-gray-400 mt-1">{subtitle}</div>}
     </div>
   );
 }
 
 // مكون بطاقة الحجز
 function BookingCard({ booking }: { booking: any }) {
-  const statusColors: Record<string, { bg: string; text: string }> = {
-    pending: { bg: '#F59E0B20', text: '#B45309' },
-    confirmed: { bg: '#7B61FF20', text: '#5B41DF' },
-    in_progress: { bg: '#C471ED20', text: '#9B51CD' },
-    completed: { bg: '#10B98120', text: '#059669' },
-    cancelled: { bg: '#EF444420', text: '#DC2626' },
+  const statusColors: Record<string, { bg: string; text: string; gradient: string }> = {
+    pending: { bg: '#fef3c7', text: '#92400e', gradient: 'linear-gradient(135deg, #fef3c7 0%, #fde68a 100%)' },
+    confirmed: { bg: '#ddd6fe', text: '#5b21b6', gradient: 'linear-gradient(135deg, #ddd6fe 0%, #c4b5fd 100%)' },
+    in_progress: { bg: '#fce7f3', text: '#9d174d', gradient: 'linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%)' },
+    completed: { bg: '#d1fae5', text: '#065f46', gradient: 'linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%)' },
+    cancelled: { bg: '#fee2e2', text: '#991b1b', gradient: 'linear-gradient(135deg, #fee2e2 0%, #fecaca 100%)' },
   };
   
   const statusLabels: Record<string, string> = {
@@ -150,29 +186,29 @@ function BookingCard({ booking }: { booking: any }) {
     return date.toLocaleDateString('ar-SA', { day: 'numeric', month: 'long' });
   };
   
-  const statusStyle = statusColors[booking.status] || { bg: '#E5E7EB', text: '#374151' };
+  const statusStyle = statusColors[booking.status] || { bg: '#f3f4f6', text: '#374151', gradient: '#f3f4f6' };
   
   return (
     <Link href={`/vendor/bookings/${booking.id}`}>
-      <div className="bg-white rounded-xl p-4 shadow-sm hover:shadow-md transition-all border border-gray-100">
+      <div className="bg-white rounded-2xl p-4 shadow-sm hover:shadow-lg transition-all border border-gray-100/50 hover:border-violet-200">
         <div className="flex items-start justify-between mb-3">
           <div>
             <h4 className="font-bold text-gray-800">{booking.serviceName}</h4>
             <p className="text-sm text-gray-500">{booking.customerName}</p>
           </div>
           <span 
-            className="px-3 py-1 rounded-full text-xs font-medium"
-            style={{ background: statusStyle.bg, color: statusStyle.text }}
+            className="px-3 py-1.5 rounded-xl text-xs font-bold"
+            style={{ background: statusStyle.gradient, color: statusStyle.text }}
           >
             {statusLabels[booking.status] || booking.status}
           </span>
         </div>
         <div className="flex items-center justify-between text-sm">
-          <div className="flex items-center gap-1 text-gray-500">
+          <div className="flex items-center gap-1.5 text-gray-500">
             <Clock className="w-4 h-4" />
             <span>{formatDate(booking.startDate || booking.createdAt)}</span>
           </div>
-          <div className="font-bold" style={{ color: NASAQ_COLORS.violet }}>
+          <div className="font-bold text-violet-600">
             {toArabicNumber(parseFloat(booking.totalPrice || '0'))} ر.س
           </div>
         </div>
@@ -217,8 +253,11 @@ export default function VendorDashboard() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#FAFBFC]">
-        <Loader2 className="h-8 w-8 animate-spin" style={{ color: NASAQ_COLORS.violet }} />
+      <div className="min-h-screen flex items-center justify-center" style={{ background: NASAQ_COLORS.gradientCool }}>
+        <div className="text-center">
+          <Loader2 className="h-10 w-10 animate-spin mx-auto mb-3" style={{ color: NASAQ_COLORS.violet }} />
+          <p className="text-gray-600">جاري التحميل...</p>
+        </div>
       </div>
     );
   }
@@ -239,29 +278,45 @@ export default function VendorDashboard() {
     return dayNames[date.getDay()];
   }) || ['س', 'أ', 'ث', 'أ', 'خ', 'ج', 'س'];
 
+  // ألوان متدرجة للرسم البياني
+  const chartColors = [
+    'linear-gradient(180deg, #667eea 0%, #764ba2 100%)',
+    'linear-gradient(180deg, #f093fb 0%, #f5576c 100%)',
+    'linear-gradient(180deg, #4facfe 0%, #00f2fe 100%)',
+    'linear-gradient(180deg, #fa709a 0%, #fee140 100%)',
+    'linear-gradient(180deg, #a8edea 0%, #fed6e3 100%)',
+    'linear-gradient(180deg, #d299c2 0%, #fef9d7 100%)',
+    'linear-gradient(180deg, #667eea 0%, #764ba2 100%)',
+  ];
+
   return (
-    <div className="min-h-screen bg-[#FAFBFC] pb-24" dir="rtl">
-      {/* Header */}
-      <header className="sticky top-0 z-40 shadow-sm" style={{ background: NASAQ_COLORS.gradient }}>
-        <div className="px-5 py-4">
+    <div className="min-h-screen pb-24" dir="rtl" style={{ background: 'linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%)' }}>
+      {/* Header بتدرج أنيق */}
+      <header className="sticky top-0 z-40 shadow-lg">
+        <div 
+          className="px-5 py-5"
+          style={{ background: NASAQ_COLORS.gradientHeader }}
+        >
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <img src="/nasaq-logo.png" alt="نسق" className="w-11 h-11 rounded-xl bg-white/20 p-0.5" />
+              <div className="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center shadow-lg">
+                <img src="/nasaq-logo.png" alt="نسق" className="w-9 h-9 rounded-lg" />
+              </div>
               <div>
-                <h1 className="font-bold text-white">
+                <h1 className="font-bold text-white text-lg">
                   {currentFacility?.name || 'منشأتي'}
                 </h1>
-                <p className="text-xs text-white/80">مرحباً، {user?.name}</p>
+                <p className="text-sm text-white/80">مرحباً، {user?.name}</p>
               </div>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-3">
               <Link href="/vendor/notifications">
-                <div className="relative w-10 h-10 rounded-full bg-white/20 flex items-center justify-center backdrop-blur-sm">
+                <div className="relative w-11 h-11 rounded-xl bg-white/20 flex items-center justify-center backdrop-blur-sm hover:bg-white/30 transition-colors">
                   <Bell className="w-5 h-5 text-white" />
                   {unreadCount > 0 && (
                     <span 
-                      className="absolute -top-1 -right-1 w-5 h-5 rounded-full text-white text-xs flex items-center justify-center"
-                      style={{ background: NASAQ_COLORS.coral }}
+                      className="absolute -top-1 -right-1 w-5 h-5 rounded-full text-white text-xs font-bold flex items-center justify-center shadow-lg"
+                      style={{ background: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)' }}
                     >
                       {toArabicNumber(unreadCount > 9 ? 9 : unreadCount)}{unreadCount > 9 ? '+' : ''}
                     </span>
@@ -269,12 +324,21 @@ export default function VendorDashboard() {
                 </div>
               </Link>
               <Link href="/vendor/profile">
-                <div className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center backdrop-blur-sm">
+                <div className="w-11 h-11 rounded-xl bg-white/20 flex items-center justify-center backdrop-blur-sm hover:bg-white/30 transition-colors">
                   <User className="w-5 h-5 text-white" />
                 </div>
               </Link>
             </div>
           </div>
+        </div>
+        
+        {/* شريط الترحيب */}
+        <div 
+          className="px-5 py-3 flex items-center gap-2"
+          style={{ background: 'linear-gradient(135deg, #fbc2eb20 0%, #a6c1ee20 100%)' }}
+        >
+          <Sparkles className="w-4 h-4 text-violet-500" />
+          <span className="text-sm text-gray-700">أهلاً بك في نسق - نظام إدارة أعمالك المتكامل</span>
         </div>
       </header>
 
@@ -284,64 +348,84 @@ export default function VendorDashboard() {
           <MarketplaceStatusCard />
         </section>
 
-        {/* الإحصائيات */}
+        {/* الإحصائيات بتدرجات متنوعة */}
         <section>
-          <h2 className="text-lg font-bold text-gray-800 mb-4">نظرة عامة</h2>
+          <h2 className="text-lg font-bold text-gray-800 mb-4 flex items-center gap-2">
+            <span className="w-1 h-6 rounded-full" style={{ background: NASAQ_COLORS.gradientPurple }} />
+            نظرة عامة
+          </h2>
           <div className="grid grid-cols-2 gap-4">
             <StatCard 
-              title="إجمالي الحجوزات" 
+              title="الحجوزات" 
               value={stats?.totalBookings || 0} 
-              change={stats?.bookingsGrowth}
+              subtitle={stats?.pendingBookings ? `${toArabicNumber(stats.pendingBookings)} معلق` : undefined}
               icon={Calendar} 
-              colorIndex={0}
+              gradientIndex={0}
               isLoading={statsLoading}
             />
             <StatCard 
-              title="الإيرادات الشهرية" 
+              title="الإيرادات" 
               value={`${toArabicNumber(stats?.totalRevenue || 0)} ر.س`} 
-              change={stats?.revenueGrowth}
+              subtitle="هذا الشهر"
               icon={DollarSign} 
-              colorIndex={1}
+              gradientIndex={1}
               isLoading={statsLoading}
             />
             <StatCard 
-              title="متوسط التقييم" 
+              title="التقييم" 
               value={toArabicNumber(stats?.averageRating || 0)} 
+              subtitle="من ٥"
               icon={Star} 
-              colorIndex={2}
+              gradientIndex={2}
               isLoading={statsLoading}
             />
             <StatCard 
-              title="حجوزات معلقة" 
-              value={stats?.pendingBookings || 0} 
-              icon={Clock} 
-              colorIndex={3}
+              title="العملاء" 
+              value={stats?.totalCustomers || 0} 
+              subtitle="إجمالي"
+              icon={Users} 
+              gradientIndex={3}
               isLoading={statsLoading}
             />
           </div>
         </section>
 
-        {/* رسم بياني */}
-        <section className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100">
-          <div className="flex items-center justify-between mb-4">
-            <h3 className="font-bold text-gray-800">أداء الأسبوع</h3>
+        {/* رسم بياني بألوان متدرجة */}
+        <section 
+          className="rounded-2xl p-5 shadow-sm border border-white/50"
+          style={{ background: 'linear-gradient(135deg, #ffffff 0%, #f8fafc 100%)' }}
+        >
+          <div className="flex items-center justify-between mb-5">
+            <h3 className="font-bold text-gray-800 flex items-center gap-2">
+              <TrendingUp className="w-5 h-5 text-violet-500" />
+              أداء الأسبوع
+            </h3>
             <Link href="/vendor/reports">
-              <span className="text-sm" style={{ color: NASAQ_COLORS.violet }}>عرض التفاصيل</span>
+              <span 
+                className="text-sm font-medium px-3 py-1 rounded-full"
+                style={{ background: 'linear-gradient(135deg, #667eea15 0%, #764ba215 100%)', color: NASAQ_COLORS.violet }}
+              >
+                التفاصيل
+              </span>
             </Link>
           </div>
-          <div className="flex items-end justify-between h-32 gap-2">
+          <div className="flex items-end justify-between h-36 gap-3">
             {(chartData || Array(7).fill({ revenue: 0 })).map((day, i) => {
               const height = maxRevenue > 0 ? (day.revenue / maxRevenue) * 100 : 10;
+              const isToday = i === new Date().getDay();
               return (
                 <div key={i} className="flex-1 flex flex-col items-center gap-2">
                   <div 
-                    className="w-full rounded-t-lg transition-all duration-300"
+                    className={`w-full rounded-xl transition-all duration-500 ${isToday ? 'shadow-lg' : ''}`}
                     style={{ 
-                      height: `${Math.max(height, 10)}%`,
-                      background: NASAQ_COLORS.gradient
+                      height: `${Math.max(height, 15)}%`,
+                      background: chartColors[i],
+                      opacity: isToday ? 1 : 0.7
                     }}
                   />
-                  <span className="text-xs text-gray-500">{chartDays[i]}</span>
+                  <span className={`text-xs ${isToday ? 'font-bold text-violet-600' : 'text-gray-400'}`}>
+                    {chartDays[i]}
+                  </span>
                 </div>
               );
             })}
@@ -351,18 +435,26 @@ export default function VendorDashboard() {
         {/* الحجوزات الأخيرة */}
         <section>
           <div className="flex items-center justify-between mb-4">
-            <h3 className="font-bold text-gray-800">الحجوزات الأخيرة</h3>
+            <h3 className="font-bold text-gray-800 flex items-center gap-2">
+              <span className="w-1 h-6 rounded-full" style={{ background: 'linear-gradient(180deg, #f093fb 0%, #f5576c 100%)' }} />
+              آخر الحجوزات
+            </h3>
             <Link href="/vendor/bookings">
-              <span className="text-sm" style={{ color: NASAQ_COLORS.violet }}>عرض الكل</span>
+              <span 
+                className="text-sm font-medium px-3 py-1 rounded-full"
+                style={{ background: 'linear-gradient(135deg, #f093fb15 0%, #f5576c15 100%)', color: '#f5576c' }}
+              >
+                عرض الكل
+              </span>
             </Link>
           </div>
           
           {bookingsLoading ? (
             <div className="space-y-3">
               {[1, 2, 3].map(i => (
-                <div key={i} className="bg-white rounded-xl p-4 shadow-sm animate-pulse border border-gray-100">
-                  <div className="h-4 bg-gray-200 rounded w-1/2 mb-2" />
-                  <div className="h-3 bg-gray-200 rounded w-1/3" />
+                <div key={i} className="bg-white rounded-2xl p-4 shadow-sm animate-pulse border border-gray-100">
+                  <div className="h-4 bg-gray-200 rounded-lg w-1/2 mb-2" />
+                  <div className="h-3 bg-gray-200 rounded-lg w-1/3" />
                 </div>
               ))}
             </div>
@@ -373,13 +465,16 @@ export default function VendorDashboard() {
               ))}
             </div>
           ) : (
-            <div className="bg-white rounded-xl p-8 text-center shadow-sm border border-gray-100">
-              <Calendar className="w-12 h-12 text-gray-300 mx-auto mb-3" />
-              <p className="text-gray-500">لا توجد حجوزات حتى الآن</p>
+            <div 
+              className="rounded-2xl p-8 text-center shadow-sm border border-white/50"
+              style={{ background: 'linear-gradient(135deg, #fbc2eb15 0%, #a6c1ee15 100%)' }}
+            >
+              <Calendar className="w-14 h-14 text-violet-300 mx-auto mb-4" />
+              <p className="text-gray-600 mb-4">لا توجد حجوزات</p>
               <Link href="/vendor/add">
                 <button 
-                  className="mt-4 px-4 py-2 text-white rounded-lg text-sm"
-                  style={{ background: NASAQ_COLORS.gradient }}
+                  className="px-6 py-3 text-white rounded-xl text-sm font-bold shadow-lg hover:shadow-xl transition-all"
+                  style={{ background: NASAQ_COLORS.gradientPurple }}
                 >
                   أضف خدمتك الأولى
                 </button>
@@ -388,25 +483,28 @@ export default function VendorDashboard() {
           )}
         </section>
 
-        {/* إجراءات سريعة */}
+        {/* إجراءات سريعة بتدرجات متنوعة */}
         <section>
-          <h3 className="font-bold text-gray-800 mb-4">إجراءات سريعة</h3>
-          <div className="grid grid-cols-2 gap-3">
+          <h3 className="font-bold text-gray-800 mb-4 flex items-center gap-2">
+            <span className="w-1 h-6 rounded-full" style={{ background: 'linear-gradient(180deg, #4facfe 0%, #00f2fe 100%)' }} />
+            إجراءات سريعة
+          </h3>
+          <div className="grid grid-cols-2 gap-4">
             {[
-              { href: "/vendor/add", icon: Plus, label: "إضافة خدمة", color: NASAQ_COLORS.coral },
-              { href: "/vendor/customers", icon: Users, label: "العملاء", color: NASAQ_COLORS.violet },
-              { href: "/vendor/reports", icon: TrendingUp, label: "التقارير", color: NASAQ_COLORS.fuchsia },
-              { href: "/vendor/settings", icon: Package, label: "الإعدادات", color: "#F59E0B" },
+              { href: "/vendor/add", icon: Plus, label: "إضافة خدمة", gradient: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)" },
+              { href: "/vendor/customers", icon: Users, label: "العملاء", gradient: "linear-gradient(135deg, #f093fb 0%, #f5576c 100%)" },
+              { href: "/vendor/reports", icon: TrendingUp, label: "التقارير", gradient: "linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)" },
+              { href: "/vendor/settings", icon: Package, label: "الإعدادات", gradient: "linear-gradient(135deg, #fa709a 0%, #fee140 100%)" },
             ].map((action, i) => (
               <Link key={i} href={action.href}>
-                <div className="bg-white rounded-xl p-4 shadow-sm flex items-center gap-3 hover:shadow-md transition-all border border-gray-100">
+                <div className="bg-white rounded-2xl p-4 shadow-sm flex items-center gap-4 hover:shadow-lg transition-all border border-gray-100/50 hover:border-violet-200 group">
                   <div 
-                    className="w-10 h-10 rounded-lg flex items-center justify-center"
-                    style={{ background: `${action.color}15` }}
+                    className="w-12 h-12 rounded-xl flex items-center justify-center shadow-md group-hover:scale-110 transition-transform"
+                    style={{ background: action.gradient }}
                   >
-                    <action.icon className="w-5 h-5" style={{ color: action.color }} />
+                    <action.icon className="w-5 h-5 text-white" />
                   </div>
-                  <span className="font-medium text-gray-800">{action.label}</span>
+                  <span className="font-bold text-gray-800">{action.label}</span>
                 </div>
               </Link>
             ))}
