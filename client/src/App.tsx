@@ -72,6 +72,7 @@ import FacilityRedirect from "./pages/FacilityRedirect";
 import VendorDashboard from "./pages/vendor/VendorDashboard";
 import VendorDashboardNew from "./pages/vendor/VendorDashboardNew";
 import VendorDashboardNasaq from "./pages/vendor/VendorDashboardNasaq";
+import VendorDashboardGrid from "./pages/vendor/VendorDashboardGrid";
 import VendorCustomers from "./pages/vendor/VendorCustomers";
 import VendorAddService from "./pages/vendor/VendorAddService";
 import VendorAddMenu from "./pages/vendor/VendorAddMenu";
@@ -106,6 +107,15 @@ import VendorProviders from "./pages/vendor/VendorProviders";
 import CustomerProfilePage from "./pages/customer/CustomerProfile";
 import Messages from "./pages/Messages";
 import VendorMessages from "./pages/vendor/VendorMessages";
+import VendorFacilitySettings from "./pages/vendor/settings/FacilitySettings";
+import VendorBankSettings from "./pages/vendor/settings/BankSettings";
+import VendorNotificationSettings from "./pages/vendor/settings/NotificationSettings";
+import VendorCommissionsSettings from "./pages/vendor/settings/CommissionsSettings";
+import VendorPaymentMethodsSettings from "./pages/vendor/settings/PaymentMethodsSettings";
+import VendorWorkingHoursSettings from "./pages/vendor/settings/WorkingHoursSettings";
+import VendorBookingSettings from "./pages/vendor/settings/BookingSettings";
+import VendorSecuritySettings from "./pages/vendor/settings/SecuritySettings";
+import VendorHelpCenter from "./pages/vendor/settings/HelpCenter";
 
 // لوحة الأدمن الجديدة
 import AdminUsersManagement from "./pages/admin/AdminUsersManagement";
@@ -230,7 +240,8 @@ function Router() {
       {/* لوحة المورد الجديدة */}
       <Route path="/vendor/login" component={VendorLogin} />
       <Route path="/vendor/register" component={VendorRegister} />
-      <Route path="/vendor" component={VendorDashboardNasaq} />
+      <Route path="/vendor" component={VendorDashboardGrid} />
+      <Route path="/vendor-nasaq" component={VendorDashboardNasaq} />
       <Route path="/vendor-old" component={VendorDashboard} />
       <Route path="/vendor/customers" component={VendorCustomers} />
       <Route path="/vendor/add" component={VendorAddMenu} />
@@ -261,6 +272,15 @@ function Router() {
       <Route path="/vendor/services" component={VendorServices} />
       <Route path="/vendor/providers" component={VendorProviders} />
       <Route path="/vendor/messages" component={VendorMessages} />
+      <Route path="/vendor/settings/facility" component={VendorFacilitySettings} />
+      <Route path="/vendor/settings/bank" component={VendorBankSettings} />
+      <Route path="/vendor/settings/notifications" component={VendorNotificationSettings} />
+      <Route path="/vendor/settings/commissions" component={VendorCommissionsSettings} />
+      <Route path="/vendor/settings/payment-methods" component={VendorPaymentMethodsSettings} />
+      <Route path="/vendor/settings/working-hours" component={VendorWorkingHoursSettings} />
+      <Route path="/vendor/settings/booking" component={VendorBookingSettings} />
+      <Route path="/vendor/settings/security" component={VendorSecuritySettings} />
+      <Route path="/vendor/help" component={VendorHelpCenter} />
       <Route path="/customer/profile" component={CustomerProfilePage} />
       
       <Route path="/loyalty" component={withPublicLayout(Loyalty)} />

@@ -582,4 +582,114 @@ export const vendorRouter = router({
         bookings: Number(item.bookingsCount),
       }));
     }),
+
+  // الحصول على بيانات المنشأة
+  getProfile: protectedProcedure
+    .query(async ({ ctx }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
+
+      const userId = ctx.user.id;
+      
+      // الحصول على المنشأة
+      const [facility] = await db.select().from(facilities).where(eq(facilities.ownerId, userId)).limit(1);
+
+      if (!facility) {
+        return null;
+      }
+
+      return {
+        id: facility.id,
+        name: facility.name,
+        description: facility.description,
+        category: facility.categoryId ? String(facility.categoryId) : null,
+        city: facility.city,
+        address: facility.address,
+        phone: facility.phone,
+        email: facility.email,
+        website: facility.website,
+        logo: facility.logo,
+        coverImage: facility.coverImage,
+        rating: facility.rating,
+        totalReviews: facility.totalReviews,
+        isVerified: facility.isVerified,
+        bankName: facility.bankName || "",
+        bankAccountName: facility.bankAccountName || "",
+        bankAccountNumber: facility.bankAccountNumber || "",
+        iban: facility.iban || "",
+        swiftCode: facility.swiftCode || "",
+        bankVerified: facility.bankVerified || false,
+        workingHours: facility.workingHours,
+        socialMedia: facility.socialMedia,
+        commercialRegister: facility.commercialRegister,
+        taxNumber: facility.taxNumber,
+      };
+    }),
+
+  // تحديث بيانات المنشأة
+  updateProfile: protectedProcedure
+    .input(z.object({
+      name: z.string().optional(),
+      description: z.string().optional(),
+      category: z.string().optional(),
+      city: z.string().optional(),
+      address: z.string().optional(),
+      phone: z.string().optional(),
+      email: z.string().optional(),
+      website: z.string().optional(),
+      logo: z.string().optional(),
+      coverImage: z.string().optional(),
+      bankName: z.string().optional(),
+      bankAccountName: z.string().optional(),
+      bankAccountNumber: z.string().optional(),
+      iban: z.string().optional(),
+      swiftCode: z.string().optional(),
+      workingHours: z.string().optional(),
+      socialMedia: z.string().optional(),
+      commercialRegister: z.string().optional(),
+      taxNumber: z.string().optional(),
+    }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
+
+      const userId = ctx.user.id;
+      
+      // الحصول على المنشأة
+      const [facility] = await db.select().from(facilities).where(eq(facilities.ownerId, userId)).limit(1);
+
+      if (!facility) {
+        throw new TRPCError({ code: "NOT_FOUND", message: "لم يتم العثور على المنشأة" });
+      }
+
+      // تحديث البيانات
+      const updateData: Record<string, any> = {};
+      
+      if (input.name !== undefined) updateData.name = input.name;
+      if (input.description !== undefined) updateData.description = input.description;
+      if (input.category !== undefined) updateData.category = input.category;
+      if (input.city !== undefined) updateData.city = input.city;
+      if (input.address !== undefined) updateData.address = input.address;
+      if (input.phone !== undefined) updateData.phone = input.phone;
+      if (input.email !== undefined) updateData.email = input.email;
+      if (input.website !== undefined) updateData.website = input.website;
+      if (input.logo !== undefined) updateData.logo = input.logo;
+      if (input.coverImage !== undefined) updateData.coverImage = input.coverImage;
+      if (input.bankName !== undefined) updateData.bankName = input.bankName;
+      if (input.bankAccountName !== undefined) updateData.bankAccountName = input.bankAccountName;
+      if (input.bankAccountNumber !== undefined) updateData.bankAccountNumber = input.bankAccountNumber;
+      if (input.iban !== undefined) updateData.iban = input.iban;
+      if (input.swiftCode !== undefined) updateData.swiftCode = input.swiftCode;
+      if (input.workingHours !== undefined) updateData.workingHours = input.workingHours;
+      if (input.socialMedia !== undefined) updateData.socialMedia = input.socialMedia;
+      if (input.commercialRegister !== undefined) updateData.commercialRegister = input.commercialRegister;
+      if (input.taxNumber !== undefined) updateData.taxNumber = input.taxNumber;
+
+      if (Object.keys(updateData).length > 0) {
+        updateData.updatedAt = new Date();
+        await db.update(facilities).set(updateData).where(eq(facilities.id, facility.id));
+      }
+
+      return { success: true };
+    }),
 });

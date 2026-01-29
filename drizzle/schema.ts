@@ -671,6 +671,16 @@ export const facilities = mysqlTable("facilities", {
   marketplaceEnabledAt: timestamp("marketplaceEnabledAt"), // تاريخ تفعيل العرض في السوق
   marketplaceEnabledBy: int("marketplaceEnabledBy"), // الأدمن الذي فعل العرض
   isActive: boolean("isActive").default(true).notNull(),
+  // بيانات الحساب البنكي
+  bankName: varchar("bankName", { length: 100 }),
+  bankAccountName: varchar("bankAccountName", { length: 255 }),
+  bankAccountNumber: varchar("bankAccountNumber", { length: 50 }),
+  iban: varchar("iban", { length: 34 }),
+  swiftCode: varchar("swiftCode", { length: 20 }),
+  bankVerified: boolean("bankVerified").default(false),
+  // إعدادات إضافية
+  workingHours: text("workingHours"), // JSON
+  socialMedia: text("socialMedia"), // JSON
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().notNull(),
 });
