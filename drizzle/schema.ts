@@ -5075,3 +5075,72 @@ export type InsertMagicLink = typeof magicLinks.$inferInsert;
  */
 // ملاحظة: حقل phone موجود في جدول users
 // نضيف حقل phoneRequiredAt لتتبع متى طُلب من المستخدم إدخال رقمه
+
+
+// ============================================
+// نظام الإشعارات للتطبيق (Push Notifications)
+// ============================================
+
+/**
+ * Push Tokens table - توكنات الإشعارات للأجهزة
+ */
+export const pushTokens = mysqlTable("push_tokens", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("user_id").notNull(),
+  token: varchar("token", { length: 255 }).notNull().unique(),
+  platform: mysqlEnum("platform", ["ios", "android", "web"]).notNull(),
+  deviceName: varchar("device_name", { length: 100 }),
+  isActive: boolean("is_active").default(true).notNull(),
+  lastUsedAt: timestamp("last_used_at").defaultNow(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export type PushToken = typeof pushTokens.$inferSelect;
+export type InsertPushToken = typeof pushTokens.$inferInsert;
+
+/**
+ * Push Notifications Log - سجل الإشعارات المرسلة
+ */
+export const pushNotificationsLog = mysqlTable("push_notifications_log", {
+  id: int("id").autoincrement().primaryKey(),
+  
+  // المرسل إليه
+  userId: int("user_id"), // null = إشعار جماعي
+  targetRole: mysqlEnum("target_role", ["all", "user", "provider", "admin"]),
+  
+  // محتوى الإشعار
+  title: varchar("title", { length: 255 }).notNull(),
+  body: text("body").notNull(),
+  data: json("data"), // بيانات إضافية (deepLink, bookingId, etc.)
+  
+  // نوع الإشعار
+  type: mysqlEnum("type", [
+    "booking_new",
+    "booking_confirmed",
+    "booking_cancelled",
+    "payment_success",
+    "payment_failed",
+    "reminder",
+    "subscription_expiring",
+    "subscription_expired",
+    "general",
+    "promo"
+  ]).notNull(),
+  
+  // الحالة
+  status: mysqlEnum("status", ["pending", "sent", "failed", "partial"]).default("pending").notNull(),
+  sentCount: int("sent_count").default(0),
+  failedCount: int("failed_count").default(0),
+  errorMessage: text("error_message"),
+  
+  // من أرسل الإشعار
+  sentBy: int("sent_by"), // null = النظام
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  sentAt: timestamp("sent_at"),
+});
+
+export type PushNotificationLog = typeof pushNotificationsLog.$inferSelect;
+export type InsertPushNotificationLog = typeof pushNotificationsLog.$inferInsert;
+
+

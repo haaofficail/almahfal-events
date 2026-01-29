@@ -68,6 +68,7 @@ import { favoritesRouter, calendarRouter } from "./routers-favorites";
 import { messagesRouter } from "./routers-messages";
 import { customFieldsRouter } from "./routers-custom-fields";
 import { magicLinkRouter } from "./routers-magic-link";
+import { pushNotificationsRouter } from "./routers-push-notifications";
 
 // Admin procedure - يتحقق من أن المستخدم مسؤول
 const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
@@ -157,6 +158,9 @@ export const appRouter = router({
 
   // الأسئلة المخصصة
   customFields: customFieldsRouter,
+
+  // إشعارات التطبيق (Push Notifications)
+  pushNotifications: pushNotificationsRouter,
 
   // النظام المالي للمورد
   vendorFinance: vendorFinanceRouter,

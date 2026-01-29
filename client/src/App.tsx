@@ -155,6 +155,7 @@ import AdminActivityAdvanced from "./pages/admin/AdminActivityAdvanced";
 import AdminOffers from "./pages/admin/AdminOffers";
 import AdminVendorRegistrations from "./pages/admin/AdminVendorRegistrations";
 import AdminMarketplaceControl from "./pages/admin/AdminMarketplaceControl";
+import AdminPushNotifications from "./pages/admin/PushNotifications";
 import VendorFinance from "./pages/VendorFinance";
 import Subscriptions from "./pages/Subscriptions";
 import ProviderGuide from "./pages/ProviderGuide";
@@ -238,6 +239,7 @@ function Router() {
       <Route path="/admin/offers" component={withAdminGuard(AdminOffers)} />
       <Route path="/admin/vendor-registrations" component={withAdminGuard(AdminVendorRegistrations)} />
       <Route path="/admin/marketplace" component={withAdminGuard(AdminMarketplaceControl)} />
+      <Route path="/admin/push-notifications" component={withAdminGuard(AdminPushNotifications)} />
       <Route path="/subscriptions" component={withPublicLayout(Subscriptions)} />
       <Route path="/provider-guide" component={withPublicLayout(ProviderGuide)} />
       <Route path="/offers" component={withPublicLayout(OffersMarketplace)} />
