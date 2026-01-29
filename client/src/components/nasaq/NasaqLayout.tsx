@@ -183,6 +183,19 @@ export function NasaqLayout({
           boxShadow: "0 -4px 16px rgba(139, 92, 246, 0.04)"
         }}
       >
+        {/* عبارة نسق كمشغل */}
+        <div 
+          className="text-center py-1 text-[10px] border-b"
+          style={{ 
+            color: nasaqColors.textSubtle,
+            borderColor: nasaqColors.border,
+            background: "rgba(139, 92, 246, 0.02)"
+          }}
+        >
+          <span>تشغيل وإدارة </span>
+          <span style={{ color: nasaqColors.violet, fontWeight: 500 }}>نَسق®</span>
+          <span> لحلول الأعمال</span>
+        </div>
         <div className="flex items-center justify-around h-16 max-w-lg mx-auto px-2">
           {bottomNavItems.map((item) => {
             const isActive = location === item.path || 

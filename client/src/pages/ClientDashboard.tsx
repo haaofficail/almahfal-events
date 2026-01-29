@@ -1,6 +1,7 @@
-import { useState } from "react";
-import { Link } from "wouter";
+import { useState, useEffect } from "react";
+import { Link, useLocation } from "wouter";
 import { trpc } from "@/lib/trpc";
+import { useAuth } from "@/_core/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { 
   Plus, Calendar, ChevronLeft, Sparkles, CheckCircle2,
@@ -32,7 +33,19 @@ function getProgressColor(progress: number) {
 }
 
 export default function ClientDashboard() {
-  const { data: events, isLoading, refetch } = trpc.tasks.getMyEvents.useQuery();
+  const [, navigate] = useLocation();
+  const { user, loading: authLoading, isAuthenticated } = useAuth();
+  
+  // التحقق من تسجيل الدخول - توجيه لبوابة محفل مباشرة
+  useEffect(() => {
+    if (!authLoading && !isAuthenticated) {
+      navigate("/auth/login");
+    }
+  }, [authLoading, isAuthenticated, navigate]);
+  
+  const { data: events, isLoading, refetch } = trpc.tasks.getMyEvents.useQuery(undefined, {
+    enabled: isAuthenticated, // فقط إذا كان المستخدم مسجل دخول
+  });
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [eventToDelete, setEventToDelete] = useState<{ id: number; name: string } | null>(null);
   const [activeTab, setActiveTab] = useState<"upcoming" | "past">("upcoming");
@@ -76,7 +89,8 @@ export default function ClientDashboard() {
 
   const displayedEvents = activeTab === "upcoming" ? upcomingEvents : pastEvents;
 
-  if (isLoading) {
+  // عرض التحميل أثناء التحقق من المصادقة أو تحميل البيانات
+  if (authLoading || isLoading || !isAuthenticated) {
     return (
       <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#8B1538]"></div>

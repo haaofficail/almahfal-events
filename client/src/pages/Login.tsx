@@ -8,13 +8,13 @@
  * 1. بوابة محفل (للعملاء) - بهوية عنابية
  * 2. بوابة نسق (للموردين) - بهوية بنفسجية
  * 
+ * قاعدة البراند: اللوقو أبيض على البطاقات الملونة
  * ═══════════════════════════════════════════════════════════════════════════════
  */
 
-import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Link } from "wouter";
-import { User, Store, ArrowLeft } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 
 export default function Login() {
   return (
@@ -59,13 +59,33 @@ export default function Login() {
             >
               <CardContent className="p-0">
                 <div className="flex items-center gap-6 p-6">
+                  {/* لوقو محفل أبيض على خلفية عنابية - قاعدة البراند */}
                   <div 
                     className="w-20 h-20 rounded-2xl flex items-center justify-center flex-shrink-0 transition-transform group-hover:scale-110"
                     style={{
                       background: 'linear-gradient(135deg, #8B1538 0%, #5a1a1a 100%)'
                     }}
                   >
-                    <User className="w-10 h-10 text-white" />
+                    {/* لوقو محفل أبيض */}
+                    <svg viewBox="0 0 100 100" className="w-12 h-12">
+                      <path
+                        d="M50 15 L75 35 L75 70 L50 85 L25 70 L25 35 Z"
+                        fill="none"
+                        stroke="white"
+                        strokeWidth="3"
+                      />
+                      <text
+                        x="50"
+                        y="58"
+                        textAnchor="middle"
+                        fill="white"
+                        fontSize="24"
+                        fontWeight="bold"
+                        fontFamily="Arial, sans-serif"
+                      >
+                        م
+                      </text>
+                    </svg>
                   </div>
                   <div className="flex-1">
                     <h2 className="text-xl font-bold text-[#5a1a1a] mb-1">بوابة محفل</h2>
@@ -90,13 +110,30 @@ export default function Login() {
             >
               <CardContent className="p-0">
                 <div className="flex items-center gap-6 p-6">
+                  {/* لوقو نسق أبيض على خلفية بنفسجية - قاعدة البراند */}
                   <div 
                     className="w-20 h-20 rounded-2xl flex items-center justify-center flex-shrink-0 transition-transform group-hover:scale-110"
                     style={{
                       background: 'linear-gradient(135deg, #8B5CF6 0%, #6366F1 100%)'
                     }}
                   >
-                    <Store className="w-10 h-10 text-white" />
+                    {/* لوقو نسق أبيض - منزل مع سقف */}
+                    <svg viewBox="0 0 100 100" className="w-12 h-12">
+                      <path
+                        d="M50 20 L80 45 L80 80 L20 80 L20 45 Z"
+                        fill="none"
+                        stroke="white"
+                        strokeWidth="3"
+                        strokeLinejoin="round"
+                      />
+                      <path
+                        d="M40 80 L40 55 L60 55 L60 80"
+                        fill="none"
+                        stroke="white"
+                        strokeWidth="3"
+                      />
+                      <line x1="50" y1="20" x2="50" y2="10" stroke="white" strokeWidth="3" />
+                    </svg>
                   </div>
                   <div className="flex-1">
                     <h2 

@@ -116,9 +116,12 @@ export default function About() {
 
       {/* Footer */}
       <footer className="bg-foreground text-background py-8">
-        <div className="container text-center">
+        <div className="container text-center space-y-2">
           <p className="text-background/50 text-sm">
             © 2026 محفل®. جميع الحقوق محفوظة
+          </p>
+          <p className="text-background/30 text-xs">
+            تشغيل وإدارة <span className="text-[#A78BFA]">نَسق®</span> لحلول الأعمال
           </p>
         </div>
       </footer>

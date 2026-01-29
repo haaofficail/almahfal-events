@@ -5060,6 +5060,9 @@ export const magicLinks = mysqlTable("magic_links", {
   usedIpAddress: varchar("used_ip_address", { length: 45 }),
   usedUserAgent: text("used_user_agent"),
   
+  // بصمة الجهاز للأمان
+  deviceFingerprint: varchar("device_fingerprint", { length: 64 }),
+  
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 

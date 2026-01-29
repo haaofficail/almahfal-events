@@ -615,18 +615,27 @@ export default function NasaqLanding() {
           ═══════════════════════════════════════════════════════════════════════ */}
       <footer className="py-8 px-4 bg-[#1C1917] text-white">
         <div className="max-w-6xl mx-auto">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-            <div className="flex items-center gap-2">
-              <img src="/nasaq-logo-white.png" alt="نَسق" className="w-9 h-9" />
-              <span className="font-bold">نَسق</span>
+          <div className="flex flex-col items-center gap-4">
+            <div className="flex flex-col md:flex-row items-center justify-between gap-4 w-full">
+              <div className="flex items-center gap-2">
+                <img src="/nasaq-logo-white.png" alt="نَسق" className="w-9 h-9" />
+                <span className="font-bold">نَسق</span>
+              </div>
+              <div className="flex items-center gap-6 text-sm text-[#A8A29E]">
+                <a href="#" className="hover:text-white transition-colors">الشروط</a>
+                <a href="#" className="hover:text-white transition-colors">الخصوصية</a>
+                <a href="#" className="hover:text-white transition-colors">الدعم</a>
+              </div>
+              <div className="text-xs text-[#78716C]">
+                © 2026 نَسق®. جميع الحقوق محفوظة
+              </div>
             </div>
-            <div className="flex items-center gap-6 text-sm text-[#A8A29E]">
-              <a href="#" className="hover:text-white transition-colors">الشروط</a>
-              <a href="#" className="hover:text-white transition-colors">الخصوصية</a>
-              <a href="#" className="hover:text-white transition-colors">الدعم</a>
-            </div>
-            <div className="text-xs text-[#78716C]">
-              © 2025 نَسق. جميع الحقوق محفوظة
+            {/* عبارة نسق كمشغل */}
+            <div className="text-xs text-[#57534E] pt-3 border-t border-[#292524] w-full text-center">
+              <span className="text-[#A78BFA] font-medium">نَسق®</span>
+              <span> - المشغل الرسمي لمنصة </span>
+              <span className="text-[#A8A29E]">محفل®</span>
+              <span> وجميع الأنظمة التابعة</span>
             </div>
           </div>
         </div>

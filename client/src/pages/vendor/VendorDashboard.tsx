@@ -265,7 +265,7 @@ export default function VendorDashboard() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center" style={{ background: NASAQ_COLORS.gradientCool }}>
+      <div className="min-h-screen flex items-center justify-center" style={{ background: NASAQ_COLORS.gradientBg }}>
         <div className="text-center">
           <Loader2 className="h-10 w-10 animate-spin mx-auto mb-3" style={{ color: NASAQ_COLORS.violet }} />
           <p className="text-gray-600">جاري التحميل...</p>
@@ -364,7 +364,7 @@ export default function VendorDashboard() {
         {/* الإحصائيات بتدرجات متنوعة */}
         <section>
           <h2 className="text-lg font-bold text-gray-800 mb-4 flex items-center gap-2">
-            <span className="w-1 h-6 rounded-full" style={{ background: NASAQ_COLORS.gradientPurple }} />
+            <span className="w-1 h-6 rounded-full" style={{ background: NASAQ_COLORS.gradient }} />
             نظرة عامة
           </h2>
           <div className="grid grid-cols-2 gap-4">
@@ -487,7 +487,7 @@ export default function VendorDashboard() {
               <Link href="/vendor/add">
                 <button 
                   className="px-6 py-3 text-white rounded-xl text-sm font-bold shadow-lg hover:shadow-xl transition-all"
-                  style={{ background: NASAQ_COLORS.gradientPurple }}
+                  style={{ background: NASAQ_COLORS.gradient }}
                 >
                   أضف خدمتك الأولى
                 </button>

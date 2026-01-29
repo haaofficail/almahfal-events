@@ -584,7 +584,12 @@ function ContactSection({ profile, isEditing, onRefetch }: { profile: any; isEdi
   }, [profile]);
 
   const handleSave = () => {
-    upsertProfile.mutate(formData);
+    // إرسال جميع الحقول المطلوبة مع الحفاظ على البيانات الموجودة
+    upsertProfile.mutate({
+      businessNameAr: profile?.businessNameAr || "منشأتي",
+      businessType: profile?.businessType || "individual",
+      ...formData,
+    });
   };
 
   return (
@@ -665,6 +670,8 @@ function ContactSection({ profile, isEditing, onRefetch }: { profile: any; isEdi
 
 function AddressSection({ profile, isEditing, onRefetch }: { profile: any; isEditing: boolean; onRefetch: () => void }) {
   const [formData, setFormData] = useState({
+    businessNameAr: profile?.businessNameAr || "",
+    businessType: profile?.businessType || "individual" as const,
     businessCity: profile?.businessCity || "",
     businessDistrict: profile?.businessDistrict || "",
     businessAddress: profile?.businessAddress || "",
@@ -682,6 +689,8 @@ function AddressSection({ profile, isEditing, onRefetch }: { profile: any; isEdi
   useEffect(() => {
     if (profile) {
       setFormData({
+        businessNameAr: profile.businessNameAr || "",
+        businessType: profile.businessType || "individual",
         businessCity: profile.businessCity || "",
         businessDistrict: profile.businessDistrict || "",
         businessAddress: profile.businessAddress || "",
@@ -763,6 +772,7 @@ function AddressSection({ profile, isEditing, onRefetch }: { profile: any; isEdi
 
 function TaxSection({ settings, isEditing, onRefetch }: { settings: any; isEditing: boolean; onRefetch: () => void }) {
   const [formData, setFormData] = useState({
+    isVatRegistered: settings?.isVatRegistered || false,
     vatNumber: settings?.vatNumber || "",
     vatRate: settings?.vatRate || 15,
     isVatExempt: settings?.isVatExempt || false,
@@ -779,6 +789,7 @@ function TaxSection({ settings, isEditing, onRefetch }: { settings: any; isEditi
   useEffect(() => {
     if (settings) {
       setFormData({
+        isVatRegistered: settings.isVatRegistered || false,
         vatNumber: settings.vatNumber || "",
         vatRate: settings.vatRate || 15,
         isVatExempt: settings.isVatExempt || false,
@@ -869,6 +880,7 @@ function TaxSection({ settings, isEditing, onRefetch }: { settings: any; isEditi
 function BankSection({ accounts, isEditing, onRefetch }: { accounts: any[]; isEditing: boolean; onRefetch: () => void }) {
   const [showAddForm, setShowAddForm] = useState(false);
   const [newAccount, setNewAccount] = useState({
+    bankName: "",
     bankCode: "",
     accountHolderName: "",
     iban: "",
@@ -879,7 +891,7 @@ function BankSection({ accounts, isEditing, onRefetch }: { accounts: any[]; isEd
     onSuccess: () => {
       toast.success("تم إضافة الحساب البنكي");
       setShowAddForm(false);
-      setNewAccount({ bankCode: "", accountHolderName: "", iban: "", isPrimary: false });
+      setNewAccount({ bankName: "", bankCode: "", accountHolderName: "", iban: "", isPrimary: false });
       onRefetch();
     },
     onError: (err) => toast.error(err.message),
@@ -983,7 +995,10 @@ function BankSection({ accounts, isEditing, onRefetch }: { accounts: any[]; isEd
               <Label className="text-[#57534E] text-sm mb-2 block">البنك *</Label>
               <Select 
                 value={newAccount.bankCode}
-                onValueChange={(value) => setNewAccount({ ...newAccount, bankCode: value })}
+                onValueChange={(value) => {
+                  const bank = SAUDI_BANKS.find(b => b.code === value);
+                  setNewAccount({ ...newAccount, bankCode: value, bankName: bank?.name || value });
+                }}
               >
                 <SelectTrigger className="bg-[#FAFAF9] border-[#E7E5E4]">
                   <SelectValue placeholder="اختر البنك" />
