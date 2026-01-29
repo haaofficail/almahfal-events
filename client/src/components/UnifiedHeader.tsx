@@ -1,6 +1,15 @@
+/**
+ * ═══════════════════════════════════════════════════════════════════════════════
+ * شريط التنقل الموحد - Mobile-First Design
+ * ═══════════════════════════════════════════════════════════════════════════════
+ * 
+ * تصميم مضغوط للجوال - شريط علوي فقط بدون شريط سفلي
+ * ═══════════════════════════════════════════════════════════════════════════════
+ */
+
 import { Link, useLocation } from "wouter";
 import { 
-  Home, ShoppingBag, ListTodo, User, Plus, Bell,
+  Home, Store, Calendar, User, Plus, Bell,
   ArrowRight
 } from "lucide-react";
 import { useAuth } from "@/_core/hooks/useAuth";
@@ -13,7 +22,7 @@ interface UnifiedHeaderProps {
   title?: string;
 }
 
-// مكون جرس الإشعارات
+// مكون جرس الإشعارات - مضغوط
 function NotificationBell() {
   const { data: unreadCount } = trpc.notifications.getUnreadCount.useQuery();
   const count = unreadCount?.count || 0;
@@ -21,11 +30,11 @@ function NotificationBell() {
   return (
     <Link href="/notifications">
       <div className="relative">
-        <div className="w-10 h-10 rounded-full bg-[#F5F5F5] flex items-center justify-center hover:bg-[#8B1538]/10 transition-colors">
-          <Bell className="w-5 h-5 text-[#666]" />
+        <div className="w-7 h-7 rounded-full bg-[#F5F5F5] flex items-center justify-center">
+          <Bell className="w-3.5 h-3.5 text-[#666]" />
         </div>
         {count > 0 && (
-          <span className="absolute -top-1 -right-1 min-w-5 h-5 px-1 bg-[#8B1538] rounded-full text-white text-xs flex items-center justify-center font-bold">
+          <span className="absolute -top-0.5 -right-0.5 min-w-4 h-4 px-0.5 bg-[#8B1538] rounded-full text-white text-[10px] flex items-center justify-center font-bold">
             {toArabicNumber(count > 99 ? 99 : count)}{count > 99 ? '+' : ''}
           </span>
         )}
@@ -43,81 +52,74 @@ export function UnifiedHeader({ showBack = false, backHref = "/", title }: Unifi
 
   const navItems = [
     { href: "/", icon: Home, label: "الرئيسية", active: location === "/" },
-    { href: "/marketplace", icon: ShoppingBag, label: "السوق", active: location.startsWith("/marketplace") || location.startsWith("/facility") || location.startsWith("/service") },
+    { href: "/marketplace", icon: Store, label: "السوق", active: location.startsWith("/marketplace") || location.startsWith("/facility") || location.startsWith("/service") },
     { href: "/plan", icon: Plus, label: "جديد", isMain: true },
-    // إخفاء مناسباتي عن الأدمن والمورد
-    ...(isAdminOrVendor ? [] : [{ href: "/my-events", icon: ListTodo, label: "مناسباتي", active: location.startsWith("/my-events") || location.startsWith("/event") }]),
-    { href: "/dashboard", icon: User, label: "حسابي", active: location.startsWith("/dashboard") },
+    // إظهار مناسباتي للعملاء فقط (وليس الأدمن أو المورد)
+    ...(!isAdminOrVendor ? [{ href: "/my-events", icon: Calendar, label: "مناسباتي", active: location.startsWith("/my-events") || location.startsWith("/event") }] : []),
+    { href: user ? "/dashboard" : "/login", icon: User, label: "حسابي", active: location.startsWith("/dashboard") },
   ];
 
   return (
     <header className="bg-white sticky top-0 z-50 shadow-sm" dir="rtl">
-      {/* الصف الأول: الشعار والإشعارات */}
-      <div className="px-5 py-4">
-        <div className="flex items-center justify-between">
-          {showBack ? (
-            <div className="flex items-center gap-3">
-              <Link href={backHref}>
-                <div className="w-10 h-10 rounded-full bg-[#F5F5F5] flex items-center justify-center hover:bg-[#8B1538]/10 transition-colors">
-                  <ArrowRight className="w-5 h-5 text-[#666]" />
-                </div>
-              </Link>
-              {title && (
-                <h1 className="font-bold text-lg text-[#1A1A1A]">{title}</h1>
-              )}
-            </div>
-          ) : (
-            <Link href="/">
-              <img src="/logo.png" alt="محفل®" className="h-12 w-auto" />
+      {/* الصف الأول: الشعار + الإشعارات */}
+      <div className="h-10 px-3 flex items-center justify-between border-b border-gray-100">
+        {showBack ? (
+          <div className="flex items-center gap-2">
+            <Link href={backHref}>
+              <div className="w-7 h-7 rounded-full bg-[#F5F5F5] flex items-center justify-center">
+                <ArrowRight className="w-3.5 h-3.5 text-[#666]" />
+              </div>
+            </Link>
+            {title && (
+              <h1 className="font-bold text-sm text-[#1A1A1A] truncate max-w-[200px]">{title}</h1>
+            )}
+          </div>
+        ) : (
+          <Link href="/">
+            <img src="/logo.png" alt="محفل®" className="h-5 w-auto" />
+          </Link>
+        )}
+        
+        <div className="flex items-center gap-1">
+          {user && <NotificationBell />}
+          {!showBack && (
+            <Link href={user ? "/dashboard" : "/login"}>
+              <div className="w-7 h-7 rounded-full bg-[#F5F5F5] flex items-center justify-center">
+                <User className="w-3.5 h-3.5 text-[#666]" />
+              </div>
             </Link>
           )}
-          {user && <NotificationBell />}
         </div>
       </div>
       
-      {/* الصف الثاني: التنقل */}
-      <div className="px-5 pb-4">
-        <div className="flex items-center justify-center gap-6">
-          {navItems.map((item) => {
-            const Icon = item.icon;
-            
-            if (item.isMain) {
-              return (
-                <Link key={item.href} href={item.href}>
-                  <div className="flex flex-col items-center gap-1.5">
-                    <div className="w-14 h-14 rounded-full bg-[#8B1538] flex items-center justify-center shadow-lg shadow-[#8B1538]/30 hover:shadow-[#8B1538]/50 hover:scale-105 transition-all">
-                      <Icon className="w-7 h-7 text-white" />
-                    </div>
-                    <span className="text-xs text-[#8B1538] font-medium">{item.label}</span>
-                  </div>
-                </Link>
-              );
-            }
-            
+      {/* الصف الثاني: شريط التنقل الرئيسي - مضغوط */}
+      <div className="h-12 px-2 flex items-center justify-around">
+        {navItems.map((item) => {
+          const Icon = item.icon;
+          
+          if (item.isMain) {
             return (
               <Link key={item.href} href={item.href}>
-                <div className="flex flex-col items-center gap-1.5 group">
-                  <div className={`w-12 h-12 rounded-full flex items-center justify-center transition-colors ${
-                    item.active 
-                      ? 'bg-[#8B1538]/10' 
-                      : 'bg-[#F5F5F5] group-hover:bg-[#8B1538]/10'
-                  }`}>
-                    <Icon className={`w-5 h-5 ${
-                      item.active 
-                        ? 'text-[#8B1538]' 
-                        : 'text-[#666] group-hover:text-[#8B1538]'
-                    }`} />
-                  </div>
-                  <span className={`text-xs ${
-                    item.active 
-                      ? 'text-[#8B1538] font-medium' 
-                      : 'text-[#666] group-hover:text-[#8B1538]'
-                  }`}>{item.label}</span>
-                </div>
+                <button className="w-11 h-11 rounded-full bg-[#8B1538] flex items-center justify-center shadow-md active:scale-95 transition-transform">
+                  <Icon className="w-5 h-5 text-white" />
+                </button>
               </Link>
             );
-          })}
-        </div>
+          }
+          
+          return (
+            <Link key={item.href} href={item.href}>
+              <button className={`flex flex-col items-center justify-center w-14 h-full gap-0.5 transition-colors ${
+                item.active 
+                  ? 'text-[#8B1538]' 
+                  : 'text-[#666] hover:text-[#8B1538]'
+              }`}>
+                <Icon className="w-5 h-5" />
+                <span className="text-[9px] font-medium">{item.label}</span>
+              </button>
+            </Link>
+          );
+        })}
       </div>
     </header>
   );

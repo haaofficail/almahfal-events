@@ -6,6 +6,7 @@
  * 
  * الهوية البصرية: تدرج بنفسجي (#8B5CF6) ↔ أزرق هادئ (#6366F1)
  * الأسلوب: SaaS حديث | Minimal | راقٍ
+ * تصميم مضغوط - شريط علوي فقط بدون شريط سفلي
  * 
  * ═══════════════════════════════════════════════════════════════════════════════
  */
@@ -88,8 +89,8 @@ const nasaqColors = {
   textLight: "#A8A29E",
 };
 
-// شريط التنقل السفلي
-const bottomNavItems = [
+// عناصر التنقل العلوي
+const navItems = [
   { icon: Home, label: "الرئيسية", path: "/vendor" },
   { icon: Users, label: "العملاء", path: "/vendor/customers" },
   { icon: Plus, label: "جديد", path: "/vendor/add", isMain: true },
@@ -117,91 +118,87 @@ export function NasaqLayout({
       {/* Custom Header */}
       {customHeader}
 
-      {/* Header */}
-      {!hideHeader && title && (
-        <header 
-          className="sticky top-0 z-40 border-b px-4 py-3"
-          style={{ 
-            backgroundColor: "rgba(250, 250, 249, 0.9)",
-            backdropFilter: "blur(12px)",
-            borderColor: nasaqColors.border,
-            boxShadow: nasaqColors.shadowSm
-          }}
+      {/* Header مع شريط التنقل - مضغوط */}
+      <header 
+        className="sticky top-0 z-50"
+        style={{ 
+          backgroundColor: "rgba(255, 255, 255, 0.95)",
+          backdropFilter: "blur(12px)",
+          boxShadow: nasaqColors.shadowSm
+        }}
+      >
+        {/* الصف الأول: الشعار + العنوان + الإجراءات */}
+        <div 
+          className="h-10 px-3 flex items-center justify-between border-b"
+          style={{ borderColor: nasaqColors.border }}
         >
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              {showBackButton && backUrl && (
-                <Link href={backUrl}>
-                  <button 
-                    className="w-9 h-9 rounded-xl flex items-center justify-center transition-all"
-                    style={{
-                      background: nasaqColors.gradientSoft,
-                      color: nasaqColors.violet
-                    }}
+          <div className="flex items-center gap-2">
+            {showBackButton && backUrl ? (
+              <Link href={backUrl}>
+                <button 
+                  className="w-7 h-7 rounded-lg flex items-center justify-center transition-all"
+                  style={{
+                    background: nasaqColors.gradientSoft,
+                    color: nasaqColors.violet
+                  }}
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </Link>
+            ) : (
+              <Link href="/vendor">
+                <div className="flex items-center gap-1.5">
+                  <div 
+                    className="w-6 h-6 rounded-lg flex items-center justify-center text-white text-xs font-bold"
+                    style={{ background: nasaqColors.gradient }}
                   >
-                    <ChevronRight className="w-5 h-5" />
-                  </button>
-                </Link>
-              )}
-              <div>
+                    ن
+                  </div>
+                  <span 
+                    className="text-sm font-bold"
+                    style={{ color: nasaqColors.violet }}
+                  >
+                    نَسق
+                  </span>
+                </div>
+              </Link>
+            )}
+            {title && !hideHeader && (
+              <div className="mr-2">
                 <h1 
-                  className="text-lg font-bold"
+                  className="text-sm font-bold truncate max-w-[150px]"
                   style={{ color: nasaqColors.textPrimary }}
                 >
                   {title}
                 </h1>
-                {subtitle && (
-                  <p 
-                    className="text-sm"
-                    style={{ color: nasaqColors.textMuted }}
-                  >
-                    {subtitle}
-                  </p>
-                )}
-              </div>
-            </div>
-            {actions && (
-              <div className="flex items-center gap-2">
-                {actions}
               </div>
             )}
           </div>
-        </header>
-      )}
-
-      {/* Main Content */}
-      <main className="flex-1 pb-24">
-        {children}
-      </main>
-
-      {/* بانر دعم نسق */}
-      <NasaqSupportBanner />
-
-      {/* Bottom Navigation */}
-      <nav 
-        className="fixed bottom-0 left-0 right-0 z-50 border-t"
-        style={{ 
-          backgroundColor: "rgba(255, 255, 255, 0.95)",
-          backdropFilter: "blur(12px)",
-          borderColor: nasaqColors.border,
-          boxShadow: "0 -4px 16px rgba(139, 92, 246, 0.04)"
-        }}
-      >
-        {/* عبارة نسق كمشغل */}
-        <div 
-          className="text-center py-1 text-[10px] border-b"
-          style={{ 
-            color: nasaqColors.textSubtle,
-            borderColor: nasaqColors.border,
-            background: "rgba(139, 92, 246, 0.02)"
-          }}
-        >
-          <span>تشغيل وإدارة </span>
-          <span style={{ color: nasaqColors.violet, fontWeight: 500 }}>نَسق®</span>
-          <span> لحلول الأعمال</span>
+          
+          <div className="flex items-center gap-1">
+            {actions}
+            <Link href="/vendor/notifications">
+              <button 
+                className="w-7 h-7 rounded-lg flex items-center justify-center"
+                style={{ backgroundColor: "rgba(139, 92, 246, 0.05)" }}
+              >
+                <Bell className="w-3.5 h-3.5" style={{ color: nasaqColors.textMuted }} />
+              </button>
+            </Link>
+            <Link href="/vendor/settings">
+              <button 
+                className="w-7 h-7 rounded-lg flex items-center justify-center"
+                style={{ backgroundColor: "rgba(139, 92, 246, 0.05)" }}
+              >
+                <Settings className="w-3.5 h-3.5" style={{ color: nasaqColors.textMuted }} />
+              </button>
+            </Link>
+          </div>
         </div>
-        <div className="flex items-center justify-around h-16 max-w-lg mx-auto px-2">
-          {bottomNavItems.map((item) => {
+        
+        {/* الصف الثاني: شريط التنقل الرئيسي - مضغوط */}
+        <div className="h-12 px-2 flex items-center justify-around">
+          {navItems.map((item) => {
             const isActive = location === item.path || 
               (item.path !== "/vendor" && location.startsWith(item.path));
             const Icon = item.icon;
@@ -210,13 +207,13 @@ export function NasaqLayout({
               return (
                 <Link key={item.path} href={item.path}>
                   <button 
-                    className="w-14 h-14 -mt-6 rounded-2xl flex items-center justify-center transition-all hover:scale-105"
+                    className="w-11 h-11 rounded-full flex items-center justify-center transition-all active:scale-95"
                     style={{
                       background: nasaqColors.gradient,
-                      boxShadow: nasaqColors.shadowGlow
+                      boxShadow: nasaqColors.shadowMd
                     }}
                   >
-                    <Icon className="w-7 h-7 text-white" />
+                    <Icon className="w-5 h-5 text-white" />
                   </button>
                 </Link>
               );
@@ -225,22 +222,16 @@ export function NasaqLayout({
             return (
               <Link key={item.path} href={item.path}>
                 <button 
-                  className={cn(
-                    "flex flex-col items-center justify-center gap-1 py-2 px-3 rounded-xl transition-all",
-                    isActive ? "scale-105" : "hover:scale-105"
-                  )}
-                  style={{
-                    background: isActive ? nasaqColors.gradientSoft : "transparent"
-                  }}
+                  className="flex flex-col items-center justify-center w-14 h-full gap-0.5 transition-colors"
                 >
                   <Icon 
-                    className="w-5 h-5 transition-colors"
+                    className="w-5 h-5"
                     style={{ 
                       color: isActive ? nasaqColors.violet : nasaqColors.textMuted 
                     }}
                   />
                   <span 
-                    className="text-[10px] font-medium transition-colors"
+                    className="text-[9px] font-medium"
                     style={{ 
                       color: isActive ? nasaqColors.violet : nasaqColors.textMuted 
                     }}
@@ -252,7 +243,29 @@ export function NasaqLayout({
             );
           })}
         </div>
-      </nav>
+        
+        {/* عبارة نسق كمشغل */}
+        <div 
+          className="text-center py-1 text-[9px] border-t"
+          style={{ 
+            color: nasaqColors.textSubtle,
+            borderColor: nasaqColors.border,
+            background: "rgba(139, 92, 246, 0.02)"
+          }}
+        >
+          <span>تشغيل وإدارة </span>
+          <span style={{ color: nasaqColors.violet, fontWeight: 500 }}>نَسق®</span>
+          <span> لحلول الأعمال</span>
+        </div>
+      </header>
+
+      {/* Main Content */}
+      <main className="flex-1 pb-4">
+        {children}
+      </main>
+
+      {/* بانر دعم نسق */}
+      <NasaqSupportBanner />
     </div>
   );
 }

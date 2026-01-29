@@ -193,28 +193,8 @@ export default function Home() {
   const activeOffers = offersData?.offers || [];
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA]" dir="rtl">
-      {/* Header مضغوط للجوال */}
-      <header className="bg-white sticky top-0 z-50 shadow-sm">
-        <div className="h-11 px-3 flex items-center justify-between">
-          {/* الشعار */}
-          <Link href="/">
-            <img src="/logo.png" alt="محفل®" className="h-6 w-auto" />
-          </Link>
-          
-          {/* الأزرار */}
-          <div className="flex items-center gap-1">
-            <NotificationBell />
-            <Link href={user ? "/dashboard" : "/login"}>
-              <div className="w-8 h-8 rounded-full bg-[#F5F5F5] flex items-center justify-center">
-                <User className="w-4 h-4 text-[#666]" />
-              </div>
-            </Link>
-          </div>
-        </div>
-      </header>
-
-      <main className="px-3 py-4 pb-20">
+    <div className="bg-[#FAFAFA]" dir="rtl">
+      <main className="px-3 py-3 pb-4">
         {/* Hero مضغوط */}
         <div className="text-center mb-5">
           <p className="text-[#999] text-[10px] mb-1">منصة تنظيم المناسبات</p>
@@ -316,40 +296,7 @@ export default function Home() {
         </section>
       </main>
 
-      {/* Bottom Navigation - شريط التنقل السفلي */}
-      <nav className="fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-gray-200">
-        <div className="h-14 flex items-center justify-around px-2">
-          <Link href="/">
-            <button className="flex flex-col items-center justify-center w-14 h-full gap-0.5 text-[#8B1538]">
-              <HomeIcon className="w-5 h-5" />
-              <span className="text-[10px] font-medium">الرئيسية</span>
-            </button>
-          </Link>
-          <Link href="/marketplace">
-            <button className="flex flex-col items-center justify-center w-14 h-full gap-0.5 text-[#999]">
-              <Store className="w-5 h-5" />
-              <span className="text-[10px] font-medium">السوق</span>
-            </button>
-          </Link>
-          <Link href="/plan">
-            <button className="w-12 h-12 -mt-4 rounded-full bg-[#8B1538] flex items-center justify-center shadow-lg active:scale-95 transition-transform">
-              <Plus className="w-6 h-6 text-white" />
-            </button>
-          </Link>
-          <Link href="/my-events">
-            <button className="flex flex-col items-center justify-center w-14 h-full gap-0.5 text-[#999]">
-              <Calendar className="w-5 h-5" />
-              <span className="text-[10px] font-medium">مناسباتي</span>
-            </button>
-          </Link>
-          <Link href={user ? "/dashboard" : "/login"}>
-            <button className="flex flex-col items-center justify-center w-14 h-full gap-0.5 text-[#999]">
-              <User className="w-5 h-5" />
-              <span className="text-[10px] font-medium">حسابي</span>
-            </button>
-          </Link>
-        </div>
-      </nav>
+
     </div>
   );
 }
