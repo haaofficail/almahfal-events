@@ -8,6 +8,7 @@ import {
   Heart, Share2, ExternalLink, Bell, Home, Sparkles
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { ContactVendorButton } from "@/components/ContactVendorButton";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -359,6 +360,25 @@ export default function FacilityProfile() {
                 </Card>
               </a>
             )}
+            
+            {/* زر المراسلة الداخلية */}
+            <Card className="hover:shadow-md transition-shadow cursor-pointer h-full">
+              <CardContent className="p-4 flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-[#8B1538]/10 flex items-center justify-center flex-shrink-0">
+                  <MessageCircle className="w-5 h-5 text-[#8B1538]" />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="text-xs text-muted-foreground">محادثة</p>
+                  <ContactVendorButton
+                    vendorId={facilityId}
+                    vendorName={facility.name}
+                    variant="ghost"
+                    size="sm"
+                    className="p-0 h-auto font-medium text-[#8B1538] hover:text-[#6B102B] hover:bg-transparent"
+                  />
+                </div>
+              </CardContent>
+            </Card>
           </div>
           
           {/* Social Media */}

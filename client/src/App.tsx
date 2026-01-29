@@ -104,6 +104,8 @@ import VendorWallet from "./pages/vendor/VendorWallet";
 import VendorServices from "./pages/vendor/VendorServices";
 import VendorProviders from "./pages/vendor/VendorProviders";
 import CustomerProfilePage from "./pages/customer/CustomerProfile";
+import Messages from "./pages/Messages";
+import VendorMessages from "./pages/vendor/VendorMessages";
 
 // لوحة الأدمن الجديدة
 import AdminUsersManagement from "./pages/admin/AdminUsersManagement";
@@ -171,6 +173,7 @@ function Router() {
       <Route path="/dashboard" component={withPublicLayout(Dashboard)} />
       <Route path="/favorites" component={withPublicLayout(Favorites)} />
       <Route path="/calendar" component={withPublicLayout(Calendar)} />
+      <Route path="/messages" component={withPublicLayout(Messages)} />
       <Route path="/my-bookings" component={withPublicLayout(MyBookings)} />
       <Route path="/my-projects" component={withPublicLayout(MyProjects)} />
       <Route path="/notifications" component={withPublicLayout(Notifications)} />
@@ -257,6 +260,7 @@ function Router() {
       <Route path="/vendor/wallet" component={VendorWallet} />
       <Route path="/vendor/services" component={VendorServices} />
       <Route path="/vendor/providers" component={VendorProviders} />
+      <Route path="/vendor/messages" component={VendorMessages} />
       <Route path="/customer/profile" component={CustomerProfilePage} />
       
       <Route path="/loyalty" component={withPublicLayout(Loyalty)} />

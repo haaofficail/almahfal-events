@@ -65,6 +65,7 @@ import { providersRouter } from "./routers-providers";
 import { vendorRegistrationRouter } from "./routers-vendor-registration";
 import { marketplaceAdminRouter } from "./routers-marketplace-admin";
 import { favoritesRouter, calendarRouter } from "./routers-favorites";
+import { messagesRouter } from "./routers-messages";
 
 // Admin procedure - يتحقق من أن المستخدم مسؤول
 const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
@@ -880,6 +881,9 @@ export const appRouter = router({
   
   // نظام التقويم الشخصي
   calendar: calendarRouter,
+  
+  // نظام المحادثات
+  messages: messagesRouter,
 });
 
 export type AppRouter = typeof appRouter;

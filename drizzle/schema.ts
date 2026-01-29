@@ -573,35 +573,42 @@ export type InsertServiceTag = typeof serviceTags.$inferInsert;
 
 
 /**
- * Conversations table - tracks chat conversations between users
+ * Conversations table - المحادثات بين العملاء والموردين
  */
 export const conversations = mysqlTable("conversations", {
   id: int("id").autoincrement().primaryKey(),
-  serviceId: int("serviceId"), // Optional: link to specific service
-  bookingId: int("bookingId"), // Optional: link to specific booking
-  participant1Id: int("participant1Id").notNull(), // First user (usually customer)
-  participant2Id: int("participant2Id").notNull(), // Second user (usually provider/admin)
-  lastMessageAt: timestamp("lastMessageAt"),
+  customerId: int("customerId").notNull(), // العميل
+  vendorId: int("vendorId").notNull(), // المورد (صاحب المنشأة)
+  serviceId: int("serviceId"), // الخدمة المرتبطة (اختياري)
+  bookingId: int("bookingId"), // الحجز المرتبط (اختياري)
+  subject: varchar("subject", { length: 255 }), // موضوع المحادثة
+  status: mysqlEnum("conversationStatus", ["active", "archived", "blocked"]).default("active").notNull(),
+  lastMessageAt: timestamp("lastMessageAt").defaultNow().notNull(),
+  customerUnreadCount: int("customerUnreadCount").default(0).notNull(),
+  vendorUnreadCount: int("vendorUnreadCount").default(0).notNull(),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
-  updatedAt: timestamp("updatedAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
 });
 
 export type Conversation = typeof conversations.$inferSelect;
 export type InsertConversation = typeof conversations.$inferInsert;
 
 /**
- * Messages table - stores individual messages in conversations
+ * Messages table - الرسائل داخل المحادثات
  */
 export const messages = mysqlTable("messages", {
   id: int("id").autoincrement().primaryKey(),
   conversationId: int("conversationId").notNull(),
   senderId: int("senderId").notNull(),
+  senderType: mysqlEnum("senderType", ["customer", "vendor", "system"]).default("customer").notNull(),
   content: text("content").notNull(),
-  type: mysqlEnum("type", ["text", "image", "file"]).default("text").notNull(),
-  fileUrl: varchar("fileUrl", { length: 500 }), // For images/files
-  fileName: varchar("fileName", { length: 255 }), // Original file name
+  messageType: mysqlEnum("messageType", ["text", "image", "file", "booking_request", "booking_confirmed", "booking_cancelled", "system"]).default("text").notNull(),
+  fileUrl: varchar("fileUrl", { length: 500 }),
+  fileName: varchar("fileName", { length: 255 }),
+  referenceId: int("referenceId"), // معرف مرجعي (حجز، خدمة)
   isRead: boolean("isRead").default(false).notNull(),
   readAt: timestamp("readAt"),
+  isDeleted: boolean("isDeleted").default(false).notNull(),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
 });
 
@@ -4882,3 +4889,4 @@ export const userCalendarEvents = mysqlTable("userCalendarEvents", {
 
 export type UserCalendarEvent = typeof userCalendarEvents.$inferSelect;
 export type InsertUserCalendarEvent = typeof userCalendarEvents.$inferInsert;
+
