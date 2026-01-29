@@ -9,6 +9,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { trpc } from "@/lib/trpc";
+import { Package, HelpCircle, Gift } from "lucide-react";
 import { 
   Calendar, 
   MapPin, 
@@ -499,6 +500,78 @@ export default function BookingDetailsNew() {
                         </div>
                       );
                     })}
+                  </div>
+                </CardContent>
+              </Card>
+            )}
+
+            {/* الإضافات المختارة */}
+            {(booking as any).addons && (booking as any).addons.length > 0 && (
+              <Card className="border-0 shadow-lg">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Package className="w-5 h-5 text-[#8B1538]" />
+                    الإضافات المختارة
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-3">
+                    {(booking as any).addons.map((addon: any) => (
+                      <div
+                        key={addon.id}
+                        className="flex items-center justify-between p-4 bg-gray-50 rounded-xl"
+                      >
+                        <div className="flex items-center gap-3">
+                          <div className="w-10 h-10 rounded-lg bg-[#8B1538]/10 flex items-center justify-center">
+                            <Gift className="w-5 h-5 text-[#8B1538]" />
+                          </div>
+                          <div>
+                            <p className="font-medium text-gray-900">{addon.nameAr || addon.name}</p>
+                            <p className="text-sm text-muted-foreground">
+                              {toArabicNumber(Number(addon.price))} ر.س × {toArabicNumber(addon.quantity || 1)}
+                            </p>
+                          </div>
+                        </div>
+                        <p className="font-bold text-[#8B1538]">
+                          {toArabicNumber(Number(addon.price) * (addon.quantity || 1))} ر.س
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            )}
+
+            {/* الأسئلة المخصصة */}
+            {(booking as any).customFieldAnswers && (booking as any).customFieldAnswers.length > 0 && (
+              <Card className="border-0 shadow-lg">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <HelpCircle className="w-5 h-5 text-[#8B1538]" />
+                    المعلومات الإضافية
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-3">
+                    {(booking as any).customFieldAnswers.map((answer: any) => (
+                      <div
+                        key={answer.id}
+                        className="flex items-start justify-between p-4 bg-gray-50 rounded-xl"
+                      >
+                        <div className="flex-1">
+                          <p className="font-medium text-gray-900">{answer.fieldLabel}</p>
+                          <p className="text-gray-600 mt-1">
+                            {answer.textValue || answer.numberValue || 
+                             (answer.selectedOptions ? JSON.parse(answer.selectedOptions).join('، ') : '-')}
+                          </p>
+                        </div>
+                        {answer.calculatedPrice && Number(answer.calculatedPrice) > 0 && (
+                          <p className="font-bold text-[#8B1538] mr-4">
+                            +{toArabicNumber(Number(answer.calculatedPrice))} ر.س
+                          </p>
+                        )}
+                      </div>
+                    ))}
                   </div>
                 </CardContent>
               </Card>

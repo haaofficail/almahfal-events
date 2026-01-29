@@ -116,6 +116,9 @@ import VendorWorkingHoursSettings from "./pages/vendor/settings/WorkingHoursSett
 import VendorBookingSettings from "./pages/vendor/settings/BookingSettings";
 import VendorSecuritySettings from "./pages/vendor/settings/SecuritySettings";
 import VendorHelpCenter from "./pages/vendor/settings/HelpCenter";
+import VendorAddons from "./pages/vendor/VendorAddons";
+import VendorCustomFields from "./pages/vendor/VendorCustomFields";
+import BookingReview from "./pages/BookingReview";
 
 // لوحة الأدمن الجديدة
 import AdminUsersManagement from "./pages/admin/AdminUsersManagement";
@@ -281,6 +284,9 @@ function Router() {
       <Route path="/vendor/settings/booking" component={VendorBookingSettings} />
       <Route path="/vendor/settings/security" component={VendorSecuritySettings} />
       <Route path="/vendor/help" component={VendorHelpCenter} />
+      <Route path="/vendor/addons" component={VendorAddons} />
+      <Route path="/vendor/custom-fields" component={VendorCustomFields} />
+      <Route path="/booking-review/:id" component={withPublicLayout(BookingReview)} />
       <Route path="/customer/profile" component={CustomerProfilePage} />
       
       <Route path="/loyalty" component={withPublicLayout(Loyalty)} />

@@ -1,0 +1,9 @@
+{
+  "query": "-- Add new columns to bookingAddons table\nALTER TABLE `bookingAddons` ADD COLUMN `unitPrice` decimal(10,2) NOT NULL DEFAULT 0;\nALTER TABLE `bookingAddons` ADD COLUMN `totalPrice` decimal(10,2) NOT NULL DEFAULT 0;\nALTER TABLE `bookingAddons` ADD COLUMN `notes` text;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute -- Add new columns to bookingAddons table\nALTER TABLE `bookingAddons` ADD COLUMN `unitPrice` decimal(10,2) NOT NULL DEFAULT 0;\nALTER TABLE `bookingAddons` ADD COLUMN `totalPrice` decimal(10,2) NOT NULL DEFAULT 0;\nALTER TABLE `bookingAddons` ADD COLUMN `notes` text;",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 4062
+}

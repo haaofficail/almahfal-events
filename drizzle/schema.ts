@@ -436,17 +436,35 @@ export type CouponUsage = typeof couponUsage.$inferSelect;
 export type InsertCouponUsage = typeof couponUsage.$inferInsert;
 
 /**
- * Service Add-ons table
+ * Service Add-ons table - الإضافات المرتبطة بالخدمات
+ * كل إضافة مرتبطة بخدمة معينة أو تصنيف
  */
 export const serviceAddons = mysqlTable("serviceAddons", {
   id: int("id").autoincrement().primaryKey(),
-  serviceId: int("serviceId").notNull(),
+  serviceId: int("serviceId"), // الخدمة المرتبطة (اختياري)
+  categoryId: int("categoryId"), // التصنيف المرتبط (اختياري - للإضافات العامة)
+  facilityId: int("facilityId"), // المنشأة المالكة
+  
+  // معلومات الإضافة
   name: varchar("name", { length: 200 }).notNull(),
-  nameAr: varchar("nameAr", { length: 200 }).notNull(),
+  nameAr: varchar("nameAr", { length: 200 }),
   description: text("description"),
+  image: varchar("image", { length: 500 }),
+  
+  // التسعير
+  pricingType: mysqlEnum("addonPricingType", ["flat", "per_unit", "per_day"]).default("flat").notNull(),
   price: decimal("price", { precision: 10, scale: 2 }).notNull(),
-  isAvailable: boolean("isAvailable").default(true).notNull(),
-  displayOrder: int("displayOrder").default(0).notNull(),
+  
+  // حدود الكمية
+  minQty: int("minQty").default(0).notNull(),
+  maxQty: int("maxQty").default(100).notNull(),
+  defaultQty: int("defaultQty").default(0).notNull(),
+  
+  // الإعدادات
+  isRequired: boolean("isRequired").default(false).notNull(), // إلزامية؟
+  isAvailable: boolean("isAvailable").default(true).notNull(), // مفعلة؟
+  displayOrder: int("displayOrder").default(0).notNull(), // ترتيب العرض
+  
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
 });
@@ -455,14 +473,23 @@ export type ServiceAddon = typeof serviceAddons.$inferSelect;
 export type InsertServiceAddon = typeof serviceAddons.$inferInsert;
 
 /**
- * Booking Add-ons junction table
+ * Booking Add-ons junction table - اختيارات الإضافات في الحجز
+ * يحفظ الإضافات التي اختارها العميل مع الحجز
  */
 export const bookingAddons = mysqlTable("bookingAddons", {
   id: int("id").autoincrement().primaryKey(),
   bookingId: int("bookingId").notNull(),
   addonId: int("addonId").notNull(),
+  
+  // الكمية والسعر
   quantity: int("quantity").default(1).notNull(),
-  price: decimal("price", { precision: 10, scale: 2 }).notNull(), // Price at time of booking
+  unitPrice: decimal("unitPrice", { precision: 10, scale: 2 }).notNull(), // السعر وقت الحجز
+  totalPrice: decimal("totalPrice", { precision: 10, scale: 2 }).notNull(), // الإجمالي
+  price: decimal("price", { precision: 10, scale: 2 }).notNull(), // Price at time of booking (للتوافق)
+  
+  // معلومات إضافية
+  notes: text("notes"),
+  
   createdAt: timestamp("createdAt").defaultNow().notNull(),
 });
 
@@ -4899,4 +4926,100 @@ export const userCalendarEvents = mysqlTable("userCalendarEvents", {
 
 export type UserCalendarEvent = typeof userCalendarEvents.$inferSelect;
 export type InsertUserCalendarEvent = typeof userCalendarEvents.$inferInsert;
+
+
+// ============================================
+// نظام الأسئلة المخصصة (Custom Fields)
+// ============================================
+
+/**
+ * Custom Fields - الأسئلة المخصصة
+ * يمكن للمورد إنشاء أسئلة مخصصة للحجز أو الحدث
+ */
+export const customFields = mysqlTable("custom_fields", {
+  id: int("id").autoincrement().primaryKey(),
+  serviceId: int("serviceId"), // الخدمة المرتبطة (اختياري)
+  facilityId: int("facilityId"), // المنشأة المالكة
+  
+  // معلومات السؤال
+  label: varchar("label", { length: 255 }).notNull(), // عنوان السؤال
+  labelEn: varchar("labelEn", { length: 255 }),
+  
+  // نوع السؤال
+  fieldType: mysqlEnum("fieldType", [
+    "text",        // نصي
+    "number",      // أرقام
+    "date",        // تاريخ
+    "dropdown",    // قائمة منسدلة
+    "multi_select", // اختيار متعدد
+    "location",    // موقع على الخريطة
+    "image",       // صورة
+    "file"         // ملف
+  ]).notNull(),
+  
+  // نطاق الظهور
+  scope: mysqlEnum("customFieldScope", ["booking", "event", "service"]).default("booking").notNull(),
+  
+  // إعدادات العرض
+  placeholder: varchar("placeholder", { length: 255 }), // مثال داخل الخانة
+  helperText: varchar("helperText", { length: 500 }), // شرح سطر واحد
+  
+  // الخيارات (للقوائم والاختيار المتعدد)
+  options: text("options"), // JSON array للخيارات
+  
+  // إعدادات الملفات
+  allowedTypes: varchar("allowedTypes", { length: 255 }), // أنواع الملفات المسموحة
+  maxFileSize: int("maxFileSize"), // الحجم الأقصى بالميجابايت
+  
+  // التسعير (للأسئلة المدفوعة)
+  isPriced: boolean("isPriced").default(false).notNull(),
+  pricingType: mysqlEnum("fieldPricingType", ["flat", "per_unit"]).default("flat"),
+  price: decimal("fieldPrice", { precision: 10, scale: 2 }),
+  
+  // الإعدادات
+  isRequired: boolean("isRequired").default(false).notNull(),
+  isEnabled: boolean("isEnabled").default(true).notNull(),
+  displayOrder: int("displayOrder").default(0).notNull(),
+  
+  // التحقق
+  validationRules: text("validationRules"), // JSON للقواعد
+  minValue: decimal("minValue", { precision: 10, scale: 2 }), // للأرقام
+  maxValue: decimal("maxValue", { precision: 10, scale: 2 }), // للأرقام
+  
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type CustomField = typeof customFields.$inferSelect;
+export type InsertCustomField = typeof customFields.$inferInsert;
+
+/**
+ * Custom Field Answers - إجابات الأسئلة المخصصة
+ * يحفظ إجابات العميل على الأسئلة المخصصة
+ */
+export const customFieldAnswers = mysqlTable("custom_field_answers", {
+  id: int("id").autoincrement().primaryKey(),
+  fieldId: int("fieldId").notNull(),
+  bookingId: int("bookingId"), // الحجز المرتبط
+  eventId: int("eventId"), // الحدث المرتبط
+  userId: int("userId").notNull(), // المستخدم الذي أجاب
+  
+  // الإجابة
+  textValue: text("textValue"), // للنص والأرقام
+  numberValue: decimal("numberValue", { precision: 10, scale: 2 }), // للأرقام
+  dateValue: timestamp("dateValue"), // للتاريخ
+  selectedOptions: text("selectedOptions"), // JSON للخيارات المختارة
+  locationValue: text("locationValue"), // JSON للموقع {lat, lng, address}
+  fileUrl: varchar("fileUrl", { length: 500 }), // رابط الملف/الصورة
+  fileName: varchar("fileName", { length: 255 }), // اسم الملف
+  
+  // التسعير (إذا كان السؤال مدفوع)
+  calculatedPrice: decimal("calculatedPrice", { precision: 10, scale: 2 }),
+  
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type CustomFieldAnswer = typeof customFieldAnswers.$inferSelect;
+export type InsertCustomFieldAnswer = typeof customFieldAnswers.$inferInsert;
 

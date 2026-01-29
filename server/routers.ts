@@ -66,6 +66,7 @@ import { vendorRegistrationRouter } from "./routers-vendor-registration";
 import { marketplaceAdminRouter } from "./routers-marketplace-admin";
 import { favoritesRouter, calendarRouter } from "./routers-favorites";
 import { messagesRouter } from "./routers-messages";
+import { customFieldsRouter } from "./routers-custom-fields";
 
 // Admin procedure - يتحقق من أن المستخدم مسؤول
 const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
@@ -149,6 +150,9 @@ export const appRouter = router({
 
   // الإعدادات المتقدمة للخدمات (أسئلة، خصومات، عربون، إضافات)
   serviceAdvanced: serviceAdvancedRouter,
+
+  // الأسئلة المخصصة
+  customFields: customFieldsRouter,
 
   // النظام المالي للمورد
   vendorFinance: vendorFinanceRouter,
