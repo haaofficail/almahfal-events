@@ -302,6 +302,13 @@
       "when": 1769667079521,
       "tag": "0044_happy_hannibal_king",
       "breakpoints": true
+    },
+    {
+      "idx": 45,
+      "version": "5",
+      "when": 1769683030916,
+      "tag": "0045_rapid_shriek",
+      "breakpoints": true
     }
   ]
 }

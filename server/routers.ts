@@ -64,6 +64,7 @@ import { serviceAdvancedRouter } from "./routers-service-advanced";
 import { providersRouter } from "./routers-providers";
 import { vendorRegistrationRouter } from "./routers-vendor-registration";
 import { marketplaceAdminRouter } from "./routers-marketplace-admin";
+import { favoritesRouter, calendarRouter } from "./routers-favorites";
 
 // Admin procedure - يتحقق من أن المستخدم مسؤول
 const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
@@ -873,6 +874,12 @@ export const appRouter = router({
   adminActivity: adminActivityRouter,
   // إدارة عرض المنشآت في السوق
   marketplaceAdmin: marketplaceAdminRouter,
+  
+  // نظام المفضلة للعملاء
+  favorites: favoritesRouter,
+  
+  // نظام التقويم الشخصي
+  calendar: calendarRouter,
 });
 
 export type AppRouter = typeof appRouter;

@@ -11,28 +11,39 @@ import {
 import { toArabicNumber } from "@/lib/arabicNumbers";
 import { MarketplaceStatusCard } from "@/components/vendor/MarketplaceStatusCard";
 
-// ألوان الهوية الجديدة مع تدرجات متنوعة
+// ألوان الهوية الرسمية لنسق - مطابقة لصفحة الهبوط
 const NASAQ_COLORS = {
-  // الألوان الأساسية
-  coral: "#FF6B7A",
-  violet: "#7B61FF",
-  fuchsia: "#C471ED",
-  teal: "#14B8A6",
-  amber: "#F59E0B",
+  // الألوان الأساسية من الشعار
+  violet: "#8B5CF6",
+  indigo: "#6366F1",
+  violetDark: "#7C3AED",
+  indigoDark: "#4F46E5",
+  violetLight: "#A78BFA",
+  indigoLight: "#818CF8",
   
-  // تدرجات متنوعة الاتجاهات - مريحة للعين
-  gradientMain: "linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%)",
-  gradientSoft: "linear-gradient(180deg, #ffecd2 0%, #fcb69f 100%)",
-  gradientCool: "linear-gradient(120deg, #a1c4fd 0%, #c2e9fb 100%)",
-  gradientWarm: "linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%)",
-  gradientNature: "linear-gradient(to top, #c1dfc4 0%, #deecdd 100%)",
-  gradientSunset: "linear-gradient(135deg, #fa709a 0%, #fee140 100%)",
-  gradientOcean: "linear-gradient(to right, #4facfe 0%, #00f2fe 100%)",
-  gradientPurple: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
-  gradientPeach: "linear-gradient(to top, #ffecd2 0%, #fcb69f 100%)",
+  // ألوان الخلفية
+  bgWarm: "#FAFAF9",
+  bgViolet: "#FAF5FF",
+  bgIndigo: "#EEF2FF",
   
-  // تدرج الهيدر الجديد - أكثر أناقة
-  gradientHeader: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+  // ألوان النص
+  textPrimary: "#1C1917",
+  textSecondary: "#44403C",
+  textMuted: "#78716C",
+  textSubtle: "#A8A29E",
+  
+  // التدرجات الرسمية
+  gradient: "linear-gradient(to left, #8B5CF6, #6366F1)",
+  gradientHover: "linear-gradient(to left, #7C3AED, #4F46E5)",
+  gradientSoft: "linear-gradient(135deg, rgba(139, 92, 246, 0.08), rgba(99, 102, 241, 0.03))",
+  gradientBg: "linear-gradient(to bottom right, #FAF5FF, #EEF2FF, #FAFAF9)",
+  gradientHeader: "linear-gradient(to left, #8B5CF6, #6366F1)",
+  
+  // الظلال
+  shadowSm: "0 2px 8px rgba(139, 92, 246, 0.04)",
+  shadowMd: "0 4px 16px rgba(139, 92, 246, 0.08)",
+  shadowLg: "0 8px 32px rgba(139, 92, 246, 0.12)",
+  shadowGlow: "0 4px 16px rgba(139, 92, 246, 0.25)",
 };
 
 // مكون التنقل السفلي
@@ -61,7 +72,7 @@ function BottomNav() {
                 <div className="flex flex-col items-center -mt-6">
                   <div 
                     className="w-14 h-14 rounded-2xl flex items-center justify-center shadow-xl transform hover:scale-105 transition-transform"
-                    style={{ background: NASAQ_COLORS.gradientPurple }}
+                    style={{ background: NASAQ_COLORS.gradient }}
                   >
                     <Icon className="w-7 h-7 text-white" />
                   </div>
@@ -74,7 +85,8 @@ function BottomNav() {
           return (
             <Link key={item.path} href={item.path}>
               <div 
-                className={`flex flex-col items-center py-2 px-4 rounded-xl transition-all ${isActive ? 'bg-violet-50' : ''}`}
+                className="flex flex-col items-center py-2 px-4 rounded-xl transition-all"
+                style={{ background: isActive ? NASAQ_COLORS.bgViolet : 'transparent' }}
               >
                 <Icon 
                   className={`w-6 h-6 transition-colors ${isActive ? '' : 'text-gray-400'}`} 
@@ -290,7 +302,7 @@ export default function VendorDashboard() {
   ];
 
   return (
-    <div className="min-h-screen pb-24" dir="rtl" style={{ background: 'linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%)' }}>
+    <div className="min-h-screen pb-24" dir="rtl" style={{ background: NASAQ_COLORS.bgWarm }}>
       {/* Header بتدرج أنيق */}
       <header className="sticky top-0 z-40 shadow-lg">
         <div 
@@ -299,9 +311,10 @@ export default function VendorDashboard() {
         >
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center shadow-lg">
-                <img src="/nasaq-logo.png" alt="نسق" className="w-9 h-9 rounded-lg" />
-              </div>
+              <Link href="/nasaq">
+                <span className="text-2xl font-bold text-white tracking-tight">نَسق</span>
+              </Link>
+              <div className="h-6 w-px bg-white/30" />
               <div>
                 <h1 className="font-bold text-white text-lg">
                   {currentFacility?.name || 'منشأتي'}
@@ -335,10 +348,10 @@ export default function VendorDashboard() {
         {/* شريط الترحيب */}
         <div 
           className="px-5 py-3 flex items-center gap-2"
-          style={{ background: 'linear-gradient(135deg, #fbc2eb20 0%, #a6c1ee20 100%)' }}
+          style={{ background: NASAQ_COLORS.bgViolet }}
         >
-          <Sparkles className="w-4 h-4 text-violet-500" />
-          <span className="text-sm text-gray-700">أهلاً بك في نسق - نظام إدارة أعمالك المتكامل</span>
+          <Sparkles className="w-4 h-4" style={{ color: NASAQ_COLORS.violet }} />
+          <span className="text-sm" style={{ color: NASAQ_COLORS.textSecondary }}>أهلاً بك في نسق - نظام إدارة أعمالك المتكامل</span>
         </div>
       </header>
 

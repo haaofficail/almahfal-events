@@ -114,28 +114,21 @@ export default function VendorLogin() {
       </div>
 
       <div className="w-full max-w-md relative z-10">
-        {/* Logo */}
+        {/* Logo - نص فقط بدون صورة */}
         <div className="text-center mb-8">
           <Link href="/nasaq">
-            <div className="inline-flex items-center gap-3 cursor-pointer group">
-              <img 
-                src="/nasaq-logo.png" 
-                alt="نَسق" 
-                className="h-14 w-14 rounded-xl transition-transform group-hover:scale-105" 
-              />
-              <div className="text-right">
-                <span 
-                  className="text-2xl font-bold"
-                  style={{
-                    background: 'linear-gradient(to left, #8B5CF6, #6366F1)',
-                    WebkitBackgroundClip: 'text',
-                    WebkitTextFillColor: 'transparent'
-                  }}
-                >
-                  نَسق
-                </span>
-                <p className="text-[11px] text-[#78716C] -mt-0.5">نظام إدارة الأعمال</p>
-              </div>
+            <div className="inline-flex flex-col items-center cursor-pointer group">
+              <span 
+                className="text-4xl font-bold tracking-tight"
+                style={{
+                  background: 'linear-gradient(to left, #8B5CF6, #6366F1)',
+                  WebkitBackgroundClip: 'text',
+                  WebkitTextFillColor: 'transparent'
+                }}
+              >
+                نَسق
+              </span>
+              <p className="text-sm text-[#78716C] mt-1">نظام إدارة الأعمال</p>
             </div>
           </Link>
           <h1 

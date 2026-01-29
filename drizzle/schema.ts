@@ -4842,3 +4842,43 @@ export const vendorRegistrations = mysqlTable("vendor_registrations", {
 
 export type VendorRegistration = typeof vendorRegistrations.$inferSelect;
 export type InsertVendorRegistration = typeof vendorRegistrations.$inferInsert;
+
+
+// ============================================
+// نظام المفضلة للعملاء
+// ============================================
+
+/**
+ * Favorites table - الخدمات المفضلة للعملاء
+ */
+export const favorites = mysqlTable("favorites", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(),
+  serviceId: int("serviceId").notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type Favorite = typeof favorites.$inferSelect;
+export type InsertFavorite = typeof favorites.$inferInsert;
+
+/**
+ * User Calendar Events - أحداث التقويم الشخصي للعملاء
+ */
+export const userCalendarEvents = mysqlTable("userCalendarEvents", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(),
+  title: varchar("title", { length: 255 }).notNull(),
+  description: text("description"),
+  eventDate: timestamp("eventDate").notNull(),
+  endDate: timestamp("endDate"),
+  eventType: mysqlEnum("eventType", ["booking", "reminder", "personal"]).default("personal").notNull(),
+  referenceId: int("referenceId"), // bookingId if type is booking
+  color: varchar("color", { length: 20 }).default("#8B1538"),
+  isAllDay: boolean("isAllDay").default(false).notNull(),
+  reminderBefore: int("reminderBefore"), // minutes before event
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type UserCalendarEvent = typeof userCalendarEvents.$inferSelect;
+export type InsertUserCalendarEvent = typeof userCalendarEvents.$inferInsert;

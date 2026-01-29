@@ -93,6 +93,9 @@ import VendorProjects from "./pages/vendor/VendorProjects";
 import VendorCalendarSync from "./pages/vendor/CalendarSync";
 import VendorProfile from "./pages/vendor/VendorProfile";
 import VendorLogin from "./pages/vendor/VendorLogin";
+import VendorRegister from "./pages/vendor/VendorRegister";
+import Favorites from "./pages/Favorites";
+import Calendar from "./pages/Calendar";
 import MicrositeSettings from "./pages/vendor/MicrositeSettings";
 import ExternalBookings from "./pages/vendor/ExternalBookings";
 import DepositSettings from "./pages/vendor/DepositSettings";
@@ -166,6 +169,8 @@ function Router() {
       <Route path="/book/:id" component={withPublicLayout(BookingNew)} />
       <Route path="/payment/:id" component={withPublicLayout(Payment)} />
       <Route path="/dashboard" component={withPublicLayout(Dashboard)} />
+      <Route path="/favorites" component={withPublicLayout(Favorites)} />
+      <Route path="/calendar" component={withPublicLayout(Calendar)} />
       <Route path="/my-bookings" component={withPublicLayout(MyBookings)} />
       <Route path="/my-projects" component={withPublicLayout(MyProjects)} />
       <Route path="/notifications" component={withPublicLayout(Notifications)} />
@@ -221,6 +226,7 @@ function Router() {
       
       {/* لوحة المورد الجديدة */}
       <Route path="/vendor/login" component={VendorLogin} />
+      <Route path="/vendor/register" component={VendorRegister} />
       <Route path="/vendor" component={VendorDashboardNasaq} />
       <Route path="/vendor-old" component={VendorDashboard} />
       <Route path="/vendor/customers" component={VendorCustomers} />

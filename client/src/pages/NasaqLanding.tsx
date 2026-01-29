@@ -216,13 +216,13 @@ export default function NasaqLanding() {
       )}>
         <div className="max-w-6xl mx-auto px-4">
           <div className="flex items-center justify-between h-16">
-            {/* Logo - بدون مربع */}
-            <Link href="/">
-              <div className="flex items-center gap-2 cursor-pointer">
-                <img src="/nasaq-logo.png" alt="نَسق" className="w-10 h-10" />
-                <span className="text-lg font-bold bg-gradient-to-l from-[#8B5CF6] to-[#6366F1] bg-clip-text text-transparent">
+            {/* Logo - نص فقط بدون صورة */}
+            <Link href="/nasaq">
+              <div className="flex items-center gap-1 cursor-pointer">
+                <span className="text-xl font-bold bg-gradient-to-l from-[#8B5CF6] to-[#6366F1] bg-clip-text text-transparent">
                   نَسق
                 </span>
+                <span className="text-xs text-[#78716C] hidden sm:inline">نظام إدارة الأعمال</span>
               </div>
             </Link>
 

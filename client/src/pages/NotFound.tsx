@@ -1,43 +1,85 @@
+/**
+ * ═══════════════════════════════════════════════════════════════════════════════
+ * صفحة 404 - الصفحة غير موجودة
+ * Not Found Page - يدعم كلا البوابتين (محفل ونسق)
+ * ═══════════════════════════════════════════════════════════════════════════════
+ */
+
 import { Button } from "@/components/ui/button";
 import { Home, AlertCircle, ArrowRight } from "lucide-react";
 import { useLocation, Link } from "wouter";
 
+// ألوان محفل
+const MAHFAL_COLORS = {
+  maroon: "#8B1538",
+  maroonDark: "#722F37",
+  gradient: "linear-gradient(135deg, #8B1538 0%, #722F37 100%)",
+};
+
+// ألوان نسق
+const NASAQ_COLORS = {
+  violet: "#8B5CF6",
+  indigo: "#6366F1",
+  gradient: "linear-gradient(to left, #8B5CF6, #6366F1)",
+};
+
 export default function NotFound() {
-  const [, setLocation] = useLocation();
+  const [location, setLocation] = useLocation();
+  
+  // تحديد إذا كان المستخدم في قسم نسق
+  const isNasaqSection = location.startsWith('/vendor') || location.startsWith('/nasaq');
+  
+  const primaryColor = isNasaqSection ? NASAQ_COLORS.violet : MAHFAL_COLORS.maroon;
+  const darkColor = isNasaqSection ? NASAQ_COLORS.indigo : MAHFAL_COLORS.maroonDark;
+  const gradient = isNasaqSection ? NASAQ_COLORS.gradient : MAHFAL_COLORS.gradient;
+  const brandName = isNasaqSection ? 'نَسق' : 'محفل';
+  const homeUrl = isNasaqSection ? '/nasaq' : '/';
 
   const handleGoHome = () => {
-    setLocation("/");
+    setLocation(homeUrl);
   };
 
   return (
-    <div className="min-h-screen w-full flex flex-col items-center justify-center bg-[#FAFAFA] px-4" dir="rtl">
+    <div 
+      className="min-h-screen w-full flex flex-col items-center justify-center px-4" 
+      dir="rtl"
+      style={{
+        background: isNasaqSection 
+          ? 'linear-gradient(135deg, #FAF5FF 0%, #EEF2FF 50%, #FAFAF9 100%)'
+          : '#FAFAFA'
+      }}
+    >
       {/* الشعار */}
-      <Link href="/">
+      <Link href={homeUrl}>
         <div className="mb-8">
-          <svg width="60" height="60" viewBox="0 0 100 100" className="text-[#8B1538]">
-            <path 
-              d="M50 10 L90 30 L90 70 L50 90 L10 70 L10 30 Z" 
-              fill="none" 
-              stroke="currentColor" 
-              strokeWidth="3"
-            />
-            <path 
-              d="M50 25 L75 40 L75 60 L50 75 L25 60 L25 40 Z" 
-              fill="currentColor" 
-              opacity="0.2"
-            />
-            <circle cx="50" cy="50" r="8" fill="currentColor" />
-          </svg>
+          <span 
+            className="text-3xl font-bold tracking-tight"
+            style={{
+              background: gradient,
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent'
+            }}
+          >
+            {brandName}
+          </span>
         </div>
       </Link>
 
       {/* أيقونة الخطأ */}
-      <div className="w-20 h-20 rounded-full bg-[#8B1538]/10 flex items-center justify-center mb-6">
-        <AlertCircle className="w-10 h-10 text-[#8B1538]" />
+      <div 
+        className="w-20 h-20 rounded-full flex items-center justify-center mb-6"
+        style={{ backgroundColor: `${primaryColor}15` }}
+      >
+        <AlertCircle className="w-10 h-10" style={{ color: primaryColor }} />
       </div>
 
       {/* رقم الخطأ */}
-      <h1 className="text-6xl font-bold text-[#8B1538] mb-2">٤٠٤</h1>
+      <h1 
+        className="text-6xl font-bold mb-2"
+        style={{ color: primaryColor }}
+      >
+        ٤٠٤
+      </h1>
 
       {/* العنوان */}
       <h2 className="text-xl font-semibold text-[#1A1A1A] mb-4">
@@ -55,7 +97,11 @@ export default function NotFound() {
       <div className="flex flex-col sm:flex-row gap-3">
         <Button
           onClick={handleGoHome}
-          className="bg-[#8B1538] hover:bg-[#722F37] text-white px-8 py-3 rounded-full transition-all duration-200 shadow-lg shadow-[#8B1538]/20 hover:shadow-[#8B1538]/40 flex items-center gap-2"
+          className="text-white px-8 py-3 rounded-full transition-all duration-200 shadow-lg flex items-center gap-2"
+          style={{ 
+            background: gradient,
+            boxShadow: `0 4px 14px ${primaryColor}30`
+          }}
         >
           <Home className="w-5 h-5" />
           الرئيسية
@@ -64,7 +110,11 @@ export default function NotFound() {
         <Button
           onClick={() => window.history.back()}
           variant="outline"
-          className="border-[#8B1538]/30 text-[#8B1538] hover:bg-[#8B1538]/5 px-8 py-3 rounded-full transition-all duration-200 flex items-center gap-2"
+          className="px-8 py-3 rounded-full transition-all duration-200 flex items-center gap-2"
+          style={{ 
+            borderColor: `${primaryColor}30`,
+            color: primaryColor
+          }}
         >
           <ArrowRight className="w-5 h-5" />
           رجوع
@@ -75,9 +125,19 @@ export default function NotFound() {
       <div className="mt-12 text-center">
         <p className="text-sm text-[#999] mb-3">روابط مفيدة</p>
         <div className="flex gap-4 text-sm">
-          <Link href="/" className="text-[#8B1538] hover:underline">الرئيسية</Link>
-          <Link href="/marketplace" className="text-[#8B1538] hover:underline">السوق</Link>
-          <Link href="/my-events" className="text-[#8B1538] hover:underline">مناسباتي</Link>
+          {isNasaqSection ? (
+            <>
+              <Link href="/nasaq" className="hover:underline" style={{ color: primaryColor }}>الرئيسية</Link>
+              <Link href="/vendor/login" className="hover:underline" style={{ color: primaryColor }}>تسجيل الدخول</Link>
+              <Link href="/vendor/register" className="hover:underline" style={{ color: primaryColor }}>إنشاء حساب</Link>
+            </>
+          ) : (
+            <>
+              <Link href="/" className="hover:underline" style={{ color: primaryColor }}>الرئيسية</Link>
+              <Link href="/marketplace" className="hover:underline" style={{ color: primaryColor }}>السوق</Link>
+              <Link href="/my-events" className="hover:underline" style={{ color: primaryColor }}>مناسباتي</Link>
+            </>
+          )}
         </div>
       </div>
     </div>
