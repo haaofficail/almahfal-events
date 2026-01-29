@@ -1,0 +1,26 @@
+{
+  "query": "SELECT id, name FROM subscription_plans;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute SELECT id, name FROM subscription_plans;",
+  "rows": [
+    {
+      "id": "1",
+      "name": "Basic Provider"
+    },
+    {
+      "id": "2",
+      "name": "Pro Provider"
+    },
+    {
+      "id": "3",
+      "name": "Premium Provider"
+    },
+    {
+      "id": "4",
+      "name": "VIP Client"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\tname\n1\tBasic Provider\n2\tPro Provider\n3\tPremium Provider\n4\tVIP Client\n",
+  "stderr": "",
+  "execution_time_ms": 1512
+}

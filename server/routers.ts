@@ -25,6 +25,7 @@ import { suggestionsRouter } from "./routers-suggestions";
 import { pricingRouter } from "./routers-pricing";
 import { customAuthRouter } from "./routers-auth-custom";
 import { vendorRouter } from "./routers-vendor";
+import { vendorMarketplaceStatusRouter } from "./routers-vendor-marketplace-status";
 import { vendorNotificationsRouter } from "./routers-vendor-notifications";
 import { mahfalAuthRouter } from "./routers-mahfal-auth";
 import { bookingRouter } from "./routers-booking";
@@ -846,6 +847,7 @@ export const appRouter = router({
   // Vendor router (لوحة المورد)
   vendor: vendorRouter,
   vendorNotifications: vendorNotificationsRouter,
+  vendorMarketplaceStatus: vendorMarketplaceStatusRouter,
 
   // Deposit router (نظام العربون)
   depositSettings: depositSettingsRouter,

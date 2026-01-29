@@ -8,6 +8,7 @@ import {
   Package, ChevronLeft, Loader2
 } from "lucide-react";
 import { toArabicNumber } from "@/lib/arabicNumbers";
+import { MarketplaceStatusCard } from "@/components/vendor/MarketplaceStatusCard";
 
 // مكون التنقل السفلي
 function BottomNav() {
@@ -256,6 +257,11 @@ export default function VendorDashboard() {
       </header>
 
       <main className="px-5 py-6 space-y-6">
+        {/* حالة السوق */}
+        <section>
+          <MarketplaceStatusCard />
+        </section>
+
         {/* الإحصائيات */}
         <section>
           <h2 className="text-lg font-bold text-[#1A1A1A] mb-4">نظرة عامة</h2>
