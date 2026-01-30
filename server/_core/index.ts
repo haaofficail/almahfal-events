@@ -39,6 +39,11 @@ async function startServer() {
   app.use(express.urlencoded({ limit: "50mb", extended: true }));
   // OAuth callback under /api/oauth/callback
   registerOAuthRoutes(app);
+  // Health check endpoint
+  app.get("/api/health", (req, res) => {
+    res.json({ ok: true, timestamp: new Date().toISOString() });
+  });
+
   // iCal Export endpoint
   app.get("/api/ical/export/:token", async (req, res) => {
     try {

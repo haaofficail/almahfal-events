@@ -32,11 +32,11 @@ export const facilitiesRouter = router({
       const db = await getDb();
       if (!db) throw new Error("Database connection failed");
       
-      // التحقق من الاشتراك النشط لإنشاء منشأة
-      const { canAddService } = await import("./subscription-middleware");
-      const subscriptionCheck = await canAddService(ctx.user.id);
-      if (!subscriptionCheck.allowed) {
-        throw new Error(subscriptionCheck.message);
+      // التحقق من صلاحية إنشاء منشأة جديدة (نظام الصلاحيات المركزي)
+      const { canCreateFacility } = await import("./permissions-service");
+      const permissionCheck = await canCreateFacility(ctx.user.id);
+      if (!permissionCheck.allowed) {
+        throw new Error(permissionCheck.reason || 'لا يمكنك إنشاء منشأة جديدة');
       }
       
       const [result] = await db.insert(facilities).values({
@@ -938,5 +938,33 @@ export const facilitiesRouter = router({
         .limit(limit);
       
       return featuredFacilities;
+    }),
+
+  // ============================================
+  // الحصول على حدود وصلاحيات المستخدم
+  // ============================================
+  
+  // الحصول على حدود المستخدم واستخدامه الحالي
+  getMyLimits: protectedProcedure
+    .query(async ({ ctx }) => {
+      const { getUserLimits, getUserUsage, canCreateFacility, canCreateService, canAddEmployee, canCreateOffer } = await import("./permissions-service");
+      
+      const limits = await getUserLimits(ctx.user.id);
+      const usage = await getUserUsage(ctx.user.id);
+      const canAddFacility = await canCreateFacility(ctx.user.id);
+      const canAddServiceCheck = await canCreateService(ctx.user.id);
+      const canAddEmployeeCheck = await canAddEmployee(ctx.user.id);
+      const canAddOfferCheck = await canCreateOffer(ctx.user.id);
+      
+      return {
+        limits,
+        usage,
+        permissions: {
+          canCreateFacility: canAddFacility,
+          canCreateService: canAddServiceCheck,
+          canAddEmployee: canAddEmployeeCheck,
+          canCreateOffer: canAddOfferCheck,
+        }
+      };
     }),
 });

@@ -16,7 +16,8 @@ import {
   Flower2, Briefcase, UtensilsCrossed, Tent,
   ShoppingBag, ListTodo, Building2, BadgeCheck,
   MapPin, Star, Store, Home as HomeIcon, User, Bell,
-  Tag, Percent, Clock, Timer, Gift
+  Tag, Percent, Clock, Timer, Gift, Flame, Trophy,
+  TrendingUp, Zap
 } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 import { useAuth } from "@/_core/hooks/useAuth";
@@ -63,12 +64,9 @@ function NotificationBell() {
   );
 }
 
-// مكون بطاقة العرض - مضغوط
-function OfferCard({ offer }: { offer: any }) {
-  const validUntil = new Date(offer.validUntil);
-  const now = new Date();
-  const daysLeft = Math.ceil((validUntil.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
-  const isExpiringSoon = daysLeft <= 3;
+// مكون بطاقة العرض الذكي - مضغوط
+function SmartOfferCard({ offer, showCategory = false }: { offer: any; showCategory?: boolean }) {
+  const isUrgent = offer.daysUntilExpiry <= 3;
 
   return (
     <Link href={`/offer/${offer.id}`}>
@@ -78,6 +76,19 @@ function OfferCard({ offer }: { offer: any }) {
           <div className="absolute top-2 right-2 z-10 bg-[#8B1538] text-white px-1.5 py-0.5 rounded-full text-[10px] font-bold flex items-center gap-0.5">
             <Percent className="w-2.5 h-2.5" />
             {toArabicNumber(offer.discountPercent)}%
+          </div>
+        )}
+
+        {/* شارة الفئة */}
+        {showCategory && offer.category && (
+          <div className={`absolute top-2 left-2 z-10 px-1.5 py-0.5 rounded-full text-[9px] font-bold flex items-center gap-0.5 ${
+            offer.category === 'ending_soon' ? 'bg-red-500 text-white' :
+            offer.category === 'best_value' ? 'bg-amber-500 text-white' :
+            'bg-blue-500 text-white'
+          }`}>
+            {offer.category === 'ending_soon' && <Flame className="w-2.5 h-2.5" />}
+            {offer.category === 'best_value' && <Gem className="w-2.5 h-2.5" />}
+            {offer.category === 'most_booked' && <Trophy className="w-2.5 h-2.5" />}
           </div>
         )}
 
@@ -99,30 +110,52 @@ function OfferCard({ offer }: { offer: any }) {
         <div className="p-2.5">
           <h3 className="font-bold text-[#1A1A1A] text-xs mb-0.5 line-clamp-1">{offer.title}</h3>
           
-          {/* اسم المنشأة */}
-          <p className="text-[10px] text-[#8B1538] mb-1.5 flex items-center gap-0.5">
-            <Building2 className="w-2.5 h-2.5" />
-            {offer.facilityName}
-          </p>
+          {/* اسم المنشأة مع التوثيق */}
+          <div className="flex items-center gap-1 mb-1.5">
+            <p className="text-[10px] text-[#8B1538] flex items-center gap-0.5">
+              <Building2 className="w-2.5 h-2.5" />
+              {offer.facilityName}
+            </p>
+            {offer.facilityIsVerified && (
+              <BadgeCheck className="w-3 h-3 text-[#8B1538]" />
+            )}
+          </div>
+
+          {/* التقييم وعدد الحجوزات */}
+          <div className="flex items-center gap-2 mb-1.5">
+            {offer.facilityRating > 0 && (
+              <div className="flex items-center gap-0.5 text-[10px]">
+                <Star className="w-2.5 h-2.5 text-amber-500 fill-amber-500" />
+                <span className="text-[#666]">{offer.facilityRating.toFixed(1)}</span>
+              </div>
+            )}
+            {offer.facilityTotalBookings > 0 && (
+              <div className="flex items-center gap-0.5 text-[10px] text-[#666]">
+                <Users className="w-2.5 h-2.5" />
+                <span>{toArabicNumber(offer.facilityTotalBookings)} حجز</span>
+              </div>
+            )}
+          </div>
 
           {/* الأسعار */}
           <div className="flex items-center gap-1.5 mb-1">
             <span className="text-sm font-bold text-[#8B1538]">
-              {toArabicNumber(parseFloat(offer.discountedPrice || 0))} ر.س
+              {toArabicNumber(offer.discountedPrice)} ر.س
             </span>
-            {offer.originalPrice && (
+            {offer.originalPrice > 0 && (
               <span className="text-[10px] text-[#999] line-through">
-                {toArabicNumber(parseFloat(offer.originalPrice))}
+                {toArabicNumber(offer.originalPrice)}
               </span>
             )}
           </div>
 
           {/* مؤقت الانتهاء */}
-          <div className={`flex items-center gap-0.5 text-[10px] ${
-            isExpiringSoon ? 'text-red-500' : 'text-[#666]'
-          }`}>
-            <Timer className="w-2.5 h-2.5" />
-            <span>ينتهي {formatDistanceToNow(validUntil, { locale: ar, addSuffix: false })}</span>
+          <div 
+            className="flex items-center gap-0.5 text-[10px]"
+            style={{ color: offer.urgencyColor || '#666' }}
+          >
+            {isUrgent ? <Zap className="w-2.5 h-2.5" /> : <Timer className="w-2.5 h-2.5" />}
+            <span>{offer.urgencyMessage}</span>
           </div>
         </div>
       </div>
@@ -180,17 +213,49 @@ function FacilityCard({ facility, featured = false }: { facility: any; featured?
   );
 }
 
+// مكون قسم العروض الذكية
+function SmartOffersSection({ title, icon: Icon, offers, color }: { 
+  title: string; 
+  icon: any; 
+  offers: any[];
+  color: string;
+}) {
+  if (!offers || offers.length === 0) return null;
+
+  return (
+    <div className="mb-4">
+      <div className="flex items-center gap-1.5 mb-2">
+        <div className={`w-5 h-5 rounded-full flex items-center justify-center`} style={{ backgroundColor: `${color}20` }}>
+          <Icon className="w-3 h-3" style={{ color }} />
+        </div>
+        <h3 className="text-xs font-bold text-[#1A1A1A]">{title}</h3>
+        <span className="text-[10px] text-[#999]">({toArabicNumber(offers.length)})</span>
+      </div>
+      <div className="grid grid-cols-2 gap-2">
+        {offers.slice(0, 4).map((offer: any) => (
+          <SmartOfferCard key={offer.id} offer={offer} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function Home() {
   const { user } = useAuth();
   
   const { data: templates } = trpc.tasks.getTemplates.useQuery();
   const { data: facilities } = trpc.facilities.getAll.useQuery({ limit: 10 });
-  const { data: offersData } = trpc.offers.getPublicOffers.useQuery({ limit: 6 });
+  const { data: smartOffersData } = trpc.offers.getSmartOffers.useQuery();
 
   const mainTemplates = templates?.slice(0, 6) || [];
   const featuredFacilities = facilities?.facilities?.filter((f: any) => f.isFeatured)?.slice(0, 2) || [];
   const allFacilities = facilities?.facilities?.slice(0, 4) || [];
-  const activeOffers = offersData?.offers || [];
+  
+  // العروض الذكية المصنفة
+  const endingSoonOffers = smartOffersData?.categories?.endingSoon?.offers || [];
+  const bestValueOffers = smartOffersData?.categories?.bestValue?.offers || [];
+  const mostBookedOffers = smartOffersData?.categories?.mostBooked?.offers || [];
+  const hasSmartOffers = endingSoonOffers.length > 0 || bestValueOffers.length > 0 || mostBookedOffers.length > 0;
 
   return (
     <div className="bg-[#FAFAFA]" dir="rtl">
@@ -238,13 +303,13 @@ export default function Home() {
           )}
         </section>
 
-        {/* قسم العروض */}
-        {activeOffers.length > 0 && (
+        {/* قسم العروض الذكية */}
+        {hasSmartOffers && (
           <section className="mb-5">
-            <div className="flex items-center justify-between mb-2">
+            <div className="flex items-center justify-between mb-3">
               <div>
-                <p className="text-[9px] text-[#999]">عروض حصرية</p>
-                <h2 className="text-sm font-bold text-[#1A1A1A]">عروض مميزة</h2>
+                <p className="text-[9px] text-[#999]">عروض مختارة بعناية</p>
+                <h2 className="text-sm font-bold text-[#1A1A1A]">عروض حصرية</h2>
               </div>
               <Link href="/offers">
                 <Button variant="ghost" size="sm" className="text-[#8B1538] h-7 text-[10px] px-2">
@@ -252,11 +317,43 @@ export default function Home() {
                 </Button>
               </Link>
             </div>
-            
-            <div className="grid grid-cols-2 gap-2">
-              {activeOffers.slice(0, 4).map((offer: any) => (
-                <OfferCard key={offer.id} offer={offer} />
-              ))}
+
+            {/* العروض التي تنتهي قريباً */}
+            {endingSoonOffers.length > 0 && (
+              <SmartOffersSection 
+                title="تنتهي قريباً" 
+                icon={Flame} 
+                offers={endingSoonOffers}
+                color="#DC2626"
+              />
+            )}
+
+            {/* أفضل قيمة */}
+            {bestValueOffers.length > 0 && (
+              <SmartOffersSection 
+                title="أفضل قيمة" 
+                icon={Gem} 
+                offers={bestValueOffers}
+                color="#D97706"
+              />
+            )}
+
+            {/* الأكثر حجزاً */}
+            {mostBookedOffers.length > 0 && (
+              <SmartOffersSection 
+                title="الأكثر حجزاً" 
+                icon={TrendingUp} 
+                offers={mostBookedOffers}
+                color="#2563EB"
+              />
+            )}
+
+            {/* معايير الاختيار */}
+            <div className="mt-3 p-2.5 bg-gradient-to-r from-[#8B1538]/5 to-transparent rounded-lg">
+              <p className="text-[9px] text-[#666] flex items-center gap-1">
+                <BadgeCheck className="w-3 h-3 text-[#8B1538]" />
+                <span>عروض مختارة بمعايير: خصم ≥٢٠٪ • تقييم ≥٤.٠ • مورد موثق</span>
+              </p>
             </div>
           </section>
         )}

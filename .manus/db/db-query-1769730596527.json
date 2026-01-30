@@ -1,0 +1,9 @@
+{
+  "query": "ALTER TABLE subscription_plans \nADD COLUMN IF NOT EXISTS max_offers_per_month INT NULL DEFAULT 3,\nADD COLUMN IF NOT EXISTS has_advanced_reports BOOLEAN DEFAULT FALSE,\nADD COLUMN IF NOT EXISTS has_api_access BOOLEAN DEFAULT FALSE,\nADD COLUMN IF NOT EXISTS support_level ENUM('basic', 'priority', 'vip', 'dedicated') DEFAULT 'basic';",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute ALTER TABLE subscription_plans \nADD COLUMN IF NOT EXISTS max_offers_per_month INT NULL DEFAULT 3,\nADD COLUMN IF NOT EXISTS has_advanced_reports BOOLEAN DEFAULT FALSE,\nADD COLUMN IF NOT EXISTS has_api_access BOOLEAN DEFAULT FALSE,\nADD COLUMN IF NOT EXISTS support_level ENUM('basic', 'priority', 'vip', 'dedicated') DEFAULT 'basic';",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 1500
+}

@@ -1,0 +1,9 @@
+{
+  "query": "-- إضافة حقول التثبيت للخدمات\nALTER TABLE services ADD COLUMN IF NOT EXISTS isPinned BOOLEAN DEFAULT FALSE;\nALTER TABLE services ADD COLUMN IF NOT EXISTS pinnedAt TIMESTAMP NULL;\nALTER TABLE services ADD COLUMN IF NOT EXISTS pinnedBy INT NULL;\n\n-- إضافة حقول التثبيت للعروض\nALTER TABLE marketplace_offers ADD COLUMN IF NOT EXISTS is_pinned BOOLEAN DEFAULT FALSE;\nALTER TABLE marketplace_offers ADD COLUMN IF NOT EXISTS pinned_at TIMESTAMP NULL;\nALTER TABLE marketplace_offers ADD COLUMN IF NOT EXISTS pinned_by INT NULL;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute -- إضافة حقول التثبيت للخدمات\nALTER TABLE services ADD COLUMN IF NOT EXISTS isPinned BOOLEAN DEFAULT FALSE;\nALTER TABLE services ADD COLUMN IF NOT EXISTS pinnedAt TIMESTAMP NULL;\nALTER TABLE services ADD COLUMN IF NOT EXISTS pinnedBy INT NULL;\n\n-- إضافة حقول التثبيت للعروض\nALTER TABLE marketplace_offers ADD COLUMN IF NOT EXISTS is_pinned BOOLEAN DEFAULT FALSE;\nALTER TABLE marketplace_offers ADD COLUMN IF NOT EXISTS pinned_at TIMESTAMP NULL;\nALTER TABLE marketplace_offers ADD COLUMN IF NOT EXISTS pinned_by INT NULL;",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 6439
+}

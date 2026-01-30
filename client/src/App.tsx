@@ -119,6 +119,7 @@ import VendorWorkingHoursSettings from "./pages/vendor/settings/WorkingHoursSett
 import VendorBookingSettings from "./pages/vendor/settings/BookingSettings";
 import VendorSecuritySettings from "./pages/vendor/settings/SecuritySettings";
 import VendorHelpCenter from "./pages/vendor/settings/HelpCenter";
+import VendorCreateFacility from "./pages/vendor/CreateFacility";
 import VendorAddons from "./pages/vendor/VendorAddons";
 import VendorCustomFields from "./pages/vendor/VendorCustomFields";
 import BookingReview from "./pages/BookingReview";
@@ -138,6 +139,7 @@ import MahfalRegister from "./pages/auth/MahfalRegister";
 import MagicLinkLogin from "./pages/auth/MagicLinkLogin";
 import MagicLinkVerify from "./pages/auth/MagicLinkVerify";
 import CompleteProfile from "./pages/auth/CompleteProfile";
+import OtpLogin from "./pages/OtpLogin";
 import AdminDashboard from "./pages/admin/AdminDashboard";
 import AdminLogin from "./pages/admin/AdminLogin";
 import AdminWithdrawals from "./pages/AdminWithdrawals";
@@ -155,6 +157,8 @@ import AdminActivityAdvanced from "./pages/admin/AdminActivityAdvanced";
 import AdminOffers from "./pages/admin/AdminOffers";
 import AdminVendorRegistrations from "./pages/admin/AdminVendorRegistrations";
 import AdminMarketplaceControl from "./pages/admin/AdminMarketplaceControl";
+import AdminPlansManagement from "./pages/admin/AdminPlansManagement";
+import AdminCreateVendor from "./pages/admin/AdminCreateVendor";
 import AdminPushNotifications from "./pages/admin/PushNotifications";
 import VendorFinance from "./pages/VendorFinance";
 import Subscriptions from "./pages/Subscriptions";
@@ -162,6 +166,7 @@ import ProviderGuide from "./pages/ProviderGuide";
 import VendorLanding from "./pages/VendorLanding";
 import NasaqLanding from "./pages/NasaqLanding";
 import OffersMarketplace from "./pages/OffersMarketplace";
+import OfferDetail from "./pages/OfferDetail";
 import MySubscription from "./pages/MySubscription";
 import Settings from "./pages/Settings";
 
@@ -228,6 +233,8 @@ function Router() {
       <Route path="/admin/withdrawals" component={withAdminGuard(AdminWithdrawals)} />
       <Route path="/admin/advanced" component={withAdminGuard(AdminDashboardAdvanced)} />
       <Route path="/admin/vendors" component={withAdminGuard(AdminVendorsManagement)} />
+      <Route path="/admin/vendors/create" component={withAdminGuard(AdminCreateVendor)} />
+      <Route path="/admin/plans-management" component={withAdminGuard(AdminPlansManagement)} />
       <Route path="/admin/subscriptions-advanced" component={withAdminGuard(AdminSubscriptionsAdvanced)} />
       <Route path="/admin/plans" component={withAdminGuard(AdminSubscriptionsAdvanced)} />
       <Route path="/admin/finance" component={withAdminGuard(AdminFinanceAdvanced)} />
@@ -243,6 +250,7 @@ function Router() {
       <Route path="/subscriptions" component={withPublicLayout(Subscriptions)} />
       <Route path="/provider-guide" component={withPublicLayout(ProviderGuide)} />
       <Route path="/offers" component={withPublicLayout(OffersMarketplace)} />
+      <Route path="/offer/:id" component={OfferDetail} />
       <Route path="/my-subscription" component={withPublicLayout(MySubscription)} />
       <Route path="/settings" component={withPublicLayout(Settings)} />
       
@@ -281,6 +289,7 @@ function Router() {
       <Route path="/vendor/services" component={withVendorGuard(VendorServices)} />
       <Route path="/vendor/providers" component={withVendorGuard(VendorProviders)} />
       <Route path="/vendor/messages" component={withVendorGuard(VendorMessages)} />
+      <Route path="/vendor/facilities/create" component={withVendorGuard(VendorCreateFacility)} />
       <Route path="/vendor/settings/facility" component={withVendorGuard(VendorFacilitySettings)} />
       <Route path="/vendor/settings/bank" component={withVendorGuard(VendorBankSettings)} />
       <Route path="/vendor/settings/notifications" component={withVendorGuard(VendorNotificationSettings)} />
@@ -339,6 +348,9 @@ function Router() {
       <Route path="/auth/magic-login" component={MagicLinkLogin} />
       <Route path="/auth/magic" component={MagicLinkVerify} />
       <Route path="/auth/complete-profile" component={CompleteProfile} />
+      
+      {/* نظام OTP الفعلي */}
+      <Route path="/auth/otp" component={OtpLogin} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />

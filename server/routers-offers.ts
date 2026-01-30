@@ -2,8 +2,19 @@ import { z } from "zod";
 import { router, publicProcedure, protectedProcedure } from "./_core/trpc";
 import { getDb } from "./db";
 import { marketplaceOffers, facilities, users, services } from "../drizzle/schema";
-import { eq, and, desc, gte, sql, or, like } from "drizzle-orm";
+import { eq, and, desc, gte, sql, or, like, lte } from "drizzle-orm";
 import { TRPCError } from "@trpc/server";
+import { 
+  transformToSmartOffer, 
+  categorizeOffers, 
+  OFFER_CRITERIA,
+  getUrgencyMessage,
+  getUrgencyColor,
+  getCategoryTitle,
+  getCategoryIcon,
+  type SmartOffer,
+  type CategorizedOffers
+} from "./smart-offers-algorithm";
 
 // ============================================
 // Offers Router - نظام العروض الخاصة المتكامل
@@ -356,7 +367,7 @@ export const offersRouter = router({
   // APIs عامة
   // ============================================
 
-  // جلب العروض النشطة في السوق
+  // جلب العروض النشطة في السوق (الطريقة القديمة)
   getPublicOffers: publicProcedure
     .input(z.object({
       limit: z.number().min(1).max(50).default(20),
@@ -402,6 +413,208 @@ export const offersRouter = router({
       };
     }),
 
+  // ============================================
+  // العروض الذكية - Smart Offers
+  // ============================================
+
+  /**
+   * جلب العروض الذكية للصفحة الرئيسية
+   * مصنفة إلى: تنتهي قريباً، أفضل قيمة، الأكثر حجزاً
+   */
+  getSmartOffers: publicProcedure
+    .input(z.object({
+      includeAll: z.boolean().optional().default(false), // تضمين جميع العروض أم فقط المؤهلة
+    }).optional())
+    .query(async ({ input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
+
+      const now = new Date();
+      const sevenDaysFromNow = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000);
+
+      // جلب العروض النشطة مع بيانات المنشأة
+      const rawOffers = await db
+        .select({
+          id: marketplaceOffers.id,
+          title: marketplaceOffers.title,
+          description: marketplaceOffers.description,
+          originalPrice: marketplaceOffers.originalPrice,
+          discountedPrice: marketplaceOffers.discountedPrice,
+          discountPercent: marketplaceOffers.discountPercent,
+          validUntil: marketplaceOffers.validUntil,
+          imageUrl: marketplaceOffers.imageUrl,
+          terms: marketplaceOffers.terms,
+          serviceId: marketplaceOffers.serviceId,
+          facilityId: marketplaceOffers.facilityId,
+          facilityName: facilities.name,
+          facilityLogo: facilities.logo,
+          facilityRating: facilities.rating,
+          facilityIsVerified: facilities.isVerified,
+          facilityTotalBookings: facilities.totalBookings,
+        })
+        .from(marketplaceOffers)
+        .leftJoin(facilities, eq(marketplaceOffers.facilityId, facilities.id))
+        .where(and(
+          eq(marketplaceOffers.status, "approved"),
+          eq(marketplaceOffers.isActive, true),
+          gte(marketplaceOffers.validUntil, now)
+        ))
+        .orderBy(desc(marketplaceOffers.createdAt))
+        .limit(100); // جلب أكثر للفلترة
+
+      // تحويل إلى SmartOffer
+      const smartOffers = rawOffers.map(transformToSmartOffer);
+
+      // تصنيف العروض
+      const categorized = categorizeOffers(smartOffers);
+
+      return {
+        categories: {
+          endingSoon: {
+            title: getCategoryTitle('ending_soon'),
+            icon: getCategoryIcon('ending_soon'),
+            offers: categorized.endingSoon.map(o => ({
+              ...o,
+              urgencyMessage: getUrgencyMessage(o.daysUntilExpiry),
+              urgencyColor: getUrgencyColor(o.daysUntilExpiry),
+            })),
+          },
+          bestValue: {
+            title: getCategoryTitle('best_value'),
+            icon: getCategoryIcon('best_value'),
+            offers: categorized.bestValue.map(o => ({
+              ...o,
+              urgencyMessage: getUrgencyMessage(o.daysUntilExpiry),
+              urgencyColor: getUrgencyColor(o.daysUntilExpiry),
+            })),
+          },
+          mostBooked: {
+            title: getCategoryTitle('most_booked'),
+            icon: getCategoryIcon('most_booked'),
+            offers: categorized.mostBooked.map(o => ({
+              ...o,
+              urgencyMessage: getUrgencyMessage(o.daysUntilExpiry),
+              urgencyColor: getUrgencyColor(o.daysUntilExpiry),
+            })),
+          },
+        },
+        all: categorized.all.map(o => ({
+          ...o,
+          urgencyMessage: getUrgencyMessage(o.daysUntilExpiry),
+          urgencyColor: getUrgencyColor(o.daysUntilExpiry),
+        })),
+        criteria: OFFER_CRITERIA,
+        totalCount: smartOffers.length,
+        qualifiedCount: categorized.all.length,
+      };
+    }),
+
+  /**
+   * جلب العروض للصفحة الكاملة مع فلاتر
+   */
+  getOffersPage: publicProcedure
+    .input(z.object({
+      page: z.number().min(1).default(1),
+      limit: z.number().min(1).max(50).default(20),
+      sortBy: z.enum(['newest', 'ending_soon', 'highest_discount', 'best_rated', 'most_booked']).optional().default('newest'),
+      minDiscount: z.number().min(0).max(100).optional(),
+      maxDaysUntilExpiry: z.number().min(1).optional(),
+      verifiedOnly: z.boolean().optional(),
+      minRating: z.number().min(0).max(5).optional(),
+      categoryId: z.number().optional(),
+    }).optional())
+    .query(async ({ input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
+
+      const page = input?.page || 1;
+      const limit = input?.limit || 20;
+      const offset = (page - 1) * limit;
+
+      // جلب العروض
+      const rawOffers = await db
+        .select({
+          id: marketplaceOffers.id,
+          title: marketplaceOffers.title,
+          description: marketplaceOffers.description,
+          originalPrice: marketplaceOffers.originalPrice,
+          discountedPrice: marketplaceOffers.discountedPrice,
+          discountPercent: marketplaceOffers.discountPercent,
+          validUntil: marketplaceOffers.validUntil,
+          imageUrl: marketplaceOffers.imageUrl,
+          serviceId: marketplaceOffers.serviceId,
+          facilityId: marketplaceOffers.facilityId,
+          facilityName: facilities.name,
+          facilityLogo: facilities.logo,
+          facilityRating: facilities.rating,
+          facilityIsVerified: facilities.isVerified,
+          facilityTotalBookings: facilities.totalBookings,
+        })
+        .from(marketplaceOffers)
+        .leftJoin(facilities, eq(marketplaceOffers.facilityId, facilities.id))
+        .where(and(
+          eq(marketplaceOffers.status, "approved"),
+          eq(marketplaceOffers.isActive, true),
+          gte(marketplaceOffers.validUntil, new Date())
+        ))
+        .limit(500); // جلب الكل للفلترة
+
+      // تحويل وفلترة
+      let smartOffers = rawOffers.map(transformToSmartOffer);
+
+      // تطبيق الفلاتر
+      if (input?.minDiscount) {
+        smartOffers = smartOffers.filter(o => o.discountPercent >= input.minDiscount!);
+      }
+      if (input?.maxDaysUntilExpiry) {
+        smartOffers = smartOffers.filter(o => o.daysUntilExpiry <= input.maxDaysUntilExpiry!);
+      }
+      if (input?.verifiedOnly) {
+        smartOffers = smartOffers.filter(o => o.facilityIsVerified);
+      }
+      if (input?.minRating) {
+        smartOffers = smartOffers.filter(o => o.facilityRating >= input.minRating!);
+      }
+
+      // الترتيب
+      switch (input?.sortBy) {
+        case 'ending_soon':
+          smartOffers.sort((a, b) => a.daysUntilExpiry - b.daysUntilExpiry);
+          break;
+        case 'highest_discount':
+          smartOffers.sort((a, b) => b.discountPercent - a.discountPercent);
+          break;
+        case 'best_rated':
+          smartOffers.sort((a, b) => b.facilityRating - a.facilityRating);
+          break;
+        case 'most_booked':
+          smartOffers.sort((a, b) => b.facilityTotalBookings - a.facilityTotalBookings);
+          break;
+        default: // newest
+          // الترتيب الافتراضي من قاعدة البيانات
+          break;
+      }
+
+      // التقسيم
+      const totalCount = smartOffers.length;
+      const paginatedOffers = smartOffers.slice(offset, offset + limit);
+
+      return {
+        offers: paginatedOffers.map(o => ({
+          ...o,
+          urgencyMessage: getUrgencyMessage(o.daysUntilExpiry),
+          urgencyColor: getUrgencyColor(o.daysUntilExpiry),
+        })),
+        pagination: {
+          page,
+          limit,
+          totalCount,
+          totalPages: Math.ceil(totalCount / limit),
+          hasMore: offset + limit < totalCount,
+        },
+      };
+    }),
+
   // جلب عرض واحد
   getById: publicProcedure
     .input(z.object({ id: z.number() }))
@@ -425,6 +638,9 @@ export const offersRouter = router({
           facilityName: facilities.name,
           facilityLogo: facilities.logo,
           facilitySlug: facilities.slug,
+          facilityRating: facilities.rating,
+          facilityIsVerified: facilities.isVerified,
+          facilityTotalBookings: facilities.totalBookings,
         })
         .from(marketplaceOffers)
         .leftJoin(facilities, eq(marketplaceOffers.facilityId, facilities.id))
@@ -445,6 +661,13 @@ export const offersRouter = router({
         .set({ viewCount: sql`${marketplaceOffers.viewCount} + 1` })
         .where(eq(marketplaceOffers.id, input.id));
 
-      return offer;
+      // تحويل إلى SmartOffer
+      const smartOffer = transformToSmartOffer(offer);
+
+      return {
+        ...smartOffer,
+        urgencyMessage: getUrgencyMessage(smartOffer.daysUntilExpiry),
+        urgencyColor: getUrgencyColor(smartOffer.daysUntilExpiry),
+      };
     }),
 });

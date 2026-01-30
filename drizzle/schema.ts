@@ -18,6 +18,11 @@ export const users = mysqlTable("users", {
   role: mysqlEnum("role", ["user", "provider", "admin"]).default("user").notNull(), // user = عميل, provider = مقدم خدمة, admin = مدير
   referralCode: varchar("referralCode", { length: 20 }).unique(),
   referredBy: int("referredBy"),
+  // تخصيص الأدمن - يتجاوز حدود الباقة
+  customMaxFacilities: int("custom_max_facilities"), // تجاوز الأدمن لحد المنشآت (null = يستخدم حد الباقة)
+  customMaxServices: int("custom_max_services"), // تجاوز الأدمن لحد الخدمات
+  customMaxEmployees: int("custom_max_employees"), // تجاوز الأدمن لحد الموظفين
+  adminNotes: text("admin_notes"), // ملاحظات الأدمن على المستخدم
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
   lastSignedIn: timestamp("lastSignedIn").defaultNow().notNull(),
@@ -133,6 +138,10 @@ export const services = mysqlTable("services", {
   rating: decimal("rating", { precision: 3, scale: 2 }).default("0.00"),
   totalReviews: int("totalReviews").default(0).notNull(),
   totalBookings: int("totalBookings").default(0).notNull(),
+  // التثبيت من الأدمن
+  isPinned: boolean("isPinned").default(false), // مثبت من الأدمن
+  pinnedAt: timestamp("pinnedAt"), // تاريخ التثبيت
+  pinnedBy: int("pinnedBy"), // الأدمن الذي ثبت الخدمة
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
 });
@@ -1482,6 +1491,13 @@ export const subscriptionPlans = mysqlTable("subscription_plans", {
   displayOrder: int("display_order").default(0),
   trialDays: int("trial_days").default(0), // أيام التجربة المجانية
   marketplaceAccess: boolean("marketplace_access").default(false), // هل يسمح بالعرض في السوق
+  maxFacilities: int("max_facilities").default(1), // الحد الأقصى للمنشآت (1 = منشأة واحدة، null = غير محدود)
+  maxServices: int("max_services").default(10), // الحد الأقصى للخدمات لكل منشأة
+  maxEmployees: int("max_employees").default(5), // الحد الأقصى للموظفين لكل منشأة
+  maxOffersPerMonth: int("max_offers_per_month").default(3), // الحد الأقصى للعروض الشهرية
+  hasAdvancedReports: boolean("has_advanced_reports").default(false), // التقارير المتقدمة
+  hasApiAccess: boolean("has_api_access").default(false), // الوصول للـ API
+  supportLevel: mysqlEnum("support_level", ["basic", "priority", "vip", "dedicated"]).default("basic"), // مستوى الدعم
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
 });
@@ -1591,6 +1607,10 @@ export const marketplaceOffers = mysqlTable("marketplace_offers", {
   isActive: boolean("is_active").default(true).notNull(),
   isFeatured: boolean("is_featured").default(false),
   viewCount: int("view_count").default(0),
+  // التثبيت من الأدمن
+  isPinned: boolean("is_pinned").default(false), // مثبت من الأدمن
+  pinnedAt: timestamp("pinned_at"), // تاريخ التثبيت
+  pinnedBy: int("pinned_by"), // الأدمن الذي ثبت العرض
   // حالة الموافقة من الأدمن
   status: mysqlEnum("status", ["pending", "approved", "rejected"]).default("pending").notNull(),
   moderatedBy: int("moderated_by"), // الأدمن الذي راجع العرض

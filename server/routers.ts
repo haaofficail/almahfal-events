@@ -69,6 +69,8 @@ import { messagesRouter } from "./routers-messages";
 import { customFieldsRouter } from "./routers-custom-fields";
 import { magicLinkRouter } from "./routers-magic-link";
 import { pushNotificationsRouter } from "./routers-push-notifications";
+import { otpRouter } from "./routers-otp";
+import { adminPermissionsRouter } from "./routers-admin-permissions";
 
 // Admin procedure - يتحقق من أن المستخدم مسؤول
 const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
@@ -125,6 +127,9 @@ export const appRouter = router({
   
   // نظام Magic Link للتسجيل الموحد
   magicLink: magicLinkRouter,
+
+  // نظام OTP الفعلي مع Taqnyat
+  otp: otpRouter,
 
   // نظام الحجز الكامل مع منع تضارب التواريخ
   booking: bookingRouter,
@@ -888,6 +893,8 @@ export const appRouter = router({
   adminNotifications: adminNotificationsRouter,
   // سجل النشاط والأمان
   adminActivity: adminActivityRouter,
+  // إدارة الباقات والصلاحيات
+  adminPermissions: adminPermissionsRouter,
   // إدارة عرض المنشآت في السوق
   marketplaceAdmin: marketplaceAdminRouter,
   
