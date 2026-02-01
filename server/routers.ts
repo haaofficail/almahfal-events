@@ -197,12 +197,24 @@ export const appRouter = router({
     list: publicProcedure
       .input(z.object({
         categoryId: z.number().optional(),
+        facilityId: z.number().optional(),
         city: z.string().optional(),
         minPrice: z.number().optional(),
         maxPrice: z.number().optional(),
         minRating: z.number().optional(),
         search: z.string().optional(),
         sortBy: z.enum(['newest', 'rating', 'price_asc', 'price_desc']).optional(),
+        limit: z.number().optional(),
+        offset: z.number().optional(),
+      }).optional())
+      .query(async ({ input }) => {
+        return await db.getAllServices(input);
+      }),
+    
+    getAll: publicProcedure
+      .input(z.object({
+        search: z.string().optional(),
+        facilityId: z.number().optional(),
         limit: z.number().optional(),
         offset: z.number().optional(),
       }).optional())

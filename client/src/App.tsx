@@ -128,6 +128,8 @@ import BookingReview from "./pages/BookingReview";
 import AdminUsersManagement from "./pages/admin/AdminUsersManagement";
 import AdminFacilitiesManagement from "./pages/admin/AdminFacilitiesManagement";
 import AdminCreateFacility from "./pages/admin/AdminCreateFacility";
+import AdminServicesManagement from "./pages/admin/AdminServicesManagement";
+import AdminServiceForm from "./pages/admin/AdminServiceForm";
 import AdminAllBookings from "./pages/admin/AdminAllBookings";
 import AdminPayments from "./pages/admin/AdminPayments";
 import AdminSubscriptions from "./pages/admin/AdminSubscriptions";
@@ -227,6 +229,9 @@ function Router() {
       <Route path="/admin/users-management" component={withAdminGuard(AdminUsersManagement)} />
       <Route path="/admin/facilities" component={withAdminGuard(AdminFacilitiesManagement)} />
       <Route path="/admin/facilities/create" component={withAdminGuard(AdminCreateFacility)} />
+      <Route path="/admin/services" component={withAdminGuard(AdminServicesManagement)} />
+      <Route path="/admin/services/create" component={withAdminGuard(AdminServiceForm)} />
+      <Route path="/admin/services/edit/:id" component={withAdminGuard(AdminServiceForm)} />
       <Route path="/admin/all-bookings" component={withAdminGuard(AdminAllBookings)} />
       <Route path="/admin/payments" component={withAdminGuard(AdminPayments)} />
       <Route path="/admin/plans" component={withAdminGuard(AdminPlans)} />
