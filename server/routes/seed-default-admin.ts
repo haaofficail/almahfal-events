@@ -96,4 +96,69 @@ router.post('/seed-default-admin', async (req, res) => {
   }
 });
 
+/**
+ * Fix admin phone format
+ * This endpoint fixes the phone format from 0535334370 to 966535334370
+ */
+router.post('/fix-admin-phone', async (req, res) => {
+  try {
+    const db = await getDb();
+    if (!db) {
+      return res.status(500).json({
+        success: false,
+        message: 'Database not available',
+      });
+    }
+
+    // Delete old format user
+    await db.delete(users).where(eq(users.phone, '0535334370'));
+
+    // Check if new format exists
+    const existing = await db
+      .select()
+      .from(users)
+      .where(eq(users.phone, '966535334370'))
+      .limit(1);
+
+    if (existing.length > 0) {
+      return res.json({
+        success: true,
+        message: 'User already exists with correct format',
+        credentials: {
+          phone: '0535334370',
+          password: '123456',
+        },
+      });
+    }
+
+    // Create new user with correct format
+    const hashedPassword = '$2b$10$QNUrZFQIXdsdaj/D3Fbb5udCvJ2Icxrj.uNcDR4Ulnrfd6RRuZ8My';
+
+    await db.insert(users).values({
+      name: 'مدير النظام',
+      phone: '966535334370',
+      email: 'admin@getnasaq.com',
+      role: 'admin',
+      password: hashedPassword,
+      createdAt: new Date(),
+    });
+
+    res.json({
+      success: true,
+      message: 'Admin user created with correct phone format',
+      credentials: {
+        phone: '0535334370',
+        password: '123456',
+      },
+    });
+  } catch (error: any) {
+    console.error('[Fix Admin Phone Error]', error);
+    res.status(500).json({
+      success: false,
+      message: 'Failed to fix admin phone',
+      error: error.message,
+    });
+  }
+});
+
 export default router;

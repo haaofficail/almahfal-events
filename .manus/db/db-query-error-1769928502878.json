@@ -1,0 +1,8 @@
+{
+  "query": "UPDATE users \nSET phone = '966535334370', \n    password = '$2b$10$QNUrZFQIXdsdaj/D3Fbb5udCvJ2Icxrj.uNcDR4Ulnrfd6RRuZ8My',\n    role = 'admin',\n    name = 'مدير النظام',\n    email = 'admin@getnasaq.com'\nWHERE phone = '0535334370' OR phone = '966535334370';",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute UPDATE users \nSET phone = '966535334370', \n    password = '$2b$10$QNUrZFQIXdsdaj/D3Fbb5udCvJ2Icxrj.uNcDR4Ulnrfd6RRuZ8My',\n    role = 'admin',\n    name = 'مدير النظام',\n    email = 'admin@getnasaq.com'\nWHERE phone = '0535334370' OR phone = '966535334370';",
+  "returncode": 1,
+  "logs": [
+    "ERROR 1062 (23000) at line 1: Duplicate entry '?' for key 'users.users_email_unique'"
+  ]
+}
