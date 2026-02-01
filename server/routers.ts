@@ -835,6 +835,16 @@ export const appRouter = router({
         const result = await db.createUser(input);
         return result;
       }),
+    
+    updateBookingStatus: adminProcedure
+      .input(z.object({
+        bookingId: z.number(),
+        status: z.enum(["pending", "confirmed", "cancelled", "completed"]),
+      }))
+      .mutation(async ({ input }) => {
+        await db.updateBookingStatus(input.bookingId, input.status);
+        return { success: true };
+      }),
   }),
   
   // Coupons router
