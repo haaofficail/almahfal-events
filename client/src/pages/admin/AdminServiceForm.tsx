@@ -68,16 +68,17 @@ export default function AdminServiceForm() {
   // ملء النموذج عند التعديل
   useEffect(() => {
     if (serviceData) {
-      setName(serviceData.name);
+      setName(serviceData.title || "");
       setDescription(serviceData.description || "");
-      setCategory(serviceData.category || "");
+      setCategory(serviceData.categoryId?.toString() || "");
       setFacilityId(serviceData.facilityId?.toString() || "");
-      setBasePrice(serviceData.basePrice?.toString() || "");
-      setDuration(serviceData.duration?.toString() || "");
-      setIsActive(serviceData.isActive);
-      setImages(serviceData.images || []);
-      setAddons(serviceData.addons || []);
-      setCustomQuestions(serviceData.customQuestions || []);
+      setBasePrice(serviceData.pricePerDay?.toString() || "");
+      setDuration("60"); // قيمة افتراضية
+      setIsActive(serviceData.isAvailable || true);
+      // الصور والإضافات سيتم تحميلها من serviceData.images إذا كانت موجودة
+      if (serviceData.images && Array.isArray(serviceData.images)) {
+        setImages(serviceData.images.map((img: any) => img.imageUrl));
+      }
     }
   }, [serviceData]);
 
@@ -121,16 +122,15 @@ export default function AdminServiceForm() {
     }
 
     const serviceData = {
-      name: name.trim(),
+      title: name.trim(),
       description: description.trim(),
-      category,
+      categoryId: parseInt(category),
       facilityId: parseInt(facilityId),
-      basePrice: parseFloat(basePrice),
-      duration: parseInt(duration) || 60,
-      isActive,
-      images,
-      addons,
-      customQuestions,
+      pricePerDay: basePrice,
+      supplierName: "Admin",
+      supplierPhone: "0000000000",
+      location: "N/A",
+      city: "N/A",
     };
 
     if (isEdit && serviceId) {

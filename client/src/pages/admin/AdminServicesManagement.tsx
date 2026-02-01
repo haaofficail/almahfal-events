@@ -199,7 +199,7 @@ export default function AdminServicesManagement() {
     offset: 0,
   });
 
-  const services = servicesData?.services || [];
+  const services = Array.isArray(servicesData) ? servicesData : [];
   
   // فلترة إضافية حسب الحالة
   const filteredServices = services.filter((s: any) => {
