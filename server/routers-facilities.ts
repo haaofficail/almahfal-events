@@ -14,19 +14,31 @@ export const facilitiesRouter = router({
   // إدارة المنشآت
   // ============================================
   
-  // إنشاء منشأة جديدة
+  // إنشاء منشأة جديدة (محدث - شامل)
   create: protectedProcedure
     .input(z.object({
       name: z.string().min(2),
       nameEn: z.string().optional(),
       description: z.string().optional(),
+      shortDescription: z.string().optional(),
+      categoryId: z.number().optional(),
       phone: z.string().optional(),
+      whatsapp: z.string().optional(),
       email: z.string().email().optional(),
       website: z.string().optional(),
+      instagram: z.string().optional(),
+      twitter: z.string().optional(),
       address: z.string().optional(),
       city: z.string().optional(),
+      region: z.string().optional(),
+      latitude: z.string().optional(),
+      longitude: z.string().optional(),
+      logo: z.string().optional(),
+      coverImage: z.string().optional(),
+      gallery: z.string().optional(), // JSON string
       commercialRegister: z.string().optional(),
       taxNumber: z.string().optional(),
+      workingHours: z.string().optional(), // JSON string
     }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
@@ -44,13 +56,25 @@ export const facilitiesRouter = router({
         name: input.name,
         nameEn: input.nameEn,
         description: input.description,
+        shortDescription: input.shortDescription,
+        categoryId: input.categoryId,
         phone: input.phone,
+        whatsapp: input.whatsapp,
         email: input.email,
         website: input.website,
+        instagram: input.instagram,
+        twitter: input.twitter,
         address: input.address,
         city: input.city,
+        region: input.region,
+        latitude: input.latitude,
+        longitude: input.longitude,
+        logo: input.logo,
+        coverImage: input.coverImage,
+        gallery: input.gallery,
         commercialRegister: input.commercialRegister,
         taxNumber: input.taxNumber,
+        workingHours: input.workingHours,
       });
       
       const facilityId = result.insertId;

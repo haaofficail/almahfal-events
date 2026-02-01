@@ -218,6 +218,12 @@ export default function AdminFacilitiesManagement() {
                   <p className="text-sm text-gray-500">{toArabicNumber(stats.total)} منشأة</p>
                 </div>
               </div>
+              <Link href="/admin/facilities/create">
+                <Button className="bg-[#8B1538] hover:bg-[#6B1028] text-white rounded-lg">
+                  <Building2 className="w-4 h-4 ml-2" />
+                  إضافة منشأة
+                </Button>
+              </Link>
             </div>
           </div>
         </header>

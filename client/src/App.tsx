@@ -127,6 +127,7 @@ import BookingReview from "./pages/BookingReview";
 // لوحة الأدمن الجديدة
 import AdminUsersManagement from "./pages/admin/AdminUsersManagement";
 import AdminFacilitiesManagement from "./pages/admin/AdminFacilitiesManagement";
+import AdminCreateFacility from "./pages/admin/AdminCreateFacility";
 import AdminAllBookings from "./pages/admin/AdminAllBookings";
 import AdminPayments from "./pages/admin/AdminPayments";
 import AdminSubscriptions from "./pages/admin/AdminSubscriptions";
@@ -224,6 +225,7 @@ function Router() {
       <Route path="/admin/dashboard" component={withAdminGuard(AdminDashboard)} />
       <Route path="/admin/users-management" component={withAdminGuard(AdminUsersManagement)} />
       <Route path="/admin/facilities" component={withAdminGuard(AdminFacilitiesManagement)} />
+      <Route path="/admin/facilities/create" component={withAdminGuard(AdminCreateFacility)} />
       <Route path="/admin/all-bookings" component={withAdminGuard(AdminAllBookings)} />
       <Route path="/admin/payments" component={withAdminGuard(AdminPayments)} />
       <Route path="/admin/subscriptions" component={withAdminGuard(AdminSubscriptions)} />
