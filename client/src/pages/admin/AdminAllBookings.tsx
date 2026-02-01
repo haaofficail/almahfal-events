@@ -6,7 +6,8 @@ import {
   LayoutDashboard, Users, Building2, Calendar, 
   CreditCard, BarChart3, Settings, Search,
   Menu, X, LogOut, Eye, CheckCircle2, XCircle,
-  Clock, AlertCircle, Download, Loader2
+  Clock, AlertCircle, Download, Loader2, Filter,
+  ChevronLeft, ChevronRight, Package, Ban, RotateCcw
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -20,6 +21,14 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Label } from "@/components/ui/label";
 
 // القائمة الجانبية
 const sidebarItems = [
@@ -28,6 +37,7 @@ const sidebarItems = [
   { path: "/admin/facilities", icon: Building2, label: "المنشآت" },
   { path: "/admin/all-bookings", icon: Calendar, label: "الحجوزات" },
   { path: "/admin/payments", icon: CreditCard, label: "المدفوعات" },
+  { path: "/admin/plans", icon: Package, label: "الباقات" },
   { path: "/admin/subscriptions", icon: Building2, label: "الاشتراكات" },
   { path: "/admin/reports-dashboard", icon: BarChart3, label: "التقارير" },
   { path: "/admin/settings", icon: Settings, label: "الإعدادات" },
@@ -47,10 +57,10 @@ function Sidebar({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) 
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-[#8B1538] flex items-center justify-center">
-                <span className="text-white font-bold">م</span>
+                <span className="text-white font-bold">ن</span>
               </div>
               <div>
-                <h1 className="text-white font-bold">محفل</h1>
+                <h1 className="text-white font-bold">نسق</h1>
                 <p className="text-white/50 text-xs">لوحة الإدارة</p>
               </div>
             </div>
@@ -95,32 +105,30 @@ function Sidebar({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) 
 
 // حالات الحجوزات
 const bookingStatuses = [
-  { id: 'all', label: 'الكل' },
-  { id: 'pending', label: 'معلق', color: 'bg-amber-100 text-amber-700' },
-  { id: 'confirmed', label: 'مؤكد', color: 'bg-blue-100 text-blue-700' },
-  { id: 'completed', label: 'مكتمل', color: 'bg-green-100 text-green-700' },
-  { id: 'cancelled', label: 'ملغي', color: 'bg-red-100 text-red-700' },
+  { id: 'all', label: 'الكل', color: 'bg-gray-100 text-gray-700', icon: null },
+  { id: 'pending', label: 'معلق', color: 'bg-amber-100 text-amber-700', icon: Clock },
+  { id: 'confirmed', label: 'مؤكد', color: 'bg-blue-100 text-blue-700', icon: CheckCircle2 },
+  { id: 'completed', label: 'مكتمل', color: 'bg-green-100 text-green-700', icon: CheckCircle2 },
+  { id: 'cancelled', label: 'ملغي', color: 'bg-red-100 text-red-700', icon: Ban },
 ];
 
 export default function AdminAllBookings() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedStatus, setSelectedStatus] = useState("all");
+  const [currentPage, setCurrentPage] = useState(1);
   const [selectedBooking, setSelectedBooking] = useState<any>(null);
+  const [showDetailsDialog, setShowDetailsDialog] = useState(false);
   const [showStatusDialog, setShowStatusDialog] = useState(false);
   const [newStatus, setNewStatus] = useState<string>("");
   
-  // جلب جميع الحجوزات من قاعدة البيانات
-  const { data: allBookings, isLoading, refetch } = trpc.bookings.listAll.useQuery();
+  const pageSize = 10;
   
-  // جلب جميع المستخدمين للحصول على أسماء العملاء
-  const { data: allUsers } = trpc.admin.getAllUsers.useQuery();
-  
-  // جلب جميع الخدمات للحصول على أسماء الخدمات
-  const { data: allServices } = trpc.services.list.useQuery({});
+  // جلب جميع الحجوزات
+  const { data: bookings, isLoading, refetch } = trpc.bookings.getAllBookings.useQuery();
   
   // mutation لتحديث حالة الحجز
-  const updateStatusMutation = trpc.bookings.updateStatus.useMutation({
+  const updateStatusMutation = trpc.admin.updateBookingStatus.useMutation({
     onSuccess: () => {
       toast.success("تم تحديث حالة الحجز بنجاح");
       refetch();
@@ -130,74 +138,73 @@ export default function AdminAllBookings() {
       toast.error(error.message || "فشل تحديث حالة الحجز");
     },
   });
-  
-  // دمج البيانات مع أسماء العملاء والخدمات
-  const enrichedBookings = useMemo(() => {
-    if (!allBookings) return [];
-    
-    return allBookings.map((booking: any) => {
-      const customer = allUsers?.find((u: any) => u.id === booking.userId);
-      const service = allServices?.find((s: any) => s.id === booking.serviceId);
-      
-      return {
-        ...booking,
-        customerName: customer?.name || 'عميل غير معروف',
-        customerPhone: customer?.phone || '',
-        serviceName: service?.title || 'خدمة غير معروفة',
-        facilityName: service?.supplierName || 'منشأة غير معروفة',
-      };
-    });
-  }, [allBookings, allUsers, allServices]);
 
   const filteredBookings = useMemo(() => {
-    return enrichedBookings.filter((b: any) => {
+    if (!bookings) return [];
+    
+    let filtered = bookings.filter((b: any) => {
       const matchesSearch = 
-        b.customerName?.toLowerCase().includes(searchQuery.toLowerCase()) || 
-        b.facilityName?.toLowerCase().includes(searchQuery.toLowerCase()) || 
-        b.id?.toString().includes(searchQuery);
+        b.id?.toString().includes(searchQuery) ||
+        b.user?.name?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        b.service?.name?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        b.organization?.name?.toLowerCase().includes(searchQuery.toLowerCase());
+      
       const matchesStatus = selectedStatus === 'all' || b.status === selectedStatus;
+      
       return matchesSearch && matchesStatus;
     });
-  }, [enrichedBookings, searchQuery, selectedStatus]);
+    
+    return filtered;
+  }, [bookings, searchQuery, selectedStatus]);
+
+  const paginatedBookings = useMemo(() => {
+    const startIndex = (currentPage - 1) * pageSize;
+    return filteredBookings.slice(startIndex, startIndex + pageSize);
+  }, [filteredBookings, currentPage]);
+
+  const totalPages = Math.ceil(filteredBookings.length / pageSize);
 
   const stats = useMemo(() => {
-    const total = enrichedBookings.length;
-    const pending = enrichedBookings.filter((b: any) => b.status === 'pending').length;
-    const confirmed = enrichedBookings.filter((b: any) => b.status === 'confirmed').length;
-    const completed = enrichedBookings.filter((b: any) => b.status === 'completed').length;
-    const totalAmount = enrichedBookings
-      .filter((b: any) => b.status !== 'cancelled')
-      .reduce((sum: number, b: any) => sum + parseFloat(b.totalPrice || '0'), 0);
+    if (!bookings) return { total: 0, pending: 0, confirmed: 0, completed: 0, cancelled: 0 };
     
-    return { total, pending, confirmed, completed, totalAmount };
-  }, [enrichedBookings]);
+    return {
+      total: bookings.length,
+      pending: bookings.filter((b: any) => b.status === 'pending').length,
+      confirmed: bookings.filter((b: any) => b.status === 'confirmed').length,
+      completed: bookings.filter((b: any) => b.status === 'completed').length,
+      cancelled: bookings.filter((b: any) => b.status === 'cancelled').length,
+    };
+  }, [bookings]);
 
   const getStatusStyle = (status: string) => {
-    const s = bookingStatuses.find(bs => bs.id === status);
+    const s = bookingStatuses.find(opt => opt.id === status);
     return s?.color || 'bg-gray-100 text-gray-700';
   };
 
   const getStatusLabel = (status: string) => {
-    const s = bookingStatuses.find(bs => bs.id === status);
+    const s = bookingStatuses.find(opt => opt.id === status);
     return s?.label || status;
   };
   
-  const formatDate = (timestamp: number | string | null) => {
-    if (!timestamp) return '-';
-    const date = new Date(Number(timestamp));
-    return date.toLocaleDateString('ar-SA', { 
+  const formatDate = (date: Date | string | null) => {
+    if (!date) return '-';
+    const d = new Date(date);
+    return d.toLocaleDateString('ar-SA', { 
       year: 'numeric', 
       month: 'short', 
-      day: 'numeric' 
+      day: 'numeric'
     });
   };
-  
-  const formatTime = (timestamp: number | string | null) => {
-    if (!timestamp) return '';
-    const date = new Date(Number(timestamp));
-    return date.toLocaleTimeString('ar-SA', { 
-      hour: '2-digit', 
-      minute: '2-digit' 
+
+  const formatDateTime = (date: Date | string | null) => {
+    if (!date) return '-';
+    const d = new Date(date);
+    return d.toLocaleDateString('ar-SA', { 
+      year: 'numeric', 
+      month: 'short', 
+      day: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit'
     });
   };
   
@@ -205,9 +212,20 @@ export default function AdminAllBookings() {
     if (!selectedBooking || !newStatus) return;
     
     updateStatusMutation.mutate({
-      id: selectedBooking.id,
+      bookingId: selectedBooking.id,
       status: newStatus as any,
     });
+  };
+
+  const handleViewDetails = (booking: any) => {
+    setSelectedBooking(booking);
+    setShowDetailsDialog(true);
+  };
+
+  const handleChangeStatus = (booking: any) => {
+    setSelectedBooking(booking);
+    setNewStatus(booking.status);
+    setShowStatusDialog(true);
   };
 
   return (
@@ -224,7 +242,7 @@ export default function AdminAllBookings() {
                 </button>
                 <div>
                   <h1 className="text-xl font-bold text-[#1A1A1A]">إدارة الحجوزات</h1>
-                  <p className="text-sm text-gray-500">{toArabicNumber(stats.total)} حجز</p>
+                  <p className="text-sm text-gray-500">جميع الحجوزات في النظام</p>
                 </div>
               </div>
               <Button variant="outline" className="rounded-xl">
@@ -239,53 +257,73 @@ export default function AdminAllBookings() {
           {/* إحصائيات */}
           <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
             <div className="bg-white rounded-xl p-4 shadow-sm">
-              <div className="text-2xl font-bold text-[#1A1A1A]">{toArabicNumber(stats.total)}</div>
+              <div className="text-2xl font-bold text-[#1A1A1A]">
+                {isLoading ? '...' : toArabicNumber(stats.total)}
+              </div>
               <div className="text-sm text-gray-500">إجمالي الحجوزات</div>
             </div>
+
             <div className="bg-white rounded-xl p-4 shadow-sm">
-              <div className="text-2xl font-bold text-amber-600">{toArabicNumber(stats.pending)}</div>
+              <div className="text-2xl font-bold text-amber-600">
+                {isLoading ? '...' : toArabicNumber(stats.pending)}
+              </div>
               <div className="text-sm text-gray-500">معلق</div>
             </div>
+
             <div className="bg-white rounded-xl p-4 shadow-sm">
-              <div className="text-2xl font-bold text-blue-600">{toArabicNumber(stats.confirmed)}</div>
+              <div className="text-2xl font-bold text-blue-600">
+                {isLoading ? '...' : toArabicNumber(stats.confirmed)}
+              </div>
               <div className="text-sm text-gray-500">مؤكد</div>
             </div>
+
             <div className="bg-white rounded-xl p-4 shadow-sm">
-              <div className="text-2xl font-bold text-green-600">{toArabicNumber(stats.completed)}</div>
+              <div className="text-2xl font-bold text-green-600">
+                {isLoading ? '...' : toArabicNumber(stats.completed)}
+              </div>
               <div className="text-sm text-gray-500">مكتمل</div>
             </div>
+
             <div className="bg-white rounded-xl p-4 shadow-sm">
-              <div className="text-2xl font-bold text-[#8B1538]">{toArabicNumber(Math.round(stats.totalAmount).toLocaleString())}</div>
-              <div className="text-sm text-gray-500">إجمالي المبالغ (ر.س)</div>
+              <div className="text-2xl font-bold text-red-600">
+                {isLoading ? '...' : toArabicNumber(stats.cancelled)}
+              </div>
+              <div className="text-sm text-gray-500">ملغي</div>
             </div>
           </div>
 
-          {/* البحث والفلاتر */}
+          {/* البحث والفلترة */}
           <div className="bg-white rounded-xl p-4 shadow-sm">
-            <div className="flex flex-col md:flex-row gap-4">
-              <div className="relative flex-1">
+            <div className="flex flex-col md:flex-row items-center gap-3">
+              <div className="relative flex-1 w-full">
                 <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
                 <Input
-                  placeholder="بحث برقم الحجز أو اسم العميل أو المنشأة..."
                   value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="pr-10 bg-gray-50 border-0 rounded-xl"
+                  onChange={(e) => {
+                    setSearchQuery(e.target.value);
+                    setCurrentPage(1);
+                  }}
+                  placeholder="ابحث عن حجز (رقم الحجز، اسم العميل، الخدمة، المنشأة)..."
+                  className="pr-10 rounded-xl"
                 />
               </div>
-              <div className="flex gap-2 overflow-x-auto">
-                {bookingStatuses.map((status) => (
-                  <button
-                    key={status.id}
-                    onClick={() => setSelectedStatus(status.id)}
-                    className={`px-4 py-2 rounded-xl text-sm font-medium whitespace-nowrap transition-all ${
-                      selectedStatus === status.id 
-                        ? 'bg-[#8B1538] text-white' 
-                        : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-                    }`}
-                  >
-                    {status.label}
-                  </button>
-                ))}
+              <div className="flex items-center gap-2 w-full md:w-auto">
+                <Filter className="w-5 h-5 text-gray-400" />
+                <Select value={selectedStatus} onValueChange={(value) => {
+                  setSelectedStatus(value);
+                  setCurrentPage(1);
+                }}>
+                  <SelectTrigger className="w-full md:w-[180px] rounded-xl">
+                    <SelectValue placeholder="الحالة" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {bookingStatuses.map((status) => (
+                      <SelectItem key={status.id} value={status.id}>
+                        {status.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
               </div>
             </div>
           </div>
@@ -293,141 +331,242 @@ export default function AdminAllBookings() {
           {/* جدول الحجوزات */}
           <div className="bg-white rounded-xl shadow-sm overflow-hidden">
             {isLoading ? (
-              <div className="flex items-center justify-center py-20">
+              <div className="flex items-center justify-center py-12">
                 <Loader2 className="w-8 h-8 animate-spin text-[#8B1538]" />
               </div>
-            ) : (
-              <div className="overflow-x-auto">
-                <table className="w-full">
-                  <thead className="bg-gray-50">
-                    <tr>
-                      <th className="text-right py-4 px-4 font-medium text-gray-600">رقم الحجز</th>
-                      <th className="text-right py-4 px-4 font-medium text-gray-600">العميل</th>
-                      <th className="text-right py-4 px-4 font-medium text-gray-600">المنشأة</th>
-                      <th className="text-right py-4 px-4 font-medium text-gray-600">الخدمة</th>
-                      <th className="text-right py-4 px-4 font-medium text-gray-600">التاريخ</th>
-                      <th className="text-right py-4 px-4 font-medium text-gray-600">المبلغ</th>
-                      <th className="text-right py-4 px-4 font-medium text-gray-600">الحالة</th>
-                      <th className="text-right py-4 px-4 font-medium text-gray-600">إجراءات</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {filteredBookings.map((booking: any) => (
-                      <tr key={booking.id} className="border-b border-gray-100 hover:bg-gray-50">
-                        <td className="py-4 px-4 font-medium text-[#8B1538]">#{toArabicNumber(booking.id)}</td>
-                        <td className="py-4 px-4 text-[#1A1A1A]">{booking.customerName}</td>
-                        <td className="py-4 px-4 text-gray-600">{booking.facilityName}</td>
-                        <td className="py-4 px-4 text-gray-600">{booking.serviceName}</td>
-                        <td className="py-4 px-4 text-gray-500">
-                          <div>{formatDate(booking.startDate)}</div>
-                          <div className="text-xs">{formatTime(booking.startDate)}</div>
-                        </td>
-                        <td className="py-4 px-4 font-medium text-[#1A1A1A]">
-                          {toArabicNumber(Math.round(parseFloat(booking.totalPrice || '0')).toLocaleString())} ر.س
-                        </td>
-                        <td className="py-4 px-4">
-                          <span className={`px-3 py-1 rounded-full text-xs font-medium ${getStatusStyle(booking.status)}`}>
-                            {getStatusLabel(booking.status)}
-                          </span>
-                        </td>
-                        <td className="py-4 px-4">
-                          <div className="flex gap-2">
-                            <Button 
-                              variant="ghost" 
-                              size="sm" 
-                              className="rounded-lg"
-                              onClick={() => {
-                                setSelectedBooking(booking);
-                                setNewStatus(booking.status);
-                                setShowStatusDialog(true);
-                              }}
-                            >
-                              <Eye className="w-4 h-4" />
-                            </Button>
-                          </div>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
-
-            {!isLoading && filteredBookings.length === 0 && (
+            ) : paginatedBookings.length === 0 ? (
               <div className="text-center py-12">
-                <Calendar className="w-16 h-16 mx-auto text-gray-300 mb-4" />
-                <p className="text-gray-500">لا توجد حجوزات مطابقة للبحث</p>
+                <Calendar className="w-16 h-16 mx-auto text-gray-300 mb-3" />
+                <p className="text-gray-500">لا توجد نتائج</p>
               </div>
+            ) : (
+              <>
+                <div className="overflow-x-auto">
+                  <table className="w-full">
+                    <thead className="bg-gray-50 border-b">
+                      <tr>
+                        <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">رقم الحجز</th>
+                        <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">العميل</th>
+                        <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">المنشأة</th>
+                        <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">الخدمة</th>
+                        <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">التاريخ</th>
+                        <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">الحالة</th>
+                        <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">الإجراءات</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-gray-200">
+                      {paginatedBookings.map((booking: any) => (
+                        <tr key={booking.id} className="hover:bg-gray-50">
+                          <td className="px-6 py-4">
+                            <div className="font-mono font-medium text-gray-900">
+                              #{toArabicNumber(booking.id)}
+                            </div>
+                          </td>
+                          <td className="px-6 py-4">
+                            <div>
+                              <div className="font-medium text-gray-900">{booking.user?.name || 'بدون اسم'}</div>
+                              <div className="text-sm text-gray-500">{booking.user?.phone || '-'}</div>
+                            </div>
+                          </td>
+                          <td className="px-6 py-4 text-sm text-gray-700">
+                            {booking.organization?.name || '-'}
+                          </td>
+                          <td className="px-6 py-4 text-sm text-gray-700">
+                            {booking.service?.name || '-'}
+                          </td>
+                          <td className="px-6 py-4 text-sm text-gray-700">
+                            {formatDate(booking.startDate)}
+                          </td>
+                          <td className="px-6 py-4">
+                            <span className={`px-3 py-1 rounded-full text-xs font-medium ${getStatusStyle(booking.status)}`}>
+                              {getStatusLabel(booking.status)}
+                            </span>
+                          </td>
+                          <td className="px-6 py-4">
+                            <div className="flex items-center gap-2">
+                              <Button
+                                variant="ghost"
+                                size="sm"
+                                onClick={() => handleViewDetails(booking)}
+                                className="rounded-lg"
+                                title="عرض التفاصيل"
+                              >
+                                <Eye className="w-4 h-4" />
+                              </Button>
+                              <Button
+                                variant="ghost"
+                                size="sm"
+                                onClick={() => handleChangeStatus(booking)}
+                                className="rounded-lg text-blue-600 hover:text-blue-700 hover:bg-blue-50"
+                                title="تغيير الحالة"
+                              >
+                                <RotateCcw className="w-4 h-4" />
+                              </Button>
+                            </div>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+
+                {/* Pagination */}
+                {totalPages > 1 && (
+                  <div className="flex items-center justify-between px-6 py-4 border-t">
+                    <div className="text-sm text-gray-500">
+                      عرض {toArabicNumber((currentPage - 1) * pageSize + 1)} - {toArabicNumber(Math.min(currentPage * pageSize, filteredBookings.length))} من {toArabicNumber(filteredBookings.length)}
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
+                        disabled={currentPage === 1}
+                        className="rounded-lg"
+                      >
+                        <ChevronRight className="w-4 h-4" />
+                      </Button>
+                      <div className="flex items-center gap-1">
+                        {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
+                          let pageNum;
+                          if (totalPages <= 5) {
+                            pageNum = i + 1;
+                          } else if (currentPage <= 3) {
+                            pageNum = i + 1;
+                          } else if (currentPage >= totalPages - 2) {
+                            pageNum = totalPages - 4 + i;
+                          } else {
+                            pageNum = currentPage - 2 + i;
+                          }
+                          
+                          return (
+                            <Button
+                              key={pageNum}
+                              variant={currentPage === pageNum ? "default" : "outline"}
+                              size="sm"
+                              onClick={() => setCurrentPage(pageNum)}
+                              className={`rounded-lg w-10 ${currentPage === pageNum ? 'bg-[#8B1538] hover:bg-[#6B0F2B]' : ''}`}
+                            >
+                              {toArabicNumber(pageNum)}
+                            </Button>
+                          );
+                        })}
+                      </div>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
+                        disabled={currentPage === totalPages}
+                        className="rounded-lg"
+                      >
+                        <ChevronLeft className="w-4 h-4" />
+                      </Button>
+                    </div>
+                  </div>
+                )}
+              </>
             )}
           </div>
         </main>
       </div>
-      
-      {/* Dialog لتحديث حالة الحجز */}
-      <Dialog open={showStatusDialog} onOpenChange={setShowStatusDialog}>
-        <DialogContent className="sm:max-w-md" dir="rtl">
+
+      {/* Dialog: تفاصيل الحجز */}
+      <Dialog open={showDetailsDialog} onOpenChange={setShowDetailsDialog}>
+        <DialogContent className="max-w-md" dir="rtl">
           <DialogHeader>
-            <DialogTitle>تفاصيل الحجز #{selectedBooking?.id}</DialogTitle>
-            <DialogDescription>
-              يمكنك تحديث حالة الحجز من هنا
-            </DialogDescription>
+            <DialogTitle>تفاصيل الحجز</DialogTitle>
           </DialogHeader>
           
           {selectedBooking && (
-            <div className="space-y-4">
-              <div className="grid grid-cols-2 gap-4 text-sm">
-                <div>
-                  <span className="text-gray-500">العميل:</span>
-                  <p className="font-medium">{selectedBooking.customerName}</p>
+            <div className="space-y-4 py-4">
+              <div className="pb-4 border-b">
+                <div className="text-lg font-bold text-gray-900">
+                  حجز رقم #{toArabicNumber(selectedBooking.id)}
                 </div>
-                <div>
-                  <span className="text-gray-500">الخدمة:</span>
-                  <p className="font-medium">{selectedBooking.serviceName}</p>
-                </div>
-                <div>
-                  <span className="text-gray-500">التاريخ:</span>
-                  <p className="font-medium">{formatDate(selectedBooking.startDate)}</p>
-                </div>
-                <div>
-                  <span className="text-gray-500">المبلغ:</span>
-                  <p className="font-medium">{toArabicNumber(Math.round(parseFloat(selectedBooking.totalPrice || '0')))} ر.س</p>
-                </div>
+                <span className={`inline-block mt-2 px-3 py-1 rounded-full text-xs font-medium ${getStatusStyle(selectedBooking.status)}`}>
+                  {getStatusLabel(selectedBooking.status)}
+                </span>
               </div>
-              
-              <div>
-                <label className="text-sm text-gray-500 mb-2 block">تحديث الحالة:</label>
-                <div className="flex gap-2 flex-wrap">
-                  {bookingStatuses.filter(s => s.id !== 'all').map((status) => (
-                    <button
-                      key={status.id}
-                      onClick={() => setNewStatus(status.id)}
-                      className={`px-4 py-2 rounded-xl text-sm font-medium transition-all ${
-                        newStatus === status.id 
-                          ? 'bg-[#8B1538] text-white' 
-                          : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-                      }`}
-                    >
-                      {status.label}
-                    </button>
-                  ))}
+
+              <div className="space-y-3">
+                <div>
+                  <Label className="text-xs text-gray-500">العميل</Label>
+                  <p className="font-medium">{selectedBooking.user?.name || 'بدون اسم'}</p>
+                  <p className="text-sm text-gray-500">{selectedBooking.user?.phone || '-'}</p>
+                </div>
+
+                <div>
+                  <Label className="text-xs text-gray-500">المنشأة</Label>
+                  <p className="font-medium">{selectedBooking.organization?.name || '-'}</p>
+                </div>
+
+                <div>
+                  <Label className="text-xs text-gray-500">الخدمة</Label>
+                  <p className="font-medium">{selectedBooking.service?.name || '-'}</p>
+                </div>
+
+                <div>
+                  <Label className="text-xs text-gray-500">تاريخ البدء</Label>
+                  <p className="font-medium">{formatDateTime(selectedBooking.startDate)}</p>
+                </div>
+
+                <div>
+                  <Label className="text-xs text-gray-500">تاريخ الانتهاء</Label>
+                  <p className="font-medium">{formatDateTime(selectedBooking.endDate)}</p>
+                </div>
+
+                {selectedBooking.notes && (
+                  <div>
+                    <Label className="text-xs text-gray-500">ملاحظات</Label>
+                    <p className="font-medium text-sm">{selectedBooking.notes}</p>
+                  </div>
+                )}
+
+                <div>
+                  <Label className="text-xs text-gray-500">تاريخ الإنشاء</Label>
+                  <p className="font-medium">{formatDateTime(selectedBooking.createdAt)}</p>
                 </div>
               </div>
             </div>
           )}
-          
+
           <DialogFooter>
-            <Button variant="outline" onClick={() => setShowStatusDialog(false)}>
-              إلغاء
-            </Button>
-            <Button 
+            <Button variant="outline" onClick={() => setShowDetailsDialog(false)}>إغلاق</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* Dialog: تغيير الحالة */}
+      <Dialog open={showStatusDialog} onOpenChange={setShowStatusDialog}>
+        <DialogContent className="max-w-md" dir="rtl">
+          <DialogHeader>
+            <DialogTitle>تغيير حالة الحجز</DialogTitle>
+            <DialogDescription>اختر الحالة الجديدة للحجز</DialogDescription>
+          </DialogHeader>
+          
+          <div className="py-4">
+            <Label>الحالة الجديدة</Label>
+            <Select value={newStatus} onValueChange={setNewStatus}>
+              <SelectTrigger className="mt-2">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="pending">معلق</SelectItem>
+                <SelectItem value="confirmed">مؤكد</SelectItem>
+                <SelectItem value="completed">مكتمل</SelectItem>
+                <SelectItem value="cancelled">ملغي</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setShowStatusDialog(false)}>إلغاء</Button>
+            <Button
               onClick={handleUpdateStatus}
-              disabled={updateStatusMutation.isPending || newStatus === selectedBooking?.status}
+              disabled={updateStatusMutation.isPending || !newStatus}
               className="bg-[#8B1538] hover:bg-[#6B0F2B]"
             >
-              {updateStatusMutation.isPending ? (
-                <Loader2 className="w-4 h-4 animate-spin ml-2" />
-              ) : null}
-              حفظ التغييرات
+              {updateStatusMutation.isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : "حفظ"}
             </Button>
           </DialogFooter>
         </DialogContent>

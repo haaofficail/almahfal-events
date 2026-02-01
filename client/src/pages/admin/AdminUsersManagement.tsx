@@ -5,20 +5,21 @@ import { trpc } from "@/lib/trpc";
 import { 
   LayoutDashboard, Users, Building2, Calendar, 
   CreditCard, BarChart3, Settings, Search,
-  Menu, X, LogOut, Ban, Loader2,
-  CheckCircle2, Eye, UserPlus, Download
+  Menu, X, LogOut, UserPlus, Edit, Trash2, Eye,
+  Shield, User, Crown, Filter, Download, Loader2,
+  ChevronLeft, ChevronRight, Package
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { toArabicNumber } from "@/lib/arabicNumbers";
-import { useToast } from "@/hooks/use-toast";
+import { toast } from "sonner";
 import {
   Dialog,
   DialogContent,
   DialogDescription,
+  DialogFooter,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
 } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
 import {
@@ -28,6 +29,12 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 // القائمة الجانبية
 const sidebarItems = [
@@ -36,43 +43,34 @@ const sidebarItems = [
   { path: "/admin/facilities", icon: Building2, label: "المنشآت" },
   { path: "/admin/all-bookings", icon: Calendar, label: "الحجوزات" },
   { path: "/admin/payments", icon: CreditCard, label: "المدفوعات" },
+  { path: "/admin/plans", icon: Package, label: "الباقات" },
   { path: "/admin/subscriptions", icon: Building2, label: "الاشتراكات" },
   { path: "/admin/reports-dashboard", icon: BarChart3, label: "التقارير" },
   { path: "/admin/settings", icon: Settings, label: "الإعدادات" },
 ];
 
-// مكون القائمة الجانبية
 function Sidebar({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
   const [location] = useLocation();
   const { user, logout } = useAuth();
 
   return (
     <>
-      {isOpen && (
-        <div 
-          className="fixed inset-0 bg-black/50 z-40 lg:hidden"
-          onClick={onClose}
-        />
-      )}
+      {isOpen && <div className="fixed inset-0 bg-black/50 z-40 lg:hidden" onClick={onClose} />}
       
-      <aside className={`
-        fixed top-0 right-0 h-full w-64 bg-[#1A1A1A] z-50 transform transition-transform duration-300
-        lg:translate-x-0 ${isOpen ? 'translate-x-0' : 'translate-x-full lg:translate-x-0'}
-      `}>
+      <aside className={`fixed top-0 right-0 h-full w-64 bg-[#1A1A1A] z-50 transform transition-transform duration-300
+        lg:translate-x-0 ${isOpen ? 'translate-x-0' : 'translate-x-full lg:translate-x-0'}`}>
         <div className="p-5 border-b border-white/10">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-[#8B1538] flex items-center justify-center">
-                <span className="text-white font-bold">م</span>
+                <span className="text-white font-bold">ن</span>
               </div>
               <div>
-                <h1 className="text-white font-bold">محفل</h1>
+                <h1 className="text-white font-bold">نسق</h1>
                 <p className="text-white/50 text-xs">لوحة الإدارة</p>
               </div>
             </div>
-            <button onClick={onClose} className="lg:hidden text-white/50">
-              <X className="w-5 h-5" />
-            </button>
+            <button onClick={onClose} className="lg:hidden text-white/50"><X className="w-5 h-5" /></button>
           </div>
         </div>
 
@@ -80,15 +78,10 @@ function Sidebar({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) 
           {sidebarItems.map((item) => {
             const isActive = location === item.path || location.startsWith(item.path + '/');
             const Icon = item.icon;
-            
             return (
               <Link key={item.path} href={item.path}>
-                <div className={`
-                  flex items-center gap-3 px-4 py-3 rounded-xl transition-all
-                  ${isActive 
-                    ? 'bg-[#8B1538] text-white' 
-                    : 'text-white/60 hover:bg-white/5 hover:text-white'}
-                `}>
+                <div className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-all
+                  ${isActive ? 'bg-[#8B1538] text-white' : 'text-white/60 hover:bg-white/5 hover:text-white'}`}>
                   <Icon className="w-5 h-5" />
                   <span className="font-medium">{item.label}</span>
                 </div>
@@ -107,12 +100,8 @@ function Sidebar({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) 
               <p className="text-white/50 text-xs">مدير النظام</p>
             </div>
           </div>
-          <button 
-            onClick={() => logout()}
-            className="w-full flex items-center justify-center gap-2 py-2 text-red-400 hover:bg-red-500/10 rounded-lg transition-colors"
-          >
-            <LogOut className="w-4 h-4" />
-            <span className="text-sm">تسجيل الخروج</span>
+          <button onClick={() => logout()} className="w-full flex items-center justify-center gap-2 py-2 text-red-400 hover:bg-red-500/10 rounded-lg">
+            <LogOut className="w-4 h-4" /><span className="text-sm">تسجيل الخروج</span>
           </button>
         </div>
       </aside>
@@ -120,180 +109,144 @@ function Sidebar({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) 
   );
 }
 
-// أنواع المستخدمين
-const userTypes = [
-  { id: 'all', label: 'الكل' },
-  { id: 'customer', label: 'عملاء' },
-  { id: 'vendor', label: 'مقدمي خدمة' },
-  { id: 'admin', label: 'مديرين' },
-];
+// أيقونات الأدوار
+const roleIcons: Record<string, any> = {
+  admin: Shield,
+  vendor: Crown,
+  user: User,
+};
 
-// مكون صف المستخدم
-function UserRow({ user, onView, onToggleStatus, isUpdating }: { user: any; onView: () => void; onToggleStatus: () => void; isUpdating?: boolean }) {
-  const formatDate = (date: Date | string | null) => {
-    if (!date) return '-';
-    const d = new Date(date);
-    return d.toLocaleDateString('ar-SA', { year: 'numeric', month: 'short', day: 'numeric' });
-  };
+const roleColors: Record<string, string> = {
+  admin: 'from-red-500 to-red-600',
+  vendor: 'from-amber-500 to-amber-600',
+  user: 'from-blue-500 to-blue-600',
+};
 
-  const getUserType = () => {
-    if (user.role === 'admin') return 'admin';
-    if (user.userType === 'vendor') return 'vendor';
-    return 'customer';
-  };
-
-  const type = getUserType();
-  const isActive = user.status !== 'suspended' && user.status !== 'inactive';
-
-  return (
-    <tr className="border-b border-gray-100 hover:bg-gray-50">
-      <td className="py-4 px-4">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-full bg-[#8B1538]/10 flex items-center justify-center">
-            <span className="text-[#8B1538] font-bold">{(user.name || user.email || '?').charAt(0)}</span>
-          </div>
-          <div>
-            <p className="font-medium text-[#1A1A1A]">{user.name || 'بدون اسم'}</p>
-            <p className="text-sm text-gray-500">{user.email || '-'}</p>
-          </div>
-        </div>
-      </td>
-      <td className="py-4 px-4">
-        <span className={`px-2 py-1 rounded-full text-xs font-medium ${
-          type === 'customer' ? 'bg-blue-100 text-blue-700' :
-          type === 'vendor' ? 'bg-purple-100 text-purple-700' :
-          'bg-amber-100 text-amber-700'
-        }`}>
-          {type === 'customer' ? 'عميل' : type === 'vendor' ? 'مقدم خدمة' : 'مدير'}
-        </span>
-      </td>
-      <td className="py-4 px-4 text-gray-500" dir="ltr">{user.phone || '-'}</td>
-      <td className="py-4 px-4 text-gray-500">{formatDate(user.createdAt)}</td>
-      <td className="py-4 px-4">
-        <span className={`px-2 py-1 rounded-full text-xs font-medium ${
-          isActive ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'
-        }`}>
-          {isActive ? 'نشط' : 'موقوف'}
-        </span>
-      </td>
-      <td className="py-4 px-4">
-        <div className="flex items-center gap-2">
-          <button onClick={onView} className="p-2 hover:bg-gray-100 rounded-lg">
-            <Eye className="w-4 h-4 text-gray-500" />
-          </button>
-          <button 
-            onClick={onToggleStatus} 
-            className="p-2 hover:bg-gray-100 rounded-lg"
-            disabled={isUpdating}
-          >
-            {isUpdating ? (
-              <Loader2 className="w-4 h-4 animate-spin text-gray-500" />
-            ) : isActive ? (
-              <Ban className="w-4 h-4 text-red-500" />
-            ) : (
-              <CheckCircle2 className="w-4 h-4 text-green-500" />
-            )}
-          </button>
-        </div>
-      </td>
-    </tr>
-  );
-}
+const roleLabels: Record<string, string> = {
+  admin: 'مدير',
+  vendor: 'مورد',
+  user: 'عميل',
+};
 
 export default function AdminUsersManagement() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedType, setSelectedType] = useState("all");
-  const [, navigate] = useLocation();
-  const { toast } = useToast();
-  const [createDialogOpen, setCreateDialogOpen] = useState(false);
-  const [newUser, setNewUser] = useState({
+  const [roleFilter, setRoleFilter] = useState<string>("all");
+  const [currentPage, setCurrentPage] = useState(1);
+  const [showCreateDialog, setShowCreateDialog] = useState(false);
+  const [showDetailsDialog, setShowDetailsDialog] = useState(false);
+  const [selectedUser, setSelectedUser] = useState<any>(null);
+  
+  const pageSize = 10;
+  
+  // Form state
+  const [formData, setFormData] = useState({
     name: "",
     phone: "",
     email: "",
-    role: "user" as "user" | "provider" | "admin",
-    isActive: true,
-    adminNotes: "",
+    password: "",
+    role: "user" as "admin" | "provider" | "user",
   });
   
-  // جلب المستخدمين من قاعدة البيانات
+  // جلب جميع المستخدمين
   const { data: usersData, isLoading, refetch } = trpc.admin.getAllUsers.useQuery();
   
-  // تحديث حالة المستخدم
-  const updateStatusMutation = trpc.admin.updateUserStatus.useMutation({
-    onSuccess: () => {
-      toast({ title: "تم تحديث حالة المستخدم بنجاح" });
-      refetch();
-    },
-    onError: (error: any) => {
-      toast({ title: "حدث خطأ", description: error.message, variant: "destructive" });
-    },
-  });
-
-  // إنشاء مستخدم جديد
+  // Mutations
   const createUserMutation = trpc.admin.createUser.useMutation({
-    onSuccess: (data) => {
-      toast({ title: "تم إنشاء المستخدم بنجاح", description: data.message });
-      setCreateDialogOpen(false);
-      setNewUser({
-        name: "",
-        phone: "",
-        email: "",
-        role: "user",
-        isActive: true,
-        adminNotes: "",
-      });
+    onSuccess: () => {
+      toast.success("تم إنشاء المستخدم بنجاح");
+      refetch();
+      setShowCreateDialog(false);
+      resetForm();
+    },
+    onError: (error) => {
+      toast.error(error.message || "فشل إنشاء المستخدم");
+    },
+  });
+  
+  const deleteUserMutation = trpc.admin.deleteUser.useMutation({
+    onSuccess: () => {
+      toast.success("تم حذف المستخدم بنجاح");
       refetch();
     },
-    onError: (error: any) => {
-      toast({ title: "حدث خطأ", description: error.message, variant: "destructive" });
+    onError: (error) => {
+      toast.error(error.message || "فشل حذف المستخدم");
     },
   });
 
-  const handleCreateUser = () => {
-    if (!newUser.name || !newUser.phone) {
-      toast({ title: "خطأ", description: "الرجاء إدخال الاسم ورقم الجوال", variant: "destructive" });
-      return;
-    }
-    createUserMutation.mutate(newUser);
-  };
-
-  const users = usersData || [];
-
+  // فلترة وترقيم المستخدمين
   const filteredUsers = useMemo(() => {
-    return users.filter((u: any) => {
-      const name = u.name || '';
-      const email = u.email || '';
-      const phone = u.phone || '';
-      const matchesSearch = name.includes(searchQuery) || email.includes(searchQuery) || phone.includes(searchQuery);
+    if (!usersData) return [];
+    
+    let filtered = usersData.filter((u: any) => {
+      const matchesSearch = 
+        u.name?.toLowerCase().includes(searchQuery.toLowerCase()) || 
+        u.phone?.includes(searchQuery) ||
+        u.email?.toLowerCase().includes(searchQuery.toLowerCase());
       
-      let userType = 'customer';
-      if (u.role === 'admin') userType = 'admin';
-      else if (u.userType === 'vendor') userType = 'vendor';
+      const matchesRole = roleFilter === "all" || u.role === roleFilter;
       
-      const matchesType = selectedType === 'all' || userType === selectedType;
-      return matchesSearch && matchesType;
+      return matchesSearch && matchesRole;
     });
-  }, [users, searchQuery, selectedType]);
+    
+    return filtered;
+  }, [usersData, searchQuery, roleFilter]);
 
-  const toggleUserStatus = (userId: number, currentStatus: string) => {
-    const newStatus = currentStatus === 'suspended' || currentStatus === 'inactive' ? 'active' : 'suspended';
-    updateStatusMutation.mutate({ userId, status: newStatus });
-  };
+  const paginatedUsers = useMemo(() => {
+    const startIndex = (currentPage - 1) * pageSize;
+    return filteredUsers.slice(startIndex, startIndex + pageSize);
+  }, [filteredUsers, currentPage]);
+
+  const totalPages = Math.ceil(filteredUsers.length / pageSize);
 
   // إحصائيات
   const stats = useMemo(() => {
-    const customers = users.filter((u: any) => u.userType !== 'vendor' && u.role !== 'admin').length;
-    const vendors = users.filter((u: any) => u.userType === 'vendor').length;
-    const active = users.filter((u: any) => u.status !== 'suspended' && u.status !== 'inactive').length;
+    if (!usersData) return { total: 0, admins: 0, vendors: 0, users: 0 };
     
     return {
-      total: users.length,
-      customers,
-      vendors,
-      active,
+      total: usersData.length,
+      admins: usersData.filter((u: any) => u.role === 'admin').length,
+      vendors: usersData.filter((u: any) => u.role === 'vendor').length,
+      users: usersData.filter((u: any) => u.role === 'user').length,
     };
-  }, [users]);
+  }, [usersData]);
+
+  const resetForm = () => {
+    setFormData({
+      name: "",
+      phone: "",
+      email: "",
+      password: "",
+      role: "user",
+    });
+  };
+
+  const handleCreate = () => {
+    createUserMutation.mutate(formData);
+  };
+
+  const handleDelete = (userId: number) => {
+    if (confirm("هل أنت متأكد من حذف هذا المستخدم؟")) {
+      deleteUserMutation.mutate({ userId });
+    }
+  };
+
+  const handleViewDetails = (user: any) => {
+    setSelectedUser(user);
+    setShowDetailsDialog(true);
+  };
+
+  const formatDate = (date: Date | string | null) => {
+    if (!date) return '-';
+    const d = new Date(date);
+    return d.toLocaleDateString('ar-SA', { 
+      year: 'numeric', 
+      month: 'short', 
+      day: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit'
+    });
+  };
 
   return (
     <div className="min-h-screen bg-[#F5F5F5]" dir="rtl">
@@ -305,171 +258,103 @@ export default function AdminUsersManagement() {
           <div className="px-5 py-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <button 
-                  onClick={() => setSidebarOpen(true)}
-                  className="lg:hidden w-10 h-10 rounded-xl bg-gray-100 flex items-center justify-center"
-                >
+                <button onClick={() => setSidebarOpen(true)} className="lg:hidden w-10 h-10 rounded-xl bg-gray-100 flex items-center justify-center">
                   <Menu className="w-5 h-5 text-gray-600" />
                 </button>
                 <div>
                   <h1 className="text-xl font-bold text-[#1A1A1A]">إدارة المستخدمين</h1>
-                  <p className="text-sm text-gray-500">{toArabicNumber(stats.total)} مستخدم</p>
+                  <p className="text-sm text-gray-500">إدارة حسابات المستخدمين والصلاحيات</p>
                 </div>
               </div>
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2">
                 <Button variant="outline" className="rounded-xl">
                   <Download className="w-4 h-4 ml-1" />
                   تصدير
                 </Button>
-                <Dialog open={createDialogOpen} onOpenChange={setCreateDialogOpen}>
-                  <DialogTrigger asChild>
-                    <Button className="bg-[#8B1538] hover:bg-[#6B0F2B] rounded-xl">
-                      <UserPlus className="w-4 h-4 ml-1" />
-                      إضافة مستخدم
-                    </Button>
-                  </DialogTrigger>
-                  <DialogContent className="sm:max-w-[500px]" dir="rtl">
-                    <DialogHeader>
-                      <DialogTitle>إضافة مستخدم جديد</DialogTitle>
-                      <DialogDescription>
-                        أدخل بيانات المستخدم الجديد
-                      </DialogDescription>
-                    </DialogHeader>
-                    <div className="space-y-4 py-4">
-                      <div className="space-y-2">
-                        <Label htmlFor="name">الاسم *</Label>
-                        <Input
-                          id="name"
-                          placeholder="أدخل الاسم"
-                          value={newUser.name}
-                          onChange={(e) => setNewUser({ ...newUser, name: e.target.value })}
-                        />
-                      </div>
-                      <div className="space-y-2">
-                        <Label htmlFor="phone">رقم الجوال *</Label>
-                        <Input
-                          id="phone"
-                          placeholder="05xxxxxxxx"
-                          value={newUser.phone}
-                          onChange={(e) => setNewUser({ ...newUser, phone: e.target.value })}
-                        />
-                      </div>
-                      <div className="space-y-2">
-                        <Label htmlFor="email">البريد الإلكتروني</Label>
-                        <Input
-                          id="email"
-                          type="email"
-                          placeholder="example@domain.com"
-                          value={newUser.email}
-                          onChange={(e) => setNewUser({ ...newUser, email: e.target.value })}
-                        />
-                      </div>
-                      <div className="space-y-2">
-                        <Label htmlFor="role">الدور *</Label>
-                        <Select
-                          value={newUser.role}
-                          onValueChange={(value: "user" | "provider" | "admin") => setNewUser({ ...newUser, role: value })}
-                        >
-                          <SelectTrigger>
-                            <SelectValue placeholder="اختر الدور" />
-                          </SelectTrigger>
-                          <SelectContent>
-                            <SelectItem value="user">عميل</SelectItem>
-                            <SelectItem value="provider">مقدم خدمة</SelectItem>
-                            <SelectItem value="admin">مدير</SelectItem>
-                          </SelectContent>
-                        </Select>
-                      </div>
-                      <div className="space-y-2">
-                        <Label htmlFor="notes">ملاحظات الأدمن</Label>
-                        <Input
-                          id="notes"
-                          placeholder="ملاحظات اختيارية"
-                          value={newUser.adminNotes}
-                          onChange={(e) => setNewUser({ ...newUser, adminNotes: e.target.value })}
-                        />
-                      </div>
-                    </div>
-                    <div className="flex justify-end gap-3">
-                      <Button
-                        variant="outline"
-                        onClick={() => setCreateDialogOpen(false)}
-                        disabled={createUserMutation.isPending}
-                      >
-                        إلغاء
-                      </Button>
-                      <Button
-                        onClick={handleCreateUser}
-                        disabled={createUserMutation.isPending}
-                        className="bg-[#8B1538] hover:bg-[#6B0F2B]"
-                      >
-                        {createUserMutation.isPending ? (
-                          <>
-                            <Loader2 className="w-4 h-4 ml-1 animate-spin" />
-                            جاري الإنشاء...
-                          </>
-                        ) : (
-                          <>
-                            <UserPlus className="w-4 h-4 ml-1" />
-                            إنشاء المستخدم
-                          </>
-                        )}
-                      </Button>
-                    </div>
-                  </DialogContent>
-                </Dialog>
+                <Button onClick={() => setShowCreateDialog(true)} className="bg-[#8B1538] hover:bg-[#6B0F2B] rounded-xl">
+                  <UserPlus className="w-4 h-4 ml-1" />
+                  إضافة مستخدم
+                </Button>
               </div>
             </div>
           </div>
         </header>
 
         <main className="p-5 space-y-6">
-          {/* إحصائيات سريعة */}
+          {/* إحصائيات */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <div className="bg-white rounded-xl p-4 shadow-sm">
-              <div className="text-2xl font-bold text-[#1A1A1A]">{toArabicNumber(stats.total)}</div>
-              <div className="text-sm text-gray-500">إجمالي المستخدمين</div>
+            <div className="bg-gradient-to-l from-blue-500 to-blue-600 rounded-xl p-4 text-white">
+              <div className="flex items-center justify-between mb-2">
+                <Users className="w-8 h-8 opacity-80" />
+              </div>
+              <div className="text-2xl font-bold">
+                {isLoading ? '...' : toArabicNumber(stats.total)}
+              </div>
+              <div className="text-blue-100 text-sm">إجمالي المستخدمين</div>
             </div>
-            <div className="bg-white rounded-xl p-4 shadow-sm">
-              <div className="text-2xl font-bold text-blue-600">{toArabicNumber(stats.customers)}</div>
-              <div className="text-sm text-gray-500">عملاء</div>
+
+            <div className="bg-gradient-to-l from-red-500 to-red-600 rounded-xl p-4 text-white">
+              <div className="flex items-center justify-between mb-2">
+                <Shield className="w-8 h-8 opacity-80" />
+              </div>
+              <div className="text-2xl font-bold">
+                {isLoading ? '...' : toArabicNumber(stats.admins)}
+              </div>
+              <div className="text-red-100 text-sm">المديرون</div>
             </div>
-            <div className="bg-white rounded-xl p-4 shadow-sm">
-              <div className="text-2xl font-bold text-purple-600">{toArabicNumber(stats.vendors)}</div>
-              <div className="text-sm text-gray-500">مقدمي خدمة</div>
+
+            <div className="bg-gradient-to-l from-amber-500 to-amber-600 rounded-xl p-4 text-white">
+              <div className="flex items-center justify-between mb-2">
+                <Crown className="w-8 h-8 opacity-80" />
+              </div>
+              <div className="text-2xl font-bold">
+                {isLoading ? '...' : toArabicNumber(stats.vendors)}
+              </div>
+              <div className="text-amber-100 text-sm">الموردون</div>
             </div>
-            <div className="bg-white rounded-xl p-4 shadow-sm">
-              <div className="text-2xl font-bold text-green-600">{toArabicNumber(stats.active)}</div>
-              <div className="text-sm text-gray-500">نشط</div>
+
+            <div className="bg-gradient-to-l from-green-500 to-green-600 rounded-xl p-4 text-white">
+              <div className="flex items-center justify-between mb-2">
+                <User className="w-8 h-8 opacity-80" />
+              </div>
+              <div className="text-2xl font-bold">
+                {isLoading ? '...' : toArabicNumber(stats.users)}
+              </div>
+              <div className="text-green-100 text-sm">العملاء</div>
             </div>
           </div>
 
-          {/* البحث والفلاتر */}
+          {/* البحث والفلترة */}
           <div className="bg-white rounded-xl p-4 shadow-sm">
-            <div className="flex flex-col md:flex-row gap-4">
-              <div className="relative flex-1">
+            <div className="flex flex-col md:flex-row items-center gap-3">
+              <div className="relative flex-1 w-full">
                 <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
                 <Input
-                  placeholder="بحث بالاسم أو البريد أو الجوال..."
                   value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="pr-10 bg-gray-50 border-0 rounded-xl"
+                  onChange={(e) => {
+                    setSearchQuery(e.target.value);
+                    setCurrentPage(1);
+                  }}
+                  placeholder="ابحث عن مستخدم (الاسم، رقم الجوال، البريد الإلكتروني)..."
+                  className="pr-10 rounded-xl"
                 />
               </div>
-              <div className="flex gap-2">
-                {userTypes.map((type) => (
-                  <button
-                    key={type.id}
-                    onClick={() => setSelectedType(type.id)}
-                    className={`px-4 py-2 rounded-xl text-sm font-medium transition-all ${
-                      selectedType === type.id
-                        ? 'bg-[#8B1538] text-white'
-                        : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-                    }`}
-                  >
-                    {type.label}
-                  </button>
-                ))}
+              <div className="flex items-center gap-2 w-full md:w-auto">
+                <Filter className="w-5 h-5 text-gray-400" />
+                <Select value={roleFilter} onValueChange={(value) => {
+                  setRoleFilter(value);
+                  setCurrentPage(1);
+                }}>
+                  <SelectTrigger className="w-full md:w-[180px] rounded-xl">
+                    <SelectValue placeholder="الدور" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">جميع الأدوار</SelectItem>
+                    <SelectItem value="admin">مدير</SelectItem>
+                    <SelectItem value="provider">مورد</SelectItem>
+                    <SelectItem value="user">عميل</SelectItem>
+                  </SelectContent>
+                </Select>
               </div>
             </div>
           </div>
@@ -477,44 +362,286 @@ export default function AdminUsersManagement() {
           {/* جدول المستخدمين */}
           <div className="bg-white rounded-xl shadow-sm overflow-hidden">
             {isLoading ? (
-              <div className="flex items-center justify-center py-20">
+              <div className="flex items-center justify-center py-12">
                 <Loader2 className="w-8 h-8 animate-spin text-[#8B1538]" />
               </div>
-            ) : filteredUsers.length === 0 ? (
-              <div className="text-center py-20">
-                <Users className="w-12 h-12 text-gray-300 mx-auto mb-4" />
-                <p className="text-gray-500">لا يوجد مستخدمين</p>
+            ) : paginatedUsers.length === 0 ? (
+              <div className="text-center py-12">
+                <Users className="w-16 h-16 mx-auto text-gray-300 mb-3" />
+                <p className="text-gray-500">لا توجد نتائج</p>
               </div>
             ) : (
-              <div className="overflow-x-auto">
-                <table className="w-full">
-                  <thead className="bg-gray-50">
-                    <tr>
-                      <th className="text-right py-3 px-4 text-sm font-medium text-gray-500">المستخدم</th>
-                      <th className="text-right py-3 px-4 text-sm font-medium text-gray-500">النوع</th>
-                      <th className="text-right py-3 px-4 text-sm font-medium text-gray-500">الجوال</th>
-                      <th className="text-right py-3 px-4 text-sm font-medium text-gray-500">تاريخ التسجيل</th>
-                      <th className="text-right py-3 px-4 text-sm font-medium text-gray-500">الحالة</th>
-                      <th className="text-right py-3 px-4 text-sm font-medium text-gray-500">الإجراءات</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {filteredUsers.map((user: any) => (
-                      <UserRow
-                        key={user.id}
-                        user={user}
-                        onView={() => navigate(`/admin/customer/${user.id}`)}
-                        onToggleStatus={() => toggleUserStatus(user.id, user.status)}
-                        isUpdating={updateStatusMutation.isPending}
-                      />
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+              <>
+                <div className="overflow-x-auto">
+                  <table className="w-full">
+                    <thead className="bg-gray-50 border-b">
+                      <tr>
+                        <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">المستخدم</th>
+                        <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">الدور</th>
+                        <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">رقم الجوال</th>
+                        <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">البريد الإلكتروني</th>
+                        <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">تاريخ التسجيل</th>
+                        <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">الإجراءات</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-gray-200">
+                      {paginatedUsers.map((user: any) => {
+                        const Icon = roleIcons[user.role] || User;
+                        const colorClass = roleColors[user.role] || 'from-gray-400 to-gray-500';
+                        
+                        return (
+                          <tr key={user.id} className="hover:bg-gray-50">
+                            <td className="px-6 py-4">
+                              <div className="flex items-center gap-3">
+                                <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${colorClass} flex items-center justify-center`}>
+                                  <Icon className="w-5 h-5 text-white" />
+                                </div>
+                                <div>
+                                  <div className="font-medium text-gray-900">{user.name || 'بدون اسم'}</div>
+                                  <div className="text-sm text-gray-500">#{toArabicNumber(user.id)}</div>
+                                </div>
+                              </div>
+                            </td>
+                            <td className="px-6 py-4">
+                              <span className={`px-3 py-1 rounded-full text-xs font-medium bg-gradient-to-l ${colorClass} text-white`}>
+                                {roleLabels[user.role] || user.role}
+                              </span>
+                            </td>
+                            <td className="px-6 py-4 text-sm text-gray-700 font-mono">
+                              {user.phone || '-'}
+                            </td>
+                            <td className="px-6 py-4 text-sm text-gray-700">
+                              {user.email || '-'}
+                            </td>
+                            <td className="px-6 py-4 text-sm text-gray-500">
+                              {formatDate(user.createdAt)}
+                            </td>
+                            <td className="px-6 py-4">
+                              <div className="flex items-center gap-2">
+                                <Button
+                                  variant="ghost"
+                                  size="sm"
+                                  onClick={() => handleViewDetails(user)}
+                                  className="rounded-lg"
+                                >
+                                  <Eye className="w-4 h-4" />
+                                </Button>
+                                <Button
+                                  variant="ghost"
+                                  size="sm"
+                                  onClick={() => handleDelete(user.id)}
+                                  className="rounded-lg text-red-600 hover:text-red-700 hover:bg-red-50"
+                                  disabled={user.role === 'admin'}
+                                >
+                                  <Trash2 className="w-4 h-4" />
+                                </Button>
+                              </div>
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+
+                {/* Pagination */}
+                {totalPages > 1 && (
+                  <div className="flex items-center justify-between px-6 py-4 border-t">
+                    <div className="text-sm text-gray-500">
+                      عرض {toArabicNumber((currentPage - 1) * pageSize + 1)} - {toArabicNumber(Math.min(currentPage * pageSize, filteredUsers.length))} من {toArabicNumber(filteredUsers.length)}
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
+                        disabled={currentPage === 1}
+                        className="rounded-lg"
+                      >
+                        <ChevronRight className="w-4 h-4" />
+                      </Button>
+                      <div className="flex items-center gap-1">
+                        {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
+                          let pageNum;
+                          if (totalPages <= 5) {
+                            pageNum = i + 1;
+                          } else if (currentPage <= 3) {
+                            pageNum = i + 1;
+                          } else if (currentPage >= totalPages - 2) {
+                            pageNum = totalPages - 4 + i;
+                          } else {
+                            pageNum = currentPage - 2 + i;
+                          }
+                          
+                          return (
+                            <Button
+                              key={pageNum}
+                              variant={currentPage === pageNum ? "default" : "outline"}
+                              size="sm"
+                              onClick={() => setCurrentPage(pageNum)}
+                              className={`rounded-lg w-10 ${currentPage === pageNum ? 'bg-[#8B1538] hover:bg-[#6B0F2B]' : ''}`}
+                            >
+                              {toArabicNumber(pageNum)}
+                            </Button>
+                          );
+                        })}
+                      </div>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
+                        disabled={currentPage === totalPages}
+                        className="rounded-lg"
+                      >
+                        <ChevronLeft className="w-4 h-4" />
+                      </Button>
+                    </div>
+                  </div>
+                )}
+              </>
             )}
           </div>
         </main>
       </div>
+
+      {/* Dialog: إنشاء مستخدم */}
+      <Dialog open={showCreateDialog} onOpenChange={setShowCreateDialog}>
+        <DialogContent className="max-w-md" dir="rtl">
+          <DialogHeader>
+            <DialogTitle>إضافة مستخدم جديد</DialogTitle>
+            <DialogDescription>أدخل بيانات المستخدم الجديد</DialogDescription>
+          </DialogHeader>
+          
+          <div className="space-y-4 py-4">
+            <div>
+              <Label>الاسم *</Label>
+              <Input
+                value={formData.name}
+                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                placeholder="محمد أحمد"
+              />
+            </div>
+
+            <div>
+              <Label>رقم الجوال *</Label>
+              <Input
+                value={formData.phone}
+                onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                placeholder="0535334370"
+                dir="ltr"
+                className="text-right"
+              />
+            </div>
+
+            <div>
+              <Label>البريد الإلكتروني</Label>
+              <Input
+                type="email"
+                value={formData.email}
+                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                placeholder="user@example.com"
+                dir="ltr"
+                className="text-right"
+              />
+            </div>
+
+            <div>
+              <Label>كلمة المرور *</Label>
+              <Input
+                type="password"
+                value={formData.password}
+                onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+                placeholder="••••••••"
+              />
+            </div>
+
+            <div>
+              <Label>الدور *</Label>
+              <Select
+                value={formData.role}
+                onValueChange={(value: any) => setFormData({ ...formData, role: value })}
+              >
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="user">عميل</SelectItem>
+                  <SelectItem value="provider">مورد</SelectItem>
+                  <SelectItem value="admin">مدير</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
+
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setShowCreateDialog(false)}>إلغاء</Button>
+            <Button
+              onClick={handleCreate}
+              disabled={createUserMutation.isPending || !formData.name || !formData.phone || !formData.password}
+              className="bg-[#8B1538] hover:bg-[#6B0F2B]"
+            >
+              {createUserMutation.isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : "إنشاء"}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* Dialog: تفاصيل المستخدم */}
+      <Dialog open={showDetailsDialog} onOpenChange={setShowDetailsDialog}>
+        <DialogContent className="max-w-md" dir="rtl">
+          <DialogHeader>
+            <DialogTitle>تفاصيل المستخدم</DialogTitle>
+          </DialogHeader>
+          
+          {selectedUser && (
+            <div className="space-y-4 py-4">
+              <div className="flex items-center gap-4 pb-4 border-b">
+                <div className={`w-16 h-16 rounded-xl bg-gradient-to-br ${roleColors[selectedUser.role]} flex items-center justify-center`}>
+                  {(() => {
+                    const Icon = roleIcons[selectedUser.role] || User;
+                    return <Icon className="w-8 h-8 text-white" />;
+                  })()}
+                </div>
+                <div>
+                  <h3 className="text-lg font-bold text-gray-900">{selectedUser.name || 'بدون اسم'}</h3>
+                  <p className="text-sm text-gray-500">{roleLabels[selectedUser.role]}</p>
+                </div>
+              </div>
+
+              <div className="space-y-3">
+                <div>
+                  <Label className="text-xs text-gray-500">رقم الجوال</Label>
+                  <p className="font-medium font-mono">{selectedUser.phone || '-'}</p>
+                </div>
+
+                <div>
+                  <Label className="text-xs text-gray-500">البريد الإلكتروني</Label>
+                  <p className="font-medium">{selectedUser.email || '-'}</p>
+                </div>
+
+                <div>
+                  <Label className="text-xs text-gray-500">تاريخ التسجيل</Label>
+                  <p className="font-medium">{formatDate(selectedUser.createdAt)}</p>
+                </div>
+
+                <div>
+                  <Label className="text-xs text-gray-500">آخر تحديث</Label>
+                  <p className="font-medium">{formatDate(selectedUser.updatedAt)}</p>
+                </div>
+
+                <div>
+                  <Label className="text-xs text-gray-500">معرف المستخدم</Label>
+                  <p className="font-medium font-mono">#{toArabicNumber(selectedUser.id)}</p>
+                </div>
+              </div>
+            </div>
+          )}
+
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setShowDetailsDialog(false)}>إغلاق</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

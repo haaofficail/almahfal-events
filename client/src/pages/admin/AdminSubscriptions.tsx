@@ -6,7 +6,9 @@ import {
   LayoutDashboard, Users, Building2, Calendar, 
   CreditCard, BarChart3, Settings, Search,
   Menu, X, LogOut, Eye, Crown, Shield, Star,
-  Zap, Download, TrendingUp, Loader2, CheckCircle2, XCircle
+  Zap, Download, TrendingUp, Loader2, CheckCircle2, XCircle,
+  Filter, ChevronLeft, ChevronRight, Package, ArrowUpCircle,
+  ArrowDownCircle, Clock, Ban, RotateCcw
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -20,6 +22,14 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Label } from "@/components/ui/label";
 
 // القائمة الجانبية
 const sidebarItems = [
@@ -28,6 +38,7 @@ const sidebarItems = [
   { path: "/admin/facilities", icon: Building2, label: "المنشآت" },
   { path: "/admin/all-bookings", icon: Calendar, label: "الحجوزات" },
   { path: "/admin/payments", icon: CreditCard, label: "المدفوعات" },
+  { path: "/admin/plans", icon: Package, label: "الباقات" },
   { path: "/admin/subscriptions", icon: Building2, label: "الاشتراكات" },
   { path: "/admin/reports-dashboard", icon: BarChart3, label: "التقارير" },
   { path: "/admin/settings", icon: Settings, label: "الإعدادات" },
@@ -47,10 +58,10 @@ function Sidebar({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) 
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-[#8B1538] flex items-center justify-center">
-                <span className="text-white font-bold">م</span>
+                <span className="text-white font-bold">ن</span>
               </div>
               <div>
-                <h1 className="text-white font-bold">محفل</h1>
+                <h1 className="text-white font-bold">نسق</h1>
                 <p className="text-white/50 text-xs">لوحة الإدارة</p>
               </div>
             </div>
@@ -93,37 +104,49 @@ function Sidebar({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) 
   );
 }
 
-// الباقات
-const plans = [
-  { id: 'free', name: 'مجانية', icon: Star, color: 'from-gray-400 to-gray-500' },
-  { id: 'silver', name: 'فضية', icon: Shield, color: 'from-gray-300 to-gray-400' },
-  { id: 'gold', name: 'ذهبية', icon: Crown, color: 'from-amber-400 to-amber-600' },
-  { id: 'platinum', name: 'بلاتينية', icon: Zap, color: 'from-[#8B1538] to-[#6B0F2B]' },
-];
-
 // حالات الاشتراك
 const statusOptions = [
-  { id: 'all', label: 'الكل' },
-  { id: 'active', label: 'نشط', color: 'bg-green-100 text-green-700' },
-  { id: 'trial', label: 'تجريبي', color: 'bg-blue-100 text-blue-700' },
-  { id: 'pending', label: 'معلق', color: 'bg-amber-100 text-amber-700' },
-  { id: 'expired', label: 'منتهي', color: 'bg-gray-100 text-gray-700' },
-  { id: 'cancelled', label: 'ملغي', color: 'bg-red-100 text-red-700' },
+  { id: 'all', label: 'الكل', color: 'bg-gray-100 text-gray-700', icon: null },
+  { id: 'active', label: 'نشط', color: 'bg-green-100 text-green-700', icon: CheckCircle2 },
+  { id: 'trial', label: 'تجريبي', color: 'bg-blue-100 text-blue-700', icon: Clock },
+  { id: 'pending', label: 'معلق', color: 'bg-amber-100 text-amber-700', icon: Clock },
+  { id: 'expired', label: 'منتهي', color: 'bg-gray-100 text-gray-700', icon: XCircle },
+  { id: 'cancelled', label: 'ملغي', color: 'bg-red-100 text-red-700', icon: Ban },
 ];
+
+const getPlanIcon = (planName: string) => {
+  const lowerName = planName?.toLowerCase() || '';
+  if (lowerName.includes('platinum') || lowerName.includes('بلاتين')) return Zap;
+  if (lowerName.includes('gold') || lowerName.includes('ذهب')) return Crown;
+  if (lowerName.includes('silver') || lowerName.includes('فض')) return Shield;
+  return Star;
+};
+
+const getPlanColor = (planName: string) => {
+  const lowerName = planName?.toLowerCase() || '';
+  if (lowerName.includes('platinum') || lowerName.includes('بلاتين')) return 'from-[#8B1538] to-[#6B0F2B]';
+  if (lowerName.includes('gold') || lowerName.includes('ذهب')) return 'from-amber-400 to-amber-600';
+  if (lowerName.includes('silver') || lowerName.includes('فض')) return 'from-gray-300 to-gray-400';
+  return 'from-gray-400 to-gray-500';
+};
 
 export default function AdminSubscriptions() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedStatus, setSelectedStatus] = useState("all");
+  const [currentPage, setCurrentPage] = useState(1);
   const [selectedSubscription, setSelectedSubscription] = useState<any>(null);
+  const [showDetailsDialog, setShowDetailsDialog] = useState(false);
   const [showStatusDialog, setShowStatusDialog] = useState(false);
   const [newStatus, setNewStatus] = useState<string>("");
+  
+  const pageSize = 10;
   
   // جلب جميع الاشتراكات من قاعدة البيانات
   const { data: subscriptions, isLoading, refetch } = trpc.subscriptions.getAllSubscriptions.useQuery({
     status: selectedStatus === 'all' ? undefined : selectedStatus as any,
     page: 1,
-    limit: 100,
+    limit: 1000,
   });
   
   // جلب الخطط المتاحة
@@ -152,6 +175,13 @@ export default function AdminSubscriptions() {
       return matchesSearch;
     });
   }, [subscriptions, searchQuery]);
+
+  const paginatedSubscriptions = useMemo(() => {
+    const startIndex = (currentPage - 1) * pageSize;
+    return filteredSubscriptions.slice(startIndex, startIndex + pageSize);
+  }, [filteredSubscriptions, currentPage]);
+
+  const totalPages = Math.ceil(filteredSubscriptions.length / pageSize);
 
   const stats = useMemo(() => {
     if (!subscriptions) return { total: 0, active: 0, trial: 0, expired: 0, totalRevenue: 0 };
@@ -187,22 +217,6 @@ export default function AdminSubscriptions() {
     });
   };
   
-  const getPlanIcon = (planName: string) => {
-    const lowerName = planName?.toLowerCase() || '';
-    if (lowerName.includes('platinum') || lowerName.includes('بلاتين')) return Zap;
-    if (lowerName.includes('gold') || lowerName.includes('ذهب')) return Crown;
-    if (lowerName.includes('silver') || lowerName.includes('فض')) return Shield;
-    return Star;
-  };
-  
-  const getPlanColor = (planName: string) => {
-    const lowerName = planName?.toLowerCase() || '';
-    if (lowerName.includes('platinum') || lowerName.includes('بلاتين')) return 'from-[#8B1538] to-[#6B0F2B]';
-    if (lowerName.includes('gold') || lowerName.includes('ذهب')) return 'from-amber-400 to-amber-600';
-    if (lowerName.includes('silver') || lowerName.includes('فض')) return 'from-gray-300 to-gray-400';
-    return 'from-gray-400 to-gray-500';
-  };
-  
   const handleUpdateStatus = () => {
     if (!selectedSubscription || !newStatus) return;
     
@@ -210,6 +224,17 @@ export default function AdminSubscriptions() {
       subscriptionId: selectedSubscription.id,
       status: newStatus as any,
     });
+  };
+
+  const handleViewDetails = (subscription: any) => {
+    setSelectedSubscription(subscription);
+    setShowDetailsDialog(true);
+  };
+
+  const handleChangeStatus = (subscription: any) => {
+    setSelectedSubscription(subscription);
+    setNewStatus(subscription.status);
+    setShowStatusDialog(true);
   };
 
   return (
@@ -226,7 +251,7 @@ export default function AdminSubscriptions() {
                 </button>
                 <div>
                   <h1 className="text-xl font-bold text-[#1A1A1A]">إدارة الاشتراكات</h1>
-                  <p className="text-sm text-gray-500">إدارة باقات مقدمي الخدمة</p>
+                  <p className="text-sm text-gray-500">اشتراكات المستخدمين في الباقات</p>
                 </div>
               </div>
               <Button variant="outline" className="rounded-xl">
@@ -254,7 +279,7 @@ export default function AdminSubscriptions() {
               <div className="text-2xl font-bold text-[#1A1A1A]">
                 {isLoading ? '...' : toArabicNumber(stats.total)}
               </div>
-              <div className="text-sm text-gray-500">إجمالي الاشتراكات</div>
+              <div className="text-sm text-gray-500">إجمالي</div>
             </div>
 
             <div className="bg-white rounded-xl p-4 shadow-sm">
@@ -279,30 +304,38 @@ export default function AdminSubscriptions() {
             </div>
           </div>
 
-          {/* البحث والفلاتر */}
+          {/* البحث والفلترة */}
           <div className="bg-white rounded-xl p-4 shadow-sm">
-            <div className="flex flex-col md:flex-row gap-4">
-              <div className="relative flex-1">
+            <div className="flex flex-col md:flex-row items-center gap-3">
+              <div className="relative flex-1 w-full">
                 <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
                 <Input
-                  placeholder="بحث باسم المنشأة أو الباقة..."
                   value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="pr-10 bg-gray-50 border-0 rounded-xl"
+                  onChange={(e) => {
+                    setSearchQuery(e.target.value);
+                    setCurrentPage(1);
+                  }}
+                  placeholder="ابحث عن اشتراك (اسم المستخدم، الباقة، رقم الاشتراك)..."
+                  className="pr-10 rounded-xl"
                 />
               </div>
-              <div className="flex gap-2 overflow-x-auto">
-                {statusOptions.map((status) => (
-                  <button
-                    key={status.id}
-                    onClick={() => setSelectedStatus(status.id)}
-                    className={`px-4 py-2 rounded-xl text-sm font-medium whitespace-nowrap transition-all ${
-                      selectedStatus === status.id ? 'bg-[#8B1538] text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-                    }`}
-                  >
-                    {status.label}
-                  </button>
-                ))}
+              <div className="flex items-center gap-2 w-full md:w-auto">
+                <Filter className="w-5 h-5 text-gray-400" />
+                <Select value={selectedStatus} onValueChange={(value) => {
+                  setSelectedStatus(value);
+                  setCurrentPage(1);
+                }}>
+                  <SelectTrigger className="w-full md:w-[180px] rounded-xl">
+                    <SelectValue placeholder="الحالة" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {statusOptions.map((status) => (
+                      <SelectItem key={status.id} value={status.id}>
+                        {status.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
               </div>
             </div>
           </div>
@@ -310,149 +343,253 @@ export default function AdminSubscriptions() {
           {/* جدول الاشتراكات */}
           <div className="bg-white rounded-xl shadow-sm overflow-hidden">
             {isLoading ? (
-              <div className="flex items-center justify-center py-20">
+              <div className="flex items-center justify-center py-12">
                 <Loader2 className="w-8 h-8 animate-spin text-[#8B1538]" />
               </div>
-            ) : (
-              <div className="overflow-x-auto">
-                <table className="w-full">
-                  <thead className="bg-gray-50">
-                    <tr>
-                      <th className="text-right py-4 px-4 font-medium text-gray-600">المنشأة</th>
-                      <th className="text-right py-4 px-4 font-medium text-gray-600">الباقة</th>
-                      <th className="text-right py-4 px-4 font-medium text-gray-600">تاريخ البدء</th>
-                      <th className="text-right py-4 px-4 font-medium text-gray-600">تاريخ الانتهاء</th>
-                      <th className="text-right py-4 px-4 font-medium text-gray-600">المبلغ</th>
-                      <th className="text-right py-4 px-4 font-medium text-gray-600">الحالة</th>
-                      <th className="text-right py-4 px-4 font-medium text-gray-600">إجراءات</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {filteredSubscriptions.map((subscription: any) => {
-                      const PlanIcon = getPlanIcon(subscription.plan?.nameAr || '');
-                      const planColor = getPlanColor(subscription.plan?.nameAr || '');
-                      
-                      return (
-                        <tr key={subscription.id} className="border-b border-gray-100 hover:bg-gray-50">
-                          <td className="py-4 px-4">
-                            <div className="font-medium text-[#1A1A1A]">{subscription.user?.name || 'غير معروف'}</div>
-                            <div className="text-xs text-gray-500">{subscription.user?.phone || ''}</div>
-                          </td>
-                          <td className="py-4 px-4">
-                            <div className="flex items-center gap-2">
-                              <div className={`w-8 h-8 rounded-lg bg-gradient-to-l ${planColor} flex items-center justify-center`}>
-                                <PlanIcon className="w-4 h-4 text-white" />
-                              </div>
-                              <span className="font-medium">{subscription.plan?.nameAr || 'غير معروف'}</span>
-                            </div>
-                          </td>
-                          <td className="py-4 px-4 text-gray-600">{formatDate(subscription.startDate)}</td>
-                          <td className="py-4 px-4 text-gray-600">{formatDate(subscription.endDate)}</td>
-                          <td className="py-4 px-4 font-medium text-[#1A1A1A]">
-                            {toArabicNumber(Math.round(parseFloat(subscription.amountPaid || '0')))} ر.س
-                          </td>
-                          <td className="py-4 px-4">
-                            <span className={`px-3 py-1 rounded-full text-xs font-medium ${getStatusStyle(subscription.status)}`}>
-                              {getStatusLabel(subscription.status)}
-                            </span>
-                          </td>
-                          <td className="py-4 px-4">
-                            <Button 
-                              variant="ghost" 
-                              size="sm" 
-                              className="rounded-lg"
-                              onClick={() => {
-                                setSelectedSubscription(subscription);
-                                setNewStatus(subscription.status);
-                                setShowStatusDialog(true);
-                              }}
-                            >
-                              <Eye className="w-4 h-4" />
-                            </Button>
-                          </td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-              </div>
-            )}
-
-            {!isLoading && filteredSubscriptions.length === 0 && (
+            ) : paginatedSubscriptions.length === 0 ? (
               <div className="text-center py-12">
-                <CreditCard className="w-16 h-16 mx-auto text-gray-300 mb-4" />
-                <p className="text-gray-500">لا توجد اشتراكات</p>
+                <Building2 className="w-16 h-16 mx-auto text-gray-300 mb-3" />
+                <p className="text-gray-500">لا توجد نتائج</p>
               </div>
+            ) : (
+              <>
+                <div className="overflow-x-auto">
+                  <table className="w-full">
+                    <thead className="bg-gray-50 border-b">
+                      <tr>
+                        <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">المستخدم</th>
+                        <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">الباقة</th>
+                        <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">الحالة</th>
+                        <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">تاريخ البدء</th>
+                        <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">تاريخ الانتهاء</th>
+                        <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">الإجراءات</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-gray-200">
+                      {paginatedSubscriptions.map((subscription: any) => {
+                        const Icon = getPlanIcon(subscription.plan?.nameAr || '');
+                        const colorClass = getPlanColor(subscription.plan?.nameAr || '');
+                        
+                        return (
+                          <tr key={subscription.id} className="hover:bg-gray-50">
+                            <td className="px-6 py-4">
+                              <div>
+                                <div className="font-medium text-gray-900">{subscription.user?.name || 'بدون اسم'}</div>
+                                <div className="text-sm text-gray-500">{subscription.user?.phone || '-'}</div>
+                              </div>
+                            </td>
+                            <td className="px-6 py-4">
+                              <div className="flex items-center gap-2">
+                                <div className={`w-8 h-8 rounded-lg bg-gradient-to-br ${colorClass} flex items-center justify-center`}>
+                                  <Icon className="w-4 h-4 text-white" />
+                                </div>
+                                <span className="font-medium text-gray-900">{subscription.plan?.nameAr || '-'}</span>
+                              </div>
+                            </td>
+                            <td className="px-6 py-4">
+                              <span className={`px-3 py-1 rounded-full text-xs font-medium ${getStatusStyle(subscription.status)}`}>
+                                {getStatusLabel(subscription.status)}
+                              </span>
+                            </td>
+                            <td className="px-6 py-4 text-sm text-gray-700">
+                              {formatDate(subscription.startDate)}
+                            </td>
+                            <td className="px-6 py-4 text-sm text-gray-700">
+                              {formatDate(subscription.endDate)}
+                            </td>
+                            <td className="px-6 py-4">
+                              <div className="flex items-center gap-2">
+                                <Button
+                                  variant="ghost"
+                                  size="sm"
+                                  onClick={() => handleViewDetails(subscription)}
+                                  className="rounded-lg"
+                                  title="عرض التفاصيل"
+                                >
+                                  <Eye className="w-4 h-4" />
+                                </Button>
+                                <Button
+                                  variant="ghost"
+                                  size="sm"
+                                  onClick={() => handleChangeStatus(subscription)}
+                                  className="rounded-lg text-blue-600 hover:text-blue-700 hover:bg-blue-50"
+                                  title="تغيير الحالة"
+                                >
+                                  <RotateCcw className="w-4 h-4" />
+                                </Button>
+                              </div>
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+
+                {/* Pagination */}
+                {totalPages > 1 && (
+                  <div className="flex items-center justify-between px-6 py-4 border-t">
+                    <div className="text-sm text-gray-500">
+                      عرض {toArabicNumber((currentPage - 1) * pageSize + 1)} - {toArabicNumber(Math.min(currentPage * pageSize, filteredSubscriptions.length))} من {toArabicNumber(filteredSubscriptions.length)}
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
+                        disabled={currentPage === 1}
+                        className="rounded-lg"
+                      >
+                        <ChevronRight className="w-4 h-4" />
+                      </Button>
+                      <div className="flex items-center gap-1">
+                        {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
+                          let pageNum;
+                          if (totalPages <= 5) {
+                            pageNum = i + 1;
+                          } else if (currentPage <= 3) {
+                            pageNum = i + 1;
+                          } else if (currentPage >= totalPages - 2) {
+                            pageNum = totalPages - 4 + i;
+                          } else {
+                            pageNum = currentPage - 2 + i;
+                          }
+                          
+                          return (
+                            <Button
+                              key={pageNum}
+                              variant={currentPage === pageNum ? "default" : "outline"}
+                              size="sm"
+                              onClick={() => setCurrentPage(pageNum)}
+                              className={`rounded-lg w-10 ${currentPage === pageNum ? 'bg-[#8B1538] hover:bg-[#6B0F2B]' : ''}`}
+                            >
+                              {toArabicNumber(pageNum)}
+                            </Button>
+                          );
+                        })}
+                      </div>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
+                        disabled={currentPage === totalPages}
+                        className="rounded-lg"
+                      >
+                        <ChevronLeft className="w-4 h-4" />
+                      </Button>
+                    </div>
+                  </div>
+                )}
+              </>
             )}
           </div>
         </main>
       </div>
-      
-      {/* Dialog لتحديث حالة الاشتراك */}
-      <Dialog open={showStatusDialog} onOpenChange={setShowStatusDialog}>
-        <DialogContent className="sm:max-w-md" dir="rtl">
+
+      {/* Dialog: تفاصيل الاشتراك */}
+      <Dialog open={showDetailsDialog} onOpenChange={setShowDetailsDialog}>
+        <DialogContent className="max-w-md" dir="rtl">
           <DialogHeader>
             <DialogTitle>تفاصيل الاشتراك</DialogTitle>
-            <DialogDescription>
-              يمكنك تحديث حالة الاشتراك من هنا
-            </DialogDescription>
           </DialogHeader>
           
           {selectedSubscription && (
-            <div className="space-y-4">
-              <div className="grid grid-cols-2 gap-4 text-sm bg-gray-50 p-4 rounded-xl">
+            <div className="space-y-4 py-4">
+              <div className="flex items-center gap-4 pb-4 border-b">
+                {(() => {
+                  const Icon = getPlanIcon(selectedSubscription.plan?.nameAr || '');
+                  const colorClass = getPlanColor(selectedSubscription.plan?.nameAr || '');
+                  return (
+                    <div className={`w-16 h-16 rounded-xl bg-gradient-to-br ${colorClass} flex items-center justify-center`}>
+                      <Icon className="w-8 h-8 text-white" />
+                    </div>
+                  );
+                })()}
                 <div>
-                  <span className="text-gray-500">المنشأة:</span>
-                  <p className="font-medium">{selectedSubscription.user?.name || 'غير معروف'}</p>
-                </div>
-                <div>
-                  <span className="text-gray-500">الباقة:</span>
-                  <p className="font-medium">{selectedSubscription.plan?.nameAr || 'غير معروف'}</p>
-                </div>
-                <div>
-                  <span className="text-gray-500">تاريخ البدء:</span>
-                  <p className="font-medium">{formatDate(selectedSubscription.startDate)}</p>
-                </div>
-                <div>
-                  <span className="text-gray-500">تاريخ الانتهاء:</span>
-                  <p className="font-medium">{formatDate(selectedSubscription.endDate)}</p>
+                  <h3 className="text-lg font-bold text-gray-900">{selectedSubscription.plan?.nameAr || '-'}</h3>
+                  <p className="text-sm text-gray-500">{selectedSubscription.user?.name || 'بدون اسم'}</p>
                 </div>
               </div>
-              
-              <div>
-                <label className="text-sm text-gray-500 mb-2 block">تحديث الحالة:</label>
-                <div className="flex gap-2 flex-wrap">
-                  {statusOptions.filter(s => s.id !== 'all').map((status) => (
-                    <button
-                      key={status.id}
-                      onClick={() => setNewStatus(status.id)}
-                      className={`px-4 py-2 rounded-xl text-sm font-medium transition-all ${
-                        newStatus === status.id 
-                          ? 'bg-[#8B1538] text-white' 
-                          : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-                      }`}
-                    >
-                      {status.label}
-                    </button>
-                  ))}
+
+              <div className="space-y-3">
+                <div>
+                  <Label className="text-xs text-gray-500">رقم الاشتراك</Label>
+                  <p className="font-medium font-mono">#{toArabicNumber(selectedSubscription.id)}</p>
+                </div>
+
+                <div>
+                  <Label className="text-xs text-gray-500">الحالة</Label>
+                  <span className={`inline-block px-3 py-1 rounded-full text-xs font-medium ${getStatusStyle(selectedSubscription.status)}`}>
+                    {getStatusLabel(selectedSubscription.status)}
+                  </span>
+                </div>
+
+                <div>
+                  <Label className="text-xs text-gray-500">تاريخ البدء</Label>
+                  <p className="font-medium">{formatDate(selectedSubscription.startDate)}</p>
+                </div>
+
+                <div>
+                  <Label className="text-xs text-gray-500">تاريخ الانتهاء</Label>
+                  <p className="font-medium">{formatDate(selectedSubscription.endDate)}</p>
+                </div>
+
+                <div>
+                  <Label className="text-xs text-gray-500">دورة الفوترة</Label>
+                  <p className="font-medium">{selectedSubscription.billingCycle === 'monthly' ? 'شهري' : 'سنوي'}</p>
+                </div>
+
+                <div>
+                  <Label className="text-xs text-gray-500">التجديد التلقائي</Label>
+                  <p className="font-medium">{selectedSubscription.autoRenew ? 'مفعّل' : 'غير مفعّل'}</p>
+                </div>
+
+                <div>
+                  <Label className="text-xs text-gray-500">تاريخ الإنشاء</Label>
+                  <p className="font-medium">{formatDate(selectedSubscription.createdAt)}</p>
                 </div>
               </div>
             </div>
           )}
-          
+
           <DialogFooter>
-            <Button variant="outline" onClick={() => setShowStatusDialog(false)}>
-              إلغاء
-            </Button>
-            <Button 
+            <Button variant="outline" onClick={() => setShowDetailsDialog(false)}>إغلاق</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* Dialog: تغيير الحالة */}
+      <Dialog open={showStatusDialog} onOpenChange={setShowStatusDialog}>
+        <DialogContent className="max-w-md" dir="rtl">
+          <DialogHeader>
+            <DialogTitle>تغيير حالة الاشتراك</DialogTitle>
+            <DialogDescription>اختر الحالة الجديدة للاشتراك</DialogDescription>
+          </DialogHeader>
+          
+          <div className="py-4">
+            <Label>الحالة الجديدة</Label>
+            <Select value={newStatus} onValueChange={setNewStatus}>
+              <SelectTrigger className="mt-2">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="active">نشط</SelectItem>
+                <SelectItem value="trial">تجريبي</SelectItem>
+                <SelectItem value="pending">معلق</SelectItem>
+                <SelectItem value="expired">منتهي</SelectItem>
+                <SelectItem value="cancelled">ملغي</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setShowStatusDialog(false)}>إلغاء</Button>
+            <Button
               onClick={handleUpdateStatus}
-              disabled={updateStatusMutation.isPending || newStatus === selectedSubscription?.status}
+              disabled={updateStatusMutation.isPending || !newStatus}
               className="bg-[#8B1538] hover:bg-[#6B0F2B]"
             >
-              {updateStatusMutation.isPending ? (
-                <Loader2 className="w-4 h-4 animate-spin ml-2" />
-              ) : null}
-              حفظ التغييرات
+              {updateStatusMutation.isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : "حفظ"}
             </Button>
           </DialogFooter>
         </DialogContent>
