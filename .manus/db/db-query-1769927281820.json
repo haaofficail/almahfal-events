@@ -1,0 +1,9 @@
+{
+  "query": "INSERT INTO users (name, phone, email, role, password, createdAt) \nVALUES (\n  'مدير النظام',\n  '0535334370',\n  'admin@getnasaq.com',\n  'admin',\n  '$2b$10$QNUrZFQIXdsdaj/D3Fbb5udCvJ2Icxrj.uNcDR4Ulnrfd6RRuZ8My',\n  NOW()\n) ON DUPLICATE KEY UPDATE \n  name = VALUES(name),\n  email = VALUES(email),\n  role = VALUES(role),\n  password = VALUES(password);",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute INSERT INTO users (name, phone, email, role, password, createdAt) \nVALUES (\n  'مدير النظام',\n  '0535334370',\n  'admin@getnasaq.com',\n  'admin',\n  '$2b$10$QNUrZFQIXdsdaj/D3Fbb5udCvJ2Icxrj.uNcDR4Ulnrfd6RRuZ8My',\n  NOW()\n) ON DUPLICATE KEY UPDATE \n  name = VALUES(name),\n  email = VALUES(email),\n  role = VALUES(role),\n  password = VALUES(password);",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 1586
+}

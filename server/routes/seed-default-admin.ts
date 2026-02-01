@@ -1,0 +1,97 @@
+import { Router } from 'express';
+import { getDb } from '../db';
+import { users } from '../../drizzle/schema';
+import { eq } from 'drizzle-orm';
+import bcrypt from 'bcryptjs';
+
+const router = Router();
+
+/**
+ * Seed default admin user
+ * This endpoint should be called once after deployment to create the default admin
+ * For security, it only works if no admin exists yet
+ */
+router.post('/seed-default-admin', async (req, res) => {
+  try {
+    const db = await getDb();
+    if (!db) {
+      return res.status(500).json({
+        success: false,
+        message: 'Database not available',
+      });
+    }
+
+    // Check if any admin exists
+    const existingAdmin = await db
+      .select()
+      .from(users)
+      .where(eq(users.role, 'admin'))
+      .limit(1);
+
+    if (existingAdmin.length > 0) {
+      return res.status(400).json({
+        success: false,
+        message: 'Admin already exists. This endpoint can only be used once.',
+      });
+    }
+
+    // Check if the specific phone exists
+    const existingUser = await db
+      .select()
+      .from(users)
+      .where(eq(users.phone, '0535334370'))
+      .limit(1);
+
+    if (existingUser.length > 0) {
+      // Update existing user to admin
+      await db
+        .update(users)
+        .set({
+          role: 'admin',
+          name: 'مدير النظام',
+          email: 'admin@getnasaq.com',
+          password: '$2b$10$QNUrZFQIXdsdaj/D3Fbb5udCvJ2Icxrj.uNcDR4Ulnrfd6RRuZ8My',
+        })
+        .where(eq(users.phone, '0535334370'));
+
+      return res.json({
+        success: true,
+        message: 'Existing user upgraded to admin',
+        credentials: {
+          phone: '0535334370',
+          password: '123456',
+        },
+      });
+    }
+
+    // Create new admin user
+    const hashedPassword = '$2b$10$QNUrZFQIXdsdaj/D3Fbb5udCvJ2Icxrj.uNcDR4Ulnrfd6RRuZ8My'; // 123456
+
+    await db.insert(users).values({
+      name: 'مدير النظام',
+      phone: '0535334370',
+      email: 'admin@getnasaq.com',
+      role: 'admin',
+      password: hashedPassword,
+      createdAt: new Date(),
+    });
+
+    res.json({
+      success: true,
+      message: 'Default admin created successfully',
+      credentials: {
+        phone: '0535334370',
+        password: '123456',
+      },
+    });
+  } catch (error: any) {
+    console.error('[Seed Admin Error]', error);
+    res.status(500).json({
+      success: false,
+      message: 'Failed to create admin',
+      error: error.message,
+    });
+  }
+});
+
+export default router;
