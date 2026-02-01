@@ -771,3 +771,49 @@ export async function processWithdrawal(transactionId: number, newStatus: "compl
 
   return { success: true };
 }
+
+/**
+ * إنشاء مستخدم جديد من الأدمن
+ */
+export async function createUser(input: {
+  name: string;
+  phone: string;
+  email?: string;
+  role: "user" | "provider" | "admin";
+  isActive: boolean;
+  adminNotes?: string;
+}) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  // التحقق من عدم وجود مستخدم بنفس الجوال
+  const [existingUser] = await db
+    .select({ id: users.id })
+    .from(users)
+    .where(eq(users.phone, input.phone))
+    .limit(1);
+  
+  if (existingUser) {
+    throw new Error("يوجد مستخدم مسجل بهذا الرقم بالفعل");
+  }
+
+  // إنشاء المستخدم
+  const result = await db.insert(users).values({
+    name: input.name,
+    phone: input.phone,
+    email: input.email || null,
+    role: input.role,
+    isActive: input.isActive,
+    adminNotes: input.adminNotes || null,
+    isPhoneVerified: true, // تم إنشاؤه من الأدمن
+    createdAt: new Date(),
+    updatedAt: new Date(),
+    lastSignedIn: new Date(),
+  });
+
+  return {
+    success: true,
+    userId: (result as any)[0].insertId,
+    message: `تم إنشاء المستخدم "${input.name}" بنجاح`,
+  };
+}

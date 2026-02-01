@@ -817,6 +817,20 @@ export const appRouter = router({
         await db.updateUserStatus(input.userId, input.status);
         return { success: true };
       }),
+    
+    createUser: adminProcedure
+      .input(z.object({
+        name: z.string().min(2),
+        phone: z.string().min(10),
+        email: z.string().email().optional(),
+        role: z.enum(["user", "provider", "admin"]).default("user"),
+        isActive: z.boolean().default(true),
+        adminNotes: z.string().optional(),
+      }))
+      .mutation(async ({ input }) => {
+        const result = await db.createUser(input);
+        return result;
+      }),
   }),
   
   // Coupons router

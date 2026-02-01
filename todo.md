@@ -3491,3 +3491,126 @@
 - [ ] اختبار 2: لو سكرت موقع محفل - هل النظام شغال؟ (لازم نعم)
 - [ ] اختبار 3: هل أقدر أغير شكل محفل 100% بدون لمس منطق النظام؟ (لازم نعم)
 
+
+
+---
+
+## الفصل الكامل (Hard Split) - نسق vs محفل
+
+### الهدف
+- **نسق** = نظام تشغيل SaaS مثل ركاز لكن مطوّر
+- **محفل** = مهام + سوق كقناة إضافية للمشتركين المؤهلين فقط
+- **ممنوع أي تداخل**: DB/Auth/Logic/UI
+
+---
+
+### 1) فصل المنتجات كمشاريع مستقلة
+- [ ] إنشاء مشروع nasq-core (نسق)
+- [ ] إنشاء مشروع mahfal-channel (محفل)
+- [ ] لا Imports/Shared packages للـ Business Logic أو RBAC
+- [ ] المسموح فقط: SDK عميل API + Types مشتركة للـ DTOs
+
+### 2) فصل الدومينات والبنية
+- [ ] نسق: app.nasaq.com (لوحة التشغيل)
+- [ ] نسق: api.nasaq.com (API)
+- [ ] نسق: auth.nasaq.com (Auth)
+- [ ] محفل: mahfal.com (Marketplace + Tasks)
+
+### 3) فصل قواعد البيانات (فصل نهائي)
+- [ ] إنشاء nasq_db
+- [ ] إنشاء mahfal_db
+- [ ] إنشاء nasq_user بصلاحيات nasq_db فقط
+- [ ] إنشاء mahfal_user بصلاحيات mahfal_db فقط
+- [ ] ممنوع: جداول مشتركة، Views مشتركة، Foreign keys بين DBs
+
+### 4) مبدأ الملكية (Entity Ownership)
+**نسق يملك حصراً:**
+- [ ] Tenants/Stores
+- [ ] Operators Users + RBAC (Owner/Staff/Admin)
+- [ ] Catalog (Products/Services/Rentals/Bookings/Packages)
+- [ ] Pricing/Availability/Inventory
+- [ ] Orders/Bookings
+- [ ] Payments/Invoices
+- [ ] Plans/Subscriptions/Entitlements
+- [ ] Audit Logs
+
+**محفل يملك حصراً:**
+- [ ] Tasks/Projects/Checklist templates
+- [ ] Marketplace UI content
+- [ ] Leads/Inquiries (كمخرجات فقط)
+- [ ] Tracking/Analytics الخاصة بمحفل
+
+### 5) فصل المصادقة (Auth Split)
+**نسق:**
+- [ ] Operator Auth + RBAC كامل
+- [ ] Customer Auth للمواقع المبنية من نسق (اختياري)
+
+**محفل:**
+- [ ] لا ينشئ RBAC تشغيلية
+- [ ] SSO Token صادر من نسق (Scopes محدودة)
+- [ ] ممنوع جدول Users تشغيلية للمنشآت
+
+### 6) ربط محفل بنسق عبر API فقط (Channel Model)
+- [ ] GET /marketplace/tenants (قائمة المؤهلين)
+- [ ] GET /marketplace/tenant/{id}/catalog (العناصر المسموح عرضها)
+- [ ] GET /marketplace/tenant/{id}/availability (Read فقط)
+- [ ] POST /marketplace/leads (Write محدود لإنشاء Lead)
+- [ ] GET /plans/entitlements (لمعرفة من المؤهل)
+
+### 7) التحكم بالباقات (Plan Gating) من نسق فقط
+- [ ] mahfal_marketplace_enabled flag
+- [ ] mahfal_tasks_enabled flag
+- [ ] 403 + Logging لغير المؤهلين
+
+### 8) سياسة منع التداخل (Interlock Enforcement)
+**Guards داخل نسق:**
+- [ ] Tenant Context Enforcement
+- [ ] RBAC Middleware
+- [ ] Cross-tenant Access Tests
+
+**Guards داخل محفل:**
+- [ ] API Client محدود بـ Read + Lead فقط
+- [ ] Rate limit + Idempotency للـ POST
+- [ ] لا DB اتصال بقاعدة نسق
+
+### 9) MVP Required بعد الفصل
+**نسق MVP:**
+- [ ] إنشاء Tenant
+- [ ] بناء كتالوج (خدمة + منتج + حجز)
+- [ ] تسعير + توفر
+- [ ] لوحة تشغيل فعلية CRUD
+- [ ] Website Builder بسيط
+- [ ] دومين افتراضي + ربط دومين خاص
+
+**محفل MVP:**
+- [ ] Marketplace listing من بيانات نسق للمؤهلين فقط
+- [ ] صفحة متجر/منشأة مع عناصرها
+- [ ] زر تواصل/طلب (ينتج Lead داخل نسق)
+- [ ] Tasks MVP: قوالب + مشروع + Checklist
+
+### 10) اختبارات إلزامية قبل الإطلاق
+**E2E flows:**
+- [ ] Owner ينشئ كتالوج → يظهر في محفل إذا مؤهل
+- [ ] غير مؤهل لا يظهر + 403
+- [ ] إنشاء Lead من محفل → يظهر في لوحة نسق
+
+**Security:**
+- [ ] Cross-tenant access ممنوع
+- [ ] Token scopes لمحفل لا تسمح بكتابة تشغيلية
+
+**UX:**
+- [ ] Mobile-first
+- [ ] لا 404
+- [ ] Back navigation لكل الصفحات
+
+
+
+---
+
+## إضافة صلاحية إنشاء مستخدمين من الأدمن (30 يناير 2026)
+
+### المطلوب
+- [ ] إضافة صفحة/نموذج لإنشاء مستخدم جديد من لوحة الأدمن
+- [ ] دعم إنشاء مستخدم برقم جوال وكلمة مرور
+- [ ] اختيار الدور (admin/vendor/customer)
+- [ ] إضافة المستخدم: 0535334370 / كلمة مرور: 123456

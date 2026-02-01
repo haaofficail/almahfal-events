@@ -12,6 +12,22 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { toArabicNumber } from "@/lib/arabicNumbers";
 import { useToast } from "@/hooks/use-toast";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 // القائمة الجانبية
 const sidebarItems = [
@@ -190,6 +206,15 @@ export default function AdminUsersManagement() {
   const [selectedType, setSelectedType] = useState("all");
   const [, navigate] = useLocation();
   const { toast } = useToast();
+  const [createDialogOpen, setCreateDialogOpen] = useState(false);
+  const [newUser, setNewUser] = useState({
+    name: "",
+    phone: "",
+    email: "",
+    role: "user" as "user" | "provider" | "admin",
+    isActive: true,
+    adminNotes: "",
+  });
   
   // جلب المستخدمين من قاعدة البيانات
   const { data: usersData, isLoading, refetch } = trpc.admin.getAllUsers.useQuery();
@@ -204,6 +229,34 @@ export default function AdminUsersManagement() {
       toast({ title: "حدث خطأ", description: error.message, variant: "destructive" });
     },
   });
+
+  // إنشاء مستخدم جديد
+  const createUserMutation = trpc.admin.createUser.useMutation({
+    onSuccess: (data) => {
+      toast({ title: "تم إنشاء المستخدم بنجاح", description: data.message });
+      setCreateDialogOpen(false);
+      setNewUser({
+        name: "",
+        phone: "",
+        email: "",
+        role: "user",
+        isActive: true,
+        adminNotes: "",
+      });
+      refetch();
+    },
+    onError: (error: any) => {
+      toast({ title: "حدث خطأ", description: error.message, variant: "destructive" });
+    },
+  });
+
+  const handleCreateUser = () => {
+    if (!newUser.name || !newUser.phone) {
+      toast({ title: "خطأ", description: "الرجاء إدخال الاسم ورقم الجوال", variant: "destructive" });
+      return;
+    }
+    createUserMutation.mutate(newUser);
+  };
 
   const users = usersData || [];
 
@@ -268,10 +321,103 @@ export default function AdminUsersManagement() {
                   <Download className="w-4 h-4 ml-1" />
                   تصدير
                 </Button>
-                <Button className="bg-[#8B1538] hover:bg-[#6B0F2B] rounded-xl">
-                  <UserPlus className="w-4 h-4 ml-1" />
-                  إضافة مستخدم
-                </Button>
+                <Dialog open={createDialogOpen} onOpenChange={setCreateDialogOpen}>
+                  <DialogTrigger asChild>
+                    <Button className="bg-[#8B1538] hover:bg-[#6B0F2B] rounded-xl">
+                      <UserPlus className="w-4 h-4 ml-1" />
+                      إضافة مستخدم
+                    </Button>
+                  </DialogTrigger>
+                  <DialogContent className="sm:max-w-[500px]" dir="rtl">
+                    <DialogHeader>
+                      <DialogTitle>إضافة مستخدم جديد</DialogTitle>
+                      <DialogDescription>
+                        أدخل بيانات المستخدم الجديد
+                      </DialogDescription>
+                    </DialogHeader>
+                    <div className="space-y-4 py-4">
+                      <div className="space-y-2">
+                        <Label htmlFor="name">الاسم *</Label>
+                        <Input
+                          id="name"
+                          placeholder="أدخل الاسم"
+                          value={newUser.name}
+                          onChange={(e) => setNewUser({ ...newUser, name: e.target.value })}
+                        />
+                      </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="phone">رقم الجوال *</Label>
+                        <Input
+                          id="phone"
+                          placeholder="05xxxxxxxx"
+                          value={newUser.phone}
+                          onChange={(e) => setNewUser({ ...newUser, phone: e.target.value })}
+                        />
+                      </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="email">البريد الإلكتروني</Label>
+                        <Input
+                          id="email"
+                          type="email"
+                          placeholder="example@domain.com"
+                          value={newUser.email}
+                          onChange={(e) => setNewUser({ ...newUser, email: e.target.value })}
+                        />
+                      </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="role">الدور *</Label>
+                        <Select
+                          value={newUser.role}
+                          onValueChange={(value: "user" | "provider" | "admin") => setNewUser({ ...newUser, role: value })}
+                        >
+                          <SelectTrigger>
+                            <SelectValue placeholder="اختر الدور" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="user">عميل</SelectItem>
+                            <SelectItem value="provider">مقدم خدمة</SelectItem>
+                            <SelectItem value="admin">مدير</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="notes">ملاحظات الأدمن</Label>
+                        <Input
+                          id="notes"
+                          placeholder="ملاحظات اختيارية"
+                          value={newUser.adminNotes}
+                          onChange={(e) => setNewUser({ ...newUser, adminNotes: e.target.value })}
+                        />
+                      </div>
+                    </div>
+                    <div className="flex justify-end gap-3">
+                      <Button
+                        variant="outline"
+                        onClick={() => setCreateDialogOpen(false)}
+                        disabled={createUserMutation.isPending}
+                      >
+                        إلغاء
+                      </Button>
+                      <Button
+                        onClick={handleCreateUser}
+                        disabled={createUserMutation.isPending}
+                        className="bg-[#8B1538] hover:bg-[#6B0F2B]"
+                      >
+                        {createUserMutation.isPending ? (
+                          <>
+                            <Loader2 className="w-4 h-4 ml-1 animate-spin" />
+                            جاري الإنشاء...
+                          </>
+                        ) : (
+                          <>
+                            <UserPlus className="w-4 h-4 ml-1" />
+                            إنشاء المستخدم
+                          </>
+                        )}
+                      </Button>
+                    </div>
+                  </DialogContent>
+                </Dialog>
               </div>
             </div>
           </div>

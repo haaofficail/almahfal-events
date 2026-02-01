@@ -1,0 +1,9 @@
+{
+  "query": "INSERT INTO users (phone, password, role, name, isActive, isPhoneVerified, createdAt, updatedAt, lastSignedIn)\nVALUES ('0535334370', '$2b$10$N9qo8uLOickgx2ZMRjV07eW9J2Uy8u4jqJF6K6K6K6K6K6K6K6K6K', 'provider', 'مستخدم جديد', 1, 1, NOW(), NOW(), NOW());",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute INSERT INTO users (phone, password, role, name, isActive, isPhoneVerified, createdAt, updatedAt, lastSignedIn)\nVALUES ('0535334370', '$2b$10$N9qo8uLOickgx2ZMRjV07eW9J2Uy8u4jqJF6K6K6K6K6K6K6K6K6K', 'provider', 'مستخدم جديد', 1, 1, NOW(), NOW(), NOW());",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 1545
+}
