@@ -18,18 +18,86 @@ import {
   SidebarProvider,
   SidebarTrigger,
   useSidebar,
+  SidebarGroup,
+  SidebarGroupLabel,
+  SidebarGroupContent,
 } from "@/components/ui/sidebar";
 import { getLoginUrl } from "@/const";
 import { useIsMobile } from "@/hooks/useMobile";
-import { LayoutDashboard, LogOut, PanelLeft, Users } from "lucide-react";
+import {
+  LayoutDashboard,
+  LogOut,
+  PanelLeft,
+  Users,
+  Calendar,
+  Package,
+  Tag,
+  DollarSign,
+  FileText,
+  CreditCard,
+  FolderTree,
+  Star,
+  Gift,
+  UserPlus,
+  Bell,
+  Activity,
+  Settings,
+  Building2,
+} from "lucide-react";
 import { CSSProperties, useEffect, useRef, useState } from "react";
 import { useLocation } from "wouter";
 import { DashboardLayoutSkeleton } from './DashboardLayoutSkeleton';
 import { Button } from "./ui/button";
 
-const menuItems = [
-  { icon: LayoutDashboard, label: "Page 1", path: "/" },
-  { icon: Users, label: "Page 2", path: "/some-path" },
+// تنظيم القائمة في مجموعات منطقية
+const menuGroups = [
+  {
+    label: "الرئيسية",
+    items: [
+      { icon: LayoutDashboard, label: "لوحة التحكم", path: "/admin/dashboard" },
+    ],
+  },
+  {
+    label: "إدارة المحتوى",
+    items: [
+      { icon: Building2, label: "المنشآت", path: "/admin/facilities" },
+      { icon: Package, label: "الخدمات", path: "/admin/services" },
+      { icon: Calendar, label: "الحجوزات", path: "/admin/bookings" },
+      { icon: FolderTree, label: "الفئات", path: "/admin/categories" },
+    ],
+  },
+  {
+    label: "إدارة المستخدمين",
+    items: [
+      { icon: Users, label: "المستخدمين", path: "/admin/users" },
+      { icon: Building2, label: "مقدمي الخدمات", path: "/admin/providers" },
+      { icon: Star, label: "التقييمات", path: "/admin/reviews" },
+    ],
+  },
+  {
+    label: "المالية",
+    items: [
+      { icon: CreditCard, label: "الاشتراكات", path: "/admin/subscriptions" },
+      { icon: Tag, label: "الكوبونات", path: "/admin/coupons" },
+      { icon: DollarSign, label: "طلبات السحب", path: "/admin/withdrawals" },
+      { icon: FileText, label: "التقارير", path: "/admin/reports" },
+    ],
+  },
+  {
+    label: "التسويق",
+    items: [
+      { icon: Gift, label: "برنامج الولاء", path: "/admin/loyalty" },
+      { icon: UserPlus, label: "الإحالات", path: "/admin/referrals" },
+    ],
+  },
+  {
+    label: "النظام",
+    items: [
+      { icon: Bell, label: "الإشعارات", path: "/admin/notifications" },
+      { icon: Activity, label: "سجل النشاط", path: "/admin/activity-log" },
+      { icon: Settings, label: "الإعدادات", path: "/admin/settings" },
+    ],
+  },
 ];
 
 const SIDEBAR_WIDTH_KEY = "sidebar-width";
@@ -62,10 +130,10 @@ export default function DashboardLayout({
         <div className="flex flex-col items-center gap-8 p-8 max-w-md w-full">
           <div className="flex flex-col items-center gap-6">
             <h1 className="text-2xl font-semibold tracking-tight text-center">
-              Sign in to continue
+              تسجيل الدخول مطلوب
             </h1>
             <p className="text-sm text-muted-foreground text-center max-w-sm">
-              Access to this dashboard requires authentication. Continue to launch the login flow.
+              الوصول إلى لوحة التحكم يتطلب المصادقة. انقر للمتابعة إلى صفحة تسجيل الدخول.
             </p>
           </div>
           <Button
@@ -75,7 +143,7 @@ export default function DashboardLayout({
             size="lg"
             className="w-full shadow-lg hover:shadow-xl transition-all"
           >
-            Sign in
+            تسجيل الدخول
           </Button>
         </div>
       </div>
@@ -112,7 +180,6 @@ function DashboardLayoutContent({
   const isCollapsed = state === "collapsed";
   const [isResizing, setIsResizing] = useState(false);
   const sidebarRef = useRef<HTMLDivElement>(null);
-  const activeMenuItem = menuItems.find(item => item.path === location);
   const isMobile = useIsMobile();
 
   useEffect(() => {
@@ -159,7 +226,7 @@ function DashboardLayoutContent({
           className="border-r-0"
           disableTransition={isResizing}
         >
-          <SidebarHeader className="h-16 justify-center">
+          <SidebarHeader className="h-16 justify-center border-b">
             <div className="flex items-center gap-3 px-2 transition-all w-full">
               <button
                 onClick={toggleSidebar}
@@ -170,43 +237,54 @@ function DashboardLayoutContent({
               </button>
               {!isCollapsed ? (
                 <div className="flex items-center gap-2 min-w-0">
-                  <span className="font-semibold tracking-tight truncate">
-                    Navigation
+                  <span className="font-bold text-lg tracking-tight truncate bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+                    منصة محفل
                   </span>
                 </div>
               ) : null}
             </div>
           </SidebarHeader>
 
-          <SidebarContent className="gap-0">
-            <SidebarMenu className="px-2 py-1">
-              {menuItems.map(item => {
-                const isActive = location === item.path;
-                return (
-                  <SidebarMenuItem key={item.path}>
-                    <SidebarMenuButton
-                      isActive={isActive}
-                      onClick={() => setLocation(item.path)}
-                      tooltip={item.label}
-                      className={`h-10 transition-all font-normal`}
-                    >
-                      <item.icon
-                        className={`h-4 w-4 ${isActive ? "text-primary" : ""}`}
-                      />
-                      <span>{item.label}</span>
-                    </SidebarMenuButton>
-                  </SidebarMenuItem>
-                );
-              })}
-            </SidebarMenu>
+          <SidebarContent className="gap-0 py-2">
+            {menuGroups.map((group, groupIndex) => (
+              <SidebarGroup key={groupIndex} className="px-2 py-1">
+                {!isCollapsed && (
+                  <SidebarGroupLabel className="text-xs font-semibold text-muted-foreground px-2 py-2">
+                    {group.label}
+                  </SidebarGroupLabel>
+                )}
+                <SidebarGroupContent>
+                  <SidebarMenu>
+                    {group.items.map(item => {
+                      const isActive = location === item.path;
+                      return (
+                        <SidebarMenuItem key={item.path}>
+                          <SidebarMenuButton
+                            isActive={isActive}
+                            onClick={() => setLocation(item.path)}
+                            tooltip={item.label}
+                            className={`h-9 transition-all font-normal`}
+                          >
+                            <item.icon
+                              className={`h-4 w-4 ${isActive ? "text-primary" : ""}`}
+                            />
+                            <span>{item.label}</span>
+                          </SidebarMenuButton>
+                        </SidebarMenuItem>
+                      );
+                    })}
+                  </SidebarMenu>
+                </SidebarGroupContent>
+              </SidebarGroup>
+            ))}
           </SidebarContent>
 
-          <SidebarFooter className="p-3">
+          <SidebarFooter className="p-3 border-t">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <button className="flex items-center gap-3 rounded-lg px-1 py-1 hover:bg-accent/50 transition-colors w-full text-left group-data-[collapsible=icon]:justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                   <Avatar className="h-9 w-9 border shrink-0">
-                    <AvatarFallback className="text-xs font-medium">
+                    <AvatarFallback className="text-xs font-medium bg-gradient-to-br from-purple-500 to-pink-500 text-white">
                       {user?.name?.charAt(0).toUpperCase()}
                     </AvatarFallback>
                   </Avatar>
@@ -226,7 +304,7 @@ function DashboardLayoutContent({
                   className="cursor-pointer text-destructive focus:text-destructive"
                 >
                   <LogOut className="mr-2 h-4 w-4" />
-                  <span>Sign out</span>
+                  <span>تسجيل الخروج</span>
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -247,17 +325,15 @@ function DashboardLayoutContent({
           <div className="flex border-b h-14 items-center justify-between bg-background/95 px-2 backdrop-blur supports-[backdrop-filter]:backdrop-blur sticky top-0 z-40">
             <div className="flex items-center gap-2">
               <SidebarTrigger className="h-9 w-9 rounded-lg bg-background" />
-              <div className="flex items-center gap-3">
-                <div className="flex flex-col gap-1">
-                  <span className="tracking-tight text-foreground">
-                    {activeMenuItem?.label ?? "Menu"}
-                  </span>
-                </div>
-              </div>
+              <span className="font-bold text-lg bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+                منصة محفل
+              </span>
             </div>
           </div>
         )}
-        <main className="flex-1 p-4">{children}</main>
+        <main className="flex-1 overflow-auto">
+          {children}
+        </main>
       </SidebarInset>
     </>
   );

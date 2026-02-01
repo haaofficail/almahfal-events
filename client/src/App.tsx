@@ -30,15 +30,12 @@ import AdminMain from "./pages/admin/AdminMain";
 import AdminServices from "./pages/AdminServices";
 import AdminBookings from "./pages/AdminBookings";
 import AdminUsers from "./pages/AdminUsers";
-import AdminCoupons from "./pages/admin/Coupons";
-import AdminReports from "./pages/admin/Reports";
+// Moved to new structure
 import CustomerProfile from "./pages/admin/CustomerProfile";
 import Loyalty from "./pages/Loyalty";
 import Referrals from "./pages/Referrals";
 import AdminRewards from "./pages/admin/Rewards";
-import AdminReferrals from "./pages/admin/ReferralsAdmin";
-import AdminCategories from "./pages/admin/Categories";
-import AdminNotifications from "./pages/AdminNotifications";
+// Moved to new structure
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import TermsOfService from "./pages/TermsOfService";
 import FAQ from "./pages/FAQ";
@@ -135,6 +132,17 @@ import AdminPayments from "./pages/admin/AdminPayments";
 import AdminSubscriptions from "./pages/admin/AdminSubscriptions";
 import AdminPlans from "./pages/admin/AdminPlans";
 import AdminReportsDashboard from "./pages/admin/AdminReportsDashboard";
+import AdminCategories from "./pages/admin/AdminCategories";
+import AdminProviders from "./pages/admin/AdminProviders";
+import AdminCoupons from "./pages/admin/AdminCoupons";
+import AdminWithdrawals from "./pages/admin/AdminWithdrawals";
+import AdminReports from "./pages/admin/AdminReports";
+import AdminReviews from "./pages/admin/AdminReviews";
+import AdminLoyalty from "./pages/admin/AdminLoyalty";
+import AdminReferrals from "./pages/admin/AdminReferrals";
+import AdminNotifications from "./pages/admin/AdminNotifications";
+import AdminActivityLog from "./pages/admin/AdminActivityLog";
+import AdminSettings from "./pages/admin/AdminSettings";
 // بوابة دخول محفل الخاصة
 import MahfalLogin from "./pages/auth/MahfalLogin";
 import MahfalRegister from "./pages/auth/MahfalRegister";
@@ -146,7 +154,7 @@ import CompleteProfile from "./pages/auth/CompleteProfile";
 import OtpLogin from "./pages/OtpLogin";
 import AdminDashboard from "./pages/admin/AdminDashboard";
 import AdminLogin from "./pages/admin/AdminLogin";
-import AdminWithdrawals from "./pages/AdminWithdrawals";
+// Moved to new structure
 
 // لوحة الأدمن المتقدمة
 import AdminDashboardAdvanced from "./pages/admin/AdminDashboardAdvanced";
@@ -236,6 +244,17 @@ function Router() {
       <Route path="/admin/payments" component={withAdminGuard(AdminPayments)} />
       <Route path="/admin/plans" component={withAdminGuard(AdminPlans)} />
       <Route path="/admin/subscriptions" component={withAdminGuard(AdminSubscriptions)} />
+      <Route path="/admin/categories" component={withAdminGuard(AdminCategories)} />
+      <Route path="/admin/providers" component={withAdminGuard(AdminProviders)} />
+      <Route path="/admin/coupons" component={withAdminGuard(AdminCoupons)} />
+      <Route path="/admin/withdrawals" component={withAdminGuard(AdminWithdrawals)} />
+      <Route path="/admin/reports" component={withAdminGuard(AdminReports)} />
+      <Route path="/admin/reviews" component={withAdminGuard(AdminReviews)} />
+      <Route path="/admin/loyalty" component={withAdminGuard(AdminLoyalty)} />
+      <Route path="/admin/referrals" component={withAdminGuard(AdminReferrals)} />
+      <Route path="/admin/notifications" component={withAdminGuard(AdminNotifications)} />
+      <Route path="/admin/activity-log" component={withAdminGuard(AdminActivityLog)} />
+      <Route path="/admin/settings" component={withAdminGuard(AdminSettings)} />
       <Route path="/admin/reports-dashboard" component={withAdminGuard(AdminReportsDashboard)} />
       <Route path="/admin/settings" component={withAdminGuard(AdminDashboard)} />
       <Route path="/admin/panel" component={withAdminGuard(AdminDashboard)} />
