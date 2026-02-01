@@ -849,6 +849,15 @@ export const appRouter = router({
     getAllBookings: adminProcedure.query(async () => {
       return await db.getAllBookings();
     }),
+    
+    deleteUser: adminProcedure
+      .input(z.object({
+        userId: z.number(),
+      }))
+      .mutation(async ({ input }) => {
+        await db.deleteUser(input.userId);
+        return { success: true };
+      }),
   }),
   
   // Coupons router
