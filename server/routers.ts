@@ -845,6 +845,10 @@ export const appRouter = router({
         await db.updateBookingStatus(input.bookingId, input.status);
         return { success: true };
       }),
+    
+    getAllBookings: adminProcedure.query(async () => {
+      return await db.getAllBookings();
+    }),
   }),
   
   // Coupons router

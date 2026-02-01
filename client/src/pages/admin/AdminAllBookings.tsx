@@ -125,7 +125,7 @@ export default function AdminAllBookings() {
   const pageSize = 10;
   
   // جلب جميع الحجوزات
-  const { data: bookings, isLoading, refetch } = trpc.bookings.getAllBookings.useQuery();
+  const { data: bookings, isLoading, refetch } = trpc.admin.getAllBookings.useQuery();
   
   // mutation لتحديث حالة الحجز
   const updateStatusMutation = trpc.admin.updateBookingStatus.useMutation({
