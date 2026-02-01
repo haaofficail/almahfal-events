@@ -164,15 +164,7 @@ export default function AdminUsersManagement() {
     },
   });
   
-  const deleteUserMutation = trpc.admin.deleteUser.useMutation({
-    onSuccess: () => {
-      toast.success("تم حذف المستخدم بنجاح");
-      refetch();
-    },
-    onError: (error) => {
-      toast.error(error.message || "فشل حذف المستخدم");
-    },
-  });
+  // TODO: إضافة deleteUser في db.ts إذا لزم الأمر
 
   // فلترة وترقيم المستخدمين
   const filteredUsers = useMemo(() => {
@@ -225,11 +217,7 @@ export default function AdminUsersManagement() {
     createUserMutation.mutate(formData);
   };
 
-  const handleDelete = (userId: number) => {
-    if (confirm("هل أنت متأكد من حذف هذا المستخدم؟")) {
-      deleteUserMutation.mutate({ userId });
-    }
-  };
+  // TODO: إضافة handleDelete عندما يتم إضافة deleteUser في db.ts
 
   const handleViewDetails = (user: any) => {
     setSelectedUser(user);
@@ -423,17 +411,9 @@ export default function AdminUsersManagement() {
                                   size="sm"
                                   onClick={() => handleViewDetails(user)}
                                   className="rounded-lg"
+                                  title="عرض التفاصيل"
                                 >
                                   <Eye className="w-4 h-4" />
-                                </Button>
-                                <Button
-                                  variant="ghost"
-                                  size="sm"
-                                  onClick={() => handleDelete(user.id)}
-                                  className="rounded-lg text-red-600 hover:text-red-700 hover:bg-red-50"
-                                  disabled={user.role === 'admin'}
-                                >
-                                  <Trash2 className="w-4 h-4" />
                                 </Button>
                               </div>
                             </td>
