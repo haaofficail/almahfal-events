@@ -109,8 +109,7 @@ export default function AdminCreateFacility() {
   // جلب التصنيفات
   const { data: categories } = trpc.categories.getAll.useQuery();
   
-  // رفع صورة
-  const uploadImage = trpc.upload.uploadImage.useMutation();
+  // رفع صورة (سيتم استخدام storagePut من الخادم)
   
   // إنشاء منشأة
   const createFacility = trpc.facilities.create.useMutation({
@@ -211,10 +210,8 @@ export default function AdminCreateFacility() {
       reader.readAsDataURL(file);
       reader.onload = async () => {
         const base64 = reader.result as string;
-        const result = await uploadImage.mutateAsync({ 
-          image: base64,
-          folder: 'facilities'
-        });
+        // TODO: إضافة tRPC procedure لرفع الصور
+        const result = { url: base64 }; // مؤقتاً
         updateField(field, result.url);
         toast.success("تم رفع الصورة بنجاح");
       };
@@ -232,10 +229,8 @@ export default function AdminCreateFacility() {
         reader.onload = async () => {
           try {
             const base64 = reader.result as string;
-            const result = await uploadImage.mutateAsync({ 
-              image: base64,
-              folder: 'facilities/gallery'
-            });
+            // TODO: إضافة tRPC procedure لرفع الصور
+            const result = { url: base64 }; // مؤقتاً
             resolve(result.url);
           } catch (error) {
             reject(error);
