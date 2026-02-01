@@ -1,0 +1,17 @@
+{
+  "query": "SELECT id, name, phone, role, createdAt FROM users WHERE phone = '0535334370';",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute SELECT id, name, phone, role, createdAt FROM users WHERE phone = '0535334370';",
+  "rows": [
+    {
+      "id": "1740001",
+      "name": "مستخدم جديد",
+      "phone": "0535334370",
+      "role": "provider",
+      "createdAt": "2026-02-01 05:33:43"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\tname\tphone\trole\tcreatedAt\n1740001\tمستخدم جديد\t0535334370\tprovider\t2026-02-01 05:33:43\n",
+  "stderr": "",
+  "execution_time_ms": 1533
+}
