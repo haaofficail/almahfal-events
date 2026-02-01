@@ -51,6 +51,7 @@ router.post('/seed-default-admin', async (req, res) => {
           name: 'مدير النظام',
           email: 'admin@getnasaq.com',
           password: '$2b$10$QNUrZFQIXdsdaj/D3Fbb5udCvJ2Icxrj.uNcDR4Ulnrfd6RRuZ8My',
+          phone: '966535334370',
         })
         .where(eq(users.phone, '0535334370'));
 
@@ -67,9 +68,10 @@ router.post('/seed-default-admin', async (req, res) => {
     // Create new admin user
     const hashedPassword = '$2b$10$QNUrZFQIXdsdaj/D3Fbb5udCvJ2Icxrj.uNcDR4Ulnrfd6RRuZ8My'; // 123456
 
+    // إضافة المستخدم بالصيغة المحولة (966535334370) لأن formatSaudiPhone يحول 05 إلى 966
     await db.insert(users).values({
       name: 'مدير النظام',
-      phone: '0535334370',
+      phone: '966535334370',
       email: 'admin@getnasaq.com',
       role: 'admin',
       password: hashedPassword,
