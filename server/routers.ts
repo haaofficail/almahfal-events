@@ -37,6 +37,7 @@ import { projectRouter } from "./routers-project";
 import { taskRouter } from "./routers-task";
 import { smsRouter } from "./routers-sms";
 import { subscriptionsRouter } from "./routers-subscriptions";
+import { plansRouter } from "./routers-plans";
 import { marketplaceRouter, marketplaceSearchRouter } from "./routers-marketplace";
 import { vendorFinanceRouter, adminFinanceRouter } from "./routers-vendor-finance";
 import { icalRouter } from "./routers-ical";
@@ -94,6 +95,9 @@ export const appRouter = router({
   
   // نظام المصادقة المخصص (SMS OTP)
   customAuth: customAuthRouter,
+  
+  // إدارة الباقات (Plans CRUD)
+  plans: plansRouter,
 
   // البوابات المختلفة (Client/Business/Vendor/Admin)
   portals: portalsRouter,

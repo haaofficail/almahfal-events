@@ -131,6 +131,7 @@ import AdminCreateFacility from "./pages/admin/AdminCreateFacility";
 import AdminAllBookings from "./pages/admin/AdminAllBookings";
 import AdminPayments from "./pages/admin/AdminPayments";
 import AdminSubscriptions from "./pages/admin/AdminSubscriptions";
+import AdminPlans from "./pages/admin/AdminPlans";
 import AdminReportsDashboard from "./pages/admin/AdminReportsDashboard";
 // بوابة دخول محفل الخاصة
 import MahfalLogin from "./pages/auth/MahfalLogin";
@@ -228,6 +229,7 @@ function Router() {
       <Route path="/admin/facilities/create" component={withAdminGuard(AdminCreateFacility)} />
       <Route path="/admin/all-bookings" component={withAdminGuard(AdminAllBookings)} />
       <Route path="/admin/payments" component={withAdminGuard(AdminPayments)} />
+      <Route path="/admin/plans" component={withAdminGuard(AdminPlans)} />
       <Route path="/admin/subscriptions" component={withAdminGuard(AdminSubscriptions)} />
       <Route path="/admin/reports-dashboard" component={withAdminGuard(AdminReportsDashboard)} />
       <Route path="/admin/settings" component={withAdminGuard(AdminDashboard)} />
