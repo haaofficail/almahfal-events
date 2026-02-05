@@ -241,6 +241,20 @@ function Router() {
       {/* صفحة Home القديمة - يمكن الوصول إليها من /home */}
       <Route path="/home" component={withPublicLayout(Home)} />
       
+      {/* Redirects للمسارات القديمة */}
+      <Route path="/my-events" component={() => { window.location.href = "/mahfal/events"; return null; }} />
+      <Route path="/my-bookings" component={() => { window.location.href = "/mahfal/bookings"; return null; }} />
+      <Route path="/my-projects" component={() => { window.location.href = "/mahfal/projects"; return null; }} />
+      <Route path="/my-subscription" component={() => { window.location.href = "/mahfal/subscription"; return null; }} />
+      <Route path="/client" component={() => { window.location.href = "/mahfal"; return null; }} />
+      <Route path="/vendor" component={() => { window.location.href = "/nasaq/dashboard"; return null; }} />
+      <Route path="/vendors" component={() => { window.location.href = "/nasaq"; return null; }} />
+      <Route path="/join" component={() => { window.location.href = "/nasaq/join"; return null; }} />
+      <Route path="/partner" component={() => { window.location.href = "/nasaq/join"; return null; }} />
+      <Route path="/marketplace" component={() => { window.location.href = "/souq"; return null; }} />
+      <Route path="/market" component={() => { window.location.href = "/souq"; return null; }} />
+      <Route path="/offers" component={() => { window.location.href = "/souq/offers"; return null; }} />
+      
       {/* صفحة الهبوط للموردين */}
       <Route path="/nasaq/join" component={NasaqLanding} />
       <Route path="/nasaq" component={NasaqLanding} />
