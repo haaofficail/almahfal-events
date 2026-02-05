@@ -30,7 +30,7 @@ interface NasaqEnterpriseLayoutProps {
 
 // Navigation items for Nasaq Portal
 const navigationItems = [
-  { icon: LayoutDashboard, label: "لوحة التحكم", href: "/vendor/dashboard" },
+  { icon: LayoutDashboard, label: "لوحة التحكم", href: "/vendor" },
   { icon: Package, label: "الخدمات", href: "/vendor/services" },
   { icon: Calendar, label: "الحجوزات", href: "/vendor/bookings" },
   { icon: Users, label: "العملاء", href: "/vendor/customers" },
@@ -55,7 +55,7 @@ export default function NasaqEnterpriseLayout({ children }: NasaqEnterpriseLayou
       <aside className="w-64 bg-white border-l border-gray-200 flex flex-col fixed right-0 top-0 h-screen z-40">
         {/* Logo */}
         <div className="h-16 flex items-center justify-center border-b border-gray-200 px-4">
-          <Link href="/vendor/dashboard">
+          <Link href="/vendor">
             <img 
               src="https://cdn.manus.space/almahfal-events/nasaq-logo-official.png" 
               alt="نسق" 
