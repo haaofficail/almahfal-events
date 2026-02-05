@@ -115,7 +115,7 @@ export default function BookingNew() {
   const [questionAnswers, setQuestionAnswers] = useState<Record<number, string>>({});
 
   // جلب مناسبات المستخدم
-  const { data: userEvents } = trpc.tasks.getMyEvents.useQuery(
+  const { data: userEvents } = trpc.events.getMyEvents.useQuery(
     undefined,
     { enabled: !!user }
   );

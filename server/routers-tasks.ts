@@ -66,12 +66,8 @@ export const tasksRouter = router({
       
       return tasks;
     }),
-  
-  // ============================================
-  // مناسبات العميل
-  // ============================================
-  
-  // إنشاء مناسبة جديدة
+
+  // إنشاء مناسبة من قالب
   createEvent: protectedProcedure
     .input(z.object({
       templateId: z.number().optional(),
@@ -158,175 +154,11 @@ export const tasksRouter = router({
       return { id: eventId, message: "تم إنشاء المناسبة بنجاح" };
     }),
   
-  // الحصول على مناسبات العميل
-  getMyEvents: protectedProcedure
-    .query(async ({ ctx }) => {
-      const db = await getDb();
-      if (!db) throw new Error("Database connection failed");
-      
-      const events = await db.select({
-        event: clientEvents,
-        template: eventTemplates,
-      })
-        .from(clientEvents)
-        .leftJoin(eventTemplates, eq(clientEvents.templateId, eventTemplates.id))
-        .where(eq(clientEvents.userId, ctx.user.id))
-        .orderBy(desc(clientEvents.createdAt));
-      
-      // حساب إحصائيات كل مناسبة
-      const eventsWithStats = await Promise.all(
-        events.map(async (e) => {
-          const tasks = await db.select()
-            .from(clientTasks)
-            .where(eq(clientTasks.eventId, e.event.id));
-          
-          const totalTasks = tasks.length;
-          const completedTasks = tasks.filter(t => t.status === "completed").length;
-          const totalCost = tasks.reduce((sum, t) => sum + parseFloat(t.actualCost || t.estimatedCost || "0"), 0);
-          const paidAmount = tasks.reduce((sum, t) => sum + parseFloat(t.paidAmount || "0"), 0);
-          
-          return {
-            ...e.event,
-            template: e.template,
-            stats: {
-              totalTasks,
-              completedTasks,
-              progressPercent: totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0,
-              totalCost,
-              paidAmount,
-              remainingAmount: totalCost - paidAmount,
-            },
-          };
-        })
-      );
-      
-      return eventsWithStats;
-    }),
-  
-  // الحصول على تفاصيل مناسبة
-  getEventById: protectedProcedure
-    .input(z.object({ eventId: z.number() }))
-    .query(async ({ ctx, input }) => {
-      const db = await getDb();
-      if (!db) throw new Error("Database connection failed");
-      
-      const [event] = await db.select({
-        event: clientEvents,
-        template: eventTemplates,
-      })
-        .from(clientEvents)
-        .leftJoin(eventTemplates, eq(clientEvents.templateId, eventTemplates.id))
-        .where(and(
-          eq(clientEvents.id, input.eventId),
-          eq(clientEvents.userId, ctx.user.id)
-        ));
-      
-      if (!event) {
-        throw new Error("المناسبة غير موجودة");
-      }
-      
-      // الحصول على المهام
-      const tasks = await db.select()
-        .from(clientTasks)
-        .where(eq(clientTasks.eventId, input.eventId))
-        .orderBy(clientTasks.sortOrder);
-      
-      // حساب الإحصائيات
-      const totalTasks = tasks.length;
-      const completedTasks = tasks.filter(t => t.status === "completed").length;
-      const totalCost = tasks.reduce((sum, t) => sum + parseFloat(t.actualCost || t.estimatedCost || "0"), 0);
-      const paidAmount = tasks.reduce((sum, t) => sum + parseFloat(t.paidAmount || "0"), 0);
-      
-      return {
-        ...event.event,
-        template: event.template,
-        tasks,
-        stats: {
-          totalTasks,
-          completedTasks,
-          progressPercent: totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0,
-          totalCost,
-          paidAmount,
-          remainingAmount: totalCost - paidAmount,
-        },
-      };
-    }),
-  
-  // تحديث مناسبة
-  updateEvent: protectedProcedure
-    .input(z.object({
-      eventId: z.number(),
-      name: z.string().min(2).optional(),
-      description: z.string().optional(),
-      eventDate: z.string().optional(),
-      location: z.string().optional(),
-      budget: z.number().optional(),
-      status: z.enum(["planning", "in_progress", "completed", "cancelled"]).optional(),
-      notes: z.string().optional(),
-    }))
-    .mutation(async ({ ctx, input }) => {
-      const db = await getDb();
-      if (!db) throw new Error("Database connection failed");
-      
-      const [event] = await db.select()
-        .from(clientEvents)
-        .where(and(
-          eq(clientEvents.id, input.eventId),
-          eq(clientEvents.userId, ctx.user.id)
-        ));
-      
-      if (!event) {
-        throw new Error("المناسبة غير موجودة");
-      }
-      
-      const { eventId, ...updateData } = input;
-      
-      await db.update(clientEvents)
-        .set({
-          ...updateData,
-          eventDate: updateData.eventDate ? new Date(updateData.eventDate) : undefined,
-          budget: updateData.budget?.toString(),
-          updatedAt: new Date(),
-        })
-        .where(eq(clientEvents.id, eventId));
-      
-      return { message: "تم تحديث المناسبة بنجاح" };
-    }),
-  
-  // حذف مناسبة
-  deleteEvent: protectedProcedure
-    .input(z.object({ eventId: z.number() }))
-    .mutation(async ({ ctx, input }) => {
-      const db = await getDb();
-      if (!db) throw new Error("Database connection failed");
-      
-      const [event] = await db.select()
-        .from(clientEvents)
-        .where(and(
-          eq(clientEvents.id, input.eventId),
-          eq(clientEvents.userId, ctx.user.id)
-        ));
-      
-      if (!event) {
-        throw new Error("المناسبة غير موجودة");
-      }
-      
-      // حذف المهام المرتبطة
-      await db.delete(clientTasks)
-        .where(eq(clientTasks.eventId, input.eventId));
-      
-      // حذف المناسبة
-      await db.delete(clientEvents)
-        .where(eq(clientEvents.id, input.eventId));
-      
-      return { message: "تم حذف المناسبة بنجاح" };
-    }),
-  
   // ============================================
-  // مهام العميل
+  // مناسبات العميل
   // ============================================
   
-  // إضافة مهمة
+  // إنشاء مناسبة جديدة
   createTask: protectedProcedure
     .input(z.object({
       eventId: z.number(),

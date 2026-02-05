@@ -35,7 +35,7 @@ export default function CreateEvent() {
   });
 
   const { data: templates, isLoading: templatesLoading } = trpc.tasks.getTemplates.useQuery();
-  const createEvent = trpc.tasks.createEvent.useMutation({
+  const createEvent = trpc.events.create.useMutation({
     onSuccess: (data) => {
       showToast({ type: "success", title: "نجاح", message: "تم إنشاء المناسبة بنجاح" });
       navigate(`/events/${data.id}`);

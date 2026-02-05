@@ -414,6 +414,26 @@ function Router() {
       <Route path="/vendor/help" component={VendorHelpCenter} />
       <Route path="/vendor/addons" component={VendorAddons} />
       <Route path="/vendor/custom-fields" component={VendorCustomFields} />
+
+      {/* Auth Routes */}
+      <Route path="/vendor/login" component={VendorLogin} />
+      <Route path="/vendor/register" component={VendorRegister} />
+      <Route path="/vendor/dashboard" component={VendorDashboardNasaq} />
+
+      {/* General Pages */}
+      <Route path="/about" component={AboutUs} />
+      <Route path="/terms" component={TermsAndConditions} />
+
+
+      {/* Auth Routes */}
+      <Route path="/vendor/login" component={VendorLogin} />
+      <Route path="/vendor/register" component={VendorRegister} />
+      <Route path="/vendor/dashboard" component={VendorDashboardNasaq} />
+
+      {/* General Pages */}
+      <Route path="/about" component={AboutUs} />
+      <Route path="/terms" component={TermsAndConditions} />
+
       <Route path="/booking-review/:id" component={BookingReview} />
       <Route path="/customer/profile" component={CustomerProfilePage} />
       
