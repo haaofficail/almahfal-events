@@ -1195,3 +1195,59 @@
 - [x] إضافة MahfalHeader/Footer إلى CreateEvent.tsx ✅
 - [x] إزالة withPublicLayout من route /mahfal/events/new ✅
 - [x] تحديث صفحة /auth/login لتستخدم MahfalHeader/Footer ✅
+
+
+## 🔍 **فحص شامل نهائي لـ getnasaq.com/mahfal** (05 فبراير 2026)
+
+### المطلوب
+- [ ] التحقق من جميع التطويرات موجودة
+- [ ] اختبار جميع الأزرار والأيقونات
+- [ ] التأكد من كفاءة النظام
+- [ ] إصلاح أي مشاكل موجودة
+
+### الفحص
+- [ ] MahfalHeader (عنابي + ذهبي)
+- [ ] MahfalFooter
+- [ ] زر "إنشاء مناسبة جديدة"
+- [ ] Navigation links في Header
+- [ ] Auth buttons (تسجيل الدخول)
+- [ ] Sidebar navigation
+- [ ] Event cards
+- [ ] Filter buttons
+- [ ] جميع الروابط تعمل
+- [ ] جميع الأيقونات تظهر
+- [ ] Mobile responsive
+
+
+## 📋 **صفحات النظام الداخلية المطلوبة** (05 فبراير 2026)
+
+### الصفحات المطلوبة
+- [ ] صفحة الدعوات (Invitations) - إرسال واستقبال دعوات المناسبات
+- [ ] صفحة المميزات (Features) - عرض مميزات النظام والاشتراكات
+- [ ] صفحة لوحة التحكم الكاملة (Full Dashboard) - إحصائيات شاملة
+- [ ] صفحة إدارة الحجوزات (Bookings Management)
+- [ ] صفحة إدارة المدفوعات (Payments Management)
+- [ ] صفحة التقارير (Reports)
+
+### الفحص
+- [x] فحص الصفحات الموجودة في /pages ✅
+- [x] فحص routes في App.tsx ✅
+- [x] تحديد الصفحات المفقودة ✅
+
+### الإنشاء
+- [x] إنشاء صفحة الدعوات (Invitations.tsx) ✅
+- [x] إنشاء صفحة المميزات (Features.tsx) ✅
+- [x] إضافة routes في App.tsx ✅
+- [x] تطبيق MahfalHeader/Footer ✅
+
+### 🔐 قرار استراتيجي: نظام تسجيل مرن
+- [ ] إضافة جدول auth_settings في database
+- [ ] إنشاء صفحة إعدادات المصادقة في Admin
+- [ ] تعديل MahfalLogin.tsx لدعم التسجيل المباشر
+- [ ] إضافة صفحة التسجيل (Register.tsx)
+- [ ] تعديل server/routers.ts (auth procedures)
+  - [ ] إضافة register procedure
+  - [ ] إضافة login procedure (email/password)
+  - [ ] إضافة getAuthSettings procedure
+- [ ] اختبار التسجيل المباشر
+- [ ] اختبار تبديل طرق المصادقة من Admin

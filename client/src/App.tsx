@@ -36,6 +36,8 @@ import NotificationSettings from "./pages/NotificationSettings";
 import Notifications from "./pages/Notifications";
 import NotificationCenter from "./pages/NotificationCenter";
 import InvoiceView from "./pages/InvoiceView";
+import { Invitations } from "./pages/Invitations";
+import { Features } from "./pages/Features";
 import Admin from "./pages/Admin";
 import AdminMain from "./pages/admin/AdminMain";
 import AdminServices from "./pages/AdminServices";
@@ -438,6 +440,8 @@ function Router() {
       <Route path="/mahfal/events/:eventId/tasks" component={() => <ClientLayout><EventTasks /></ClientLayout>} />
       <Route path="/business" component={withPublicLayout(BusinessDashboard)} />
       <Route path="/mahfal" component={ClientPortal} />
+      <Route path="/mahfal/invitations" component={Invitations} />
+      <Route path="/mahfal/features" component={Features} />
       <Route path="/mahfal/events/new" component={CreateEvent} />
       <Route path="/mahfal/events/:id" component={withPublicLayout(EventDetail)} />
       {/* مسارات facility القديمة - توجيه إلى بوابة المورد */}
