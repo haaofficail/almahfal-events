@@ -21,6 +21,8 @@ import NeutralLayout from "@/layouts/NeutralLayout";
 import Home from "@/pages/Home";
 import MainLanding from "@/pages/MainLanding";
 import About from "@/pages/About";
+import AboutUs from "@/pages/AboutUs";
+import TermsAndConditions from "@/pages/TermsAndConditions";
 import Gallery from "@/pages/Gallery";
 import Services from "./pages/Services";
 import ServiceDetail from "./pages/ServiceDetail";
@@ -244,7 +246,8 @@ function Router() {
       
       {/* الصفحة الخارجية للمورد */}
       <Route path="/b/:slug" component={VendorPublicPage} />
-      <Route path="/about" component={withPublicLayout(About)} />
+      <Route path="/about" component={AboutUs} />
+      <Route path="/terms" component={TermsAndConditions} />
       <Route path="/gallery" component={withPublicLayout(Gallery)} />
       <Route path="/services" component={withPublicLayout(Services)} />
       <Route path="/search" component={withPublicLayout(Services)} />

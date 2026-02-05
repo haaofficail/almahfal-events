@@ -260,6 +260,12 @@ export default function MainLanding() {
                 <Link href="/nasaq">
                   <a className="block text-gray-400 hover:text-white transition-colors">نسق - للموردين</a>
                 </Link>
+                <Link href="/about">
+                  <a className="block text-gray-400 hover:text-white transition-colors">من نحن</a>
+                </Link>
+                <Link href="/terms">
+                  <a className="block text-gray-400 hover:text-white transition-colors">الشروط والأحكام</a>
+                </Link>
               </div>
             </div>
             
