@@ -19,6 +19,7 @@ import NasaqLayout from "@/layouts/NasaqLayout";
 import AdminLayout from "@/layouts/AdminLayout";
 import NeutralLayout from "@/layouts/NeutralLayout";
 import Home from "@/pages/Home";
+import MainLanding from "@/pages/MainLanding";
 import About from "@/pages/About";
 import Gallery from "@/pages/Gallery";
 import Services from "./pages/Services";
@@ -218,8 +219,13 @@ function Router() {
   // make sure to consider if you need authentication for certain routes
   return (
     <Switch>
-      {/* صفحة التوجيه الرئيسية */}
+      {/* الصفحة الرئيسية - توزيع على الأنظمة الثلاثة */}
       <Route path="/">
+        <MainLanding />
+      </Route>
+      
+      {/* صفحة التوجيه القديمة (إذا لزم) */}
+      <Route path="/portal">
         <NeutralLayout>
           <PortalSelector />
         </NeutralLayout>
