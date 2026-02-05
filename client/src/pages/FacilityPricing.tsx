@@ -155,7 +155,7 @@ export default function FacilityPricing() {
       {/* Header */}
       <header className="bg-white border-b border-border/50 sticky top-0 z-50">
         <div className="container">
-          <div className="flex items-center justify-between h-16">
+          <div className="flex items-center justify-between h-12">
             <Link href={`/facility/dashboard`}>
               <Button variant="ghost" size="sm" className="gap-2">
                 <ArrowRight className="w-4 h-4" />
@@ -168,7 +168,7 @@ export default function FacilityPricing() {
         </div>
       </header>
 
-      <div className="container py-6">
+      <div className="container py-4">
         <div className="max-w-3xl mx-auto">
           {/* التبويبات */}
           <div className="flex gap-2 mb-6 p-1 bg-muted/50 rounded-lg">

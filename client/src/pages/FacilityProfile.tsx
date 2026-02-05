@@ -143,7 +143,7 @@ export default function FacilityProfile() {
             </>
           ) : (
             <div className="w-full h-full bg-gradient-to-br from-[#8B1538]/10 to-[#8B1538]/5 flex items-center justify-center">
-              <Building2 className="w-16 h-16 text-[#8B1538]/30" />
+              <Building2 className="w-16 h-12 text-[#8B1538]/30" />
             </div>
           )}
         </section>
@@ -157,7 +157,7 @@ export default function FacilityProfile() {
                 <img 
                   src={facility.logo} 
                   alt={facility.name}
-                  className="w-14 h-14 rounded-xl object-cover border-2 border-white shadow-md flex-shrink-0"
+                  className="w-14 h-11 rounded-xl object-cover border-2 border-white shadow-md flex-shrink-0"
                 />
               )}
               
@@ -328,7 +328,7 @@ export default function FacilityProfile() {
                 {displayedServices.map((service) => (
                   <Link key={service.id} href={`/service/${service.id}`}>
                     <div className="bg-white rounded-xl shadow-sm overflow-hidden active:scale-[0.98] transition-all">
-                      <div className="h-20 relative overflow-hidden">
+                      <div className="h-16 relative overflow-hidden">
                         {service.images && service.images[0] ? (
                           <img 
                             src={service.images[0].imageUrl} 
@@ -381,7 +381,7 @@ export default function FacilityProfile() {
               )}
             </>
           ) : (
-            <div className="bg-white rounded-xl shadow-sm p-6 text-center">
+            <div className="bg-white rounded-xl shadow-sm p-4 text-center">
               <Building2 className="w-10 h-10 text-gray-300 mx-auto mb-2" />
               <p className="text-[10px] text-gray-500">لا توجد خدمات متاحة حالياً</p>
             </div>
@@ -441,7 +441,7 @@ export default function FacilityProfile() {
               ))}
             </div>
           ) : (
-            <div className="bg-white rounded-xl shadow-sm p-6 text-center">
+            <div className="bg-white rounded-xl shadow-sm p-4 text-center">
               <Star className="w-10 h-10 text-gray-300 mx-auto mb-2" />
               <p className="text-[10px] text-gray-500">لا توجد تقييمات بعد</p>
             </div>
@@ -451,7 +451,7 @@ export default function FacilityProfile() {
 
       {/* Bottom Navigation */}
       <nav className="fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-gray-200">
-        <div className="h-14 flex items-center justify-around px-2">
+        <div className="h-11 flex items-center justify-around px-2">
           <Link href="/">
             <button className="flex flex-col items-center justify-center w-14 h-full gap-0.5 text-[#999]">
               <Home className="w-5 h-5" />
@@ -506,7 +506,7 @@ function FacilityProfileSkeleton() {
       <div className="px-3 -mt-10 relative z-10">
         <div className="bg-white rounded-xl shadow-sm p-3">
           <div className="flex items-start gap-3">
-            <Skeleton className="w-14 h-14 rounded-xl" />
+            <Skeleton className="w-14 h-11 rounded-xl" />
             <div className="flex-1 space-y-1.5">
               <Skeleton className="h-4 w-24" />
               <Skeleton className="h-3 w-full" />
@@ -520,7 +520,7 @@ function FacilityProfileSkeleton() {
       <div className="px-3 py-3">
         <div className="grid grid-cols-4 gap-2">
           {[...Array(4)].map((_, i) => (
-            <Skeleton key={i} className="h-20 rounded-xl" />
+            <Skeleton key={i} className="h-16 rounded-xl" />
           ))}
         </div>
       </div>

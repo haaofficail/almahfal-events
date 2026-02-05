@@ -218,14 +218,14 @@ export default function ManageOffers() {
             </Link>
             <div className="flex items-center gap-3">
               <Sparkles className="w-8 h-8 text-purple-300" />
-              <h1 className="text-2xl font-bold text-white">إدارة العروض</h1>
+              <h1 className="text-xl font-bold text-white">إدارة العروض</h1>
             </div>
             <div className="w-20" />
           </div>
         </div>
       </header>
 
-      <main className="container mx-auto px-5 py-8">
+      <main className="container mx-auto px-5 py-5">
         {/* Facility Selector */}
         <Card className="mb-6 bg-white/95 backdrop-blur-sm border-purple-200">
           <CardHeader>
@@ -259,7 +259,7 @@ export default function ManageOffers() {
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="text-sm opacity-90 mb-1">إجمالي العروض</p>
-                      <p className="text-3xl font-bold">{offers?.length || 0}</p>
+                      <p className="text-2xl font-bold">{offers?.length || 0}</p>
                     </div>
                     <Package className="w-12 h-12 opacity-80" />
                   </div>
@@ -271,7 +271,7 @@ export default function ManageOffers() {
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="text-sm opacity-90 mb-1">العروض النشطة</p>
-                      <p className="text-3xl font-bold">{activeOffers}</p>
+                      <p className="text-2xl font-bold">{activeOffers}</p>
                     </div>
                     <CheckCircle2 className="w-12 h-12 opacity-80" />
                   </div>
@@ -283,7 +283,7 @@ export default function ManageOffers() {
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="text-sm opacity-90 mb-1">إجمالي المشاهدات</p>
-                      <p className="text-3xl font-bold">{totalViews}</p>
+                      <p className="text-2xl font-bold">{totalViews}</p>
                     </div>
                     <Eye className="w-12 h-12 opacity-80" />
                   </div>
@@ -295,7 +295,7 @@ export default function ManageOffers() {
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="text-sm opacity-90 mb-1">إجمالي المشاهدات</p>
-                      <p className="text-3xl font-bold">{totalViews}</p>
+                      <p className="text-2xl font-bold">{totalViews}</p>
                     </div>
                     <TrendingUp className="w-12 h-12 opacity-80" />
                   </div>
@@ -305,7 +305,7 @@ export default function ManageOffers() {
 
             {/* Add Button */}
             <div className="flex justify-between items-center mb-6">
-              <h2 className="text-2xl font-bold text-white">العروض الحالية</h2>
+              <h2 className="text-xl font-bold text-white">العروض الحالية</h2>
               <Button
                 onClick={() => {
                   resetForm();
@@ -319,7 +319,7 @@ export default function ManageOffers() {
             </div>
 
             {/* Offers List */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {offers?.map((offer) => (
                 <Card key={offer.id} className="bg-white/95 backdrop-blur-sm border-purple-200 hover:shadow-xl transition-all">
                   <CardHeader>
@@ -406,7 +406,7 @@ export default function ManageOffers() {
                 <div className="col-span-full">
                   <Card className="bg-white/95 backdrop-blur-sm border-purple-200">
                     <CardContent className="py-12 text-center">
-                      <Package className="w-16 h-16 text-purple-300 mx-auto mb-4" />
+                      <Package className="w-16 h-12 text-purple-300 mx-auto mb-4" />
                       <p className="text-gray-600 mb-4">لا توجد عروض حالياً</p>
                       <Button
                         onClick={() => {

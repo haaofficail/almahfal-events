@@ -214,7 +214,7 @@ export default function NasaqLanding() {
         isScrolled ? "bg-purple-900/95 backdrop-blur-md shadow-sm" : "bg-transparent"
       )}>
         <div className="max-w-6xl mx-auto px-4">
-          <div className="flex items-center justify-between h-16">
+          <div className="flex items-center justify-between h-12">
             {/* Logo - شعار نسق الرسمي */}
             <Link href="/nasaq">
               <div className="flex items-center gap-2 cursor-pointer">
@@ -227,7 +227,7 @@ export default function NasaqLanding() {
             </Link>
 
             {/* Nav Links */}
-            <nav className="hidden md:flex items-center gap-6">
+            <nav className="hidden md:flex items-center gap-4">
               <a href="#features" className="text-sm text-purple-200 hover:text-white transition-colors">المميزات</a>
               <a href="#pricing" className="text-sm text-purple-200 hover:text-white transition-colors">الباقات</a>
               <a href="#register" className="text-sm text-purple-200 hover:text-white transition-colors">التسجيل</a>
@@ -260,7 +260,7 @@ export default function NasaqLanding() {
               <Sparkles className="w-3.5 h-3.5" />
               نظام إدارة أعمال متكامل
             </div>
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4 leading-tight">
+            <h1 className="text-2xl md:text-3xl lg:text-5xl font-bold text-white mb-4 leading-tight">
               أدِر أعمالك بـ<span className="bg-gradient-to-l from-[#8B5CF6] to-[#6366F1] bg-clip-text text-transparent">ذكاء</span>
             </h1>
             <p className="text-purple-100 text-base md:text-lg max-w-xl mx-auto mb-6">
@@ -285,7 +285,7 @@ export default function NasaqLanding() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 max-w-2xl mx-auto">
             {stats.map((stat, i) => (
               <div key={i} className="bg-purple-800/20 backdrop-blur-sm rounded-xl p-3 text-center border border-purple-700/50 shadow-sm">
-                <div className="text-xl md:text-2xl font-bold text-white">
+                <div className="text-xl md:text-xl font-bold text-white">
                   {stat.value}
                 </div>
                 <div className="text-xs text-purple-200">{stat.label}</div>
@@ -301,7 +301,7 @@ export default function NasaqLanding() {
       <section className="py-12 px-4 bg-purple-900/30">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-8">
-            <h2 className="text-2xl md:text-3xl font-bold text-white mb-2">
+            <h2 className="text-xl md:text-2xl font-bold text-white mb-2">
               لكل نشاط تجاري
             </h2>
             <p className="text-purple-200 text-sm">نسق يخدم جميع أنواع الأنشطة</p>
@@ -330,7 +330,7 @@ export default function NasaqLanding() {
               <Zap className="w-3.5 h-3.5" />
               مميزات شاملة
             </div>
-            <h2 className="text-2xl md:text-3xl font-bold text-white mb-2">
+            <h2 className="text-xl md:text-2xl font-bold text-white mb-2">
               كل ما تحتاجه لإدارة أعمالك
             </h2>
             <p className="text-purple-200 text-sm max-w-lg mx-auto">
@@ -358,7 +358,7 @@ export default function NasaqLanding() {
       <section className="py-12 px-4 bg-gradient-to-b from-white to-[#FAF5FF]/30">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-8">
-            <h2 className="text-2xl md:text-3xl font-bold text-white mb-2">
+            <h2 className="text-xl md:text-2xl font-bold text-white mb-2">
               ابدأ في 4 خطوات
             </h2>
           </div>
@@ -387,7 +387,7 @@ export default function NasaqLanding() {
               <CreditCard className="w-3.5 h-3.5" />
               الباقات والأسعار
             </div>
-            <h2 className="text-2xl md:text-3xl font-bold text-white mb-2">
+            <h2 className="text-xl md:text-2xl font-bold text-white mb-2">
               اختر الباقة المناسبة
             </h2>
           </div>
@@ -413,7 +413,7 @@ export default function NasaqLanding() {
                 <div className="text-center mb-4">
                   <h3 className="text-lg font-bold text-white mb-1">{plan.name}</h3>
                   <div className="flex items-baseline justify-center gap-1">
-                    <span className="text-3xl font-bold text-white">
+                    <span className="text-2xl font-bold text-white">
                       {plan.price}
                     </span>
                     {plan.price !== "0" && <span className="text-sm text-purple-200">ر.س</span>}
@@ -460,7 +460,7 @@ export default function NasaqLanding() {
       <section className="py-12 px-4">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-8">
-            <h2 className="text-2xl md:text-3xl font-bold text-white mb-2">
+            <h2 className="text-xl md:text-2xl font-bold text-white mb-2">
               ماذا يقول عملاؤنا
             </h2>
           </div>
@@ -495,14 +495,14 @@ export default function NasaqLanding() {
       <section id="register" className="py-12 px-4 bg-purple-900/20">
         <div className="max-w-lg mx-auto">
           <div className="text-center mb-6">
-            <h2 className="text-2xl md:text-3xl font-bold text-white mb-2">
+            <h2 className="text-xl md:text-2xl font-bold text-white mb-2">
               سجّل منشأتك الآن
             </h2>
             <p className="text-sm text-purple-200">ابدأ مجاناً وطوّر أعمالك</p>
           </div>
 
           <Card className="border-0 shadow-lg rounded-2xl">
-            <CardContent className="p-6">
+            <CardContent className="p-4">
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="grid grid-cols-2 gap-3">
                   <div>
@@ -612,7 +612,7 @@ export default function NasaqLanding() {
       {/* ═══════════════════════════════════════════════════════════════════════
           Footer - الفوتر
           ═══════════════════════════════════════════════════════════════════════ */}
-      <footer className="py-8 px-4 bg-[#1C1917] text-white">
+      <footer className="py-5 px-4 bg-[#1C1917] text-white">
         <div className="max-w-6xl mx-auto">
           <div className="flex flex-col items-center gap-4">
             <div className="flex flex-col md:flex-row items-center justify-between gap-4 w-full">
@@ -620,7 +620,7 @@ export default function NasaqLanding() {
                 <img src="/nasaq-logo-white.png" alt="نَسق" className="w-9 h-9" />
                 <span className="font-bold">نَسق</span>
               </div>
-              <div className="flex items-center gap-6 text-sm text-[#A8A29E]">
+              <div className="flex items-center gap-4 text-sm text-[#A8A29E]">
                 <a href="#" className="hover:text-white transition-colors">الشروط</a>
                 <a href="#" className="hover:text-white transition-colors">الخصوصية</a>
                 <a href="#" className="hover:text-white transition-colors">الدعم</a>

@@ -70,7 +70,7 @@ export default function FacilityEmployees() {
   return (
     <div className="min-h-screen bg-gray-50" dir="rtl">
       {/* Header */}
-      <header className="bg-[#7F011A] text-white py-6">
+      <header className="bg-[#7F011A] text-white py-4">
         <div className="container">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
@@ -80,7 +80,7 @@ export default function FacilityEmployees() {
                 </Button>
               </Link>
               <div>
-                <h1 className="text-2xl font-bold">إدارة الموظفين</h1>
+                <h1 className="text-xl font-bold">إدارة الموظفين</h1>
                 <p className="text-white/80">{facility?.name}</p>
               </div>
             </div>
@@ -156,7 +156,7 @@ export default function FacilityEmployees() {
         </div>
       </header>
 
-      <main className="container py-8">
+      <main className="container py-5">
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
@@ -169,11 +169,11 @@ export default function FacilityEmployees() {
           </CardHeader>
           <CardContent>
             {isLoading ? (
-              <div className="flex justify-center py-8">
+              <div className="flex justify-center py-5">
                 <Loader2 className="h-8 w-8 animate-spin text-[#7F011A]" />
               </div>
             ) : employees?.length === 0 ? (
-              <div className="text-center py-8">
+              <div className="text-center py-5">
                 <Users className="h-12 w-12 mx-auto text-gray-400 mb-4" />
                 <p className="text-gray-600">لا يوجد موظفين حالياً</p>
                 <p className="text-sm text-gray-500">ابدأ بإضافة موظفين لمنشأتك</p>

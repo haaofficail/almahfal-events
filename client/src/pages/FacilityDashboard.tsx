@@ -24,7 +24,7 @@ export default function FacilityDashboard() {
   return (
     <div className="min-h-screen bg-gray-50" dir="rtl">
       {/* Header */}
-      <header className="bg-gradient-to-r from-[#7C3AED] to-[#5B21B6] text-white py-6">
+      <header className="bg-gradient-to-r from-[#7C3AED] to-[#5B21B6] text-white py-4">
         <div className="container">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
@@ -34,7 +34,7 @@ export default function FacilityDashboard() {
                 </Button>
               </Link>
               <div>
-                <h1 className="text-2xl font-bold">لوحة تحكم المنشأة</h1>
+                <h1 className="text-xl font-bold">لوحة تحكم المنشأة</h1>
                 <p className="text-white/80">مرحباً، {user?.name}</p>
               </div>
             </div>
@@ -48,12 +48,12 @@ export default function FacilityDashboard() {
         </div>
       </header>
 
-      <main className="container py-8">
+      <main className="container py-5">
         {facilities.length === 0 ? (
           /* No Facilities State */
           <Card className="text-center py-12">
             <CardContent>
-              <Building2 className="h-16 w-16 mx-auto text-gray-400 mb-4" />
+              <Building2 className="h-12 w-16 mx-auto text-gray-400 mb-4" />
               <h2 className="text-xl font-semibold mb-2">لا توجد منشآت</h2>
               <p className="text-gray-600 mb-6">ابدأ بإضافة منشأتك الأولى لإدارة خدماتك وحجوزاتك</p>
               <Link href="/facility/new">
@@ -92,23 +92,23 @@ export default function FacilityDashboard() {
                     </div>
                   </div>
                 </CardHeader>
-                <CardContent className="p-6">
+                <CardContent className="p-4">
                   {/* Quick Stats */}
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
                     <div className="bg-blue-50 rounded-lg p-4 text-center">
-                      <div className="text-2xl font-bold text-blue-600">0</div>
+                      <div className="text-xl font-bold text-blue-600">0</div>
                       <div className="text-sm text-gray-600">الموظفين</div>
                     </div>
                     <div className="bg-green-50 rounded-lg p-4 text-center">
-                      <div className="text-2xl font-bold text-green-600">0</div>
+                      <div className="text-xl font-bold text-green-600">0</div>
                       <div className="text-sm text-gray-600">الخدمات</div>
                     </div>
                     <div className="bg-purple-50 rounded-lg p-4 text-center">
-                      <div className="text-2xl font-bold text-purple-600">0</div>
+                      <div className="text-xl font-bold text-purple-600">0</div>
                       <div className="text-sm text-gray-600">الحجوزات</div>
                     </div>
                     <div className="bg-amber-50 rounded-lg p-4 text-center">
-                      <div className="text-2xl font-bold text-amber-600">0</div>
+                      <div className="text-xl font-bold text-amber-600">0</div>
                       <div className="text-sm text-gray-600">الفواتير</div>
                     </div>
                   </div>

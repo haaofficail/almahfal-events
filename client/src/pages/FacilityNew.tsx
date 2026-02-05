@@ -46,7 +46,7 @@ export default function FacilityNew() {
   return (
     <div className="min-h-screen bg-gray-50" dir="rtl">
       {/* Header */}
-      <header className="bg-[#7F011A] text-white py-6">
+      <header className="bg-[#7F011A] text-white py-4">
         <div className="container">
           <div className="flex items-center gap-4">
             <Link href="/facility/dashboard">
@@ -55,14 +55,14 @@ export default function FacilityNew() {
               </Button>
             </Link>
             <div>
-              <h1 className="text-2xl font-bold">إضافة منشأة جديدة</h1>
+              <h1 className="text-xl font-bold">إضافة منشأة جديدة</h1>
               <p className="text-white/80">أدخل بيانات منشأتك</p>
             </div>
           </div>
         </div>
       </header>
 
-      <main className="container py-8 max-w-2xl">
+      <main className="container py-5 max-w-2xl">
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">

@@ -88,7 +88,7 @@ export default function FacilityInvoices() {
   return (
     <div className="min-h-screen bg-gray-50" dir="rtl">
       {/* Header */}
-      <header className="bg-[#7F011A] text-white py-6">
+      <header className="bg-[#7F011A] text-white py-4">
         <div className="container">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
@@ -98,7 +98,7 @@ export default function FacilityInvoices() {
                 </Button>
               </Link>
               <div>
-                <h1 className="text-2xl font-bold">الفواتير وعروض الأسعار</h1>
+                <h1 className="text-xl font-bold">الفواتير وعروض الأسعار</h1>
                 <p className="text-white/80">{facility?.name}</p>
               </div>
             </div>
@@ -223,7 +223,7 @@ export default function FacilityInvoices() {
         </div>
       </header>
 
-      <main className="container py-8">
+      <main className="container py-5">
         {/* Stats */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
           <Card>
@@ -233,7 +233,7 @@ export default function FacilityInvoices() {
                   <DollarSign className="h-5 w-5 text-green-600" />
                 </div>
                 <div>
-                  <p className="text-2xl font-bold">0</p>
+                  <p className="text-xl font-bold">0</p>
                   <p className="text-sm text-gray-600">إجمالي المدفوع</p>
                 </div>
               </div>
@@ -246,7 +246,7 @@ export default function FacilityInvoices() {
                   <FileText className="h-5 w-5 text-yellow-600" />
                 </div>
                 <div>
-                  <p className="text-2xl font-bold">0</p>
+                  <p className="text-xl font-bold">0</p>
                   <p className="text-sm text-gray-600">قيد الانتظار</p>
                 </div>
               </div>
@@ -259,7 +259,7 @@ export default function FacilityInvoices() {
                   <Send className="h-5 w-5 text-blue-600" />
                 </div>
                 <div>
-                  <p className="text-2xl font-bold">0</p>
+                  <p className="text-xl font-bold">0</p>
                   <p className="text-sm text-gray-600">عروض مُرسلة</p>
                 </div>
               </div>
@@ -272,7 +272,7 @@ export default function FacilityInvoices() {
                   <FileText className="h-5 w-5 text-red-600" />
                 </div>
                 <div>
-                  <p className="text-2xl font-bold">0</p>
+                  <p className="text-xl font-bold">0</p>
                   <p className="text-sm text-gray-600">متأخرة</p>
                 </div>
               </div>
@@ -312,11 +312,11 @@ export default function FacilityInvoices() {
               </CardHeader>
               <CardContent>
                 {isLoading ? (
-                  <div className="flex justify-center py-8">
+                  <div className="flex justify-center py-5">
                     <Loader2 className="h-8 w-8 animate-spin text-[#7F011A]" />
                   </div>
                 ) : invoices.length === 0 ? (
-                  <div className="text-center py-8">
+                  <div className="text-center py-5">
                     <FileText className="h-12 w-12 mx-auto text-gray-400 mb-4" />
                     <p className="text-gray-600">لا توجد فواتير حالياً</p>
                     <p className="text-sm text-gray-500">ستظهر الفواتير هنا عند إتمام الحجوزات</p>
@@ -347,11 +347,11 @@ export default function FacilityInvoices() {
               </CardHeader>
               <CardContent>
                 {isLoading ? (
-                  <div className="flex justify-center py-8">
+                  <div className="flex justify-center py-5">
                     <Loader2 className="h-8 w-8 animate-spin text-[#7F011A]" />
                   </div>
                 ) : quotes.length === 0 ? (
-                  <div className="text-center py-8">
+                  <div className="text-center py-5">
                     <FileText className="h-12 w-12 mx-auto text-gray-400 mb-4" />
                     <p className="text-gray-600">لا توجد عروض أسعار حالياً</p>
                     <p className="text-sm text-gray-500">ابدأ بإنشاء عرض سعر جديد</p>

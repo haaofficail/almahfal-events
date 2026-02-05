@@ -105,7 +105,7 @@ export default function FacilityAvailability() {
   return (
     <div className="min-h-screen bg-gray-50" dir="rtl">
       {/* Header */}
-      <header className="bg-[#7F011A] text-white py-6">
+      <header className="bg-[#7F011A] text-white py-4">
         <div className="container">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
@@ -115,7 +115,7 @@ export default function FacilityAvailability() {
                 </Button>
               </Link>
               <div>
-                <h1 className="text-2xl font-bold">إدارة التوفر</h1>
+                <h1 className="text-xl font-bold">إدارة التوفر</h1>
                 <p className="text-white/80">{facility?.name}</p>
               </div>
             </div>
@@ -213,7 +213,7 @@ export default function FacilityAvailability() {
         </div>
       </header>
 
-      <main className="container py-8">
+      <main className="container py-5">
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
@@ -226,11 +226,11 @@ export default function FacilityAvailability() {
           </CardHeader>
           <CardContent>
             {isLoading ? (
-              <div className="flex justify-center py-8">
+              <div className="flex justify-center py-5">
                 <Loader2 className="h-8 w-8 animate-spin text-[#7F011A]" />
               </div>
             ) : Object.keys(groupedAvailability).length === 0 ? (
-              <div className="text-center py-8">
+              <div className="text-center py-5">
                 <Calendar className="h-12 w-12 mx-auto text-gray-400 mb-4" />
                 <p className="text-gray-600">لا توجد أوقات عمل محددة</p>
                 <p className="text-sm text-gray-500">ابدأ بإضافة أوقات العمل المتاحة</p>

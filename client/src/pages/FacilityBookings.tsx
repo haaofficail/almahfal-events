@@ -60,7 +60,7 @@ export default function FacilityBookings() {
   return (
     <div className="min-h-screen bg-gray-50" dir="rtl">
       {/* Header */}
-      <header className="bg-[#7F011A] text-white py-6">
+      <header className="bg-[#7F011A] text-white py-4">
         <div className="container">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
@@ -70,7 +70,7 @@ export default function FacilityBookings() {
                 </Button>
               </Link>
               <div>
-                <h1 className="text-2xl font-bold">إدارة الحجوزات</h1>
+                <h1 className="text-xl font-bold">إدارة الحجوزات</h1>
                 <p className="text-white/80">{facility?.name}</p>
               </div>
             </div>
@@ -78,7 +78,7 @@ export default function FacilityBookings() {
         </div>
       </header>
 
-      <main className="container py-8">
+      <main className="container py-5">
         {/* Filters */}
         <div className="flex flex-col md:flex-row gap-4 mb-6">
           <div className="relative flex-1 max-w-md">
@@ -113,7 +113,7 @@ export default function FacilityBookings() {
                   <Clock className="h-5 w-5 text-yellow-600" />
                 </div>
                 <div>
-                  <p className="text-2xl font-bold">0</p>
+                  <p className="text-xl font-bold">0</p>
                   <p className="text-sm text-gray-600">قيد الانتظار</p>
                 </div>
               </div>
@@ -126,7 +126,7 @@ export default function FacilityBookings() {
                   <CheckCircle className="h-5 w-5 text-blue-600" />
                 </div>
                 <div>
-                  <p className="text-2xl font-bold">0</p>
+                  <p className="text-xl font-bold">0</p>
                   <p className="text-sm text-gray-600">مؤكد</p>
                 </div>
               </div>
@@ -139,7 +139,7 @@ export default function FacilityBookings() {
                   <CheckCircle className="h-5 w-5 text-green-600" />
                 </div>
                 <div>
-                  <p className="text-2xl font-bold">0</p>
+                  <p className="text-xl font-bold">0</p>
                   <p className="text-sm text-gray-600">مكتمل</p>
                 </div>
               </div>
@@ -152,7 +152,7 @@ export default function FacilityBookings() {
                   <XCircle className="h-5 w-5 text-red-600" />
                 </div>
                 <div>
-                  <p className="text-2xl font-bold">0</p>
+                  <p className="text-xl font-bold">0</p>
                   <p className="text-sm text-gray-600">ملغي</p>
                 </div>
               </div>
@@ -172,11 +172,11 @@ export default function FacilityBookings() {
           </CardHeader>
           <CardContent>
             {isLoading ? (
-              <div className="flex justify-center py-8">
+              <div className="flex justify-center py-5">
                 <Loader2 className="h-8 w-8 animate-spin text-[#7F011A]" />
               </div>
             ) : bookings.length === 0 ? (
-              <div className="text-center py-8">
+              <div className="text-center py-5">
                 <Calendar className="h-12 w-12 mx-auto text-gray-400 mb-4" />
                 <p className="text-gray-600">لا توجد حجوزات حالياً</p>
                 <p className="text-sm text-gray-500">ستظهر الحجوزات هنا عندما يحجز العملاء خدماتك</p>

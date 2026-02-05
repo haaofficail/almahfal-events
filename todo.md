@@ -303,3 +303,18 @@
 - [x] الحفاظ على التصميم العنابي + الذهبي ✅
 
 ---
+
+
+## 🚀 **المهمة الجديدة** (05 فبراير 2026)
+
+### تطبيق Compact Layout على كيان نسق ✅ (مكتمل)
+**السبب:** منح الموردين إحساساً بالسيطرة والتحكم مثل محفل
+- [x] تحديد جميع صفحات نسق (14 صفحة) ✅
+- [x] تطبيق Compact Layout على FacilityDashboard ✅
+- [x] تطبيق Compact Layout على ManageOffers ✅
+- [x] تطبيق Compact Layout على NasaqLanding ✅
+- [x] تطبيق Compact Layout على جميع صفحات Facility (12 صفحة) ✅
+- [x] الحفاظ على التصميم البنفسجي (#7C3AED) ✅
+- [x] تصغير Header (h-16 → h-12, h-14 → h-11, h-20 → h-16) ✅
+- [x] تصغير spacing (p-8 → p-5, gap-8 → gap-5, py-8 → py-5) ✅
+- [x] تصغير النصوص (text-3xl → text-2xl, text-2xl → text-xl) ✅
