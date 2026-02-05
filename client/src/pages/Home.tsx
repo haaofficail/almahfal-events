@@ -349,6 +349,87 @@ export default function Home() {
                         <strong className="text-[#EC4899]">مثال سريع:</strong> محمد تلقى تذكير قبل موعد القسط بـ <strong>3 أيام</strong> عبر إشعار + إيميل + SMS، فدفع في الوقت وتجنب أي غرامات
                       </p>
                     </div>
+                    
+                    {/* Mockup: شكل التنبيه + الموقت + رسالة المورد */}
+                    <div className="space-y-4 mb-4">
+                      {/* تنبيه العميل */}
+                      <div className="relative rounded-xl overflow-hidden border-2 border-[#EC4899]/20 shadow-lg">
+                        <div className="bg-gradient-to-br from-slate-50 to-white p-5">
+                          <div className="flex items-start gap-3">
+                            <div className="w-12 h-12 rounded-full bg-[#EC4899] flex items-center justify-center flex-shrink-0">
+                              <Clock className="w-6 h-6 text-white" />
+                            </div>
+                            <div className="flex-1">
+                              <div className="flex items-center justify-between mb-2">
+                                <span className="text-sm font-bold text-slate-900">تذكير: موعد القسط الثاني</span>
+                                <span className="text-xs text-slate-500">قبل 3 أيام</span>
+                              </div>
+                              <p className="text-xs text-slate-600 mb-3">طلب #1234 - قاعة أفراح الفخامة<br/>موعد الدفع: 15 يناير 2026</p>
+                              <div className="flex gap-2">
+                                <span className="text-[9px] px-2 py-1 rounded-full bg-blue-100 text-blue-700 font-semibold">📧 إيميل</span>
+                                <span className="text-[9px] px-2 py-1 rounded-full bg-green-100 text-green-700 font-semibold">📱 SMS</span>
+                                <span className="text-[9px] px-2 py-1 rounded-full bg-purple-100 text-purple-700 font-semibold">🔔 إشعار</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="absolute top-2 left-2 bg-[#EC4899] text-white text-[9px] px-2 py-1 rounded-full font-semibold">
+                          تنبيه للعميل
+                        </div>
+                      </div>
+                      
+                      {/* رسالة للمورد */}
+                      <div className="relative rounded-xl overflow-hidden border-2 border-orange-500/20 shadow-lg">
+                        <div className="bg-gradient-to-br from-orange-50 to-white p-5">
+                          <div className="flex items-start gap-3">
+                            <div className="w-12 h-12 rounded-full bg-orange-500 flex items-center justify-center flex-shrink-0">
+                              <Briefcase className="w-6 h-6 text-white" />
+                            </div>
+                            <div className="flex-1">
+                              <div className="flex items-center justify-between mb-2">
+                                <span className="text-sm font-bold text-slate-900">تنبيه: المناسبة بكرة!</span>
+                                <span className="text-xs text-orange-600 font-semibold">⏰ عاجل</span>
+                              </div>
+                              <p className="text-xs text-slate-600 mb-2">طلب #1234 - فرح أحمد وسارة<br/>الموعد: غداً الساعة 6 مساءً</p>
+                              <div className="bg-orange-100 rounded-lg p-2 text-[10px] text-orange-800">
+                                <strong>مطلوب:</strong> تجهيز القاعة + الزينة + الكوشة
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="absolute top-2 left-2 bg-orange-500 text-white text-[9px] px-2 py-1 rounded-full font-semibold">
+                          تنبيه للمورد
+                        </div>
+                      </div>
+                      
+                      {/* الموقت */}
+                      <div className="relative rounded-xl overflow-hidden border-2 border-red-500/20 shadow-lg">
+                        <div className="bg-gradient-to-br from-red-50 to-white p-5 text-center">
+                          <div className="text-xs text-slate-600 mb-2">الوقت المتبقي للمناسبة</div>
+                          <div className="flex items-center justify-center gap-3 mb-2">
+                            <div className="text-center">
+                              <div className="text-2xl font-bold text-red-600">23</div>
+                              <div className="text-[9px] text-slate-500">ساعة</div>
+                            </div>
+                            <div className="text-2xl font-bold text-red-600">:</div>
+                            <div className="text-center">
+                              <div className="text-2xl font-bold text-red-600">45</div>
+                              <div className="text-[9px] text-slate-500">دقيقة</div>
+                            </div>
+                            <div className="text-2xl font-bold text-red-600">:</div>
+                            <div className="text-center">
+                              <div className="text-2xl font-bold text-red-600">12</div>
+                              <div className="text-[9px] text-slate-500">ثانية</div>
+                            </div>
+                          </div>
+                          <div className="text-[10px] text-slate-600">طلب #1234 - فرح أحمد وسارة</div>
+                        </div>
+                        <div className="absolute top-2 left-2 bg-red-500 text-white text-[9px] px-2 py-1 rounded-full font-semibold">
+                          عداد تنازلي
+                        </div>
+                      </div>
+                    </div>
+                    
                     <div className="space-y-3">
                       <div className="flex items-start gap-3 text-sm text-slate-600">
                         <CheckCircle className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
