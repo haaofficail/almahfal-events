@@ -331,7 +331,7 @@ export default function PlanEvent() {
         </div>
       </header>
 
-      <main className="px-5 py-6 pb-32">
+      <main className="px-5 py-4 pb-32">
         {/* المرحلة 1: اختيار القالب */}
         {currentStep === 1 && (
           <div>
@@ -352,7 +352,7 @@ export default function PlanEvent() {
                     onClick={() => handleSelectTemplate(template.id)}
                     className="group relative bg-gradient-to-br from-slate-800/50 to-slate-900/50 backdrop-blur-sm rounded-2xl p-5 border border-slate-700/50 hover:border-[#8B1538]/50 transition-all duration-300 hover:shadow-lg hover:shadow-[#8B1538]/20"
                   >
-                    <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-[#8B1538] to-[#D4AF37] flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform">
+                    <div className="w-14 h-11 rounded-xl bg-gradient-to-br from-[#8B1538] to-[#D4AF37] flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform">
                       <Icon className="w-7 h-7 text-white" />
                     </div>
                     <h3 className="font-bold text-white text-sm text-center">{template.name}</h3>
@@ -367,7 +367,7 @@ export default function PlanEvent() {
         {currentStep === 2 && selectedTemplate && (
           <div className="space-y-6">
             {/* عدد الضيوف */}
-            <div className="bg-gradient-to-br from-slate-800/50 to-slate-900/50 backdrop-blur-sm rounded-2xl p-6 border border-slate-700/50">
+            <div className="bg-gradient-to-br from-slate-800/50 to-slate-900/50 backdrop-blur-sm rounded-2xl p-4 border border-slate-700/50">
               <div className="flex items-center gap-3 mb-5">
                 <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#8B1538] to-[#D4AF37] flex items-center justify-center">
                   <Users className="w-6 h-6 text-white" />
@@ -407,7 +407,7 @@ export default function PlanEvent() {
             </div>
 
             {/* مستوى الخدمة */}
-            <div className="bg-gradient-to-br from-slate-800/50 to-slate-900/50 backdrop-blur-sm rounded-2xl p-6 border border-slate-700/50">
+            <div className="bg-gradient-to-br from-slate-800/50 to-slate-900/50 backdrop-blur-sm rounded-2xl p-4 border border-slate-700/50">
               <div className="flex items-center gap-3 mb-5">
                 <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#8B1538] to-[#D4AF37] flex items-center justify-center">
                   <Sparkles className="w-6 h-6 text-white" />
@@ -438,7 +438,7 @@ export default function PlanEvent() {
             </div>
 
             {/* المهام */}
-            <div className="bg-gradient-to-br from-slate-800/50 to-slate-900/50 backdrop-blur-sm rounded-2xl p-6 border border-slate-700/50">
+            <div className="bg-gradient-to-br from-slate-800/50 to-slate-900/50 backdrop-blur-sm rounded-2xl p-4 border border-slate-700/50">
               <div className="flex items-center justify-between mb-5">
                 <div className="flex items-center gap-3">
                   <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#8B1538] to-[#D4AF37] flex items-center justify-center">
@@ -501,7 +501,7 @@ export default function PlanEvent() {
 
             {/* الاقتراحات الذكية */}
             {suggestions.length > 0 && (
-              <div className="bg-gradient-to-br from-amber-500/10 to-orange-500/10 backdrop-blur-sm rounded-2xl p-6 border border-amber-500/20">
+              <div className="bg-gradient-to-br from-amber-500/10 to-orange-500/10 backdrop-blur-sm rounded-2xl p-4 border border-amber-500/20">
                 <div className="flex items-center gap-3 mb-4">
                   <Lightbulb className="w-6 h-6 text-amber-400" />
                   <h3 className="font-bold text-white">اقتراحات ذكية</h3>
@@ -553,7 +553,7 @@ export default function PlanEvent() {
           <Button
             onClick={handleCreate}
             disabled={createEvent.isPending || !selectedTemplateId}
-            className="px-8 py-6 rounded-full bg-gradient-to-r from-[#8B1538] to-[#D4AF37] text-white font-bold hover:opacity-90 disabled:opacity-50 shadow-lg shadow-[#8B1538]/30"
+            className="px-8 py-4 rounded-full bg-gradient-to-r from-[#8B1538] to-[#D4AF37] text-white font-bold hover:opacity-90 disabled:opacity-50 shadow-lg shadow-[#8B1538]/30"
           >
             {createEvent.isPending ? "جاري الإنشاء..." : "ابدأ التخطيط"}
           </Button>

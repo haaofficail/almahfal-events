@@ -132,7 +132,7 @@ export default function ClientDashboard() {
         
         {/* التنقل العلوي بدوائر */}
         <div className="px-5 pb-4">
-          <div className="flex items-center justify-center gap-6">
+          <div className="flex items-center justify-center gap-4">
             <Link href="/">
               <div className="flex flex-col items-center gap-1.5 group">
                 <div className="w-12 h-12 rounded-full bg-[#F5F5F5] flex items-center justify-center group-hover:bg-[#8B1538]/10 transition-colors">
@@ -154,7 +154,7 @@ export default function ClientDashboard() {
             {/* زر إضافة مناسبة */}
             <Link href="/plan">
               <div className="flex flex-col items-center gap-1.5">
-                <div className="w-14 h-14 rounded-full bg-[#8B1538] flex items-center justify-center shadow-lg shadow-[#8B1538]/30 hover:shadow-[#8B1538]/50 hover:scale-105 transition-all">
+                <div className="w-14 h-11 rounded-full bg-[#8B1538] flex items-center justify-center shadow-lg shadow-[#8B1538]/30 hover:shadow-[#8B1538]/50 hover:scale-105 transition-all">
                   <Plus className="w-7 h-7 text-white" />
                 </div>
                 <span className="text-xs text-[#8B1538] font-medium">جديد</span>
@@ -180,10 +180,10 @@ export default function ClientDashboard() {
         </div>
       </header>
 
-      <div className="px-5 py-6">
+      <div className="px-5 py-4">
         {/* زر إنشاء مناسبة جديدة */}
         <Link href="/plan">
-          <Button className="w-full py-6 mb-6 rounded-2xl text-lg gap-2 bg-[#8B1538] hover:bg-[#6D102C] shadow-lg shadow-[#8B1538]/20" size="lg">
+          <Button className="w-full py-4 mb-6 rounded-2xl text-lg gap-2 bg-[#8B1538] hover:bg-[#6D102C] shadow-lg shadow-[#8B1538]/20" size="lg">
             <Plus className="w-5 h-5" />
             مناسبة جديدة
           </Button>
@@ -287,7 +287,7 @@ export default function ClientDashboard() {
                         <div className="flex items-center gap-4">
                           {/* دائرة التقدم */}
                           <div className={`
-                            w-14 h-14 rounded-full flex items-center justify-center
+                            w-14 h-11 rounded-full flex items-center justify-center
                             ${colors.bg}
                           `}>
                             {progress === 100 ? (
@@ -312,7 +312,7 @@ export default function ClientDashboard() {
                             <div className="text-left">
                               {daysLeft > 0 ? (
                                 <>
-                                  <p className="text-2xl font-bold text-[#8B1538]">{toArabicNumber(daysLeft)}</p>
+                                  <p className="text-xl font-bold text-[#8B1538]">{toArabicNumber(daysLeft)}</p>
                                   <p className="text-xs text-[#999]">يوم متبقي</p>
                                 </>
                               ) : daysLeft === 0 ? (

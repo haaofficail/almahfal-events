@@ -102,7 +102,7 @@ export default function Marketplace() {
                 <Bell className="w-4 h-4 text-[#666]" />
               </div>
               {notificationsCount > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 min-w-4 h-4 px-1 bg-[#8B1538] rounded-full text-white text-[10px] flex items-center justify-center font-bold">
+                <span className="absolute -top-0.5 -right-0.5 min-w-4 h-4 px-1 bg-[#3B82F6] rounded-full text-white text-[10px] flex items-center justify-center font-bold">
                   {notificationsCount > 99 ? '99+' : notificationsCount}
                 </span>
               )}
@@ -120,7 +120,7 @@ export default function Marketplace() {
             placeholder="ابحث عن منشأة أو خدمة..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pr-9 pl-3 py-2 h-9 text-xs rounded-lg border-0 bg-[#F5F5F5] focus:ring-1 focus:ring-[#8B1538]/20"
+            className="w-full pr-9 pl-3 py-2 h-9 text-xs rounded-lg border-0 bg-[#F5F5F5] focus:ring-1 focus:ring-[#3B82F6]/20"
           />
         </div>
       </section>
@@ -133,7 +133,7 @@ export default function Marketplace() {
               onClick={() => setSelectedCategory(undefined)}
               className={`flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[10px] font-medium whitespace-nowrap transition-all ${
                 !selectedCategory
-                  ? "bg-[#8B1538] text-white"
+                  ? "bg-[#3B82F6] text-white"
                   : "bg-[#F5F5F5] text-[#666]"
               }`}
             >
@@ -149,7 +149,7 @@ export default function Marketplace() {
                   onClick={() => setSelectedCategory(category.id)}
                   className={`flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[10px] font-medium whitespace-nowrap transition-all ${
                     isSelected
-                      ? "bg-[#8B1538] text-white"
+                      ? "bg-[#3B82F6] text-white"
                       : "bg-[#F5F5F5] text-[#666]"
                   }`}
                 >
@@ -168,7 +168,7 @@ export default function Marketplace() {
           <div className="flex items-center gap-1.5">
             <Select value={selectedCity} onValueChange={setSelectedCity}>
               <SelectTrigger className="w-[100px] h-8 bg-white border-0 shadow-sm rounded-lg text-[10px]">
-                <MapPin className="w-3 h-3 ml-1 text-[#8B1538]" />
+                <MapPin className="w-3 h-3 ml-1 text-[#3B82F6]" />
                 <SelectValue placeholder="المدينة" />
               </SelectTrigger>
               <SelectContent>
@@ -184,7 +184,7 @@ export default function Marketplace() {
                 variant="ghost" 
                 size="sm" 
                 onClick={clearFilters} 
-                className="text-[#8B1538] h-8 text-[10px] px-2"
+                className="text-[#3B82F6] h-8 text-[10px] px-2"
               >
                 <X className="w-3 h-3 ml-0.5" />
                 مسح
@@ -246,15 +246,15 @@ export default function Marketplace() {
         
         {/* CTA Section مضغوط */}
         <section className="mt-6 py-6 bg-white rounded-xl shadow-sm text-center">
-          <div className="w-10 h-10 rounded-full bg-[#8B1538]/10 flex items-center justify-center mx-auto mb-2">
-            <Building2 className="w-5 h-5 text-[#8B1538]" />
+          <div className="w-10 h-10 rounded-full bg-[#3B82F6]/10 flex items-center justify-center mx-auto mb-2">
+            <Building2 className="w-5 h-5 text-[#3B82F6]" />
           </div>
           <h3 className="text-sm font-bold text-[#1A1A1A] mb-1">هل أنت مقدم خدمة؟</h3>
           <p className="text-[10px] text-[#666] mb-3 px-4">
             انضم إلى محفل واعرض خدماتك لآلاف العملاء
           </p>
           <Link href="/provider/register">
-            <Button className="bg-[#8B1538] hover:bg-[#6d1029] text-white h-9 text-xs px-6 rounded-lg">
+            <Button className="bg-[#3B82F6] hover:bg-[#6d1029] text-white h-9 text-xs px-6 rounded-lg">
               سجل كمقدم خدمة
             </Button>
           </Link>
@@ -271,13 +271,13 @@ export default function Marketplace() {
             </button>
           </Link>
           <Link href="/marketplace">
-            <button className="flex flex-col items-center justify-center w-14 h-full gap-0.5 text-[#8B1538]">
+            <button className="flex flex-col items-center justify-center w-14 h-full gap-0.5 text-[#3B82F6]">
               <Store className="w-5 h-5" />
               <span className="text-[10px] font-medium">السوق</span>
             </button>
           </Link>
           <Link href="/plan">
-            <button className="w-12 h-12 -mt-4 rounded-full bg-[#8B1538] flex items-center justify-center shadow-lg active:scale-95 transition-transform">
+            <button className="w-12 h-12 -mt-4 rounded-full bg-[#3B82F6] flex items-center justify-center shadow-lg active:scale-95 transition-transform">
               <Plus className="w-6 h-6 text-white" />
             </button>
           </Link>
@@ -331,8 +331,8 @@ function FacilityCard({ facility, featured }: FacilityCardProps) {
               className="w-full h-full object-cover"
             />
           ) : (
-            <div className="w-full h-full bg-gradient-to-br from-[#8B1538]/10 to-[#8B1538]/5 flex items-center justify-center">
-              <Building2 className="w-8 h-8 text-[#8B1538]/30" />
+            <div className="w-full h-full bg-gradient-to-br from-[#3B82F6]/10 to-[#3B82F6]/5 flex items-center justify-center">
+              <Building2 className="w-8 h-8 text-[#3B82F6]/30" />
             </div>
           )}
           
