@@ -286,6 +286,7 @@ export const notifications = mysqlTable("notifications", {
   type: mysqlEnum("type", [
     "booking_created", "booking_confirmed", "booking_cancelled", "booking_reminder",
     "payment_success", "payment_failed", "payment_refund",
+    "payment_proof_uploaded", "payment_verified", "payment_rejected",
     "review_request", "review_reply",
     "promotion", "announcement", "system", "custom"
   ]).notNull(),
@@ -5169,3 +5170,201 @@ export type PushNotificationLog = typeof pushNotificationsLog.$inferSelect;
 export type InsertPushNotificationLog = typeof pushNotificationsLog.$inferInsert;
 
 
+/**
+ * ═══════════════════════════════════════════════════════════════════════════════
+ * نظام الدفع المرن خارج المنصة مع التوثيق
+ * ═══════════════════════════════════════════════════════════════════════════════
+ */
+
+/**
+ * Payment Agreements - اتفاقيات الدفع الموثقة
+ * يوثق الاتفاق بين العميل ومقدم الخدمة على طريقة الدفع والشروط
+ */
+export const paymentAgreements = mysqlTable("payment_agreements", {
+  id: int("id").autoincrement().primaryKey(),
+  
+  // الأطراف
+  bookingId: int("booking_id").notNull(), // الحجز المرتبط
+  customerId: int("customer_id").notNull(), // العميل
+  vendorId: int("vendor_id").notNull(), // مقدم الخدمة
+  facilityId: int("facility_id").notNull(), // المنشأة
+  
+  // تفاصيل الدفع
+  totalAmount: decimal("total_amount", { precision: 10, scale: 2 }).notNull(), // المبلغ الإجمالي
+  paidAmount: decimal("paid_amount", { precision: 10, scale: 2 }).default("0.00").notNull(), // المبلغ المدفوع
+  remainingAmount: decimal("remaining_amount", { precision: 10, scale: 2 }).notNull(), // المبلغ المتبقي
+  
+  // طريقة الدفع
+  paymentMethod: mysqlEnum("payment_method", [
+    "cash",           // نقدي
+    "bank_transfer",  // تحويل بنكي
+    "installments",   // أقساط
+    "check",          // شيك
+    "deferred",       // آجل
+    "mixed"           // مختلط (عدة طرق)
+  ]).notNull(),
+  
+  // حالة الدفع
+  status: mysqlEnum("status", [
+    "pending",        // معلق
+    "partial",        // مدفوع جزئياً
+    "completed",      // مكتمل
+    "disputed",       // متنازع عليه
+    "cancelled"       // ملغي
+  ]).default("pending").notNull(),
+  
+  // تفاصيل الأقساط (إذا كانت الطريقة installments)
+  installmentsCount: int("installments_count"), // عدد الأقساط
+  installmentAmount: decimal("installment_amount", { precision: 10, scale: 2 }), // قيمة القسط
+  installmentFrequency: mysqlEnum("installment_frequency", ["weekly", "monthly", "custom"]), // دورية القسط
+  
+  // الشروط والملاحظات
+  terms: text("terms"), // شروط الدفع
+  notes: text("notes"), // ملاحظات إضافية
+  vendorNotes: text("vendor_notes"), // ملاحظات مقدم الخدمة (خاصة)
+  
+  // التوقيع الرقمي
+  customerAgreedAt: timestamp("customer_agreed_at"), // متى وافق العميل
+  vendorAgreedAt: timestamp("vendor_agreed_at"), // متى وافق مقدم الخدمة
+  agreementHash: varchar("agreement_hash", { length: 64 }), // hash للتوثيق
+  
+  // تواريخ مهمة
+  dueDate: timestamp("due_date"), // موعد الاستحقاق النهائي
+  completedAt: timestamp("completed_at"), // متى اكتمل الدفع
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+
+export type PaymentAgreement = typeof paymentAgreements.$inferSelect;
+export type InsertPaymentAgreement = typeof paymentAgreements.$inferInsert;
+
+/**
+ * Agreement Installments - أقساط الاتفاقية
+ * جدول الأقساط المرتبطة باتفاقية دفع مرنة
+ */
+export const agreementInstallments = mysqlTable("agreement_installments", {
+  id: int("id").autoincrement().primaryKey(),
+  
+  agreementId: int("agreement_id").notNull(), // الاتفاقية المرتبطة
+  
+  // تفاصيل القسط
+  installmentNumber: int("installment_number").notNull(), // رقم القسط (1، 2، 3...)
+  amount: decimal("amount", { precision: 10, scale: 2 }).notNull(), // قيمة القسط
+  dueDate: timestamp("due_date").notNull(), // موعد الاستحقاق
+  
+  // حالة القسط
+  status: mysqlEnum("status", [
+    "pending",    // معلق
+    "paid",       // مدفوع
+    "overdue",    // متأخر
+    "waived"      // معفى
+  ]).default("pending").notNull(),
+  
+  // تفاصيل الدفع
+  paidAmount: decimal("paid_amount", { precision: 10, scale: 2 }).default("0.00"),
+  paidAt: timestamp("paid_at"), // متى تم الدفع
+  paymentMethod: varchar("payment_method", { length: 50 }), // طريقة دفع هذا القسط
+  
+  // الإثباتات
+  proofId: int("proof_id"), // ربط بإثبات الدفع
+  
+  notes: text("notes"),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+
+export type AgreementInstallment = typeof agreementInstallments.$inferSelect;
+export type InsertAgreementInstallment = typeof agreementInstallments.$inferInsert;
+
+/**
+ * Payment Proofs - إثباتات الدفع
+ * صور الإيصالات، لقطات التحويل، الشيكات، إلخ
+ */
+export const paymentProofs = mysqlTable("payment_proofs", {
+  id: int("id").autoincrement().primaryKey(),
+  
+  agreementId: int("agreement_id").notNull(), // الاتفاقية المرتبطة
+  installmentId: int("installment_id"), // القسط المرتبط (null = دفعة كاملة)
+  
+  // من رفع الإثبات
+  uploadedBy: int("uploaded_by").notNull(), // userId
+  uploaderRole: mysqlEnum("uploader_role", ["customer", "vendor"]).notNull(),
+  
+  // تفاصيل الإثبات
+  type: mysqlEnum("type", [
+    "receipt",        // إيصال
+    "transfer_proof", // إثبات تحويل
+    "check_image",    // صورة شيك
+    "invoice",        // فاتورة
+    "other"           // أخرى
+  ]).notNull(),
+  
+  fileUrl: text("file_url").notNull(), // رابط الملف (S3)
+  fileKey: varchar("file_key", { length: 255 }).notNull(), // مفتاح الملف في S3
+  fileName: varchar("file_name", { length: 255 }),
+  fileSize: int("file_size"), // بالبايت
+  mimeType: varchar("mime_type", { length: 100 }),
+  
+  // المبلغ المثبت
+  amount: decimal("amount", { precision: 10, scale: 2 }), // المبلغ في هذا الإثبات
+  paymentDate: timestamp("payment_date"), // تاريخ الدفع المذكور في الإثبات
+  
+  // الحالة
+  status: mysqlEnum("status", [
+    "pending",    // معلق (لم يراجع بعد)
+    "verified",   // موثق (راجعه مقدم الخدمة)
+    "rejected"    // مرفوض
+  ]).default("pending").notNull(),
+  
+  verifiedBy: int("verified_by"), // من راجعه
+  verifiedAt: timestamp("verified_at"),
+  rejectionReason: text("rejection_reason"),
+  
+  notes: text("notes"), // ملاحظات من المرسل
+  vendorNotes: text("vendor_notes"), // ملاحظات مقدم الخدمة
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+
+export type PaymentProof = typeof paymentProofs.$inferSelect;
+export type InsertPaymentProof = typeof paymentProofs.$inferInsert;
+
+/**
+ * Payment Timeline - سجل أحداث الدفع
+ * يسجل كل حدث يحصل على الاتفاقية (دفعة، رفع إثبات، تأكيد، إلخ)
+ */
+export const paymentTimeline = mysqlTable("payment_timeline", {
+  id: int("id").autoincrement().primaryKey(),
+  
+  agreementId: int("agreement_id").notNull(),
+  
+  // نوع الحدث
+  eventType: mysqlEnum("event_type", [
+    "agreement_created",      // إنشاء الاتفاقية
+    "proof_uploaded",         // رفع إثبات
+    "proof_verified",         // توثيق إثبات
+    "proof_rejected",         // رفض إثبات
+    "installment_paid",       // دفع قسط
+    "payment_completed",      // اكتمال الدفع
+    "dispute_opened",         // فتح نزاع
+    "dispute_resolved",       // حل نزاع
+    "agreement_cancelled"     // إلغاء الاتفاقية
+  ]).notNull(),
+  
+  // من قام بالحدث
+  actorId: int("actor_id"), // userId (null = النظام)
+  actorRole: mysqlEnum("actor_role", ["customer", "vendor", "admin", "system"]),
+  
+  // تفاصيل الحدث
+  amount: decimal("amount", { precision: 10, scale: 2 }), // المبلغ المتعلق بالحدث
+  description: text("description"), // وصف الحدث
+  metadata: json("metadata"), // بيانات إضافية (proofId, installmentId, etc.)
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export type PaymentTimelineEvent = typeof paymentTimeline.$inferSelect;
+export type InsertPaymentTimelineEvent = typeof paymentTimeline.$inferInsert;

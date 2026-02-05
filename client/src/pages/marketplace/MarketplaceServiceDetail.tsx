@@ -11,7 +11,7 @@ export default function MarketplaceServiceDetail() {
   const facilityId = params?.id ? parseInt(params.id) : 0;
   const [selectedImage, setSelectedImage] = useState(0);
 
-  const { data: facility, isLoading } = trpc.facilities.getById.useQuery({ facilityId: Number(id) });
+  const { data: facility, isLoading } = trpc.facilities.getById.useQuery({ facilityId: Number(facilityId) });
 
   if (isLoading) {
     return <DetailSkeleton />;

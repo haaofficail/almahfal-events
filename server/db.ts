@@ -10,7 +10,11 @@ import {
   payments, InsertPayment,
   notifications, InsertNotification,
   subscriptionPlans,
-  userSubscriptions
+  userSubscriptions,
+  paymentAgreements,
+  agreementInstallments,
+  paymentProofs,
+  paymentTimeline
 } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
@@ -956,4 +960,362 @@ export async function getUserSubscription(userId: number) {
     isActive: isActive && !isExpired,
     isExpired,
   };
+}
+
+/**
+ * ═══════════════════════════════════════════════════════════════════════════════
+ * Payment Agreements - نظام الدفع المرن خارج المنصة
+ * ═══════════════════════════════════════════════════════════════════════════════
+ */
+
+/**
+ * إنشاء اتفاقية دفع موثقة
+ */
+export async function createPaymentAgreement(data: {
+  bookingId: number;
+  customerId: number;
+  vendorId: number;
+  facilityId: number;
+  totalAmount: string;
+  paidAmount: string;
+  remainingAmount: string;
+  paymentMethod: "cash" | "bank_transfer" | "installments" | "check" | "deferred" | "mixed";
+  status: "pending" | "partial" | "completed" | "disputed" | "cancelled";
+  installmentsCount?: number;
+  installmentAmount?: string;
+  installmentFrequency?: "weekly" | "monthly" | "custom";
+  terms?: string;
+  notes?: string;
+  dueDate?: Date;
+  customerAgreedAt?: Date;
+  agreementHash: string;
+}) {
+  const dbConn = await getDb();
+  if (!dbConn) throw new Error("Database not available");
+
+  const [result] = await dbConn.insert(paymentAgreements).values(data);
+  
+  return {
+    id: (result as any).insertId,
+    ...data,
+  };
+}
+
+/**
+ * جلب اتفاقية دفع بالـ ID
+ */
+export async function getPaymentAgreementById(agreementId: number) {
+  const dbConn = await getDb();
+  if (!dbConn) throw new Error("Database not available");
+
+  const [agreement] = await dbConn
+    .select()
+    .from(paymentAgreements)
+    .where(eq(paymentAgreements.id, agreementId))
+    .limit(1);
+
+  return agreement;
+}
+
+/**
+ * جلب اتفاقيات الدفع الخاصة بالعميل
+ */
+export async function getCustomerPaymentAgreements(
+  customerId: number,
+  options: {
+    status?: "pending" | "partial" | "completed" | "disputed" | "cancelled";
+    limit?: number;
+    offset?: number;
+  } = {}
+) {
+  const dbConn = await getDb();
+  if (!dbConn) throw new Error("Database not available");
+
+  let query = dbConn
+    .select()
+    .from(paymentAgreements)
+    .where(eq(paymentAgreements.customerId, customerId));
+
+  if (options.status) {
+    query = query.where(eq(paymentAgreements.status, options.status));
+  }
+
+  const agreements = await query
+    .limit(options.limit || 20)
+    .offset(options.offset || 0)
+    .orderBy(desc(paymentAgreements.createdAt));
+
+  return agreements;
+}
+
+/**
+ * جلب اتفاقيات الدفع الخاصة بمقدم الخدمة
+ */
+export async function getVendorPaymentAgreements(
+  vendorId: number,
+  options: {
+    facilityId?: number;
+    status?: "pending" | "partial" | "completed" | "disputed" | "cancelled";
+    limit?: number;
+    offset?: number;
+  } = {}
+) {
+  const dbConn = await getDb();
+  if (!dbConn) throw new Error("Database not available");
+
+  let query = dbConn
+    .select()
+    .from(paymentAgreements)
+    .where(eq(paymentAgreements.vendorId, vendorId));
+
+  if (options.facilityId) {
+    query = query.where(eq(paymentAgreements.facilityId, options.facilityId));
+  }
+
+  if (options.status) {
+    query = query.where(eq(paymentAgreements.status, options.status));
+  }
+
+  const agreements = await query
+    .limit(options.limit || 20)
+    .offset(options.offset || 0)
+    .orderBy(desc(paymentAgreements.createdAt));
+
+  return agreements;
+}
+
+/**
+ * تحديث اتفاقية دفع
+ */
+export async function updatePaymentAgreement(
+  agreementId: number,
+  data: {
+    paidAmount?: string;
+    remainingAmount?: string;
+    status?: "pending" | "partial" | "completed" | "disputed" | "cancelled";
+    completedAt?: Date;
+    vendorAgreedAt?: Date;
+    vendorNotes?: string;
+  }
+) {
+  const dbConn = await getDb();
+  if (!dbConn) throw new Error("Database not available");
+
+  await dbConn
+    .update(paymentAgreements)
+    .set({ ...data, updatedAt: new Date() })
+    .where(eq(paymentAgreements.id, agreementId));
+
+  return { success: true };
+}
+
+/**
+ * إنشاء أقساط متعددة
+ */
+export async function createAgreementInstallments(
+  installments: Array<{
+    agreementId: number;
+    installmentNumber: number;
+    amount: string;
+    dueDate: Date;
+    status: "pending" | "paid" | "overdue" | "waived";
+    notes?: string;
+  }>
+) {
+  const dbConn = await getDb();
+  if (!dbConn) throw new Error("Database not available");
+
+  await dbConn.insert(agreementInstallments).values(installments);
+  return { success: true };
+}
+
+/**
+ * إنشاء قسط واحد
+ */
+export async function createAgreementInstallment(data: {
+  agreementId: number;
+  installmentNumber: number;
+  amount: string;
+  dueDate: Date;
+  status: "pending" | "paid" | "overdue" | "waived";
+  notes?: string;
+}) {
+  const dbConn = await getDb();
+  if (!dbConn) throw new Error("Database not available");
+
+  const [result] = await dbConn.insert(agreementInstallments).values(data);
+  
+  return {
+    id: (result as any).insertId,
+    ...data,
+  };
+}
+
+/**
+ * جلب أقساط اتفاقية
+ */
+export async function getAgreementInstallments(agreementId: number) {
+  const dbConn = await getDb();
+  if (!dbConn) throw new Error("Database not available");
+
+  const installments = await dbConn
+    .select()
+    .from(agreementInstallments)
+    .where(eq(agreementInstallments.agreementId, agreementId))
+    .orderBy(asc(agreementInstallments.installmentNumber));
+
+  return installments;
+}
+
+/**
+ * تحديث حالة قسط
+ */
+export async function updateInstallmentStatus(
+  installmentId: number,
+  status: "pending" | "paid" | "overdue" | "waived",
+  data?: {
+    paidAmount?: string;
+    paidAt?: Date;
+    paymentMethod?: string;
+  }
+) {
+  const dbConn = await getDb();
+  if (!dbConn) throw new Error("Database not available");
+
+  await dbConn
+    .update(agreementInstallments)
+    .set({ status, ...data, updatedAt: new Date() })
+    .where(eq(agreementInstallments.id, installmentId));
+
+  return { success: true };
+}
+
+/**
+ * إنشاء إثبات دفع
+ */
+export async function createPaymentProof(data: {
+  agreementId: number;
+  installmentId?: number;
+  uploadedBy: number;
+  uploaderRole: "customer" | "vendor";
+  type: "receipt" | "transfer_proof" | "check_image" | "invoice" | "other";
+  fileUrl: string;
+  fileKey: string;
+  fileName?: string;
+  fileSize?: number;
+  mimeType?: string;
+  amount?: string;
+  paymentDate?: Date;
+  notes?: string;
+  status: "pending" | "verified" | "rejected";
+}) {
+  const dbConn = await getDb();
+  if (!dbConn) throw new Error("Database not available");
+
+  const [result] = await dbConn.insert(paymentProofs).values(data);
+  
+  return {
+    id: (result as any).insertId,
+    ...data,
+  };
+}
+
+/**
+ * جلب إثبات دفع بالـ ID
+ */
+export async function getPaymentProofById(proofId: number) {
+  const dbConn = await getDb();
+  if (!dbConn) throw new Error("Database not available");
+
+  const [proof] = await dbConn
+    .select()
+    .from(paymentProofs)
+    .where(eq(paymentProofs.id, proofId))
+    .limit(1);
+
+  return proof;
+}
+
+/**
+ * جلب إثباتات دفع اتفاقية
+ */
+export async function getAgreementProofs(agreementId: number) {
+  const dbConn = await getDb();
+  if (!dbConn) throw new Error("Database not available");
+
+  const proofs = await dbConn
+    .select()
+    .from(paymentProofs)
+    .where(eq(paymentProofs.agreementId, agreementId))
+    .orderBy(desc(paymentProofs.createdAt));
+
+  return proofs;
+}
+
+/**
+ * تحديث حالة إثبات دفع
+ */
+export async function updatePaymentProofStatus(
+  proofId: number,
+  data: {
+    status: "pending" | "verified" | "rejected";
+    verifiedBy?: number;
+    verifiedAt?: Date;
+    rejectionReason?: string;
+    vendorNotes?: string;
+  }
+) {
+  const dbConn = await getDb();
+  if (!dbConn) throw new Error("Database not available");
+
+  await dbConn
+    .update(paymentProofs)
+    .set({ ...data, updatedAt: new Date() })
+    .where(eq(paymentProofs.id, proofId));
+
+  return { success: true };
+}
+
+/**
+ * إنشاء حدث في Timeline
+ */
+export async function createPaymentTimelineEvent(data: {
+  agreementId: number;
+  eventType:
+    | "agreement_created"
+    | "proof_uploaded"
+    | "proof_verified"
+    | "proof_rejected"
+    | "installment_paid"
+    | "payment_completed"
+    | "dispute_opened"
+    | "dispute_resolved"
+    | "agreement_cancelled";
+  actorId?: number;
+  actorRole?: "customer" | "vendor" | "admin" | "system";
+  amount?: string;
+  description?: string;
+  metadata?: any;
+}) {
+  const dbConn = await getDb();
+  if (!dbConn) throw new Error("Database not available");
+
+  await dbConn.insert(paymentTimeline).values(data);
+  return { success: true };
+}
+
+/**
+ * جلب Timeline اتفاقية
+ */
+export async function getAgreementTimeline(agreementId: number) {
+  const dbConn = await getDb();
+  if (!dbConn) throw new Error("Database not available");
+
+  const timeline = await dbConn
+    .select()
+    .from(paymentTimeline)
+    .where(eq(paymentTimeline.agreementId, agreementId))
+    .orderBy(desc(paymentTimeline.createdAt));
+
+  return timeline;
 }

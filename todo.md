@@ -4235,3 +4235,59 @@
 - [x] إضافة Hero Section محفز مع عنوان واضح
 - [x] إضافة Stats Section (مقدمي خدمة، حجوزات، رضا العملاء)
 - [x] إضافة Badges (جديد، للأعمال) للبوابات
+
+
+---
+
+## نظام الدفع المرن خارج المنصة مع التوثيق
+
+### قاعدة البيانات
+- [x] إضافة جدول paymentAgreements (اتفاقيات الدفع الموثقة - 23 عمود)
+- [x] إضافة جدول agreementInstallments (الأقساط - 13 عمود)
+- [x] إضافة جدول paymentProofs (إثباتات الدفع - 21 عمود)
+- [x] إضافة جدول paymentTimeline (سجل أحداث الدفع - 9 أعمدة)
+- [x] إضافة enum لطرق الدفع (cash, bank_transfer, installments, check, deferred, mixed)
+- [x] إضافة enum لحالات الدفع (pending, partial, completed, disputed, cancelled)
+- [x] إضافة enum لأنواع الإثباتات (receipt, transfer_proof, check_image, invoice, other)
+- [ ] تحديث جدول bookings لربطه بـ paymentAgreements (إضافة agreementId)
+
+### Backend APIs
+- [x] إنشاء paymentAgreements.createAgreement (إنشاء اتفاقية دفع موثقة)
+- [x] إنشاء paymentAgreements.getMyAgreements (جلب اتفاقيات العميل)
+- [x] إنشاء paymentAgreements.getVendorAgreements (جلب اتفاقيات مقدم الخدمة)
+- [x] إنشاء paymentAgreements.uploadProof (رفع إثبات دفع إلى S3)
+- [x] إنشاء paymentAgreements.confirmPayment (مقدم الخدمة يؤكد استلام الدفع)
+- [x] إنشاء paymentAgreements.addInstallment (إضافة قسط يدوياً)
+- [x] إنشاء paymentAgreements.getAgreementDetails (تفاصيل الاتفاقية + Timeline + Proofs)
+- [x] إضافة 13 دالة مساعدة في db.ts
+- [x] ربط paymentAgreementsRouter في routers.ts
+- [x] إضافة notification types جديدة (payment_proof_uploaded, payment_verified, payment_rejected)
+
+### واجهة العميل
+- [ ] صفحة My Payments (قائمة اتفاقيات الدفع الخاصة بالعميل)
+- [ ] صفحة Payment Agreement Details (تفاصيل الاتفاقية + Timeline + رفع إثبات)
+- [ ] مكون Upload Proof (رفع صورة الإيصال/التحويل)
+- [ ] مكون Payment Status Badge (معلق، جزئي، مكتمل)
+- [ ] مكون Installments Timeline (جدول الأقساط)
+
+### واجهة مقدم الخدمة (نسق)
+- [ ] صفحة Vendor Payments (قائمة اتفاقيات الدفع لمقدم الخدمة)
+- [ ] صفحة Confirm Payment (تأكيد استلام الدفع)
+- [ ] مكون Payment Proofs Gallery (عرض إثباتات الدفع المرفوعة)
+- [ ] إشعار عند رفع إثبات دفع جديد
+
+### العقد الرقمي الموثق
+- [ ] تصميم قالب العقد الرقمي (PDF/HTML)
+- [ ] تضمين شروط الدفع والتفاصيل
+- [ ] إضافة "توقيع رقمي" (timestamp + user IDs)
+- [ ] إمكانية تحميل العقد كـ PDF
+
+### التكامل مع الحجوزات
+- [ ] إضافة خيار "طريقة الدفع" عند إنشاء الحجز
+- [ ] ربط الحجز بـ Payment Agreement تلقائياً
+- [ ] تحديث حالة الحجز بناءً على حالة الدفع
+
+### لوحة تحكم الأدمن
+- [ ] صفحة Admin Payments Overview (إحصائيات الدفعات)
+- [ ] إمكانية حل النزاعات (Dispute Resolution)
+- [ ] تقارير الدفعات (معلقة، مكتملة، متأخرة)
