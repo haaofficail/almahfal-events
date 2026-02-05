@@ -10,6 +10,14 @@ import { SEOHead, createWebsiteSchema } from "./components/SEOHead";
 import { withPublicLayout } from "./components/PublicLayout";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import { withAdminGuard, withVendorGuard, withClientGuard } from "./components/guards/withGuard";
+
+// Portal System
+import PortalSelector from "@/pages/portal/PortalSelector";
+import ClientLayout from "@/layouts/ClientLayout";
+import MarketplaceLayout from "@/layouts/MarketplaceLayout";
+import NasaqLayout from "@/layouts/NasaqLayout";
+import AdminLayout from "@/layouts/AdminLayout";
+import NeutralLayout from "@/layouts/NeutralLayout";
 import Home from "@/pages/Home";
 import About from "@/pages/About";
 import Gallery from "@/pages/Gallery";
@@ -190,7 +198,15 @@ function Router() {
   // make sure to consider if you need authentication for certain routes
   return (
     <Switch>
-      <Route path="/" component={withPublicLayout(Home)} />
+      {/* صفحة التوجيه الرئيسية */}
+      <Route path="/">
+        <NeutralLayout>
+          <PortalSelector />
+        </NeutralLayout>
+      </Route>
+      
+      {/* صفحة Home القديمة - يمكن الوصول إليها من /home */}
+      <Route path="/home" component={withPublicLayout(Home)} />
       
       {/* صفحة الهبوط للموردين */}
       <Route path="/join" component={NasaqLanding} />
