@@ -194,8 +194,9 @@ export async function createBooking(params: CreateBookingParams): Promise<Create
     .set({ totalBookings: sql`${services.totalBookings} + 1` })
     .where(eq(services.id, serviceId));
 
-  // 7. إنشاء مهمة مرتبطة بالمناسبة (إذا كانت موجودة)
-  if (finalEventId) {
+  // 7. إنشاء مهمة مرتبطة بالمناسبة (فقط إذا كان saleType = inside_mahfal)
+  // منطق البيع: inside_mahfal يتحول لمهمة, outside_mahfal ينتهي في السوق
+  if (finalEventId && service.saleType === 'inside_mahfal') {
     await db.insert(clientTasks).values({
       eventId: finalEventId,
       userId,

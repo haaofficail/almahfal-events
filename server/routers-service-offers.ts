@@ -97,6 +97,7 @@ export const serviceOffersRouter = router({
         validFrom: z.date().optional(),
         validUntil: z.date().optional(),
         maxBookings: z.number().optional(),
+        saleType: z.enum(['inside_mahfal', 'outside_mahfal']).optional(),
       })
     )
     .mutation(async ({ ctx, input }) => {
@@ -134,6 +135,7 @@ export const serviceOffersRouter = router({
         validFrom: z.date().optional(),
         validUntil: z.date().optional(),
         maxBookings: z.number().optional(),
+        saleType: z.enum(['inside_mahfal', 'outside_mahfal']).optional(),
       })
     )
     .mutation(async ({ ctx, input }) => {

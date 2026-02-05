@@ -50,7 +50,7 @@ export const marketplaceFacilitiesRouter = router({
         // فلترة حسب المسافة القصوى
         if (input.maxDistance) {
           facilities = facilities.filter(
-            (f) => f.distance !== null && f.distance <= input.maxDistance!
+            (f) => (f as any).distance !== null && (f as any).distance <= input.maxDistance!
           );
         }
 

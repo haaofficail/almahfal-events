@@ -4,20 +4,22 @@ import { trpc } from "@/lib/trpc";
 import { Button } from "@/components/ui/button";
 import { Link, useLocation, useParams } from "wouter";
 import { 
-  ArrowRight, Check, Calendar, 
-  ChevronDown, ChevronUp,
-  Heart, GraduationCap, Baby, Flower2, Cake, BookOpen, Users,
-  Edit2, Plus, Trash2, Sparkles, TrendingUp, AlertCircle, Gem,
-  Briefcase, UtensilsCrossed, Tent
+  ArrowRight, Calendar, 
+  Heart, GraduationCap, Baby, Flower2, Cake, Gem,
+  Briefcase, UtensilsCrossed, Tent, Users, Sparkles,
+  Plus, Lightbulb
 } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/contexts/ToastContext";
-import { SmartTips } from "@/components/SmartTips";
+import TaskCard from "@/components/TaskCard";
+import SmartBudgetPanel from "@/components/SmartBudgetPanel";
+import { calculateBudgetBreakdown, suggestCost, type Task as CostTask } from "@/lib/costCalculator";
+import { generateSuggestions, analyzeTaskPrice } from "@/lib/smartAdvisor";
 
-// أيقونات القوالب - موحدة مع الصفحة الرئيسية
+// أيقونات القوالب
 const templateIcons: Record<string, any> = {
   "حفل زفاف": Gem,
   "حفل خطوبة": Heart,
@@ -31,18 +33,7 @@ const templateIcons: Record<string, any> = {
   "كشتة": Tent,
 };
 
-// نطاقات الميزانية المقترحة حسب نوع المناسبة (لكل شخص)
-const costPerPerson: Record<string, { economy: number; balanced: number; luxury: number }> = {
-  "حفل زفاف": { economy: 800, balanced: 1500, luxury: 3000 },
-  "عزاء": { economy: 100, balanced: 200, luxury: 400 },
-  "حفل تخرج": { economy: 300, balanced: 600, luxury: 1200 },
-  "عقد قران": { economy: 400, balanced: 800, luxury: 1500 },
-  "حفل مولود": { economy: 150, balanced: 300, luxury: 600 },
-  "حفل عيد ميلاد": { economy: 100, balanced: 200, luxury: 400 },
-  "حفلة شواء": { economy: 50, balanced: 100, luxury: 200 },
-};
-
-// نطاقات الميزانية المقترحة حسب نوع المناسبة
+// نطاقات الميزانية المقترحة
 const budgetRanges: Record<string, { min: number; max: number; suggested: number }> = {
   "حفل زفاف": { min: 50000, max: 500000, suggested: 150000 },
   "عزاء": { min: 5000, max: 50000, suggested: 15000 },
@@ -56,11 +47,11 @@ const budgetRanges: Record<string, { min: number; max: number; suggested: number
 // اقتراحات عدد الأشخاص
 const guestSuggestions = [10, 20, 50, 100, 200, 500];
 
-// مستويات الخدمة - بدون إيموجي، بأيقونات راقية
+// مستويات الخدمة
 const serviceLevels = [
-  { id: "economy", name: "اقتصادي", multiplier: 0.7, description: "خيارات مناسبة بأسعار معقولة" },
-  { id: "balanced", name: "متوازن", multiplier: 1.0, description: "جودة عالية بسعر معقول" },
-  { id: "luxury", name: "فاخر", multiplier: 1.5, description: "أفضل الخيارات والخدمات" },
+  { id: "economy", name: "اقتصادي", multiplier: 0.7, description: "خيارات مناسبة بأسعار معقولة", icon: "💰" },
+  { id: "balanced", name: "متوازن", multiplier: 1.0, description: "جودة عالية بسعر معقول", icon: "⭐" },
+  { id: "luxury", name: "فاخر", multiplier: 1.5, description: "أفضل الخيارات والخدمات", icon: "💎" },
 ];
 
 export default function PlanEvent() {
@@ -70,46 +61,28 @@ export default function PlanEvent() {
   const { showToast } = useToast();
   const getLoginUrl = () => `/api/oauth/login?redirect=${encodeURIComponent("/plan")}`;
 
-  // المرحلة الحالية في التخطيط
-  const [currentStep, setCurrentStep] = useState<1 | 2 | 3 | 4>(1);
+  // المرحلة الحالية
+  const [currentStep, setCurrentStep] = useState<1 | 2>(1);
 
   // الحالة الأساسية
   const [selectedTemplateId, setSelectedTemplateId] = useState<number | null>(null);
-  const [eventDate, setEventDate] = useState<string>("");
   const [guestCount, setGuestCount] = useState<number>(50);
   const [serviceLevel, setServiceLevel] = useState<string>("balanced");
   const [budget, setBudget] = useState<number>(50000);
-  const [expandedCategories, setExpandedCategories] = useState<Set<string>>(new Set());
-  const [selectedTasks, setSelectedTasks] = useState<Set<number>>(new Set());
   const [showLoginPrompt, setShowLoginPrompt] = useState(false);
-  const [taskCosts, setTaskCosts] = useState<Record<number, number>>({});
   
-  // حالة تعديل المهام
-  const [customTasks, setCustomTasks] = useState<Array<{
-    id: number;
-    name: string;
-    description: string;
-    category: string;
-    estimatedCost: number;
-    isCustom?: boolean;
-  }>>([]);
-  const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
+  // حالة المهام
+  const [tasks, setTasks] = useState<CostTask[]>([]);
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
-  const [editingTask, setEditingTask] = useState<{
-    id: number;
-    name: string;
-    description: string;
-    category: string;
-    estimatedCost: number;
-  } | null>(null);
+  const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
+  const [editingTask, setEditingTask] = useState<CostTask | null>(null);
   const [newTask, setNewTask] = useState({
     name: "",
-    description: "",
     category: "",
-    estimatedCost: 0,
+    cost: 0,
   });
 
-  // استرجاع القالب المختار من URL أو localStorage
+  // استرجاع القالب من URL
   useEffect(() => {
     if (urlTemplateId) {
       setSelectedTemplateId(parseInt(urlTemplateId));
@@ -135,7 +108,7 @@ export default function PlanEvent() {
     return templates?.find(t => t.id === selectedTemplateId);
   }, [templates, selectedTemplateId]);
 
-  // تحديث الميزانية المقترحة عند اختيار القالب
+  // تحديث الميزانية المقترحة
   useEffect(() => {
     if (selectedTemplate) {
       const range = budgetRanges[selectedTemplate.name];
@@ -145,166 +118,105 @@ export default function PlanEvent() {
     }
   }, [selectedTemplate]);
 
-  // تهيئة المهام المخصصة من القالب
+  // تهيئة المهام من القالب
   useEffect(() => {
     if (templateTasks && templateTasks.length > 0) {
-      setCustomTasks(templateTasks.map(t => {
-        let cost = Number(t.estimatedCost) || 0;
+      const multiplier = serviceLevels.find(l => l.id === serviceLevel)?.multiplier || 1.0;
+      
+      const convertedTasks: CostTask[] = templateTasks.map(t => {
+        let baseCost = Number(t.estimatedCost) || 0;
+        
+        // تطبيق مستوى الخدمة
         if (serviceLevel === 'economy' && t.costEconomy) {
-          cost = Number(t.costEconomy);
+          baseCost = Number(t.costEconomy);
         } else if (serviceLevel === 'luxury' && t.costPremium) {
-          cost = Number(t.costPremium);
+          baseCost = Number(t.costPremium);
         }
+
         return {
-          id: t.id,
+          id: t.id.toString(),
           name: t.name,
-          description: t.description || "",
-          category: t.category || "أخرى",
-          estimatedCost: Math.round(cost),
+          category: t.category || "other",
+          cost: Math.round(baseCost * multiplier),
+          costSource: "template" as const,
+          isOptional: false,
+          isCustom: false,
+          guestDependent: false,
+          notes: t.description || undefined,
         };
-      }));
+      });
+
+      setTasks(convertedTasks);
     }
   }, [templateTasks, selectedTemplateId, serviceLevel]);
 
-  // تجميع المهام حسب الفئة
-  const tasksByCategory = useMemo(() => {
-    if (customTasks.length === 0) return {};
-    const grouped: Record<string, typeof customTasks> = {};
-    customTasks.forEach(task => {
-      const category = task.category || "أخرى";
-      if (!grouped[category]) grouped[category] = [];
-      grouped[category].push(task);
+  // حساب الميزانية
+  const budgetBreakdown = useMemo(() => {
+    return calculateBudgetBreakdown(tasks, guestCount, budget);
+  }, [tasks, guestCount, budget]);
+
+  // الاقتراحات الذكية
+  const suggestions = useMemo(() => {
+    return generateSuggestions(budgetBreakdown, guestCount, selectedTemplate?.name || "wedding", []);
+  }, [budgetBreakdown, guestCount, selectedTemplate]);
+
+  // تحليل أسعار المهام
+  const taskPriceAnalyses = useMemo(() => {
+    const analyses = new Map();
+    tasks.forEach(task => {
+      const analysis = analyzeTaskPrice(task, guestCount);
+      analyses.set(task.id, analysis);
     });
-    return grouped;
-  }, [customTasks]);
+    return analyses;
+  }, [tasks, guestCount]);
 
-  // تحديد جميع المهام افتراضياً
-  useEffect(() => {
-    if (customTasks.length > 0) {
-      setSelectedTasks(new Set(customTasks.map(t => t.id)));
-      setExpandedCategories(new Set(Object.keys(tasksByCategory)));
-    }
-  }, [customTasks.length, Object.keys(tasksByCategory).length]);
+  // تجميع التكاليف حسب الفئة
+  const categoryCosts = useMemo(() => {
+    const grouped: Array<{
+      category: string;
+      categoryName: string;
+      cost: number;
+      taskCount: number;
+    }> = [];
 
-  // تهيئة التكاليف
-  useEffect(() => {
-    if (customTasks.length > 0) {
-      const initialCosts: Record<number, number> = {};
-      customTasks.forEach(task => {
-        initialCosts[task.id] = task.estimatedCost;
+    const categoryMap = new Map<string, { cost: number; count: number }>();
+    
+    tasks.forEach(task => {
+      const existing = categoryMap.get(task.category) || { cost: 0, count: 0 };
+      categoryMap.set(task.category, {
+        cost: existing.cost + task.cost,
+        count: existing.count + 1
       });
-      setTaskCosts(initialCosts);
-    }
-  }, [customTasks]);
-
-  // حساب التكلفة لكل شخص حسب نوع المناسبة ومستوى الخدمة
-  const perPersonCost = useMemo(() => {
-    if (!selectedTemplate) return 0;
-    const costs = costPerPerson[selectedTemplate.name];
-    if (!costs) return 100;
-    if (serviceLevel === 'economy') return costs.economy;
-    if (serviceLevel === 'luxury') return costs.luxury;
-    return costs.balanced;
-  }, [selectedTemplate, serviceLevel]);
-
-  // التكلفة التقريبية
-  const estimatedCost = useMemo(() => {
-    const tasksCost = customTasks.length === 0 ? 0 : customTasks
-      .filter(t => selectedTasks.has(t.id))
-      .reduce((sum, t) => sum + (taskCosts[t.id] ?? t.estimatedCost), 0);
-    const guestsCost = guestCount * perPersonCost;
-    return tasksCost + guestsCost;
-  }, [customTasks, selectedTasks, taskCosts, guestCount, perPersonCost]);
-
-  // نطاق الميزانية المقترح
-  const suggestedBudgetRange = useMemo(() => {
-    if (!selectedTemplate) return null;
-    return budgetRanges[selectedTemplate.name] || null;
-  }, [selectedTemplate]);
-
-  // تعديل مهمة
-  const handleEditTask = (task: typeof customTasks[0]) => {
-    setEditingTask({
-      id: task.id,
-      name: task.name,
-      description: task.description,
-      category: task.category,
-      estimatedCost: task.estimatedCost,
     });
-    setIsEditDialogOpen(true);
-  };
 
-  // حفظ تعديل المهمة
-  const handleSaveEdit = () => {
-    if (!editingTask) return;
-    setCustomTasks(prev => prev.map(t => 
-      t.id === editingTask.id ? { ...t, ...editingTask } : t
-    ));
-    setTaskCosts(prev => ({ ...prev, [editingTask.id]: editingTask.estimatedCost }));
-    setIsEditDialogOpen(false);
-    setEditingTask(null);
-    showToast({ type: "success", title: "تم", message: "تم تحديث المهمة" });
-  };
-
-  // حذف مهمة
-  const handleDeleteTask = (taskId: number) => {
-    setCustomTasks(prev => prev.filter(t => t.id !== taskId));
-    setSelectedTasks(prev => {
-      const newSet = new Set(prev);
-      newSet.delete(taskId);
-      return newSet;
+    categoryMap.forEach((value, key) => {
+      grouped.push({
+        category: key,
+        categoryName: getCategoryLabel(key),
+        cost: value.cost,
+        taskCount: value.count
+      });
     });
-    showToast({ type: "success", title: "تم", message: "تم حذف المهمة" });
-  };
 
-  // إضافة مهمة جديدة
-  const handleAddTask = () => {
-    if (!newTask.name || !newTask.category) {
-      showToast({ type: "error", title: "خطأ", message: "يرجى إدخال اسم المهمة والفئة" });
-      return;
-    }
-    const newId = Date.now();
-    const task = {
-      id: newId,
-      name: newTask.name,
-      description: newTask.description,
-      category: newTask.category,
-      estimatedCost: newTask.estimatedCost,
-      isCustom: true,
+    return grouped;
+  }, [tasks]);
+
+  // تسميات الفئات
+  function getCategoryLabel(category: string): string {
+    const labels: Record<string, string> = {
+      venue: "المكان",
+      catering: "الضيافة",
+      decoration: "الديكور",
+      photography: "التصوير",
+      entertainment: "الترفيه",
+      sound: "الصوت",
+      lighting: "الإضاءة",
+      flowers: "الزهور",
+      transport: "النقل",
+      other: "أخرى"
     };
-    setCustomTasks(prev => [...prev, task]);
-    setSelectedTasks(prev => new Set([...Array.from(prev), newId]));
-    setTaskCosts(prev => ({ ...prev, [newId]: newTask.estimatedCost }));
-    setNewTask({ name: "", description: "", category: "", estimatedCost: 0 });
-    setIsAddDialogOpen(false);
-    showToast({ type: "success", title: "تم", message: "تمت إضافة المهمة" });
-  };
-
-  // تبديل حالة المهمة
-  const toggleTask = (taskId: number) => {
-    setSelectedTasks(prev => {
-      const newSet = new Set(prev);
-      if (newSet.has(taskId)) {
-        newSet.delete(taskId);
-      } else {
-        newSet.add(taskId);
-      }
-      return newSet;
-    });
-  };
-
-  // تبديل الفئة
-  const toggleCategory = (category: string) => {
-    setExpandedCategories(prev => {
-      const newSet = new Set(prev);
-      if (newSet.has(category)) {
-        newSet.delete(category);
-      } else {
-        newSet.add(category);
-      }
-      return newSet;
-    });
-  };
+    return labels[category] || category;
+  }
 
   // إنشاء المناسبة
   const createEvent = trpc.tasks.createEvent.useMutation({
@@ -327,17 +239,15 @@ export default function PlanEvent() {
       showToast({ type: "error", title: "خطأ", message: "يرجى اختيار نوع المناسبة" });
       return;
     }
-    // تحضير المهام المختارة للإرسال
-    const selectedTasksData = customTasks
-      .filter(t => selectedTasks.has(t.id))
-      .map(t => ({
-        id: t.id.toString(),
-        name: t.name,
-        category: t.category,
-        daysBeforeEvent: 7, // افتراضي
-        estimatedCost: taskCosts[t.id] ?? t.estimatedCost,
-        notes: t.description,
-      }));
+
+    const selectedTasksData = tasks.map(t => ({
+      id: t.id,
+      name: t.name,
+      category: t.category,
+      daysBeforeEvent: 7,
+      estimatedCost: t.cost,
+      notes: t.notes || "",
+    }));
 
     createEvent.mutate({
       templateId: selectedTemplateId,
@@ -355,24 +265,66 @@ export default function PlanEvent() {
     navigate(`/plan/${templateId}`);
   };
 
-  // الفئات المتاحة
-  const availableCategories = useMemo(() => {
-    return Object.keys(tasksByCategory);
-  }, [tasksByCategory]);
+  // تعديل مهمة
+  const handleEditTask = (task: CostTask) => {
+    setEditingTask(task);
+    setIsEditDialogOpen(true);
+  };
 
-  // أيقونة القالب
+  // حفظ تعديل
+  const handleSaveEdit = () => {
+    if (!editingTask) return;
+    setTasks(prev => prev.map(t => t.id === editingTask.id ? editingTask : t));
+    setIsEditDialogOpen(false);
+    setEditingTask(null);
+    showToast({ type: "success", title: "تم", message: "تم تحديث المهمة" });
+  };
+
+  // حذف مهمة
+  const handleDeleteTask = (taskId: string) => {
+    setTasks(prev => prev.filter(t => t.id !== taskId));
+    showToast({ type: "success", title: "تم", message: "تم حذف المهمة" });
+  };
+
+  // إضافة مهمة
+  const handleAddTask = () => {
+    if (!newTask.name || !newTask.category) {
+      showToast({ type: "error", title: "خطأ", message: "يرجى إدخال اسم المهمة والفئة" });
+      return;
+    }
+
+    const task: CostTask = {
+      id: Date.now().toString(),
+      name: newTask.name,
+      category: newTask.category,
+      cost: newTask.cost,
+      costSource: "custom",
+      isOptional: true,
+      isCustom: true,
+      guestDependent: false,
+    };
+
+    setTasks(prev => [...prev, task]);
+    setNewTask({ name: "", category: "", cost: 0 });
+    setIsAddDialogOpen(false);
+    showToast({ type: "success", title: "تم", message: "تمت إضافة المهمة" });
+  };
+
   const TemplateIcon = selectedTemplate ? (templateIcons[selectedTemplate.name] || Calendar) : Calendar;
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA]" dir="rtl">
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900" dir="rtl">
       {/* Header */}
-      <header className="bg-white sticky top-0 z-50 border-b border-[#E5E5E5]">
+      <header className="sticky top-0 z-50 backdrop-blur-xl bg-slate-900/80 border-b border-slate-700/50">
         <div className="px-5 py-4 flex items-center justify-between">
-          <button onClick={() => window.history.back()} className="flex items-center gap-2 text-[#666]">
+          <button 
+            onClick={() => window.history.back()} 
+            className="flex items-center gap-2 text-gray-400 hover:text-white transition-colors"
+          >
             <ArrowRight className="w-5 h-5" />
             <span className="text-sm">رجوع</span>
           </button>
-          <h1 className="text-lg font-bold text-[#1A1A1A]">
+          <h1 className="text-lg font-bold text-white">
             {selectedTemplate?.name || "اختر نوع المناسبة"}
           </h1>
           <div className="w-16" />
@@ -383,23 +335,27 @@ export default function PlanEvent() {
         {/* المرحلة 1: اختيار القالب */}
         {currentStep === 1 && (
           <div>
-            <div className="text-center mb-6">
-              <h2 className="text-xl font-bold text-[#1A1A1A] mb-2">اختر نوع مناسبتك</h2>
-              <p className="text-sm text-[#666]">سنساعدك في التخطيط لها خطوة بخطوة</p>
+            <div className="text-center mb-8">
+              <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-[#8B1538] to-[#D4AF37] flex items-center justify-center mx-auto mb-4">
+                <Sparkles className="w-10 h-10 text-white" />
+              </div>
+              <h2 className="text-2xl font-bold text-white mb-2">اختر نوع مناسبتك</h2>
+              <p className="text-gray-400">سنساعدك في التخطيط لها خطوة بخطوة</p>
             </div>
-            <div className="grid grid-cols-3 gap-3">
+
+            <div className="grid grid-cols-3 gap-4">
               {templates?.map((template) => {
                 const Icon = templateIcons[template.name] || Calendar;
                 return (
                   <button
                     key={template.id}
                     onClick={() => handleSelectTemplate(template.id)}
-                    className="bg-white rounded-2xl p-4 shadow-sm hover:shadow-md transition-all text-center"
+                    className="group relative bg-gradient-to-br from-slate-800/50 to-slate-900/50 backdrop-blur-sm rounded-2xl p-5 border border-slate-700/50 hover:border-[#8B1538]/50 transition-all duration-300 hover:shadow-lg hover:shadow-[#8B1538]/20"
                   >
-                    <div className="w-12 h-12 rounded-xl bg-[#8B1538]/10 flex items-center justify-center mx-auto mb-2">
-                      <Icon className="w-6 h-6 text-[#8B1538]" />
+                    <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-[#8B1538] to-[#D4AF37] flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform">
+                      <Icon className="w-7 h-7 text-white" />
                     </div>
-                    <h3 className="font-medium text-[#1A1A1A] text-sm">{template.name}</h3>
+                    <h3 className="font-bold text-white text-sm text-center">{template.name}</h3>
                   </button>
                 );
               })}
@@ -407,373 +363,197 @@ export default function PlanEvent() {
           </div>
         )}
 
-        {/* المرحلة 2+: التخطيط */}
-        {currentStep >= 2 && selectedTemplate && (
-          <>
-            {/* قسم عدد الضيوف */}
-            <div className="bg-white rounded-2xl p-5 shadow-sm mb-4">
-              <div className="flex items-center gap-3 mb-4">
-                <div className="w-8 h-8 rounded-full bg-[#8B1538] flex items-center justify-center">
-                  <Users className="w-4 h-4 text-white" />
+        {/* المرحلة 2: التخطيط */}
+        {currentStep === 2 && selectedTemplate && (
+          <div className="space-y-6">
+            {/* عدد الضيوف */}
+            <div className="bg-gradient-to-br from-slate-800/50 to-slate-900/50 backdrop-blur-sm rounded-2xl p-6 border border-slate-700/50">
+              <div className="flex items-center gap-3 mb-5">
+                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#8B1538] to-[#D4AF37] flex items-center justify-center">
+                  <Users className="w-6 h-6 text-white" />
                 </div>
                 <div>
-                  <h2 className="font-bold text-[#1A1A1A]">عدد الضيوف المتوقع</h2>
-                  <p className="text-xs text-[#999]">({perPersonCost.toLocaleString('ar-SA')} ر.س / شخص)</p>
+                  <h2 className="font-bold text-white text-lg">عدد الضيوف المتوقع</h2>
+                  <p className="text-sm text-gray-400">اختر العدد المناسب لمناسبتك</p>
                 </div>
               </div>
               
-              <div className="grid grid-cols-3 gap-2 mb-4">
+              <div className="grid grid-cols-3 gap-3 mb-4">
                 {guestSuggestions.map((count) => (
                   <button
                     key={count}
                     onClick={() => setGuestCount(count)}
-                    className={`relative py-3 rounded-xl text-center font-medium transition-all ${
+                    className={`relative py-4 rounded-xl text-center font-bold transition-all ${
                       guestCount === count
-                        ? "bg-[#8B1538] text-white shadow-lg"
-                        : "bg-[#F5F5F5] text-[#1A1A1A] hover:bg-[#8B1538]/10"
+                        ? "bg-gradient-to-br from-[#8B1538] to-[#D4AF37] text-white shadow-lg shadow-[#8B1538]/30"
+                        : "bg-slate-700/30 text-gray-300 hover:bg-slate-700/50"
                     }`}
                   >
                     {count}
-                    {guestCount === count && (
-                      <div className="absolute -top-1 -right-1 w-5 h-5 bg-green-500 rounded-full flex items-center justify-center">
-                        <Check className="w-3 h-3 text-white" />
-                      </div>
-                    )}
                   </button>
                 ))}
               </div>
               
-              <div className="flex items-center gap-3">
-                <span className="text-sm text-[#666]">عدد مخصص:</span>
+              <div className="flex items-center gap-3 justify-center">
+                <span className="text-sm text-gray-400">عدد مخصص:</span>
                 <input
                   type="number"
                   value={guestCount}
                   onChange={(e) => setGuestCount(parseInt(e.target.value) || 0)}
-                  className="w-20 px-3 py-2 rounded-xl border border-[#E5E5E5] bg-white text-center font-medium focus:outline-none focus:border-[#8B1538]"
+                  className="w-24 px-4 py-2 rounded-xl border border-slate-600 bg-slate-800/50 text-white text-center font-bold focus:outline-none focus:border-[#8B1538]"
                 />
-                <span className="text-sm text-[#666]">شخص</span>
-              </div>
-              
-              <div className="mt-4 p-3 rounded-xl bg-[#8B1538]/5 border border-[#8B1538]/10">
-                <div className="flex items-center justify-between">
-                  <span className="text-sm text-[#666]">تكلفة الضيوف التقديرية:</span>
-                  <span className="text-lg font-bold text-[#8B1538]">
-                    {(guestCount * perPersonCost).toLocaleString('ar-SA')} ر.س
-                  </span>
-                </div>
+                <span className="text-sm text-gray-400">شخص</span>
               </div>
             </div>
 
-            {/* قسم مستوى الخدمة */}
-            <div className="bg-white rounded-2xl p-5 shadow-sm mb-4">
-              <div className="flex items-center gap-3 mb-4">
-                <div className="w-8 h-8 rounded-full bg-[#8B1538] flex items-center justify-center">
-                  <Sparkles className="w-4 h-4 text-white" />
+            {/* مستوى الخدمة */}
+            <div className="bg-gradient-to-br from-slate-800/50 to-slate-900/50 backdrop-blur-sm rounded-2xl p-6 border border-slate-700/50">
+              <div className="flex items-center gap-3 mb-5">
+                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#8B1538] to-[#D4AF37] flex items-center justify-center">
+                  <Sparkles className="w-6 h-6 text-white" />
                 </div>
-                <h2 className="font-bold text-[#1A1A1A]">مستوى الخدمة</h2>
+                <div>
+                  <h2 className="font-bold text-white text-lg">مستوى الخدمة</h2>
+                  <p className="text-sm text-gray-400">اختر المستوى المناسب لميزانيتك</p>
+                </div>
               </div>
               
-              <div className="grid grid-cols-3 gap-3">
-                {serviceLevels.map((level) => {
-                  const isSelected = serviceLevel === level.id;
-                  const levelIcons = {
-                    economy: <span className="text-lg">💰</span>,
-                    balanced: <span className="text-lg">⭐</span>,
-                    luxury: <span className="text-lg">💎</span>
-                  };
-                  return (
-                    <button
-                      key={level.id}
-                      onClick={() => setServiceLevel(level.id)}
-                      className={`relative p-4 rounded-xl text-center transition-all ${
-                        isSelected
-                          ? "bg-[#8B1538] text-white shadow-lg"
-                          : "bg-[#F5F5F5] text-[#1A1A1A] hover:bg-[#8B1538]/10"
-                      }`}
-                    >
-                      <div className="flex flex-col items-center gap-2">
-                        {levelIcons[level.id as keyof typeof levelIcons]}
-                        <span className="font-bold text-sm">{level.name}</span>
-                      </div>
-                      {isSelected && (
-                        <div className="absolute -top-1 -right-1 w-5 h-5 bg-green-500 rounded-full flex items-center justify-center">
-                          <Check className="w-3 h-3 text-white" />
-                        </div>
-                      )}
-                    </button>
-                  );
-                })}
-              </div>
-              
-              <div className="mt-4 p-3 rounded-xl bg-[#F5F5F5]">
-                <p className="text-sm text-center text-[#666]">
-                  <span className="font-medium text-[#8B1538]">
-                    {serviceLevels.find(l => l.id === serviceLevel)?.name}
-                  </span>
-                  {" - "}
-                  {serviceLevels.find(l => l.id === serviceLevel)?.description}
-                </p>
+              <div className="grid grid-cols-3 gap-4">
+                {serviceLevels.map((level) => (
+                  <button
+                    key={level.id}
+                    onClick={() => setServiceLevel(level.id)}
+                    className={`relative p-5 rounded-xl text-center transition-all ${
+                      serviceLevel === level.id
+                        ? "bg-gradient-to-br from-[#8B1538] to-[#D4AF37] text-white shadow-lg shadow-[#8B1538]/30"
+                        : "bg-slate-700/30 text-gray-300 hover:bg-slate-700/50"
+                    }`}
+                  >
+                    <div className="text-2xl mb-2">{level.icon}</div>
+                    <div className="font-bold mb-1">{level.name}</div>
+                    <div className="text-xs opacity-80">{level.description}</div>
+                  </button>
+                ))}
               </div>
             </div>
 
-            {/* قسم المهام */}
-            <div className="bg-white rounded-2xl p-5 shadow-sm mb-4">
-              <div className="flex items-center justify-between mb-4">
+            {/* المهام */}
+            <div className="bg-gradient-to-br from-slate-800/50 to-slate-900/50 backdrop-blur-sm rounded-2xl p-6 border border-slate-700/50">
+              <div className="flex items-center justify-between mb-5">
                 <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-full bg-[#8B1538] flex items-center justify-center">
-                    <span className="text-white font-bold text-sm">3</span>
+                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#8B1538] to-[#D4AF37] flex items-center justify-center">
+                    <Calendar className="w-6 h-6 text-white" />
                   </div>
                   <div>
-                    <h2 className="font-bold text-[#1A1A1A]">المهام المقترحة</h2>
-                    <p className="text-xs text-[#999]">
-                      <span className="text-[#8B1538] font-medium">{selectedTasks.size}</span> مهمة مختارة من {customTasks.length}
-                    </p>
+                    <h2 className="font-bold text-white text-lg">المهام المقترحة</h2>
+                    <p className="text-sm text-gray-400">{tasks.length} مهمة</p>
                   </div>
                 </div>
-                <button
+                <Button
                   onClick={() => setIsAddDialogOpen(true)}
-                  className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#8B1538]/10 text-[#8B1538] text-sm font-medium hover:bg-[#8B1538]/20 transition-colors"
+                  className="bg-gradient-to-br from-[#8B1538] to-[#D4AF37] hover:opacity-90 text-white"
                 >
-                  <Plus className="w-4 h-4" />
+                  <Plus className="w-4 h-4 ml-2" />
                   إضافة مهمة
-                </button>
+                </Button>
               </div>
 
               <div className="space-y-3">
-                {Object.entries(tasksByCategory).map(([category, tasks]) => {
-                  const isExpanded = expandedCategories.has(category);
-                  const selectedInCategory = tasks.filter(t => selectedTasks.has(t.id)).length;
-                  const categoryTotal = tasks.reduce((sum, t) => selectedTasks.has(t.id) ? sum + (taskCosts[t.id] ?? t.estimatedCost) : sum, 0);
-
-                  return (
-                    <div key={category} className="rounded-xl overflow-hidden border border-[#E5E5E5]">
-                      <button
-                        onClick={() => toggleCategory(category)}
-                        className="w-full flex items-center justify-between p-4 bg-[#FAFAFA] hover:bg-[#F5F5F5] transition-colors"
-                      >
-                        <div className="flex items-center gap-3">
-                          <div className={`w-8 h-8 rounded-lg flex items-center justify-center transition-colors ${
-                            isExpanded ? "bg-[#8B1538] text-white" : "bg-[#E5E5E5] text-[#666]"
-                          }`}>
-                            {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-                          </div>
-                          <div className="text-right">
-                            <span className="font-bold text-sm text-[#1A1A1A]">{category}</span>
-                            <span className="text-xs text-[#999] block">
-                              {selectedInCategory}/{tasks.length} مهمة
-                            </span>
-                          </div>
-                        </div>
-                        <span className="text-sm font-bold text-[#8B1538]">
-                          {categoryTotal.toLocaleString('ar-SA')} ر.س
-                        </span>
-                      </button>
-
-                      {isExpanded && (
-                        <div className="border-t border-[#E5E5E5] bg-white">
-                          {tasks.map((task, index) => {
-                            const isSelected = selectedTasks.has(task.id);
-                            return (
-                              <div
-                                key={task.id}
-                                className={`flex items-center gap-3 p-4 transition-all ${
-                                  index !== tasks.length - 1 ? "border-b border-[#F5F5F5]" : ""
-                                } ${isSelected ? "bg-[#8B1538]/5" : "hover:bg-[#FAFAFA]"}`}
-                              >
-                                <button
-                                  onClick={() => toggleTask(task.id)}
-                                  className={`w-6 h-6 rounded-lg border-2 flex items-center justify-center transition-all ${
-                                    isSelected
-                                      ? "bg-[#8B1538] border-[#8B1538] text-white"
-                                      : "border-[#E5E5E5] hover:border-[#8B1538]/50"
-                                  }`}
-                                >
-                                  {isSelected && <Check className="w-4 h-4" />}
-                                </button>
-
-                                <div className="flex-1 min-w-0">
-                                  <p className={`text-sm ${isSelected ? "font-bold text-[#1A1A1A]" : "text-[#666]"}`}>
-                                    {task.name}
-                                  </p>
-                                </div>
-
-                                <div className="flex items-center gap-2">
-                                  <span className={`text-sm font-medium px-2 py-1 rounded-lg ${
-                                    isSelected ? "bg-[#8B1538]/10 text-[#8B1538]" : "bg-[#F5F5F5] text-[#999]"
-                                  }`}>
-                                    {(taskCosts[task.id] ?? task.estimatedCost).toLocaleString('ar-SA')} ر.س
-                                  </span>
-
-                                  <button
-                                    onClick={() => handleEditTask(task)}
-                                    className="p-2 rounded-lg text-[#999] hover:text-[#8B1538] hover:bg-[#8B1538]/10 transition-colors"
-                                  >
-                                    <Edit2 className="w-4 h-4" />
-                                  </button>
-
-                                  <button
-                                    onClick={() => handleDeleteTask(task.id)}
-                                    className="p-2 rounded-lg text-[#999] hover:text-red-500 hover:bg-red-50 transition-colors"
-                                  >
-                                    <Trash2 className="w-4 h-4" />
-                                  </button>
-                                </div>
-                              </div>
-                            );
-                          })}
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* قسم الميزانية */}
-            <div className="bg-white rounded-2xl p-5 shadow-sm">
-              <div className="flex items-center gap-3 mb-4">
-                <div className="w-8 h-8 rounded-full bg-[#1A1A1A] flex items-center justify-center">
-                  <span className="text-white font-bold text-sm">4</span>
-                </div>
-                <h2 className="font-bold text-[#1A1A1A]">الميزانية الذكية</h2>
-              </div>
-
-              {/* شريط التقدم */}
-              <div className="mb-4">
-                <div className="relative h-8 bg-[#F5F5F5] rounded-full overflow-hidden">
-                  <div 
-                    className={`absolute top-0 right-0 h-full rounded-full transition-all duration-500 ${
-                      estimatedCost > budget ? 'bg-red-500' :
-                      estimatedCost > budget * 0.8 ? 'bg-amber-500' :
-                      'bg-green-500'
-                    }`}
-                    style={{ width: `${Math.min((estimatedCost / budget) * 100, 100)}%` }}
+                {tasks.map((task) => (
+                  <TaskCard
+                    key={task.id}
+                    task={{
+                      id: task.id,
+                      name: task.name,
+                      category: getCategoryLabel(task.category),
+                      baseCost: task.cost,
+                      isRequired: !task.isOptional,
+                      isCustom: task.isCustom,
+                      customCost: task.costSource === "custom" ? task.cost : undefined,
+                    }}
+                    guestCount={guestCount}
+                    priceAnalysis={taskPriceAnalyses.get(task.id)}
+                    onEdit={() => handleEditTask(task)}
+                    onDelete={() => handleDeleteTask(task.id)}
+                    compact={false}
                   />
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <span className="text-sm font-bold text-white drop-shadow-md">
-                      {Math.round((estimatedCost / budget) * 100)}%
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              {/* الأرقام */}
-              <div className="grid grid-cols-2 gap-3 mb-4">
-                <div className={`p-4 rounded-xl text-center ${
-                  estimatedCost > budget ? 'bg-red-50 border border-red-200' :
-                  estimatedCost > budget * 0.8 ? 'bg-amber-50 border border-amber-200' :
-                  'bg-green-50 border border-green-200'
-                }`}>
-                  <p className="text-xs text-[#666] mb-1">التكلفة التقديرية</p>
-                  <p className={`text-lg font-bold ${
-                    estimatedCost > budget ? 'text-red-600' :
-                    estimatedCost > budget * 0.8 ? 'text-amber-600' :
-                    'text-green-600'
-                  }`}>
-                    {estimatedCost.toLocaleString()} ر.س
-                  </p>
-                </div>
-                <div className="p-4 rounded-xl text-center bg-[#F5F5F5]">
-                  <p className="text-xs text-[#666] mb-1">الميزانية</p>
-                  <p className="text-lg font-bold text-[#1A1A1A]">{budget.toLocaleString()} ر.س</p>
-                </div>
-              </div>
-
-              {/* التحليل */}
-              <div className={`p-4 rounded-xl mb-4 ${
-                estimatedCost > budget ? 'bg-red-50 border border-red-200' :
-                estimatedCost > budget * 0.8 ? 'bg-amber-50 border border-amber-200' :
-                'bg-green-50 border border-green-200'
-              }`}>
-                {estimatedCost > budget ? (
-                  <div className="flex items-start gap-2">
-                    <AlertCircle className="w-4 h-4 text-red-500 mt-0.5 flex-shrink-0" />
-                    <div>
-                      <p className="text-sm font-medium text-red-700">
-                        تجاوزت الميزانية بـ {(estimatedCost - budget).toLocaleString()} ر.س
-                      </p>
-                      <p className="text-xs text-red-600 mt-1">
-                        اقتراح: ألغِ بعض المهام الاختيارية أو زِد الميزانية
-                      </p>
-                    </div>
-                  </div>
-                ) : estimatedCost > budget * 0.8 ? (
-                  <div className="flex items-start gap-2">
-                    <TrendingUp className="w-4 h-4 text-amber-500 mt-0.5 flex-shrink-0" />
-                    <div>
-                      <p className="text-sm font-medium text-amber-700">
-                        اقتربت من الحد الأقصى - باقي {(budget - estimatedCost).toLocaleString()} ر.س
-                      </p>
-                      <p className="text-xs text-amber-600 mt-1">
-                        تنبيه: احتفظ بهامش للطوارئ
-                      </p>
-                    </div>
-                  </div>
-                ) : (
-                  <div className="flex items-start gap-2">
-                    <Sparkles className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
-                    <div>
-                      <p className="text-sm font-medium text-green-700">
-                        ممتاز! باقي لك {(budget - estimatedCost).toLocaleString()} ر.س
-                      </p>
-                      <p className="text-xs text-green-600 mt-1">
-                        يمكنك إضافة مهام إضافية أو تحسين الخدمات
-                      </p>
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              {/* شريط تعديل الميزانية */}
-              <div>
-                <div className="flex items-center justify-between mb-2">
-                  <span className="text-xs text-[#666]">تعديل الميزانية</span>
-                  <div className="flex items-center gap-2">
-                    <button 
-                      onClick={() => setBudget(Math.max(budget - 5000, suggestedBudgetRange?.min || 5000))}
-                      className="w-8 h-8 rounded-full bg-[#F5F5F5] hover:bg-[#E5E5E5] flex items-center justify-center font-bold"
-                    >
-                      -
-                    </button>
-                    <span className="text-sm font-medium w-24 text-center">{budget.toLocaleString()}</span>
-                    <button 
-                      onClick={() => setBudget(Math.min(budget + 5000, suggestedBudgetRange?.max || 500000))}
-                      className="w-8 h-8 rounded-full bg-[#F5F5F5] hover:bg-[#E5E5E5] flex items-center justify-center font-bold"
-                    >
-                      +
-                    </button>
-                  </div>
-                </div>
-                <input
-                  type="range"
-                  min={suggestedBudgetRange?.min || 5000}
-                  max={suggestedBudgetRange?.max || 500000}
-                  step="5000"
-                  value={budget}
-                  onChange={(e) => setBudget(parseInt(e.target.value))}
-                  className="w-full h-2 bg-[#E5E5E5] rounded-full appearance-none cursor-pointer accent-[#8B1538]"
-                />
-                <div className="flex justify-between mt-1">
-                  <span className="text-[10px] text-[#999]">{(suggestedBudgetRange?.min || 5000).toLocaleString()}</span>
-                  <span className="text-[10px] text-[#999]">{(suggestedBudgetRange?.max || 500000).toLocaleString()}</span>
-                </div>
+                ))}
               </div>
             </div>
-          </>
+
+            {/* الميزانية الذكية */}
+            <SmartBudgetPanel
+              budget={budget}
+              totalCost={budgetBreakdown.totalCost}
+              guestCount={guestCount}
+              categoryCosts={categoryCosts}
+              onBudgetChange={setBudget}
+              suggestedBudgets={
+                selectedTemplate && budgetRanges[selectedTemplate.name]
+                  ? {
+                      min: budgetRanges[selectedTemplate.name].min,
+                      mid: budgetRanges[selectedTemplate.name].suggested,
+                      max: budgetRanges[selectedTemplate.name].max,
+                    }
+                  : undefined
+              }
+            />
+
+            {/* الاقتراحات الذكية */}
+            {suggestions.length > 0 && (
+              <div className="bg-gradient-to-br from-amber-500/10 to-orange-500/10 backdrop-blur-sm rounded-2xl p-6 border border-amber-500/20">
+                <div className="flex items-center gap-3 mb-4">
+                  <Lightbulb className="w-6 h-6 text-amber-400" />
+                  <h3 className="font-bold text-white">اقتراحات ذكية</h3>
+                </div>
+                <div className="space-y-3">
+                  {suggestions.slice(0, 3).map((suggestion) => (
+                    <div
+                      key={suggestion.id}
+                      className="p-4 rounded-xl bg-slate-800/50 border border-slate-700/50"
+                    >
+                      <div className="flex items-start gap-3">
+                        <div className={`w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 ${
+                          suggestion.type === "save_money" ? "bg-green-500/20 text-green-400" :
+                          suggestion.type === "warning" ? "bg-red-500/20 text-red-400" :
+                          "bg-blue-500/20 text-blue-400"
+                        }`}>
+                          <span className="text-lg">{suggestion.icon}</span>
+                        </div>
+                        <div className="flex-1">
+                          <h4 className="font-bold text-white mb-1">{suggestion.title}</h4>
+                          <p className="text-sm text-gray-400">{suggestion.description}</p>
+                          {suggestion.impact.cost !== 0 && (
+                            <p className={`text-xs mt-2 font-medium ${
+                              suggestion.impact.cost < 0 ? "text-green-400" : "text-red-400"
+                            }`}>
+                              {suggestion.impact.cost < 0 ? "توفير" : "إضافة"}: {Math.abs(suggestion.impact.cost).toLocaleString()} ر.س
+                            </p>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
         )}
       </main>
 
       {/* Footer ثابت */}
-      <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-[#E5E5E5] shadow-lg">
+      <div className="fixed bottom-0 left-0 right-0 backdrop-blur-xl bg-slate-900/90 border-t border-slate-700/50 shadow-2xl">
         <div className="px-5 py-4 flex items-center justify-between">
           <div>
-            <p className="text-xs text-[#999]">التكلفة التقريبية</p>
-            <p className="text-xl font-bold text-[#1A1A1A]">{estimatedCost.toLocaleString()} ر.س</p>
+            <p className="text-xs text-gray-400 mb-1">التكلفة التقريبية</p>
+            <p className="text-2xl font-bold bg-gradient-to-r from-[#8B1538] to-[#D4AF37] bg-clip-text text-transparent">
+              {budgetBreakdown.totalCost.toLocaleString()} ر.س
+            </p>
           </div>
           <Button
             onClick={handleCreate}
             disabled={createEvent.isPending || !selectedTemplateId}
-            className="px-8 rounded-full bg-[#8B1538] text-white hover:bg-[#722F37] disabled:opacity-50"
+            className="px-8 py-6 rounded-full bg-gradient-to-r from-[#8B1538] to-[#D4AF37] text-white font-bold hover:opacity-90 disabled:opacity-50 shadow-lg shadow-[#8B1538]/30"
           >
             {createEvent.isPending ? "جاري الإنشاء..." : "ابدأ التخطيط"}
           </Button>
@@ -782,19 +562,19 @@ export default function PlanEvent() {
 
       {/* نافذة تسجيل الدخول */}
       <Dialog open={showLoginPrompt} onOpenChange={setShowLoginPrompt}>
-        <DialogContent className="max-w-sm rounded-2xl" dir="rtl">
+        <DialogContent className="max-w-sm rounded-2xl bg-slate-800 border-slate-700" dir="rtl">
           <DialogHeader>
-            <DialogTitle className="text-[#1A1A1A]">سجّل لحفظ مناسبتك</DialogTitle>
+            <DialogTitle className="text-white">سجّل لحفظ مناسبتك</DialogTitle>
           </DialogHeader>
-          <p className="text-sm text-[#666] mt-2">
+          <p className="text-sm text-gray-400 mt-2">
             لحفظ مناسبتك ومتابعة التخطيط، يرجى تسجيل الدخول أولاً.
           </p>
           <DialogFooter className="mt-4 gap-2">
-            <Button variant="outline" onClick={() => setShowLoginPrompt(false)} className="rounded-full">
+            <Button variant="outline" onClick={() => setShowLoginPrompt(false)} className="rounded-full border-slate-600 text-white">
               لاحقاً
             </Button>
             <a href={getLoginUrl()}>
-              <Button className="rounded-full bg-[#8B1538] hover:bg-[#722F37]">تسجيل الدخول</Button>
+              <Button className="rounded-full bg-gradient-to-r from-[#8B1538] to-[#D4AF37]">تسجيل الدخول</Button>
             </a>
           </DialogFooter>
         </DialogContent>
@@ -802,44 +582,36 @@ export default function PlanEvent() {
 
       {/* نافذة تعديل المهمة */}
       <Dialog open={isEditDialogOpen} onOpenChange={setIsEditDialogOpen}>
-        <DialogContent className="max-w-sm rounded-2xl" dir="rtl">
+        <DialogContent className="max-w-sm rounded-2xl bg-slate-800 border-slate-700" dir="rtl">
           <DialogHeader>
-            <DialogTitle className="text-[#1A1A1A]">تعديل المهمة</DialogTitle>
+            <DialogTitle className="text-white">تعديل المهمة</DialogTitle>
           </DialogHeader>
           {editingTask && (
             <div className="space-y-4 mt-4">
               <div>
-                <label className="text-sm text-[#666] mb-1 block">اسم المهمة</label>
+                <label className="text-sm text-gray-400 mb-2 block">اسم المهمة</label>
                 <Input
                   value={editingTask.name}
                   onChange={(e) => setEditingTask({ ...editingTask, name: e.target.value })}
-                  className="rounded-xl"
+                  className="rounded-xl bg-slate-700/50 border-slate-600 text-white"
                 />
               </div>
               <div>
-                <label className="text-sm text-[#666] mb-1 block">الوصف</label>
-                <Textarea
-                  value={editingTask.description}
-                  onChange={(e) => setEditingTask({ ...editingTask, description: e.target.value })}
-                  className="rounded-xl"
-                />
-              </div>
-              <div>
-                <label className="text-sm text-[#666] mb-1 block">التكلفة التقديرية</label>
+                <label className="text-sm text-gray-400 mb-2 block">التكلفة</label>
                 <Input
                   type="number"
-                  value={editingTask.estimatedCost}
-                  onChange={(e) => setEditingTask({ ...editingTask, estimatedCost: parseInt(e.target.value) || 0 })}
-                  className="rounded-xl"
+                  value={editingTask.cost}
+                  onChange={(e) => setEditingTask({ ...editingTask, cost: parseInt(e.target.value) || 0 })}
+                  className="rounded-xl bg-slate-700/50 border-slate-600 text-white"
                 />
               </div>
             </div>
           )}
           <DialogFooter className="mt-4 gap-2">
-            <Button variant="outline" onClick={() => setIsEditDialogOpen(false)} className="rounded-full">
+            <Button variant="outline" onClick={() => setIsEditDialogOpen(false)} className="rounded-full border-slate-600 text-white">
               إلغاء
             </Button>
-            <Button onClick={handleSaveEdit} className="rounded-full bg-[#8B1538] hover:bg-[#722F37]">
+            <Button onClick={handleSaveEdit} className="rounded-full bg-gradient-to-r from-[#8B1538] to-[#D4AF37]">
               حفظ
             </Button>
           </DialogFooter>
@@ -848,57 +620,52 @@ export default function PlanEvent() {
 
       {/* نافذة إضافة مهمة */}
       <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
-        <DialogContent className="max-w-sm rounded-2xl" dir="rtl">
+        <DialogContent className="max-w-sm rounded-2xl bg-slate-800 border-slate-700" dir="rtl">
           <DialogHeader>
-            <DialogTitle className="text-[#1A1A1A]">إضافة مهمة جديدة</DialogTitle>
+            <DialogTitle className="text-white">إضافة مهمة جديدة</DialogTitle>
           </DialogHeader>
           <div className="space-y-4 mt-4">
             <div>
-              <label className="text-sm text-[#666] mb-1 block">اسم المهمة</label>
+              <label className="text-sm text-gray-400 mb-2 block">اسم المهمة</label>
               <Input
                 value={newTask.name}
                 onChange={(e) => setNewTask({ ...newTask, name: e.target.value })}
-                placeholder="مثال: حجز المصور"
-                className="rounded-xl"
+                className="rounded-xl bg-slate-700/50 border-slate-600 text-white"
+                placeholder="مثال: تصوير فوتوغرافي"
               />
             </div>
             <div>
-              <label className="text-sm text-[#666] mb-1 block">الفئة</label>
+              <label className="text-sm text-gray-400 mb-2 block">الفئة</label>
               <Select value={newTask.category} onValueChange={(value) => setNewTask({ ...newTask, category: value })}>
-                <SelectTrigger className="rounded-xl">
+                <SelectTrigger className="rounded-xl bg-slate-700/50 border-slate-600 text-white">
                   <SelectValue placeholder="اختر الفئة" />
                 </SelectTrigger>
-                <SelectContent>
-                  {availableCategories.map((cat) => (
-                    <SelectItem key={cat} value={cat}>{cat}</SelectItem>
-                  ))}
-                  <SelectItem value="أخرى">أخرى</SelectItem>
+                <SelectContent className="bg-slate-800 border-slate-700">
+                  <SelectItem value="venue">المكان</SelectItem>
+                  <SelectItem value="catering">الضيافة</SelectItem>
+                  <SelectItem value="decoration">الديكور</SelectItem>
+                  <SelectItem value="photography">التصوير</SelectItem>
+                  <SelectItem value="entertainment">الترفيه</SelectItem>
+                  <SelectItem value="other">أخرى</SelectItem>
                 </SelectContent>
               </Select>
             </div>
             <div>
-              <label className="text-sm text-[#666] mb-1 block">الوصف (اختياري)</label>
-              <Textarea
-                value={newTask.description}
-                onChange={(e) => setNewTask({ ...newTask, description: e.target.value })}
-                className="rounded-xl"
-              />
-            </div>
-            <div>
-              <label className="text-sm text-[#666] mb-1 block">التكلفة التقديرية</label>
+              <label className="text-sm text-gray-400 mb-2 block">التكلفة التقديرية</label>
               <Input
                 type="number"
-                value={newTask.estimatedCost}
-                onChange={(e) => setNewTask({ ...newTask, estimatedCost: parseInt(e.target.value) || 0 })}
-                className="rounded-xl"
+                value={newTask.cost}
+                onChange={(e) => setNewTask({ ...newTask, cost: parseInt(e.target.value) || 0 })}
+                className="rounded-xl bg-slate-700/50 border-slate-600 text-white"
+                placeholder="0"
               />
             </div>
           </div>
           <DialogFooter className="mt-4 gap-2">
-            <Button variant="outline" onClick={() => setIsAddDialogOpen(false)} className="rounded-full">
+            <Button variant="outline" onClick={() => setIsAddDialogOpen(false)} className="rounded-full border-slate-600 text-white">
               إلغاء
             </Button>
-            <Button onClick={handleAddTask} className="rounded-full bg-[#8B1538] hover:bg-[#722F37]">
+            <Button onClick={handleAddTask} className="rounded-full bg-gradient-to-r from-[#8B1538] to-[#D4AF37]">
               إضافة
             </Button>
           </DialogFooter>

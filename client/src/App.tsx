@@ -198,6 +198,7 @@ import Subscriptions from "./pages/Subscriptions";
 import ProviderGuide from "./pages/ProviderGuide";
 import VendorLanding from "./pages/VendorLanding";
 import NasaqLanding from "./pages/NasaqLanding";
+import ManageOffers from "./pages/ManageOffers";
 import OffersMarketplace from "./pages/OffersMarketplace";
 import OfferDetail from "./pages/OfferDetail";
 import MySubscription from "./pages/MySubscription";
@@ -233,6 +234,7 @@ function Router() {
       <Route path="/vendors" component={NasaqLanding} />
       <Route path="/partner" component={NasaqLanding} />
       <Route path="/vendor-landing" component={VendorLanding} />
+      <Route path="/manage-offers" component={ManageOffers} />
       
       {/* الصفحة الخارجية للمورد */}
       <Route path="/b/:slug" component={VendorPublicPage} />
