@@ -47,8 +47,8 @@ export default function MyPayments() {
   };
 
   // Filter agreements
-  const filteredAgreements = agreements?.filter(
-    (agreement) => statusFilter === "all" || agreement.status === statusFilter
+  const filteredAgreements = (agreements as any)?.filter(
+    (agreement: any) => statusFilter === "all" || agreement.status === statusFilter
   );
 
   if (isLoading) {

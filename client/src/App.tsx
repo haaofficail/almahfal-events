@@ -70,7 +70,7 @@ import PlanTemplateDetails from "./pages/PlanTemplateDetails";
 import BudgetDrafts from "./pages/BudgetDrafts";
 import Directory from "./pages/Directory";
 import PublicEventPage from "./pages/PublicEventPage";
-import Login from "./pages/Login";
+// import Login from "./pages/Login"; // تم حذفه - استخدام MahfalLogin بدلاً منه
 import Register from "./pages/Register";
 import Marketplace from "./pages/Marketplace";
 import MarketplaceHome from "./pages/marketplace/MarketplaceHome";
@@ -412,7 +412,8 @@ function Router() {
       <Route path="/facility/:id/pricing" component={FacilityRedirect} />
       <Route path="/task/:id" component={withPublicLayout(TaskDetail)} />
       <Route path="/e/:slug" component={withPublicLayout(PublicEventPage)} />
-      <Route path="/login" component={Login} />
+      {/* تم حذف /login القديم - استخدام /auth/login بدلاً منه */}
+      <Route path="/login" component={() => { window.location.href = "/auth/login"; return null; }} />
       <Route path="/register" component={Register} />
       
       {/* بوابة دخول محفل الخاصة */}
