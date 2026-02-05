@@ -81,6 +81,8 @@ import VendorDashboard from "./pages/vendor/VendorDashboard";
 import VendorDashboardNew from "./pages/vendor/VendorDashboardNew";
 import VendorDashboardNasaq from "./pages/vendor/VendorDashboardNasaq";
 import VendorDashboardGrid from "./pages/vendor/VendorDashboardGrid";
+import VendorDashboardEnterprise from "./pages/vendor/VendorDashboardEnterprise";
+import NasaqEnterpriseLayout from "./layouts/NasaqEnterpriseLayout";
 import VendorCustomers from "./pages/vendor/VendorCustomers";
 import VendorAddService from "./pages/vendor/VendorAddService";
 import VendorAddMenu from "./pages/vendor/VendorAddMenu";
@@ -316,7 +318,11 @@ function Router() {
       {/* لوحة المورد (نسق) - محمية بنظام VendorGuard */}
       <Route path="/vendor/login" component={() => <NasaqLayout><VendorLogin /></NasaqLayout>} />
       <Route path="/vendor/register" component={() => <NasaqLayout><VendorRegister /></NasaqLayout>} />
-      <Route path="/vendor" component={withVendorGuard(VendorDashboardGrid)} />
+      <Route path="/vendor" component={() => (
+        <NasaqEnterpriseLayout>
+          <VendorDashboardEnterprise />
+        </NasaqEnterpriseLayout>
+      )} />
       <Route path="/vendor-nasaq" component={withVendorGuard(VendorDashboardNasaq)} />
       <Route path="/vendor-old" component={withVendorGuard(VendorDashboard)} />
       <Route path="/vendor/customers" component={() => <NasaqLayout><VendorCustomers /></NasaqLayout>} />

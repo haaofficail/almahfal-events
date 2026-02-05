@@ -4104,3 +4104,22 @@
 - [x] إصلاح 41 خطأ في تغليف Layouts
 - [ ] اختبار التنقل بين البوابات من صفحة PortalSelector
 - [ ] اختبار تطبيق الثيمات على جميع الصفحات
+
+
+---
+
+## إعادة ترتيب بوابة نسق - Enterprise Dashboard Style
+
+- [x] إنشاء NasaqEnterpriseLayout جديد بنمط Enterprise (Sidebar يمين + Top Bar + محتوى واسع)
+- [x] إنشاء Sidebar Component للتنقل (يمين)
+- [x] إنشاء Top Bar Component (حساب + تنبيهات + أزرار عامة)
+- [x] إنشاء PageHeader Component موحد (عنوان + وصف)
+- [x] إنشاء ActionBar Component موحد (بحث + تصفية + زر رئيسي)
+- [x] إنشاء DataTable Component كثيف ومرتب
+- [x] إنشاء KPI Cards Component صغيرة
+- [x] تطبيق النمط Dense على VendorDashboardEnterprise
+- [x] تحديث App.tsx لاستخدام NasaqEnterpriseLayout
+- [ ] تطبيق النمط Dense على قائمة الخدمات (تدريجياً)
+- [ ] تطبيق النمط Dense على الإعدادات (تدريجياً)
+- [ ] توحيد التباعد والكثافة عبر جميع الصفحات (تدريجياً)
+- [ ] اختبار الواجهة على سطح المكتب
