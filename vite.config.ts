@@ -183,5 +183,18 @@ export default defineConfig({
       strict: true,
       deny: ["**/.*"],
     },
+    watch: {
+      // تقليل عدد الملفات المراقبة لحل مشكلة "too many open files"
+      ignored: [
+        "**/node_modules/**",
+        "**/.git/**",
+        "**/dist/**",
+        "**/.manus-logs/**",
+        "**/coverage/**",
+        "**/.turbo/**",
+      ],
+      // استخدام polling بدلاً من native file watching
+      usePolling: false,
+    },
   },
 });
