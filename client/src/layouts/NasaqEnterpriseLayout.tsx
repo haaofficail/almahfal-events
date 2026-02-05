@@ -23,6 +23,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { trpc } from "@/lib/trpc";
+import NotificationDropdown from "@/components/NotificationDropdown";
 
 interface NasaqEnterpriseLayoutProps {
   children: ReactNode;
@@ -119,22 +120,7 @@ export default function NasaqEnterpriseLayout({ children }: NasaqEnterpriseLayou
             {/* Right Side - Notifications & User */}
             <div className="flex items-center gap-3">
               {/* Notifications */}
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" size="icon" className="relative">
-                    <Bell className="w-5 h-5" />
-                    <span className="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
-                  </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="w-80">
-                  <div className="p-3 border-b">
-                    <h3 className="font-semibold">الإشعارات</h3>
-                  </div>
-                  <div className="p-4 text-center text-sm text-gray-500">
-                    لا توجد إشعارات جديدة
-                  </div>
-                </DropdownMenuContent>
-              </DropdownMenu>
+              <NotificationDropdown />
 
               {/* User Menu */}
               <DropdownMenu>

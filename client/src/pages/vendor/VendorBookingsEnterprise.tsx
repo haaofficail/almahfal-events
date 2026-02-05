@@ -11,7 +11,7 @@ export default function VendorBookingsEnterprise() {
   const [filters, setFilters] = useState<FilterValue>({});
   const [searchQuery, setSearchQuery] = useState("");
 
-  const { data: bookings } = trpc.vendor.getBookings.useQuery();
+  const { data: bookings } = trpc.vendor.getBookings.useQuery({ page: 1, limit: 100 });
 
   // حساب الإحصائيات
   const bookingsList = bookings?.bookings || [];

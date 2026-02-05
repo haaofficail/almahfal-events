@@ -11,7 +11,7 @@ export default function VendorCustomersEnterprise() {
   const [filters, setFilters] = useState<FilterValue>({});
   const [searchQuery, setSearchQuery] = useState("");
 
-  const { data: customers } = trpc.vendor.getCustomers.useQuery();
+  const { data: customers } = trpc.vendor.getCustomers.useQuery({ page: 1, limit: 100 });
 
   // حساب الإحصائيات
   const customersList = customers?.customers || [];

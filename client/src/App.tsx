@@ -73,6 +73,9 @@ import PublicEventPage from "./pages/PublicEventPage";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Marketplace from "./pages/Marketplace";
+import MarketplaceHome from "./pages/marketplace/MarketplaceHome";
+import MarketplaceServices from "./pages/marketplace/MarketplaceServices";
+import MarketplaceServiceDetail from "./pages/marketplace/MarketplaceServiceDetail";
 import FacilityProfile from "./pages/FacilityProfile";
 import FacilityRedirect from "./pages/FacilityRedirect";
 
@@ -386,8 +389,9 @@ function Router() {
       <Route path="/plan/drafts" component={withPublicLayout(BudgetDrafts)} />
       <Route path="/plan/:templateId" component={withPublicLayout(PlanEvent)} />
       <Route path="/directory" component={withPublicLayout(Directory)} />
-      <Route path="/marketplace" component={withPublicLayout(Marketplace)} />
-      <Route path="/market" component={withPublicLayout(Marketplace)} />
+      <Route path="/marketplace" component={withPublicLayout(MarketplaceHome)} />
+      <Route path="/marketplace/services" component={withPublicLayout(MarketplaceServices)} />
+      <Route path="/market" component={withPublicLayout(MarketplaceHome)} />
       <Route path="/facility/:id" component={withPublicLayout(FacilityProfile)} />
       <Route path="/my-events" component={() => <ClientLayout><ClientDashboard /></ClientLayout>} />
       <Route path="/business" component={withPublicLayout(BusinessDashboard)} />
