@@ -5368,3 +5368,39 @@ export const paymentTimeline = mysqlTable("payment_timeline", {
 
 export type PaymentTimelineEvent = typeof paymentTimeline.$inferSelect;
 export type InsertPaymentTimelineEvent = typeof paymentTimeline.$inferInsert;
+
+/**
+ * Event RSVP - تسجيل الحضور من الصفحة العامة
+ */
+export const eventRsvp = mysqlTable("event_rsvp", {
+  id: int("id").autoincrement().primaryKey(),
+  eventId: int("event_id").notNull(),
+  
+  // معلومات الضيف
+  name: varchar("name", { length: 255 }).notNull(),
+  phone: varchar("phone", { length: 20 }),
+  email: varchar("email", { length: 255 }),
+  
+  // الحضور
+  status: mysqlEnum("status", [
+    "attending",   // سأحضر
+    "declined",    // أعتذر
+    "maybe"        // ربما
+  ]).notNull(),
+  
+  // عدد المرافقين
+  guestCount: int("guest_count").default(0),
+  
+  // ملاحظات
+  notes: text("notes"),
+  
+  // معلومات تقنية
+  ipAddress: varchar("ip_address", { length: 45 }),
+  userAgent: text("user_agent"),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+
+export type EventRsvp = typeof eventRsvp.$inferSelect;
+export type InsertEventRsvp = typeof eventRsvp.$inferInsert;

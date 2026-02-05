@@ -2,8 +2,8 @@ import { z } from "zod";
 import { publicProcedure, router, protectedProcedure } from "./_core/trpc";
 import { TRPCError } from "@trpc/server";
 import { getDb } from "./db";
-import { eventShareSettings, clientEvents } from "../drizzle/schema";
-import { eq } from "drizzle-orm";
+import { eventShareSettings, clientEvents, eventRsvp } from "../drizzle/schema";
+import { eq, desc } from "drizzle-orm";
 import { saudiRegions, saudiCities, getAllCities } from "../shared/saudiLocations";
 
 // دالة لتوليد slug عشوائي
@@ -233,5 +233,110 @@ export const eventShareRouter = router({
         .where(eq(eventShareSettings.id, settings.id));
 
       return { isPublic: newStatus, shareSlug: settings.shareSlug };
+    }),
+
+  // تسجيل الحضور (RSVP)
+  submitRsvp: publicProcedure
+    .input(z.object({
+      slug: z.string(),
+      name: z.string().min(2, 'الاسم يجب أن يكون حرفين على الأقل'),
+      phone: z.string().optional(),
+      email: z.string().email('البريد الإلكتروني غير صحيح').optional(),
+      status: z.enum(['attending', 'declined', 'maybe']),
+      guestCount: z.number().min(0).default(0),
+      notes: z.string().optional(),
+    }))
+    .mutation(async ({ input, ctx }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: 'Database not available' });
+
+      // الحصول على المناسبة من الـ slug
+      const [settings] = await db
+        .select()
+        .from(eventShareSettings)
+        .where(eq(eventShareSettings.shareSlug, input.slug))
+        .limit(1);
+      
+      if (!settings || !settings.isPublic) {
+        throw new TRPCError({ code: 'NOT_FOUND', message: 'المناسبة غير موجودة أو غير عامة' });
+      }
+
+      // إضافة RSVP
+      await db.insert(eventRsvp).values({
+        eventId: settings.eventId,
+        name: input.name,
+        phone: input.phone,
+        email: input.email,
+        status: input.status,
+        guestCount: input.guestCount,
+        notes: input.notes,
+        ipAddress: ctx.req.ip,
+        userAgent: ctx.req.headers['user-agent'],
+      });
+
+      return { success: true };
+    }),
+
+  // الحصول على إحصائيات RSVP
+  getRsvpStats: protectedProcedure
+    .input(z.object({ eventId: z.number() }))
+    .query(async ({ input, ctx }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: 'Database not available' });
+
+      // التحقق من ملكية المناسبة
+      const [event] = await db
+        .select()
+        .from(clientEvents)
+        .where(eq(clientEvents.id, input.eventId))
+        .limit(1);
+      
+      if (!event || event.userId !== ctx.user.id) {
+        throw new TRPCError({ code: 'FORBIDDEN', message: 'لا تملك صلاحية عرض هذه الإحصائيات' });
+      }
+
+      // حساب الإحصائيات
+      const rsvps = await db
+        .select()
+        .from(eventRsvp)
+        .where(eq(eventRsvp.eventId, input.eventId));
+
+      const stats = {
+        total: rsvps.length,
+        attending: rsvps.filter(r => r.status === 'attending').length,
+        declined: rsvps.filter(r => r.status === 'declined').length,
+        maybe: rsvps.filter(r => r.status === 'maybe').length,
+        totalGuests: rsvps.reduce((sum, r) => sum + (r.guestCount || 0), 0),
+      };
+
+      return stats;
+    }),
+
+  // الحصول على قائمة RSVP
+  getRsvpList: protectedProcedure
+    .input(z.object({ eventId: z.number() }))
+    .query(async ({ input, ctx }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: 'Database not available' });
+
+      // التحقق من ملكية المناسبة
+      const [event] = await db
+        .select()
+        .from(clientEvents)
+        .where(eq(clientEvents.id, input.eventId))
+        .limit(1);
+      
+      if (!event || event.userId !== ctx.user.id) {
+        throw new TRPCError({ code: 'FORBIDDEN', message: 'لا تملك صلاحية عرض هذه القائمة' });
+      }
+
+      // الحصول على القائمة
+      const rsvps = await db
+        .select()
+        .from(eventRsvp)
+        .where(eq(eventRsvp.eventId, input.eventId))
+        .orderBy(desc(eventRsvp.createdAt));
+
+      return rsvps;
     }),
 });

@@ -1,1 +1,0 @@
-ALTER TABLE `client_tasks` ADD `delivery_date` timestamp;

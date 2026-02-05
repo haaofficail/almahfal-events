@@ -1,1 +1,0 @@
-ALTER TABLE `notifications` MODIFY COLUMN `type` enum('booking_created','booking_confirmed','booking_cancelled','booking_reminder','payment_success','payment_failed','payment_refund','payment_proof_uploaded','payment_verified','payment_rejected','review_request','review_reply','promotion','announcement','system','custom') NOT NULL;
