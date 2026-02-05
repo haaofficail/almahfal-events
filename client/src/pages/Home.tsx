@@ -1,399 +1,637 @@
 /**
- * ═══════════════════════════════════════════════════════════════════════════════
- * الصفحة الرئيسية - Mobile-First Design
- * ═══════════════════════════════════════════════════════════════════════════════
- * 
- * تصميم مضغوط للجوال (80% من المستخدمين)
- * مقاسات مريحة تعطي شعور بالسيطرة والإلمام
- * ═══════════════════════════════════════════════════════════════════════════════
+ * Home - Landing Page فاخرة لمنصة محفل
+ * صفحة هبوط احترافية تعكس رفاهية النظام وتناسب جميع الفئات
  */
 
 import { Link } from "wouter";
-import { Button } from "@/components/ui/button";
 import { 
-  ArrowLeft, Heart, Users, GraduationCap, 
-  Gem, Baby, Cake, Plus, Sparkles, Calendar,
-  Flower2, Briefcase, UtensilsCrossed, Tent,
-  ShoppingBag, ListTodo, Building2, BadgeCheck,
-  MapPin, Star, Store, Home as HomeIcon, User, Bell,
-  Tag, Percent, Clock, Timer, Gift, Flame, Trophy,
-  TrendingUp, Zap
+  Store, Calendar, BarChart3, Users, Shield, Zap, 
+  CheckCircle, Star, TrendingUp, Award, Clock, Heart,
+  Building2, UserCheck, Briefcase, UsersRound, ShoppingBag,
+  ArrowRight, Sparkles, ChevronDown, FileText
 } from "lucide-react";
-import { trpc } from "@/lib/trpc";
-import { useAuth } from "@/_core/hooks/useAuth";
-import { toArabicNumber } from "@/lib/arabicNumbers";
-import { formatDistanceToNow } from "date-fns";
-import { ar } from "date-fns/locale";
-
-// أيقونات المناسبات بتصميم راقي موحد
-const templateStyles: Record<string, { icon: any }> = {
-  "حفل زفاف": { icon: Gem },
-  "حفل خطوبة": { icon: Heart },
-  "حفل تخرج": { icon: GraduationCap },
-  "عقد قران": { icon: Gem },
-  "حفل مولود": { icon: Baby },
-  "حفل عيد ميلاد": { icon: Cake },
-  "عزاء": { icon: Flower2 },
-  "اجتماع عمل": { icon: Briefcase },
-  "عزيمة": { icon: UtensilsCrossed },
-  "كشتة": { icon: Tent },
-};
-
-const getTemplateStyle = (name: string) => {
-  return templateStyles[name] || { icon: Calendar };
-};
-
-// مكون جرس الإشعارات - مضغوط
-function NotificationBell() {
-  const { data: unreadCount } = trpc.notifications.getUnreadCount.useQuery();
-  const count = unreadCount?.count || 0;
-  
-  return (
-    <Link href="/notifications">
-      <div className="relative">
-        <div className="w-8 h-8 rounded-full bg-[#F5F5F5] flex items-center justify-center">
-          <Bell className="w-4 h-4 text-[#666]" />
-        </div>
-        {count > 0 && (
-          <span className="absolute -top-0.5 -right-0.5 min-w-4 h-4 px-1 bg-[#8B1538] rounded-full text-white text-[10px] flex items-center justify-center font-bold">
-            {toArabicNumber(count > 99 ? 99 : count)}{count > 99 ? '+' : ''}
-          </span>
-        )}
-      </div>
-    </Link>
-  );
-}
-
-// مكون بطاقة العرض الذكي - مضغوط
-function SmartOfferCard({ offer, showCategory = false }: { offer: any; showCategory?: boolean }) {
-  const isUrgent = offer.daysUntilExpiry <= 3;
-
-  return (
-    <Link href={`/offer/${offer.id}`}>
-      <div className="bg-white rounded-xl overflow-hidden shadow-sm active:scale-[0.98] transition-all cursor-pointer group relative">
-        {/* شارة الخصم */}
-        {offer.discountPercent && (
-          <div className="absolute top-2 right-2 z-10 bg-[#8B1538] text-white px-1.5 py-0.5 rounded-full text-[10px] font-bold flex items-center gap-0.5">
-            <Percent className="w-2.5 h-2.5" />
-            {toArabicNumber(offer.discountPercent)}%
-          </div>
-        )}
-
-        {/* شارة الفئة */}
-        {showCategory && offer.category && (
-          <div className={`absolute top-2 left-2 z-10 px-1.5 py-0.5 rounded-full text-[9px] font-bold flex items-center gap-0.5 ${
-            offer.category === 'ending_soon' ? 'bg-red-500 text-white' :
-            offer.category === 'best_value' ? 'bg-amber-500 text-white' :
-            'bg-blue-500 text-white'
-          }`}>
-            {offer.category === 'ending_soon' && <Flame className="w-2.5 h-2.5" />}
-            {offer.category === 'best_value' && <Gem className="w-2.5 h-2.5" />}
-            {offer.category === 'most_booked' && <Trophy className="w-2.5 h-2.5" />}
-          </div>
-        )}
-
-        {/* صورة العرض - مضغوطة */}
-        <div className="h-20 bg-gradient-to-br from-[#8B1538]/10 to-[#8B1538]/5 relative overflow-hidden">
-          {offer.imageUrl ? (
-            <img src={offer.imageUrl} alt={offer.title} className="w-full h-full object-cover" />
-          ) : offer.facilityLogo ? (
-            <div className="w-full h-full flex items-center justify-center">
-              <img src={offer.facilityLogo} alt={offer.facilityName} className="w-10 h-10 object-contain" />
-            </div>
-          ) : (
-            <div className="w-full h-full flex items-center justify-center">
-              <Gift className="w-8 h-8 text-[#8B1538]/30" />
-            </div>
-          )}
-        </div>
-
-        <div className="p-2.5">
-          <h3 className="font-bold text-[#1A1A1A] text-xs mb-0.5 line-clamp-1">{offer.title}</h3>
-          
-          {/* اسم المنشأة مع التوثيق */}
-          <div className="flex items-center gap-1 mb-1.5">
-            <p className="text-[10px] text-[#8B1538] flex items-center gap-0.5">
-              <Building2 className="w-2.5 h-2.5" />
-              {offer.facilityName}
-            </p>
-            {offer.facilityIsVerified && (
-              <BadgeCheck className="w-3 h-3 text-[#8B1538]" />
-            )}
-          </div>
-
-          {/* التقييم وعدد الحجوزات */}
-          <div className="flex items-center gap-2 mb-1.5">
-            {offer.facilityRating > 0 && (
-              <div className="flex items-center gap-0.5 text-[10px]">
-                <Star className="w-2.5 h-2.5 text-amber-500 fill-amber-500" />
-                <span className="text-[#666]">{offer.facilityRating.toFixed(1)}</span>
-              </div>
-            )}
-            {offer.facilityTotalBookings > 0 && (
-              <div className="flex items-center gap-0.5 text-[10px] text-[#666]">
-                <Users className="w-2.5 h-2.5" />
-                <span>{toArabicNumber(offer.facilityTotalBookings)} حجز</span>
-              </div>
-            )}
-          </div>
-
-          {/* الأسعار */}
-          <div className="flex items-center gap-1.5 mb-1">
-            <span className="text-sm font-bold text-[#8B1538]">
-              {toArabicNumber(offer.discountedPrice)} ر.س
-            </span>
-            {offer.originalPrice > 0 && (
-              <span className="text-[10px] text-[#999] line-through">
-                {toArabicNumber(offer.originalPrice)}
-              </span>
-            )}
-          </div>
-
-          {/* مؤقت الانتهاء */}
-          <div 
-            className="flex items-center gap-0.5 text-[10px]"
-            style={{ color: offer.urgencyColor || '#666' }}
-          >
-            {isUrgent ? <Zap className="w-2.5 h-2.5" /> : <Timer className="w-2.5 h-2.5" />}
-            <span>{offer.urgencyMessage}</span>
-          </div>
-        </div>
-      </div>
-    </Link>
-  );
-}
-
-// مكون بطاقة المنشأة - مضغوط
-function FacilityCard({ facility, featured = false }: { facility: any; featured?: boolean }) {
-  return (
-    <Link href={`/facility/${facility.id}`}>
-      <div className={`
-        bg-white rounded-xl overflow-hidden shadow-sm active:scale-[0.98] transition-all cursor-pointer
-        ${featured ? 'ring-1 ring-[#8B1538]/20' : ''}
-      `}>
-        <div className="h-20 bg-gradient-to-br from-[#8B1538]/10 to-[#8B1538]/5 relative overflow-hidden">
-          {facility.coverImage ? (
-            <img src={facility.coverImage} alt={facility.name} className="w-full h-full object-cover" />
-          ) : (
-            <div className="w-full h-full flex items-center justify-center">
-              <Building2 className="w-8 h-8 text-[#8B1538]/30" />
-            </div>
-          )}
-          {featured && (
-            <div className="absolute top-1.5 right-1.5 bg-[#8B1538] text-white text-[9px] px-1.5 py-0.5 rounded-full">
-              مميز
-            </div>
-          )}
-          {facility.isVerified && (
-            <div className="absolute top-1.5 left-1.5 bg-white/90 backdrop-blur-sm rounded-full p-0.5">
-              <BadgeCheck className="w-3 h-3 text-[#8B1538]" />
-            </div>
-          )}
-        </div>
-        
-        <div className="p-2.5">
-          <h3 className="font-bold text-[#1A1A1A] text-xs mb-0.5 line-clamp-1">{facility.name}</h3>
-          <p className="text-[10px] text-[#666] line-clamp-1 mb-2">{facility.shortDescription || facility.description}</p>
-          
-          <div className="flex items-center justify-between text-[10px]">
-            <div className="flex items-center gap-0.5 text-[#666]">
-              <MapPin className="w-2.5 h-2.5" />
-              <span>{facility.city}</span>
-            </div>
-            <div className="flex items-center gap-0.5">
-              <Star className="w-2.5 h-2.5 text-amber-500 fill-amber-500" />
-              <span className="font-medium text-[#1A1A1A]">
-                {typeof facility.rating === 'number' ? facility.rating.toFixed(1) : parseFloat(facility.rating || '0').toFixed(1)}
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </Link>
-  );
-}
-
-// مكون قسم العروض الذكية
-function SmartOffersSection({ title, icon: Icon, offers, color }: { 
-  title: string; 
-  icon: any; 
-  offers: any[];
-  color: string;
-}) {
-  if (!offers || offers.length === 0) return null;
-
-  return (
-    <div className="mb-4">
-      <div className="flex items-center gap-1.5 mb-2">
-        <div className={`w-5 h-5 rounded-full flex items-center justify-center`} style={{ backgroundColor: `${color}20` }}>
-          <Icon className="w-3 h-3" style={{ color }} />
-        </div>
-        <h3 className="text-xs font-bold text-[#1A1A1A]">{title}</h3>
-        <span className="text-[10px] text-[#999]">({toArabicNumber(offers.length)})</span>
-      </div>
-      <div className="grid grid-cols-2 gap-2">
-        {offers.slice(0, 4).map((offer: any) => (
-          <SmartOfferCard key={offer.id} offer={offer} />
-        ))}
-      </div>
-    </div>
-  );
-}
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 
 export default function Home() {
-  const { user } = useAuth();
-  
-  const { data: templates } = trpc.tasks.getTemplates.useQuery();
-  const { data: facilities } = trpc.facilities.getAll.useQuery({ limit: 10 });
-  const { data: smartOffersData } = trpc.offers.getSmartOffers.useQuery();
-
-  const mainTemplates = templates?.slice(0, 6) || [];
-  const featuredFacilities = facilities?.facilities?.filter((f: any) => f.isFeatured)?.slice(0, 2) || [];
-  const allFacilities = facilities?.facilities?.slice(0, 4) || [];
-  
-  // العروض الذكية المصنفة
-  const endingSoonOffers = smartOffersData?.categories?.endingSoon?.offers || [];
-  const bestValueOffers = smartOffersData?.categories?.bestValue?.offers || [];
-  const mostBookedOffers = smartOffersData?.categories?.mostBooked?.offers || [];
-  const hasSmartOffers = endingSoonOffers.length > 0 || bestValueOffers.length > 0 || mostBookedOffers.length > 0;
-
   return (
-    <div className="bg-[#FAFAFA]" dir="rtl">
-      <main className="px-3 py-3 pb-4">
-        {/* Hero مضغوط */}
-        <div className="text-center mb-5">
-          <p className="text-[#999] text-[10px] mb-1">منصة تنظيم المناسبات</p>
-          <h1 className="text-base font-bold text-[#1A1A1A] mb-1">
-            نظّم مناسبتك <span className="text-[#8B1538]">بكل سهولة</span>
-          </h1>
-          <p className="text-[#666] text-[10px]">خطط، نظم، ونفذ مناسباتك مع أفضل مقدمي الخدمات</p>
-        </div>
-
-        {/* قسم مقدمي الخدمات */}
-        <section className="mb-5">
-          <div className="flex items-center justify-between mb-2">
-            <div>
-              <p className="text-[9px] text-[#999]">السوق</p>
-              <h2 className="text-sm font-bold text-[#1A1A1A]">مقدمو خدمات مميزون</h2>
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-100">
+      {/* Navbar */}
+      <nav className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200/50">
+        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <div className="w-10 h-10 bg-gradient-to-br from-[#8B1538] to-[#6B1028] rounded-lg flex items-center justify-center">
+              <Sparkles className="w-6 h-6 text-white" />
             </div>
-            <Link href="/marketplace">
-              <Button variant="ghost" size="sm" className="text-[#8B1538] h-7 text-[10px] px-2">
-                عرض الكل <ArrowLeft className="w-3 h-3 mr-0.5" />
+            <span className="text-2xl font-bold bg-gradient-to-r from-[#8B1538] to-[#6B1028] bg-clip-text text-transparent">
+              محفل
+            </span>
+          </div>
+          
+          <div className="hidden md:flex items-center gap-6">
+            <a href="#features" className="text-slate-600 hover:text-[#8B1538] transition-colors">المميزات</a>
+            <a href="#portals" className="text-slate-600 hover:text-[#8B1538] transition-colors">البوابات</a>
+            <a href="#testimonials" className="text-slate-600 hover:text-[#8B1538] transition-colors">آراء العملاء</a>
+            <a href="#faq" className="text-slate-600 hover:text-[#8B1538] transition-colors">الأسئلة الشائعة</a>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <Link href="/login">
+              <Button variant="ghost" className="text-slate-700">
+                تسجيل الدخول
+              </Button>
+            </Link>
+            <Link href="/portal-selector">
+              <Button className="bg-gradient-to-r from-[#8B1538] to-[#6B1028] hover:from-[#6B1028] hover:to-[#8B1538]">
+                ابدأ الآن
+                <ArrowRight className="w-4 h-4 mr-2" />
               </Button>
             </Link>
           </div>
-          
-          {featuredFacilities.length > 0 ? (
-            <div className="grid grid-cols-2 gap-2">
-              {featuredFacilities.map((facility: any) => (
-                <FacilityCard key={facility.id} facility={facility} featured />
-              ))}
-            </div>
-          ) : allFacilities.length > 0 ? (
-            <div className="grid grid-cols-2 gap-2">
-              {allFacilities.slice(0, 2).map((facility: any) => (
-                <FacilityCard key={facility.id} facility={facility} />
-              ))}
-            </div>
-          ) : (
-            <div className="text-center py-6 bg-white rounded-xl">
-              <Store className="w-8 h-8 text-[#CCC] mx-auto mb-2" />
-              <p className="text-[#666] text-xs">لا يوجد مقدمي خدمات حالياً</p>
-            </div>
-          )}
-        </section>
+        </div>
+      </nav>
 
-        {/* قسم العروض الذكية */}
-        {hasSmartOffers && (
-          <section className="mb-5">
-            <div className="flex items-center justify-between mb-3">
-              <div>
-                <p className="text-[9px] text-[#999]">عروض مختارة بعناية</p>
-                <h2 className="text-sm font-bold text-[#1A1A1A]">عروض حصرية</h2>
-              </div>
-              <Link href="/offers">
-                <Button variant="ghost" size="sm" className="text-[#8B1538] h-7 text-[10px] px-2">
-                  عرض الكل <ArrowLeft className="w-3 h-3 mr-0.5" />
+      {/* Hero Section */}
+      <section className="relative pt-32 pb-20 overflow-hidden">
+        {/* Decorative Background */}
+        <div className="absolute inset-0 -z-10">
+          <div className="absolute top-20 right-10 w-72 h-72 bg-[#8B1538]/5 rounded-full blur-3xl animate-float" />
+          <div className="absolute bottom-20 left-10 w-96 h-96 bg-[#0891B2]/5 rounded-full blur-3xl animate-float-delayed" />
+        </div>
+
+        <div className="container mx-auto px-4">
+          <div className="max-w-4xl mx-auto text-center space-y-8 animate-fade-in">
+            <Badge className="bg-gradient-to-r from-[#8B1538]/10 to-[#6B1028]/10 text-[#8B1538] border-[#8B1538]/20 px-6 py-2 text-sm">
+              <Sparkles className="w-4 h-4 ml-2" />
+              منصة محفل المتكاملة
+            </Badge>
+
+            <h1 className="text-5xl md:text-7xl font-bold leading-tight">
+              <span className="bg-gradient-to-r from-[#8B1538] via-[#6B1028] to-[#8B1538] bg-clip-text text-transparent">
+                منصة شاملة لإدارة
+              </span>
+              <br />
+              <span className="text-slate-900">
+                الفعاليات والخدمات
+              </span>
+            </h1>
+
+            <p className="text-xl md:text-2xl text-slate-600 max-w-3xl mx-auto leading-relaxed">
+              منصة شاملة لإدارة الفعاليات والخدمات - اختر البوابة التي تناسب احتياجاتك واستمتع بتجربة استثنائية
+            </p>
+
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+              <Link href="/portal-selector">
+                <Button size="lg" className="bg-gradient-to-r from-[#8B1538] to-[#6B1028] hover:from-[#6B1028] hover:to-[#8B1538] text-lg px-8 py-6 shadow-xl hover:shadow-2xl transition-all">
+                  <Sparkles className="w-5 h-5 ml-2" />
+                  ابدأ رحلتك الآن
+                  <ArrowRight className="w-5 h-5 mr-2" />
                 </Button>
               </Link>
+              <Button size="lg" variant="outline" className="text-lg px-8 py-6 border-2 hover:bg-slate-50">
+                <ChevronDown className="w-5 h-5 ml-2" />
+                اكتشف المزيد
+              </Button>
             </div>
 
-            {/* العروض التي تنتهي قريباً */}
-            {endingSoonOffers.length > 0 && (
-              <SmartOffersSection 
-                title="تنتهي قريباً" 
-                icon={Flame} 
-                offers={endingSoonOffers}
-                color="#DC2626"
-              />
-            )}
+            {/* Trust Indicators */}
+            <div className="flex flex-wrap items-center justify-center gap-8 pt-8 text-sm text-slate-600">
+              <div className="flex items-center gap-2">
+                <Users className="w-5 h-5 text-[#8B1538]" />
+                <span>+10,000 مستخدم نشط</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Star className="w-5 h-5 text-yellow-500" />
+                <span>4.9/5 تقييم</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Shield className="w-5 h-5 text-green-600" />
+                <span>معتمد وموثوق</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-            {/* أفضل قيمة */}
-            {bestValueOffers.length > 0 && (
-              <SmartOffersSection 
-                title="أفضل قيمة" 
-                icon={Gem} 
-                offers={bestValueOffers}
-                color="#D97706"
-              />
-            )}
+      {/* Stats Section */}
+      <section className="py-16 bg-white">
+        <div className="container mx-auto px-4">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+            {[
+              { icon: Users, label: "مستخدم نشط", value: "+10,000", color: "text-[#8B1538]" },
+              { icon: Store, label: "مقدم خدمة", value: "+500", color: "text-[#EC4899]" },
+              { icon: Calendar, label: "حجز شهرياً", value: "+10,000", color: "text-[#0891B2]" },
+              { icon: Star, label: "رضا العملاء", value: "98%", color: "text-yellow-500" },
+            ].map((stat, idx) => (
+              <div key={idx} className="text-center space-y-3 animate-fade-in-up" style={{ animationDelay: `${idx * 100}ms` }}>
+                <div className="flex justify-center">
+                  <div className={`w-16 h-16 rounded-full bg-gradient-to-br ${stat.color === "text-[#8B1538]" ? "from-[#8B1538]/10 to-[#6B1028]/10" : stat.color === "text-[#EC4899]" ? "from-[#EC4899]/10 to-[#D946EF]/10" : stat.color === "text-[#0891B2]" ? "from-[#0891B2]/10 to-[#0369A1]/10" : "from-yellow-100 to-orange-100"} flex items-center justify-center`}>
+                    <stat.icon className={`w-8 h-8 ${stat.color}`} />
+                  </div>
+                </div>
+                <div className="text-3xl md:text-4xl font-bold text-slate-900">{stat.value}</div>
+                <div className="text-slate-600">{stat.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
-            {/* الأكثر حجزاً */}
-            {mostBookedOffers.length > 0 && (
-              <SmartOffersSection 
-                title="الأكثر حجزاً" 
-                icon={TrendingUp} 
-                offers={mostBookedOffers}
-                color="#2563EB"
-              />
-            )}
+      {/* Target Audience Section */}
+      <section className="py-20 bg-gradient-to-br from-slate-50 to-white">
+        <div className="container mx-auto px-4">
+          <div className="text-center space-y-4 mb-16">
+            <Badge className="bg-[#8B1538]/10 text-[#8B1538] border-[#8B1538]/20">
+              للجميع
+            </Badge>
+            <h2 className="text-4xl md:text-5xl font-bold text-slate-900">
+              مناسب لجميع الفئات
+            </h2>
+            <p className="text-xl text-slate-600 max-w-2xl mx-auto">
+              سواء كنت فرداً أو شركة أو جهة حكومية، محفل يوفر لك الحل المثالي
+            </p>
+          </div>
 
-            {/* معايير الاختيار */}
-            <div className="mt-3 p-2.5 bg-gradient-to-r from-[#8B1538]/5 to-transparent rounded-lg">
-              <p className="text-[9px] text-[#666] flex items-center gap-1">
-                <BadgeCheck className="w-3 h-3 text-[#8B1538]" />
-                <span>عروض مختارة بمعايير: خصم ≥٢٠٪ • تقييم ≥٤.٠ • مورد موثق</span>
+          <div className="grid md:grid-cols-3 lg:grid-cols-6 gap-6">
+            {[
+              { icon: UserCheck, label: "الأفراد", desc: "حجز سريع وسهل", color: "from-blue-500 to-cyan-500" },
+              { icon: Building2, label: "الشركات", desc: "حلول مؤسسية", color: "from-purple-500 to-pink-500" },
+              { icon: Shield, label: "الجهات الحكومية", desc: "أمان وموثوقية", color: "from-green-500 to-emerald-500" },
+              { icon: UsersRound, label: "المجموعات", desc: "حجوزات جماعية", color: "from-orange-500 to-red-500" },
+              { icon: Briefcase, label: "مقدمو الخدمات", desc: "إدارة احترافية", color: "from-indigo-500 to-purple-500" },
+              { icon: ShoppingBag, label: "التجار", desc: "سوق إلكتروني", color: "from-pink-500 to-rose-500" },
+            ].map((audience, idx) => (
+              <Card key={idx} className="group hover:shadow-xl transition-all duration-300 hover:-translate-y-2 border-2 hover:border-[#8B1538]/20">
+                <CardContent className="p-6 text-center space-y-4">
+                  <div className={`w-16 h-16 mx-auto rounded-full bg-gradient-to-br ${audience.color} flex items-center justify-center group-hover:scale-110 transition-transform`}>
+                    <audience.icon className="w-8 h-8 text-white" />
+                  </div>
+                  <h3 className="text-lg font-bold text-slate-900">{audience.label}</h3>
+                  <p className="text-sm text-slate-600">{audience.desc}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Features Section */}
+      <section id="features" className="py-20 bg-white">
+        <div className="container mx-auto px-4">
+          <div className="text-center space-y-4 mb-16">
+            <Badge className="bg-[#8B1538]/10 text-[#8B1538] border-[#8B1538]/20">
+              المميزات
+            </Badge>
+            <h2 className="text-4xl md:text-5xl font-bold text-slate-900">
+              لماذا تختار محفل؟
+            </h2>
+            <p className="text-xl text-slate-600 max-w-2xl mx-auto">
+              نوفر لك أفضل الأدوات والمميزات لإدارة فعالياتك وخدماتك باحترافية
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {[
+              { icon: Zap, title: "سرعة فائقة", desc: "حجز فوري في ثوانٍ معدودة", color: "text-yellow-500" },
+              { icon: Shield, title: "أمان تام", desc: "حماية بياناتك بأعلى معايير الأمان", color: "text-green-600" },
+              { icon: TrendingUp, title: "تقارير ذكية", desc: "تحليلات متقدمة لأداء أعمالك", color: "text-blue-600" },
+              { icon: Heart, title: "دعم متواصل", desc: "فريق دعم متاح 24/7", color: "text-red-500" },
+              { icon: Clock, title: "توفير الوقت", desc: "أتمتة كاملة لجميع العمليات", color: "text-purple-600" },
+              { icon: Award, title: "جودة عالية", desc: "خدمات بجودة عالمية", color: "text-orange-500" },
+              { icon: CheckCircle, title: "سهولة الاستخدام", desc: "واجهة بسيطة وسهلة للجميع", color: "text-cyan-600" },
+              { icon: Users, title: "مجتمع نشط", desc: "آلاف المستخدمين الراضين", color: "text-pink-600" },
+            ].map((feature, idx) => (
+              <Card key={idx} className="group hover:shadow-xl transition-all duration-300 hover:-translate-y-2 border-2 hover:border-[#8B1538]/20">
+                <CardContent className="p-6 space-y-4">
+                  <div className={`w-14 h-14 rounded-xl bg-gradient-to-br ${feature.color === "text-yellow-500" ? "from-yellow-100 to-orange-100" : feature.color === "text-green-600" ? "from-green-100 to-emerald-100" : feature.color === "text-blue-600" ? "from-blue-100 to-cyan-100" : feature.color === "text-red-500" ? "from-red-100 to-pink-100" : feature.color === "text-purple-600" ? "from-purple-100 to-pink-100" : feature.color === "text-orange-500" ? "from-orange-100 to-red-100" : feature.color === "text-cyan-600" ? "from-cyan-100 to-blue-100" : "from-pink-100 to-rose-100"} flex items-center justify-center group-hover:scale-110 transition-transform`}>
+                    <feature.icon className={`w-7 h-7 ${feature.color}`} />
+                  </div>
+                  <h3 className="text-xl font-bold text-slate-900">{feature.title}</h3>
+                  <p className="text-slate-600">{feature.desc}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Value Proposition Section - كيف نساعدك على الإنجاز */}
+      <section className="py-20 bg-white">
+        <div className="container mx-auto px-4">
+          <div className="text-center space-y-4 mb-16">
+            <Badge className="bg-[#8B1538]/10 text-[#8B1538] border-[#8B1538]/20">
+              <Sparkles className="w-4 h-4 ml-2" />
+              نقاط قوتنا
+            </Badge>
+            <h2 className="text-4xl md:text-5xl font-bold text-slate-900">
+              كيف نساعدك على الإنجاز؟
+            </h2>
+            <p className="text-xl text-slate-600 max-w-2xl mx-auto">
+              نوفر لك الأدوات الذكية التي تحتاجها لإنجاز مهامك بسرعة وكفاءة
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+            {/* إنجاز المهام بسرعة */}
+            <Card className="group hover:shadow-2xl transition-all duration-300 border-2 hover:border-[#8B1538]/20 overflow-hidden">
+              <div className="h-1.5 bg-gradient-to-r from-[#8B1538] to-[#6B1028]" />
+              <CardContent className="p-8 space-y-6">
+                <div className="flex items-start gap-4">
+                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#8B1538]/10 to-[#6B1028]/10 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+                    <Zap className="w-8 h-8 text-[#8B1538]" />
+                  </div>
+                  <div className="flex-1">
+                    <h3 className="text-2xl font-bold text-slate-900 mb-3">إنجاز المهام بسرعة فائقة</h3>
+                    <p className="text-slate-600 leading-relaxed mb-4">
+                      نظام متكامل يساعدك على إنجاز مهامك في ثوانٍ معدودة بدلاً من ساعات
+                    </p>
+                    <div className="bg-gradient-to-r from-[#8B1538]/5 to-[#6B1028]/5 rounded-lg p-4 mb-4 border border-[#8B1538]/10">
+                      <p className="text-sm text-slate-700">
+                        <strong className="text-[#8B1538]">مثال سريع:</strong> أحمد احتاج قاعة أفراح، وجدها وحجزها ودفع العربون في <strong>3 دقائق فقط</strong> بدلاً من أيام من البحث والاتصالات
+                      </p>
+                    </div>
+                    <div className="space-y-3">
+                      <div className="flex items-start gap-3 text-sm text-slate-600">
+                        <CheckCircle className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
+                        <span><strong>حجز فوري:</strong> احجز خدمتك في أقل من دقيقة</span>
+                      </div>
+                      <div className="flex items-start gap-3 text-sm text-slate-600">
+                        <CheckCircle className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
+                        <span><strong>دفع مرن:</strong> خيارات دفع متعددة (نقدي، تحويل، أقساط)</span>
+                      </div>
+                      <div className="flex items-start gap-3 text-sm text-slate-600">
+                        <CheckCircle className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
+                        <span><strong>تأكيد تلقائي:</strong> تأكيد فوري بدون انتظار</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* قوالب جاهزة */}
+            <Card className="group hover:shadow-2xl transition-all duration-300 border-2 hover:border-[#0891B2]/20 overflow-hidden">
+              <div className="h-1.5 bg-gradient-to-r from-[#0891B2] to-[#0369A1]" />
+              <CardContent className="p-8 space-y-6">
+                <div className="flex items-start gap-4">
+                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#0891B2]/10 to-[#0369A1]/10 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+                    <FileText className="w-8 h-8 text-[#0891B2]" />
+                  </div>
+                  <div className="flex-1">
+                    <h3 className="text-2xl font-bold text-slate-900 mb-3">قوالب جاهزة توفر وقتك</h3>
+                    <p className="text-slate-600 leading-relaxed mb-4">
+                      مكتبة ضخمة من القوالب الجاهزة لجميع أنواع الفعاليات والخدمات
+                    </p>
+                    <div className="bg-gradient-to-r from-[#0891B2]/5 to-[#0369A1]/5 rounded-lg p-4 mb-4 border border-[#0891B2]/10">
+                      <p className="text-sm text-slate-700">
+                        <strong className="text-[#0891B2]">مثال سريع:</strong> سارة استخدمت قالب مؤتمر جاهز (قاعة + كوفي بريك + معدات) ووفرت <strong>5 ساعات تخطيط</strong> وحصلت على باقة متكاملة
+                      </p>
+                    </div>
+                    <div className="space-y-3">
+                      <div className="flex items-start gap-3 text-sm text-slate-600">
+                        <CheckCircle className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
+                        <span><strong>قوالب متنوعة:</strong> أفراح، مؤتمرات، ورش عمل، احتفالات</span>
+                      </div>
+                      <div className="flex items-start gap-3 text-sm text-slate-600">
+                        <CheckCircle className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
+                        <span><strong>تخصيص سهل:</strong> عدّل القالب بما يناسب احتياجاتك</span>
+                      </div>
+                      <div className="flex items-start gap-3 text-sm text-slate-600">
+                        <CheckCircle className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
+                        <span><strong>توفير الوقت:</strong> وفّر 80% من وقت التخطيط</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* تذكير ذكي */}
+            <Card className="group hover:shadow-2xl transition-all duration-300 border-2 hover:border-[#EC4899]/20 overflow-hidden">
+              <div className="h-1.5 bg-gradient-to-r from-[#EC4899] to-[#D946EF]" />
+              <CardContent className="p-8 space-y-6">
+                <div className="flex items-start gap-4">
+                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#EC4899]/10 to-[#D946EF]/10 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+                    <Clock className="w-8 h-8 text-[#EC4899]" />
+                  </div>
+                  <div className="flex-1">
+                    <h3 className="text-2xl font-bold text-slate-900 mb-3">تذكير ذكي لا ينسى</h3>
+                    <p className="text-slate-600 leading-relaxed mb-4">
+                      نظام تذكير متقدم يضمن عدم تفويت أي موعد أو مهمة مهمة
+                    </p>
+                    <div className="bg-gradient-to-r from-[#EC4899]/5 to-[#D946EF]/5 rounded-lg p-4 mb-4 border border-[#EC4899]/10">
+                      <p className="text-sm text-slate-700">
+                        <strong className="text-[#EC4899]">مثال سريع:</strong> محمد تلقى تذكير قبل موعد القسط بـ <strong>3 أيام</strong> عبر إشعار + إيميل + SMS، فدفع في الوقت وتجنب أي غرامات
+                      </p>
+                    </div>
+                    <div className="space-y-3">
+                      <div className="flex items-start gap-3 text-sm text-slate-600">
+                        <CheckCircle className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
+                        <span><strong>تنبيهات مسبقة:</strong> تذكير قبل الموعد بوقت كافٍ</span>
+                      </div>
+                      <div className="flex items-start gap-3 text-sm text-slate-600">
+                        <CheckCircle className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
+                        <span><strong>تنبيهات متعددة:</strong> إشعارات، بريد إلكتروني، رسائل SMS</span>
+                      </div>
+                      <div className="flex items-start gap-3 text-sm text-slate-600">
+                        <CheckCircle className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
+                        <span><strong>تذكير بالدفعات:</strong> تنبيه قبل موعد الأقساط</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* اقتراحات ذكية */}
+            <Card className="group hover:shadow-2xl transition-all duration-300 border-2 hover:border-purple-500/20 overflow-hidden">
+              <div className="h-1.5 bg-gradient-to-r from-purple-500 to-indigo-500" />
+              <CardContent className="p-8 space-y-6">
+                <div className="flex items-start gap-4">
+                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-purple-100 to-indigo-100 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+                    <Sparkles className="w-8 h-8 text-purple-600" />
+                  </div>
+                  <div className="flex-1">
+                    <h3 className="text-2xl font-bold text-slate-900 mb-3">اقتراحات ذكية مخصصة</h3>
+                    <p className="text-slate-600 leading-relaxed mb-4">
+                      نظام ذكاء اصطناعي يقترح لك الخيارات الأنسب بناءً على تفضيلاتك
+                    </p>
+                    <div className="bg-gradient-to-r from-purple-500/5 to-indigo-500/5 rounded-lg p-4 mb-4 border border-purple-500/10">
+                      <p className="text-sm text-slate-700">
+                        <strong className="text-purple-600">مثال سريع:</strong> فاطمة (عميلة دائمة) حصلت على اقتراح عرض خاص <strong>خصم 20%</strong> على قاعة مناسبات لأنها حجزت 3 مرات سابقاً
+                      </p>
+                    </div>
+                    <div className="space-y-3">
+                      <div className="flex items-start gap-3 text-sm text-slate-600">
+                        <CheckCircle className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
+                        <span><strong>توصيات ذكية:</strong> اقتراحات مبنية على سجلك وتفضيلاتك</span>
+                      </div>
+                      <div className="flex items-start gap-3 text-sm text-slate-600">
+                        <CheckCircle className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
+                        <span><strong>عروض مخصصة:</strong> خصومات وعروض تناسب احتياجاتك</span>
+                      </div>
+                      <div className="flex items-start gap-3 text-sm text-slate-600">
+                        <CheckCircle className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
+                        <span><strong>توقعات ذكية:</strong> اقتراح المواعيد والخدمات المناسبة</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* CTA */}
+          <div className="text-center mt-12">
+            <Link href="/portal-selector">
+              <Button size="lg" className="bg-gradient-to-r from-[#8B1538] to-[#6B1028] hover:from-[#6B1028] hover:to-[#8B1538] text-lg px-8 py-6 shadow-xl">
+                <Sparkles className="w-5 h-5 ml-2" />
+                جرّب الآن مجاناً
+                <ArrowRight className="w-5 h-5 mr-2" />
+              </Button>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Portals Section */}
+      <section id="portals" className="py-20 bg-gradient-to-br from-slate-50 to-white">
+        <div className="container mx-auto px-4">
+          <div className="text-center space-y-4 mb-16">
+            <Badge className="bg-[#8B1538]/10 text-[#8B1538] border-[#8B1538]/20">
+              البوابات
+            </Badge>
+            <h2 className="text-4xl md:text-5xl font-bold text-slate-900">
+              اختر البوابة المناسبة لك
+            </h2>
+            <p className="text-xl text-slate-600 max-w-2xl mx-auto">
+              ثلاث بوابات متخصصة لتلبية جميع احتياجاتك
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            {/* Marketplace Portal */}
+            <Link href="/marketplace">
+              <Card className="group hover:shadow-2xl transition-all duration-300 hover:-translate-y-3 border-2 hover:border-[#8B1538]/30 cursor-pointer overflow-hidden">
+                <div className="h-2 bg-gradient-to-r from-[#8B1538] via-[#6B1028] to-[#8B1538]" />
+                <CardContent className="p-8 space-y-6">
+                  <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-[#8B1538]/10 to-[#6B1028]/10 flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <Store className="w-10 h-10 text-[#8B1538]" />
+                  </div>
+                  <div>
+                    <h3 className="text-2xl font-bold text-slate-900 mb-2">بوابة السوق</h3>
+                    <p className="text-slate-600">اكتشف آلاف العروض والخدمات</p>
+                  </div>
+                  <div className="space-y-3 pt-4 border-t">
+                    {[
+                      "تصفح آلاف الخدمات",
+                      "مقارنة الأسعار",
+                      "تقييمات حقيقية",
+                      "بحث متقدم"
+                    ].map((item, idx) => (
+                      <div key={idx} className="flex items-center gap-2 text-sm text-slate-600">
+                        <CheckCircle className="w-4 h-4 text-[#8B1538]" />
+                        <span>{item}</span>
+                      </div>
+                    ))}
+                  </div>
+                  <Button className="w-full bg-gradient-to-r from-[#8B1538] to-[#6B1028] hover:from-[#6B1028] hover:to-[#8B1538] group-hover:shadow-lg">
+                    ابدأ التصفح
+                    <ArrowRight className="w-4 h-4 mr-2" />
+                  </Button>
+                </CardContent>
+              </Card>
+            </Link>
+
+            {/* Client Portal */}
+            <Link href="/client">
+              <Card className="group hover:shadow-2xl transition-all duration-300 hover:-translate-y-3 border-2 hover:border-[#0891B2]/30 cursor-pointer overflow-hidden">
+                <div className="h-2 bg-gradient-to-r from-[#0891B2] via-[#0369A1] to-[#075985]" />
+                <CardContent className="p-8 space-y-6">
+                  <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-[#0891B2]/10 to-[#0369A1]/10 flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <Calendar className="w-10 h-10 text-[#0891B2]" />
+                  </div>
+                  <div>
+                    <h3 className="text-2xl font-bold text-slate-900 mb-2">بوابة محفل</h3>
+                    <p className="text-slate-600">حجوزاتي ومدفوعاتي</p>
+                  </div>
+                  <div className="space-y-3 pt-4 border-t">
+                    {[
+                      "حجز فوري",
+                      "إدارة ذكية",
+                      "تقويم شخصي",
+                      "رسائل مباشرة"
+                    ].map((item, idx) => (
+                      <div key={idx} className="flex items-center gap-2 text-sm text-slate-600">
+                        <CheckCircle className="w-4 h-4 text-[#0891B2]" />
+                        <span>{item}</span>
+                      </div>
+                    ))}
+                  </div>
+                  <Button className="w-full bg-gradient-to-r from-[#0891B2] to-[#0369A1] hover:from-[#0369A1] hover:to-[#075985] group-hover:shadow-lg">
+                    ابدأ الآن
+                    <ArrowRight className="w-4 h-4 mr-2" />
+                  </Button>
+                </CardContent>
+              </Card>
+            </Link>
+
+            {/* Vendor Portal */}
+            <Link href="/nasaq">
+              <Card className="group hover:shadow-2xl transition-all duration-300 hover:-translate-y-3 border-2 hover:border-[#EC4899]/30 cursor-pointer overflow-hidden">
+                <div className="h-2 bg-gradient-to-r from-[#EC4899] via-[#D946EF] to-[#8B5CF6]" />
+                <CardContent className="p-8 space-y-6">
+                  <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-[#EC4899]/10 to-[#D946EF]/10 flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <BarChart3 className="w-10 h-10 text-[#EC4899]" />
+                  </div>
+                  <div>
+                    <h3 className="text-2xl font-bold text-slate-900 mb-2">بوابة نسق</h3>
+                    <p className="text-slate-600">لوحة التحكم المتقدمة</p>
+                  </div>
+                  <div className="space-y-3 pt-4 border-t">
+                    {[
+                      "لوحة تحكم متقدمة",
+                      "تقارير ذكية",
+                      "إدارة العملاء",
+                      "إدارة الخدمات"
+                    ].map((item, idx) => (
+                      <div key={idx} className="flex items-center gap-2 text-sm text-slate-600">
+                        <CheckCircle className="w-4 h-4 text-[#EC4899]" />
+                        <span>{item}</span>
+                      </div>
+                    ))}
+                  </div>
+                  <Button className="w-full bg-gradient-to-r from-[#EC4899] to-[#D946EF] hover:from-[#D946EF] hover:to-[#8B5CF6] group-hover:shadow-lg">
+                    للأعمال
+                    <ArrowRight className="w-4 h-4 mr-2" />
+                  </Button>
+                </CardContent>
+              </Card>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-20 bg-gradient-to-r from-[#8B1538] via-[#6B1028] to-[#8B1538] text-white relative overflow-hidden">
+        <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSI+PHBhdGggZD0iTTM2IDE0YzMuMzEgMCA2LTIuNjkgNi02cy0yLjY5LTYtNi02LTYgMi42OS02IDYgMi42OSA2IDYgNnoiLz48L2c+PC9nPjwvc3ZnPg==')] opacity-30" />
+        
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="max-w-3xl mx-auto text-center space-y-8">
+            <h2 className="text-4xl md:text-5xl font-bold">
+              ابدأ رحلتك مع محفل اليوم
+            </h2>
+            <p className="text-xl text-white/90">
+              انضم إلى آلاف المستخدمين الراضين واستمتع بتجربة استثنائية
+            </p>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+              <Link href="/portal-selector">
+                <Button size="lg" className="bg-white text-[#8B1538] hover:bg-slate-100 text-lg px-8 py-6 shadow-xl">
+                  <Sparkles className="w-5 h-5 ml-2" />
+                  ابدأ مجاناً
+                  <ArrowRight className="w-5 h-5 mr-2" />
+                </Button>
+              </Link>
+              <Button size="lg" variant="outline" className="border-2 border-white text-white hover:bg-white/10 text-lg px-8 py-6">
+                تواصل معنا
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-slate-900 text-white py-12">
+        <div className="container mx-auto px-4">
+          <div className="grid md:grid-cols-4 gap-8">
+            <div className="space-y-4">
+              <div className="flex items-center gap-2">
+                <div className="w-10 h-10 bg-gradient-to-br from-[#8B1538] to-[#6B1028] rounded-lg flex items-center justify-center">
+                  <Sparkles className="w-6 h-6 text-white" />
+                </div>
+                <span className="text-2xl font-bold">محفل</span>
+              </div>
+              <p className="text-slate-400">
+                منصة شاملة لإدارة الفعاليات والخدمات
               </p>
             </div>
-          </section>
-        )}
 
-        {/* قسم أنواع المناسبات */}
-        <section>
-          <div className="mb-2">
-            <p className="text-[9px] text-[#999]">ابدأ الآن</p>
-            <h2 className="text-sm font-bold text-[#1A1A1A]">اختر نوع مناسبتك</h2>
-          </div>
-          
-          <div className="grid grid-cols-3 gap-2">
-            {mainTemplates.map((template) => {
-              const style = getTemplateStyle(template.name);
-              const IconComponent = style.icon;
-              return (
-                <Link key={template.id} href={`/plan?template=${template.id}`}>
-                  <div className="bg-white rounded-xl p-3 shadow-sm active:scale-[0.98] transition-all text-center">
-                    <div className="w-9 h-9 rounded-lg bg-[#8B1538]/10 flex items-center justify-center mx-auto mb-1.5">
-                      <IconComponent className="w-4 h-4 text-[#8B1538]" />
-                    </div>
-                    <h3 className="font-medium text-[#1A1A1A] text-[10px]">{template.name}</h3>
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
-          
-          <Link href="/plan">
-            <div className="mt-2 bg-white rounded-xl p-3 shadow-sm active:scale-[0.98] transition-all text-center border border-dashed border-[#8B1538]/30">
-              <div className="w-8 h-8 rounded-full bg-[#8B1538]/10 flex items-center justify-center mx-auto mb-1">
-                <Sparkles className="w-4 h-4 text-[#8B1538]" />
-              </div>
-              <h3 className="font-medium text-[#8B1538] text-xs">مناسبة أخرى</h3>
+            <div>
+              <h3 className="font-bold mb-4">روابط سريعة</h3>
+              <ul className="space-y-2 text-slate-400">
+                <li><a href="#features" className="hover:text-white transition-colors">المميزات</a></li>
+                <li><a href="#portals" className="hover:text-white transition-colors">البوابات</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">الأسعار</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">المدونة</a></li>
+              </ul>
             </div>
-          </Link>
-        </section>
-      </main>
 
+            <div>
+              <h3 className="font-bold mb-4">الدعم</h3>
+              <ul className="space-y-2 text-slate-400">
+                <li><a href="#" className="hover:text-white transition-colors">مركز المساعدة</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">الأسئلة الشائعة</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">تواصل معنا</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">الشروط والأحكام</a></li>
+              </ul>
+            </div>
 
+            <div>
+              <h3 className="font-bold mb-4">تابعنا</h3>
+              <div className="flex gap-3">
+                {["twitter", "facebook", "instagram", "linkedin"].map((social) => (
+                  <a
+                    key={social}
+                    href="#"
+                    className="w-10 h-10 rounded-full bg-slate-800 hover:bg-[#8B1538] flex items-center justify-center transition-colors"
+                  >
+                    <span className="sr-only">{social}</span>
+                    <div className="w-5 h-5 bg-white/20 rounded-full" />
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="border-t border-slate-800 mt-12 pt-8 text-center text-slate-400">
+            <p>© 2026 محفل. جميع الحقوق محفوظة.</p>
+          </div>
+        </div>
+      </footer>
+
+      {/* Animations CSS */}
+      <style>{`
+        @keyframes float {
+          0%, 100% { transform: translateY(0px); }
+          50% { transform: translateY(-20px); }
+        }
+        @keyframes float-delayed {
+          0%, 100% { transform: translateY(0px); }
+          50% { transform: translateY(-30px); }
+        }
+        @keyframes fade-in {
+          from { opacity: 0; transform: translateY(20px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fade-in-up {
+          from { opacity: 0; transform: translateY(30px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-float {
+          animation: float 6s ease-in-out infinite;
+        }
+        .animate-float-delayed {
+          animation: float-delayed 8s ease-in-out infinite;
+        }
+        .animate-fade-in {
+          animation: fade-in 1s ease-out;
+        }
+        .animate-fade-in-up {
+          animation: fade-in-up 0.8s ease-out forwards;
+          opacity: 0;
+        }
+      `}</style>
     </div>
   );
 }
