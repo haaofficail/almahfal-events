@@ -1,4 +1,4 @@
-import { int, mysqlEnum, mysqlTable, text, timestamp, varchar, decimal, boolean, bigint, json } from "drizzle-orm/mysql-core";
+import { int, mysqlEnum, mysqlTable, text, timestamp, varchar, decimal, boolean, bigint, json, date } from "drizzle-orm/mysql-core";
 
 /**
  * Core user table backing auth flow.
@@ -5404,3 +5404,59 @@ export const eventRsvp = mysqlTable("event_rsvp", {
 
 export type EventRsvp = typeof eventRsvp.$inferSelect;
 export type InsertEventRsvp = typeof eventRsvp.$inferInsert;
+
+
+/**
+ * Service Offers - العروض الترويجية للخدمات
+ */
+export const serviceOffers = mysqlTable("service_offers", {
+  id: int("id").autoincrement().primaryKey(),
+  serviceId: int("service_id").notNull(),
+  facilityId: int("facility_id").notNull(),
+  
+  // معلومات العرض
+  title: varchar("title", { length: 255 }).notNull(),
+  description: text("description"),
+  
+  // السعر
+  originalPrice: decimal("original_price", { precision: 10, scale: 2 }),
+  offerPrice: decimal("offer_price", { precision: 10, scale: 2 }).notNull(),
+  discountPercentage: int("discount_percentage"),
+  
+  // المناسبات المناسبة
+  eventTypes: json("event_types").$type<string[]>(), // ["wedding", "birthday", "conference"]
+  
+  // عدد الضيوف
+  minGuests: int("min_guests"),
+  maxGuests: int("max_guests"),
+  
+  // المدة
+  durationHours: int("duration_hours"),
+  
+  // ما يشمله العرض
+  includes: json("includes").$type<string[]>(),
+  
+  // الشروط
+  terms: text("terms"),
+  
+  // الحالة
+  isActive: boolean("is_active").default(true).notNull(),
+  isFeatured: boolean("is_featured").default(false).notNull(),
+  
+  // الصلاحية
+  validFrom: date("valid_from"),
+  validUntil: date("valid_until"),
+  
+  // الحجوزات
+  maxBookings: int("max_bookings"),
+  currentBookings: int("current_bookings").default(0).notNull(),
+  
+  // الإحصائيات
+  viewsCount: int("views_count").default(0).notNull(),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+
+export type ServiceOffer = typeof serviceOffers.$inferSelect;
+export type InsertServiceOffer = typeof serviceOffers.$inferInsert;
