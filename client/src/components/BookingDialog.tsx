@@ -35,9 +35,9 @@ export function BookingDialog({
   const [duration, setDuration] = useState("1");
   const [notes, setNotes] = useState("");
 
-  const createBookingMutation = trpc.bookings.create.useMutation({
+  const createBookingMutation = trpc.bookings.createOfferBooking.useMutation({
     onSuccess: (data) => {
-      setBookingId(data.id);
+      setBookingId(data.bookingId);
       setStep("success");
       toast.success("تم تأكيد الحجز بنجاح!");
     },

@@ -437,7 +437,7 @@ export const appRouter = router({
           relatedId: bookingId,
         });
         
-        return { success: true, id: bookingId };
+        return { success: true, bookingId };
       }),
     
     create: protectedProcedure
