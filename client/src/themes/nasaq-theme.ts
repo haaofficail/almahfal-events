@@ -21,8 +21,8 @@ export const nasaqTheme: ThemeConfig = {
     secondary: '#F3E8FF', // violet-100
     secondaryForeground: '#1A1A1A',
     
-    // Accent - وردي
-    accent: '#EC4899', // pink-500
+    // Accent - بنفسجي فاتح
+    accent: '#A78BFA', // violet-400
     accentForeground: '#FFFFFF',
     
     // Background
@@ -46,16 +46,16 @@ export const nasaqTheme: ThemeConfig = {
     destructive: '#EF4444',
     destructiveForeground: '#FFFFFF',
     
-    // Brand Colors - Gradient من وردي إلى بنفسجي
-    brand: '#8B5CF6', // violet
-    brandLight: '#A78BFA', // violet-400
-    brandDark: '#7C3AED', // violet-600
+    // Brand Colors - بنفسجي أنيق مريح للعين
+    brand: '#8B5CF6', // violet-500
+    brandLight: '#C4B5FD', // violet-300
+    brandDark: '#6D28D9', // violet-700
   },
   
   logo: 'https://cdn.manus.space/kBCvBLwrmgRxGkYCpoLDrE/nasaq-logo-official-8e4e9c1e.png',
   logoWhite: 'https://cdn.manus.space/kBCvBLwrmgRxGkYCpoLDrE/nasaq-logo-official-8e4e9c1e.png',
   
-  // Gradient مريح للعين من وردي إلى بنفسجي
-  gradient: 'linear-gradient(135deg, #EC4899 0%, #8B5CF6 100%)',
+  // Gradient مريح للعين - بنفسجي أنيق
+  gradient: 'linear-gradient(135deg, #A78BFA 0%, #8B5CF6 50%, #6D28D9 100%)',
   radius: '0.75rem',
 };

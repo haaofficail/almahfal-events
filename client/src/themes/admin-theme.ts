@@ -12,16 +12,16 @@ export const adminTheme: ThemeConfig = {
   nameAr: 'لوحة التحكم',
   
   colors: {
-    // Primary - أزرق رمادي محايد
-    primary: '#475569', // slate-600
+    // Primary - أزرق داكن احترافي
+    primary: '#1E40AF', // blue-800
     primaryForeground: '#FFFFFF',
     
     // Secondary - رمادي فاتح
     secondary: '#F1F5F9', // slate-100
     secondaryForeground: '#1A1A1A',
     
-    // Accent - أزرق
-    accent: '#3B82F6', // blue-500
+    // Accent - أزرق فاتح
+    accent: '#60A5FA', // blue-400
     accentForeground: '#FFFFFF',
     
     // Background
@@ -45,14 +45,14 @@ export const adminTheme: ThemeConfig = {
     destructive: '#EF4444',
     destructiveForeground: '#FFFFFF',
     
-    // Brand Colors
-    brand: '#475569',
-    brandLight: '#64748B',
-    brandDark: '#334155',
+    // Brand Colors - أزرق داكن احترافي
+    brand: '#1E40AF', // blue-800
+    brandLight: '#3B82F6', // blue-500
+    brandDark: '#1E3A8A', // blue-900
   },
   
   logo: '/admin-logo.svg',
   logoWhite: '/admin-logo-white.svg',
-  gradient: 'linear-gradient(135deg, #475569 0%, #64748B 100%)',
+  gradient: 'linear-gradient(135deg, #1E3A8A 0%, #1E40AF 50%, #3B82F6 100%)',
   radius: '0.5rem', // أقل استدارة للأدمن
 };

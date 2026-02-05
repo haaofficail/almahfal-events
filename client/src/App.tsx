@@ -237,9 +237,15 @@ function Router() {
       <Route path="/invoice/:id" component={withPublicLayout(InvoiceView)} />
       <Route path="/notifications/settings" component={withPublicLayout(NotificationSettings)} />
       <Route path="/subscription-status" component={SubscriptionStatus} />
-      
-      {/* لوحة الأدمن - محمية بنظام AdminGuard */}
+            {/* لوحة الأدمن - محمية بنظام AdminGuard */}
       <Route path="/admin/login" component={AdminLogin} />
+      
+      {/* جميع مسارات Admin محمية ومغلفة بـ AdminLayout */}
+      <Route path="/admin/:rest*">
+        <AdminLayout>
+          <Switch>
+{/* لوحة الأدمن - محمية بنظام AdminGuard */}
+      
       <Route path="/admin" component={withAdminGuard(AdminMain)} />
       <Route path="/admin/services" component={withAdminGuard(AdminServices)} />
       <Route path="/admin/bookings" component={withAdminGuard(AdminBookings)} />
@@ -293,6 +299,9 @@ function Router() {
       <Route path="/admin/vendor-registrations" component={withAdminGuard(AdminVendorRegistrations)} />
       <Route path="/admin/marketplace" component={withAdminGuard(AdminMarketplaceControl)} />
       <Route path="/admin/push-notifications" component={withAdminGuard(AdminPushNotifications)} />
+          </Switch>
+        </AdminLayout>
+      </Route>
       <Route path="/subscriptions" component={withPublicLayout(Subscriptions)} />
       <Route path="/provider-guide" component={withPublicLayout(ProviderGuide)} />
       <Route path="/offers" component={withPublicLayout(OffersMarketplace)} />
