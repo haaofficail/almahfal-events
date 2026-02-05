@@ -1687,3 +1687,275 @@ export async function incrementOfferViewCount(offerId: number) {
     })
     .where(eq(serviceOffers.id, offerId));
 }
+
+/**
+ * ========================================
+ * Marketplace Facilities Functions
+ * ========================================
+ */
+
+/**
+ * Get all facilities for marketplace (public)
+ */
+export async function getMarketplaceFacilities(filters?: {
+  categoryId?: number;
+  city?: string;
+  region?: string;
+  search?: string;
+  minRating?: number;
+  isVerified?: boolean;
+  isFeatured?: boolean;
+  limit?: number;
+  offset?: number;
+}) {
+  const dbConn = await getDb();
+  if (!dbConn) {
+    throw new Error("Database not available");
+  }
+
+  const { facilities, categories } = await import("../drizzle/schema");
+  const { and, eq, gte, like, or, desc, sql } = await import("drizzle-orm");
+  
+  const conditions = [
+    eq(facilities.isActive, true),
+    eq(facilities.marketplaceEnabled, true), // Only show marketplace-enabled facilities
+  ];
+
+  if (filters?.categoryId) {
+    conditions.push(eq(facilities.categoryId, filters.categoryId));
+  }
+
+  if (filters?.city) {
+    conditions.push(eq(facilities.city, filters.city));
+  }
+
+  if (filters?.region) {
+    conditions.push(eq(facilities.region, filters.region));
+  }
+
+  if (filters?.minRating) {
+    conditions.push(gte(facilities.rating, filters.minRating.toString()));
+  }
+
+  if (filters?.isVerified !== undefined) {
+    conditions.push(eq(facilities.isVerified, filters.isVerified));
+  }
+
+  if (filters?.isFeatured !== undefined) {
+    conditions.push(eq(facilities.isFeatured, filters.isFeatured));
+  }
+
+  if (filters?.search) {
+    const searchCondition = or(
+      like(facilities.name, `%${filters.search}%`),
+      like(facilities.description, `%${filters.search}%`)
+    );
+    if (searchCondition) {
+      conditions.push(searchCondition);
+    }
+  }
+
+  const query = dbConn
+    .select({
+      id: facilities.id,
+      name: facilities.name,
+      nameEn: facilities.nameEn,
+      slug: facilities.slug,
+      shortDescription: facilities.shortDescription,
+      logo: facilities.logo,
+      coverImage: facilities.coverImage,
+      city: facilities.city,
+      region: facilities.region,
+      rating: facilities.rating,
+      totalReviews: facilities.totalReviews,
+      totalBookings: facilities.totalBookings,
+      isVerified: facilities.isVerified,
+      isFeatured: facilities.isFeatured,
+      categoryId: facilities.categoryId,
+      categoryName: categories.name,
+    })
+    .from(facilities)
+    .leftJoin(categories, eq(facilities.categoryId, categories.id))
+    .where(and(...conditions))
+    .orderBy(
+      desc(facilities.isFeatured),
+      desc(facilities.rating),
+      desc(facilities.totalBookings)
+    );
+
+  if (filters?.limit) {
+    query.limit(filters.limit);
+  }
+
+  if (filters?.offset) {
+    query.offset(filters.offset);
+  }
+
+  return await query;
+}
+
+/**
+ * Get facility details for marketplace (public)
+ */
+export async function getMarketplaceFacilityById(facilityId: number) {
+  const dbConn = await getDb();
+  if (!dbConn) {
+    throw new Error("Database not available");
+  }
+
+  const { facilities, categories, services, serviceOffers } = await import("../drizzle/schema");
+  const { eq, and, desc } = await import("drizzle-orm");
+  
+  // Get facility details
+  const [facility] = await dbConn
+    .select({
+      id: facilities.id,
+      name: facilities.name,
+      nameEn: facilities.nameEn,
+      slug: facilities.slug,
+      description: facilities.description,
+      shortDescription: facilities.shortDescription,
+      logo: facilities.logo,
+      coverImage: facilities.coverImage,
+      gallery: facilities.gallery,
+      phone: facilities.phone,
+      whatsapp: facilities.whatsapp,
+      email: facilities.email,
+      website: facilities.website,
+      instagram: facilities.instagram,
+      twitter: facilities.twitter,
+      address: facilities.address,
+      city: facilities.city,
+      region: facilities.region,
+      latitude: facilities.latitude,
+      longitude: facilities.longitude,
+      rating: facilities.rating,
+      totalReviews: facilities.totalReviews,
+      totalBookings: facilities.totalBookings,
+      isVerified: facilities.isVerified,
+      isFeatured: facilities.isFeatured,
+      workingHours: facilities.workingHours,
+      socialMedia: facilities.socialMedia,
+      categoryId: facilities.categoryId,
+      categoryName: categories.name,
+    })
+    .from(facilities)
+    .leftJoin(categories, eq(facilities.categoryId, categories.id))
+    .where(
+      and(
+        eq(facilities.id, facilityId),
+        eq(facilities.isActive, true),
+        eq(facilities.marketplaceEnabled, true)
+      )
+    )
+    .limit(1);
+
+  if (!facility) {
+    return null;
+  }
+
+  // Get facility services
+  const facilityServices = await dbConn
+    .select()
+    .from(services)
+    .where(
+      and(
+        eq(services.facilityId, facilityId),
+        eq(services.isAvailable, true)
+      )
+    )
+    .orderBy(desc(services.createdAt));
+
+  // Get facility offers
+  const facilityOffers = await dbConn
+    .select()
+    .from(serviceOffers)
+    .where(
+      and(
+        eq(serviceOffers.facilityId, facilityId),
+        eq(serviceOffers.isActive, true)
+      )
+    )
+    .orderBy(desc(serviceOffers.createdAt));
+
+  return {
+    ...facility,
+    services: facilityServices,
+    offers: facilityOffers,
+  };
+}
+
+/**
+ * Get facility by slug (public)
+ */
+export async function getMarketplaceFacilityBySlug(slug: string) {
+  const dbConn = await getDb();
+  if (!dbConn) {
+    throw new Error("Database not available");
+  }
+
+  const { facilities } = await import("../drizzle/schema");
+  const { eq, and } = await import("drizzle-orm");
+  
+  const [facility] = await dbConn
+    .select({ id: facilities.id })
+    .from(facilities)
+    .where(
+      and(
+        eq(facilities.slug, slug),
+        eq(facilities.isActive, true),
+        eq(facilities.marketplaceEnabled, true)
+      )
+    )
+    .limit(1);
+
+  if (!facility) {
+    return null;
+  }
+
+  return await getMarketplaceFacilityById(facility.id);
+}
+
+/**
+ * Get featured facilities for marketplace homepage
+ */
+export async function getFeaturedFacilities(limit: number = 6) {
+  const dbConn = await getDb();
+  if (!dbConn) {
+    throw new Error("Database not available");
+  }
+
+  return await getMarketplaceFacilities({
+    isFeatured: true,
+    limit,
+  });
+}
+
+/**
+ * Get facility reviews (public)
+ */
+export async function getFacilityReviews(facilityId: number, limit: number = 10, offset: number = 0) {
+  const dbConn = await getDb();
+  if (!dbConn) {
+    throw new Error("Database not available");
+  }
+
+  const { reviews, users } = await import("../drizzle/schema");
+  const { eq, desc } = await import("drizzle-orm");
+  
+  return await dbConn
+    .select({
+      id: reviews.id,
+      rating: reviews.rating,
+      comment: reviews.comment,
+      createdAt: reviews.createdAt,
+      userName: users.name,
+      userAvatar: users.avatar,
+    })
+    .from(reviews)
+    .leftJoin(users, eq(reviews.userId, users.id))
+    .where(eq(reviews.facilityId, facilityId))
+    .orderBy(desc(reviews.createdAt))
+    .limit(limit)
+    .offset(offset);
+}

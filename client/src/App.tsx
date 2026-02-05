@@ -204,6 +204,8 @@ import MySubscription from "./pages/MySubscription";
 import Settings from "./pages/Settings";
 import SubscriptionStatus from "./pages/SubscriptionStatus";
 import MarketplaceOffers from "./pages/MarketplaceOffers";
+import MarketplaceStores from "./pages/MarketplaceStores";
+import MarketplaceStoreProfile from "./pages/MarketplaceStoreProfile";
 import MarketplaceInfo from "./pages/MarketplaceInfo";
 import PlanningInfo from "./pages/PlanningInfo";
 import VendorsInfo from "./pages/VendorsInfo";
@@ -326,6 +328,8 @@ function Router() {
       <Route path="/offers" component={withPublicLayout(OffersMarketplace)} />
       <Route path="/offer/:id" component={OfferDetail} />
       <Route path="/marketplace/offers" component={() => <MarketplaceLayout><MarketplaceOffers /></MarketplaceLayout>} />
+      <Route path="/souq/stores" component={() => <NeutralLayout><MarketplaceStores /></NeutralLayout>} />
+      <Route path="/souq/store/:id" component={() => <NeutralLayout><MarketplaceStoreProfile /></NeutralLayout>} />
       <Route path="/marketplace-info" component={() => <NeutralLayout><MarketplaceInfo /></NeutralLayout>} />
       <Route path="/planning-info" component={() => <NeutralLayout><PlanningInfo /></NeutralLayout>} />
       <Route path="/vendors-info" component={() => <NeutralLayout><VendorsInfo /></NeutralLayout>} />
