@@ -28,7 +28,6 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import "@/styles/nasaq-theme.css";
 
 // تحويل الأرقام للعربية
 const toArabicNumber = (num: number): string => {

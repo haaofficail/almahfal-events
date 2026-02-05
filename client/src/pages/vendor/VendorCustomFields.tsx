@@ -43,7 +43,6 @@ import {
 } from "@/components/ui/dialog";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
-import "@/styles/nasaq-theme.css";
 
 // أنواع الحقول
 const FIELD_TYPES = [

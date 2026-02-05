@@ -3980,3 +3980,20 @@
 - [ ] تحديث Guards للتحقق من Trial/Active status
 - [ ] إضافة cron job للتحقق من انتهاء التجربة تلقائياً
 - [ ] اختبار كامل للنظام (تفعيل، عرض، انتهاء)
+
+## Responsive Design & Design System Unification - تحسين التوافق والتوحيد التصميمي
+- [x] تحليل البنية الحالية وتحديد التكرار في الألوان والستايل
+- [x] إنشاء Design System موحد في ملف مركزي (index.css)
+- [x] توحيد الألوان (Colors Palette) في CSS Variables
+- [x] توحيد الخطوط (Typography) والأحجام
+- [x] توحيد Spacing System (margins, paddings)
+- [x] إنشاء Shared Components قابلة لإعادة الاستخدام (ResponsiveGrid, ResponsiveCard, ResponsiveImage)
+- [x] حذف الصفحات القديمة وغير المستخدمة (nasaq-theme.css)
+- [x] إزالة التكرار في الستايل من الصفحات الفردية
+- [x] ربط جميع الصفحات بالمرجعية الموحدة
+- [x] تطبيق Responsive Grid System مرن (ResponsiveGrid)
+- [x] تحديد max-width للصفحات (container في index.css)
+- [x] منع تمدد الكروت (Cards) بشكل غير متناسب (ResponsiveCard)
+- [x] توحيد سلوك الصور (object-fit, aspect-ratio) (ResponsiveImage)
+- [x] فصل عناصر العرض حسب حجم الشاشة (hide-mobile, hide-desktop)
+- [ ] اختبار على جميع أحجام الشاشات (320px - 1920px)

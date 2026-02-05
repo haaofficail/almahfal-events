@@ -38,7 +38,6 @@ import {
 } from "@/components/ui/dialog";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
-import "@/styles/nasaq-theme.css";
 
 // تحويل الأرقام للعربية
 const toArabicNumber = (num: number): string => {

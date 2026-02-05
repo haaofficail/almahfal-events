@@ -156,7 +156,7 @@ export default function Subscriptions() {
                   <div>
                     <h3 className="font-semibold text-lg">اشتراكك الحالي</h3>
                     <p className="text-gray-600">
-                      {mySubscription.plan?.nameAr || "غير محدد"}
+                      {mySubscription.planNameAr || "غير محدد"}
                       {" - "}
                       <Badge variant={subscriptionStatus?.isActive ? "default" : "destructive"}>
                         {subscriptionStatus?.isActive ? "نشط" : "منتهي"}

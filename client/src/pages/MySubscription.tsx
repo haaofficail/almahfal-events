@@ -178,7 +178,7 @@ export default function MySubscription() {
                           }`} />
                         </div>
                         <div>
-                          <CardTitle>{subscription.plan?.nameAr || "الخطة الأساسية"}</CardTitle>
+                          <CardTitle>{subscription.planNameAr || "الخطة الأساسية"}</CardTitle>
                           <CardDescription>اشتراكك الحالي</CardDescription>
                         </div>
                       </div>
@@ -440,7 +440,7 @@ export default function MySubscription() {
                 <Separator />
                 <div className="flex items-center justify-between">
                   <span className="text-gray-500">الخطة</span>
-                  <span className="font-medium">{subscription?.plan?.nameAr || "-"}</span>
+                  <span className="font-medium">{subscription?.planNameAr || "-"}</span>
                 </div>
               </CardContent>
             </Card>

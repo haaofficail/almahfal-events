@@ -165,7 +165,7 @@ export default function BusinessDashboard() {
           <div className="mt-6 p-4 bg-gray-50 rounded-lg">
             <div className="flex items-center justify-between mb-2">
               <span className="text-sm font-medium">الباقة الحالية</span>
-              <Badge variant="outline">{subscription?.plan?.name || "أساسية"}</Badge>
+              <Badge variant="outline">{subscription?.planName || "أساسية"}</Badge>
             </div>
             <div className="text-xs text-gray-500">
               {subscription?.endDate 
