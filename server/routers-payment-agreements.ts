@@ -326,7 +326,7 @@ export const paymentAgreementsRouter = router({
           eventType: input.verified ? "proof_verified" : "proof_rejected",
           actorId: ctx.user.id,
           actorRole: "vendor",
-          amount: proof.amount,
+          amount: proof.amount ?? undefined,
           description: input.verified
             ? `تم توثيق إثبات الدفع`
             : `تم رفض إثبات الدفع: ${input.rejectionReason}`,
@@ -426,7 +426,7 @@ export const paymentAgreementsRouter = router({
         eventType: "proof_verified",
         actorId: ctx.user.id,
         actorRole: "vendor",
-        amount: proof.amount,
+        amount: proof.amount ?? undefined,
         description: `تم توثيق إثبات الدفع`,
         metadata: { proofId: proof.id },
       });
@@ -434,7 +434,7 @@ export const paymentAgreementsRouter = router({
       // إرسال إشعار للعميل
       await db.createNotification({
         userId: agreement.customerId,
-        type: "payment_proof_verified",
+        type: "payment_verified",
         title: "تم توثيق إثبات الدفع",
         message: `تم توثيق إثبات الدفع للاتفاقية #${agreement.id}`,
         actionUrl: `/client/payments/${agreement.id}`,
@@ -483,7 +483,7 @@ export const paymentAgreementsRouter = router({
         eventType: "proof_rejected",
         actorId: ctx.user.id,
         actorRole: "vendor",
-        amount: proof.amount,
+        amount: proof.amount ?? undefined,
         description: `تم رفض إثبات الدفع: ${input.reason}`,
         metadata: { proofId: proof.id },
       });
@@ -491,7 +491,7 @@ export const paymentAgreementsRouter = router({
       // إرسال إشعار للعميل
       await db.createNotification({
         userId: agreement.customerId,
-        type: "payment_proof_rejected",
+        type: "payment_rejected",
         title: "تم رفض إثبات الدفع",
         message: `تم رفض إثبات الدفع للاتفاقية #${agreement.id}: ${input.reason}`,
         actionUrl: `/client/payments/${agreement.id}`,
@@ -530,7 +530,7 @@ export const paymentAgreementsRouter = router({
       }
 
       // جلب بيانات العقد
-      const details = await db.getPaymentAgreementDetails(input.agreementId);
+      const details = await db.getPaymentAgreementById(input.agreementId);
       
       // TODO: استخدام generateContract من contract-generator.ts بعد تثبيت المكتبات
       // const contractPdf = await generateContract({...});

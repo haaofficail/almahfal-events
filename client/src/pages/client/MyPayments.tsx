@@ -91,7 +91,7 @@ export default function MyPayments() {
               <div>
                 <p className="text-sm text-gray-600">معلقة</p>
                 <p className="text-2xl font-bold text-yellow-600">
-                  {agreements?.filter(a => a.status === 'pending').length || 0}
+                  {(agreements as any)?.filter((a: any) => a.status === 'pending').length || 0}
                 </p>
               </div>
               <Clock className="w-8 h-8 text-yellow-600" />
@@ -105,7 +105,7 @@ export default function MyPayments() {
               <div>
                 <p className="text-sm text-gray-600">مكتملة</p>
                 <p className="text-2xl font-bold text-green-600">
-                  {agreements?.filter(a => a.status === 'completed').length || 0}
+                  {(agreements as any)?.filter((a: any) => a.status === 'completed').length || 0}
                 </p>
               </div>
               <CheckCircle2 className="w-8 h-8 text-green-600" />
@@ -119,7 +119,7 @@ export default function MyPayments() {
               <div>
                 <p className="text-sm text-gray-600">متنازع عليها</p>
                 <p className="text-2xl font-bold text-red-600">
-                  {agreements?.filter(a => a.status === 'disputed').length || 0}
+                  {agreements?.filter((a: any) => a.status === 'disputed').length || 0}
                 </p>
               </div>
               <AlertCircle className="w-8 h-8 text-red-600" />
@@ -149,7 +149,7 @@ export default function MyPayments() {
       {/* Agreements List */}
       {filteredAgreements && filteredAgreements.length > 0 ? (
         <div className="space-y-4">
-          {filteredAgreements.map((agreement) => (
+          {filteredAgreements.map((agreement: any) => (
             <Card key={agreement.id} className="hover:shadow-lg transition-shadow">
               <CardContent className="p-6">
                 <div className="flex items-start justify-between mb-4">
