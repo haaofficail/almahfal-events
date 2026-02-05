@@ -91,9 +91,9 @@ export default function MarketplaceStores() {
   const categoriesList = categories || [];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-cyan-50 via-white to-teal-50">
+    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-white to-purple-50">
       {/* Hero Section */}
-      <div className="bg-gradient-to-r from-teal-600 to-violet-600 text-white py-16">
+      <div className="bg-gradient-to-r from-purple-600 to-violet-600 text-white py-16">
         <div className="container">
           <div className="max-w-3xl mx-auto text-center">
             <div className="flex items-center justify-center gap-3 mb-4">
@@ -102,7 +102,7 @@ export default function MarketplaceStores() {
                 تصفح المنشآت
               </h1>
             </div>
-            <p className="text-xl text-teal-50">
+            <p className="text-xl text-purple-50">
               اكتشف أفضل مقدمي الخدمات في منطقتك
             </p>
           </div>
@@ -111,9 +111,9 @@ export default function MarketplaceStores() {
 
       <div className="container py-8">
         {/* Filters */}
-        <Card className="p-6 mb-8 shadow-lg border-teal-100">
+        <Card className="p-6 mb-8 shadow-lg border-purple-100">
           <div className="flex items-center gap-2 mb-4">
-            <Filter className="w-5 h-5 text-teal-600" />
+            <Filter className="w-5 h-5 text-purple-600" />
             <h2 className="text-lg font-semibold">البحث والتصفية</h2>
           </div>
 
@@ -191,7 +191,7 @@ export default function MarketplaceStores() {
               size="sm"
               onClick={requestLocation}
               disabled={isLoadingLocation}
-              className={sortByDistance ? "bg-teal-600 hover:bg-teal-700" : ""}
+              className={sortByDistance ? "bg-purple-600 hover:bg-purple-700" : ""}
             >
               <Navigation className="w-4 h-4 ml-2" />
               {isLoadingLocation ? "جاري التحديد..." : sortByDistance ? "مرتب حسب المسافة" : "الأقرب فالأقرب"}
@@ -229,9 +229,9 @@ export default function MarketplaceStores() {
           <>
             <div className="mb-6">
               <p className="text-gray-600">
-                عرض <span className="font-semibold text-teal-600">{facilities.length}</span> منشأة
+                عرض <span className="font-semibold text-purple-600">{facilities.length}</span> منشأة
                 {sortByDistance && userLocation && (
-                  <span className="mr-2 text-teal-600">• مرتبة حسب المسافة</span>
+                  <span className="mr-2 text-purple-600">• مرتبة حسب المسافة</span>
                 )}
               </p>
             </div>
@@ -239,9 +239,9 @@ export default function MarketplaceStores() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {facilities.map((facility) => (
                 <Link key={facility.id} href={`/souq/store/${facility.id}`}>
-                  <Card className="group hover:shadow-2xl transition-all duration-300 overflow-hidden cursor-pointer border-teal-100 hover:border-teal-300">
+                  <Card className="group hover:shadow-2xl transition-all duration-300 overflow-hidden cursor-pointer border-purple-100 hover:border-purple-300">
                     {/* Cover Image */}
-                    <div className="relative aspect-video overflow-hidden bg-gradient-to-br from-teal-100 to-cyan-100">
+                    <div className="relative aspect-video overflow-hidden bg-gradient-to-br from-purple-100 to-purple-100">
                       {facility.coverImage ? (
                         <img
                           src={facility.coverImage}
@@ -250,7 +250,7 @@ export default function MarketplaceStores() {
                         />
                       ) : (
                         <div className="w-full h-full flex items-center justify-center">
-                          <Store className="w-16 h-16 text-teal-300" />
+                          <Store className="w-16 h-16 text-purple-300" />
                         </div>
                       )}
 
@@ -263,7 +263,7 @@ export default function MarketplaceStores() {
                           </Badge>
                         )}
                         {facility.isVerified && (
-                          <Badge className="bg-teal-600 text-white shadow-lg">
+                          <Badge className="bg-purple-600 text-white shadow-lg">
                             <CheckCircle2 className="w-3 h-3 ml-1" />
                             موثقة
                           </Badge>
@@ -279,11 +279,11 @@ export default function MarketplaceStores() {
                           <img
                             src={facility.logo}
                             alt={facility.name}
-                            className="w-12 h-12 rounded-lg object-cover border-2 border-teal-100"
+                            className="w-12 h-12 rounded-lg object-cover border-2 border-purple-100"
                           />
                         )}
                         <div className="flex-1 min-w-0">
-                          <h3 className="font-bold text-lg text-gray-900 group-hover:text-teal-600 transition-colors truncate">
+                          <h3 className="font-bold text-lg text-gray-900 group-hover:text-purple-600 transition-colors truncate">
                             {facility.name}
                           </h3>
                           {facility.categoryName && (
@@ -303,7 +303,7 @@ export default function MarketplaceStores() {
                       <div className="space-y-2 mb-3">
                         {(facility.city || facility.region) && (
                           <div className="flex items-center gap-2 text-sm text-gray-500">
-                            <MapPin className="w-4 h-4 text-teal-600" />
+                            <MapPin className="w-4 h-4 text-purple-600" />
                             <span>
                               {facility.city}
                               {facility.region && `, ${facility.region}`}

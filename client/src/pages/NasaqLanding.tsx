@@ -204,14 +204,14 @@ export default function NasaqLanding() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-950 via-purple-900 to-indigo-950" dir="rtl">
+    <div className="min-h-screen bg-gradient-to-br from-blue-950 via-blue-900 to-indigo-950" dir="rtl">
       
       {/* ═══════════════════════════════════════════════════════════════════════
           Header - الهيدر
           ═══════════════════════════════════════════════════════════════════════ */}
       <header className={cn(
         "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-        isScrolled ? "bg-purple-900/95 backdrop-blur-md shadow-sm" : "bg-transparent"
+        isScrolled ? "bg-blue-900/95 backdrop-blur-md shadow-sm" : "bg-transparent"
       )}>
         <div className="max-w-6xl mx-auto px-4">
           <div className="flex items-center justify-between h-12">
@@ -228,20 +228,20 @@ export default function NasaqLanding() {
 
             {/* Nav Links */}
             <nav className="hidden md:flex items-center gap-4">
-              <a href="#features" className="text-sm text-purple-200 hover:text-white transition-colors">المميزات</a>
-              <a href="#pricing" className="text-sm text-purple-200 hover:text-white transition-colors">الباقات</a>
-              <a href="#register" className="text-sm text-purple-200 hover:text-white transition-colors">التسجيل</a>
+              <a href="#features" className="text-sm text-blue-200 hover:text-white transition-colors">المميزات</a>
+              <a href="#pricing" className="text-sm text-blue-200 hover:text-white transition-colors">الباقات</a>
+              <a href="#register" className="text-sm text-blue-200 hover:text-white transition-colors">التسجيل</a>
             </nav>
 
             {/* CTA */}
             <div className="flex items-center gap-2">
               <Link href="/vendor/login">
-                <Button variant="ghost" size="sm" className="text-purple-200 hover:text-white text-sm">
+                <Button variant="ghost" size="sm" className="text-blue-200 hover:text-white text-sm">
                   دخول
                 </Button>
               </Link>
               <a href="#register">
-                <Button size="sm" className="bg-white text-purple-900 hover:bg-purple-50 text-sm px-4 rounded-full border-0 shadow-sm">
+                <Button size="sm" className="bg-white text-blue-900 hover:bg-blue-50 text-sm px-4 rounded-full border-0 shadow-sm">
                   سجّل الآن
                 </Button>
               </a>
@@ -256,25 +256,25 @@ export default function NasaqLanding() {
       <section className="pt-24 pb-12 px-4">
         <div className="max-w-6xl mx-auto">
           <div className="text-center max-w-3xl mx-auto mb-10">
-            <div className="inline-flex items-center gap-1.5 bg-purple-800/30 backdrop-blur-sm text-purple-200 text-xs px-3 py-1.5 rounded-full mb-4 border border-purple-700/50">
+            <div className="inline-flex items-center gap-1.5 bg-blue-800/30 backdrop-blur-sm text-blue-200 text-xs px-3 py-1.5 rounded-full mb-4 border border-blue-700/50">
               <Sparkles className="w-3.5 h-3.5" />
               نظام إدارة أعمال متكامل
             </div>
             <h1 className="text-2xl md:text-3xl lg:text-5xl font-bold text-white mb-4 leading-tight">
-              أدِر أعمالك بـ<span className="bg-gradient-to-l from-[#8B5CF6] to-[#6366F1] bg-clip-text text-transparent">ذكاء</span>
+              أدِر أعمالك بـ<span className="bg-gradient-to-l from-[#3B82F6] to-[#6366F1] bg-clip-text text-transparent">ذكاء</span>
             </h1>
-            <p className="text-purple-100 text-base md:text-lg max-w-xl mx-auto mb-6">
+            <p className="text-blue-100 text-base md:text-lg max-w-xl mx-auto mb-6">
               نظام متكامل لإدارة الحجوزات والمبيعات والعملاء. كل ما تحتاجه في مكان واحد.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <a href="#register">
-                <Button className="bg-white text-purple-900 hover:bg-purple-50 px-6 h-11 rounded-full border-0 shadow-md hover:shadow-lg transition-shadow">
+                <Button className="bg-white text-blue-900 hover:bg-blue-50 px-6 h-11 rounded-full border-0 shadow-md hover:shadow-lg transition-shadow">
                   ابدأ مجاناً
                   <ChevronLeft className="w-4 h-4 mr-1" />
                 </Button>
               </a>
               <a href="#features">
-                <Button variant="outline" className="px-6 h-11 rounded-full border-purple-300 text-white hover:bg-purple-800/50">
+                <Button variant="outline" className="px-6 h-11 rounded-full border-blue-300 text-white hover:bg-blue-800/50">
                   اكتشف المميزات
                 </Button>
               </a>
@@ -284,11 +284,11 @@ export default function NasaqLanding() {
           {/* Stats - إحصائيات مضغوطة */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 max-w-2xl mx-auto">
             {stats.map((stat, i) => (
-              <div key={i} className="bg-purple-800/20 backdrop-blur-sm rounded-xl p-3 text-center border border-purple-700/50 shadow-sm">
+              <div key={i} className="bg-blue-800/20 backdrop-blur-sm rounded-xl p-3 text-center border border-blue-700/50 shadow-sm">
                 <div className="text-xl md:text-xl font-bold text-white">
                   {stat.value}
                 </div>
-                <div className="text-xs text-purple-200">{stat.label}</div>
+                <div className="text-xs text-blue-200">{stat.label}</div>
               </div>
             ))}
           </div>
@@ -298,20 +298,20 @@ export default function NasaqLanding() {
       {/* ═══════════════════════════════════════════════════════════════════════
           Business Types - أنواع الأنشطة
           ═══════════════════════════════════════════════════════════════════════ */}
-      <section className="py-12 px-4 bg-purple-900/30">
+      <section className="py-12 px-4 bg-blue-900/30">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-8">
             <h2 className="text-xl md:text-2xl font-bold text-white mb-2">
               لكل نشاط تجاري
             </h2>
-            <p className="text-purple-200 text-sm">نسق يخدم جميع أنواع الأنشطة</p>
+            <p className="text-blue-200 text-sm">نسق يخدم جميع أنواع الأنشطة</p>
           </div>
 
           <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2 md:gap-3">
             {businessCategories.map((cat, i) => (
-              <div key={i} className="bg-purple-800/20 backdrop-blur-sm rounded-xl p-3 text-center border border-purple-700/50 hover:bg-purple-800/30 transition-all cursor-default group">
-                <div className="w-10 h-10 mx-auto mb-2 rounded-lg bg-purple-700/30 flex items-center justify-center group-hover:bg-blue-600/40 transition-all">
-                  <cat.icon className="w-5 h-5 text-purple-300 group-hover:text-white transition-colors" />
+              <div key={i} className="bg-blue-800/20 backdrop-blur-sm rounded-xl p-3 text-center border border-blue-700/50 hover:bg-blue-800/30 transition-all cursor-default group">
+                <div className="w-10 h-10 mx-auto mb-2 rounded-lg bg-blue-700/30 flex items-center justify-center group-hover:bg-blue-600/40 transition-all">
+                  <cat.icon className="w-5 h-5 text-blue-300 group-hover:text-white transition-colors" />
                 </div>
                 <div className="text-xs font-medium text-white leading-tight">{cat.name}</div>
               </div>
@@ -326,14 +326,14 @@ export default function NasaqLanding() {
       <section id="features" className="py-12 px-4">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-8">
-            <div className="inline-flex items-center gap-1.5 bg-purple-800/30 backdrop-blur-sm text-purple-200 text-xs px-3 py-1.5 rounded-full mb-3 border border-purple-700/50">
+            <div className="inline-flex items-center gap-1.5 bg-blue-800/30 backdrop-blur-sm text-blue-200 text-xs px-3 py-1.5 rounded-full mb-3 border border-blue-700/50">
               <Zap className="w-3.5 h-3.5" />
               مميزات شاملة
             </div>
             <h2 className="text-xl md:text-2xl font-bold text-white mb-2">
               كل ما تحتاجه لإدارة أعمالك
             </h2>
-            <p className="text-purple-200 text-sm max-w-lg mx-auto">
+            <p className="text-blue-200 text-sm max-w-lg mx-auto">
               نظام متكامل يغطي جميع جوانب عملك من الحجوزات إلى التقارير
             </p>
           </div>
@@ -341,8 +341,8 @@ export default function NasaqLanding() {
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
             {allFeatures.map((feature, i) => (
               <div key={i} className="bg-[#FAFAF9] rounded-xl p-4 border border-[#F5F5F4] hover:border-[#E9D5FF] hover:bg-white transition-all group">
-                <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-[#FAF5FF] to-[#EEF2FF] flex items-center justify-center mb-3 group-hover:from-[#8B5CF6] group-hover:to-[#6366F1] transition-all">
-                  <feature.icon className="w-4.5 h-4.5 text-[#8B5CF6] group-hover:text-white transition-colors" />
+                <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-[#FAF5FF] to-[#EEF2FF] flex items-center justify-center mb-3 group-hover:from-[#3B82F6] group-hover:to-[#6366F1] transition-all">
+                  <feature.icon className="w-4.5 h-4.5 text-[#3B82F6] group-hover:text-white transition-colors" />
                 </div>
                 <h3 className="text-sm font-semibold text-[#1C1917] mb-1">{feature.title}</h3>
                 <p className="text-xs text-[#78716C] leading-relaxed">{feature.desc}</p>
@@ -366,7 +366,7 @@ export default function NasaqLanding() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
             {steps.map((step, i) => (
               <div key={i} className="text-center">
-                <div className="w-12 h-12 mx-auto mb-3 rounded-full bg-gradient-to-br from-[#8B5CF6] to-[#6366F1] flex items-center justify-center text-white font-bold text-lg shadow-md">
+                <div className="w-12 h-12 mx-auto mb-3 rounded-full bg-gradient-to-br from-[#3B82F6] to-[#6366F1] flex items-center justify-center text-white font-bold text-lg shadow-md">
                   {step.num}
                 </div>
                 <h3 className="text-sm font-semibold text-[#1C1917] mb-1">{step.title}</h3>
@@ -383,7 +383,7 @@ export default function NasaqLanding() {
       <section id="pricing" className="py-12 px-4 bg-[#FAFAF9]">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-8">
-            <div className="inline-flex items-center gap-1.5 bg-purple-800/30 backdrop-blur-sm text-purple-200 text-xs px-3 py-1.5 rounded-full mb-3 border border-purple-700/50">
+            <div className="inline-flex items-center gap-1.5 bg-blue-800/30 backdrop-blur-sm text-blue-200 text-xs px-3 py-1.5 rounded-full mb-3 border border-blue-700/50">
               <CreditCard className="w-3.5 h-3.5" />
               الباقات والأسعار
             </div>
@@ -398,14 +398,14 @@ export default function NasaqLanding() {
               <div 
                 key={i} 
                 className={cn(
-                  "bg-purple-800/20 backdrop-blur-sm rounded-2xl p-5 border transition-all relative",
+                  "bg-blue-800/20 backdrop-blur-sm rounded-2xl p-5 border transition-all relative",
                   plan.popular 
                     ? "border-blue-500 shadow-lg scale-[1.02]" 
-                    : "border-purple-700/50 hover:border-purple-600 hover:shadow-sm"
+                    : "border-blue-700/50 hover:border-blue-600 hover:shadow-sm"
                 )}
               >
                 {plan.popular && (
-                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-gradient-to-l from-[#8B5CF6] to-[#6366F1] text-white text-xs px-3 py-1 rounded-full">
+                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-gradient-to-l from-[#3B82F6] to-[#6366F1] text-white text-xs px-3 py-1 rounded-full">
                     الأكثر شيوعاً
                   </div>
                 )}
@@ -416,21 +416,21 @@ export default function NasaqLanding() {
                     <span className="text-2xl font-bold text-white">
                       {plan.price}
                     </span>
-                    {plan.price !== "0" && <span className="text-sm text-purple-200">ر.س</span>}
+                    {plan.price !== "0" && <span className="text-sm text-blue-200">ر.س</span>}
                   </div>
-                  <span className="text-xs text-purple-300">{plan.period}</span>
+                  <span className="text-xs text-blue-300">{plan.period}</span>
                 </div>
 
                 <ul className="space-y-2 mb-5">
                   {plan.features.map((f, j) => (
-                    <li key={j} className="flex items-center gap-2 text-xs text-purple-100">
-                      <Check className="w-4 h-4 text-purple-300 flex-shrink-0" />
+                    <li key={j} className="flex items-center gap-2 text-xs text-blue-100">
+                      <Check className="w-4 h-4 text-blue-300 flex-shrink-0" />
                       {f}
                     </li>
                   ))}
                   {plan.notIncluded.map((f, j) => (
-                    <li key={j} className="flex items-center gap-2 text-xs text-purple-400/50">
-                      <X className="w-4 h-4 text-purple-400/50 flex-shrink-0" />
+                    <li key={j} className="flex items-center gap-2 text-xs text-blue-400/50">
+                      <X className="w-4 h-4 text-blue-400/50 flex-shrink-0" />
                       {f}
                     </li>
                   ))}
@@ -441,8 +441,8 @@ export default function NasaqLanding() {
                     className={cn(
                       "w-full h-10 rounded-full text-sm font-medium transition-all",
                       plan.popular 
-                        ? "bg-white text-purple-900 hover:bg-purple-50 border-0 shadow-md" 
-                        : "bg-purple-700/30 text-white hover:bg-purple-700/50"
+                        ? "bg-white text-blue-900 hover:bg-blue-50 border-0 shadow-md" 
+                        : "bg-blue-700/30 text-white hover:bg-blue-700/50"
                     )}
                   >
                     {plan.cta}
@@ -467,20 +467,20 @@ export default function NasaqLanding() {
 
           <div className="grid md:grid-cols-3 gap-4">
             {testimonials.map((t, i) => (
-              <div key={i} className="bg-purple-800/20 backdrop-blur-sm rounded-xl p-4 border border-purple-700/50">
+              <div key={i} className="bg-blue-800/20 backdrop-blur-sm rounded-xl p-4 border border-blue-700/50">
                 <div className="flex gap-0.5 mb-3">
                   {[...Array(5)].map((_, j) => (
                     <Star key={j} className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
                   ))}
                 </div>
-                <p className="text-sm text-purple-100 mb-3 leading-relaxed">"{t.content}"</p>
+                <p className="text-sm text-blue-100 mb-3 leading-relaxed">"{t.content}"</p>
                 <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#8B5CF6] to-[#6366F1] flex items-center justify-center text-white text-xs font-bold">
+                  <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#3B82F6] to-[#6366F1] flex items-center justify-center text-white text-xs font-bold">
                     {t.name.charAt(0)}
                   </div>
                   <div>
                     <div className="text-xs font-semibold text-white">{t.name}</div>
-                    <div className="text-[10px] text-purple-200">{t.role}</div>
+                    <div className="text-[10px] text-blue-200">{t.role}</div>
                   </div>
                 </div>
               </div>
@@ -492,13 +492,13 @@ export default function NasaqLanding() {
       {/* ═══════════════════════════════════════════════════════════════════════
           Registration Form - نموذج التسجيل
           ═══════════════════════════════════════════════════════════════════════ */}
-      <section id="register" className="py-12 px-4 bg-purple-900/20">
+      <section id="register" className="py-12 px-4 bg-blue-900/20">
         <div className="max-w-lg mx-auto">
           <div className="text-center mb-6">
             <h2 className="text-xl md:text-2xl font-bold text-white mb-2">
               سجّل منشأتك الآن
             </h2>
-            <p className="text-sm text-purple-200">ابدأ مجاناً وطوّر أعمالك</p>
+            <p className="text-sm text-blue-200">ابدأ مجاناً وطوّر أعمالك</p>
           </div>
 
           <Card className="border-0 shadow-lg rounded-2xl">
@@ -506,20 +506,20 @@ export default function NasaqLanding() {
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <Label className="text-xs text-purple-200 mb-1 block">اسم المنشأة *</Label>
+                    <Label className="text-xs text-blue-200 mb-1 block">اسم المنشأة *</Label>
                     <Input
                       placeholder="مثال: قاعة الماسة"
                       value={formData.businessName}
                       onChange={(e) => setFormData({ ...formData, businessName: e.target.value })}
-                      className="h-10 text-sm rounded-lg border-purple-700/50 focus:border-blue-500 bg-purple-800/20 text-white placeholder:text-purple-400"
+                      className="h-10 text-sm rounded-lg border-blue-700/50 focus:border-blue-500 bg-blue-800/20 text-white placeholder:text-blue-400"
                     />
                   </div>
                   <div>
-                    <Label className="text-xs text-purple-200 mb-1 block">نوع النشاط *</Label>
+                    <Label className="text-xs text-blue-200 mb-1 block">نوع النشاط *</Label>
                     <select
                       value={formData.businessType}
                       onChange={(e) => setFormData({ ...formData, businessType: e.target.value })}
-                      className="w-full h-10 text-sm rounded-lg border border-purple-700/50 px-3 focus:border-blue-500 focus:outline-none bg-purple-800/20 text-white"
+                      className="w-full h-10 text-sm rounded-lg border border-blue-700/50 px-3 focus:border-blue-500 focus:outline-none bg-blue-800/20 text-white"
                     >
                       <option value="">اختر</option>
                       {businessTypes.map((t) => (
@@ -531,20 +531,20 @@ export default function NasaqLanding() {
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <Label className="text-xs text-purple-200 mb-1 block">اسم المالك *</Label>
+                    <Label className="text-xs text-blue-200 mb-1 block">اسم المالك *</Label>
                     <Input
                       placeholder="الاسم الكامل"
                       value={formData.ownerName}
                       onChange={(e) => setFormData({ ...formData, ownerName: e.target.value })}
-                      className="h-10 text-sm rounded-lg border-purple-700/50 focus:border-blue-500 bg-purple-800/20 text-white placeholder:text-purple-400"
+                      className="h-10 text-sm rounded-lg border-blue-700/50 focus:border-blue-500 bg-blue-800/20 text-white placeholder:text-blue-400"
                     />
                   </div>
                   <div>
-                    <Label className="text-xs text-purple-200 mb-1 block">المدينة *</Label>
+                    <Label className="text-xs text-blue-200 mb-1 block">المدينة *</Label>
                     <select
                       value={formData.city}
                       onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                      className="w-full h-10 text-sm rounded-lg border border-purple-700/50 px-3 focus:border-blue-500 focus:outline-none bg-purple-800/20 text-white"
+                      className="w-full h-10 text-sm rounded-lg border border-blue-700/50 px-3 focus:border-blue-500 focus:outline-none bg-blue-800/20 text-white"
                     >
                       <option value="">اختر</option>
                       {cities.map((c) => (
@@ -556,24 +556,24 @@ export default function NasaqLanding() {
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <Label className="text-xs text-purple-200 mb-1 block">رقم الجوال *</Label>
+                    <Label className="text-xs text-blue-200 mb-1 block">رقم الجوال *</Label>
                     <Input
                       type="tel"
                       placeholder="05xxxxxxxx"
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      className="h-10 text-sm rounded-lg border-purple-700/50 focus:border-blue-500 bg-purple-800/20 text-white placeholder:text-purple-400"
+                      className="h-10 text-sm rounded-lg border-blue-700/50 focus:border-blue-500 bg-blue-800/20 text-white placeholder:text-blue-400"
                       dir="ltr"
                     />
                   </div>
                   <div>
-                    <Label className="text-xs text-purple-200 mb-1 block">البريد الإلكتروني *</Label>
+                    <Label className="text-xs text-blue-200 mb-1 block">البريد الإلكتروني *</Label>
                     <Input
                       type="email"
                       placeholder="email@example.com"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="h-10 text-sm rounded-lg border-purple-700/50 focus:border-blue-500 bg-purple-800/20 text-white placeholder:text-purple-400"
+                      className="h-10 text-sm rounded-lg border-blue-700/50 focus:border-blue-500 bg-blue-800/20 text-white placeholder:text-blue-400"
                       dir="ltr"
                     />
                   </div>
@@ -585,17 +585,17 @@ export default function NasaqLanding() {
                     id="terms"
                     checked={formData.termsAccepted}
                     onChange={(e) => setFormData({ ...formData, termsAccepted: e.target.checked })}
-                    className="mt-0.5 w-4 h-4 rounded border-[#E7E5E4] text-[#8B5CF6]"
+                    className="mt-0.5 w-4 h-4 rounded border-[#E7E5E4] text-[#3B82F6]"
                   />
                   <label htmlFor="terms" className="text-xs text-[#78716C]">
-                    أوافق على <a href="#" className="text-[#8B5CF6] hover:underline">الشروط والأحكام</a>
+                    أوافق على <a href="#" className="text-[#3B82F6] hover:underline">الشروط والأحكام</a>
                   </label>
                 </div>
 
                 <Button 
                   type="submit" 
                   disabled={registerMutation.isPending}
-                  className="w-full h-11 bg-gradient-to-l from-[#8B5CF6] to-[#6366F1] text-white rounded-full border-0 shadow-md text-sm font-medium"
+                  className="w-full h-11 bg-gradient-to-l from-[#3B82F6] to-[#6366F1] text-white rounded-full border-0 shadow-md text-sm font-medium"
                 >
                   {registerMutation.isPending ? (
                     <><Loader2 className="w-4 h-4 animate-spin ml-2" /> جاري التسجيل...</>

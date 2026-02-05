@@ -280,7 +280,7 @@ export default function FacilityProfile() {
                   href={`https://twitter.com/${facility.twitter}`} 
                   target="_blank" 
                   rel="noopener noreferrer"
-                  className="flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-sky-500 text-white text-[10px]"
+                  className="flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-purple-500 text-white text-[10px]"
                 >
                   <Twitter className="w-3 h-3" />
                   تويتر
