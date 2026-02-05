@@ -103,7 +103,7 @@ const addMenuItems = [
     description: 'مثال: باقة ٤ جلسات، باقة علاجية.',
     icon: Layers,
     path: '/vendor/add/package',
-    color: '#7C3AED'
+    color: "var(--souq-primary)"
   }
 ];
 

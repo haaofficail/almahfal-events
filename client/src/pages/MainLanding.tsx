@@ -40,7 +40,7 @@ export default function MainLanding() {
         <div className="max-w-4xl mx-auto space-y-6">
           <h2 className="text-5xl md:text-6xl font-bold text-gray-900 leading-tight">
             منصة متكاملة لتنظيم
-            <span className="block bg-gradient-to-r from-[#8B1538] via-purple-600 to-blue-600 bg-clip-text text-transparent">
+            <span className="block bg-gradient-to-r from-[var(--mahfal-primary)] via-purple-600 to-blue-600 bg-clip-text text-transparent">
               المناسبات والحجوزات
             </span>
           </h2>
@@ -71,15 +71,15 @@ export default function MainLanding() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
           
           {/* محفل - للعملاء */}
-          <Card className="group hover:shadow-2xl transition-all duration-300 border-2 hover:border-[#8B1538] overflow-hidden">
-            <div className="h-2 bg-gradient-to-r from-[#8B1538] to-[#D4AF37]" />
+          <Card className="group hover:shadow-2xl transition-all duration-300 border-2 hover:border-[var(--mahfal-primary)] overflow-hidden">
+            <div className="h-2 bg-gradient-to-r from-[var(--mahfal-primary)] to-[var(--mahfal-gold)]" />
             <CardContent className="p-8 space-y-6">
               <div className="flex items-center justify-between">
-                <div className="p-4 bg-gradient-to-br from-[#8B1538] to-[#D4AF37] rounded-2xl shadow-lg">
+                <div className="p-4 bg-gradient-to-br from-[var(--mahfal-primary)] to-[var(--mahfal-gold)] rounded-2xl shadow-lg">
                   <Calendar className="w-10 h-10 text-white" />
                 </div>
                 <div className="text-right">
-                  <h3 className="text-2xl font-bold text-[#8B1538]">محفل</h3>
+                  <h3 className="text-2xl font-bold text-[var(--mahfal-primary)]">محفل</h3>
                   <p className="text-sm text-gray-500">للعملاء</p>
                 </div>
               </div>
@@ -91,22 +91,22 @@ export default function MainLanding() {
                 
                 <div className="space-y-2">
                   <div className="flex items-center gap-2 text-sm text-gray-600">
-                    <CheckCircle2 className="w-4 h-4 text-[#8B1538]" />
+                    <CheckCircle2 className="w-4 h-4 text-[var(--mahfal-primary)]" />
                     <span>تخطيط المناسبات بالذكاء الاصطناعي</span>
                   </div>
                   <div className="flex items-center gap-2 text-sm text-gray-600">
-                    <CheckCircle2 className="w-4 h-4 text-[#8B1538]" />
+                    <CheckCircle2 className="w-4 h-4 text-[var(--mahfal-primary)]" />
                     <span>إدارة المهام والميزانية</span>
                   </div>
                   <div className="flex items-center gap-2 text-sm text-gray-600">
-                    <CheckCircle2 className="w-4 h-4 text-[#8B1538]" />
+                    <CheckCircle2 className="w-4 h-4 text-[var(--mahfal-primary)]" />
                     <span>التواصل مع الموردين</span>
                   </div>
                 </div>
               </div>
 
               <Link href="/client">
-                <Button className="w-full bg-gradient-to-r from-[#8B1538] to-[#D4AF37] hover:from-[#6B0F28] hover:to-[#B8941F] text-white shadow-lg group-hover:shadow-xl transition-all">
+                <Button className="w-full bg-gradient-to-r from-[var(--mahfal-primary)] to-[var(--mahfal-gold)] hover:from-[#6B0F28] hover:to-[#B8941F] text-white shadow-lg group-hover:shadow-xl transition-all">
                   ابدأ التخطيط
                   <ArrowLeft className="w-4 h-4 mr-2" />
                 </Button>

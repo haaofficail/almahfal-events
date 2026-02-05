@@ -24,24 +24,24 @@ export default function ClientLogin() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[#8B1538] to-[#A91D42]">
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[var(--mahfal-primary)] to-[#A91D42]">
         <div className="text-white text-xl">جاري التحميل...</div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[#8B1538] to-[#A91D42] p-4">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[var(--mahfal-primary)] to-[#A91D42] p-4">
       <Card className="w-full max-w-md shadow-2xl">
         <CardHeader className="text-center space-y-4">
           {/* Logo */}
           <div className="flex justify-center">
-            <div className="w-24 h-24 bg-[#8B1538] rounded-full flex items-center justify-center">
+            <div className="w-24 h-24 bg-[var(--mahfal-primary)] rounded-full flex items-center justify-center">
               <Building2 className="w-12 h-12 text-white" />
             </div>
           </div>
           
-          <CardTitle className="text-3xl font-bold text-[#8B1538]">
+          <CardTitle className="text-3xl font-bold text-[var(--mahfal-primary)]">
             بوابة العميل
           </CardTitle>
           <CardDescription className="text-lg">
@@ -53,15 +53,15 @@ export default function ClientLogin() {
           {/* Features */}
           <div className="space-y-3 text-sm text-gray-600">
             <div className="flex items-center gap-3">
-              <Calendar className="w-5 h-5 text-[#8B1538]" />
+              <Calendar className="w-5 h-5 text-[var(--mahfal-primary)]" />
               <span>حجز الخدمات والمناسبات</span>
             </div>
             <div className="flex items-center gap-3">
-              <ShoppingBag className="w-5 h-5 text-[#8B1538]" />
+              <ShoppingBag className="w-5 h-5 text-[var(--mahfal-primary)]" />
               <span>تصفح السوق والعروض</span>
             </div>
             <div className="flex items-center gap-3">
-              <Building2 className="w-5 h-5 text-[#8B1538]" />
+              <Building2 className="w-5 h-5 text-[var(--mahfal-primary)]" />
               <span>إدارة حجوزاتك ومدفوعاتك</span>
             </div>
           </div>
@@ -71,7 +71,7 @@ export default function ClientLogin() {
             onClick={() => {
               window.location.href = getLoginUrl();
             }}
-            className="w-full h-12 text-lg bg-gradient-to-r from-[#8B1538] to-[#A91D42] hover:opacity-90"
+            className="w-full h-12 text-lg bg-gradient-to-r from-[var(--mahfal-primary)] to-[#A91D42] hover:opacity-90"
           >
             تسجيل الدخول
           </Button>
@@ -80,7 +80,7 @@ export default function ClientLogin() {
           <div className="text-center text-sm text-gray-500 space-y-2">
             <div>
               <span>مقدم خدمة؟ </span>
-              <a href="/vendor/login" className="text-[#8B5CF6] hover:underline font-medium">
+              <a href="/vendor/login" className="text-[var(--souq-primary-light)] hover:underline font-medium">
                 دخول نسق
               </a>
             </div>

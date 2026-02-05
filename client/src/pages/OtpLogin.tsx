@@ -226,7 +226,7 @@ export default function OtpLogin() {
                 (e.target as HTMLImageElement).style.display = 'none';
                 const parent = (e.target as HTMLImageElement).parentElement;
                 if (parent) {
-                  parent.innerHTML = '<div class="w-16 h-16 bg-gradient-to-br from-[#8B1538] to-[#722F37] rounded-2xl flex items-center justify-center shadow-lg"><span class="text-white text-2xl font-bold">م</span></div>';
+                  parent.innerHTML = '<div class="w-16 h-16 bg-gradient-to-br from-[var(--mahfal-primary)] to-[#722F37] rounded-2xl flex items-center justify-center shadow-lg"><span class="text-white text-2xl font-bold">م</span></div>';
                 }
               }}
             />
@@ -265,7 +265,7 @@ export default function OtpLogin() {
               <Button
                 onClick={handleSendOtp}
                 disabled={sendOtpMutation.isPending || !phone}
-                className="w-full h-12 text-lg bg-[#8B1538] hover:bg-[#6B1028]"
+                className="w-full h-12 text-lg bg-[var(--mahfal-primary)] hover:bg-[#6B1028]"
               >
                 {sendOtpMutation.isPending ? (
                   <Loader2 className="h-5 w-5 animate-spin ml-2" />
@@ -308,7 +308,7 @@ export default function OtpLogin() {
                     value={digit}
                     onChange={(e) => handleOtpChange(index, e.target.value)}
                     onKeyDown={(e) => handleOtpKeyDown(index, e)}
-                    className="w-12 h-14 text-center text-2xl font-bold border-2 focus:border-[#8B1538]"
+                    className="w-12 h-14 text-center text-2xl font-bold border-2 focus:border-[var(--mahfal-primary)]"
                   />
                 ))}
               </div>
@@ -317,7 +317,7 @@ export default function OtpLogin() {
               <div className="text-center">
                 {countdown > 0 ? (
                   <p className="text-gray-500">
-                    صالح لمدة <span className="font-bold text-[#8B1538]">{countdown}</span> ثانية
+                    صالح لمدة <span className="font-bold text-[var(--mahfal-primary)]">{countdown}</span> ثانية
                   </p>
                 ) : (
                   <p className="text-red-500">انتهت صلاحية الرمز</p>
@@ -329,7 +329,7 @@ export default function OtpLogin() {
                 <Button
                   onClick={handleVerifyOtp}
                   disabled={verifyOtpMutation.isPending || otp.join("").length !== 6}
-                  className="w-full h-12 text-lg bg-[#8B1538] hover:bg-[#6B1028]"
+                  className="w-full h-12 text-lg bg-[var(--mahfal-primary)] hover:bg-[#6B1028]"
                 >
                   {verifyOtpMutation.isPending ? (
                     <Loader2 className="h-5 w-5 animate-spin ml-2" />
@@ -365,9 +365,9 @@ export default function OtpLogin() {
           <div className="text-center text-xs text-gray-400 pt-4 border-t">
             <p>بتسجيل الدخول، أنت توافق على</p>
             <p>
-              <a href="/terms" className="text-[#8B1538] hover:underline">شروط الاستخدام</a>
+              <a href="/terms" className="text-[var(--mahfal-primary)] hover:underline">شروط الاستخدام</a>
               {" و "}
-              <a href="/privacy" className="text-[#8B1538] hover:underline">سياسة الخصوصية</a>
+              <a href="/privacy" className="text-[var(--mahfal-primary)] hover:underline">سياسة الخصوصية</a>
             </p>
           </div>
         </CardContent>

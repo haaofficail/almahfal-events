@@ -131,15 +131,15 @@ function QrCodeButton({ booking }: { booking: any }) {
           <div className="w-32 h-32 mx-auto bg-gray-100 rounded-lg flex items-center justify-center mb-2">
             {/* QR Code بسيط - في الإنتاج يُستخدم مكتبة qrcode */}
             <svg viewBox="0 0 100 100" width="100" height="100">
-              <rect fill="#8B1538" x="10" y="10" width="20" height="20"/>
-              <rect fill="#8B1538" x="70" y="10" width="20" height="20"/>
-              <rect fill="#8B1538" x="10" y="70" width="20" height="20"/>
-              <rect fill="#8B1538" x="40" y="40" width="20" height="20"/>
-              <rect fill="#8B1538" x="35" y="15" width="10" height="10"/>
-              <rect fill="#8B1538" x="55" y="35" width="10" height="10"/>
-              <rect fill="#8B1538" x="15" y="45" width="10" height="10"/>
-              <rect fill="#8B1538" x="75" y="55" width="10" height="10"/>
-              <rect fill="#8B1538" x="45" y="75" width="10" height="10"/>
+              <rect fill="var(--mahfal-primary)" x="10" y="10" width="20" height="20"/>
+              <rect fill="var(--mahfal-primary)" x="70" y="10" width="20" height="20"/>
+              <rect fill="var(--mahfal-primary)" x="10" y="70" width="20" height="20"/>
+              <rect fill="var(--mahfal-primary)" x="40" y="40" width="20" height="20"/>
+              <rect fill="var(--mahfal-primary)" x="35" y="15" width="10" height="10"/>
+              <rect fill="var(--mahfal-primary)" x="55" y="35" width="10" height="10"/>
+              <rect fill="var(--mahfal-primary)" x="15" y="45" width="10" height="10"/>
+              <rect fill="var(--mahfal-primary)" x="75" y="55" width="10" height="10"/>
+              <rect fill="var(--mahfal-primary)" x="45" y="75" width="10" height="10"/>
             </svg>
           </div>
           <p className="text-xs text-muted-foreground">حجز #{booking.id}</p>
@@ -267,7 +267,7 @@ export default function BookingDetailsNew() {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="text-center">
-          <Loader2 className="w-12 h-12 animate-spin text-[#8B1538] mx-auto mb-4" />
+          <Loader2 className="w-12 h-12 animate-spin text-[var(--mahfal-primary)] mx-auto mb-4" />
           <p className="text-muted-foreground">جاري تحميل تفاصيل الحجز...</p>
         </div>
       </div>
@@ -323,7 +323,7 @@ export default function BookingDetailsNew() {
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
-      <header className="bg-gradient-to-r from-[#8B1538] to-[#6B1028] text-white shadow-lg">
+      <header className="bg-gradient-to-r from-[var(--mahfal-primary)] to-[#6B1028] text-white shadow-lg">
         <div className="container py-6">
           <div className="flex items-center justify-between">
             <div>
@@ -349,29 +349,29 @@ export default function BookingDetailsNew() {
           <div className="lg:col-span-2 space-y-6">
             {/* العد التنازلي */}
             {booking.status === 'confirmed' && !countdown.isOverdue && (
-              <Card className="border-0 shadow-lg bg-gradient-to-r from-[#8B1538]/10 to-[#8B1538]/5">
+              <Card className="border-0 shadow-lg bg-gradient-to-r from-[var(--mahfal-primary)]/10 to-[var(--mahfal-primary)]/5">
                 <CardContent className="py-6">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                      <div className="w-12 h-12 rounded-full bg-[#8B1538] flex items-center justify-center">
+                      <div className="w-12 h-12 rounded-full bg-[var(--mahfal-primary)] flex items-center justify-center">
                         <Timer className="w-6 h-6 text-white" />
                       </div>
                       <div>
                         <p className="text-sm text-muted-foreground">العد التنازلي للمناسبة</p>
-                        <p className="text-xl font-bold text-[#8B1538]">{countdown.displayText}</p>
+                        <p className="text-xl font-bold text-[var(--mahfal-primary)]">{countdown.displayText}</p>
                       </div>
                     </div>
                     <div className="flex gap-4 text-center">
                       <div className="bg-white rounded-lg px-4 py-2 shadow">
-                        <p className="text-2xl font-bold text-[#8B1538]">{toArabicNumber(countdown.days)}</p>
+                        <p className="text-2xl font-bold text-[var(--mahfal-primary)]">{toArabicNumber(countdown.days)}</p>
                         <p className="text-xs text-muted-foreground">يوم</p>
                       </div>
                       <div className="bg-white rounded-lg px-4 py-2 shadow">
-                        <p className="text-2xl font-bold text-[#8B1538]">{toArabicNumber(countdown.hours)}</p>
+                        <p className="text-2xl font-bold text-[var(--mahfal-primary)]">{toArabicNumber(countdown.hours)}</p>
                         <p className="text-xs text-muted-foreground">ساعة</p>
                       </div>
                       <div className="bg-white rounded-lg px-4 py-2 shadow">
-                        <p className="text-2xl font-bold text-[#8B1538]">{toArabicNumber(countdown.minutes)}</p>
+                        <p className="text-2xl font-bold text-[var(--mahfal-primary)]">{toArabicNumber(countdown.minutes)}</p>
                         <p className="text-xs text-muted-foreground">دقيقة</p>
                       </div>
                     </div>
@@ -384,13 +384,13 @@ export default function BookingDetailsNew() {
             <Card className="border-0 shadow-lg">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <FileText className="w-5 h-5 text-[#8B1538]" />
+                  <FileText className="w-5 h-5 text-[var(--mahfal-primary)]" />
                   تفاصيل الخدمة
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="flex gap-4">
-                  <div className="w-24 h-24 bg-gradient-to-br from-[#8B1538]/20 to-[#8B1538]/5 rounded-xl flex-shrink-0 overflow-hidden">
+                  <div className="w-24 h-24 bg-gradient-to-br from-[var(--mahfal-primary)]/20 to-[var(--mahfal-primary)]/5 rounded-xl flex-shrink-0 overflow-hidden">
                     {(booking.service as any)?.images?.[0]?.imageUrl ? (
                       <img 
                         src={(booking.service as any).images[0].imageUrl} 
@@ -399,7 +399,7 @@ export default function BookingDetailsNew() {
                       />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center">
-                        <Calendar className="w-8 h-8 text-[#8B1538]/40" />
+                        <Calendar className="w-8 h-8 text-[var(--mahfal-primary)]/40" />
                       </div>
                     )}
                   </div>
@@ -446,7 +446,7 @@ export default function BookingDetailsNew() {
               <Card className="border-0 shadow-lg">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
-                    <ListTodo className="w-5 h-5 text-[#8B1538]" />
+                    <ListTodo className="w-5 h-5 text-[var(--mahfal-primary)]" />
                     مهام الحجز
                   </CardTitle>
                   <CardDescription>تتبع تقدم المهام المرتبطة بهذا الحجز</CardDescription>
@@ -510,7 +510,7 @@ export default function BookingDetailsNew() {
               <Card className="border-0 shadow-lg">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
-                    <Package className="w-5 h-5 text-[#8B1538]" />
+                    <Package className="w-5 h-5 text-[var(--mahfal-primary)]" />
                     الإضافات المختارة
                   </CardTitle>
                 </CardHeader>
@@ -522,8 +522,8 @@ export default function BookingDetailsNew() {
                         className="flex items-center justify-between p-4 bg-gray-50 rounded-xl"
                       >
                         <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 rounded-lg bg-[#8B1538]/10 flex items-center justify-center">
-                            <Gift className="w-5 h-5 text-[#8B1538]" />
+                          <div className="w-10 h-10 rounded-lg bg-[var(--mahfal-primary)]/10 flex items-center justify-center">
+                            <Gift className="w-5 h-5 text-[var(--mahfal-primary)]" />
                           </div>
                           <div>
                             <p className="font-medium text-gray-900">{addon.nameAr || addon.name}</p>
@@ -532,7 +532,7 @@ export default function BookingDetailsNew() {
                             </p>
                           </div>
                         </div>
-                        <p className="font-bold text-[#8B1538]">
+                        <p className="font-bold text-[var(--mahfal-primary)]">
                           {toArabicNumber(Number(addon.price) * (addon.quantity || 1))} ر.س
                         </p>
                       </div>
@@ -547,7 +547,7 @@ export default function BookingDetailsNew() {
               <Card className="border-0 shadow-lg">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
-                    <HelpCircle className="w-5 h-5 text-[#8B1538]" />
+                    <HelpCircle className="w-5 h-5 text-[var(--mahfal-primary)]" />
                     المعلومات الإضافية
                   </CardTitle>
                 </CardHeader>
@@ -566,7 +566,7 @@ export default function BookingDetailsNew() {
                           </p>
                         </div>
                         {answer.calculatedPrice && Number(answer.calculatedPrice) > 0 && (
-                          <p className="font-bold text-[#8B1538] mr-4">
+                          <p className="font-bold text-[var(--mahfal-primary)] mr-4">
                             +{toArabicNumber(Number(answer.calculatedPrice))} ر.س
                           </p>
                         )}
@@ -582,7 +582,7 @@ export default function BookingDetailsNew() {
               <Card className="border-0 shadow-lg">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
-                    <History className="w-5 h-5 text-[#8B1538]" />
+                    <History className="w-5 h-5 text-[var(--mahfal-primary)]" />
                     سجل التعديلات
                   </CardTitle>
                 </CardHeader>
@@ -590,7 +590,7 @@ export default function BookingDetailsNew() {
                   <div className="space-y-3">
                     {(booking as any).history.map((entry: any, index: number) => (
                       <div key={index} className="flex items-start gap-3 p-3 bg-gray-50 rounded-lg">
-                        <div className="w-2 h-2 rounded-full bg-[#8B1538] mt-2" />
+                        <div className="w-2 h-2 rounded-full bg-[var(--mahfal-primary)] mt-2" />
                         <div className="flex-1">
                           <p className="text-sm">{entry.description}</p>
                           <p className="text-xs text-muted-foreground mt-1">
@@ -610,7 +610,7 @@ export default function BookingDetailsNew() {
           <div className="space-y-6">
             {/* ملخص الدفع */}
             <Card className="border-0 shadow-lg">
-              <CardHeader className="bg-gradient-to-r from-[#8B1538] to-[#6B1028] text-white rounded-t-xl">
+              <CardHeader className="bg-gradient-to-r from-[var(--mahfal-primary)] to-[#6B1028] text-white rounded-t-xl">
                 <CardTitle className="text-white">ملخص الدفع</CardTitle>
               </CardHeader>
               <CardContent className="pt-6 space-y-4">
@@ -633,7 +633,7 @@ export default function BookingDetailsNew() {
                 <Separator />
                 <div className="flex justify-between font-bold text-lg">
                   <span>الإجمالي</span>
-                  <span className="text-[#8B1538]">{toArabicNumber(Number(booking.totalPrice))} ر.س</span>
+                  <span className="text-[var(--mahfal-primary)]">{toArabicNumber(Number(booking.totalPrice))} ر.س</span>
                 </div>
 
                 <div className={`flex items-center gap-2 p-3 rounded-lg ${
@@ -660,8 +660,8 @@ export default function BookingDetailsNew() {
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-[#8B1538]/10 flex items-center justify-center">
-                    <Phone className="w-5 h-5 text-[#8B1538]" />
+                  <div className="w-10 h-10 rounded-full bg-[var(--mahfal-primary)]/10 flex items-center justify-center">
+                    <Phone className="w-5 h-5 text-[var(--mahfal-primary)]" />
                   </div>
                   <div>
                     <p className="text-sm text-muted-foreground">هاتف المورد</p>
@@ -670,8 +670,8 @@ export default function BookingDetailsNew() {
                 </div>
                 {booking.service?.supplierEmail && (
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-[#8B1538]/10 flex items-center justify-center">
-                      <Mail className="w-5 h-5 text-[#8B1538]" />
+                    <div className="w-10 h-10 rounded-full bg-[var(--mahfal-primary)]/10 flex items-center justify-center">
+                      <Mail className="w-5 h-5 text-[var(--mahfal-primary)]" />
                     </div>
                     <div>
                       <p className="text-sm text-muted-foreground">البريد الإلكتروني</p>

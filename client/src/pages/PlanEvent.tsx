@@ -336,7 +336,7 @@ export default function PlanEvent() {
         {currentStep === 1 && (
           <div>
             <div className="text-center mb-8">
-              <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-[#8B1538] to-[#D4AF37] flex items-center justify-center mx-auto mb-4">
+              <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-[var(--mahfal-primary)] to-[var(--mahfal-gold)] flex items-center justify-center mx-auto mb-4">
                 <Sparkles className="w-10 h-10 text-white" />
               </div>
               <h2 className="text-2xl font-bold text-white mb-2">اختر نوع مناسبتك</h2>
@@ -350,9 +350,9 @@ export default function PlanEvent() {
                   <button
                     key={template.id}
                     onClick={() => handleSelectTemplate(template.id)}
-                    className="group relative bg-gradient-to-br from-slate-800/50 to-slate-900/50 backdrop-blur-sm rounded-2xl p-5 border border-slate-700/50 hover:border-[#8B1538]/50 transition-all duration-300 hover:shadow-lg hover:shadow-[#8B1538]/20"
+                    className="group relative bg-gradient-to-br from-slate-800/50 to-slate-900/50 backdrop-blur-sm rounded-2xl p-5 border border-slate-700/50 hover:border-[var(--mahfal-primary)]/50 transition-all duration-300 hover:shadow-lg hover:shadow-[var(--mahfal-primary)]/20"
                   >
-                    <div className="w-14 h-11 rounded-xl bg-gradient-to-br from-[#8B1538] to-[#D4AF37] flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform">
+                    <div className="w-14 h-11 rounded-xl bg-gradient-to-br from-[var(--mahfal-primary)] to-[var(--mahfal-gold)] flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform">
                       <Icon className="w-7 h-7 text-white" />
                     </div>
                     <h3 className="font-bold text-white text-sm text-center">{template.name}</h3>
@@ -369,7 +369,7 @@ export default function PlanEvent() {
             {/* عدد الضيوف */}
             <div className="bg-gradient-to-br from-slate-800/50 to-slate-900/50 backdrop-blur-sm rounded-2xl p-4 border border-slate-700/50">
               <div className="flex items-center gap-3 mb-5">
-                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#8B1538] to-[#D4AF37] flex items-center justify-center">
+                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[var(--mahfal-primary)] to-[var(--mahfal-gold)] flex items-center justify-center">
                   <Users className="w-6 h-6 text-white" />
                 </div>
                 <div>
@@ -385,7 +385,7 @@ export default function PlanEvent() {
                     onClick={() => setGuestCount(count)}
                     className={`relative py-4 rounded-xl text-center font-bold transition-all ${
                       guestCount === count
-                        ? "bg-gradient-to-br from-[#8B1538] to-[#D4AF37] text-white shadow-lg shadow-[#8B1538]/30"
+                        ? "bg-gradient-to-br from-[var(--mahfal-primary)] to-[var(--mahfal-gold)] text-white shadow-lg shadow-[var(--mahfal-primary)]/30"
                         : "bg-slate-700/30 text-gray-300 hover:bg-slate-700/50"
                     }`}
                   >
@@ -400,7 +400,7 @@ export default function PlanEvent() {
                   type="number"
                   value={guestCount}
                   onChange={(e) => setGuestCount(parseInt(e.target.value) || 0)}
-                  className="w-24 px-4 py-2 rounded-xl border border-slate-600 bg-gray-50/50 text-white text-center font-bold focus:outline-none focus:border-[#8B1538]"
+                  className="w-24 px-4 py-2 rounded-xl border border-slate-600 bg-gray-50/50 text-white text-center font-bold focus:outline-none focus:border-[var(--mahfal-primary)]"
                 />
                 <span className="text-sm text-gray-400">شخص</span>
               </div>
@@ -409,7 +409,7 @@ export default function PlanEvent() {
             {/* مستوى الخدمة */}
             <div className="bg-gradient-to-br from-slate-800/50 to-slate-900/50 backdrop-blur-sm rounded-2xl p-4 border border-slate-700/50">
               <div className="flex items-center gap-3 mb-5">
-                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#8B1538] to-[#D4AF37] flex items-center justify-center">
+                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[var(--mahfal-primary)] to-[var(--mahfal-gold)] flex items-center justify-center">
                   <Sparkles className="w-6 h-6 text-white" />
                 </div>
                 <div>
@@ -425,7 +425,7 @@ export default function PlanEvent() {
                     onClick={() => setServiceLevel(level.id)}
                     className={`relative p-5 rounded-xl text-center transition-all ${
                       serviceLevel === level.id
-                        ? "bg-gradient-to-br from-[#8B1538] to-[#D4AF37] text-white shadow-lg shadow-[#8B1538]/30"
+                        ? "bg-gradient-to-br from-[var(--mahfal-primary)] to-[var(--mahfal-gold)] text-white shadow-lg shadow-[var(--mahfal-primary)]/30"
                         : "bg-slate-700/30 text-gray-300 hover:bg-slate-700/50"
                     }`}
                   >
@@ -441,7 +441,7 @@ export default function PlanEvent() {
             <div className="bg-gradient-to-br from-slate-800/50 to-slate-900/50 backdrop-blur-sm rounded-2xl p-4 border border-slate-700/50">
               <div className="flex items-center justify-between mb-5">
                 <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#8B1538] to-[#D4AF37] flex items-center justify-center">
+                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[var(--mahfal-primary)] to-[var(--mahfal-gold)] flex items-center justify-center">
                     <Calendar className="w-6 h-6 text-white" />
                   </div>
                   <div>
@@ -451,7 +451,7 @@ export default function PlanEvent() {
                 </div>
                 <Button
                   onClick={() => setIsAddDialogOpen(true)}
-                  className="bg-gradient-to-br from-[#8B1538] to-[#D4AF37] hover:opacity-90 text-white"
+                  className="bg-gradient-to-br from-[var(--mahfal-primary)] to-[var(--mahfal-gold)] hover:opacity-90 text-white"
                 >
                   <Plus className="w-4 h-4 ml-2" />
                   إضافة مهمة
@@ -546,14 +546,14 @@ export default function PlanEvent() {
         <div className="px-5 py-4 flex items-center justify-between">
           <div>
             <p className="text-xs text-gray-400 mb-1">التكلفة التقريبية</p>
-            <p className="text-2xl font-bold bg-gradient-to-r from-[#8B1538] to-[#D4AF37] bg-clip-text text-transparent">
+            <p className="text-2xl font-bold bg-gradient-to-r from-[var(--mahfal-primary)] to-[var(--mahfal-gold)] bg-clip-text text-transparent">
               {budgetBreakdown.totalCost.toLocaleString()} ر.س
             </p>
           </div>
           <Button
             onClick={handleCreate}
             disabled={createEvent.isPending || !selectedTemplateId}
-            className="px-8 py-4 rounded-full bg-gradient-to-r from-[#8B1538] to-[#D4AF37] text-white font-bold hover:opacity-90 disabled:opacity-50 shadow-lg shadow-[#8B1538]/30"
+            className="px-8 py-4 rounded-full bg-gradient-to-r from-[var(--mahfal-primary)] to-[var(--mahfal-gold)] text-white font-bold hover:opacity-90 disabled:opacity-50 shadow-lg shadow-[var(--mahfal-primary)]/30"
           >
             {createEvent.isPending ? "جاري الإنشاء..." : "ابدأ التخطيط"}
           </Button>
@@ -574,7 +574,7 @@ export default function PlanEvent() {
               لاحقاً
             </Button>
             <a href={getLoginUrl()}>
-              <Button className="rounded-full bg-gradient-to-r from-[#8B1538] to-[#D4AF37]">تسجيل الدخول</Button>
+              <Button className="rounded-full bg-gradient-to-r from-[var(--mahfal-primary)] to-[var(--mahfal-gold)]">تسجيل الدخول</Button>
             </a>
           </DialogFooter>
         </DialogContent>
@@ -611,7 +611,7 @@ export default function PlanEvent() {
             <Button variant="outline" onClick={() => setIsEditDialogOpen(false)} className="rounded-full border-slate-600 text-white">
               إلغاء
             </Button>
-            <Button onClick={handleSaveEdit} className="rounded-full bg-gradient-to-r from-[#8B1538] to-[#D4AF37]">
+            <Button onClick={handleSaveEdit} className="rounded-full bg-gradient-to-r from-[var(--mahfal-primary)] to-[var(--mahfal-gold)]">
               حفظ
             </Button>
           </DialogFooter>
@@ -665,7 +665,7 @@ export default function PlanEvent() {
             <Button variant="outline" onClick={() => setIsAddDialogOpen(false)} className="rounded-full border-slate-600 text-white">
               إلغاء
             </Button>
-            <Button onClick={handleAddTask} className="rounded-full bg-gradient-to-r from-[#8B1538] to-[#D4AF37]">
+            <Button onClick={handleAddTask} className="rounded-full bg-gradient-to-r from-[var(--mahfal-primary)] to-[var(--mahfal-gold)]">
               إضافة
             </Button>
           </DialogFooter>

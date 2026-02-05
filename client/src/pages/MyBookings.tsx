@@ -88,9 +88,9 @@ export default function MyBookings() {
   if (!user) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 flex items-center justify-center">
-        <Card className="max-w-md bg-slate-800/50 border-[#F59E0B]/20 backdrop-blur-xl">
+        <Card className="max-w-md bg-slate-800/50 border-[var(--yellow-500)]/20 backdrop-blur-xl">
           <CardContent className="p-12 text-center">
-            <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-br from-[#0891B2]/20 to-[#F59E0B]/20 flex items-center justify-center">
+            <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-br from-[#0891B2]/20 to-[var(--yellow-500)]/20 flex items-center justify-center">
               <AlertCircle className="w-10 h-10 text-[#0891B2]" />
             </div>
             <p className="text-lg text-white mb-4">يجب تسجيل الدخول لعرض حجوزاتك</p>
@@ -125,13 +125,13 @@ export default function MyBookings() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900" dir="rtl">
       {/* Header فاخر */}
-      <header className="bg-gradient-to-l from-slate-800/95 to-slate-900/95 backdrop-blur-xl border-b border-[#F59E0B]/20 shadow-xl">
+      <header className="bg-gradient-to-l from-slate-800/95 to-slate-900/95 backdrop-blur-xl border-b border-[var(--yellow-500)]/20 shadow-xl">
         <div className="container py-8">
           <div className="flex items-center justify-between">
             <div>
               <h1 className="text-3xl font-bold text-white flex items-center gap-3">
                 حجوزاتي
-                <Sparkles className="w-8 h-8 text-[#F59E0B]" />
+                <Sparkles className="w-8 h-8 text-[var(--yellow-500)]" />
               </h1>
               <p className="text-slate-400 mt-2">إدارة ومتابعة جميع حجوزاتك بأناقة</p>
             </div>
@@ -187,12 +187,12 @@ export default function MyBookings() {
             </CardContent>
           </Card>
           
-          <Card className="bg-gradient-to-br from-[#F59E0B]/10 to-[#F59E0B]/5 border-[#F59E0B]/20 backdrop-blur-xl shadow-xl hover:shadow-[#F59E0B]/20 transition-all">
+          <Card className="bg-gradient-to-br from-[var(--yellow-500)]/10 to-[var(--yellow-500)]/5 border-[var(--yellow-500)]/20 backdrop-blur-xl shadow-xl hover:shadow-[var(--yellow-500)]/20 transition-all">
             <CardContent className="p-6 text-center">
-              <div className="w-12 h-12 mx-auto mb-3 rounded-xl bg-gradient-to-br from-[#F59E0B]/20 to-[#F59E0B]/10 flex items-center justify-center">
-                <DollarSign className="w-6 h-6 text-[#F59E0B]" />
+              <div className="w-12 h-12 mx-auto mb-3 rounded-xl bg-gradient-to-br from-[var(--yellow-500)]/20 to-[var(--yellow-500)]/10 flex items-center justify-center">
+                <DollarSign className="w-6 h-6 text-[var(--yellow-500)]" />
               </div>
-              <div className="text-4xl font-bold text-[#F59E0B] mb-1">
+              <div className="text-4xl font-bold text-[var(--yellow-500)] mb-1">
                 {toArabicNumber(stats?.totalSpent || 0)}
               </div>
               <p className="text-sm text-slate-400">إجمالي الإنفاق (ر.س)</p>
@@ -260,9 +260,9 @@ export default function MyBookings() {
 function BookingsList({ bookings, emptyMessage = "لا توجد حجوزات" }: { bookings: any[]; emptyMessage?: string }) {
   if (bookings.length === 0) {
     return (
-      <Card className="bg-slate-800/50 border-[#F59E0B]/20 backdrop-blur-xl shadow-xl">
+      <Card className="bg-slate-800/50 border-[var(--yellow-500)]/20 backdrop-blur-xl shadow-xl">
         <CardContent className="p-16 text-center">
-          <div className="w-24 h-24 mx-auto mb-6 rounded-full bg-gradient-to-br from-[#0891B2]/20 to-[#F59E0B]/20 flex items-center justify-center">
+          <div className="w-24 h-24 mx-auto mb-6 rounded-full bg-gradient-to-br from-[#0891B2]/20 to-[var(--yellow-500)]/20 flex items-center justify-center">
             <Calendar className="w-12 h-12 text-[#0891B2]" />
           </div>
           <p className="text-xl text-white mb-2">{emptyMessage}</p>
@@ -300,7 +300,7 @@ function BookingCard({ booking }: { booking: any }) {
     : null;
 
   return (
-    <Card className="bg-slate-800/50 border-[#F59E0B]/20 hover:border-[#0891B2]/50 hover:shadow-xl hover:shadow-[#0891B2]/20 transition-all backdrop-blur-xl">
+    <Card className="bg-slate-800/50 border-[var(--yellow-500)]/20 hover:border-[#0891B2]/50 hover:shadow-xl hover:shadow-[#0891B2]/20 transition-all backdrop-blur-xl">
       <CardContent className="p-6">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
           {/* معلومات الحجز */}
@@ -315,7 +315,7 @@ function BookingCard({ booking }: { booking: any }) {
             
             {booking.supplierName && (
               <p className="text-sm text-slate-400 mb-3 flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-[#F59E0B]" />
+                <Sparkles className="w-4 h-4 text-[var(--yellow-500)]" />
                 مقدم الخدمة: {booking.supplierName}
               </p>
             )}
@@ -332,7 +332,7 @@ function BookingCard({ booking }: { booking: any }) {
               </div>
               
               {isUpcoming && timeUntil && (
-                <div className="flex items-center gap-2 text-[#F59E0B] font-medium">
+                <div className="flex items-center gap-2 text-[var(--yellow-500)] font-medium">
                   <Timer className="w-4 h-4" />
                   <span>{timeUntil}</span>
                 </div>
@@ -343,7 +343,7 @@ function BookingCard({ booking }: { booking: any }) {
           {/* السعر والإجراءات */}
           <div className="flex flex-col items-end gap-4">
             <div className="text-left">
-              <p className="text-3xl font-bold text-[#F59E0B] flex items-center gap-2">
+              <p className="text-3xl font-bold text-[var(--yellow-500)] flex items-center gap-2">
                 {toArabicNumber(Number(booking.totalPrice))} 
                 <span className="text-sm text-slate-400">ر.س</span>
               </p>
@@ -373,7 +373,7 @@ function BookingCard({ booking }: { booking: any }) {
                   <Button 
                     variant="ghost" 
                     size="sm" 
-                    className="gap-2 hover:bg-[#F59E0B]/10 text-slate-400 hover:text-[#F59E0B] transition-all"
+                    className="gap-2 hover:bg-[var(--yellow-500)]/10 text-slate-400 hover:text-[var(--yellow-500)] transition-all"
                   >
                     <FileText className="w-4 h-4" />
                     الفاتورة

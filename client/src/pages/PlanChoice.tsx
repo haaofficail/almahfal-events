@@ -14,7 +14,7 @@ export default function PlanChoice() {
                 رجوع
               </button>
             </Link>
-            <span className="text-sm font-bold text-[#8B1538]">خطط مناسبتك</span>
+            <span className="text-sm font-bold text-[var(--mahfal-primary)]">خطط مناسبتك</span>
             <div className="w-16" />
           </div>
         </div>
@@ -23,7 +23,7 @@ export default function PlanChoice() {
       <div className="container pt-24 pb-12 px-5">
         {/* العنوان الرئيسي */}
         <div className="text-center mb-10">
-          <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-[#8B1538] to-[#6B102B] flex items-center justify-center shadow-lg shadow-[#8B1538]/20">
+          <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-[var(--mahfal-primary)] to-[#6B102B] flex items-center justify-center shadow-lg shadow-[var(--mahfal-primary)]/20">
             <Sparkles className="w-8 h-8 text-white" />
           </div>
           <h1 className="text-2xl font-bold text-gray-900 mb-2">كيف تريد التخطيط؟</h1>
@@ -34,26 +34,26 @@ export default function PlanChoice() {
         <div className="max-w-md mx-auto space-y-4">
           {/* خيار القوالب الجاهزة */}
           <Link href="/plan/templates">
-            <div className="group relative bg-white rounded-2xl p-6 border-2 border-gray-100 hover:border-[#8B1538]/30 hover:shadow-xl transition-all cursor-pointer">
+            <div className="group relative bg-white rounded-2xl p-6 border-2 border-gray-100 hover:border-[var(--mahfal-primary)]/30 hover:shadow-xl transition-all cursor-pointer">
               <div className="flex items-start gap-4">
                 <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-amber-100 to-amber-50 flex items-center justify-center flex-shrink-0">
                   <FileText className="w-7 h-7 text-amber-600" />
                 </div>
                 <div className="flex-1">
-                  <h3 className="text-lg font-bold text-gray-900 mb-1 group-hover:text-[#8B1538] transition-colors">
+                  <h3 className="text-lg font-bold text-gray-900 mb-1 group-hover:text-[var(--mahfal-primary)] transition-colors">
                     اختر من القوالب الجاهزة
                   </h3>
                   <p className="text-sm text-gray-500 leading-relaxed">
                     قوالب احترافية جاهزة للمناسبات الشائعة مع مهام وتكاليف تقديرية
                   </p>
                   <div className="flex flex-wrap gap-2 mt-3">
-                    <span className="text-xs px-2 py-1 rounded-full bg-[#8B1538]/10 text-[#8B1538]">حفل زفاف</span>
-                    <span className="text-xs px-2 py-1 rounded-full bg-[#8B1538]/10 text-[#8B1538]">عقد قران</span>
-                    <span className="text-xs px-2 py-1 rounded-full bg-[#8B1538]/10 text-[#8B1538]">عزيمة</span>
+                    <span className="text-xs px-2 py-1 rounded-full bg-[var(--mahfal-primary)]/10 text-[var(--mahfal-primary)]">حفل زفاف</span>
+                    <span className="text-xs px-2 py-1 rounded-full bg-[var(--mahfal-primary)]/10 text-[var(--mahfal-primary)]">عقد قران</span>
+                    <span className="text-xs px-2 py-1 rounded-full bg-[var(--mahfal-primary)]/10 text-[var(--mahfal-primary)]">عزيمة</span>
                     <span className="text-xs px-2 py-1 rounded-full bg-gray-100 text-gray-500">+المزيد</span>
                   </div>
                 </div>
-                <ChevronLeft className="w-5 h-5 text-gray-300 group-hover:text-[#8B1538] transition-colors mt-1" />
+                <ChevronLeft className="w-5 h-5 text-gray-300 group-hover:text-[var(--mahfal-primary)] transition-colors mt-1" />
               </div>
               {/* شارة "الأكثر استخداماً" */}
               <div className="absolute -top-2 -right-2 px-3 py-1 rounded-full bg-gradient-to-r from-amber-400 to-amber-500 text-white text-xs font-medium shadow-md">
@@ -64,13 +64,13 @@ export default function PlanChoice() {
 
           {/* خيار التصميم المخصص */}
           <Link href="/plan/custom">
-            <div className="group relative bg-white rounded-2xl p-6 border-2 border-gray-100 hover:border-[#8B1538]/30 hover:shadow-xl transition-all cursor-pointer">
+            <div className="group relative bg-white rounded-2xl p-6 border-2 border-gray-100 hover:border-[var(--mahfal-primary)]/30 hover:shadow-xl transition-all cursor-pointer">
               <div className="flex items-start gap-4">
                 <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-purple-100 to-purple-50 flex items-center justify-center flex-shrink-0">
                   <Sparkles className="w-7 h-7 text-purple-600" />
                 </div>
                 <div className="flex-1">
-                  <h3 className="text-lg font-bold text-gray-900 mb-1 group-hover:text-[#8B1538] transition-colors">
+                  <h3 className="text-lg font-bold text-gray-900 mb-1 group-hover:text-[var(--mahfal-primary)] transition-colors">
                     صمم مناسبتك بنفسك
                   </h3>
                   <p className="text-sm text-gray-500 leading-relaxed">
@@ -87,7 +87,7 @@ export default function PlanChoice() {
                     </span>
                   </div>
                 </div>
-                <ChevronLeft className="w-5 h-5 text-gray-300 group-hover:text-[#8B1538] transition-colors mt-1" />
+                <ChevronLeft className="w-5 h-5 text-gray-300 group-hover:text-[var(--mahfal-primary)] transition-colors mt-1" />
               </div>
             </div>
           </Link>

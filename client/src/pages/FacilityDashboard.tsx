@@ -14,7 +14,7 @@ export default function FacilityDashboard() {
   if (isLoading) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#3B82F6]"></div>
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[var(--nasaq-primary)]"></div>
       </div>
     );
   }
@@ -24,7 +24,7 @@ export default function FacilityDashboard() {
   return (
     <div className="min-h-screen bg-gray-50" dir="rtl">
       {/* Header */}
-      <header className="bg-gradient-to-r from-[#3B82F6] to-[#5B21B6] text-white py-4">
+      <header className="bg-gradient-to-r from-[var(--nasaq-primary)] to-[#5B21B6] text-white py-4">
         <div className="container">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
@@ -39,7 +39,7 @@ export default function FacilityDashboard() {
               </div>
             </div>
             <Link href="/souq/facilities/new">
-              <Button className="bg-white text-[#3B82F6] hover:bg-white/90">
+              <Button className="bg-white text-[var(--nasaq-primary)] hover:bg-white/90">
                 <Plus className="h-4 w-4 ml-2" />
                 إضافة منشأة جديدة
               </Button>
@@ -57,7 +57,7 @@ export default function FacilityDashboard() {
               <h2 className="text-xl font-semibold mb-2">لا توجد منشآت</h2>
               <p className="text-gray-600 mb-6">ابدأ بإضافة منشأتك الأولى لإدارة خدماتك وحجوزاتك</p>
               <Link href="/souq/facilities/new">
-                <Button className="bg-[#3B82F6] hover:bg-[#5B21B6]">
+                <Button className="bg-[var(--nasaq-primary)] hover:bg-[#5B21B6]">
                   <Plus className="h-4 w-4 ml-2" />
                   إضافة منشأة جديدة
                 </Button>
@@ -69,7 +69,7 @@ export default function FacilityDashboard() {
           <div className="space-y-8">
             {facilities.map((facility: any) => (
               <Card key={facility.id} className="overflow-hidden">
-                <CardHeader className="bg-gradient-to-l from-[#3B82F6] to-[#5B21B6] text-white">
+                <CardHeader className="bg-gradient-to-l from-[var(--nasaq-primary)] to-[#5B21B6] text-white">
                   <div className="flex items-center justify-between">
                     <div>
                       <CardTitle className="text-xl">{facility.name}</CardTitle>
@@ -117,49 +117,49 @@ export default function FacilityDashboard() {
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                     <Link href={`/facility/${facility.id}/employees`}>
                       <Button variant="outline" className="w-full h-auto py-4 flex flex-col gap-2">
-                        <Users className="h-6 w-6 text-[#3B82F6]" />
+                        <Users className="h-6 w-6 text-[var(--nasaq-primary)]" />
                         <span>الموظفين</span>
                       </Button>
                     </Link>
                     <Link href={`/facility/${facility.id}/roles`}>
                       <Button variant="outline" className="w-full h-auto py-4 flex flex-col gap-2">
-                        <Shield className="h-6 w-6 text-[#3B82F6]" />
+                        <Shield className="h-6 w-6 text-[var(--nasaq-primary)]" />
                         <span>الأدوار</span>
                       </Button>
                     </Link>
                     <Link href={`/facility/${facility.id}/services`}>
                       <Button variant="outline" className="w-full h-auto py-4 flex flex-col gap-2">
-                        <Package className="h-6 w-6 text-[#3B82F6]" />
+                        <Package className="h-6 w-6 text-[var(--nasaq-primary)]" />
                         <span>الخدمات</span>
                       </Button>
                     </Link>
                     <Link href={`/facility/${facility.id}/availability`}>
                       <Button variant="outline" className="w-full h-auto py-4 flex flex-col gap-2">
-                        <Calendar className="h-6 w-6 text-[#3B82F6]" />
+                        <Calendar className="h-6 w-6 text-[var(--nasaq-primary)]" />
                         <span>التوفر</span>
                       </Button>
                     </Link>
                     <Link href={`/facility/${facility.id}/bookings`}>
                       <Button variant="outline" className="w-full h-auto py-4 flex flex-col gap-2">
-                        <FileText className="h-6 w-6 text-[#3B82F6]" />
+                        <FileText className="h-6 w-6 text-[var(--nasaq-primary)]" />
                         <span>الحجوزات</span>
                       </Button>
                     </Link>
                     <Link href={`/facility/${facility.id}/invoices`}>
                       <Button variant="outline" className="w-full h-auto py-4 flex flex-col gap-2">
-                        <FileText className="h-6 w-6 text-[#3B82F6]" />
+                        <FileText className="h-6 w-6 text-[var(--nasaq-primary)]" />
                         <span>الفواتير</span>
                       </Button>
                     </Link>
                     <Link href={`/facility/${facility.id}/messages`}>
                       <Button variant="outline" className="w-full h-auto py-4 flex flex-col gap-2">
-                        <MessageSquare className="h-6 w-6 text-[#3B82F6]" />
+                        <MessageSquare className="h-6 w-6 text-[var(--nasaq-primary)]" />
                         <span>الرسائل</span>
                       </Button>
                     </Link>
                     <Link href={`/facility/${facility.id}/settings`}>
                       <Button variant="outline" className="w-full h-auto py-4 flex flex-col gap-2">
-                        <Settings className="h-6 w-6 text-[#3B82F6]" />
+                        <Settings className="h-6 w-6 text-[var(--nasaq-primary)]" />
                         <span>الإعدادات</span>
                       </Button>
                     </Link>

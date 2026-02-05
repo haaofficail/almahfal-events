@@ -107,7 +107,7 @@ export default function InvoiceView() {
             <Receipt className="w-16 h-16 mx-auto mb-4 text-muted-foreground" />
             <p className="text-lg text-muted-foreground mb-4">يجب تسجيل الدخول لعرض الفاتورة</p>
             <a href={getLoginUrl()}>
-              <Button className="bg-[#8B1538] hover:bg-[#6d1029]">تسجيل الدخول</Button>
+              <Button className="bg-[var(--mahfal-primary)] hover:bg-[#6d1029]">تسجيل الدخول</Button>
             </a>
           </CardContent>
         </Card>
@@ -118,7 +118,7 @@ export default function InvoiceView() {
   if (isLoading) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-[#8B1538]" />
+        <Loader2 className="w-8 h-8 animate-spin text-[var(--mahfal-primary)]" />
       </div>
     );
   }
@@ -145,7 +145,7 @@ export default function InvoiceView() {
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
-      <header className="bg-[#8B1538] text-white sticky top-0 z-40">
+      <header className="bg-[var(--mahfal-primary)] text-white sticky top-0 z-40">
         <div className="container py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
@@ -211,7 +211,7 @@ export default function InvoiceView() {
               </div>
               <div className="text-left">
                 <p className="text-sm text-muted-foreground">المبلغ الإجمالي</p>
-                <p className="text-2xl font-bold text-[#8B1538]">
+                <p className="text-2xl font-bold text-[var(--mahfal-primary)]">
                   {toArabicNumber(invoice.totalAmount)} ر.س
                 </p>
               </div>
@@ -223,7 +223,7 @@ export default function InvoiceView() {
         <Card className="border-0 shadow-md">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <FileText className="w-5 h-5 text-[#8B1538]" />
+              <FileText className="w-5 h-5 text-[var(--mahfal-primary)]" />
               تفاصيل الفاتورة
             </CardTitle>
           </CardHeader>
@@ -287,7 +287,7 @@ export default function InvoiceView() {
               <Separator />
               <div className="flex justify-between font-bold text-lg">
                 <span>الإجمالي</span>
-                <span className="text-[#8B1538]">{toArabicNumber(invoice.totalAmount)} ر.س</span>
+                <span className="text-[var(--mahfal-primary)]">{toArabicNumber(invoice.totalAmount)} ر.س</span>
               </div>
               {invoice.paidAmount > 0 && invoice.paidAmount < invoice.totalAmount && (
                 <>
@@ -310,17 +310,17 @@ export default function InvoiceView() {
 
         {/* زر الدفع */}
         {invoice.status === 'pending' && (
-          <Card className="border-0 shadow-md bg-[#8B1538]/5">
+          <Card className="border-0 shadow-md bg-[var(--mahfal-primary)]/5">
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div>
                   <h3 className="font-bold text-lg">المبلغ المستحق</h3>
-                  <p className="text-2xl font-bold text-[#8B1538]">
+                  <p className="text-2xl font-bold text-[var(--mahfal-primary)]">
                     {toArabicNumber(invoice.totalAmount - (invoice.paidAmount || 0))} ر.س
                   </p>
                 </div>
                 <Link href={`/payment/${invoice.bookingId}`}>
-                  <Button className="bg-[#8B1538] hover:bg-[#6d1029]">
+                  <Button className="bg-[var(--mahfal-primary)] hover:bg-[#6d1029]">
                     <CreditCard className="w-4 h-4 ml-2" />
                     ادفع الآن
                   </Button>

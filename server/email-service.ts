@@ -79,7 +79,7 @@ function generateMagicLinkEmailHtml(params: {
       display: inline-block;
       padding: 18px 56px;
       background: linear-gradient(135deg, #722F37 0%, #8B3A42 100%);
-      color: #ffffff !important;
+      color: var(--white) !important;
       text-decoration: none;
       font-size: 18px;
       font-weight: 700;
@@ -111,7 +111,7 @@ function generateMagicLinkEmailHtml(params: {
   <table role="presentation" style="width: 100%; border-collapse: collapse; background-color: #f8f4f3;">
     <tr>
       <td align="center" style="padding: 40px 16px;">
-        <table role="presentation" class="email-container" style="width: 100%; max-width: 600px; border-collapse: collapse; background-color: #ffffff; border-radius: 20px; box-shadow: 0 8px 40px rgba(0, 0, 0, 0.08); overflow: hidden;">
+        <table role="presentation" class="email-container" style="width: 100%; max-width: 600px; border-collapse: collapse; background-color: var(--white); border-radius: 20px; box-shadow: 0 8px 40px rgba(0, 0, 0, 0.08); overflow: hidden;">
           
           <!-- Header with Logo -->
           <tr>
@@ -121,12 +121,12 @@ function generateMagicLinkEmailHtml(params: {
                 <table role="presentation" style="width: 100%; height: 100%;">
                   <tr>
                     <td align="center" valign="middle">
-                      <span style="font-size: 36px; color: #ffffff; font-weight: 700;">ن</span>
+                      <span style="font-size: 36px; color: var(--white); font-weight: 700;">ن</span>
                     </td>
                   </tr>
                 </table>
               </div>
-              <h1 style="color: #ffffff; font-size: 32px; font-weight: 700; margin: 0; letter-spacing: 1px;">نَسق</h1>
+              <h1 style="color: var(--white); font-size: 32px; font-weight: 700; margin: 0; letter-spacing: 1px;">نَسق</h1>
               <p style="color: rgba(255, 255, 255, 0.85); font-size: 15px; margin: 10px 0 0; font-weight: 500;">منصة تنظيم المناسبات والفعاليات</p>
             </td>
           </tr>
@@ -153,7 +153,7 @@ function generateMagicLinkEmailHtml(params: {
                   <td align="center" style="padding: 8px 0 32px;">
                     <a href="${magicLink}" 
                        class="cta-button"
-                       style="display: inline-block; padding: 18px 56px; background: linear-gradient(135deg, #722F37 0%, #8B3A42 100%); color: #ffffff; text-decoration: none; font-size: 18px; font-weight: 700; border-radius: 12px; box-shadow: 0 4px 20px rgba(114, 47, 55, 0.35);">
+                       style="display: inline-block; padding: 18px 56px; background: linear-gradient(135deg, #722F37 0%, #8B3A42 100%); color: var(--white); text-decoration: none; font-size: 18px; font-weight: 700; border-radius: 12px; box-shadow: 0 4px 20px rgba(114, 47, 55, 0.35);">
                       ✨ تسجيل الدخول الآن
                     </a>
                   </td>
@@ -202,7 +202,7 @@ function generateMagicLinkEmailHtml(params: {
                 <p style="color: #666666; font-size: 13px; margin: 0 0 12px; text-align: center;">
                   إذا لم يعمل الزر، انسخ الرابط التالي والصقه في المتصفح:
                 </p>
-                <div style="background-color: #ffffff; border-radius: 8px; padding: 12px; border: 1px solid #e5e5e5;">
+                <div style="background-color: var(--white); border-radius: 8px; padding: 12px; border: 1px solid #e5e5e5;">
                   <p style="color: #722F37; font-size: 11px; word-break: break-all; margin: 0; text-align: center; direction: ltr; font-family: 'Courier New', monospace;">
                     ${magicLink}
                   </p>

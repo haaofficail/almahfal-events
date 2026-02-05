@@ -11,14 +11,14 @@ import { useLocation, Link } from "wouter";
 
 // ألوان محفل
 const MAHFAL_COLORS = {
-  maroon: "#8B1538",
+  maroon: "var(--mahfal-primary)",
   maroonDark: "#722F37",
   gradient: "linear-gradient(135deg, #8B1538 0%, #722F37 100%)",
 };
 
 // ألوان نسق
 const NASAQ_COLORS = {
-  violet: "#8B5CF6",
+  violet: "var(--souq-primary-light)",
   indigo: "#6366F1",
   gradient: "linear-gradient(to left, #8B5CF6, #6366F1)",
 };

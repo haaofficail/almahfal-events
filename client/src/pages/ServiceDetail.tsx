@@ -41,7 +41,7 @@ export default function ServiceDetail() {
     return (
       <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
         <div className="text-center space-y-3">
-          <div className="animate-spin w-8 h-8 border-3 border-[#8B1538] border-t-transparent rounded-full mx-auto" />
+          <div className="animate-spin w-8 h-8 border-3 border-[var(--mahfal-primary)] border-t-transparent rounded-full mx-auto" />
           <p className="text-xs text-gray-500">جاري التحميل...</p>
         </div>
       </div>
@@ -55,7 +55,7 @@ export default function ServiceDetail() {
           <CardContent className="p-8 text-center">
             <p className="text-sm text-gray-500 mb-3">الخدمة غير موجودة</p>
             <Link href="/services">
-              <Button size="sm" className="bg-[#8B1538] hover:bg-[#6d1029] h-8 text-xs">
+              <Button size="sm" className="bg-[var(--mahfal-primary)] hover:bg-[#6d1029] h-8 text-xs">
                 العودة للخدمات
               </Button>
             </Link>
@@ -128,8 +128,8 @@ export default function ServiceDetail() {
               </button>
             </>
           ) : (
-            <div className="w-full h-full bg-gradient-to-br from-[#8B1538]/10 to-[#8B1538]/5 flex items-center justify-center">
-              <Calendar className="w-12 h-12 text-[#8B1538]/30" />
+            <div className="w-full h-full bg-gradient-to-br from-[var(--mahfal-primary)]/10 to-[var(--mahfal-primary)]/5 flex items-center justify-center">
+              <Calendar className="w-12 h-12 text-[var(--mahfal-primary)]/30" />
             </div>
           )}
         </section>
@@ -166,8 +166,8 @@ export default function ServiceDetail() {
             <div className="flex items-center gap-4 py-2 border-t border-gray-100">
               {service.capacity && (
                 <div className="flex items-center gap-1.5">
-                  <div className="w-6 h-6 rounded-full bg-[#8B1538]/10 flex items-center justify-center">
-                    <Users className="w-3 h-3 text-[#8B1538]" />
+                  <div className="w-6 h-6 rounded-full bg-[var(--mahfal-primary)]/10 flex items-center justify-center">
+                    <Users className="w-3 h-3 text-[var(--mahfal-primary)]" />
                   </div>
                   <div>
                     <p className="text-[10px] font-bold leading-none">{service.capacity}</p>
@@ -214,14 +214,14 @@ export default function ServiceDetail() {
               </div>
               <div className="flex items-center gap-2 text-[10px]">
                 <Phone className="w-3 h-3 text-gray-400" />
-                <a href={`tel:${service.supplierPhone}`} className="text-[#8B1538]">
+                <a href={`tel:${service.supplierPhone}`} className="text-[var(--mahfal-primary)]">
                   {service.supplierPhone}
                 </a>
               </div>
               {service.supplierEmail && (
                 <div className="flex items-center gap-2 text-[10px]">
                   <Mail className="w-3 h-3 text-gray-400" />
-                  <a href={`mailto:${service.supplierEmail}`} className="text-[#8B1538]">
+                  <a href={`mailto:${service.supplierEmail}`} className="text-[var(--mahfal-primary)]">
                     {service.supplierEmail}
                   </a>
                 </div>
@@ -274,7 +274,7 @@ export default function ServiceDetail() {
             {/* Price */}
             <div>
               <div className="flex items-baseline gap-1">
-                <span className="text-lg font-bold text-[#8B1538]">{service.pricePerDay}</span>
+                <span className="text-lg font-bold text-[var(--mahfal-primary)]">{service.pricePerDay}</span>
                 <span className="text-[10px] text-gray-500">ر.س / يوم</span>
               </div>
               {service.deposit && (
@@ -286,7 +286,7 @@ export default function ServiceDetail() {
             {user ? (
               service.isAvailable ? (
                 <Link href={`/booking/${service.id}`}>
-                  <Button className="bg-[#8B1538] hover:bg-[#6d1029] h-10 px-6 text-sm rounded-lg">
+                  <Button className="bg-[var(--mahfal-primary)] hover:bg-[#6d1029] h-10 px-6 text-sm rounded-lg">
                     <Calendar className="w-4 h-4 ml-1.5" />
                     احجز الآن
                   </Button>
@@ -298,7 +298,7 @@ export default function ServiceDetail() {
               )
             ) : (
               <a href={getLoginUrl()}>
-                <Button className="bg-[#8B1538] hover:bg-[#6d1029] h-10 px-6 text-sm rounded-lg">
+                <Button className="bg-[var(--mahfal-primary)] hover:bg-[#6d1029] h-10 px-6 text-sm rounded-lg">
                   سجل للحجز
                 </Button>
               </a>

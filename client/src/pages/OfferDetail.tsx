@@ -32,11 +32,11 @@ import { toast } from "sonner";
 const MahfalLogo = () => (
   <Link href="/">
     <div className="flex items-center gap-3 cursor-pointer">
-      <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#8B1538] to-[#6B1028] flex items-center justify-center shadow-lg">
+      <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[var(--mahfal-primary)] to-[#6B1028] flex items-center justify-center shadow-lg">
         <span className="text-white text-xl font-bold">م</span>
       </div>
       <div>
-        <h1 className="text-2xl font-bold text-[#8B1538]">محفل</h1>
+        <h1 className="text-2xl font-bold text-[var(--mahfal-primary)]">محفل</h1>
         <p className="text-[10px] text-[#666]">منصة تنظيم المناسبات</p>
       </div>
     </div>
@@ -87,7 +87,7 @@ export default function OfferDetail() {
           <div className="max-w-4xl mx-auto flex items-center justify-between">
             <MahfalLogo />
             <Link href="/souq/offers">
-              <Button variant="ghost" size="sm" className="text-[#8B1538]">
+              <Button variant="ghost" size="sm" className="text-[var(--mahfal-primary)]">
                 <ArrowRight className="w-4 h-4 ml-1" />
                 العروض
               </Button>
@@ -96,8 +96,8 @@ export default function OfferDetail() {
         </header>
 
         <main className="max-w-4xl mx-auto px-4 py-16 text-center">
-          <div className="w-20 h-20 rounded-full bg-[#8B1538]/10 flex items-center justify-center mx-auto mb-6">
-            <AlertCircle className="w-10 h-10 text-[#8B1538]" />
+          <div className="w-20 h-20 rounded-full bg-[var(--mahfal-primary)]/10 flex items-center justify-center mx-auto mb-6">
+            <AlertCircle className="w-10 h-10 text-[var(--mahfal-primary)]" />
           </div>
           <h1 className="text-2xl font-bold text-[#1A1A1A] mb-3">العرض غير موجود</h1>
           <p className="text-[#666] mb-8">
@@ -107,13 +107,13 @@ export default function OfferDetail() {
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Link href="/souq/offers">
-              <Button className="bg-[#8B1538] hover:bg-[#6B1028]">
+              <Button className="bg-[var(--mahfal-primary)] hover:bg-[#6B1028]">
                 <Gift className="w-4 h-4 ml-2" />
                 تصفح العروض
               </Button>
             </Link>
             <Link href="/">
-              <Button variant="outline" className="border-[#8B1538] text-[#8B1538]">
+              <Button variant="outline" className="border-[var(--mahfal-primary)] text-[var(--mahfal-primary)]">
                 الرئيسية
               </Button>
             </Link>
@@ -157,12 +157,12 @@ export default function OfferDetail() {
               variant="ghost" 
               size="icon"
               onClick={handleShare}
-              className="text-[#666] hover:text-[#8B1538]"
+              className="text-[#666] hover:text-[var(--mahfal-primary)]"
             >
               <Share2 className="w-5 h-5" />
             </Button>
             <Link href="/souq/offers">
-              <Button variant="ghost" size="sm" className="text-[#8B1538]">
+              <Button variant="ghost" size="sm" className="text-[var(--mahfal-primary)]">
                 <ArrowRight className="w-4 h-4 ml-1" />
                 العروض
               </Button>
@@ -174,7 +174,7 @@ export default function OfferDetail() {
       <main className="max-w-4xl mx-auto px-4 py-6">
         {/* صورة العرض الكبيرة */}
         <div className="relative rounded-2xl overflow-hidden mb-6 shadow-lg">
-          <div className="aspect-[16/9] bg-gradient-to-br from-[#8B1538]/20 to-[#8B1538]/5">
+          <div className="aspect-[16/9] bg-gradient-to-br from-[var(--mahfal-primary)]/20 to-[var(--mahfal-primary)]/5">
             {offer.imageUrl ? (
               <img 
                 src={offer.imageUrl} 
@@ -182,7 +182,7 @@ export default function OfferDetail() {
                 className="w-full h-full object-cover"
               />
             ) : offer.facilityLogo ? (
-              <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#8B1538]/10 to-white">
+              <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[var(--mahfal-primary)]/10 to-white">
                 <img 
                   src={offer.facilityLogo} 
                   alt={offer.facilityName} 
@@ -191,7 +191,7 @@ export default function OfferDetail() {
               </div>
             ) : (
               <div className="w-full h-full flex items-center justify-center">
-                <Gift className="w-24 h-24 text-[#8B1538]/30" />
+                <Gift className="w-24 h-24 text-[var(--mahfal-primary)]/30" />
               </div>
             )}
           </div>
@@ -199,7 +199,7 @@ export default function OfferDetail() {
           {/* شارات العرض */}
           <div className="absolute top-4 right-4 flex flex-col gap-2">
             {offer.discountPercent && (
-              <Badge className="bg-[#8B1538] text-white text-lg px-3 py-1.5 shadow-lg">
+              <Badge className="bg-[var(--mahfal-primary)] text-white text-lg px-3 py-1.5 shadow-lg">
                 <Percent className="w-4 h-4 ml-1" />
                 خصم {toArabicNumber(offer.discountPercent)}%
               </Badge>
@@ -215,8 +215,8 @@ export default function OfferDetail() {
           {/* شارة التوثيق */}
           {offer.facilityIsVerified && (
             <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-sm rounded-full px-3 py-1.5 flex items-center gap-1.5 shadow-lg">
-              <BadgeCheck className="w-5 h-5 text-[#8B1538]" />
-              <span className="text-sm font-medium text-[#8B1538]">موثق</span>
+              <BadgeCheck className="w-5 h-5 text-[var(--mahfal-primary)]" />
+              <span className="text-sm font-medium text-[var(--mahfal-primary)]">موثق</span>
             </div>
           )}
         </div>
@@ -230,15 +230,15 @@ export default function OfferDetail() {
           )}
 
           {/* الأسعار */}
-          <div className="flex items-center gap-4 mb-6 p-4 bg-[#8B1538]/5 rounded-xl">
+          <div className="flex items-center gap-4 mb-6 p-4 bg-[var(--mahfal-primary)]/5 rounded-xl">
             <div>
               <p className="text-sm text-[#666] mb-1">السعر بعد الخصم</p>
-              <p className="text-3xl font-bold text-[#8B1538]">
+              <p className="text-3xl font-bold text-[var(--mahfal-primary)]">
                 {toArabicNumber(offer.discountedPrice)} <span className="text-lg">ر.س</span>
               </p>
             </div>
             {offer.originalPrice > 0 && (
-              <div className="border-r border-[#8B1538]/20 pr-4">
+              <div className="border-r border-[var(--mahfal-primary)]/20 pr-4">
                 <p className="text-sm text-[#666] mb-1">السعر الأصلي</p>
                 <p className="text-xl text-[#999] line-through">
                   {toArabicNumber(offer.originalPrice)} ر.س
@@ -289,7 +289,7 @@ export default function OfferDetail() {
               <div className="p-6 hover:bg-[#FAFAFA] transition-colors cursor-pointer">
                 <div className="flex items-start gap-4">
                   {/* شعار المنشأة */}
-                  <div className="w-20 h-20 rounded-xl bg-[#8B1538]/10 flex items-center justify-center overflow-hidden flex-shrink-0">
+                  <div className="w-20 h-20 rounded-xl bg-[var(--mahfal-primary)]/10 flex items-center justify-center overflow-hidden flex-shrink-0">
                     {offer.facilityLogo ? (
                       <img 
                         src={offer.facilityLogo} 
@@ -297,7 +297,7 @@ export default function OfferDetail() {
                         className="w-full h-full object-cover"
                       />
                     ) : (
-                      <Building2 className="w-10 h-10 text-[#8B1538]/50" />
+                      <Building2 className="w-10 h-10 text-[var(--mahfal-primary)]/50" />
                     )}
                   </div>
 
@@ -305,7 +305,7 @@ export default function OfferDetail() {
                     <div className="flex items-center gap-2 mb-1">
                       <h3 className="text-lg font-bold text-[#1A1A1A]">{offer.facilityName}</h3>
                       {offer.facilityIsVerified && (
-                        <BadgeCheck className="w-5 h-5 text-[#8B1538]" />
+                        <BadgeCheck className="w-5 h-5 text-[var(--mahfal-primary)]" />
                       )}
                     </div>
 
@@ -325,7 +325,7 @@ export default function OfferDetail() {
                       )}
                     </div>
 
-                    <p className="text-sm text-[#8B1538] flex items-center gap-1">
+                    <p className="text-sm text-[var(--mahfal-primary)] flex items-center gap-1">
                       عرض صفحة المنشأة
                       <ExternalLink className="w-4 h-4" />
                     </p>
@@ -340,7 +340,7 @@ export default function OfferDetail() {
         <div className="sticky bottom-4 bg-white rounded-2xl p-4 shadow-lg border border-[#EEE]">
           <div className="flex gap-3">
             <Link href={`/facility/${offer.facilityId}`} className="flex-1">
-              <Button className="w-full bg-[#8B1538] hover:bg-[#6B1028] h-12 text-lg">
+              <Button className="w-full bg-[var(--mahfal-primary)] hover:bg-[#6B1028] h-12 text-lg">
                 <Calendar className="w-5 h-5 ml-2" />
                 احجز الآن
               </Button>
@@ -348,7 +348,7 @@ export default function OfferDetail() {
             <Button 
               variant="outline" 
               size="icon"
-              className="h-12 w-12 border-[#8B1538] text-[#8B1538]"
+              className="h-12 w-12 border-[var(--mahfal-primary)] text-[var(--mahfal-primary)]"
               onClick={() => toast.info("ستتوفر هذه الميزة قريباً")}
             >
               <Heart className="w-5 h-5" />

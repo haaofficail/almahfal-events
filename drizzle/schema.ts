@@ -1241,7 +1241,7 @@ export const eventShareSettings = mysqlTable("event_share_settings", {
   eventId: int("event_id").notNull().unique(),
   shareSlug: varchar("share_slug", { length: 50 }).notNull().unique(), // رابط قصير فريد
   coverImage: varchar("cover_image", { length: 500 }),
-  themeColor: varchar("theme_color", { length: 20 }).default("#8B1538"), // لون العنابي الافتراضي
+  themeColor: varchar("theme_color", { length: 20 }).default("var(--mahfal-primary)"), // لون العنابي الافتراضي
   isPublic: boolean("is_public").default(false), // هل الصفحة عامة؟
   showCountdown: boolean("show_countdown").default(true),
   showLocation: boolean("show_location").default(true),
@@ -3728,7 +3728,7 @@ export const tenants = mysqlTable("tenants", {
   // الهوية البصرية
   logo: varchar("logo", { length: 500 }),
   coverImage: varchar("cover_image", { length: 500 }),
-  themeColor: varchar("theme_color", { length: 20 }).default("#8B1538"),
+  themeColor: varchar("theme_color", { length: 20 }).default("var(--mahfal-primary)"),
   
   // معلومات التواصل
   phone: varchar("phone", { length: 20 }),
@@ -4947,7 +4947,7 @@ export const userCalendarEvents = mysqlTable("userCalendarEvents", {
   endDate: timestamp("endDate"),
   eventType: mysqlEnum("eventType", ["booking", "reminder", "personal"]).default("personal").notNull(),
   referenceId: int("referenceId"), // bookingId if type is booking
-  color: varchar("color", { length: 20 }).default("#8B1538"),
+  color: varchar("color", { length: 20 }).default("var(--mahfal-primary)"),
   isAllDay: boolean("isAllDay").default(false).notNull(),
   reminderBefore: int("reminderBefore"), // minutes before event
   createdAt: timestamp("createdAt").defaultNow().notNull(),
@@ -5490,8 +5490,8 @@ export const eventWebsites = mysqlTable("event_websites", {
   
   // التصميم
   theme: varchar("theme", { length: 50 }).default("elegant").notNull(), // elegant, modern, classic, romantic
-  primaryColor: varchar("primary_color", { length: 20 }).default("#7C3AED"),
-  secondaryColor: varchar("secondary_color", { length: 20 }).default("#3B82F6"),
+  primaryColor: varchar("primary_color", { length: 20 }).default("var(--souq-primary)"),
+  secondaryColor: varchar("secondary_color", { length: 20 }).default("var(--nasaq-primary)"),
   coverImage: text("cover_image"),
   logoImage: text("logo_image"),
   

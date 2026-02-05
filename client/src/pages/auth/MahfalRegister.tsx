@@ -141,7 +141,7 @@ export default function MahfalRegister() {
       {/* خلفية زخرفية متحركة */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-20 right-10 w-96 h-96 bg-[#8B2131]/20 rounded-full blur-3xl animate-pulse" style={{ animationDuration: '4s' }} />
-        <div className="absolute bottom-20 left-10 w-80 h-80 bg-[#D4AF37]/15 rounded-full blur-3xl animate-pulse" style={{ animationDuration: '6s' }} />
+        <div className="absolute bottom-20 left-10 w-80 h-80 bg-[var(--mahfal-gold)]/15 rounded-full blur-3xl animate-pulse" style={{ animationDuration: '6s' }} />
       </div>
 
       {/* نجوم متلألئة */}
@@ -149,7 +149,7 @@ export default function MahfalRegister() {
         {[...Array(15)].map((_, i) => (
           <div
             key={i}
-            className="absolute w-1 h-1 bg-[#D4AF37] rounded-full animate-pulse"
+            className="absolute w-1 h-1 bg-[var(--mahfal-gold)] rounded-full animate-pulse"
             style={{
               top: `${Math.random() * 100}%`,
               left: `${Math.random() * 100}%`,
@@ -166,10 +166,10 @@ export default function MahfalRegister() {
           {/* الشعار */}
           <div className="flex justify-center mb-6">
             <div className="relative">
-              <div className="absolute inset-0 bg-gradient-to-br from-[#D4AF37] to-[#8B2131] rounded-2xl blur-lg opacity-50" />
+              <div className="absolute inset-0 bg-gradient-to-br from-[var(--mahfal-gold)] to-[#8B2131] rounded-2xl blur-lg opacity-50" />
               <div className="relative w-16 h-16 bg-gradient-to-br from-[#8B2131] to-[#6d1a27] rounded-2xl flex items-center justify-center shadow-xl">
-                <span className="text-3xl font-bold text-[#D4AF37]">م</span>
-                <Sparkles className="absolute -top-1 -right-1 w-4 h-4 text-[#D4AF37] animate-pulse" />
+                <span className="text-3xl font-bold text-[var(--mahfal-gold)]">م</span>
+                <Sparkles className="absolute -top-1 -right-1 w-4 h-4 text-[var(--mahfal-gold)] animate-pulse" />
               </div>
             </div>
           </div>
@@ -189,7 +189,7 @@ export default function MahfalRegister() {
               {/* اختيار نوع الحساب */}
               <div className="space-y-3">
                 <label className="text-sm font-medium text-white/80 flex items-center gap-2">
-                  <Shield className="w-4 h-4 text-[#D4AF37]" />
+                  <Shield className="w-4 h-4 text-[var(--mahfal-gold)]" />
                   نوع الحساب
                 </label>
                 <RadioGroup
@@ -205,7 +205,7 @@ export default function MahfalRegister() {
                     }`}
                   >
                     <RadioGroupItem value="user" className="sr-only" />
-                    <UserCircle className={`h-7 w-7 mb-2 ${role === "user" ? "text-[#D4AF37]" : "text-white/40"}`} />
+                    <UserCircle className={`h-7 w-7 mb-2 ${role === "user" ? "text-[var(--mahfal-gold)]" : "text-white/40"}`} />
                     <span className={`text-sm font-medium ${role === "user" ? "text-white" : "text-white/60"}`}>
                       عميل
                     </span>
@@ -219,7 +219,7 @@ export default function MahfalRegister() {
                     }`}
                   >
                     <RadioGroupItem value="provider" className="sr-only" />
-                    <Building2 className={`h-7 w-7 mb-2 ${role === "provider" ? "text-[#D4AF37]" : "text-white/40"}`} />
+                    <Building2 className={`h-7 w-7 mb-2 ${role === "provider" ? "text-[var(--mahfal-gold)]" : "text-white/40"}`} />
                     <span className={`text-sm font-medium ${role === "provider" ? "text-white" : "text-white/60"}`}>
                       مقدم خدمة
                     </span>
@@ -238,7 +238,7 @@ export default function MahfalRegister() {
                     placeholder="مثال: محمد العبدالله"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="pr-10 bg-white/5 border-white/10 text-white placeholder:text-white/30 focus:border-[#D4AF37] focus:ring-[#D4AF37]/20"
+                    className="pr-10 bg-white/5 border-white/10 text-white placeholder:text-white/30 focus:border-[var(--mahfal-gold)] focus:ring-[var(--mahfal-gold)]/20"
                   />
                 </div>
               </div>
@@ -253,7 +253,7 @@ export default function MahfalRegister() {
                     placeholder="مثال: 0512345678"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    className="pr-10 text-left bg-white/5 border-white/10 text-white placeholder:text-white/30 focus:border-[#D4AF37] focus:ring-[#D4AF37]/20"
+                    className="pr-10 text-left bg-white/5 border-white/10 text-white placeholder:text-white/30 focus:border-[var(--mahfal-gold)] focus:ring-[var(--mahfal-gold)]/20"
                     dir="ltr"
                   />
                 </div>
@@ -269,7 +269,7 @@ export default function MahfalRegister() {
                     placeholder="6 أحرف على الأقل"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="pr-10 pl-10 bg-white/5 border-white/10 text-white placeholder:text-white/30 focus:border-[#D4AF37] focus:ring-[#D4AF37]/20"
+                    className="pr-10 pl-10 bg-white/5 border-white/10 text-white placeholder:text-white/30 focus:border-[var(--mahfal-gold)] focus:ring-[var(--mahfal-gold)]/20"
                   />
                   <button
                     type="button"
@@ -291,7 +291,7 @@ export default function MahfalRegister() {
                     placeholder="6 أحرف على الأقل"
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
-                    className="pr-10 bg-white/5 border-white/10 text-white placeholder:text-white/30 focus:border-[#D4AF37] focus:ring-[#D4AF37]/20"
+                    className="pr-10 bg-white/5 border-white/10 text-white placeholder:text-white/30 focus:border-[var(--mahfal-gold)] focus:ring-[var(--mahfal-gold)]/20"
                   />
                 </div>
               </div>
@@ -326,7 +326,7 @@ export default function MahfalRegister() {
                   placeholder="أدخل الرمز المرسل"
                   value={otp}
                   onChange={(e) => setOtp(e.target.value.replace(/\D/g, "").slice(0, 6))}
-                  className="text-center text-2xl tracking-widest bg-white/5 border-white/10 text-white placeholder:text-white/30 focus:border-[#D4AF37] focus:ring-[#D4AF37]/20"
+                  className="text-center text-2xl tracking-widest bg-white/5 border-white/10 text-white placeholder:text-white/30 focus:border-[var(--mahfal-gold)] focus:ring-[var(--mahfal-gold)]/20"
                   maxLength={6}
                 />
               </div>
@@ -363,7 +363,7 @@ export default function MahfalRegister() {
               لديك حساب بالفعل؟{" "}
               <button
                 onClick={() => setLocation("/auth/login")}
-                className="text-[#D4AF37] font-semibold hover:underline"
+                className="text-[var(--mahfal-gold)] font-semibold hover:underline"
               >
                 تسجيل الدخول
               </button>

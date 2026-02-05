@@ -22,9 +22,9 @@ import {
 
 // ألوان نسق الرسمية
 const nasaqColors = {
-  primary: "#7C3AED",
-  primaryLight: "#8B5CF6",
-  primaryDark: "#6D28D9",
+  primary: "var(--souq-primary)",
+  primaryLight: "var(--souq-primary-light)",
+  primaryDark: "var(--souq-primary-dark)",
   gradient: "linear-gradient(135deg, #7C3AED 0%, #5B21B6 100%)",
 };
 

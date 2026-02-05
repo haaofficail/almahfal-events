@@ -100,7 +100,7 @@ export default function Messages() {
   if (authLoading) {
     return (
       <div className="min-h-screen bg-gradient-to-b from-[#FDF8F6] to-white flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-[#8B1538]" />
+        <Loader2 className="w-8 h-8 animate-spin text-[var(--mahfal-primary)]" />
       </div>
     );
   }
@@ -193,13 +193,13 @@ export default function Messages() {
                     onClick={() => setSelectedConversationId(conv.id)}
                     className={cn(
                       "p-4 border-b cursor-pointer transition-colors hover:bg-gray-50",
-                      selectedConversationId === conv.id && "bg-[#8B1538]/5 border-r-2 border-r-[#8B1538]"
+                      selectedConversationId === conv.id && "bg-[var(--mahfal-primary)]/5 border-r-2 border-r-[var(--mahfal-primary)]"
                     )}
                   >
                     <div className="flex items-center gap-3">
                       <Avatar className="w-12 h-12">
                         <AvatarImage src={conv.vendor?.avatar || ""} />
-                        <AvatarFallback className="bg-[#8B1538]/10 text-[#8B1538]">
+                        <AvatarFallback className="bg-[var(--mahfal-primary)]/10 text-[var(--mahfal-primary)]">
                           {conv.vendor?.name?.charAt(0) || "م"}
                         </AvatarFallback>
                       </Avatar>
@@ -217,7 +217,7 @@ export default function Messages() {
                         </p>
                       </div>
                       {conv.customerUnreadCount > 0 && (
-                        <Badge className="bg-[#8B1538] text-white min-w-[20px] h-5 flex items-center justify-center">
+                        <Badge className="bg-[var(--mahfal-primary)] text-white min-w-[20px] h-5 flex items-center justify-center">
                           {conv.customerUnreadCount}
                         </Badge>
                       )}
@@ -237,7 +237,7 @@ export default function Messages() {
                   <div className="flex items-center gap-3">
                     <Avatar className="w-10 h-10">
                       <AvatarImage src={conversationInfo?.otherUser?.avatar || ""} />
-                      <AvatarFallback className="bg-[#8B1538]/10 text-[#8B1538]">
+                      <AvatarFallback className="bg-[var(--mahfal-primary)]/10 text-[var(--mahfal-primary)]">
                         {conversationInfo?.otherUser?.name?.charAt(0) || "م"}
                       </AvatarFallback>
                     </Avatar>
@@ -247,7 +247,7 @@ export default function Messages() {
                       </h3>
                       {conversationInfo?.facility && (
                         <Link href={`/facility/${conversationInfo.facility.id}`}>
-                          <span className="text-xs text-[#8B1538] hover:underline cursor-pointer">
+                          <span className="text-xs text-[var(--mahfal-primary)] hover:underline cursor-pointer">
                             {conversationInfo.facility.name}
                           </span>
                         </Link>
@@ -268,7 +268,7 @@ export default function Messages() {
                 <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-gray-50">
                   {messagesLoading ? (
                     <div className="flex justify-center py-8">
-                      <Loader2 className="w-6 h-6 animate-spin text-[#8B1538]" />
+                      <Loader2 className="w-6 h-6 animate-spin text-[var(--mahfal-primary)]" />
                     </div>
                   ) : messages?.length === 0 ? (
                     <div className="text-center py-8">
@@ -290,7 +290,7 @@ export default function Messages() {
                             className={cn(
                               "max-w-[70%] rounded-2xl px-4 py-2",
                               isMe
-                                ? "bg-[#8B1538] text-white rounded-br-sm"
+                                ? "bg-[var(--mahfal-primary)] text-white rounded-br-sm"
                                 : "bg-white text-[#1C1917] rounded-bl-sm shadow-sm"
                             )}
                           >
@@ -340,7 +340,7 @@ export default function Messages() {
                     <Button 
                       onClick={handleSendMessage}
                       disabled={!messageInput.trim() || sendMessageMutation.isPending}
-                      className="bg-[#8B1538] hover:bg-[#6B102B]"
+                      className="bg-[var(--mahfal-primary)] hover:bg-[#6B102B]"
                     >
                       {sendMessageMutation.isPending ? (
                         <Loader2 className="w-4 h-4 animate-spin" />

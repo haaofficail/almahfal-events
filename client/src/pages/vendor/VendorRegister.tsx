@@ -20,7 +20,7 @@ import { useToast } from "@/contexts/ToastContext";
 
 // ألوان نسق الرسمية
 const NASAQ_COLORS = {
-  violet: "#8B5CF6",
+  violet: "var(--souq-primary-light)",
   indigo: "#6366F1",
   gradient: "linear-gradient(to left, #8B5CF6, #6366F1)",
 };
@@ -156,7 +156,7 @@ export default function VendorRegister() {
                 }`}
                 style={{
                   background: step === s ? NASAQ_COLORS.gradient :
-                    ['info', 'otp'].indexOf(step) > i ? '#10B981' : '#E7E5E4'
+                    ['info', 'otp'].indexOf(step) > i ? "var(--green-500)" : '#E7E5E4'
                 }}
               >
                 {['info', 'otp'].indexOf(step) > i ? <Check className="w-4 h-4" /> : i + 1}
@@ -165,7 +165,7 @@ export default function VendorRegister() {
                 <div 
                   className="w-16 h-1 rounded-full"
                   style={{
-                    background: ['info', 'otp'].indexOf(step) > i ? '#10B981' : '#E7E5E4'
+                    background: ['info', 'otp'].indexOf(step) > i ? "var(--green-500)" : '#E7E5E4'
                   }}
                 />
               )}
@@ -198,7 +198,7 @@ export default function VendorRegister() {
               borderColor: 'rgba(139, 92, 246, 0.1)'
             }}
           >
-            <p className="text-xs font-medium mb-1" style={{ color: '#7C3AED' }}>للاختبار:</p>
+            <p className="text-xs font-medium mb-1" style={{ color: "var(--souq-primary)" }}>للاختبار:</p>
             <div className="text-xs space-y-0.5" style={{ color: '#6366F1' }}>
               <p>• رمز OTP: 123456</p>
             </div>
@@ -216,7 +216,7 @@ export default function VendorRegister() {
                       placeholder="أدخل اسمك"
                       value={formData.name}
                       onChange={(e) => setFormData({...formData, name: e.target.value})}
-                      className="pr-10 h-12 rounded-xl border-[#E7E5E4] focus:border-[#8B5CF6] focus:ring-[#8B5CF6]/20"
+                      className="pr-10 h-12 rounded-xl border-[#E7E5E4] focus:border-[var(--souq-primary-light)] focus:ring-[var(--souq-primary-light)]/20"
                     />
                   </div>
                 </div>
@@ -231,7 +231,7 @@ export default function VendorRegister() {
                       placeholder="05xxxxxxxx"
                       value={formData.phone}
                       onChange={(e) => setFormData({...formData, phone: e.target.value})}
-                      className="pr-10 text-left h-12 rounded-xl border-[#E7E5E4] focus:border-[#8B5CF6] focus:ring-[#8B5CF6]/20"
+                      className="pr-10 text-left h-12 rounded-xl border-[#E7E5E4] focus:border-[var(--souq-primary-light)] focus:ring-[var(--souq-primary-light)]/20"
                       dir="ltr"
                     />
                   </div>
@@ -247,7 +247,7 @@ export default function VendorRegister() {
                       placeholder="6 أحرف على الأقل"
                       value={formData.password}
                       onChange={(e) => setFormData({...formData, password: e.target.value})}
-                      className="pr-10 h-12 rounded-xl border-[#E7E5E4] focus:border-[#8B5CF6] focus:ring-[#8B5CF6]/20"
+                      className="pr-10 h-12 rounded-xl border-[#E7E5E4] focus:border-[var(--souq-primary-light)] focus:ring-[var(--souq-primary-light)]/20"
                     />
                   </div>
                 </div>
@@ -262,7 +262,7 @@ export default function VendorRegister() {
                       placeholder="أعد إدخال كلمة المرور"
                       value={formData.confirmPassword}
                       onChange={(e) => setFormData({...formData, confirmPassword: e.target.value})}
-                      className="pr-10 h-12 rounded-xl border-[#E7E5E4] focus:border-[#8B5CF6] focus:ring-[#8B5CF6]/20"
+                      className="pr-10 h-12 rounded-xl border-[#E7E5E4] focus:border-[var(--souq-primary-light)] focus:ring-[var(--souq-primary-light)]/20"
                     />
                   </div>
                 </div>
@@ -298,7 +298,7 @@ export default function VendorRegister() {
                     placeholder="أدخل الرمز المكون من 6 أرقام"
                     value={otp}
                     onChange={(e) => setOtp(e.target.value.replace(/\D/g, '').slice(0, 6))}
-                    className="text-center text-2xl tracking-[0.5em] h-14 rounded-xl border-[#E7E5E4] focus:border-[#8B5CF6] focus:ring-[#8B5CF6]/20"
+                    className="text-center text-2xl tracking-[0.5em] h-14 rounded-xl border-[#E7E5E4] focus:border-[var(--souq-primary-light)] focus:ring-[var(--souq-primary-light)]/20"
                     dir="ltr"
                     maxLength={6}
                   />

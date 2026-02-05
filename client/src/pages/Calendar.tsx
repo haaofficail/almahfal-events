@@ -23,9 +23,9 @@ import { useToast } from "@/contexts/ToastContext";
 
 // ألوان محفل
 const MAHFAL_COLORS = {
-  maroon: "#8B1538",
+  maroon: "var(--mahfal-primary)",
   maroonLight: "#A91D45",
-  gold: "#D4AF37",
+  gold: "var(--mahfal-gold)",
 };
 
 const WEEKDAYS = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
@@ -57,7 +57,7 @@ export default function Calendar() {
     title: '',
     description: '',
     eventDate: '',
-    color: '#8B1538',
+    color: "var(--mahfal-primary)",
   });
 
   const year = currentDate.getFullYear();
@@ -77,7 +77,7 @@ export default function Calendar() {
     onSuccess: () => {
       toast.success('تمت إضافة الحدث');
       setIsAddDialogOpen(false);
-      setNewEvent({ title: '', description: '', eventDate: '', color: '#8B1538' });
+      setNewEvent({ title: '', description: '', eventDate: '', color: "var(--mahfal-primary)" });
       utils.calendar.getMonthEvents.invalidate();
       utils.calendar.getUpcoming.invalidate();
     },
@@ -196,7 +196,7 @@ export default function Calendar() {
             
             <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
               <DialogTrigger asChild>
-                <Button className="bg-white text-[#8B1538] hover:bg-white/90">
+                <Button className="bg-white text-[var(--mahfal-primary)] hover:bg-white/90">
                   <Plus className="w-4 h-4 ml-2" />
                   إضافة حدث
                 </Button>
@@ -236,7 +236,7 @@ export default function Calendar() {
                   <div>
                     <Label htmlFor="color">اللون</Label>
                     <div className="flex gap-2 mt-2">
-                      {['#8B1538', '#D4AF37', '#10B981', '#6366F1', '#F59E0B'].map(color => (
+                      {["var(--mahfal-primary)", "var(--mahfal-gold)", "var(--green-500)", '#6366F1', "var(--yellow-500)"].map(color => (
                         <button
                           key={color}
                           className={`w-8 h-8 rounded-full border-2 ${newEvent.color === color ? 'border-gray-800' : 'border-transparent'}`}
@@ -307,11 +307,11 @@ export default function Calendar() {
                         className={`
                           min-h-[80px] p-1 rounded-lg border transition-colors cursor-pointer
                           ${day.isCurrentMonth ? 'bg-white hover:bg-gray-50' : 'bg-gray-50 text-gray-400'}
-                          ${isToday ? 'ring-2 ring-[#8B1538]' : 'border-gray-100'}
+                          ${isToday ? 'ring-2 ring-[var(--mahfal-primary)]' : 'border-gray-100'}
                         `}
                         onClick={() => day.isCurrentMonth && setSelectedDate(new Date(year, month - 1, day.date))}
                       >
-                        <div className={`text-sm font-medium ${isToday ? 'text-[#8B1538]' : ''}`}>
+                        <div className={`text-sm font-medium ${isToday ? 'text-[var(--mahfal-primary)]' : ''}`}>
                           {day.date}
                         </div>
                         <div className="mt-1 space-y-0.5">
@@ -319,7 +319,7 @@ export default function Calendar() {
                             <div
                               key={event.id}
                               className="text-[10px] px-1 py-0.5 rounded truncate text-white"
-                              style={{ backgroundColor: event.color || '#8B1538' }}
+                              style={{ backgroundColor: event.color || "var(--mahfal-primary)" }}
                             >
                               {event.title}
                             </div>
@@ -367,7 +367,7 @@ export default function Calendar() {
                         <div className="flex items-start gap-2">
                           <div
                             className="w-3 h-3 rounded-full mt-1 flex-shrink-0"
-                            style={{ backgroundColor: event.color || '#8B1538' }}
+                            style={{ backgroundColor: event.color || "var(--mahfal-primary)" }}
                           />
                           <div className="flex-1 min-w-0">
                             <h4 className="font-medium text-sm text-[#1C1917] truncate">

@@ -20,7 +20,7 @@ function SettingItem({ icon: Icon, title, description, onClick, hasArrow = true,
       className={`w-full flex items-center gap-4 p-4 bg-white rounded-xl shadow-sm hover:bg-gray-50 transition-colors ${danger ? 'border border-red-100' : ''}`}
     >
       <div className={`w-12 h-12 rounded-xl ${danger ? 'bg-red-50' : 'bg-gray-100'} flex items-center justify-center`}>
-        <Icon className={`w-6 h-6 ${danger ? 'text-red-500' : 'text-[#8B1538]'}`} />
+        <Icon className={`w-6 h-6 ${danger ? 'text-red-500' : 'text-[var(--mahfal-primary)]'}`} />
       </div>
       <div className="flex-1 text-right">
         <p className={`font-medium ${danger ? 'text-red-600' : 'text-[#1A1A1A]'}`}>{title}</p>
@@ -36,7 +36,7 @@ function SettingToggle({ icon: Icon, title, description, checked, onChange, disa
   return (
     <div className="flex items-center gap-4 p-4 bg-white rounded-xl shadow-sm">
       <div className="w-12 h-12 rounded-xl bg-gray-100 flex items-center justify-center">
-        <Icon className="w-6 h-6 text-[#8B1538]" />
+        <Icon className="w-6 h-6 text-[var(--mahfal-primary)]" />
       </div>
       <div className="flex-1 text-right">
         <p className="font-medium text-[#1A1A1A]">{title}</p>
@@ -81,7 +81,7 @@ export default function Settings() {
   if (authLoading) {
     return (
       <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center" dir="rtl">
-        <Loader2 className="w-8 h-8 animate-spin text-[#8B1538]" />
+        <Loader2 className="w-8 h-8 animate-spin text-[var(--mahfal-primary)]" />
       </div>
     );
   }
@@ -89,13 +89,13 @@ export default function Settings() {
   if (!user) {
     return (
       <div className="min-h-screen bg-[#FAFAFA] flex flex-col items-center justify-center p-6" dir="rtl">
-        <div className="w-20 h-20 rounded-full bg-[#8B1538]/10 flex items-center justify-center mb-6">
-          <SettingsIcon className="w-10 h-10 text-[#8B1538]" />
+        <div className="w-20 h-20 rounded-full bg-[var(--mahfal-primary)]/10 flex items-center justify-center mb-6">
+          <SettingsIcon className="w-10 h-10 text-[var(--mahfal-primary)]" />
         </div>
         <h1 className="text-2xl font-bold text-[#1A1A1A] mb-2">الإعدادات</h1>
         <p className="text-gray-500 text-center mb-6">يرجى تسجيل الدخول للوصول إلى الإعدادات</p>
         <Link href="/auth/login">
-          <Button className="bg-[#8B1538] hover:bg-[#6B102B] text-white rounded-xl px-8">
+          <Button className="bg-[var(--mahfal-primary)] hover:bg-[#6B102B] text-white rounded-xl px-8">
             تسجيل الدخول
           </Button>
         </Link>
@@ -121,7 +121,7 @@ export default function Settings() {
         <main className="px-5 py-6 space-y-4">
           {notifLoading ? (
             <div className="flex items-center justify-center py-12">
-              <Loader2 className="w-8 h-8 animate-spin text-[#8B1538]" />
+              <Loader2 className="w-8 h-8 animate-spin text-[var(--mahfal-primary)]" />
             </div>
           ) : (
             <>
@@ -254,8 +254,8 @@ export default function Settings() {
         {/* معلومات المستخدم */}
         <div className="bg-white rounded-2xl p-5 shadow-sm">
           <div className="flex items-center gap-4">
-            <div className="w-16 h-16 rounded-full bg-[#8B1538]/10 flex items-center justify-center">
-              <User className="w-8 h-8 text-[#8B1538]" />
+            <div className="w-16 h-16 rounded-full bg-[var(--mahfal-primary)]/10 flex items-center justify-center">
+              <User className="w-8 h-8 text-[var(--mahfal-primary)]" />
             </div>
             <div className="flex-1">
               <h2 className="text-lg font-bold text-[#1A1A1A]">{user.name || 'مستخدم'}</h2>

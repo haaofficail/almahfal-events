@@ -60,13 +60,13 @@ const notificationColors: Record<string, string> = {
   booking_created: "bg-blue-100 text-blue-600",
   booking_confirmed: "bg-green-100 text-green-600",
   booking_cancelled: "bg-red-100 text-red-600",
-  booking_reminder: "bg-[#8B1538]/10 text-[#8B1538]",
+  booking_reminder: "bg-[var(--mahfal-primary)]/10 text-[var(--mahfal-primary)]",
   payment_success: "bg-green-100 text-green-600",
   payment_failed: "bg-red-100 text-red-600",
   payment_refund: "bg-yellow-100 text-yellow-600",
   review_request: "bg-yellow-100 text-yellow-600",
   review_reply: "bg-purple-100 text-purple-600",
-  promotion: "bg-[#8B1538]/10 text-[#8B1538]",
+  promotion: "bg-[var(--mahfal-primary)]/10 text-[var(--mahfal-primary)]",
   announcement: "bg-blue-100 text-blue-600",
   system: "bg-gray-100 text-gray-600",
   custom: "bg-gray-100 text-gray-600",
@@ -130,7 +130,7 @@ export default function NotificationCenter() {
             <Bell className="w-16 h-16 mx-auto mb-4 text-muted-foreground" />
             <p className="text-lg text-muted-foreground mb-4">يجب تسجيل الدخول لعرض الإشعارات</p>
             <a href={getLoginUrl()}>
-              <Button className="bg-[#8B1538] hover:bg-[#6d1029]">تسجيل الدخول</Button>
+              <Button className="bg-[var(--mahfal-primary)] hover:bg-[#6d1029]">تسجيل الدخول</Button>
             </a>
           </CardContent>
         </Card>
@@ -146,7 +146,7 @@ export default function NotificationCenter() {
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
-      <header className="bg-[#8B1538] text-white sticky top-0 z-40">
+      <header className="bg-[var(--mahfal-primary)] text-white sticky top-0 z-40">
         <div className="container py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
@@ -205,7 +205,7 @@ export default function NotificationCenter() {
 
           {isLoading ? (
             <div className="flex items-center justify-center py-12">
-              <Loader2 className="w-8 h-8 animate-spin text-[#8B1538]" />
+              <Loader2 className="w-8 h-8 animate-spin text-[var(--mahfal-primary)]" />
             </div>
           ) : (
             <>
@@ -297,7 +297,7 @@ function NotificationCard({
   });
 
   return (
-    <Card className={`border-0 shadow-md transition-all ${!notification.isRead ? 'ring-2 ring-[#8B1538]/20 bg-[#8B1538]/5' : ''}`}>
+    <Card className={`border-0 shadow-md transition-all ${!notification.isRead ? 'ring-2 ring-[var(--mahfal-primary)]/20 bg-[var(--mahfal-primary)]/5' : ''}`}>
       <CardContent className="p-4">
         <div className="flex gap-3">
           <div className={`w-12 h-12 rounded-full ${colorClass} flex items-center justify-center flex-shrink-0`}>
@@ -308,7 +308,7 @@ function NotificationCard({
             <div className="flex items-start justify-between gap-2">
               <div className="flex-1">
                 <div className="flex items-center gap-2 mb-1">
-                  <h3 className={`font-bold ${!notification.isRead ? 'text-[#8B1538]' : 'text-foreground'}`}>
+                  <h3 className={`font-bold ${!notification.isRead ? 'text-[var(--mahfal-primary)]' : 'text-foreground'}`}>
                     {notification.title}
                   </h3>
                   {notification.priority === 'urgent' || notification.priority === 'high' ? (
@@ -323,7 +323,7 @@ function NotificationCard({
                 <div className="flex items-center gap-2 mt-2">
                   <span className="text-xs text-muted-foreground">{timeAgo}</span>
                   {!notification.isRead && (
-                    <Badge variant="secondary" className="bg-[#8B1538]/10 text-[#8B1538]">
+                    <Badge variant="secondary" className="bg-[var(--mahfal-primary)]/10 text-[var(--mahfal-primary)]">
                       جديد
                     </Badge>
                   )}
@@ -356,7 +356,7 @@ function NotificationCard({
             
             {notification.actionUrl && (
               <Link href={notification.actionUrl}>
-                <Button variant="link" className="p-0 h-auto text-[#8B1538] mt-2">
+                <Button variant="link" className="p-0 h-auto text-[var(--mahfal-primary)] mt-2">
                   عرض التفاصيل
                 </Button>
               </Link>

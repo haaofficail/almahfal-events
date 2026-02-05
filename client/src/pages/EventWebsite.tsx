@@ -20,7 +20,7 @@ export default function EventWebsite() {
     subtitle: "نسعد بحضوركم",
     description: "يسرنا دعوتكم لحضور حفل زفافنا المبارك",
     theme: "elegant",
-    primaryColor: "#7C3AED",
+    primaryColor: "var(--souq-primary)",
     coverImage: "",
     welcomeMessage: "أهلاً وسهلاً بكم في موقع حفلنا",
     showGuestList: false,
@@ -171,7 +171,7 @@ export default function EventWebsite() {
                   <Input
                     value={website.primaryColor}
                     onChange={(e) => setWebsite({ ...website, primaryColor: e.target.value })}
-                    placeholder="#7C3AED"
+                    placeholder="var(--souq-primary)"
                   />
                 </div>
               </div>

@@ -167,10 +167,10 @@ export default function VendorLogin() {
               borderColor: 'rgba(139, 92, 246, 0.1)'
             }}
           >
-            <p className="text-xs font-medium mb-1" style={{ color: '#7C3AED' }}>للاختبار - أرقام الديمو:</p>
+            <p className="text-xs font-medium mb-1" style={{ color: "var(--souq-primary)" }}>للاختبار - أرقام الديمو:</p>
             <div className="text-xs space-y-0.5" style={{ color: '#6366F1' }}>
               <p>• مورد: 0500000001</p>
-              <p className="font-medium" style={{ color: '#8B5CF6' }}>رمز OTP: 123456 | كلمة المرور: password</p>
+              <p className="font-medium" style={{ color: "var(--souq-primary-light)" }}>رمز OTP: 123456 | كلمة المرور: password</p>
             </div>
           </div>
 
@@ -187,7 +187,7 @@ export default function VendorLogin() {
                       placeholder="05xxxxxxxx"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      className="pr-10 text-left h-12 rounded-xl border-[#E7E5E4] focus:border-[#8B5CF6] focus:ring-[#8B5CF6]/20"
+                      className="pr-10 text-left h-12 rounded-xl border-[#E7E5E4] focus:border-[var(--souq-primary-light)] focus:ring-[var(--souq-primary-light)]/20"
                       dir="ltr"
                     />
                   </div>
@@ -204,7 +204,7 @@ export default function VendorLogin() {
                         placeholder="••••••••"
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
-                        className="pr-10 h-12 rounded-xl border-[#E7E5E4] focus:border-[#8B5CF6] focus:ring-[#8B5CF6]/20"
+                        className="pr-10 h-12 rounded-xl border-[#E7E5E4] focus:border-[var(--souq-primary-light)] focus:ring-[var(--souq-primary-light)]/20"
                       />
                     </div>
                   </div>
@@ -228,7 +228,7 @@ export default function VendorLogin() {
                 <Button
                   type="button"
                   variant="ghost"
-                  className="w-full text-[#78716C] hover:text-[#8B5CF6] hover:bg-[#FAF5FF]"
+                  className="w-full text-[#78716C] hover:text-[var(--souq-primary-light)] hover:bg-[#FAF5FF]"
                   onClick={() => setUsePassword(!usePassword)}
                 >
                   <KeyRound className="h-4 w-4 ml-2" />
@@ -247,7 +247,7 @@ export default function VendorLogin() {
                     placeholder="000000"
                     value={otp}
                     onChange={(e) => setOtp(e.target.value.replace(/\D/g, '').slice(0, 6))}
-                    className="text-center text-2xl tracking-widest h-14 rounded-xl border-[#E7E5E4] focus:border-[#8B5CF6] focus:ring-[#8B5CF6]/20"
+                    className="text-center text-2xl tracking-widest h-14 rounded-xl border-[#E7E5E4] focus:border-[var(--souq-primary-light)] focus:ring-[var(--souq-primary-light)]/20"
                     maxLength={6}
                     dir="ltr"
                   />
@@ -276,7 +276,7 @@ export default function VendorLogin() {
                     type="button"
                     variant="ghost"
                     size="sm"
-                    className="text-[#78716C] hover:text-[#8B5CF6] hover:bg-[#FAF5FF]"
+                    className="text-[#78716C] hover:text-[var(--souq-primary-light)] hover:bg-[#FAF5FF]"
                     onClick={() => setStep('phone')}
                   >
                     <ArrowLeft className="h-4 w-4 ml-1" />
@@ -286,7 +286,7 @@ export default function VendorLogin() {
                     type="button"
                     variant="ghost"
                     size="sm"
-                    className="text-[#78716C] hover:text-[#8B5CF6] hover:bg-[#FAF5FF]"
+                    className="text-[#78716C] hover:text-[var(--souq-primary-light)] hover:bg-[#FAF5FF]"
                     onClick={() => sendOTPMutation.mutate({ phone })}
                     disabled={sendOTPMutation.isPending}
                   >
@@ -308,7 +308,7 @@ export default function VendorLogin() {
             <div className="text-center">
               <p className="text-sm text-[#78716C]">
                 تريد تسجيل منشأتك؟{' '}
-                <Link href="/nasaq" className="font-medium hover:underline" style={{ color: '#8B5CF6' }}>
+                <Link href="/nasaq" className="font-medium hover:underline" style={{ color: "var(--souq-primary-light)" }}>
                   سجّل كمقدم خدمة
                 </Link>
               </p>
@@ -318,7 +318,7 @@ export default function VendorLogin() {
 
         {/* Footer */}
         <div className="text-center mt-8">
-          <Link href="/" className="text-sm hover:underline" style={{ color: '#8B5CF6' }}>
+          <Link href="/" className="text-sm hover:underline" style={{ color: "var(--souq-primary-light)" }}>
             العودة للصفحة الرئيسية
           </Link>
           <p className="text-xs text-[#A8A29E] mt-2">

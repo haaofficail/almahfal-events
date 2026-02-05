@@ -33,21 +33,21 @@ const mahfalSteps: OnboardingStep[] = [
     title: 'مرحباً بك في محفل',
     description: 'منصتك الشاملة لتنظيم المناسبات والحفلات. دعنا نأخذك في جولة سريعة.',
     icon: <Star className="w-8 h-8" />,
-    color: '#8B1538',
+    color: "var(--mahfal-primary)",
   },
   {
     id: 'marketplace',
     title: 'تصفح السوق',
     description: 'اكتشف أفضل مقدمي الخدمات من قاعات وتصوير وضيافة وغيرها.',
     icon: <ShoppingBag className="w-8 h-8" />,
-    color: '#D4AF37',
+    color: "var(--mahfal-gold)",
   },
   {
     id: 'booking',
     title: 'احجز بسهولة',
     description: 'اختر الخدمة المناسبة واحجز موعدك بخطوات بسيطة.',
     icon: <Calendar className="w-8 h-8" />,
-    color: '#10B981',
+    color: "var(--green-500)",
   },
   {
     id: 'notifications',
@@ -65,7 +65,7 @@ const nasaqSteps: OnboardingStep[] = [
     title: 'مرحباً بك في نسق',
     description: 'نظامك المتكامل لإدارة أعمالك. دعنا نأخذك في جولة سريعة.',
     icon: <Star className="w-8 h-8" />,
-    color: '#8B5CF6',
+    color: "var(--souq-primary-light)",
   },
   {
     id: 'bookings',
@@ -79,14 +79,14 @@ const nasaqSteps: OnboardingStep[] = [
     title: 'المحفظة المالية',
     description: 'تتبع إيراداتك ومصروفاتك واسحب أرباحك بسهولة.',
     icon: <Wallet className="w-8 h-8" />,
-    color: '#10B981',
+    color: "var(--green-500)",
   },
   {
     id: 'settings',
     title: 'خصص نظامك',
     description: 'اضبط إعداداتك وأضف خدماتك وحدد أسعارك.',
     icon: <Settings className="w-8 h-8" />,
-    color: '#F59E0B',
+    color: "var(--yellow-500)",
   },
 ];
 
@@ -95,7 +95,7 @@ export default function Onboarding({ variant, onComplete, storageKey }: Onboardi
   const [isVisible, setIsVisible] = useState(true);
   
   const steps = variant === 'nasaq' ? nasaqSteps : mahfalSteps;
-  const primaryColor = variant === 'nasaq' ? '#8B5CF6' : '#8B1538';
+  const primaryColor = variant === 'nasaq' ? "var(--souq-primary-light)" : "var(--mahfal-primary)";
   const gradient = variant === 'nasaq' 
     ? 'linear-gradient(to left, #8B5CF6, #6366F1)'
     : 'linear-gradient(135deg, #8B1538 0%, #722F37 100%)';

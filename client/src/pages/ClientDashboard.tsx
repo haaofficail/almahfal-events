@@ -94,7 +94,7 @@ export default function ClientDashboard() {
   if (authLoading || isLoading || !isAuthenticated) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-rose-50 via-white to-amber-50 flex items-center justify-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#8B1538]"></div>
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[var(--mahfal-primary)]"></div>
       </div>
     );
   }
@@ -102,7 +102,7 @@ export default function ClientDashboard() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-rose-50 via-white to-amber-50" dir="rtl">
       {/* Header العلوي الفاخر - عنابي + ذهبي */}
-      <header className="bg-white/80 backdrop-blur-md sticky top-0 z-50 shadow-sm border-b border-[#8B1538]/10">
+      <header className="bg-white/80 backdrop-blur-md sticky top-0 z-50 shadow-sm border-b border-[var(--mahfal-primary)]/10">
         <div className="px-5 py-4">
           <div className="flex items-center justify-between">
             {/* الشعار */}
@@ -115,17 +115,17 @@ export default function ClientDashboard() {
             </Link>
             
             {/* عنوان الصفحة */}
-            <h1 className="font-bold text-xl bg-gradient-to-r from-[#8B1538] to-[#D4AF37] bg-clip-text text-transparent">
+            <h1 className="font-bold text-xl bg-gradient-to-r from-[var(--mahfal-primary)] to-[var(--mahfal-gold)] bg-clip-text text-transparent">
               مناسباتي
             </h1>
             
             {/* الإشعارات */}
             <Link href="/notifications">
               <div className="relative">
-                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#8B1538]/10 to-[#D4AF37]/10 flex items-center justify-center hover:scale-110 transition-transform">
-                  <Bell className="w-5 h-5 text-[#8B1538]" />
+                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[var(--mahfal-primary)]/10 to-[var(--mahfal-gold)]/10 flex items-center justify-center hover:scale-110 transition-transform">
+                  <Bell className="w-5 h-5 text-[var(--mahfal-primary)]" />
                 </div>
-                <span className="absolute -top-1 -right-1 w-5 h-5 bg-gradient-to-r from-[#8B1538] to-[#D4AF37] rounded-full text-white text-xs flex items-center justify-center font-bold shadow-lg">
+                <span className="absolute -top-1 -right-1 w-5 h-5 bg-gradient-to-r from-[var(--mahfal-primary)] to-[var(--mahfal-gold)] rounded-full text-white text-xs flex items-center justify-center font-bold shadow-lg">
                   ٥
                 </span>
               </div>
@@ -138,45 +138,45 @@ export default function ClientDashboard() {
           <div className="flex items-center justify-center gap-4">
             <Link href="/">
               <div className="flex flex-col items-center gap-1.5 group">
-                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-gray-100 to-gray-50 flex items-center justify-center group-hover:from-[#8B1538]/10 group-hover:to-[#D4AF37]/10 transition-all">
-                  <Home className="w-5 h-5 text-gray-600 group-hover:text-[#8B1538]" />
+                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-gray-100 to-gray-50 flex items-center justify-center group-hover:from-[var(--mahfal-primary)]/10 group-hover:to-[var(--mahfal-gold)]/10 transition-all">
+                  <Home className="w-5 h-5 text-gray-600 group-hover:text-[var(--mahfal-primary)]" />
                 </div>
-                <span className="text-xs text-gray-600 group-hover:text-[#8B1538]">الرئيسية</span>
+                <span className="text-xs text-gray-600 group-hover:text-[var(--mahfal-primary)]">الرئيسية</span>
               </div>
             </Link>
             
             <Link href="/souq">
               <div className="flex flex-col items-center gap-1.5 group">
-                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-gray-100 to-gray-50 flex items-center justify-center group-hover:from-[#8B1538]/10 group-hover:to-[#D4AF37]/10 transition-all">
-                  <ShoppingBag className="w-5 h-5 text-gray-600 group-hover:text-[#8B1538]" />
+                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-gray-100 to-gray-50 flex items-center justify-center group-hover:from-[var(--mahfal-primary)]/10 group-hover:to-[var(--mahfal-gold)]/10 transition-all">
+                  <ShoppingBag className="w-5 h-5 text-gray-600 group-hover:text-[var(--mahfal-primary)]" />
                 </div>
-                <span className="text-xs text-gray-600 group-hover:text-[#8B1538]">السوق</span>
+                <span className="text-xs text-gray-600 group-hover:text-[var(--mahfal-primary)]">السوق</span>
               </div>
             </Link>
             
             {/* زر إضافة مناسبة */}
             <Link href="/mahfal/plan">
               <div className="flex flex-col items-center gap-1.5">
-                <div className="w-14 h-14 rounded-full bg-gradient-to-r from-[#8B1538] to-[#D4AF37] flex items-center justify-center shadow-lg shadow-[#8B1538]/30 hover:shadow-[#8B1538]/50 hover:scale-105 transition-all">
+                <div className="w-14 h-14 rounded-full bg-gradient-to-r from-[var(--mahfal-primary)] to-[var(--mahfal-gold)] flex items-center justify-center shadow-lg shadow-[var(--mahfal-primary)]/30 hover:shadow-[var(--mahfal-primary)]/50 hover:scale-105 transition-all">
                   <Plus className="w-7 h-7 text-white" />
                 </div>
-                <span className="text-xs bg-gradient-to-r from-[#8B1538] to-[#D4AF37] bg-clip-text text-transparent font-medium">جديد</span>
+                <span className="text-xs bg-gradient-to-r from-[var(--mahfal-primary)] to-[var(--mahfal-gold)] bg-clip-text text-transparent font-medium">جديد</span>
               </div>
             </Link>
             
             <div className="flex flex-col items-center gap-1.5">
-              <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#8B1538]/10 to-[#D4AF37]/10 flex items-center justify-center">
-                <Sparkles className="w-5 h-5 text-[#8B1538]" />
+              <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[var(--mahfal-primary)]/10 to-[var(--mahfal-gold)]/10 flex items-center justify-center">
+                <Sparkles className="w-5 h-5 text-[var(--mahfal-primary)]" />
               </div>
-              <span className="text-xs bg-gradient-to-r from-[#8B1538] to-[#D4AF37] bg-clip-text text-transparent font-medium">مناسباتي</span>
+              <span className="text-xs bg-gradient-to-r from-[var(--mahfal-primary)] to-[var(--mahfal-gold)] bg-clip-text text-transparent font-medium">مناسباتي</span>
             </div>
             
             <Link href="/dashboard">
               <div className="flex flex-col items-center gap-1.5 group">
-                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-gray-100 to-gray-50 flex items-center justify-center group-hover:from-[#8B1538]/10 group-hover:to-[#D4AF37]/10 transition-all">
-                  <User className="w-5 h-5 text-gray-600 group-hover:text-[#8B1538]" />
+                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-gray-100 to-gray-50 flex items-center justify-center group-hover:from-[var(--mahfal-primary)]/10 group-hover:to-[var(--mahfal-gold)]/10 transition-all">
+                  <User className="w-5 h-5 text-gray-600 group-hover:text-[var(--mahfal-primary)]" />
                 </div>
-                <span className="text-xs text-gray-600 group-hover:text-[#8B1538]">حسابي</span>
+                <span className="text-xs text-gray-600 group-hover:text-[var(--mahfal-primary)]">حسابي</span>
               </div>
             </Link>
           </div>
@@ -186,7 +186,7 @@ export default function ClientDashboard() {
       <div className="px-5 py-6">
         {/* زر إنشاء مناسبة جديدة */}
         <Link href="/mahfal/plan">
-          <Button className="w-full py-6 mb-6 rounded-2xl text-lg gap-2 bg-gradient-to-r from-[#8B1538] to-[#D4AF37] hover:from-[#8B1538]/90 hover:to-[#D4AF37]/90 shadow-lg shadow-[#8B1538]/20 hover:shadow-[#8B1538]/40 transition-all" size="lg">
+          <Button className="w-full py-6 mb-6 rounded-2xl text-lg gap-2 bg-gradient-to-r from-[var(--mahfal-primary)] to-[var(--mahfal-gold)] hover:from-[var(--mahfal-primary)]/90 hover:to-[var(--mahfal-gold)]/90 shadow-lg shadow-[var(--mahfal-primary)]/20 hover:shadow-[var(--mahfal-primary)]/40 transition-all" size="lg">
             <Plus className="w-5 h-5" />
             مناسبة جديدة
           </Button>
@@ -196,22 +196,22 @@ export default function ClientDashboard() {
         {events && events.length > 0 && (
           <div className="mb-6">
             <h2 className="text-sm font-semibold text-gray-700 mb-3 flex items-center gap-2">
-              <Target className="w-4 h-4 text-[#8B1538]" />
+              <Target className="w-4 h-4 text-[var(--mahfal-primary)]" />
               الخصائص والاختصارات
             </h2>
             <div className="grid grid-cols-3 gap-3">
               {/* صفحة الويب */}
               <button onClick={() => navigate(`/event/${upcomingEvents[0]?.id || 1}/website`)} className="bg-white rounded-xl p-4 shadow-sm hover:shadow-md transition-all group">
-                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#8B1538]/10 to-[#D4AF37]/10 flex items-center justify-center mx-auto mb-2 group-hover:scale-110 transition-transform">
-                  <Globe className="w-6 h-6 text-[#8B1538]" />
+                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[var(--mahfal-primary)]/10 to-[var(--mahfal-gold)]/10 flex items-center justify-center mx-auto mb-2 group-hover:scale-110 transition-transform">
+                  <Globe className="w-6 h-6 text-[var(--mahfal-primary)]" />
                 </div>
                 <p className="text-xs font-medium text-gray-700">صفحة الويب</p>
               </button>
 
               {/* المدعوين */}
               <button onClick={() => navigate(`/event/${upcomingEvents[0]?.id || 1}/guests`)} className="bg-white rounded-xl p-4 shadow-sm hover:shadow-md transition-all group">
-                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#D4AF37]/10 to-[#8B1538]/10 flex items-center justify-center mx-auto mb-2 group-hover:scale-110 transition-transform">
-                  <Users className="w-6 h-6 text-[#D4AF37]" />
+                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[var(--mahfal-gold)]/10 to-[var(--mahfal-primary)]/10 flex items-center justify-center mx-auto mb-2 group-hover:scale-110 transition-transform">
+                  <Users className="w-6 h-6 text-[var(--mahfal-gold)]" />
                 </div>
                 <p className="text-xs font-medium text-gray-700">المدعوين</p>
               </button>
@@ -234,15 +234,15 @@ export default function ClientDashboard() {
 
               {/* المهام */}
               <button onClick={() => navigate(`/event/${upcomingEvents[0]?.id || 1}/tasks`)} className="bg-white rounded-xl p-4 shadow-sm hover:shadow-md transition-all group">
-                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#8B1538]/10 to-pink-100 flex items-center justify-center mx-auto mb-2 group-hover:scale-110 transition-transform">
-                  <ListChecks className="w-6 h-6 text-[#8B1538]" />
+                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[var(--mahfal-primary)]/10 to-pink-100 flex items-center justify-center mx-auto mb-2 group-hover:scale-110 transition-transform">
+                  <ListChecks className="w-6 h-6 text-[var(--mahfal-primary)]" />
                 </div>
                 <p className="text-xs font-medium text-gray-700">المهام</p>
               </button>
 
               {/* الموردين */}
               <button onClick={() => navigate(`/event/${upcomingEvents[0]?.id || 1}/vendors`)} className="bg-white rounded-xl p-4 shadow-sm hover:shadow-md transition-all group">
-                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-indigo-100 to-[#D4AF37]/10 flex items-center justify-center mx-auto mb-2 group-hover:scale-110 transition-transform">
+                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-indigo-100 to-[var(--mahfal-gold)]/10 flex items-center justify-center mx-auto mb-2 group-hover:scale-110 transition-transform">
                   <Store className="w-6 h-6 text-indigo-600" />
                 </div>
                 <p className="text-xs font-medium text-gray-700">الموردين</p>
@@ -258,7 +258,7 @@ export default function ClientDashboard() {
               onClick={() => setActiveTab("upcoming")}
               className={`flex-1 py-3 px-4 rounded-xl text-sm font-medium transition-all flex items-center justify-center gap-2 ${
                 activeTab === "upcoming"
-                  ? "bg-gradient-to-r from-[#8B1538] to-[#D4AF37] text-white shadow-md"
+                  ? "bg-gradient-to-r from-[var(--mahfal-primary)] to-[var(--mahfal-gold)] text-white shadow-md"
                   : "text-gray-600 hover:bg-gray-50"
               }`}
             >
@@ -269,7 +269,7 @@ export default function ClientDashboard() {
               onClick={() => setActiveTab("past")}
               className={`flex-1 py-3 px-4 rounded-xl text-sm font-medium transition-all flex items-center justify-center gap-2 ${
                 activeTab === "past"
-                  ? "bg-gradient-to-r from-[#8B1538] to-[#D4AF37] text-white shadow-md"
+                  ? "bg-gradient-to-r from-[var(--mahfal-primary)] to-[var(--mahfal-gold)] text-white shadow-md"
                   : "text-gray-600 hover:bg-gray-50"
               }`}
             >
@@ -282,10 +282,10 @@ export default function ClientDashboard() {
         {/* قائمة المناسبات */}
         {!events || events.length === 0 ? (
           <div className="text-center py-16">
-            <div className="w-24 h-24 bg-gradient-to-br from-[#8B1538]/10 to-[#D4AF37]/10 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg">
-              <Sparkles className="w-12 h-12 text-[#8B1538]" />
+            <div className="w-24 h-24 bg-gradient-to-br from-[var(--mahfal-primary)]/10 to-[var(--mahfal-gold)]/10 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg">
+              <Sparkles className="w-12 h-12 text-[var(--mahfal-primary)]" />
             </div>
-            <h2 className="text-xl font-bold mb-2 bg-gradient-to-r from-[#8B1538] to-[#D4AF37] bg-clip-text text-transparent">
+            <h2 className="text-xl font-bold mb-2 bg-gradient-to-r from-[var(--mahfal-primary)] to-[var(--mahfal-gold)] bg-clip-text text-transparent">
               لا توجد مناسبات بعد
             </h2>
             <p className="text-gray-600 mb-2">
@@ -295,7 +295,7 @@ export default function ClientDashboard() {
               يمكنك إنشاء مناسبات متعددة مثل حفلات الزفاف، أعياد الميلاد، والمناسبات العائلية
             </p>
             <Link href="/mahfal/plan">
-              <Button size="lg" className="bg-gradient-to-r from-[#8B1538] to-[#D4AF37] hover:from-[#8B1538]/90 hover:to-[#D4AF37]/90 shadow-lg shadow-[#8B1538]/20">
+              <Button size="lg" className="bg-gradient-to-r from-[var(--mahfal-primary)] to-[var(--mahfal-gold)] hover:from-[var(--mahfal-primary)]/90 hover:to-[var(--mahfal-gold)]/90 shadow-lg shadow-[var(--mahfal-primary)]/20">
                 <Plus className="w-4 h-4 ml-2" />
                 إنشاء مناسبة
               </Button>
@@ -303,11 +303,11 @@ export default function ClientDashboard() {
           </div>
         ) : displayedEvents.length === 0 ? (
           <div className="text-center py-12">
-            <div className="w-20 h-20 bg-gradient-to-br from-[#8B1538]/10 to-[#D4AF37]/10 rounded-full flex items-center justify-center mx-auto mb-4 shadow-md">
+            <div className="w-20 h-20 bg-gradient-to-br from-[var(--mahfal-primary)]/10 to-[var(--mahfal-gold)]/10 rounded-full flex items-center justify-center mx-auto mb-4 shadow-md">
               {activeTab === "upcoming" ? (
-                <Clock className="w-10 h-10 text-[#8B1538]" />
+                <Clock className="w-10 h-10 text-[var(--mahfal-primary)]" />
               ) : (
-                <PartyPopper className="w-10 h-10 text-[#D4AF37]" />
+                <PartyPopper className="w-10 h-10 text-[var(--mahfal-gold)]" />
               )}
             </div>
             <h3 className="text-lg font-bold mb-2 text-gray-800">
@@ -323,7 +323,7 @@ export default function ClientDashboard() {
         ) : (
           <div className="space-y-4">
             <p className="text-xs text-gray-500 mb-2 flex items-center gap-2">
-              <TrendingUp className="w-4 h-4 text-[#8B1538]" />
+              <TrendingUp className="w-4 h-4 text-[var(--mahfal-primary)]" />
               {activeTab === "upcoming" 
                 ? `لديك ${toArabicNumber(upcomingEvents.length)} مناسبة قادمة`
                 : `لديك ${toArabicNumber(pastEvents.length)} مناسبة منتهية`
@@ -347,7 +347,7 @@ export default function ClientDashboard() {
               return (
                 <div key={event.id} className="relative">
                   <Link href={`/events/${event.id}`}>
-                    <div className={`bg-white rounded-2xl p-5 shadow-sm hover:shadow-lg transition-all cursor-pointer group border border-[#8B1538]/10 ${isPast ? 'opacity-75' : ''}`}>
+                    <div className={`bg-white rounded-2xl p-5 shadow-sm hover:shadow-lg transition-all cursor-pointer group border border-[var(--mahfal-primary)]/10 ${isPast ? 'opacity-75' : ''}`}>
                       <div className="flex items-center justify-between mb-4">
                         <div className="flex items-center gap-4">
                           {/* دائرة التقدم */}
@@ -378,8 +378,8 @@ export default function ClientDashboard() {
                               {daysLeft > 0 ? (
                                 <>
                                   <div className="flex items-center gap-1 mb-1">
-                                    <Timer className="w-4 h-4 text-[#8B1538]" />
-                                    <p className="text-xl font-bold bg-gradient-to-r from-[#8B1538] to-[#D4AF37] bg-clip-text text-transparent">
+                                    <Timer className="w-4 h-4 text-[var(--mahfal-primary)]" />
+                                    <p className="text-xl font-bold bg-gradient-to-r from-[var(--mahfal-primary)] to-[var(--mahfal-gold)] bg-clip-text text-transparent">
                                       {toArabicNumber(daysLeft)}
                                     </p>
                                   </div>
@@ -387,7 +387,7 @@ export default function ClientDashboard() {
                                 </>
                               ) : daysLeft === 0 ? (
                                 <>
-                                  <p className="text-lg font-bold bg-gradient-to-r from-[#8B1538] to-[#D4AF37] bg-clip-text text-transparent">اليوم!</p>
+                                  <p className="text-lg font-bold bg-gradient-to-r from-[var(--mahfal-primary)] to-[var(--mahfal-gold)] bg-clip-text text-transparent">اليوم!</p>
                                   <p className="text-xs text-gray-500">موعد المناسبة</p>
                                 </>
                               ) : (
@@ -402,7 +402,7 @@ export default function ClientDashboard() {
                           {/* قائمة الخيارات */}
                           <DropdownMenu>
                             <DropdownMenuTrigger asChild onClick={(e) => e.preventDefault()}>
-                              <button className="w-8 h-8 rounded-full hover:bg-[#8B1538]/5 flex items-center justify-center transition-colors">
+                              <button className="w-8 h-8 rounded-full hover:bg-[var(--mahfal-primary)]/5 flex items-center justify-center transition-colors">
                                 <MoreVertical className="w-5 h-5 text-gray-400" />
                               </button>
                             </DropdownMenuTrigger>
@@ -417,7 +417,7 @@ export default function ClientDashboard() {
                             </DropdownMenuContent>
                           </DropdownMenu>
                           
-                          <ChevronLeft className="w-5 h-5 text-gray-300 group-hover:text-[#8B1538] transition-colors" />
+                          <ChevronLeft className="w-5 h-5 text-gray-300 group-hover:text-[var(--mahfal-primary)] transition-colors" />
                         </div>
                       </div>
 
@@ -432,7 +432,7 @@ export default function ClientDashboard() {
                       {/* التاريخ */}
                       {event.eventDate && (
                         <div className="flex items-center gap-2 mt-3 text-sm text-gray-600">
-                          <Calendar className="w-4 h-4 text-[#8B1538]" />
+                          <Calendar className="w-4 h-4 text-[var(--mahfal-primary)]" />
                           <span>موعد المناسبة: </span>
                           {new Date(event.eventDate).toLocaleDateString("ar-SA", {
                             weekday: "long",

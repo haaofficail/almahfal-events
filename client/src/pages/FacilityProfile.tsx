@@ -57,7 +57,7 @@ export default function FacilityProfile() {
           <h1 className="text-sm font-bold mb-1">المنشأة غير موجودة</h1>
           <p className="text-[10px] text-gray-500 mb-3">عذراً، لم نتمكن من العثور على هذه المنشأة</p>
           <Link href="/souq">
-            <Button size="sm" className="bg-[#8B1538] hover:bg-[#6d1029] h-8 text-xs">
+            <Button size="sm" className="bg-[var(--mahfal-primary)] hover:bg-[#6d1029] h-8 text-xs">
               <ArrowRight className="w-3 h-3 ml-1" />
               العودة للسوق
             </Button>
@@ -142,8 +142,8 @@ export default function FacilityProfile() {
               )}
             </>
           ) : (
-            <div className="w-full h-full bg-gradient-to-br from-[#8B1538]/10 to-[#8B1538]/5 flex items-center justify-center">
-              <Building2 className="w-16 h-12 text-[#8B1538]/30" />
+            <div className="w-full h-full bg-gradient-to-br from-[var(--mahfal-primary)]/10 to-[var(--mahfal-primary)]/5 flex items-center justify-center">
+              <Building2 className="w-16 h-12 text-[var(--mahfal-primary)]/30" />
             </div>
           )}
         </section>
@@ -248,8 +248,8 @@ export default function FacilityProfile() {
             )}
             
             <div className="bg-white rounded-xl p-2.5 text-center shadow-sm active:scale-95 transition-transform">
-              <div className="w-8 h-8 rounded-full bg-[#8B1538]/10 flex items-center justify-center mx-auto mb-1">
-                <MessageCircle className="w-4 h-4 text-[#8B1538]" />
+              <div className="w-8 h-8 rounded-full bg-[var(--mahfal-primary)]/10 flex items-center justify-center mx-auto mb-1">
+                <MessageCircle className="w-4 h-4 text-[var(--mahfal-primary)]" />
               </div>
               <ContactVendorButton
                 vendorId={facilityId}
@@ -317,7 +317,7 @@ export default function FacilityProfile() {
         <section className="px-3 pb-3">
           <div className="flex items-center justify-between mb-2">
             <h2 className="text-xs font-bold text-[#1A1A1A]">الخدمات المقدمة</h2>
-            <Badge variant="secondary" className="text-[9px] h-5 bg-[#8B1538]/10 text-[#8B1538]">
+            <Badge variant="secondary" className="text-[9px] h-5 bg-[var(--mahfal-primary)]/10 text-[var(--mahfal-primary)]">
               {facility.services.length} خدمة
             </Badge>
           </div>
@@ -336,8 +336,8 @@ export default function FacilityProfile() {
                             className="w-full h-full object-cover"
                           />
                         ) : (
-                          <div className="w-full h-full bg-gradient-to-br from-[#8B1538]/10 to-[#8B1538]/5 flex items-center justify-center">
-                            <Building2 className="w-8 h-8 text-[#8B1538]/30" />
+                          <div className="w-full h-full bg-gradient-to-br from-[var(--mahfal-primary)]/10 to-[var(--mahfal-primary)]/5 flex items-center justify-center">
+                            <Building2 className="w-8 h-8 text-[var(--mahfal-primary)]/30" />
                           </div>
                         )}
                         <div className="absolute top-1.5 right-1.5">
@@ -373,7 +373,7 @@ export default function FacilityProfile() {
                     variant="outline" 
                     size="sm"
                     onClick={() => setShowAllServices(!showAllServices)}
-                    className="h-8 text-[10px] border-[#8B1538] text-[#8B1538]"
+                    className="h-8 text-[10px] border-[var(--mahfal-primary)] text-[var(--mahfal-primary)]"
                   >
                     {showAllServices ? 'عرض أقل' : `عرض الكل (${facility.services.length})`}
                   </Button>
@@ -409,8 +409,8 @@ export default function FacilityProfile() {
                         className="w-8 h-8 rounded-full object-cover"
                       />
                     ) : (
-                      <div className="w-8 h-8 rounded-full bg-[#8B1538]/10 flex items-center justify-center">
-                        <Users className="w-4 h-4 text-[#8B1538]" />
+                      <div className="w-8 h-8 rounded-full bg-[var(--mahfal-primary)]/10 flex items-center justify-center">
+                        <Users className="w-4 h-4 text-[var(--mahfal-primary)]" />
                       </div>
                     )}
                     <div className="flex-1 min-w-0">
@@ -459,13 +459,13 @@ export default function FacilityProfile() {
             </button>
           </Link>
           <Link href="/souq">
-            <button className="flex flex-col items-center justify-center w-14 h-full gap-0.5 text-[#8B1538]">
+            <button className="flex flex-col items-center justify-center w-14 h-full gap-0.5 text-[var(--mahfal-primary)]">
               <Store className="w-5 h-5" />
               <span className="text-[10px] font-medium">السوق</span>
             </button>
           </Link>
           <Link href="/mahfal/plan">
-            <button className="w-12 h-12 -mt-4 rounded-full bg-[#8B1538] flex items-center justify-center shadow-lg active:scale-95 transition-transform">
+            <button className="w-12 h-12 -mt-4 rounded-full bg-[var(--mahfal-primary)] flex items-center justify-center shadow-lg active:scale-95 transition-transform">
               <Plus className="w-6 h-6 text-white" />
             </button>
           </Link>

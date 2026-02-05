@@ -42,7 +42,7 @@ function Sidebar({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) 
         <div className="p-5 border-b border-white/10">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#8B1538] flex items-center justify-center">
+              <div className="w-10 h-10 rounded-xl bg-[var(--mahfal-primary)] flex items-center justify-center">
                 <span className="text-white font-bold">م</span>
               </div>
               <div>
@@ -63,7 +63,7 @@ function Sidebar({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) 
             return (
               <Link key={item.path} href={item.path}>
                 <div className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-all
-                  ${isActive ? 'bg-[#8B1538] text-white' : 'text-white/60 hover:bg-white/5 hover:text-white'}`}>
+                  ${isActive ? 'bg-[var(--mahfal-primary)] text-white' : 'text-white/60 hover:bg-white/5 hover:text-white'}`}>
                   <Icon className="w-5 h-5" />
                   <span className="font-medium">{item.label}</span>
                 </div>
@@ -74,7 +74,7 @@ function Sidebar({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) 
 
         <div className="absolute bottom-0 left-0 right-0 p-5 border-t border-white/10">
           <div className="flex items-center gap-3 mb-3">
-            <div className="w-10 h-10 rounded-full bg-[#8B1538] flex items-center justify-center">
+            <div className="w-10 h-10 rounded-full bg-[var(--mahfal-primary)] flex items-center justify-center">
               <span className="text-white font-bold">{user?.name?.charAt(0) || 'أ'}</span>
             </div>
             <div className="flex-1 min-w-0">
@@ -219,7 +219,7 @@ export default function AdminFacilitiesManagement() {
                 </div>
               </div>
               <Link href="/admin/facilities/create">
-                <Button className="bg-[#8B1538] hover:bg-[#6B1028] text-white rounded-lg">
+                <Button className="bg-[var(--mahfal-primary)] hover:bg-[#6B1028] text-white rounded-lg">
                   <Building2 className="w-4 h-4 ml-2" />
                   إضافة منشأة
                 </Button>
@@ -268,7 +268,7 @@ export default function AdminFacilitiesManagement() {
                     onClick={() => setSelectedStatus(status.id)}
                     className={`px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors
                       ${selectedStatus === status.id 
-                        ? 'bg-[#8B1538] text-white' 
+                        ? 'bg-[var(--mahfal-primary)] text-white' 
                         : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}`}
                   >
                     {status.label}
@@ -281,7 +281,7 @@ export default function AdminFacilitiesManagement() {
           {/* قائمة المنشآت */}
           {isLoading ? (
             <div className="flex items-center justify-center py-12">
-              <Loader2 className="w-8 h-8 animate-spin text-[#8B1538]" />
+              <Loader2 className="w-8 h-8 animate-spin text-[var(--mahfal-primary)]" />
             </div>
           ) : filteredFacilities.length === 0 ? (
             <div className="bg-white rounded-xl p-12 text-center shadow-sm">

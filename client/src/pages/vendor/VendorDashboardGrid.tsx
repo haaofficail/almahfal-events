@@ -47,7 +47,7 @@ const menuSections: MenuSection[] = [
     icon: Building2,
     label: "الحساب",
     desc: "بيانات المنشأة والإعدادات",
-    color: "#8B5CF6",
+    color: "var(--souq-primary-light)",
     items: [
       { id: "facility", icon: Building2, label: "بيانات المنشأة", href: "/vendor/settings/facility", desc: "معلومات المنشأة الأساسية" },
       { id: "bank", icon: CreditCard, label: "الحساب البنكي", href: "/vendor/settings/bank", desc: "إعدادات التحويلات المالية" },
@@ -84,7 +84,7 @@ const menuSections: MenuSection[] = [
     icon: Shield,
     label: "الأمان",
     desc: "الحماية والخصوصية",
-    color: "#10B981",
+    color: "var(--green-500)",
     items: [
       { id: "security", icon: Lock, label: "الأمان والخصوصية", href: "/vendor/settings/security", desc: "كلمة المرور والتحقق" },
       { id: "team", icon: Users, label: "فريق العمل", href: "/vendor/team", desc: "إدارة الموظفين" },
@@ -95,7 +95,7 @@ const menuSections: MenuSection[] = [
     icon: HelpCircle,
     label: "المساعدة",
     desc: "الدعم والأسئلة",
-    color: "#F59E0B",
+    color: "var(--yellow-500)",
     items: [
       { id: "help-center", icon: Headphones, label: "مركز المساعدة", href: "/vendor/help", desc: "الأسئلة الشائعة والدعم" },
       { id: "guide", icon: BookOpen, label: "دليل الاستخدام", href: "/provider-guide", desc: "تعلم استخدام النظام" },
@@ -105,12 +105,12 @@ const menuSections: MenuSection[] = [
 
 // عناصر الإنشاء السريع
 const quickCreateItems = [
-  { id: "service", icon: Package, label: "خدمة جديدة", href: "/vendor/services/new", color: "#8B5CF6" },
+  { id: "service", icon: Package, label: "خدمة جديدة", href: "/vendor/services/new", color: "var(--souq-primary-light)" },
   { id: "product", icon: ShoppingBag, label: "منتج جديد", href: "/vendor/products/new", color: "#6366F1" },
   { id: "offer", icon: Tag, label: "عرض خاص", href: "/vendor/offers/new", color: "#EC4899" },
-  { id: "campaign", icon: Megaphone, label: "حملة إعلانية", href: "/vendor/campaigns/new", color: "#F59E0B" },
-  { id: "gallery", icon: Image, label: "صور جديدة", href: "/vendor/gallery/upload", color: "#10B981" },
-  { id: "coupon", icon: Gift, label: "كوبون خصم", href: "/vendor/coupons/new", color: "#EF4444" },
+  { id: "campaign", icon: Megaphone, label: "حملة إعلانية", href: "/vendor/campaigns/new", color: "var(--yellow-500)" },
+  { id: "gallery", icon: Image, label: "صور جديدة", href: "/vendor/gallery/upload", color: "var(--green-500)" },
+  { id: "coupon", icon: Gift, label: "كوبون خصم", href: "/vendor/coupons/new", color: "var(--red-500)" },
 ];
 
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -130,7 +130,7 @@ function ExpandableCard({ section, isExpanded, onToggle }: {
         onClick={onToggle}
         className={`w-full bg-white rounded-2xl p-5 border transition-all duration-300 text-right ${
           isExpanded 
-            ? 'border-[#E9D5FF] shadow-lg ring-2 ring-[#8B5CF6]/10' 
+            ? 'border-[#E9D5FF] shadow-lg ring-2 ring-[var(--souq-primary-light)]/10' 
             : 'border-[#F5F5F4] hover:border-[#E9D5FF] hover:shadow-md'
         }`}
       >
@@ -156,7 +156,7 @@ function ExpandableCard({ section, isExpanded, onToggle }: {
           </div>
           <div 
             className={`w-8 h-8 rounded-full flex items-center justify-center transition-all ${
-              isExpanded ? 'bg-[#8B5CF6] rotate-180' : 'bg-[#F5F5F4]'
+              isExpanded ? 'bg-[var(--souq-primary-light)] rotate-180' : 'bg-[#F5F5F4]'
             }`}
           >
             <ChevronDown className={`w-4 h-4 ${isExpanded ? 'text-white' : 'text-[#78716C]'}`} />
@@ -254,7 +254,7 @@ function QuickCreateButton() {
       <button
         onClick={() => setIsOpen(!isOpen)}
         className={`fixed bottom-28 left-1/2 -translate-x-1/2 z-50 w-16 h-16 rounded-2xl flex items-center justify-center shadow-xl transition-all duration-300 ${
-          isOpen ? 'rotate-45 bg-[#EF4444]' : 'bg-gradient-to-l from-[#8B5CF6] to-[#6366F1] hover:shadow-2xl hover:scale-105'
+          isOpen ? 'rotate-45 bg-[var(--red-500)]' : 'bg-gradient-to-l from-[var(--souq-primary-light)] to-[#6366F1] hover:shadow-2xl hover:scale-105'
         }`}
         style={{ boxShadow: isOpen ? '' : '0 8px 32px rgba(139, 92, 246, 0.4)' }}
       >
@@ -292,10 +292,10 @@ function BottomNav() {
                 isActive ? 'bg-[#FAF5FF]' : ''
               }`}>
                 <Icon 
-                  className={`w-6 h-6 ${isActive ? 'text-[#8B5CF6]' : 'text-[#A8A29E]'}`} 
+                  className={`w-6 h-6 ${isActive ? 'text-[var(--souq-primary-light)]' : 'text-[#A8A29E]'}`} 
                 />
                 <span className={`text-xs mt-1 ${
-                  isActive ? 'font-bold text-[#8B5CF6]' : 'text-[#A8A29E]'
+                  isActive ? 'font-bold text-[var(--souq-primary-light)]' : 'text-[#A8A29E]'
                 }`}>
                   {item.label}
                 </span>
@@ -374,7 +374,7 @@ export default function VendorDashboardGrid() {
     return (
       <div className="min-h-screen flex items-center justify-center bg-[#FAFAF9]">
         <div className="text-center">
-          <Loader2 className="h-10 w-10 animate-spin mx-auto mb-3 text-[#8B5CF6]" />
+          <Loader2 className="h-10 w-10 animate-spin mx-auto mb-3 text-[var(--souq-primary-light)]" />
           <p className="text-[#78716C]">جاري التحميل...</p>
         </div>
       </div>
@@ -425,7 +425,7 @@ export default function VendorDashboardGrid() {
                 <div className="relative w-11 h-11 rounded-xl bg-white/20 flex items-center justify-center backdrop-blur-sm hover:bg-white/30 transition-colors">
                   <Bell className="w-5 h-5 text-white" />
                   {unreadCount > 0 && (
-                    <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-[#EF4444] text-white text-xs font-bold flex items-center justify-center">
+                    <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-[var(--red-500)] text-white text-xs font-bold flex items-center justify-center">
                       {toArabicNumber(unreadCount > 9 ? 9 : unreadCount)}{unreadCount > 9 ? '+' : ''}
                     </span>
                   )}
@@ -442,7 +442,7 @@ export default function VendorDashboardGrid() {
         
         {/* شريط الترحيب */}
         <div className="px-5 py-3 bg-[#FAF5FF] flex items-center gap-2 border-b border-[#E9D5FF]/30">
-          <Sparkles className="w-4 h-4 text-[#8B5CF6]" />
+          <Sparkles className="w-4 h-4 text-[var(--souq-primary-light)]" />
           <span className="text-sm text-[#57534E]">نظام إدارة أعمال متكامل</span>
         </div>
       </header>
@@ -457,7 +457,7 @@ export default function VendorDashboardGrid() {
               title="الحجوزات" 
               value={stats?.totalBookings || 0} 
               icon={Calendar} 
-              color="#8B5CF6"
+              color="var(--souq-primary-light)"
               isLoading={statsLoading}
             />
             <StatCard 
@@ -471,14 +471,14 @@ export default function VendorDashboardGrid() {
               title="التقييم" 
               value={`${toArabicNumber(stats?.averageRating || 0)}/٥`} 
               icon={Star} 
-              color="#F59E0B"
+              color="var(--yellow-500)"
               isLoading={statsLoading}
             />
             <StatCard 
               title="العملاء" 
               value={stats?.totalCustomers || 0} 
               icon={Users} 
-              color="#10B981"
+              color="var(--green-500)"
               isLoading={statsLoading}
             />
           </div>
@@ -489,15 +489,15 @@ export default function VendorDashboardGrid() {
             ═══════════════════════════════════════════════════════════════════════ */}
         <section>
           <h2 className="text-lg font-bold text-[#1C1917] mb-4 flex items-center gap-2">
-            <span className="w-1 h-6 rounded-full bg-gradient-to-b from-[#8B5CF6] to-[#6366F1]" />
+            <span className="w-1 h-6 rounded-full bg-gradient-to-b from-[var(--souq-primary-light)] to-[#6366F1]" />
             إجراءات سريعة
           </h2>
           <div className="grid grid-cols-4 gap-3">
             {[
-              { href: "/vendor/bookings", icon: Calendar, label: "الحجوزات", color: "#8B5CF6" },
+              { href: "/vendor/bookings", icon: Calendar, label: "الحجوزات", color: "var(--souq-primary-light)" },
               { href: "/vendor/services", icon: Package, label: "الخدمات", color: "#6366F1" },
               { href: "/vendor/messages", icon: MessageSquare, label: "الرسائل", color: "#EC4899" },
-              { href: "/vendor/reports", icon: BarChart3, label: "التقارير", color: "#10B981" },
+              { href: "/vendor/reports", icon: BarChart3, label: "التقارير", color: "var(--green-500)" },
             ].map((action, i) => {
               const Icon = action.icon;
               return (
@@ -522,7 +522,7 @@ export default function VendorDashboardGrid() {
             ═══════════════════════════════════════════════════════════════════════ */}
         <section>
           <h2 className="text-lg font-bold text-[#1C1917] mb-4 flex items-center gap-2">
-            <span className="w-1 h-6 rounded-full bg-gradient-to-b from-[#EC4899] to-[#F59E0B]" />
+            <span className="w-1 h-6 rounded-full bg-gradient-to-b from-[#EC4899] to-[var(--yellow-500)]" />
             الإعدادات
           </h2>
           <div className="space-y-3">

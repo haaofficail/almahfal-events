@@ -173,7 +173,7 @@ export default function AdminServiceForm() {
   if (isLoadingService) {
     return (
       <div className="min-h-screen bg-[#F5F5F5] flex items-center justify-center" dir="rtl">
-        <Loader2 className="w-8 h-8 animate-spin text-[#8B1538]" />
+        <Loader2 className="w-8 h-8 animate-spin text-[var(--mahfal-primary)]" />
       </div>
     );
   }
@@ -203,7 +203,7 @@ export default function AdminServiceForm() {
           {/* المعلومات الأساسية */}
           <div className="bg-white rounded-xl p-6 shadow-sm space-y-4">
             <h2 className="text-lg font-bold text-[#1A1A1A] flex items-center gap-2">
-              <Package className="w-5 h-5 text-[#8B1538]" />
+              <Package className="w-5 h-5 text-[var(--mahfal-primary)]" />
               المعلومات الأساسية
             </h2>
 
@@ -321,7 +321,7 @@ export default function AdminServiceForm() {
           {/* الصور */}
           <div className="bg-white rounded-xl p-6 shadow-sm space-y-4">
             <h2 className="text-lg font-bold text-[#1A1A1A] flex items-center gap-2">
-              <ImageIcon className="w-5 h-5 text-[#8B1538]" />
+              <ImageIcon className="w-5 h-5 text-[var(--mahfal-primary)]" />
               صور الخدمة
             </h2>
 
@@ -342,7 +342,7 @@ export default function AdminServiceForm() {
               <button
                 type="button"
                 onClick={handleAddImage}
-                className="h-32 border-2 border-dashed border-gray-300 rounded-lg flex flex-col items-center justify-center gap-2 hover:border-[#8B1538] hover:bg-[#8B1538]/5 transition-colors"
+                className="h-32 border-2 border-dashed border-gray-300 rounded-lg flex flex-col items-center justify-center gap-2 hover:border-[var(--mahfal-primary)] hover:bg-[var(--mahfal-primary)]/5 transition-colors"
               >
                 <Upload className="w-6 h-6 text-gray-400" />
                 <span className="text-sm text-gray-500">إضافة صورة</span>
@@ -354,7 +354,7 @@ export default function AdminServiceForm() {
           <div className="bg-white rounded-xl p-6 shadow-sm space-y-4">
             <div className="flex items-center justify-between">
               <h2 className="text-lg font-bold text-[#1A1A1A] flex items-center gap-2">
-                <Plus className="w-5 h-5 text-[#8B1538]" />
+                <Plus className="w-5 h-5 text-[var(--mahfal-primary)]" />
                 الإضافات الاختيارية
               </h2>
               <Button type="button" onClick={handleAddAddon} variant="outline" size="sm" className="rounded-lg">
@@ -414,7 +414,7 @@ export default function AdminServiceForm() {
           <div className="flex items-center gap-3">
             <Button
               type="submit"
-              className="flex-1 bg-[#8B1538] hover:bg-[#6B1028] text-white rounded-lg py-6"
+              className="flex-1 bg-[var(--mahfal-primary)] hover:bg-[#6B1028] text-white rounded-lg py-6"
               disabled={createMutation.isPending || updateMutation.isPending}
             >
               {createMutation.isPending || updateMutation.isPending ? (

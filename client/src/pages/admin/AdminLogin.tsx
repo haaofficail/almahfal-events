@@ -87,17 +87,17 @@ export default function AdminLogin() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[#1E3A8A] via-[#1E40AF] to-[#3B82F6] p-4">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[#1E3A8A] via-[var(--nasaq-primary-dark)] to-[var(--nasaq-primary)] p-4">
       <Card className="w-full max-w-md shadow-2xl">
         <CardHeader className="text-center space-y-4">
           {/* Logo */}
           <div className="flex justify-center">
-            <div className="w-24 h-24 bg-gradient-to-br from-[#1E40AF] to-[#3B82F6] rounded-full flex items-center justify-center shadow-lg">
+            <div className="w-24 h-24 bg-gradient-to-br from-[var(--nasaq-primary-dark)] to-[var(--nasaq-primary)] rounded-full flex items-center justify-center shadow-lg">
               <Shield className="w-12 h-12 text-white" />
             </div>
           </div>
           
-          <CardTitle className="text-3xl font-bold bg-gradient-to-r from-[#1E40AF] to-[#3B82F6] bg-clip-text text-transparent">
+          <CardTitle className="text-3xl font-bold bg-gradient-to-r from-[var(--nasaq-primary-dark)] to-[var(--nasaq-primary)] bg-clip-text text-transparent">
             بوابة الأدمن
           </CardTitle>
           <CardDescription className="text-lg">
@@ -143,7 +143,7 @@ export default function AdminLogin() {
 
               <Button
                 type="submit"
-                className="w-full h-12 bg-gradient-to-r from-[#1E40AF] to-[#3B82F6] hover:opacity-90"
+                className="w-full h-12 bg-gradient-to-r from-[var(--nasaq-primary-dark)] to-[var(--nasaq-primary)] hover:opacity-90"
                 disabled={sendOTPMutation.isPending || loginWithPasswordMutation.isPending}
               >
                 {(sendOTPMutation.isPending || loginWithPasswordMutation.isPending) ? (
@@ -204,7 +204,7 @@ export default function AdminLogin() {
 
               <Button
                 type="submit"
-                className="w-full h-12 bg-gradient-to-r from-[#1E40AF] to-[#3B82F6] hover:opacity-90"
+                className="w-full h-12 bg-gradient-to-r from-[var(--nasaq-primary-dark)] to-[var(--nasaq-primary)] hover:opacity-90"
                 disabled={verifyOTPMutation.isPending}
               >
                 {verifyOTPMutation.isPending ? (

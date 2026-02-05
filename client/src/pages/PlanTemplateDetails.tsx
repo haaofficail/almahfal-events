@@ -45,7 +45,7 @@ const parseNumberInput = (value: string): number => {
 
 // ألوان الفئات للرسم البياني
 const categoryColors: Record<string, string> = {
-  venue: "#8B1538",
+  venue: "var(--mahfal-primary)",
   catering: "#D4A574",
   food: "#D4A574",
   drinks: "#8B7355",
@@ -773,7 +773,7 @@ export default function PlanTemplateDetails() {
   if (!template) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <div className="animate-spin w-8 h-8 border-4 border-[#8B1538] border-t-transparent rounded-full" />
+        <div className="animate-spin w-8 h-8 border-4 border-[var(--mahfal-primary)] border-t-transparent rounded-full" />
       </div>
     );
   }
@@ -793,7 +793,7 @@ export default function PlanTemplateDetails() {
                 </button>
               </Link>
               <div className="text-center">
-                <span className="text-sm font-bold text-[#8B1538]">{template.name}</span>
+                <span className="text-sm font-bold text-[var(--mahfal-primary)]">{template.name}</span>
               </div>
               <div className="w-16" />
             </div>
@@ -804,14 +804,14 @@ export default function PlanTemplateDetails() {
           {/* معلومات القالب */}
           <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 mb-8">
             <div className="flex items-start gap-4">
-              <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-[#8B1538] to-[#6B1028] flex items-center justify-center">
+              <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-[var(--mahfal-primary)] to-[#6B1028] flex items-center justify-center">
                 <Sparkles className="w-8 h-8 text-white" />
               </div>
               <div className="flex-1">
                 <h1 className="text-2xl font-bold text-gray-900 mb-2">{template.name}</h1>
                 <p className="text-sm text-gray-500 mb-3">{template.description}</p>
                 <div className="flex flex-wrap gap-2">
-                  <Badge variant="secondary" className="bg-[#8B1538]/10 text-[#8B1538]">
+                  <Badge variant="secondary" className="bg-[var(--mahfal-primary)]/10 text-[var(--mahfal-primary)]">
                     <Clock className="w-3 h-3 ml-1" />
                     {template.tasks.length} مهمة
                   </Badge>
@@ -834,11 +834,11 @@ export default function PlanTemplateDetails() {
             {/* التخطيط بميزانية مسبقة */}
             <button
               onClick={() => setPlanningMode("with-budget")}
-              className="bg-white rounded-2xl p-6 shadow-sm border-2 border-gray-100 hover:border-[#8B1538] transition-all text-right group"
+              className="bg-white rounded-2xl p-6 shadow-sm border-2 border-gray-100 hover:border-[var(--mahfal-primary)] transition-all text-right group"
             >
               <div className="flex items-start gap-4">
-                <div className="w-14 h-14 rounded-xl bg-[#8B1538]/10 flex items-center justify-center group-hover:bg-[#8B1538] transition-colors">
-                  <Target className="w-7 h-7 text-[#8B1538] group-hover:text-white transition-colors" />
+                <div className="w-14 h-14 rounded-xl bg-[var(--mahfal-primary)]/10 flex items-center justify-center group-hover:bg-[var(--mahfal-primary)] transition-colors">
+                  <Target className="w-7 h-7 text-[var(--mahfal-primary)] group-hover:text-white transition-colors" />
                 </div>
                 <div className="flex-1">
                   <h3 className="text-lg font-bold text-gray-900 mb-1">لدي ميزانية محددة</h3>
@@ -860,18 +860,18 @@ export default function PlanTemplateDetails() {
                     </Badge>
                   </div>
                 </div>
-                <ArrowRight className="w-5 h-5 text-gray-300 group-hover:text-[#8B1538] rotate-180 transition-colors" />
+                <ArrowRight className="w-5 h-5 text-gray-300 group-hover:text-[var(--mahfal-primary)] rotate-180 transition-colors" />
               </div>
             </button>
 
             {/* التخطيط بدون ميزانية */}
             <button
               onClick={() => setPlanningMode("without-budget")}
-              className="bg-white rounded-2xl p-6 shadow-sm border-2 border-gray-100 hover:border-[#8B1538] transition-all text-right group"
+              className="bg-white rounded-2xl p-6 shadow-sm border-2 border-gray-100 hover:border-[var(--mahfal-primary)] transition-all text-right group"
             >
               <div className="flex items-start gap-4">
-                <div className="w-14 h-14 rounded-xl bg-[#8B1538]/10 flex items-center justify-center group-hover:bg-[#8B1538] transition-colors">
-                  <Calculator className="w-7 h-7 text-[#8B1538] group-hover:text-white transition-colors" />
+                <div className="w-14 h-14 rounded-xl bg-[var(--mahfal-primary)]/10 flex items-center justify-center group-hover:bg-[var(--mahfal-primary)] transition-colors">
+                  <Calculator className="w-7 h-7 text-[var(--mahfal-primary)] group-hover:text-white transition-colors" />
                 </div>
                 <div className="flex-1">
                   <h3 className="text-lg font-bold text-gray-900 mb-1">أريد معرفة التكلفة أولاً</h3>
@@ -889,14 +889,14 @@ export default function PlanTemplateDetails() {
                     </Badge>
                   </div>
                 </div>
-                <ArrowRight className="w-5 h-5 text-gray-300 group-hover:text-[#8B1538] rotate-180 transition-colors" />
+                <ArrowRight className="w-5 h-5 text-gray-300 group-hover:text-[var(--mahfal-primary)] rotate-180 transition-colors" />
               </div>
             </button>
 
             {/* أحط ميزانيتي - النظام يقترح */}
             <button
               onClick={() => setPlanningMode("smart-budget")}
-              className="bg-gradient-to-br from-[#8B1538] to-[#6B1028] rounded-2xl p-6 shadow-lg border-2 border-[#8B1538] transition-all text-right group relative overflow-hidden"
+              className="bg-gradient-to-br from-[var(--mahfal-primary)] to-[#6B1028] rounded-2xl p-6 shadow-lg border-2 border-[var(--mahfal-primary)] transition-all text-right group relative overflow-hidden"
             >
               <div className="absolute top-2 left-2">
                 <Badge className="bg-amber-400 text-amber-900 text-[10px] font-bold border-0">
@@ -934,11 +934,11 @@ export default function PlanTemplateDetails() {
           </div>
 
           {/* معلومات إضافية */}
-          <div className="mt-8 p-4 rounded-xl bg-[#8B1538]/5 border border-[#8B1538]/10">
+          <div className="mt-8 p-4 rounded-xl bg-[var(--mahfal-primary)]/5 border border-[var(--mahfal-primary)]/10">
             <div className="flex items-start gap-3">
-              <Zap className="w-5 h-5 text-[#8B1538] flex-shrink-0 mt-0.5" />
+              <Zap className="w-5 h-5 text-[var(--mahfal-primary)] flex-shrink-0 mt-0.5" />
               <div>
-                <p className="text-sm font-medium text-[#8B1538] mb-1">نصيحة ذكية</p>
+                <p className="text-sm font-medium text-[var(--mahfal-primary)] mb-1">نصيحة ذكية</p>
                 <p className="text-xs text-gray-600">
                   إذا كنت غير متأكد من الميزانية، ابدأ بدون تحديدها. يمكنك دائماً تعديل اختياراتك لاحقاً.
                 </p>
@@ -1022,7 +1022,7 @@ export default function PlanTemplateDetails() {
   // شاشة الميزانية الذكية
   if (planningMode === "smart-budget" && smartBudgetStep === "input") {
     return (
-      <div className="min-h-screen bg-gradient-to-b from-[#8B1538] to-[#6B1028]" dir="rtl">
+      <div className="min-h-screen bg-gradient-to-b from-[var(--mahfal-primary)] to-[#6B1028]" dir="rtl">
         {/* Header */}
         <header className="fixed top-0 left-0 right-0 z-50">
           <div className="container">
@@ -1081,7 +1081,7 @@ export default function PlanTemplateDetails() {
                       key={suggestion.amount}
                       onClick={() => setSmartBudgetAmount(suggestion.amount)}
                       className={`p-3 rounded-xl border-2 transition-all text-center ${
-                        smartBudgetAmount === suggestion.amount ? "border-[#8B1538] bg-[#8B1538]/5" : "border-gray-200"
+                        smartBudgetAmount === suggestion.amount ? "border-[var(--mahfal-primary)] bg-[var(--mahfal-primary)]/5" : "border-gray-200"
                       }`}
                     >
                       <span className="text-sm font-bold text-gray-700">{formatNumber(suggestion.amount)}</span>
@@ -1159,7 +1159,7 @@ export default function PlanTemplateDetails() {
                 setSmartBudgetStep("services");
               }}
               disabled={smartBudgetAmount < 10000}
-              className="w-full h-14 rounded-xl bg-[#8B1538] hover:bg-[#6B1028] text-white text-lg font-bold"
+              className="w-full h-14 rounded-xl bg-[var(--mahfal-primary)] hover:bg-[#6B1028] text-white text-lg font-bold"
             >
               <ArrowRight className="w-5 h-5 ml-2 rotate-180" />
               التالي: اختر الخدمات
@@ -1207,7 +1207,7 @@ export default function PlanTemplateDetails() {
                 رجوع
               </button>
               <div className="text-center">
-                <span className="text-sm font-bold text-[#8B1538]">اختر الخدمات</span>
+                <span className="text-sm font-bold text-[var(--mahfal-primary)]">اختر الخدمات</span>
               </div>
               <div className="w-16" />
             </div>
@@ -1216,7 +1216,7 @@ export default function PlanTemplateDetails() {
 
         <div className="container pt-20 px-5 pb-40">
           {/* ملخص الميزانية */}
-          <div className="bg-gradient-to-br from-[#8B1538] to-[#6B1028] rounded-2xl p-5 text-white mb-4">
+          <div className="bg-gradient-to-br from-[var(--mahfal-primary)] to-[#6B1028] rounded-2xl p-5 text-white mb-4">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-white/70 text-sm">ميزانيتك</p>
@@ -1272,7 +1272,7 @@ export default function PlanTemplateDetails() {
             return (
               <div className="mb-4 space-y-2">
                 <div className="flex items-center gap-2 mb-2">
-                  <Lightbulb className="w-4 h-4 text-[#8B1538]" />
+                  <Lightbulb className="w-4 h-4 text-[var(--mahfal-primary)]" />
                   <span className="text-sm font-bold text-gray-900">نصائح ذكية</span>
                 </div>
                 {tips.slice(0, 4).map((tip, index) => (
@@ -1354,14 +1354,14 @@ export default function PlanTemplateDetails() {
                   }}
                   className={`w-full p-4 rounded-xl border-2 transition-all text-right ${
                     isSelected 
-                      ? 'border-[#8B1538] bg-[#8B1538]/5' 
+                      ? 'border-[var(--mahfal-primary)] bg-[var(--mahfal-primary)]/5' 
                       : 'border-gray-200 bg-white hover:border-gray-300'
                   }`}
                 >
                   <div className="flex items-center gap-3">
                     {/* Checkbox */}
                     <div className={`w-6 h-6 rounded-lg border-2 flex items-center justify-center flex-shrink-0 ${
-                      isSelected ? 'bg-[#8B1538] border-[#8B1538]' : 'border-gray-300'
+                      isSelected ? 'bg-[var(--mahfal-primary)] border-[var(--mahfal-primary)]' : 'border-gray-300'
                     }`}>
                       {isSelected && <Check className="w-4 h-4 text-white" />}
                     </div>
@@ -1374,7 +1374,7 @@ export default function PlanTemplateDetails() {
                       <div className="flex items-center gap-2">
                         <span className="font-bold text-gray-900">{service.name}</span>
                         {service.essential && (
-                          <span className="text-[10px] bg-[#8B1538]/10 text-[#8B1538] px-2 py-0.5 rounded-full">أساسي</span>
+                          <span className="text-[10px] bg-[var(--mahfal-primary)]/10 text-[var(--mahfal-primary)] px-2 py-0.5 rounded-full">أساسي</span>
                         )}
                       </div>
                       <p className="text-xs text-gray-500 mt-0.5">{service.description}</p>
@@ -1432,7 +1432,7 @@ export default function PlanTemplateDetails() {
                 setSmartBudgetStep("suggestions");
               }}
               disabled={selectedServices.size === 0}
-              className="w-full h-12 rounded-xl bg-[#8B1538] hover:bg-[#6B1028] text-white font-bold"
+              className="w-full h-12 rounded-xl bg-[var(--mahfal-primary)] hover:bg-[#6B1028] text-white font-bold"
             >
               <Sparkles className="w-5 h-5 ml-2" />
               اعرض التوزيع المقترح ({selectedServices.size} خدمة)
@@ -1467,7 +1467,7 @@ export default function PlanTemplateDetails() {
                 رجوع
               </button>
               <div className="text-center">
-                <span className="text-sm font-bold text-[#8B1538]">التوزيع المقترح</span>
+                <span className="text-sm font-bold text-[var(--mahfal-primary)]">التوزيع المقترح</span>
               </div>
               <div className="w-16" />
             </div>
@@ -1476,7 +1476,7 @@ export default function PlanTemplateDetails() {
 
         <div className="container pt-20 px-5 pb-32">
           {/* ملخص الميزانية */}
-          <div className="bg-gradient-to-br from-[#8B1538] to-[#6B1028] rounded-2xl p-5 text-white mb-6">
+          <div className="bg-gradient-to-br from-[var(--mahfal-primary)] to-[#6B1028] rounded-2xl p-5 text-white mb-6">
             <div className="flex items-center justify-between mb-4">
               <div>
                 <p className="text-white/70 text-sm">ميزانيتك</p>
@@ -1501,7 +1501,7 @@ export default function PlanTemplateDetails() {
           {/* التوزيع المقترح */}
           <div className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 mb-6">
             <div className="flex items-center gap-2 mb-4">
-              <PieChart className="w-5 h-5 text-[#8B1538]" />
+              <PieChart className="w-5 h-5 text-[var(--mahfal-primary)]" />
               <h3 className="font-bold text-gray-900">التوزيع المقترح لميزانيتك</h3>
             </div>
             
@@ -1552,9 +1552,9 @@ export default function PlanTemplateDetails() {
             <p className="text-sm text-gray-500 mb-4">
               اخترنا لك المهام الأساسية التي تناسب ميزانيتك. يمكنك تعديلها في الخطوة التالية.
             </p>
-            <div className="flex items-center justify-between p-3 rounded-xl bg-[#8B1538]/5">
+            <div className="flex items-center justify-between p-3 rounded-xl bg-[var(--mahfal-primary)]/5">
               <span className="text-sm text-gray-700">التكلفة التقديرية</span>
-              <span className="text-lg font-bold text-[#8B1538]">{formatNumber(totalCost)} ر.س</span>
+              <span className="text-lg font-bold text-[var(--mahfal-primary)]">{formatNumber(totalCost)} ر.س</span>
             </div>
           </div>
 
@@ -1573,7 +1573,7 @@ export default function PlanTemplateDetails() {
                   setSmartBudgetStep("customize");
                   setPlanningMode("with-budget");
                 }}
-                className="flex-[2] h-12 rounded-xl bg-[#8B1538] hover:bg-[#6B1028]"
+                className="flex-[2] h-12 rounded-xl bg-[var(--mahfal-primary)] hover:bg-[#6B1028]"
               >
                 <Check className="w-5 h-5 ml-2" />
                 موافق، ابدأ التخصيص
@@ -1599,7 +1599,7 @@ export default function PlanTemplateDetails() {
               رجوع
             </button>
             <div className="text-center">
-              <span className="text-sm font-bold text-[#8B1538]">{template.name}</span>
+              <span className="text-sm font-bold text-[var(--mahfal-primary)]">{template.name}</span>
               <span className="text-xs text-gray-400 block">{template.tasks.length} مهمة</span>
             </div>
             <div className="w-16" />
@@ -1634,7 +1634,7 @@ export default function PlanTemplateDetails() {
               <div>
                 <label className="text-sm text-gray-600 mb-1 flex items-center gap-1">
                   عدد الضيوف
-                  <span className="text-xs text-[#8B1538]">(يؤثر على التكلفة)</span>
+                  <span className="text-xs text-[var(--mahfal-primary)]">(يؤثر على التكلفة)</span>
                 </label>
                 <Input
                   type="text"
@@ -1652,10 +1652,10 @@ export default function PlanTemplateDetails() {
         {planningMode === "with-budget" && (
           <div className="bg-white rounded-2xl shadow-sm border border-gray-100 mb-6 overflow-hidden">
             {/* عنوان القسم */}
-            <div className="p-4 border-b border-gray-100 bg-gradient-to-l from-[#8B1538]/5 to-transparent">
+            <div className="p-4 border-b border-gray-100 bg-gradient-to-l from-[var(--mahfal-primary)]/5 to-transparent">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <div className="w-10 h-10 rounded-xl bg-[#8B1538] flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-xl bg-[var(--mahfal-primary)] flex items-center justify-center">
                     <Wallet className="w-5 h-5 text-white" />
                   </div>
                   <div>
@@ -1687,7 +1687,7 @@ export default function PlanTemplateDetails() {
                     onClick={() => setBudget(template.estimatedBudget.min)}
                     className={`p-3 rounded-xl border-2 transition-all text-center ${
                       budget === template.estimatedBudget.min
-                        ? "border-[#8B1538] bg-[#8B1538]/5"
+                        ? "border-[var(--mahfal-primary)] bg-[var(--mahfal-primary)]/5"
                         : "border-gray-200 hover:border-gray-300"
                     }`}
                   >
@@ -1700,7 +1700,7 @@ export default function PlanTemplateDetails() {
                     onClick={() => setBudget(Math.round((template.estimatedBudget.min + template.estimatedBudget.max) / 2))}
                     className={`p-3 rounded-xl border-2 transition-all text-center ${
                       budget === Math.round((template.estimatedBudget.min + template.estimatedBudget.max) / 2)
-                        ? "border-[#8B1538] bg-[#8B1538]/5"
+                        ? "border-[var(--mahfal-primary)] bg-[var(--mahfal-primary)]/5"
                         : "border-gray-200 hover:border-gray-300"
                     }`}
                   >
@@ -1713,7 +1713,7 @@ export default function PlanTemplateDetails() {
                     onClick={() => setBudget(template.estimatedBudget.max)}
                     className={`p-3 rounded-xl border-2 transition-all text-center ${
                       budget === template.estimatedBudget.max
-                        ? "border-[#8B1538] bg-[#8B1538]/5"
+                        ? "border-[var(--mahfal-primary)] bg-[var(--mahfal-primary)]/5"
                         : "border-gray-200 hover:border-gray-300"
                     }`}
                   >
@@ -1743,7 +1743,7 @@ export default function PlanTemplateDetails() {
                   <div className="grid grid-cols-3 gap-3 mb-4">
                     <div className="text-center p-3 rounded-xl bg-gray-50">
                       <span className="text-xs text-gray-500 block mb-1">التكلفة</span>
-                      <span className="text-lg font-bold text-[#8B1538] block transition-all duration-300">
+                      <span className="text-lg font-bold text-[var(--mahfal-primary)] block transition-all duration-300">
                         {formatNumber(animatedCost)}
                       </span>
                       <span className="text-xs text-gray-400">ر.س</span>
@@ -1794,12 +1794,12 @@ export default function PlanTemplateDetails() {
 
               {/* التكلفة للضيف */}
               {guestCount > 0 && totalCost > 0 && (
-                <div className="flex items-center justify-between p-3 rounded-xl bg-[#8B1538]/5 mb-4">
+                <div className="flex items-center justify-between p-3 rounded-xl bg-[var(--mahfal-primary)]/5 mb-4">
                   <div className="flex items-center gap-2">
-                    <Users className="w-4 h-4 text-[#8B1538]" />
+                    <Users className="w-4 h-4 text-[var(--mahfal-primary)]" />
                     <span className="text-sm text-gray-700">التكلفة للضيف الواحد</span>
                   </div>
-                  <span className="text-sm font-bold text-[#8B1538]">
+                  <span className="text-sm font-bold text-[var(--mahfal-primary)]">
                     {formatNumber(Math.round(totalCost / guestCount))} ر.س
                   </span>
                 </div>
@@ -1809,7 +1809,7 @@ export default function PlanTemplateDetails() {
               {smartRecommendations.length > 0 && (
                 <div className="space-y-2 mb-4">
                   <div className="flex items-center gap-2 mb-2">
-                    <Zap className="w-4 h-4 text-[#8B1538]" />
+                    <Zap className="w-4 h-4 text-[var(--mahfal-primary)]" />
                     <span className="text-sm font-bold text-gray-700">توصيات ذكية</span>
                     <span className="text-xs text-gray-400">(تتغير تلقائياً)</span>
                   </div>
@@ -1875,7 +1875,7 @@ export default function PlanTemplateDetails() {
               {showBudgetDetails && categoryCosts.length > 0 && (
                 <div className="mt-4 pt-4 border-t border-gray-100">
                   <h4 className="text-sm font-bold text-gray-700 mb-3 flex items-center gap-2">
-                    <PieChart className="w-4 h-4 text-[#8B1538]" />
+                    <PieChart className="w-4 h-4 text-[var(--mahfal-primary)]" />
                     توزيع التكاليف حسب الفئة
                   </h4>
                   
@@ -1936,7 +1936,7 @@ export default function PlanTemplateDetails() {
         {planningMode === "without-budget" && (
           <div className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 mb-6">
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-xl bg-[#8B1538] flex items-center justify-center">
+              <div className="w-10 h-10 rounded-xl bg-[var(--mahfal-primary)] flex items-center justify-center">
                 <Calculator className="w-5 h-5 text-white" />
               </div>
               <div>
@@ -1946,9 +1946,9 @@ export default function PlanTemplateDetails() {
             </div>
 
             <div className="grid grid-cols-2 gap-4 mb-4">
-              <div className="text-center p-4 rounded-xl bg-[#8B1538]/5">
+              <div className="text-center p-4 rounded-xl bg-[var(--mahfal-primary)]/5">
                 <span className="text-xs text-gray-500 block mb-1">التكلفة الإجمالية</span>
-                <span className="text-2xl font-bold text-[#8B1538] block transition-all duration-300">
+                <span className="text-2xl font-bold text-[var(--mahfal-primary)] block transition-all duration-300">
                   {formatNumber(animatedCost)}
                 </span>
                 <span className="text-xs text-gray-400">ر.س</span>
@@ -2064,7 +2064,7 @@ export default function PlanTemplateDetails() {
           {/* زر إضافة مهمة جديدة */}
           <button
             onClick={() => setShowAddTaskDialog(true)}
-            className="w-full mt-4 p-3 rounded-xl border-2 border-dashed border-gray-300 text-gray-500 hover:border-[#8B1538] hover:text-[#8B1538] transition-colors flex items-center justify-center gap-2"
+            className="w-full mt-4 p-3 rounded-xl border-2 border-dashed border-gray-300 text-gray-500 hover:border-[var(--mahfal-primary)] hover:text-[var(--mahfal-primary)] transition-colors flex items-center justify-center gap-2"
           >
             <Plus className="w-5 h-5" />
             إضافة مهمة جديدة
@@ -2101,7 +2101,7 @@ export default function PlanTemplateDetails() {
                     </div>
                     <button
                       onClick={() => handleRestoreTask(task.id)}
-                      className="px-3 py-1.5 text-xs bg-[#8B1538] text-white rounded-lg hover:bg-[#6B1028] transition-colors"
+                      className="px-3 py-1.5 text-xs bg-[var(--mahfal-primary)] text-white rounded-lg hover:bg-[#6B1028] transition-colors"
                     >
                       استعادة
                     </button>
@@ -2137,7 +2137,7 @@ export default function PlanTemplateDetails() {
           <div className="flex items-center justify-between mb-3">
             <div>
               <span className="text-sm text-gray-500">التكلفة التقريبية</span>
-              <p className="text-xl font-bold text-[#8B1538]">{formatNumber(totalCost)} ر.س</p>
+              <p className="text-xl font-bold text-[var(--mahfal-primary)]">{formatNumber(totalCost)} ر.س</p>
             </div>
             {planningMode === "with-budget" && budget > 0 && (
               <div className="text-left">
@@ -2170,7 +2170,7 @@ export default function PlanTemplateDetails() {
           <Button
             onClick={handleCreateProject}
             disabled={isSaving || (selectedTasks.size - archivedTasks.size) === 0}
-            className="w-full h-12 bg-[#8B1538] hover:bg-[#6B1028] text-white rounded-xl text-base font-medium"
+            className="w-full h-12 bg-[var(--mahfal-primary)] hover:bg-[#6B1028] text-white rounded-xl text-base font-medium"
           >
             {isSaving ? (
               <span className="flex items-center gap-2">
@@ -2198,7 +2198,7 @@ export default function PlanTemplateDetails() {
               إلغاء
             </Button>
             <a href={getLoginUrl()}>
-              <Button className="bg-[#8B1538] hover:bg-[#6B1028]">
+              <Button className="bg-[var(--mahfal-primary)] hover:bg-[#6B1028]">
                 تسجيل الدخول
               </Button>
             </a>
@@ -2264,7 +2264,7 @@ export default function PlanTemplateDetails() {
             <Button 
               onClick={handleAddCustomTask}
               disabled={!newTaskName.trim()}
-              className="bg-[#8B1538] hover:bg-[#6B1028]"
+              className="bg-[var(--mahfal-primary)] hover:bg-[#6B1028]"
             >
               إضافة
             </Button>
@@ -2318,7 +2318,7 @@ export default function PlanTemplateDetails() {
             </Button>
             <Button 
               onClick={handleSaveEditTask}
-              className="bg-[#8B1538] hover:bg-[#6B1028]"
+              className="bg-[var(--mahfal-primary)] hover:bg-[#6B1028]"
             >
               حفظ
             </Button>

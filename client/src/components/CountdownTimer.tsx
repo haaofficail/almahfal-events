@@ -83,9 +83,9 @@ export function CountdownTimer({
   // تحديد اللون حسب الوقت المتبقي (عنابي + ذهبي)
   const getColorClass = () => {
     const daysLeft = timeRemaining.days;
-    if (daysLeft > 30) return "from-[#8B1538] to-[#D4AF37]";
-    if (daysLeft > 7) return "from-[#D4AF37] to-[#8B1538]";
-    if (daysLeft > 0) return "from-[#8B1538] to-red-600";
+    if (daysLeft > 30) return "from-[var(--mahfal-primary)] to-[var(--mahfal-gold)]";
+    if (daysLeft > 7) return "from-[var(--mahfal-gold)] to-[var(--mahfal-primary)]";
+    if (daysLeft > 0) return "from-[var(--mahfal-primary)] to-red-600";
     return "from-gray-500 to-gray-600";
   };
 

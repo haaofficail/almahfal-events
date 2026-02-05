@@ -48,7 +48,7 @@ function Sidebar({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) 
         <div className="p-5 border-b border-white/10">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#8B1538] flex items-center justify-center">
+              <div className="w-10 h-10 rounded-xl bg-[var(--mahfal-primary)] flex items-center justify-center">
                 <span className="text-white font-bold">م</span>
               </div>
               <div>
@@ -67,7 +67,7 @@ function Sidebar({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) 
             return (
               <Link key={item.path} href={item.path}>
                 <div className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-all
-                  ${isActive ? 'bg-[#8B1538] text-white' : 'text-white/60 hover:bg-white/5 hover:text-white'}`}>
+                  ${isActive ? 'bg-[var(--mahfal-primary)] text-white' : 'text-white/60 hover:bg-white/5 hover:text-white'}`}>
                   <Icon className="w-5 h-5" />
                   <span className="font-medium">{item.label}</span>
                 </div>
@@ -78,7 +78,7 @@ function Sidebar({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) 
 
         <div className="absolute bottom-0 left-0 right-0 p-5 border-t border-white/10">
           <div className="flex items-center gap-3 mb-3">
-            <div className="w-10 h-10 rounded-full bg-[#8B1538] flex items-center justify-center">
+            <div className="w-10 h-10 rounded-full bg-[var(--mahfal-primary)] flex items-center justify-center">
               <span className="text-white font-bold">{user?.name?.charAt(0) || 'أ'}</span>
             </div>
             <div className="flex-1 min-w-0">
@@ -245,7 +245,7 @@ export default function AdminPayments() {
               <div className="text-green-100">إجمالي الإيرادات (ر.س)</div>
             </div>
 
-            <div className="bg-gradient-to-l from-[#8B1538] to-[#6B0F2B] rounded-xl p-5 text-white">
+            <div className="bg-gradient-to-l from-[var(--mahfal-primary)] to-[#6B0F2B] rounded-xl p-5 text-white">
               <div className="flex items-center justify-between mb-3">
                 <div className="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center">
                   <Receipt className="w-6 h-6" />
@@ -304,7 +304,7 @@ export default function AdminPayments() {
                     onClick={() => setSelectedType(type.id)}
                     className={`px-4 py-2 rounded-xl text-sm font-medium whitespace-nowrap transition-all ${
                       selectedType === type.id 
-                        ? 'bg-[#8B1538] text-white' 
+                        ? 'bg-[var(--mahfal-primary)] text-white' 
                         : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
                     }`}
                   >
@@ -323,7 +323,7 @@ export default function AdminPayments() {
             
             {isLoading ? (
               <div className="flex items-center justify-center py-20">
-                <Loader2 className="w-8 h-8 animate-spin text-[#8B1538]" />
+                <Loader2 className="w-8 h-8 animate-spin text-[var(--mahfal-primary)]" />
               </div>
             ) : (
               <div className="overflow-x-auto">
@@ -343,7 +343,7 @@ export default function AdminPayments() {
                   <tbody>
                     {filteredRequests.map((request: any) => (
                       <tr key={request.id} className="border-b border-gray-100 hover:bg-gray-50">
-                        <td className="py-4 px-4 font-medium text-[#8B1538]">#{toArabicNumber(request.id)}</td>
+                        <td className="py-4 px-4 font-medium text-[var(--mahfal-primary)]">#{toArabicNumber(request.id)}</td>
                         <td className="py-4 px-4 text-[#1A1A1A]">{request.vendor?.name || 'غير معروف'}</td>
                         <td className="py-4 px-4 text-gray-600">{request.bankName || '-'}</td>
                         <td className="py-4 px-4 text-gray-500 font-mono text-sm">{request.bankAccountNumber || '-'}</td>
@@ -407,7 +407,7 @@ export default function AdminPayments() {
                 </div>
                 <div>
                   <span className="text-gray-500">المبلغ:</span>
-                  <p className="font-bold text-[#8B1538]">
+                  <p className="font-bold text-[var(--mahfal-primary)]">
                     {toArabicNumber(Math.round(parseFloat(selectedRequest.amount || '0')))} ر.س
                   </p>
                 </div>

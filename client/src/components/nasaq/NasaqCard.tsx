@@ -51,7 +51,7 @@ export function NasaqCard({
         className
       )}
       style={{ 
-        backgroundColor: "#FFFFFF",
+        backgroundColor: "var(--white)",
         borderColor: "rgba(139, 92, 246, 0.06)",
         boxShadow: "0 2px 8px rgba(139, 92, 246, 0.04)",
         ...style
@@ -81,8 +81,8 @@ interface NasaqStatCardProps {
 const colorMap = {
   violet: { 
     bg: "rgba(139, 92, 246, 0.08)", 
-    text: "#8B5CF6", 
-    icon: "#8B5CF6", 
+    text: "var(--souq-primary-light)", 
+    icon: "var(--souq-primary-light)", 
     gradient: "linear-gradient(to left, #8B5CF6, #6366F1)" 
   },
   indigo: { 
@@ -93,14 +93,14 @@ const colorMap = {
   },
   purple: { 
     bg: "rgba(124, 58, 237, 0.08)", 
-    text: "#7C3AED", 
-    icon: "#7C3AED", 
+    text: "var(--souq-primary)", 
+    icon: "var(--souq-primary)", 
     gradient: "linear-gradient(to left, #7C3AED, #6366F1)" 
   },
   amber: { 
     bg: "rgba(245, 158, 11, 0.08)", 
-    text: "#F59E0B", 
-    icon: "#F59E0B", 
+    text: "var(--yellow-500)", 
+    icon: "var(--yellow-500)", 
     gradient: "linear-gradient(to left, #F59E0B, #D97706)" 
   },
 };
@@ -200,7 +200,7 @@ export function NasaqFeatureCard({
           background: "linear-gradient(135deg, rgba(139, 92, 246, 0.08), rgba(99, 102, 241, 0.03))" 
         }}
       >
-        <div style={{ color: "#8B5CF6" }}>
+        <div style={{ color: "var(--souq-primary-light)" }}>
           {icon}
         </div>
       </div>
@@ -262,7 +262,7 @@ export function NasaqActionCard({
       onClick={onClick}
       className="flex flex-col items-center gap-2 p-4 rounded-2xl border transition-all hover:scale-105"
       style={{
-        backgroundColor: "#FFFFFF",
+        backgroundColor: "var(--white)",
         borderColor: "rgba(139, 92, 246, 0.06)",
         boxShadow: "0 2px 8px rgba(139, 92, 246, 0.04)"
       }}
@@ -273,7 +273,7 @@ export function NasaqActionCard({
           background: "linear-gradient(135deg, rgba(139, 92, 246, 0.08), rgba(99, 102, 241, 0.03))" 
         }}
       >
-        <div style={{ color: "#8B5CF6" }}>
+        <div style={{ color: "var(--souq-primary-light)" }}>
           {icon}
         </div>
       </div>
@@ -302,10 +302,10 @@ interface NasaqBookingCardProps {
 }
 
 const statusConfig = {
-  pending: { label: "قيد الانتظار", bg: "rgba(245, 158, 11, 0.1)", text: "#F59E0B" },
-  confirmed: { label: "مؤكد", bg: "rgba(16, 185, 129, 0.1)", text: "#10B981" },
-  completed: { label: "مكتمل", bg: "rgba(139, 92, 246, 0.1)", text: "#8B5CF6" },
-  cancelled: { label: "ملغي", bg: "rgba(239, 68, 68, 0.1)", text: "#EF4444" },
+  pending: { label: "قيد الانتظار", bg: "rgba(245, 158, 11, 0.1)", text: "var(--yellow-500)" },
+  confirmed: { label: "مؤكد", bg: "rgba(16, 185, 129, 0.1)", text: "var(--green-500)" },
+  completed: { label: "مكتمل", bg: "rgba(139, 92, 246, 0.1)", text: "var(--souq-primary-light)" },
+  cancelled: { label: "ملغي", bg: "rgba(239, 68, 68, 0.1)", text: "var(--red-500)" },
 };
 
 export function NasaqBookingCard({ 
@@ -367,7 +367,7 @@ export function NasaqBookingCard({
         {amount && (
           <span 
             className="text-sm font-semibold"
-            style={{ color: "#8B5CF6" }}
+            style={{ color: "var(--souq-primary-light)" }}
           >
             {amount}
           </span>

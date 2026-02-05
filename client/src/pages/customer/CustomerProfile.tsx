@@ -95,8 +95,8 @@ function BottomNav() {
           return (
             <Link key={item.path} href={item.path}>
               <div className="flex flex-col items-center py-2 px-4">
-                <Icon className={`w-6 h-6 ${isActive ? 'text-[#8B1538]' : 'text-gray-400'}`} />
-                <span className={`text-xs mt-1 ${isActive ? 'text-[#8B1538] font-medium' : 'text-gray-400'}`}>
+                <Icon className={`w-6 h-6 ${isActive ? 'text-[var(--mahfal-primary)]' : 'text-gray-400'}`} />
+                <span className={`text-xs mt-1 ${isActive ? 'text-[var(--mahfal-primary)] font-medium' : 'text-gray-400'}`}>
                   {item.label}
                 </span>
               </div>
@@ -174,7 +174,7 @@ export default function CustomerProfile() {
   return (
     <div className="min-h-screen bg-[#FAFAFA] pb-24" dir="rtl">
       {/* Header */}
-      <header className="bg-gradient-to-br from-[#8B1538] to-[#6B0F2B] text-white">
+      <header className="bg-gradient-to-br from-[var(--mahfal-primary)] to-[#6B0F2B] text-white">
         <div className="px-5 py-4">
           <div className="flex items-center justify-between">
             <h1 className="text-xl font-bold">حسابي</h1>
@@ -194,7 +194,7 @@ export default function CustomerProfile() {
                   {(profile?.profile?.fullNameAr || user?.name || "م").charAt(0)}
                 </AvatarFallback>
               </Avatar>
-              <button className="absolute bottom-0 right-0 w-7 h-7 rounded-full bg-white text-[#8B1538] flex items-center justify-center shadow-lg">
+              <button className="absolute bottom-0 right-0 w-7 h-7 rounded-full bg-white text-[var(--mahfal-primary)] flex items-center justify-center shadow-lg">
                 <Camera className="w-4 h-4" />
               </button>
             </div>

@@ -13,28 +13,28 @@ export const adminTheme: ThemeConfig = {
   
   colors: {
     // Primary - أزرق داكن احترافي
-    primary: '#1E40AF', // blue-800
-    primaryForeground: '#FFFFFF',
+    primary: "var(--nasaq-primary-dark)", // blue-800
+    primaryForeground: "var(--white)",
     
     // Secondary - رمادي فاتح
     secondary: '#F1F5F9', // slate-100
     secondaryForeground: '#1A1A1A',
     
     // Accent - أزرق فاتح
-    accent: '#60A5FA', // blue-400
-    accentForeground: '#FFFFFF',
+    accent: "var(--nasaq-primary-light)", // blue-400
+    accentForeground: "var(--white)",
     
     // Background
     background: '#F8FAFC', // slate-50
     foreground: '#0F172A', // slate-900
     
     // Card
-    card: '#FFFFFF',
+    card: "var(--white)",
     cardForeground: '#0F172A',
     
     // Muted
     muted: '#F1F5F9', // slate-100
-    mutedForeground: '#64748B', // slate-500
+    mutedForeground: "var(--gray-500)", // slate-500
     
     // Border & Input
     border: '#E2E8F0', // slate-200
@@ -42,12 +42,12 @@ export const adminTheme: ThemeConfig = {
     ring: '#475569',
     
     // Destructive
-    destructive: '#EF4444',
-    destructiveForeground: '#FFFFFF',
+    destructive: "var(--red-500)",
+    destructiveForeground: "var(--white)",
     
     // Brand Colors - أزرق داكن احترافي
-    brand: '#1E40AF', // blue-800
-    brandLight: '#3B82F6', // blue-500
+    brand: "var(--nasaq-primary-dark)", // blue-800
+    brandLight: "var(--nasaq-primary)", // blue-500
     brandDark: '#1E3A8A', // blue-900
   },
   

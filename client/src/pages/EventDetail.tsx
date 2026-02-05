@@ -296,28 +296,28 @@ export default function EventDetail() {
 
           {/* الإحصائيات - ثيم موحد عنابي */}
           <div className="grid grid-cols-3 gap-3 mb-6">
-            <div className="bg-gradient-to-br from-[#8B1538]/5 to-[#8B1538]/10 rounded-2xl p-4 text-center border border-[#8B1538]/10">
+            <div className="bg-gradient-to-br from-[var(--mahfal-primary)]/5 to-[var(--mahfal-primary)]/10 rounded-2xl p-4 text-center border border-[var(--mahfal-primary)]/10">
               <div className="relative w-16 h-16 mx-auto mb-2">
                 <svg className="w-full h-full transform -rotate-90">
-                  <circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" strokeWidth="4" className="text-[#8B1538]/20" />
-                  <circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" strokeWidth="4" className="text-[#8B1538]" 
+                  <circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" strokeWidth="4" className="text-[var(--mahfal-primary)]/20" />
+                  <circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" strokeWidth="4" className="text-[var(--mahfal-primary)]" 
                     strokeDasharray={`${event.stats.progressPercent * 1.76} 176`} strokeLinecap="round" />
                 </svg>
-                <span className="absolute inset-0 flex items-center justify-center text-lg font-bold text-[#8B1538]">
+                <span className="absolute inset-0 flex items-center justify-center text-lg font-bold text-[var(--mahfal-primary)]">
                   {toArabicNumber(event.stats.progressPercent)}٪
                 </span>
               </div>
               <p className="text-xs font-medium text-muted-foreground">مكتمل</p>
             </div>
-            <div className="bg-gradient-to-br from-[#8B1538]/5 to-[#8B1538]/10 rounded-2xl p-4 text-center border border-[#8B1538]/10">
-              <div className="w-16 h-16 mx-auto mb-2 rounded-full bg-[#8B1538]/10 flex items-center justify-center">
-                <span className="text-2xl font-bold text-[#8B1538]">{toArabicNumber(event.stats.completedTasks)}/{toArabicNumber(event.stats.totalTasks)}</span>
+            <div className="bg-gradient-to-br from-[var(--mahfal-primary)]/5 to-[var(--mahfal-primary)]/10 rounded-2xl p-4 text-center border border-[var(--mahfal-primary)]/10">
+              <div className="w-16 h-16 mx-auto mb-2 rounded-full bg-[var(--mahfal-primary)]/10 flex items-center justify-center">
+                <span className="text-2xl font-bold text-[var(--mahfal-primary)]">{toArabicNumber(event.stats.completedTasks)}/{toArabicNumber(event.stats.totalTasks)}</span>
               </div>
               <p className="text-xs font-medium text-muted-foreground">مهمة</p>
             </div>
-            <div className="bg-gradient-to-br from-[#8B1538]/5 to-[#8B1538]/10 rounded-2xl p-4 text-center border border-[#8B1538]/10">
-              <div className="w-16 h-16 mx-auto mb-2 rounded-full bg-[#8B1538]/10 flex items-center justify-center">
-                <span className="text-xl font-bold text-[#8B1538]">{formatNumberArabic(Math.round(event.stats.totalCost / 1000))}ألف</span>
+            <div className="bg-gradient-to-br from-[var(--mahfal-primary)]/5 to-[var(--mahfal-primary)]/10 rounded-2xl p-4 text-center border border-[var(--mahfal-primary)]/10">
+              <div className="w-16 h-16 mx-auto mb-2 rounded-full bg-[var(--mahfal-primary)]/10 flex items-center justify-center">
+                <span className="text-xl font-bold text-[var(--mahfal-primary)]">{formatNumberArabic(Math.round(event.stats.totalCost / 1000))}ألف</span>
               </div>
               <p className="text-xs font-medium text-muted-foreground">ر.س</p>
             </div>
@@ -327,11 +327,11 @@ export default function EventDetail() {
           <div className="mb-6">
             <div className="flex items-center justify-between mb-2">
               <span className="text-xs text-muted-foreground">التقدم العام</span>
-              <span className="text-xs font-medium text-[#8B1538]">{toArabicNumber(event.stats.progressPercent)}٪</span>
+              <span className="text-xs font-medium text-[var(--mahfal-primary)]">{toArabicNumber(event.stats.progressPercent)}٪</span>
             </div>
             <div className="h-2 bg-gray-100 rounded-full overflow-hidden">
               <div 
-                className="h-full bg-gradient-to-r from-[#8B1538] to-[#B91C4C] rounded-full transition-all duration-500"
+                className="h-full bg-gradient-to-r from-[var(--mahfal-primary)] to-[#B91C4C] rounded-full transition-all duration-500"
                 style={{ width: `${event.stats.progressPercent}%` }}
               />
             </div>
@@ -371,7 +371,7 @@ export default function EventDetail() {
                     >
                       <div className="flex items-center gap-3">
                         <div className={`w-10 h-10 rounded-xl flex items-center justify-center transition-colors ${
-                          isExpanded ? "bg-[#8B1538] text-white shadow-md" : "bg-[#8B1538]/10 text-[#8B1538]"
+                          isExpanded ? "bg-[var(--mahfal-primary)] text-white shadow-md" : "bg-[var(--mahfal-primary)]/10 text-[var(--mahfal-primary)]"
                         }`}>
                           <CategoryIcon className="w-5 h-5" />
                         </div>
@@ -384,7 +384,7 @@ export default function EventDetail() {
                       </div>
                       <div className="flex items-center gap-3">
                         <div className="text-left">
-                          <span className="text-sm font-bold text-[#8B1538] block">
+                          <span className="text-sm font-bold text-[var(--mahfal-primary)] block">
                             {formatNumberArabic(categoryTotal)} ر.س
                           </span>
                           <span className="text-xs text-muted-foreground">
@@ -392,7 +392,7 @@ export default function EventDetail() {
                           </span>
                         </div>
                         <div className={`w-6 h-6 rounded-full flex items-center justify-center transition-colors ${
-                          isExpanded ? "bg-[#8B1538] text-white" : "bg-gray-100 text-gray-400"
+                          isExpanded ? "bg-[var(--mahfal-primary)] text-white" : "bg-gray-100 text-gray-400"
                         }`}>
                           {isExpanded ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
                         </div>
@@ -406,7 +406,7 @@ export default function EventDetail() {
                             key={task.id}
                             className={`flex items-center gap-3 p-4 bg-white transition-all hover:bg-gray-50 ${
                               index !== tasks.length - 1 ? 'border-b border-gray-100' : ''
-                            } ${task.status === "completed" ? 'bg-[#8B1538]/5' : ''}`}
+                            } ${task.status === "completed" ? 'bg-[var(--mahfal-primary)]/5' : ''}`}
                           >
                             <button
                               onClick={() => {
@@ -417,8 +417,8 @@ export default function EventDetail() {
                               className={`
                                 flex-shrink-0 w-6 h-6 rounded-lg border-2 transition-all flex items-center justify-center
                                 ${task.status === "completed" 
-                                  ? "bg-[#8B1538] border-[#8B1538] shadow-md" 
-                                  : "border-gray-300 hover:border-[#8B1538]/50"
+                                  ? "bg-[var(--mahfal-primary)] border-[var(--mahfal-primary)] shadow-md" 
+                                  : "border-gray-300 hover:border-[var(--mahfal-primary)]/50"
                                 }
                               `}
                             >
@@ -474,7 +474,7 @@ export default function EventDetail() {
                             <div className="flex items-center gap-1">
                               <Link href={`/task/${task.id}`}>
                                 <button
-                                  className="p-1.5 text-[#8B1538] hover:bg-[#8B1538]/10 rounded-lg transition-colors"
+                                  className="p-1.5 text-[var(--mahfal-primary)] hover:bg-[var(--mahfal-primary)]/10 rounded-lg transition-colors"
                                   title="إدخال البيانات"
                                 >
                                   <ClipboardEdit className="w-4 h-4" />

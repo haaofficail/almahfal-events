@@ -180,7 +180,7 @@ export default function TaskListUnified({
               <div className="flex items-center gap-3">
                 {showCost && (
                   <div className="text-left">
-                    <span className="text-sm font-bold text-[#8B1538] block">
+                    <span className="text-sm font-bold text-[var(--mahfal-primary)] block">
                       {formatNumberArabic(categoryTotal)} ر.س
                     </span>
                     <span className="text-xs text-muted-foreground">
@@ -189,7 +189,7 @@ export default function TaskListUnified({
                   </div>
                 )}
                 <div className={`w-6 h-6 rounded-full flex items-center justify-center transition-colors ${
-                  isExpanded ? "bg-[#8B1538] text-white" : "bg-gray-100 text-gray-400"
+                  isExpanded ? "bg-[var(--mahfal-primary)] text-white" : "bg-gray-100 text-gray-400"
                 }`}>
                   {isExpanded ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
                 </div>
@@ -210,7 +210,7 @@ export default function TaskListUnified({
                       className={`flex items-center gap-3 p-4 bg-white transition-all hover:bg-gray-50 ${
                         index !== categoryTasks.length - 1 ? 'border-b border-gray-100' : ''
                       } ${isCompleted ? 'bg-green-50/50' : ''} ${
-                        mode === "select" && isSelected ? 'bg-[#8B1538]/5' : ''
+                        mode === "select" && isSelected ? 'bg-[var(--mahfal-primary)]/5' : ''
                       }`}
                     >
                       {/* زر الاختيار/الإكمال */}
@@ -224,8 +224,8 @@ export default function TaskListUnified({
                         }}
                         className={`w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 transition-all ${
                           isCompleted || (mode === "select" && isSelected)
-                            ? "bg-[#8B1538] text-white"
-                            : "border-2 border-gray-300 hover:border-[#8B1538]"
+                            ? "bg-[var(--mahfal-primary)] text-white"
+                            : "border-2 border-gray-300 hover:border-[var(--mahfal-primary)]"
                         }`}
                       >
                         {(isCompleted || (mode === "select" && isSelected)) && <Check className="w-3 h-3" />}
@@ -239,7 +239,7 @@ export default function TaskListUnified({
                           </span>
                         </div>
                         {showCost && taskCost > 0 && (
-                          <span className="text-xs text-[#8B1538]">
+                          <span className="text-xs text-[var(--mahfal-primary)]">
                             {formatNumberArabic(taskCost)} ر.س
                           </span>
                         )}
@@ -251,7 +251,7 @@ export default function TaskListUnified({
                           {onLinkToMarket && (
                             <button
                               onClick={() => onLinkToMarket(task)}
-                              className="p-1.5 rounded-lg hover:bg-[#8B1538]/10 text-[#8B1538] transition-colors"
+                              className="p-1.5 rounded-lg hover:bg-[var(--mahfal-primary)]/10 text-[var(--mahfal-primary)] transition-colors"
                               title="ربط بالسوق"
                             >
                               <Store className="w-4 h-4" />
@@ -287,7 +287,7 @@ export default function TaskListUnified({
                                 e.stopPropagation();
                                 onLinkToMarket(task);
                               }}
-                              className="p-1.5 rounded-lg hover:bg-[#8B1538]/10 text-[#8B1538] transition-colors"
+                              className="p-1.5 rounded-lg hover:bg-[var(--mahfal-primary)]/10 text-[var(--mahfal-primary)] transition-colors"
                               title="اختر عرض"
                             >
                               <Store className="w-4 h-4" />

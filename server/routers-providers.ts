@@ -67,7 +67,7 @@ export const providersRouter = router({
       imageUrl: z.string().optional(),
       phone: z.string().optional(),
       email: z.string().email().optional().or(z.literal('')),
-      color: z.string().default('#8B5CF6'),
+      color: z.string().default("var(--souq-primary-light)"),
       isActive: z.boolean().default(true),
       schedules: z.array(z.object({
         dayOfWeek: z.number().min(0).max(6),

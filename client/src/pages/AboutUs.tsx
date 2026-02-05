@@ -76,48 +76,48 @@ export default function AboutUs() {
           </h2>
           <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
             {/* Mahfal */}
-            <Card className="p-6 border-2 border-[#8B1538] hover:shadow-xl transition-all">
-              <div className="p-4 bg-gradient-to-br from-[#8B1538] to-[#D4AF37] rounded-xl mb-4 inline-block">
+            <Card className="p-6 border-2 border-[var(--mahfal-primary)] hover:shadow-xl transition-all">
+              <div className="p-4 bg-gradient-to-br from-[var(--mahfal-primary)] to-[var(--mahfal-gold)] rounded-xl mb-4 inline-block">
                 <Building2 className="h-10 w-10 text-white" />
               </div>
-              <h3 className="text-2xl font-bold mb-3 text-[#8B1538]">محفل</h3>
+              <h3 className="text-2xl font-bold mb-3 text-[var(--mahfal-primary)]">محفل</h3>
               <p className="text-slate-600 leading-relaxed mb-4">
                 نظام تخطيط المناسبات الذكي للعملاء، يوفر أدوات متقدمة لإدارة المهام، الميزانية، والجدول الزمني بكفاءة عالية.
               </p>
               <Link href="/client">
-                <Button className="w-full bg-[#8B1538] hover:bg-[#6B0F28]">
+                <Button className="w-full bg-[var(--mahfal-primary)] hover:bg-[#6B0F28]">
                   استكشف محفل
                 </Button>
               </Link>
             </Card>
 
             {/* Marketplace */}
-            <Card className="p-6 border-2 border-[#3B82F6] hover:shadow-xl transition-all">
-              <div className="p-4 bg-gradient-to-br from-[#3B82F6] to-[#60A5FA] rounded-xl mb-4 inline-block">
+            <Card className="p-6 border-2 border-[var(--nasaq-primary)] hover:shadow-xl transition-all">
+              <div className="p-4 bg-gradient-to-br from-[var(--nasaq-primary)] to-[var(--nasaq-primary-light)] rounded-xl mb-4 inline-block">
                 <Users className="h-10 w-10 text-white" />
               </div>
-              <h3 className="text-2xl font-bold mb-3 text-[#3B82F6]">السوق</h3>
+              <h3 className="text-2xl font-bold mb-3 text-[var(--nasaq-primary)]">السوق</h3>
               <p className="text-slate-600 leading-relaxed mb-4">
                 سوق متكامل للخدمات والمنتجات، يربط العملاء بأفضل الموردين والمنشآت المتخصصة في تنظيم المناسبات والفعاليات.
               </p>
               <Link href="/souq">
-                <Button className="w-full bg-[#3B82F6] hover:bg-[#2563EB]">
+                <Button className="w-full bg-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary-dark)]">
                   تصفح السوق
                 </Button>
               </Link>
             </Card>
 
             {/* Nasaq */}
-            <Card className="p-6 border-2 border-[#7C3AED] hover:shadow-xl transition-all">
-              <div className="p-4 bg-gradient-to-br from-[#7C3AED] to-[#A78BFA] rounded-xl mb-4 inline-block">
+            <Card className="p-6 border-2 border-[var(--souq-primary)] hover:shadow-xl transition-all">
+              <div className="p-4 bg-gradient-to-br from-[var(--souq-primary)] to-[var(--souq-accent)] rounded-xl mb-4 inline-block">
                 <Award className="h-10 w-10 text-white" />
               </div>
-              <h3 className="text-2xl font-bold mb-3 text-[#7C3AED]">نسق</h3>
+              <h3 className="text-2xl font-bold mb-3 text-[var(--souq-primary)]">نسق</h3>
               <p className="text-slate-600 leading-relaxed mb-4">
                 نظام إدارة احترافي للموردين والمنشآت، يوفر أدوات متقدمة لإدارة العروض، الحجوزات، والفواتير بكفاءة عالية.
               </p>
               <Link href="/facility">
-                <Button className="w-full bg-[#7C3AED] hover:bg-[#6D28D9]">
+                <Button className="w-full bg-[var(--souq-primary)] hover:bg-[var(--souq-primary-dark)]">
                   انضم لنسق
                 </Button>
               </Link>

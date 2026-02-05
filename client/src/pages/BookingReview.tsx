@@ -251,7 +251,7 @@ export default function BookingReview() {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-50 to-gray-100">
         <div className="text-center">
-          <Loader2 className="w-12 h-12 animate-spin text-[#8B1538] mx-auto mb-4" />
+          <Loader2 className="w-12 h-12 animate-spin text-[var(--mahfal-primary)] mx-auto mb-4" />
           <p className="text-gray-600">جاري تحميل بيانات الحجز...</p>
         </div>
       </div>
@@ -324,7 +324,7 @@ export default function BookingReview() {
         <div className="max-w-4xl mx-auto space-y-6">
           {/* معلومات الخدمة */}
           <Card className="border-0 shadow-lg overflow-hidden">
-            <div className="bg-gradient-to-r from-[#8B1538] to-[#6B1028] p-6 text-white">
+            <div className="bg-gradient-to-r from-[var(--mahfal-primary)] to-[#6B1028] p-6 text-white">
               <div className="flex items-start gap-4">
                 {service.images && service.images[0] && (
                   <img
@@ -363,7 +363,7 @@ export default function BookingReview() {
           <Card className="border-0 shadow-lg">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <Calendar className="w-5 h-5 text-[#8B1538]" />
+                <Calendar className="w-5 h-5 text-[var(--mahfal-primary)]" />
                 تفاصيل الحجز
               </CardTitle>
             </CardHeader>
@@ -381,9 +381,9 @@ export default function BookingReview() {
                     {format(endDate, 'dd MMMM yyyy', { locale: ar })}
                   </p>
                 </div>
-                <div className="text-center p-4 bg-[#8B1538]/5 rounded-xl border border-[#8B1538]/20">
-                  <p className="text-sm text-[#8B1538] mb-1">المدة الإجمالية</p>
-                  <p className="text-2xl font-bold text-[#8B1538]">
+                <div className="text-center p-4 bg-[var(--mahfal-primary)]/5 rounded-xl border border-[var(--mahfal-primary)]/20">
+                  <p className="text-sm text-[var(--mahfal-primary)] mb-1">المدة الإجمالية</p>
+                  <p className="text-2xl font-bold text-[var(--mahfal-primary)]">
                     {toArabicNumber(days)} يوم
                   </p>
                 </div>
@@ -396,7 +396,7 @@ export default function BookingReview() {
             <Card className="border-0 shadow-lg">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <Package className="w-5 h-5 text-[#8B1538]" />
+                  <Package className="w-5 h-5 text-[var(--mahfal-primary)]" />
                   الإضافات المختارة
                 </CardTitle>
               </CardHeader>
@@ -411,8 +411,8 @@ export default function BookingReview() {
                         className="flex items-center justify-between p-4 bg-gray-50 rounded-xl"
                       >
                         <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 rounded-lg bg-[#8B1538]/10 flex items-center justify-center">
-                            <Gift className="w-5 h-5 text-[#8B1538]" />
+                          <div className="w-10 h-10 rounded-lg bg-[var(--mahfal-primary)]/10 flex items-center justify-center">
+                            <Gift className="w-5 h-5 text-[var(--mahfal-primary)]" />
                           </div>
                           <div>
                             <p className="font-medium text-gray-900">{addon.nameAr}</p>
@@ -421,7 +421,7 @@ export default function BookingReview() {
                             </p>
                           </div>
                         </div>
-                        <p className="font-bold text-[#8B1538]">
+                        <p className="font-bold text-[var(--mahfal-primary)]">
                           {toArabicNumber(addonTotal)} ر.س
                         </p>
                       </div>
@@ -437,7 +437,7 @@ export default function BookingReview() {
             <Card className="border-0 shadow-lg">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <HelpCircle className="w-5 h-5 text-[#8B1538]" />
+                  <HelpCircle className="w-5 h-5 text-[var(--mahfal-primary)]" />
                   المعلومات الإضافية
                 </CardTitle>
               </CardHeader>
@@ -457,7 +457,7 @@ export default function BookingReview() {
                           </p>
                         </div>
                         {field.isPriced && field.price && (
-                          <p className="font-bold text-[#8B1538] mr-4">
+                          <p className="font-bold text-[var(--mahfal-primary)] mr-4">
                             +{toArabicNumber(
                               field.pricingType === 'per_unit' && typeof answer === 'number'
                                 ? Number(field.price) * answer
@@ -478,7 +478,7 @@ export default function BookingReview() {
             <Card className="border-0 shadow-lg">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <FileText className="w-5 h-5 text-[#8B1538]" />
+                  <FileText className="w-5 h-5 text-[var(--mahfal-primary)]" />
                   ملاحظات إضافية
                 </CardTitle>
               </CardHeader>
@@ -492,7 +492,7 @@ export default function BookingReview() {
 
           {/* ملخص التكلفة */}
           <Card className="border-0 shadow-xl">
-            <CardHeader className="bg-gradient-to-r from-[#8B1538] to-[#6B1028] text-white rounded-t-xl">
+            <CardHeader className="bg-gradient-to-r from-[var(--mahfal-primary)] to-[#6B1028] text-white rounded-t-xl">
               <CardTitle className="text-white flex items-center gap-2">
                 <CreditCard className="w-5 h-5" />
                 ملخص التكلفة
@@ -551,7 +551,7 @@ export default function BookingReview() {
                   <div className="flex justify-between items-baseline">
                     <span className="text-lg font-bold text-gray-900">المجموع الكلي</span>
                     <div className="text-left">
-                      <span className="text-3xl font-bold text-[#8B1538]">
+                      <span className="text-3xl font-bold text-[var(--mahfal-primary)]">
                         {toArabicNumber(total)}
                       </span>
                       <span className="text-sm text-gray-500 mr-1">ر.س</span>
@@ -587,7 +587,7 @@ export default function BookingReview() {
           <div className="max-w-4xl mx-auto flex items-center justify-between gap-4">
             <div>
               <p className="text-sm text-gray-500">المجموع الكلي</p>
-              <p className="text-2xl font-bold text-[#8B1538]">
+              <p className="text-2xl font-bold text-[var(--mahfal-primary)]">
                 {toArabicNumber(total)} <span className="text-sm font-normal text-gray-500">ر.س</span>
               </p>
             </div>
@@ -603,7 +603,7 @@ export default function BookingReview() {
               <Button
                 onClick={handleSubmit}
                 disabled={isSubmitting}
-                className="h-12 px-8 bg-[#8B1538] hover:bg-[#6B1028] text-lg"
+                className="h-12 px-8 bg-[var(--mahfal-primary)] hover:bg-[#6B1028] text-lg"
               >
                 {isSubmitting ? (
                   <>

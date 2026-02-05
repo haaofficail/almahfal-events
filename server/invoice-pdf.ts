@@ -144,11 +144,11 @@ export function generateInvoiceHTML(data: InvoiceData): string {
   };
 
   const statusLabels: Record<string, { text: string; color: string }> = {
-    pending: { text: 'بانتظار الدفع', color: '#f59e0b' },
-    paid: { text: 'مدفوعة', color: '#10b981' },
-    partial: { text: 'مدفوعة جزئياً', color: '#3b82f6' },
-    cancelled: { text: 'ملغاة', color: '#ef4444' },
-    refunded: { text: 'مستردة', color: '#6b7280' },
+    pending: { text: 'بانتظار الدفع', color: "var(--yellow-500)" },
+    paid: { text: 'مدفوعة', color: "var(--green-500)" },
+    partial: { text: 'مدفوعة جزئياً', color: "var(--nasaq-primary)" },
+    cancelled: { text: 'ملغاة', color: "var(--red-500)" },
+    refunded: { text: 'مستردة', color: "var(--gray-500)" },
   };
 
   const status = statusLabels[data.paymentStatus] || statusLabels.pending;
@@ -245,7 +245,7 @@ export function generateInvoiceHTML(data: InvoiceData): string {
     }
     
     .party-card h3 {
-      color: #8B1538;
+      color: var(--mahfal-primary);
       margin-bottom: 15px;
       font-size: 16px;
       border-bottom: 2px solid #8B1538;
@@ -268,7 +268,7 @@ export function generateInvoiceHTML(data: InvoiceData): string {
     }
     
     .service-section h3 {
-      color: #8B1538;
+      color: var(--mahfal-primary);
       margin-bottom: 15px;
       font-size: 18px;
     }
@@ -279,7 +279,7 @@ export function generateInvoiceHTML(data: InvoiceData): string {
     }
     
     .service-table th {
-      background: #8B1538;
+      background: var(--mahfal-primary);
       color: white;
       padding: 12px 15px;
       text-align: right;
@@ -316,14 +316,14 @@ export function generateInvoiceHTML(data: InvoiceData): string {
     .total-row.grand-total {
       font-size: 20px;
       font-weight: bold;
-      color: #8B1538;
+      color: var(--mahfal-primary);
       padding-top: 15px;
       margin-top: 10px;
       border-top: 2px solid #8B1538;
     }
     
     .total-row.remaining {
-      color: #ef4444;
+      color: var(--red-500);
       font-weight: bold;
     }
     
@@ -360,7 +360,7 @@ export function generateInvoiceHTML(data: InvoiceData): string {
     }
     
     .invoice-footer a {
-      color: #8B1538;
+      color: var(--mahfal-primary);
       text-decoration: none;
     }
     
@@ -438,7 +438,7 @@ export function generateInvoiceHTML(data: InvoiceData): string {
         ${data.discount > 0 ? `
         <div class="total-row">
           <span>الخصم</span>
-          <span style="color: #10b981;">- ${formatCurrency(data.discount)}</span>
+          <span style="color: var(--green-500);">- ${formatCurrency(data.discount)}</span>
         </div>
         ` : ''}
         <div class="total-row">
@@ -452,7 +452,7 @@ export function generateInvoiceHTML(data: InvoiceData): string {
         ${data.paidAmount > 0 ? `
         <div class="total-row">
           <span>المدفوع</span>
-          <span style="color: #10b981;">${formatCurrency(data.paidAmount)}</span>
+          <span style="color: var(--green-500);">${formatCurrency(data.paidAmount)}</span>
         </div>
         ` : ''}
         ${data.remainingAmount > 0 ? `
@@ -468,15 +468,15 @@ export function generateInvoiceHTML(data: InvoiceData): string {
         <div class="qr-code" id="qrcode">
           <!-- QR Code يُولّد بـ JavaScript -->
           <svg viewBox="0 0 100 100" width="100" height="100">
-            <rect fill="#8B1538" x="10" y="10" width="20" height="20"/>
-            <rect fill="#8B1538" x="70" y="10" width="20" height="20"/>
-            <rect fill="#8B1538" x="10" y="70" width="20" height="20"/>
-            <rect fill="#8B1538" x="40" y="40" width="20" height="20"/>
-            <rect fill="#8B1538" x="35" y="15" width="10" height="10"/>
-            <rect fill="#8B1538" x="55" y="35" width="10" height="10"/>
-            <rect fill="#8B1538" x="15" y="45" width="10" height="10"/>
-            <rect fill="#8B1538" x="75" y="55" width="10" height="10"/>
-            <rect fill="#8B1538" x="45" y="75" width="10" height="10"/>
+            <rect fill="var(--mahfal-primary)" x="10" y="10" width="20" height="20"/>
+            <rect fill="var(--mahfal-primary)" x="70" y="10" width="20" height="20"/>
+            <rect fill="var(--mahfal-primary)" x="10" y="70" width="20" height="20"/>
+            <rect fill="var(--mahfal-primary)" x="40" y="40" width="20" height="20"/>
+            <rect fill="var(--mahfal-primary)" x="35" y="15" width="10" height="10"/>
+            <rect fill="var(--mahfal-primary)" x="55" y="35" width="10" height="10"/>
+            <rect fill="var(--mahfal-primary)" x="15" y="45" width="10" height="10"/>
+            <rect fill="var(--mahfal-primary)" x="75" y="55" width="10" height="10"/>
+            <rect fill="var(--mahfal-primary)" x="45" y="75" width="10" height="10"/>
           </svg>
         </div>
         <p style="margin-top: 10px; font-size: 12px; color: #666;">
@@ -505,10 +505,10 @@ export function generateQRCodeSVG(data: string): string {
   const encoded = Buffer.from(data).toString('base64').substring(0, 20);
   return `
     <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-      <rect fill="#8B1538" x="10" y="10" width="20" height="20"/>
-      <rect fill="#8B1538" x="70" y="10" width="20" height="20"/>
-      <rect fill="#8B1538" x="10" y="70" width="20" height="20"/>
-      <rect fill="#8B1538" x="40" y="40" width="20" height="20"/>
+      <rect fill="var(--mahfal-primary)" x="10" y="10" width="20" height="20"/>
+      <rect fill="var(--mahfal-primary)" x="70" y="10" width="20" height="20"/>
+      <rect fill="var(--mahfal-primary)" x="10" y="70" width="20" height="20"/>
+      <rect fill="var(--mahfal-primary)" x="40" y="40" width="20" height="20"/>
       <text x="50" y="95" text-anchor="middle" font-size="8" fill="#666">${encoded}</text>
     </svg>
   `;

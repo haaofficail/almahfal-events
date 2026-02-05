@@ -36,7 +36,7 @@ import {
   Download,
 } from "lucide-react";
 
-const COLORS = ["#10b981", "#3b82f6", "#f59e0b", "#ef4444", "#8b5cf6"];
+const COLORS = ["var(--green-500)", "var(--nasaq-primary)", "var(--yellow-500)", "var(--red-500)", "var(--souq-primary-light)"];
 
 export default function ReportsPage() {
   const [dateRange, setDateRange] = useState<"week" | "month" | "year" | "custom">("month");
@@ -287,7 +287,7 @@ export default function ReportsPage() {
               <Line
                 type="monotone"
                 dataKey="revenue"
-                stroke="#10b981"
+                stroke="var(--green-500)"
                 strokeWidth={2}
                 name="الإيرادات"
               />

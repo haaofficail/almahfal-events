@@ -526,9 +526,9 @@ export default function PortalSelector() {
           <div className="grid lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
             {/* Portal 1: السوق */}
             <Link href="/souq">
-              <div className="group bg-white rounded-2xl overflow-hidden border-4 border-dashed border-[#8B1538] hover:shadow-2xl transition-all hover:-translate-y-2">
+              <div className="group bg-white rounded-2xl overflow-hidden border-4 border-dashed border-[var(--mahfal-primary)] hover:shadow-2xl transition-all hover:-translate-y-2">
                 {/* Header */}
-                <div className="bg-gradient-to-br from-[#8B1538] to-[#C72C5A] p-8 text-white text-center">
+                <div className="bg-gradient-to-br from-[var(--mahfal-primary)] to-[#C72C5A] p-8 text-white text-center">
                   <div className="inline-flex items-center justify-center w-16 h-16 bg-white/20 backdrop-blur-sm rounded-2xl mb-4">
                     <ShoppingBag className="w-8 h-8" />
                   </div>
@@ -540,24 +540,24 @@ export default function PortalSelector() {
                 <div className="p-6">
                   <div className="space-y-3 mb-6">
                     <div className="flex items-center gap-3 text-sm">
-                      <CheckCircle2 className="w-5 h-5 text-[#8B1538] flex-shrink-0" />
+                      <CheckCircle2 className="w-5 h-5 text-[var(--mahfal-primary)] flex-shrink-0" />
                       <span className="text-gray-700">500+ مقدم خدمة معتمد</span>
                     </div>
                     <div className="flex items-center gap-3 text-sm">
-                      <CheckCircle2 className="w-5 h-5 text-[#8B1538] flex-shrink-0" />
+                      <CheckCircle2 className="w-5 h-5 text-[var(--mahfal-primary)] flex-shrink-0" />
                       <span className="text-gray-700">مقارنة أسعار وعروض</span>
                     </div>
                     <div className="flex items-center gap-3 text-sm">
-                      <CheckCircle2 className="w-5 h-5 text-[#8B1538] flex-shrink-0" />
+                      <CheckCircle2 className="w-5 h-5 text-[var(--mahfal-primary)] flex-shrink-0" />
                       <span className="text-gray-700">تقييمات حقيقية</span>
                     </div>
                     <div className="flex items-center gap-3 text-sm">
-                      <CheckCircle2 className="w-5 h-5 text-[#8B1538] flex-shrink-0" />
+                      <CheckCircle2 className="w-5 h-5 text-[var(--mahfal-primary)] flex-shrink-0" />
                       <span className="text-gray-700">حجز فوري</span>
                     </div>
                   </div>
 
-                  <button className="w-full bg-gradient-to-r from-[#8B1538] to-[#C72C5A] text-white font-bold py-3 rounded-xl hover:scale-105 transition-transform">
+                  <button className="w-full bg-gradient-to-r from-[var(--mahfal-primary)] to-[#C72C5A] text-white font-bold py-3 rounded-xl hover:scale-105 transition-transform">
                     ابدأ التصفح
                   </button>
                 </div>
@@ -606,9 +606,9 @@ export default function PortalSelector() {
 
             {/* Portal 3: نسق */}
             <Link href="/nasaq">
-              <div className="group bg-white rounded-2xl overflow-hidden border-4 border-dashed border-[#8B5CF6] hover:shadow-2xl transition-all hover:-translate-y-2">
+              <div className="group bg-white rounded-2xl overflow-hidden border-4 border-dashed border-[var(--souq-primary-light)] hover:shadow-2xl transition-all hover:-translate-y-2">
                 {/* Header */}
-                <div className="bg-gradient-to-br from-[#EC4899] via-[#D946EF] to-[#8B5CF6] p-8 text-white text-center">
+                <div className="bg-gradient-to-br from-[#EC4899] via-[#D946EF] to-[var(--souq-primary-light)] p-8 text-white text-center">
                   <div className="inline-flex items-center justify-center w-16 h-16 bg-white/20 backdrop-blur-sm rounded-2xl mb-4">
                     <Store className="w-8 h-8" />
                   </div>
@@ -625,24 +625,24 @@ export default function PortalSelector() {
                 <div className="p-6">
                   <div className="space-y-3 mb-6">
                     <div className="flex items-center gap-3 text-sm">
-                      <CheckCircle2 className="w-5 h-5 text-[#8B5CF6] flex-shrink-0" />
+                      <CheckCircle2 className="w-5 h-5 text-[var(--souq-primary-light)] flex-shrink-0" />
                       <span className="text-gray-700">لوحة تحكم متقدمة</span>
                     </div>
                     <div className="flex items-center gap-3 text-sm">
-                      <CheckCircle2 className="w-5 h-5 text-[#8B5CF6] flex-shrink-0" />
+                      <CheckCircle2 className="w-5 h-5 text-[var(--souq-primary-light)] flex-shrink-0" />
                       <span className="text-gray-700">إدارة الحجوزات</span>
                     </div>
                     <div className="flex items-center gap-3 text-sm">
-                      <CheckCircle2 className="w-5 h-5 text-[#8B5CF6] flex-shrink-0" />
+                      <CheckCircle2 className="w-5 h-5 text-[var(--souq-primary-light)] flex-shrink-0" />
                       <span className="text-gray-700">قاعدة بيانات العملاء</span>
                     </div>
                     <div className="flex items-center gap-3 text-sm">
-                      <CheckCircle2 className="w-5 h-5 text-[#8B5CF6] flex-shrink-0" />
+                      <CheckCircle2 className="w-5 h-5 text-[var(--souq-primary-light)] flex-shrink-0" />
                       <span className="text-gray-700">تقارير ذكية</span>
                     </div>
                   </div>
 
-                  <button className="w-full bg-gradient-to-r from-[#EC4899] via-[#D946EF] to-[#8B5CF6] text-white font-bold py-3 rounded-xl hover:scale-105 transition-transform">
+                  <button className="w-full bg-gradient-to-r from-[#EC4899] via-[#D946EF] to-[var(--souq-primary-light)] text-white font-bold py-3 rounded-xl hover:scale-105 transition-transform">
                     ابدأ الإدارة
                   </button>
                 </div>

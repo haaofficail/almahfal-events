@@ -119,7 +119,7 @@ export function CompactHeader({
               if (isNew) {
                 return (
                   <Link key={item.id} href={item.href}>
-                    <button className="w-11 h-11 rounded-full bg-[#8B1538] flex items-center justify-center shadow-lg active:scale-95 transition-transform">
+                    <button className="w-11 h-11 rounded-full bg-[var(--mahfal-primary)] flex items-center justify-center shadow-lg active:scale-95 transition-transform">
                       <Plus className="w-5 h-5 text-white" />
                     </button>
                   </Link>
@@ -131,17 +131,17 @@ export function CompactHeader({
                 <Link key={item.id} href={item.href}>
                   <button className={cn(
                     "flex flex-col items-center justify-center w-14 h-full gap-0.5 transition-colors",
-                    isActive ? "text-[#8B1538]" : "text-[#999]"
+                    isActive ? "text-[var(--mahfal-primary)]" : "text-[#999]"
                   )}>
                     <div className={cn(
                       "w-6 h-6 rounded-full flex items-center justify-center",
-                      isActive && "bg-[#8B1538]/10"
+                      isActive && "bg-[var(--mahfal-primary)]/10"
                     )}>
-                      {Icon && <Icon className={cn("w-4 h-4", isActive && "text-[#8B1538]")} />}
+                      {Icon && <Icon className={cn("w-4 h-4", isActive && "text-[var(--mahfal-primary)]")} />}
                     </div>
                     <span className={cn(
                       "text-[10px] font-medium",
-                      isActive ? "text-[#8B1538]" : "text-[#999]"
+                      isActive ? "text-[var(--mahfal-primary)]" : "text-[#999]"
                     )}>
                       {item.label}
                     </span>
@@ -195,7 +195,7 @@ export function SimpleHeader({
 export function AuthHeader({ className }: { className?: string }) {
   return (
     <header className={cn(
-      "bg-gradient-to-br from-[#8B1538] via-[#6B102B] to-[#4A0D1E]",
+      "bg-gradient-to-br from-[var(--mahfal-primary)] via-[#6B102B] to-[#4A0D1E]",
       "min-h-[160px] flex flex-col items-center justify-center relative overflow-hidden",
       className
     )}>
@@ -258,7 +258,7 @@ export function BottomNavBar({
           if (isNew) {
             return (
               <Link key={item.id} href={item.href}>
-                <button className="w-12 h-12 -mt-4 rounded-full bg-[#8B1538] flex items-center justify-center shadow-lg active:scale-95 transition-transform">
+                <button className="w-12 h-12 -mt-4 rounded-full bg-[var(--mahfal-primary)] flex items-center justify-center shadow-lg active:scale-95 transition-transform">
                   <Plus className="w-6 h-6 text-white" />
                 </button>
               </Link>
@@ -269,12 +269,12 @@ export function BottomNavBar({
             <Link key={item.id} href={item.href}>
               <button className={cn(
                 "flex flex-col items-center justify-center w-14 h-full gap-0.5",
-                isActive ? "text-[#8B1538]" : "text-[#999]"
+                isActive ? "text-[var(--mahfal-primary)]" : "text-[#999]"
               )}>
-                <Icon className={cn("w-5 h-5", isActive && "text-[#8B1538]")} />
+                <Icon className={cn("w-5 h-5", isActive && "text-[var(--mahfal-primary)]")} />
                 <span className={cn(
                   "text-[10px] font-medium",
-                  isActive ? "text-[#8B1538]" : "text-[#999]"
+                  isActive ? "text-[var(--mahfal-primary)]" : "text-[#999]"
                 )}>
                   {item.label}
                 </span>

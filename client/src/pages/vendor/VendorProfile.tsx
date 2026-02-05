@@ -63,13 +63,13 @@ const DOCUMENT_TYPES = [
 ];
 
 const PROFILE_SECTIONS = [
-  { id: "personal", label: "البيانات الشخصية", icon: User, color: "#8B5CF6" },
+  { id: "personal", label: "البيانات الشخصية", icon: User, color: "var(--souq-primary-light)" },
   { id: "business", label: "بيانات المنشأة", icon: Building2, color: "#6366F1" },
   { id: "contact", label: "معلومات التواصل", icon: Phone, color: "#EC4899" },
-  { id: "address", label: "العنوان", icon: MapPin, color: "#10B981" },
-  { id: "tax", label: "الضريبة", icon: Receipt, color: "#F59E0B" },
-  { id: "bank", label: "الحساب البنكي", icon: CreditCard, color: "#3B82F6" },
-  { id: "documents", label: "الوثائق", icon: FileText, color: "#EF4444" },
+  { id: "address", label: "العنوان", icon: MapPin, color: "var(--green-500)" },
+  { id: "tax", label: "الضريبة", icon: Receipt, color: "var(--yellow-500)" },
+  { id: "bank", label: "الحساب البنكي", icon: CreditCard, color: "var(--nasaq-primary)" },
+  { id: "documents", label: "الوثائق", icon: FileText, color: "var(--red-500)" },
   { id: "security", label: "الأمان", icon: Shield, color: "#14B8A6" },
 ];
 
@@ -133,7 +133,7 @@ export default function VendorProfile() {
     return (
       <div className="min-h-screen flex items-center justify-center bg-[#FAFAF9]">
         <div className="text-center">
-          <div className="w-12 h-12 border-4 border-[#8B5CF6] border-t-transparent rounded-full animate-spin mx-auto mb-4" />
+          <div className="w-12 h-12 border-4 border-[var(--souq-primary-light)] border-t-transparent rounded-full animate-spin mx-auto mb-4" />
           <p className="text-[#78716C]">جاري تحميل البروفايل...</p>
         </div>
       </div>
@@ -166,7 +166,7 @@ export default function VendorProfile() {
               onClick={() => setIsEditing(!isEditing)}
               className={`px-4 py-2 rounded-xl font-medium transition-all ${
                 isEditing 
-                  ? 'bg-white text-[#8B5CF6]' 
+                  ? 'bg-white text-[var(--souq-primary-light)]' 
                   : 'bg-white/20 text-white hover:bg-white/30'
               }`}
             >
@@ -216,7 +216,7 @@ export default function VendorProfile() {
                 )}
               </div>
               {isEditing && (
-                <button className="absolute -bottom-1 -left-1 w-8 h-8 rounded-full bg-[#8B5CF6] text-white flex items-center justify-center shadow-lg hover:bg-[#7C3AED] transition-colors">
+                <button className="absolute -bottom-1 -left-1 w-8 h-8 rounded-full bg-[var(--souq-primary-light)] text-white flex items-center justify-center shadow-lg hover:bg-[var(--souq-primary)] transition-colors">
                   <Camera className="w-4 h-4" />
                 </button>
               )}
@@ -234,19 +234,19 @@ export default function VendorProfile() {
               {/* شارات */}
               <div className="flex flex-wrap gap-2 mt-3">
                 {taxSettings?.vatNumber && (
-                  <Badge className="bg-[#10B981]/10 text-[#10B981] border-0">
+                  <Badge className="bg-[var(--green-500)]/10 text-[var(--green-500)] border-0">
                     <CheckCircle2 className="w-3 h-3 ml-1" />
                     مسجل في الضريبة
                   </Badge>
                 )}
                 {bankAccounts && bankAccounts.length > 0 && (
-                  <Badge className="bg-[#3B82F6]/10 text-[#3B82F6] border-0">
+                  <Badge className="bg-[var(--nasaq-primary)]/10 text-[var(--nasaq-primary)] border-0">
                     <CreditCard className="w-3 h-3 ml-1" />
                     حساب بنكي مفعل
                   </Badge>
                 )}
                 {documents && documents.length >= 2 && (
-                  <Badge className="bg-[#8B5CF6]/10 text-[#8B5CF6] border-0">
+                  <Badge className="bg-[var(--souq-primary-light)]/10 text-[var(--souq-primary-light)] border-0">
                     <FileText className="w-3 h-3 ml-1" />
                     وثائق مكتملة
                   </Badge>
@@ -258,7 +258,7 @@ export default function VendorProfile() {
             <div className="mt-4 p-4 rounded-xl bg-[#FAF5FF] border border-[#E9D5FF]/50">
               <div className="flex items-center justify-between mb-2">
                 <span className="text-sm font-medium text-[#1C1917]">اكتمال البروفايل</span>
-                <span className="text-sm font-bold text-[#8B5CF6]">{toArabicNumber(completionPercentage)}٪</span>
+                <span className="text-sm font-bold text-[var(--souq-primary-light)]">{toArabicNumber(completionPercentage)}٪</span>
               </div>
               <div className="h-2 bg-[#E9D5FF]/50 rounded-full overflow-hidden">
                 <div 
@@ -366,7 +366,7 @@ function PersonalSection({ user, isEditing }: { user: any; isEditing: boolean })
         title="البيانات الشخصية" 
         description="معلوماتك الأساسية كمالك للمنشأة"
         icon={User}
-        color="#8B5CF6"
+        color="var(--souq-primary-light)"
       >
         <div className="space-y-4">
           <InfoRow 
@@ -402,7 +402,7 @@ function PersonalSection({ user, isEditing }: { user: any; isEditing: boolean })
         title="حالة الحساب" 
         description="معلومات التحقق والتفعيل"
         icon={Shield}
-        color="#10B981"
+        color="var(--green-500)"
       >
         <div className="space-y-3">
           <StatusRow 
@@ -477,7 +477,7 @@ function BusinessSection({ profile, isEditing, onRefetch }: { profile: any; isEd
                   value={formData.businessNameAr}
                   onChange={(e) => setFormData({ ...formData, businessNameAr: e.target.value })}
                   placeholder="مثال: شركة الفعاليات المتميزة"
-                  className="bg-[#FAFAF9] border-[#E7E5E4] focus:border-[#8B5CF6] focus:ring-[#8B5CF6]/20"
+                  className="bg-[#FAFAF9] border-[#E7E5E4] focus:border-[var(--souq-primary-light)] focus:ring-[var(--souq-primary-light)]/20"
                 />
               </div>
               <div>
@@ -487,7 +487,7 @@ function BusinessSection({ profile, isEditing, onRefetch }: { profile: any; isEd
                   onChange={(e) => setFormData({ ...formData, businessNameEn: e.target.value })}
                   placeholder="e.g. Premium Events Co."
                   dir="ltr"
-                  className="bg-[#FAFAF9] border-[#E7E5E4] focus:border-[#8B5CF6] focus:ring-[#8B5CF6]/20"
+                  className="bg-[#FAFAF9] border-[#E7E5E4] focus:border-[var(--souq-primary-light)] focus:ring-[var(--souq-primary-light)]/20"
                 />
               </div>
               <div>
@@ -518,7 +518,7 @@ function BusinessSection({ profile, isEditing, onRefetch }: { profile: any; isEd
                   onChange={(e) => setFormData({ ...formData, commercialRegNumber: e.target.value })}
                   placeholder="1010XXXXXX"
                   dir="ltr"
-                  className="bg-[#FAFAF9] border-[#E7E5E4] focus:border-[#8B5CF6] focus:ring-[#8B5CF6]/20"
+                  className="bg-[#FAFAF9] border-[#E7E5E4] focus:border-[var(--souq-primary-light)] focus:ring-[var(--souq-primary-light)]/20"
                 />
               </div>
             </>
@@ -708,7 +708,7 @@ function AddressSection({ profile, isEditing, onRefetch }: { profile: any; isEdi
       title="العنوان" 
       description="موقع منشأتك"
       icon={MapPin}
-      color="#10B981"
+      color="var(--green-500)"
       onSave={isEditing ? handleSave : undefined}
       isSaving={upsertProfile.isPending}
     >
@@ -721,7 +721,7 @@ function AddressSection({ profile, isEditing, onRefetch }: { profile: any; isEdi
                 value={formData.businessCity}
                 onChange={(e) => setFormData({ ...formData, businessCity: e.target.value })}
                 placeholder="الرياض"
-                className="bg-[#FAFAF9] border-[#E7E5E4] focus:border-[#10B981] focus:ring-[#10B981]/20"
+                className="bg-[#FAFAF9] border-[#E7E5E4] focus:border-[var(--green-500)] focus:ring-[var(--green-500)]/20"
               />
             </div>
             <div>
@@ -730,7 +730,7 @@ function AddressSection({ profile, isEditing, onRefetch }: { profile: any; isEdi
                 value={formData.businessDistrict}
                 onChange={(e) => setFormData({ ...formData, businessDistrict: e.target.value })}
                 placeholder="حي العليا"
-                className="bg-[#FAFAF9] border-[#E7E5E4] focus:border-[#10B981] focus:ring-[#10B981]/20"
+                className="bg-[#FAFAF9] border-[#E7E5E4] focus:border-[var(--green-500)] focus:ring-[var(--green-500)]/20"
               />
             </div>
             <div>
@@ -739,7 +739,7 @@ function AddressSection({ profile, isEditing, onRefetch }: { profile: any; isEdi
                 value={formData.businessAddress}
                 onChange={(e) => setFormData({ ...formData, businessAddress: e.target.value })}
                 placeholder="شارع العليا، مبنى رقم 123"
-                className="bg-[#FAFAF9] border-[#E7E5E4] focus:border-[#10B981] focus:ring-[#10B981]/20"
+                className="bg-[#FAFAF9] border-[#E7E5E4] focus:border-[var(--green-500)] focus:ring-[var(--green-500)]/20"
               />
             </div>
             <div>
@@ -749,7 +749,7 @@ function AddressSection({ profile, isEditing, onRefetch }: { profile: any; isEdi
                 onChange={(e) => setFormData({ ...formData, businessPostalCode: e.target.value })}
                 placeholder="12345"
                 dir="ltr"
-                className="bg-[#FAFAF9] border-[#E7E5E4] focus:border-[#10B981] focus:ring-[#10B981]/20"
+                className="bg-[#FAFAF9] border-[#E7E5E4] focus:border-[var(--green-500)] focus:ring-[var(--green-500)]/20"
               />
             </div>
           </>
@@ -806,7 +806,7 @@ function TaxSection({ settings, isEditing, onRefetch }: { settings: any; isEditi
       title="إعدادات الضريبة" 
       description="بيانات ضريبة القيمة المضافة"
       icon={Receipt}
-      color="#F59E0B"
+      color="var(--yellow-500)"
       onSave={isEditing ? handleSave : undefined}
       isSaving={updateTaxSettings.isPending}
     >
@@ -820,7 +820,7 @@ function TaxSection({ settings, isEditing, onRefetch }: { settings: any; isEditi
                 onChange={(e) => setFormData({ ...formData, vatNumber: e.target.value })}
                 placeholder="300XXXXXXXXX003"
                 dir="ltr"
-                className="bg-[#FAFAF9] border-[#E7E5E4] focus:border-[#F59E0B] focus:ring-[#F59E0B]/20"
+                className="bg-[#FAFAF9] border-[#E7E5E4] focus:border-[var(--yellow-500)] focus:ring-[var(--yellow-500)]/20"
               />
               <p className="text-xs text-[#78716C] mt-1">الرقم الضريبي المكون من 15 رقم</p>
             </div>
@@ -833,7 +833,7 @@ function TaxSection({ settings, isEditing, onRefetch }: { settings: any; isEditi
                 min={0}
                 max={100}
                 dir="ltr"
-                className="bg-[#FAFAF9] border-[#E7E5E4] focus:border-[#F59E0B] focus:ring-[#F59E0B]/20"
+                className="bg-[#FAFAF9] border-[#E7E5E4] focus:border-[var(--yellow-500)] focus:ring-[var(--yellow-500)]/20"
               />
             </div>
             <div className="flex items-center justify-between p-3 rounded-xl bg-[#FAFAF9]">
@@ -864,7 +864,7 @@ function TaxSection({ settings, isEditing, onRefetch }: { settings: any; isEditi
               label="حالة التسجيل" 
               value={settings?.vatNumber ? 'مسجل في الضريبة' : 'غير مسجل'} 
               icon={settings?.vatNumber ? CheckCircle2 : AlertCircle}
-              valueColor={settings?.vatNumber ? '#10B981' : '#F59E0B'}
+              valueColor={settings?.vatNumber ? "var(--green-500)" : "var(--yellow-500)"}
             />
           </>
         )}
@@ -910,19 +910,19 @@ function BankSection({ accounts, isEditing, onRefetch }: { accounts: any[]; isEd
         title="الحسابات البنكية" 
         description="حسابات استقبال المدفوعات"
         icon={CreditCard}
-        color="#3B82F6"
+        color="var(--nasaq-primary)"
       >
         {accounts.length === 0 ? (
           <div className="text-center py-8">
-            <div className="w-16 h-16 rounded-2xl bg-[#3B82F6]/10 flex items-center justify-center mx-auto mb-4">
-              <CreditCard className="w-8 h-8 text-[#3B82F6]" />
+            <div className="w-16 h-16 rounded-2xl bg-[var(--nasaq-primary)]/10 flex items-center justify-center mx-auto mb-4">
+              <CreditCard className="w-8 h-8 text-[var(--nasaq-primary)]" />
             </div>
             <h3 className="font-medium text-[#1C1917] mb-1">لا توجد حسابات بنكية</h3>
             <p className="text-sm text-[#78716C] mb-4">أضف حسابك البنكي لاستقبال المدفوعات</p>
             {isEditing && (
               <Button 
                 onClick={() => setShowAddForm(true)}
-                className="bg-[#3B82F6] hover:bg-[#2563EB]"
+                className="bg-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary-dark)]"
               >
                 <Plus className="w-4 h-4 ml-2" />
                 إضافة حساب بنكي
@@ -941,7 +941,7 @@ function BankSection({ accounts, isEditing, onRefetch }: { accounts: any[]; isEd
                   <div className="flex items-center gap-3">
                     <div 
                       className="w-12 h-12 rounded-xl flex items-center justify-center text-white font-bold"
-                      style={{ background: bank?.color || '#3B82F6' }}
+                      style={{ background: bank?.color || "var(--nasaq-primary)" }}
                     >
                       {bank?.code?.substring(0, 2) || 'BK'}
                     </div>
@@ -949,7 +949,7 @@ function BankSection({ accounts, isEditing, onRefetch }: { accounts: any[]; isEd
                       <p className="font-medium text-[#1C1917]">{bank?.name || account.bankCode}</p>
                       <p className="text-sm text-[#78716C] font-mono" dir="ltr">{account.iban}</p>
                       {account.isPrimary && (
-                        <Badge className="mt-1 bg-[#3B82F6]/10 text-[#3B82F6] border-0">
+                        <Badge className="mt-1 bg-[var(--nasaq-primary)]/10 text-[var(--nasaq-primary)] border-0">
                           الحساب الرئيسي
                         </Badge>
                       )}
@@ -988,7 +988,7 @@ function BankSection({ accounts, isEditing, onRefetch }: { accounts: any[]; isEd
           title="إضافة حساب بنكي" 
           description="أدخل بيانات الحساب البنكي"
           icon={Plus}
-          color="#3B82F6"
+          color="var(--nasaq-primary)"
         >
           <div className="space-y-4">
             <div>
@@ -1051,7 +1051,7 @@ function BankSection({ accounts, isEditing, onRefetch }: { accounts: any[]; isEd
             </div>
             <div className="flex gap-3">
               <Button 
-                className="flex-1 bg-[#3B82F6] hover:bg-[#2563EB]"
+                className="flex-1 bg-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary-dark)]"
                 onClick={() => addBankAccount.mutate(newAccount)}
                 disabled={addBankAccount.isPending || !newAccount.bankCode || !newAccount.iban}
               >
@@ -1081,7 +1081,7 @@ function DocumentsSection({ documents, isEditing, onRefetch }: { documents: any[
       title="الوثائق والمستندات" 
       description="الوثائق الرسمية لمنشأتك"
       icon={FileText}
-      color="#EF4444"
+      color="var(--red-500)"
     >
       <div className="space-y-3">
         {DOCUMENT_TYPES.map((docType) => {
@@ -1093,29 +1093,29 @@ function DocumentsSection({ documents, isEditing, onRefetch }: { documents: any[
               key={docType.value}
               className={`flex items-center justify-between p-4 rounded-xl border transition-all ${
                 uploadedDoc 
-                  ? 'bg-[#10B981]/5 border-[#10B981]/20' 
+                  ? 'bg-[var(--green-500)]/5 border-[var(--green-500)]/20' 
                   : 'bg-[#FAFAF9] border-[#F5F5F4]'
               }`}
             >
               <div className="flex items-center gap-3">
                 <div 
                   className={`w-10 h-10 rounded-lg flex items-center justify-center ${
-                    uploadedDoc ? 'bg-[#10B981]/10' : 'bg-[#F5F5F4]'
+                    uploadedDoc ? 'bg-[var(--green-500)]/10' : 'bg-[#F5F5F4]'
                   }`}
                 >
-                  <Icon className={`w-5 h-5 ${uploadedDoc ? 'text-[#10B981]' : 'text-[#78716C]'}`} />
+                  <Icon className={`w-5 h-5 ${uploadedDoc ? 'text-[var(--green-500)]' : 'text-[#78716C]'}`} />
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
                     <p className="font-medium text-[#1C1917]">{docType.label}</p>
                     {docType.required && (
-                      <Badge variant="outline" className="text-xs border-[#EF4444]/30 text-[#EF4444]">
+                      <Badge variant="outline" className="text-xs border-[var(--red-500)]/30 text-[var(--red-500)]">
                         مطلوب
                       </Badge>
                     )}
                   </div>
                   {uploadedDoc ? (
-                    <p className="text-xs text-[#10B981] flex items-center gap-1 mt-1">
+                    <p className="text-xs text-[var(--green-500)] flex items-center gap-1 mt-1">
                       <CheckCircle2 className="w-3 h-3" />
                       تم الرفع
                     </p>
@@ -1128,7 +1128,7 @@ function DocumentsSection({ documents, isEditing, onRefetch }: { documents: any[
                 <Button 
                   variant={uploadedDoc ? "outline" : "default"}
                   size="sm"
-                  className={uploadedDoc ? '' : 'bg-[#EF4444] hover:bg-[#DC2626]'}
+                  className={uploadedDoc ? '' : 'bg-[var(--red-500)] hover:bg-[#DC2626]'}
                 >
                   <Upload className="w-4 h-4 ml-1" />
                   {uploadedDoc ? 'تحديث' : 'رفع'}
@@ -1142,7 +1142,7 @@ function DocumentsSection({ documents, isEditing, onRefetch }: { documents: any[
       {/* ملاحظة */}
       <div className="mt-4 p-4 rounded-xl bg-[#FEF3C7] border border-[#FCD34D]/30">
         <div className="flex gap-3">
-          <AlertTriangle className="w-5 h-5 text-[#F59E0B] flex-shrink-0 mt-0.5" />
+          <AlertTriangle className="w-5 h-5 text-[var(--yellow-500)] flex-shrink-0 mt-0.5" />
           <div>
             <p className="font-medium text-[#92400E]">ملاحظة مهمة</p>
             <p className="text-sm text-[#A16207] mt-1">
@@ -1222,7 +1222,7 @@ function SecuritySection({ user, isEditing }: { user: any; isEditing: boolean })
               <p className="text-sm font-medium text-[#1C1917]">تسجيل دخول ناجح</p>
               <p className="text-xs text-[#78716C]">الآن - الرياض، السعودية</p>
             </div>
-            <Badge className="bg-[#10B981]/10 text-[#10B981] border-0">نشط</Badge>
+            <Badge className="bg-[var(--green-500)]/10 text-[var(--green-500)] border-0">نشط</Badge>
           </div>
         </div>
       </SectionCard>
@@ -1272,7 +1272,7 @@ function SectionCard({
               size="sm"
               onClick={onSave}
               disabled={isSaving}
-              className="bg-[#8B5CF6] hover:bg-[#7C3AED]"
+              className="bg-[var(--souq-primary-light)] hover:bg-[var(--souq-primary)]"
             >
               {isSaving ? (
                 <span className="flex items-center gap-2">
@@ -1326,7 +1326,7 @@ function InfoRow({
           href={value.startsWith('http') ? value : `https://${value}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-sm font-medium text-[#8B5CF6] hover:underline flex items-center gap-1"
+          className="text-sm font-medium text-[var(--souq-primary-light)] hover:underline flex items-center gap-1"
           dir={dir}
         >
           {value}
@@ -1347,9 +1347,9 @@ function InfoRow({
 
 function StatusRow({ label, status }: { label: string; status: 'verified' | 'pending' | 'active' }) {
   const statusConfig = {
-    verified: { label: 'تم التحقق', color: '#10B981', bg: '#10B981/10', icon: CheckCircle2 },
-    pending: { label: 'قيد الانتظار', color: '#F59E0B', bg: '#F59E0B/10', icon: Clock },
-    active: { label: 'نشط', color: '#10B981', bg: '#10B981/10', icon: CheckCircle2 },
+    verified: { label: 'تم التحقق', color: "var(--green-500)", bg: '#10B981/10', icon: CheckCircle2 },
+    pending: { label: 'قيد الانتظار', color: "var(--yellow-500)", bg: '#F59E0B/10', icon: Clock },
+    active: { label: 'نشط', color: "var(--green-500)", bg: '#10B981/10', icon: CheckCircle2 },
   };
   
   const config = statusConfig[status];

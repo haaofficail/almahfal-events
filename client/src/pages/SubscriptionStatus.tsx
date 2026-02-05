@@ -21,7 +21,7 @@ export default function SubscriptionStatus() {
     return (
       <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 flex items-center justify-center" dir="rtl">
         <div className="text-center">
-          <Loader2 className="w-12 h-12 animate-spin text-[#8B1538] mx-auto mb-4" />
+          <Loader2 className="w-12 h-12 animate-spin text-[var(--mahfal-primary)] mx-auto mb-4" />
           <p className="text-gray-600">جاري التحميل...</p>
         </div>
       </div>
@@ -180,10 +180,10 @@ export default function SubscriptionStatus() {
 
           {/* Upgrade CTA */}
           {(isTrial || isExpired) && (
-            <Card className="border-2 border-[#8B1538] bg-gradient-to-br from-[#8B1538]/5 to-[#8B1538]/10">
+            <Card className="border-2 border-[var(--mahfal-primary)] bg-gradient-to-br from-[var(--mahfal-primary)]/5 to-[var(--mahfal-primary)]/10">
               <CardContent className="pt-6">
                 <div className="flex items-center gap-6">
-                  <div className="w-16 h-16 rounded-full bg-[#8B1538] flex items-center justify-center flex-shrink-0">
+                  <div className="w-16 h-16 rounded-full bg-[var(--mahfal-primary)] flex items-center justify-center flex-shrink-0">
                     <TrendingUp className="w-8 h-8 text-white" />
                   </div>
                   <div className="flex-1">
@@ -199,7 +199,7 @@ export default function SubscriptionStatus() {
                   </div>
                   <Button 
                     size="lg" 
-                    className="bg-[#8B1538] hover:bg-[#6B0F2B] flex-shrink-0"
+                    className="bg-[var(--mahfal-primary)] hover:bg-[#6B0F2B] flex-shrink-0"
                     onClick={() => {
                       // TODO: Redirect to pricing/upgrade page
                       alert("سيتم إضافة صفحة الترقية قريباً");

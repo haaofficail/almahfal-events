@@ -74,19 +74,19 @@ export default function Dashboard() {
       <div className="min-h-screen bg-gradient-to-br from-[#FDF8F3] to-[#F5EDE4] flex items-center justify-center" dir="rtl">
         <Card className="max-w-md w-full mx-4 shadow-xl border-0">
           <CardContent className="p-12 text-center">
-            <div className="w-20 h-20 bg-[#8B1538]/10 rounded-full flex items-center justify-center mx-auto mb-6">
-              <User className="w-10 h-10 text-[#8B1538]" />
+            <div className="w-20 h-20 bg-[var(--mahfal-primary)]/10 rounded-full flex items-center justify-center mx-auto mb-6">
+              <User className="w-10 h-10 text-[var(--mahfal-primary)]" />
             </div>
             <h2 className="text-2xl font-bold text-[#1A1A1A] mb-2">مرحباً بك في محفل</h2>
             <p className="text-gray-600 mb-6">يجب تسجيل الدخول للوصول للوحة التحكم</p>
             <Link href="/auth/login">
-              <Button className="w-full bg-[#8B1538] hover:bg-[#6B0F2B] text-white py-6 text-lg">
+              <Button className="w-full bg-[var(--mahfal-primary)] hover:bg-[#6B0F2B] text-white py-6 text-lg">
                 تسجيل الدخول
               </Button>
             </Link>
             <p className="text-sm text-gray-500 mt-4">
               ليس لديك حساب؟{" "}
-              <Link href="/auth/register" className="text-[#8B1538] font-medium hover:underline">
+              <Link href="/auth/register" className="text-[var(--mahfal-primary)] font-medium hover:underline">
                 سجل الآن
               </Link>
             </p>
@@ -115,7 +115,7 @@ export default function Dashboard() {
             <p className="text-sm text-gray-500">مرحباً، {user.name}</p>
           </div>
           <Link href="/customer/profile">
-            <div className="w-10 h-10 rounded-full bg-[#8B1538] flex items-center justify-center text-white font-bold cursor-pointer">
+            <div className="w-10 h-10 rounded-full bg-[var(--mahfal-primary)] flex items-center justify-center text-white font-bold cursor-pointer">
               {user.name?.charAt(0) || 'م'}
             </div>
           </Link>
@@ -167,10 +167,10 @@ export default function Dashboard() {
           <Card className="bg-white border-0 shadow-sm hover:shadow-md transition-shadow">
             <CardContent className="p-5">
               <div className="flex items-center justify-between mb-3">
-                <div className="w-12 h-12 bg-[#8B1538]/10 rounded-xl flex items-center justify-center">
-                  <Wallet className="w-6 h-6 text-[#8B1538]" />
+                <div className="w-12 h-12 bg-[var(--mahfal-primary)]/10 rounded-xl flex items-center justify-center">
+                  <Wallet className="w-6 h-6 text-[var(--mahfal-primary)]" />
                 </div>
-                <span className="text-xs text-[#8B1538] bg-[#8B1538]/10 px-2 py-1 rounded-full">المدفوعات</span>
+                <span className="text-xs text-[var(--mahfal-primary)] bg-[var(--mahfal-primary)]/10 px-2 py-1 rounded-full">المدفوعات</span>
               </div>
               <p className="text-2xl font-bold text-[#1A1A1A]">{totalSpent.toLocaleString()}</p>
               <p className="text-sm text-gray-500">ر.س</p>
@@ -184,9 +184,9 @@ export default function Dashboard() {
             <h3 className="font-bold text-[#1A1A1A] mb-4">إجراءات سريعة</h3>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
               <Link href="/services">
-                <div className="flex flex-col items-center gap-2 p-4 bg-[#8B1538]/5 rounded-xl hover:bg-[#8B1538]/10 transition-colors cursor-pointer">
-                  <div className="w-12 h-12 bg-[#8B1538]/10 rounded-xl flex items-center justify-center">
-                    <Package className="w-6 h-6 text-[#8B1538]" />
+                <div className="flex flex-col items-center gap-2 p-4 bg-[var(--mahfal-primary)]/5 rounded-xl hover:bg-[var(--mahfal-primary)]/10 transition-colors cursor-pointer">
+                  <div className="w-12 h-12 bg-[var(--mahfal-primary)]/10 rounded-xl flex items-center justify-center">
+                    <Package className="w-6 h-6 text-[var(--mahfal-primary)]" />
                   </div>
                   <span className="text-sm font-medium text-[#1A1A1A]">تصفح الخدمات</span>
                 </div>
@@ -224,14 +224,14 @@ export default function Dashboard() {
           <TabsList className="bg-white p-1 rounded-xl shadow-sm w-full max-w-md">
             <TabsTrigger 
               value="bookings" 
-              className="flex-1 data-[state=active]:bg-[#8B1538] data-[state=active]:text-white rounded-lg py-3"
+              className="flex-1 data-[state=active]:bg-[var(--mahfal-primary)] data-[state=active]:text-white rounded-lg py-3"
             >
               <Calendar className="w-4 h-4 ml-2" />
               حجوزاتي
             </TabsTrigger>
             <TabsTrigger 
               value="notifications"
-              className="flex-1 data-[state=active]:bg-[#8B1538] data-[state=active]:text-white rounded-lg py-3"
+              className="flex-1 data-[state=active]:bg-[var(--mahfal-primary)] data-[state=active]:text-white rounded-lg py-3"
             >
               <Bell className="w-4 h-4 ml-2" />
               الإشعارات ({unreadNotifications})
@@ -249,7 +249,7 @@ export default function Dashboard() {
                   <h3 className="text-lg font-bold text-[#1A1A1A] mb-2">لا توجد حجوزات</h3>
                   <p className="text-gray-500 mb-4">ابدأ بتصفح الخدمات واحجز مناسبتك الأولى</p>
                   <Link href="/services">
-                    <Button className="bg-[#8B1538] hover:bg-[#6B0F2B]">
+                    <Button className="bg-[var(--mahfal-primary)] hover:bg-[#6B0F2B]">
                       تصفح الخدمات
                     </Button>
                   </Link>
@@ -277,7 +277,7 @@ export default function Dashboard() {
                              booking.status === 'completed' ? 'مكتمل' :
                              booking.status === 'cancelled' ? 'ملغي' : booking.status}
                           </span>
-                          <span className="text-sm font-bold text-[#8B1538]">
+                          <span className="text-sm font-bold text-[var(--mahfal-primary)]">
                             {Number(booking.totalPrice).toLocaleString()} ر.س
                           </span>
                         </div>
@@ -342,11 +342,11 @@ export default function Dashboard() {
               </Card>
             ) : (
               notifications.slice(0, 5).map((notification: any) => (
-                <Card key={notification.id} className={`bg-white border-0 shadow-sm ${!notification.isRead ? 'border-r-4 border-r-[#8B1538]' : ''}`}>
+                <Card key={notification.id} className={`bg-white border-0 shadow-sm ${!notification.isRead ? 'border-r-4 border-r-[var(--mahfal-primary)]' : ''}`}>
                   <CardContent className="p-4">
                     <div className="flex items-start gap-3">
-                      <div className={`w-10 h-10 rounded-full flex items-center justify-center ${!notification.isRead ? 'bg-[#8B1538]/10' : 'bg-gray-100'}`}>
-                        <Bell className={`w-5 h-5 ${!notification.isRead ? 'text-[#8B1538]' : 'text-gray-400'}`} />
+                      <div className={`w-10 h-10 rounded-full flex items-center justify-center ${!notification.isRead ? 'bg-[var(--mahfal-primary)]/10' : 'bg-gray-100'}`}>
+                        <Bell className={`w-5 h-5 ${!notification.isRead ? 'text-[var(--mahfal-primary)]' : 'text-gray-400'}`} />
                       </div>
                       <div className="flex-1">
                         <h4 className="font-medium text-[#1A1A1A]">{notification.title}</h4>

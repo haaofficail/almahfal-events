@@ -299,7 +299,7 @@ export default function BookingNew() {
   return (
     <div className="min-h-screen bg-background pb-32 lg:pb-8">
       {/* Header */}
-      <header className="bg-[#8B1538] text-white shadow-lg">
+      <header className="bg-[var(--mahfal-primary)] text-white shadow-lg">
         <div className="container py-4">
           <Link href={`/service/${service.id}`}>
             <Button variant="ghost" className="text-white hover:bg-white/10">
@@ -322,13 +322,13 @@ export default function BookingNew() {
               <Card className="border-0 shadow-lg">
                 <CardHeader className="pb-4">
                   <CardTitle className="flex items-center gap-2">
-                    <Sparkles className="w-5 h-5 text-[#8B1538]" />
+                    <Sparkles className="w-5 h-5 text-[var(--mahfal-primary)]" />
                     تفاصيل الخدمة
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="flex gap-4">
-                    <div className="w-28 h-28 bg-gradient-to-br from-[#8B1538]/20 to-[#8B1538]/5 rounded-xl flex-shrink-0 overflow-hidden">
+                    <div className="w-28 h-28 bg-gradient-to-br from-[var(--mahfal-primary)]/20 to-[var(--mahfal-primary)]/5 rounded-xl flex-shrink-0 overflow-hidden">
                       {service.images && service.images[0]?.imageUrl ? (
                         <img 
                           src={service.images[0].imageUrl} 
@@ -337,7 +337,7 @@ export default function BookingNew() {
                         />
                       ) : (
                         <div className="w-full h-full flex items-center justify-center">
-                          <Sparkles className="w-10 h-10 text-[#8B1538]/40" />
+                          <Sparkles className="w-10 h-10 text-[var(--mahfal-primary)]/40" />
                         </div>
                       )}
                     </div>
@@ -346,7 +346,7 @@ export default function BookingNew() {
                       <p className="text-muted-foreground text-sm line-clamp-2 mb-3">
                         {service.description}
                       </p>
-                      <p className="text-2xl font-bold text-[#8B1538]">
+                      <p className="text-2xl font-bold text-[var(--mahfal-primary)]">
                         {toArabicNumber(Number(service.pricePerDay))} ر.س / يوم
                       </p>
                     </div>
@@ -358,7 +358,7 @@ export default function BookingNew() {
               <Card className="border-0 shadow-lg">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
-                    <CalendarIcon className="w-5 h-5 text-[#8B1538]" />
+                    <CalendarIcon className="w-5 h-5 text-[var(--mahfal-primary)]" />
                     اختر التواريخ
                   </CardTitle>
                   <CardDescription>
@@ -466,7 +466,7 @@ export default function BookingNew() {
                 <Card className="border-0 shadow-lg">
                   <CardHeader>
                     <CardTitle className="flex items-center gap-2">
-                      <User className="w-5 h-5 text-[#8B1538]" />
+                      <User className="w-5 h-5 text-[var(--mahfal-primary)]" />
                       اختر مقدم الخدمة
                     </CardTitle>
                     <CardDescription>
@@ -483,17 +483,17 @@ export default function BookingNew() {
                             onClick={() => setSelectedProviderId(isSelected ? undefined : provider.id)}
                             className={`
                               p-4 rounded-xl border-2 text-right transition-all relative overflow-hidden
-                              ${isSelected ? 'border-[#8B1538] bg-[#8B1538]/5' : 'border-gray-200 hover:border-gray-300'}
+                              ${isSelected ? 'border-[var(--mahfal-primary)] bg-[var(--mahfal-primary)]/5' : 'border-gray-200 hover:border-gray-300'}
                             `}
                           >
                             <div 
                               className="absolute top-0 left-0 right-0 h-1"
-                              style={{ backgroundColor: provider.color || '#8B5CF6' }}
+                              style={{ backgroundColor: provider.color || "var(--souq-primary-light)" }}
                             />
                             <div className="flex items-center gap-3 mb-2">
                               <div 
                                 className="w-12 h-12 rounded-full flex items-center justify-center text-white font-bold text-lg"
-                                style={{ backgroundColor: provider.color || '#8B5CF6' }}
+                                style={{ backgroundColor: provider.color || "var(--souq-primary-light)" }}
                               >
                                 {provider.name?.charAt(0)}
                               </div>
@@ -516,7 +516,7 @@ export default function BookingNew() {
                               </div>
                             )}
                             {isSelected && (
-                              <div className="absolute top-2 left-2 w-6 h-6 rounded-full bg-[#8B1538] flex items-center justify-center">
+                              <div className="absolute top-2 left-2 w-6 h-6 rounded-full bg-[var(--mahfal-primary)] flex items-center justify-center">
                                 <CheckCircle className="w-4 h-4 text-white" />
                               </div>
                             )}
@@ -540,7 +540,7 @@ export default function BookingNew() {
               <Card className="border-0 shadow-lg">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
-                    <CalendarDays className="w-5 h-5 text-[#8B1538]" />
+                    <CalendarDays className="w-5 h-5 text-[var(--mahfal-primary)]" />
                     ربط بمناسبة (اختياري)
                   </CardTitle>
                   <CardDescription>
@@ -554,7 +554,7 @@ export default function BookingNew() {
                       id="linkToEvent"
                       checked={linkToEvent}
                       onChange={(e) => setLinkToEvent(e.target.checked)}
-                      className="w-5 h-5 rounded border-gray-300 text-[#8B1538] focus:ring-[#8B1538]"
+                      className="w-5 h-5 rounded border-gray-300 text-[var(--mahfal-primary)] focus:ring-[var(--mahfal-primary)]"
                     />
                     <Label htmlFor="linkToEvent" className="cursor-pointer">
                       ربط هذا الحجز بمناسبة
@@ -618,7 +618,7 @@ export default function BookingNew() {
                 <Card className="border-0 shadow-lg">
                   <CardHeader>
                     <CardTitle className="flex items-center gap-2">
-                      <User className="w-5 h-5 text-[#8B1538]" />
+                      <User className="w-5 h-5 text-[var(--mahfal-primary)]" />
                       معلومات إضافية مطلوبة
                     </CardTitle>
                     <CardDescription>يرجى الإجابة على الأسئلة التالية لإتمام الحجز</CardDescription>
@@ -718,7 +718,7 @@ export default function BookingNew() {
                       {addons.map((addon: any) => (
                         <div
                           key={addon.id}
-                          className="flex items-center justify-between p-4 border-2 rounded-xl hover:border-[#8B1538]/30 transition-colors"
+                          className="flex items-center justify-between p-4 border-2 rounded-xl hover:border-[var(--mahfal-primary)]/30 transition-colors"
                         >
                           <div className="flex-1">
                             <p className="font-medium">{addon.nameAr}</p>
@@ -727,7 +727,7 @@ export default function BookingNew() {
                                 {addon.description}
                               </p>
                             )}
-                            <p className="text-sm font-bold text-[#8B1538] mt-2">
+                            <p className="text-sm font-bold text-[var(--mahfal-primary)] mt-2">
                               {toArabicNumber(Number(addon.price))} ر.س
                             </p>
                           </div>
@@ -794,7 +794,7 @@ export default function BookingNew() {
             {/* ملخص الحجز - للشاشات الكبيرة */}
             <div className="lg:col-span-1 hidden lg:block">
               <Card className="sticky top-4 border-0 shadow-xl">
-                <CardHeader className="bg-gradient-to-r from-[#8B1538] to-[#6B1028] text-white rounded-t-xl">
+                <CardHeader className="bg-gradient-to-r from-[var(--mahfal-primary)] to-[#6B1028] text-white rounded-t-xl">
                   <CardTitle className="text-white">ملخص الحجز</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4 pt-6">
@@ -896,7 +896,7 @@ export default function BookingNew() {
                                 disabled={isValidatingCoupon || !couponCode.trim()}
                               >
                                 {isValidatingCoupon ? (
-                                  <div className="animate-spin w-4 h-4 border-2 border-[#8B1538] border-t-transparent rounded-full" />
+                                  <div className="animate-spin w-4 h-4 border-2 border-[var(--mahfal-primary)] border-t-transparent rounded-full" />
                                 ) : (
                                   <Tag className="w-4 h-4" />
                                 )}
@@ -935,14 +935,14 @@ export default function BookingNew() {
                         <div className="flex justify-between items-baseline">
                           <span className="font-semibold text-lg">المجموع</span>
                           <div className="text-left">
-                            <span className="text-3xl font-bold text-[#8B1538]">{toArabicNumber(total)}</span>
+                            <span className="text-3xl font-bold text-[var(--mahfal-primary)]">{toArabicNumber(total)}</span>
                             <span className="text-sm text-muted-foreground mr-1">ر.س</span>
                           </div>
                         </div>
                       </div>
 
                       <Button
-                        className="w-full h-14 text-lg bg-[#8B1538] hover:bg-[#6B1028]"
+                        className="w-full h-14 text-lg bg-[var(--mahfal-primary)] hover:bg-[#6B1028]"
                         size="lg"
                         onClick={handleSubmit}
                         disabled={!canBook}
@@ -1002,12 +1002,12 @@ export default function BookingNew() {
               <div className="flex items-center gap-4">
                 <div className="flex-1">
                   <p className="text-xs text-muted-foreground">المجموع</p>
-                  <p className="text-2xl font-bold text-[#8B1538]">
+                  <p className="text-2xl font-bold text-[var(--mahfal-primary)]">
                     {toArabicNumber(total)} <span className="text-sm font-normal">ر.س</span>
                   </p>
                 </div>
                 <Button
-                  className="flex-1 h-14 text-lg bg-[#8B1538] hover:bg-[#6B1028]"
+                  className="flex-1 h-14 text-lg bg-[var(--mahfal-primary)] hover:bg-[#6B1028]"
                   size="lg"
                   onClick={handleSubmit}
                   disabled={!canBook}
@@ -1032,7 +1032,7 @@ export default function BookingNew() {
                 <p className="font-medium">اختر التواريخ</p>
                 <p className="text-sm text-muted-foreground">حدد تاريخ البداية والنهاية للمتابعة</p>
               </div>
-              <div className="flex items-center gap-2 text-[#8B1538]">
+              <div className="flex items-center gap-2 text-[var(--mahfal-primary)]">
                 <CalendarIcon className="w-6 h-6" />
                 <span className="text-lg font-bold">{toArabicNumber(Number(service.pricePerDay))} ر.س/يوم</span>
               </div>

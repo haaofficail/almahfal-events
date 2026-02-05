@@ -25,7 +25,7 @@ export async function generateBookingQRCode(bookingUrl: string): Promise<string>
       margin: 2,
       color: {
         dark: '#1a5632', // اللون الأخضر السعودي
-        light: '#FFFFFF',
+        light: "var(--white)",
       },
     });
     return qrCodeDataUrl;
@@ -71,14 +71,14 @@ function createBookingConfirmationEmailHTML(booking: BookingDetails, qrCodeDataU
     .container {
       max-width: 600px;
       margin: 20px auto;
-      background-color: #ffffff;
+      background-color: var(--white);
       border-radius: 12px;
       overflow: hidden;
       box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     }
     .header {
       background: linear-gradient(135deg, #1a5632 0%, #2d7a4d 100%);
-      color: #ffffff;
+      color: var(--white);
       padding: 40px 20px;
       text-align: center;
     }
@@ -128,7 +128,7 @@ function createBookingConfirmationEmailHTML(booking: BookingDetails, qrCodeDataU
     }
     .total-price {
       background-color: #1a5632;
-      color: #ffffff;
+      color: var(--white);
       padding: 20px;
       border-radius: 8px;
       text-align: center;
@@ -161,7 +161,7 @@ function createBookingConfirmationEmailHTML(booking: BookingDetails, qrCodeDataU
     .button {
       display: inline-block;
       background-color: #c9a961;
-      color: #ffffff;
+      color: var(--white);
       text-decoration: none;
       padding: 15px 40px;
       border-radius: 8px;

@@ -359,7 +359,7 @@ export default function VendorDashboardNasaq() {
                 <Link href="/vendor/bookings">
                   <span 
                     className="text-sm font-medium px-3 py-1.5 rounded-lg transition-all hover:shadow-sm"
-                    style={{ background: 'linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(99, 102, 241, 0.1) 100%)', color: '#8B5CF6' }}
+                    style={{ background: 'linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(99, 102, 241, 0.1) 100%)', color: "var(--souq-primary-light)" }}
                   >
                     عرض الكل
                   </span>

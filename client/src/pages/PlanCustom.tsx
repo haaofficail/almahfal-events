@@ -148,7 +148,7 @@ export default function PlanCustom() {
                 رجوع
               </button>
             </Link>
-            <span className="text-sm font-bold text-[#8B1538]">تصميم مخصص</span>
+            <span className="text-sm font-bold text-[var(--mahfal-primary)]">تصميم مخصص</span>
             <div className="w-16" />
           </div>
         </div>
@@ -167,7 +167,7 @@ export default function PlanCustom() {
         {/* معلومات المناسبة الأساسية */}
         <div className="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm mb-6">
           <h2 className="font-bold text-gray-900 mb-4 flex items-center gap-2">
-            <Calendar className="w-5 h-5 text-[#8B1538]" />
+            <Calendar className="w-5 h-5 text-[var(--mahfal-primary)]" />
             معلومات المناسبة
           </h2>
           
@@ -210,7 +210,7 @@ export default function PlanCustom() {
         {/* المهام المقترحة - التصميم الموحد */}
         <div className="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm mb-6">
           <h2 className="font-bold text-gray-900 mb-4 flex items-center gap-2">
-            <ListTodo className="w-5 h-5 text-[#8B1538]" />
+            <ListTodo className="w-5 h-5 text-[var(--mahfal-primary)]" />
             اختر المهام المطلوبة
           </h2>
           
@@ -237,8 +237,8 @@ export default function PlanCustom() {
                           disabled={isAdded}
                           className={`px-3 py-1.5 rounded-full text-xs transition-all ${
                             isAdded
-                              ? "bg-[#8B1538] text-white cursor-default"
-                              : "bg-white text-gray-600 hover:bg-[#8B1538]/10 hover:text-[#8B1538] border border-gray-200"
+                              ? "bg-[var(--mahfal-primary)] text-white cursor-default"
+                              : "bg-white text-gray-600 hover:bg-[var(--mahfal-primary)]/10 hover:text-[var(--mahfal-primary)] border border-gray-200"
                           }`}
                         >
                           {isAdded ? "✓" : "+"} {taskName}
@@ -282,7 +282,7 @@ export default function PlanCustom() {
         {/* إضافة مهمة مخصصة */}
         <div className="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm mb-6">
           <h2 className="font-bold text-gray-900 mb-4 flex items-center gap-2">
-            <Plus className="w-5 h-5 text-[#8B1538]" />
+            <Plus className="w-5 h-5 text-[var(--mahfal-primary)]" />
             إضافة مهمة مخصصة
           </h2>
           
@@ -329,7 +329,7 @@ export default function PlanCustom() {
           <div className="flex items-center justify-between mb-3">
             <div>
               <p className="text-xs text-gray-500">التكلفة التقديرية</p>
-              <p className="text-xl font-bold text-[#8B1538]">{totalCost.toLocaleString('ar-SA')} ر.س</p>
+              <p className="text-xl font-bold text-[var(--mahfal-primary)]">{totalCost.toLocaleString('ar-SA')} ر.س</p>
             </div>
             <div className="text-left">
               <p className="text-xs text-gray-500">المهام المضافة</p>
@@ -339,7 +339,7 @@ export default function PlanCustom() {
           <Button
             onClick={handleCreateEvent}
             disabled={!eventName || tasks.length === 0}
-            className="w-full h-12 rounded-xl bg-gradient-to-r from-[#8B1538] to-[#6B102B] hover:from-[#7A1230] hover:to-[#5A0E25] text-white font-bold"
+            className="w-full h-12 rounded-xl bg-gradient-to-r from-[var(--mahfal-primary)] to-[#6B102B] hover:from-[var(--mahfal-primary-dark)] hover:to-[#5A0E25] text-white font-bold"
           >
             متابعة التخطيط
           </Button>

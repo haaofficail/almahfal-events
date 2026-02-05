@@ -43,11 +43,11 @@ interface NasaqLayoutProps {
 
 const nasaqColors = {
   // الألوان الأساسية من الشعار
-  violet: "#8B5CF6",
+  violet: "var(--souq-primary-light)",
   indigo: "#6366F1",
-  violetDark: "#7C3AED",
+  violetDark: "var(--souq-primary)",
   indigoDark: "#4F46E5",
-  violetLight: "#A78BFA",
+  violetLight: "var(--souq-accent)",
   indigoLight: "#818CF8",
   
   // التدرجات الرسمية
@@ -60,7 +60,7 @@ const nasaqColors = {
   bgWarm: "#FAFAF9",
   bgViolet: "#FAF5FF",
   bgIndigo: "#EEF2FF",
-  card: "#FFFFFF",
+  card: "var(--white)",
   
   // الحدود
   border: "rgba(139, 92, 246, 0.06)",
@@ -80,10 +80,10 @@ const nasaqColors = {
   shadowGlow: "0 4px 16px rgba(139, 92, 246, 0.25)",
   
   // التوافق مع الأسماء القديمة
-  primary: "#8B5CF6",
+  primary: "var(--souq-primary-light)",
   primaryDark: "#4F46E5",
-  secondary: "#64748b",
-  accent: "#7C3AED",
+  secondary: "var(--gray-500)",
+  accent: "var(--souq-primary)",
   background: "#FAFAF9",
   text: "#1C1917",
   textLight: "#A8A29E",

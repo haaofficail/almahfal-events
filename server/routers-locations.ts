@@ -134,7 +134,7 @@ export const eventShareRouter = router({
             eventId: input.eventId,
             shareSlug,
             coverImage: input.coverImage,
-            themeColor: input.themeColor || '#8B1538',
+            themeColor: input.themeColor || "var(--mahfal-primary)",
             isPublic: input.isPublic ?? false,
             showCountdown: input.showCountdown ?? true,
             showLocation: input.showLocation ?? true,

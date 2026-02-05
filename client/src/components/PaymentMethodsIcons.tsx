@@ -74,7 +74,7 @@ export function PaymentMethodsIcons({
           className={cn(iconSize, "w-auto")}
           aria-label="Apple Pay"
         >
-          <rect width="40" height="26" rx="3" fill="#000000"/>
+          <rect width="40" height="26" rx="3" fill="var(--black)"/>
           <g fill="white" transform="translate(6, 6)">
             <path d="M6.5 2.5c-.4.5-1 .8-1.5.8-.1-.6.2-1.2.5-1.6.4-.5 1-.8 1.5-.8.1.6-.1 1.1-.5 1.6zm.5.8c-.8 0-1.6.5-2 .5-.4 0-1.1-.5-1.8-.5-.9 0-1.8.5-2.2 1.4-.9 1.6-.2 4 .7 5.3.5.7 1 1.4 1.7 1.4.7 0 .9-.5 1.8-.5.8 0 1.1.5 1.8.5.7 0 1.2-.7 1.6-1.3.5-.7.8-1.4.8-1.5-.1 0-1.5-.5-1.5-2.2 0-1.4 1.1-2 1.2-2.1-.7-1-1.8-1-2.1-1z"/>
             <text x="14" y="11" fontSize="7" fontWeight="500" fontFamily="Arial, sans-serif">Pay</text>
@@ -118,7 +118,7 @@ export function PaymentMethodsInline({ className }: { className?: string }) {
       </svg>
       
       <svg viewBox="0 0 28 18" className="h-3.5 w-auto">
-        <rect width="28" height="18" rx="2" fill="#000"/>
+        <rect width="28" height="18" rx="2" fill="var(--black)"/>
         <text x="14" y="12" textAnchor="middle" fill="white" fontSize="5" fontFamily="Arial"> Pay</text>
       </svg>
     </div>

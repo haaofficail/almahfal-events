@@ -14,42 +14,42 @@ export const nasaqTheme: ThemeConfig = {
   
   colors: {
     // Primary - بنفسجي نسق (gradient من وردي إلى بنفسجي)
-    primary: '#8B5CF6', // violet-500
-    primaryForeground: '#FFFFFF',
+    primary: "var(--souq-primary-light)", // violet-500
+    primaryForeground: "var(--white)",
     
     // Secondary - وردي فاتح
     secondary: '#F3E8FF', // violet-100
     secondaryForeground: '#1A1A1A',
     
     // Accent - بنفسجي فاتح
-    accent: '#A78BFA', // violet-400
-    accentForeground: '#FFFFFF',
+    accent: "var(--souq-accent)", // violet-400
+    accentForeground: "var(--white)",
     
     // Background
-    background: '#FFFFFF',
+    background: "var(--white)",
     foreground: '#1A1A1A',
     
     // Card
-    card: '#FFFFFF',
+    card: "var(--white)",
     cardForeground: '#1A1A1A',
     
     // Muted
-    muted: '#F9FAFB',
-    mutedForeground: '#6B7280',
+    muted: "var(--gray-50)",
+    mutedForeground: "var(--gray-500)",
     
     // Border & Input
-    border: '#E5E7EB',
-    input: '#E5E7EB',
-    ring: '#8B5CF6',
+    border: "var(--gray-200)",
+    input: "var(--gray-200)",
+    ring: "var(--souq-primary-light)",
     
     // Destructive
-    destructive: '#EF4444',
-    destructiveForeground: '#FFFFFF',
+    destructive: "var(--red-500)",
+    destructiveForeground: "var(--white)",
     
     // Brand Colors - بنفسجي أنيق مريح للعين
-    brand: '#8B5CF6', // violet-500
+    brand: "var(--souq-primary-light)", // violet-500
     brandLight: '#C4B5FD', // violet-300
-    brandDark: '#6D28D9', // violet-700
+    brandDark: "var(--souq-primary-dark)", // violet-700
   },
   
   logo: 'https://cdn.manus.space/kBCvBLwrmgRxGkYCpoLDrE/nasaq-logo-official-8e4e9c1e.png',

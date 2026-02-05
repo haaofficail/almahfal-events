@@ -21,7 +21,7 @@ const notificationColors: Record<string, string> = {
   payment: "bg-green-100 text-green-600",
   message: "bg-purple-100 text-purple-600",
   review: "bg-yellow-100 text-yellow-600",
-  facility: "bg-[#8B1538]/10 text-[#8B1538]",
+  facility: "bg-[var(--mahfal-primary)]/10 text-[var(--mahfal-primary)]",
   system: "bg-gray-100 text-gray-600",
 };
 
@@ -74,11 +74,11 @@ export default function Notifications() {
     return (
       <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center p-4">
         <div className="text-center">
-          <Bell className="w-16 h-16 text-[#8B1538]/30 mx-auto mb-4" />
+          <Bell className="w-16 h-16 text-[var(--mahfal-primary)]/30 mx-auto mb-4" />
           <h2 className="text-xl font-bold text-[#1A1A1A] mb-2">سجل دخولك</h2>
           <p className="text-[#666] mb-4">لعرض الإشعارات الخاصة بك</p>
           <Link href="/">
-            <Button className="bg-[#8B1538] hover:bg-[#6D1029]">
+            <Button className="bg-[var(--mahfal-primary)] hover:bg-[#6D1029]">
               العودة للرئيسية
             </Button>
           </Link>
@@ -94,7 +94,7 @@ export default function Notifications() {
         <div className="px-5 py-4">
           <div className="flex items-center justify-between">
             <Link href="/">
-              <button className="flex items-center gap-2 text-[#666] hover:text-[#8B1538] transition-colors">
+              <button className="flex items-center gap-2 text-[#666] hover:text-[var(--mahfal-primary)] transition-colors">
                 <ArrowRight className="w-5 h-5" />
                 <span>رجوع</span>
               </button>
@@ -111,7 +111,7 @@ export default function Notifications() {
           <Button
             variant="ghost"
             size="sm"
-            className="text-[#8B1538] hover:bg-[#8B1538]/10"
+            className="text-[var(--mahfal-primary)] hover:bg-[var(--mahfal-primary)]/10"
             onClick={() => markAllAsRead.mutate()}
             disabled={markAllAsRead.isPending}
           >
@@ -148,7 +148,7 @@ export default function Notifications() {
                   key={notification.id}
                   className={`
                     bg-white rounded-2xl p-4 shadow-sm transition-all
-                    ${!notification.isRead ? 'ring-2 ring-[#8B1538]/20' : ''}
+                    ${!notification.isRead ? 'ring-2 ring-[var(--mahfal-primary)]/20' : ''}
                   `}
                 >
                   <div className="flex gap-3">
@@ -175,7 +175,7 @@ export default function Notifications() {
                               className="p-2 hover:bg-gray-100 rounded-full transition-colors"
                               title="تعليم كمقروء"
                             >
-                              <Check className="w-4 h-4 text-[#8B1538]" />
+                              <Check className="w-4 h-4 text-[var(--mahfal-primary)]" />
                             </button>
                           )}
                           <button
@@ -192,7 +192,7 @@ export default function Notifications() {
                   
                   {/* نقطة غير مقروء */}
                   {!notification.isRead && (
-                    <div className="absolute top-4 left-4 w-2 h-2 bg-[#8B1538] rounded-full" />
+                    <div className="absolute top-4 left-4 w-2 h-2 bg-[var(--mahfal-primary)] rounded-full" />
                   )}
                 </div>
               );
@@ -200,8 +200,8 @@ export default function Notifications() {
           </div>
         ) : (
           <div className="text-center py-16">
-            <div className="w-20 h-20 rounded-full bg-[#8B1538]/10 flex items-center justify-center mx-auto mb-4">
-              <Bell className="w-10 h-10 text-[#8B1538]/50" />
+            <div className="w-20 h-20 rounded-full bg-[var(--mahfal-primary)]/10 flex items-center justify-center mx-auto mb-4">
+              <Bell className="w-10 h-10 text-[var(--mahfal-primary)]/50" />
             </div>
             <h3 className="text-lg font-bold text-[#1A1A1A] mb-2">لا توجد إشعارات</h3>
             <p className="text-[#666]">ستظهر هنا الإشعارات الجديدة</p>

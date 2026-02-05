@@ -28,7 +28,7 @@ interface SmartBudgetPanelProps {
 
 // ألوان الفئات
 const categoryColors: Record<string, string> = {
-  venue: "#8B1538",
+  venue: "var(--mahfal-primary)",
   catering: "#D4A574",
   food: "#D4A574",
   drinks: "#8B7355",
@@ -187,10 +187,10 @@ export default function SmartBudgetPanel({
   return (
     <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
       {/* العنوان */}
-      <div className="p-4 border-b border-gray-100 bg-gradient-to-l from-[#8B1538]/5 to-transparent">
+      <div className="p-4 border-b border-gray-100 bg-gradient-to-l from-[var(--mahfal-primary)]/5 to-transparent">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="w-10 h-10 rounded-xl bg-[#8B1538] flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-[var(--mahfal-primary)] flex items-center justify-center">
               <Wallet className="w-5 h-5 text-white" />
             </div>
             <div>
@@ -217,7 +217,7 @@ export default function SmartBudgetPanel({
           {/* التكلفة */}
           <div className="text-center p-3 rounded-xl bg-gray-50">
             <span className="text-xs text-gray-500 block mb-1">التكلفة</span>
-            <span className="text-lg font-bold text-[#8B1538] block transition-all duration-300">
+            <span className="text-lg font-bold text-[var(--mahfal-primary)] block transition-all duration-300">
               {formatNumber(animatedCost)}
             </span>
             <span className="text-xs text-gray-400">ر.س</span>
@@ -270,12 +270,12 @@ export default function SmartBudgetPanel({
 
         {/* التكلفة للضيف */}
         {guestCount > 0 && (
-          <div className="flex items-center justify-between p-3 rounded-xl bg-[#8B1538]/5 mb-4">
+          <div className="flex items-center justify-between p-3 rounded-xl bg-[var(--mahfal-primary)]/5 mb-4">
             <div className="flex items-center gap-2">
-              <Users className="w-4 h-4 text-[#8B1538]" />
+              <Users className="w-4 h-4 text-[var(--mahfal-primary)]" />
               <span className="text-sm text-gray-700">التكلفة للضيف الواحد</span>
             </div>
-            <span className="text-sm font-bold text-[#8B1538]">
+            <span className="text-sm font-bold text-[var(--mahfal-primary)]">
               {formatNumber(Math.round(totalCost / guestCount))} ر.س
             </span>
           </div>
@@ -285,7 +285,7 @@ export default function SmartBudgetPanel({
         {smartRecommendations.length > 0 && (
           <div className="space-y-2 mb-4">
             <div className="flex items-center gap-2 mb-2">
-              <Zap className="w-4 h-4 text-[#8B1538]" />
+              <Zap className="w-4 h-4 text-[var(--mahfal-primary)]" />
               <span className="text-sm font-bold text-gray-700">توصيات ذكية</span>
             </div>
             {smartRecommendations.map((rec, index) => (
@@ -325,7 +325,7 @@ export default function SmartBudgetPanel({
         {showDetails && categoryCosts.length > 0 && (
           <div className="mt-4 pt-4 border-t border-gray-100">
             <h4 className="text-sm font-bold text-gray-700 mb-3 flex items-center gap-2">
-              <PieChart className="w-4 h-4 text-[#8B1538]" />
+              <PieChart className="w-4 h-4 text-[var(--mahfal-primary)]" />
               توزيع التكاليف حسب الفئة
             </h4>
             

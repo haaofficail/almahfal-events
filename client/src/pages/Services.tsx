@@ -63,7 +63,7 @@ export default function Services() {
                 <div className="w-10 h-10 rounded-full bg-[#F5F5F5] flex items-center justify-center">
                   <Bell className="w-5 h-5 text-[#666]" />
                 </div>
-                <span className="absolute -top-1 -right-1 w-5 h-5 bg-[#8B1538] rounded-full text-white text-xs flex items-center justify-center font-bold">
+                <span className="absolute -top-1 -right-1 w-5 h-5 bg-[var(--mahfal-primary)] rounded-full text-white text-xs flex items-center justify-center font-bold">
                   5
                 </span>
               </div>
@@ -76,46 +76,46 @@ export default function Services() {
           <div className="flex items-center justify-center gap-6">
             <Link href="/">
               <div className="flex flex-col items-center gap-1.5 group">
-                <div className="w-12 h-12 rounded-full bg-[#F5F5F5] flex items-center justify-center group-hover:bg-[#8B1538]/10 transition-colors">
-                  <Home className="w-5 h-5 text-[#666] group-hover:text-[#8B1538]" />
+                <div className="w-12 h-12 rounded-full bg-[#F5F5F5] flex items-center justify-center group-hover:bg-[var(--mahfal-primary)]/10 transition-colors">
+                  <Home className="w-5 h-5 text-[#666] group-hover:text-[var(--mahfal-primary)]" />
                 </div>
-                <span className="text-xs text-[#666] group-hover:text-[#8B1538]">الرئيسية</span>
+                <span className="text-xs text-[#666] group-hover:text-[var(--mahfal-primary)]">الرئيسية</span>
               </div>
             </Link>
             
             {/* السوق - الصفحة الحالية */}
             <div className="flex flex-col items-center gap-1.5">
-              <div className="w-12 h-12 rounded-full bg-[#8B1538]/10 flex items-center justify-center">
-                <ShoppingBag className="w-5 h-5 text-[#8B1538]" />
+              <div className="w-12 h-12 rounded-full bg-[var(--mahfal-primary)]/10 flex items-center justify-center">
+                <ShoppingBag className="w-5 h-5 text-[var(--mahfal-primary)]" />
               </div>
-              <span className="text-xs text-[#8B1538] font-medium">السوق</span>
+              <span className="text-xs text-[var(--mahfal-primary)] font-medium">السوق</span>
             </div>
             
             {/* زر إضافة مناسبة */}
             <Link href="/mahfal/plan">
               <div className="flex flex-col items-center gap-1.5">
-                <div className="w-14 h-14 rounded-full bg-[#8B1538] flex items-center justify-center shadow-lg shadow-[#8B1538]/30 hover:shadow-[#8B1538]/50 hover:scale-105 transition-all">
+                <div className="w-14 h-14 rounded-full bg-[var(--mahfal-primary)] flex items-center justify-center shadow-lg shadow-[var(--mahfal-primary)]/30 hover:shadow-[var(--mahfal-primary)]/50 hover:scale-105 transition-all">
                   <Plus className="w-7 h-7 text-white" />
                 </div>
-                <span className="text-xs text-[#8B1538] font-medium">جديد</span>
+                <span className="text-xs text-[var(--mahfal-primary)] font-medium">جديد</span>
               </div>
             </Link>
             
             <Link href="/mahfal/events">
               <div className="flex flex-col items-center gap-1.5 group">
-                <div className="w-12 h-12 rounded-full bg-[#F5F5F5] flex items-center justify-center group-hover:bg-[#8B1538]/10 transition-colors">
-                  <Sparkles className="w-5 h-5 text-[#666] group-hover:text-[#8B1538]" />
+                <div className="w-12 h-12 rounded-full bg-[#F5F5F5] flex items-center justify-center group-hover:bg-[var(--mahfal-primary)]/10 transition-colors">
+                  <Sparkles className="w-5 h-5 text-[#666] group-hover:text-[var(--mahfal-primary)]" />
                 </div>
-                <span className="text-xs text-[#666] group-hover:text-[#8B1538]">مناسباتي</span>
+                <span className="text-xs text-[#666] group-hover:text-[var(--mahfal-primary)]">مناسباتي</span>
               </div>
             </Link>
             
             <Link href="/dashboard">
               <div className="flex flex-col items-center gap-1.5 group">
-                <div className="w-12 h-12 rounded-full bg-[#F5F5F5] flex items-center justify-center group-hover:bg-[#8B1538]/10 transition-colors">
-                  <User className="w-5 h-5 text-[#666] group-hover:text-[#8B1538]" />
+                <div className="w-12 h-12 rounded-full bg-[#F5F5F5] flex items-center justify-center group-hover:bg-[var(--mahfal-primary)]/10 transition-colors">
+                  <User className="w-5 h-5 text-[#666] group-hover:text-[var(--mahfal-primary)]" />
                 </div>
-                <span className="text-xs text-[#666] group-hover:text-[#8B1538]">حسابي</span>
+                <span className="text-xs text-[#666] group-hover:text-[var(--mahfal-primary)]">حسابي</span>
               </div>
             </Link>
           </div>
@@ -149,7 +149,7 @@ export default function Services() {
               className={`
                 px-5 py-2.5 rounded-full text-sm font-medium whitespace-nowrap transition-all
                 ${categoryId === undefined 
-                  ? "bg-[#8B1538] text-white shadow-md" 
+                  ? "bg-[var(--mahfal-primary)] text-white shadow-md" 
                   : "bg-white text-[#666] shadow-sm hover:shadow-md"
                 }
               `}
@@ -163,7 +163,7 @@ export default function Services() {
                 className={`
                   px-5 py-2.5 rounded-full text-sm font-medium whitespace-nowrap transition-all
                   ${categoryId === category.id 
-                    ? "bg-[#8B1538] text-white shadow-md" 
+                    ? "bg-[var(--mahfal-primary)] text-white shadow-md" 
                     : "bg-white text-[#666] shadow-sm hover:shadow-md"
                   }
                 `}
@@ -189,7 +189,7 @@ export default function Services() {
 
         {isLoading ? (
           <div className="flex items-center justify-center py-20">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#8B1538]"></div>
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[var(--mahfal-primary)]"></div>
           </div>
         ) : services.length === 0 ? (
           <div className="text-center py-20">
@@ -230,7 +230,7 @@ export default function Services() {
                       
                       {/* الفئة */}
                       {categoryName && (
-                        <div className="absolute top-3 right-3 bg-[#8B1538]/90 backdrop-blur-sm text-white rounded-lg px-2.5 py-1 text-xs font-medium">
+                        <div className="absolute top-3 right-3 bg-[var(--mahfal-primary)]/90 backdrop-blur-sm text-white rounded-lg px-2.5 py-1 text-xs font-medium">
                           {categoryName}
                         </div>
                       )}
@@ -252,12 +252,12 @@ export default function Services() {
                       {/* السعر والزر */}
                       <div className="flex items-center justify-between">
                         <div className="flex items-baseline gap-1">
-                          <span className="text-2xl font-bold text-[#8B1538]">
+                          <span className="text-2xl font-bold text-[var(--mahfal-primary)]">
                             {Number(service.pricePerDay)?.toLocaleString('ar-SA')}
                           </span>
                           <span className="text-[#999] text-sm">ر.س</span>
                         </div>
-                        <Button size="sm" className="gap-1 rounded-lg bg-[#8B1538] hover:bg-[#6D102C]">
+                        <Button size="sm" className="gap-1 rounded-lg bg-[var(--mahfal-primary)] hover:bg-[#6D102C]">
                           التفاصيل
                           <ChevronLeft className="w-4 h-4" />
                         </Button>
@@ -288,7 +288,7 @@ export default function Services() {
                 <div className="flex flex-wrap gap-2">
                   <button
                     onClick={() => setCategoryId(undefined)}
-                    className={`px-3 py-1.5 rounded-full text-sm ${categoryId === undefined ? "bg-[#8B1538] text-white" : "bg-[#F5F5F5] text-[#666]"}`}
+                    className={`px-3 py-1.5 rounded-full text-sm ${categoryId === undefined ? "bg-[var(--mahfal-primary)] text-white" : "bg-[#F5F5F5] text-[#666]"}`}
                   >
                     الكل
                   </button>
@@ -296,7 +296,7 @@ export default function Services() {
                     <button
                       key={category.id}
                       onClick={() => setCategoryId(category.id)}
-                      className={`px-3 py-1.5 rounded-full text-sm ${categoryId === category.id ? "bg-[#8B1538] text-white" : "bg-[#F5F5F5] text-[#666]"}`}
+                      className={`px-3 py-1.5 rounded-full text-sm ${categoryId === category.id ? "bg-[var(--mahfal-primary)] text-white" : "bg-[#F5F5F5] text-[#666]"}`}
                     >
                       {category.nameAr}
                     </button>
@@ -304,7 +304,7 @@ export default function Services() {
                 </div>
               </div>
 
-              <Button className="w-full bg-[#8B1538] hover:bg-[#6D102C]" onClick={() => setShowFilters(false)}>
+              <Button className="w-full bg-[var(--mahfal-primary)] hover:bg-[#6D102C]" onClick={() => setShowFilters(false)}>
                 تطبيق
               </Button>
             </div>

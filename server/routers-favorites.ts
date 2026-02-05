@@ -163,7 +163,7 @@ export const calendarRouter = router({
         endDate: input.endDate ? new Date(input.endDate) : null,
         eventType: input.eventType,
         referenceId: input.referenceId,
-        color: input.color || '#8B1538',
+        color: input.color || "var(--mahfal-primary)",
         isAllDay: input.isAllDay,
         reminderBefore: input.reminderBefore,
       });

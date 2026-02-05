@@ -13,11 +13,11 @@ import { MarketplaceStatusCard } from "@/components/vendor/MarketplaceStatusCard
 // ألوان الهوية الرسمية لنسق - مطابقة لصفحة الهبوط
 const NASAQ_COLORS = {
   // الألوان الأساسية من الشعار
-  violet: "#8B5CF6",
+  violet: "var(--souq-primary-light)",
   indigo: "#6366F1",
-  violetDark: "#7C3AED",
+  violetDark: "var(--souq-primary)",
   indigoDark: "#4F46E5",
-  violetLight: "#A78BFA",
+  violetLight: "var(--souq-accent)",
   indigoLight: "#818CF8",
   
   // ألوان الخلفية
@@ -132,7 +132,7 @@ function StatCard({
     { 
       bg: "linear-gradient(135deg, #A78BFA15 0%, #818CF815 100%)", 
       iconBg: "linear-gradient(135deg, #A78BFA 0%, #818CF8 100%)",
-      accent: "#A78BFA"
+      accent: "var(--souq-accent)"
     },
     { 
       bg: "linear-gradient(135deg, #4facfe15 0%, #00f2fe15 100%)", 
@@ -142,7 +142,7 @@ function StatCard({
     { 
       bg: "linear-gradient(135deg, #10B98115 0%, #34D39915 100%)", 
       iconBg: "linear-gradient(135deg, #10B981 0%, #34D399 100%)",
-      accent: "#10B981"
+      accent: "var(--green-500)"
     },
   ];
   const gradient = gradients[gradientIndex % gradients.length];
@@ -197,7 +197,7 @@ function BookingCard({ booking }: { booking: any }) {
     return date.toLocaleDateString('ar-SA', { day: 'numeric', month: 'long' });
   };
   
-  const statusStyle = statusColors[booking.status] || { bg: '#f3f4f6', text: '#374151', gradient: '#f3f4f6' };
+  const statusStyle = statusColors[booking.status] || { bg: "var(--gray-100)", text: "var(--gray-700)", gradient: "var(--gray-100)" };
   
   return (
     <Link href={`/vendor/bookings/${booking.id}`}>
@@ -454,7 +454,7 @@ export default function VendorDashboard() {
             <Link href="/vendor/bookings">
               <span 
                 className="text-sm font-medium px-3 py-1 rounded-full"
-                style={{ background: 'linear-gradient(135deg, #8B5CF615 0%, #6366F115 100%)', color: '#8B5CF6' }}
+                style={{ background: 'linear-gradient(135deg, #8B5CF615 0%, #6366F115 100%)', color: "var(--souq-primary-light)" }}
               >
                 عرض الكل
               </span>

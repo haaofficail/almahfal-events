@@ -72,7 +72,7 @@ export default function MarketplaceServiceDetail() {
                       key={idx}
                       onClick={() => setSelectedImage(idx)}
                       className={`flex-shrink-0 w-24 h-24 rounded-lg overflow-hidden border-2 transition-all ${
-                        selectedImage === idx ? "border-[#8B1538]" : "border-gray-200"
+                        selectedImage === idx ? "border-[var(--mahfal-primary)]" : "border-gray-200"
                       }`}
                     >
                       <img src={img} alt="" className="w-full h-full object-cover" />
@@ -120,25 +120,25 @@ export default function MarketplaceServiceDetail() {
               
               <div className="space-y-4 mb-6">
                 <div className="flex items-center gap-3 text-gray-700">
-                  <MapPin className="w-5 h-5 text-[#8B1538]" />
+                  <MapPin className="w-5 h-5 text-[var(--mahfal-primary)]" />
                   <span>{facility.address || facility.city}</span>
                 </div>
                 {facility.phone && (
                   <div className="flex items-center gap-3 text-gray-700">
-                    <Phone className="w-5 h-5 text-[#8B1538]" />
-                    <a href={`tel:${facility.phone}`} className="hover:text-[#8B1538]">{facility.phone}</a>
+                    <Phone className="w-5 h-5 text-[var(--mahfal-primary)]" />
+                    <a href={`tel:${facility.phone}`} className="hover:text-[var(--mahfal-primary)]">{facility.phone}</a>
                   </div>
                 )}
                 {facility.email && (
                   <div className="flex items-center gap-3 text-gray-700">
-                    <Mail className="w-5 h-5 text-[#8B1538]" />
-                    <a href={`mailto:${facility.email}`} className="hover:text-[#8B1538]">{facility.email}</a>
+                    <Mail className="w-5 h-5 text-[var(--mahfal-primary)]" />
+                    <a href={`mailto:${facility.email}`} className="hover:text-[var(--mahfal-primary)]">{facility.email}</a>
                   </div>
                 )}
                 {facility.website && (
                   <div className="flex items-center gap-3 text-gray-700">
-                    <Globe className="w-5 h-5 text-[#8B1538]" />
-                    <a href={facility.website} target="_blank" rel="noopener noreferrer" className="hover:text-[#8B1538]">
+                    <Globe className="w-5 h-5 text-[var(--mahfal-primary)]" />
+                    <a href={facility.website} target="_blank" rel="noopener noreferrer" className="hover:text-[var(--mahfal-primary)]">
                       الموقع الإلكتروني
                     </a>
                   </div>
@@ -147,7 +147,7 @@ export default function MarketplaceServiceDetail() {
 
               <div className="border-t border-gray-200 pt-6 space-y-3">
                 <Link href={`/booking?facility=${facilityId}`}>
-                  <Button className="w-full bg-[#8B1538] hover:bg-[#6d1029] text-white py-6 text-lg">
+                  <Button className="w-full bg-[var(--mahfal-primary)] hover:bg-[#6d1029] text-white py-6 text-lg">
                     <Calendar className="w-5 h-5 ml-2" />
                     احجز موعد
                   </Button>

@@ -18,9 +18,9 @@ import { useToast } from "@/contexts/ToastContext";
 
 // ألوان محفل
 const MAHFAL_COLORS = {
-  maroon: "#8B1538",
+  maroon: "var(--mahfal-primary)",
   maroonLight: "#A91D45",
-  gold: "#D4AF37",
+  gold: "var(--mahfal-gold)",
 };
 
 export default function Favorites() {

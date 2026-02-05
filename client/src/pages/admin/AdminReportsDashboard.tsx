@@ -37,7 +37,7 @@ function Sidebar({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) 
         <div className="p-5 border-b border-white/10">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#8B1538] flex items-center justify-center">
+              <div className="w-10 h-10 rounded-xl bg-[var(--mahfal-primary)] flex items-center justify-center">
                 <span className="text-white font-bold">م</span>
               </div>
               <div>
@@ -56,7 +56,7 @@ function Sidebar({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) 
             return (
               <Link key={item.path} href={item.path}>
                 <div className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-all
-                  ${isActive ? 'bg-[#8B1538] text-white' : 'text-white/60 hover:bg-white/5 hover:text-white'}`}>
+                  ${isActive ? 'bg-[var(--mahfal-primary)] text-white' : 'text-white/60 hover:bg-white/5 hover:text-white'}`}>
                   <Icon className="w-5 h-5" />
                   <span className="font-medium">{item.label}</span>
                 </div>
@@ -67,7 +67,7 @@ function Sidebar({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) 
 
         <div className="absolute bottom-0 left-0 right-0 p-5 border-t border-white/10">
           <div className="flex items-center gap-3 mb-3">
-            <div className="w-10 h-10 rounded-full bg-[#8B1538] flex items-center justify-center">
+            <div className="w-10 h-10 rounded-full bg-[var(--mahfal-primary)] flex items-center justify-center">
               <span className="text-white font-bold">{user?.name?.charAt(0) || 'أ'}</span>
             </div>
             <div className="flex-1 min-w-0">
@@ -118,7 +118,7 @@ function BarChart({ data, title, isLoading }: { data: number[]; title: string; i
       <h3 className="font-bold text-[#1A1A1A] mb-6">{title}</h3>
       {isLoading ? (
         <div className="h-48 flex items-center justify-center">
-          <Loader2 className="w-8 h-8 animate-spin text-[#8B1538]" />
+          <Loader2 className="w-8 h-8 animate-spin text-[var(--mahfal-primary)]" />
         </div>
       ) : (
         <div className="h-48 flex items-end justify-between gap-2">
@@ -126,7 +126,7 @@ function BarChart({ data, title, isLoading }: { data: number[]; title: string; i
             <div key={i} className="flex-1 flex flex-col items-center gap-2">
               <span className="text-xs text-gray-500">{toArabicNumber(Math.round(value / 1000))}k</span>
               <div 
-                className="w-full bg-gradient-to-t from-[#8B1538] to-[#D4A574] rounded-t-lg transition-all hover:opacity-80"
+                className="w-full bg-gradient-to-t from-[var(--mahfal-primary)] to-[#D4A574] rounded-t-lg transition-all hover:opacity-80"
                 style={{ height: `${(value / max) * 100}%`, minHeight: value > 0 ? '4px' : '0' }}
               />
               <span className="text-xs text-gray-500">{months[i]}</span>
@@ -145,7 +145,7 @@ function TopFacilities({ facilities, isLoading }: { facilities: any[]; isLoading
       <h3 className="font-bold text-[#1A1A1A] mb-4">أفضل المنشآت</h3>
       {isLoading ? (
         <div className="flex items-center justify-center py-8">
-          <Loader2 className="w-6 h-6 animate-spin text-[#8B1538]" />
+          <Loader2 className="w-6 h-6 animate-spin text-[var(--mahfal-primary)]" />
         </div>
       ) : facilities.length === 0 ? (
         <p className="text-center text-gray-500 py-8">لا توجد بيانات</p>
@@ -167,7 +167,7 @@ function TopFacilities({ facilities, isLoading }: { facilities: any[]; isLoading
                 </div>
               </div>
               <div className="text-left">
-                <p className="font-bold text-[#8B1538]">{toArabicNumber(Math.round(facility.totalRevenue || 0))} ر.س</p>
+                <p className="font-bold text-[var(--mahfal-primary)]">{toArabicNumber(Math.round(facility.totalRevenue || 0))} ر.س</p>
               </div>
             </div>
           ))}
@@ -186,7 +186,7 @@ function CategoryDistribution({ categories, isLoading }: { categories: any[]; is
       <h3 className="font-bold text-[#1A1A1A] mb-4">توزيع الفئات</h3>
       {isLoading ? (
         <div className="flex items-center justify-center py-8">
-          <Loader2 className="w-6 h-6 animate-spin text-[#8B1538]" />
+          <Loader2 className="w-6 h-6 animate-spin text-[var(--mahfal-primary)]" />
         </div>
       ) : categories.length === 0 ? (
         <p className="text-center text-gray-500 py-8">لا توجد بيانات</p>
@@ -194,7 +194,7 @@ function CategoryDistribution({ categories, isLoading }: { categories: any[]; is
         <div className="space-y-3">
           {categories.slice(0, 5).map((category, i) => {
             const percentage = total > 0 ? Math.round((category.count / total) * 100) : 0;
-            const colors = ['bg-[#8B1538]', 'bg-amber-500', 'bg-blue-500', 'bg-green-500', 'bg-purple-500'];
+            const colors = ['bg-[var(--mahfal-primary)]', 'bg-amber-500', 'bg-blue-500', 'bg-green-500', 'bg-purple-500'];
             
             return (
               <div key={i}>

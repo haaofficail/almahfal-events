@@ -13,41 +13,41 @@ export const neutralTheme: ThemeConfig = {
   
   colors: {
     // Primary - رمادي داكن محايد
-    primary: '#1F2937', // gray-800
-    primaryForeground: '#FFFFFF',
+    primary: "var(--gray-800)", // gray-800
+    primaryForeground: "var(--white)",
     
     // Secondary - رمادي فاتح
-    secondary: '#F3F4F6', // gray-100
-    secondaryForeground: '#1F2937',
+    secondary: "var(--gray-100)", // gray-100
+    secondaryForeground: "var(--gray-800)",
     
     // Accent - رمادي متوسط
-    accent: '#6B7280', // gray-500
-    accentForeground: '#FFFFFF',
+    accent: "var(--gray-500)", // gray-500
+    accentForeground: "var(--white)",
     
     // Background
-    background: '#FFFFFF',
+    background: "var(--white)",
     foreground: '#111827', // gray-900
     
     // Card
-    card: '#FFFFFF',
+    card: "var(--white)",
     cardForeground: '#111827',
     
     // Muted
-    muted: '#F9FAFB', // gray-50
-    mutedForeground: '#6B7280',
+    muted: "var(--gray-50)", // gray-50
+    mutedForeground: "var(--gray-500)",
     
     // Border & Input
-    border: '#E5E7EB', // gray-200
-    input: '#E5E7EB',
-    ring: '#1F2937',
+    border: "var(--gray-200)", // gray-200
+    input: "var(--gray-200)",
+    ring: "var(--gray-800)",
     
     // Destructive
-    destructive: '#EF4444',
-    destructiveForeground: '#FFFFFF',
+    destructive: "var(--red-500)",
+    destructiveForeground: "var(--white)",
     
     // Brand Colors
-    brand: '#1F2937',
-    brandLight: '#374151',
+    brand: "var(--gray-800)",
+    brandLight: "var(--gray-700)",
     brandDark: '#111827',
   },
   

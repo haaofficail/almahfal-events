@@ -33,7 +33,7 @@ export default function VendorQRCode({ slug, vendorName, size = 200 }: VendorQRC
         margin: 2,
         color: {
           dark: "#92400e", // amber-800
-          light: "#ffffff"
+          light: "var(--white)"
         },
         errorCorrectionLevel: "H"
       });
@@ -55,7 +55,7 @@ export default function VendorQRCode({ slug, vendorName, size = 200 }: VendorQRC
     canvasRef.current.height = size;
 
     // رسم خلفية
-    ctx.fillStyle = "#ffffff";
+    ctx.fillStyle = "var(--white)";
     ctx.fillRect(0, 0, size, size);
 
     // رسم إطار

@@ -25,11 +25,11 @@ import { ar } from "date-fns/locale";
 
 // ألوان نسق
 const nasaqColors = {
-  primary: "#8B5CF6",
-  primaryDark: "#7C3AED",
+  primary: "var(--souq-primary-light)",
+  primaryDark: "var(--souq-primary)",
   secondary: "#6366F1",
   background: "#FAFAF9",
-  surface: "#FFFFFF",
+  surface: "var(--white)",
   text: "#1C1917",
   textSecondary: "#57534E",
   border: "#E7E5E4",
@@ -112,7 +112,7 @@ export default function VendorMessages() {
   if (authLoading) {
     return (
       <div className="min-h-screen bg-[#FAFAF9] flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-[#8B5CF6]" />
+        <Loader2 className="w-8 h-8 animate-spin text-[var(--souq-primary-light)]" />
       </div>
     );
   }
@@ -204,14 +204,14 @@ export default function VendorMessages() {
                     key={conv.id}
                     onClick={() => setSelectedConversationId(conv.id)}
                     className={cn(
-                      "p-4 border-b border-[#E7E5E4] cursor-pointer transition-colors hover:bg-[#8B5CF6]/5",
-                      selectedConversationId === conv.id && "bg-[#8B5CF6]/10 border-r-2 border-r-[#8B5CF6]"
+                      "p-4 border-b border-[#E7E5E4] cursor-pointer transition-colors hover:bg-[var(--souq-primary-light)]/5",
+                      selectedConversationId === conv.id && "bg-[var(--souq-primary-light)]/10 border-r-2 border-r-[var(--souq-primary-light)]"
                     )}
                   >
                     <div className="flex items-center gap-3">
                       <Avatar className="w-12 h-12">
                         <AvatarImage src={conv.customer?.avatar || ""} />
-                        <AvatarFallback className="bg-[#8B5CF6]/10 text-[#8B5CF6]">
+                        <AvatarFallback className="bg-[var(--souq-primary-light)]/10 text-[var(--souq-primary-light)]">
                           {conv.customer?.name?.charAt(0) || "ع"}
                         </AvatarFallback>
                       </Avatar>
@@ -229,7 +229,7 @@ export default function VendorMessages() {
                         </p>
                       </div>
                       {conv.vendorUnreadCount > 0 && (
-                        <Badge className="bg-[#8B5CF6] text-white min-w-[20px] h-5 flex items-center justify-center">
+                        <Badge className="bg-[var(--souq-primary-light)] text-white min-w-[20px] h-5 flex items-center justify-center">
                           {conv.vendorUnreadCount}
                         </Badge>
                       )}
@@ -249,7 +249,7 @@ export default function VendorMessages() {
                   <div className="flex items-center gap-3">
                     <Avatar className="w-10 h-10">
                       <AvatarImage src={conversationInfo?.otherUser?.avatar || ""} />
-                      <AvatarFallback className="bg-[#8B5CF6]/10 text-[#8B5CF6]">
+                      <AvatarFallback className="bg-[var(--souq-primary-light)]/10 text-[var(--souq-primary-light)]">
                         {conversationInfo?.otherUser?.name?.charAt(0) || "ع"}
                       </AvatarFallback>
                     </Avatar>
@@ -281,7 +281,7 @@ export default function VendorMessages() {
                 <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-[#FAFAF9]">
                   {messagesLoading ? (
                     <div className="flex justify-center py-8">
-                      <Loader2 className="w-6 h-6 animate-spin text-[#8B5CF6]" />
+                      <Loader2 className="w-6 h-6 animate-spin text-[var(--souq-primary-light)]" />
                     </div>
                   ) : messages?.length === 0 ? (
                     <div className="text-center py-8">
@@ -303,7 +303,7 @@ export default function VendorMessages() {
                             className={cn(
                               "max-w-[70%] rounded-2xl px-4 py-2",
                               isMe
-                                ? "bg-gradient-to-l from-[#8B5CF6] to-[#6366F1] text-white rounded-br-sm"
+                                ? "bg-gradient-to-l from-[var(--souq-primary-light)] to-[#6366F1] text-white rounded-br-sm"
                                 : "bg-white text-[#1C1917] rounded-bl-sm shadow-sm"
                             )}
                           >
@@ -353,7 +353,7 @@ export default function VendorMessages() {
                     <Button 
                       onClick={handleSendMessage}
                       disabled={!messageInput.trim() || sendMessageMutation.isPending}
-                      className="bg-gradient-to-l from-[#8B5CF6] to-[#6366F1] hover:opacity-90"
+                      className="bg-gradient-to-l from-[var(--souq-primary-light)] to-[#6366F1] hover:opacity-90"
                     >
                       {sendMessageMutation.isPending ? (
                         <Loader2 className="w-4 h-4 animate-spin" />

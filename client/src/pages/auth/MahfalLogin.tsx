@@ -132,7 +132,7 @@ export default function MahfalLogin() {
       {/* خلفية زخرفية */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-0 left-0 w-96 h-96 bg-[#8B2131]/20 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2" />
-        <div className="absolute bottom-0 right-0 w-96 h-96 bg-[#D4AF37]/10 rounded-full blur-3xl translate-x-1/2 translate-y-1/2" />
+        <div className="absolute bottom-0 right-0 w-96 h-96 bg-[var(--mahfal-gold)]/10 rounded-full blur-3xl translate-x-1/2 translate-y-1/2" />
       </div>
 
       <Card className="w-full max-w-md bg-white/95 backdrop-blur-sm shadow-2xl border-0 relative z-10">
@@ -140,7 +140,7 @@ export default function MahfalLogin() {
           {/* شعار محفل */}
           <div className="flex justify-center mb-4">
             <div className="w-20 h-20 bg-gradient-to-br from-[#8B2131] to-[#5a1a1a] rounded-2xl flex items-center justify-center shadow-lg">
-              <span className="text-3xl font-bold text-[#D4AF37]">م</span>
+              <span className="text-3xl font-bold text-[var(--mahfal-gold)]">م</span>
             </div>
           </div>
           <CardTitle className="text-2xl font-bold text-[#5a1a1a]">مرحباً بك في محفل</CardTitle>

@@ -5,7 +5,7 @@ export function SouqFooter() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-gradient-to-br from-[#7C3AED] via-[#6D28D9] to-[#7C3AED] text-white">
+    <footer className="bg-gradient-to-br from-[var(--souq-primary)] via-[var(--souq-primary-dark)] to-[var(--souq-primary)] text-white">
       {/* Main Footer Content */}
       <div className="container mx-auto px-4 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">

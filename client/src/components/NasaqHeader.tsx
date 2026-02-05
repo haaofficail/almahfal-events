@@ -9,7 +9,7 @@ export function NasaqHeader() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <header className="bg-gradient-to-r from-[#3B82F6] to-[#2563EB] sticky top-0 z-50 shadow-lg">
+    <header className="bg-gradient-to-r from-[var(--nasaq-primary)] to-[var(--nasaq-primary-dark)] sticky top-0 z-50 shadow-lg">
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
@@ -73,14 +73,14 @@ export function NasaqHeader() {
             )}
             {!loading && !user && (
               <a href={`/api/oauth/login?redirect=${encodeURIComponent("/nasaq")}`}>
-                <Button className="bg-white hover:bg-white/90 text-[#3B82F6] font-semibold">
+                <Button className="bg-white hover:bg-white/90 text-[var(--nasaq-primary)] font-semibold">
                   تسجيل الدخول
                 </Button>
               </a>
             )}
             {!loading && user && (
               <Link href="/nasaq/add-offer">
-                <Button className="bg-white hover:bg-white/90 text-[#3B82F6] font-semibold">
+                <Button className="bg-white hover:bg-white/90 text-[var(--nasaq-primary)] font-semibold">
                   إضافة عرض
                 </Button>
               </Link>
@@ -143,7 +143,7 @@ export function NasaqHeader() {
                     </a>
                   </Link>
                   <Link href="/nasaq/add-offer">
-                    <Button className="bg-white hover:bg-white/90 text-[#3B82F6] font-semibold w-full mt-2">
+                    <Button className="bg-white hover:bg-white/90 text-[var(--nasaq-primary)] font-semibold w-full mt-2">
                       إضافة عرض
                     </Button>
                   </Link>
@@ -151,7 +151,7 @@ export function NasaqHeader() {
               )}
               {!loading && !user && (
                 <a href={`/api/oauth/login?redirect=${encodeURIComponent("/nasaq")}`} className="mt-2">
-                  <Button className="bg-white hover:bg-white/90 text-[#3B82F6] font-semibold w-full">
+                  <Button className="bg-white hover:bg-white/90 text-[var(--nasaq-primary)] font-semibold w-full">
                     تسجيل الدخول
                   </Button>
                 </a>

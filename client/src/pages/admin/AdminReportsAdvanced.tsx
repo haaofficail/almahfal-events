@@ -380,8 +380,8 @@ export default function AdminReportsAdvanced() {
               <SimplePieChart 
                 data={[
                   { name: 'مكتملة', value: dashboardStats?.bookings?.completed || 0, color: '#22c55e' },
-                  { name: 'ملغاة', value: dashboardStats?.bookings?.cancelled || 0, color: '#ef4444' },
-                  { name: 'قيد التنفيذ', value: (dashboardStats?.bookings?.total || 0) - (dashboardStats?.bookings?.completed || 0) - (dashboardStats?.bookings?.cancelled || 0), color: '#3b82f6' },
+                  { name: 'ملغاة', value: dashboardStats?.bookings?.cancelled || 0, color: "var(--red-500)" },
+                  { name: 'قيد التنفيذ', value: (dashboardStats?.bookings?.total || 0) - (dashboardStats?.bookings?.completed || 0) - (dashboardStats?.bookings?.cancelled || 0), color: "var(--nasaq-primary)" },
                 ]}
                 label="توزيع الحجوزات"
               />

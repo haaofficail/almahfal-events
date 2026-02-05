@@ -10,13 +10,13 @@ import { Loader2 } from "lucide-react";
 
 // ألوان محفل
 const MAHFAL_COLORS = {
-  maroon: "#8B1538",
+  maroon: "var(--mahfal-primary)",
   gradient: "linear-gradient(135deg, #8B1538 0%, #722F37 100%)",
 };
 
 // ألوان نسق
 const NASAQ_COLORS = {
-  violet: "#8B5CF6",
+  violet: "var(--souq-primary-light)",
   gradient: "linear-gradient(to left, #8B5CF6, #6366F1)",
 };
 

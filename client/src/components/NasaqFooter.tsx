@@ -5,7 +5,7 @@ export function NasaqFooter() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-gradient-to-br from-[#3B82F6] via-[#2563EB] to-[#3B82F6] text-white">
+    <footer className="bg-gradient-to-br from-[var(--nasaq-primary)] via-[var(--nasaq-primary-dark)] to-[var(--nasaq-primary)] text-white">
       {/* Main Footer Content */}
       <div className="container mx-auto px-4 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">

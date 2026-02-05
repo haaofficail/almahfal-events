@@ -11,17 +11,17 @@ export const adminColors = {
   primaryLight: "#f8e8ef",
   
   // ألوان الحالات
-  success: "#10b981",
-  warning: "#f59e0b",
-  error: "#ef4444",
-  info: "#3b82f6",
+  success: "var(--green-500)",
+  warning: "var(--yellow-500)",
+  error: "var(--red-500)",
+  info: "var(--nasaq-primary)",
   
   // ألوان محايدة
   background: "#f8f9fa",
-  card: "#ffffff",
-  border: "#e5e7eb",
+  card: "var(--white)",
+  border: "var(--gray-200)",
   text: "#111827",
-  textMuted: "#6b7280",
+  textMuted: "var(--gray-500)",
 };
 
 // أنماط الأزرار الموحدة

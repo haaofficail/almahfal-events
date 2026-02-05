@@ -20,10 +20,10 @@ import AdminLayout from "@/layouts/AdminLayout";
 import NeutralLayout from "@/layouts/NeutralLayout";
 import Home from "@/pages/Home";
 import MainLanding from "@/pages/MainLanding";
-import About from "@/pages/About";
+
 import AboutUs from "@/pages/AboutUs";
 import TermsAndConditions from "@/pages/TermsAndConditions";
-import Gallery from "@/pages/Gallery";
+
 import Services from "./pages/Services";
 import ServiceDetail from "./pages/ServiceDetail";
 import Booking from "./pages/Booking";
@@ -50,7 +50,7 @@ import Referrals from "./pages/Referrals";
 import AdminRewards from "./pages/admin/Rewards";
 // Moved to new structure
 import PrivacyPolicy from "./pages/PrivacyPolicy";
-import TermsOfService from "./pages/TermsOfService";
+
 import FAQ from "./pages/FAQ";
 import ClientDashboard from "./pages/ClientDashboard";
 import BusinessDashboard from "./pages/business/BusinessDashboard";
@@ -207,7 +207,7 @@ import AdminCreateVendor from "./pages/admin/AdminCreateVendor";
 import AdminPushNotifications from "./pages/admin/PushNotifications";
 import VendorFinance from "./pages/VendorFinance";
 import Subscriptions from "./pages/Subscriptions";
-import ProviderGuide from "./pages/ProviderGuide";
+
 import NasaqLanding from "./pages/NasaqLanding";
 import ManageOffers from "./pages/ManageOffers";
 import OfferDetail from "./pages/OfferDetail";
@@ -350,7 +350,7 @@ function Router() {
         </AdminLayout>
       </Route>
       <Route path="/subscriptions" component={Subscriptions} />
-      <Route path="/provider-guide" component={ProviderGuide} />
+
       <Route path="/souq/offers" component={MarketplaceOffers} />
       <Route path="/souq/offer/:id" component={OfferDetails} />
       <Route path="/offer/:id" component={OfferDetail} />
@@ -421,7 +421,7 @@ function Router() {
       <Route path="/referrals" component={Referrals} />
       <Route path="/booking-details/:id" component={BookingDetails} />
       <Route path="/privacy" component={PrivacyPolicy} />
-      <Route path="/terms" component={TermsOfService} />
+
       <Route path="/faq" component={FAQ} />
       <Route path="/mahfal/plan" component={PlanChoice} />
       <Route path="/plan/templates" component={PlanTemplates} />

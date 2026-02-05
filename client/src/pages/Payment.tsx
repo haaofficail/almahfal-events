@@ -233,7 +233,7 @@ export default function Payment() {
     }
     
     .success-badge {
-      background: #10b981;
+      background: var(--green-500);
       color: white;
       padding: 15px;
       text-align: center;
@@ -251,7 +251,7 @@ export default function Payment() {
     }
     
     .section-title {
-      color: #8B1538;
+      color: var(--mahfal-primary);
       font-weight: 700;
       font-size: 16px;
       margin-bottom: 15px;
@@ -269,7 +269,7 @@ export default function Payment() {
     .info-row:last-child { border-bottom: none; }
     .info-label { color: #666; font-size: 14px; }
     .info-value { font-weight: 600; font-size: 14px; }
-    .info-value.highlight { color: #8B1538; }
+    .info-value.highlight { color: var(--mahfal-primary); }
     
     .dates-grid {
       display: grid;
@@ -286,7 +286,7 @@ export default function Payment() {
     }
     
     .date-box .label { font-size: 11px; color: #888; margin-bottom: 5px; }
-    .date-box .value { font-weight: 700; color: #8B1538; font-size: 12px; }
+    .date-box .value { font-weight: 700; color: var(--mahfal-primary); font-size: 12px; }
     
     .total-section {
       background: linear-gradient(135deg, rgba(139,21,56,0.1) 0%, rgba(139,21,56,0.05) 100%);
@@ -295,7 +295,7 @@ export default function Payment() {
     
     .total-amount { text-align: center; padding: 15px 0; }
     .total-label { font-size: 14px; color: #666; margin-bottom: 5px; }
-    .total-value { font-size: 32px; font-weight: 800; color: #8B1538; }
+    .total-value { font-size: 32px; font-weight: 800; color: var(--mahfal-primary); }
     
     .qr-section {
       text-align: center;
@@ -420,7 +420,7 @@ export default function Payment() {
         </div>
         <div class="info-row">
           <span class="info-label">حالة الدفع</span>
-          <span class="info-value" style="color: #10b981;">✓ مدفوع</span>
+          <span class="info-value" style="color: var(--green-500);">✓ مدفوع</span>
         </div>
       </div>
       
@@ -456,7 +456,7 @@ export default function Payment() {
     return (
       <div className="min-h-screen bg-gradient-to-b from-green-50 to-white print:bg-white">
         {/* Header */}
-        <header className="bg-[#8B1538] text-white shadow-lg print:hidden">
+        <header className="bg-[var(--mahfal-primary)] text-white shadow-lg print:hidden">
           <div className="container py-4">
             <div className="flex items-center justify-between">
               <Link href="/">
@@ -520,14 +520,14 @@ export default function Payment() {
             </p>
             <div className="mt-3 inline-flex items-center gap-2 bg-gray-100 px-4 py-2 rounded-full text-sm">
               <span className="text-gray-500">رقم المعاملة:</span>
-              <span className="font-mono font-bold text-[#8B1538]">{transactionId}</span>
+              <span className="font-mono font-bold text-[var(--mahfal-primary)]">{transactionId}</span>
             </div>
           </div>
 
           {/* الفاتورة */}
           <div className="bg-white rounded-2xl shadow-xl overflow-hidden print:shadow-none print:rounded-none">
             {/* رأس الفاتورة مع الشعار */}
-            <div className="bg-gradient-to-l from-[#8B1538] to-[#6d1029] text-white p-6 print:bg-[#8B1538]">
+            <div className="bg-gradient-to-l from-[var(--mahfal-primary)] to-[#6d1029] text-white p-6 print:bg-[var(--mahfal-primary)]">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <img 
@@ -551,7 +551,7 @@ export default function Payment() {
               {/* معلومات العميل */}
               <div className="bg-gray-50 rounded-xl p-4">
                 <h3 className="font-bold text-gray-900 mb-3 flex items-center gap-2">
-                  <User className="w-5 h-5 text-[#8B1538]" />
+                  <User className="w-5 h-5 text-[var(--mahfal-primary)]" />
                   معلومات العميل
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
@@ -576,13 +576,13 @@ export default function Payment() {
               {service && (
                 <div className="bg-gray-50 rounded-xl p-4">
                   <h3 className="font-bold text-gray-900 mb-3 flex items-center gap-2">
-                    <Building2 className="w-5 h-5 text-[#8B1538]" />
+                    <Building2 className="w-5 h-5 text-[var(--mahfal-primary)]" />
                     تفاصيل الخدمة
                   </h3>
                   <div className="space-y-2 text-sm">
                     <div className="flex items-start gap-2">
                       <span className="text-gray-500 shrink-0">الخدمة:</span>
-                      <span className="font-bold text-[#8B1538]">{service.title}</span>
+                      <span className="font-bold text-[var(--mahfal-primary)]">{service.title}</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <span className="text-gray-500">المورّد:</span>
@@ -600,25 +600,25 @@ export default function Payment() {
               {/* تفاصيل الحجز */}
               <div className="bg-gray-50 rounded-xl p-4">
                 <h3 className="font-bold text-gray-900 mb-3 flex items-center gap-2">
-                  <Calendar className="w-5 h-5 text-[#8B1538]" />
+                  <Calendar className="w-5 h-5 text-[var(--mahfal-primary)]" />
                   تفاصيل الحجز
                 </h3>
                 <div className="grid grid-cols-3 gap-4 text-center">
                   <div className="bg-white rounded-lg p-3 shadow-sm">
                     <p className="text-xs text-gray-500 mb-1">من</p>
-                    <p className="font-bold text-[#8B1538] text-sm">
+                    <p className="font-bold text-[var(--mahfal-primary)] text-sm">
                       {formatHijriDate(booking.startDate)}
                     </p>
                   </div>
                   <div className="bg-white rounded-lg p-3 shadow-sm">
                     <p className="text-xs text-gray-500 mb-1">إلى</p>
-                    <p className="font-bold text-[#8B1538] text-sm">
+                    <p className="font-bold text-[var(--mahfal-primary)] text-sm">
                       {formatHijriDate(booking.endDate)}
                     </p>
                   </div>
                   <div className="bg-white rounded-lg p-3 shadow-sm">
                     <p className="text-xs text-gray-500 mb-1">عدد الأيام</p>
-                    <p className="font-bold text-[#8B1538]">{days} يوم</p>
+                    <p className="font-bold text-[var(--mahfal-primary)]">{days} يوم</p>
                   </div>
                 </div>
               </div>
@@ -626,7 +626,7 @@ export default function Payment() {
               {/* تفاصيل الدفع */}
               <div className="border-t-2 border-dashed pt-6">
                 <h3 className="font-bold text-gray-900 mb-4 flex items-center gap-2">
-                  <CreditCard className="w-5 h-5 text-[#8B1538]" />
+                  <CreditCard className="w-5 h-5 text-[var(--mahfal-primary)]" />
                   تفاصيل الدفع
                 </h3>
                 <div className="space-y-3">
@@ -658,11 +658,11 @@ export default function Payment() {
               </div>
 
               {/* المبلغ المدفوع */}
-              <div className="bg-gradient-to-l from-[#8B1538]/10 to-[#8B1538]/5 rounded-xl p-5 border-2 border-[#8B1538]">
+              <div className="bg-gradient-to-l from-[var(--mahfal-primary)]/10 to-[var(--mahfal-primary)]/5 rounded-xl p-5 border-2 border-[var(--mahfal-primary)]">
                 <div className="flex justify-between items-center">
                   <span className="font-bold text-lg text-gray-900">المبلغ المدفوع</span>
                   <div className="text-left">
-                    <span className="text-3xl font-bold text-[#8B1538]">{toArabicNumber(Number(booking.totalPrice))}</span>
+                    <span className="text-3xl font-bold text-[var(--mahfal-primary)]">{toArabicNumber(Number(booking.totalPrice))}</span>
                     <span className="text-gray-500 mr-2">ر.س</span>
                   </div>
                 </div>
@@ -675,7 +675,7 @@ export default function Payment() {
                     <img src={qrCodeUrl} alt="QR Code" className="w-full h-full" />
                   ) : (
                     <div className="w-full h-full flex items-center justify-center">
-                      <QrCode className="w-16 h-16 text-[#8B1538]/30" />
+                      <QrCode className="w-16 h-16 text-[var(--mahfal-primary)]/30" />
                     </div>
                   )}
                 </div>
@@ -710,7 +710,7 @@ export default function Payment() {
                 </Button>
               </Link>
               <Link href="/" className="block">
-                <Button className="w-full bg-[#8B1538] hover:bg-[#6d1029]">
+                <Button className="w-full bg-[var(--mahfal-primary)] hover:bg-[#6d1029]">
                   الرئيسية
                 </Button>
               </Link>

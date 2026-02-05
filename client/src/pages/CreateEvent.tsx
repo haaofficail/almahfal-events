@@ -194,10 +194,10 @@ export default function CreateEvent() {
                 
                 {/* عداد تنازلي فاخر */}
                 {formData.eventDate && (
-                  <div className="mt-6 p-4 bg-gradient-to-br from-[#8B1538]/5 to-[#D4AF37]/5 rounded-xl border-2 border-[#8B1538]/20">
+                  <div className="mt-6 p-4 bg-gradient-to-br from-[var(--mahfal-primary)]/5 to-[var(--mahfal-gold)]/5 rounded-xl border-2 border-[var(--mahfal-primary)]/20">
                     <div className="flex items-center gap-2 mb-4">
-                      <Clock className="w-5 h-5 text-[#8B1538]" />
-                      <h3 className="font-bold text-[#8B1538]">الوقت المتبقي للمناسبة</h3>
+                      <Clock className="w-5 h-5 text-[var(--mahfal-primary)]" />
+                      <h3 className="font-bold text-[var(--mahfal-primary)]">الوقت المتبقي للمناسبة</h3>
                     </div>
                     <CountdownTimer 
                       targetDate={new Date(formData.eventDate)} 

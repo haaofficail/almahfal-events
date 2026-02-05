@@ -318,7 +318,7 @@ export default function AdminCreateFacility() {
                   <div className="flex flex-col items-center flex-1">
                     <div className={`
                       w-12 h-12 rounded-full flex items-center justify-center transition-all
-                      ${isActive ? 'bg-[#8B1538] text-white scale-110 shadow-lg' : ''}
+                      ${isActive ? 'bg-[var(--mahfal-primary)] text-white scale-110 shadow-lg' : ''}
                       ${isCompleted ? 'bg-green-500 text-white' : ''}
                       ${!isActive && !isCompleted ? 'bg-gray-200 text-gray-400' : ''}
                     `}>
@@ -326,7 +326,7 @@ export default function AdminCreateFacility() {
                     </div>
                     <span className={`
                       text-xs mt-2 text-center
-                      ${isActive ? 'text-[#8B1538] font-bold' : ''}
+                      ${isActive ? 'text-[var(--mahfal-primary)] font-bold' : ''}
                       ${isCompleted ? 'text-green-600' : ''}
                       ${!isActive && !isCompleted ? 'text-gray-400' : ''}
                     `}>
@@ -349,7 +349,7 @@ export default function AdminCreateFacility() {
         <Card className="shadow-xl">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              {React.createElement(stepIcons[currentStep], { className: "w-6 h-6 text-[#8B1538]" })}
+              {React.createElement(stepIcons[currentStep], { className: "w-6 h-6 text-[var(--mahfal-primary)]" })}
               {stepTitles[currentStep]}
             </CardTitle>
             <CardDescription>
@@ -766,7 +766,7 @@ export default function AdminCreateFacility() {
               </Button>
               
               {currentStep < 5 ? (
-                <Button onClick={nextStep} className="bg-[#8B1538] hover:bg-[#6B1028]">
+                <Button onClick={nextStep} className="bg-[var(--mahfal-primary)] hover:bg-[#6B1028]">
                   التالي
                   <ArrowLeft className="w-4 h-4 mr-2" />
                 </Button>

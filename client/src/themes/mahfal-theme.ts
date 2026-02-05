@@ -13,8 +13,8 @@ export const mahfalTheme: ThemeConfig = {
   
   colors: {
     // Primary - عنابي محفل
-    primary: '#8B1538',
-    primaryForeground: '#FFFFFF',
+    primary: "var(--mahfal-primary)",
+    primaryForeground: "var(--white)",
     
     // Secondary - ذهبي فاتح
     secondary: '#F5E6D3',
@@ -22,31 +22,31 @@ export const mahfalTheme: ThemeConfig = {
     
     // Accent - عنابي فاتح
     accent: '#A91D42',
-    accentForeground: '#FFFFFF',
+    accentForeground: "var(--white)",
     
     // Background
-    background: '#FFFFFF',
+    background: "var(--white)",
     foreground: '#1A1A1A',
     
     // Card
-    card: '#FFFFFF',
+    card: "var(--white)",
     cardForeground: '#1A1A1A',
     
     // Muted
     muted: '#F5F5F5',
-    mutedForeground: '#6B7280',
+    mutedForeground: "var(--gray-500)",
     
     // Border & Input
-    border: '#E5E7EB',
-    input: '#E5E7EB',
-    ring: '#8B1538',
+    border: "var(--gray-200)",
+    input: "var(--gray-200)",
+    ring: "var(--mahfal-primary)",
     
     // Destructive
-    destructive: '#EF4444',
-    destructiveForeground: '#FFFFFF',
+    destructive: "var(--red-500)",
+    destructiveForeground: "var(--white)",
     
     // Brand Colors
-    brand: '#8B1538',
+    brand: "var(--mahfal-primary)",
     brandLight: '#A91D42',
     brandDark: '#6B0F28',
   },

@@ -105,7 +105,7 @@ export default function BudgetDrafts() {
             <h2 className="text-xl font-bold mb-2">يرجى تسجيل الدخول</h2>
             <p className="text-gray-500 mb-4">لعرض مسودات الميزانية الخاصة بك</p>
             <Link href="/login">
-              <Button className="bg-[#8B1538] hover:bg-[#6d102c]">
+              <Button className="bg-[var(--mahfal-primary)] hover:bg-[#6d102c]">
                 تسجيل الدخول
               </Button>
             </Link>
@@ -137,7 +137,7 @@ export default function BudgetDrafts() {
         <div className="grid grid-cols-3 gap-4 mb-6">
           <Card>
             <CardContent className="p-4 text-center">
-              <FileText className="w-6 h-6 text-[#8B1538] mx-auto mb-2" />
+              <FileText className="w-6 h-6 text-[var(--mahfal-primary)] mx-auto mb-2" />
               <p className="text-2xl font-bold">{drafts?.length || 0}</p>
               <p className="text-xs text-gray-500">مسودة محفوظة</p>
             </CardContent>
@@ -164,7 +164,7 @@ export default function BudgetDrafts() {
 
         {/* زر إنشاء مسودة جديدة */}
         <Link href="/mahfal/plan">
-          <Button className="w-full mb-6 bg-[#8B1538] hover:bg-[#6d102c] py-6">
+          <Button className="w-full mb-6 bg-[var(--mahfal-primary)] hover:bg-[#6d102c] py-6">
             <Plus className="w-5 h-5 ml-2" />
             إنشاء مسودة جديدة
           </Button>
@@ -219,7 +219,7 @@ export default function BudgetDrafts() {
                     <div className="grid grid-cols-2 gap-4">
                       <div>
                         <p className="text-xs text-gray-500">الميزانية المحددة</p>
-                        <p className="font-bold text-[#8B1538]">
+                        <p className="font-bold text-[var(--mahfal-primary)]">
                           {draft.totalBudget ? `${formatCurrency(draft.totalBudget)} ر.س` : "غير محددة"}
                         </p>
                       </div>
@@ -262,7 +262,7 @@ export default function BudgetDrafts() {
                     <Button
                       variant="default"
                       size="sm"
-                      className="flex-1 bg-[#8B1538] hover:bg-[#6d102c]"
+                      className="flex-1 bg-[var(--mahfal-primary)] hover:bg-[#6d102c]"
                       onClick={() => navigate(`/plan/details?draftId=${draft.id}`)}
                     >
                       <Edit className="w-4 h-4 ml-1" />
@@ -299,7 +299,7 @@ export default function BudgetDrafts() {
                 ابدأ بتخطيط مناسبتك واحفظها كمسودة للرجوع إليها لاحقاً
               </p>
               <Link href="/mahfal/plan">
-                <Button className="bg-[#8B1538] hover:bg-[#6d102c]">
+                <Button className="bg-[var(--mahfal-primary)] hover:bg-[#6d102c]">
                   <Plus className="w-4 h-4 ml-2" />
                   ابدأ التخطيط
                 </Button>
@@ -342,7 +342,7 @@ export default function BudgetDrafts() {
           <AlertDialogFooter className="flex-row-reverse gap-2">
             <AlertDialogCancel>إلغاء</AlertDialogCancel>
             <AlertDialogAction
-              className="bg-[#8B1538] hover:bg-[#6d102c]"
+              className="bg-[var(--mahfal-primary)] hover:bg-[#6d102c]"
               onClick={() => archiveId && archiveMutation.mutate({ id: archiveId })}
             >
               أرشفة

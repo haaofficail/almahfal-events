@@ -23,9 +23,9 @@ import {
 
 // ألوان محفل
 const MAHFAL_COLORS = {
-  maroon: "#8B1538",
+  maroon: "var(--mahfal-primary)",
   maroonLight: "#A91D45",
-  gold: "#D4AF37",
+  gold: "var(--mahfal-gold)",
 };
 
 interface StatCardProps {
@@ -213,7 +213,7 @@ export default function SystemStats() {
             change={systemStats.bookings.change}
             changeLabel="من الشهر الماضي"
             icon={Calendar}
-            color="#10B981"
+            color="var(--green-500)"
             isLoading={statsLoading}
           />
           <StatCard
@@ -323,7 +323,7 @@ export default function SystemStats() {
                           className={`w-full rounded-t-lg transition-all ${isCurrentMonth ? 'opacity-100' : 'opacity-60'}`}
                           style={{ 
                             height: `${height}%`,
-                            backgroundColor: isCurrentMonth ? MAHFAL_COLORS.maroon : '#E5E7EB'
+                            backgroundColor: isCurrentMonth ? MAHFAL_COLORS.maroon : "var(--gray-200)"
                           }}
                         />
                         <span className={`text-xs ${isCurrentMonth ? 'font-bold' : 'text-gray-400'}`}>

@@ -47,13 +47,13 @@ export default function PlanningInfo() {
 
           <div className="max-w-4xl mx-auto text-center">
             {/* Icon */}
-            <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-br from-[#8B1538] to-[#5a0d23] mb-6 shadow-lg shadow-[#8B1538]/50">
+            <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-br from-[var(--mahfal-primary)] to-[#5a0d23] mb-6 shadow-lg shadow-[var(--mahfal-primary)]/50">
               <CheckSquare className="w-10 h-10 text-amber-400" />
             </div>
 
             {/* Title */}
             <h1 className="text-5xl md:text-6xl font-bold mb-6">
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#8B1538] to-[#b91d47]">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--mahfal-primary)] to-[#b91d47]">
                 مهام
               </span>
               {" "}
@@ -74,7 +74,7 @@ export default function PlanningInfo() {
               <Link href="/client/register">
                 <Button 
                   size="lg"
-                  className="bg-gradient-to-r from-[#8B1538] to-[#b91d47] hover:from-[#6d1029] hover:to-[#8B1538] text-white text-lg px-8 py-6 shadow-lg shadow-[#8B1538]/30"
+                  className="bg-gradient-to-r from-[var(--mahfal-primary)] to-[#b91d47] hover:from-[#6d1029] hover:to-[var(--mahfal-primary)] text-white text-lg px-8 py-6 shadow-lg shadow-[var(--mahfal-primary)]/30"
                 >
                   <Sparkles className="w-5 h-5 ml-2" />
                   ابدأ التخطيط الآن
@@ -110,7 +110,7 @@ export default function PlanningInfo() {
       <section className="py-20">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-[#8B1538] mb-4">
+            <h2 className="text-4xl font-bold text-[var(--mahfal-primary)] mb-4">
               لماذا مهام محفل؟
             </h2>
             <p className="text-gray-600 text-lg">
@@ -123,7 +123,7 @@ export default function PlanningInfo() {
               icon={Brain}
               title="تخطيط ذكي"
               description="نظام ذكي يقترح عليك المهام المناسبة بناءً على نوع مناسبتك وميزانيتك. لن تنسى أي تفصيلة."
-              gradient="from-[#8B1538] to-[#b91d47]"
+              gradient="from-[var(--mahfal-primary)] to-[#b91d47]"
             />
             <FeatureCard
               icon={ListChecks}
@@ -135,7 +135,7 @@ export default function PlanningInfo() {
               icon={Calendar}
               title="جدول زمني ذكي"
               description="تتبع المواعيد النهائية بسهولة. تذكيرات تلقائية قبل كل مهمة لضمان عدم تفويت أي موعد."
-              gradient="from-[#8B1538] to-[#b91d47]"
+              gradient="from-[var(--mahfal-primary)] to-[#b91d47]"
             />
             <FeatureCard
               icon={Target}
@@ -147,7 +147,7 @@ export default function PlanningInfo() {
               icon={Zap}
               title="أتمتة ذكية"
               description="المهام تُنشأ وتُحدّث تلقائياً. النظام يتعلم من تفضيلاتك ويقترح الأفضل لك."
-              gradient="from-[#8B1538] to-[#b91d47]"
+              gradient="from-[var(--mahfal-primary)] to-[#b91d47]"
             />
             <FeatureCard
               icon={Shield}
@@ -163,7 +163,7 @@ export default function PlanningInfo() {
       <section className="py-20 bg-[#1a0612]/50">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-[#8B1538] mb-4">
+            <h2 className="text-4xl font-bold text-[var(--mahfal-primary)] mb-4">
               كيف يعمل النظام؟
             </h2>
             <p className="text-gray-600 text-lg">
@@ -198,7 +198,7 @@ export default function PlanningInfo() {
       <section className="py-20">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-[#8B1538] mb-4">
+            <h2 className="text-4xl font-bold text-[var(--mahfal-primary)] mb-4">
               القوالب المتاحة
             </h2>
             <p className="text-gray-600 text-lg">
@@ -220,9 +220,9 @@ export default function PlanningInfo() {
       </section>
 
       {/* Final CTA */}
-      <section className="py-20 bg-gradient-to-r from-[#8B1538]/20 to-amber-500/10 border-y border-amber-500/20">
+      <section className="py-20 bg-gradient-to-r from-[var(--mahfal-primary)]/20 to-amber-500/10 border-y border-amber-500/20">
         <div className="container mx-auto px-4 text-center">
-          <h2 className="text-4xl font-bold text-[#8B1538] mb-6">
+          <h2 className="text-4xl font-bold text-[var(--mahfal-primary)] mb-6">
             جاهز لتخطيط مناسبتك؟
           </h2>
           <p className="text-gray-700 text-lg mb-8 max-w-2xl mx-auto">
@@ -231,7 +231,7 @@ export default function PlanningInfo() {
           <Link href="/client/register">
             <Button 
               size="lg"
-              className="bg-gradient-to-r from-[#8B1538] to-[#b91d47] hover:from-[#6d1029] hover:to-[#8B1538] text-white text-lg px-12 py-6 shadow-lg shadow-[#8B1538]/30"
+              className="bg-gradient-to-r from-[var(--mahfal-primary)] to-[#b91d47] hover:from-[#6d1029] hover:to-[var(--mahfal-primary)] text-white text-lg px-12 py-6 shadow-lg shadow-[var(--mahfal-primary)]/30"
             >
               <Sparkles className="w-5 h-5 ml-2" />
               ابدأ التخطيط الآن
@@ -247,7 +247,7 @@ export default function PlanningInfo() {
 
 // Stat Card Component
 function StatCard({ icon: Icon, value, label, color }: { icon: any; value: string; label: string; color: 'maroon' | 'amber' }) {
-  const bgColor = color === 'maroon' ? 'bg-[#8B1538]/20' : 'bg-amber-500/20';
+  const bgColor = color === 'maroon' ? 'bg-[var(--mahfal-primary)]/20' : 'bg-amber-500/20';
   const textColor = color === 'maroon' ? 'text-[#b91d47]' : 'text-amber-400';
   
   return (
@@ -255,7 +255,7 @@ function StatCard({ icon: Icon, value, label, color }: { icon: any; value: strin
       <div className={`inline-flex items-center justify-center w-12 h-12 rounded-full ${bgColor} mb-3`}>
         <Icon className={`w-6 h-6 ${textColor}`} />
       </div>
-      <div className="text-3xl font-bold text-[#8B1538] mb-1">{value}</div>
+      <div className="text-3xl font-bold text-[var(--mahfal-primary)] mb-1">{value}</div>
       <div className="text-gray-600 text-sm">{label}</div>
     </div>
   );
@@ -278,7 +278,7 @@ function FeatureCard({
       <div className={`inline-flex items-center justify-center w-14 h-14 rounded-xl bg-gradient-to-br ${gradient} mb-4 shadow-lg`}>
         <Icon className="w-7 h-7 text-white" />
       </div>
-      <h3 className="text-xl font-bold text-[#8B1538] mb-3">{title}</h3>
+      <h3 className="text-xl font-bold text-[var(--mahfal-primary)] mb-3">{title}</h3>
       <p className="text-gray-600 leading-relaxed">{description}</p>
     </Card>
   );
@@ -287,7 +287,7 @@ function FeatureCard({
 // Step Card Component
 function StepCard({ number, title, description, color }: { number: string; title: string; description: string; color: 'maroon' | 'amber' }) {
   const gradient = color === 'maroon' 
-    ? 'from-[#8B1538] to-[#b91d47]' 
+    ? 'from-[var(--mahfal-primary)] to-[#b91d47]' 
     : 'from-amber-500 to-amber-600';
   
   return (
@@ -295,7 +295,7 @@ function StepCard({ number, title, description, color }: { number: string; title
       <div className={`inline-flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-br ${gradient} text-white text-2xl font-bold mb-4 shadow-lg`}>
         {number}
       </div>
-      <h3 className="text-xl font-bold text-[#8B1538] mb-3">{title}</h3>
+      <h3 className="text-xl font-bold text-[var(--mahfal-primary)] mb-3">{title}</h3>
       <p className="text-gray-600 leading-relaxed">{description}</p>
     </div>
   );
@@ -306,7 +306,7 @@ function TemplateCard({ icon, title, tasks }: { icon: string; title: string; tas
   return (
     <Card className="bg-[#1a0612]/50 border-amber-500/20 backdrop-blur-sm p-6 text-center hover:border-amber-400/40 hover:scale-105 transition-all duration-300 cursor-pointer">
       <div className="text-4xl mb-3">{icon}</div>
-      <h3 className="text-lg font-bold text-[#8B1538] mb-1">{title}</h3>
+      <h3 className="text-lg font-bold text-[var(--mahfal-primary)] mb-1">{title}</h3>
       <p className="text-amber-400 text-sm">{tasks}</p>
     </Card>
   );

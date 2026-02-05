@@ -101,11 +101,11 @@ function OfferRow({ offer, onApprove, onReject, onView }: {
     <tr className="border-b border-gray-100 hover:bg-gray-50 transition-colors">
       <td className="py-4 px-4">
         <div className="flex items-center gap-3">
-          <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-[#8B1538]/10 to-[#8B1538]/5 flex items-center justify-center overflow-hidden">
+          <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-[var(--mahfal-primary)]/10 to-[var(--mahfal-primary)]/5 flex items-center justify-center overflow-hidden">
             {offer.imageUrl ? (
               <img src={offer.imageUrl} alt={offer.title} className="w-full h-full object-cover" />
             ) : (
-              <Gift className="w-6 h-6 text-[#8B1538]/50" />
+              <Gift className="w-6 h-6 text-[var(--mahfal-primary)]/50" />
             )}
           </div>
           <div>
@@ -129,12 +129,12 @@ function OfferRow({ offer, onApprove, onReject, onView }: {
       <td className="py-4 px-4">
         <div className="flex items-center gap-2">
           {offer.discountPercent && (
-            <span className="bg-[#8B1538]/10 text-[#8B1538] px-2 py-0.5 rounded-full text-xs font-bold">
+            <span className="bg-[var(--mahfal-primary)]/10 text-[var(--mahfal-primary)] px-2 py-0.5 rounded-full text-xs font-bold">
               {toArabicNumber(offer.discountPercent)}%
             </span>
           )}
           <div className="text-sm">
-            <span className="font-bold text-[#8B1538]">
+            <span className="font-bold text-[var(--mahfal-primary)]">
               {toArabicNumber(parseFloat(offer.discountedPrice || 0))} ر.س
             </span>
             {offer.originalPrice && (
@@ -278,7 +278,7 @@ export default function AdminOffers() {
         {/* العنوان */}
         <div className="mb-6">
           <h1 className="text-2xl font-bold text-[#1A1A1A] flex items-center gap-2">
-            <Gift className="w-7 h-7 text-[#8B1538]" />
+            <Gift className="w-7 h-7 text-[var(--mahfal-primary)]" />
             إدارة العروض
           </h1>
           <p className="text-gray-500 mt-1">مراجعة وإدارة عروض مقدمي الخدمات</p>
@@ -323,7 +323,7 @@ export default function AdminOffers() {
                     setFilter(item.key as any);
                     setPage(0);
                   }}
-                  className={filter === item.key ? 'bg-[#8B1538] hover:bg-[#6B0F2B]' : ''}
+                  className={filter === item.key ? 'bg-[var(--mahfal-primary)] hover:bg-[#6B0F2B]' : ''}
                 >
                   {item.label}
                 </Button>
@@ -336,7 +336,7 @@ export default function AdminOffers() {
         <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
           {isLoading ? (
             <div className="flex items-center justify-center py-12">
-              <Loader2 className="w-8 h-8 animate-spin text-[#8B1538]" />
+              <Loader2 className="w-8 h-8 animate-spin text-[var(--mahfal-primary)]" />
             </div>
           ) : offers.length > 0 ? (
             <>
@@ -410,7 +410,7 @@ export default function AdminOffers() {
           <DialogContent className="sm:max-w-lg" dir="rtl">
             <DialogHeader>
               <DialogTitle className="flex items-center gap-2">
-                <Gift className="w-5 h-5 text-[#8B1538]" />
+                <Gift className="w-5 h-5 text-[var(--mahfal-primary)]" />
                 تفاصيل العرض
               </DialogTitle>
             </DialogHeader>
@@ -446,9 +446,9 @@ export default function AdminOffers() {
                       {selectedOffer.originalPrice ? `${toArabicNumber(parseFloat(selectedOffer.originalPrice))} ر.س` : '-'}
                     </p>
                   </div>
-                  <div className="bg-[#8B1538]/10 rounded-lg p-3 text-center">
-                    <span className="text-xs text-[#8B1538]">السعر بعد الخصم</span>
-                    <p className="font-bold text-[#8B1538]">
+                  <div className="bg-[var(--mahfal-primary)]/10 rounded-lg p-3 text-center">
+                    <span className="text-xs text-[var(--mahfal-primary)]">السعر بعد الخصم</span>
+                    <p className="font-bold text-[var(--mahfal-primary)]">
                       {toArabicNumber(parseFloat(selectedOffer.discountedPrice || 0))} ر.س
                     </p>
                   </div>

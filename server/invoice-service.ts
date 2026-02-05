@@ -45,8 +45,8 @@ export async function generateQRCodeDataURL(data: string): Promise<string> {
       width: 150,
       margin: 2,
       color: {
-        dark: '#8B1538',
-        light: '#ffffff'
+        dark: "var(--mahfal-primary)",
+        light: "var(--white)"
       }
     });
     return qrDataUrl;
@@ -55,10 +55,10 @@ export async function generateQRCodeDataURL(data: string): Promise<string> {
     // QR بديل بسيط
     return "data:image/svg+xml;base64," + Buffer.from(`
       <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-        <rect fill="#8B1538" x="10" y="10" width="20" height="20"/>
-        <rect fill="#8B1538" x="70" y="10" width="20" height="20"/>
-        <rect fill="#8B1538" x="10" y="70" width="20" height="20"/>
-        <rect fill="#8B1538" x="40" y="40" width="20" height="20"/>
+        <rect fill="var(--mahfal-primary)" x="10" y="10" width="20" height="20"/>
+        <rect fill="var(--mahfal-primary)" x="70" y="10" width="20" height="20"/>
+        <rect fill="var(--mahfal-primary)" x="10" y="70" width="20" height="20"/>
+        <rect fill="var(--mahfal-primary)" x="40" y="40" width="20" height="20"/>
       </svg>
     `).toString('base64');
   }
@@ -174,7 +174,7 @@ export async function generateInvoicePDFHTML(data: InvoicePDFData): Promise<stri
     
     /* Success Badge */
     .success-badge {
-      background: #10b981;
+      background: var(--green-500);
       color: white;
       padding: 15px 30px;
       text-align: center;
@@ -199,7 +199,7 @@ export async function generateInvoicePDFHTML(data: InvoicePDFData): Promise<stri
     }
     
     .section-title {
-      color: #8B1538;
+      color: var(--mahfal-primary);
       font-weight: 700;
       font-size: 16px;
       margin-bottom: 15px;
@@ -212,7 +212,7 @@ export async function generateInvoicePDFHTML(data: InvoicePDFData): Promise<stri
       content: '';
       width: 4px;
       height: 20px;
-      background: #8B1538;
+      background: var(--mahfal-primary);
       border-radius: 2px;
     }
     
@@ -238,7 +238,7 @@ export async function generateInvoicePDFHTML(data: InvoicePDFData): Promise<stri
     }
     
     .info-value.highlight {
-      color: #8B1538;
+      color: var(--mahfal-primary);
     }
     
     /* Dates Grid */
@@ -265,7 +265,7 @@ export async function generateInvoicePDFHTML(data: InvoicePDFData): Promise<stri
     
     .date-box .value {
       font-weight: 700;
-      color: #8B1538;
+      color: var(--mahfal-primary);
       font-size: 13px;
     }
     
@@ -289,7 +289,7 @@ export async function generateInvoicePDFHTML(data: InvoicePDFData): Promise<stri
     .total-value {
       font-size: 32px;
       font-weight: 800;
-      color: #8B1538;
+      color: var(--mahfal-primary);
     }
     
     .total-currency {
@@ -456,7 +456,7 @@ export async function generateInvoicePDFHTML(data: InvoicePDFData): Promise<stri
         </div>
         <div class="info-row">
           <span class="info-label">حالة الدفع</span>
-          <span class="info-value" style="color: #10b981;">✓ مدفوع</span>
+          <span class="info-value" style="color: var(--green-500);">✓ مدفوع</span>
         </div>
       </div>
       

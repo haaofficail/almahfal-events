@@ -261,7 +261,7 @@ export default function NasaqLanding() {
               نظام إدارة أعمال متكامل
             </div>
             <h1 className="text-2xl md:text-3xl lg:text-5xl font-bold text-white mb-4 leading-tight">
-              أدِر أعمالك بـ<span className="bg-gradient-to-l from-[#3B82F6] to-[#6366F1] bg-clip-text text-transparent">ذكاء</span>
+              أدِر أعمالك بـ<span className="bg-gradient-to-l from-[var(--nasaq-primary)] to-[#6366F1] bg-clip-text text-transparent">ذكاء</span>
             </h1>
             <p className="text-blue-100 text-base md:text-lg max-w-xl mx-auto mb-6">
               نظام متكامل لإدارة الحجوزات والمبيعات والعملاء. كل ما تحتاجه في مكان واحد.
@@ -341,8 +341,8 @@ export default function NasaqLanding() {
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
             {allFeatures.map((feature, i) => (
               <div key={i} className="bg-[#FAFAF9] rounded-xl p-4 border border-[#F5F5F4] hover:border-[#E9D5FF] hover:bg-white transition-all group">
-                <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-[#FAF5FF] to-[#EEF2FF] flex items-center justify-center mb-3 group-hover:from-[#3B82F6] group-hover:to-[#6366F1] transition-all">
-                  <feature.icon className="w-4.5 h-4.5 text-[#3B82F6] group-hover:text-white transition-colors" />
+                <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-[#FAF5FF] to-[#EEF2FF] flex items-center justify-center mb-3 group-hover:from-[var(--nasaq-primary)] group-hover:to-[#6366F1] transition-all">
+                  <feature.icon className="w-4.5 h-4.5 text-[var(--nasaq-primary)] group-hover:text-white transition-colors" />
                 </div>
                 <h3 className="text-sm font-semibold text-[#1C1917] mb-1">{feature.title}</h3>
                 <p className="text-xs text-[#78716C] leading-relaxed">{feature.desc}</p>
@@ -366,7 +366,7 @@ export default function NasaqLanding() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
             {steps.map((step, i) => (
               <div key={i} className="text-center">
-                <div className="w-12 h-12 mx-auto mb-3 rounded-full bg-gradient-to-br from-[#3B82F6] to-[#6366F1] flex items-center justify-center text-white font-bold text-lg shadow-md">
+                <div className="w-12 h-12 mx-auto mb-3 rounded-full bg-gradient-to-br from-[var(--nasaq-primary)] to-[#6366F1] flex items-center justify-center text-white font-bold text-lg shadow-md">
                   {step.num}
                 </div>
                 <h3 className="text-sm font-semibold text-[#1C1917] mb-1">{step.title}</h3>
@@ -405,7 +405,7 @@ export default function NasaqLanding() {
                 )}
               >
                 {plan.popular && (
-                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-gradient-to-l from-[#3B82F6] to-[#6366F1] text-white text-xs px-3 py-1 rounded-full">
+                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-gradient-to-l from-[var(--nasaq-primary)] to-[#6366F1] text-white text-xs px-3 py-1 rounded-full">
                     الأكثر شيوعاً
                   </div>
                 )}
@@ -475,7 +475,7 @@ export default function NasaqLanding() {
                 </div>
                 <p className="text-sm text-blue-100 mb-3 leading-relaxed">"{t.content}"</p>
                 <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#3B82F6] to-[#6366F1] flex items-center justify-center text-white text-xs font-bold">
+                  <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[var(--nasaq-primary)] to-[#6366F1] flex items-center justify-center text-white text-xs font-bold">
                     {t.name.charAt(0)}
                   </div>
                   <div>
@@ -585,17 +585,17 @@ export default function NasaqLanding() {
                     id="terms"
                     checked={formData.termsAccepted}
                     onChange={(e) => setFormData({ ...formData, termsAccepted: e.target.checked })}
-                    className="mt-0.5 w-4 h-4 rounded border-[#E7E5E4] text-[#3B82F6]"
+                    className="mt-0.5 w-4 h-4 rounded border-[#E7E5E4] text-[var(--nasaq-primary)]"
                   />
                   <label htmlFor="terms" className="text-xs text-[#78716C]">
-                    أوافق على <a href="#" className="text-[#3B82F6] hover:underline">الشروط والأحكام</a>
+                    أوافق على <a href="#" className="text-[var(--nasaq-primary)] hover:underline">الشروط والأحكام</a>
                   </label>
                 </div>
 
                 <Button 
                   type="submit" 
                   disabled={registerMutation.isPending}
-                  className="w-full h-11 bg-gradient-to-l from-[#3B82F6] to-[#6366F1] text-white rounded-full border-0 shadow-md text-sm font-medium"
+                  className="w-full h-11 bg-gradient-to-l from-[var(--nasaq-primary)] to-[#6366F1] text-white rounded-full border-0 shadow-md text-sm font-medium"
                 >
                   {registerMutation.isPending ? (
                     <><Loader2 className="w-4 h-4 animate-spin ml-2" /> جاري التسجيل...</>
@@ -631,7 +631,7 @@ export default function NasaqLanding() {
             </div>
             {/* عبارة نسق كمشغل */}
             <div className="text-xs text-[#57534E] pt-3 border-t border-[#292524] w-full text-center">
-              <span className="text-[#A78BFA] font-medium">نَسق®</span>
+              <span className="text-[var(--souq-accent)] font-medium">نَسق®</span>
               <span> - المشغل الرسمي لمنصة </span>
               <span className="text-[#A8A29E]">محفل®</span>
               <span> وجميع الأنظمة التابعة</span>

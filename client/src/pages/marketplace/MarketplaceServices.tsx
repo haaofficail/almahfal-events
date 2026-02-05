@@ -180,7 +180,7 @@ function ServiceCard({ facility }: { facility: any }) {
         </div>
         
         <div className="p-5">
-          <h3 className="text-xl font-bold text-gray-900 mb-2 group-hover:text-[#8B1538] transition-colors">
+          <h3 className="text-xl font-bold text-gray-900 mb-2 group-hover:text-[var(--mahfal-primary)] transition-colors">
             {facility.name}
           </h3>
           <p className="text-gray-600 text-sm mb-4 line-clamp-2">{facility.description}</p>
@@ -197,7 +197,7 @@ function ServiceCard({ facility }: { facility: any }) {
             </div>
           </div>
 
-          <Button className="w-full bg-[#8B1538] hover:bg-[#6d1029] text-white">
+          <Button className="w-full bg-[var(--mahfal-primary)] hover:bg-[#6d1029] text-white">
             عرض التفاصيل
           </Button>
         </div>

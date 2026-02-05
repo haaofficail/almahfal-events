@@ -72,7 +72,7 @@ export default function TaskOffersSheet({
       <SheetContent side="left" className="w-full sm:max-w-lg overflow-y-auto">
         <SheetHeader className="mb-6">
           <SheetTitle className="flex items-center gap-2 text-right">
-            <Sparkles className="w-5 h-5 text-[#8B1538]" />
+            <Sparkles className="w-5 h-5 text-[var(--mahfal-primary)]" />
             عروض مناسبة لـ "{taskName}"
           </SheetTitle>
           <SheetDescription className="text-right">
@@ -109,7 +109,7 @@ export default function TaskOffersSheet({
                   key={offer.id}
                   className={`border rounded-xl overflow-hidden transition-all ${
                     isSelected
-                      ? "border-[#8B1538] ring-2 ring-[#8B1538]/20 bg-[#8B1538]/5"
+                      ? "border-[var(--mahfal-primary)] ring-2 ring-[var(--mahfal-primary)]/20 bg-[var(--mahfal-primary)]/5"
                       : "border-gray-200 hover:border-gray-300 hover:shadow-md"
                   }`}
                 >
@@ -176,7 +176,7 @@ export default function TaskOffersSheet({
                     {/* السعر */}
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
-                        <span className="text-lg font-bold text-[#8B1538]">
+                        <span className="text-lg font-bold text-[var(--mahfal-primary)]">
                           {formatPrice(offer.discountedPrice)} ر.س
                         </span>
                         {offer.originalPrice && parseFloat(offer.originalPrice) > parseFloat(offer.discountedPrice) && (
@@ -190,7 +190,7 @@ export default function TaskOffersSheet({
                         <Button
                           size="sm"
                           variant={isSelected ? "default" : "outline"}
-                          className={isSelected ? "bg-[#8B1538] hover:bg-[#6d102c]" : ""}
+                          className={isSelected ? "bg-[var(--mahfal-primary)] hover:bg-[#6d102c]" : ""}
                           onClick={() => onSelectOffer(offer)}
                         >
                           {isSelected ? (

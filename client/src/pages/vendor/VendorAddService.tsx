@@ -254,7 +254,7 @@ export default function VendorAddService() {
     id: p.id,
     name: p.name,
     nameEn: p.name_en,
-    color: p.color || '#8B5CF6',
+    color: p.color || "var(--souq-primary-light)",
     availability: 'الأحد - الخميس',
     isActive: p.is_active,
   }));

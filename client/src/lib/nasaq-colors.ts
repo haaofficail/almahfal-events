@@ -12,11 +12,11 @@
 
 export const NASAQ_COLORS = {
   // الألوان الأساسية من الشعار
-  violet: "#8B5CF6",
+  violet: "var(--souq-primary-light)",
   indigo: "#6366F1",
-  violetDark: "#7C3AED",
+  violetDark: "var(--souq-primary)",
   indigoDark: "#4F46E5",
-  violetLight: "#A78BFA",
+  violetLight: "var(--souq-accent)",
   indigoLight: "#818CF8",
   
   // ألوان الخلفية
@@ -51,7 +51,7 @@ export const NASAQ_COLORS = {
   // أنماط الحالات
   status: {
     pending: { bg: '#FEF3C7', text: '#92400E', gradient: 'linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%)' },
-    confirmed: { bg: '#E9D5FF', text: '#7C3AED', gradient: 'linear-gradient(135deg, #E9D5FF 0%, #C4B5FD 100%)' },
+    confirmed: { bg: '#E9D5FF', text: "var(--souq-primary)", gradient: 'linear-gradient(135deg, #E9D5FF 0%, #C4B5FD 100%)' },
     inProgress: { bg: '#EEF2FF', text: '#4F46E5', gradient: 'linear-gradient(135deg, #EEF2FF 0%, #C7D2FE 100%)' },
     completed: { bg: '#D1FAE5', text: '#065F46', gradient: 'linear-gradient(135deg, #D1FAE5 0%, #A7F3D0 100%)' },
     cancelled: { bg: '#FEE2E2', text: '#991B1B', gradient: 'linear-gradient(135deg, #FEE2E2 0%, #FECACA 100%)' },
@@ -77,14 +77,14 @@ export const NASAQ_COLORS = {
     secondary: {
       bg: "transparent",
       border: "#E9D5FF",
-      text: "#8B5CF6",
+      text: "var(--souq-primary-light)",
       hoverBg: "#FAF5FF",
     },
     ghost: {
       bg: "transparent",
       text: "#44403C",
       hoverBg: "#FAF5FF",
-      hoverText: "#8B5CF6",
+      hoverText: "var(--souq-primary-light)",
     },
   },
   
@@ -92,7 +92,7 @@ export const NASAQ_COLORS = {
   input: {
     bg: "white",
     border: "#E7E5E4",
-    focusBorder: "#8B5CF6",
+    focusBorder: "var(--souq-primary-light)",
     focusRing: "rgba(139, 92, 246, 0.1)",
     placeholder: "#A8A29E",
   },
