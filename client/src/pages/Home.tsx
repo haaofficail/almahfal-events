@@ -251,6 +251,30 @@ export default function Home() {
                         <strong className="text-[#8B1538]">مثال سريع:</strong> أحمد احتاج قاعة أفراح، وجدها وحجزها ودفع العربون في <strong>3 دقائق فقط</strong> بدلاً من أيام من البحث والاتصالات
                       </p>
                     </div>
+                    
+                    {/* Mockup Screenshot */}
+                    <div className="relative rounded-xl overflow-hidden border-2 border-[#8B1538]/20 shadow-lg group-hover:shadow-2xl transition-shadow mb-4">
+                      <div className="bg-gradient-to-br from-slate-50 to-white p-6 space-y-3">
+                        <div className="flex items-center justify-between pb-3 border-b">
+                          <span className="text-xs font-semibold text-slate-500">قائمة الخدمات</span>
+                          <span className="text-xs text-green-600 font-semibold">✓ تم الحجز في 3 دقائق</span>
+                        </div>
+                        {[
+                          { name: "قاعة أفراح الفخامة", status: "محجوز", color: "bg-green-100 text-green-700" },
+                          { name: "قاعة مؤتمرات VIP", status: "متاح", color: "bg-blue-100 text-blue-700" },
+                          { name: "قاعة مناسبات", status: "متاح", color: "bg-blue-100 text-blue-700" },
+                        ].map((item, idx) => (
+                          <div key={idx} className="flex items-center justify-between p-3 bg-white rounded-lg border">
+                            <span className="text-xs font-medium text-slate-700">{item.name}</span>
+                            <span className={`text-[10px] px-2 py-1 rounded-full font-semibold ${item.color}`}>{item.status}</span>
+                          </div>
+                        ))}
+                      </div>
+                      <div className="absolute top-2 left-2 bg-[#8B1538] text-white text-[10px] px-2 py-1 rounded-full font-semibold">
+                        مثال توضيحي
+                      </div>
+                    </div>
+                    
                     <div className="space-y-3">
                       <div className="flex items-start gap-3 text-sm text-slate-600">
                         <CheckCircle className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
