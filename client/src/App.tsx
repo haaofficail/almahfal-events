@@ -265,8 +265,6 @@ function Router() {
       <Route path="/nasaq/join" component={NasaqLanding} />
       <Route path="/nasaq" component={NasaqLanding} />
       <Route path="/nasaq/offers" component={ManageOffers} />
-      
-      {/* الصفحة الخارجية للمورد */}
       <Route path="/b/:slug" component={VendorPublicPage} />
       <Route path="/mahfal/favorites" component={withPublicLayout(Favorites)} />
       <Route path="/mahfal/calendar" component={withPublicLayout(Calendar)} />

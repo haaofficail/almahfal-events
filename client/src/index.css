@@ -186,6 +186,42 @@
    Apply this class to body or root element to switch to Nasaq theme
    ═══════════════════════════════════════════════════════════════════════════════ */
 
+/* ═══════════════════════════════════════════════════════════════════════════════
+   SOUQ THEME - السوق (Purple/Violet)
+   Apply this class to body or root element to switch to Souq theme
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+.theme-souq {
+  /* Souq Brand Colors */
+  --brand-primary: oklch(0.60 0.24 295); /* Purple/Violet */
+  --brand-primary-light: oklch(0.70 0.20 295);
+  --brand-primary-dark: oklch(0.50 0.26 295);
+  --brand-accent: oklch(0.65 0.22 310); /* Pink-purple accent */
+  
+  /* Override semantic colors */
+  --primary: oklch(0.60 0.24 295);
+  --primary-foreground: oklch(1 0 0);
+  
+  --accent: oklch(0.65 0.22 310);
+  --accent-foreground: oklch(1 0 0);
+  
+  --ring: oklch(0.60 0.24 295);
+  
+  --sidebar-primary: oklch(0.60 0.24 295);
+  --sidebar-ring: oklch(0.60 0.24 295);
+  
+  --chart-1: oklch(0.60 0.24 295);
+  --chart-2: oklch(0.65 0.22 310);
+  --chart-3: oklch(0.70 0.20 295);
+  --chart-4: oklch(0.55 0.26 295);
+  --chart-5: oklch(0.75 0.18 310);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   NASAQ THEME - نسق (Alternative)
+   Apply this class to body or root element to switch to Nasaq theme
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
 .theme-nasaq {
   /* Nasaq Brand Colors */
   --brand-primary: oklch(0.65 0.22 280); /* #8B5CF6 - Violet */
