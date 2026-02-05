@@ -21,12 +21,14 @@ export interface Column<T> {
   label: string;
   render?: (item: T) => ReactNode;
   width?: string;
+  sortable?: boolean;
 }
 
 export interface Action<T> {
   label: string;
   onClick: (item: T) => void;
   variant?: "default" | "destructive";
+  icon?: ReactNode;
 }
 
 interface DataTableProps<T> {
@@ -106,6 +108,7 @@ export function DataTable<T extends Record<string, any>>({
                             }}
                             className={action.variant === "destructive" ? "text-red-600" : ""}
                           >
+                            {action.icon && <span className="ml-2">{action.icon}</span>}
                             {action.label}
                           </DropdownMenuItem>
                         ))}

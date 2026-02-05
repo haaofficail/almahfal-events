@@ -113,6 +113,10 @@ import DepositSettings from "./pages/vendor/DepositSettings";
 import VendorReviews from "./pages/vendor/VendorReviews";
 import VendorWallet from "./pages/vendor/VendorWallet";
 import VendorServices from "./pages/vendor/VendorServices";
+import VendorServicesEnterprise from "./pages/vendor/VendorServicesEnterprise";
+import VendorBookingsEnterprise from "./pages/vendor/VendorBookingsEnterprise";
+import VendorCustomersEnterprise from "./pages/vendor/VendorCustomersEnterprise";
+import VendorSettingsEnterprise from "./pages/vendor/VendorSettingsEnterprise";
 import VendorProviders from "./pages/vendor/VendorProviders";
 import CustomerProfilePage from "./pages/customer/CustomerProfile";
 import Messages from "./pages/Messages";
@@ -325,21 +329,21 @@ function Router() {
       )} />
       <Route path="/vendor-nasaq" component={withVendorGuard(VendorDashboardNasaq)} />
       <Route path="/vendor-old" component={withVendorGuard(VendorDashboard)} />
-      <Route path="/vendor/customers" component={() => <NasaqLayout><VendorCustomers /></NasaqLayout>} />
+      <Route path="/vendor/customers" component={() => <NasaqEnterpriseLayout><VendorCustomersEnterprise /></NasaqEnterpriseLayout>} />
       <Route path="/vendor/add" component={() => <NasaqLayout><VendorAddMenu /></NasaqLayout>} />
       <Route path="/vendor/add/service" component={() => <NasaqLayout><VendorAddService /></NasaqLayout>} />
       <Route path="/vendor/add/subscription" component={() => <NasaqLayout><VendorAddSubscription /></NasaqLayout>} />
       <Route path="/vendor/add/product" component={() => <NasaqLayout><VendorAddProduct /></NasaqLayout>} />
       <Route path="/vendor/add/gift-card" component={() => <NasaqLayout><VendorAddGiftCard /></NasaqLayout>} />
       <Route path="/vendor/add/package" component={() => <NasaqLayout><VendorAddPackage /></NasaqLayout>} />
-      <Route path="/vendor/bookings" component={() => <NasaqLayout><VendorBookings /></NasaqLayout>} />
+      <Route path="/vendor/bookings" component={() => <NasaqEnterpriseLayout><VendorBookingsEnterprise /></NasaqEnterpriseLayout>} />
       <Route path="/vendor/more" component={() => <NasaqLayout><VendorMore /></NasaqLayout>} />
       <Route path="/vendor/offers" component={() => <NasaqLayout><VendorOffers /></NasaqLayout>} />
       <Route path="/vendor/invoices" component={() => <NasaqLayout><VendorInvoices /></NasaqLayout>} />
       <Route path="/vendor/reports" component={() => <NasaqLayout><VendorReports /></NasaqLayout>} />
       <Route path="/vendor/subscription" component={() => <NasaqLayout><VendorSubscription /></NasaqLayout>} />
       <Route path="/vendor/activity-log" component={() => <NasaqLayout><VendorActivityLog /></NasaqLayout>} />
-      <Route path="/vendor/settings" component={() => <NasaqLayout><VendorSettings /></NasaqLayout>} />
+      <Route path="/vendor/settings" component={() => <NasaqEnterpriseLayout><VendorSettingsEnterprise /></NasaqEnterpriseLayout>} />
       <Route path="/vendor/alerts" component={() => <NasaqLayout><VendorAlerts /></NasaqLayout>} />
       <Route path="/vendor/daily" component={() => <NasaqLayout><VendorDailyOps /></NasaqLayout>} />
       <Route path="/vendor/projects" component={() => <NasaqLayout><VendorProjects /></NasaqLayout>} />

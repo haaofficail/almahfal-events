@@ -4137,3 +4137,41 @@
 - [ ] تطبيق النمط على صفحة الإعدادات (VendorSettings) - تدريجياً
 - [ ] اختبار التنقل بين جميع الصفحات
 - [ ] اختبار Filters على جميع الصفحات
+
+
+---
+
+## إكمال صفحات نسق Enterprise (المرحلة 2)
+
+- [x] إنشاء VendorBookingsEnterprise بنمط Enterprise (DataTable + Filters + KPI Cards)
+- [x] إنشاء VendorCustomersEnterprise بنمط Enterprise (DataTable + Filters + إحصائيات)
+- [x] إنشاء VendorSettingsEnterprise بنمط Enterprise (نموذج إعدادات احترافي)
+- [x] تحديث App.tsx لاستخدام الصفحات الجديدة
+- [x] إصلاح DataTable types (إضافة sortable و icon)
+- [x] إصلاح KPIGrid (إضافة cards prop)
+- [ ] اختبار التنقل بين جميع صفحات نسق
+
+---
+
+## إعادة تصميم بوابة السوق باحترافية تليق ببراند محفل
+
+- [x] تحليل المشاكل الحالية في صفحات السوق (Mobile-First صغيرة جداً)
+- [x] إنشاء MarketplaceHome احترافية (Hero كبير + Categories + Featured Services + Stats)
+- [ ] إنشاء MarketplaceServices (Grid واسع + Filters احترافية + Search + Pagination) - قيد العمل
+- [ ] إنشاء MarketplaceServiceDetail (صورة كبيرة + معلومات شاملة + حجز سريع)
+- [ ] إنشاء MarketplaceCart (سلة شراء احترافية)
+- [x] تطبيق ثيم محفل العنابي بشكل متسق وجذاب
+- [ ] Responsive Design لجميع الأحجام (Desktop-first)
+- [ ] تحديث App.tsx لربط الصفحات الجديدة
+
+---
+
+## إضافة نظام التنبيهات المتقدم في Top Bar
+
+- [ ] إنشاء NotificationDropdown Component في Top Bar
+- [ ] إضافة API للتنبيهات (getNotifications, markAsRead, markAllAsRead)
+- [ ] إضافة Badge للتنبيهات غير المقروءة
+- [ ] تصميم قائمة منسدلة احترافية للتنبيهات
+- [ ] إضافة أنواع مختلفة للتنبيهات (حجز جديد، دفع، تقييم، رسالة)
+- [ ] Real-time updates للتنبيهات (polling كل 30 ثانية)
+- [ ] إضافة صوت تنبيه عند وصول إشعار جديد (اختياري)
