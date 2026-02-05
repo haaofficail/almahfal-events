@@ -1,195 +1,73 @@
 # 📋 خطة العمل - منصة محفل
 
-## 🏗️ إعادة الهيكلة الشاملة (Sub-paths)
+## 🎨 المهام الحالية - الفصل الكامل بين الأنظمة
 
-### المرحلة 1: إعادة هيكلة المسارات
-- [ ] تحديث App.tsx بالمسارات الجديدة:
-  - [ ] مسارات نسق `/nasaq/*`
-  - [ ] مسارات سوق `/souq/*`
-  - [ ] مسارات محفل `/mahfal/*`
-- [ ] تحديث PortalSelector (الصفحة الرئيسية)
-- [ ] إنشاء Layouts منفصلة لكل نظام:
-  - [ ] NasaqLayout
-  - [ ] SouqLayout
-  - [ ] MahfalLayout
+### المرحلة 1: إكمال تحديث NasaqLanding للبنفسجي الراقي ✅
+- [x] Hero Section + Header ✅
+- [x] Stats + Categories ✅
+- [x] Features Section ✅
+- [x] How It Works Section ✅
+- [x] Pricing Section ✅
+- [x] Testimonials Section ✅
+- [x] Registration Form Section ✅
+- [ ] Footer Section (متبقي)
 
-### المرحلة 2: تطوير سوق (منصة تجارة شاملة) ✅
-- [x] صفحة تصفح المنشآت `/souq/stores` ✅:
-  - [x] Grid view للمنشآت
-  - [x] Filters: الفئة، الموقع، التقييم
-  - [x] Search
-  - [x] Pagination
-- [x] بروفايل المنشأة `/souq/store/:id` ✅:
-  - [x] معلومات المنشأة
-  - [x] معرض صور
-  - [x] التقييمات والمراجعات
-  - [x] الخدمات المتاحة
-  - [x] العروض الخاصة
-  - [x] معلومات التواصل
-  - [x] ساعات العمل
-  - [x] زر "تواصل معنا"
-- [x] Backend APIs للمنشآت ✅:
-  - [x] getMarketplaceFacilities
-  - [x] getMarketplaceFacilityById
-  - [x] getMarketplaceFacilityBySlug
-  - [x] getFeaturedFacilities
-  - [x] getFacilityReviews
-- [ ] صفحة المنتجات `/souq/products`:
-  - [ ] عرض جميع المنتجات (خارج محفل)
-  - [ ] Filters متقدمة
-  - [ ] Sort options
-- [ ] صفحة تفاصيل منتج `/souq/product/:id`:
-  - [ ] صور المنتج
-  - [ ] الوصف الكامل
-  - [ ] السعر
-  - [ ] الكمية المتاحة
-  - [ ] زر "أضف للسلة"
-- [ ] صفحة الخدمات `/souq/services`:
-  - [ ] عرض جميع الخدمات (داخل محفل)
-  - [ ] Filters متقدمة
-- [ ] صفحة تفاصيل خدمة `/souq/service/:id`:
-  - [ ] معلومات الخدمة
-  - [ ] السعر
-  - [ ] زر "احجز الآن"
-- [ ] السلة `/souq/cart`:
-  - [ ] عرض المنتجات المضافة
-  - [ ] تعديل الكميات
-  - [ ] حذف منتجات
-  - [ ] حساب الإجمالي
-- [ ] صفحة الدفع `/souq/checkout`:
-  - [ ] معلومات الشحن
-  - [ ] معلومات الدفع
-  - [ ] مراجعة الطلب
-  - [ ] إتمام الشراء
+### المرحلة 2: مراجعة وتصحيح صفحات محفل (عنابي + ذهبي)
+- [ ] PlanningInfo.tsx
+- [ ] CreateEvent.tsx
+- [ ] PlanEvent.tsx
+- [ ] EventDetails.tsx
+- [ ] MyEvents.tsx
+- [ ] جميع الصفحات المرتبطة بمحفل
 
-### المرحلة 3: إضافة منطق البيع (داخل/خارج محفل)
-- [ ] تحديث Schema:
-  - [ ] إضافة `saleType` في `services` table
-  - [ ] إضافة `saleType` في `service_offers` table
-  - [ ] enum: 'inside_mahfal' | 'outside_mahfal'
-- [ ] تحديث Backend APIs:
-  - [ ] إضافة `saleType` في createService
-  - [ ] إضافة `saleType` في createServiceOffer
-  - [ ] API للتحقق من الاشتراك في نسق
-- [ ] تطبيق منطق التحويل:
-  - [ ] عند الشراء، التحقق من `saleType`
-  - [ ] إذا `inside_mahfal`:
-    - [ ] إنشاء حجز
-    - [ ] إنشاء مهمة تلقائياً في محفل
-    - [ ] ربط المهمة بالحجز
-    - [ ] إشعار العميل
-  - [ ] إذا `outside_mahfal`:
-    - [ ] إنشاء طلب
-    - [ ] إنهاء العملية في السوق
-    - [ ] بدون إنشاء مهمة
+### المرحلة 3: مراجعة وتصحيح صفحات سوق (أزرق Teal)
+- [ ] MarketplaceInfo.tsx
+- [ ] MarketplaceOffers.tsx
+- [ ] MarketplaceStores.tsx
+- [ ] MarketplaceStoreProfile.tsx
+- [ ] جميع الصفحات المرتبطة بالسوق
 
-### المرحلة 4: صفحات إدارة العروض في نسق
-- [ ] صفحة جميع العروض `/nasaq/offers`:
-  - [ ] جدول بجميع العروض
-  - [ ] إحصائيات: مشاهدات، مبيعات
-  - [ ] Filters: الحالة، النوع
-- [ ] صفحة إضافة عرض `/nasaq/offers/new`:
-  - [ ] نموذج كامل
-  - [ ] اختيار الخدمة/المنتج
-  - [ ] تحديد `saleType`
-  - [ ] رفع صور
-  - [ ] تحديد السعر والشروط
-- [ ] صفحة تعديل عرض `/nasaq/offers/:id/edit`:
-  - [ ] تعديل جميع الحقول
-  - [ ] التحقق من الملكية
+### المرحلة 4: مراجعة وتصحيح صفحات نسق (بنفسجي)
+- [ ] VendorsInfo.tsx
+- [ ] VendorDashboard
+- [ ] جميع الصفحات المرتبطة بنسق
 
-### المرحلة 5: شرط الاشتراك في نسق
-- [ ] Middleware للتحقق من الاشتراك:
-  - [ ] قبل عرض المنشأة في السوق
-  - [ ] قبل السماح بالبيع
-- [ ] صفحة "اشترك في نسق أولاً":
-  - [ ] رسالة واضحة
-  - [ ] زر للتسجيل في نسق
-  - [ ] شرح الفوائد
-
-### المرحلة 6: تحديث جميع الروابط
-- [ ] تحديث PortalSelector:
-  - [ ] روابط صحيحة للأنظمة الثلاثة
-  - [ ] روابط للصفحات التعريفية
-- [ ] تحديث Navigation في كل نظام:
-  - [ ] نسق: روابط داخلية
-  - [ ] سوق: روابط داخلية
-  - [ ] محفل: روابط داخلية
-- [ ] تحديث جميع الروابط الداخلية في الصفحات
-
-### المرحلة 7: تنظيف الصفحات القديمة
-- [ ] مراجعة وحذف/دمج:
-  - [ ] NasaqLanding vs VendorsInfo
-  - [ ] VendorLanding
-  - [ ] Home.tsx القديمة
-  - [ ] OffersMarketplace vs MarketplaceOffers
-  - [ ] Marketplace القديمة
+### المرحلة 5: اختبار وحفظ Checkpoint
+- [ ] اختبار الهويات البصرية
+- [ ] التأكد من الفصل الكامل
+- [ ] حفظ Checkpoint نهائي
 
 ---
 
-## ✅ المكتمل سابقاً
+## 🎯 المبادئ والدستور
 
-### نظام RSVP الفاخر
-- [x] RSVPCard component
-- [x] RSVPManagement page
-- [x] Backend APIs كامل
-- [x] تصميم فاخر بالذهبي
+### الهويات البصرية:
+1. **محفل** → عنابي (#8B1538) + ذهبي (#F59E0B)
+2. **سوق** → أزرق Teal (#0891B2)
+3. **نسق** → بنفسجي راقي (#8B5CF6, #6366F1, #7C3AED)
 
-### نظام العروض المحايد
-- [x] Backend APIs (8 endpoints)
-- [x] MarketplaceOffers page
-- [x] تصميم أزرق Teal محايد
-
-### الصفحات التعريفية
-- [x] MarketplaceInfo - سوق محفل
-- [x] PlanningInfo - مهام محفل
-- [x] VendorsInfo - نسق
+### القواعد:
+- ✅ **فصل كامل** بين الهويات
+- ❌ **ممنوع** خلط الألوان بين الأنظمة
+- ✅ **تطبيق شامل** للهوية على جميع صفحات كل نظام
+- ✅ **تناسق** داخل كل نظام
 
 ---
 
-## 🎯 الأولويات الحالية
+## ✅ المهام المكتملة سابقاً
 
-### عالية (High Priority):
-1. ✅ إعادة هيكلة المسارات (Sub-paths)
-2. ✅ تطوير سوق كمنصة تجارة شاملة
-3. ✅ إضافة منطق البيع (داخل/خارج محفل)
+### نظام RSVP الفاخر ✅
+- [x] Schema + Backend + UI
 
-### متوسطة (Medium Priority):
-1. ⚠️ صفحات إدارة العروض في نسق
-2. ⚠️ شرط الاشتراك في نسق
+### نظام العروض المحايد ✅
+- [x] Backend APIs + MarketplaceOffers
 
-### منخفضة (Low Priority):
-1. 🔵 تنظيف الصفحات القديمة
-2. 🔵 تحسينات UI/UX
+### نظام تصفح المنشآت ✅
+- [x] Backend APIs + MarketplaceStores + MarketplaceStoreProfile
 
----
+### الصفحات التعريفية ✅
+- [x] MarketplaceInfo + PlanningInfo + VendorsInfo
 
-**آخر تحديث:** 2026-02-05
-**الحالة:** قيد التنفيذ - إعادة الهيكلة
-
-
----
-
-## 🎯 منطق البيع (داخل/خارج محفل) - جاري العمل
-
-### المرحلة 1: تحديث Schema ✅
-- [x] إضافة حقل `saleType` (varchar) لجدول `services` ✅
-- [x] إضافة حقل `saleType` (varchar) لجدول `service_offers` ✅
-- [x] تشغيل migration يدوياً ✅
-
-### المرحلة 2: تحديث Backend
-- [ ] تحديث دوال `services` لدعم `saleType`
-- [ ] تحديث دوال `service_offers` لدعم `saleType`
-- [ ] إضافة validation لـ `saleType`
-
-### المرحلة 3: منطق التحويل التلقائي
-- [ ] إنشاء دالة `createTaskFromBooking`
-- [ ] ربط الدالة بـ webhook الحجز
-- [ ] التحقق من `saleType === 'inside_mahfal'`
-- [ ] إنشاء مهمة تلقائياً في محفل
-
-### المرحلة 4: تحديث UI
-- [ ] إضافة اختيار `saleType` في صفحة إنشاء الخدمة
-- [ ] إضافة اختيار `saleType` في صفحة إنشاء العرض
-- [ ] عرض badge للنوع في البطاقات
-- [ ] تحديث filters لدعم `saleType`
+### منطق البيع (جزئي)
+- [x] إضافة `saleType` في Schema
+- [ ] تطبيق منطق التحويل للمهام (مؤجل)
