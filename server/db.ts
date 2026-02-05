@@ -355,6 +355,41 @@ export async function createBooking(booking: InsertBooking) {
   return result;
 }
 
+// حجز عرض من السوق
+export async function createOfferBooking(data: {
+  userId: number;
+  offerId: number;
+  vendorId: number;
+  eventDate: number;
+  guestCount: number;
+  duration: number;
+  notes: string;
+  totalPrice: string;
+  status: string;
+}) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  // إنشاء حجز في جدول bookings
+  // نستخدم serviceId = offerId للتوافق مع الهيكل الحالي
+  const endDate = data.eventDate + (data.duration * 24 * 60 * 60 * 1000);
+  
+  const booking: InsertBooking = {
+    serviceId: data.offerId, // نستخدم offerId كـ serviceId
+    userId: data.userId,
+    providerId: data.vendorId,
+    startDate: data.eventDate,
+    endDate: endDate,
+    totalPrice: data.totalPrice,
+    status: data.status as any,
+    paymentStatus: 'pending',
+    notes: data.notes,
+  };
+  
+  const result = await db.insert(bookings).values(booking);
+  return result;
+}
+
 export async function updateBooking(id: number, booking: Partial<InsertBooking>) {
   const db = await getDb();
   if (!db) throw new Error("Database not available");

@@ -7,12 +7,14 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { useState } from "react";
 import { toast } from "sonner";
+import { BookingDialog } from "@/components/BookingDialog";
 
 export default function OfferDetails() {
   const { id } = useParams<{ id: string }>();
   const [, setLocation] = useLocation();
   const [selectedImage, setSelectedImage] = useState(0);
   const [isFavorite, setIsFavorite] = useState(false);
+  const [isBookingDialogOpen, setIsBookingDialogOpen] = useState(false);
 
   const offerId = parseInt(id || "0");
   const { data: offer, isLoading } = trpc.offers.getById.useQuery({ id: offerId });
@@ -69,7 +71,7 @@ export default function OfferDetails() {
   };
 
   const handleBookNow = () => {
-    toast.info("سيتم توجيهك لصفحة الحجز قريباً...");
+    setIsBookingDialogOpen(true);
   };
 
   if (isLoading) {
@@ -418,6 +420,16 @@ export default function OfferDetails() {
           </div>
         </div>
       </div>
+      
+      {/* Booking Dialog */}
+      <BookingDialog
+        open={isBookingDialogOpen}
+        onOpenChange={setIsBookingDialogOpen}
+        offerId={offerId}
+        offerTitle={offer.title}
+        basePrice={offer.discountedPrice}
+        vendorId={offer.userId}
+      />
     </div>
   );
 }

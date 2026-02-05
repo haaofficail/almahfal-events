@@ -8,6 +8,9 @@ import { sendAllBookingConfirmations } from "./bookingMessages";
 import { ENV } from "./_core/env";
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
+import { getDb } from "./db";
+import { marketplaceOffers } from "../drizzle/schema";
+import { eq } from "drizzle-orm";
 import { couponsRouter } from "./routers-coupons";
 import { customerRouter } from "./routers-customer";
 import { addonsRouter } from "./routers-addons";
@@ -372,6 +375,69 @@ export const appRouter = router({
       .query(async ({ input }) => {
         const available = await db.checkAvailability(input.serviceId, input.startDate, input.endDate);
         return { available };
+      }),
+    
+    // حجز عرض من السوق
+    createOfferBooking: protectedProcedure
+      .input(z.object({
+        offerId: z.number(),
+        vendorId: z.number(),
+        eventDate: z.number(),
+        guestCount: z.number(),
+        duration: z.number(),
+        notes: z.string().optional(),
+        totalPrice: z.number(),
+        status: z.string(),
+      }))
+      .mutation(async ({ ctx, input }) => {
+        // جلب معلومات العرض من marketplaceOffers
+        const dbInstance = await getDb();
+        if (!dbInstance) throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: 'Database not available' });
+        
+        const [offer] = await dbInstance
+          .select({ id: marketplaceOffers.id, title: marketplaceOffers.title, userId: marketplaceOffers.userId })
+          .from(marketplaceOffers)
+          .where(eq(marketplaceOffers.id, input.offerId))
+          .limit(1);
+          
+        if (!offer) {
+          throw new TRPCError({ code: 'NOT_FOUND', message: 'العرض غير موجود' });
+        }
+        
+        // إنشاء الحجز
+        const booking = await db.createOfferBooking({
+          userId: ctx.user.id,
+          offerId: input.offerId,
+          vendorId: input.vendorId,
+          eventDate: input.eventDate,
+          guestCount: input.guestCount,
+          duration: input.duration,
+          notes: input.notes || '',
+          totalPrice: input.totalPrice.toString(),
+          status: input.status,
+        });
+        
+        const bookingId = Number((booking as any)[0]?.insertId || (booking as any).insertId || 0);
+        
+        // إشعار للعميل
+        await db.createNotification({
+          userId: ctx.user.id,
+          title: 'تم تأكيد الحجز',
+          message: `تم حجز "${offer.title}" بنجاح. رقم الحجز: #${bookingId}`,
+          type: 'booking_confirmed',
+          relatedId: bookingId,
+        });
+        
+        // إشعار للمورد
+        await db.createNotification({
+          userId: input.vendorId,
+          title: 'حجز جديد',
+          message: `لديك حجز جديد على "${offer.title}" من ${ctx.user.name || 'عميل'}`,
+          type: 'booking_created',
+          relatedId: bookingId,
+        });
+        
+        return { success: true, id: bookingId };
       }),
     
     create: protectedProcedure

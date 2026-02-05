@@ -625,6 +625,7 @@ export const offersRouter = router({
       const [offer] = await db
         .select({
           id: marketplaceOffers.id,
+          userId: marketplaceOffers.userId,
           title: marketplaceOffers.title,
           description: marketplaceOffers.description,
           originalPrice: marketplaceOffers.originalPrice,
