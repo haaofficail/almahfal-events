@@ -257,7 +257,7 @@ export const paymentAgreementsRouter = router({
         type: "payment_proof_uploaded",
         title: "إثبات دفع جديد",
         message: `تم رفع إثبات دفع جديد من العميل للاتفاقية #${agreement.id}`,
-        data: { agreementId: agreement.id, proofId: proof.id },
+        actionUrl: `/nasaq/payments/${agreement.id}`,
       });
 
       return { proof, success: true };
@@ -341,7 +341,7 @@ export const paymentAgreementsRouter = router({
           message: input.verified
             ? `تم توثيق دفعتك للاتفاقية #${agreement.id}`
             : `تم رفض إثبات الدفع: ${input.rejectionReason}`,
-          data: { agreementId: agreement.id, proofId: input.proofId },
+          actionUrl: `/client/payments/${agreement.id}`,
         });
       }
 

@@ -1063,18 +1063,20 @@ export async function getVendorPaymentAgreements(
   const dbConn = await getDb();
   if (!dbConn) throw new Error("Database not available");
 
-  let query = dbConn
-    .select()
-    .from(paymentAgreements)
-    .where(eq(paymentAgreements.vendorId, vendorId));
-
+  const conditions = [eq(paymentAgreements.vendorId, vendorId)];
+  
   if (options.facilityId) {
-    query = query.where(eq(paymentAgreements.facilityId, options.facilityId));
+    conditions.push(eq(paymentAgreements.facilityId, options.facilityId));
   }
 
   if (options.status) {
-    query = query.where(eq(paymentAgreements.status, options.status));
+    conditions.push(eq(paymentAgreements.status, options.status));
   }
+
+  const query = dbConn
+    .select()
+    .from(paymentAgreements)
+    .where(and(...conditions));
 
   const agreements = await query
     .limit(options.limit || 20)

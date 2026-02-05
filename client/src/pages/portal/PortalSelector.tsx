@@ -55,9 +55,9 @@ export default function PortalSelector() {
       description: 'إدارة كاملة لحجوزاتك ومدفوعاتك وتقويمك في مكان واحد',
       icon: Building2,
       path: '/client',
-      gradient: 'from-[#8B1538] via-[#A91D42] to-[#C72C5A]',
-      iconBg: 'bg-[#8B1538]/10',
-      iconColor: 'text-[#8B1538]',
+      gradient: 'from-[#0891B2] via-[#0369A1] to-[#075985]',
+      iconBg: 'bg-[#0891B2]/10',
+      iconColor: 'text-[#0891B2]',
       logo: 'https://cdn.manus.space/kBCvBLwrmgRxGkYCpoLDrE/mahfal-logo-white-b9c8e7f4.svg',
       stats: { value: '98%', label: 'رضا العملاء' },
       
