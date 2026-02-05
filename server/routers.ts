@@ -48,6 +48,7 @@ import { adminVendorsRouter } from "./routers-admin-vendors";
 import { adminSubscriptionsRouter } from "./routers-admin-subscriptions";
 import { adminReportsRouter } from "./routers-admin-reports";
 import { adminFinanceAdvancedRouter } from "./routers-admin-finance";
+// Event features routers - temporarily disabled
 import { adminSettingsRouter } from "./routers-admin-settings";
 import { adminReviewsRouter } from "./routers-admin-reviews";
 import { offersRouter } from "./routers-offers";
@@ -983,6 +984,8 @@ export const appRouter = router({
   
   // نظام المنشآت في السوق
   marketplaceFacilities: marketplaceFacilitiesRouter,
+  
+  // الخصائص الستة للمناسبات (Six Event Features) - temporarily disabled
 });
 
 export type AppRouter = typeof appRouter;

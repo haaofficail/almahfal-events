@@ -5467,3 +5467,61 @@ export const serviceOffers = mysqlTable("service_offers", {
 
 export type ServiceOffer = typeof serviceOffers.$inferSelect;
 export type InsertServiceOffer = typeof serviceOffers.$inferInsert;
+
+
+// ============================================
+// الخصائص الستة للمناسبات (Six Event Features)
+// ============================================
+
+/**
+ * Event Websites - صفحات الويب للمناسبات
+ * صفحة ويب مخصصة لكل مناسبة لمشاركتها مع المدعوين
+ */
+export const eventWebsites = mysqlTable("event_websites", {
+  id: int("id").autoincrement().primaryKey(),
+  eventId: int("event_id").notNull().unique(), // كل مناسبة لها صفحة واحدة
+  userId: int("user_id").notNull(),
+  
+  // معلومات الصفحة
+  slug: varchar("slug", { length: 100 }).notNull().unique(), // URL slug
+  title: varchar("title", { length: 255 }).notNull(),
+  subtitle: varchar("subtitle", { length: 500 }),
+  description: text("description"),
+  
+  // التصميم
+  theme: varchar("theme", { length: 50 }).default("elegant").notNull(), // elegant, modern, classic, romantic
+  primaryColor: varchar("primary_color", { length: 20 }).default("#7C3AED"),
+  secondaryColor: varchar("secondary_color", { length: 20 }).default("#3B82F6"),
+  coverImage: text("cover_image"),
+  logoImage: text("logo_image"),
+  
+  // المحتوى
+  welcomeMessage: text("welcome_message"),
+  scheduleText: text("schedule_text"),
+  locationText: text("location_text"),
+  dresscodeText: text("dresscode_text"),
+  
+  // الميزات
+  showGuestList: boolean("show_guest_list").default(false).notNull(),
+  showTimeline: boolean("show_timeline").default(true).notNull(),
+  showLocation: boolean("show_location").default(true).notNull(),
+  showRSVP: boolean("show_rsvp").default(true).notNull(),
+  showGallery: boolean("show_gallery").default(true).notNull(),
+  
+  // الحالة
+  isPublished: boolean("is_published").default(false).notNull(),
+  isPasswordProtected: boolean("is_password_protected").default(false).notNull(),
+  password: varchar("password", { length: 255 }), // hashed password
+  
+  // الإحصائيات
+  viewsCount: int("views_count").default(0).notNull(),
+  rsvpCount: int("rsvp_count").default(0).notNull(),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+  publishedAt: timestamp("published_at"),
+});
+
+export type EventWebsite = typeof eventWebsites.$inferSelect;
+export type InsertEventWebsite = typeof eventWebsites.$inferInsert;
+

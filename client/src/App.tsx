@@ -80,6 +80,12 @@ import MarketplaceHome from "./pages/marketplace/MarketplaceHome";
 import MarketplaceServices from "./pages/marketplace/MarketplaceServices";
 import MarketplaceServiceDetail from "./pages/marketplace/MarketplaceServiceDetail";
 import FacilityDetails from "./pages/FacilityDetails";
+import EventWebsite from "./pages/EventWebsite";
+import EventGuests from "./pages/EventGuests";
+import EventBudget from "./pages/EventBudget";
+import EventTimeline from "./pages/EventTimeline";
+import EventVendors from "./pages/EventVendors";
+import EventTasks from "./pages/EventTasks";
 import CompareFacilities from "./pages/marketplace/CompareFacilities";
 import FacilityRedirect from "./pages/FacilityRedirect";
 
@@ -421,6 +427,12 @@ function Router() {
       <Route path="/market" component={withPublicLayout(MarketplaceHome)} />
       <Route path="/facility/:id" component={withPublicLayout(FacilityDetails)} />
       <Route path="/my-events" component={() => <ClientLayout><ClientDashboard /></ClientLayout>} />
+      <Route path="/event/:eventId/website" component={() => <ClientLayout><EventWebsite /></ClientLayout>} />
+      <Route path="/event/:eventId/guests" component={() => <ClientLayout><EventGuests /></ClientLayout>} />
+      <Route path="/event/:eventId/budget" component={() => <ClientLayout><EventBudget /></ClientLayout>} />
+      <Route path="/event/:eventId/timeline" component={() => <ClientLayout><EventTimeline /></ClientLayout>} />
+      <Route path="/event/:eventId/vendors" component={() => <ClientLayout><EventVendors /></ClientLayout>} />
+      <Route path="/event/:eventId/tasks" component={() => <ClientLayout><EventTasks /></ClientLayout>} />
       <Route path="/business" component={withPublicLayout(BusinessDashboard)} />
       <Route path="/client" component={withPublicLayout(ClientPortal)} />
       <Route path="/events/new" component={withPublicLayout(CreateEvent)} />
