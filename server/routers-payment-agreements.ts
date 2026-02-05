@@ -387,4 +387,159 @@ export const paymentAgreementsRouter = router({
 
       return { installment, success: true };
     }),
+
+  /**
+   * توثيق إثبات دفع (مقدم الخدمة فقط)
+   */
+  verifyProof: protectedProcedure
+    .input(
+      z.object({
+        proofId: z.number(),
+      })
+    )
+    .mutation(async ({ ctx, input }) => {
+      const proof = await db.getPaymentProofById(input.proofId);
+      if (!proof) {
+        throw new TRPCError({ code: "NOT_FOUND", message: "الإثبات غير موجود" });
+      }
+
+      const agreement = await db.getPaymentAgreementById(proof.agreementId);
+      if (!agreement) {
+        throw new TRPCError({ code: "NOT_FOUND", message: "الاتفاقية غير موجودة" });
+      }
+
+      // التحقق من الصلاحية (مقدم الخدمة فقط)
+      if (agreement.vendorId !== ctx.user.id) {
+        throw new TRPCError({ code: "FORBIDDEN", message: "غير مصرح لك بتوثيق هذا الإثبات" });
+      }
+
+      // تحديث حالة الإثبات
+      await db.updatePaymentProofStatus(input.proofId, {
+        status: "verified",
+        verifiedBy: ctx.user.id,
+        verifiedAt: new Date(),
+      });
+
+      // تسجيل الحدث في Timeline
+      await db.createPaymentTimelineEvent({
+        agreementId: proof.agreementId,
+        eventType: "proof_verified",
+        actorId: ctx.user.id,
+        actorRole: "vendor",
+        amount: proof.amount,
+        description: `تم توثيق إثبات الدفع`,
+        metadata: { proofId: proof.id },
+      });
+
+      // إرسال إشعار للعميل
+      await db.createNotification({
+        userId: agreement.customerId,
+        type: "payment_proof_verified",
+        title: "تم توثيق إثبات الدفع",
+        message: `تم توثيق إثبات الدفع للاتفاقية #${agreement.id}`,
+        actionUrl: `/client/payments/${agreement.id}`,
+      });
+
+      return { success: true };
+    }),
+
+  /**
+   * رفض إثبات دفع (مقدم الخدمة فقط)
+   */
+  rejectProof: protectedProcedure
+    .input(
+      z.object({
+        proofId: z.number(),
+        reason: z.string(),
+      })
+    )
+    .mutation(async ({ ctx, input }) => {
+      const proof = await db.getPaymentProofById(input.proofId);
+      if (!proof) {
+        throw new TRPCError({ code: "NOT_FOUND", message: "الإثبات غير موجود" });
+      }
+
+      const agreement = await db.getPaymentAgreementById(proof.agreementId);
+      if (!agreement) {
+        throw new TRPCError({ code: "NOT_FOUND", message: "الاتفاقية غير موجودة" });
+      }
+
+      // التحقق من الصلاحية (مقدم الخدمة فقط)
+      if (agreement.vendorId !== ctx.user.id) {
+        throw new TRPCError({ code: "FORBIDDEN", message: "غير مصرح لك برفض هذا الإثبات" });
+      }
+
+      // تحديث حالة الإثبات
+      await db.updatePaymentProofStatus(input.proofId, {
+        status: "rejected",
+        verifiedBy: ctx.user.id,
+        verifiedAt: new Date(),
+        rejectionReason: input.reason,
+      });
+
+      // تسجيل الحدث في Timeline
+      await db.createPaymentTimelineEvent({
+        agreementId: proof.agreementId,
+        eventType: "proof_rejected",
+        actorId: ctx.user.id,
+        actorRole: "vendor",
+        amount: proof.amount,
+        description: `تم رفض إثبات الدفع: ${input.reason}`,
+        metadata: { proofId: proof.id },
+      });
+
+      // إرسال إشعار للعميل
+      await db.createNotification({
+        userId: agreement.customerId,
+        type: "payment_proof_rejected",
+        title: "تم رفض إثبات الدفع",
+        message: `تم رفض إثبات الدفع للاتفاقية #${agreement.id}: ${input.reason}`,
+        actionUrl: `/client/payments/${agreement.id}`,
+      });
+
+      return { success: true };
+    }),
+
+  /**
+   * جلب الإثباتات المعلقة (مقدم الخدمة فقط)
+   */
+  getPendingProofs: protectedProcedure.query(async ({ ctx }) => {
+    // جلب جميع الإثباتات المعلقة لمنشآت مقدم الخدمة
+    const proofs = await db.getPendingProofsForVendor(ctx.user.id);
+    return { proofs };
+  }),
+
+  /**
+   * توليد عقد PDF
+   */
+  generateContract: protectedProcedure
+    .input(
+      z.object({
+        agreementId: z.number(),
+      })
+    )
+    .mutation(async ({ ctx, input }) => {
+      const agreement = await db.getPaymentAgreementById(input.agreementId);
+      if (!agreement) {
+        throw new TRPCError({ code: "NOT_FOUND", message: "الاتفاقية غير موجودة" });
+      }
+
+      // التحقق من الصلاحية (العميل أو مقدم الخدمة)
+      if (agreement.customerId !== ctx.user.id && agreement.vendorId !== ctx.user.id) {
+        throw new TRPCError({ code: "FORBIDDEN", message: "غير مصرح لك بتوليد عقد لهذه الاتفاقية" });
+      }
+
+      // جلب بيانات العقد
+      const details = await db.getPaymentAgreementDetails(input.agreementId);
+      
+      // TODO: استخدام generateContract من contract-generator.ts بعد تثبيت المكتبات
+      // const contractPdf = await generateContract({...});
+      
+      // مؤقتاً: إرجاع رابط placeholder
+      return {
+        success: true,
+        contractUrl: `/api/contracts/${agreement.id}/download`,
+        message: "سيتم توليد العقد قريباً",
+      };
+    }),
 });

@@ -136,6 +136,8 @@ import VendorHelpCenter from "./pages/vendor/settings/HelpCenter";
 import VendorCreateFacility from "./pages/vendor/CreateFacility";
 import VendorAddons from "./pages/vendor/VendorAddons";
 import VendorCustomFields from "./pages/vendor/VendorCustomFields";
+import VendorPaymentAgreements from "./pages/vendor/VendorPaymentAgreements";
+import VendorPaymentAgreementDetails from "./pages/vendor/VendorPaymentAgreementDetails";
 import BookingReview from "./pages/BookingReview";
 
 // لوحة الأدمن الجديدة

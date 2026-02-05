@@ -16,7 +16,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useToast } from "@/hooks/use-toast";
-import { storagePut } from "../../../server/storage";
+// storagePut يتم في Backend عبر API
 
 export default function PaymentAgreementDetails() {
   const [, params] = useRoute("/client/payments/:id");
@@ -78,19 +78,21 @@ export default function PaymentAgreementDetails() {
     
     setUploading(true);
     try {
-      // Upload to S3
+      // تحويل الملف إلى base64
       const arrayBuffer = await selectedFile.arrayBuffer();
-      const buffer = new Uint8Array(arrayBuffer);
-      const fileKey = `payment-proofs/${agreementId}/${Date.now()}-${selectedFile.name}`;
-      const { url } = await storagePut(fileKey, buffer, selectedFile.type);
+      const base64 = btoa(
+        new Uint8Array(arrayBuffer).reduce(
+          (data, byte) => data + String.fromCharCode(byte),
+          ''
+        )
+      );
       
-      // Save to database
+      // رفع الملف عبر API (سيتم رفعه إلى S3 في Backend)
       await uploadProofMutation.mutateAsync({
         agreementId,
-        proofType: "receipt",
-        fileUrl: url,
+        type: "receipt",
+        fileData: base64,
         fileName: selectedFile.name,
-        fileSize: selectedFile.size,
         mimeType: selectedFile.type,
         notes: "",
       });
@@ -137,8 +139,8 @@ export default function PaymentAgreementDetails() {
           <ArrowLeft className="w-5 h-5" />
         </Button>
         <div className="flex-1">
-          <h1 className="text-3xl font-bold text-gray-900 mb-1">{agreement.title}</h1>
-          <p className="text-gray-600">{agreement.description}</p>
+          <h1 className="text-3xl font-bold text-gray-900 mb-1">اتفاقية دفع #{agreement.id}</h1>
+          <p className="text-gray-600">حجز رقم #{agreement.bookingId}</p>
         </div>
         <StatusBadge status={agreement.status} />
       </div>
@@ -163,7 +165,7 @@ export default function PaymentAgreementDetails() {
           <CardContent className="pt-6">
             <p className="text-sm text-gray-600 mb-1">المتبقي</p>
             <p className="text-2xl font-bold text-orange-600">
-              {(agreement.totalAmount - agreement.paidAmount).toLocaleString()} ر.س
+              {(parseFloat(agreement.totalAmount) - parseFloat(agreement.paidAmount)).toLocaleString()} ر.س
             </p>
           </CardContent>
         </Card>
@@ -172,7 +174,7 @@ export default function PaymentAgreementDetails() {
           <CardContent className="pt-6">
             <p className="text-sm text-gray-600 mb-1">نسبة الإنجاز</p>
             <p className="text-2xl font-bold text-blue-600">
-              {((agreement.paidAmount / agreement.totalAmount) * 100).toFixed(0)}%
+              {((parseFloat(agreement.paidAmount) / parseFloat(agreement.totalAmount)) * 100).toFixed(0)}%
             </p>
           </CardContent>
         </Card>
@@ -343,16 +345,16 @@ export default function PaymentAgreementDetails() {
                         <div className="flex-1">
                           <p className="font-semibold">{proof.fileName}</p>
                           <p className="text-sm text-gray-600">
-                            {new Date(proof.uploadedAt).toLocaleDateString('ar-SA')}
+                            {new Date(proof.createdAt).toLocaleDateString('ar-SA')}
                           </p>
                           <Badge className={
-                            proof.verificationStatus === 'verified'
+                            proof.status === 'verified'
                               ? 'bg-green-100 text-green-800 mt-2'
-                              : proof.verificationStatus === 'rejected'
+                              : proof.status === 'rejected'
                               ? 'bg-red-100 text-red-800 mt-2'
                               : 'bg-yellow-100 text-yellow-800 mt-2'
                           }>
-                            {proof.verificationStatus === 'verified' ? 'موثق' : proof.verificationStatus === 'rejected' ? 'مرفوض' : 'قيد المراجعة'}
+                            {proof.status === 'verified' ? 'موثق' : proof.status === 'rejected' ? 'مرفوض' : 'قيد المراجعة'}
                           </Badge>
                         </div>
                         <a href={proof.fileUrl} target="_blank" rel="noopener noreferrer">

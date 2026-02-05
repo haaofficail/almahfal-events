@@ -1031,16 +1031,16 @@ export async function getCustomerPaymentAgreements(
   const dbConn = await getDb();
   if (!dbConn) throw new Error("Database not available");
 
-  let query = dbConn
-    .select()
-    .from(paymentAgreements)
-    .where(eq(paymentAgreements.customerId, customerId));
-
+  const whereConditions = [eq(paymentAgreements.customerId, customerId)];
+  
   if (options.status) {
-    query = query.where(eq(paymentAgreements.status, options.status));
+    whereConditions.push(eq(paymentAgreements.status, options.status));
   }
 
-  const agreements = await query
+  const agreements = await dbConn
+    .select()
+    .from(paymentAgreements)
+    .where(and(...whereConditions))
     .limit(options.limit || 20)
     .offset(options.offset || 0)
     .orderBy(desc(paymentAgreements.createdAt));
@@ -1320,4 +1320,38 @@ export async function getAgreementTimeline(agreementId: number) {
     .orderBy(desc(paymentTimeline.createdAt));
 
   return timeline;
+}
+
+/**
+ * جلب الإثباتات المعلقة لمقدم الخدمة
+ */
+export async function getPendingProofsForVendor(vendorId: number) {
+  const dbConn = await getDb();
+  if (!dbConn) throw new Error("Database not available");
+
+  // جلب جميع الاتفاقيات الخاصة بمقدم الخدمة
+  const agreements = await dbConn
+    .select({ id: paymentAgreements.id })
+    .from(paymentAgreements)
+    .where(eq(paymentAgreements.vendorId, vendorId));
+
+  const agreementIds = agreements.map((a) => a.id);
+
+  if (agreementIds.length === 0) {
+    return [];
+  }
+
+  // جلب الإثباتات المعلقة لهذه الاتفاقيات
+  const proofs = await dbConn
+    .select()
+    .from(paymentProofs)
+    .where(
+      and(
+        inArray(paymentProofs.agreementId, agreementIds),
+        eq(paymentProofs.status, "pending")
+      )
+    )
+    .orderBy(desc(paymentProofs.createdAt));
+
+  return proofs;
 }
