@@ -75,9 +75,9 @@ export default function ClientPortal() {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900" dir="rtl">
+    <div className="min-h-screen bg-white" dir="rtl">
       {/* Header فاخر */}
-      <header className="bg-gradient-to-l from-slate-800/95 to-slate-900/95 backdrop-blur-xl border-b border-[#F59E0B]/20 sticky top-0 z-50 shadow-xl">
+      <header className="bg-white border-b border-[#8B1538]/20 sticky top-0 z-50 shadow-sm">
         <div className="flex items-center justify-between px-6 py-4">
           <div className="flex items-center gap-4">
             <Link href="/">
@@ -86,11 +86,11 @@ export default function ClientPortal() {
               </div>
             </Link>
             <div>
-              <h1 className="font-bold text-lg text-white flex items-center gap-2">
+              <h1 className="font-bold text-lg text-[#8B1538] flex items-center gap-2">
                 مرحباً، {user?.name?.split(" ")[0]}
                 <span className="text-[#F59E0B]">✨</span>
               </h1>
-              <p className="text-sm text-slate-400">إدارة مناسباتك وحجوزاتك بأناقة</p>
+              <p className="text-sm text-gray-600">إدارة مناسباتك وحجوزاتك بأناقة</p>
             </div>
           </div>
           
@@ -99,7 +99,7 @@ export default function ClientPortal() {
               <Button 
                 variant="outline" 
                 size="sm" 
-                className="gap-2 border-[#8B1538]/30 hover:bg-[#8B1538]/10 hover:border-[#8B1538] text-slate-300 hover:text-white transition-all"
+                className="gap-2 border-[#8B1538]/30 hover:bg-[#8B1538]/10 hover:border-[#8B1538] text-gray-700 hover:text-[#8B1538] transition-all"
               >
                 <Search className="w-4 h-4" />
                 تصفح السوق
@@ -108,7 +108,7 @@ export default function ClientPortal() {
             <Button 
               variant="ghost" 
               size="icon"
-              className="relative hover:bg-[#F59E0B]/10 text-slate-300 hover:text-[#F59E0B] transition-all"
+              className="relative hover:bg-[#F59E0B]/10 text-gray-700 hover:text-[#F59E0B] transition-all"
             >
               <Bell className="w-5 h-5" />
               <span className="absolute top-1 left-1 w-2 h-2 bg-[#F59E0B] rounded-full animate-pulse" />
@@ -122,7 +122,7 @@ export default function ClientPortal() {
 
       <div className="flex">
         {/* Sidebar فاخر */}
-        <aside className="w-72 bg-gradient-to-b from-slate-800/50 to-slate-900/50 backdrop-blur-xl border-l border-[#F59E0B]/10 min-h-[calc(100vh-73px)] p-6">
+        <aside className="w-72 bg-gradient-to-b from-gray-50 to-white backdrop-blur-xl border-l border-[#F59E0B]/10 min-h-[calc(100vh-73px)] p-6">
           <nav className="space-y-2">
             {sidebarItems.map((item) => (
               <button
@@ -131,7 +131,7 @@ export default function ClientPortal() {
                 className={`w-full flex items-center justify-between px-4 py-3.5 rounded-xl text-sm transition-all duration-300 ${
                   activeTab === item.id
                     ? "bg-gradient-to-l from-[#8B1538]/20 to-[#8B1538]/10 text-[#8B1538] font-semibold shadow-lg shadow-[#8B1538]/20 border border-[#8B1538]/30"
-                    : "text-slate-400 hover:bg-slate-800/50 hover:text-white border border-transparent"
+                    : "text-gray-600 hover:bg-gray-50 hover:text-[#8B1538] border border-transparent"
                 }`}
               >
                 <div className="flex items-center gap-3">
@@ -157,8 +157,8 @@ export default function ClientPortal() {
                 <Sparkles className="w-6 h-6 text-white" />
               </div>
               <div>
-                <p className="font-bold text-sm text-white">خطط لمناسبتك</p>
-                <p className="text-xs text-slate-400">ابدأ التخطيط الآن</p>
+                <p className="font-bold text-sm text-[#8B1538]">خطط لمناسبتك</p>
+                <p className="text-xs text-gray-600">ابدأ التخطيط الآن</p>
               </div>
             </div>
             <Link href="/events/new">
@@ -178,7 +178,7 @@ export default function ClientPortal() {
               <Button 
                 variant="ghost" 
                 size="sm" 
-                className="w-full gap-2 text-slate-400 hover:text-red-400 hover:bg-red-500/10 transition-all"
+                className="w-full gap-2 text-gray-600 hover:text-red-400 hover:bg-red-500/10 transition-all"
               >
                 <LogOut className="w-4 h-4" />
                 تسجيل الخروج
@@ -194,19 +194,19 @@ export default function ClientPortal() {
               {/* Header */}
               <div className="flex items-center justify-between">
                 <div>
-                  <h2 className="text-2xl font-bold text-white flex items-center gap-2">
+                  <h2 className="text-2xl font-bold text-[#8B1538] flex items-center gap-2">
                     مناسباتي
                     <Sparkles className="w-6 h-6 text-[#F59E0B]" />
                   </h2>
-                  <p className="text-sm text-slate-400 mt-1">إدارة وتتبع جميع مناسباتك بأناقة</p>
+                  <p className="text-sm text-gray-600 mt-1">إدارة وتتبع جميع مناسباتك بأناقة</p>
                 </div>
                 <div className="flex items-center gap-3">
-                  <div className="flex border border-[#8B1538]/30 rounded-xl overflow-hidden bg-slate-800/50">
+                  <div className="flex border border-[#8B1538]/30 rounded-xl overflow-hidden bg-gray-50">
                     <Button
                       variant={viewMode === "grid" ? "default" : "ghost"}
                       size="sm"
                       onClick={() => setViewMode("grid")}
-                      className={viewMode === "grid" ? "bg-[#8B1538] hover:bg-[#A21942]" : "text-slate-400 hover:text-white"}
+                      className={viewMode === "grid" ? "bg-[#8B1538] hover:bg-[#A21942]" : "text-gray-600 hover:text-[#8B1538]"}
                     >
                       <LayoutGrid className="w-4 h-4" />
                     </Button>
@@ -214,7 +214,7 @@ export default function ClientPortal() {
                       variant={viewMode === "list" ? "default" : "ghost"}
                       size="sm"
                       onClick={() => setViewMode("list")}
-                      className={viewMode === "list" ? "bg-[#8B1538] hover:bg-[#A21942]" : "text-slate-400 hover:text-white"}
+                      className={viewMode === "list" ? "bg-[#8B1538] hover:bg-[#A21942]" : "text-gray-600 hover:text-[#8B1538]"}
                     >
                       <List className="w-4 h-4" />
                     </Button>
@@ -233,7 +233,7 @@ export default function ClientPortal() {
                 <Button 
                   variant="outline" 
                   size="sm" 
-                  className="shrink-0 border-[#8B1538]/30 hover:bg-[#8B1538]/10 hover:border-[#8B1538] text-slate-300 hover:text-white transition-all"
+                  className="shrink-0 border-[#8B1538]/30 hover:bg-[#8B1538]/10 hover:border-[#8B1538] text-gray-700 hover:text-[#8B1538] transition-all"
                 >
                   الكل
                 </Button>
@@ -242,7 +242,7 @@ export default function ClientPortal() {
                     key={type.id} 
                     variant="outline" 
                     size="sm" 
-                    className="shrink-0 gap-2 border-[#8B1538]/30 hover:bg-[#8B1538]/10 hover:border-[#8B1538] text-slate-300 hover:text-white transition-all"
+                    className="shrink-0 gap-2 border-[#8B1538]/30 hover:bg-[#8B1538]/10 hover:border-[#8B1538] text-gray-700 hover:text-[#8B1538] transition-all"
                   >
                     <type.icon className="w-4 h-4" />
                     {type.label}
@@ -254,7 +254,7 @@ export default function ClientPortal() {
               {upcomingEvents && upcomingEvents.length > 0 && (
                 <Card className="bg-gradient-to-l from-[#8B1538]/10 to-transparent border-[#8B1538]/30 backdrop-blur-xl shadow-xl">
                   <CardHeader>
-                    <CardTitle className="text-base flex items-center gap-2 text-white">
+                    <CardTitle className="text-base flex items-center gap-2 text-[#8B1538]">
                       <CalendarDays className="w-5 h-5 text-[#8B1538]" />
                       المناسبات القادمة
                     </CardTitle>
@@ -265,7 +265,7 @@ export default function ClientPortal() {
                         const daysLeft = differenceInDays(new Date(event.eventDate), new Date());
                         return (
                           <Link key={event.id} href={`/events/${event.id}`}>
-                            <div className="p-4 bg-slate-800/50 rounded-xl border border-[#F59E0B]/20 hover:border-[#8B1538]/50 hover:shadow-lg hover:shadow-[#8B1538]/20 transition-all cursor-pointer backdrop-blur-xl">
+                            <div className="p-4 bg-gray-50 rounded-xl border border-[#F59E0B]/20 hover:border-[#8B1538]/50 hover:shadow-lg hover:shadow-[#8B1538]/20 transition-all cursor-pointer backdrop-blur-xl">
                               <div className="flex items-center justify-between mb-3">
                                 <Badge 
                                   variant="outline" 
@@ -277,8 +277,8 @@ export default function ClientPortal() {
                                   {daysLeft > 0 ? `${daysLeft} يوم متبقي` : "اليوم!"}
                                 </span>
                               </div>
-                              <h4 className="font-bold mb-1 text-white">{event.name}</h4>
-                              <p className="text-sm text-slate-400 flex items-center gap-1">
+                              <h4 className="font-bold mb-1 text-[#8B1538]">{event.name}</h4>
+                              <p className="text-sm text-gray-600 flex items-center gap-1">
                                 <Calendar className="w-3 h-3" />
                                 {event.eventDate && !isNaN(new Date(event.eventDate).getTime()) ? format(new Date(event.eventDate), "d MMMM yyyy", { locale: ar }) : "تاريخ غير محدد"}
                               </p>
@@ -298,8 +298,8 @@ export default function ClientPortal() {
                   <div className="w-24 h-24 mx-auto mb-6 rounded-full bg-gradient-to-br from-[#8B1538]/20 to-[#F59E0B]/20 flex items-center justify-center">
                     <PartyPopper className="w-12 h-12 text-[#8B1538]" />
                   </div>
-                  <h3 className="text-xl font-bold text-white mb-2">لا توجد مناسبات بعد</h3>
-                  <p className="text-slate-400 mb-6">ابدأ بإنشاء مناسبتك الأولى وخطط لها بأناقة</p>
+                  <h3 className="text-xl font-bold text-[#8B1538] mb-2">لا توجد مناسبات بعد</h3>
+                  <p className="text-gray-600 mb-6">ابدأ بإنشاء مناسبتك الأولى وخطط لها بأناقة</p>
                   <Link href="/events/new">
                     <Button className="gap-2 bg-gradient-to-r from-[#8B1538] to-[#A21942] hover:from-[#A21942] hover:to-[#8B1538] shadow-lg hover:shadow-[#8B1538]/50 transition-all">
                       <Plus className="w-4 h-4" />
@@ -315,11 +315,11 @@ export default function ClientPortal() {
             <div className="space-y-6">
               {/* Header */}
               <div>
-                <h2 className="text-2xl font-bold text-white flex items-center gap-2">
+                <h2 className="text-2xl font-bold text-[#8B1538] flex items-center gap-2">
                   حجوزاتي
                   <Calendar className="w-6 h-6 text-[#8B1538]" />
                 </h2>
-                <p className="text-sm text-slate-400 mt-1">إدارة جميع حجوزاتك في مكان واحد</p>
+                <p className="text-sm text-gray-600 mt-1">إدارة جميع حجوزاتك في مكان واحد</p>
               </div>
 
               {/* Bookings List */}
@@ -328,7 +328,7 @@ export default function ClientPortal() {
                   {myBookings.map((booking: any) => (
                     <Card 
                       key={booking.id} 
-                      className="bg-slate-800/50 border-[#F59E0B]/20 hover:border-[#8B1538]/50 hover:shadow-lg hover:shadow-[#8B1538]/20 transition-all backdrop-blur-xl"
+                      className="bg-gray-50 border-[#F59E0B]/20 hover:border-[#8B1538]/50 hover:shadow-lg hover:shadow-[#8B1538]/20 transition-all backdrop-blur-xl"
                     >
                       <CardContent className="p-6">
                         <div className="flex items-center justify-between">
@@ -337,12 +337,12 @@ export default function ClientPortal() {
                               <Calendar className="w-7 h-7 text-[#8B1538]" />
                             </div>
                             <div>
-                              <h3 className="font-bold text-white mb-1">{booking.facilityName}</h3>
-                              <p className="text-sm text-slate-400">{booking.facilityName}</p>
+                              <h3 className="font-bold text-[#8B1538] mb-1">{booking.facilityName}</h3>
+                              <p className="text-sm text-gray-600">{booking.facilityName}</p>
                             </div>
                           </div>
                           <div className="text-left">
-                            <p className="font-medium text-white mb-2">
+                            <p className="font-medium text-[#8B1538] mb-2">
                               {booking.date && !isNaN(new Date(booking.date).getTime()) ? format(new Date(booking.date), "d MMMM yyyy", { locale: ar }) : "تاريخ غير محدد"}
                             </p>
                             <Badge variant={
@@ -369,8 +369,8 @@ export default function ClientPortal() {
                   <div className="w-24 h-24 mx-auto mb-6 rounded-full bg-gradient-to-br from-[#8B1538]/20 to-[#F59E0B]/20 flex items-center justify-center">
                     <Calendar className="w-12 h-12 text-[#8B1538]" />
                   </div>
-                  <h3 className="text-xl font-bold text-white mb-2">لا توجد حجوزات</h3>
-                  <p className="text-slate-400 mb-6">ابدأ بتصفح السوق واحجز خدماتك المفضلة</p>
+                  <h3 className="text-xl font-bold text-[#8B1538] mb-2">لا توجد حجوزات</h3>
+                  <p className="text-gray-600 mb-6">ابدأ بتصفح السوق واحجز خدماتك المفضلة</p>
                   <Link href="/souq">
                     <Button className="gap-2 bg-gradient-to-r from-[#8B1538] to-[#A21942] hover:from-[#A21942] hover:to-[#8B1538] shadow-lg hover:shadow-[#8B1538]/50 transition-all">
                       <Search className="w-4 h-4" />
@@ -388,8 +388,8 @@ export default function ClientPortal() {
               <div className="w-24 h-24 mx-auto mb-6 rounded-full bg-gradient-to-br from-[#8B1538]/20 to-[#F59E0B]/20 flex items-center justify-center">
                 <Sparkles className="w-12 h-12 text-[#8B1538]" />
               </div>
-              <h3 className="text-xl font-bold text-white mb-2">قريباً</h3>
-              <p className="text-slate-400">هذا القسم قيد التطوير</p>
+              <h3 className="text-xl font-bold text-[#8B1538] mb-2">قريباً</h3>
+              <p className="text-gray-600">هذا القسم قيد التطوير</p>
             </div>
           )}
         </main>

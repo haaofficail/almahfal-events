@@ -360,10 +360,10 @@ function Router() {
           <Route path="/offer/:id" component={OfferDetail} />     <Route path="/souq/offers" component={() => <MarketplaceLayout><MarketplaceOffers /></MarketplaceLayout>} />
       <Route path="/souq/stores" component={() => <NeutralLayout><MarketplaceStores /></NeutralLayout>} />
       <Route path="/souq/store/:id" component={() => <NeutralLayout><MarketplaceStoreProfile /></NeutralLayout>} />
-      <Route path="/marketplace-info" component={() => <NeutralLayout><MarketplaceInfo /></NeutralLayout>} />
-      <Route path="/planning-info" component={() => <NeutralLayout><PlanningInfo /></NeutralLayout>} />
-      <Route path="/vendors-info" component={() => <NeutralLayout><VendorsInfo /></NeutralLayout>} />
-      <Route path="/facility" component={() => <NeutralLayout><VendorsInfo /></NeutralLayout>} />
+      <Route path="/marketplace-info" component={MarketplaceInfo} />
+      <Route path="/planning-info" component={PlanningInfo} />
+      <Route path="/vendors-info" component={VendorsInfo} />
+      <Route path="/facility" component={VendorsInfo} />
       <Route path="/mahfal/subscription" component={() => <ClientLayout><MySubscription /></ClientLayout>} />
       <Route path="/settings" component={withPublicLayout(Settings)} />
       
