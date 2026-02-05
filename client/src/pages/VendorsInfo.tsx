@@ -1,5 +1,7 @@
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
+import { NasaqHeader } from "@/components/NasaqHeader";
+import { NasaqFooter } from "@/components/NasaqFooter";
 import { Card } from "@/components/ui/card";
 import { 
   Store, TrendingUp, Users, Calendar,
@@ -14,7 +16,8 @@ import {
  */
 export default function VendorsInfo() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-950 via-purple-900 to-indigo-950">
+    <div className="min-h-screen bg-white">
+      <NasaqHeader />
       {/* Hero Section */}
       <section className="relative overflow-hidden">
         {/* Background Pattern */}
@@ -270,6 +273,8 @@ export default function VendorsInfo() {
           </Link>
         </div>
       </section>
+      
+      <NasaqFooter />
     </div>
   );
 }
