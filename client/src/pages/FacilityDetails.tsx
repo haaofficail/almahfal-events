@@ -61,7 +61,7 @@ export default function FacilityDetails() {
     );
   }
 
-  const images = facility.images || ["/placeholder-facility.jpg"];
+  const images = (facility as any).images || ["/placeholder-facility.jpg"];
 
   const handlePrevImage = () => {
     setSelectedImageIndex((prev) => (prev === 0 ? images.length - 1 : prev - 1));
@@ -115,7 +115,7 @@ export default function FacilityDetails() {
                 <div className="flex items-center gap-2 text-sm text-gray-600">
                   <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
                   <span className="font-bold">{facility.rating || "5.0"}</span>
-                  <span>({facility.reviewCount || "0"} تقييم)</span>
+                  <span>({(facility as any).reviewCount || "0"} تقييم)</span>
                 </div>
               </div>
             </div>
@@ -177,7 +177,7 @@ export default function FacilityDetails() {
 
             {/* الصور المصغرة */}
             <div className="hidden md:flex flex-col gap-4">
-              {images.slice(0, 4).map((image, index) => (
+              {images.slice(0, 4).map((image: string, index: number) => (
                 <div
                   key={index}
                   onClick={() => setSelectedImageIndex(index)}
@@ -340,7 +340,7 @@ export default function FacilityDetails() {
                       ))}
                     </div>
                     <div className="text-sm text-gray-600">
-                      {facility.reviewCount || "0"} تقييم
+                      {(facility as any).reviewCount || "0"} تقييم
                     </div>
                   </div>
 
@@ -414,7 +414,7 @@ export default function FacilityDetails() {
               <div className="mb-6">
                 <div className="flex items-baseline gap-2 mb-2">
                   <span className="text-3xl font-bold text-purple-600">
-                    {facility.price || "500"}
+                    {(facility as any).price || "500"}
                   </span>
                   <span className="text-gray-600">ريال / اليوم</span>
                 </div>

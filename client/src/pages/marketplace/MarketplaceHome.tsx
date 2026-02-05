@@ -496,6 +496,67 @@ export default function MarketplaceHome() {
           </Link>
         </div>
       </section>
+
+      {/* Footer احترافي كامل */}
+      <footer className="bg-gray-900 text-white py-12">
+        <div className="container mx-auto px-6">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+            {/* معلومات المنصة */}
+            <div className="space-y-4">
+              <h3 className="text-xl font-bold bg-gradient-to-r from-purple-400 to-violet-400 bg-clip-text text-transparent">
+                محفل®
+              </h3>
+              <p className="text-gray-400 text-sm">
+                منصة متكاملة لتنظيم المناسبات والحجوزات مع سوق داخلي لجميع الخدمات
+              </p>
+            </div>
+
+            {/* روابط سريعة */}
+            <div className="space-y-4">
+              <h4 className="text-lg font-bold">روابط سريعة</h4>
+              <ul className="space-y-2 text-sm text-gray-400">
+                <li><Link href="/" className="hover:text-purple-400 transition-colors">الصفحة الرئيسية</Link></li>
+                <li><Link href="/marketplace" className="hover:text-purple-400 transition-colors">السوق</Link></li>
+                <li><Link href="/about" className="hover:text-purple-400 transition-colors">عن محفل</Link></li>
+                <li><Link href="/vendors-info" className="hover:text-purple-400 transition-colors">نَسق® للموردين</Link></li>
+              </ul>
+            </div>
+
+            {/* السياسات */}
+            <div className="space-y-4">
+              <h4 className="text-lg font-bold">السياسات والشروط</h4>
+              <ul className="space-y-2 text-sm text-gray-400">
+                <li><Link href="/privacy" className="hover:text-purple-400 transition-colors">سياسة الخصوصية</Link></li>
+                <li><Link href="/terms" className="hover:text-purple-400 transition-colors">الشروط والأحكام</Link></li>
+                <li><Link href="/faq" className="hover:text-purple-400 transition-colors">الأسئلة الشائعة</Link></li>
+              </ul>
+            </div>
+
+            {/* معلومات الاتصال */}
+            <div className="space-y-4">
+              <h4 className="text-lg font-bold">تواصل معنا</h4>
+              <ul className="space-y-2 text-sm text-gray-400">
+                <li>البريد الإلكتروني: info@mahfal.sa</li>
+                <li>الهاتف: +966 50 123 4567</li>
+                <li>الموقع: الرياض، المملكة العربية السعودية</li>
+              </ul>
+            </div>
+          </div>
+
+          {/* خط فاصل */}
+          <div className="border-t border-gray-800 pt-8">
+            <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-gray-400">
+              <p>© 2026 محفل®. جميع الحقوق محفوظة.</p>
+              <p className="flex items-center gap-2">
+                <span>مدعوم بنظام</span>
+                <span className="font-bold bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
+                  نَسق®
+                </span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }
