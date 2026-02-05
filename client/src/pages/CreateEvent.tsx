@@ -6,8 +6,9 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { ArrowLeft, PartyPopper, Heart, GraduationCap, Baby, Briefcase, Star } from "lucide-react";
+import { ArrowLeft, PartyPopper, Heart, GraduationCap, Baby, Briefcase, Star, Clock } from "lucide-react";
 import { useToast } from "@/contexts/ToastContext";
+import { CountdownTimer } from "@/components/CountdownTimer";
 
 // أيقونات القوالب
 const templateIcons: Record<string, any> = {
@@ -179,15 +180,30 @@ export default function CreateEvent() {
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="space-y-2">
-                  <Label htmlFor="eventDate">تاريخ المناسبة</Label>
-                  <Input
-                    id="eventDate"
-                    type="date"
-                    value={formData.eventDate}
-                    onChange={(e) => setFormData({ ...formData, eventDate: e.target.value })}
-                  />
-                </div>
+              <div className="space-y-2">
+                <Label htmlFor="eventDate">تاريخ المناسبة</Label>
+                <Input
+                  id="eventDate"
+                  type="date"
+                  value={formData.eventDate}
+                  onChange={(e) => setFormData({ ...formData, eventDate: e.target.value })}
+                />
+                
+                {/* عداد تنازلي فاخر */}
+                {formData.eventDate && (
+                  <div className="mt-6 p-6 bg-gradient-to-br from-[#8B1538]/5 to-[#D4AF37]/5 rounded-xl border-2 border-[#8B1538]/20">
+                    <div className="flex items-center gap-2 mb-4">
+                      <Clock className="w-5 h-5 text-[#8B1538]" />
+                      <h3 className="font-bold text-[#8B1538]">الوقت المتبقي للمناسبة</h3>
+                    </div>
+                    <CountdownTimer 
+                      targetDate={new Date(formData.eventDate)} 
+                      size="md"
+                      showLabels={true}
+                    />
+                  </div>
+                )}
+              </div>
 
                 <div className="space-y-2">
                   <Label htmlFor="budget">الميزانية المتوقعة (ر.س)</Label>

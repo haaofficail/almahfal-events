@@ -80,12 +80,12 @@ export function CountdownTimer({
 
   const classes = sizeClasses[size];
 
-  // تحديد اللون حسب الوقت المتبقي
+  // تحديد اللون حسب الوقت المتبقي (عنابي + ذهبي)
   const getColorClass = () => {
     const daysLeft = timeRemaining.days;
-    if (daysLeft > 30) return "from-teal-500 to-cyan-500";
-    if (daysLeft > 7) return "from-amber-500 to-orange-500";
-    if (daysLeft > 0) return "from-red-500 to-pink-500";
+    if (daysLeft > 30) return "from-[#8B1538] to-[#D4AF37]";
+    if (daysLeft > 7) return "from-[#D4AF37] to-[#8B1538]";
+    if (daysLeft > 0) return "from-[#8B1538] to-red-600";
     return "from-gray-500 to-gray-600";
   };
 
