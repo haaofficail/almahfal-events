@@ -18,7 +18,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 export default function MyPayments() {
   const [statusFilter, setStatusFilter] = useState<string>("all");
   
-  const { data: agreements, isLoading } = trpc.paymentAgreements.getMyAgreements.useQuery();
+  const { data, isLoading } = trpc.paymentAgreements.getMyAgreements.useQuery({});
+  const agreements = data?.agreements || [];
 
   // Status Badge Component
   const StatusBadge = ({ status }: { status: string }) => {
@@ -78,7 +79,7 @@ export default function MyPayments() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-gray-600">إجمالي الاتفاقيات</p>
-                <p className="text-2xl font-bold">{agreements?.length || 0}</p>
+                <p className="text-2xl font-bold">{agreements.length}</p>
               </div>
               <FileText className="w-8 h-8 text-blue-600" />
             </div>
