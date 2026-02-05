@@ -26,20 +26,25 @@ export default function VendorsInfo() {
         </div>
 
         <div className="container mx-auto px-4 py-20 relative">
-          {/* Back Button */}
-          <Link href="/">
-            <Button 
-              variant="ghost" 
-              className="mb-8 text-purple-400 hover:text-purple-300 hover:bg-purple-500/10"
-            >
-              <ArrowLeft className="w-4 h-4 ml-2" />
-              العودة للرئيسية
-            </Button>
-          </Link>
+          {/* Logo + Back Button */}
+          <div className="flex items-center justify-between mb-12">
+            <Link href="/">
+              <img src="/nasaq-logo.png" alt="نسق" className="h-16 w-auto" />
+            </Link>
+            <Link href="/">
+              <Button 
+                variant="ghost" 
+                className="text-blue-400 hover:text-blue-300 hover:bg-blue-500/10"
+              >
+                <ArrowLeft className="w-4 h-4 ml-2" />
+                العودة للرئيسية
+              </Button>
+            </Link>
+          </div>
 
           <div className="max-w-4xl mx-auto text-center">
             {/* Icon */}
-            <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-br from-purple-500 to-indigo-600 mb-6 shadow-lg shadow-purple-500/50">
+            <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 mb-6 shadow-lg shadow-blue-500/50">
               <Store className="w-10 h-10 text-white" />
             </div>
 

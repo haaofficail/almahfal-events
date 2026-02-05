@@ -1054,3 +1054,47 @@
 - [ ] تحديث ClientDashboard.tsx - خلفية بيضاء
 - [ ] التأكد من تباين النصوص (عنابي على أبيض)
 - [ ] حفظ checkpoint
+
+
+## 🎨 **التحديث الشامل للبوابات الثلاثة** (05 فبراير 2026)
+
+### 1. تحديث باقي صفحات محفل بخلفية بيضاء ⭐⭐⭐
+- [x] PlanningInfo.tsx - خلفية بيضاء + عنابي/ذهبي ✅
+- [x] CreateEvent.tsx - خلفية بيضاء + عنابي/ذهبي ✅
+- [x] PlanEvent.tsx - خلفية بيضاء + عنابي/ذهبي ✅
+- [x] EventDetails.tsx - خلفية بيضاء + عنابي/ذهبي ✅
+- [x] MyEvents.tsx - خلفية بيضاء + عنابي/ذهبي ✅
+- [x] EventBudget, EventGuests, EventTasks, EventTimeline, EventVendors, EventWebsite ✅
+
+### 2. إضافة شعارات مخصصة ⭐⭐⭐
+- [ ] إنشاء شعار "محفل" (عنابي + ذهبي)
+- [ ] إنشاء شعار "السوق" (بنفسجي)
+- [ ] إنشاء شعار "نسق" (أزرق)
+- [ ] تطبيق الشعارات على جميع الصفحات
+
+### 3. فصل الهويات البصرية - Header وFooter ⭐⭐⭐
+- [ ] إنشاء MahfalHeader component (عنابي + ذهبي)
+- [ ] إنشاء MarketplaceHeader component (بنفسجي)
+- [ ] إنشاء NasaqHeader component (أزرق)
+- [ ] إنشاء Footer component موحد (copyright فقط)
+- [ ] تطبيق Headers على جميع الصفحات
+
+### 4. اختبار نهائي
+- [ ] اختبار https://nsq.manus.space/mahfal
+- [ ] اختبار https://nsq.manus.space/souq
+- [ ] اختبار https://nsq.manus.space/facility
+- [ ] حفظ checkpoint نهائي
+
+
+## 🎨 **إضافة الشعارات المخصصة** (05 فبراير 2026) ✅
+
+### الشعارات الثلاثة ✅ (مكتمل)
+- [x] شعار محفل (عنابي) - mahfal-logo.png ✅
+- [x] شعار السوق (بنفسجي) - souq-logo.png ✅
+- [x] شعار نسق (أزرق) - nasaq-logo.png ✅
+
+### تطبيق الشعارات ✅ (مكتمل)
+- [x] ClientPortal.tsx - شعار محفل ✅
+- [x] PlanningInfo.tsx - شعار محفل ✅
+- [x] MarketplaceInfo.tsx - شعار السوق ✅
+- [x] VendorsInfo.tsx - شعار نسق ✅

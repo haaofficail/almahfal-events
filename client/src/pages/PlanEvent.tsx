@@ -315,7 +315,7 @@ export default function PlanEvent() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900" dir="rtl">
       {/* Header */}
-      <header className="sticky top-0 z-50 backdrop-blur-xl bg-slate-900/80 border-b border-slate-700/50">
+      <header className="sticky top-0 z-50 backdrop-blur-xl bg-white/80 border-b border-slate-700/50">
         <div className="px-5 py-4 flex items-center justify-between">
           <button 
             onClick={() => window.history.back()} 
@@ -400,7 +400,7 @@ export default function PlanEvent() {
                   type="number"
                   value={guestCount}
                   onChange={(e) => setGuestCount(parseInt(e.target.value) || 0)}
-                  className="w-24 px-4 py-2 rounded-xl border border-slate-600 bg-slate-800/50 text-white text-center font-bold focus:outline-none focus:border-[#8B1538]"
+                  className="w-24 px-4 py-2 rounded-xl border border-slate-600 bg-gray-50/50 text-white text-center font-bold focus:outline-none focus:border-[#8B1538]"
                 />
                 <span className="text-sm text-gray-400">شخص</span>
               </div>
@@ -510,7 +510,7 @@ export default function PlanEvent() {
                   {suggestions.slice(0, 3).map((suggestion) => (
                     <div
                       key={suggestion.id}
-                      className="p-4 rounded-xl bg-slate-800/50 border border-slate-700/50"
+                      className="p-4 rounded-xl bg-gray-50/50 border border-slate-700/50"
                     >
                       <div className="flex items-start gap-3">
                         <div className={`w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 ${
@@ -542,7 +542,7 @@ export default function PlanEvent() {
       </main>
 
       {/* Footer ثابت */}
-      <div className="fixed bottom-0 left-0 right-0 backdrop-blur-xl bg-slate-900/90 border-t border-slate-700/50 shadow-2xl">
+      <div className="fixed bottom-0 left-0 right-0 backdrop-blur-xl bg-white/90 border-t border-slate-700/50 shadow-2xl">
         <div className="px-5 py-4 flex items-center justify-between">
           <div>
             <p className="text-xs text-gray-400 mb-1">التكلفة التقريبية</p>
@@ -562,7 +562,7 @@ export default function PlanEvent() {
 
       {/* نافذة تسجيل الدخول */}
       <Dialog open={showLoginPrompt} onOpenChange={setShowLoginPrompt}>
-        <DialogContent className="max-w-sm rounded-2xl bg-slate-800 border-slate-700" dir="rtl">
+        <DialogContent className="max-w-sm rounded-2xl bg-gray-50 border-slate-700" dir="rtl">
           <DialogHeader>
             <DialogTitle className="text-white">سجّل لحفظ مناسبتك</DialogTitle>
           </DialogHeader>
@@ -582,7 +582,7 @@ export default function PlanEvent() {
 
       {/* نافذة تعديل المهمة */}
       <Dialog open={isEditDialogOpen} onOpenChange={setIsEditDialogOpen}>
-        <DialogContent className="max-w-sm rounded-2xl bg-slate-800 border-slate-700" dir="rtl">
+        <DialogContent className="max-w-sm rounded-2xl bg-gray-50 border-slate-700" dir="rtl">
           <DialogHeader>
             <DialogTitle className="text-white">تعديل المهمة</DialogTitle>
           </DialogHeader>
@@ -620,7 +620,7 @@ export default function PlanEvent() {
 
       {/* نافذة إضافة مهمة */}
       <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
-        <DialogContent className="max-w-sm rounded-2xl bg-slate-800 border-slate-700" dir="rtl">
+        <DialogContent className="max-w-sm rounded-2xl bg-gray-50 border-slate-700" dir="rtl">
           <DialogHeader>
             <DialogTitle className="text-white">إضافة مهمة جديدة</DialogTitle>
           </DialogHeader>
@@ -640,7 +640,7 @@ export default function PlanEvent() {
                 <SelectTrigger className="rounded-xl bg-slate-700/50 border-slate-600 text-white">
                   <SelectValue placeholder="اختر الفئة" />
                 </SelectTrigger>
-                <SelectContent className="bg-slate-800 border-slate-700">
+                <SelectContent className="bg-gray-50 border-slate-700">
                   <SelectItem value="venue">المكان</SelectItem>
                   <SelectItem value="catering">الضيافة</SelectItem>
                   <SelectItem value="decoration">الديكور</SelectItem>

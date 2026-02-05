@@ -26,16 +26,21 @@ export default function MarketplaceInfo() {
         </div>
 
         <div className="container mx-auto px-4 py-20 relative">
-          {/* Back Button */}
-          <Link href="/">
-            <Button 
-              variant="ghost" 
-              className="mb-8 text-purple-400 hover:text-purple-300 hover:bg-purple-500/10"
-            >
-              <ArrowLeft className="w-4 h-4 ml-2" />
-              العودة للرئيسية
-            </Button>
-          </Link>
+          {/* Logo + Back Button */}
+          <div className="flex items-center justify-between mb-12">
+            <Link href="/">
+              <img src="/souq-logo.png" alt="سوق محفل" className="h-16 w-auto" />
+            </Link>
+            <Link href="/">
+              <Button 
+                variant="ghost" 
+                className="text-purple-400 hover:text-purple-300 hover:bg-purple-500/10"
+              >
+                <ArrowLeft className="w-4 h-4 ml-2" />
+                العودة للرئيسية
+              </Button>
+            </Link>
+          </div>
 
           <div className="max-w-4xl mx-auto text-center">
             {/* Icon */}

@@ -26,16 +26,21 @@ export default function PlanningInfo() {
         </div>
 
         <div className="container mx-auto px-4 py-20 relative">
-          {/* Back Button */}
-          <Link href="/">
-            <Button 
-              variant="ghost" 
-              className="mb-8 text-amber-400 hover:text-amber-300 hover:bg-amber-500/10"
-            >
-              <ArrowLeft className="w-4 h-4 ml-2" />
-              العودة للرئيسية
-            </Button>
-          </Link>
+          {/* Logo + Back Button */}
+          <div className="flex items-center justify-between mb-12">
+            <Link href="/">
+              <img src="/mahfal-logo.png" alt="محفل" className="h-12 w-auto" />
+            </Link>
+            <Link href="/">
+              <Button 
+                variant="ghost" 
+                className="text-amber-400 hover:text-amber-300 hover:bg-amber-500/10"
+              >
+                <ArrowLeft className="w-4 h-4 ml-2" />
+                العودة للرئيسية
+              </Button>
+            </Link>
+          </div>
 
           <div className="max-w-4xl mx-auto text-center">
             {/* Icon */}
@@ -55,7 +60,7 @@ export default function PlanningInfo() {
             </h1>
 
             {/* Subtitle */}
-            <p className="text-xl text-slate-300 mb-8 leading-relaxed">
+            <p className="text-xl text-gray-700 mb-8 leading-relaxed">
               خطط لمناسبتك بذكاء مع نظام المهام الأكثر تطوراً
               <br />
               قوالب جاهزة، تذكيرات ذكية، وتتبع شامل لكل التفاصيل
@@ -102,10 +107,10 @@ export default function PlanningInfo() {
       <section className="py-20">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-white mb-4">
+            <h2 className="text-4xl font-bold text-[#8B1538] mb-4">
               لماذا مهام محفل؟
             </h2>
-            <p className="text-slate-400 text-lg">
+            <p className="text-gray-600 text-lg">
               أدوات ذكية لتخطيط مناسبة مثالية بدون تعقيد
             </p>
           </div>
@@ -155,10 +160,10 @@ export default function PlanningInfo() {
       <section className="py-20 bg-[#1a0612]/50">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-white mb-4">
+            <h2 className="text-4xl font-bold text-[#8B1538] mb-4">
               كيف يعمل النظام؟
             </h2>
-            <p className="text-slate-400 text-lg">
+            <p className="text-gray-600 text-lg">
               ثلاث خطوات لتخطيط مناسبة مثالية
             </p>
           </div>
@@ -190,10 +195,10 @@ export default function PlanningInfo() {
       <section className="py-20">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-white mb-4">
+            <h2 className="text-4xl font-bold text-[#8B1538] mb-4">
               القوالب المتاحة
             </h2>
-            <p className="text-slate-400 text-lg">
+            <p className="text-gray-600 text-lg">
               قوالب احترافية جاهزة لجميع أنواع المناسبات
             </p>
           </div>
@@ -214,10 +219,10 @@ export default function PlanningInfo() {
       {/* Final CTA */}
       <section className="py-20 bg-gradient-to-r from-[#8B1538]/20 to-amber-500/10 border-y border-amber-500/20">
         <div className="container mx-auto px-4 text-center">
-          <h2 className="text-4xl font-bold text-white mb-6">
+          <h2 className="text-4xl font-bold text-[#8B1538] mb-6">
             جاهز لتخطيط مناسبتك؟
           </h2>
-          <p className="text-slate-300 text-lg mb-8 max-w-2xl mx-auto">
+          <p className="text-gray-700 text-lg mb-8 max-w-2xl mx-auto">
             انضم لآلاف المستخدمين الذين نظموا مناسباتهم بنجاح مع مهام محفل
           </p>
           <Link href="/client/register">
@@ -245,8 +250,8 @@ function StatCard({ icon: Icon, value, label, color }: { icon: any; value: strin
       <div className={`inline-flex items-center justify-center w-12 h-12 rounded-full ${bgColor} mb-3`}>
         <Icon className={`w-6 h-6 ${textColor}`} />
       </div>
-      <div className="text-3xl font-bold text-white mb-1">{value}</div>
-      <div className="text-slate-400 text-sm">{label}</div>
+      <div className="text-3xl font-bold text-[#8B1538] mb-1">{value}</div>
+      <div className="text-gray-600 text-sm">{label}</div>
     </div>
   );
 }
@@ -268,8 +273,8 @@ function FeatureCard({
       <div className={`inline-flex items-center justify-center w-14 h-14 rounded-xl bg-gradient-to-br ${gradient} mb-4 shadow-lg`}>
         <Icon className="w-7 h-7 text-white" />
       </div>
-      <h3 className="text-xl font-bold text-white mb-3">{title}</h3>
-      <p className="text-slate-400 leading-relaxed">{description}</p>
+      <h3 className="text-xl font-bold text-[#8B1538] mb-3">{title}</h3>
+      <p className="text-gray-600 leading-relaxed">{description}</p>
     </Card>
   );
 }
@@ -285,8 +290,8 @@ function StepCard({ number, title, description, color }: { number: string; title
       <div className={`inline-flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-br ${gradient} text-white text-2xl font-bold mb-4 shadow-lg`}>
         {number}
       </div>
-      <h3 className="text-xl font-bold text-white mb-3">{title}</h3>
-      <p className="text-slate-400 leading-relaxed">{description}</p>
+      <h3 className="text-xl font-bold text-[#8B1538] mb-3">{title}</h3>
+      <p className="text-gray-600 leading-relaxed">{description}</p>
     </div>
   );
 }
@@ -296,7 +301,7 @@ function TemplateCard({ icon, title, tasks }: { icon: string; title: string; tas
   return (
     <Card className="bg-[#1a0612]/50 border-amber-500/20 backdrop-blur-sm p-6 text-center hover:border-amber-400/40 hover:scale-105 transition-all duration-300 cursor-pointer">
       <div className="text-4xl mb-3">{icon}</div>
-      <h3 className="text-lg font-bold text-white mb-1">{title}</h3>
+      <h3 className="text-lg font-bold text-[#8B1538] mb-1">{title}</h3>
       <p className="text-amber-400 text-sm">{tasks}</p>
     </Card>
   );

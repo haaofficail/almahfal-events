@@ -81,9 +81,7 @@ export default function ClientPortal() {
         <div className="flex items-center justify-between px-6 py-4">
           <div className="flex items-center gap-4">
             <Link href="/">
-              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#8B1538] to-[#A21942] flex items-center justify-center shadow-lg hover:shadow-[#8B1538]/50 transition-all">
-                <Sparkles className="w-6 h-6 text-white" />
-              </div>
+              <img src="/mahfal-logo.png" alt="محفل" className="h-10 w-auto" />
             </Link>
             <div>
               <h1 className="font-bold text-lg text-[#8B1538] flex items-center gap-2">
