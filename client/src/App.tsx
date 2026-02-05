@@ -209,6 +209,7 @@ import ProviderGuide from "./pages/ProviderGuide";
 import NasaqLanding from "./pages/NasaqLanding";
 import ManageOffers from "./pages/ManageOffers";
 import OfferDetail from "./pages/OfferDetail";
+import OfferDetails from "./pages/OfferDetails";
 import MySubscription from "./pages/MySubscription";
 import Settings from "./pages/Settings";
 import SubscriptionStatus from "./pages/SubscriptionStatus";
@@ -355,9 +356,8 @@ function Router() {
       </Route>
       <Route path="/subscriptions" component={withPublicLayout(Subscriptions)} />
       <Route path="/provider-guide" component={withPublicLayout(ProviderGuide)} />
-      <Route path="/souq/offers" component={withPublicLayout(MarketplaceOffers)} />
-      <Route path="/souq/offers/:id" component={OfferDetail} />
-      <Route path="/souq/offers" component={() => <MarketplaceLayout><MarketplaceOffers /></MarketplaceLayout>} />
+      <Route path="/souq/offers" component={withPublicLayout(MarketplaceOffers)} />          <Route path="/souq/offer/:id" component={OfferDetails} />
+          <Route path="/offer/:id" component={OfferDetail} />     <Route path="/souq/offers" component={() => <MarketplaceLayout><MarketplaceOffers /></MarketplaceLayout>} />
       <Route path="/souq/stores" component={() => <NeutralLayout><MarketplaceStores /></NeutralLayout>} />
       <Route path="/souq/store/:id" component={() => <NeutralLayout><MarketplaceStoreProfile /></NeutralLayout>} />
       <Route path="/marketplace-info" component={() => <NeutralLayout><MarketplaceInfo /></NeutralLayout>} />
