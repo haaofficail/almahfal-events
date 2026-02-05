@@ -54,6 +54,7 @@ export const OFFER_CRITERIA = {
 
 export interface SmartOffer {
   id: number;
+  userId: number;
   title: string;
   description?: string;
   originalPrice: number;
@@ -259,6 +260,7 @@ export function transformToSmartOffer(rawOffer: any): SmartOffer {
   
   return {
     id: rawOffer.id,
+    userId: rawOffer.userId,
     title: rawOffer.title,
     description: rawOffer.description,
     originalPrice: parseFloat(rawOffer.originalPrice || '0'),
