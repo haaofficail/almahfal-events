@@ -363,6 +363,7 @@ function Router() {
       <Route path="/marketplace-info" component={() => <NeutralLayout><MarketplaceInfo /></NeutralLayout>} />
       <Route path="/planning-info" component={() => <NeutralLayout><PlanningInfo /></NeutralLayout>} />
       <Route path="/vendors-info" component={() => <NeutralLayout><VendorsInfo /></NeutralLayout>} />
+      <Route path="/facility" component={() => <NeutralLayout><VendorsInfo /></NeutralLayout>} />
       <Route path="/mahfal/subscription" component={() => <ClientLayout><MySubscription /></ClientLayout>} />
       <Route path="/settings" component={withPublicLayout(Settings)} />
       
