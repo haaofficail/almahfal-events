@@ -86,7 +86,7 @@ export default function OfferDetail() {
         <header className="sticky top-0 z-50 bg-white border-b border-[#EEE] px-4 py-3">
           <div className="max-w-4xl mx-auto flex items-center justify-between">
             <MahfalLogo />
-            <Link href="/offers">
+            <Link href="/souq/offers">
               <Button variant="ghost" size="sm" className="text-[#8B1538]">
                 <ArrowRight className="w-4 h-4 ml-1" />
                 العروض
@@ -106,7 +106,7 @@ export default function OfferDetail() {
             قد يكون انتهى أو تم إزالته.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Link href="/offers">
+            <Link href="/souq/offers">
               <Button className="bg-[#8B1538] hover:bg-[#6B1028]">
                 <Gift className="w-4 h-4 ml-2" />
                 تصفح العروض
@@ -161,7 +161,7 @@ export default function OfferDetail() {
             >
               <Share2 className="w-5 h-5" />
             </Button>
-            <Link href="/offers">
+            <Link href="/souq/offers">
               <Button variant="ghost" size="sm" className="text-[#8B1538]">
                 <ArrowRight className="w-4 h-4 ml-1" />
                 العروض

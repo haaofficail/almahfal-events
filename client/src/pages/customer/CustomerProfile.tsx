@@ -311,7 +311,7 @@ export default function CustomerProfile() {
         <div className="mt-6 space-y-3">
           <h3 className="font-bold text-gray-900">روابط سريعة</h3>
           
-          <Link href="/my-bookings">
+          <Link href="/mahfal/bookings">
             <div className="flex items-center justify-between p-4 bg-white rounded-xl shadow-sm">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center">

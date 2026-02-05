@@ -290,7 +290,7 @@ export default function VendorDailyOps() {
                 {format(now, 'EEEE، dd MMMM yyyy', { locale: ar })}
               </p>
             </div>
-            <Link href="/vendor">
+            <Link href="/nasaq/dashboard">
               <Button variant="ghost" className="text-white hover:bg-white/10">
                 <ArrowLeft className="w-5 h-5" />
               </Button>

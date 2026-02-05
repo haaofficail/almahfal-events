@@ -50,7 +50,7 @@ export default function FacilityDetails() {
           <AlertCircle className="w-16 h-16 text-gray-400 mx-auto mb-4" />
           <h2 className="text-2xl font-bold text-gray-900 mb-2">المنشأة غير موجودة</h2>
           <p className="text-gray-600 mb-6">عذراً، لم نتمكن من العثور على المنشأة المطلوبة</p>
-          <Link href="/marketplace">
+          <Link href="/souq">
             <Button className="bg-gradient-to-r from-purple-600 to-violet-600 hover:from-purple-700 hover:to-violet-700 text-white">
               <ArrowLeft className="w-4 h-4 ml-2" />
               العودة للسوق

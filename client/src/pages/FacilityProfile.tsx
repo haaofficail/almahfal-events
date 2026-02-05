@@ -56,7 +56,7 @@ export default function FacilityProfile() {
           <Building2 className="w-12 h-12 text-gray-300 mx-auto mb-3" />
           <h1 className="text-sm font-bold mb-1">المنشأة غير موجودة</h1>
           <p className="text-[10px] text-gray-500 mb-3">عذراً، لم نتمكن من العثور على هذه المنشأة</p>
-          <Link href="/marketplace">
+          <Link href="/souq">
             <Button size="sm" className="bg-[#8B1538] hover:bg-[#6d1029] h-8 text-xs">
               <ArrowRight className="w-3 h-3 ml-1" />
               العودة للسوق
@@ -79,7 +79,7 @@ export default function FacilityProfile() {
       {/* Header مضغوط */}
       <header className="bg-white sticky top-0 z-50 shadow-sm">
         <div className="h-11 px-3 flex items-center justify-between">
-          <Link href="/marketplace">
+          <Link href="/souq">
             <button className="w-8 h-8 rounded-full flex items-center justify-center hover:bg-gray-100">
               <ArrowRight className="w-4 h-4 text-[#333]" />
             </button>
@@ -458,18 +458,18 @@ export default function FacilityProfile() {
               <span className="text-[10px] font-medium">الرئيسية</span>
             </button>
           </Link>
-          <Link href="/marketplace">
+          <Link href="/souq">
             <button className="flex flex-col items-center justify-center w-14 h-full gap-0.5 text-[#8B1538]">
               <Store className="w-5 h-5" />
               <span className="text-[10px] font-medium">السوق</span>
             </button>
           </Link>
-          <Link href="/plan">
+          <Link href="/mahfal/plan">
             <button className="w-12 h-12 -mt-4 rounded-full bg-[#8B1538] flex items-center justify-center shadow-lg active:scale-95 transition-transform">
               <Plus className="w-6 h-6 text-white" />
             </button>
           </Link>
-          <Link href="/my-events">
+          <Link href="/mahfal/events">
             <button className="flex flex-col items-center justify-center w-14 h-full gap-0.5 text-[#999]">
               <Calendar className="w-5 h-5" />
               <span className="text-[10px] font-medium">مناسباتي</span>

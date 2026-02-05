@@ -49,7 +49,7 @@ export default function FacilityNew() {
       <header className="bg-[#7F011A] text-white py-4">
         <div className="container">
           <div className="flex items-center gap-4">
-            <Link href="/facility/dashboard">
+            <Link href="/souq/facilities/dashboard">
               <Button variant="ghost" size="icon" className="text-white hover:bg-white/10">
                 <ArrowLeft className="h-5 w-5" />
               </Button>
@@ -214,7 +214,7 @@ export default function FacilityNew() {
                     "إنشاء المنشأة"
                   )}
                 </Button>
-                <Link href="/facility/dashboard">
+                <Link href="/souq/facilities/dashboard">
                   <Button type="button" variant="outline">
                     إلغاء
                   </Button>

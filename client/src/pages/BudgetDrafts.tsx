@@ -121,7 +121,7 @@ export default function BudgetDrafts() {
       <header className="bg-white sticky top-0 z-50 shadow-sm">
         <div className="px-5 py-4">
           <div className="flex items-center justify-between">
-            <Link href="/plan">
+            <Link href="/mahfal/plan">
               <Button variant="ghost" size="icon">
                 <ArrowRight className="w-5 h-5" />
               </Button>
@@ -163,7 +163,7 @@ export default function BudgetDrafts() {
         </div>
 
         {/* زر إنشاء مسودة جديدة */}
-        <Link href="/plan">
+        <Link href="/mahfal/plan">
           <Button className="w-full mb-6 bg-[#8B1538] hover:bg-[#6d102c] py-6">
             <Plus className="w-5 h-5 ml-2" />
             إنشاء مسودة جديدة
@@ -298,7 +298,7 @@ export default function BudgetDrafts() {
               <p className="text-gray-500 mb-4">
                 ابدأ بتخطيط مناسبتك واحفظها كمسودة للرجوع إليها لاحقاً
               </p>
-              <Link href="/plan">
+              <Link href="/mahfal/plan">
                 <Button className="bg-[#8B1538] hover:bg-[#6d102c]">
                   <Plus className="w-4 h-4 ml-2" />
                   ابدأ التخطيط

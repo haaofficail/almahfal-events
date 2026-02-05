@@ -149,7 +149,7 @@ export default function MainLanding() {
                 </div>
               </div>
 
-              <Link href="/marketplace">
+              <Link href="/souq">
                 <Button className="w-full bg-gradient-to-r from-purple-500 to-violet-500 hover:from-blue-600 hover:to-cyan-600 text-white shadow-lg group-hover:shadow-xl transition-all">
                   تصفح السوق
                   <ArrowLeft className="w-4 h-4 mr-2" />
@@ -254,7 +254,7 @@ export default function MainLanding() {
                 <Link href="/client">
                   <a className="block text-gray-400 hover:text-white transition-colors">محفل - للعملاء</a>
                 </Link>
-                <Link href="/marketplace">
+                <Link href="/souq">
                   <a className="block text-gray-400 hover:text-white transition-colors">السوق</a>
                 </Link>
                 <Link href="/facility">

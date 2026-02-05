@@ -95,7 +95,7 @@ export default function ClientPortal() {
           </div>
           
           <div className="flex items-center gap-3">
-            <Link href="/marketplace">
+            <Link href="/souq">
               <Button 
                 variant="outline" 
                 size="sm" 
@@ -371,7 +371,7 @@ export default function ClientPortal() {
                   </div>
                   <h3 className="text-xl font-bold text-white mb-2">لا توجد حجوزات</h3>
                   <p className="text-slate-400 mb-6">ابدأ بتصفح السوق واحجز خدماتك المفضلة</p>
-                  <Link href="/marketplace">
+                  <Link href="/souq">
                     <Button className="gap-2 bg-gradient-to-r from-[#0891B2] to-[#0E7490] hover:from-[#0E7490] hover:to-[#0891B2] shadow-lg hover:shadow-[#0891B2]/50 transition-all">
                       <Search className="w-4 h-4" />
                       تصفح السوق

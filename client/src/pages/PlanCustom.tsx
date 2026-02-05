@@ -142,7 +142,7 @@ export default function PlanCustom() {
       <header className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-sm border-b border-gray-100">
         <div className="container">
           <div className="flex items-center justify-between h-14">
-            <Link href="/plan">
+            <Link href="/mahfal/plan">
               <button className="flex items-center gap-2 text-sm text-gray-500 hover:text-gray-900 transition-colors">
                 <ArrowRight className="w-4 h-4" />
                 رجوع

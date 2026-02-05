@@ -517,7 +517,7 @@ export default function Home() {
 
           <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
             {/* Marketplace Portal */}
-            <Link href="/marketplace">
+            <Link href="/souq">
               <Card className="group hover:shadow-2xl transition-all duration-300 hover:-translate-y-3 border-2 hover:border-[#8B1538]/30 cursor-pointer overflow-hidden">
                 <div className="h-2 bg-gradient-to-r from-[#8B1538] via-[#6B1028] to-[#8B1538]" />
                 <CardContent className="p-8 space-y-6">

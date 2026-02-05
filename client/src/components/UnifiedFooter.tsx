@@ -58,7 +58,7 @@ export function UnifiedFooter() {
                 </Link>
               </li>
               <li>
-                <Link href="/marketplace">
+                <Link href="/souq">
                   <span className="text-gray-300 hover:text-[#D4AF37] transition-colors cursor-pointer">السوق</span>
                 </Link>
               </li>

@@ -72,7 +72,7 @@ export default function PlanningInfo() {
                   ابدأ التخطيط الآن
                 </Button>
               </Link>
-              <Link href="/my-events">
+              <Link href="/mahfal/events">
                 <Button 
                   size="lg"
                   variant="outline"

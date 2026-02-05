@@ -218,7 +218,7 @@ export default function EventDetail() {
       <div className="min-h-screen bg-background flex items-center justify-center" dir="rtl">
         <div className="text-center">
           <h2 className="text-lg font-medium mb-4">المناسبة غير موجودة</h2>
-          <Link href="/my-events">
+          <Link href="/mahfal/events">
             <Button variant="outline">العودة للمناسبات</Button>
           </Link>
         </div>
@@ -234,7 +234,7 @@ export default function EventDetail() {
       <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-sm border-b border-border/30">
         <div className="container">
           <div className="flex items-center justify-between h-14">
-            <Link href="/my-events">
+            <Link href="/mahfal/events">
               <button className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors">
                 <ArrowRight className="w-4 h-4" />
                 مناسباتي

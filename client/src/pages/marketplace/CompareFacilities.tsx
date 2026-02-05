@@ -82,7 +82,7 @@ export default function CompareFacilities() {
           <Building2 className="w-16 h-16 text-gray-400 mx-auto mb-4" />
           <h2 className="text-2xl font-bold text-gray-900 mb-2">لا توجد منشآت للمقارنة</h2>
           <p className="text-gray-600 mb-6">اختر منشآتين على الأقل للمقارنة بينهما</p>
-          <Link href="/marketplace">
+          <Link href="/souq">
             <Button className="bg-gradient-to-r from-purple-600 to-violet-600 hover:from-purple-700 hover:to-violet-700 text-white">
               <ArrowLeft className="w-4 h-4 ml-2" />
               العودة للسوق
@@ -124,7 +124,7 @@ export default function CompareFacilities() {
                 <Share2 className="w-5 h-5" />
               </Button>
               {facilitiesData.length < 3 && (
-                <Link href="/marketplace">
+                <Link href="/souq">
                   <Button 
                     variant="outline"
                     className="border-2 border-purple-200 text-purple-600 hover:bg-purple-50"
@@ -416,7 +416,7 @@ export default function CompareFacilities() {
 
         {/* CTA للعودة */}
         <div className="text-center mt-12">
-          <Link href="/marketplace">
+          <Link href="/souq">
             <Button 
               size="lg"
               variant="outline"

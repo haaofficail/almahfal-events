@@ -130,7 +130,7 @@ export default function InvoiceView() {
           <CardContent className="p-12 text-center">
             <XCircle className="w-16 h-16 mx-auto mb-4 text-red-500" />
             <p className="text-lg text-muted-foreground mb-4">لم يتم العثور على الفاتورة</p>
-            <Link href="/my-bookings">
+            <Link href="/mahfal/bookings">
               <Button variant="outline">العودة لحجوزاتي</Button>
             </Link>
           </CardContent>

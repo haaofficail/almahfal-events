@@ -74,7 +74,7 @@ export default function FacilityEmployees() {
         <div className="container">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
-              <Link href="/facility/dashboard">
+              <Link href="/souq/facilities/dashboard">
                 <Button variant="ghost" size="icon" className="text-white hover:bg-white/10">
                   <ArrowLeft className="h-5 w-5" />
                 </Button>

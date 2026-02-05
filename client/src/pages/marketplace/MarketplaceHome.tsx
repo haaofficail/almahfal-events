@@ -516,7 +516,7 @@ export default function MarketplaceHome() {
               <h4 className="text-lg font-bold">روابط سريعة</h4>
               <ul className="space-y-2 text-sm text-gray-400">
                 <li><Link href="/" className="hover:text-purple-400 transition-colors">الصفحة الرئيسية</Link></li>
-                <li><Link href="/marketplace" className="hover:text-purple-400 transition-colors">السوق</Link></li>
+                <li><Link href="/souq" className="hover:text-purple-400 transition-colors">السوق</Link></li>
                 <li><Link href="/about" className="hover:text-purple-400 transition-colors">عن محفل</Link></li>
                 <li><Link href="/vendors-info" className="hover:text-purple-400 transition-colors">نَسق® للموردين</Link></li>
               </ul>

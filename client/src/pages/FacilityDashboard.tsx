@@ -38,7 +38,7 @@ export default function FacilityDashboard() {
                 <p className="text-white/80">مرحباً، {user?.name}</p>
               </div>
             </div>
-            <Link href="/facility/new">
+            <Link href="/souq/facilities/new">
               <Button className="bg-white text-[#3B82F6] hover:bg-white/90">
                 <Plus className="h-4 w-4 ml-2" />
                 إضافة منشأة جديدة
@@ -56,7 +56,7 @@ export default function FacilityDashboard() {
               <Building2 className="h-12 w-16 mx-auto text-gray-400 mb-4" />
               <h2 className="text-xl font-semibold mb-2">لا توجد منشآت</h2>
               <p className="text-gray-600 mb-6">ابدأ بإضافة منشأتك الأولى لإدارة خدماتك وحجوزاتك</p>
-              <Link href="/facility/new">
+              <Link href="/souq/facilities/new">
                 <Button className="bg-[#3B82F6] hover:bg-[#5B21B6]">
                   <Plus className="h-4 w-4 ml-2" />
                   إضافة منشأة جديدة

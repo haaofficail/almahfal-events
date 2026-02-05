@@ -92,7 +92,7 @@ export default function Services() {
             </div>
             
             {/* زر إضافة مناسبة */}
-            <Link href="/plan">
+            <Link href="/mahfal/plan">
               <div className="flex flex-col items-center gap-1.5">
                 <div className="w-14 h-14 rounded-full bg-[#8B1538] flex items-center justify-center shadow-lg shadow-[#8B1538]/30 hover:shadow-[#8B1538]/50 hover:scale-105 transition-all">
                   <Plus className="w-7 h-7 text-white" />
@@ -101,7 +101,7 @@ export default function Services() {
               </div>
             </Link>
             
-            <Link href="/my-events">
+            <Link href="/mahfal/events">
               <div className="flex flex-col items-center gap-1.5 group">
                 <div className="w-12 h-12 rounded-full bg-[#F5F5F5] flex items-center justify-center group-hover:bg-[#8B1538]/10 transition-colors">
                   <Sparkles className="w-5 h-5 text-[#666] group-hover:text-[#8B1538]" />

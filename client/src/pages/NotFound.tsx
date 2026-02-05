@@ -134,8 +134,8 @@ export default function NotFound() {
           ) : (
             <>
               <Link href="/" className="hover:underline" style={{ color: primaryColor }}>الرئيسية</Link>
-              <Link href="/marketplace" className="hover:underline" style={{ color: primaryColor }}>السوق</Link>
-              <Link href="/my-events" className="hover:underline" style={{ color: primaryColor }}>مناسباتي</Link>
+              <Link href="/souq" className="hover:underline" style={{ color: primaryColor }}>السوق</Link>
+              <Link href="/mahfal/events" className="hover:underline" style={{ color: primaryColor }}>مناسباتي</Link>
             </>
           )}
         </div>

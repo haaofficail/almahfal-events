@@ -957,7 +957,7 @@ export default function VendorPage() {
             </div>
             <div className="flex items-center gap-4 text-sm text-gray-500">
               <Link href="/" className="hover:text-[#7c1d47]">الرئيسية</Link>
-              <Link href="/offers" className="hover:text-[#7c1d47]">العروض</Link>
+              <Link href="/souq/offers" className="hover:text-[#7c1d47]">العروض</Link>
               <Link href="/vendor/register" className="hover:text-[#7c1d47]">انضم كمقدم خدمة</Link>
             </div>
             <p className="text-sm text-gray-400">

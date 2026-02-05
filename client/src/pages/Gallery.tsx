@@ -155,7 +155,7 @@ export default function Gallery() {
           <p className="text-xl text-muted-foreground mb-10 max-w-2xl mx-auto">
             تواصلوا معنا اليوم وابدأوا التخطيط
           </p>
-          <Link href="/marketplace">
+          <Link href="/souq">
             <Button size="lg" className="font-medium px-10">
               تصفح الخدمات
             </Button>

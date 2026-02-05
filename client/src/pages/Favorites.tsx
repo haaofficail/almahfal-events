@@ -105,7 +105,7 @@ export default function Favorites() {
               <p className="text-[#78716C] mb-6">
                 تصفح السوق واضغط على قلب لحفظ الخدمات المفضلة
               </p>
-              <Link href="/marketplace">
+              <Link href="/souq">
                 <Button 
                   className="text-white"
                   style={{ backgroundColor: MAHFAL_COLORS.maroon }}

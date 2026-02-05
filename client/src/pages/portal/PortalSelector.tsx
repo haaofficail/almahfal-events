@@ -44,7 +44,7 @@ export default function PortalSelector() {
                   تسجيل الدخول
                 </button>
               </Link>
-              <Link href="/marketplace">
+              <Link href="/souq">
                 <button className="px-5 py-2 text-sm font-bold text-white bg-[#0891B2] hover:bg-[#0369A1] rounded-lg transition-all hover:scale-105 shadow-md">
                   ابدأ مجاناً
                 </button>
@@ -72,7 +72,7 @@ export default function PortalSelector() {
 
               {/* CTAs */}
               <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-8">
-                <Link href="/marketplace">
+                <Link href="/souq">
                   <button className="w-full sm:w-auto px-8 py-4 text-lg font-bold text-white bg-[#0891B2] hover:bg-[#0369A1] rounded-xl transition-all hover:scale-105 shadow-lg flex items-center justify-center gap-2">
                     <Sparkles className="w-5 h-5" />
                     جرب محفل الآن
@@ -525,7 +525,7 @@ export default function PortalSelector() {
 
           <div className="grid lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
             {/* Portal 1: السوق */}
-            <Link href="/marketplace">
+            <Link href="/souq">
               <div className="group bg-white rounded-2xl overflow-hidden border-4 border-dashed border-[#8B1538] hover:shadow-2xl transition-all hover:-translate-y-2">
                 {/* Header */}
                 <div className="bg-gradient-to-br from-[#8B1538] to-[#C72C5A] p-8 text-white text-center">
@@ -704,7 +704,7 @@ export default function PortalSelector() {
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link href="/marketplace">
+            <Link href="/souq">
               <button className="px-8 py-4 text-lg font-bold text-[#0891B2] bg-white hover:bg-gray-50 rounded-xl transition-all hover:scale-105 shadow-lg">
                 ابدأ مجاناً الآن
               </button>

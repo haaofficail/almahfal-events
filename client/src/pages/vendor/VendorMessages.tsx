@@ -148,7 +148,7 @@ export default function VendorMessages() {
       <header className="bg-white border-b border-[#E7E5E4] sticky top-0 z-10">
         <div className="container py-4">
           <div className="flex items-center gap-3">
-            <Link href="/vendor">
+            <Link href="/nasaq/dashboard">
               <Button variant="ghost" size="icon">
                 <ArrowRight className="w-5 h-5" />
               </Button>

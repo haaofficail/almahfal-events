@@ -191,7 +191,7 @@ export default function Dashboard() {
                   <span className="text-sm font-medium text-[#1A1A1A]">تصفح الخدمات</span>
                 </div>
               </Link>
-              <Link href="/my-bookings">
+              <Link href="/mahfal/bookings">
                 <div className="flex flex-col items-center gap-2 p-4 bg-blue-50 rounded-xl hover:bg-blue-100 transition-colors cursor-pointer">
                   <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
                     <Calendar className="w-6 h-6 text-blue-600" />
@@ -320,7 +320,7 @@ export default function Dashboard() {
               ))
             )}
             {bookings.length > 5 && (
-              <Link href="/my-bookings">
+              <Link href="/mahfal/bookings">
                 <Button variant="outline" className="w-full">
                   عرض جميع الحجوزات ({bookings.length})
                 </Button>

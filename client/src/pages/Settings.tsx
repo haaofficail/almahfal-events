@@ -299,7 +299,7 @@ export default function Settings() {
         <div>
           <h3 className="text-sm font-bold text-gray-500 mb-3 px-1">روابط سريعة</h3>
           <div className="space-y-3">
-            <Link href="/my-bookings">
+            <Link href="/mahfal/bookings">
               <SettingItem
                 icon={CreditCard}
                 title="حجوزاتي"

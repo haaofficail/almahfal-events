@@ -297,7 +297,7 @@ export default function Directory() {
                 <p className="text-white/80 mb-6">
                   انضم لدليل محفل واحصل على عملاء جدد
                 </p>
-                <Link href="/facility/register">
+                <Link href="/souq/facilities/register">
                   <Button variant="secondary" size="lg" className="bg-white text-primary hover:bg-white/90">
                     سجل منشأتك الآن
                   </Button>

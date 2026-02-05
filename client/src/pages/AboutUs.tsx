@@ -100,7 +100,7 @@ export default function AboutUs() {
               <p className="text-slate-600 leading-relaxed mb-4">
                 سوق متكامل للخدمات والمنتجات، يربط العملاء بأفضل الموردين والمنشآت المتخصصة في تنظيم المناسبات والفعاليات.
               </p>
-              <Link href="/marketplace">
+              <Link href="/souq">
                 <Button className="w-full bg-[#3B82F6] hover:bg-[#2563EB]">
                   تصفح السوق
                 </Button>

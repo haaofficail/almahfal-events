@@ -704,7 +704,7 @@ export default function Payment() {
             </Button>
             
             <div className="grid grid-cols-2 gap-3">
-              <Link href="/my-bookings" className="block">
+              <Link href="/mahfal/bookings" className="block">
                 <Button variant="outline" className="w-full">
                   حجوزاتي
                 </Button>

@@ -227,7 +227,7 @@ export default function MyProjects() {
                 <CardContent className="p-8 text-center">
                   <FolderOpen className="h-12 w-12 mx-auto mb-4 text-gray-300" />
                   <p className="text-gray-500 mb-4">لا توجد مشاريع نشطة حالياً</p>
-                  <Link href="/marketplace">
+                  <Link href="/souq">
                     <Button>تصفح الخدمات</Button>
                   </Link>
                 </CardContent>

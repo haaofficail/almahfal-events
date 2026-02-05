@@ -145,7 +145,7 @@ export default function ClientDashboard() {
               </div>
             </Link>
             
-            <Link href="/marketplace">
+            <Link href="/souq">
               <div className="flex flex-col items-center gap-1.5 group">
                 <div className="w-12 h-12 rounded-full bg-gradient-to-br from-gray-100 to-gray-50 flex items-center justify-center group-hover:from-[#8B1538]/10 group-hover:to-[#D4AF37]/10 transition-all">
                   <ShoppingBag className="w-5 h-5 text-gray-600 group-hover:text-[#8B1538]" />
@@ -155,7 +155,7 @@ export default function ClientDashboard() {
             </Link>
             
             {/* زر إضافة مناسبة */}
-            <Link href="/plan">
+            <Link href="/mahfal/plan">
               <div className="flex flex-col items-center gap-1.5">
                 <div className="w-14 h-14 rounded-full bg-gradient-to-r from-[#8B1538] to-[#D4AF37] flex items-center justify-center shadow-lg shadow-[#8B1538]/30 hover:shadow-[#8B1538]/50 hover:scale-105 transition-all">
                   <Plus className="w-7 h-7 text-white" />
@@ -185,7 +185,7 @@ export default function ClientDashboard() {
 
       <div className="px-5 py-6">
         {/* زر إنشاء مناسبة جديدة */}
-        <Link href="/plan">
+        <Link href="/mahfal/plan">
           <Button className="w-full py-6 mb-6 rounded-2xl text-lg gap-2 bg-gradient-to-r from-[#8B1538] to-[#D4AF37] hover:from-[#8B1538]/90 hover:to-[#D4AF37]/90 shadow-lg shadow-[#8B1538]/20 hover:shadow-[#8B1538]/40 transition-all" size="lg">
             <Plus className="w-5 h-5" />
             مناسبة جديدة
@@ -294,7 +294,7 @@ export default function ClientDashboard() {
             <p className="text-xs text-gray-500 mb-6">
               يمكنك إنشاء مناسبات متعددة مثل حفلات الزفاف، أعياد الميلاد، والمناسبات العائلية
             </p>
-            <Link href="/plan">
+            <Link href="/mahfal/plan">
               <Button size="lg" className="bg-gradient-to-r from-[#8B1538] to-[#D4AF37] hover:from-[#8B1538]/90 hover:to-[#D4AF37]/90 shadow-lg shadow-[#8B1538]/20">
                 <Plus className="w-4 h-4 ml-2" />
                 إنشاء مناسبة

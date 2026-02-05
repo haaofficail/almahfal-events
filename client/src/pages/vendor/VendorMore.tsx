@@ -66,7 +66,7 @@ export default function VendorMore() {
   const customHeader = (
     <div className="p-4 border-b border-slate-100 bg-white">
       <div className="flex items-center gap-3">
-        <Link href="/vendor">
+        <Link href="/nasaq/dashboard">
           <div className="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center">
             <ArrowLeft className="w-4 h-4 rotate-180" style={{ color: nasaqColors.text }} />
           </div>

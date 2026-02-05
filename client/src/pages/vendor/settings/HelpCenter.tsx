@@ -102,7 +102,7 @@ export default function HelpCenter() {
       <div className="bg-white/80 backdrop-blur-sm border-b border-purple-100 sticky top-0 z-10">
         <div className="max-w-4xl mx-auto px-4 py-4">
           <div className="flex items-center gap-3">
-            <Link href="/vendor">
+            <Link href="/nasaq/dashboard">
               <button className="p-2 hover:bg-purple-50 rounded-xl transition-colors">
                 <ArrowRight className="w-5 h-5 text-purple-600" />
               </button>

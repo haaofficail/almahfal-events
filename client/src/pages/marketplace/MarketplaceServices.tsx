@@ -40,7 +40,7 @@ export default function MarketplaceServices() {
         <div className="container mx-auto px-6 py-4">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-4">
-              <Link href="/marketplace">
+              <Link href="/souq">
                 <Button variant="ghost" size="icon">
                   <ArrowLeft className="w-5 h-5" />
                 </Button>
@@ -231,7 +231,7 @@ function EmptyState() {
       </div>
       <h3 className="text-2xl font-bold text-gray-900 mb-2">لا توجد نتائج</h3>
       <p className="text-gray-600 mb-6">جرب تغيير الفلاتر أو البحث بكلمات مختلفة</p>
-      <Link href="/marketplace">
+      <Link href="/souq">
         <Button variant="outline">
           العودة للرئيسية
         </Button>

@@ -274,7 +274,7 @@ export default function VendorDashboard() {
   }
 
   if (!user || user.role !== 'provider') {
-    return <Redirect to="/vendor/login" />;
+    return <Redirect to="/nasaq/login" />;
   }
 
   const facilities = myFacilities ? [...(myFacilities.owned || []), ...(myFacilities.employed || [])] : [];

@@ -207,7 +207,7 @@ function NotFound() {
       <div className="text-center">
         <h1 className="text-4xl font-bold text-gray-900 mb-4">الخدمة غير موجودة</h1>
         <p className="text-gray-600 mb-6">عذراً، لم نتمكن من العثور على الخدمة المطلوبة</p>
-        <Link href="/marketplace">
+        <Link href="/souq">
           <Button>العودة للسوق</Button>
         </Link>
       </div>

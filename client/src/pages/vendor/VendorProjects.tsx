@@ -198,7 +198,7 @@ export default function VendorProjects() {
       <div className="bg-white border-b sticky top-0 z-10">
         <div className="container py-4">
           <div className="flex items-center gap-4">
-            <Link href="/vendor">
+            <Link href="/nasaq/dashboard">
               <Button variant="ghost" size="icon">
                 <ChevronLeft className="h-5 w-5" />
               </Button>

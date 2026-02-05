@@ -242,12 +242,12 @@ function Router() {
       <Route path="/home" component={withPublicLayout(Home)} />
       
       {/* صفحة الهبوط للموردين */}
-      <Route path="/join" component={NasaqLanding} />
+      <Route path="/nasaq/join" component={NasaqLanding} />
       <Route path="/nasaq" component={NasaqLanding} />
-      <Route path="/vendors" component={NasaqLanding} />
-      <Route path="/partner" component={NasaqLanding} />
-      <Route path="/vendor-landing" component={NasaqLanding} />
-      <Route path="/manage-offers" component={ManageOffers} />
+      <Route path="/nasaq" component={NasaqLanding} />
+      <Route path="/nasaq/join" component={NasaqLanding} />
+      <Route path="/nasaq" component={NasaqLanding} />
+      <Route path="/nasaq/offers" component={ManageOffers} />
       
       {/* الصفحة الخارجية للمورد */}
       <Route path="/b/:slug" component={VendorPublicPage} />
@@ -262,20 +262,20 @@ function Router() {
       <Route path="/book/:id" component={withPublicLayout(BookingNew)} />
       <Route path="/payment/:id" component={withPublicLayout(Payment)} />
       <Route path="/dashboard" component={withPublicLayout(Dashboard)} />
-      <Route path="/favorites" component={withPublicLayout(Favorites)} />
-      <Route path="/calendar" component={withPublicLayout(Calendar)} />
-      <Route path="/messages" component={withPublicLayout(Messages)} />
-      <Route path="/my-bookings" component={() => <ClientLayout><MyBookings /></ClientLayout>} />
-      <Route path="/my-projects" component={() => <ClientLayout><MyProjects /></ClientLayout>} />
-      <Route path="/notifications" component={withPublicLayout(Notifications)} />
-      <Route path="/notification-center" component={withPublicLayout(NotificationCenter)} />
+      <Route path="/mahfal/favorites" component={withPublicLayout(Favorites)} />
+      <Route path="/mahfal/calendar" component={withPublicLayout(Calendar)} />
+      <Route path="/mahfal/messages" component={withPublicLayout(Messages)} />
+      <Route path="/mahfal/bookings" component={() => <ClientLayout><MyBookings /></ClientLayout>} />
+      <Route path="/mahfal/projects" component={() => <ClientLayout><MyProjects /></ClientLayout>} />
+      <Route path="/mahfal/notifications" component={withPublicLayout(Notifications)} />
+      <Route path="/mahfal/notification-center" component={withPublicLayout(NotificationCenter)} />
       <Route path="/invoice/:id" component={withPublicLayout(InvoiceView)} />
       <Route path="/notifications/settings" component={withPublicLayout(NotificationSettings)} />
       <Route path="/subscription-status" component={SubscriptionStatus} />
             {/* لوحة الأدمن - محمية بنظام AdminGuard */}
       <Route path="/admin/login" component={AdminLogin} />
       <Route path="/client/login" component={ClientLogin} />
-      <Route path="/vendor/login" component={VendorLogin} />
+      <Route path="/nasaq/login" component={VendorLogin} />
       
       {/* جميع مسارات Admin محمية ومغلفة بـ AdminLayout */}
       <Route path="/admin/:rest*">
@@ -341,26 +341,26 @@ function Router() {
       </Route>
       <Route path="/subscriptions" component={withPublicLayout(Subscriptions)} />
       <Route path="/provider-guide" component={withPublicLayout(ProviderGuide)} />
-      <Route path="/offers" component={withPublicLayout(MarketplaceOffers)} />
-      <Route path="/offer/:id" component={OfferDetail} />
-      <Route path="/marketplace/offers" component={() => <MarketplaceLayout><MarketplaceOffers /></MarketplaceLayout>} />
+      <Route path="/souq/offers" component={withPublicLayout(MarketplaceOffers)} />
+      <Route path="/souq/offers/:id" component={OfferDetail} />
+      <Route path="/souq/offers" component={() => <MarketplaceLayout><MarketplaceOffers /></MarketplaceLayout>} />
       <Route path="/souq/stores" component={() => <NeutralLayout><MarketplaceStores /></NeutralLayout>} />
       <Route path="/souq/store/:id" component={() => <NeutralLayout><MarketplaceStoreProfile /></NeutralLayout>} />
       <Route path="/marketplace-info" component={() => <NeutralLayout><MarketplaceInfo /></NeutralLayout>} />
       <Route path="/planning-info" component={() => <NeutralLayout><PlanningInfo /></NeutralLayout>} />
       <Route path="/vendors-info" component={() => <NeutralLayout><VendorsInfo /></NeutralLayout>} />
-      <Route path="/my-subscription" component={() => <ClientLayout><MySubscription /></ClientLayout>} />
+      <Route path="/mahfal/subscription" component={() => <ClientLayout><MySubscription /></ClientLayout>} />
       <Route path="/settings" component={withPublicLayout(Settings)} />
       
       {/* لوحة المورد (نسق) - محمية بنظام VendorGuard */}
-      <Route path="/vendor/login" component={() => <NasaqLayout><VendorLogin /></NasaqLayout>} />
-      <Route path="/vendor/register" component={() => <NasaqLayout><VendorRegister /></NasaqLayout>} />
-      <Route path="/vendor" component={() => (
+      <Route path="/nasaq/login" component={() => <NasaqLayout><VendorLogin /></NasaqLayout>} />
+      <Route path="/nasaq/register" component={() => <NasaqLayout><VendorRegister /></NasaqLayout>} />
+      <Route path="/nasaq/dashboard" component={() => (
         <NasaqEnterpriseLayout>
           <VendorDashboardEnterprise />
         </NasaqEnterpriseLayout>
       )} />
-      <Route path="/vendor-nasaq" component={withVendorGuard(VendorDashboardNasaq)} />
+      <Route path="/nasaq/dashboard" component={withVendorGuard(VendorDashboardNasaq)} />
       <Route path="/vendor-old" component={withVendorGuard(VendorDashboard)} />
       <Route path="/vendor/customers" component={() => <NasaqEnterpriseLayout><VendorCustomersEnterprise /></NasaqEnterpriseLayout>} />
       <Route path="/vendor/add" component={() => <NasaqLayout><VendorAddMenu /></NasaqLayout>} />
@@ -412,39 +412,39 @@ function Router() {
       <Route path="/privacy" component={withPublicLayout(PrivacyPolicy)} />
       <Route path="/terms" component={withPublicLayout(TermsOfService)} />
       <Route path="/faq" component={withPublicLayout(FAQ)} />
-      <Route path="/plan" component={withPublicLayout(PlanChoice)} />
+      <Route path="/mahfal/plan" component={withPublicLayout(PlanChoice)} />
       <Route path="/plan/templates" component={withPublicLayout(PlanTemplates)} />
       <Route path="/plan/custom" component={withPublicLayout(PlanCustom)} />
       <Route path="/plan/details" component={withPublicLayout(PlanTemplateDetails)} />
       <Route path="/plan/drafts" component={withPublicLayout(BudgetDrafts)} />
       <Route path="/plan/:templateId" component={withPublicLayout(PlanEvent)} />
-      <Route path="/directory" component={withPublicLayout(Directory)} />
-      <Route path="/marketplace" component={withPublicLayout(MarketplaceHome)} />
-      <Route path="/marketplace/services" component={withPublicLayout(MarketplaceServices)} />
-      <Route path="/marketplace/compare" component={withPublicLayout(CompareFacilities)} />
-      <Route path="/market" component={withPublicLayout(MarketplaceHome)} />
-      <Route path="/facility/:id" component={withPublicLayout(FacilityDetails)} />
-      <Route path="/my-events" component={() => <ClientLayout><ClientDashboard /></ClientLayout>} />
-      <Route path="/event/:eventId/website" component={() => <ClientLayout><EventWebsite /></ClientLayout>} />
-      <Route path="/event/:eventId/guests" component={() => <ClientLayout><EventGuests /></ClientLayout>} />
-      <Route path="/event/:eventId/budget" component={() => <ClientLayout><EventBudget /></ClientLayout>} />
-      <Route path="/event/:eventId/timeline" component={() => <ClientLayout><EventTimeline /></ClientLayout>} />
-      <Route path="/event/:eventId/vendors" component={() => <ClientLayout><EventVendors /></ClientLayout>} />
-      <Route path="/event/:eventId/tasks" component={() => <ClientLayout><EventTasks /></ClientLayout>} />
+      <Route path="/souq/directory" component={withPublicLayout(Directory)} />
+      <Route path="/souq" component={withPublicLayout(MarketplaceHome)} />
+      <Route path="/souq/services" component={withPublicLayout(MarketplaceServices)} />
+      <Route path="/souq/facilities/compare" component={withPublicLayout(CompareFacilities)} />
+      <Route path="/souq" component={withPublicLayout(MarketplaceHome)} />
+      <Route path="/souq/facilities/:id" component={withPublicLayout(FacilityDetails)} />
+      <Route path="/mahfal/events" component={() => <ClientLayout><ClientDashboard /></ClientLayout>} />
+      <Route path="/mahfal/events/:eventId/website" component={() => <ClientLayout><EventWebsite /></ClientLayout>} />
+      <Route path="/mahfal/events/:eventId/guests" component={() => <ClientLayout><EventGuests /></ClientLayout>} />
+      <Route path="/mahfal/events/:eventId/budget" component={() => <ClientLayout><EventBudget /></ClientLayout>} />
+      <Route path="/mahfal/events/:eventId/timeline" component={() => <ClientLayout><EventTimeline /></ClientLayout>} />
+      <Route path="/mahfal/events/:eventId/vendors" component={() => <ClientLayout><EventVendors /></ClientLayout>} />
+      <Route path="/mahfal/events/:eventId/tasks" component={() => <ClientLayout><EventTasks /></ClientLayout>} />
       <Route path="/business" component={withPublicLayout(BusinessDashboard)} />
-      <Route path="/client" component={withPublicLayout(ClientPortal)} />
-      <Route path="/events/new" component={withPublicLayout(CreateEvent)} />
-      <Route path="/events/:id" component={withPublicLayout(EventDetail)} />
+      <Route path="/mahfal" component={withPublicLayout(ClientPortal)} />
+      <Route path="/mahfal/events/new" component={withPublicLayout(CreateEvent)} />
+      <Route path="/mahfal/events/:id" component={withPublicLayout(EventDetail)} />
       {/* مسارات facility القديمة - توجيه إلى بوابة المورد */}
-      <Route path="/facility/dashboard" component={FacilityRedirect} />
-      <Route path="/facility/:id/employees" component={FacilityRedirect} />
-      <Route path="/facility/:id/roles" component={FacilityRedirect} />
-      <Route path="/facility/:id/services" component={FacilityRedirect} />
-      <Route path="/facility/:id/availability" component={FacilityRedirect} />
-      <Route path="/facility/:id/bookings" component={FacilityRedirect} />
-      <Route path="/facility/:id/invoices" component={FacilityRedirect} />
-      <Route path="/facility/:id/messages" component={FacilityRedirect} />
-      <Route path="/facility/:id/pricing" component={FacilityRedirect} />
+      <Route path="/souq/facilities/dashboard" component={FacilityRedirect} />
+      <Route path="/souq/facilities/:id/employees" component={FacilityRedirect} />
+      <Route path="/souq/facilities/:id/roles" component={FacilityRedirect} />
+      <Route path="/souq/facilities/:id/services" component={FacilityRedirect} />
+      <Route path="/souq/facilities/:id/availability" component={FacilityRedirect} />
+      <Route path="/souq/facilities/:id/bookings" component={FacilityRedirect} />
+      <Route path="/souq/facilities/:id/invoices" component={FacilityRedirect} />
+      <Route path="/souq/facilities/:id/messages" component={FacilityRedirect} />
+      <Route path="/souq/facilities/:id/pricing" component={FacilityRedirect} />
       <Route path="/task/:id" component={withPublicLayout(TaskDetail)} />
       <Route path="/e/:slug" component={withPublicLayout(PublicEventPage)} />
       {/* تم حذف /login القديم - استخدام /auth/login بدلاً منه */}

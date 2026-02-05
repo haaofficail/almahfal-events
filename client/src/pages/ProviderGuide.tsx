@@ -190,7 +190,7 @@ export default function ProviderGuide() {
                 سجل كمقدم خدمة
               </Button>
             </Link>
-            <Link href="/marketplace">
+            <Link href="/souq">
               <Button size="lg" variant="outline">
                 تصفح السوق
               </Button>

@@ -152,7 +152,7 @@ export default function VendorProfile() {
         >
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <Link href="/vendor">
+              <Link href="/nasaq/dashboard">
                 <button className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center backdrop-blur-sm hover:bg-white/30 transition-colors">
                   <ArrowLeft className="w-5 h-5 text-white" />
                 </button>

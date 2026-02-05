@@ -69,7 +69,7 @@ export default function CreateEvent() {
               <h1 className="text-2xl font-bold">إنشاء مناسبة جديدة</h1>
               <p className="text-white/80 mt-1">الخطوة {step} من 2</p>
             </div>
-            <Link href="/my-events">
+            <Link href="/mahfal/events">
               <Button variant="outline" className="border-white text-white hover:bg-white/10">
                 <ArrowLeft className="w-4 h-4 ml-2" />
                 رجوع
