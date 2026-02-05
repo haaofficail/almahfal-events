@@ -1338,3 +1338,108 @@
 - [ ] إصلاح 33 خطأ TypeScript المتبقية (any types)
 - [ ] اختبار شامل لجميع الصفحات
 - [ ] تطبيق CSS variables في index.css
+
+
+---
+
+## 🚀 **إكمال النظام الكامل - فبراير 2026**
+
+### المرحلة 1: إصلاح الثيم جذرياً
+- [ ] Root Cause Analysis للثيم القديم
+- [ ] إصلاح ThemeProvider لكل نظام
+- [ ] إصلاح Layout لكل نظام
+- [ ] منع Cross-import بين الأنظمة
+- [ ] تقرير إصلاح الثيم
+
+### المرحلة 2: تثبيت System Design
+- [ ] إنشاء Facility Design Spec
+- [ ] إنشاء Souq Design Spec
+- [ ] إنشاء Mahfal Design Spec
+- [ ] تطبيق CSS variables لكل نظام
+
+### المرحلة 3: جرد النواقص
+- [ ] Scan شامل لجميع Routes
+- [ ] جدول الأولويات (P0/P1/P2)
+- [ ] تحديد المطلوب لكل صفحة
+
+### المرحلة 4: P0 - التشغيل الحقيقي
+- [ ] Auth + Session (بدون تحقق)
+- [ ] RBAC كامل
+- [ ] Tenancy isolation
+- [ ] Admin Panel كامل
+- [ ] CRUD للكائنات الأساسية
+- [ ] Error/Empty/Loading states
+
+### المرحلة 5: P1 - العمليات
+- [ ] Search/Filter/Sort/Pagination
+- [ ] Detail pages
+- [ ] Orders/Bookings/Subscriptions
+
+### المرحلة 6: الاختبارات
+- [ ] Unit tests (Services + Utils)
+- [ ] Integration tests (Auth + CRUD)
+- [ ] E2E tests (Signup → Login → Usage)
+
+### المرحلة 7: مراجعة UI
+- [ ] إزالة أي تصميم قديم
+- [ ] RTL مضبوط 100%
+- [ ] ألوان راقية
+- [ ] Empty states محترمة
+
+### المرحلة 8: التسليم النهائي
+- [ ] تقرير إغلاق
+- [ ] System Map
+- [ ] إثبات منع رجوع الثيم
+
+
+---
+
+## 🎯 **إكمال المنظومة كاملة - System Design المتحدث** (06 فبراير 2026)
+
+### المرحلة 1: إصلاح الثيم جذرياً ✅ (قيد التنفيذ)
+- [x] Root Cause Analysis كامل ✅
+- [x] إضافة CSS variables في index.css ✅
+- [x] إصلاح MahfalHeader colors ✅
+- [ ] اختبار على الموقع الحي
+- [ ] منع التكرار (ThemeProvider مستقل)
+- [ ] تقرير إصلاح الثيم
+
+### المرحلة 2: تثبيت System Design Specs
+- [ ] Facility Design Spec (Colors, Typography, Components, Layout)
+- [ ] Souq Design Spec (Colors, Typography, Components, Layout)
+- [ ] Mahfal Design Spec (Colors, Typography, Components, Layout)
+- [ ] RTL rules لكل نظام
+
+### المرحلة 3: جرد شامل
+- [ ] Scan كامل لجميع Routes
+- [ ] جدول الأولويات (P0/P1/P2)
+- [ ] تحديد النواقص (DB/UI/Logic/Tests)
+
+### المرحلة 4: تنفيذ P0
+- [ ] Auth بدون تحقق (Email + Password)
+- [ ] Feature Flag: AUTH_VERIFICATION_ENABLED
+- [ ] RBAC كامل
+- [ ] Admin Panel: إنشاء مستخدمين
+- [ ] CRUD للكائنات الأساسية
+- [ ] Error/Empty/Loading states
+
+### المرحلة 5: تنفيذ P1
+- [ ] Search/Filter/Sort/Pagination
+- [ ] Detail pages
+- [ ] Orders/Bookings operations
+
+### المرحلة 6: الاختبارات
+- [ ] Unit tests (Services + Utils)
+- [ ] Integration tests (Auth + CRUD)
+- [ ] E2E tests (Signup → Login → Use)
+
+### المرحلة 7: مراجعة UI
+- [ ] RTL مضبوط 100%
+- [ ] Empty states محترمة
+- [ ] ألوان راقية غير فاقعة
+- [ ] ممنوع Placeholder
+
+### المرحلة 8: التسليم النهائي
+- [ ] تقرير إغلاق
+- [ ] System Map
+- [ ] إثبات منع رجوع الثيم

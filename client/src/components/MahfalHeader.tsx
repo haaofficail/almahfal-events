@@ -75,7 +75,7 @@ export function MahfalHeader() {
             )}
             {!loading && user && (
               <Link href="/mahfal/create-event">
-                <Button className="bg-[var(--yellow-500)] hover:bg-[var(--yellow-500)]/90 text-white">
+                <Button className="bg-[var(--mahfal-secondary)] hover:bg-[var(--mahfal-secondary)]/90 text-gray-900">
                   إنشاء فعالية
                 </Button>
               </Link>
