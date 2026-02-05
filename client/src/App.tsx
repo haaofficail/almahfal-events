@@ -101,7 +101,7 @@ import VendorDailyOps from "./pages/vendor/VendorDailyOps";
 import VendorProjects from "./pages/vendor/VendorProjects";
 import VendorCalendarSync from "./pages/vendor/CalendarSync";
 import VendorProfile from "./pages/vendor/VendorProfile";
-import VendorLogin from "./pages/vendor/VendorLogin";
+// import VendorLogin from "./pages/vendor/VendorLogin"; // Moved to ./pages/auth/VendorLogin
 import VendorRegister from "./pages/vendor/VendorRegister";
 import Favorites from "./pages/Favorites";
 import Calendar from "./pages/Calendar";
@@ -162,6 +162,8 @@ import CompleteProfile from "./pages/auth/CompleteProfile";
 import OtpLogin from "./pages/OtpLogin";
 import AdminDashboard from "./pages/admin/AdminDashboard";
 import AdminLogin from "./pages/admin/AdminLogin";
+import ClientLogin from "./pages/auth/ClientLogin";
+import VendorLogin from "./pages/auth/VendorLogin";
 // Moved to new structure
 
 // لوحة الأدمن المتقدمة
@@ -230,8 +232,8 @@ function Router() {
       <Route path="/favorites" component={withPublicLayout(Favorites)} />
       <Route path="/calendar" component={withPublicLayout(Calendar)} />
       <Route path="/messages" component={withPublicLayout(Messages)} />
-      <Route path="/my-bookings" component={withPublicLayout(MyBookings)} />
-      <Route path="/my-projects" component={withPublicLayout(MyProjects)} />
+      <Route path="/my-bookings" component={() => <ClientLayout><MyBookings /></ClientLayout>} />
+      <Route path="/my-projects" component={() => <ClientLayout><MyProjects /></ClientLayout>} />
       <Route path="/notifications" component={withPublicLayout(Notifications)} />
       <Route path="/notification-center" component={withPublicLayout(NotificationCenter)} />
       <Route path="/invoice/:id" component={withPublicLayout(InvoiceView)} />
@@ -239,6 +241,8 @@ function Router() {
       <Route path="/subscription-status" component={SubscriptionStatus} />
             {/* لوحة الأدمن - محمية بنظام AdminGuard */}
       <Route path="/admin/login" component={AdminLogin} />
+      <Route path="/client/login" component={ClientLogin} />
+      <Route path="/vendor/login" component={VendorLogin} />
       
       {/* جميع مسارات Admin محمية ومغلفة بـ AdminLayout */}
       <Route path="/admin/:rest*">
@@ -306,56 +310,56 @@ function Router() {
       <Route path="/provider-guide" component={withPublicLayout(ProviderGuide)} />
       <Route path="/offers" component={withPublicLayout(OffersMarketplace)} />
       <Route path="/offer/:id" component={OfferDetail} />
-      <Route path="/my-subscription" component={withPublicLayout(MySubscription)} />
+      <Route path="/my-subscription" component={() => <ClientLayout><MySubscription /></ClientLayout>} />
       <Route path="/settings" component={withPublicLayout(Settings)} />
       
       {/* لوحة المورد (نسق) - محمية بنظام VendorGuard */}
-      <Route path="/vendor/login" component={VendorLogin} />
-      <Route path="/vendor/register" component={VendorRegister} />
+      <Route path="/vendor/login" component={() => <NasaqLayout><VendorLogin /></NasaqLayout>} />
+      <Route path="/vendor/register" component={() => <NasaqLayout><VendorRegister /></NasaqLayout>} />
       <Route path="/vendor" component={withVendorGuard(VendorDashboardGrid)} />
       <Route path="/vendor-nasaq" component={withVendorGuard(VendorDashboardNasaq)} />
       <Route path="/vendor-old" component={withVendorGuard(VendorDashboard)} />
-      <Route path="/vendor/customers" component={withVendorGuard(VendorCustomers)} />
-      <Route path="/vendor/add" component={withVendorGuard(VendorAddMenu)} />
-      <Route path="/vendor/add/service" component={withVendorGuard(VendorAddService)} />
-      <Route path="/vendor/add/subscription" component={withVendorGuard(VendorAddSubscription)} />
-      <Route path="/vendor/add/product" component={withVendorGuard(VendorAddProduct)} />
-      <Route path="/vendor/add/gift-card" component={withVendorGuard(VendorAddGiftCard)} />
-      <Route path="/vendor/add/package" component={withVendorGuard(VendorAddPackage)} />
-      <Route path="/vendor/bookings" component={withVendorGuard(VendorBookings)} />
-      <Route path="/vendor/more" component={withVendorGuard(VendorMore)} />
-      <Route path="/vendor/offers" component={withVendorGuard(VendorOffers)} />
-      <Route path="/vendor/invoices" component={withVendorGuard(VendorInvoices)} />
-      <Route path="/vendor/reports" component={withVendorGuard(VendorReports)} />
-      <Route path="/vendor/subscription" component={withVendorGuard(VendorSubscription)} />
-      <Route path="/vendor/activity-log" component={withVendorGuard(VendorActivityLog)} />
-      <Route path="/vendor/settings" component={withVendorGuard(VendorSettings)} />
-      <Route path="/vendor/alerts" component={withVendorGuard(VendorAlerts)} />
-      <Route path="/vendor/daily" component={withVendorGuard(VendorDailyOps)} />
-      <Route path="/vendor/projects" component={withVendorGuard(VendorProjects)} />
-      <Route path="/vendor/finance" component={withVendorGuard(VendorFinance)} />
-      <Route path="/vendor/calendar-sync" component={withVendorGuard(VendorCalendarSync)} />
-      <Route path="/vendor/profile" component={withVendorGuard(VendorProfile)} />
-      <Route path="/vendor/microsite" component={withVendorGuard(MicrositeSettings)} />
-      <Route path="/vendor/external-bookings" component={withVendorGuard(ExternalBookings)} />
-      <Route path="/vendor/deposit-settings" component={withVendorGuard(DepositSettings)} />
-      <Route path="/vendor/reviews" component={withVendorGuard(VendorReviews)} />
-      <Route path="/vendor/wallet" component={withVendorGuard(VendorWallet)} />
-      <Route path="/vendor/services" component={withVendorGuard(VendorServices)} />
-      <Route path="/vendor/providers" component={withVendorGuard(VendorProviders)} />
-      <Route path="/vendor/messages" component={withVendorGuard(VendorMessages)} />
-      <Route path="/vendor/facilities/create" component={withVendorGuard(VendorCreateFacility)} />
-      <Route path="/vendor/settings/facility" component={withVendorGuard(VendorFacilitySettings)} />
-      <Route path="/vendor/settings/bank" component={withVendorGuard(VendorBankSettings)} />
-      <Route path="/vendor/settings/notifications" component={withVendorGuard(VendorNotificationSettings)} />
-      <Route path="/vendor/settings/commissions" component={withVendorGuard(VendorCommissionsSettings)} />
-      <Route path="/vendor/settings/payment-methods" component={withVendorGuard(VendorPaymentMethodsSettings)} />
-      <Route path="/vendor/settings/working-hours" component={withVendorGuard(VendorWorkingHoursSettings)} />
-      <Route path="/vendor/settings/booking" component={withVendorGuard(VendorBookingSettings)} />
-      <Route path="/vendor/settings/security" component={withVendorGuard(VendorSecuritySettings)} />
-      <Route path="/vendor/help" component={withVendorGuard(VendorHelpCenter)} />
-      <Route path="/vendor/addons" component={withVendorGuard(VendorAddons)} />
-      <Route path="/vendor/custom-fields" component={withVendorGuard(VendorCustomFields)} />
+      <Route path="/vendor/customers" component={() => <NasaqLayout><VendorCustomers /></NasaqLayout>} />
+      <Route path="/vendor/add" component={() => <NasaqLayout><VendorAddMenu /></NasaqLayout>} />
+      <Route path="/vendor/add/service" component={() => <NasaqLayout><VendorAddService /></NasaqLayout>} />
+      <Route path="/vendor/add/subscription" component={() => <NasaqLayout><VendorAddSubscription /></NasaqLayout>} />
+      <Route path="/vendor/add/product" component={() => <NasaqLayout><VendorAddProduct /></NasaqLayout>} />
+      <Route path="/vendor/add/gift-card" component={() => <NasaqLayout><VendorAddGiftCard /></NasaqLayout>} />
+      <Route path="/vendor/add/package" component={() => <NasaqLayout><VendorAddPackage /></NasaqLayout>} />
+      <Route path="/vendor/bookings" component={() => <NasaqLayout><VendorBookings /></NasaqLayout>} />
+      <Route path="/vendor/more" component={() => <NasaqLayout><VendorMore /></NasaqLayout>} />
+      <Route path="/vendor/offers" component={() => <NasaqLayout><VendorOffers /></NasaqLayout>} />
+      <Route path="/vendor/invoices" component={() => <NasaqLayout><VendorInvoices /></NasaqLayout>} />
+      <Route path="/vendor/reports" component={() => <NasaqLayout><VendorReports /></NasaqLayout>} />
+      <Route path="/vendor/subscription" component={() => <NasaqLayout><VendorSubscription /></NasaqLayout>} />
+      <Route path="/vendor/activity-log" component={() => <NasaqLayout><VendorActivityLog /></NasaqLayout>} />
+      <Route path="/vendor/settings" component={() => <NasaqLayout><VendorSettings /></NasaqLayout>} />
+      <Route path="/vendor/alerts" component={() => <NasaqLayout><VendorAlerts /></NasaqLayout>} />
+      <Route path="/vendor/daily" component={() => <NasaqLayout><VendorDailyOps /></NasaqLayout>} />
+      <Route path="/vendor/projects" component={() => <NasaqLayout><VendorProjects /></NasaqLayout>} />
+      <Route path="/vendor/finance" component={() => <NasaqLayout><VendorFinance /></NasaqLayout>} />
+      <Route path="/vendor/calendar-sync" component={() => <NasaqLayout><VendorCalendarSync /></NasaqLayout>} />
+      <Route path="/vendor/profile" component={() => <NasaqLayout><VendorProfile /></NasaqLayout>} />
+      <Route path="/vendor/microsite" component={() => <NasaqLayout><MicrositeSettings /></NasaqLayout>} />
+      <Route path="/vendor/external-bookings" component={() => <NasaqLayout><ExternalBookings /></NasaqLayout>} />
+      <Route path="/vendor/deposit-settings" component={() => <NasaqLayout><DepositSettings /></NasaqLayout>} />
+      <Route path="/vendor/reviews" component={() => <NasaqLayout><VendorReviews /></NasaqLayout>} />
+      <Route path="/vendor/wallet" component={() => <NasaqLayout><VendorWallet /></NasaqLayout>} />
+      <Route path="/vendor/services" component={() => <NasaqLayout><VendorServices /></NasaqLayout>} />
+      <Route path="/vendor/providers" component={() => <NasaqLayout><VendorProviders /></NasaqLayout>} />
+      <Route path="/vendor/messages" component={() => <NasaqLayout><VendorMessages /></NasaqLayout>} />
+      <Route path="/vendor/facilities/create" component={() => <NasaqLayout><VendorCreateFacility /></NasaqLayout>} />
+      <Route path="/vendor/settings/facility" component={() => <NasaqLayout><VendorFacilitySettings /></NasaqLayout>} />
+      <Route path="/vendor/settings/bank" component={() => <NasaqLayout><VendorBankSettings /></NasaqLayout>} />
+      <Route path="/vendor/settings/notifications" component={() => <NasaqLayout><VendorNotificationSettings /></NasaqLayout>} />
+      <Route path="/vendor/settings/commissions" component={() => <NasaqLayout><VendorCommissionsSettings /></NasaqLayout>} />
+      <Route path="/vendor/settings/payment-methods" component={() => <NasaqLayout><VendorPaymentMethodsSettings /></NasaqLayout>} />
+      <Route path="/vendor/settings/working-hours" component={() => <NasaqLayout><VendorWorkingHoursSettings /></NasaqLayout>} />
+      <Route path="/vendor/settings/booking" component={() => <NasaqLayout><VendorBookingSettings /></NasaqLayout>} />
+      <Route path="/vendor/settings/security" component={() => <NasaqLayout><VendorSecuritySettings /></NasaqLayout>} />
+      <Route path="/vendor/help" component={() => <NasaqLayout><VendorHelpCenter /></NasaqLayout>} />
+      <Route path="/vendor/addons" component={() => <NasaqLayout><VendorAddons /></NasaqLayout>} />
+      <Route path="/vendor/custom-fields" component={() => <NasaqLayout><VendorCustomFields /></NasaqLayout>} />
       <Route path="/booking-review/:id" component={withPublicLayout(BookingReview)} />
       <Route path="/customer/profile" component={CustomerProfilePage} />
       
@@ -375,7 +379,7 @@ function Router() {
       <Route path="/marketplace" component={withPublicLayout(Marketplace)} />
       <Route path="/market" component={withPublicLayout(Marketplace)} />
       <Route path="/facility/:id" component={withPublicLayout(FacilityProfile)} />
-      <Route path="/my-events" component={withPublicLayout(ClientDashboard)} />
+      <Route path="/my-events" component={() => <ClientLayout><ClientDashboard /></ClientLayout>} />
       <Route path="/business" component={withPublicLayout(BusinessDashboard)} />
       <Route path="/client" component={withPublicLayout(ClientPortal)} />
       <Route path="/events/new" component={withPublicLayout(CreateEvent)} />
