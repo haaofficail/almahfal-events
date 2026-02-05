@@ -112,6 +112,8 @@ export const categories = mysqlTable("categories", {
 export type Category = typeof categories.$inferSelect;
 export type InsertCategory = typeof categories.$inferInsert;
 
+
+
 /**
  * Services table for rental items
  */
@@ -138,6 +140,8 @@ export const services = mysqlTable("services", {
   rating: decimal("rating", { precision: 3, scale: 2 }).default("0.00"),
   totalReviews: int("totalReviews").default(0).notNull(),
   totalBookings: int("totalBookings").default(0).notNull(),
+  // نوع البيع: inside_mahfal (يتحول لمهمة) أو outside_mahfal (ينتهي في السوق)
+  saleType: varchar("sale_type", { length: 50 }).default("outside_mahfal").notNull(),
   // التثبيت من الأدمن
   isPinned: boolean("isPinned").default(false), // مثبت من الأدمن
   pinnedAt: timestamp("pinnedAt"), // تاريخ التثبيت
@@ -5453,6 +5457,9 @@ export const serviceOffers = mysqlTable("service_offers", {
   
   // الإحصائيات
   viewsCount: int("views_count").default(0).notNull(),
+  
+  // نوع البيع: inside_mahfal (يتحول لمهمة) أو outside_mahfal (ينتهي في السوق)
+  saleType: varchar("sale_type", { length: 50 }).default("outside_mahfal").notNull(),
   
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),

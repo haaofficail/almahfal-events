@@ -1,8 +1,8 @@
 {
   "version": "5",
   "dialect": "mysql",
-  "id": "a979e5c5-ba2e-4ddc-9f90-cbfc71c72a5a",
-  "prevId": "f7913b9d-6bcf-4634-96d8-4cc30bba183e",
+  "id": "8ca4c4a7-ce41-473b-9cee-0824bf8d5e13",
+  "prevId": "94eab8a3-d455-4833-a21e-9d1e47ee5265",
   "tables": {
     "admin_activity_log": {
       "name": "admin_activity_log",
@@ -13077,6 +13077,14 @@
           "autoincrement": false,
           "default": 0
         },
+        "sale_type": {
+          "name": "sale_type",
+          "type": "varchar(50)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "'outside_mahfal'"
+        },
         "created_at": {
           "name": "created_at",
           "type": "timestamp",
@@ -13680,6 +13688,14 @@
           "notNull": true,
           "autoincrement": false,
           "default": 0
+        },
+        "sale_type": {
+          "name": "sale_type",
+          "type": "varchar(50)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "'outside_mahfal'"
         },
         "isPinned": {
           "name": "isPinned",

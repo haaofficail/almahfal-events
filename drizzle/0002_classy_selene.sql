@@ -1,0 +1,1 @@
+ALTER TABLE `services` ADD `sale_type` enum('inside_mahfal','outside_mahfal') DEFAULT 'outside_mahfal' NOT NULL;

@@ -1,0 +1,1 @@
+ALTER TABLE `services` MODIFY COLUMN `sale_type` varchar(50) NOT NULL DEFAULT 'outside_mahfal';
