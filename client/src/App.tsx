@@ -447,7 +447,7 @@ function Router() {
       <Route path="/mahfal/events/:eventId/vendors" component={() => <ClientLayout><EventVendors /></ClientLayout>} />
       <Route path="/mahfal/events/:eventId/tasks" component={() => <ClientLayout><EventTasks /></ClientLayout>} />
       <Route path="/business" component={withPublicLayout(BusinessDashboard)} />
-      <Route path="/mahfal" component={withPublicLayout(ClientPortal)} />
+      <Route path="/mahfal" component={ClientPortal} />
       <Route path="/mahfal/events/new" component={withPublicLayout(CreateEvent)} />
       <Route path="/mahfal/events/:id" component={withPublicLayout(EventDetail)} />
       {/* مسارات facility القديمة - توجيه إلى بوابة المورد */}

@@ -1121,3 +1121,17 @@
 - [ ] تطبيق على جميع صفحات محفل الأخرى
 - [ ] تطبيق على جميع صفحات السوق الأخرى
 - [ ] تطبيق على جميع صفحات نسق الأخرى
+
+
+## 🐛 **إزالة UnifiedHeader القديم** (05 فبراير 2026)
+
+### المشكلة
+- [ ] UnifiedHeader يظهر في صفحات محفل بدلاً من MahfalHeader
+- [ ] يجب استبدال withPublicLayout بـ MahfalHeader/Footer مباشرة
+
+### الحل
+- [x] إزالة withPublicLayout من route /mahfal في App.tsx ✅
+- [x] إضافة MahfalHeader + MahfalFooter لـ ClientPortal.tsx ✅
+- [x] حذف header الداخلي القديم من ClientPortal.tsx ✅
+- [ ] نفس الشيء لباقي صفحات محفل
+- [ ] نفس الشيء لـ السوق (/souq/*) ونسق (/nasaq/*)

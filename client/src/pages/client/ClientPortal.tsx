@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { Link } from "wouter";
+import { MahfalHeader } from "@/components/MahfalHeader";
+import { MahfalFooter } from "@/components/MahfalFooter";
 import { trpc } from "@/lib/trpc";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { Button } from "@/components/ui/button";
@@ -76,47 +78,7 @@ export default function ClientPortal() {
 
   return (
     <div className="min-h-screen bg-white" dir="rtl">
-      {/* Header فاخر */}
-      <header className="bg-white border-b border-[#8B1538]/20 sticky top-0 z-50 shadow-sm">
-        <div className="flex items-center justify-between px-6 py-4">
-          <div className="flex items-center gap-4">
-            <Link href="/">
-              <img src="/mahfal-logo.png" alt="محفل" className="h-10 w-auto" />
-            </Link>
-            <div>
-              <h1 className="font-bold text-lg text-[#8B1538] flex items-center gap-2">
-                مرحباً، {user?.name?.split(" ")[0]}
-                <span className="text-[#F59E0B]">✨</span>
-              </h1>
-              <p className="text-sm text-gray-600">إدارة مناسباتك وحجوزاتك بأناقة</p>
-            </div>
-          </div>
-          
-          <div className="flex items-center gap-3">
-            <Link href="/souq">
-              <Button 
-                variant="outline" 
-                size="sm" 
-                className="gap-2 border-[#8B1538]/30 hover:bg-[#8B1538]/10 hover:border-[#8B1538] text-gray-700 hover:text-[#8B1538] transition-all"
-              >
-                <Search className="w-4 h-4" />
-                تصفح السوق
-              </Button>
-            </Link>
-            <Button 
-              variant="ghost" 
-              size="icon"
-              className="relative hover:bg-[#F59E0B]/10 text-gray-700 hover:text-[#F59E0B] transition-all"
-            >
-              <Bell className="w-5 h-5" />
-              <span className="absolute top-1 left-1 w-2 h-2 bg-[#F59E0B] rounded-full animate-pulse" />
-            </Button>
-            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#8B1538] to-[#A21942] flex items-center justify-center shadow-lg ring-2 ring-[#F59E0B]/30">
-              <span className="text-sm font-bold text-white">{user?.name?.charAt(0)}</span>
-            </div>
-          </div>
-        </div>
-      </header>
+      <MahfalHeader />
 
       <div className="flex">
         {/* Sidebar فاخر */}
@@ -392,6 +354,8 @@ export default function ClientPortal() {
           )}
         </main>
       </div>
+      
+      <MahfalFooter />
     </div>
   );
 }
