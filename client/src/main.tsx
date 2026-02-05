@@ -9,6 +9,7 @@ import App from "./App";
 import { getLoginUrl } from "./const";
 import "./index.css";
 import { ToastProvider } from "@/contexts/ToastContext";
+import { PortalThemeProvider } from "@/themes";
 
 // Initialize Sentry for error tracking
 initSentry();
@@ -62,9 +63,11 @@ const trpcClient = trpc.createClient({
 createRoot(document.getElementById("root")!).render(
   <trpc.Provider client={trpcClient} queryClient={queryClient}>
     <QueryClientProvider client={queryClient}>
-      <ToastProvider>
-        <App />
-      </ToastProvider>
+      <PortalThemeProvider defaultPortal="neutral">
+        <ToastProvider>
+          <App />
+        </ToastProvider>
+      </PortalThemeProvider>
     </QueryClientProvider>
   </trpc.Provider>
 );
