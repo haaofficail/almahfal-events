@@ -1251,3 +1251,19 @@
   - [ ] إضافة getAuthSettings procedure
 - [ ] اختبار التسجيل المباشر
 - [ ] اختبار تبديل طرق المصادقة من Admin
+
+
+## 🗑️ **حذف UnifiedHeader القديم نهائياً** (05 فبراير 2026)
+
+### المشكلة
+- ❌ UnifiedHeader القديم ما زال يظهر في صفحات السوق
+- ❌ withPublicLayout يستخدم UnifiedHeader
+- ❌ يجب استبدال جميع الصفحات بـ Headers المخصصة
+
+### الحل
+- [ ] حذف UnifiedHeader.tsx نهائياً
+- [ ] حذف PublicLayout.tsx نهائياً
+- [ ] إزالة جميع استخدامات withPublicLayout من App.tsx (35 موضع)
+- [ ] إضافة MahfalHeader/Footer لجميع صفحات /mahfal/*
+- [ ] إضافة SouqHeader/Footer لجميع صفحات /souq/* و /marketplace/*
+- [ ] إضافة NasaqHeader/Footer لجميع صفحات /nasaq/*
