@@ -93,7 +93,7 @@ export default function MarketplaceStores() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-cyan-50 via-white to-teal-50">
       {/* Hero Section */}
-      <div className="bg-gradient-to-r from-teal-600 to-cyan-600 text-white py-16">
+      <div className="bg-gradient-to-r from-teal-600 to-violet-600 text-white py-16">
         <div className="container">
           <div className="max-w-3xl mx-auto text-center">
             <div className="flex items-center justify-center gap-3 mb-4">

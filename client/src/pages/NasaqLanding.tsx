@@ -310,7 +310,7 @@ export default function NasaqLanding() {
           <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2 md:gap-3">
             {businessCategories.map((cat, i) => (
               <div key={i} className="bg-purple-800/20 backdrop-blur-sm rounded-xl p-3 text-center border border-purple-700/50 hover:bg-purple-800/30 transition-all cursor-default group">
-                <div className="w-10 h-10 mx-auto mb-2 rounded-lg bg-purple-700/30 flex items-center justify-center group-hover:bg-purple-600/40 transition-all">
+                <div className="w-10 h-10 mx-auto mb-2 rounded-lg bg-purple-700/30 flex items-center justify-center group-hover:bg-blue-600/40 transition-all">
                   <cat.icon className="w-5 h-5 text-purple-300 group-hover:text-white transition-colors" />
                 </div>
                 <div className="text-xs font-medium text-white leading-tight">{cat.name}</div>
@@ -400,7 +400,7 @@ export default function NasaqLanding() {
                 className={cn(
                   "bg-purple-800/20 backdrop-blur-sm rounded-2xl p-5 border transition-all relative",
                   plan.popular 
-                    ? "border-purple-500 shadow-lg scale-[1.02]" 
+                    ? "border-blue-500 shadow-lg scale-[1.02]" 
                     : "border-purple-700/50 hover:border-purple-600 hover:shadow-sm"
                 )}
               >
@@ -511,7 +511,7 @@ export default function NasaqLanding() {
                       placeholder="مثال: قاعة الماسة"
                       value={formData.businessName}
                       onChange={(e) => setFormData({ ...formData, businessName: e.target.value })}
-                      className="h-10 text-sm rounded-lg border-purple-700/50 focus:border-purple-500 bg-purple-800/20 text-white placeholder:text-purple-400"
+                      className="h-10 text-sm rounded-lg border-purple-700/50 focus:border-blue-500 bg-purple-800/20 text-white placeholder:text-purple-400"
                     />
                   </div>
                   <div>
@@ -519,7 +519,7 @@ export default function NasaqLanding() {
                     <select
                       value={formData.businessType}
                       onChange={(e) => setFormData({ ...formData, businessType: e.target.value })}
-                      className="w-full h-10 text-sm rounded-lg border border-purple-700/50 px-3 focus:border-purple-500 focus:outline-none bg-purple-800/20 text-white"
+                      className="w-full h-10 text-sm rounded-lg border border-purple-700/50 px-3 focus:border-blue-500 focus:outline-none bg-purple-800/20 text-white"
                     >
                       <option value="">اختر</option>
                       {businessTypes.map((t) => (
@@ -536,7 +536,7 @@ export default function NasaqLanding() {
                       placeholder="الاسم الكامل"
                       value={formData.ownerName}
                       onChange={(e) => setFormData({ ...formData, ownerName: e.target.value })}
-                      className="h-10 text-sm rounded-lg border-purple-700/50 focus:border-purple-500 bg-purple-800/20 text-white placeholder:text-purple-400"
+                      className="h-10 text-sm rounded-lg border-purple-700/50 focus:border-blue-500 bg-purple-800/20 text-white placeholder:text-purple-400"
                     />
                   </div>
                   <div>
@@ -544,7 +544,7 @@ export default function NasaqLanding() {
                     <select
                       value={formData.city}
                       onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                      className="w-full h-10 text-sm rounded-lg border border-purple-700/50 px-3 focus:border-purple-500 focus:outline-none bg-purple-800/20 text-white"
+                      className="w-full h-10 text-sm rounded-lg border border-purple-700/50 px-3 focus:border-blue-500 focus:outline-none bg-purple-800/20 text-white"
                     >
                       <option value="">اختر</option>
                       {cities.map((c) => (
@@ -562,7 +562,7 @@ export default function NasaqLanding() {
                       placeholder="05xxxxxxxx"
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      className="h-10 text-sm rounded-lg border-purple-700/50 focus:border-purple-500 bg-purple-800/20 text-white placeholder:text-purple-400"
+                      className="h-10 text-sm rounded-lg border-purple-700/50 focus:border-blue-500 bg-purple-800/20 text-white placeholder:text-purple-400"
                       dir="ltr"
                     />
                   </div>
@@ -573,7 +573,7 @@ export default function NasaqLanding() {
                       placeholder="email@example.com"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="h-10 text-sm rounded-lg border-purple-700/50 focus:border-purple-500 bg-purple-800/20 text-white placeholder:text-purple-400"
+                      className="h-10 text-sm rounded-lg border-purple-700/50 focus:border-blue-500 bg-purple-800/20 text-white placeholder:text-purple-400"
                       dir="ltr"
                     />
                   </div>

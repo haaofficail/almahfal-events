@@ -252,7 +252,7 @@ function FeatureCard({
   color: 'cyan' | 'teal';
 }) {
   const colorClasses = color === 'cyan' 
-    ? 'from-cyan-500 to-cyan-600' 
+    ? 'from-cyan-500 to-violet-600' 
     : 'from-teal-500 to-teal-600';
 
   return (

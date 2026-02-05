@@ -79,7 +79,7 @@ export default function MarketplaceStoreProfile() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-cyan-50 via-white to-teal-50">
       {/* Cover Image */}
-      <div className="relative h-80 bg-gradient-to-r from-teal-600 to-cyan-600">
+      <div className="relative h-80 bg-gradient-to-r from-teal-600 to-violet-600">
         {facility.coverImage ? (
           <img
             src={facility.coverImage}

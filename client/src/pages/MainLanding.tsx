@@ -116,10 +116,10 @@ export default function MainLanding() {
 
           {/* السوق - للتصفح */}
           <Card className="group hover:shadow-2xl transition-all duration-300 border-2 hover:border-blue-500 overflow-hidden">
-            <div className="h-2 bg-gradient-to-r from-blue-500 to-cyan-500" />
+            <div className="h-2 bg-gradient-to-r from-purple-500 to-violet-500" />
             <CardContent className="p-8 space-y-6">
               <div className="flex items-center justify-between">
-                <div className="p-4 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-2xl shadow-lg">
+                <div className="p-4 bg-gradient-to-br from-purple-500 to-violet-500 rounded-2xl shadow-lg">
                   <ShoppingBag className="w-10 h-10 text-white" />
                 </div>
                 <div className="text-right">
@@ -150,7 +150,7 @@ export default function MainLanding() {
               </div>
 
               <Link href="/marketplace">
-                <Button className="w-full bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-blue-600 hover:to-cyan-600 text-white shadow-lg group-hover:shadow-xl transition-all">
+                <Button className="w-full bg-gradient-to-r from-purple-500 to-violet-500 hover:from-blue-600 hover:to-cyan-600 text-white shadow-lg group-hover:shadow-xl transition-all">
                   تصفح السوق
                   <ArrowLeft className="w-4 h-4 mr-2" />
                 </Button>

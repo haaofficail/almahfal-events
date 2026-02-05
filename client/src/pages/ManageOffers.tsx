@@ -183,7 +183,7 @@ export default function ManageOffers() {
         <Card className="max-w-md w-full mx-4">
           <CardContent className="pt-6">
             <p className="text-center text-gray-600 mb-4">يرجى تسجيل الدخول لإدارة العروض</p>
-            <Button asChild className="w-full bg-purple-600 hover:bg-purple-700">
+            <Button asChild className="w-full bg-blue-600 hover:bg-purple-700">
               <a href="/api/oauth/login">تسجيل الدخول</a>
             </Button>
           </CardContent>
@@ -311,7 +311,7 @@ export default function ManageOffers() {
                   resetForm();
                   setIsAddDialogOpen(true);
                 }}
-                className="bg-gradient-to-r from-purple-500 to-indigo-500 hover:from-purple-600 hover:to-indigo-600 text-white"
+                className="bg-gradient-to-r from-purple-500 to-indigo-500 hover:from-blue-600 hover:to-indigo-600 text-white"
               >
                 <Plus className="w-5 h-5 ml-2" />
                 إضافة عرض جديد
@@ -332,7 +332,7 @@ export default function ManageOffers() {
                           </Badge>
                           <Badge 
                             variant="outline" 
-                            className={offer.saleType === "inside_mahfal" ? "border-purple-500 text-purple-700" : "border-blue-500 text-blue-700"}
+                            className={offer.saleType === "inside_mahfal" ? "border-blue-500 text-purple-700" : "border-blue-500 text-blue-700"}
                           >
                             {offer.saleType === "inside_mahfal" ? "داخل محفل" : "خارج محفل"}
                           </Badge>
@@ -348,7 +348,7 @@ export default function ManageOffers() {
                           {offer.originalPrice && (
                             <span className="text-sm text-gray-400 line-through">{offer.originalPrice} ر.س</span>
                           )}
-                          <span className="text-lg font-bold text-purple-600">{offer.offerPrice} ر.س</span>
+                          <span className="text-lg font-bold text-blue-600">{offer.offerPrice} ر.س</span>
                         </div>
                       </div>
 
@@ -413,7 +413,7 @@ export default function ManageOffers() {
                           resetForm();
                           setIsAddDialogOpen(true);
                         }}
-                        className="bg-gradient-to-r from-purple-500 to-indigo-500 hover:from-purple-600 hover:to-indigo-600"
+                        className="bg-gradient-to-r from-purple-500 to-indigo-500 hover:from-blue-600 hover:to-indigo-600"
                       >
                         <Plus className="w-5 h-5 ml-2" />
                         إضافة أول عرض
@@ -569,7 +569,7 @@ export default function ManageOffers() {
                 <SelectContent>
                   <SelectItem value="inside_mahfal">
                     <div className="flex items-center gap-2">
-                      <CheckCircle2 className="w-4 h-4 text-purple-600" />
+                      <CheckCircle2 className="w-4 h-4 text-blue-600" />
                       <span>داخل محفل (يتحول لمهمة)</span>
                     </div>
                   </SelectItem>
@@ -595,7 +595,7 @@ export default function ManageOffers() {
                 id="isActive"
                 checked={formData.isActive}
                 onChange={(e) => setFormData({ ...formData, isActive: e.target.checked })}
-                className="w-4 h-4 text-purple-600 rounded"
+                className="w-4 h-4 text-blue-600 rounded"
               />
               <Label htmlFor="isActive" className="cursor-pointer">نشط</Label>
             </div>
@@ -615,7 +615,7 @@ export default function ManageOffers() {
             <Button
               onClick={isEditDialogOpen ? handleUpdateOffer : handleCreateOffer}
               disabled={createOffer.isPending || updateOffer.isPending}
-              className="bg-gradient-to-r from-purple-500 to-indigo-500 hover:from-purple-600 hover:to-indigo-600"
+              className="bg-gradient-to-r from-purple-500 to-indigo-500 hover:from-blue-600 hover:to-indigo-600"
             >
               {(createOffer.isPending || updateOffer.isPending) ? "جاري الحفظ..." : isEditDialogOpen ? "تحديث" : "إضافة"}
             </Button>
