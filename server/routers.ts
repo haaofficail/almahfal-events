@@ -73,6 +73,7 @@ import { pushNotificationsRouter } from "./routers-push-notifications";
 import { otpRouter } from "./routers-otp";
 import { adminPermissionsRouter } from "./routers-admin-permissions";
 import { paymentAgreementsRouter } from "./routers-payment-agreements";
+import { serviceOffersRouter } from "./routers-service-offers";
 
 // Admin procedure - يتحقق من أن المستخدم مسؤول
 const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
@@ -975,6 +976,9 @@ export const appRouter = router({
   
   // نظام الدفع المرن خارج المنصة
   paymentAgreements: paymentAgreementsRouter,
+  
+  // نظام عروض الخدمات المحايد
+  serviceOffers: serviceOffersRouter,
 });
 
 export type AppRouter = typeof appRouter;

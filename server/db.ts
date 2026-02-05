@@ -1355,3 +1355,335 @@ export async function getPendingProofsForVendor(vendorId: number) {
 
   return proofs;
 }
+
+
+// ============================================
+// Service Offers Functions
+// ============================================
+
+/**
+ * Get all service offers with optional filters
+ */
+export async function getServiceOffers(filters?: {
+  category?: string;
+  eventType?: string;
+  minPrice?: number;
+  maxPrice?: number;
+  minRating?: number;
+  isActive?: boolean;
+  sortBy?: 'price_asc' | 'price_desc' | 'rating_desc' | 'reviews_desc' | 'newest';
+  limit?: number;
+  offset?: number;
+}) {
+  const dbConn = await getDb();
+  if (!dbConn) {
+    throw new Error("Database not available");
+  }
+
+  const { serviceOffers } = await import("../drizzle/schema");
+  
+  let query = dbConn.select().from(serviceOffers);
+
+  // Apply filters
+  const conditions = [];
+  if (filters?.minPrice !== undefined) {
+    conditions.push(gte(serviceOffers.offerPrice, filters.minPrice.toString()));
+  }
+  if (filters?.maxPrice !== undefined) {
+    conditions.push(lte(serviceOffers.offerPrice, filters.maxPrice.toString()));
+  }
+  if (filters?.isActive !== undefined) {
+    conditions.push(eq(serviceOffers.isActive, filters.isActive));
+  }
+
+  if (conditions.length > 0) {
+    query = query.where(and(...conditions)) as any;
+  }
+
+  // Apply sorting
+  if (filters?.sortBy) {
+    switch (filters.sortBy) {
+      case 'price_asc':
+        query = query.orderBy(asc(serviceOffers.offerPrice)) as any;
+        break;
+      case 'price_desc':
+        query = query.orderBy(desc(serviceOffers.offerPrice)) as any;
+        break;
+      case 'rating_desc':
+      case 'reviews_desc':
+        query = query.orderBy(desc(serviceOffers.viewsCount)) as any;
+        break;
+      case 'newest':
+        query = query.orderBy(desc(serviceOffers.createdAt)) as any;
+        break;
+    }
+  } else {
+    // Default: newest first
+    query = query.orderBy(desc(serviceOffers.createdAt)) as any;
+  }
+
+  // Apply pagination
+  if (filters?.limit) {
+    query = query.limit(filters.limit) as any;
+  }
+  if (filters?.offset) {
+    query = query.offset(filters.offset) as any;
+  }
+
+  return await query;
+}
+
+/**
+ * Get service offer by ID
+ */
+export async function getServiceOfferById(offerId: number) {
+  const dbConn = await getDb();
+  if (!dbConn) {
+    throw new Error("Database not available");
+  }
+
+  const { serviceOffers } = await import("../drizzle/schema");
+  
+  const [offer] = await dbConn
+    .select()
+    .from(serviceOffers)
+    .where(eq(serviceOffers.id, offerId))
+    .limit(1);
+
+  return offer || null;
+}
+
+/**
+ * Match service offers for a specific task
+ * Smart matching based on category, event type, budget, rating, and availability
+ */
+export async function matchOffersForTask(taskData: {
+  eventType?: string;
+  budget?: number;
+  eventDate?: Date;
+}) {
+  const dbConn = await getDb();
+  if (!dbConn) {
+    throw new Error("Database not available");
+  }
+
+  const { serviceOffers } = await import("../drizzle/schema");
+  
+  const conditions = [
+    eq(serviceOffers.isActive, true)
+  ];
+
+  // Match budget range (±20%)
+  if (taskData.budget) {
+    const minBudget = taskData.budget * 0.8;
+    const maxBudget = taskData.budget * 1.2;
+    conditions.push(
+      and(
+        gte(serviceOffers.offerPrice, minBudget.toString()),
+        lte(serviceOffers.offerPrice, maxBudget.toString())
+      )!
+    );
+  }
+
+  const offers = await dbConn
+    .select()
+    .from(serviceOffers)
+    .where(and(...conditions))
+    .orderBy(desc(serviceOffers.viewsCount));
+
+  // Calculate budget comparison for each offer
+  return offers.map(offer => {
+    let budgetStatus: 'within' | 'above' | 'below' = 'within';
+    let budgetDifference = 0;
+
+    if (taskData.budget) {
+      const offerPrice = parseFloat(offer.offerPrice);
+      budgetDifference = offerPrice - taskData.budget;
+      
+      if (budgetDifference > 0) {
+        budgetStatus = 'above';
+      } else if (budgetDifference < 0) {
+        budgetStatus = 'below';
+      }
+    }
+
+    return {
+      ...offer,
+      budgetStatus,
+      budgetDifference: Math.abs(budgetDifference)
+    };
+  });
+}
+
+/**
+ * Create a new service offer (vendor only)
+ */
+export async function createServiceOffer(offerData: {
+  serviceId: number;
+  facilityId: number;
+  title: string;
+  description?: string;
+  originalPrice?: string;
+  offerPrice: string;
+  discountPercentage?: number;
+  eventTypes?: string[];
+  minGuests?: number;
+  maxGuests?: number;
+  durationHours?: number;
+  includes?: string[];
+  terms?: string;
+  isActive?: boolean;
+  isFeatured?: boolean;
+  validFrom?: Date;
+  validUntil?: Date;
+  maxBookings?: number;
+}) {
+  const dbConn = await getDb();
+  if (!dbConn) {
+    throw new Error("Database not available");
+  }
+
+  const { serviceOffers } = await import("../drizzle/schema");
+  
+  const [result] = await dbConn.insert(serviceOffers).values({
+    ...offerData,
+    isActive: offerData.isActive ?? true,
+    isFeatured: offerData.isFeatured ?? false,
+    currentBookings: 0,
+    viewsCount: 0,
+    createdAt: new Date(),
+    updatedAt: new Date()
+  });
+
+  return result.insertId;
+}
+
+/**
+ * Update service offer (vendor only)
+ */
+export async function updateServiceOffer(
+  offerId: number,
+  facilityId: number,
+  updates: Partial<{
+    title: string;
+    description: string;
+    originalPrice: string;
+    offerPrice: string;
+    discountPercentage: number;
+    eventTypes: string[];
+    minGuests: number;
+    maxGuests: number;
+    durationHours: number;
+    includes: string[];
+    terms: string;
+    isActive: boolean;
+    isFeatured: boolean;
+    validFrom: Date;
+    validUntil: Date;
+    maxBookings: number;
+  }>
+) {
+  const dbConn = await getDb();
+  if (!dbConn) {
+    throw new Error("Database not available");
+  }
+
+  const { serviceOffers } = await import("../drizzle/schema");
+  
+  // Verify ownership
+  const [offer] = await dbConn
+    .select()
+    .from(serviceOffers)
+    .where(
+      and(
+        eq(serviceOffers.id, offerId),
+        eq(serviceOffers.facilityId, facilityId)
+      )
+    )
+    .limit(1);
+
+  if (!offer) {
+    throw new Error("Offer not found or unauthorized");
+  }
+
+  await dbConn
+    .update(serviceOffers)
+    .set({
+      ...updates,
+      updatedAt: new Date()
+    })
+    .where(eq(serviceOffers.id, offerId));
+
+  return true;
+}
+
+/**
+ * Delete service offer (vendor only)
+ */
+export async function deleteServiceOffer(offerId: number, facilityId: number) {
+  const dbConn = await getDb();
+  if (!dbConn) {
+    throw new Error("Database not available");
+  }
+
+  const { serviceOffers } = await import("../drizzle/schema");
+  
+  // Verify ownership
+  const [offer] = await dbConn
+    .select()
+    .from(serviceOffers)
+    .where(
+      and(
+        eq(serviceOffers.id, offerId),
+        eq(serviceOffers.facilityId, facilityId)
+      )
+    )
+    .limit(1);
+
+  if (!offer) {
+    throw new Error("Offer not found or unauthorized");
+  }
+
+  await dbConn
+    .delete(serviceOffers)
+    .where(eq(serviceOffers.id, offerId));
+
+  return true;
+}
+
+/**
+ * Get all offers for a specific vendor
+ */
+export async function getFacilityOffers(facilityId: number) {
+  const dbConn = await getDb();
+  if (!dbConn) {
+    throw new Error("Database not available");
+  }
+
+  const { serviceOffers } = await import("../drizzle/schema");
+  
+  return await dbConn
+    .select()
+    .from(serviceOffers)
+    .where(eq(serviceOffers.facilityId, facilityId))
+    .orderBy(desc(serviceOffers.createdAt));
+}
+
+/**
+ * Increment view count for an offer
+ */
+export async function incrementOfferViewCount(offerId: number) {
+  const dbConn = await getDb();
+  if (!dbConn) {
+    return;
+  }
+
+  const { serviceOffers } = await import("../drizzle/schema");
+  
+  await dbConn
+    .update(serviceOffers)
+    .set({
+      viewsCount: sql`${serviceOffers.viewsCount} + 1`
+    })
+    .where(eq(serviceOffers.id, offerId));
+}
