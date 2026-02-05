@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { useLocation } from "wouter";
+import { MahfalHeader } from "@/components/MahfalHeader";
+import { MahfalFooter } from "@/components/MahfalFooter";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -124,7 +126,9 @@ export default function MahfalLogin() {
                        loginWithOTPMutation.isPending || loginWithPasswordMutation.isPending;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#5a1a1a] via-[#4a1515] to-[#3a1010] flex items-center justify-center p-4" dir="rtl">
+    <div className="min-h-screen bg-gray-50" dir="rtl">
+      <MahfalHeader />
+      <div className="min-h-[calc(100vh-200px)] bg-gradient-to-br from-[#5a1a1a] via-[#4a1515] to-[#3a1010] flex items-center justify-center p-4">
       {/* خلفية زخرفية */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-0 left-0 w-96 h-96 bg-[#8B2131]/20 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2" />
@@ -302,6 +306,8 @@ export default function MahfalLogin() {
           </div>
         </CardContent>
       </Card>
+      </div>
+      <MahfalFooter />
     </div>
   );
 }

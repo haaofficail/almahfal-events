@@ -266,17 +266,6 @@ function Router() {
       
       {/* الصفحة الخارجية للمورد */}
       <Route path="/b/:slug" component={VendorPublicPage} />
-      <Route path="/about" component={AboutUs} />
-      <Route path="/terms" component={TermsAndConditions} />
-      <Route path="/gallery" component={withPublicLayout(Gallery)} />
-      <Route path="/services" component={withPublicLayout(Services)} />
-      <Route path="/search" component={withPublicLayout(Services)} />
-      <Route path="/service/:id" component={withPublicLayout(ServiceDetail)} />
-      <Route path="/booking/:id" component={withPublicLayout(Booking)} />
-      <Route path="/booking-details/:id" component={withPublicLayout(BookingDetailsNew)} />
-      <Route path="/book/:id" component={withPublicLayout(BookingNew)} />
-      <Route path="/payment/:id" component={withPublicLayout(Payment)} />
-      <Route path="/dashboard" component={withPublicLayout(Dashboard)} />
       <Route path="/mahfal/favorites" component={withPublicLayout(Favorites)} />
       <Route path="/mahfal/calendar" component={withPublicLayout(Calendar)} />
       <Route path="/mahfal/messages" component={withPublicLayout(Messages)} />
@@ -287,7 +276,8 @@ function Router() {
       <Route path="/invoice/:id" component={withPublicLayout(InvoiceView)} />
       <Route path="/notifications/settings" component={withPublicLayout(NotificationSettings)} />
       <Route path="/subscription-status" component={SubscriptionStatus} />
-            {/* لوحة الأدمن - محمية بنظام AdminGuard */}
+      
+      {/* لوحة الأدمن - محمية بنظام AdminGuard */}
       <Route path="/admin/login" component={AdminLogin} />
       <Route path="/client/login" component={ClientLogin} />
       <Route path="/nasaq/login" component={VendorLogin} />
@@ -448,7 +438,7 @@ function Router() {
       <Route path="/mahfal/events/:eventId/tasks" component={() => <ClientLayout><EventTasks /></ClientLayout>} />
       <Route path="/business" component={withPublicLayout(BusinessDashboard)} />
       <Route path="/mahfal" component={ClientPortal} />
-      <Route path="/mahfal/events/new" component={withPublicLayout(CreateEvent)} />
+      <Route path="/mahfal/events/new" component={CreateEvent} />
       <Route path="/mahfal/events/:id" component={withPublicLayout(EventDetail)} />
       {/* مسارات facility القديمة - توجيه إلى بوابة المورد */}
       <Route path="/souq/facilities/dashboard" component={FacilityRedirect} />

@@ -1135,3 +1135,63 @@
 - [x] حذف header الداخلي القديم من ClientPortal.tsx ✅
 - [ ] نفس الشيء لباقي صفحات محفل
 - [ ] نفس الشيء لـ السوق (/souq/*) ونسق (/nasaq/*)
+
+
+## 🗑️ **حذف الصفحات القديمة غير المستخدمة** (05 فبراير 2026)
+
+### المشكلة
+- [ ] يوجد صفحات قديمة مربوطة مثل /about و/contact وغيرها
+- [ ] هذه الصفحات لا تتبع الهوية الجديدة (محفل/السوق/نسق)
+- [ ] شغل غير احترافي - يجب حذفها نهائياً
+
+### الصفحات المطلوب حذفها
+- [ ] /about - AboutUs component
+- [ ] /gallery - Gallery component
+- [ ] /services - Services component (القديمة)
+- [ ] /search - Services component
+- [ ] /service/:id - ServiceDetail component
+- [ ] /booking/:id - Booking component
+- [ ] /booking-details/:id - BookingDetailsNew component
+- [ ] /book/:id - BookingNew component
+- [ ] /payment/:id - Payment component
+- [ ] /dashboard - Dashboard component (القديمة)
+- [ ] /terms - TermsAndConditions component
+
+### الحل
+- [ ] فحص مصدر redirect إلى /auth/login
+- [ ] البحث في useAuth hook
+- [ ] البحث في withPublicLayout
+- [ ] البحث في ClientLayout
+- [ ] إزالة أو تعديل redirect logic بشكل جذري
+
+
+## 🔍 **فحص getnasaq.com/mahfal** (05 فبراير 2026)
+
+### المطلوب
+- [ ] فحص https://getnasaq.com/mahfal
+- [ ] التأكد من وجود جميع التطويرات
+- [ ] اختبار جميع الأزرار والأيقونات
+- [ ] التأكد من كفاءة النظام
+- [ ] إصلاح أي مشاكل موجودة
+
+### الفحص
+- [x] MahfalHeader (عنابي + ذهبي) ✅
+- [x] MahfalFooter ✅
+- [x] Navigation links ✅
+- [x] Auth buttons ✅
+- [x] Sidebar navigation ✅
+- [x] Event cards ✅
+- [x] Filter buttons ✅
+- [x] Create event button ✅
+
+### ❌ المشاكل المكتشفة
+- [ ] **Redirect تلقائي إلى /auth/login** عند الضغط على "إنشاء مناسبة جديدة"
+- [ ] صفحة /auth/login تستخدم تصميم قديم (خلفية عنابية + كارت أبيض)
+- [ ] لا يوجد MahfalHeader في صفحة تسجيل الدخول
+- [ ] يجب السماح بإنشاء مناسبة بدون تسجيل دخول أو عرض modal
+
+### الحل المطلوب
+- [x] تصحيح مسار الزر من /events/new إلى /mahfal/events/new ✅
+- [x] إضافة MahfalHeader/Footer إلى CreateEvent.tsx ✅
+- [x] إزالة withPublicLayout من route /mahfal/events/new ✅
+- [x] تحديث صفحة /auth/login لتستخدم MahfalHeader/Footer ✅

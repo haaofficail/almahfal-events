@@ -121,7 +121,7 @@ export default function ClientPortal() {
                 <p className="text-xs text-gray-600">ابدأ التخطيط الآن</p>
               </div>
             </div>
-            <Link href="/events/new">
+            <Link href="/mahfal/events/new">
               <Button 
                 size="sm" 
                 className="w-full gap-2 bg-gradient-to-r from-[#8B1538] to-[#A21942] hover:from-[#A21942] hover:to-[#8B1538] shadow-lg hover:shadow-[#8B1538]/50 transition-all"
