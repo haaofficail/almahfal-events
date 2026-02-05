@@ -31,6 +31,7 @@ import { vendorRouter } from "./routers-vendor";
 import { vendorMarketplaceStatusRouter } from "./routers-vendor-marketplace-status";
 import { vendorNotificationsRouter } from "./routers-vendor-notifications";
 import { mahfalAuthRouter } from "./routers-mahfal-auth";
+import { authSimpleRouter } from "./routers-auth-simple";
 import { bookingRouter } from "./routers-booking";
 import { remindersRouter } from "./routers-reminders";
 import { vendorBookingRouter } from "./routers-vendor-booking";
@@ -102,6 +103,9 @@ export const appRouter = router({
   
   // نظام المصادقة المخصص (SMS OTP)
   customAuth: customAuthRouter,
+  
+  // نظام المصادقة البسيط (Email/Password بدون OTP)
+  authSimple: authSimpleRouter,
   
   // إدارة الباقات (Plans CRUD)
   plans: plansRouter,
