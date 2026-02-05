@@ -1,9 +1,19 @@
 import { Link } from "wouter";
-import { Search, Star, Sparkles, Award, MapPin, ArrowLeft, Store, Package, TrendingUp, Heart, Building2, Camera, Utensils, Flower2, Palette, Music, Car, Gift, Cake } from "lucide-react";
+import { useState, useMemo } from "react";
+import { Search, Star, Sparkles, Award, MapPin, ArrowLeft, Store, Package, TrendingUp, Heart, Building2, Camera, Utensils, Flower2, Palette, Music, Car, Gift, Cake, SlidersHorizontal, X, Filter } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
+import { Slider } from "@/components/ui/slider";
 import { trpc } from "@/lib/trpc";
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
 
 // أيقونات الفئات
 const categoryIconMap: Record<string, any> = {
@@ -20,12 +30,87 @@ const categoryIconMap: Record<string, any> = {
 
 export default function MarketplaceHome() {
   const { data: categories } = trpc.categories.getAll.useQuery();
-  const { data: featuredFacilities } = trpc.facilities.getFeatured.useQuery({ limit: 6 });
+  const { data: featuredFacilities } = trpc.facilities.getFeatured.useQuery({ limit: 100 });
+
+  // حالة الفلاتر
+  const [priceRange, setPriceRange] = useState<[number, number]>([0, 10000]);
+  const [minRating, setMinRating] = useState<number>(0);
+  const [maxDistance, setMaxDistance] = useState<number>(50);
+  const [sortBy, setSortBy] = useState<string>("newest");
+  const [searchQuery, setSearchQuery] = useState<string>("");
+  const [isFilterOpen, setIsFilterOpen] = useState(false);
+
+  // تطبيق الفلاتر
+  const filteredFacilities = useMemo(() => {
+    if (!featuredFacilities) return [];
+
+    let filtered = [...featuredFacilities];
+
+    // فلتر البحث
+    if (searchQuery) {
+      filtered = filtered.filter(f => 
+        f.name?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        f.description?.toLowerCase().includes(searchQuery.toLowerCase())
+      );
+    }
+
+    // فلتر السعر (افتراضي - يمكن ربطه بـ API لاحقاً)
+    // filtered = filtered.filter(f => {
+    //   const price = (f as any).price || 0;
+    //   return price >= priceRange[0] && price <= priceRange[1];
+    // });
+
+    // فلتر التقييم
+    if (minRating > 0) {
+      filtered = filtered.filter(f => (parseFloat(f.rating as any) || 0) >= minRating);
+    }
+
+    // الترتيب
+    switch (sortBy) {
+      case "rating":
+        filtered.sort((a, b) => (parseFloat(b.rating as any) || 0) - (parseFloat(a.rating as any) || 0));
+        break;
+      case "price-low":
+        filtered.sort((a, b) => ((a as any).price || 0) - ((b as any).price || 0));
+        break;
+      case "price-high":
+        filtered.sort((a, b) => ((b as any).price || 0) - ((a as any).price || 0));
+        break;
+      case "popular":
+        filtered.sort((a, b) => (parseInt(b.totalReviews as any) || 0) - (parseInt(a.totalReviews as any) || 0));
+        break;
+      case "newest":
+      default:
+        filtered.sort((a, b) => (b.id || 0) - (a.id || 0));
+        break;
+    }
+
+    return filtered.slice(0, 6);
+  }, [featuredFacilities, searchQuery, priceRange, minRating, sortBy]);
+
+  // إعادة تعيين الفلاتر
+  const resetFilters = () => {
+    setPriceRange([0, 10000]);
+    setMinRating(0);
+    setMaxDistance(50);
+    setSortBy("newest");
+    setSearchQuery("");
+  };
+
+  // عدد الفلاتر النشطة
+  const activeFiltersCount = useMemo(() => {
+    let count = 0;
+    if (priceRange[0] !== 0 || priceRange[1] !== 10000) count++;
+    if (minRating > 0) count++;
+    if (maxDistance !== 50) count++;
+    if (sortBy !== "newest") count++;
+    return count;
+  }, [priceRange, minRating, maxDistance, sortBy]);
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-purple-50 via-white to-violet-50" dir="rtl">
       {/* Hero Section فاخر بنفسجي */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-purple-600 via-violet-600 to-purple-700 text-white py-24">
+      <section className="relative overflow-hidden bg-gradient-to-br from-purple-600 via-violet-600 to-purple-700 text-white pt-32 pb-24">
         {/* خلفية متحركة */}
         <div className="absolute inset-0 opacity-20">
           <div className="absolute top-0 left-0 w-96 h-96 bg-white rounded-full mix-blend-overlay filter blur-3xl animate-pulse"></div>
@@ -61,18 +146,18 @@ export default function MarketplaceHome() {
                   <Input
                     type="text"
                     placeholder="ابحث عن متاجر، خدمات، أو منتجات..."
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
                     className="pr-12 h-12 border-0 text-gray-900 placeholder:text-gray-400 focus-visible:ring-0"
                   />
                 </div>
-                <Link href="/marketplace/services">
-                  <Button 
-                    size="lg"
-                    className="bg-gradient-to-r from-purple-600 to-violet-600 hover:from-purple-700 hover:to-violet-700 text-white shadow-lg px-8"
-                  >
-                    <span>بحث</span>
-                    <ArrowLeft className="w-5 h-5 mr-2" />
-                  </Button>
-                </Link>
+                <Button 
+                  size="lg"
+                  className="bg-gradient-to-r from-purple-600 to-violet-600 hover:from-purple-700 hover:to-violet-700 text-white shadow-lg px-8"
+                >
+                  <span>بحث</span>
+                  <Search className="w-5 h-5 mr-2" />
+                </Button>
               </div>
             </div>
 
@@ -139,29 +224,164 @@ export default function MarketplaceHome() {
         </div>
       </section>
 
-      {/* Featured Services - بطاقات فاخرة */}
+      {/* Featured Services - بطاقات فاخرة مع الفلاتر */}
       <section className="py-16 bg-gradient-to-br from-purple-50 via-white to-violet-50">
         <div className="container mx-auto px-6">
-          <div className="flex items-center justify-between mb-12">
+          {/* Header مع الفلاتر */}
+          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-8">
             <div>
               <h2 className="text-4xl font-bold bg-gradient-to-r from-purple-600 to-violet-600 bg-clip-text text-transparent mb-2">
                 الخدمات المميزة
               </h2>
-              <p className="text-xl text-gray-600">أفضل مقدمي الخدمات المعتمدين</p>
+              <p className="text-xl text-gray-600">
+                {filteredFacilities.length} نتيجة متاحة
+              </p>
             </div>
-            <Link href="/marketplace/services">
-              <Button 
-                size="lg"
-                className="bg-gradient-to-r from-purple-600 to-violet-600 hover:from-purple-700 hover:to-violet-700 text-white shadow-lg"
+
+            <div className="flex items-center gap-3 flex-wrap">
+              {/* خيارات الترتيب */}
+              <select
+                value={sortBy}
+                onChange={(e) => setSortBy(e.target.value)}
+                className="px-4 py-2 border-2 border-purple-200 rounded-xl bg-white text-gray-700 focus:outline-none focus:border-purple-500 cursor-pointer"
               >
-                عرض الكل
-                <ArrowLeft className="w-5 h-5 mr-2" />
-              </Button>
-            </Link>
+                <option value="newest">الأحدث</option>
+                <option value="rating">الأعلى تقييماً</option>
+                <option value="popular">الأكثر شعبية</option>
+                <option value="price-low">الأقل سعراً</option>
+                <option value="price-high">الأعلى سعراً</option>
+              </select>
+
+              {/* زر الفلاتر */}
+              <Sheet open={isFilterOpen} onOpenChange={setIsFilterOpen}>
+                <SheetTrigger asChild>
+                  <Button 
+                    variant="outline"
+                    className="border-2 border-purple-200 text-purple-600 hover:bg-purple-50 hover:border-purple-500 relative"
+                  >
+                    <SlidersHorizontal className="w-5 h-5 ml-2" />
+                    <span>فلاتر</span>
+                    {activeFiltersCount > 0 && (
+                      <Badge className="absolute -top-2 -right-2 bg-purple-600 text-white px-2 py-1 text-xs">
+                        {activeFiltersCount}
+                      </Badge>
+                    )}
+                  </Button>
+                </SheetTrigger>
+                <SheetContent side="right" className="w-full sm:max-w-md">
+                  <SheetHeader>
+                    <SheetTitle className="text-2xl font-bold bg-gradient-to-r from-purple-600 to-violet-600 bg-clip-text text-transparent">
+                      فلاتر البحث
+                    </SheetTitle>
+                    <SheetDescription>
+                      اختر الفلاتر المناسبة لتضييق نطاق البحث
+                    </SheetDescription>
+                  </SheetHeader>
+
+                  <div className="mt-8 space-y-8">
+                    {/* فلتر نطاق السعر */}
+                    <div className="space-y-4">
+                      <div className="flex items-center justify-between">
+                        <label className="text-lg font-bold text-gray-900">نطاق السعر</label>
+                        <span className="text-sm text-gray-600">
+                          {priceRange[0]} - {priceRange[1]} ريال
+                        </span>
+                      </div>
+                      <Slider
+                        value={priceRange}
+                        onValueChange={(value) => setPriceRange(value as [number, number])}
+                        min={0}
+                        max={10000}
+                        step={100}
+                        className="w-full"
+                      />
+                      <div className="flex justify-between text-xs text-gray-500">
+                        <span>0 ريال</span>
+                        <span>10,000 ريال</span>
+                      </div>
+                    </div>
+
+                    {/* فلتر التقييم */}
+                    <div className="space-y-4">
+                      <label className="text-lg font-bold text-gray-900">الحد الأدنى للتقييم</label>
+                      <div className="grid grid-cols-5 gap-2">
+                        {[0, 1, 2, 3, 4, 5].map((rating) => (
+                          <button
+                            key={rating}
+                            onClick={() => setMinRating(rating)}
+                            className={`flex items-center justify-center gap-1 px-3 py-2 rounded-xl border-2 transition-all ${
+                              minRating === rating
+                                ? "border-purple-500 bg-purple-50 text-purple-600"
+                                : "border-gray-200 hover:border-purple-300"
+                            }`}
+                          >
+                            <Star className={`w-4 h-4 ${minRating === rating ? "fill-yellow-400 text-yellow-400" : "text-gray-400"}`} />
+                            <span className="text-sm font-bold">{rating}</span>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* فلتر المسافة */}
+                    <div className="space-y-4">
+                      <div className="flex items-center justify-between">
+                        <label className="text-lg font-bold text-gray-900">المسافة القصوى</label>
+                        <span className="text-sm text-gray-600">{maxDistance} كم</span>
+                      </div>
+                      <Slider
+                        value={[maxDistance]}
+                        onValueChange={(value) => setMaxDistance(value[0])}
+                        min={1}
+                        max={100}
+                        step={1}
+                        className="w-full"
+                      />
+                      <div className="flex justify-between text-xs text-gray-500">
+                        <span>1 كم</span>
+                        <span>100 كم</span>
+                      </div>
+                    </div>
+
+                    {/* أزرار الإجراءات */}
+                    <div className="flex gap-3 pt-4">
+                      <Button
+                        onClick={resetFilters}
+                        variant="outline"
+                        className="flex-1 border-2 border-gray-200 hover:border-gray-300"
+                      >
+                        <X className="w-4 h-4 ml-2" />
+                        إعادة تعيين
+                      </Button>
+                      <Button
+                        onClick={() => setIsFilterOpen(false)}
+                        className="flex-1 bg-gradient-to-r from-purple-600 to-violet-600 hover:from-purple-700 hover:to-violet-700 text-white"
+                      >
+                        <Filter className="w-4 h-4 ml-2" />
+                        تطبيق الفلاتر
+                      </Button>
+                    </div>
+                  </div>
+                </SheetContent>
+              </Sheet>
+
+              {/* زر إعادة التعيين */}
+              {activeFiltersCount > 0 && (
+                <Button
+                  onClick={resetFilters}
+                  variant="ghost"
+                  size="sm"
+                  className="text-gray-600 hover:text-purple-600"
+                >
+                  <X className="w-4 h-4 ml-1" />
+                  إعادة تعيين
+                </Button>
+              )}
+            </div>
           </div>
 
+          {/* البطاقات */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {featuredFacilities?.map((facility: any) => (
+            {filteredFacilities.map((facility: any) => (
               <Link key={facility.id} href={`/facility/${facility.id}`}>
                 <div className="group bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all border-2 hover:border-purple-500 cursor-pointer">
                   {/* الصورة */}
@@ -224,6 +444,37 @@ export default function MarketplaceHome() {
               </Link>
             ))}
           </div>
+
+          {/* رسالة عدم وجود نتائج */}
+          {filteredFacilities.length === 0 && (
+            <div className="text-center py-16">
+              <Store className="w-16 h-16 text-gray-300 mx-auto mb-4" />
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">لا توجد نتائج</h3>
+              <p className="text-gray-600 mb-6">جرب تعديل الفلاتر أو البحث بكلمات مختلفة</p>
+              <Button
+                onClick={resetFilters}
+                className="bg-gradient-to-r from-purple-600 to-violet-600 hover:from-purple-700 hover:to-violet-700 text-white"
+              >
+                <X className="w-4 h-4 ml-2" />
+                إعادة تعيين الفلاتر
+              </Button>
+            </div>
+          )}
+
+          {/* زر عرض المزيد */}
+          {filteredFacilities.length > 0 && (
+            <div className="text-center mt-12">
+              <Link href="/marketplace/services">
+                <Button 
+                  size="lg"
+                  className="bg-gradient-to-r from-purple-600 to-violet-600 hover:from-purple-700 hover:to-violet-700 text-white shadow-lg px-12"
+                >
+                  عرض جميع النتائج
+                  <ArrowLeft className="w-5 h-5 mr-2" />
+                </Button>
+              </Link>
+            </div>
+          )}
         </div>
       </section>
 

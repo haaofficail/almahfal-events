@@ -79,7 +79,8 @@ import Marketplace from "./pages/Marketplace";
 import MarketplaceHome from "./pages/marketplace/MarketplaceHome";
 import MarketplaceServices from "./pages/marketplace/MarketplaceServices";
 import MarketplaceServiceDetail from "./pages/marketplace/MarketplaceServiceDetail";
-import FacilityProfile from "./pages/FacilityProfile";
+import FacilityDetails from "./pages/FacilityDetails";
+import CompareFacilities from "./pages/marketplace/CompareFacilities";
 import FacilityRedirect from "./pages/FacilityRedirect";
 
 // لوحة المورد الجديدة
@@ -416,8 +417,9 @@ function Router() {
       <Route path="/directory" component={withPublicLayout(Directory)} />
       <Route path="/marketplace" component={withPublicLayout(MarketplaceHome)} />
       <Route path="/marketplace/services" component={withPublicLayout(MarketplaceServices)} />
+      <Route path="/marketplace/compare" component={withPublicLayout(CompareFacilities)} />
       <Route path="/market" component={withPublicLayout(MarketplaceHome)} />
-      <Route path="/facility/:id" component={withPublicLayout(FacilityProfile)} />
+      <Route path="/facility/:id" component={withPublicLayout(FacilityDetails)} />
       <Route path="/my-events" component={() => <ClientLayout><ClientDashboard /></ClientLayout>} />
       <Route path="/business" component={withPublicLayout(BusinessDashboard)} />
       <Route path="/client" component={withPublicLayout(ClientPortal)} />
