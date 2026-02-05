@@ -1766,6 +1766,8 @@ export async function getMarketplaceFacilities(filters?: {
       coverImage: facilities.coverImage,
       city: facilities.city,
       region: facilities.region,
+      latitude: facilities.latitude,
+      longitude: facilities.longitude,
       rating: facilities.rating,
       totalReviews: facilities.totalReviews,
       totalBookings: facilities.totalBookings,

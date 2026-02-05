@@ -7,6 +7,7 @@ import {
   getFeaturedFacilities,
   getFacilityReviews,
 } from "./db";
+import { calculateDistance, sortByDistance } from "./geoUtils";
 
 export const marketplaceFacilitiesRouter = router({
   /**
@@ -22,12 +23,50 @@ export const marketplaceFacilitiesRouter = router({
         minRating: z.number().optional(),
         isVerified: z.boolean().optional(),
         isFeatured: z.boolean().optional(),
+        // معلومات الموقع الجغرافي للمستخدم
+        userLatitude: z.number().optional(),
+        userLongitude: z.number().optional(),
+        sortByDistance: z.boolean().default(false),
+        maxDistance: z.number().optional(), // بالكيلومترات
         limit: z.number().default(12),
         offset: z.number().default(0),
       })
     )
     .query(async ({ input }) => {
-      return await getMarketplaceFacilities(input);
+      let facilities = await getMarketplaceFacilities(input);
+
+      // إضافة المسافة لكل منشأة
+      if (input.userLatitude && input.userLongitude) {
+        facilities = facilities.map((facility) => ({
+          ...facility,
+          distance: calculateDistance(
+            input.userLatitude!,
+            input.userLongitude!,
+            facility.latitude,
+            facility.longitude
+          ),
+        }));
+
+        // فلترة حسب المسافة القصوى
+        if (input.maxDistance) {
+          facilities = facilities.filter(
+            (f) => f.distance !== null && f.distance <= input.maxDistance!
+          );
+        }
+
+        // ترتيب حسب المسافة
+        if (input.sortByDistance) {
+          facilities = sortByDistance(
+            facilities,
+            input.userLatitude,
+            input.userLongitude,
+            (f) => f.latitude,
+            (f) => f.longitude
+          );
+        }
+      }
+
+      return facilities;
     }),
 
   /**
