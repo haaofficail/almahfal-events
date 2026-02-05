@@ -105,7 +105,7 @@ export default function MainLanding() {
                 </div>
               </div>
 
-              <Link href="/mahfal">
+              <Link href="/client">
                 <Button className="w-full bg-gradient-to-r from-[#8B1538] to-[#D4AF37] hover:from-[#6B0F28] hover:to-[#B8941F] text-white shadow-lg group-hover:shadow-xl transition-all">
                   ابدأ التخطيط
                   <ArrowLeft className="w-4 h-4 mr-2" />
@@ -193,7 +193,7 @@ export default function MainLanding() {
                 </div>
               </div>
 
-              <Link href="/nasaq">
+              <Link href="/facility">
                 <Button className="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white shadow-lg group-hover:shadow-xl transition-all">
                   ابدأ البيع
                   <ArrowLeft className="w-4 h-4 mr-2" />
@@ -251,13 +251,13 @@ export default function MainLanding() {
             <div className="space-y-4">
               <h4 className="font-bold text-lg">روابط سريعة</h4>
               <div className="space-y-2 text-sm">
-                <Link href="/mahfal">
+                <Link href="/client">
                   <a className="block text-gray-400 hover:text-white transition-colors">محفل - للعملاء</a>
                 </Link>
                 <Link href="/marketplace">
                   <a className="block text-gray-400 hover:text-white transition-colors">السوق</a>
                 </Link>
-                <Link href="/nasaq">
+                <Link href="/facility">
                   <a className="block text-gray-400 hover:text-white transition-colors">نسق - للموردين</a>
                 </Link>
                 <Link href="/about">
