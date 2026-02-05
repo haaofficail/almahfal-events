@@ -1,8 +1,8 @@
 {
   "version": "5",
   "dialect": "mysql",
-  "id": "667a5023-b691-45dc-9e93-23aae62c9db9",
-  "prevId": "8593c984-93d6-4fdd-88ee-2c3b734a53be",
+  "id": "a5a627a0-2bf2-42c6-9f7a-92accb817069",
+  "prevId": "667a5023-b691-45dc-9e93-23aae62c9db9",
   "tables": {
     "admin_activity_log": {
       "name": "admin_activity_log",
@@ -9100,7 +9100,7 @@
         },
         "type": {
           "name": "type",
-          "type": "enum('booking_created','booking_confirmed','booking_cancelled','booking_reminder','payment_success','payment_failed','payment_refund','review_request','review_reply','promotion','announcement','system','custom')",
+          "type": "enum('booking_created','booking_confirmed','booking_cancelled','booking_reminder','payment_success','payment_failed','payment_refund','payment_proof_uploaded','payment_verified','payment_rejected','review_request','review_reply','promotion','announcement','system','custom')",
           "primaryKey": false,
           "notNull": true,
           "autoincrement": false

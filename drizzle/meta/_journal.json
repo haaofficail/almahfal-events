@@ -337,6 +337,13 @@
       "when": 1770286541213,
       "tag": "0049_supreme_saracen",
       "breakpoints": true
+    },
+    {
+      "idx": 50,
+      "version": "5",
+      "when": 1770287086706,
+      "tag": "0050_rare_cyclops",
+      "breakpoints": true
     }
   ]
 }
