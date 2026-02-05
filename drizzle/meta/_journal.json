@@ -330,6 +330,13 @@
       "when": 1769732584249,
       "tag": "0048_mushy_lady_deathstrike",
       "breakpoints": true
+    },
+    {
+      "idx": 49,
+      "version": "5",
+      "when": 1770278470420,
+      "tag": "0049_gray_sebastian_shaw",
+      "breakpoints": true
     }
   ]
 }

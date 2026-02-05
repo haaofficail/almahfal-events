@@ -408,7 +408,7 @@ export default function VendorDashboardGrid() {
             <div className="flex items-center gap-3">
               <Link href="/nasaq">
                 <img 
-                  src="/nasaq-logo-official.png" 
+                  src="https://files.manuscdn.com/user_upload_by_module/session_file/116034946/qPHqAErzgXHSQpCO.png" 
                   alt="نَسق" 
                   className="h-10 w-auto brightness-0 invert"
                 />

@@ -3938,3 +3938,45 @@
 - [x] إنشاء صفحات placeholder للأقسام المفقودة
 - [x] إضافة أيقونات مناسبة لكل قسم
 - [x] تنظيم القائمة في مجموعات منطقية
+
+
+---
+
+## نظام Trial المؤقت (للاختبار الفوري)
+
+### Backend:
+- [ ] تحديث schema: إضافة حقول trial (trial_start, trial_end, trial_duration_days)
+- [ ] تشغيل migration لتطبيق التغييرات
+- [ ] إنشاء API: admin.activateTrial (userId, durationDays)
+- [ ] إنشاء API: user.getSubscriptionStatus
+- [ ] تحديث Guards: التحقق من trial/active قبل السماح بالدخول
+
+### Admin UI:
+- [ ] إضافة زر "تفعيل تجربة" في صفحة المستخدمين
+- [ ] إنشاء Modal لاختيار مدة التجربة (3/7/14/30/مخصص)
+- [ ] عرض حالة Trial في جدول المستخدمين
+
+### User UI:
+- [ ] إنشاء صفحة /subscription-status
+- [ ] عرض حالة الاشتراك (Trial/Active/Expired)
+- [ ] عرض تاريخ الانتهاء
+- [ ] زر "ترقية" (placeholder للمستقبل)
+
+### Testing:
+- [ ] اختبار تفعيل trial من الأدمن
+- [ ] اختبار الدخول للمنصة مع trial فعال
+- [ ] اختبار منع الدخول عند انتهاء trial
+- [ ] اختبار صفحة subscription status
+
+## Trial System - نظام التجربة المجانية (مكتمل ✅)
+- [x] إضافة حقول trial إلى userSubscriptions (trial_start, trial_end, trial_duration_days)
+- [x] إضافة حالة "trial" إلى enum status
+- [x] إنشاء API admin.activateTrial في admin router
+- [x] إنشاء API subscriptions.getMySubscription
+- [x] إضافة زر "تفعيل تجربة" في AdminUsersManagement
+- [x] إنشاء TrialModal مع اختيار المدة (3/7/14/30/custom days)
+- [x] إنشاء صفحة SubscriptionStatus للمستخدم
+- [x] إضافة route /subscription-status في App.tsx
+- [ ] تحديث Guards للتحقق من Trial/Active status
+- [ ] إضافة cron job للتحقق من انتهاء التجربة تلقائياً
+- [ ] اختبار كامل للنظام (تفعيل، عرض، انتهاء)

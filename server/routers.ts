@@ -861,6 +861,27 @@ export const appRouter = router({
     getAllBookings: adminProcedure.query(async () => {
       return await db.getAllBookings();
     }),
+    
+    // تفعيل تجربة مجانية لمستخدم
+    activateTrial: adminProcedure
+      .input(z.object({
+        userId: z.number(),
+        durationDays: z.number().min(1).max(365),
+        planId: z.number().optional(), // اختياري - يمكن تحديد باقة معينة
+      }))
+      .mutation(async ({ input }) => {
+        const result = await db.activateUserTrial(input.userId, input.durationDays, input.planId);
+        return result;
+      }),
+    
+    // الحصول على حالة اشتراك مستخدم
+    getUserSubscription: adminProcedure
+      .input(z.object({
+        userId: z.number(),
+      }))
+      .query(async ({ input }) => {
+        return await db.getUserSubscription(input.userId);
+      }),
   }),
   
   // Coupons router

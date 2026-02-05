@@ -58,13 +58,20 @@ export const subscriptionsRouter = router({
       .where(eq(subscriptionPlans.id, subscription.planId))
       .limit(1);
     
+    const now = new Date();
+    const endDate = new Date(subscription.endDate);
+    const isExpired = endDate < now;
+    const daysRemaining = Math.max(0, Math.ceil((endDate.getTime() - now.getTime()) / (1000 * 60 * 60 * 24)));
+    
     return {
       ...subscription,
-      plan: plan ? {
-        ...plan,
-        features: plan.features ? JSON.parse(plan.features) : [],
-        limits: plan.limits ? JSON.parse(plan.limits) : {},
-      } : null,
+      planName: plan?.name || null,
+      planNameAr: plan?.nameAr || null,
+      planFeatures: plan?.features || null,
+      isActive: (subscription.status === "active" || subscription.status === "trial") && !isExpired,
+      isExpired,
+      daysRemaining,
+      trialDurationDays: subscription.trialDurationDays || null,
     };
   }),
 

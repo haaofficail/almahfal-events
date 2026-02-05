@@ -8,7 +8,9 @@ import {
   bookings, InsertBooking,
   reviews, InsertReview,
   payments, InsertPayment,
-  notifications, InsertNotification
+  notifications, InsertNotification,
+  subscriptionPlans,
+  userSubscriptions
 } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
@@ -815,5 +817,143 @@ export async function createUser(input: {
     success: true,
     userId: (result as any)[0].insertId,
     message: `تم إنشاء المستخدم "${input.name}" بنجاح`,
+  };
+}
+
+
+/**
+ * تفعيل تجربة مجانية لمستخدم
+ */
+export async function activateUserTrial(
+  userId: number,
+  durationDays: number,
+  planId?: number
+) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  const now = new Date();
+  const trialEnd = new Date(now.getTime() + durationDays * 24 * 60 * 60 * 1000);
+
+  // البحث عن باقة افتراضية إذا لم يتم تحديد planId
+  let selectedPlanId = planId;
+  if (!selectedPlanId) {
+    const [defaultPlan] = await db
+      .select({ id: subscriptionPlans.id })
+      .from(subscriptionPlans)
+      .where(eq(subscriptionPlans.isActive, true))
+      .orderBy(subscriptionPlans.displayOrder)
+      .limit(1);
+    
+    if (defaultPlan) {
+      selectedPlanId = defaultPlan.id;
+    } else {
+      throw new Error("لا توجد باقات نشطة في النظام");
+    }
+  }
+
+  // التحقق من وجود اشتراك سابق
+  const [existingSub] = await db
+    .select({ id: userSubscriptions.id })
+    .from(userSubscriptions)
+    .where(eq(userSubscriptions.userId, userId))
+    .limit(1);
+
+  if (existingSub) {
+    // تحديث الاشتراك الموجود
+    await db
+      .update(userSubscriptions)
+      .set({
+        status: "trial",
+        startDate: now,
+        endDate: trialEnd,
+        trialStart: now,
+        trialEnd: trialEnd,
+        trialDurationDays: durationDays,
+        planId: selectedPlanId,
+        updatedAt: now,
+      })
+      .where(eq(userSubscriptions.id, existingSub.id));
+
+    return {
+      success: true,
+      subscriptionId: existingSub.id,
+      message: `تم تفعيل تجربة مجانية لمدة ${durationDays} يوم`,
+      trialEnd: trialEnd.toISOString(),
+    };
+  } else {
+    // إنشاء اشتراك جديد
+    const result = await db.insert(userSubscriptions).values({
+      userId,
+      planId: selectedPlanId,
+      status: "trial",
+      startDate: now,
+      endDate: trialEnd,
+      trialStart: now,
+      trialEnd: trialEnd,
+      trialDurationDays: durationDays,
+      autoRenew: false,
+      billingCycle: "monthly",
+      createdAt: now,
+      updatedAt: now,
+    });
+
+    return {
+      success: true,
+      subscriptionId: (result as any)[0].insertId,
+      message: `تم تفعيل تجربة مجانية لمدة ${durationDays} يوم`,
+      trialEnd: trialEnd.toISOString(),
+    };
+  }
+}
+
+/**
+ * الحصول على حالة اشتراك مستخدم
+ */
+export async function getUserSubscription(userId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  const [subscription] = await db
+    .select({
+      id: userSubscriptions.id,
+      userId: userSubscriptions.userId,
+      planId: userSubscriptions.planId,
+      status: userSubscriptions.status,
+      startDate: userSubscriptions.startDate,
+      endDate: userSubscriptions.endDate,
+      trialStart: userSubscriptions.trialStart,
+      trialEnd: userSubscriptions.trialEnd,
+      trialDurationDays: userSubscriptions.trialDurationDays,
+      autoRenew: userSubscriptions.autoRenew,
+      billingCycle: userSubscriptions.billingCycle,
+      createdAt: userSubscriptions.createdAt,
+      // معلومات الباقة
+      planName: subscriptionPlans.name,
+      planNameAr: subscriptionPlans.nameAr,
+      planPrice: subscriptionPlans.price,
+      planFeatures: subscriptionPlans.features,
+    })
+    .from(userSubscriptions)
+    .leftJoin(subscriptionPlans, eq(userSubscriptions.planId, subscriptionPlans.id))
+    .where(eq(userSubscriptions.userId, userId))
+    .limit(1);
+
+  if (!subscription) {
+    return null;
+  }
+
+  // حساب الأيام المتبقية
+  const now = new Date();
+  const endDate = new Date(subscription.endDate);
+  const daysRemaining = Math.ceil((endDate.getTime() - now.getTime()) / (24 * 60 * 60 * 1000));
+  const isActive = subscription.status === "trial" || subscription.status === "active";
+  const isExpired = now > endDate;
+
+  return {
+    ...subscription,
+    daysRemaining: Math.max(0, daysRemaining),
+    isActive: isActive && !isExpired,
+    isExpired,
   };
 }

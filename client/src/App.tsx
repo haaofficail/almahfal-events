@@ -181,6 +181,7 @@ import OffersMarketplace from "./pages/OffersMarketplace";
 import OfferDetail from "./pages/OfferDetail";
 import MySubscription from "./pages/MySubscription";
 import Settings from "./pages/Settings";
+import SubscriptionStatus from "./pages/SubscriptionStatus";
 
 // الصفحة الخارجية للمورد
 import VendorPublicPage from "./pages/public/VendorPage";
@@ -219,6 +220,7 @@ function Router() {
       <Route path="/notification-center" component={withPublicLayout(NotificationCenter)} />
       <Route path="/invoice/:id" component={withPublicLayout(InvoiceView)} />
       <Route path="/notifications/settings" component={withPublicLayout(NotificationSettings)} />
+      <Route path="/subscription-status" component={SubscriptionStatus} />
       
       {/* لوحة الأدمن - محمية بنظام AdminGuard */}
       <Route path="/admin/login" component={AdminLogin} />

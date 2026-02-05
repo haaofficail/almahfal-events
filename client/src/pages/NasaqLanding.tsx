@@ -220,7 +220,7 @@ export default function NasaqLanding() {
             <Link href="/nasaq">
               <div className="flex items-center gap-2 cursor-pointer">
                 <img 
-                  src="/nasaq-logo-official.png" 
+                  src="https://files.manuscdn.com/user_upload_by_module/session_file/116034946/qPHqAErzgXHSQpCO.png" 
                   alt="نَسق" 
                   className="h-12 w-auto object-contain"
                 />

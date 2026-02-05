@@ -1531,6 +1531,11 @@ export const userSubscriptions = mysqlTable("user_subscriptions", {
   dunningAttempts: int("dunning_attempts").default(0), // عدد محاولات التحصيل
   lastDunningAt: timestamp("last_dunning_at"), // آخر محاولة تحصيل
   
+  // Trial Period Fields
+  trialStart: timestamp("trial_start"), // تاريخ بداية التجربة
+  trialEnd: timestamp("trial_end"), // تاريخ نهاية التجربة
+  trialDurationDays: int("trial_duration_days"), // مدة التجربة بالأيام
+  
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
 });

@@ -7,7 +7,7 @@ import {
   CreditCard, BarChart3, Settings, Search,
   Menu, X, LogOut, UserPlus, Edit, Trash2, Eye,
   Shield, User, Crown, Filter, Download, Loader2,
-  ChevronLeft, ChevronRight, Package
+  ChevronLeft, ChevronRight, Package, Zap
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -135,7 +135,10 @@ export default function AdminUsersManagement() {
   const [currentPage, setCurrentPage] = useState(1);
   const [showCreateDialog, setShowCreateDialog] = useState(false);
   const [showDetailsDialog, setShowDetailsDialog] = useState(false);
+  const [showTrialDialog, setShowTrialDialog] = useState(false);
   const [selectedUser, setSelectedUser] = useState<any>(null);
+  const [trialDuration, setTrialDuration] = useState<string>("7");
+  const [customDuration, setCustomDuration] = useState<string>("");
   
   const pageSize = 10;
   
@@ -161,6 +164,19 @@ export default function AdminUsersManagement() {
     },
     onError: (error) => {
       toast.error(error.message || "فشل إنشاء المستخدم");
+    },
+  });
+
+  const activateTrialMutation = trpc.admin.activateTrial.useMutation({
+    onSuccess: (data) => {
+      toast.success(data.message);
+      refetch();
+      setShowTrialDialog(false);
+      setTrialDuration("7");
+      setCustomDuration("");
+    },
+    onError: (error) => {
+      toast.error(error.message || "فشل تفعيل التجربة");
     },
   });
   
@@ -222,6 +238,29 @@ export default function AdminUsersManagement() {
   const handleViewDetails = (user: any) => {
     setSelectedUser(user);
     setShowDetailsDialog(true);
+  };
+
+  const handleActivateTrial = (user: any) => {
+    setSelectedUser(user);
+    setShowTrialDialog(true);
+  };
+
+  const handleConfirmTrial = () => {
+    if (!selectedUser) return;
+
+    const duration = trialDuration === "custom" 
+      ? parseInt(customDuration) 
+      : parseInt(trialDuration);
+
+    if (isNaN(duration) || duration < 1 || duration > 365) {
+      toast.error("الرجاء إدخال مدة صحيحة (1-365 يوم)");
+      return;
+    }
+
+    activateTrialMutation.mutate({
+      userId: selectedUser.id,
+      durationDays: duration,
+    });
   };
 
   const formatDate = (date: Date | string | null) => {
@@ -414,6 +453,15 @@ export default function AdminUsersManagement() {
                                   title="عرض التفاصيل"
                                 >
                                   <Eye className="w-4 h-4" />
+                                </Button>
+                                <Button
+                                  variant="ghost"
+                                  size="sm"
+                                  onClick={() => handleActivateTrial(user)}
+                                  className="rounded-lg text-green-600 hover:text-green-700 hover:bg-green-50"
+                                  title="تفعيل تجربة مجانية"
+                                >
+                                  <Zap className="w-4 h-4" />
                                 </Button>
                               </div>
                             </td>
@@ -619,6 +667,116 @@ export default function AdminUsersManagement() {
 
           <DialogFooter>
             <Button variant="outline" onClick={() => setShowDetailsDialog(false)}>إغلاق</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* Trial Activation Modal */}
+      <Dialog open={showTrialDialog} onOpenChange={setShowTrialDialog}>
+        <DialogContent className="sm:max-w-[500px]" dir="rtl">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-bold text-gray-900">
+              تفعيل تجربة مجانية
+            </DialogTitle>
+            <DialogDescription>
+              اختر مدة التجربة للمستخدم: <span className="font-bold text-gray-900">{selectedUser?.name}</span>
+            </DialogDescription>
+          </DialogHeader>
+
+          <div className="space-y-6 py-4">
+            {/* Radio Buttons for Duration */}
+            <div className="space-y-3">
+              <Label className="text-sm font-medium text-gray-700">مدة التجربة</Label>
+              <div className="grid grid-cols-2 gap-3">
+                {[
+                  { value: "3", label: "3 أيام" },
+                  { value: "7", label: "7 أيام" },
+                  { value: "14", label: "14 يوم" },
+                  { value: "30", label: "30 يوم" },
+                ].map((option) => (
+                  <label
+                    key={option.value}
+                    className={`flex items-center justify-center gap-2 px-4 py-3 rounded-lg border-2 cursor-pointer transition-all ${
+                      trialDuration === option.value
+                        ? "border-[#8B1538] bg-[#8B1538]/5 text-[#8B1538] font-medium"
+                        : "border-gray-200 hover:border-gray-300 text-gray-700"
+                    }`}
+                  >
+                    <input
+                      type="radio"
+                      name="trialDuration"
+                      value={option.value}
+                      checked={trialDuration === option.value}
+                      onChange={(e) => setTrialDuration(e.target.value)}
+                      className="sr-only"
+                    />
+                    <span>{option.label}</span>
+                  </label>
+                ))}
+              </div>
+
+              {/* Custom Duration */}
+              <label
+                className={`flex items-center gap-2 px-4 py-3 rounded-lg border-2 cursor-pointer transition-all ${
+                  trialDuration === "custom"
+                    ? "border-[#8B1538] bg-[#8B1538]/5"
+                    : "border-gray-200 hover:border-gray-300"
+                }`}
+              >
+                <input
+                  type="radio"
+                  name="trialDuration"
+                  value="custom"
+                  checked={trialDuration === "custom"}
+                  onChange={(e) => setTrialDuration(e.target.value)}
+                  className="w-4 h-4 text-[#8B1538]"
+                />
+                <span className="text-gray-700 font-medium">مدة مخصصة</span>
+                {trialDuration === "custom" && (
+                  <Input
+                    type="number"
+                    min="1"
+                    max="365"
+                    value={customDuration}
+                    onChange={(e) => setCustomDuration(e.target.value)}
+                    placeholder="عدد الأيام (1-365)"
+                    className="mr-auto w-40"
+                  />
+                )}
+              </label>
+            </div>
+
+            {/* Info Message */}
+            <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+              <p className="text-sm text-blue-800">
+                • سيتم تفعيل الاشتراك فوراً بحالة "trial"<br/>
+                • يمكن للمستخدم الوصول للمنصة فوراً<br/>
+                • سيتم إيقاف الوصول تلقائياً عند انتهاء المدة
+              </p>
+            </div>
+          </div>
+
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setShowTrialDialog(false)}>
+              إلغاء
+            </Button>
+            <Button
+              onClick={handleConfirmTrial}
+              disabled={activateTrialMutation.isPending}
+              className="bg-[#8B1538] hover:bg-[#6B0F2B]"
+            >
+              {activateTrialMutation.isPending ? (
+                <>
+                  <Loader2 className="w-4 h-4 ml-2 animate-spin" />
+                  جاري التفعيل...
+                </>
+              ) : (
+                <>
+                  <Zap className="w-4 h-4 ml-2" />
+                  تفعيل التجربة
+                </>
+              )}
+            </Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
