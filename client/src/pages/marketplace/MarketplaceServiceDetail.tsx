@@ -11,7 +11,7 @@ export default function MarketplaceServiceDetail() {
   const facilityId = params?.id ? parseInt(params.id) : 0;
   const [selectedImage, setSelectedImage] = useState(0);
 
-  const { data: facility, isLoading } = trpc.facilities.getById.useQuery({ id: facilityId });
+  const { data: facility, isLoading } = trpc.facilities.getById.useQuery({ facilityId: Number(id) });
 
   if (isLoading) {
     return <DetailSkeleton />;
@@ -21,7 +21,7 @@ export default function MarketplaceServiceDetail() {
     return <NotFound />;
   }
 
-  const images = facility.images || ["/placeholder.png"];
+  const images = facility.coverImage ? [facility.coverImage] : ["/placeholder.png"];
 
   return (
     <div className="min-h-screen bg-gray-50" dir="rtl">

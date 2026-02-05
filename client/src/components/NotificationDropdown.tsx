@@ -14,21 +14,21 @@ import { toast } from "sonner";
 
 export default function NotificationDropdown() {
   const utils = trpc.useUtils();
-  const { data: notifications, isLoading } = trpc.notifications.getAll.useQuery(
+  const { data: notifications, isLoading } = trpc.notifications.getMyNotifications.useQuery(
     { limit: 10 },
     { refetchInterval: 30000 } // Real-time updates كل 30 ثانية
   );
 
   const markAsRead = trpc.notifications.markAsRead.useMutation({
     onSuccess: () => {
-      utils.notifications.getAll.invalidate();
+      utils.notifications.getMyNotifications.invalidate();
       utils.notifications.getUnreadCount.invalidate();
     },
   });
 
   const markAllAsRead = trpc.notifications.markAllAsRead.useMutation({
     onSuccess: () => {
-      utils.notifications.getAll.invalidate();
+      utils.notifications.getMyNotifications.invalidate();
       utils.notifications.getUnreadCount.invalidate();
       toast.success("تم تعليم جميع الإشعارات كمقروءة");
     },
@@ -36,7 +36,7 @@ export default function NotificationDropdown() {
 
   const deleteNotification = trpc.notifications.deleteNotification.useMutation({
     onSuccess: () => {
-      utils.notifications.getAll.invalidate();
+      utils.notifications.getMyNotifications.invalidate();
       utils.notifications.getUnreadCount.invalidate();
       toast.success("تم حذف الإشعار");
     },
