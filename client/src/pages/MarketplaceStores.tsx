@@ -20,14 +20,21 @@ import {
   Sparkles,
   Store,
   Filter,
+  Navigation,
+  AlertCircle,
 } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
 
 export default function MarketplaceStores() {
+  const { toast } = useToast();
   const [search, setSearch] = useState("");
   const [categoryId, setCategoryId] = useState<number | undefined>();
   const [city, setCity] = useState<string | undefined>();
   const [minRating, setMinRating] = useState<number | undefined>();
   const [isVerified, setIsVerified] = useState<boolean | undefined>();
+  const [userLocation, setUserLocation] = useState<{ latitude: number; longitude: number } | null>(null);
+  const [sortByDistance, setSortByDistance] = useState(false);
+  const [isLoadingLocation, setIsLoadingLocation] = useState(false);
 
   const { data: facilities, isLoading } = trpc.marketplaceFacilities.list.useQuery({
     search: search || undefined,
@@ -35,9 +42,48 @@ export default function MarketplaceStores() {
     city,
     minRating,
     isVerified,
+    userLatitude: userLocation?.latitude,
+    userLongitude: userLocation?.longitude,
+    sortByDistance,
     limit: 12,
     offset: 0,
   });
+
+  // طلب موقع المستخدم
+  const requestLocation = () => {
+    if (!navigator.geolocation) {
+      toast({
+        title: "غير مدعوم",
+        description: "متصفحك لا يدعم تحديد الموقع",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    setIsLoadingLocation(true);
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        setUserLocation({
+          latitude: position.coords.latitude,
+          longitude: position.coords.longitude,
+        });
+        setSortByDistance(true);
+        setIsLoadingLocation(false);
+        toast({
+          title: "تم تحديد موقعك",
+          description: "جاري الآن عرض المنشآت الأقرب إليك",
+        });
+      },
+      (error) => {
+        setIsLoadingLocation(false);
+        toast({
+          title: "فشل تحديد الموقع",
+          description: "الرجاء السماح بالوصول إلى موقعك",
+          variant: "destructive",
+        });
+      }
+    );
+  };
 
   const { data: categories } = trpc.categories.getAll.useQuery();
 
@@ -139,7 +185,17 @@ export default function MarketplaceStores() {
             </Select>
           </div>
 
-          <div className="flex items-center gap-2 mt-4">
+          <div className="flex items-center gap-2 mt-4 flex-wrap">
+            <Button
+              variant={sortByDistance ? "default" : "outline"}
+              size="sm"
+              onClick={requestLocation}
+              disabled={isLoadingLocation}
+              className={sortByDistance ? "bg-teal-600 hover:bg-teal-700" : ""}
+            >
+              <Navigation className="w-4 h-4 ml-2" />
+              {isLoadingLocation ? "جاري التحديد..." : sortByDistance ? "مرتب حسب المسافة" : "الأقرب فالأقرب"}
+            </Button>
             <Button
               variant="outline"
               size="sm"
@@ -149,6 +205,8 @@ export default function MarketplaceStores() {
                 setCity(undefined);
                 setMinRating(undefined);
                 setIsVerified(undefined);
+                setUserLocation(null);
+                setSortByDistance(false);
               }}
             >
               إعادة تعيين
@@ -172,6 +230,9 @@ export default function MarketplaceStores() {
             <div className="mb-6">
               <p className="text-gray-600">
                 عرض <span className="font-semibold text-teal-600">{facilities.length}</span> منشأة
+                {sortByDistance && userLocation && (
+                  <span className="mr-2 text-teal-600">• مرتبة حسب المسافة</span>
+                )}
               </p>
             </div>
 
@@ -239,15 +300,38 @@ export default function MarketplaceStores() {
                       )}
 
                       {/* Location */}
-                      {(facility.city || facility.region) && (
-                        <div className="flex items-center gap-2 text-sm text-gray-500 mb-3">
-                          <MapPin className="w-4 h-4 text-teal-600" />
-                          <span>
-                            {facility.city}
-                            {facility.region && `, ${facility.region}`}
-                          </span>
-                        </div>
-                      )}
+                      <div className="space-y-2 mb-3">
+                        {(facility.city || facility.region) && (
+                          <div className="flex items-center gap-2 text-sm text-gray-500">
+                            <MapPin className="w-4 h-4 text-teal-600" />
+                            <span>
+                              {facility.city}
+                              {facility.region && `, ${facility.region}`}
+                            </span>
+                          </div>
+                        )}
+                        
+                        {/* عرض المسافة */}
+                        {userLocation && (facility as any).distance !== undefined && (
+                          <div className="flex items-center gap-2">
+                            <Badge 
+                              variant={(facility as any).distance > 50 ? "destructive" : "secondary"}
+                              className="text-xs"
+                            >
+                              {(facility as any).distance < 1 
+                                ? `${Math.round((facility as any).distance * 1000)} م`
+                                : `${(facility as any).distance.toFixed(1)} كم`
+                              }
+                            </Badge>
+                            {(facility as any).distance > 50 && (
+                              <div className="flex items-center gap-1 text-xs text-orange-600">
+                                <AlertCircle className="w-3 h-3" />
+                                <span>بعيد</span>
+                              </div>
+                            )}
+                          </div>
+                        )}
+                      </div>
 
                       {/* Rating & Bookings */}
                       <div className="flex items-center justify-between pt-3 border-t border-gray-100">
