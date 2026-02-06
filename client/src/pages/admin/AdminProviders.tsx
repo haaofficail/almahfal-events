@@ -21,7 +21,6 @@ import { Store, Plus, Search, CheckCircle, XCircle, Clock } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 
-// ألوان Admin المحايدة الاحترافية
 const ADMIN_COLORS = {
   primary: "#1E40AF",
   secondary: "#64748B",
@@ -35,35 +34,13 @@ export default function AdminProviders() {
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
 
-  // بيانات وهمية للإحصائيات
   const stats = [
-    {
-      title: "إجمالي الموردين",
-      value: "456",
-      icon: Store,
-      color: ADMIN_COLORS.primary,
-    },
-    {
-      title: "نشط",
-      value: "389",
-      icon: CheckCircle,
-      color: ADMIN_COLORS.success,
-    },
-    {
-      title: "قيد المراجعة",
-      value: "45",
-      icon: Clock,
-      color: ADMIN_COLORS.warning,
-    },
-    {
-      title: "معلق",
-      value: "22",
-      icon: XCircle,
-      color: ADMIN_COLORS.danger,
-    },
+    { title: "إجمالي الموردين", value: "456", icon: Store, color: ADMIN_COLORS.primary },
+    { title: "نشط", value: "389", icon: CheckCircle, color: ADMIN_COLORS.success },
+    { title: "قيد المراجعة", value: "45", icon: Clock, color: ADMIN_COLORS.warning },
+    { title: "معلق", value: "22", icon: XCircle, color: ADMIN_COLORS.danger },
   ];
 
-  // بيانات وهمية للموردين
   const providers = [
     {
       id: 1,
@@ -75,7 +52,6 @@ export default function AdminProviders() {
       revenue: "125,000",
       bookings: 45,
       rating: 4.8,
-      joinedAt: "2025-01-15",
     },
     {
       id: 2,
@@ -87,7 +63,6 @@ export default function AdminProviders() {
       revenue: "89,500",
       bookings: 32,
       rating: 4.6,
-      joinedAt: "2025-02-01",
     },
     {
       id: 3,
@@ -99,19 +74,6 @@ export default function AdminProviders() {
       revenue: "0",
       bookings: 0,
       rating: 0,
-      joinedAt: "2026-02-05",
-    },
-    {
-      id: 4,
-      name: "شركة الإضاءة والصوت",
-      email: "sound@light.com",
-      phone: "+966 56 321 9876",
-      city: "الرياض",
-      status: "suspended",
-      revenue: "45,000",
-      bookings: 18,
-      rating: 3.9,
-      joinedAt: "2024-11-20",
     },
   ];
 
@@ -123,17 +85,8 @@ export default function AdminProviders() {
     return matchesSearch && matchesStatus;
   });
 
-  const handleApprove = (id: number) => {
-    toast.success("تم قبول المورد بنجاح");
-  };
-
-  const handleSuspend = (id: number) => {
-    toast.success("تم تعليق المورد");
-  };
-
   return (
     <div className="container mx-auto p-6">
-      {/* Header */}
       <div className="flex justify-between items-center mb-6">
         <div>
           <h1 className="text-2xl font-bold" style={{ color: ADMIN_COLORS.primary }}>
@@ -157,26 +110,13 @@ export default function AdminProviders() {
           <DialogContent className="sm:max-w-[500px]">
             <DialogHeader>
               <DialogTitle>إضافة مورد جديد</DialogTitle>
-              <DialogDescription>
-                أضف مورداً جديداً يدوياً إلى المنصة
-              </DialogDescription>
+              <DialogDescription>أضف مورداً جديداً يدوياً إلى المنصة</DialogDescription>
             </DialogHeader>
             <div className="space-y-4 py-4">
               <Input placeholder="اسم المورد" />
               <Input placeholder="البريد الإلكتروني" type="email" />
               <Input placeholder="رقم الهاتف" />
               <Input placeholder="المدينة" />
-              <Select>
-                <SelectTrigger>
-                  <SelectValue placeholder="نوع الخدمة" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="hall">قاعة احتفالات</SelectItem>
-                  <SelectItem value="catering">تقديم طعام</SelectItem>
-                  <SelectItem value="photography">تصوير</SelectItem>
-                  <SelectItem value="decoration">تزيين</SelectItem>
-                </SelectContent>
-              </Select>
             </div>
             <div className="flex justify-end gap-3">
               <Button variant="outline" onClick={() => setIsOpen(false)}>
@@ -197,7 +137,6 @@ export default function AdminProviders() {
         </Dialog>
       </div>
 
-      {/* Stats Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
         {stats.map((stat, index) => (
           <Card key={index}>
@@ -219,20 +158,17 @@ export default function AdminProviders() {
         ))}
       </div>
 
-      {/* Filters */}
       <Card className="mb-6">
         <CardContent className="p-4">
           <div className="flex flex-col md:flex-row gap-4">
-            <div className="flex-1">
-              <div className="relative">
-                <Search className="absolute right-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
-                <Input
-                  placeholder="بحث بالاسم أو البريد الإلكتروني..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="pr-10"
-                />
-              </div>
+            <div className="flex-1 relative">
+              <Search className="absolute right-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
+              <Input
+                placeholder="بحث بالاسم أو البريد الإلكتروني..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="pr-10"
+              />
             </div>
             <Select value={statusFilter} onValueChange={setStatusFilter}>
               <SelectTrigger className="w-full md:w-48">
@@ -249,7 +185,6 @@ export default function AdminProviders() {
         </CardContent>
       </Card>
 
-      {/* Providers Table */}
       <Card>
         <CardHeader>
           <CardTitle>قائمة الموردين</CardTitle>
@@ -301,23 +236,12 @@ export default function AdminProviders() {
                           قيد المراجعة
                         </Badge>
                       )}
-                      {provider.status === "suspended" && (
-                        <Badge
-                          className="text-white"
-                          style={{ backgroundColor: ADMIN_COLORS.danger }}
-                        >
-                          <XCircle className="w-3 h-3 ml-1" />
-                          معلق
-                        </Badge>
-                      )}
                     </td>
                     <td className="p-3 font-medium">{provider.revenue} ر.س</td>
                     <td className="p-3">{provider.bookings}</td>
                     <td className="p-3">
                       {provider.rating > 0 ? (
-                        <span className="flex items-center gap-1">
-                          ⭐ {provider.rating}
-                        </span>
+                        <span className="flex items-center gap-1">⭐ {provider.rating}</span>
                       ) : (
                         <span className="text-gray-400">-</span>
                       )}
@@ -329,19 +253,9 @@ export default function AdminProviders() {
                             size="sm"
                             style={{ backgroundColor: ADMIN_COLORS.success }}
                             className="text-white"
-                            onClick={() => handleApprove(provider.id)}
+                            onClick={() => toast.success("تم قبول المورد")}
                           >
                             قبول
-                          </Button>
-                        )}
-                        {provider.status === "active" && (
-                          <Button
-                            size="sm"
-                            variant="outline"
-                            style={{ borderColor: ADMIN_COLORS.danger, color: ADMIN_COLORS.danger }}
-                            onClick={() => handleSuspend(provider.id)}
-                          >
-                            تعليق
                           </Button>
                         )}
                         <Button size="sm" variant="outline">
