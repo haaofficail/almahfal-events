@@ -19,10 +19,10 @@ describe("MainLanding Page", () => {
     expect(content).toContain("بذكاء واحترافية");
   });
 
-  it("contains the three system cards (محفل, السوق, نسق)", () => {
-    expect(content).toContain('title="محفل"');
-    expect(content).toContain('title="السوق"');
-    expect(content).toContain('title="نسق"');
+  it("contains the three system cards (محفل, السوق, نسق) in SYSTEMS config", () => {
+    expect(content).toContain('title: "محفل"');
+    expect(content).toContain('title: "السوق"');
+    expect(content).toContain('title: "نسق"');
   });
 
   it("references all three logos", () => {
@@ -42,9 +42,10 @@ describe("MainLanding Page", () => {
     expect(content).toContain("جاهز لتنظيم مناسبتك القادمة");
   });
 
-  it("contains footer with copyright", () => {
+  it("contains footer with copyright and nasaq branding", () => {
     expect(content).toContain("جميع الحقوق محفوظة");
-    expect(content).toContain("مدعوم بنظام نسق");
+    expect(content).toContain("مدعوم بنظام");
+    expect(content).toContain("nasaq-logo-white.png");
   });
 
   it("contains 'Why Mahfal' section features", () => {
@@ -73,17 +74,22 @@ describe("MainLanding Page", () => {
     expect(content).toContain("IntersectionObserver");
   });
 
-  it("contains RevealOnScroll component", () => {
-    expect(content).toContain("function RevealOnScroll");
+  it("uses inline styles for reliable rendering (no CSS dependency)", () => {
+    expect(content).toContain('style={{');
+    expect(content).toContain('direction: "rtl"');
   });
 
-  it("contains responsive design classes", () => {
-    expect(content).toContain("md:");
-    expect(content).toContain("sm:");
-    expect(content).toContain("lg:");
+  it("contains responsive design with md: breakpoint classes", () => {
+    expect(content).toContain("md:flex");
+    expect(content).toContain("md:hidden");
   });
 
-  it("contains proper RTL direction", () => {
-    expect(content).toContain('dir="rtl"');
+  it("contains proper RTL direction via inline style", () => {
+    expect(content).toContain('direction: "rtl"');
+  });
+
+  it("contains mobile menu toggle", () => {
+    expect(content).toContain("mobileMenu");
+    expect(content).toContain("setMobileMenu");
   });
 });

@@ -1,715 +1,499 @@
 /**
- * ═══════════════════════════════════════════════════════════════════════════════
- * الصفحة الرئيسية الفاخرة - منصة محفل
- * Luxury Main Landing Page - Mahfal Platform
- * ═══════════════════════════════════════════════════════════════════════════════
+ * الصفحة الرئيسية - منصة محفل
+ * Main Landing Page - Mahfal Platform
+ * 
+ * تصميم احترافي عالمي المستوى مع:
+ * - RTL كامل ومتجاوب
+ * - أحجام ثابتة بـ inline styles لضمان العرض الصحيح
+ * - كود نظيف وقابل للتعديل السريع
  */
 
-import { Link, useLocation } from "wouter";
+import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { getLoginUrl } from "@/const";
 import {
   Calendar, ShoppingBag, Building2,
-  ArrowLeft, CheckCircle2, Star,
-  Shield, Zap, Globe, Heart,
-  ChevronLeft, Phone, Mail, MapPin,
-  Crown, Sparkles, Users, TrendingUp,
-  Clock, Award, Headphones
+  CheckCircle2, Shield, Zap, Globe,
+  Heart, Clock, Award, Sparkles,
+  Users, ArrowLeft, Menu, X
 } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 
-/* ─────────────────────── Animated Counter ─────────────────────── */
+/* ═══════════════ CONFIG ═══════════════ */
+const SYSTEMS = [
+  {
+    id: "mahfal",
+    title: "محفل",
+    subtitle: "للعملاء",
+    description: "خطط لمناسباتك بذكاء مع أدوات تنظيم متقدمة وتواصل مباشر مع الموردين",
+    features: ["تخطيط بالذكاء الاصطناعي", "إدارة المهام والميزانية", "تقويم تفاعلي", "تواصل مع الموردين"],
+    href: "/client",
+    cta: "ابدأ التخطيط",
+    logo: "/mahfal-logo-color.png",
+    icon: Calendar,
+    color: "#7C3AED",
+    lightBg: "#F5F3FF",
+  },
+  {
+    id: "souq",
+    title: "السوق",
+    subtitle: "للتصفح والشراء",
+    description: "تصفح آلاف الخدمات من موردين موثوقين لجميع أنواع المناسبات",
+    features: ["آلاف الخدمات المتنوعة", "موردون معتمدون", "حجز وشراء آمن", "تقييمات حقيقية"],
+    href: "/souq",
+    cta: "تصفح السوق",
+    logo: "/souq-logo.png",
+    icon: ShoppingBag,
+    color: "#DB2777",
+    lightBg: "#FDF2F8",
+  },
+  {
+    id: "nasaq",
+    title: "نسق",
+    subtitle: "للموردين",
+    description: "نظام إدارة متكامل للموردين لإدارة الحجوزات والعروض والتقارير",
+    features: ["إدارة الحجوزات والعروض", "تقارير متقدمة", "الظهور في السوق", "نظام مالي متكامل"],
+    href: "/facility",
+    cta: "ابدأ البيع",
+    logo: "/nasaq-logo.png",
+    icon: Building2,
+    color: "#2563EB",
+    lightBg: "#EFF6FF",
+  },
+] as const;
+
+const FEATURES = [
+  { icon: Zap, title: "سرعة وسهولة", desc: "واجهة بسيطة تمكنك من إنجاز كل شيء بنقرات قليلة" },
+  { icon: Shield, title: "أمان وموثوقية", desc: "نظام دفع آمن ومشفر مع حماية كاملة لبياناتك" },
+  { icon: Globe, title: "تغطية شاملة", desc: "شبكة واسعة من الموردين في جميع مناطق المملكة" },
+  { icon: Heart, title: "دعم متواصل", desc: "فريق دعم متخصص جاهز لمساعدتك على مدار الساعة" },
+  { icon: Award, title: "جودة مضمونة", desc: "جميع الموردين يخضعون لمعايير جودة صارمة" },
+  { icon: Clock, title: "توفير الوقت", desc: "أدوات ذكية تختصر ساعات البحث والتنسيق" },
+] as const;
+
+const STATS = [
+  { value: 10000, suffix: "+", label: "مستخدم نشط" },
+  { value: 1500, suffix: "+", label: "مورد معتمد" },
+  { value: 17500, suffix: "+", label: "حجز ناجح" },
+  { value: 98, suffix: "%", label: "رضا العملاء" },
+] as const;
+
+/* ═══════════════ COMPONENTS ═══════════════ */
+
 function AnimatedCounter({ target, suffix = "" }: { target: number; suffix?: string }) {
   const [count, setCount] = useState(0);
   const ref = useRef<HTMLDivElement>(null);
-  const hasAnimated = useRef(false);
+  const animated = useRef(false);
 
   useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting && !hasAnimated.current) {
-          hasAnimated.current = true;
-          const duration = 2000;
-          const steps = 60;
-          const increment = target / steps;
+        if (entry.isIntersecting && !animated.current) {
+          animated.current = true;
           let current = 0;
+          const step = target / 60;
           const timer = setInterval(() => {
-            current += increment;
-            if (current >= target) {
-              setCount(target);
-              clearInterval(timer);
-            } else {
-              setCount(Math.floor(current));
-            }
-          }, duration / steps);
+            current += step;
+            if (current >= target) { setCount(target); clearInterval(timer); }
+            else setCount(Math.floor(current));
+          }, 33);
         }
       },
       { threshold: 0.3 }
     );
-    if (ref.current) observer.observe(ref.current);
+    observer.observe(el);
     return () => observer.disconnect();
   }, [target]);
 
   return (
-    <div ref={ref} className="tabular-nums">
-      {count.toLocaleString("ar-SA")}{suffix}
-    </div>
-  );
-}
-
-/* ─────────────────────── Reveal on Scroll ─────────────────────── */
-function RevealOnScroll({ children, delay = 0, className = "" }: { children: React.ReactNode; delay?: number; className?: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setTimeout(() => setIsVisible(true), delay);
-        }
-      },
-      { threshold: 0.15 }
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, [delay]);
-
-  return (
-    <div
-      ref={ref}
-      className={`transition-all duration-700 ${className}`}
-      style={{
-        opacity: isVisible ? 1 : 0,
-        transform: isVisible ? "translateY(0)" : "translateY(32px)",
-        transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)",
-        transitionDelay: `${delay}ms`,
-      }}
-    >
-      {children}
-    </div>
-  );
-}
-
-/* ─────────────────────── System Card ─────────────────────── */
-function SystemCard({
-  title, subtitle, description, features, href, buttonText, logo, gradient, glowColor, iconBg, delay
-}: {
-  title: string; subtitle: string; description: string;
-  features: string[]; href: string; buttonText: string;
-  logo: string; gradient: string; glowColor: string; iconBg: string; delay: number;
-}) {
-  const [isHovered, setIsHovered] = useState(false);
-
-  return (
-    <RevealOnScroll delay={delay}>
-      <div
-        className="group relative rounded-2xl overflow-hidden transition-all duration-500"
-        style={{
-          background: "var(--card)",
-          border: "1px solid var(--border)",
-          boxShadow: isHovered
-            ? `0 24px 56px ${glowColor}22, 0 12px 24px rgba(0,0,0,0.06)`
-            : "var(--shadow-2)",
-          transform: isHovered ? "translateY(-8px)" : "translateY(0)",
-        }}
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={() => setIsHovered(false)}
-      >
-        {/* Top Gradient Bar */}
-        <div className="h-1.5 w-full" style={{ background: gradient }} />
-
-        {/* Hover Glow Overlay */}
-        <div
-          className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
-          style={{
-            background: `radial-gradient(ellipse at 50% 0%, ${glowColor}08, transparent 70%)`,
-          }}
-        />
-
-        <div className="relative p-6 space-y-5">
-          {/* Header */}
-          <div className="flex items-center gap-4">
-            <div
-              className="w-14 h-14 rounded-xl flex items-center justify-center overflow-hidden transition-all duration-500 group-hover:scale-105"
-              style={{
-                background: iconBg,
-                boxShadow: isHovered ? `0 8px 24px ${glowColor}30` : `0 4px 12px ${glowColor}15`,
-              }}
-            >
-              <img src={logo} alt={title} className="w-9 h-9 object-contain" />
-            </div>
-            <div>
-              <h3 className="text-xl font-bold" style={{ color: "var(--foreground)" }}>{title}</h3>
-              <p className="text-sm" style={{ color: "var(--muted-foreground)" }}>{subtitle}</p>
-            </div>
-          </div>
-
-          {/* Description */}
-          <p className="text-sm leading-relaxed" style={{ color: "var(--muted-foreground)" }}>
-            {description}
-          </p>
-
-          {/* Features */}
-          <div className="space-y-2.5">
-            {features.map((feature, i) => (
-              <div key={i} className="flex items-center gap-2.5">
-                <div
-                  className="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0"
-                  style={{ background: `${glowColor}12` }}
-                >
-                  <CheckCircle2 className="w-3.5 h-3.5" style={{ color: glowColor }} />
-                </div>
-                <span className="text-sm" style={{ color: "var(--foreground)", opacity: 0.8 }}>{feature}</span>
-              </div>
-            ))}
-          </div>
-
-          {/* CTA Button */}
-          <Link href={href}>
-            <button
-              className="w-full py-3 px-6 rounded-xl font-semibold text-white text-sm flex items-center justify-center gap-2 transition-all duration-300 hover:brightness-110 active:scale-[0.98]"
-              style={{
-                background: gradient,
-                boxShadow: isHovered ? `0 8px 24px ${glowColor}30` : `0 4px 12px ${glowColor}18`,
-              }}
-            >
-              {buttonText}
-              <ArrowLeft className="w-4 h-4" />
-            </button>
-          </Link>
-        </div>
+    <div ref={ref} style={{ textAlign: "center" }}>
+      <div style={{ fontSize: "2.5rem", fontWeight: 800, color: "#7C3AED", lineHeight: 1.2 }}>
+        {count.toLocaleString("ar-SA")}{suffix}
       </div>
-    </RevealOnScroll>
+    </div>
   );
 }
 
-/* ═══════════════════════════════════════════════════════════════════════════════
- * Main Landing Component
- * ═══════════════════════════════════════════════════════════════════════════════ */
+/* ═══════════════ MAIN COMPONENT ═══════════════ */
 export default function MainLanding() {
   const { user } = useAuth();
-  const [, navigate] = useLocation();
-  const [scrollY, setScrollY] = useState(0);
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileMenu, setMobileMenu] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setScrollY(window.scrollY);
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const headerOpacity = Math.min(scrollY / 100, 1);
+  const loginUrl = getLoginUrl();
 
   return (
-    <div className="min-h-screen" dir="rtl" style={{ background: "var(--background)" }}>
+    <div style={{ direction: "rtl", fontFamily: "'Noto Sans Arabic', 'IBM Plex Sans Arabic', sans-serif", color: "#1a1a2e", background: "#FAFAFA" }}>
 
       {/* ═══════════════ HEADER ═══════════════ */}
       <header
-        className="fixed top-0 inset-x-0 z-50 transition-all duration-300"
         style={{
-          background: scrollY > 20
-            ? "var(--glass-bg-heavy)"
-            : "transparent",
-          backdropFilter: scrollY > 20 ? "blur(20px)" : "none",
-          WebkitBackdropFilter: scrollY > 20 ? "blur(20px)" : "none",
-          borderBottom: scrollY > 20 ? "1px solid var(--border)" : "1px solid transparent",
-          boxShadow: scrollY > 20 ? "var(--shadow-1)" : "none",
+          position: "fixed", top: 0, right: 0, left: 0, zIndex: 50,
+          background: scrolled ? "rgba(255,255,255,0.95)" : "transparent",
+          backdropFilter: scrolled ? "blur(12px)" : "none",
+          borderBottom: scrolled ? "1px solid rgba(0,0,0,0.06)" : "none",
+          transition: "all 0.3s ease",
         }}
       >
-        <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <div className="flex items-center justify-between h-16">
-            {/* Logo */}
-            <Link href="/" className="flex items-center gap-3 group">
-              <img
-                src="/mahfal-logo.png"
-                alt="محفل"
-                className="h-10 w-auto transition-transform duration-300 group-hover:scale-105"
-              />
-            </Link>
+        <div style={{ maxWidth: "1200px", margin: "0 auto", padding: "0 24px", display: "flex", alignItems: "center", justifyContent: "space-between", height: "64px" }}>
+          <Link href="/" style={{ display: "flex", alignItems: "center", gap: "10px", textDecoration: "none" }}>
+            <img src="/mahfal-logo.png" alt="محفل" style={{ height: "36px", width: "36px", objectFit: "contain" }} />
+            <span style={{ fontSize: "1.1rem", fontWeight: 700, color: "#1a1a2e" }}>محفل</span>
+          </Link>
 
-            {/* Nav Links - Desktop */}
-            <nav className="hidden md:flex items-center gap-1">
-              {[
-                { label: "محفل", href: "/client" },
-                { label: "السوق", href: "/souq" },
-                { label: "نسق", href: "/facility" },
-                { label: "من نحن", href: "/about" },
-              ].map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200 hover:bg-black/5"
-                  style={{ color: "var(--foreground)", opacity: 0.7 }}
-                >
-                  {item.label}
-                </Link>
-              ))}
-            </nav>
+          {/* Desktop Nav */}
+          <nav style={{ display: "flex", alignItems: "center", gap: "8px" }} className="hidden md:flex">
+            {[
+              { label: "محفل", href: "/client" },
+              { label: "السوق", href: "/souq" },
+              { label: "نسق", href: "/facility" },
+            ].map((item) => (
+              <Link key={item.href} href={item.href} style={{ padding: "8px 16px", borderRadius: "8px", fontSize: "0.9rem", fontWeight: 500, color: "#4a4a6a", textDecoration: "none", transition: "all 0.2s" }}>
+                {item.label}
+              </Link>
+            ))}
+          </nav>
 
-            {/* Auth Button */}
+          {/* CTA */}
+          <div style={{ display: "flex", alignItems: "center", gap: "12px" }} className="hidden md:flex">
             {user ? (
               <Link href="/client">
-                <Button size="sm" className="btn-primary text-sm h-9 px-5">
+                <Button size="sm" style={{ background: "#7C3AED", color: "white", borderRadius: "8px", fontWeight: 600 }}>
                   لوحة التحكم
                 </Button>
               </Link>
             ) : (
-              <a href={getLoginUrl()}>
-                <Button
-                  size="sm"
-                  variant="outline"
-                  className="text-sm h-9 px-5 rounded-lg border-2 font-medium transition-all duration-200 hover:border-primary/40 hover:bg-primary/5"
-                >
+              <a href={loginUrl}>
+                <Button size="sm" style={{ background: "#7C3AED", color: "white", borderRadius: "8px", fontWeight: 600 }}>
                   تسجيل الدخول
                 </Button>
               </a>
             )}
           </div>
+
+          {/* Mobile Menu Toggle */}
+          <button
+            onClick={() => setMobileMenu(!mobileMenu)}
+            className="md:hidden"
+            style={{ padding: "8px", background: "none", border: "none", cursor: "pointer" }}
+          >
+            {mobileMenu ? <X size={24} /> : <Menu size={24} />}
+          </button>
         </div>
+
+        {/* Mobile Menu */}
+        {mobileMenu && (
+          <div className="md:hidden" style={{ background: "white", borderTop: "1px solid #eee", padding: "16px 24px" }}>
+            {[
+              { label: "محفل", href: "/client" },
+              { label: "السوق", href: "/souq" },
+              { label: "نسق", href: "/facility" },
+            ].map((item) => (
+              <Link key={item.href} href={item.href} style={{ display: "block", padding: "12px 0", color: "#4a4a6a", textDecoration: "none", borderBottom: "1px solid #f5f5f5" }}>
+                {item.label}
+              </Link>
+            ))}
+            <div style={{ paddingTop: "12px" }}>
+              {user ? (
+                <Link href="/client">
+                  <Button style={{ width: "100%", background: "#7C3AED", color: "white" }}>لوحة التحكم</Button>
+                </Link>
+              ) : (
+                <a href={loginUrl} style={{ display: "block" }}>
+                  <Button style={{ width: "100%", background: "#7C3AED", color: "white" }}>تسجيل الدخول</Button>
+                </a>
+              )}
+            </div>
+          </div>
+        )}
       </header>
 
-      {/* ═══════════════ HERO SECTION ═══════════════ */}
-      <section className="relative pt-28 pb-20 md:pt-36 md:pb-28 overflow-hidden">
-        {/* Background Effects */}
-        <div className="absolute inset-0 pointer-events-none">
-          {/* Mesh Gradient */}
-          <div
-            className="absolute inset-0"
-            style={{
-              background: `
-                radial-gradient(ellipse 80% 60% at 20% 30%, oklch(0.54 0.24 285 / 0.06), transparent),
-                radial-gradient(ellipse 60% 50% at 80% 70%, oklch(0.62 0.22 340 / 0.04), transparent),
-                radial-gradient(ellipse 50% 40% at 50% 50%, oklch(0.78 0.14 75 / 0.03), transparent)
-              `,
-            }}
-          />
-          {/* Subtle Dots Pattern */}
-          <div
-            className="absolute inset-0 opacity-30"
-            style={{
-              backgroundImage: "radial-gradient(oklch(0.54 0.24 285 / 0.08) 1px, transparent 1px)",
-              backgroundSize: "32px 32px",
-            }}
-          />
-          {/* Floating Orbs */}
-          <div
-            className="absolute w-72 h-72 rounded-full blur-3xl opacity-20"
-            style={{
-              background: "oklch(0.54 0.24 285 / 0.3)",
-              top: "10%",
-              right: "5%",
-              transform: `translateY(${scrollY * 0.1}px)`,
-            }}
-          />
-          <div
-            className="absolute w-56 h-56 rounded-full blur-3xl opacity-15"
-            style={{
-              background: "oklch(0.78 0.14 75 / 0.3)",
-              bottom: "15%",
-              left: "10%",
-              transform: `translateY(${scrollY * -0.08}px)`,
-            }}
-          />
-        </div>
+      {/* ═══════════════ HERO ═══════════════ */}
+      <section style={{ paddingTop: "120px", paddingBottom: "80px", background: "linear-gradient(180deg, #F5F3FF 0%, #FAFAFA 100%)", position: "relative", overflow: "hidden" }}>
+        {/* Decorative circles */}
+        <div style={{ position: "absolute", top: "-100px", left: "-100px", width: "300px", height: "300px", borderRadius: "50%", background: "rgba(124,58,237,0.05)", filter: "blur(60px)" }} />
+        <div style={{ position: "absolute", bottom: "-50px", right: "-50px", width: "200px", height: "200px", borderRadius: "50%", background: "rgba(219,39,119,0.04)", filter: "blur(40px)" }} />
 
-        <div className="relative max-w-5xl mx-auto px-4 sm:px-6">
-          <div className="text-center space-y-8">
-            {/* Badge */}
-            <RevealOnScroll>
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold"
-                style={{
-                  background: "oklch(0.54 0.24 285 / 0.08)",
-                  color: "oklch(0.42 0.24 285)",
-                  border: "1px solid oklch(0.54 0.24 285 / 0.12)",
-                }}
-              >
-                <Crown className="w-3.5 h-3.5" />
-                المنصة الأولى لتنظيم المناسبات في المملكة
-              </div>
-            </RevealOnScroll>
+        <div style={{ maxWidth: "900px", margin: "0 auto", padding: "0 24px", textAlign: "center", position: "relative", zIndex: 1 }}>
+          {/* Badge */}
+          <div style={{ display: "inline-flex", alignItems: "center", gap: "8px", background: "white", border: "1px solid #E9D5FF", borderRadius: "100px", padding: "6px 20px", marginBottom: "24px", fontSize: "0.85rem", color: "#7C3AED", fontWeight: 600 }}>
+            <Sparkles size={14} />
+            المنصة الأولى لتنظيم المناسبات في المملكة
+          </div>
 
-            {/* Main Heading */}
-            <RevealOnScroll delay={100}>
-              <h1
-                className="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight tracking-tight"
-                style={{ color: "var(--foreground)" }}
-              >
-                نظّم مناسباتك
-                <br />
-                <span className="text-hero-gradient">بذكاء واحترافية</span>
-              </h1>
-            </RevealOnScroll>
+          {/* Title */}
+          <h1 style={{ fontSize: "clamp(2rem, 5vw, 3.5rem)", fontWeight: 800, lineHeight: 1.2, marginBottom: "20px", color: "#1a1a2e" }}>
+            نظّم مناسباتك
+            <br />
+            <span style={{ background: "linear-gradient(135deg, #7C3AED, #DB2777)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
+              بذكاء واحترافية
+            </span>
+          </h1>
 
-            {/* Subtitle */}
-            <RevealOnScroll delay={200}>
-              <p
-                className="text-lg md:text-xl max-w-2xl mx-auto leading-relaxed"
-                style={{ color: "var(--muted-foreground)" }}
-              >
-                منصة متكاملة تجمع بين تخطيط المناسبات، سوق الخدمات، وإدارة الأعمال
-                في تجربة واحدة سلسة وفاخرة
-              </p>
-            </RevealOnScroll>
+          {/* Subtitle */}
+          <p style={{ fontSize: "clamp(1rem, 2vw, 1.2rem)", color: "#6B7280", lineHeight: 1.7, maxWidth: "600px", margin: "0 auto 32px" }}>
+            منصة متكاملة تجمع بين تخطيط المناسبات، سوق الخدمات، وإدارة الأعمال في تجربة واحدة سلسة
+          </p>
 
-            {/* CTA Buttons */}
-            <RevealOnScroll delay={300}>
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <Link href="/client">
-                  <button className="btn-primary text-base px-8 py-3.5 rounded-xl flex items-center gap-2">
-                    ابدأ التخطيط مجاناً
-                    <ArrowLeft className="w-5 h-5" />
-                  </button>
-                </Link>
-                <Link href="/souq">
-                  <button className="btn-secondary text-base px-8 py-3.5 rounded-xl flex items-center gap-2">
-                    تصفح السوق
-                    <ShoppingBag className="w-5 h-5" />
-                  </button>
-                </Link>
-              </div>
-            </RevealOnScroll>
+          {/* CTAs */}
+          <div style={{ display: "flex", gap: "12px", justifyContent: "center", flexWrap: "wrap", marginBottom: "48px" }}>
+            <Link href="/client">
+              <Button size="lg" style={{ background: "#7C3AED", color: "white", borderRadius: "12px", padding: "12px 32px", fontSize: "1rem", fontWeight: 600, display: "flex", alignItems: "center", gap: "8px" }}>
+                ابدأ التخطيط مجاناً
+                <ArrowLeft size={18} />
+              </Button>
+            </Link>
+            <Link href="/souq">
+              <Button size="lg" variant="outline" style={{ borderRadius: "12px", padding: "12px 32px", fontSize: "1rem", fontWeight: 600, borderColor: "#D1D5DB", color: "#374151" }}>
+                تصفح السوق
+              </Button>
+            </Link>
+          </div>
 
-            {/* Trust Indicators */}
-            <RevealOnScroll delay={400}>
-              <div className="flex flex-wrap items-center justify-center gap-6 pt-4">
-                {[
-                  { icon: Shield, text: "دفع آمن 100%" },
-                  { icon: Star, text: "تقييم 4.9/5" },
-                  { icon: Users, text: "+10,000 مستخدم" },
-                ].map((item, i) => (
-                  <div key={i} className="flex items-center gap-2 text-sm" style={{ color: "var(--muted-foreground)" }}>
-                    <item.icon className="w-4 h-4" style={{ color: "oklch(0.78 0.14 75)" }} />
-                    <span>{item.text}</span>
-                  </div>
-                ))}
-              </div>
-            </RevealOnScroll>
+          {/* Trust Indicators */}
+          <div style={{ display: "flex", gap: "32px", justifyContent: "center", flexWrap: "wrap", fontSize: "0.85rem", color: "#9CA3AF" }}>
+            <span style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+              <Shield size={14} style={{ color: "#7C3AED" }} /> دفع آمن 100%
+            </span>
+            <span style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+              <Award size={14} style={{ color: "#7C3AED" }} /> تقييم 4.9/5
+            </span>
+            <span style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+              <Users size={14} style={{ color: "#7C3AED" }} /> +10,000 مستخدم
+            </span>
           </div>
         </div>
       </section>
 
-      {/* ═══════════════ DIVIDER ═══════════════ */}
-      <div className="divider-gradient max-w-4xl mx-auto" />
-
-      {/* ═══════════════ SYSTEMS SECTION ═══════════════ */}
-      <section className="py-20 md:py-28 relative">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+      {/* ═══════════════ SYSTEMS CARDS ═══════════════ */}
+      <section style={{ padding: "80px 0", background: "#FAFAFA" }}>
+        <div style={{ maxWidth: "1200px", margin: "0 auto", padding: "0 24px" }}>
           {/* Section Header */}
-          <RevealOnScroll>
-            <div className="text-center mb-16 space-y-4">
-              <span className="badge-luxury">ثلاثة أنظمة متكاملة</span>
-              <h2 className="text-3xl md:text-4xl font-bold" style={{ color: "var(--foreground)" }}>
-                كل ما تحتاجه في مكان واحد
-              </h2>
-              <p className="text-base max-w-xl mx-auto" style={{ color: "var(--muted-foreground)" }}>
-                سواء كنت تخطط لمناسبة، تبحث عن خدمات، أو تدير أعمالك
-              </p>
-            </div>
-          </RevealOnScroll>
+          <div style={{ textAlign: "center", marginBottom: "48px" }}>
+            <h2 style={{ fontSize: "clamp(1.5rem, 3vw, 2.2rem)", fontWeight: 800, color: "#1a1a2e", marginBottom: "12px" }}>
+              كل ما تحتاجه في مكان واحد
+            </h2>
+            <p style={{ color: "#6B7280", fontSize: "1.05rem", maxWidth: "500px", margin: "0 auto" }}>
+              ثلاثة أنظمة متكاملة تخدم جميع احتياجاتك
+            </p>
+          </div>
 
-          {/* System Cards Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-            <SystemCard
-              title="محفل"
-              subtitle="للعملاء"
-              description="خطط لمناسباتك بذكاء مع أدوات تنظيم متقدمة، إدارة المهام والميزانية، وتواصل مباشر مع الموردين"
-              features={[
-                "تخطيط المناسبات بالذكاء الاصطناعي",
-                "إدارة المهام والميزانية",
-                "تقويم تفاعلي ذكي",
-                "التواصل المباشر مع الموردين",
-              ]}
-              href="/client"
-              buttonText="ابدأ التخطيط"
-              logo="/mahfal-logo-color.png"
-              gradient="linear-gradient(135deg, oklch(0.54 0.24 285), oklch(0.48 0.22 300))"
-              glowColor="oklch(0.54 0.24 285)"
-              iconBg="linear-gradient(135deg, oklch(0.54 0.24 285), oklch(0.48 0.22 300))"
-              delay={0}
-            />
+          {/* Cards Grid */}
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: "24px" }}>
+            {SYSTEMS.map((sys) => {
+              const Icon = sys.icon;
+              return (
+                <Link key={sys.id} href={sys.href} style={{ textDecoration: "none" }}>
+                  <div
+                    style={{
+                      background: "white",
+                      borderRadius: "16px",
+                      padding: "32px",
+                      border: "1px solid #F3F4F6",
+                      transition: "all 0.3s ease",
+                      cursor: "pointer",
+                      height: "100%",
+                    }}
+                    onMouseEnter={(e) => {
+                      e.currentTarget.style.transform = "translateY(-4px)";
+                      e.currentTarget.style.boxShadow = `0 20px 40px ${sys.color}15`;
+                      e.currentTarget.style.borderColor = `${sys.color}30`;
+                    }}
+                    onMouseLeave={(e) => {
+                      e.currentTarget.style.transform = "translateY(0)";
+                      e.currentTarget.style.boxShadow = "none";
+                      e.currentTarget.style.borderColor = "#F3F4F6";
+                    }}
+                  >
+                    {/* Card Header */}
+                    <div style={{ display: "flex", alignItems: "center", gap: "16px", marginBottom: "20px" }}>
+                      <div style={{ width: "52px", height: "52px", borderRadius: "12px", background: sys.lightBg, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                        <img src={sys.logo} alt={sys.title} style={{ width: "32px", height: "32px", objectFit: "contain" }} />
+                      </div>
+                      <div>
+                        <h3 style={{ fontSize: "1.25rem", fontWeight: 700, color: "#1a1a2e", margin: 0 }}>{sys.title}</h3>
+                        <span style={{ fontSize: "0.8rem", color: "#9CA3AF" }}>{sys.subtitle}</span>
+                      </div>
+                    </div>
 
-            <SystemCard
-              title="السوق"
-              subtitle="للتصفح والشراء"
-              description="تصفح آلاف الخدمات والمنتجات من موردين موثوقين ومعتمدين لجميع أنواع المناسبات والحفلات"
-              features={[
-                "آلاف الخدمات المتنوعة",
-                "موردون موثوقون ومعتمدون",
-                "حجز وشراء آمن",
-                "تقييمات ومراجعات حقيقية",
-              ]}
-              href="/souq"
-              buttonText="تصفح السوق"
-              logo="/souq-logo.png"
-              gradient="linear-gradient(135deg, oklch(0.62 0.22 340), oklch(0.56 0.20 300))"
-              glowColor="oklch(0.62 0.22 340)"
-              iconBg="oklch(0.96 0.015 340)"
-              delay={150}
-            />
+                    {/* Description */}
+                    <p style={{ color: "#6B7280", fontSize: "0.95rem", lineHeight: 1.7, marginBottom: "20px" }}>
+                      {sys.description}
+                    </p>
 
-            <SystemCard
-              title="نسق"
-              subtitle="للموردين"
-              description="نظام إدارة متكامل للموردين لإدارة الحجوزات والعروض والمبيعات والتقارير بكفاءة عالية"
-              features={[
-                "إدارة الحجوزات والعروض",
-                "تقارير وإحصائيات متقدمة",
-                "الظهور في السوق",
-                "نظام مالي متكامل",
-              ]}
-              href="/facility"
-              buttonText="ابدأ البيع"
-              logo="/nasaq-logo.png"
-              gradient="linear-gradient(135deg, oklch(0.52 0.16 250), oklch(0.48 0.14 240))"
-              glowColor="oklch(0.52 0.16 250)"
-              iconBg="oklch(0.52 0.16 250)"
-              delay={300}
-            />
+                    {/* Features */}
+                    <div style={{ display: "flex", flexDirection: "column", gap: "10px", marginBottom: "24px" }}>
+                      {sys.features.map((f, i) => (
+                        <div key={i} style={{ display: "flex", alignItems: "center", gap: "10px", fontSize: "0.88rem", color: "#4B5563" }}>
+                          <CheckCircle2 size={16} style={{ color: sys.color, flexShrink: 0 }} />
+                          {f}
+                        </div>
+                      ))}
+                    </div>
+
+                    {/* CTA */}
+                    <div style={{ display: "flex", alignItems: "center", gap: "8px", color: sys.color, fontWeight: 600, fontSize: "0.9rem" }}>
+                      {sys.cta}
+                      <ArrowLeft size={16} />
+                    </div>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>
 
       {/* ═══════════════ WHY MAHFAL ═══════════════ */}
-      <section className="py-20 md:py-28 relative" style={{ background: "var(--muted)" }}>
-        {/* Subtle Background */}
-        <div className="absolute inset-0 pointer-events-none opacity-40" style={{
-          backgroundImage: "radial-gradient(oklch(0.54 0.24 285 / 0.04) 1px, transparent 1px)",
-          backgroundSize: "24px 24px",
-        }} />
+      <section style={{ padding: "80px 0", background: "white" }}>
+        <div style={{ maxWidth: "1200px", margin: "0 auto", padding: "0 24px" }}>
+          <div style={{ textAlign: "center", marginBottom: "48px" }}>
+            <h2 style={{ fontSize: "clamp(1.5rem, 3vw, 2.2rem)", fontWeight: 800, color: "#1a1a2e", marginBottom: "12px" }}>
+              لماذا محفل؟
+            </h2>
+            <p style={{ color: "#6B7280", fontSize: "1.05rem" }}>
+              تجربة لا مثيل لها في تنظيم المناسبات
+            </p>
+          </div>
 
-        <div className="relative max-w-6xl mx-auto px-4 sm:px-6">
-          <RevealOnScroll>
-            <div className="text-center mb-16 space-y-4">
-              <span className="badge-gold">لماذا محفل؟</span>
-              <h2 className="text-3xl md:text-4xl font-bold" style={{ color: "var(--foreground)" }}>
-                تجربة لا مثيل لها
-              </h2>
-            </div>
-          </RevealOnScroll>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[
-              {
-                icon: Zap,
-                title: "سرعة وسهولة",
-                desc: "واجهة بسيطة وسريعة تمكنك من إنجاز كل شيء بنقرات قليلة",
-                delay: 0,
-              },
-              {
-                icon: Shield,
-                title: "أمان وموثوقية",
-                desc: "نظام دفع آمن ومشفر مع حماية كاملة لبياناتك ومعاملاتك",
-                delay: 100,
-              },
-              {
-                icon: Globe,
-                title: "تغطية شاملة",
-                desc: "شبكة واسعة من الموردين المعتمدين في جميع مناطق المملكة",
-                delay: 200,
-              },
-              {
-                icon: Heart,
-                title: "دعم متواصل",
-                desc: "فريق دعم متخصص جاهز لمساعدتك على مدار الساعة",
-                delay: 300,
-              },
-              {
-                icon: Award,
-                title: "جودة مضمونة",
-                desc: "جميع الموردين يخضعون لمعايير جودة صارمة وتقييم مستمر",
-                delay: 400,
-              },
-              {
-                icon: Clock,
-                title: "توفير الوقت",
-                desc: "أدوات ذكية تختصر عليك ساعات من البحث والتنسيق والمتابعة",
-                delay: 500,
-              },
-            ].map((item, i) => (
-              <RevealOnScroll key={i} delay={item.delay}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "24px" }}>
+            {FEATURES.map((feat, i) => {
+              const Icon = feat.icon;
+              return (
                 <div
-                  className="group p-6 rounded-2xl transition-all duration-500 hover:shadow-lg"
+                  key={i}
                   style={{
-                    background: "var(--card)",
-                    border: "1px solid var(--border)",
+                    padding: "28px",
+                    borderRadius: "16px",
+                    background: "#FAFAFA",
+                    border: "1px solid #F3F4F6",
+                    transition: "all 0.3s ease",
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.background = "#F5F3FF";
+                    e.currentTarget.style.borderColor = "#E9D5FF";
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.background = "#FAFAFA";
+                    e.currentTarget.style.borderColor = "#F3F4F6";
                   }}
                 >
-                  <div
-                    className="w-12 h-12 rounded-xl flex items-center justify-center mb-4 transition-all duration-300 group-hover:scale-110"
-                    style={{
-                      background: "oklch(0.54 0.24 285 / 0.08)",
-                    }}
-                  >
-                    <item.icon className="w-6 h-6" style={{ color: "oklch(0.54 0.24 285)" }} />
+                  <div style={{ width: "44px", height: "44px", borderRadius: "10px", background: "#F5F3FF", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: "16px" }}>
+                    <Icon size={22} style={{ color: "#7C3AED" }} />
                   </div>
-                  <h3 className="text-lg font-bold mb-2" style={{ color: "var(--foreground)" }}>{item.title}</h3>
-                  <p className="text-sm leading-relaxed" style={{ color: "var(--muted-foreground)" }}>{item.desc}</p>
+                  <h3 style={{ fontSize: "1.1rem", fontWeight: 700, color: "#1a1a2e", marginBottom: "8px" }}>{feat.title}</h3>
+                  <p style={{ color: "#6B7280", fontSize: "0.9rem", lineHeight: 1.7, margin: 0 }}>{feat.desc}</p>
                 </div>
-              </RevealOnScroll>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
 
       {/* ═══════════════ STATS ═══════════════ */}
-      <section className="py-20 md:py-24 relative overflow-hidden">
-        {/* Background Gradient */}
-        <div className="absolute inset-0" style={{
-          background: "linear-gradient(135deg, oklch(0.54 0.24 285 / 0.03), oklch(0.62 0.22 340 / 0.02), oklch(0.78 0.14 75 / 0.02))",
-        }} />
-
-        <div className="relative max-w-5xl mx-auto px-4 sm:px-6">
-          <RevealOnScroll>
-            <div
-              className="rounded-3xl p-10 md:p-14"
-              style={{
-                background: "var(--glass-bg-heavy)",
-                backdropFilter: "blur(20px)",
-                border: "1px solid var(--border)",
-                boxShadow: "var(--shadow-3)",
-              }}
-            >
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-                {[
-                  { value: 10000, suffix: "+", label: "مستخدم نشط", icon: Users },
-                  { value: 500, suffix: "+", label: "مورد معتمد", icon: Building2 },
-                  { value: 50000, suffix: "+", label: "حجز ناجح", icon: Calendar },
-                  { value: 98, suffix: "%", label: "رضا العملاء", icon: Star },
-                ].map((stat, i) => (
-                  <div key={i} className="space-y-2">
-                    <stat.icon className="w-6 h-6 mx-auto mb-2" style={{ color: "oklch(0.78 0.14 75)" }} />
-                    <div className="text-3xl md:text-4xl font-bold" style={{ color: "var(--foreground)" }}>
-                      <AnimatedCounter target={stat.value} suffix={stat.suffix} />
-                    </div>
-                    <p className="text-sm" style={{ color: "var(--muted-foreground)" }}>{stat.label}</p>
-                  </div>
-                ))}
+      <section style={{ padding: "64px 0", background: "linear-gradient(135deg, #7C3AED, #6D28D9)", color: "white" }}>
+        <div style={{ maxWidth: "1000px", margin: "0 auto", padding: "0 24px" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: "32px", textAlign: "center" }}>
+            {STATS.map((stat, i) => (
+              <div key={i}>
+                <AnimatedCounter target={stat.value} suffix={stat.suffix} />
+                <div style={{ fontSize: "0.9rem", color: "rgba(255,255,255,0.8)", marginTop: "4px" }}>{stat.label}</div>
               </div>
-            </div>
-          </RevealOnScroll>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* ═══════════════ CTA SECTION ═══════════════ */}
-      <section className="py-20 md:py-28 relative overflow-hidden">
-        <div className="absolute inset-0" style={{
-          background: "linear-gradient(135deg, oklch(0.54 0.24 285), oklch(0.48 0.22 300), oklch(0.42 0.20 310))",
-        }} />
-        {/* Pattern Overlay */}
-        <div className="absolute inset-0 opacity-10" style={{
-          backgroundImage: "radial-gradient(circle, white 1px, transparent 1px)",
-          backgroundSize: "24px 24px",
-        }} />
-
-        <div className="relative max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-8">
-          <RevealOnScroll>
-            <h2 className="text-3xl md:text-5xl font-bold text-white leading-tight">
-              جاهز لتنظيم مناسبتك القادمة؟
-            </h2>
-          </RevealOnScroll>
-          <RevealOnScroll delay={100}>
-            <p className="text-lg text-white/80 max-w-2xl mx-auto">
-              انضم إلى آلاف العملاء الذين يثقون بمنصة محفل لتنظيم أجمل لحظاتهم
-            </p>
-          </RevealOnScroll>
-          <RevealOnScroll delay={200}>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link href="/client">
-                <button className="btn-gold text-base px-8 py-3.5 rounded-xl flex items-center gap-2">
-                  ابدأ الآن مجاناً
-                  <ArrowLeft className="w-5 h-5" />
-                </button>
-              </Link>
-              <Link href="/facility">
-                <button className="px-8 py-3.5 rounded-xl text-base font-semibold text-white border-2 border-white/30 hover:bg-white/10 transition-all duration-300 flex items-center gap-2">
-                  سجّل كمورد
-                  <Building2 className="w-5 h-5" />
-                </button>
-              </Link>
-            </div>
-          </RevealOnScroll>
+      {/* ═══════════════ CTA ═══════════════ */}
+      <section style={{ padding: "80px 0", background: "#FAFAFA" }}>
+        <div style={{ maxWidth: "700px", margin: "0 auto", padding: "0 24px", textAlign: "center" }}>
+          <h2 style={{ fontSize: "clamp(1.5rem, 3vw, 2rem)", fontWeight: 800, color: "#1a1a2e", marginBottom: "16px" }}>
+            جاهز لتنظيم مناسبتك القادمة؟
+          </h2>
+          <p style={{ color: "#6B7280", fontSize: "1.05rem", marginBottom: "32px", lineHeight: 1.7 }}>
+            انضم إلى آلاف العملاء الذين يثقون بمنصة محفل لتنظيم أجمل لحظاتهم
+          </p>
+          <div style={{ display: "flex", gap: "12px", justifyContent: "center", flexWrap: "wrap" }}>
+            <Link href="/client">
+              <Button size="lg" style={{ background: "#7C3AED", color: "white", borderRadius: "12px", padding: "12px 32px", fontSize: "1rem", fontWeight: 600, display: "flex", alignItems: "center", gap: "8px" }}>
+                ابدأ الآن مجاناً
+                <ArrowLeft size={18} />
+              </Button>
+            </Link>
+            <Link href="/facility">
+              <Button size="lg" variant="outline" style={{ borderRadius: "12px", padding: "12px 32px", fontSize: "1rem", fontWeight: 600, borderColor: "#D1D5DB", color: "#374151" }}>
+                سجّل كمورد
+              </Button>
+            </Link>
+          </div>
         </div>
       </section>
 
       {/* ═══════════════ FOOTER ═══════════════ */}
-      <footer style={{ background: "oklch(0.13 0.02 285)", color: "oklch(0.85 0.005 285)" }}>
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+      <footer style={{ background: "#111827", color: "#D1D5DB", padding: "64px 0 32px" }}>
+        <div style={{ maxWidth: "1200px", margin: "0 auto", padding: "0 24px" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "40px", marginBottom: "48px" }}>
             {/* Brand */}
-            <div className="md:col-span-1 space-y-4">
-              <img src="/mahfal-logo-white.png" alt="محفل" className="h-12 w-auto" />
-              <p className="text-sm leading-relaxed" style={{ color: "oklch(0.60 0.005 285)" }}>
+            <div>
+              <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "16px" }}>
+                <img src="/mahfal-logo-white.png" alt="محفل" style={{ height: "32px", width: "32px", objectFit: "contain" }} />
+                <span style={{ fontSize: "1.1rem", fontWeight: 700, color: "white" }}>محفل</span>
+              </div>
+              <p style={{ fontSize: "0.85rem", lineHeight: 1.7, color: "#9CA3AF" }}>
                 منصة متكاملة لتنظيم المناسبات والحجوزات في المملكة العربية السعودية
               </p>
             </div>
 
-            {/* Quick Links */}
-            <div className="space-y-4">
-              <h4 className="font-bold text-base text-white">الأنظمة</h4>
-              <div className="space-y-2.5 text-sm">
-                <Link href="/client" className="block transition-colors duration-200 hover:text-white" style={{ color: "oklch(0.60 0.005 285)" }}>
-                  محفل - تنظيم المناسبات
-                </Link>
-                <Link href="/souq" className="block transition-colors duration-200 hover:text-white" style={{ color: "oklch(0.60 0.005 285)" }}>
-                  السوق - الخدمات والمنتجات
-                </Link>
-                <Link href="/facility" className="block transition-colors duration-200 hover:text-white" style={{ color: "oklch(0.60 0.005 285)" }}>
-                  نسق - إدارة الأعمال
-                </Link>
+            {/* Systems */}
+            <div>
+              <h4 style={{ color: "white", fontWeight: 700, fontSize: "0.95rem", marginBottom: "16px" }}>الأنظمة</h4>
+              <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+                <Link href="/client" style={{ color: "#9CA3AF", textDecoration: "none", fontSize: "0.85rem" }}>محفل - تنظيم المناسبات</Link>
+                <Link href="/souq" style={{ color: "#9CA3AF", textDecoration: "none", fontSize: "0.85rem" }}>السوق - الخدمات والمنتجات</Link>
+                <Link href="/facility" style={{ color: "#9CA3AF", textDecoration: "none", fontSize: "0.85rem" }}>نسق - إدارة الأعمال</Link>
               </div>
             </div>
 
             {/* Support */}
-            <div className="space-y-4">
-              <h4 className="font-bold text-base text-white">الدعم</h4>
-              <div className="space-y-2.5 text-sm">
-                <Link href="/about" className="block transition-colors duration-200 hover:text-white" style={{ color: "oklch(0.60 0.005 285)" }}>
-                  من نحن
-                </Link>
-                <Link href="/faq" className="block transition-colors duration-200 hover:text-white" style={{ color: "oklch(0.60 0.005 285)" }}>
-                  الأسئلة الشائعة
-                </Link>
-                <Link href="/terms" className="block transition-colors duration-200 hover:text-white" style={{ color: "oklch(0.60 0.005 285)" }}>
-                  الشروط والأحكام
-                </Link>
-                <Link href="/privacy" className="block transition-colors duration-200 hover:text-white" style={{ color: "oklch(0.60 0.005 285)" }}>
-                  سياسة الخصوصية
-                </Link>
+            <div>
+              <h4 style={{ color: "white", fontWeight: 700, fontSize: "0.95rem", marginBottom: "16px" }}>الدعم</h4>
+              <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+                <Link href="/about" style={{ color: "#9CA3AF", textDecoration: "none", fontSize: "0.85rem" }}>من نحن</Link>
+                <Link href="/faq" style={{ color: "#9CA3AF", textDecoration: "none", fontSize: "0.85rem" }}>الأسئلة الشائعة</Link>
+                <Link href="/terms" style={{ color: "#9CA3AF", textDecoration: "none", fontSize: "0.85rem" }}>الشروط والأحكام</Link>
+                <Link href="/privacy" style={{ color: "#9CA3AF", textDecoration: "none", fontSize: "0.85rem" }}>سياسة الخصوصية</Link>
               </div>
             </div>
 
             {/* Contact */}
-            <div className="space-y-4">
-              <h4 className="font-bold text-base text-white">تواصل معنا</h4>
-              <div className="space-y-3 text-sm">
-                <div className="flex items-center gap-2.5" style={{ color: "oklch(0.60 0.005 285)" }}>
-                  <Mail className="w-4 h-4 flex-shrink-0" />
-                  <span>info@mahfal.sa</span>
-                </div>
-                <div className="flex items-center gap-2.5" style={{ color: "oklch(0.60 0.005 285)" }}>
-                  <Phone className="w-4 h-4 flex-shrink-0" />
-                  <span dir="ltr">+966 50 000 0000</span>
-                </div>
-                <div className="flex items-center gap-2.5" style={{ color: "oklch(0.60 0.005 285)" }}>
-                  <MapPin className="w-4 h-4 flex-shrink-0" />
-                  <span>المملكة العربية السعودية</span>
-                </div>
+            <div>
+              <h4 style={{ color: "white", fontWeight: 700, fontSize: "0.95rem", marginBottom: "16px" }}>تواصل معنا</h4>
+              <div style={{ display: "flex", flexDirection: "column", gap: "10px", fontSize: "0.85rem", color: "#9CA3AF" }}>
+                <span>info@mahfal.sa</span>
+                <span>+966 50 000 0000</span>
               </div>
             </div>
           </div>
 
-          {/* Divider */}
-          <div className="h-px w-full" style={{ background: "oklch(0.25 0.01 285)" }} />
-
           {/* Bottom */}
-          <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
-            <p className="text-sm" style={{ color: "oklch(0.50 0.005 285)" }}>
-              © {new Date().getFullYear()} منصة محفل. جميع الحقوق محفوظة.
-            </p>
-            <p className="text-xs" style={{ color: "oklch(0.40 0.005 285)" }}>
-              مدعوم بنظام نسق
-            </p>
+          <div style={{ borderTop: "1px solid #1F2937", paddingTop: "24px", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "12px" }}>
+            <span style={{ fontSize: "0.8rem", color: "#6B7280" }}>
+              © {new Date().getFullYear()} محفل. جميع الحقوق محفوظة
+            </span>
+            <div style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "0.8rem", color: "#6B7280" }}>
+              <span>مدعوم بنظام</span>
+              <img src="/nasaq-logo-white.png" alt="نسق" style={{ height: "18px", width: "18px", objectFit: "contain", opacity: 0.6 }} />
+              <span>نسق</span>
+            </div>
           </div>
         </div>
       </footer>

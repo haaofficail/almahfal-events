@@ -211,6 +211,8 @@
 
 @layer base {
   * { @apply border-border outline-ring/50; }
+  /* Fix: Ensure images respect their CSS dimensions and never overflow */
+  img { max-width: 100%; height: auto; }
   body {
     @apply bg-background text-foreground antialiased;
     direction: rtl;
