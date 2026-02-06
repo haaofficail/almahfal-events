@@ -133,31 +133,17 @@ export default function PlanCustom() {
     }));
     
     showToast({ type: "success", title: "تم الحفظ", message: "تم حفظ بيانات المناسبة" });
-    navigate("/plan/details");
+    navigate("/mahfal/plan/details");
   };
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA]" dir="rtl">
-      {/* Header */}
-      <header className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-sm border-b border-gray-100">
-        <div className="container">
-          <div className="flex items-center justify-between h-14">
-            <Link href="/mahfal/plan">
-              <button className="flex items-center gap-2 text-sm text-gray-500 hover:text-gray-900 transition-colors">
-                <ArrowRight className="w-4 h-4" />
-                رجوع
-              </button>
-            </Link>
-            <span className="text-sm font-bold text-[var(--mahfal-primary)]">تصميم مخصص</span>
-            <div className="w-16" />
-          </div>
-        </div>
-      </header>
+    <div className="bg-background" dir="rtl">
+      {/* AutoAppShell يتولى Header/Footer */}
 
-      <div className="container pt-20 pb-32 px-5">
+      <div className="container pt-6 pb-32 px-5">
         {/* العنوان */}
         <div className="text-center mb-8">
-          <div className="w-14 h-14 mx-auto mb-3 rounded-xl bg-gradient-to-br from-purple-500 to-indigo-600 flex items-center justify-center shadow-lg">
+          <div className="w-14 h-14 mx-auto mb-3 rounded-xl bg-gradient-to-br from-[var(--mahfal-primary)] to-[#6B102B] flex items-center justify-center shadow-lg shadow-[var(--mahfal-primary)]/20">
             <Sparkles className="w-7 h-7 text-white" />
           </div>
           <h1 className="text-xl font-bold text-gray-900">صمم مناسبتك</h1>

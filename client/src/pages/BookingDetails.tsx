@@ -95,22 +95,6 @@ export default function BookingDetails() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-primary/5 to-background">
       {/* Header */}
-      <header className="bg-primary text-primary-foreground shadow-saudi">
-        <div className="container py-6">
-          <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-3xl font-bold">تفاصيل الحجز</h1>
-              <p className="text-sm opacity-90 mt-1">رقم الحجز: #{booking.id}</p>
-            </div>
-            <Link href="/">
-              <Button variant="ghost" className="text-primary-foreground hover:bg-primary-foreground/10">
-                <ArrowRight className="w-4 h-4 ml-2" />
-                الصفحة الرئيسية
-              </Button>
-            </Link>
-          </div>
-        </div>
-      </header>
 
       <div className="container py-8">
         <div className="max-w-4xl mx-auto space-y-6">

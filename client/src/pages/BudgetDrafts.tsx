@@ -98,7 +98,7 @@ export default function BudgetDrafts() {
 
   if (!user) {
     return (
-      <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center" dir="rtl">
+      <div className="bg-background flex items-center justify-center min-h-[50vh]" dir="rtl">
         <Card className="w-full max-w-md">
           <CardContent className="p-8 text-center">
             <AlertCircle className="w-16 h-16 text-gray-300 mx-auto mb-4" />
@@ -116,23 +116,11 @@ export default function BudgetDrafts() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA]" dir="rtl">
-      {/* Header */}
-      <header className="bg-white sticky top-0 z-50 shadow-sm">
-        <div className="px-5 py-4">
-          <div className="flex items-center justify-between">
-            <Link href="/mahfal/plan">
-              <Button variant="ghost" size="icon">
-                <ArrowRight className="w-5 h-5" />
-              </Button>
-            </Link>
-            <h1 className="text-lg font-bold text-[#1A1A1A]">مسودات الميزانية</h1>
-            <div className="w-10" />
-          </div>
-        </div>
-      </header>
+    <div className="bg-background" dir="rtl">
+      {/* AutoAppShell يتولى Header/Footer */}
 
-      <main className="px-5 py-6 max-w-4xl mx-auto">
+      <main className="container px-5 py-6 max-w-4xl mx-auto">
+        <h1 className="text-xl font-bold text-foreground mb-6 text-center">مسودات الميزانية</h1>
         {/* إحصائيات سريعة */}
         <div className="grid grid-cols-3 gap-4 mb-6">
           <Card>

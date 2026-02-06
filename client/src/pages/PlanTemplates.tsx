@@ -106,7 +106,7 @@ export default function PlanTemplates() {
   // اختيار قالب
   const handleSelectTemplate = (template: EventTemplate) => {
     localStorage.setItem("selectedTemplate", JSON.stringify(template));
-    navigate("/plan/details");
+    navigate("/mahfal/plan/details");
   };
 
   // تنسيق الميزانية
@@ -118,27 +118,15 @@ export default function PlanTemplates() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA]" dir="rtl">
-      {/* Header */}
-      <header className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-sm border-b border-gray-100">
-        <div className="container">
-          <div className="flex items-center justify-between h-14">
-            <Link href="/mahfal/plan">
-              <button className="flex items-center gap-2 text-sm text-gray-500 hover:text-gray-900 transition-colors">
-                <ArrowRight className="w-4 h-4" />
-                رجوع
-              </button>
-            </Link>
-            <div className="text-center">
-              <span className="text-sm font-bold text-[var(--mahfal-primary)]">القوالب الجاهزة</span>
-              <span className="text-xs text-gray-400 block">{templateStats.total} قالب</span>
-            </div>
-            <div className="w-16" />
-          </div>
-        </div>
-      </header>
+    <div className="bg-background" dir="rtl">
+      {/* AutoAppShell يتولى Header/Footer */}
 
-      <div className="container pt-20 pb-12 px-5">
+      <div className="container pt-6 pb-12 px-5">
+        {/* عنوان الصفحة */}
+        <div className="text-center mb-6">
+          <h1 className="text-xl font-bold text-foreground">القوالب الجاهزة</h1>
+          <p className="text-sm text-muted-foreground mt-1">{templateStats.total} قالب احترافي جاهز</p>
+        </div>
         {/* البحث */}
         <div className="relative mb-6">
           <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
@@ -184,7 +172,7 @@ export default function PlanTemplates() {
             ) : (
               <div className="text-center py-8 text-gray-400">
                 <p>لم يتم العثور على نتائج</p>
-                <Link href="/plan/custom">
+                <Link href="/mahfal/plan/custom">
                   <button className="mt-3 text-[var(--mahfal-primary)] text-sm underline">
                     صمم مناسبتك بنفسك
                   </button>
@@ -290,7 +278,7 @@ export default function PlanTemplates() {
                   <p className="font-bold text-gray-700">لم تجد ما تبحث عنه؟</p>
                   <p className="text-xs text-gray-500">صمم مناسبتك بنفسك من الصفر</p>
                 </div>
-                <Link href="/plan/custom">
+                <Link href="/mahfal/plan/custom">
                   <button className="px-4 py-2 rounded-lg bg-[var(--mahfal-primary)] text-white text-sm font-medium hover:bg-[#6B0F2B] transition-colors">
                     تصميم مخصص
                   </button>

@@ -3,11 +3,12 @@ import { Link, useLocation } from "wouter";
 import { trpc } from "@/lib/trpc";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 import { 
   Plus, Calendar, ChevronLeft, Sparkles, CheckCircle2,
-  Home, ShoppingBag, User, Bell, Trash2, Clock, PartyPopper,
+  ShoppingBag, Trash2, Clock, PartyPopper,
   AlertCircle, MoreVertical, Globe, Users, DollarSign, 
-  ListChecks, Store, Timer, Target, TrendingUp, ClipboardList
+  ListChecks, Store, Timer, Target, TrendingUp, ClipboardList, Loader2
 } from "lucide-react";
 import { toArabicNumber, formatTaskCountArabic } from "@/lib/arabicNumbers";
 import {
@@ -26,10 +27,10 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { toast } from "sonner";
 
-// دالة لتحديد لون الإنجاز - عنابي + ذهبي
+// دالة لتحديد لون الإنجاز
 function getProgressColor(progress: number) {
-  if (progress < 33) return { bg: "bg-amber-50", fill: "bg-amber-300", text: "text-amber-600" };
-  if (progress < 67) return { bg: "bg-yellow-50", fill: "bg-yellow-400", text: "text-yellow-600" };
+  if (progress < 33) return { bg: "bg-amber-50", fill: "bg-amber-400", text: "text-amber-600" };
+  if (progress < 67) return { bg: "bg-[var(--mahfal-gold)]/10", fill: "bg-[var(--mahfal-gold)]", text: "text-[var(--mahfal-gold)]" };
   return { bg: "bg-green-50", fill: "bg-green-500", text: "text-green-600" };
 }
 
@@ -37,7 +38,6 @@ export default function ClientDashboard() {
   const [, navigate] = useLocation();
   const { user, loading: authLoading, isAuthenticated } = useAuth();
   
-  // التحقق من تسجيل الدخول - توجيه لبوابة محفل مباشرة
   useEffect(() => {
     if (!authLoading && !isAuthenticated) {
       navigate("/auth/login");
@@ -45,7 +45,7 @@ export default function ClientDashboard() {
   }, [authLoading, isAuthenticated, navigate]);
   
   const { data: eventsData, isLoading, refetch } = trpc.events.getMyEvents.useQuery(undefined, {
-    enabled: isAuthenticated, // فقط إذا كان المستخدم مسجل دخول
+    enabled: isAuthenticated,
   });
   const events = eventsData?.events || [];
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
@@ -77,10 +77,10 @@ export default function ClientDashboard() {
     }
   };
 
-  // تقسيم المناسبات إلى قادمة ومنتهية
+  // تقسيم المناسبات
   const now = new Date();
   const upcomingEvents = events.filter((event: any) => {
-    if (!event.eventDate) return true; // المناسبات بدون تاريخ تعتبر قادمة
+    if (!event.eventDate) return true;
     return new Date(event.eventDate) >= now;
   }) || [];
   
@@ -91,206 +91,91 @@ export default function ClientDashboard() {
 
   const displayedEvents = activeTab === "upcoming" ? upcomingEvents : pastEvents;
 
-  // عرض التحميل أثناء التحقق من المصادقة أو تحميل البيانات
   if (authLoading || isLoading || !isAuthenticated) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-rose-50 via-white to-amber-50 flex items-center justify-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[var(--mahfal-primary)]"></div>
+      <div className="bg-background flex items-center justify-center min-h-[60vh]">
+        <div className="text-center space-y-3">
+          <Loader2 className="w-8 h-8 animate-spin mx-auto text-[var(--mahfal-primary)]" />
+          <p className="text-sm text-muted-foreground">جاري التحميل...</p>
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-rose-50 via-white to-amber-50" dir="rtl">
-      {/* Header العلوي الفاخر - عنابي + ذهبي */}
-      <header className="bg-white/80 backdrop-blur-md sticky top-0 z-50 shadow-sm border-b border-[var(--mahfal-primary)]/10">
-        <div className="px-5 py-4">
-          <div className="flex items-center justify-between">
-            {/* الشعار */}
-            <Link href="/">
-              <img 
-                src="/logo.png" 
-                alt="محفل®" 
-                className="h-10 w-auto"
-              />
-            </Link>
-            
-            {/* عنوان الصفحة */}
-            <h1 className="font-bold text-xl bg-gradient-to-r from-[var(--mahfal-primary)] to-[var(--mahfal-gold)] bg-clip-text text-transparent">
+    <div className="bg-background" dir="rtl">
+      {/* AutoAppShell يتولى Header/Footer — لا نضيف header هنا */}
+
+      <div className="container py-6 px-4">
+        {/* عنوان الصفحة + زر إنشاء */}
+        <div className="flex items-center justify-between mb-5">
+          <div>
+            <h1 className="text-xl font-bold text-foreground flex items-center gap-2">
               مناسباتي
+              <Sparkles className="w-5 h-5 text-[var(--mahfal-gold)]" />
             </h1>
-            
-            {/* الإشعارات */}
-            <Link href="/notifications">
-              <div className="relative">
-                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[var(--mahfal-primary)]/10 to-[var(--mahfal-gold)]/10 flex items-center justify-center hover:scale-110 transition-transform">
-                  <Bell className="w-5 h-5 text-[var(--mahfal-primary)]" />
-                </div>
-                <span className="absolute -top-1 -right-1 w-5 h-5 bg-gradient-to-r from-[var(--mahfal-primary)] to-[var(--mahfal-gold)] rounded-full text-white text-xs flex items-center justify-center font-bold shadow-lg">
-                  ٥
-                </span>
-              </div>
-            </Link>
+            <p className="text-sm text-muted-foreground mt-0.5">إدارة ومتابعة جميع مناسباتك</p>
           </div>
+          <Link href="/mahfal/plan">
+            <Button className="gap-1.5 bg-[var(--mahfal-primary)] hover:bg-[var(--mahfal-primary-dark)] text-white shadow-sm">
+              <Plus className="w-4 h-4" />
+              مناسبة جديدة
+            </Button>
+          </Link>
         </div>
-        
-        {/* التنقل العلوي بدوائر */}
-        <div className="px-5 pb-4">
-          <div className="flex items-center justify-center gap-4">
-            <Link href="/">
-              <div className="flex flex-col items-center gap-1.5 group">
-                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-gray-100 to-gray-50 flex items-center justify-center group-hover:from-[var(--mahfal-primary)]/10 group-hover:to-[var(--mahfal-gold)]/10 transition-all">
-                  <Home className="w-5 h-5 text-gray-600 group-hover:text-[var(--mahfal-primary)]" />
-                </div>
-                <span className="text-xs text-gray-600 group-hover:text-[var(--mahfal-primary)]">الرئيسية</span>
-              </div>
-            </Link>
-            
-            <Link href="/souq">
-              <div className="flex flex-col items-center gap-1.5 group">
-                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-gray-100 to-gray-50 flex items-center justify-center group-hover:from-[var(--mahfal-primary)]/10 group-hover:to-[var(--mahfal-gold)]/10 transition-all">
-                  <ShoppingBag className="w-5 h-5 text-gray-600 group-hover:text-[var(--mahfal-primary)]" />
-                </div>
-                <span className="text-xs text-gray-600 group-hover:text-[var(--mahfal-primary)]">السوق</span>
-              </div>
-            </Link>
-            
-            {/* زر إضافة مناسبة */}
-            <Link href="/mahfal/plan">
-              <div className="flex flex-col items-center gap-1.5">
-                <div className="w-14 h-14 rounded-full bg-gradient-to-r from-[var(--mahfal-primary)] to-[var(--mahfal-gold)] flex items-center justify-center shadow-lg shadow-[var(--mahfal-primary)]/30 hover:shadow-[var(--mahfal-primary)]/50 hover:scale-105 transition-all">
-                  <Plus className="w-7 h-7 text-white" />
-                </div>
-                <span className="text-xs bg-gradient-to-r from-[var(--mahfal-primary)] to-[var(--mahfal-gold)] bg-clip-text text-transparent font-medium">جديد</span>
-              </div>
-            </Link>
-            
-            <div className="flex flex-col items-center gap-1.5">
-              <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[var(--mahfal-primary)]/10 to-[var(--mahfal-gold)]/10 flex items-center justify-center">
-                <Sparkles className="w-5 h-5 text-[var(--mahfal-primary)]" />
-              </div>
-              <span className="text-xs bg-gradient-to-r from-[var(--mahfal-primary)] to-[var(--mahfal-gold)] bg-clip-text text-transparent font-medium">مناسباتي</span>
-            </div>
-            
-            <Link href="/dashboard">
-              <div className="flex flex-col items-center gap-1.5 group">
-                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-gray-100 to-gray-50 flex items-center justify-center group-hover:from-[var(--mahfal-primary)]/10 group-hover:to-[var(--mahfal-gold)]/10 transition-all">
-                  <User className="w-5 h-5 text-gray-600 group-hover:text-[var(--mahfal-primary)]" />
-                </div>
-                <span className="text-xs text-gray-600 group-hover:text-[var(--mahfal-primary)]">حسابي</span>
-              </div>
-            </Link>
-          </div>
-        </div>
-      </header>
 
-      <div className="px-5 py-6">
-        {/* زر إنشاء مناسبة جديدة */}
-        <Link href="/mahfal/plan">
-          <Button className="w-full py-6 mb-6 rounded-2xl text-lg gap-2 bg-gradient-to-r from-[var(--mahfal-primary)] to-[var(--mahfal-gold)] hover:from-[var(--mahfal-primary)]/90 hover:to-[var(--mahfal-gold)]/90 shadow-lg shadow-[var(--mahfal-primary)]/20 hover:shadow-[var(--mahfal-primary)]/40 transition-all" size="lg">
-            <Plus className="w-5 h-5" />
-            مناسبة جديدة
-          </Button>
-        </Link>
-
-        {/* الخصائص والاختصارات السريعة */}
+        {/* الاختصارات السريعة */}
         {events && events.length > 0 && (
-          <div className="mb-6">
-            <h2 className="text-sm font-semibold text-gray-700 mb-3 flex items-center gap-2">
-              <Target className="w-4 h-4 text-[var(--mahfal-primary)]" />
-              الخصائص والاختصارات
+          <div className="mb-5">
+            <h2 className="text-xs font-semibold text-muted-foreground mb-2.5 flex items-center gap-1.5">
+              <Target className="w-3.5 h-3.5 text-[var(--mahfal-primary)]" />
+              الاختصارات
             </h2>
-            <div className="grid grid-cols-3 gap-3">
-              {/* صفحة الويب */}
-              <button onClick={() => navigate(`/mahfal/events/${(upcomingEvents[0] || events[0])?.id}/website`)} className="bg-white rounded-xl p-4 shadow-sm hover:shadow-md transition-all group">
-                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[var(--mahfal-primary)]/10 to-[var(--mahfal-gold)]/10 flex items-center justify-center mx-auto mb-2 group-hover:scale-110 transition-transform">
-                  <Globe className="w-6 h-6 text-[var(--mahfal-primary)]" />
-                </div>
-                <p className="text-xs font-medium text-gray-700">صفحة الويب</p>
-              </button>
-
-              {/* المدعوين */}
-              <button onClick={() => navigate(`/mahfal/events/${(upcomingEvents[0] || events[0])?.id}/guests`)} className="bg-white rounded-xl p-4 shadow-sm hover:shadow-md transition-all group">
-                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[var(--mahfal-gold)]/10 to-[var(--mahfal-primary)]/10 flex items-center justify-center mx-auto mb-2 group-hover:scale-110 transition-transform">
-                  <Users className="w-6 h-6 text-[var(--mahfal-gold)]" />
-                </div>
-                <p className="text-xs font-medium text-gray-700">المدعوين</p>
-              </button>
-
-              {/* الميزانية */}
-              <button onClick={() => navigate(`/mahfal/events/${(upcomingEvents[0] || events[0])?.id}/budget`)} className="bg-white rounded-xl p-4 shadow-sm hover:shadow-md transition-all group">
-                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-green-100 to-emerald-100 flex items-center justify-center mx-auto mb-2 group-hover:scale-110 transition-transform">
-                  <DollarSign className="w-6 h-6 text-green-600" />
-                </div>
-                <p className="text-xs font-medium text-gray-700">الميزانية</p>
-              </button>
-
-              {/* الجدول الزمني */}
-              <button onClick={() => navigate(`/mahfal/events/${(upcomingEvents[0] || events[0])?.id}/timeline`)} className="bg-white rounded-xl p-4 shadow-sm hover:shadow-md transition-all group">
-                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-orange-100 to-amber-100 flex items-center justify-center mx-auto mb-2 group-hover:scale-110 transition-transform">
-                  <Clock className="w-6 h-6 text-orange-600" />
-                </div>
-                <p className="text-xs font-medium text-gray-700">الجدول الزمني</p>
-              </button>
-
-              {/* المهام */}
-              <button onClick={() => navigate(`/mahfal/events/${(upcomingEvents[0] || events[0])?.id}/tasks`)} className="bg-white rounded-xl p-4 shadow-sm hover:shadow-md transition-all group">
-                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[var(--mahfal-primary)]/10 to-pink-100 flex items-center justify-center mx-auto mb-2 group-hover:scale-110 transition-transform">
-                  <ListChecks className="w-6 h-6 text-[var(--mahfal-primary)]" />
-                </div>
-                <p className="text-xs font-medium text-gray-700">المهام</p>
-              </button>
-
-              {/* الموردين */}
-              <button onClick={() => navigate(`/mahfal/events/${(upcomingEvents[0] || events[0])?.id}/vendors`)} className="bg-white rounded-xl p-4 shadow-sm hover:shadow-md transition-all group">
-                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-indigo-100 to-[var(--mahfal-gold)]/10 flex items-center justify-center mx-auto mb-2 group-hover:scale-110 transition-transform">
-                  <Store className="w-6 h-6 text-indigo-600" />
-                </div>
-                <p className="text-xs font-medium text-gray-700">الموردين</p>
-              </button>
-
-              {/* مهامي المسندة */}
-              <button onClick={() => navigate('/mahfal/my-tasks')} className="bg-white rounded-xl p-4 shadow-sm hover:shadow-md transition-all group relative">
-                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-teal-100 to-cyan-100 flex items-center justify-center mx-auto mb-2 group-hover:scale-110 transition-transform">
-                  <ClipboardList className="w-6 h-6 text-teal-600" />
-                </div>
-                <p className="text-xs font-medium text-gray-700">مهامي</p>
-              </button>
-
-              {/* فريق التنظيم */}
-              <button onClick={() => navigate(`/mahfal/events/${(upcomingEvents[0] || events[0])?.id}/members`)} className="bg-white rounded-xl p-4 shadow-sm hover:shadow-md transition-all group">
-                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-violet-100 to-purple-100 flex items-center justify-center mx-auto mb-2 group-hover:scale-110 transition-transform">
-                  <Users className="w-6 h-6 text-violet-600" />
-                </div>
-                <p className="text-xs font-medium text-gray-700">فريق التنظيم</p>
-              </button>
+            <div className="grid grid-cols-4 md:grid-cols-8 gap-2">
+              {[
+                { icon: Globe, label: "صفحة الويب", color: "text-[var(--mahfal-primary)]", bg: "bg-[var(--mahfal-primary)]/5", path: `/mahfal/events/${(upcomingEvents[0] || events[0])?.id}/website` },
+                { icon: Users, label: "المدعوين", color: "text-[var(--mahfal-gold)]", bg: "bg-[var(--mahfal-gold)]/5", path: `/mahfal/events/${(upcomingEvents[0] || events[0])?.id}/guests` },
+                { icon: DollarSign, label: "الميزانية", color: "text-green-600", bg: "bg-green-50", path: `/mahfal/events/${(upcomingEvents[0] || events[0])?.id}/budget` },
+                { icon: Clock, label: "الجدول", color: "text-amber-600", bg: "bg-amber-50", path: `/mahfal/events/${(upcomingEvents[0] || events[0])?.id}/timeline` },
+                { icon: ListChecks, label: "المهام", color: "text-[var(--mahfal-primary)]", bg: "bg-[var(--mahfal-primary)]/5", path: `/mahfal/events/${(upcomingEvents[0] || events[0])?.id}/tasks` },
+                { icon: Store, label: "الموردين", color: "text-indigo-600", bg: "bg-indigo-50", path: `/mahfal/events/${(upcomingEvents[0] || events[0])?.id}/vendors` },
+                { icon: ClipboardList, label: "مهامي", color: "text-teal-600", bg: "bg-teal-50", path: '/mahfal/my-tasks' },
+                { icon: Users, label: "فريق التنظيم", color: "text-violet-600", bg: "bg-violet-50", path: `/mahfal/events/${(upcomingEvents[0] || events[0])?.id}/members` },
+              ].map((item, i) => (
+                <button key={i} onClick={() => navigate(item.path)} className="bg-card rounded-xl p-3 border border-border hover:border-[var(--mahfal-primary)]/20 hover:shadow-sm transition-all group text-center">
+                  <div className={`w-9 h-9 rounded-lg ${item.bg} flex items-center justify-center mx-auto mb-1.5 group-hover:scale-105 transition-transform`}>
+                    <item.icon className={`w-4.5 h-4.5 ${item.color}`} />
+                  </div>
+                  <p className="text-[10px] font-medium text-muted-foreground group-hover:text-foreground">{item.label}</p>
+                </button>
+              ))}
             </div>
           </div>
         )}
 
         {/* تبويبات التقسيم */}
         {events && events.length > 0 && (
-          <div className="flex gap-2 mb-6 bg-white rounded-2xl p-1.5 shadow-sm">
+          <div className="flex gap-1.5 mb-4 bg-muted rounded-xl p-1 border border-border">
             <button
               onClick={() => setActiveTab("upcoming")}
-              className={`flex-1 py-3 px-4 rounded-xl text-sm font-medium transition-all flex items-center justify-center gap-2 ${
+              className={`flex-1 py-2.5 px-3 rounded-lg text-sm font-medium transition-all flex items-center justify-center gap-1.5 ${
                 activeTab === "upcoming"
-                  ? "bg-gradient-to-r from-[var(--mahfal-primary)] to-[var(--mahfal-gold)] text-white shadow-md"
-                  : "text-gray-600 hover:bg-gray-50"
+                  ? "bg-[var(--mahfal-primary)] text-white shadow-sm"
+                  : "text-muted-foreground hover:text-foreground"
               }`}
             >
-              <Clock className="w-4 h-4" />
+              <Clock className="w-3.5 h-3.5" />
               القادمة ({toArabicNumber(upcomingEvents.length)})
             </button>
             <button
               onClick={() => setActiveTab("past")}
-              className={`flex-1 py-3 px-4 rounded-xl text-sm font-medium transition-all flex items-center justify-center gap-2 ${
+              className={`flex-1 py-2.5 px-3 rounded-lg text-sm font-medium transition-all flex items-center justify-center gap-1.5 ${
                 activeTab === "past"
-                  ? "bg-gradient-to-r from-[var(--mahfal-primary)] to-[var(--mahfal-gold)] text-white shadow-md"
-                  : "text-gray-600 hover:bg-gray-50"
+                  ? "bg-[var(--mahfal-primary)] text-white shadow-sm"
+                  : "text-muted-foreground hover:text-foreground"
               }`}
             >
-              <PartyPopper className="w-4 h-4" />
+              <PartyPopper className="w-3.5 h-3.5" />
               المنتهية ({toArabicNumber(pastEvents.length)})
             </button>
           </div>
@@ -298,49 +183,49 @@ export default function ClientDashboard() {
 
         {/* قائمة المناسبات */}
         {!events || events.length === 0 ? (
-          <div className="text-center py-16">
-            <div className="w-24 h-24 bg-gradient-to-br from-[var(--mahfal-primary)]/10 to-[var(--mahfal-gold)]/10 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg">
-              <Sparkles className="w-12 h-12 text-[var(--mahfal-primary)]" />
-            </div>
-            <h2 className="text-xl font-bold mb-2 bg-gradient-to-r from-[var(--mahfal-primary)] to-[var(--mahfal-gold)] bg-clip-text text-transparent">
-              لا توجد مناسبات بعد
-            </h2>
-            <p className="text-gray-600 mb-2">
-              ابدأ بإنشاء مناسبتك الأولى واستمتع بتجربة تخطيط سهلة ومنظمة
-            </p>
-            <p className="text-xs text-gray-500 mb-6">
-              يمكنك إنشاء مناسبات متعددة مثل حفلات الزفاف، أعياد الميلاد، والمناسبات العائلية
-            </p>
-            <Link href="/mahfal/plan">
-              <Button size="lg" className="bg-gradient-to-r from-[var(--mahfal-primary)] to-[var(--mahfal-gold)] hover:from-[var(--mahfal-primary)]/90 hover:to-[var(--mahfal-gold)]/90 shadow-lg shadow-[var(--mahfal-primary)]/20">
-                <Plus className="w-4 h-4 ml-2" />
-                إنشاء مناسبة
-              </Button>
-            </Link>
-          </div>
+          <Card className="border-border">
+            <CardContent className="p-10 text-center">
+              <div className="w-16 h-16 bg-[var(--mahfal-primary)]/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                <Sparkles className="w-8 h-8 text-[var(--mahfal-primary)]" />
+              </div>
+              <h2 className="text-lg font-bold text-foreground mb-1">لا توجد مناسبات بعد</h2>
+              <p className="text-sm text-muted-foreground mb-1">ابدأ بإنشاء مناسبتك الأولى</p>
+              <p className="text-xs text-muted-foreground mb-5">
+                حفلات زفاف، أعياد ميلاد، مناسبات عائلية والمزيد
+              </p>
+              <Link href="/mahfal/plan">
+                <Button className="bg-[var(--mahfal-primary)] hover:bg-[var(--mahfal-primary-dark)] text-white gap-1.5">
+                  <Plus className="w-4 h-4" />
+                  إنشاء مناسبة
+                </Button>
+              </Link>
+            </CardContent>
+          </Card>
         ) : displayedEvents.length === 0 ? (
-          <div className="text-center py-12">
-            <div className="w-20 h-20 bg-gradient-to-br from-[var(--mahfal-primary)]/10 to-[var(--mahfal-gold)]/10 rounded-full flex items-center justify-center mx-auto mb-4 shadow-md">
-              {activeTab === "upcoming" ? (
-                <Clock className="w-10 h-10 text-[var(--mahfal-primary)]" />
-              ) : (
-                <PartyPopper className="w-10 h-10 text-[var(--mahfal-gold)]" />
-              )}
-            </div>
-            <h3 className="text-lg font-bold mb-2 text-gray-800">
-              {activeTab === "upcoming" ? "لا توجد مناسبات قادمة" : "لا توجد مناسبات منتهية"}
-            </h3>
-            <p className="text-sm text-gray-600">
-              {activeTab === "upcoming" 
-                ? "أنشئ مناسبة جديدة للبدء في التخطيط"
-                : "ستظهر هنا المناسبات التي انتهى موعدها"
-              }
-            </p>
-          </div>
+          <Card className="border-border">
+            <CardContent className="p-8 text-center">
+              <div className="w-14 h-14 bg-muted rounded-2xl flex items-center justify-center mx-auto mb-3">
+                {activeTab === "upcoming" ? (
+                  <Clock className="w-7 h-7 text-[var(--mahfal-primary)]" />
+                ) : (
+                  <PartyPopper className="w-7 h-7 text-[var(--mahfal-gold)]" />
+                )}
+              </div>
+              <h3 className="text-base font-bold text-foreground mb-1">
+                {activeTab === "upcoming" ? "لا توجد مناسبات قادمة" : "لا توجد مناسبات منتهية"}
+              </h3>
+              <p className="text-sm text-muted-foreground">
+                {activeTab === "upcoming" 
+                  ? "أنشئ مناسبة جديدة للبدء في التخطيط"
+                  : "ستظهر هنا المناسبات التي انتهى موعدها"
+                }
+              </p>
+            </CardContent>
+          </Card>
         ) : (
-          <div className="space-y-4">
-            <p className="text-xs text-gray-500 mb-2 flex items-center gap-2">
-              <TrendingUp className="w-4 h-4 text-[var(--mahfal-primary)]" />
+          <div className="space-y-3">
+            <p className="text-xs text-muted-foreground flex items-center gap-1.5">
+              <TrendingUp className="w-3.5 h-3.5 text-[var(--mahfal-primary)]" />
               {activeTab === "upcoming" 
                 ? `لديك ${toArabicNumber(upcomingEvents.length)} مناسبة قادمة`
                 : `لديك ${toArabicNumber(pastEvents.length)} مناسبة منتهية`
@@ -348,13 +233,11 @@ export default function ClientDashboard() {
             </p>
             
             {displayedEvents.map((event: any) => {
-              // حساب نسبة الإنجاز
               const totalTasks = event.stats?.totalTasks || 0;
               const completedTasks = event.stats?.completedTasks || 0;
               const progress = event.stats?.progressPercent || 0;
               const colors = getProgressColor(progress);
               
-              // حساب الأيام المتبقية
               const daysLeft = event.eventDate 
                 ? Math.ceil((new Date(event.eventDate).getTime() - Date.now()) / (1000 * 60 * 60 * 24))
                 : null;
@@ -364,112 +247,99 @@ export default function ClientDashboard() {
               return (
                 <div key={event.id} className="relative">
                   <Link href={`/mahfal/events/${event.id}`}>
-                    <div className={`bg-white rounded-2xl p-5 shadow-sm hover:shadow-lg transition-all cursor-pointer group border border-[var(--mahfal-primary)]/10 ${isPast ? 'opacity-75' : ''}`}>
-                      <div className="flex items-center justify-between mb-4">
-                        <div className="flex items-center gap-4">
-                          {/* دائرة التقدم */}
-                          <div className={`
-                            w-14 h-14 rounded-full flex items-center justify-center
-                            ${colors.bg} shadow-md
-                          `}>
-                            {progress === 100 ? (
-                              <CheckCircle2 className="w-7 h-7 text-green-600" />
-                            ) : (
-                              <span className={`text-lg font-bold ${colors.text}`}>{toArabicNumber(progress)}٪</span>
-                            )}
-                          </div>
-                          
-                          {/* اسم المناسبة */}
-                          <div>
-                            <h3 className="font-bold text-lg text-gray-800">{event.name}</h3>
-                            <p className="text-sm text-gray-600">
-                              {formatTaskCountArabic(completedTasks, totalTasks)} مكتملة
-                            </p>
-                          </div>
-                        </div>
-
-                        {/* الأيام المتبقية مع Timer والقائمة */}
-                        <div className="flex items-center gap-3">
-                          {daysLeft !== null && (
-                            <div className="text-left">
-                              {daysLeft > 0 ? (
-                                <>
-                                  <div className="flex items-center gap-1 mb-1">
-                                    <Timer className="w-4 h-4 text-[var(--mahfal-primary)]" />
-                                    <p className="text-xl font-bold bg-gradient-to-r from-[var(--mahfal-primary)] to-[var(--mahfal-gold)] bg-clip-text text-transparent">
-                                      {toArabicNumber(daysLeft)}
-                                    </p>
-                                  </div>
-                                  <p className="text-xs text-gray-500">يوم متبقي</p>
-                                </>
-                              ) : daysLeft === 0 ? (
-                                <>
-                                  <p className="text-lg font-bold bg-gradient-to-r from-[var(--mahfal-primary)] to-[var(--mahfal-gold)] bg-clip-text text-transparent">اليوم!</p>
-                                  <p className="text-xs text-gray-500">موعد المناسبة</p>
-                                </>
+                    <Card className={`border-border hover:border-[var(--mahfal-primary)]/20 hover:shadow-md transition-all cursor-pointer group ${isPast ? 'opacity-70' : ''}`}>
+                      <CardContent className="p-4">
+                        <div className="flex items-center justify-between mb-3">
+                          <div className="flex items-center gap-3">
+                            {/* دائرة التقدم */}
+                            <div className={`w-11 h-11 rounded-xl flex items-center justify-center ${colors.bg}`}>
+                              {progress === 100 ? (
+                                <CheckCircle2 className="w-5 h-5 text-green-600" />
                               ) : (
-                                <>
-                                  <p className="text-lg font-bold text-gray-400">انتهت</p>
-                                  <p className="text-xs text-gray-500">منذ {toArabicNumber(Math.abs(daysLeft))} يوم</p>
-                                </>
+                                <span className={`text-sm font-bold ${colors.text}`}>{toArabicNumber(progress)}%</span>
                               )}
                             </div>
-                          )}
-                          
-                          {/* قائمة الخيارات */}
-                          <DropdownMenu>
-                            <DropdownMenuTrigger asChild onClick={(e) => e.preventDefault()}>
-                              <button className="w-8 h-8 rounded-full hover:bg-[var(--mahfal-primary)]/5 flex items-center justify-center transition-colors">
-                                <MoreVertical className="w-5 h-5 text-gray-400" />
-                              </button>
-                            </DropdownMenuTrigger>
-                            <DropdownMenuContent align="end" className="w-40">
-                              <DropdownMenuItem 
-                                className="text-red-600 focus:text-red-600 focus:bg-red-50 gap-2"
-                                onClick={(e) => handleDeleteClick(e, { id: event.id, name: event.name })}
-                              >
-                                <Trash2 className="w-4 h-4" />
-                                حذف المناسبة
-                              </DropdownMenuItem>
-                            </DropdownMenuContent>
-                          </DropdownMenu>
-                          
-                          <ChevronLeft className="w-5 h-5 text-gray-300 group-hover:text-[var(--mahfal-primary)] transition-colors" />
-                        </div>
-                      </div>
+                            
+                            <div>
+                              <h3 className="font-bold text-base text-foreground">{event.name}</h3>
+                              <p className="text-xs text-muted-foreground">
+                                {formatTaskCountArabic(completedTasks, totalTasks)} مكتملة
+                              </p>
+                            </div>
+                          </div>
 
-                      {/* شريط التقدم */}
-                      <div className={`h-2 rounded-full ${colors.bg} overflow-hidden`}>
-                        <div 
-                          className={`h-full rounded-full ${colors.fill} transition-all duration-500`}
-                          style={{ width: `${progress}%` }}
-                        />
-                      </div>
-
-                      {/* التاريخ */}
-                      {event.eventDate && (
-                        <div className="flex items-center gap-2 mt-3 text-sm text-gray-600">
-                          <Calendar className="w-4 h-4 text-[var(--mahfal-primary)]" />
-                          <span>موعد المناسبة: </span>
-                          {new Date(event.eventDate).toLocaleDateString("ar-SA", {
-                            weekday: "long",
-                            year: "numeric",
-                            month: "long",
-                            day: "numeric"
-                          })}
+                          <div className="flex items-center gap-2">
+                            {daysLeft !== null && (
+                              <div className="text-left">
+                                {daysLeft > 0 ? (
+                                  <>
+                                    <div className="flex items-center gap-1">
+                                      <Timer className="w-3.5 h-3.5 text-[var(--mahfal-primary)]" />
+                                      <p className="text-base font-bold text-[var(--mahfal-primary)]">
+                                        {toArabicNumber(daysLeft)}
+                                      </p>
+                                    </div>
+                                    <p className="text-[10px] text-muted-foreground">يوم متبقي</p>
+                                  </>
+                                ) : daysLeft === 0 ? (
+                                  <>
+                                    <p className="text-sm font-bold text-[var(--mahfal-primary)]">اليوم!</p>
+                                    <p className="text-[10px] text-muted-foreground">موعد المناسبة</p>
+                                  </>
+                                ) : (
+                                  <>
+                                    <p className="text-sm font-bold text-muted-foreground">انتهت</p>
+                                    <p className="text-[10px] text-muted-foreground">منذ {toArabicNumber(Math.abs(daysLeft))} يوم</p>
+                                  </>
+                                )}
+                              </div>
+                            )}
+                            
+                            <DropdownMenu>
+                              <DropdownMenuTrigger asChild onClick={(e) => e.preventDefault()}>
+                                <button className="w-7 h-7 rounded-lg hover:bg-muted flex items-center justify-center transition-colors">
+                                  <MoreVertical className="w-4 h-4 text-muted-foreground" />
+                                </button>
+                              </DropdownMenuTrigger>
+                              <DropdownMenuContent align="end" className="w-36">
+                                <DropdownMenuItem 
+                                  className="text-destructive focus:text-destructive focus:bg-destructive/5 gap-2 text-xs"
+                                  onClick={(e) => handleDeleteClick(e, { id: event.id, name: event.name })}
+                                >
+                                  <Trash2 className="w-3.5 h-3.5" />
+                                  حذف المناسبة
+                                </DropdownMenuItem>
+                              </DropdownMenuContent>
+                            </DropdownMenu>
+                            
+                            <ChevronLeft className="w-4 h-4 text-muted-foreground group-hover:text-[var(--mahfal-primary)] transition-colors" />
+                          </div>
                         </div>
-                      )}
-                      
-                      {/* نص توضيحي للحالة */}
-                      <p className="text-xs text-gray-500 mt-2">
-                        {isPast && "مناسبة منتهية - يمكنك مراجعة التفاصيل"}
-                        {!isPast && progress === 0 && "لم تبدأ بعد - اضغط للبدء في إنجاز المهام"}
-                        {!isPast && progress > 0 && progress < 33 && "في البداية - استمر في إنجاز المهام"}
-                        {!isPast && progress >= 33 && progress < 67 && "تقدم جيد - أنت في المسار الصحيح"}
-                        {!isPast && progress >= 67 && progress < 100 && "قاربت على الانتهاء - أحسنت!"}
-                        {!isPast && progress === 100 && "مكتملة - تهانينا على إنجاز جميع المهام!"}
-                      </p>
-                    </div>
+
+                        {/* شريط التقدم */}
+                        <div className={`h-1.5 rounded-full bg-muted overflow-hidden`}>
+                          <div 
+                            className={`h-full rounded-full ${colors.fill} transition-all duration-500`}
+                            style={{ width: `${progress}%` }}
+                          />
+                        </div>
+
+                        {/* التاريخ */}
+                        {event.eventDate && (
+                          <div className="flex items-center gap-1.5 mt-2.5 text-xs text-muted-foreground">
+                            <Calendar className="w-3.5 h-3.5 text-[var(--mahfal-primary)]" />
+                            <span>
+                              {new Date(event.eventDate).toLocaleDateString("ar-SA", {
+                                weekday: "long",
+                                year: "numeric",
+                                month: "long",
+                                day: "numeric"
+                              })}
+                            </span>
+                          </div>
+                        )}
+                      </CardContent>
+                    </Card>
                   </Link>
                 </div>
               );
@@ -482,7 +352,7 @@ export default function ClientDashboard() {
       <Dialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
         <DialogContent className="sm:max-w-md" dir="rtl">
           <DialogHeader>
-            <DialogTitle className="flex items-center gap-2 text-red-600">
+            <DialogTitle className="flex items-center gap-2 text-destructive">
               <AlertCircle className="w-5 h-5" />
               تأكيد حذف المناسبة
             </DialogTitle>
@@ -491,10 +361,7 @@ export default function ClientDashboard() {
             </DialogDescription>
           </DialogHeader>
           <DialogFooter className="gap-2">
-            <Button
-              variant="outline"
-              onClick={() => setDeleteDialogOpen(false)}
-            >
+            <Button variant="outline" onClick={() => setDeleteDialogOpen(false)}>
               إلغاء
             </Button>
             <Button

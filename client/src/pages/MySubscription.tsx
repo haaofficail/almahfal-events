@@ -129,23 +129,7 @@ export default function MySubscription() {
   // تم نقل حساب الوقت المتبقي لأعلى المكون
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100" dir="rtl">
-      {/* Header */}
-      <div className="bg-white border-b sticky top-0 z-10">
-        <div className="container py-4">
-          <div className="flex items-center gap-4">
-            <Link href="/">
-              <Button variant="ghost" size="icon">
-                <ArrowLeft className="w-5 h-5" />
-              </Button>
-            </Link>
-            <div>
-              <h1 className="text-xl font-bold">اشتراكي</h1>
-              <p className="text-sm text-gray-500">إدارة اشتراكك وعرض المدفوعات</p>
-            </div>
-          </div>
-        </div>
-      </div>
+    <div className="bg-background" dir="rtl">
 
       <div className="container py-8">
         <div className="grid gap-6 lg:grid-cols-3">

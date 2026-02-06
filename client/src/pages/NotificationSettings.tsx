@@ -79,7 +79,7 @@ export default function NotificationSettings() {
       <header className="bg-primary text-primary-foreground shadow-saudi">
         <div className="container py-4">
           <div className="flex items-center gap-4">
-            <Link href="/dashboard">
+            <Link href="/mahfal/dashboard">
               <Button variant="ghost" className="text-primary-foreground hover:bg-primary-foreground/10">
                 <ArrowRight className="w-4 h-4 ml-2" />
                 رجوع

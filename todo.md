@@ -3056,3 +3056,38 @@
 - [x] زر حجز مع BookingDialog
 - [x] عروض مشابهة
 - [x] تقييمات ومراجعات
+
+
+## إعادة بناء بوابة نسق بالكامل (06 فبراير 2026)
+- [ ] تحليل كل صفحات نسق وتحديد المشاكل
+- [ ] إعادة بناء NasaqEnterpriseLayout (sidebar + topbar)
+- [ ] إعادة بناء VendorDashboardEnterprise (KPIs + charts)
+- [ ] إعادة بناء NasaqLanding بهوية زرقاء جذابة
+- [ ] إعادة بناء صفحات إدارة المنشأة والخدمات والعروض
+- [ ] إعادة بناء صفحات الحجوزات والتقارير والإعدادات
+- [ ] اختبارات شاملة وإصلاح المشاكل
+- [ ] حفظ checkpoint
+
+- [ ] فحص وإصلاح مسار /mahfal/events — لا يجب أن يكون موجوداً
+
+- [x] إصلاح /dashboard — يعطي 404 ويجب أن يوجه لـ /mahfal ✅
+- [x] إصلاح /mahfal/events — ClientDashboard بدون هوية محفل العنابية ✅
+
+## إصلاح صفحات محفل المكسورة (هوية + تصميم)
+- [x] /dashboard → 404 — إضافة redirect لـ /mahfal ✅
+- [x] /mahfal/bookings (MyBookings) → dark theme + ألوان عشوائية → هوية محفل العنابية compact ✅
+- [x] /e/:slug (EventWebsite) → dark theme أزرق → هوية محفل العنابية ✅
+- [x] /mahfal/events (ClientDashboard) → بطاقات ضخمة → compact ✅
+- [x] /mahfal/projects (MyProjects) → بدون هوية محفل ✅
+- [x] /mahfal/subscription (MySubscription) → بدون هوية محفل ✅
+- [x] BookingDetails → بدون هوية محفل ✅
+
+## نقل مسارات التخطيط تحت محفل
+- [x] نقل /plan/* → /mahfal/plan/* (templates, details, custom) ✅
+- [x] تحديث كل الروابط الداخلية التي تشير لـ /plan/* ✅
+- [x] تحديث AutoAppShell إذا لزم الأمر ✅
+
+## إصلاح جذري لصفحات التخطيط (هوية عنابية)
+- [x] PlanEvent — أيقونات بنفسجية → عنابية، حدود متقطعة → صلبة، badge أخضر → عنابي ✅
+- [x] PlanTemplates — أيقونات بنفسجية/وردية → عنابية، توحيد الألوان ✅
+- [x] PlanDetails — نفس الإصلاحات ✅

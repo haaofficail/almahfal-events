@@ -1,19 +1,18 @@
 /**
- * صفحة حجوزاتي - منصة محفل (تصميم فاخر)
- * تعرض جميع حجوزات العميل مع الفلترة والحالات بأسلوب راقي
+ * صفحة حجوزاتي - منصة محفل
+ * تعرض جميع حجوزات العميل مع الفلترة والحالات
+ * تعتمد على AutoAppShell للـ Header/Footer
  */
 
 import { useAuth } from "@/_core/hooks/useAuth";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { trpc } from "@/lib/trpc";
 import { 
   Calendar, 
   Clock, 
-  MapPin, 
-  ArrowLeft,
   CheckCircle,
   XCircle,
   AlertCircle,
@@ -30,56 +29,48 @@ import { getLoginUrl } from "@/const";
 import { format, formatDistanceToNow } from "date-fns";
 import { ar } from "date-fns/locale";
 
-// تحويل الأرقام للعربية
-function toArabicNumber(num: number): string {
-  const arabicDigits = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
-  return num.toString().split('').map(d => arabicDigits[parseInt(d)] || d).join('');
-}
-
-// حالات الحجز (تصميم فاخر)
+// حالات الحجز — ألوان هوية محفل
 const STATUS_CONFIG: Record<string, { label: string; color: string; bgColor: string; icon: React.ReactNode }> = {
   pending: { 
     label: "بانتظار التأكيد", 
-    color: "text-amber-400",
-    bgColor: "bg-amber-500/20 border-amber-500/30",
-    icon: <Clock className="w-4 h-4" />
+    color: "text-amber-700",
+    bgColor: "bg-amber-50 border-amber-200",
+    icon: <Clock className="w-3.5 h-3.5" />
   },
   confirmed: { 
     label: "مؤكد", 
-    color: "text-green-400",
-    bgColor: "bg-green-500/20 border-green-500/30",
-    icon: <CheckCircle className="w-4 h-4" />
+    color: "text-green-700",
+    bgColor: "bg-green-50 border-green-200",
+    icon: <CheckCircle className="w-3.5 h-3.5" />
   },
   rejected: { 
     label: "مرفوض", 
-    color: "text-red-400",
-    bgColor: "bg-red-500/20 border-red-500/30",
-    icon: <XCircle className="w-4 h-4" />
+    color: "text-red-700",
+    bgColor: "bg-red-50 border-red-200",
+    icon: <XCircle className="w-3.5 h-3.5" />
   },
   completed: { 
     label: "مكتمل", 
-    color: "text-blue-400",
-    bgColor: "bg-blue-500/20 border-blue-500/30",
-    icon: <CheckCircle className="w-4 h-4" />
+    color: "text-blue-700",
+    bgColor: "bg-blue-50 border-blue-200",
+    icon: <CheckCircle className="w-3.5 h-3.5" />
   },
   cancelled: { 
     label: "ملغي", 
-    color: "text-gray-400",
-    bgColor: "bg-gray-500/20 border-gray-500/30",
-    icon: <XCircle className="w-4 h-4" />
+    color: "text-gray-600",
+    bgColor: "bg-gray-100 border-gray-200",
+    icon: <XCircle className="w-3.5 h-3.5" />
   },
 };
 
 export default function MyBookings() {
   const { user } = useAuth();
   
-  // جلب الحجوزات من booking router الجديد
-  const { data: bookings, isLoading, error } = trpc.booking.myBookings.useQuery(
+  const { data: bookings, isLoading } = trpc.booking.myBookings.useQuery(
     { status: "all" },
     { enabled: !!user }
   );
   
-  // جلب إحصائيات الحجوزات
   const { data: stats } = trpc.booking.getStats.useQuery(
     undefined,
     { enabled: !!user }
@@ -87,15 +78,16 @@ export default function MyBookings() {
 
   if (!user) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 flex items-center justify-center">
-        <Card className="max-w-md bg-slate-800/50 border-[var(--yellow-500)]/20 backdrop-blur-xl">
-          <CardContent className="p-12 text-center">
-            <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-br from-[#0891B2]/20 to-[var(--yellow-500)]/20 flex items-center justify-center">
-              <AlertCircle className="w-10 h-10 text-[#0891B2]" />
+      <div className="bg-background flex items-center justify-center min-h-[60vh]" dir="rtl">
+        <Card className="max-w-sm border-border">
+          <CardContent className="p-8 text-center">
+            <div className="w-14 h-14 mx-auto mb-4 rounded-2xl bg-[var(--mahfal-primary)]/10 flex items-center justify-center">
+              <AlertCircle className="w-7 h-7 text-[var(--mahfal-primary)]" />
             </div>
-            <p className="text-lg text-white mb-4">يجب تسجيل الدخول لعرض حجوزاتك</p>
+            <p className="text-base font-semibold text-foreground mb-2">يجب تسجيل الدخول</p>
+            <p className="text-sm text-muted-foreground mb-4">سجل دخولك لعرض حجوزاتك</p>
             <a href={getLoginUrl()}>
-              <Button className="bg-gradient-to-r from-[#0891B2] to-[#0E7490] hover:from-[#0E7490] hover:to-[#0891B2] shadow-lg">
+              <Button className="bg-[var(--mahfal-primary)] hover:bg-[var(--mahfal-primary-dark)] text-white">
                 تسجيل الدخول
               </Button>
             </a>
@@ -107,131 +99,109 @@ export default function MyBookings() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 flex items-center justify-center">
-        <div className="text-center space-y-4">
-          <Loader2 className="w-12 h-12 animate-spin mx-auto text-[#0891B2]" />
-          <p className="text-slate-400">جاري تحميل حجوزاتك...</p>
+      <div className="bg-background flex items-center justify-center min-h-[60vh]">
+        <div className="text-center space-y-3">
+          <Loader2 className="w-8 h-8 animate-spin mx-auto text-[var(--mahfal-primary)]" />
+          <p className="text-sm text-muted-foreground">جاري تحميل حجوزاتك...</p>
         </div>
       </div>
     );
   }
 
-  // فلترة الحجوزات حسب الحالة
   const pendingBookings = bookings?.filter((b: any) => b.status === 'pending') || [];
   const confirmedBookings = bookings?.filter((b: any) => b.status === 'confirmed') || [];
   const completedBookings = bookings?.filter((b: any) => b.status === 'completed') || [];
   const cancelledBookings = bookings?.filter((b: any) => ['cancelled', 'rejected'].includes(b.status)) || [];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900" dir="rtl">
-      {/* Header فاخر */}
-      <header className="bg-gradient-to-l from-slate-800/95 to-slate-900/95 backdrop-blur-xl border-b border-[var(--yellow-500)]/20 shadow-xl">
-        <div className="container py-8">
-          <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-3xl font-bold text-white flex items-center gap-3">
-                حجوزاتي
-                <Sparkles className="w-8 h-8 text-[var(--yellow-500)]" />
-              </h1>
-              <p className="text-slate-400 mt-2">إدارة ومتابعة جميع حجوزاتك بأناقة</p>
-            </div>
-            <Link href="/">
-              <Button 
-                variant="outline" 
-                className="border-[#0891B2]/30 hover:bg-[#0891B2]/10 hover:border-[#0891B2] text-slate-300 hover:text-white transition-all"
-              >
-                <ArrowLeft className="w-4 h-4 ml-2" />
-                الرئيسية
-              </Button>
-            </Link>
-          </div>
-        </div>
-      </header>
+    <div className="bg-background" dir="rtl">
+      {/* AutoAppShell يتولى Header/Footer */}
 
-      <div className="container py-8">
-        {/* إحصائيات سريعة فاخرة */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-8">
-          <Card className="bg-gradient-to-br from-amber-500/10 to-amber-500/5 border-amber-500/20 backdrop-blur-xl shadow-xl hover:shadow-amber-500/20 transition-all">
-            <CardContent className="p-6 text-center">
-              <div className="w-12 h-12 mx-auto mb-3 rounded-xl bg-gradient-to-br from-amber-500/20 to-amber-500/10 flex items-center justify-center">
-                <Clock className="w-6 h-6 text-amber-400" />
+      <div className="container py-6 px-4">
+        {/* عنوان الصفحة */}
+        <div className="mb-6">
+          <h1 className="text-xl font-bold text-foreground flex items-center gap-2">
+            حجوزاتي
+            <Sparkles className="w-5 h-5 text-[var(--mahfal-gold)]" />
+          </h1>
+          <p className="text-sm text-muted-foreground mt-1">إدارة ومتابعة جميع حجوزاتك</p>
+        </div>
+
+        {/* إحصائيات سريعة */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
+          <Card className="border-border">
+            <CardContent className="p-4 text-center">
+              <div className="w-10 h-10 mx-auto mb-2 rounded-xl bg-amber-50 flex items-center justify-center">
+                <Clock className="w-5 h-5 text-amber-600" />
               </div>
-              <div className="text-4xl font-bold text-amber-400 mb-1">
-                {toArabicNumber(stats?.pending || 0)}
-              </div>
-              <p className="text-sm text-slate-400">بانتظار التأكيد</p>
+              <div className="text-2xl font-bold text-foreground">{stats?.pending || 0}</div>
+              <p className="text-xs text-muted-foreground">بانتظار التأكيد</p>
             </CardContent>
           </Card>
           
-          <Card className="bg-gradient-to-br from-green-500/10 to-green-500/5 border-green-500/20 backdrop-blur-xl shadow-xl hover:shadow-green-500/20 transition-all">
-            <CardContent className="p-6 text-center">
-              <div className="w-12 h-12 mx-auto mb-3 rounded-xl bg-gradient-to-br from-green-500/20 to-green-500/10 flex items-center justify-center">
-                <CheckCircle className="w-6 h-6 text-green-400" />
+          <Card className="border-border">
+            <CardContent className="p-4 text-center">
+              <div className="w-10 h-10 mx-auto mb-2 rounded-xl bg-green-50 flex items-center justify-center">
+                <CheckCircle className="w-5 h-5 text-green-600" />
               </div>
-              <div className="text-4xl font-bold text-green-400 mb-1">
-                {toArabicNumber(stats?.confirmed || 0)}
-              </div>
-              <p className="text-sm text-slate-400">مؤكدة</p>
+              <div className="text-2xl font-bold text-foreground">{stats?.confirmed || 0}</div>
+              <p className="text-xs text-muted-foreground">مؤكدة</p>
             </CardContent>
           </Card>
           
-          <Card className="bg-gradient-to-br from-blue-500/10 to-blue-500/5 border-blue-500/20 backdrop-blur-xl shadow-xl hover:shadow-blue-500/20 transition-all">
-            <CardContent className="p-6 text-center">
-              <div className="w-12 h-12 mx-auto mb-3 rounded-xl bg-gradient-to-br from-blue-500/20 to-blue-500/10 flex items-center justify-center">
-                <TrendingUp className="w-6 h-6 text-blue-400" />
+          <Card className="border-border">
+            <CardContent className="p-4 text-center">
+              <div className="w-10 h-10 mx-auto mb-2 rounded-xl bg-blue-50 flex items-center justify-center">
+                <TrendingUp className="w-5 h-5 text-blue-600" />
               </div>
-              <div className="text-4xl font-bold text-blue-400 mb-1">
-                {toArabicNumber(stats?.completed || 0)}
-              </div>
-              <p className="text-sm text-slate-400">مكتملة</p>
+              <div className="text-2xl font-bold text-foreground">{stats?.completed || 0}</div>
+              <p className="text-xs text-muted-foreground">مكتملة</p>
             </CardContent>
           </Card>
           
-          <Card className="bg-gradient-to-br from-[var(--yellow-500)]/10 to-[var(--yellow-500)]/5 border-[var(--yellow-500)]/20 backdrop-blur-xl shadow-xl hover:shadow-[var(--yellow-500)]/20 transition-all">
-            <CardContent className="p-6 text-center">
-              <div className="w-12 h-12 mx-auto mb-3 rounded-xl bg-gradient-to-br from-[var(--yellow-500)]/20 to-[var(--yellow-500)]/10 flex items-center justify-center">
-                <DollarSign className="w-6 h-6 text-[var(--yellow-500)]" />
+          <Card className="border-border">
+            <CardContent className="p-4 text-center">
+              <div className="w-10 h-10 mx-auto mb-2 rounded-xl bg-[var(--mahfal-gold)]/10 flex items-center justify-center">
+                <DollarSign className="w-5 h-5 text-[var(--mahfal-gold)]" />
               </div>
-              <div className="text-4xl font-bold text-[var(--yellow-500)] mb-1">
-                {toArabicNumber(stats?.totalSpent || 0)}
-              </div>
-              <p className="text-sm text-slate-400">إجمالي الإنفاق (ر.س)</p>
+              <div className="text-2xl font-bold text-foreground">{stats?.totalSpent || 0}</div>
+              <p className="text-xs text-muted-foreground">إجمالي الإنفاق (ر.س)</p>
             </CardContent>
           </Card>
         </div>
 
-        {/* تبويبات الحجوزات فاخرة */}
-        <Tabs defaultValue="all" className="space-y-6">
-          <TabsList className="bg-slate-800/50 p-1.5 rounded-xl border border-[#0891B2]/20 backdrop-blur-xl">
+        {/* تبويبات الحجوزات */}
+        <Tabs defaultValue="all" className="space-y-4">
+          <TabsList className="bg-muted p-1 rounded-xl border border-border">
             <TabsTrigger 
               value="all" 
-              className="rounded-lg data-[state=active]:bg-gradient-to-r data-[state=active]:from-[#0891B2] data-[state=active]:to-[#0E7490] data-[state=active]:text-white"
+              className="rounded-lg text-xs data-[state=active]:bg-[var(--mahfal-primary)] data-[state=active]:text-white"
             >
-              الكل ({toArabicNumber(bookings?.length || 0)})
+              الكل ({bookings?.length || 0})
             </TabsTrigger>
             <TabsTrigger 
               value="pending" 
-              className="rounded-lg data-[state=active]:bg-gradient-to-r data-[state=active]:from-[#0891B2] data-[state=active]:to-[#0E7490] data-[state=active]:text-white"
+              className="rounded-lg text-xs data-[state=active]:bg-[var(--mahfal-primary)] data-[state=active]:text-white"
             >
-              بانتظار ({toArabicNumber(pendingBookings.length)})
+              بانتظار ({pendingBookings.length})
             </TabsTrigger>
             <TabsTrigger 
               value="confirmed" 
-              className="rounded-lg data-[state=active]:bg-gradient-to-r data-[state=active]:from-[#0891B2] data-[state=active]:to-[#0E7490] data-[state=active]:text-white"
+              className="rounded-lg text-xs data-[state=active]:bg-[var(--mahfal-primary)] data-[state=active]:text-white"
             >
-              مؤكدة ({toArabicNumber(confirmedBookings.length)})
+              مؤكدة ({confirmedBookings.length})
             </TabsTrigger>
             <TabsTrigger 
               value="completed" 
-              className="rounded-lg data-[state=active]:bg-gradient-to-r data-[state=active]:from-[#0891B2] data-[state=active]:to-[#0E7490] data-[state=active]:text-white"
+              className="rounded-lg text-xs data-[state=active]:bg-[var(--mahfal-primary)] data-[state=active]:text-white"
             >
-              مكتملة ({toArabicNumber(completedBookings.length)})
+              مكتملة ({completedBookings.length})
             </TabsTrigger>
             <TabsTrigger 
               value="cancelled" 
-              className="rounded-lg data-[state=active]:bg-gradient-to-r data-[state=active]:from-[#0891B2] data-[state=active]:to-[#0E7490] data-[state=active]:text-white"
+              className="rounded-lg text-xs data-[state=active]:bg-[var(--mahfal-primary)] data-[state=active]:text-white"
             >
-              ملغية ({toArabicNumber(cancelledBookings.length)})
+              ملغية ({cancelledBookings.length})
             </TabsTrigger>
           </TabsList>
 
@@ -256,19 +226,19 @@ export default function MyBookings() {
   );
 }
 
-// مكون قائمة الحجوزات فاخر
+// مكون قائمة الحجوزات
 function BookingsList({ bookings, emptyMessage = "لا توجد حجوزات" }: { bookings: any[]; emptyMessage?: string }) {
   if (bookings.length === 0) {
     return (
-      <Card className="bg-slate-800/50 border-[var(--yellow-500)]/20 backdrop-blur-xl shadow-xl">
-        <CardContent className="p-16 text-center">
-          <div className="w-24 h-24 mx-auto mb-6 rounded-full bg-gradient-to-br from-[#0891B2]/20 to-[var(--yellow-500)]/20 flex items-center justify-center">
-            <Calendar className="w-12 h-12 text-[#0891B2]" />
+      <Card className="border-border">
+        <CardContent className="p-10 text-center">
+          <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-[var(--mahfal-primary)]/10 flex items-center justify-center">
+            <Calendar className="w-8 h-8 text-[var(--mahfal-primary)]" />
           </div>
-          <p className="text-xl text-white mb-2">{emptyMessage}</p>
-          <p className="text-slate-400 mb-6">ابدأ بتصفح الخدمات واحجز ما يناسبك</p>
-          <Link href="/services">
-            <Button className="bg-gradient-to-r from-[#0891B2] to-[#0E7490] hover:from-[#0E7490] hover:to-[#0891B2] shadow-lg">
+          <p className="text-base font-semibold text-foreground mb-1">{emptyMessage}</p>
+          <p className="text-sm text-muted-foreground mb-4">ابدأ بتصفح الخدمات واحجز ما يناسبك</p>
+          <Link href="/mahfal/marketplace">
+            <Button className="bg-[var(--mahfal-primary)] hover:bg-[var(--mahfal-primary-dark)] text-white">
               تصفح الخدمات
             </Button>
           </Link>
@@ -278,7 +248,7 @@ function BookingsList({ bookings, emptyMessage = "لا توجد حجوزات" }:
   }
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-3">
       {bookings.map((booking: any) => (
         <BookingCard key={booking.id} booking={booking} />
       ))}
@@ -286,7 +256,7 @@ function BookingsList({ bookings, emptyMessage = "لا توجد حجوزات" }:
   );
 }
 
-// مكون بطاقة الحجز فاخر
+// مكون بطاقة الحجز
 function BookingCard({ booking }: { booking: any }) {
   const statusConfig = STATUS_CONFIG[booking.status] || STATUS_CONFIG.pending;
   const startDate = new Date(booking.startDate);
@@ -294,35 +264,34 @@ function BookingCard({ booking }: { booking: any }) {
   const now = new Date();
   const isUpcoming = startDate > now && booking.status === 'confirmed';
   
-  // حساب الوقت المتبقي
   const timeUntil = isUpcoming 
     ? formatDistanceToNow(startDate, { locale: ar, addSuffix: true })
     : null;
 
   return (
-    <Card className="bg-slate-800/50 border-[var(--yellow-500)]/20 hover:border-[#0891B2]/50 hover:shadow-xl hover:shadow-[#0891B2]/20 transition-all backdrop-blur-xl">
-      <CardContent className="p-6">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+    <Card className="border-border hover:border-[var(--mahfal-primary)]/20 hover:shadow-md transition-all">
+      <CardContent className="p-4 md:p-5">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           {/* معلومات الحجز */}
-          <div className="flex-1">
-            <div className="flex items-center gap-3 mb-3">
-              <h3 className="font-bold text-xl text-white">{booking.serviceName || 'خدمة'}</h3>
-              <Badge className={`${statusConfig.bgColor} ${statusConfig.color} flex items-center gap-1 border`}>
+          <div className="flex-1 min-w-0">
+            <div className="flex items-center gap-2 mb-2 flex-wrap">
+              <h3 className="font-bold text-base text-foreground">{booking.serviceName || 'خدمة'}</h3>
+              <Badge className={`${statusConfig.bgColor} ${statusConfig.color} flex items-center gap-1 border text-[11px]`}>
                 {statusConfig.icon}
                 {statusConfig.label}
               </Badge>
             </div>
             
             {booking.supplierName && (
-              <p className="text-sm text-slate-400 mb-3 flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-[var(--yellow-500)]" />
-                مقدم الخدمة: {booking.supplierName}
+              <p className="text-xs text-muted-foreground mb-2 flex items-center gap-1.5">
+                <Sparkles className="w-3.5 h-3.5 text-[var(--mahfal-gold)]" />
+                مقدم الخدمة: <span className="font-medium text-foreground">{booking.supplierName}</span>
               </p>
             )}
             
-            <div className="flex flex-wrap gap-4 text-sm">
-              <div className="flex items-center gap-2 text-slate-300">
-                <Calendar className="w-4 h-4 text-[#0891B2]" />
+            <div className="flex flex-wrap gap-3 text-xs">
+              <div className="flex items-center gap-1.5 text-muted-foreground">
+                <Calendar className="w-3.5 h-3.5 text-[var(--mahfal-primary)]" />
                 <span>
                   {format(startDate, 'dd MMMM yyyy', { locale: ar })}
                   {startDate.getTime() !== endDate.getTime() && (
@@ -332,8 +301,8 @@ function BookingCard({ booking }: { booking: any }) {
               </div>
               
               {isUpcoming && timeUntil && (
-                <div className="flex items-center gap-2 text-[var(--yellow-500)] font-medium">
-                  <Timer className="w-4 h-4" />
+                <div className="flex items-center gap-1.5 text-[var(--mahfal-gold)] font-medium">
+                  <Timer className="w-3.5 h-3.5" />
                   <span>{timeUntil}</span>
                 </div>
               )}
@@ -341,16 +310,16 @@ function BookingCard({ booking }: { booking: any }) {
           </div>
 
           {/* السعر والإجراءات */}
-          <div className="flex flex-col items-end gap-4">
+          <div className="flex flex-col items-end gap-3 flex-shrink-0">
             <div className="text-left">
-              <p className="text-3xl font-bold text-[var(--yellow-500)] flex items-center gap-2">
-                {toArabicNumber(Number(booking.totalPrice))} 
-                <span className="text-sm text-slate-400">ر.س</span>
+              <p className="text-xl font-bold text-[var(--mahfal-primary)] flex items-center gap-1">
+                {Number(booking.totalPrice).toLocaleString()} 
+                <span className="text-xs text-muted-foreground font-normal">ر.س</span>
               </p>
               {booking.paymentStatus && (
                 <Badge 
                   variant={booking.paymentStatus === 'paid' ? 'default' : 'secondary'} 
-                  className={booking.paymentStatus === 'paid' ? 'bg-green-500/20 text-green-400 border-green-500/30 mt-2' : 'bg-amber-500/20 text-amber-400 border-amber-500/30 mt-2'}
+                  className={`text-[10px] mt-1 ${booking.paymentStatus === 'paid' ? 'bg-green-50 text-green-700 border-green-200' : 'bg-amber-50 text-amber-700 border-amber-200'}`}
                 >
                   {booking.paymentStatus === 'paid' ? 'مدفوع' : 'غير مدفوع'}
                 </Badge>
@@ -358,24 +327,24 @@ function BookingCard({ booking }: { booking: any }) {
             </div>
             
             <div className="flex gap-2">
-              <Link href={`/booking-details/${booking.id}`}>
+              <Link href={`/mahfal/booking-details/${booking.id}`}>
                 <Button 
                   variant="outline" 
                   size="sm" 
-                  className="gap-2 border-[#0891B2]/30 hover:bg-[#0891B2]/10 hover:border-[#0891B2] text-slate-300 hover:text-white transition-all"
+                  className="gap-1.5 border-[var(--mahfal-primary)]/20 hover:bg-[var(--mahfal-primary)]/5 text-[var(--mahfal-primary)] text-xs"
                 >
-                  <Eye className="w-4 h-4" />
+                  <Eye className="w-3.5 h-3.5" />
                   التفاصيل
                 </Button>
               </Link>
               {booking.invoiceId && (
-                <Link href={`/invoice/${booking.invoiceId}`}>
+                <Link href={`/mahfal/invoice/${booking.invoiceId}`}>
                   <Button 
                     variant="ghost" 
                     size="sm" 
-                    className="gap-2 hover:bg-[var(--yellow-500)]/10 text-slate-400 hover:text-[var(--yellow-500)] transition-all"
+                    className="gap-1.5 hover:bg-[var(--mahfal-gold)]/10 text-muted-foreground hover:text-[var(--mahfal-gold)] text-xs"
                   >
-                    <FileText className="w-4 h-4" />
+                    <FileText className="w-3.5 h-3.5" />
                     الفاتورة
                   </Button>
                 </Link>

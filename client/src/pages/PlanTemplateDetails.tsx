@@ -66,7 +66,7 @@ const categoryColors: Record<string, string> = {
 export default function PlanTemplateDetails() {
   const { user } = useAuth();
   const [, navigate] = useLocation();
-  const getLoginUrl = () => `/api/oauth/login?redirect=${encodeURIComponent("/plan/details")}`;
+  const getLoginUrl = () => `/api/oauth/login?redirect=${encodeURIComponent("/mahfal/plan/details")}`;
 
   // القالب المختار
   const [template, setTemplate] = useState<EventTemplate | null>(null);
@@ -324,10 +324,10 @@ export default function PlanTemplateDetails() {
         setCustomTaskCosts({});
       } catch (e) {
         console.error("Error parsing template:", e);
-        navigate("/plan/templates");
+        navigate("/mahfal/plan/templates");
       }
     } else {
-      navigate("/plan/templates");
+      navigate("/mahfal/plan/templates");
     }
   }, []);
 
@@ -781,26 +781,10 @@ export default function PlanTemplateDetails() {
   // شاشة اختيار نوع التخطيط
   if (planningMode === null) {
     return (
-      <div className="min-h-screen bg-[#FAFAFA]" dir="rtl">
+      <div className="bg-background" dir="rtl">
         {/* Header */}
-        <header className="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-sm border-b border-gray-100">
-          <div className="container">
-            <div className="flex items-center justify-between h-14">
-              <Link href="/plan/templates">
-                <button className="flex items-center gap-2 text-sm text-gray-500 hover:text-gray-900 transition-colors">
-                  <ArrowRight className="w-4 h-4" />
-                  رجوع
-                </button>
-              </Link>
-              <div className="text-center">
-                <span className="text-sm font-bold text-[var(--mahfal-primary)]">{template.name}</span>
-              </div>
-              <div className="w-16" />
-            </div>
-          </div>
-        </header>
 
-        <div className="container pt-24 px-5 pb-10">
+        <div className="container pt-6 px-5 pb-10">
           {/* معلومات القالب */}
           <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 mb-8">
             <div className="flex items-start gap-4">
@@ -1022,24 +1006,10 @@ export default function PlanTemplateDetails() {
   // شاشة الميزانية الذكية
   if (planningMode === "smart-budget" && smartBudgetStep === "input") {
     return (
-      <div className="min-h-screen bg-gradient-to-b from-[var(--mahfal-primary)] to-[#6B1028]" dir="rtl">
+      <div className="bg-background" dir="rtl">
         {/* Header */}
-        <header className="fixed top-0 left-0 right-0 z-50">
-          <div className="container">
-            <div className="flex items-center justify-between h-14">
-              <button 
-                onClick={() => setPlanningMode(null)}
-                className="flex items-center gap-2 text-sm text-white/70 hover:text-white transition-colors"
-              >
-                <ArrowRight className="w-4 h-4" />
-                رجوع
-              </button>
-              <div className="w-16" />
-            </div>
-          </div>
-        </header>
 
-        <div className="container pt-24 px-5 pb-10">
+        <div className="container pt-6 px-5 pb-10">
           {/* العنوان */}
           <div className="text-center mb-10">
             <div className="w-20 h-20 rounded-2xl bg-white/10 flex items-center justify-center mx-auto mb-4">
@@ -1194,27 +1164,10 @@ export default function PlanTemplateDetails() {
     const isOverBudget = budgetDiff < 0;
 
     return (
-      <div className="min-h-screen bg-[#FAFAFA]" dir="rtl">
+      <div className="bg-background" dir="rtl">
         {/* Header */}
-        <header className="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-sm border-b border-gray-100">
-          <div className="container">
-            <div className="flex items-center justify-between h-14">
-              <button 
-                onClick={() => setSmartBudgetStep("input")}
-                className="flex items-center gap-2 text-sm text-gray-500 hover:text-gray-900 transition-colors"
-              >
-                <ArrowRight className="w-4 h-4" />
-                رجوع
-              </button>
-              <div className="text-center">
-                <span className="text-sm font-bold text-[var(--mahfal-primary)]">اختر الخدمات</span>
-              </div>
-              <div className="w-16" />
-            </div>
-          </div>
-        </header>
 
-        <div className="container pt-20 px-5 pb-40">
+        <div className="container pt-6 px-5 pb-40">
           {/* ملخص الميزانية */}
           <div className="bg-gradient-to-br from-[var(--mahfal-primary)] to-[#6B1028] rounded-2xl p-5 text-white mb-4">
             <div className="flex items-center justify-between">
@@ -1454,27 +1407,10 @@ export default function PlanTemplateDetails() {
     })).sort((a, b) => b.amount - a.amount);
 
     return (
-      <div className="min-h-screen bg-[#FAFAFA]" dir="rtl">
+      <div className="bg-background" dir="rtl">
         {/* Header */}
-        <header className="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-sm border-b border-gray-100">
-          <div className="container">
-            <div className="flex items-center justify-between h-14">
-              <button 
-                onClick={() => setSmartBudgetStep("input")}
-                className="flex items-center gap-2 text-sm text-gray-500 hover:text-gray-900 transition-colors"
-              >
-                <ArrowRight className="w-4 h-4" />
-                رجوع
-              </button>
-              <div className="text-center">
-                <span className="text-sm font-bold text-[var(--mahfal-primary)]">التوزيع المقترح</span>
-              </div>
-              <div className="w-16" />
-            </div>
-          </div>
-        </header>
 
-        <div className="container pt-20 px-5 pb-32">
+        <div className="container pt-6 px-5 pb-32">
           {/* ملخص الميزانية */}
           <div className="bg-gradient-to-br from-[var(--mahfal-primary)] to-[#6B1028] rounded-2xl p-5 text-white mb-6">
             <div className="flex items-center justify-between mb-4">
@@ -1586,28 +1522,10 @@ export default function PlanTemplateDetails() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA] pb-40" dir="rtl">
+    <div className="bg-background pb-40" dir="rtl">
       {/* Header */}
-      <header className="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-sm border-b border-gray-100">
-        <div className="container">
-          <div className="flex items-center justify-between h-14">
-            <button 
-              onClick={() => setPlanningMode(null)}
-              className="flex items-center gap-2 text-sm text-gray-500 hover:text-gray-900 transition-colors"
-            >
-              <ArrowRight className="w-4 h-4" />
-              رجوع
-            </button>
-            <div className="text-center">
-              <span className="text-sm font-bold text-[var(--mahfal-primary)]">{template.name}</span>
-              <span className="text-xs text-gray-400 block">{template.tasks.length} مهمة</span>
-            </div>
-            <div className="w-16" />
-          </div>
-        </div>
-      </header>
 
-      <div className="container pt-20 px-5">
+      <div className="container pt-6 px-5">
         {/* بيانات المناسبة */}
         <div className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 mb-6">
           <h2 className="text-lg font-bold text-gray-900 mb-4">بيانات المناسبة</h2>

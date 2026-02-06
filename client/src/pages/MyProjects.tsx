@@ -32,7 +32,7 @@ export default function MyProjects() {
 
   if (authLoading || isLoading) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center" dir="rtl">
+      <div className="bg-background flex items-center justify-center" dir="rtl">
         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
       </div>
     );
@@ -40,7 +40,7 @@ export default function MyProjects() {
 
   if (!user) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center" dir="rtl">
+      <div className="bg-background flex items-center justify-center" dir="rtl">
         <Card className="max-w-md">
           <CardContent className="p-6 text-center">
             <p className="text-gray-600 mb-4">يرجى تسجيل الدخول لعرض مشاريعك</p>
@@ -166,23 +166,7 @@ export default function MyProjects() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50" dir="rtl">
-      {/* Header */}
-      <header className="bg-white border-b sticky top-0 z-10">
-        <div className="container mx-auto px-4 py-4">
-          <div className="flex items-center gap-4">
-            <Link href="/dashboard">
-              <Button variant="ghost" size="icon">
-                <ArrowLeft className="h-5 w-5" />
-              </Button>
-            </Link>
-            <div>
-              <h1 className="text-xl font-bold">مشاريعي</h1>
-              <p className="text-sm text-gray-500">إدارة ومتابعة جميع حجوزاتك</p>
-            </div>
-          </div>
-        </div>
-      </header>
+    <div className="bg-background" dir="rtl">
 
       <main className="container mx-auto px-4 py-6">
         {/* إحصائيات عامة */}

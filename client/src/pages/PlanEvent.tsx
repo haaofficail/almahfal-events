@@ -313,25 +313,10 @@ export default function PlanEvent() {
   const TemplateIcon = selectedTemplate ? (templateIcons[selectedTemplate.name] || Calendar) : Calendar;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900" dir="rtl">
-      {/* Header */}
-      <header className="sticky top-0 z-50 backdrop-blur-xl bg-white/80 border-b border-slate-700/50">
-        <div className="px-5 py-4 flex items-center justify-between">
-          <button 
-            onClick={() => window.history.back()} 
-            className="flex items-center gap-2 text-gray-400 hover:text-white transition-colors"
-          >
-            <ArrowRight className="w-5 h-5" />
-            <span className="text-sm">رجوع</span>
-          </button>
-          <h1 className="text-lg font-bold text-white">
-            {selectedTemplate?.name || "اختر نوع المناسبة"}
-          </h1>
-          <div className="w-16" />
-        </div>
-      </header>
+    <div className="bg-background" dir="rtl">
+      {/* AutoAppShell يتولى Header/Footer */}
 
-      <main className="px-5 py-4 pb-32">
+      <main className="container px-5 py-6 pb-32">
         {/* المرحلة 1: اختيار القالب */}
         {currentStep === 1 && (
           <div>
@@ -339,8 +324,8 @@ export default function PlanEvent() {
               <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-[var(--mahfal-primary)] to-[var(--mahfal-gold)] flex items-center justify-center mx-auto mb-4">
                 <Sparkles className="w-10 h-10 text-white" />
               </div>
-              <h2 className="text-2xl font-bold text-white mb-2">اختر نوع مناسبتك</h2>
-              <p className="text-gray-400">سنساعدك في التخطيط لها خطوة بخطوة</p>
+              <h2 className="text-2xl font-bold text-foreground mb-2">اختر نوع مناسبتك</h2>
+              <p className="text-muted-foreground">سنساعدك في التخطيط لها خطوة بخطوة</p>
             </div>
 
             <div className="grid grid-cols-3 gap-4">
@@ -350,12 +335,12 @@ export default function PlanEvent() {
                   <button
                     key={template.id}
                     onClick={() => handleSelectTemplate(template.id)}
-                    className="group relative bg-gradient-to-br from-slate-800/50 to-slate-900/50 backdrop-blur-sm rounded-2xl p-5 border border-slate-700/50 hover:border-[var(--mahfal-primary)]/50 transition-all duration-300 hover:shadow-lg hover:shadow-[var(--mahfal-primary)]/20"
+                    className="group relative bg-card rounded-2xl p-5 border border-border hover:border-[var(--mahfal-primary)]/50 transition-all duration-300 hover:shadow-lg hover:shadow-[var(--mahfal-primary)]/20"
                   >
                     <div className="w-14 h-11 rounded-xl bg-gradient-to-br from-[var(--mahfal-primary)] to-[var(--mahfal-gold)] flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform">
                       <Icon className="w-7 h-7 text-white" />
                     </div>
-                    <h3 className="font-bold text-white text-sm text-center">{template.name}</h3>
+                    <h3 className="font-bold text-foreground text-sm text-center">{template.name}</h3>
                   </button>
                 );
               })}
@@ -367,14 +352,14 @@ export default function PlanEvent() {
         {currentStep === 2 && selectedTemplate && (
           <div className="space-y-6">
             {/* عدد الضيوف */}
-            <div className="bg-gradient-to-br from-slate-800/50 to-slate-900/50 backdrop-blur-sm rounded-2xl p-4 border border-slate-700/50">
+            <div className="bg-card rounded-2xl p-4 border border-border">
               <div className="flex items-center gap-3 mb-5">
                 <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[var(--mahfal-primary)] to-[var(--mahfal-gold)] flex items-center justify-center">
                   <Users className="w-6 h-6 text-white" />
                 </div>
                 <div>
-                  <h2 className="font-bold text-white text-lg">عدد الضيوف المتوقع</h2>
-                  <p className="text-sm text-gray-400">اختر العدد المناسب لمناسبتك</p>
+                  <h2 className="font-bold text-foreground text-lg">عدد الضيوف المتوقع</h2>
+                  <p className="text-sm text-muted-foreground">اختر العدد المناسب لمناسبتك</p>
                 </div>
               </div>
               
@@ -386,7 +371,7 @@ export default function PlanEvent() {
                     className={`relative py-4 rounded-xl text-center font-bold transition-all ${
                       guestCount === count
                         ? "bg-gradient-to-br from-[var(--mahfal-primary)] to-[var(--mahfal-gold)] text-white shadow-lg shadow-[var(--mahfal-primary)]/30"
-                        : "bg-slate-700/30 text-gray-300 hover:bg-slate-700/50"
+                        : "bg-muted/30 text-muted-foreground hover:bg-muted"
                     }`}
                   >
                     {count}
@@ -395,26 +380,26 @@ export default function PlanEvent() {
               </div>
               
               <div className="flex items-center gap-3 justify-center">
-                <span className="text-sm text-gray-400">عدد مخصص:</span>
+                <span className="text-sm text-muted-foreground">عدد مخصص:</span>
                 <input
                   type="number"
                   value={guestCount}
                   onChange={(e) => setGuestCount(parseInt(e.target.value) || 0)}
-                  className="w-24 px-4 py-2 rounded-xl border border-slate-600 bg-gray-50/50 text-white text-center font-bold focus:outline-none focus:border-[var(--mahfal-primary)]"
+                  className="w-24 px-4 py-2 rounded-xl border border-border bg-gray-50/50 text-foreground text-center font-bold focus:outline-none focus:border-[var(--mahfal-primary)]"
                 />
-                <span className="text-sm text-gray-400">شخص</span>
+                <span className="text-sm text-muted-foreground">شخص</span>
               </div>
             </div>
 
             {/* مستوى الخدمة */}
-            <div className="bg-gradient-to-br from-slate-800/50 to-slate-900/50 backdrop-blur-sm rounded-2xl p-4 border border-slate-700/50">
+            <div className="bg-card rounded-2xl p-4 border border-border">
               <div className="flex items-center gap-3 mb-5">
                 <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[var(--mahfal-primary)] to-[var(--mahfal-gold)] flex items-center justify-center">
                   <Sparkles className="w-6 h-6 text-white" />
                 </div>
                 <div>
-                  <h2 className="font-bold text-white text-lg">مستوى الخدمة</h2>
-                  <p className="text-sm text-gray-400">اختر المستوى المناسب لميزانيتك</p>
+                  <h2 className="font-bold text-foreground text-lg">مستوى الخدمة</h2>
+                  <p className="text-sm text-muted-foreground">اختر المستوى المناسب لميزانيتك</p>
                 </div>
               </div>
               
@@ -426,7 +411,7 @@ export default function PlanEvent() {
                     className={`relative p-5 rounded-xl text-center transition-all ${
                       serviceLevel === level.id
                         ? "bg-gradient-to-br from-[var(--mahfal-primary)] to-[var(--mahfal-gold)] text-white shadow-lg shadow-[var(--mahfal-primary)]/30"
-                        : "bg-slate-700/30 text-gray-300 hover:bg-slate-700/50"
+                        : "bg-muted/30 text-muted-foreground hover:bg-muted"
                     }`}
                   >
                     <div className="text-2xl mb-2">{level.icon}</div>
@@ -438,15 +423,15 @@ export default function PlanEvent() {
             </div>
 
             {/* المهام */}
-            <div className="bg-gradient-to-br from-slate-800/50 to-slate-900/50 backdrop-blur-sm rounded-2xl p-4 border border-slate-700/50">
+            <div className="bg-card rounded-2xl p-4 border border-border">
               <div className="flex items-center justify-between mb-5">
                 <div className="flex items-center gap-3">
                   <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[var(--mahfal-primary)] to-[var(--mahfal-gold)] flex items-center justify-center">
                     <Calendar className="w-6 h-6 text-white" />
                   </div>
                   <div>
-                    <h2 className="font-bold text-white text-lg">المهام المقترحة</h2>
-                    <p className="text-sm text-gray-400">{tasks.length} مهمة</p>
+                    <h2 className="font-bold text-foreground text-lg">المهام المقترحة</h2>
+                    <p className="text-sm text-muted-foreground">{tasks.length} مهمة</p>
                   </div>
                 </div>
                 <Button
@@ -504,13 +489,13 @@ export default function PlanEvent() {
               <div className="bg-gradient-to-br from-amber-500/10 to-orange-500/10 backdrop-blur-sm rounded-2xl p-4 border border-amber-500/20">
                 <div className="flex items-center gap-3 mb-4">
                   <Lightbulb className="w-6 h-6 text-amber-400" />
-                  <h3 className="font-bold text-white">اقتراحات ذكية</h3>
+                  <h3 className="font-bold text-foreground">اقتراحات ذكية</h3>
                 </div>
                 <div className="space-y-3">
                   {suggestions.slice(0, 3).map((suggestion) => (
                     <div
                       key={suggestion.id}
-                      className="p-4 rounded-xl bg-gray-50/50 border border-slate-700/50"
+                      className="p-4 rounded-xl bg-gray-50/50 border border-border"
                     >
                       <div className="flex items-start gap-3">
                         <div className={`w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 ${
@@ -521,8 +506,8 @@ export default function PlanEvent() {
                           <span className="text-lg">{suggestion.icon}</span>
                         </div>
                         <div className="flex-1">
-                          <h4 className="font-bold text-white mb-1">{suggestion.title}</h4>
-                          <p className="text-sm text-gray-400">{suggestion.description}</p>
+                          <h4 className="font-bold text-foreground mb-1">{suggestion.title}</h4>
+                          <p className="text-sm text-muted-foreground">{suggestion.description}</p>
                           {suggestion.impact.cost !== 0 && (
                             <p className={`text-xs mt-2 font-medium ${
                               suggestion.impact.cost < 0 ? "text-green-400" : "text-red-400"
@@ -542,10 +527,10 @@ export default function PlanEvent() {
       </main>
 
       {/* Footer ثابت */}
-      <div className="fixed bottom-0 left-0 right-0 backdrop-blur-xl bg-white/90 border-t border-slate-700/50 shadow-2xl">
+      <div className="fixed bottom-0 left-0 right-0 backdrop-blur-xl bg-white/90 border-t border-border shadow-2xl">
         <div className="px-5 py-4 flex items-center justify-between">
           <div>
-            <p className="text-xs text-gray-400 mb-1">التكلفة التقريبية</p>
+            <p className="text-xs text-muted-foreground mb-1">التكلفة التقريبية</p>
             <p className="text-2xl font-bold bg-gradient-to-r from-[var(--mahfal-primary)] to-[var(--mahfal-gold)] bg-clip-text text-transparent">
               {budgetBreakdown.totalCost.toLocaleString()} ر.س
             </p>
@@ -562,15 +547,15 @@ export default function PlanEvent() {
 
       {/* نافذة تسجيل الدخول */}
       <Dialog open={showLoginPrompt} onOpenChange={setShowLoginPrompt}>
-        <DialogContent className="max-w-sm rounded-2xl bg-gray-50 border-slate-700" dir="rtl">
+        <DialogContent className="max-w-sm rounded-2xl bg-gray-50 border-border" dir="rtl">
           <DialogHeader>
-            <DialogTitle className="text-white">سجّل لحفظ مناسبتك</DialogTitle>
+            <DialogTitle className="text-foreground">سجّل لحفظ مناسبتك</DialogTitle>
           </DialogHeader>
-          <p className="text-sm text-gray-400 mt-2">
+          <p className="text-sm text-muted-foreground mt-2">
             لحفظ مناسبتك ومتابعة التخطيط، يرجى تسجيل الدخول أولاً.
           </p>
           <DialogFooter className="mt-4 gap-2">
-            <Button variant="outline" onClick={() => setShowLoginPrompt(false)} className="rounded-full border-slate-600 text-white">
+            <Button variant="outline" onClick={() => setShowLoginPrompt(false)} className="rounded-full border-border text-foreground">
               لاحقاً
             </Button>
             <a href={getLoginUrl()}>
@@ -582,33 +567,33 @@ export default function PlanEvent() {
 
       {/* نافذة تعديل المهمة */}
       <Dialog open={isEditDialogOpen} onOpenChange={setIsEditDialogOpen}>
-        <DialogContent className="max-w-sm rounded-2xl bg-gray-50 border-slate-700" dir="rtl">
+        <DialogContent className="max-w-sm rounded-2xl bg-gray-50 border-border" dir="rtl">
           <DialogHeader>
-            <DialogTitle className="text-white">تعديل المهمة</DialogTitle>
+            <DialogTitle className="text-foreground">تعديل المهمة</DialogTitle>
           </DialogHeader>
           {editingTask && (
             <div className="space-y-4 mt-4">
               <div>
-                <label className="text-sm text-gray-400 mb-2 block">اسم المهمة</label>
+                <label className="text-sm text-muted-foreground mb-2 block">اسم المهمة</label>
                 <Input
                   value={editingTask.name}
                   onChange={(e) => setEditingTask({ ...editingTask, name: e.target.value })}
-                  className="rounded-xl bg-slate-700/50 border-slate-600 text-white"
+                  className="rounded-xl bg-muted border-border text-foreground"
                 />
               </div>
               <div>
-                <label className="text-sm text-gray-400 mb-2 block">التكلفة</label>
+                <label className="text-sm text-muted-foreground mb-2 block">التكلفة</label>
                 <Input
                   type="number"
                   value={editingTask.cost}
                   onChange={(e) => setEditingTask({ ...editingTask, cost: parseInt(e.target.value) || 0 })}
-                  className="rounded-xl bg-slate-700/50 border-slate-600 text-white"
+                  className="rounded-xl bg-muted border-border text-foreground"
                 />
               </div>
             </div>
           )}
           <DialogFooter className="mt-4 gap-2">
-            <Button variant="outline" onClick={() => setIsEditDialogOpen(false)} className="rounded-full border-slate-600 text-white">
+            <Button variant="outline" onClick={() => setIsEditDialogOpen(false)} className="rounded-full border-border text-foreground">
               إلغاء
             </Button>
             <Button onClick={handleSaveEdit} className="rounded-full bg-gradient-to-r from-[var(--mahfal-primary)] to-[var(--mahfal-gold)]">
@@ -620,27 +605,27 @@ export default function PlanEvent() {
 
       {/* نافذة إضافة مهمة */}
       <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
-        <DialogContent className="max-w-sm rounded-2xl bg-gray-50 border-slate-700" dir="rtl">
+        <DialogContent className="max-w-sm rounded-2xl bg-gray-50 border-border" dir="rtl">
           <DialogHeader>
-            <DialogTitle className="text-white">إضافة مهمة جديدة</DialogTitle>
+            <DialogTitle className="text-foreground">إضافة مهمة جديدة</DialogTitle>
           </DialogHeader>
           <div className="space-y-4 mt-4">
             <div>
-              <label className="text-sm text-gray-400 mb-2 block">اسم المهمة</label>
+              <label className="text-sm text-muted-foreground mb-2 block">اسم المهمة</label>
               <Input
                 value={newTask.name}
                 onChange={(e) => setNewTask({ ...newTask, name: e.target.value })}
-                className="rounded-xl bg-slate-700/50 border-slate-600 text-white"
+                className="rounded-xl bg-muted border-border text-foreground"
                 placeholder="مثال: تصوير فوتوغرافي"
               />
             </div>
             <div>
-              <label className="text-sm text-gray-400 mb-2 block">الفئة</label>
+              <label className="text-sm text-muted-foreground mb-2 block">الفئة</label>
               <Select value={newTask.category} onValueChange={(value) => setNewTask({ ...newTask, category: value })}>
-                <SelectTrigger className="rounded-xl bg-slate-700/50 border-slate-600 text-white">
+                <SelectTrigger className="rounded-xl bg-muted border-border text-foreground">
                   <SelectValue placeholder="اختر الفئة" />
                 </SelectTrigger>
-                <SelectContent className="bg-gray-50 border-slate-700">
+                <SelectContent className="bg-gray-50 border-border">
                   <SelectItem value="venue">المكان</SelectItem>
                   <SelectItem value="catering">الضيافة</SelectItem>
                   <SelectItem value="decoration">الديكور</SelectItem>
@@ -651,18 +636,18 @@ export default function PlanEvent() {
               </Select>
             </div>
             <div>
-              <label className="text-sm text-gray-400 mb-2 block">التكلفة التقديرية</label>
+              <label className="text-sm text-muted-foreground mb-2 block">التكلفة التقديرية</label>
               <Input
                 type="number"
                 value={newTask.cost}
                 onChange={(e) => setNewTask({ ...newTask, cost: parseInt(e.target.value) || 0 })}
-                className="rounded-xl bg-slate-700/50 border-slate-600 text-white"
+                className="rounded-xl bg-muted border-border text-foreground"
                 placeholder="0"
               />
             </div>
           </div>
           <DialogFooter className="mt-4 gap-2">
-            <Button variant="outline" onClick={() => setIsAddDialogOpen(false)} className="rounded-full border-slate-600 text-white">
+            <Button variant="outline" onClick={() => setIsAddDialogOpen(false)} className="rounded-full border-border text-foreground">
               إلغاء
             </Button>
             <Button onClick={handleAddTask} className="rounded-full bg-gradient-to-r from-[var(--mahfal-primary)] to-[var(--mahfal-gold)]">

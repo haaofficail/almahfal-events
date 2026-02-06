@@ -201,6 +201,8 @@ function Router() {
       <Route path="/my-projects" component={() => { window.location.href = "/mahfal/projects"; return null; }} />
       <Route path="/my-subscription" component={() => { window.location.href = "/mahfal/subscription"; return null; }} />
       <Route path="/client" component={ClientDashboard} />
+      <Route path="/dashboard" component={() => { window.location.href = "/mahfal/events"; return null; }} />
+      <Route path="/mahfal/dashboard" component={ClientDashboard} />
       <Route path="/vendor" component={() => { window.location.href = "/nasaq/dashboard"; return null; }} />
       <Route path="/vendors" component={() => { window.location.href = "/nasaq"; return null; }} />
       <Route path="/join" component={() => { window.location.href = "/nasaq/join"; return null; }} />
@@ -326,11 +328,11 @@ function Router() {
 
       <Route path="/faq" component={FAQ} />
       <Route path="/mahfal/plan" component={PlanChoice} />
-      <Route path="/plan/templates" component={PlanTemplates} />
-      <Route path="/plan/custom" component={PlanCustom} />
-      <Route path="/plan/details" component={PlanTemplateDetails} />
-      <Route path="/plan/drafts" component={BudgetDrafts} />
-      <Route path="/plan/:templateId" component={PlanEvent} />
+      <Route path="/mahfal/plan/templates" component={PlanTemplates} />
+      <Route path="/mahfal/plan/custom" component={PlanCustom} />
+      <Route path="/mahfal/plan/details" component={PlanTemplateDetails} />
+      <Route path="/mahfal/plan/drafts" component={BudgetDrafts} />
+      <Route path="/mahfal/plan/:templateId" component={PlanEvent} />
       <Route path="/souq/directory" component={Directory} />
       <Route path="/souq" component={MarketplaceHome} />
       <Route path="/souq/services" component={MarketplaceServices} />

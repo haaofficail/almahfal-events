@@ -136,7 +136,7 @@ export default function Messages() {
       <header className="bg-white border-b border-gray-100 sticky top-0 z-10">
         <div className="container py-4">
           <div className="flex items-center gap-3">
-            <Link href="/dashboard">
+            <Link href="/mahfal/dashboard">
               <Button variant="ghost" size="icon">
                 <ArrowRight className="w-5 h-5" />
               </Button>
