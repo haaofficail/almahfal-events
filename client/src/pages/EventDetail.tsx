@@ -338,6 +338,58 @@ export default function EventDetail() {
             </div>
           </div>
 
+          {/* روابط سريعة للصفحات الفرعية */}
+          <div className="grid grid-cols-4 gap-2 mb-6">
+            <Link href={`/mahfal/events/${eventId}/guests`}>
+              <div className="p-3 rounded-xl bg-blue-50 hover:bg-blue-100 text-center transition-colors cursor-pointer border border-blue-100">
+                <Users className="w-5 h-5 mx-auto mb-1 text-blue-600" />
+                <span className="text-xs font-medium text-blue-700">الضيوف</span>
+              </div>
+            </Link>
+            <Link href={`/mahfal/events/${eventId}/budget`}>
+              <div className="p-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-center transition-colors cursor-pointer border border-emerald-100">
+                <ClipboardList className="w-5 h-5 mx-auto mb-1 text-emerald-600" />
+                <span className="text-xs font-medium text-emerald-700">الميزانية</span>
+              </div>
+            </Link>
+            <Link href={`/mahfal/events/${eventId}/timeline`}>
+              <div className="p-3 rounded-xl bg-amber-50 hover:bg-amber-100 text-center transition-colors cursor-pointer border border-amber-100">
+                <Calendar className="w-5 h-5 mx-auto mb-1 text-amber-600" />
+                <span className="text-xs font-medium text-amber-700">الجدول</span>
+              </div>
+            </Link>
+            <Link href={`/mahfal/events/${eventId}/vendors`}>
+              <div className="p-3 rounded-xl bg-purple-50 hover:bg-purple-100 text-center transition-colors cursor-pointer border border-purple-100">
+                <Sparkles className="w-5 h-5 mx-auto mb-1 text-purple-600" />
+                <span className="text-xs font-medium text-purple-700">الموردين</span>
+              </div>
+            </Link>
+            <Link href={`/mahfal/events/${eventId}/website`}>
+              <div className="p-3 rounded-xl bg-rose-50 hover:bg-rose-100 text-center transition-colors cursor-pointer border border-rose-100">
+                <Share2 className="w-5 h-5 mx-auto mb-1 text-rose-600" />
+                <span className="text-xs font-medium text-rose-700">الموقع</span>
+              </div>
+            </Link>
+            <Link href={`/mahfal/events/${eventId}/rsvp`}>
+              <div className="p-3 rounded-xl bg-cyan-50 hover:bg-cyan-100 text-center transition-colors cursor-pointer border border-cyan-100">
+                <Heart className="w-5 h-5 mx-auto mb-1 text-cyan-600" />
+                <span className="text-xs font-medium text-cyan-700">RSVP</span>
+              </div>
+            </Link>
+            <Link href={`/mahfal/events/${eventId}/members`}>
+              <div className="p-3 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-center transition-colors cursor-pointer border border-indigo-100">
+                <UserPlus className="w-5 h-5 mx-auto mb-1 text-indigo-600" />
+                <span className="text-xs font-medium text-indigo-700">الفريق</span>
+              </div>
+            </Link>
+            <Link href={`/mahfal/events/${eventId}/tasks`}>
+              <div className="p-3 rounded-xl bg-gray-50 hover:bg-gray-100 text-center transition-colors cursor-pointer border border-gray-100">
+                <ClipboardEdit className="w-5 h-5 mx-auto mb-1 text-gray-600" />
+                <span className="text-xs font-medium text-gray-700">المهام</span>
+              </div>
+            </Link>
+          </div>
+
           {/* التبويبات */}
           <div className="flex gap-6 mb-6 border-b border-border/30">
             <button

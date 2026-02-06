@@ -70,6 +70,8 @@ import EventBudget from "./pages/EventBudget";
 import EventTimeline from "./pages/EventTimeline";
 import EventVendors from "./pages/EventVendors";
 import EventTasks from "./pages/EventTasks";
+import EventMembers from "./pages/EventMembers";
+import EventRsvp from "./pages/EventRsvp";
 import CompareFacilities from "./pages/marketplace/CompareFacilities";
 import FacilityRedirect from "./pages/FacilityRedirect";
 
@@ -351,6 +353,8 @@ function Router() {
       <Route path="/mahfal/events/:eventId/timeline" component={EventTimeline} />
       <Route path="/mahfal/events/:eventId/vendors" component={EventVendors} />
       <Route path="/mahfal/events/:eventId/tasks" component={EventTasks} />
+      <Route path="/mahfal/events/:eventId/members" component={EventMembers} />
+      <Route path="/mahfal/events/:eventId/rsvp" component={EventRsvp} />
       <Route path="/mahfal/events/:id" component={EventDetail} />
       <Route path="/events/new" component={CreateEvent} />
       <Route path="/events/:id" component={EventDetail} />

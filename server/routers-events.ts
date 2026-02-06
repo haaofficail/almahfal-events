@@ -3,7 +3,7 @@ import { publicProcedure, protectedProcedure, router } from "./_core/trpc";
 import { getDb } from "./db";
 import { 
   clientEvents, clientTasks, facilities, services, bookings, users,
-  eventGuests, eventTimeline, eventWebsites
+  eventGuests, eventTimeline, eventWebsites, eventMembers, taskAssignments, eventRsvp
 } from "../drizzle/schema";
 import { eq, and, desc, gte, lte, or, inArray, sql } from "drizzle-orm";
 import { TRPCError } from "@trpc/server";
@@ -940,6 +940,257 @@ export const eventsRouter = router({
         success: true,
         event: newEvent,
         message: "تم نسخ الحدث بنجاح",
+      };
+    }),
+
+  // ====================
+  // Event Members APIs
+  // ====================
+
+  getEventMembers: protectedProcedure
+    .input(z.object({ eventId: z.number() }))
+    .query(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
+
+      const members = await db.select().from(eventMembers)
+        .where(eq(eventMembers.eventId, input.eventId))
+        .orderBy(eventMembers.createdAt);
+
+      // جلب المهام المسندة لكل عضو
+      const memberIds = members.map(m => m.id);
+      let assignments: any[] = [];
+      if (memberIds.length > 0) {
+        assignments = await db.select({
+          id: taskAssignments.id,
+          taskId: taskAssignments.taskId,
+          memberId: taskAssignments.memberId,
+          taskName: clientTasks.name,
+          taskStatus: clientTasks.status,
+          taskCategory: clientTasks.category,
+        })
+        .from(taskAssignments)
+        .leftJoin(clientTasks, eq(taskAssignments.taskId, clientTasks.id))
+        .where(inArray(taskAssignments.memberId, memberIds));
+      }
+
+      return members.map(member => ({
+        ...member,
+        assignedTasks: assignments.filter(a => a.memberId === member.id),
+      }));
+    }),
+
+  addMember: protectedProcedure
+    .input(z.object({
+      eventId: z.number(),
+      invitedName: z.string().min(1),
+      invitedEmail: z.string().optional(),
+      invitedPhone: z.string().optional(),
+      role: z.enum(['admin', 'member', 'viewer']).default('member'),
+    }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
+
+      const result = await db.insert(eventMembers).values({
+        eventId: input.eventId,
+        invitedName: input.invitedName,
+        invitedEmail: input.invitedEmail || null,
+        invitedPhone: input.invitedPhone || null,
+        role: input.role,
+        status: 'pending',
+        invitedBy: ctx.user.id,
+        invitedAt: new Date(),
+        createdAt: new Date(),
+      }).$returningId();
+
+      return { success: true, id: result[0].id };
+    }),
+
+  updateMemberRole: protectedProcedure
+    .input(z.object({
+      memberId: z.number(),
+      role: z.enum(['admin', 'member', 'viewer']),
+    }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
+
+      await db.update(eventMembers)
+        .set({ role: input.role })
+        .where(eq(eventMembers.id, input.memberId));
+
+      return { success: true };
+    }),
+
+  removeMember: protectedProcedure
+    .input(z.object({ memberId: z.number() }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
+
+      // حذف المهام المسندة أولاً
+      await db.delete(taskAssignments).where(eq(taskAssignments.memberId, input.memberId));
+      // حذف العضو
+      await db.delete(eventMembers).where(eq(eventMembers.id, input.memberId));
+
+      return { success: true };
+    }),
+
+  assignTaskToMember: protectedProcedure
+    .input(z.object({
+      taskId: z.number(),
+      memberId: z.number(),
+      notes: z.string().optional(),
+    }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
+
+      const result = await db.insert(taskAssignments).values({
+        taskId: input.taskId,
+        memberId: input.memberId,
+        assignedBy: ctx.user.id,
+        assignedAt: new Date(),
+        notes: input.notes || null,
+      }).$returningId();
+
+      return { success: true, id: result[0].id };
+    }),
+
+  unassignTask: protectedProcedure
+    .input(z.object({ assignmentId: z.number() }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
+
+      await db.delete(taskAssignments).where(eq(taskAssignments.id, input.assignmentId));
+
+      return { success: true };
+    }),
+
+  // ====================
+  // Event RSVP APIs
+  // ====================
+
+  getEventRsvps: protectedProcedure
+    .input(z.object({ eventId: z.number() }))
+    .query(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
+
+      const rsvps = await db.select().from(eventRsvp)
+        .where(eq(eventRsvp.eventId, input.eventId))
+        .orderBy(desc(eventRsvp.createdAt));
+
+      const stats = {
+        total: rsvps.length,
+        attending: rsvps.filter(r => r.status === 'attending').length,
+        declined: rsvps.filter(r => r.status === 'declined').length,
+        maybe: rsvps.filter(r => r.status === 'maybe').length,
+        totalGuests: rsvps.reduce((sum, r) => sum + (r.guestCount || 0), 0) + rsvps.filter(r => r.status === 'attending').length,
+      };
+
+      return { rsvps, stats };
+    }),
+
+  // API عام - بدون تسجيل دخول - لتقديم RSVP
+  submitRsvp: publicProcedure
+    .input(z.object({
+      eventId: z.number(),
+      name: z.string().min(1),
+      phone: z.string().optional(),
+      email: z.string().optional(),
+      status: z.enum(['attending', 'declined', 'maybe']),
+      guestCount: z.number().min(0).default(0),
+      notes: z.string().optional(),
+    }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
+
+      // التحقق من وجود الحدث وأن صفحة الويب تدعم RSVP
+      const [event] = await db.select().from(clientEvents).where(eq(clientEvents.id, input.eventId)).limit(1);
+      if (!event) throw new TRPCError({ code: "NOT_FOUND", message: "المناسبة غير موجودة" });
+
+      const result = await db.insert(eventRsvp).values({
+        eventId: input.eventId,
+        name: input.name,
+        phone: input.phone || null,
+        email: input.email || null,
+        status: input.status,
+        guestCount: input.guestCount,
+        notes: input.notes || null,
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      }).$returningId();
+
+      return { success: true, id: result[0].id, message: "تم تسجيل ردك بنجاح" };
+    }),
+
+  // ====================
+  // Public Event Page API
+  // ====================
+
+  getPublicEventPage: publicProcedure
+    .input(z.object({ slug: z.string() }))
+    .query(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
+
+      // البحث عن صفحة الويب بالـ slug
+      const [website] = await db.select().from(eventWebsites)
+        .where(eq(eventWebsites.slug, input.slug))
+        .limit(1);
+
+      if (!website || !website.isPublished) {
+        throw new TRPCError({ code: "NOT_FOUND", message: "الصفحة غير موجودة أو غير منشورة" });
+      }
+
+      // جلب بيانات الحدث
+      const [event] = await db.select().from(clientEvents)
+        .where(eq(clientEvents.id, website.eventId))
+        .limit(1);
+
+      if (!event) throw new TRPCError({ code: "NOT_FOUND", message: "المناسبة غير موجودة" });
+
+      // جلب الجدول الزمني إذا كان مفعلاً
+      let timeline: any[] = [];
+      if (website.showTimeline) {
+        timeline = await db.select().from(eventTimeline)
+          .where(eq(eventTimeline.eventId, website.eventId))
+          .orderBy(eventTimeline.time);
+      }
+
+      // جلب إحصائيات RSVP
+      let rsvpStats = null;
+      if (website.showRSVP) {
+        const rsvps = await db.select().from(eventRsvp)
+          .where(eq(eventRsvp.eventId, website.eventId));
+        rsvpStats = {
+          total: rsvps.length,
+          attending: rsvps.filter(r => r.status === 'attending').length,
+          declined: rsvps.filter(r => r.status === 'declined').length,
+          maybe: rsvps.filter(r => r.status === 'maybe').length,
+        };
+      }
+
+      // زيادة عداد المشاهدات
+      await db.update(eventWebsites)
+        .set({ viewsCount: (website.viewsCount || 0) + 1 })
+        .where(eq(eventWebsites.id, website.id));
+
+      return {
+        website,
+        event: {
+          id: event.id,
+          name: event.name,
+          eventDate: event.eventDate,
+          location: event.location,
+          description: event.description,
+        },
+        timeline,
+        rsvpStats,
       };
     }),
 });

@@ -2862,3 +2862,16 @@
 - [x] ربط الخدمات بالمنشآت في قاعدة البيانات (facilityId)
 - [x] تحديث API getEventVendors ليرجع اسم المنشأة + هاتف + إيميل + رابط صفحة المنشأة
 - [x] تحديث واجهة EventVendors لعرض اسم المنشأة وبيانات التواصل ورابط الصفحة في السوق
+
+
+## 🆕 ميزات جديدة - أعضاء فريق التنظيم + RSVP + صفحة ويب تفاعلية
+- [x] إنشاء APIs للأعضاء (getEventMembers, addMember, removeMember, updateMemberRole) ✅
+- [x] إنشاء APIs لـ RSVP (getEventRsvps, submitRsvp - عام بدون تسجيل دخول) ✅
+- [x] إنشاء صفحة أعضاء فريق التنظيم (EventMembers.tsx) مع عرض الأدوار والمهام المسندة ✅
+- [x] إنشاء صفحة ردود RSVP (EventRsvp.tsx) مع إحصائيات بصرية (شريط نسبي + أرقام + بحث + فلترة) ✅
+- [x] تحديث صفحة EventWebsite لربطها بإعدادات المشاركة ونموذج RSVP التفاعلي ✅
+- [x] تسجيل المسارات الجديدة في App.tsx (members + rsvp) ✅
+- [x] إضافة روابط تنقل سريع في EventDetail (8 صفحات فرعية) ✅
+- [x] إضافة بيانات eventShareSettings للحدث النموذجي في قاعدة البيانات ✅
+- [x] كتابة 14 اختبار vitest جديد (event-pages.test.ts) - جميعها ناجحة ✅
+- [x] 0 أخطاء TypeScript ✅

@@ -1,0 +1,9 @@
+{
+  "query": "INSERT INTO event_share_settings (event_id, share_slug, cover_image, theme_color, is_public, show_countdown, show_location, show_tasks, custom_message, view_count) VALUES (420002, 'zaff-ahmed-sarah', NULL, '#7A1B3E', 1, 1, 1, 0, 'بسم الله الرحمن الرحيم\\nيسر عائلتي العريس أحمد والعروس سارة دعوتكم لحضور حفل زفافهما', 47);",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute INSERT INTO event_share_settings (event_id, share_slug, cover_image, theme_color, is_public, show_countdown, show_location, show_tasks, custom_message, view_count) VALUES (420002, 'zaff-ahmed-sarah', NULL, '#7A1B3E', 1, 1, 1, 0, 'بسم الله الرحمن الرحيم\\nيسر عائلتي العريس أحمد والعروس سارة دعوتكم لحضور حفل زفافهما', 47);",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 1611
+}

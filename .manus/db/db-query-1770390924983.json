@@ -1,0 +1,70 @@
+{
+  "query": "SELECT * FROM event_share_settings LIMIT 5;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute SELECT * FROM event_share_settings LIMIT 5;",
+  "rows": [
+    {
+      "id": "1",
+      "event_id": "30001",
+      "share_slug": "r40fdcs5",
+      "cover_image": "NULL",
+      "theme_color": "#8B1538",
+      "is_public": "1",
+      "show_countdown": "1",
+      "show_location": "1",
+      "show_tasks": "0",
+      "custom_message": "NULL",
+      "view_count": "0",
+      "created_at": "2026-01-26 07:15:53",
+      "updated_at": "2026-01-26 07:15:53"
+    },
+    {
+      "id": "30001",
+      "event_id": "60005",
+      "share_slug": "qsom355i",
+      "cover_image": "NULL",
+      "theme_color": "#8B1538",
+      "is_public": "1",
+      "show_countdown": "1",
+      "show_location": "1",
+      "show_tasks": "0",
+      "custom_message": "NULL",
+      "view_count": "2",
+      "created_at": "2026-01-26 12:19:04",
+      "updated_at": "2026-01-26 12:19:04"
+    },
+    {
+      "id": "60001",
+      "event_id": "210004",
+      "share_slug": "sdsg2dlo",
+      "cover_image": "NULL",
+      "theme_color": "#8B1538",
+      "is_public": "1",
+      "show_countdown": "1",
+      "show_location": "1",
+      "show_tasks": "0",
+      "custom_message": "NULL",
+      "view_count": "1",
+      "created_at": "2026-01-27 04:39:41",
+      "updated_at": "2026-01-27 04:39:41"
+    },
+    {
+      "id": "90001",
+      "event_id": "450003",
+      "share_slug": "zfaf-450003",
+      "cover_image": "NULL",
+      "theme_color": "#7A1B3E",
+      "is_public": "1",
+      "show_countdown": "1",
+      "show_location": "1",
+      "show_tasks": "0",
+      "custom_message": "يسعدنا دعوتكم لحضور حفل زفاف أحمد وسارة. نتمنى لكم وقتاً ممتعاً.",
+      "view_count": "23",
+      "created_at": "2026-02-06 14:27:00",
+      "updated_at": "2026-02-06 14:27:00"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\tevent_id\tshare_slug\tcover_image\ttheme_color\tis_public\tshow_countdown\tshow_location\tshow_tasks\tcustom_message\tview_count\tcreated_at\tupdated_at\n1\t30001\tr40fdcs5\tNULL\t#8B1538\t1\t1\t1\t0\tNULL\t0\t2026-01-26 07:15:53\t2026-01-26 07:15:53\n30001\t60005\tqsom355i\tNULL\t#8B1538\t1\t1\t1\t0\tNULL\t2\t2026-01-26 12:19:04\t2026-01-26 12:19:04\n60001\t210004\tsdsg2dlo\tNULL\t#8B1538\t1\t1\t1\t0\tNULL\t1\t2026-01-27 04:39:41\t2026-01-27 04:39:41\n90001\t450003\tzfaf-450003\tNULL\t#7A1B3E\t1\t1\t1\t0\tيسعدنا دعوتكم لحضور حفل زفاف أحمد وسارة. نتمنى لكم وقتاً ممتعاً.\t23\t2026-02-06 14:27:00\t2026-02-06 14:27:00\n",
+  "stderr": "",
+  "execution_time_ms": 1746
+}
