@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useLocation } from "wouter";
-import { MahfalHeader } from "@/components/MahfalHeader";
-import { MahfalFooter } from "@/components/MahfalFooter";
+// Header handled by AutoAppShell
+
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -127,7 +127,7 @@ export default function MahfalLogin() {
 
   return (
     <div className="min-h-screen bg-gray-50" dir="rtl">
-      <MahfalHeader />
+
       <div className="min-h-[calc(100vh-200px)] bg-gradient-to-br from-[#5a1a1a] via-[#4a1515] to-[#3a1010] flex items-center justify-center p-4">
       {/* خلفية زخرفية */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -307,7 +307,7 @@ export default function MahfalLogin() {
         </CardContent>
       </Card>
       </div>
-      <MahfalFooter />
+
     </div>
   );
 }

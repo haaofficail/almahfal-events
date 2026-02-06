@@ -63,8 +63,8 @@ const DOCUMENT_TYPES = [
 ];
 
 const PROFILE_SECTIONS = [
-  { id: "personal", label: "البيانات الشخصية", icon: User, color: "var(--souq-primary-light)" },
-  { id: "business", label: "بيانات المنشأة", icon: Building2, color: "#6366F1" },
+  { id: "personal", label: "البيانات الشخصية", icon: User, color: "oklch(0.52 0.18 240)" },
+  { id: "business", label: "بيانات المنشأة", icon: Building2, color: "oklch(0.48 0.18 240)" },
   { id: "contact", label: "معلومات التواصل", icon: Phone, color: "#EC4899" },
   { id: "address", label: "العنوان", icon: MapPin, color: "var(--green-500)" },
   { id: "tax", label: "الضريبة", icon: Receipt, color: "var(--yellow-500)" },
@@ -133,7 +133,7 @@ export default function VendorProfile() {
     return (
       <div className="min-h-screen flex items-center justify-center bg-[#FAFAF9]">
         <div className="text-center">
-          <div className="w-12 h-12 border-4 border-[var(--souq-primary-light)] border-t-transparent rounded-full animate-spin mx-auto mb-4" />
+          <div className="w-12 h-12 border-4 border-[oklch(0.52 0.18 240)] border-t-transparent rounded-full animate-spin mx-auto mb-4" />
           <p className="text-[#78716C]">جاري تحميل البروفايل...</p>
         </div>
       </div>
@@ -148,7 +148,7 @@ export default function VendorProfile() {
       <header className="sticky top-0 z-40">
         <div 
           className="px-5 py-4"
-          style={{ background: 'linear-gradient(to left, #8B5CF6, #6366F1)' }}
+          style={{ background: 'linear-gradient(to left, oklch(0.52 0.18 240), oklch(0.48 0.18 240))' }}
         >
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
@@ -166,7 +166,7 @@ export default function VendorProfile() {
               onClick={() => setIsEditing(!isEditing)}
               className={`px-4 py-2 rounded-xl font-medium transition-all ${
                 isEditing 
-                  ? 'bg-white text-[var(--souq-primary-light)]' 
+                  ? 'bg-white text-[oklch(0.52 0.18 240)]' 
                   : 'bg-white/20 text-white hover:bg-white/30'
               }`}
             >
@@ -194,7 +194,7 @@ export default function VendorProfile() {
           {/* صورة الغلاف */}
           <div 
             className="h-24 relative"
-            style={{ background: 'linear-gradient(135deg, #8B5CF6 0%, #6366F1 50%, #EC4899 100%)' }}
+            style={{ background: 'linear-gradient(135deg, oklch(0.52 0.18 240) 0%, oklch(0.48 0.18 240) 50%, #EC4899 100%)' }}
           >
             <div className="absolute inset-0 bg-[url('/pattern.svg')] opacity-10" />
           </div>
@@ -209,14 +209,14 @@ export default function VendorProfile() {
                 ) : (
                   <div 
                     className="w-full h-full flex items-center justify-center text-3xl font-bold text-white"
-                    style={{ background: 'linear-gradient(135deg, #8B5CF6, #6366F1)' }}
+                    style={{ background: 'linear-gradient(135deg, oklch(0.52 0.18 240), oklch(0.48 0.18 240))' }}
                   >
                     {(currentFacility?.name || user?.name || 'م').charAt(0)}
                   </div>
                 )}
               </div>
               {isEditing && (
-                <button className="absolute -bottom-1 -left-1 w-8 h-8 rounded-full bg-[var(--souq-primary-light)] text-white flex items-center justify-center shadow-lg hover:bg-[var(--souq-primary)] transition-colors">
+                <button className="absolute -bottom-1 -left-1 w-8 h-8 rounded-full bg-[oklch(0.52 0.18 240)] text-white flex items-center justify-center shadow-lg hover:bg-[oklch(0.44 0.18 240)] transition-colors">
                   <Camera className="w-4 h-4" />
                 </button>
               )}
@@ -246,7 +246,7 @@ export default function VendorProfile() {
                   </Badge>
                 )}
                 {documents && documents.length >= 2 && (
-                  <Badge className="bg-[var(--souq-primary-light)]/10 text-[var(--souq-primary-light)] border-0">
+                  <Badge className="bg-[oklch(0.52 0.18 240)]/10 text-[oklch(0.52 0.18 240)] border-0">
                     <FileText className="w-3 h-3 ml-1" />
                     وثائق مكتملة
                   </Badge>
@@ -258,7 +258,7 @@ export default function VendorProfile() {
             <div className="mt-4 p-4 rounded-xl bg-[#FAF5FF] border border-[#E9D5FF]/50">
               <div className="flex items-center justify-between mb-2">
                 <span className="text-sm font-medium text-[#1C1917]">اكتمال البروفايل</span>
-                <span className="text-sm font-bold text-[var(--souq-primary-light)]">{toArabicNumber(completionPercentage)}٪</span>
+                <span className="text-sm font-bold text-[oklch(0.52 0.18 240)]">{toArabicNumber(completionPercentage)}٪</span>
               </div>
               <div className="h-2 bg-[#E9D5FF]/50 rounded-full overflow-hidden">
                 <div 
@@ -267,7 +267,7 @@ export default function VendorProfile() {
                     width: `${completionPercentage}%`,
                     background: completionPercentage === 100 
                       ? 'linear-gradient(to left, #10B981, #059669)' 
-                      : 'linear-gradient(to left, #8B5CF6, #6366F1)'
+                      : 'linear-gradient(to left, oklch(0.52 0.18 240), oklch(0.48 0.18 240))'
                   }}
                 />
               </div>
@@ -366,7 +366,7 @@ function PersonalSection({ user, isEditing }: { user: any; isEditing: boolean })
         title="البيانات الشخصية" 
         description="معلوماتك الأساسية كمالك للمنشأة"
         icon={User}
-        color="var(--souq-primary-light)"
+        color="oklch(0.52 0.18 240)"
       >
         <div className="space-y-4">
           <InfoRow 
@@ -464,7 +464,7 @@ function BusinessSection({ profile, isEditing, onRefetch }: { profile: any; isEd
         title="بيانات المنشأة" 
         description="المعلومات الرسمية لمنشأتك"
         icon={Building2}
-        color="#6366F1"
+        color="oklch(0.48 0.18 240)"
         onSave={isEditing ? handleSave : undefined}
         isSaving={upsertProfile.isPending}
       >
@@ -477,7 +477,7 @@ function BusinessSection({ profile, isEditing, onRefetch }: { profile: any; isEd
                   value={formData.businessNameAr}
                   onChange={(e) => setFormData({ ...formData, businessNameAr: e.target.value })}
                   placeholder="مثال: شركة الفعاليات المتميزة"
-                  className="bg-[#FAFAF9] border-[#E7E5E4] focus:border-[var(--souq-primary-light)] focus:ring-[var(--souq-primary-light)]/20"
+                  className="bg-[#FAFAF9] border-[#E7E5E4] focus:border-[oklch(0.52 0.18 240)] focus:ring-[oklch(0.52 0.18 240)]/20"
                 />
               </div>
               <div>
@@ -487,7 +487,7 @@ function BusinessSection({ profile, isEditing, onRefetch }: { profile: any; isEd
                   onChange={(e) => setFormData({ ...formData, businessNameEn: e.target.value })}
                   placeholder="e.g. Premium Events Co."
                   dir="ltr"
-                  className="bg-[#FAFAF9] border-[#E7E5E4] focus:border-[var(--souq-primary-light)] focus:ring-[var(--souq-primary-light)]/20"
+                  className="bg-[#FAFAF9] border-[#E7E5E4] focus:border-[oklch(0.52 0.18 240)] focus:ring-[oklch(0.52 0.18 240)]/20"
                 />
               </div>
               <div>
@@ -518,7 +518,7 @@ function BusinessSection({ profile, isEditing, onRefetch }: { profile: any; isEd
                   onChange={(e) => setFormData({ ...formData, commercialRegNumber: e.target.value })}
                   placeholder="1010XXXXXX"
                   dir="ltr"
-                  className="bg-[#FAFAF9] border-[#E7E5E4] focus:border-[var(--souq-primary-light)] focus:ring-[var(--souq-primary-light)]/20"
+                  className="bg-[#FAFAF9] border-[#E7E5E4] focus:border-[oklch(0.52 0.18 240)] focus:ring-[oklch(0.52 0.18 240)]/20"
                 />
               </div>
             </>
@@ -1214,7 +1214,7 @@ function SecuritySection({ user, isEditing }: { user: any; isEditing: boolean })
         title="سجل النشاط" 
         description="آخر عمليات تسجيل الدخول"
         icon={Clock}
-        color="#6366F1"
+        color="oklch(0.48 0.18 240)"
       >
         <div className="space-y-3">
           <div className="flex items-center justify-between p-3 rounded-lg bg-[#FAFAF9]">
@@ -1272,7 +1272,7 @@ function SectionCard({
               size="sm"
               onClick={onSave}
               disabled={isSaving}
-              className="bg-[var(--souq-primary-light)] hover:bg-[var(--souq-primary)]"
+              className="bg-[oklch(0.52 0.18 240)] hover:bg-[oklch(0.44 0.18 240)]"
             >
               {isSaving ? (
                 <span className="flex items-center gap-2">
@@ -1326,7 +1326,7 @@ function InfoRow({
           href={value.startsWith('http') ? value : `https://${value}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-sm font-medium text-[var(--souq-primary-light)] hover:underline flex items-center gap-1"
+          className="text-sm font-medium text-[oklch(0.52 0.18 240)] hover:underline flex items-center gap-1"
           dir={dir}
         >
           {value}

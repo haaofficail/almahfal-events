@@ -1,197 +1,211 @@
-import { Package, Calendar, Users, DollarSign, TrendingUp, Clock } from "lucide-react";
-import { PageHeader, ActionBar, KPICard, KPIGrid, DataTable, Column } from "@/components/nasaq";
+import { Package, Calendar, Users, CreditCard, Clock, Star, BarChart3, Eye, EyeOff, Loader2, CheckCircle, AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { trpc } from "@/lib/trpc";
-import { useLocation } from "wouter";
+import { useLocation, Link } from "wouter";
+import { useState } from "react";
+
+const NASAQ = {
+  blue: "oklch(0.52 0.18 240)",
+  blueDark: "oklch(0.44 0.18 240)",
+  blueLight: "oklch(0.92 0.04 240)",
+  gradient: "linear-gradient(135deg, oklch(0.52 0.18 240), oklch(0.44 0.18 240))",
+};
 
 export default function VendorDashboardEnterprise() {
   const [, setLocation] = useLocation();
-  const navigate = (path: string) => setLocation(path);
-  
-  // Fetch dashboard data
-  const { data: stats } = trpc.vendor.getStats.useQuery({ period: "month" });
-  const { data: bookingsData } = trpc.vendor.getBookings.useQuery({ page: 1, limit: 10 });
+  const [showRevenue, setShowRevenue] = useState(true);
+
+  const { data: stats, isLoading: statsLoading } = trpc.vendor.getStats.useQuery({ period: "month" });
+  const { data: bookingsData, isLoading: bookingsLoading } = trpc.vendor.getBookings.useQuery({ page: 1, limit: 5 });
+  const { data: chartData } = trpc.vendor.getRevenueChart.useQuery({ period: "week" });
   const recentBookings = bookingsData?.bookings || [];
 
-  // Table columns
-  const columns: Column<any>[] = [
+  const kpis = [
     {
-      key: "service",
-      label: "الخدمة",
-      render: (booking) => (
-        <div className="flex items-center gap-3">
-          {booking.serviceImage && (
-            <img 
-              src={booking.serviceImage} 
-              alt={booking.serviceName}
-              className="w-10 h-10 rounded object-cover"
-            />
-          )}
-          <div>
-            <p className="font-medium text-gray-900">{booking.serviceName}</p>
-            <p className="text-xs text-gray-500">#{booking.id}</p>
-          </div>
-        </div>
-      ),
-      width: "30%",
+      label: "إجمالي الحجوزات",
+      value: stats?.totalBookings || 0,
+      sub: `${stats?.pendingBookings || 0} معلق`,
+      icon: Calendar,
+      color: NASAQ.blue,
     },
     {
-      key: "customer",
-      label: "العميل",
-      render: (booking) => (
-        <div>
-          <p className="font-medium text-gray-900">{booking.customerName}</p>
-          <p className="text-xs text-gray-500">{booking.customerPhone}</p>
-        </div>
-      ),
+      label: "الإيرادات",
+      value: showRevenue ? `${(stats?.totalRevenue || 0).toLocaleString()} ر.س` : "••••",
+      sub: "هذا الشهر",
+      icon: CreditCard,
+      color: "#10b981",
+      action: () => setShowRevenue(!showRevenue),
+      actionIcon: showRevenue ? EyeOff : Eye,
     },
     {
-      key: "date",
-      label: "التاريخ",
-      render: (booking) => (
-        <div>
-          <p className="font-medium text-gray-900">
-            {new Date(booking.bookingDate).toLocaleDateString("ar-SA")}
-          </p>
-          <p className="text-xs text-gray-500">
-            {new Date(booking.bookingDate).toLocaleTimeString("ar-SA", { 
-              hour: "2-digit", 
-              minute: "2-digit" 
-            })}
-          </p>
-        </div>
-      ),
+      label: "التقييم",
+      value: (stats?.averageRating || 0).toFixed(1),
+      sub: "من ٥",
+      icon: Star,
+      color: "#f59e0b",
     },
     {
-      key: "price",
-      label: "السعر",
-      render: (booking) => (
-        <p className="font-semibold text-gray-900">
-          {booking.totalPrice.toLocaleString()} ر.س
-        </p>
-      ),
-    },
-    {
-      key: "status",
-      label: "الحالة",
-      render: (booking) => {
-        const statusColors = {
-          pending: "bg-yellow-100 text-yellow-700",
-          confirmed: "bg-green-100 text-green-700",
-          completed: "bg-blue-100 text-blue-700",
-          cancelled: "bg-red-100 text-red-700",
-        };
-        const statusLabels = {
-          pending: "قيد الانتظار",
-          confirmed: "مؤكد",
-          completed: "مكتمل",
-          cancelled: "ملغي",
-        };
-        return (
-          <span className={`inline-flex px-2 py-1 text-xs font-medium rounded-full ${statusColors[booking.status as keyof typeof statusColors]}`}>
-            {statusLabels[booking.status as keyof typeof statusLabels]}
-          </span>
-        );
-      },
+      label: "العملاء",
+      value: stats?.totalCustomers || 0,
+      sub: "إجمالي",
+      icon: Users,
+      color: "#8b5cf6",
     },
   ];
 
-  // Table actions
-  const actions = [
-    {
-      label: "عرض التفاصيل",
-      onClick: (booking: any) => navigate(`/vendor/bookings/${booking.id}`),
-    },
-    {
-      label: "تعديل",
-      onClick: (booking: any) => navigate(`/vendor/bookings/${booking.id}/edit`),
-    },
-  ];
+  const maxRevenue = chartData ? Math.max(...chartData.map((d) => d.revenue), 1) : 1;
+  const dayNames = ["أحد", "اثن", "ثلا", "أرب", "خمي", "جمع", "سبت"];
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Page Header */}
-      <PageHeader
-        title="لوحة التحكم"
-        description="نظرة عامة على نشاطك وإحصائياتك"
-        actions={
-          <>
-            <Button variant="outline" size="sm">
-              <Clock className="w-4 h-4 ml-2" />
-              آخر 30 يوم
-            </Button>
-            <Button size="sm">
-              <Package className="w-4 h-4 ml-2" />
-              إضافة خدمة جديدة
-            </Button>
-          </>
-        }
-      />
+    <div className="p-4 md:p-6 space-y-4" dir="rtl">
+      {/* Page Title */}
+      <div className="flex items-center justify-between">
+        <div>
+          <h1 className="text-lg font-bold text-foreground">لوحة التحكم</h1>
+          <p className="text-xs text-muted-foreground">نظرة عامة على أداء منشأتك</p>
+        </div>
+        <Link href="/vendor/add/service">
+          <Button size="sm" className="text-xs gap-1 text-white" style={{ background: NASAQ.gradient }}>
+            <Package className="w-3.5 h-3.5" /> إضافة خدمة
+          </Button>
+        </Link>
+      </div>
 
       {/* KPI Cards */}
-      <KPIGrid>
-        <KPICard
-          title="إجمالي الحجوزات"
-          value={stats?.totalBookings || 0}
-          icon={Calendar}
-          trend={{ value: "+12.5%", isPositive: true }}
-          subtitle="مقارنة بالشهر الماضي"
-        />
-        <KPICard
-          title="الخدمات النشطة"
-          value={stats?.totalBookings || 0}
-          icon={Package}
-          subtitle="خدمة نشطة"
-        />
-        <KPICard
-          title="العملاء"
-          value={stats?.totalCustomers || 0}
-          icon={Users}
-          trend={{ value: "+8.2%", isPositive: true }}
-          subtitle="عميل جديد هذا الشهر"
-        />
-        <KPICard
-          title="الإيرادات"
-          value={`${(stats?.totalRevenue || 0).toLocaleString()} ر.س`}
-          icon={DollarSign}
-          trend={{ value: "+15.3%", isPositive: true }}
-          subtitle="إجمالي الشهر الحالي"
-        />
-      </KPIGrid>
-
-      {/* Recent Bookings Section */}
-      <div className="mt-6">
-        <div className="bg-white border-t border-gray-200">
-          <div className="px-6 py-4 border-b border-gray-200">
-            <div className="flex items-center justify-between">
-              <div>
-                <h2 className="text-lg font-semibold text-gray-900">الحجوزات الأخيرة</h2>
-                <p className="text-sm text-gray-500 mt-1">آخر 10 حجوزات تم إنشاؤها</p>
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        {kpis.map((kpi, i) => {
+          const Icon = kpi.icon;
+          const ActionIcon = kpi.actionIcon;
+          return (
+            <div key={i} className="bg-card rounded-xl border border-border p-3.5 hover:shadow-sm transition-all">
+              <div className="flex items-center justify-between mb-2">
+                <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: `${kpi.color}15` }}>
+                  <Icon className="w-4 h-4" style={{ color: kpi.color }} />
+                </div>
+                {kpi.action && ActionIcon && (
+                  <button onClick={kpi.action} className="w-6 h-6 rounded flex items-center justify-center hover:bg-muted transition-colors">
+                    <ActionIcon className="w-3.5 h-3.5 text-muted-foreground" />
+                  </button>
+                )}
               </div>
-              <Button variant="outline" size="sm" onClick={() => navigate("/vendor/bookings")}>
-                عرض الكل
-              </Button>
+              <div className="text-xl font-bold text-foreground">{kpi.value}</div>
+              <div className="text-[10px] text-muted-foreground mt-0.5">{kpi.sub}</div>
             </div>
+          );
+        })}
+      </div>
+
+      {/* Charts + Recent Bookings */}
+      <div className="grid grid-cols-1 lg:grid-cols-5 gap-3">
+        {/* Revenue Chart */}
+        <div className="lg:col-span-3 bg-card rounded-xl border border-border p-4">
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="text-sm font-bold text-foreground flex items-center gap-1.5">
+              <BarChart3 className="w-4 h-4" style={{ color: NASAQ.blue }} />
+              أداء الأسبوع
+            </h3>
+            <Link href="/vendor/reports">
+              <button className="text-[11px] font-medium px-2 py-1 rounded-md transition-colors hover:bg-muted" style={{ color: NASAQ.blue }}>
+                التفاصيل
+              </button>
+            </Link>
           </div>
-
-          <ActionBar
-            searchPlaceholder="بحث في الحجوزات..."
-            primaryAction={
-              <Button size="sm">
-                <TrendingUp className="w-4 h-4 ml-2" />
-                تصدير التقرير
-              </Button>
-            }
-          />
-
-          <DataTable
-            columns={columns}
-            data={recentBookings || []}
-            actions={actions}
-            onRowClick={(booking) => navigate(`/vendor/bookings/${booking.id}`)}
-            emptyMessage="لا توجد حجوزات حتى الآن"
-          />
+          <div className="flex items-end justify-between gap-2 h-32">
+            {(chartData || Array(7).fill({ revenue: 0 })).map((day, i) => {
+              const height = maxRevenue > 0 ? (day.revenue / maxRevenue) * 100 : 8;
+              const isToday = i === new Date().getDay();
+              return (
+                <div key={i} className="flex-1 flex flex-col items-center gap-1.5">
+                  {isToday && day.revenue > 0 && (
+                    <span className="text-[9px] font-bold" style={{ color: NASAQ.blue }}>
+                      {day.revenue.toLocaleString()}
+                    </span>
+                  )}
+                  <div
+                    className="w-full rounded-lg transition-all duration-300"
+                    style={{
+                      height: `${Math.max(height, 8)}%`,
+                      background: isToday ? NASAQ.gradient : `${NASAQ.blue}20`,
+                      boxShadow: isToday ? `0 2px 8px ${NASAQ.blue}40` : "none",
+                    }}
+                  />
+                  <span className={`text-[10px] ${isToday ? "font-bold" : "text-muted-foreground"}`} style={isToday ? { color: NASAQ.blue } : {}}>
+                    {dayNames[i]}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
         </div>
+
+        {/* Recent Bookings */}
+        <div className="lg:col-span-2 bg-card rounded-xl border border-border p-4">
+          <div className="flex items-center justify-between mb-3">
+            <h3 className="text-sm font-bold text-foreground">آخر الحجوزات</h3>
+            <Link href="/vendor/bookings">
+              <button className="text-[11px] font-medium px-2 py-1 rounded-md transition-colors hover:bg-muted" style={{ color: NASAQ.blue }}>
+                عرض الكل
+              </button>
+            </Link>
+          </div>
+          {bookingsLoading ? (
+            <div className="flex justify-center py-8">
+              <Loader2 className="w-5 h-5 animate-spin" style={{ color: NASAQ.blue }} />
+            </div>
+          ) : recentBookings.length === 0 ? (
+            <div className="text-center py-8">
+              <Calendar className="w-8 h-8 mx-auto mb-2 text-muted-foreground/30" />
+              <p className="text-xs text-muted-foreground">لا توجد حجوزات</p>
+            </div>
+          ) : (
+            <div className="space-y-2">
+              {recentBookings.slice(0, 4).map((booking: any) => {
+                const statusConfig: Record<string, { color: string; icon: any; label: string }> = {
+                  confirmed: { color: "#10b981", icon: CheckCircle, label: "مؤكد" },
+                  pending: { color: "#f59e0b", icon: Clock, label: "معلق" },
+                  cancelled: { color: "#ef4444", icon: AlertCircle, label: "ملغي" },
+                };
+                const st = statusConfig[booking.status] || statusConfig.pending;
+                const StIcon = st.icon;
+                return (
+                  <Link key={booking.id} href={`/vendor/bookings/${booking.id}`}>
+                    <div className="flex items-center gap-2.5 p-2 rounded-lg hover:bg-muted/50 transition-colors cursor-pointer">
+                      <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: `${st.color}15` }}>
+                        <StIcon className="w-3.5 h-3.5" style={{ color: st.color }} />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <p className="text-xs font-medium text-foreground truncate">{booking.serviceName || booking.customerName}</p>
+                        <p className="text-[10px] text-muted-foreground">{new Date(booking.createdAt).toLocaleDateString("ar-SA")}</p>
+                      </div>
+                      <div className="text-xs font-bold" style={{ color: NASAQ.blue }}>
+                        {parseFloat(booking.totalPrice || "0").toLocaleString()} ر.س
+                      </div>
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Quick Actions */}
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+        {[
+          { href: "/vendor/add/service", icon: Package, label: "إضافة خدمة" },
+          { href: "/vendor/customers", icon: Users, label: "العملاء" },
+          { href: "/vendor/invoices", icon: CreditCard, label: "الفواتير" },
+          { href: "/vendor/reports", icon: BarChart3, label: "التقارير" },
+        ].map((action) => (
+          <Link key={action.href} href={action.href}>
+            <div className="bg-card rounded-xl border border-border p-3 flex items-center gap-2.5 hover:shadow-sm hover:border-[oklch(0.52_0.18_240)]/30 transition-all cursor-pointer">
+              <div className="w-9 h-9 rounded-lg flex items-center justify-center" style={{ background: `${NASAQ.blue}10` }}>
+                <action.icon className="w-4 h-4" style={{ color: NASAQ.blue }} />
+              </div>
+              <span className="text-xs font-medium text-foreground">{action.label}</span>
+            </div>
+          </Link>
+        ))}
       </div>
     </div>
   );

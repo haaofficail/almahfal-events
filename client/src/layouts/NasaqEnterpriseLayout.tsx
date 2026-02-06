@@ -1,25 +1,14 @@
-import { ReactNode } from "react";
+import { ReactNode, useState } from "react";
 import { Link, useLocation } from "wouter";
-import { 
-  LayoutDashboard, 
-  Package, 
-  Calendar, 
-  Users, 
-  Settings, 
-  FileText, 
-  BarChart3,
-  Bell,
-  User,
-  LogOut,
-  ChevronLeft
+import {
+  LayoutDashboard, Package, Calendar, Users, Settings, FileText,
+  BarChart3, User, LogOut, ChevronLeft, ChevronRight, Menu, X,
+  CreditCard, Bell, Store, Briefcase, MessageSquare, Wallet,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
+  DropdownMenu, DropdownMenuContent, DropdownMenuItem,
+  DropdownMenuSeparator, DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { trpc } from "@/lib/trpc";
@@ -29,14 +18,19 @@ interface NasaqEnterpriseLayoutProps {
   children: ReactNode;
 }
 
-// Navigation items for Nasaq Portal
+const NASAQ_BLUE = "oklch(0.52 0.18 240)";
+const NASAQ_BLUE_DARK = "oklch(0.44 0.18 240)";
+const NASAQ_BLUE_LIGHT = "oklch(0.92 0.04 240)";
+
 const navigationItems = [
-  { icon: LayoutDashboard, label: "لوحة التحكم", href: "/vendor" },
+  { icon: LayoutDashboard, label: "لوحة التحكم", href: "/nasaq/dashboard" },
   { icon: Package, label: "الخدمات", href: "/vendor/services" },
   { icon: Calendar, label: "الحجوزات", href: "/vendor/bookings" },
   { icon: Users, label: "العملاء", href: "/vendor/customers" },
+  { icon: CreditCard, label: "الفواتير", href: "/vendor/invoices" },
+  { icon: Wallet, label: "المحفظة", href: "/vendor/wallet" },
   { icon: BarChart3, label: "التقارير", href: "/vendor/reports" },
-  { icon: FileText, label: "الفواتير", href: "/vendor/invoices" },
+  { icon: MessageSquare, label: "الرسائل", href: "/vendor/messages" },
   { icon: Settings, label: "الإعدادات", href: "/vendor/settings" },
 ];
 
@@ -44,108 +38,146 @@ export default function NasaqEnterpriseLayout({ children }: NasaqEnterpriseLayou
   const [location] = useLocation();
   const { user } = useAuth();
   const logoutMutation = trpc.auth.logout.useMutation();
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   const handleLogout = async () => {
     await logoutMutation.mutateAsync();
-    window.location.href = "/vendor/login";
+    window.location.href = "/nasaq/login";
   };
 
+  const sidebarWidth = sidebarCollapsed ? "w-16" : "w-56";
+
   return (
-    <div className="min-h-screen bg-gray-50 flex" dir="rtl">
-      {/* Sidebar - Right Side */}
-      <aside className="w-64 bg-white border-l border-gray-200 flex flex-col fixed right-0 top-0 h-screen z-40">
+    <div className="min-h-screen bg-[oklch(0.97_0.005_240)] flex" dir="rtl">
+      {/* Mobile overlay */}
+      {mobileOpen && (
+        <div className="fixed inset-0 bg-black/30 z-40 md:hidden" onClick={() => setMobileOpen(false)} />
+      )}
+
+      {/* Sidebar */}
+      <aside className={`${sidebarWidth} bg-white border-l border-[oklch(0.92_0.04_240)] flex-col fixed right-0 top-0 h-screen z-50 transition-all duration-200 hidden md:flex`}>
         {/* Logo */}
-        <div className="h-16 flex items-center justify-center border-b border-gray-200 px-4">
-          <Link href="/vendor">
-            <img 
-              src="https://cdn.manus.space/almahfal-events/nasaq-logo-official.png" 
-              alt="نسق" 
-              className="h-8"
-            />
+        <div className="h-12 flex items-center justify-between border-b border-[oklch(0.92_0.04_240)] px-3">
+          <Link href="/nasaq/dashboard">
+            <div className="flex items-center gap-2">
+              <div className="w-7 h-7 rounded-lg flex items-center justify-center text-white text-xs font-bold" style={{ background: `linear-gradient(135deg, ${NASAQ_BLUE}, ${NASAQ_BLUE_DARK})` }}>
+                ن
+              </div>
+              {!sidebarCollapsed && <span className="text-sm font-bold" style={{ color: NASAQ_BLUE }}>نَسق</span>}
+            </div>
           </Link>
+          <button
+            onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
+            className="w-6 h-6 rounded flex items-center justify-center hover:bg-[oklch(0.92_0.04_240)] transition-colors"
+          >
+            {sidebarCollapsed ? <ChevronLeft className="w-3.5 h-3.5 text-muted-foreground" /> : <ChevronRight className="w-3.5 h-3.5 text-muted-foreground" />}
+          </button>
         </div>
 
         {/* Navigation */}
-        <nav className="flex-1 overflow-y-auto py-4">
+        <nav className="flex-1 overflow-y-auto py-2">
           {navigationItems.map((item) => {
             const Icon = item.icon;
-            const isActive = location === item.href || location.startsWith(item.href + "/");
-            
+            const isActive = location === item.href || (item.href !== "/nasaq/dashboard" && location.startsWith(item.href + "/"));
             return (
               <Link key={item.href} href={item.href}>
-                <a
-                  className={`
-                    flex items-center gap-3 px-4 py-2.5 mx-2 rounded-lg text-sm font-medium transition-colors
-                    ${isActive 
-                      ? "bg-purple-50 text-purple-700" 
-                      : "text-gray-700 hover:bg-gray-50"
-                    }
-                  `}
-                >
-                  <Icon className="w-5 h-5" />
-                  <span>{item.label}</span>
-                </a>
+                <div className={`flex items-center gap-2.5 px-3 py-2 mx-1.5 my-0.5 rounded-lg text-xs font-medium transition-all cursor-pointer ${
+                  isActive
+                    ? "bg-[oklch(0.92_0.04_240)] text-[oklch(0.44_0.18_240)]"
+                    : "text-muted-foreground hover:bg-muted/50"
+                }`}>
+                  <Icon className="w-4 h-4 shrink-0" />
+                  {!sidebarCollapsed && <span>{item.label}</span>}
+                </div>
               </Link>
             );
           })}
         </nav>
 
-        {/* User Info at Bottom */}
-        <div className="border-t border-gray-200 p-4">
-          <div className="flex items-center gap-3 text-sm">
-            <div className="w-8 h-8 rounded-full bg-purple-100 flex items-center justify-center">
-              <User className="w-4 h-4 text-purple-700" />
-            </div>
-            <div className="flex-1 min-w-0">
-              <p className="font-medium text-gray-900 truncate">{user?.name || "مورد"}</p>
-              <p className="text-xs text-gray-500 truncate">{user?.email}</p>
+        {/* User Info */}
+        {!sidebarCollapsed && (
+          <div className="border-t border-[oklch(0.92_0.04_240)] p-3">
+            <div className="flex items-center gap-2 text-xs">
+              <div className="w-7 h-7 rounded-full flex items-center justify-center text-white" style={{ background: `linear-gradient(135deg, ${NASAQ_BLUE}, ${NASAQ_BLUE_DARK})` }}>
+                <User className="w-3.5 h-3.5" />
+              </div>
+              <div className="flex-1 min-w-0">
+                <p className="font-medium text-foreground truncate">{user?.name || "مورد"}</p>
+                <p className="text-[10px] text-muted-foreground truncate">{user?.email}</p>
+              </div>
             </div>
           </div>
-        </div>
+        )}
       </aside>
 
-      {/* Main Content Area */}
-      <div className="flex-1 mr-64">
+      {/* Mobile Sidebar */}
+      <aside className={`fixed right-0 top-0 h-screen w-56 bg-white border-l border-[oklch(0.92_0.04_240)] z-50 transition-transform duration-200 md:hidden ${mobileOpen ? "translate-x-0" : "translate-x-full"}`}>
+        <div className="h-12 flex items-center justify-between border-b border-[oklch(0.92_0.04_240)] px-3">
+          <div className="flex items-center gap-2">
+            <div className="w-7 h-7 rounded-lg flex items-center justify-center text-white text-xs font-bold" style={{ background: `linear-gradient(135deg, ${NASAQ_BLUE}, ${NASAQ_BLUE_DARK})` }}>
+              ن
+            </div>
+            <span className="text-sm font-bold" style={{ color: NASAQ_BLUE }}>نَسق</span>
+          </div>
+          <button onClick={() => setMobileOpen(false)} className="w-6 h-6 rounded flex items-center justify-center">
+            <X className="w-4 h-4 text-muted-foreground" />
+          </button>
+        </div>
+        <nav className="flex-1 overflow-y-auto py-2">
+          {navigationItems.map((item) => {
+            const Icon = item.icon;
+            const isActive = location === item.href || (item.href !== "/nasaq/dashboard" && location.startsWith(item.href + "/"));
+            return (
+              <Link key={item.href} href={item.href}>
+                <div onClick={() => setMobileOpen(false)} className={`flex items-center gap-2.5 px-3 py-2 mx-1.5 my-0.5 rounded-lg text-xs font-medium transition-all cursor-pointer ${
+                  isActive ? "bg-[oklch(0.92_0.04_240)] text-[oklch(0.44_0.18_240)]" : "text-muted-foreground hover:bg-muted/50"
+                }`}>
+                  <Icon className="w-4 h-4 shrink-0" />
+                  <span>{item.label}</span>
+                </div>
+              </Link>
+            );
+          })}
+        </nav>
+      </aside>
+
+      {/* Main Content */}
+      <div className={`flex-1 transition-all duration-200 ${sidebarCollapsed ? "md:mr-16" : "md:mr-56"}`}>
         {/* Top Bar */}
-        <header className="h-16 bg-white border-b border-gray-200 fixed top-0 left-0 right-64 z-30">
-          <div className="h-full px-6 flex items-center justify-between">
-            {/* Left Side - Actions */}
-            <div className="flex items-center gap-3">
-              <Button variant="outline" size="sm" onClick={() => window.history.back()}>
-                <ChevronLeft className="w-4 h-4 ml-1" />
+        <header className={`h-12 bg-white/80 backdrop-blur-sm border-b border-[oklch(0.92_0.04_240)] fixed top-0 left-0 z-30 transition-all duration-200 ${sidebarCollapsed ? "md:right-16" : "md:right-56"} right-0`}>
+          <div className="h-full px-4 flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <button onClick={() => setMobileOpen(true)} className="md:hidden w-8 h-8 rounded-lg flex items-center justify-center hover:bg-muted transition-colors">
+                <Menu className="w-4 h-4" />
+              </button>
+              <Button variant="ghost" size="sm" onClick={() => window.history.back()} className="text-xs gap-1 h-7">
+                <ChevronLeft className="w-3.5 h-3.5" />
                 رجوع
               </Button>
             </div>
-
-            {/* Right Side - Notifications & User */}
-            <div className="flex items-center gap-3">
-              {/* Notifications */}
+            <div className="flex items-center gap-2">
               <NotificationDropdown />
-
-              {/* User Menu */}
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" size="icon">
-                    <User className="w-5 h-5" />
+                  <Button variant="ghost" size="icon" className="h-8 w-8">
+                    <User className="w-4 h-4" />
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end">
                   <DropdownMenuItem asChild>
-                    <Link href="/vendor/profile" className="flex items-center gap-2 w-full">
-                        <User className="w-4 h-4" />
-                        الملف الشخصي
-                      </Link>
+                    <Link href="/vendor/profile" className="flex items-center gap-2 w-full text-xs">
+                      <User className="w-3.5 h-3.5" /> الملف الشخصي
+                    </Link>
                   </DropdownMenuItem>
                   <DropdownMenuItem asChild>
-                    <Link href="/vendor/settings" className="flex items-center gap-2 w-full">
-                        <Settings className="w-4 h-4" />
-                        الإعدادات
-                      </Link>
+                    <Link href="/vendor/settings" className="flex items-center gap-2 w-full text-xs">
+                      <Settings className="w-3.5 h-3.5" /> الإعدادات
+                    </Link>
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
-                  <DropdownMenuItem onClick={handleLogout} className="text-red-600">
-                    <LogOut className="w-4 h-4 ml-2" />
-                    تسجيل الخروج
+                  <DropdownMenuItem onClick={handleLogout} className="text-red-600 text-xs">
+                    <LogOut className="w-3.5 h-3.5 ml-2" /> تسجيل الخروج
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
@@ -154,7 +186,7 @@ export default function NasaqEnterpriseLayout({ children }: NasaqEnterpriseLayou
         </header>
 
         {/* Page Content */}
-        <main className="pt-16 min-h-screen">
+        <main className="pt-12 min-h-screen">
           {children}
         </main>
       </div>

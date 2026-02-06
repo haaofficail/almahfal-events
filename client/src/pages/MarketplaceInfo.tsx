@@ -1,7 +1,7 @@
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
-import { SouqHeader } from "@/components/SouqHeader";
-import { SouqFooter } from "@/components/SouqFooter";
+// Header handled by AutoAppShell
+
 import { Card } from "@/components/ui/card";
 import { 
   Search, Filter, Star, ShieldCheck, 
@@ -17,7 +17,7 @@ import {
 export default function MarketplaceInfo() {
   return (
     <div className="min-h-screen bg-white">
-      <SouqHeader />
+
       {/* Hero Section */}
       <section className="relative overflow-hidden">
         {/* Background Pattern */}
@@ -231,7 +231,7 @@ export default function MarketplaceInfo() {
         </div>
       </section>
       
-      <SouqFooter />
+
     </div>
   );
 }

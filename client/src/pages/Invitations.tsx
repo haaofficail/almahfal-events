@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { MahfalHeader } from "../components/MahfalHeader";
-import { MahfalFooter } from "../components/MahfalFooter";
+// Header handled by AutoAppShell
+
 import { Button } from "../components/ui/button";
 import { Card } from "../components/ui/card";
 import { Input } from "../components/ui/input";
@@ -81,7 +81,7 @@ export function Invitations() {
 
   return (
     <div className="min-h-screen flex flex-col bg-gradient-to-br from-slate-50 via-white to-slate-100">
-      <MahfalHeader />
+
 
       <main className="flex-1 container py-8">
         {/* Page Header */}
@@ -385,7 +385,7 @@ export function Invitations() {
         )}
       </main>
 
-      <MahfalFooter />
+
     </div>
   );
 }

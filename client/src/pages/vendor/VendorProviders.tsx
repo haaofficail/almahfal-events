@@ -22,7 +22,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 
 const DAYS_AR = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
-const COLORS = ["var(--souq-primary-light)", '#EC4899', "var(--yellow-500)", "var(--green-500)", "var(--nasaq-primary)", "var(--red-500)", '#6366F1', '#14B8A6'];
+const COLORS = ["oklch(0.52 0.18 240)", '#EC4899', "var(--yellow-500)", "var(--green-500)", "var(--nasaq-primary)", "var(--red-500)", 'oklch(0.48 0.18 240)', '#14B8A6'];
 
 interface Schedule {
   dayOfWeek: number;
@@ -67,7 +67,7 @@ export default function VendorProviders() {
     description: '',
     phone: '',
     email: '',
-    color: "var(--souq-primary-light)",
+    color: "oklch(0.52 0.18 240)",
     isActive: true,
     schedules: defaultSchedules,
   });
@@ -121,7 +121,7 @@ export default function VendorProviders() {
       description: '',
       phone: '',
       email: '',
-      color: "var(--souq-primary-light)",
+      color: "oklch(0.52 0.18 240)",
       isActive: true,
       schedules: defaultSchedules,
     });
@@ -165,7 +165,7 @@ export default function VendorProviders() {
       description: provider.description || '',
       phone: provider.phone || '',
       email: provider.email || '',
-      color: provider.color || "var(--souq-primary-light)",
+      color: provider.color || "oklch(0.52 0.18 240)",
       isActive: provider.is_active ?? true,
       schedules: defaultSchedules,
     });
@@ -350,14 +350,14 @@ export default function VendorProviders() {
               <Card key={provider.id} className="relative overflow-hidden">
                 <div 
                   className="absolute top-0 left-0 right-0 h-1"
-                  style={{ backgroundColor: provider.color || "var(--souq-primary-light)" }}
+                  style={{ backgroundColor: provider.color || "oklch(0.52 0.18 240)" }}
                 />
                 <CardContent className="pt-6">
                   <div className="flex items-start justify-between">
                     <div className="flex items-center gap-3">
                       <div 
                         className="w-12 h-12 rounded-full flex items-center justify-center text-white font-bold text-lg"
-                        style={{ backgroundColor: provider.color || "var(--souq-primary-light)" }}
+                        style={{ backgroundColor: provider.color || "oklch(0.52 0.18 240)" }}
                       >
                         {provider.name?.charAt(0)}
                       </div>

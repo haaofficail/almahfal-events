@@ -1,5 +1,5 @@
-import { MahfalHeader } from "../components/MahfalHeader";
-import { MahfalFooter } from "../components/MahfalFooter";
+// Header handled by AutoAppShell
+
 import { Button } from "../components/ui/button";
 import { Card } from "../components/ui/card";
 import { Badge } from "../components/ui/badge";
@@ -71,7 +71,7 @@ export function Features() {
 
   return (
     <div className="min-h-screen flex flex-col bg-gradient-to-br from-slate-50 via-white to-slate-100">
-      <MahfalHeader />
+
 
       <main className="flex-1 container py-8">
         <div className="text-center mb-12">
@@ -190,7 +190,7 @@ export function Features() {
         </section>
       </main>
 
-      <MahfalFooter />
+
     </div>
   );
 }

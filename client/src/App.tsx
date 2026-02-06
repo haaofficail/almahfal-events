@@ -263,7 +263,7 @@ function Router() {
           <VendorDashboardEnterprise />
         </NasaqEnterpriseLayout>
       )} />
-      <Route path="/nasaq/dashboard" component={withVendorGuard(VendorDashboardNasaq)} />
+      {/* Removed duplicate /nasaq/dashboard */}
 
       <Route path="/vendor/customers" component={VendorCustomersEnterprise} />
       <Route path="/vendor/add" component={VendorAddMenu} />
@@ -316,15 +316,6 @@ function Router() {
       <Route path="/about" component={AboutUs} />
       <Route path="/terms" component={TermsAndConditions} />
 
-      {/* Auth Routes */}
-      <Route path="/vendor/login" component={VendorLogin} />
-      <Route path="/vendor/register" component={VendorRegister} />
-      <Route path="/vendor/dashboard" component={VendorDashboardNasaq} />
-
-      {/* General Pages */}
-      <Route path="/about" component={AboutUs} />
-      <Route path="/terms" component={TermsAndConditions} />
-
       <Route path="/booking-review/:id" component={BookingReview} />
       <Route path="/customer/profile" component={CustomerProfilePage} />
       
@@ -344,7 +335,6 @@ function Router() {
       <Route path="/souq" component={MarketplaceHome} />
       <Route path="/souq/services" component={MarketplaceServices} />
       <Route path="/souq/facilities/compare" component={CompareFacilities} />
-      <Route path="/souq" component={MarketplaceHome} />
       <Route path="/souq/facilities/:id" component={FacilityDetails} />
       <Route path="/mahfal/events" component={ClientDashboard} />
       <Route path="/mahfal/events/new" component={CreateEvent} />

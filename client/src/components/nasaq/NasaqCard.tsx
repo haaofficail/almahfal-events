@@ -4,7 +4,7 @@
  * Nasaq Card Components
  * ═══════════════════════════════════════════════════════════════════════════════
  * 
- * الهوية البصرية: تدرج بنفسجي (#8B5CF6) ↔ أزرق هادئ (#6366F1)
+ * الهوية البصرية: تدرج بنفسجي (oklch(0.52 0.18 240)) ↔ أزرق هادئ (oklch(0.48 0.18 240))
  * الأسلوب: SaaS حديث | Minimal | راقٍ
  * 
  * ═══════════════════════════════════════════════════════════════════════════════
@@ -52,8 +52,8 @@ export function NasaqCard({
       )}
       style={{ 
         backgroundColor: "var(--white)",
-        borderColor: "rgba(139, 92, 246, 0.06)",
-        boxShadow: "0 2px 8px rgba(139, 92, 246, 0.04)",
+        borderColor: "oklch(0.92 0.04 240)",
+        boxShadow: "0 2px 8px oklch(0.52 0.18 240 / 0.04)",
         ...style
       }}
       onClick={onClick}
@@ -80,22 +80,22 @@ interface NasaqStatCardProps {
 // ألوان البطاقات - مستوحاة من الشعار الرسمي
 const colorMap = {
   violet: { 
-    bg: "rgba(139, 92, 246, 0.08)", 
-    text: "var(--souq-primary-light)", 
-    icon: "var(--souq-primary-light)", 
-    gradient: "linear-gradient(to left, #8B5CF6, #6366F1)" 
+    bg: "oklch(0.52 0.18 240 / 0.08)", 
+    text: "oklch(0.52 0.18 240)", 
+    icon: "oklch(0.52 0.18 240)", 
+    gradient: "linear-gradient(to left, oklch(0.52 0.18 240), oklch(0.48 0.18 240))" 
   },
   indigo: { 
     bg: "rgba(99, 102, 241, 0.08)", 
-    text: "#6366F1", 
-    icon: "#6366F1", 
-    gradient: "linear-gradient(to left, #6366F1, #4F46E5)" 
+    text: "oklch(0.48 0.18 240)", 
+    icon: "oklch(0.48 0.18 240)", 
+    gradient: "linear-gradient(to left, oklch(0.48 0.18 240), oklch(0.44 0.18 240))" 
   },
   purple: { 
     bg: "rgba(124, 58, 237, 0.08)", 
-    text: "var(--souq-primary)", 
-    icon: "var(--souq-primary)", 
-    gradient: "linear-gradient(to left, var(--souq-primary), #6366F1)" 
+    text: "oklch(0.44 0.18 240)", 
+    icon: "oklch(0.44 0.18 240)", 
+    gradient: "linear-gradient(to left, oklch(0.44 0.18 240), oklch(0.48 0.18 240))" 
   },
   amber: { 
     bg: "rgba(245, 158, 11, 0.08)", 
@@ -121,7 +121,7 @@ export function NasaqStatCard({
       className="flex items-start gap-3"
       style={{ 
         background: `linear-gradient(135deg, ${colors.bg} 0%, transparent 100%)`,
-        borderColor: "rgba(139, 92, 246, 0.08)"
+        borderColor: "oklch(0.52 0.18 240 / 0.08)"
       }}
     >
       <div 
@@ -197,10 +197,10 @@ export function NasaqFeatureCard({
       <div 
         className="w-12 h-12 rounded-xl flex items-center justify-center mb-3 transition-all group-hover:scale-105"
         style={{ 
-          background: "linear-gradient(135deg, rgba(139, 92, 246, 0.08), rgba(99, 102, 241, 0.03))" 
+          background: "linear-gradient(135deg, oklch(0.52 0.18 240 / 0.08), rgba(99, 102, 241, 0.03))" 
         }}
       >
-        <div style={{ color: "var(--souq-primary-light)" }}>
+        <div style={{ color: "oklch(0.52 0.18 240)" }}>
           {icon}
         </div>
       </div>
@@ -243,8 +243,8 @@ export function NasaqActionCard({
         onClick={onClick}
         className="flex flex-col items-center gap-2 p-4 rounded-2xl transition-all hover:scale-105"
         style={{
-          background: "linear-gradient(to left, #8B5CF6, #6366F1)",
-          boxShadow: "0 4px 16px rgba(139, 92, 246, 0.25)"
+          background: "linear-gradient(to left, oklch(0.52 0.18 240), oklch(0.48 0.18 240))",
+          boxShadow: "0 4px 16px oklch(0.52 0.18 240 / 0.25)"
         }}
       >
         <div className="text-white">
@@ -263,17 +263,17 @@ export function NasaqActionCard({
       className="flex flex-col items-center gap-2 p-4 rounded-2xl border transition-all hover:scale-105"
       style={{
         backgroundColor: "var(--white)",
-        borderColor: "rgba(139, 92, 246, 0.06)",
-        boxShadow: "0 2px 8px rgba(139, 92, 246, 0.04)"
+        borderColor: "oklch(0.92 0.04 240)",
+        boxShadow: "0 2px 8px oklch(0.52 0.18 240 / 0.04)"
       }}
     >
       <div 
         className="w-10 h-10 rounded-xl flex items-center justify-center"
         style={{ 
-          background: "linear-gradient(135deg, rgba(139, 92, 246, 0.08), rgba(99, 102, 241, 0.03))" 
+          background: "linear-gradient(135deg, oklch(0.52 0.18 240 / 0.08), rgba(99, 102, 241, 0.03))" 
         }}
       >
-        <div style={{ color: "var(--souq-primary-light)" }}>
+        <div style={{ color: "oklch(0.52 0.18 240)" }}>
           {icon}
         </div>
       </div>
@@ -304,7 +304,7 @@ interface NasaqBookingCardProps {
 const statusConfig = {
   pending: { label: "قيد الانتظار", bg: "rgba(245, 158, 11, 0.1)", text: "var(--yellow-500)" },
   confirmed: { label: "مؤكد", bg: "rgba(16, 185, 129, 0.1)", text: "var(--green-500)" },
-  completed: { label: "مكتمل", bg: "rgba(139, 92, 246, 0.1)", text: "var(--souq-primary-light)" },
+  completed: { label: "مكتمل", bg: "rgba(139, 92, 246, 0.1)", text: "oklch(0.52 0.18 240)" },
   cancelled: { label: "ملغي", bg: "rgba(239, 68, 68, 0.1)", text: "var(--red-500)" },
 };
 
@@ -367,7 +367,7 @@ export function NasaqBookingCard({
         {amount && (
           <span 
             className="text-sm font-semibold"
-            style={{ color: "var(--souq-primary-light)" }}
+            style={{ color: "oklch(0.52 0.18 240)" }}
           >
             {amount}
           </span>

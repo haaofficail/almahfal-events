@@ -1,13 +1,70 @@
-import { ReactNode } from 'react';
+/**
+ * AutoAppShell — نظام ذكي لتطبيق Header/Footer تلقائياً حسب المسار
+ * 
+ * القواعد:
+ * - "/" → لا shell (الصفحة الرئيسية لها header/footer خاص)
+ * - "/mahfal/*" → MahfalShell
+ * - "/souq/*" → SouqShell
+ * - "/nasaq/dashboard/*" أو "/vendor/*" → لا shell (NasaqEnterpriseLayout يتولى)
+ * - "/nasaq/*" → NasaqShell
+ * - "/auth/*" → لا shell
+ * - "/admin/*" → لا shell
+ * - "/b/*" أو "/e/*" → لا shell (صفحات عامة)
+ */
+import { ReactNode, useMemo } from "react";
+import { useLocation } from "wouter";
+import { PortalHeader } from "./PortalHeader";
+import { PortalFooter } from "./PortalFooter";
+
+export type ShellType = "mahfal" | "souq" | "nasaq" | "none";
+
+export function getShellType(path: string): ShellType {
+  // صفحات بدون shell
+  if (path === "/") return "none";
+  if (path.startsWith("/auth/")) return "none";
+  if (path.startsWith("/admin")) return "none";
+  if (path.startsWith("/b/") || path.startsWith("/e/")) return "none";
+  if (path === "/portal") return "none";
+  if (path === "/404") return "none";
+  if (path.startsWith("/login") || path.startsWith("/register")) return "none";
+  if (path.startsWith("/invoice/")) return "none";
+
+  // نسق Enterprise (sidebar layout) — لا shell
+  if (path.startsWith("/nasaq/dashboard") || path.startsWith("/vendor/")) return "none";
+
+  // بوابات محددة
+  if (path.startsWith("/mahfal")) return "mahfal";
+  if (path.startsWith("/souq")) return "souq";
+  if (path.startsWith("/nasaq")) return "nasaq";
+
+  // صفحات عامة
+  if (["/about", "/terms", "/privacy", "/faq", "/features"].some(p => path.startsWith(p))) return "mahfal";
+  if (["/client", "/booking", "/customer", "/loyalty", "/referrals", "/notifications", "/settings", "/subscriptions", "/subscription-status"].some(p => path.startsWith(p))) return "mahfal";
+  if (path === "/marketplace-info") return "souq";
+  if (path === "/planning-info") return "mahfal";
+  if (path === "/vendors-info" || path === "/facility") return "nasaq";
+  if (path === "/home") return "mahfal";
+
+  return "mahfal";
+}
 
 interface AutoAppShellProps {
   children: ReactNode;
 }
 
-/**
- * Simplified AutoAppShell - returns children directly
- * Portal-specific shells are handled by Layout components
- */
 export default function AutoAppShell({ children }: AutoAppShellProps) {
-  return <>{children}</>;
+  const [location] = useLocation();
+  const shellType = useMemo(() => getShellType(location), [location]);
+
+  if (shellType === "none") {
+    return <>{children}</>;
+  }
+
+  return (
+    <div className="min-h-screen flex flex-col bg-background">
+      <PortalHeader portal={shellType} />
+      <main className="flex-1">{children}</main>
+      <PortalFooter portal={shellType} />
+    </div>
+  );
 }

@@ -1,7 +1,7 @@
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
-import { MahfalHeader } from "@/components/MahfalHeader";
-import { MahfalFooter } from "@/components/MahfalFooter";
+// Header handled by AutoAppShell
+
 import { Card } from "@/components/ui/card";
 import { 
   CheckSquare, Calendar, Brain, Target,
@@ -17,7 +17,7 @@ import {
 export default function PlanningInfo() {
   return (
     <div className="min-h-screen bg-white">
-      <MahfalHeader />
+
       {/* Hero Section */}
       <section className="relative overflow-hidden">
         {/* Background Pattern */}
@@ -240,7 +240,7 @@ export default function PlanningInfo() {
         </div>
       </section>
       
-      <MahfalFooter />
+
     </div>
   );
 }

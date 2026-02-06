@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { trpc } from "@/lib/trpc";
-import { MahfalHeader } from "@/components/MahfalHeader";
-import { MahfalFooter } from "@/components/MahfalFooter";
+// Header handled by AutoAppShell
+
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -136,7 +136,7 @@ export default function CreateEvent() {
 
   return (
     <div className="min-h-screen bg-gray-50" dir="rtl">
-      <MahfalHeader />
+
       {/* Header */}
       <header className="bg-[var(--mahfal-primary)] text-white py-4" style={{ backgroundColor: 'oklch(0.42 0.16 15 / 0.9)' }}>
         <div className="container">
@@ -329,7 +329,7 @@ export default function CreateEvent() {
           </Card>
         )}
       </div>
-      <MahfalFooter />
+
     </div>
   );
 }

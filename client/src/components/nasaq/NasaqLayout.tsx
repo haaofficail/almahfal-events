@@ -4,7 +4,7 @@
  * Nasaq Layout Component
  * ═══════════════════════════════════════════════════════════════════════════════
  * 
- * الهوية البصرية: تدرج بنفسجي (#8B5CF6) ↔ أزرق هادئ (#6366F1)
+ * الهوية البصرية: أزرق نسق الرسمي oklch(0.52 0.18 240)
  * الأسلوب: SaaS حديث | Minimal | راقٍ
  * تصميم مضغوط - شريط علوي فقط بدون شريط سفلي
  * 
@@ -42,30 +42,30 @@ interface NasaqLayoutProps {
 // ═══════════════════════════════════════════════════════════════════════════════
 
 const nasaqColors = {
-  // الألوان الأساسية من الشعار
-  violet: "var(--souq-primary-light)",
-  indigo: "#6366F1",
-  violetDark: "var(--souq-primary)",
-  indigoDark: "#4F46E5",
-  violetLight: "var(--souq-accent)",
-  indigoLight: "#818CF8",
+  // الألوان الأساسية — هوية نسق الزرقاء
+  violet: "oklch(0.52 0.18 240)",
+  indigo: "oklch(0.48 0.18 240)",
+  violetDark: "oklch(0.44 0.18 240)",
+  indigoDark: "oklch(0.40 0.18 240)",
+  violetLight: "oklch(0.70 0.10 240)",
+  indigoLight: "oklch(0.80 0.06 240)",
   
-  // التدرجات الرسمية
-  gradient: "linear-gradient(to left, #8B5CF6, #6366F1)",
-  gradientHover: "linear-gradient(to left, var(--souq-primary), #4F46E5)",
-  gradientSoft: "linear-gradient(135deg, rgba(139, 92, 246, 0.08), rgba(99, 102, 241, 0.03))",
-  gradientBg: "linear-gradient(to bottom right, #FAF5FF, #EEF2FF, #FAFAF9)",
+  // التدرجات الرسمية — أزرق نسق
+  gradient: "linear-gradient(135deg, oklch(0.52 0.18 240), oklch(0.44 0.18 240))",
+  gradientHover: "linear-gradient(135deg, oklch(0.48 0.18 240), oklch(0.40 0.18 240))",
+  gradientSoft: "linear-gradient(135deg, oklch(0.96 0.02 240), oklch(0.98 0.01 240))",
+  gradientBg: "linear-gradient(to bottom right, oklch(0.97 0.01 240), oklch(0.98 0.005 240), #FAFAF9)",
   
   // الخلفيات
   bgWarm: "#FAFAF9",
-  bgViolet: "#FAF5FF",
-  bgIndigo: "#EEF2FF",
+  bgViolet: "oklch(0.97 0.01 240)",
+  bgIndigo: "oklch(0.96 0.02 240)",
   card: "var(--white)",
   
   // الحدود
-  border: "rgba(139, 92, 246, 0.06)",
-  borderLight: "rgba(139, 92, 246, 0.08)",
-  borderAccent: "#E9D5FF",
+  border: "oklch(0.92 0.04 240)",
+  borderLight: "oklch(0.94 0.03 240)",
+  borderAccent: "oklch(0.85 0.08 240)",
   
   // النصوص
   textPrimary: "#1C1917",
@@ -73,17 +73,17 @@ const nasaqColors = {
   textMuted: "#78716C",
   textSubtle: "#A8A29E",
   
-  // الظلال
-  shadowSm: "0 2px 8px rgba(139, 92, 246, 0.04)",
-  shadowMd: "0 4px 16px rgba(139, 92, 246, 0.08)",
-  shadowLg: "0 8px 32px rgba(139, 92, 246, 0.12)",
-  shadowGlow: "0 4px 16px rgba(139, 92, 246, 0.25)",
+  // الظلال — أزرق نسق
+  shadowSm: "0 2px 8px oklch(0.52 0.18 240 / 0.04)",
+  shadowMd: "0 4px 16px oklch(0.52 0.18 240 / 0.08)",
+  shadowLg: "0 8px 32px oklch(0.52 0.18 240 / 0.12)",
+  shadowGlow: "0 4px 16px oklch(0.52 0.18 240 / 0.25)",
   
   // التوافق مع الأسماء القديمة
-  primary: "var(--souq-primary-light)",
-  primaryDark: "#4F46E5",
-  secondary: "var(--gray-500)",
-  accent: "var(--souq-primary)",
+  primary: "oklch(0.52 0.18 240)",
+  primaryDark: "oklch(0.44 0.18 240)",
+  secondary: "#78716C",
+  accent: "oklch(0.48 0.18 240)",
   background: "#FAFAF9",
   text: "#1C1917",
   textLight: "#A8A29E",
@@ -180,7 +180,7 @@ export function NasaqLayout({
             <Link href="/vendor/notifications">
               <button 
                 className="w-7 h-7 rounded-lg flex items-center justify-center"
-                style={{ backgroundColor: "rgba(139, 92, 246, 0.05)" }}
+                style={{ backgroundColor: "oklch(0.96 0.02 240)" }}
               >
                 <Bell className="w-3.5 h-3.5" style={{ color: nasaqColors.textMuted }} />
               </button>
@@ -188,7 +188,7 @@ export function NasaqLayout({
             <Link href="/vendor/settings">
               <button 
                 className="w-7 h-7 rounded-lg flex items-center justify-center"
-                style={{ backgroundColor: "rgba(139, 92, 246, 0.05)" }}
+                style={{ backgroundColor: "oklch(0.96 0.02 240)" }}
               >
                 <Settings className="w-3.5 h-3.5" style={{ color: nasaqColors.textMuted }} />
               </button>
@@ -250,7 +250,7 @@ export function NasaqLayout({
           style={{ 
             color: nasaqColors.textSubtle,
             borderColor: nasaqColors.border,
-            background: "rgba(139, 92, 246, 0.02)"
+            background: "oklch(0.98 0.01 240)"
           }}
         >
           <span>تشغيل وإدارة </span>

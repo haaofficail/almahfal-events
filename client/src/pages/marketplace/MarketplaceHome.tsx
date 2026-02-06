@@ -1,94 +1,63 @@
 import { Link } from "wouter";
 import { useState, useMemo } from "react";
-import { Search, Star, Sparkles, Award, MapPin, ArrowLeft, Store, Package, TrendingUp, Heart, Building2, Camera, Utensils, Flower2, Palette, Music, Car, Gift, Cake, SlidersHorizontal, X, Filter } from "lucide-react";
+import {
+  Search, Star, Award, MapPin, ArrowLeft, Store, Heart,
+  Building2, Camera, Utensils, Palette, Music, Car, Gift,
+  Cake, Flower2, SlidersHorizontal, X, Filter, Sparkles,
+  TrendingUp, ChevronLeft,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Slider } from "@/components/ui/slider";
 import { trpc } from "@/lib/trpc";
 import {
-  Sheet,
-  SheetContent,
-  SheetDescription,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
+  Sheet, SheetContent, SheetDescription, SheetHeader,
+  SheetTitle, SheetTrigger,
 } from "@/components/ui/sheet";
 
-// أيقونات الفئات
 const categoryIconMap: Record<string, any> = {
-  "قاعات": Building2,
-  "تصوير": Camera,
-  "ضيافة": Utensils,
-  "ديكور": Palette,
-  "موسيقى": Music,
-  "نقل": Car,
-  "هدايا": Gift,
-  "كيك": Cake,
-  "زهور": Flower2,
+  "قاعات": Building2, "تصوير": Camera, "ضيافة": Utensils,
+  "ديكور": Palette, "موسيقى": Music, "نقل": Car,
+  "هدايا": Gift, "كيك": Cake, "زهور": Flower2,
 };
 
 export default function MarketplaceHome() {
   const { data: categories } = trpc.categories.getAll.useQuery();
   const { data: featuredFacilities } = trpc.facilities.getFeatured.useQuery({ limit: 100 });
 
-  // حالة الفلاتر
   const [priceRange, setPriceRange] = useState<[number, number]>([0, 10000]);
-  const [minRating, setMinRating] = useState<number>(0);
-  const [maxDistance, setMaxDistance] = useState<number>(50);
-  const [sortBy, setSortBy] = useState<string>("newest");
-  const [searchQuery, setSearchQuery] = useState<string>("");
+  const [minRating, setMinRating] = useState(0);
+  const [maxDistance, setMaxDistance] = useState(50);
+  const [sortBy, setSortBy] = useState("newest");
+  const [searchQuery, setSearchQuery] = useState("");
   const [isFilterOpen, setIsFilterOpen] = useState(false);
 
-  // تطبيق الفلاتر
   const filteredFacilities = useMemo(() => {
     if (!featuredFacilities) return [];
-
     let filtered = [...featuredFacilities];
-
-    // فلتر البحث
     if (searchQuery) {
-      filtered = filtered.filter(f => 
-        f.name?.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        f.description?.toLowerCase().includes(searchQuery.toLowerCase())
+      const q = searchQuery.toLowerCase();
+      filtered = filtered.filter(
+        (f) => f.name?.toLowerCase().includes(q) || f.description?.toLowerCase().includes(q)
       );
     }
-
-    // فلتر السعر (افتراضي - يمكن ربطه بـ API لاحقاً)
-    // filtered = filtered.filter(f => {
-    //   const price = (f as any).price || 0;
-    //   return price >= priceRange[0] && price <= priceRange[1];
-    // });
-
-    // فلتر التقييم
     if (minRating > 0) {
-      filtered = filtered.filter(f => (parseFloat(f.rating as any) || 0) >= minRating);
+      filtered = filtered.filter((f) => (parseFloat(f.rating as any) || 0) >= minRating);
     }
-
-    // الترتيب
     switch (sortBy) {
       case "rating":
         filtered.sort((a, b) => (parseFloat(b.rating as any) || 0) - (parseFloat(a.rating as any) || 0));
         break;
-      case "price-low":
-        filtered.sort((a, b) => ((a as any).price || 0) - ((b as any).price || 0));
-        break;
-      case "price-high":
-        filtered.sort((a, b) => ((b as any).price || 0) - ((a as any).price || 0));
-        break;
       case "popular":
         filtered.sort((a, b) => (parseInt(b.totalReviews as any) || 0) - (parseInt(a.totalReviews as any) || 0));
         break;
-      case "newest":
       default:
         filtered.sort((a, b) => (b.id || 0) - (a.id || 0));
-        break;
     }
+    return filtered.slice(0, 8);
+  }, [featuredFacilities, searchQuery, minRating, sortBy]);
 
-    return filtered.slice(0, 6);
-  }, [featuredFacilities, searchQuery, priceRange, minRating, sortBy]);
-
-  // إعادة تعيين الفلاتر
   const resetFilters = () => {
     setPriceRange([0, 10000]);
     setMinRating(0);
@@ -97,380 +66,258 @@ export default function MarketplaceHome() {
     setSearchQuery("");
   };
 
-  // عدد الفلاتر النشطة
   const activeFiltersCount = useMemo(() => {
-    let count = 0;
-    if (priceRange[0] !== 0 || priceRange[1] !== 10000) count++;
-    if (minRating > 0) count++;
-    if (maxDistance !== 50) count++;
-    if (sortBy !== "newest") count++;
-    return count;
+    let c = 0;
+    if (priceRange[0] !== 0 || priceRange[1] !== 10000) c++;
+    if (minRating > 0) c++;
+    if (maxDistance !== 50) c++;
+    if (sortBy !== "newest") c++;
+    return c;
   }, [priceRange, minRating, maxDistance, sortBy]);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-white to-violet-50" dir="rtl">
-      {/* Hero Section فاخر بنفسجي */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-purple-600 via-violet-600 to-purple-700 text-white pt-32 pb-24">
-        {/* خلفية متحركة */}
-        <div className="absolute inset-0 opacity-20">
-          <div className="absolute top-0 left-0 w-96 h-96 bg-white rounded-full mix-blend-overlay filter blur-3xl animate-pulse"></div>
-          <div className="absolute bottom-0 right-0 w-96 h-96 bg-pink-300 rounded-full mix-blend-overlay filter blur-3xl animate-pulse delay-1000"></div>
+    <div className="min-h-[calc(100vh-130px)]" dir="rtl">
+      {/* Hero */}
+      <section className="relative overflow-hidden bg-gradient-to-bl from-[oklch(0.42_0.25_295)] via-[oklch(0.36_0.22_290)] to-[oklch(0.30_0.20_285)] text-white py-10 md:py-14">
+        <div className="absolute inset-0 opacity-10">
+          <div className="absolute top-0 left-1/4 w-72 h-72 bg-white rounded-full blur-3xl" />
+          <div className="absolute bottom-0 right-1/4 w-72 h-72 bg-pink-300 rounded-full blur-3xl" />
         </div>
-
-        <div className="container mx-auto px-6 relative z-10">
-          <div className="max-w-4xl mx-auto text-center space-y-8">
-            {/* Badge */}
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-white/20 backdrop-blur-sm rounded-full text-sm">
-              <Sparkles className="w-4 h-4" />
-              <span>كل ما تحتاجه لحفلاتك ومناسباتك</span>
+        <div className="max-w-[1200px] mx-auto px-4 relative z-10">
+          <div className="max-w-2xl mx-auto text-center space-y-4">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-white/15 backdrop-blur-sm rounded-full text-xs">
+              <Sparkles className="w-3 h-3" />
+              كل ما تحتاجه لمناسبتك
             </div>
-            
-            {/* العنوان الرئيسي */}
-            <h1 className="text-4xl md:text-6xl font-bold leading-tight">
-              اكتشف عالم الحفلات
-              <br />
-              <span className="bg-gradient-to-r from-yellow-300 to-pink-300 bg-clip-text text-transparent">
-                المثالية
-              </span>
+            <h1 className="text-2xl md:text-4xl font-bold leading-tight">
+              اكتشف عالم المناسبات
+              <span className="block mt-1 bg-gradient-to-r from-amber-200 to-pink-200 bg-clip-text text-transparent">المثالية</span>
             </h1>
-            
-            <p className="text-lg md:text-xl text-purple-100 max-w-2xl mx-auto">
+            <p className="text-sm md:text-base text-white/80 max-w-lg mx-auto">
               آلاف الموردين والخدمات والمنتجات المميزة في مكان واحد
             </p>
-
-            {/* البحث الذكي */}
-            <div className="max-w-2xl mx-auto">
-              <div className="flex flex-col sm:flex-row gap-3 p-2 bg-white rounded-2xl shadow-2xl">
+            <div className="max-w-lg mx-auto">
+              <div className="flex gap-2 p-1.5 bg-white rounded-xl shadow-xl">
                 <div className="flex-1 relative">
-                  <Search className="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+                  <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
                   <Input
                     type="text"
-                    placeholder="ابحث عن متاجر، خدمات، أو منتجات..."
+                    placeholder="ابحث عن متاجر أو خدمات..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="pr-12 h-12 border-0 text-gray-900 placeholder:text-gray-400 focus-visible:ring-0"
+                    className="pr-9 h-9 border-0 text-sm text-gray-900 placeholder:text-gray-400 focus-visible:ring-0"
                   />
                 </div>
-                <Button 
-                  size="lg"
-                  className="bg-gradient-to-r from-purple-600 to-violet-600 hover:from-purple-700 hover:to-violet-700 text-white shadow-lg px-8"
-                >
-                  <span>بحث</span>
-                  <Search className="w-5 h-5 mr-2" />
+                <Button size="sm" className="bg-[oklch(0.42_0.25_295)] hover:bg-[oklch(0.36_0.22_290)] text-white px-4 text-xs">
+                  بحث
                 </Button>
               </div>
             </div>
-
-            {/* إحصائيات سريعة */}
-            <div className="grid grid-cols-3 gap-6 max-w-2xl mx-auto pt-8">
-              <div className="text-center">
-                <div className="text-3xl font-bold">{featuredFacilities?.length || 0}+</div>
-                <div className="text-sm text-purple-100">متجر مميز</div>
+            <div className="flex justify-center gap-8 pt-3 text-center">
+              <div>
+                <div className="text-xl font-bold">{featuredFacilities?.length || 0}+</div>
+                <div className="text-[11px] text-white/70">متجر</div>
               </div>
-              <div className="text-center">
-                <div className="text-3xl font-bold">{categories?.length || 0}+</div>
-                <div className="text-sm text-purple-100">فئة</div>
+              <div>
+                <div className="text-xl font-bold">{categories?.length || 0}+</div>
+                <div className="text-[11px] text-white/70">فئة</div>
               </div>
-              <div className="text-center">
-                <div className="text-3xl font-bold">10K+</div>
-                <div className="text-sm text-purple-100">عميل سعيد</div>
+              <div>
+                <div className="text-xl font-bold">10K+</div>
+                <div className="text-[11px] text-white/70">عميل</div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Categories Section - فاخر */}
-      <section className="py-16 bg-white">
-        <div className="container mx-auto px-6">
-          <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold bg-gradient-to-r from-purple-600 to-violet-600 bg-clip-text text-transparent mb-4">
-              تصفح حسب الفئة
-            </h2>
-            <p className="text-xl text-gray-600">اختر الفئة المناسبة لمناسبتك</p>
+      {/* Categories */}
+      <section className="py-8 bg-background">
+        <div className="max-w-[1200px] mx-auto px-4">
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="text-base font-bold text-foreground">تصفح حسب الفئة</h2>
+            <Link href="/marketplace/services">
+              <button className="text-xs text-[oklch(0.42_0.25_295)] hover:underline flex items-center gap-0.5">
+                عرض الكل <ChevronLeft className="w-3 h-3" />
+              </button>
+            </Link>
           </div>
-          
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+          <div className="flex gap-3 overflow-x-auto pb-2 scrollbar-hide">
             {categories?.map((category: any) => {
               const IconComponent = categoryIconMap[category.nameAr] || Store;
               return (
                 <Link key={category.id} href={`/marketplace/services?category=${category.id}`}>
-                  <div className="group bg-white border-2 border-purple-100 rounded-2xl p-8 hover:border-purple-500 hover:shadow-2xl transition-all cursor-pointer">
-                    <div className="w-16 h-16 mx-auto mb-4 bg-gradient-to-br from-purple-600 to-violet-600 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform shadow-lg">
-                      <IconComponent className="w-8 h-8 text-white" />
+                  <div className="shrink-0 w-24 text-center group cursor-pointer">
+                    <div className="w-14 h-14 mx-auto mb-1.5 rounded-2xl bg-[oklch(0.42_0.25_295)]/10 flex items-center justify-center group-hover:bg-[oklch(0.42_0.25_295)] transition-all">
+                      <IconComponent className="w-6 h-6 text-[oklch(0.42_0.25_295)] group-hover:text-white transition-colors" />
                     </div>
-                    <h3 className="text-lg font-bold text-gray-900 text-center mb-2 group-hover:text-purple-600 transition-colors">
+                    <span className="text-[11px] font-medium text-foreground group-hover:text-[oklch(0.42_0.25_295)] transition-colors line-clamp-1">
                       {category.nameAr}
-                    </h3>
-                    <p className="text-sm text-gray-500 text-center">{category.count || 0} خدمة</p>
+                    </span>
+                    <span className="text-[10px] text-muted-foreground">{category.count || 0}</span>
                   </div>
                 </Link>
               );
             })}
           </div>
-
-          <div className="text-center mt-10">
-            <Link href="/marketplace/services">
-              <Button 
-                size="lg"
-                variant="outline"
-                className="border-purple-200 text-purple-600 hover:bg-purple-50 hover:border-purple-500"
-              >
-                عرض الكل
-                <ArrowLeft className="w-5 h-5 mr-2" />
-              </Button>
-            </Link>
-          </div>
         </div>
       </section>
 
-      {/* Featured Services - بطاقات فاخرة مع الفلاتر */}
-      <section className="py-16 bg-gradient-to-br from-purple-50 via-white to-violet-50">
-        <div className="container mx-auto px-6">
-          {/* Header مع الفلاتر */}
-          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-8">
+      {/* Featured Services */}
+      <section className="py-6 bg-muted/30">
+        <div className="max-w-[1200px] mx-auto px-4">
+          <div className="flex items-center justify-between mb-4 gap-3">
             <div>
-              <h2 className="text-4xl font-bold bg-gradient-to-r from-purple-600 to-violet-600 bg-clip-text text-transparent mb-2">
+              <h2 className="text-base font-bold text-foreground flex items-center gap-1.5">
+                <TrendingUp className="w-4 h-4 text-[oklch(0.42_0.25_295)]" />
                 الخدمات المميزة
               </h2>
-              <p className="text-xl text-gray-600">
-                {filteredFacilities.length} نتيجة متاحة
-              </p>
+              <p className="text-[11px] text-muted-foreground">{filteredFacilities.length} نتيجة</p>
             </div>
-
-            <div className="flex items-center gap-3 flex-wrap">
-              {/* خيارات الترتيب */}
+            <div className="flex items-center gap-2">
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
-                className="px-4 py-2 border-2 border-purple-200 rounded-xl bg-white text-gray-700 focus:outline-none focus:border-purple-500 cursor-pointer"
+                className="text-xs px-2.5 py-1.5 border border-border rounded-lg bg-background text-foreground focus:outline-none focus:border-[oklch(0.42_0.25_295)]"
               >
                 <option value="newest">الأحدث</option>
                 <option value="rating">الأعلى تقييماً</option>
                 <option value="popular">الأكثر شعبية</option>
-                <option value="price-low">الأقل سعراً</option>
-                <option value="price-high">الأعلى سعراً</option>
               </select>
-
-              {/* زر الفلاتر */}
               <Sheet open={isFilterOpen} onOpenChange={setIsFilterOpen}>
                 <SheetTrigger asChild>
-                  <Button 
-                    variant="outline"
-                    className="border-2 border-purple-200 text-purple-600 hover:bg-purple-50 hover:border-purple-500 relative"
-                  >
-                    <SlidersHorizontal className="w-5 h-5 ml-2" />
-                    <span>فلاتر</span>
+                  <Button variant="outline" size="sm" className="text-xs gap-1 relative border-border">
+                    <SlidersHorizontal className="w-3.5 h-3.5" />
+                    فلاتر
                     {activeFiltersCount > 0 && (
-                      <Badge className="absolute -top-2 -right-2 bg-purple-600 text-white px-2 py-1 text-xs">
+                      <Badge className="absolute -top-1.5 -right-1.5 bg-[oklch(0.42_0.25_295)] text-white text-[9px] px-1 py-0 h-4 min-w-4">
                         {activeFiltersCount}
                       </Badge>
                     )}
                   </Button>
                 </SheetTrigger>
-                <SheetContent side="right" className="w-full sm:max-w-md">
+                <SheetContent side="right" className="w-full sm:max-w-sm">
                   <SheetHeader>
-                    <SheetTitle className="text-2xl font-bold bg-gradient-to-r from-purple-600 to-violet-600 bg-clip-text text-transparent">
-                      فلاتر البحث
-                    </SheetTitle>
-                    <SheetDescription>
-                      اختر الفلاتر المناسبة لتضييق نطاق البحث
-                    </SheetDescription>
+                    <SheetTitle className="text-lg font-bold text-[oklch(0.42_0.25_295)]">فلاتر البحث</SheetTitle>
+                    <SheetDescription className="text-xs">اختر الفلاتر لتضييق البحث</SheetDescription>
                   </SheetHeader>
-
-                  <div className="mt-8 space-y-8">
-                    {/* فلتر نطاق السعر */}
-                    <div className="space-y-4">
+                  <div className="mt-6 space-y-6">
+                    <div className="space-y-3">
                       <div className="flex items-center justify-between">
-                        <label className="text-lg font-bold text-gray-900">نطاق السعر</label>
-                        <span className="text-sm text-gray-600">
-                          {priceRange[0]} - {priceRange[1]} ريال
-                        </span>
+                        <label className="text-sm font-semibold text-foreground">نطاق السعر</label>
+                        <span className="text-xs text-muted-foreground">{priceRange[0]} - {priceRange[1]} ر.س</span>
                       </div>
-                      <Slider
-                        value={priceRange}
-                        onValueChange={(value) => setPriceRange(value as [number, number])}
-                        min={0}
-                        max={10000}
-                        step={100}
-                        className="w-full"
-                      />
-                      <div className="flex justify-between text-xs text-gray-500">
-                        <span>0 ريال</span>
-                        <span>10,000 ريال</span>
-                      </div>
+                      <Slider value={priceRange} onValueChange={(v) => setPriceRange(v as [number, number])} min={0} max={10000} step={100} />
                     </div>
-
-                    {/* فلتر التقييم */}
-                    <div className="space-y-4">
-                      <label className="text-lg font-bold text-gray-900">الحد الأدنى للتقييم</label>
-                      <div className="grid grid-cols-5 gap-2">
-                        {[0, 1, 2, 3, 4, 5].map((rating) => (
+                    <div className="space-y-3">
+                      <label className="text-sm font-semibold text-foreground">الحد الأدنى للتقييم</label>
+                      <div className="flex gap-1.5">
+                        {[0, 1, 2, 3, 4, 5].map((r) => (
                           <button
-                            key={rating}
-                            onClick={() => setMinRating(rating)}
-                            className={`flex items-center justify-center gap-1 px-3 py-2 rounded-xl border-2 transition-all ${
-                              minRating === rating
-                                ? "border-purple-500 bg-purple-50 text-purple-600"
-                                : "border-gray-200 hover:border-purple-300"
+                            key={r}
+                            onClick={() => setMinRating(r)}
+                            className={`flex items-center gap-0.5 px-2.5 py-1.5 rounded-lg border text-xs transition-all ${
+                              minRating === r
+                                ? "border-[oklch(0.42_0.25_295)] bg-[oklch(0.42_0.25_295)]/10 text-[oklch(0.42_0.25_295)]"
+                                : "border-border text-muted-foreground hover:border-[oklch(0.42_0.25_295)]/50"
                             }`}
                           >
-                            <Star className={`w-4 h-4 ${minRating === rating ? "fill-yellow-400 text-yellow-400" : "text-gray-400"}`} />
-                            <span className="text-sm font-bold">{rating}</span>
+                            <Star className={`w-3 h-3 ${minRating === r ? "fill-amber-400 text-amber-400" : ""}`} />
+                            {r}
                           </button>
                         ))}
                       </div>
                     </div>
-
-                    {/* فلتر المسافة */}
-                    <div className="space-y-4">
+                    <div className="space-y-3">
                       <div className="flex items-center justify-between">
-                        <label className="text-lg font-bold text-gray-900">المسافة القصوى</label>
-                        <span className="text-sm text-gray-600">{maxDistance} كم</span>
+                        <label className="text-sm font-semibold text-foreground">المسافة القصوى</label>
+                        <span className="text-xs text-muted-foreground">{maxDistance} كم</span>
                       </div>
-                      <Slider
-                        value={[maxDistance]}
-                        onValueChange={(value) => setMaxDistance(value[0])}
-                        min={1}
-                        max={100}
-                        step={1}
-                        className="w-full"
-                      />
-                      <div className="flex justify-between text-xs text-gray-500">
-                        <span>1 كم</span>
-                        <span>100 كم</span>
-                      </div>
+                      <Slider value={[maxDistance]} onValueChange={(v) => setMaxDistance(v[0])} min={1} max={100} step={1} />
                     </div>
-
-                    {/* أزرار الإجراءات */}
-                    <div className="flex gap-3 pt-4">
-                      <Button
-                        onClick={resetFilters}
-                        variant="outline"
-                        className="flex-1 border-2 border-gray-200 hover:border-gray-300"
-                      >
-                        <X className="w-4 h-4 ml-2" />
-                        إعادة تعيين
+                    <div className="flex gap-2 pt-3">
+                      <Button onClick={resetFilters} variant="outline" size="sm" className="flex-1 text-xs gap-1">
+                        <X className="w-3 h-3" /> إعادة تعيين
                       </Button>
-                      <Button
-                        onClick={() => setIsFilterOpen(false)}
-                        className="flex-1 bg-gradient-to-r from-purple-600 to-violet-600 hover:from-purple-700 hover:to-violet-700 text-white"
-                      >
-                        <Filter className="w-4 h-4 ml-2" />
-                        تطبيق الفلاتر
+                      <Button onClick={() => setIsFilterOpen(false)} size="sm" className="flex-1 text-xs gap-1 bg-[oklch(0.42_0.25_295)] hover:bg-[oklch(0.36_0.22_290)] text-white">
+                        <Filter className="w-3 h-3" /> تطبيق
                       </Button>
                     </div>
                   </div>
                 </SheetContent>
               </Sheet>
-
-              {/* زر إعادة التعيين */}
               {activeFiltersCount > 0 && (
-                <Button
-                  onClick={resetFilters}
-                  variant="ghost"
-                  size="sm"
-                  className="text-gray-600 hover:text-purple-600"
-                >
-                  <X className="w-4 h-4 ml-1" />
-                  إعادة تعيين
-                </Button>
+                <button onClick={resetFilters} className="text-[11px] text-muted-foreground hover:text-foreground flex items-center gap-0.5">
+                  <X className="w-3 h-3" /> مسح
+                </button>
               )}
             </div>
           </div>
 
-          {/* البطاقات */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {filteredFacilities.map((facility: any) => (
-              <Link key={facility.id} href={`/facility/${facility.id}`}>
-                <div className="group bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all border-2 hover:border-purple-500 cursor-pointer">
-                  {/* الصورة */}
-                  <div className="relative h-64 overflow-hidden bg-gradient-to-br from-purple-100 to-violet-100">
-                    {facility.images?.[0] ? (
-                      <img
-                        src={facility.images[0]}
-                        alt={facility.name}
-                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                      />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center">
-                        <Store className="w-16 h-16 text-purple-300" />
-                      </div>
-                    )}
-                    
-                    {/* شارة ذهبية للمميزين */}
-                    <Badge className="absolute top-4 right-4 bg-gradient-to-r from-yellow-400 to-yellow-600 text-white px-4 py-2 text-sm shadow-lg">
-                      <Award className="w-4 h-4 ml-1" />
-                      مميز
-                    </Badge>
-                  </div>
-
-                  {/* المحتوى */}
-                  <div className="p-6 space-y-4">
-                    <div>
-                      <h3 className="text-xl font-bold text-gray-900 group-hover:text-purple-600 transition-colors mb-2">
-                        {facility.name}
-                      </h3>
-                      <p className="text-sm text-gray-600 line-clamp-2">
-                        {facility.description || "خدمات احترافية لجميع أنواع المناسبات"}
-                      </p>
-                    </div>
-
-                    {/* التقييم والموقع */}
-                    <div className="flex items-center justify-between text-sm">
-                      <div className="flex items-center gap-1">
-                        <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
-                        <span className="font-bold text-gray-900">{facility.rating || "5.0"}</span>
-                        <span className="text-gray-500">({facility.reviewCount || "0"})</span>
-                      </div>
-                      
-                      {facility.city && (
-                        <div className="flex items-center gap-1 text-gray-600">
-                          <MapPin className="w-4 h-4" />
-                          <span>{facility.city}</span>
+          {filteredFacilities.length > 0 ? (
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+              {filteredFacilities.map((facility: any) => (
+                <Link key={facility.id} href={`/facility/${facility.id}`}>
+                  <div className="group bg-card rounded-xl overflow-hidden border border-border hover:border-[oklch(0.42_0.25_295)]/40 hover:shadow-md transition-all cursor-pointer">
+                    <div className="relative aspect-[4/3] overflow-hidden bg-muted">
+                      {facility.images?.[0] ? (
+                        <img src={facility.images[0]} alt={facility.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                      ) : (
+                        <div className="w-full h-full flex items-center justify-center">
+                          <Store className="w-8 h-8 text-muted-foreground/30" />
                         </div>
                       )}
+                      <Badge className="absolute top-2 right-2 bg-amber-500/90 text-white text-[9px] px-1.5 py-0.5 gap-0.5">
+                        <Award className="w-2.5 h-2.5" /> مميز
+                      </Badge>
+                      <button className="absolute top-2 left-2 w-7 h-7 rounded-full bg-white/80 backdrop-blur-sm flex items-center justify-center hover:bg-white transition-colors">
+                        <Heart className="w-3.5 h-3.5 text-muted-foreground" />
+                      </button>
                     </div>
-
-                    {/* زر الإجراء */}
-                    <Button 
-                      className="w-full bg-gradient-to-r from-purple-600 to-violet-600 hover:from-purple-700 hover:to-violet-700 text-white shadow-lg"
-                    >
-                      <span>عرض التفاصيل</span>
-                      <ArrowLeft className="w-4 h-4 mr-2" />
-                    </Button>
+                    <div className="p-2.5">
+                      <h3 className="text-xs font-bold text-foreground mb-0.5 line-clamp-1 group-hover:text-[oklch(0.42_0.25_295)] transition-colors">
+                        {facility.name}
+                      </h3>
+                      <p className="text-[10px] text-muted-foreground line-clamp-1 mb-1.5">
+                        {facility.description || "خدمات احترافية للمناسبات"}
+                      </p>
+                      <div className="flex items-center justify-between text-[10px]">
+                        <div className="flex items-center gap-0.5">
+                          <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
+                          <span className="font-semibold text-foreground">{facility.rating || "5.0"}</span>
+                          <span className="text-muted-foreground">({facility.reviewCount || 0})</span>
+                        </div>
+                        {facility.city && (
+                          <span className="flex items-center gap-0.5 text-muted-foreground">
+                            <MapPin className="w-2.5 h-2.5" />
+                            {facility.city}
+                          </span>
+                        )}
+                      </div>
+                    </div>
                   </div>
-                </div>
-              </Link>
-            ))}
-          </div>
-
-          {/* رسالة عدم وجود نتائج */}
-          {filteredFacilities.length === 0 && (
+                </Link>
+              ))}
+            </div>
+          ) : (
             <div className="text-center py-16">
-              <Store className="w-16 h-16 text-gray-300 mx-auto mb-4" />
-              <h3 className="text-2xl font-bold text-gray-900 mb-2">لا توجد نتائج</h3>
-              <p className="text-gray-600 mb-6">جرب تعديل الفلاتر أو البحث بكلمات مختلفة</p>
-              <Button
-                onClick={resetFilters}
-                className="bg-gradient-to-r from-purple-600 to-violet-600 hover:from-purple-700 hover:to-violet-700 text-white"
-              >
-                <X className="w-4 h-4 ml-2" />
-                إعادة تعيين الفلاتر
+              <div className="w-14 h-14 mx-auto mb-3 rounded-2xl bg-[oklch(0.42_0.25_295)]/10 flex items-center justify-center">
+                <Store className="w-7 h-7 text-[oklch(0.42_0.25_295)]" />
+              </div>
+              <h3 className="text-sm font-bold text-foreground mb-1">لا توجد نتائج</h3>
+              <p className="text-xs text-muted-foreground mb-3">جرب تعديل الفلاتر أو البحث بكلمات مختلفة</p>
+              <Button onClick={resetFilters} size="sm" variant="outline" className="text-xs gap-1">
+                <X className="w-3 h-3" /> إعادة تعيين
               </Button>
             </div>
           )}
 
-          {/* زر عرض المزيد */}
           {filteredFacilities.length > 0 && (
-            <div className="text-center mt-12">
+            <div className="text-center mt-6">
               <Link href="/marketplace/services">
-                <Button 
-                  size="lg"
-                  className="bg-gradient-to-r from-purple-600 to-violet-600 hover:from-purple-700 hover:to-violet-700 text-white shadow-lg px-12"
-                >
+                <Button size="sm" className="bg-[oklch(0.42_0.25_295)] hover:bg-[oklch(0.36_0.22_290)] text-white text-xs gap-1 px-6">
                   عرض جميع النتائج
-                  <ArrowLeft className="w-5 h-5 mr-2" />
+                  <ArrowLeft className="w-3.5 h-3.5" />
                 </Button>
               </Link>
             </div>
@@ -478,85 +325,21 @@ export default function MarketplaceHome() {
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-20 bg-gradient-to-r from-purple-600 to-violet-600 text-white">
-        <div className="container mx-auto px-6 text-center">
-          <h2 className="text-4xl font-bold mb-6">هل أنت مقدم خدمة؟</h2>
-          <p className="text-xl mb-8 text-purple-100 max-w-2xl mx-auto">
-            انضم إلى منصتنا واعرض خدماتك لآلاف العملاء المحتملين
+      {/* CTA */}
+      <section className="py-10 bg-gradient-to-l from-[oklch(0.42_0.25_295)] to-[oklch(0.30_0.20_285)] text-white">
+        <div className="max-w-[1200px] mx-auto px-4 text-center">
+          <h2 className="text-xl md:text-2xl font-bold mb-2">هل أنت مقدم خدمة؟</h2>
+          <p className="text-sm text-white/80 mb-5 max-w-md mx-auto">
+            انضم إلى منصتنا واعرض خدماتك لآلاف العملاء
           </p>
           <Link href="/vendors-info">
-            <Button 
-              size="lg"
-              className="bg-white text-purple-600 hover:bg-gray-100 shadow-2xl px-8 py-6 text-lg"
-            >
-              <span>سجل كمقدم خدمة</span>
-              <ArrowLeft className="w-5 h-5 mr-2" />
+            <Button size="sm" className="bg-white text-[oklch(0.42_0.25_295)] hover:bg-white/90 text-xs gap-1 px-6">
+              سجل كمقدم خدمة
+              <ArrowLeft className="w-3.5 h-3.5" />
             </Button>
           </Link>
         </div>
       </section>
-
-      {/* Footer احترافي كامل */}
-      <footer className="bg-gray-900 text-white py-12">
-        <div className="container mx-auto px-6">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
-            {/* معلومات المنصة */}
-            <div className="space-y-4">
-              <h3 className="text-xl font-bold bg-gradient-to-r from-purple-400 to-violet-400 bg-clip-text text-transparent">
-                محفل®
-              </h3>
-              <p className="text-gray-400 text-sm">
-                منصة متكاملة لتنظيم المناسبات والحجوزات مع سوق داخلي لجميع الخدمات
-              </p>
-            </div>
-
-            {/* روابط سريعة */}
-            <div className="space-y-4">
-              <h4 className="text-lg font-bold">روابط سريعة</h4>
-              <ul className="space-y-2 text-sm text-gray-400">
-                <li><Link href="/" className="hover:text-purple-400 transition-colors">الصفحة الرئيسية</Link></li>
-                <li><Link href="/souq" className="hover:text-purple-400 transition-colors">السوق</Link></li>
-                <li><Link href="/about" className="hover:text-purple-400 transition-colors">عن محفل</Link></li>
-                <li><Link href="/vendors-info" className="hover:text-purple-400 transition-colors">نَسق® للموردين</Link></li>
-              </ul>
-            </div>
-
-            {/* السياسات */}
-            <div className="space-y-4">
-              <h4 className="text-lg font-bold">السياسات والشروط</h4>
-              <ul className="space-y-2 text-sm text-gray-400">
-                <li><Link href="/privacy" className="hover:text-purple-400 transition-colors">سياسة الخصوصية</Link></li>
-                <li><Link href="/terms" className="hover:text-purple-400 transition-colors">الشروط والأحكام</Link></li>
-                <li><Link href="/faq" className="hover:text-purple-400 transition-colors">الأسئلة الشائعة</Link></li>
-              </ul>
-            </div>
-
-            {/* معلومات الاتصال */}
-            <div className="space-y-4">
-              <h4 className="text-lg font-bold">تواصل معنا</h4>
-              <ul className="space-y-2 text-sm text-gray-400">
-                <li>البريد الإلكتروني: info@mahfal.sa</li>
-                <li>الهاتف: +966 50 123 4567</li>
-                <li>الموقع: الرياض، المملكة العربية السعودية</li>
-              </ul>
-            </div>
-          </div>
-
-          {/* خط فاصل */}
-          <div className="border-t border-gray-800 pt-8">
-            <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-gray-400">
-              <p>© 2026 محفل®. جميع الحقوق محفوظة.</p>
-              <p className="flex items-center gap-2">
-                <span>مدعوم بنظام</span>
-                <span className="font-bold bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
-                  نَسق®
-                </span>
-              </p>
-            </div>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }
