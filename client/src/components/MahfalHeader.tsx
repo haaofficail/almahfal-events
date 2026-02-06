@@ -14,14 +14,14 @@ export function MahfalHeader() {
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <Link href="/mahfal">
-            <a className="flex items-center gap-3 hover:opacity-80 transition-opacity">
+            <div className="flex items-center gap-3 hover:opacity-80 transition-opacity cursor-pointer">
               <img 
                 src="/mahfal-logo.png" 
                 alt="محفل" 
                 className="h-10 w-auto"
               />
               <span className="text-2xl font-bold text-[var(--mahfal-primary)]">محفل</span>
-            </a>
+            </div>
           </Link>
 
           {/* Desktop Navigation */}

@@ -2032,3 +2032,197 @@
   - [ ] إعداد تقرير CRUD بالجدول المطلوب
 
 ---
+
+
+---
+
+## 🐛 **إصلاح عاجل** (06 فبراير 2026 - Nested anchor tags)
+
+- [ ] إصلاح مشكلة Nested anchor tags في AdminDashboard Sidebar
+  - المشكلة: `<Link><Button>` يُنشئ `<a>` داخل `<a>`
+  - الحل: استخدام `onClick` بدلاً من `<Link>` wrapper
+  - التأثير: صفحة بيضاء عند فتح AdminDashboard
+
+---
+
+
+---
+
+## 🧪 **كتابة اختبارات Vitest** (06 فبراير 2026 - تغطية 80%+)
+
+### 1. Unit Tests للـ APIs الأربعة ⭐⭐⭐
+**الهدف:** تغطية 80%+ لجميع الـ APIs
+
+- [ ] كتابة Unit Tests لـ Coupons APIs
+  - [ ] اختبار `getAll` - جلب جميع الكوبونات
+  - [ ] اختبار `getById` - جلب كوبون واحد
+  - [ ] اختبار `create` - إنشاء كوبون جديد
+  - [ ] اختبار `update` - تحديث كوبون
+  - [ ] اختبار `delete` - حذف كوبون
+  - [ ] اختبار `toggleStatus` - تبديل الحالة
+  - [ ] اختبار `validate` - التحقق من صلاحية الكوبون
+  - [ ] اختبار `getAllStats` - إحصائيات جميع الكوبونات
+
+- [ ] كتابة Unit Tests لـ Loyalty APIs
+  - [ ] اختبار `getMyPoints` - جلب نقاط المستخدم
+  - [ ] اختبار `getMyTransactions` - جلب معاملات المستخدم
+  - [ ] اختبار `getStatistics` - (Admin) إحصائيات النظام
+  - [ ] اختبار `getAllUsersWithPoints` - (Admin) جلب جميع المستخدمين مع نقاطهم
+  - [ ] اختبار `addPointsToUser` - (Admin) إضافة نقاط يدوياً
+  - [ ] اختبار Tier Calculation - حساب المستوى بناءً على النقاط
+
+- [ ] كتابة Unit Tests لـ Referrals APIs
+  - [ ] اختبار `getMyReferralCode` - جلب كود الإحالة
+  - [ ] اختبار `getMyReferrals` - جلب إحالاتي
+  - [ ] اختبار `getMyReferralStats` - إحصائيات إحالاتي
+  - [ ] اختبار `validateReferralCode` - التحقق من كود إحالة
+  - [ ] اختبار `getAllReferrals` - (Admin) جلب جميع الإحالات
+  - [ ] اختبار `getAdminStats` - (Admin) إحصائيات النظام
+
+- [ ] كتابة Unit Tests لـ Invoices APIs
+  - [ ] اختبار `getInvoiceData` - جلب بيانات الفاتورة
+  - [ ] اختبار `getInvoiceByBookingId` - جلب فاتورة حجز
+  - [ ] اختبار `getMyInvoices` - جلب فواتيري
+  - [ ] اختبار Invoice Calculation - حساب المبالغ والضرائب
+
+- [ ] تشغيل الاختبارات والتأكد من التغطية 80%+
+  - [ ] تشغيل `pnpm test`
+  - [ ] فحص تقرير التغطية
+  - [ ] إصلاح أي اختبارات فاشلة
+
+---
+
+## 🎨 **تحسينات UI/UX للجداول** (06 فبراير 2026)
+
+### 2. إضافة Pagination وSearch/Filter وSort ⭐⭐
+**الهدف:** تحسين تجربة المستخدم في الجداول الأربعة
+
+- [ ] إضافة Pagination للجداول
+  - [ ] AdminCoupons - Pagination
+  - [ ] AdminLoyalty - Pagination
+  - [ ] AdminReferrals - Pagination
+  - [ ] AdminInvoices - Pagination
+
+- [ ] إضافة Search/Filter للجداول
+  - [ ] AdminCoupons - Search by code/name
+  - [ ] AdminLoyalty - Search by user name/email
+  - [ ] AdminReferrals - Search by referrer/referred
+  - [ ] AdminInvoices - Search by invoice number/user
+
+- [ ] إضافة Sort للأعمدة
+  - [ ] AdminCoupons - Sort by date/usage/discount
+  - [ ] AdminLoyalty - Sort by points/tier/lifetime
+  - [ ] AdminReferrals - Sort by date/status/reward
+  - [ ] AdminInvoices - Sort by date/amount/status
+
+---
+
+## ⭐ **ميزات إضافية** (06 فبراير 2026)
+
+### 3. تصدير البيانات ورسوم بيانية وتنبيهات ⭐
+**الهدف:** إضافة ميزات احترافية للنظام
+
+- [ ] تصدير البيانات (Excel/CSV)
+  - [ ] AdminCoupons - Export to Excel/CSV
+  - [ ] AdminLoyalty - Export to Excel/CSV
+  - [ ] AdminReferrals - Export to Excel/CSV
+  - [ ] AdminInvoices - Export to Excel/CSV
+
+- [ ] رسوم بيانية للإحصائيات
+  - [ ] AdminCoupons - Usage Chart
+  - [ ] AdminLoyalty - Points Distribution Chart
+  - [ ] AdminReferrals - Conversion Rate Chart
+  - [ ] AdminInvoices - Revenue Chart
+
+- [ ] تنبيهات للأحداث المهمة
+  - [ ] Coupon Expiry Alert
+  - [ ] Low Points Alert
+  - [ ] New Referral Alert
+  - [ ] Unpaid Invoice Alert
+
+---
+
+
+---
+
+## 🎨 **تحسين التصميم ليكون راقياً جداً** (06 فبراير 2026 - عاجل)
+
+### مشاكل التصميم الحالية:
+- [ ] إزالة Header المكرر
+- [ ] إزالة Footer المكرر
+- [ ] تحسين التنسيق العام
+- [ ] تطبيق تصميم فاخر (راقي، بسيط، فاخر)
+- [ ] تحسين الألوان لتكون مريحة للعين
+- [ ] تطبيق هوية محفل بشكل واضح وبارز
+- [ ] تصميم مدمج (Compact) للبطاقات والعناصر
+- [ ] فصل تام بين هوية محفل وهوية نسق
+
+### الصفحات التي تحتاج تحسين:
+- [ ] AdminCoupons - تصميم فاخر
+- [ ] AdminLoyalty - تصميم فاخر
+- [ ] AdminReferrals - تصميم فاخر
+- [ ] AdminInvoices - تصميم فاخر
+- [ ] AdminDashboard - إزالة التكرار
+
+---
+
+
+---
+
+## 🎨 **نظام Theme موحد** (06 فبراير 2026 - جذري)
+
+### المشكلة:
+- ❌ لا يوجد ملف Theme موحد
+- ❌ الألوان والتصميم مكررة في كل صفحة
+- ❌ لا توجد مرجعية واحدة للتصميم
+- ❌ صعوبة التحديث والصيانة
+
+### الحل الجذري:
+- [ ] إنشاء ملف Theme موحد لكل Portal
+  - [ ] `themes/mahfal.theme.ts` - Theme محفل (راقي، بسيط، فاخر)
+  - [ ] `themes/nasaq.theme.ts` - Theme نسق (مرجع: https://getnasaq.com/nasaq?locale=ar)
+  - [ ] `themes/admin.theme.ts` - Theme الأدمن (محايد، احترافي)
+  - [ ] `themes/marketplace.theme.ts` - Theme السوق
+
+- [ ] محتوى كل ملف Theme:
+  - [ ] الألوان (Primary, Secondary, Accent, Background, Text)
+  - [ ] الخطوط (Font Family, Sizes, Weights)
+  - [ ] المسافات (Spacing, Padding, Margin)
+  - [ ] الظلال (Shadows, Elevations)
+  - [ ] الحدود (Borders, Radius)
+  - [ ] الانتقالات (Transitions, Animations)
+  - [ ] الأيقونات (Icon Styles, Sizes)
+  - [ ] البطاقات (Card Styles, Sizes)
+  - [ ] الأزرار (Button Variants, Sizes)
+  - [ ] الجداول (Table Styles, Density)
+
+- [ ] تطبيق Theme موحد على جميع الصفحات
+  - [ ] إزالة الألوان المكررة من الصفحات
+  - [ ] استخدام Theme variables فقط
+  - [ ] ضمان عدم التكرار
+
+- [ ] إصلاح Nested anchor tags في جميع الملفات
+  - [ ] MahfalHeader - إصلاح جميع `<Link><a>`
+  - [ ] AdminDashboard - إصلاح جميع `<Link><Button>`
+  - [ ] جميع الصفحات الأخرى
+
+---
+
+
+---
+
+## 💎 **تطوير Theme فاخر جداً** (06 فبراير 2026 - احترافي)
+
+### المتطلبات:
+- ✨ **النظافة المطلقة** - White space ذكي، تنفس بصري
+- 🎨 **الأناقة العصرية** - Gradients مبتكرة، Shadows ناعمة
+- 💎 **الفخامة غير التقليدية** - Typography راقي، Colors متطورة
+- 🏆 **الاحترافية في كل تفصيلة** - Micro-interactions، Consistency
+
+### المهام:
+- [ ] إعادة كتابة Theme محفل بشكل فاخر جداً
+- [ ] إعادة كتابة Theme نسق بشكل فاخر جداً (مرجع: https://getnasaq.com/nasaq?locale=ar)
+- [ ] إعادة كتابة Theme الأدمن بشكل فاخر جداً
+- [ ] إنشاء Theme السوق بشكل فاخر جداً
+
+---

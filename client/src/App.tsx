@@ -225,9 +225,7 @@ import VendorsInfo from "./pages/VendorsInfo";
 
 // الصفحة الخارجية للمورد
 import VendorPublicPage from "./pages/public/VendorPage";
-import MahfalAppShell from './components/MahfalAppShell';
-import SouqAppShell from './components/SouqAppShell';
-import NasaqAppShell from './components/NasaqAppShell';
+// Removed old AppShell imports - using AutoAppShell instead
 
 
 function Router() {
