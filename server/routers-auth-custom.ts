@@ -207,6 +207,61 @@ export const customAuthRouter = router({
       return { success: true, user: newUser[0] };
     }),
 
+  // تسجيل مباشر بدون OTP (سياسة مؤقتة)
+  registerDirect: publicProcedure
+    .input(z.object({
+      phone: z.string().min(9),
+      name: z.string().min(2),
+      password: z.string().min(6),
+    }))
+    .mutation(async ({ input, ctx }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: 'Database not available' });
+
+      const formattedPhone = formatSaudiPhone(input.phone);
+
+      // التحقق من عدم وجود المستخدم
+      const existingUser = await db.select().from(users).where(eq(users.phone, formattedPhone)).limit(1);
+      if (existingUser.length > 0) {
+        throw new TRPCError({ code: 'CONFLICT', message: 'رقم الهاتف مسجل مسبقاً' });
+      }
+
+      // تشفير كلمة المرور
+      const hashedPassword = await bcrypt.hash(input.password, 10);
+
+      // إنشاء المستخدم
+      await db.insert(users).values({
+        phone: formattedPhone,
+        name: input.name,
+        password: hashedPassword,
+        isPhoneVerified: true,
+        loginMethod: 'phone',
+        openId: `phone_${formattedPhone}_${Date.now()}`,
+        role: 'provider',
+      });
+
+      // جلب المستخدم الجديد
+      const newUser = await db.select().from(users).where(eq(users.phone, formattedPhone)).limit(1);
+
+      // إنشاء JWT token
+      const token = jwt.sign(
+        { userId: newUser[0].id, phone: formattedPhone },
+        ENV.cookieSecret,
+        { expiresIn: '30d' }
+      );
+
+      // تعيين الكوكي
+      ctx.res.cookie(COOKIE_NAME, token, {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === 'production',
+        sameSite: 'lax',
+        maxAge: 30 * 24 * 60 * 60 * 1000,
+        path: '/',
+      });
+
+      return { success: true, user: newUser[0] };
+    }),
+
   // إرسال رمز OTP لتسجيل الدخول
   sendLoginOTP: publicProcedure
     .input(z.object({

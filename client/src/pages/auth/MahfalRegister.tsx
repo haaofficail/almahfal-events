@@ -3,7 +3,7 @@
  * صفحة التسجيل - تصميم فاخر مبسط
  * ═══════════════════════════════════════════════════════════════════════════════
  * 
- * رحلة مبسطة: خطوتين فقط (البيانات → OTP)
+ * تسجيل مباشر بدون تحقق OTP (سياسة مؤقتة)
  * تصميم يعكس هوية محفل الفاخرة
  * ═══════════════════════════════════════════════════════════════════════════════
  */
@@ -14,53 +14,21 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { Phone, Lock, Eye, EyeOff, User, ArrowLeft, Loader2, Building2, UserCircle, Sparkles, Shield } from "lucide-react";
+import { Phone, Lock, Eye, EyeOff, User, Loader2, Building2, UserCircle, Sparkles, Shield } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 import { useToast } from "@/contexts/ToastContext";
 
 export default function MahfalRegister() {
   const [, setLocation] = useLocation();
   const toast = useToast();
-  const [step, setStep] = useState<"info" | "otp">("info");
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [role, setRole] = useState<"user" | "provider">("user");
-  const [otp, setOtp] = useState("");
 
-  // إرسال OTP للتسجيل
-  const sendOTPMutation = trpc.mahfalAuth.sendOTP.useMutation({
-    onSuccess: (data) => {
-      setStep("otp");
-      toast.success("تم إرسال رمز التحقق", `تم إرسال رمز التحقق إلى ${phone}`);
-      if (data.devOtp) {
-        console.log("OTP للتطوير:", data.devOtp);
-      }
-    },
-    onError: (error) => {
-      toast.error("خطأ", error.message);
-    },
-  });
-
-  // التحقق من OTP
-  const verifyOTPMutation = trpc.mahfalAuth.verifyOTP.useMutation({
-    onSuccess: () => {
-      // بعد التحقق، نسجل الحساب
-      registerMutation.mutate({
-        name,
-        phone: formatPhone(phone),
-        password,
-        role,
-      });
-    },
-    onError: (error) => {
-      toast.error("خطأ", error.message);
-    },
-  });
-
-  // تسجيل حساب جديد
+  // تسجيل حساب جديد مباشرة بدون OTP
   const registerMutation = trpc.mahfalAuth.register.useMutation({
     onSuccess: (data) => {
       localStorage.setItem("mahfal_token", data.token);
@@ -98,8 +66,8 @@ export default function MahfalRegister() {
     }
   };
 
-  // التحقق من البيانات وإرسال OTP
-  const handleSubmitInfo = () => {
+  // إنشاء الحساب مباشرة
+  const handleRegister = () => {
     if (!name || name.length < 2) {
       toast.error("خطأ", "يرجى إدخال الاسم");
       return;
@@ -116,19 +84,13 @@ export default function MahfalRegister() {
       toast.error("خطأ", "كلمة المرور غير متطابقة");
       return;
     }
-    sendOTPMutation.mutate({ phone: formatPhone(phone), type: "register" });
+    registerMutation.mutate({
+      name,
+      phone: formatPhone(phone),
+      password,
+      role,
+    });
   };
-
-  // التحقق من OTP وإنشاء الحساب
-  const handleVerifyOTP = () => {
-    if (otp.length !== 6) {
-      toast.error("خطأ", "رمز التحقق يجب أن يكون 6 أرقام");
-      return;
-    }
-    verifyOTPMutation.mutate({ phone: formatPhone(phone), code: otp, type: "register" });
-  };
-
-  const isAnyLoading = sendOTPMutation.isPending || verifyOTPMutation.isPending || registerMutation.isPending;
 
   return (
     <div 
@@ -176,186 +138,133 @@ export default function MahfalRegister() {
 
           {/* العنوان */}
           <div className="text-center mb-8">
-            <h1 className="text-2xl font-bold text-white mb-2">
-              {step === "info" ? "إنشاء حساب جديد" : "تأكيد رقم الجوال"}
-            </h1>
-            <p className="text-sm text-white/60">
-              {step === "info" ? "انضم إلى محفل - منصة الفعاليات الفاخرة" : "أدخل رمز التحقق المرسل"}
-            </p>
+            <h1 className="text-2xl font-bold text-white mb-2">إنشاء حساب جديد</h1>
+            <p className="text-sm text-white/60">انضم إلى محفل - منصة الفعاليات الفاخرة</p>
           </div>
 
-          {step === "info" ? (
-            <div className="space-y-5">
-              {/* اختيار نوع الحساب */}
-              <div className="space-y-3">
-                <label className="text-sm font-medium text-white/80 flex items-center gap-2">
-                  <Shield className="w-4 h-4 text-[var(--mahfal-gold)]" />
-                  نوع الحساب
-                </label>
-                <RadioGroup
-                  value={role}
-                  onValueChange={(v) => setRole(v as "user" | "provider")}
-                  className="grid grid-cols-2 gap-3"
-                >
-                  <label
-                    className={`flex flex-col items-center p-4 border-2 rounded-xl cursor-pointer transition-all ${
-                      role === "user"
-                        ? "border-[#8B2131] bg-[#8B2131]/20"
-                        : "border-white/10 hover:border-white/20 bg-white/5"
-                    }`}
-                  >
-                    <RadioGroupItem value="user" className="sr-only" />
-                    <UserCircle className={`h-7 w-7 mb-2 ${role === "user" ? "text-[var(--mahfal-gold)]" : "text-white/40"}`} />
-                    <span className={`text-sm font-medium ${role === "user" ? "text-white" : "text-white/60"}`}>
-                      عميل
-                    </span>
-                    <span className="text-xs text-white/40 mt-1">أبحث عن خدمات</span>
-                  </label>
-                  <label
-                    className={`flex flex-col items-center p-4 border-2 rounded-xl cursor-pointer transition-all ${
-                      role === "provider"
-                        ? "border-[#8B2131] bg-[#8B2131]/20"
-                        : "border-white/10 hover:border-white/20 bg-white/5"
-                    }`}
-                  >
-                    <RadioGroupItem value="provider" className="sr-only" />
-                    <Building2 className={`h-7 w-7 mb-2 ${role === "provider" ? "text-[var(--mahfal-gold)]" : "text-white/40"}`} />
-                    <span className={`text-sm font-medium ${role === "provider" ? "text-white" : "text-white/60"}`}>
-                      مقدم خدمة
-                    </span>
-                    <span className="text-xs text-white/40 mt-1">أقدم خدمات</span>
-                  </label>
-                </RadioGroup>
-              </div>
-
-              {/* الاسم */}
-              <div className="space-y-2">
-                <label className="text-sm font-medium text-white/80">الاسم الكامل</label>
-                <div className="relative">
-                  <User className="absolute right-3 top-1/2 -translate-y-1/2 h-5 w-5 text-white/40" />
-                  <Input
-                    type="text"
-                    placeholder="مثال: محمد العبدالله"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    className="pr-10 bg-white/5 border-white/10 text-white placeholder:text-white/30 focus:border-[var(--mahfal-gold)] focus:ring-[var(--mahfal-gold)]/20"
-                  />
-                </div>
-              </div>
-
-              {/* رقم الجوال */}
-              <div className="space-y-2">
-                <label className="text-sm font-medium text-white/80">رقم الجوال</label>
-                <div className="relative">
-                  <Phone className="absolute right-3 top-1/2 -translate-y-1/2 h-5 w-5 text-white/40" />
-                  <Input
-                    type="tel"
-                    placeholder="مثال: 0512345678"
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    className="pr-10 text-left bg-white/5 border-white/10 text-white placeholder:text-white/30 focus:border-[var(--mahfal-gold)] focus:ring-[var(--mahfal-gold)]/20"
-                    dir="ltr"
-                  />
-                </div>
-              </div>
-
-              {/* كلمة المرور */}
-              <div className="space-y-2">
-                <label className="text-sm font-medium text-white/80">كلمة المرور</label>
-                <div className="relative">
-                  <Lock className="absolute right-3 top-1/2 -translate-y-1/2 h-5 w-5 text-white/40" />
-                  <Input
-                    type={showPassword ? "text" : "password"}
-                    placeholder="6 أحرف على الأقل"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    className="pr-10 pl-10 bg-white/5 border-white/10 text-white placeholder:text-white/30 focus:border-[var(--mahfal-gold)] focus:ring-[var(--mahfal-gold)]/20"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword(!showPassword)}
-                    className="absolute left-3 top-1/2 -translate-y-1/2 text-white/40 hover:text-white/60"
-                  >
-                    {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
-                  </button>
-                </div>
-              </div>
-
-              {/* تأكيد كلمة المرور */}
-              <div className="space-y-2">
-                <label className="text-sm font-medium text-white/80">تأكيد كلمة المرور</label>
-                <div className="relative">
-                  <Lock className="absolute right-3 top-1/2 -translate-y-1/2 h-5 w-5 text-white/40" />
-                  <Input
-                    type={showPassword ? "text" : "password"}
-                    placeholder="6 أحرف على الأقل"
-                    value={confirmPassword}
-                    onChange={(e) => setConfirmPassword(e.target.value)}
-                    className="pr-10 bg-white/5 border-white/10 text-white placeholder:text-white/30 focus:border-[var(--mahfal-gold)] focus:ring-[var(--mahfal-gold)]/20"
-                  />
-                </div>
-              </div>
-
-              <Button
-                onClick={handleSubmitInfo}
-                disabled={isAnyLoading}
-                className="w-full bg-gradient-to-r from-[#8B2131] to-[#6d1a27] hover:from-[#6d1a27] hover:to-[#5a1a1a] text-white h-12 font-medium shadow-lg hover:shadow-xl transition-all"
+          <div className="space-y-5">
+            {/* اختيار نوع الحساب */}
+            <div className="space-y-3">
+              <label className="text-sm font-medium text-white/80 flex items-center gap-2">
+                <Shield className="w-4 h-4 text-[var(--mahfal-gold)]" />
+                نوع الحساب
+              </label>
+              <RadioGroup
+                value={role}
+                onValueChange={(v) => setRole(v as "user" | "provider")}
+                className="grid grid-cols-2 gap-3"
               >
-                {sendOTPMutation.isPending ? (
-                  <Loader2 className="h-5 w-5 animate-spin" />
-                ) : (
-                  "متابعة"
-                )}
-              </Button>
+                <label
+                  className={`flex flex-col items-center p-4 border-2 rounded-xl cursor-pointer transition-all ${
+                    role === "user"
+                      ? "border-[#8B2131] bg-[#8B2131]/20"
+                      : "border-white/10 hover:border-white/20 bg-white/5"
+                  }`}
+                >
+                  <RadioGroupItem value="user" className="sr-only" />
+                  <UserCircle className={`h-7 w-7 mb-2 ${role === "user" ? "text-[var(--mahfal-gold)]" : "text-white/40"}`} />
+                  <span className={`text-sm font-medium ${role === "user" ? "text-white" : "text-white/60"}`}>
+                    عميل
+                  </span>
+                  <span className="text-xs text-white/40 mt-1">أبحث عن خدمات</span>
+                </label>
+                <label
+                  className={`flex flex-col items-center p-4 border-2 rounded-xl cursor-pointer transition-all ${
+                    role === "provider"
+                      ? "border-[#8B2131] bg-[#8B2131]/20"
+                      : "border-white/10 hover:border-white/20 bg-white/5"
+                  }`}
+                >
+                  <RadioGroupItem value="provider" className="sr-only" />
+                  <Building2 className={`h-7 w-7 mb-2 ${role === "provider" ? "text-[var(--mahfal-gold)]" : "text-white/40"}`} />
+                  <span className={`text-sm font-medium ${role === "provider" ? "text-white" : "text-white/60"}`}>
+                    مقدم خدمة
+                  </span>
+                  <span className="text-xs text-white/40 mt-1">أقدم خدمات</span>
+                </label>
+              </RadioGroup>
             </div>
-          ) : (
-            <div className="space-y-6">
-              {/* معلومات OTP */}
-              <div className="text-center p-4 bg-white/5 rounded-xl border border-white/10">
-                <p className="text-sm text-white/60 mb-1">
-                  تم إرسال رمز التحقق إلى
-                </p>
-                <p className="font-semibold text-white" dir="ltr">{phone}</p>
-              </div>
 
-              {/* إدخال OTP */}
-              <div className="space-y-2">
-                <label className="text-sm font-medium text-white/80">رمز التحقق</label>
+            {/* الاسم */}
+            <div className="space-y-2">
+              <label className="text-sm font-medium text-white/80">الاسم الكامل</label>
+              <div className="relative">
+                <User className="absolute right-3 top-1/2 -translate-y-1/2 h-5 w-5 text-white/40" />
                 <Input
                   type="text"
-                  placeholder="أدخل الرمز المرسل"
-                  value={otp}
-                  onChange={(e) => setOtp(e.target.value.replace(/\D/g, "").slice(0, 6))}
-                  className="text-center text-2xl tracking-widest bg-white/5 border-white/10 text-white placeholder:text-white/30 focus:border-[var(--mahfal-gold)] focus:ring-[var(--mahfal-gold)]/20"
-                  maxLength={6}
+                  placeholder="مثال: محمد العبدالله"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  className="pr-10 bg-white/5 border-white/10 text-white placeholder:text-white/30 focus:border-[var(--mahfal-gold)] focus:ring-[var(--mahfal-gold)]/20"
                 />
               </div>
-
-              <Button
-                onClick={handleVerifyOTP}
-                disabled={isAnyLoading || otp.length !== 6}
-                className="w-full bg-gradient-to-r from-[#8B2131] to-[#6d1a27] hover:from-[#6d1a27] hover:to-[#5a1a1a] text-white h-12 font-medium shadow-lg hover:shadow-xl transition-all"
-              >
-                {verifyOTPMutation.isPending || registerMutation.isPending ? (
-                  <Loader2 className="h-5 w-5 animate-spin" />
-                ) : (
-                  "إنشاء الحساب"
-                )}
-              </Button>
-
-              <Button
-                variant="ghost"
-                onClick={() => {
-                  setStep("info");
-                  setOtp("");
-                }}
-                className="w-full text-white/60 hover:text-white hover:bg-white/5"
-              >
-                <ArrowLeft className="h-4 w-4 ml-2" />
-                تعديل البيانات
-              </Button>
             </div>
-          )}
+
+            {/* رقم الجوال */}
+            <div className="space-y-2">
+              <label className="text-sm font-medium text-white/80">رقم الجوال</label>
+              <div className="relative">
+                <Phone className="absolute right-3 top-1/2 -translate-y-1/2 h-5 w-5 text-white/40" />
+                <Input
+                  type="tel"
+                  placeholder="مثال: 0512345678"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  className="pr-10 text-left bg-white/5 border-white/10 text-white placeholder:text-white/30 focus:border-[var(--mahfal-gold)] focus:ring-[var(--mahfal-gold)]/20"
+                  dir="ltr"
+                />
+              </div>
+            </div>
+
+            {/* كلمة المرور */}
+            <div className="space-y-2">
+              <label className="text-sm font-medium text-white/80">كلمة المرور</label>
+              <div className="relative">
+                <Lock className="absolute right-3 top-1/2 -translate-y-1/2 h-5 w-5 text-white/40" />
+                <Input
+                  type={showPassword ? "text" : "password"}
+                  placeholder="6 أحرف على الأقل"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  className="pr-10 pl-10 bg-white/5 border-white/10 text-white placeholder:text-white/30 focus:border-[var(--mahfal-gold)] focus:ring-[var(--mahfal-gold)]/20"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute left-3 top-1/2 -translate-y-1/2 text-white/40 hover:text-white/60"
+                >
+                  {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
+                </button>
+              </div>
+            </div>
+
+            {/* تأكيد كلمة المرور */}
+            <div className="space-y-2">
+              <label className="text-sm font-medium text-white/80">تأكيد كلمة المرور</label>
+              <div className="relative">
+                <Lock className="absolute right-3 top-1/2 -translate-y-1/2 h-5 w-5 text-white/40" />
+                <Input
+                  type={showPassword ? "text" : "password"}
+                  placeholder="6 أحرف على الأقل"
+                  value={confirmPassword}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  className="pr-10 bg-white/5 border-white/10 text-white placeholder:text-white/30 focus:border-[var(--mahfal-gold)] focus:ring-[var(--mahfal-gold)]/20"
+                />
+              </div>
+            </div>
+
+            <Button
+              onClick={handleRegister}
+              disabled={registerMutation.isPending}
+              className="w-full bg-gradient-to-r from-[#8B2131] to-[#6d1a27] hover:from-[#6d1a27] hover:to-[#5a1a1a] text-white h-12 font-medium shadow-lg hover:shadow-xl transition-all"
+            >
+              {registerMutation.isPending ? (
+                <Loader2 className="h-5 w-5 animate-spin" />
+              ) : (
+                "إنشاء الحساب"
+              )}
+            </Button>
+          </div>
 
           {/* رابط تسجيل الدخول */}
           <div className="text-center pt-6 mt-6 border-t border-white/10">
