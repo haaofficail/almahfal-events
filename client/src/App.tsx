@@ -265,9 +265,6 @@ function Router() {
       {/* صفحة الهبوط للموردين */}
       <Route path="/nasaq/join" component={NasaqLanding} />
       <Route path="/nasaq" component={NasaqLanding} />
-      <Route path="/nasaq" component={NasaqLanding} />
-      <Route path="/nasaq/join" component={NasaqLanding} />
-      <Route path="/nasaq" component={NasaqLanding} />
       <Route path="/nasaq/offers" component={ManageOffers} />
       <Route path="/b/:slug" component={VendorPublicPage} />
       <Route path="/mahfal/favorites" component={Favorites} />

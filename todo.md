@@ -2318,3 +2318,51 @@
   - [ ] التأكد من عدم وجود ألوان مكتوبة يدوياً
 
 ---
+
+
+---
+
+## 🎨 **تطبيق CSS Variables على جميع Headers والصفحات** (06 فبراير 2026)
+
+### المهام:
+- [ ] 1. تطبيق على NasaqHeader
+  - [ ] استبدال الألوان بـ CSS Variables
+  - [ ] إضافة Gradients فاخرة
+  - [ ] تحسين Micro-interactions
+  
+- [ ] 2. تطبيق على MarketplaceHeader
+  - [ ] استبدال الألوان بـ CSS Variables
+  - [ ] إضافة Gradients فاخرة
+  - [ ] تحسين Micro-interactions
+  
+- [ ] 3. تطبيق على AdminDashboard
+  - [ ] استبدال الألوان بـ CSS Variables
+  - [ ] إضافة Gradients فاخرة
+  - [ ] تحسين Micro-interactions
+  
+- [ ] 4. تطبيق على صفحات الأدمن الأربعة
+  - [ ] AdminCoupons
+  - [ ] AdminLoyalty
+  - [ ] AdminReferrals
+  - [ ] AdminInvoices
+  
+- [ ] 5. اختبار يدوي موثق
+  - [ ] اختبار جميع الـ Portals
+  - [ ] التأكد من تطبيق Themes بشكل صحيح
+  - [ ] توثيق النتائج
+
+---
+
+
+---
+
+## 🐛 **إصلاح عاجل: صفحة نسق البيضاء** (06 فبراير 2026)
+
+### المشكلة:
+- [ ] صفحة /nasaq تظهر بيضاء
+- [ ] فحص مسار /nasaq في App.tsx
+- [ ] فحص NasaqHeader (Nested anchor tags)
+- [ ] فحص أخطاء Console
+- [ ] إصلاح المشكلة
+
+---
