@@ -25,7 +25,7 @@ export const adminRouter = router({
         page: z.number().min(1).default(1),
         limit: z.number().min(1).max(100).default(20),
         search: z.string().optional(),
-        role: z.enum(["admin", "user"]).optional(),
+        role: z.enum(["admin", "user", "provider"]).optional(),
       })
     )
     .query(async ({ input }) => {
@@ -120,7 +120,7 @@ export const adminRouter = router({
         name: z.string().min(2, "الاسم يجب أن يكون حرفين على الأقل"),
         email: z.string().email("البريد الإلكتروني غير صحيح"),
         password: z.string().min(6, "كلمة المرور يجب أن تكون 6 أحرف على الأقل"),
-        role: z.enum(["admin", "user"]).default("user"),
+        role: z.enum(["admin", "user", "provider"]).default("user"),
       })
     )
     .mutation(async ({ input }) => {
@@ -169,7 +169,7 @@ export const adminRouter = router({
         id: z.number(),
         name: z.string().min(2).optional(),
         email: z.string().email().optional(),
-        role: z.enum(["admin", "user"]).optional(),
+        role: z.enum(["admin", "user", "provider"]).optional(),
       })
     )
     .mutation(async ({ input }) => {
@@ -266,7 +266,7 @@ export const adminRouter = router({
     .input(
       z.object({
         id: z.number(),
-        role: z.enum(["admin", "user"]),
+        role: z.enum(["admin", "user", "provider"]),
       })
     )
     .mutation(async ({ input, ctx }) => {
