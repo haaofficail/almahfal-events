@@ -251,21 +251,11 @@ export default function MainLanding() {
             <div className="space-y-4">
               <h4 className="font-bold text-lg">روابط سريعة</h4>
               <div className="space-y-2 text-sm">
-                <Link href="/client">
-                  <a className="block text-gray-400 hover:text-white transition-colors">محفل - للعملاء</a>
-                </Link>
-                <Link href="/souq">
-                  <a className="block text-gray-400 hover:text-white transition-colors">السوق</a>
-                </Link>
-                <Link href="/facility">
-                  <a className="block text-gray-400 hover:text-white transition-colors">نسق - للموردين</a>
-                </Link>
-                <Link href="/about">
-                  <a className="block text-gray-400 hover:text-white transition-colors">من نحن</a>
-                </Link>
-                <Link href="/terms">
-                  <a className="block text-gray-400 hover:text-white transition-colors">الشروط والأحكام</a>
-                </Link>
+                <Link href="/client" className="block text-gray-400 hover:text-white transition-colors">محفل - للعملاء</Link>
+                <Link href="/souq" className="block text-gray-400 hover:text-white transition-colors">السوق</Link>
+                <Link href="/facility" className="block text-gray-400 hover:text-white transition-colors">نسق - للموردين</Link>
+                <Link href="/about" className="block text-gray-400 hover:text-white transition-colors">من نحن</Link>
+                <Link href="/terms" className="block text-gray-400 hover:text-white transition-colors">الشروط والأحكام</Link>
               </div>
             </div>
             

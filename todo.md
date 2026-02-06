@@ -2531,3 +2531,12 @@
 - [x] تحديث index.css (@theme inline OKLCH + animations + glass effects) ✅
 - [x] إعادة خط IBM Plex Sans Arabic (بدلاً من Cairo/Tajawal) ✅
 - [x] تحديث index.html (theme-color بنفسجي) ✅
+
+
+---
+
+## 🚨 **مشكلة عاجلة** (06 فبراير 2026)
+- [x] الصفحة الرئيسية بيضاء على getnasaq.com (Production) ✅
+  - [x] تشخيص السبب: نسخة منشورة قديمة + 23 ملف JS فشلت ✅
+  - [x] إصلاح: 57 nested anchor + TypeScript 0 errors + Build ناجح ✅
+  - [x] اختبار وحفظ checkpoint ✅

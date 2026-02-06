@@ -215,3 +215,35 @@
 - أنماط بطاقات (standard, hover, compact, spacious, gradient)
 - أزرار (primary, secondary, ghost)
 - Accessibility: prefers-reduced-motion, prefers-contrast, focus-visible
+
+
+---
+
+## [06 فبراير 2026] - إصلاح الصفحة البيضاء وتنظيف شامل
+
+### 🚨 تشخيص مشكلة الصفحة البيضاء على getnasaq.com
+
+| البند | التفاصيل |
+|-------|----------|
+| **المشكلة** | الصفحة الرئيسية بيضاء تماماً على getnasaq.com (Production) |
+| **التشخيص** | Root element فارغ، 23 من 28 ملف JavaScript فشلت في التحميل (transferSize: 0) |
+| **السبب الجذري** | النسخة المنشورة قديمة ولا تتوافق مع التغييرات الأخيرة (حذف 67 صفحة + تحديث الثيم) |
+| **الحل** | إصلاح جميع الأخطاء + حفظ checkpoint جديد للنشر |
+
+### 🔧 إصلاح Nested Anchor Tags
+
+| البند | التفاصيل |
+|-------|----------|
+| **المشكلة** | 57 حالة `<Link>` تحتوي `<a>` بداخلها (nested anchors) تسبب أخطاء DOM |
+| **الملفات المتأثرة** | 12 ملف (MahfalFooter, NasaqFooter, NasaqHeader, SouqFooter, SouqHeader, TaskSuggestions, NasaqEnterpriseLayout, AboutUs, FAQ, PrivacyPolicy, TermsAndConditions, MainLanding) |
+| **الإجراء** | استبدال `<Link><a className="...">text</a></Link>` بـ `<Link className="...">text</Link>` |
+| **النتيجة** | 0 حالات nested anchor متبقية |
+
+### ✅ نتائج الفحص النهائي
+
+| الفحص | النتيجة |
+|-------|---------|
+| TypeScript | 0 أخطاء |
+| Build (Production) | ناجح (16.64 ثانية) |
+| Nested Anchors | 0 متبقية |
+| EMFILE Error | محلول |

@@ -25,24 +25,16 @@ export function NasaqFooter() {
             <h4 className="text-lg font-bold mb-4">روابط سريعة</h4>
             <ul className="space-y-2">
               <li>
-                <Link href="/nasaq">
-                  <a className="text-white/80 hover:text-white transition-colors">الرئيسية</a>
-                </Link>
+                <Link href="/nasaq" className="text-white/80 hover:text-white transition-colors">الرئيسية</Link>
               </li>
               <li>
-                <Link href="/nasaq/manage-offers">
-                  <a className="text-white/80 hover:text-white transition-colors">إدارة العروض</a>
-                </Link>
+                <Link href="/nasaq/manage-offers" className="text-white/80 hover:text-white transition-colors">إدارة العروض</Link>
               </li>
               <li>
-                <Link href="/nasaq/bookings">
-                  <a className="text-white/80 hover:text-white transition-colors">الحجوزات</a>
-                </Link>
+                <Link href="/nasaq/bookings" className="text-white/80 hover:text-white transition-colors">الحجوزات</Link>
               </li>
               <li>
-                <Link href="/nasaq/analytics">
-                  <a className="text-white/80 hover:text-white transition-colors">التحليلات</a>
-                </Link>
+                <Link href="/nasaq/analytics" className="text-white/80 hover:text-white transition-colors">التحليلات</Link>
               </li>
             </ul>
           </div>
@@ -52,24 +44,16 @@ export function NasaqFooter() {
             <h4 className="text-lg font-bold mb-4">الأدوات</h4>
             <ul className="space-y-2">
               <li>
-                <Link href="/nasaq/add-offer">
-                  <a className="text-white/80 hover:text-white transition-colors">إضافة عرض جديد</a>
-                </Link>
+                <Link href="/nasaq/add-offer" className="text-white/80 hover:text-white transition-colors">إضافة عرض جديد</Link>
               </li>
               <li>
-                <Link href="/nasaq/calendar">
-                  <a className="text-white/80 hover:text-white transition-colors">التقويم</a>
-                </Link>
+                <Link href="/nasaq/calendar" className="text-white/80 hover:text-white transition-colors">التقويم</Link>
               </li>
               <li>
-                <Link href="/nasaq/reports">
-                  <a className="text-white/80 hover:text-white transition-colors">التقارير</a>
-                </Link>
+                <Link href="/nasaq/reports" className="text-white/80 hover:text-white transition-colors">التقارير</Link>
               </li>
               <li>
-                <Link href="/nasaq/settings">
-                  <a className="text-white/80 hover:text-white transition-colors">الإعدادات</a>
-                </Link>
+                <Link href="/nasaq/settings" className="text-white/80 hover:text-white transition-colors">الإعدادات</Link>
               </li>
             </ul>
           </div>

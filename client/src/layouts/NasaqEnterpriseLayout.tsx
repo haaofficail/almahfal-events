@@ -131,20 +131,16 @@ export default function NasaqEnterpriseLayout({ children }: NasaqEnterpriseLayou
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end">
                   <DropdownMenuItem asChild>
-                    <Link href="/vendor/profile">
-                      <a className="flex items-center gap-2 w-full">
+                    <Link href="/vendor/profile" className="flex items-center gap-2 w-full">
                         <User className="w-4 h-4" />
                         الملف الشخصي
-                      </a>
-                    </Link>
+                      </Link>
                   </DropdownMenuItem>
                   <DropdownMenuItem asChild>
-                    <Link href="/vendor/settings">
-                      <a className="flex items-center gap-2 w-full">
+                    <Link href="/vendor/settings" className="flex items-center gap-2 w-full">
                         <Settings className="w-4 h-4" />
                         الإعدادات
-                      </a>
-                    </Link>
+                      </Link>
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem onClick={handleLogout} className="text-red-600">

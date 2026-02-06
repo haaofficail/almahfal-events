@@ -9,11 +9,9 @@ export default function AboutUs() {
       {/* Header */}
       <header className="border-b bg-white/80 backdrop-blur-sm sticky top-0 z-50">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-          <Link href="/">
-            <a className="text-2xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+          <Link href="/" className="text-2xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
               منصة محفل
-            </a>
-          </Link>
+            </Link>
           <Link href="/">
             <Button variant="outline" size="sm">
               <ArrowRight className="h-4 w-4 ml-2" />

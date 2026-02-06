@@ -6,11 +6,9 @@ export default function PrivacyPolicy() {
       {/* Header */}
       <header className="bg-gradient-to-l from-[#7F011A] to-[#5A0112] text-white py-16">
         <div className="container">
-          <Link href="/">
-            <a className="text-white/80 hover:text-white mb-4 inline-flex items-center gap-2 transition-colors">
+          <Link href="/" className="text-white/80 hover:text-white mb-4 inline-flex items-center gap-2 transition-colors">
               ← العودة للرئيسية
-            </a>
-          </Link>
+            </Link>
           <h1 className="text-4xl md:text-5xl font-bold mt-4">سياسة الخصوصية</h1>
           <p className="text-white/90 mt-4 text-lg">
             آخر تحديث: {new Date().toLocaleDateString('ar-SA')}

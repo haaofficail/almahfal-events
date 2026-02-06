@@ -59,11 +59,9 @@ export default function TaskSuggestions({ taskCategory, city, onSelect }: TaskSu
                     <span>{service.city}</span>
                   </div>
                 )}
-                <Link href={`/service/${service.id}`}>
-                  <a className="flex items-center gap-1 mt-2 text-xs text-primary hover:underline">
+                <Link href={`/service/${service.id}`} className="flex items-center gap-1 mt-2 text-xs text-primary hover:underline">
                     <span>عرض التفاصيل</span>
                     <ExternalLink className="w-3 h-3" />
-                  </a>
                 </Link>
               </div>
             ))
@@ -72,10 +70,8 @@ export default function TaskSuggestions({ taskCategory, city, onSelect }: TaskSu
           )}
           
           {suggestions && suggestions.length > 0 && (
-            <Link href={`/directory?category=${encodeURIComponent(taskCategory)}${city ? `&city=${encodeURIComponent(city)}` : ''}`}>
-              <a className="block text-center text-xs text-primary hover:underline mt-2">
+            <Link href={`/directory?category=${encodeURIComponent(taskCategory)}${city ? `&city=${encodeURIComponent(city)}` : ''}`} className="block text-center text-xs text-primary hover:underline mt-2">
                 عرض المزيد من الموردين
-              </a>
             </Link>
           )}
         </div>

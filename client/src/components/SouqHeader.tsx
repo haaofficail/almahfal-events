@@ -13,42 +13,32 @@ export function SouqHeader() {
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <Link href="/souq">
-            <a className="flex items-center gap-3 hover:opacity-80 transition-opacity">
+          <Link href="/souq" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
               <img 
                 src="/souq-logo.png" 
                 alt="السوق" 
                 className="h-10 w-auto"
               />
               <span className="text-2xl font-bold text-white">السوق</span>
-            </a>
-          </Link>
+            </Link>
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center gap-6">
-            <Link href="/souq">
-              <a className="text-white/90 hover:text-white font-medium transition-colors">
+            <Link href="/souq" className="text-white/90 hover:text-white font-medium transition-colors">
                 الرئيسية
-              </a>
-            </Link>
-            <Link href="/souq/marketplace">
-              <a className="text-white/90 hover:text-white font-medium transition-colors flex items-center gap-2">
+              </Link>
+            <Link href="/souq/marketplace" className="text-white/90 hover:text-white font-medium transition-colors flex items-center gap-2">
                 <ShoppingBag className="w-4 h-4" />
                 السوق
-              </a>
-            </Link>
-            <Link href="/souq/vendors">
-              <a className="text-white/90 hover:text-white font-medium transition-colors flex items-center gap-2">
+              </Link>
+            <Link href="/souq/vendors" className="text-white/90 hover:text-white font-medium transition-colors flex items-center gap-2">
                 <Store className="w-4 h-4" />
                 الموردين
-              </a>
-            </Link>
-            <Link href="/souq/offers">
-              <a className="text-white/90 hover:text-white font-medium transition-colors flex items-center gap-2">
+              </Link>
+            <Link href="/souq/offers" className="text-white/90 hover:text-white font-medium transition-colors flex items-center gap-2">
                 <Search className="w-4 h-4" />
                 العروض
-              </a>
-            </Link>
+              </Link>
           </nav>
 
           {/* Auth & Actions */}
@@ -96,43 +86,31 @@ export function SouqHeader() {
         {mobileMenuOpen && (
           <div className="md:hidden py-4 border-t border-white/20">
             <nav className="flex flex-col gap-3">
-              <Link href="/souq">
-                <a className="text-white/90 hover:text-white font-medium py-2">
+              <Link href="/souq" className="text-white/90 hover:text-white font-medium py-2">
                   الرئيسية
-                </a>
-              </Link>
-              <Link href="/souq/marketplace">
-                <a className="text-white/90 hover:text-white font-medium py-2 flex items-center gap-2">
+                </Link>
+              <Link href="/souq/marketplace" className="text-white/90 hover:text-white font-medium py-2 flex items-center gap-2">
                   <ShoppingBag className="w-4 h-4" />
                   السوق
-                </a>
-              </Link>
-              <Link href="/souq/vendors">
-                <a className="text-white/90 hover:text-white font-medium py-2 flex items-center gap-2">
+                </Link>
+              <Link href="/souq/vendors" className="text-white/90 hover:text-white font-medium py-2 flex items-center gap-2">
                   <Store className="w-4 h-4" />
                   الموردين
-                </a>
-              </Link>
-              <Link href="/souq/offers">
-                <a className="text-white/90 hover:text-white font-medium py-2 flex items-center gap-2">
+                </Link>
+              <Link href="/souq/offers" className="text-white/90 hover:text-white font-medium py-2 flex items-center gap-2">
                   <Search className="w-4 h-4" />
                   العروض
-                </a>
-              </Link>
+                </Link>
               {!loading && user && (
                 <>
-                  <Link href="/souq/notifications">
-                    <a className="text-white/90 hover:text-white font-medium py-2 flex items-center gap-2">
+                  <Link href="/souq/notifications" className="text-white/90 hover:text-white font-medium py-2 flex items-center gap-2">
                       <Bell className="w-4 h-4" />
                       الإشعارات
-                    </a>
-                  </Link>
-                  <Link href="/souq/profile">
-                    <a className="text-white/90 hover:text-white font-medium py-2 flex items-center gap-2">
+                    </Link>
+                  <Link href="/souq/profile" className="text-white/90 hover:text-white font-medium py-2 flex items-center gap-2">
                       <User className="w-4 h-4" />
                       الملف الشخصي
-                    </a>
-                  </Link>
+                    </Link>
                   <Link href="/souq/my-bookings">
                     <Button className="bg-white hover:bg-white/90 text-[var(--souq-primary)] font-semibold w-full mt-2">
                       حجوزاتي

@@ -25,24 +25,16 @@ export function MahfalFooter() {
             <h4 className="text-lg font-bold mb-4 text-[var(--yellow-500)]">روابط سريعة</h4>
             <ul className="space-y-2">
               <li>
-                <Link href="/mahfal">
-                  <a className="text-white/80 hover:text-[var(--yellow-500)] transition-colors">الرئيسية</a>
-                </Link>
+                <Link href="/mahfal" className="text-white/80 hover:text-[var(--yellow-500)] transition-colors">الرئيسية</Link>
               </li>
               <li>
-                <Link href="/mahfal/events">
-                  <a className="text-white/80 hover:text-[var(--yellow-500)] transition-colors">فعالياتي</a>
-                </Link>
+                <Link href="/mahfal/events" className="text-white/80 hover:text-[var(--yellow-500)] transition-colors">فعالياتي</Link>
               </li>
               <li>
-                <Link href="/mahfal/browse-offers">
-                  <a className="text-white/80 hover:text-[var(--yellow-500)] transition-colors">تصفح العروض</a>
-                </Link>
+                <Link href="/mahfal/browse-offers" className="text-white/80 hover:text-[var(--yellow-500)] transition-colors">تصفح العروض</Link>
               </li>
               <li>
-                <Link href="/mahfal/browse-vendors">
-                  <a className="text-white/80 hover:text-[var(--yellow-500)] transition-colors">الموردين</a>
-                </Link>
+                <Link href="/mahfal/browse-vendors" className="text-white/80 hover:text-[var(--yellow-500)] transition-colors">الموردين</Link>
               </li>
             </ul>
           </div>
@@ -52,24 +44,16 @@ export function MahfalFooter() {
             <h4 className="text-lg font-bold mb-4 text-[var(--yellow-500)]">خدماتنا</h4>
             <ul className="space-y-2">
               <li>
-                <Link href="/mahfal/create-event">
-                  <a className="text-white/80 hover:text-[var(--yellow-500)] transition-colors">إنشاء فعالية</a>
-                </Link>
+                <Link href="/mahfal/create-event" className="text-white/80 hover:text-[var(--yellow-500)] transition-colors">إنشاء فعالية</Link>
               </li>
               <li>
-                <Link href="/mahfal/plan">
-                  <a className="text-white/80 hover:text-[var(--yellow-500)] transition-colors">تخطيط الفعالية</a>
-                </Link>
+                <Link href="/mahfal/plan" className="text-white/80 hover:text-[var(--yellow-500)] transition-colors">تخطيط الفعالية</Link>
               </li>
               <li>
-                <Link href="/mahfal/calendar">
-                  <a className="text-white/80 hover:text-[var(--yellow-500)] transition-colors">التقويم</a>
-                </Link>
+                <Link href="/mahfal/calendar" className="text-white/80 hover:text-[var(--yellow-500)] transition-colors">التقويم</Link>
               </li>
               <li>
-                <Link href="/mahfal/favorites">
-                  <a className="text-white/80 hover:text-[var(--yellow-500)] transition-colors">المفضلة</a>
-                </Link>
+                <Link href="/mahfal/favorites" className="text-white/80 hover:text-[var(--yellow-500)] transition-colors">المفضلة</Link>
               </li>
             </ul>
           </div>
@@ -120,11 +104,9 @@ export function MahfalFooter() {
             </p>
             <p className="flex items-center gap-2">
               <span>مدعوم بنظام</span>
-              <Link href="/facility">
-                <a className="text-[var(--yellow-500)] hover:text-[var(--yellow-500)]/80 font-semibold transition-colors">
+              <Link href="/facility" className="text-[var(--yellow-500)] hover:text-[var(--yellow-500)]/80 font-semibold transition-colors">
                   نسق®
-                </a>
-              </Link>
+                </Link>
             </p>
           </div>
         </div>

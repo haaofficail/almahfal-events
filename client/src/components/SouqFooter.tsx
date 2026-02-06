@@ -25,24 +25,16 @@ export function SouqFooter() {
             <h4 className="text-lg font-bold mb-4">روابط سريعة</h4>
             <ul className="space-y-2">
               <li>
-                <Link href="/souq">
-                  <a className="text-white/80 hover:text-white transition-colors">الرئيسية</a>
-                </Link>
+                <Link href="/souq" className="text-white/80 hover:text-white transition-colors">الرئيسية</Link>
               </li>
               <li>
-                <Link href="/souq/marketplace">
-                  <a className="text-white/80 hover:text-white transition-colors">السوق</a>
-                </Link>
+                <Link href="/souq/marketplace" className="text-white/80 hover:text-white transition-colors">السوق</Link>
               </li>
               <li>
-                <Link href="/souq/vendors">
-                  <a className="text-white/80 hover:text-white transition-colors">الموردين</a>
-                </Link>
+                <Link href="/souq/vendors" className="text-white/80 hover:text-white transition-colors">الموردين</Link>
               </li>
               <li>
-                <Link href="/souq/offers">
-                  <a className="text-white/80 hover:text-white transition-colors">العروض</a>
-                </Link>
+                <Link href="/souq/offers" className="text-white/80 hover:text-white transition-colors">العروض</Link>
               </li>
             </ul>
           </div>
@@ -52,24 +44,16 @@ export function SouqFooter() {
             <h4 className="text-lg font-bold mb-4">الفئات</h4>
             <ul className="space-y-2">
               <li>
-                <Link href="/souq/marketplace?category=venues">
-                  <a className="text-white/80 hover:text-white transition-colors">قاعات الأفراح</a>
-                </Link>
+                <Link href="/souq/marketplace?category=venues" className="text-white/80 hover:text-white transition-colors">قاعات الأفراح</Link>
               </li>
               <li>
-                <Link href="/souq/marketplace?category=catering">
-                  <a className="text-white/80 hover:text-white transition-colors">خدمات الطعام</a>
-                </Link>
+                <Link href="/souq/marketplace?category=catering" className="text-white/80 hover:text-white transition-colors">خدمات الطعام</Link>
               </li>
               <li>
-                <Link href="/souq/marketplace?category=photography">
-                  <a className="text-white/80 hover:text-white transition-colors">التصوير</a>
-                </Link>
+                <Link href="/souq/marketplace?category=photography" className="text-white/80 hover:text-white transition-colors">التصوير</Link>
               </li>
               <li>
-                <Link href="/souq/marketplace?category=entertainment">
-                  <a className="text-white/80 hover:text-white transition-colors">الترفيه</a>
-                </Link>
+                <Link href="/souq/marketplace?category=entertainment" className="text-white/80 hover:text-white transition-colors">الترفيه</Link>
               </li>
             </ul>
           </div>
@@ -120,11 +104,9 @@ export function SouqFooter() {
             </p>
             <p className="flex items-center gap-2">
               <span>مدعوم بنظام</span>
-              <Link href="/facility">
-                <a className="text-white hover:text-white/80 font-semibold transition-colors">
+              <Link href="/facility" className="text-white hover:text-white/80 font-semibold transition-colors">
                   نسق®
-                </a>
-              </Link>
+                </Link>
             </p>
           </div>
         </div>

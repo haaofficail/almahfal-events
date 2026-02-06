@@ -13,41 +13,31 @@ export function NasaqHeader() {
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <Link href="/nasaq">
-            <a className="flex items-center gap-3 hover:opacity-80 transition-opacity">
+          <Link href="/nasaq" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
               <img 
                 src="/nasaq-logo.png" 
                 alt="نسق" 
                 className="h-10 w-auto"
               />
               <span className="text-2xl font-bold text-white">نسق</span>
-            </a>
-          </Link>
+            </Link>
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center gap-6">
-            <Link href="/nasaq">
-              <a className="text-white/90 hover:text-white font-medium transition-colors">
+            <Link href="/nasaq" className="text-white/90 hover:text-white font-medium transition-colors">
                 الرئيسية
-              </a>
-            </Link>
-            <Link href="/nasaq/manage-offers">
-              <a className="text-white/90 hover:text-white font-medium transition-colors flex items-center gap-2">
+              </Link>
+            <Link href="/nasaq/manage-offers" className="text-white/90 hover:text-white font-medium transition-colors flex items-center gap-2">
                 <Package className="w-4 h-4" />
                 إدارة العروض
-              </a>
-            </Link>
-            <Link href="/nasaq/bookings">
-              <a className="text-white/90 hover:text-white font-medium transition-colors flex items-center gap-2">
+              </Link>
+            <Link href="/nasaq/bookings" className="text-white/90 hover:text-white font-medium transition-colors flex items-center gap-2">
                 <BarChart3 className="w-4 h-4" />
                 الحجوزات
-              </a>
-            </Link>
-            <Link href="/nasaq/analytics">
-              <a className="text-white/90 hover:text-white font-medium transition-colors">
+              </Link>
+            <Link href="/nasaq/analytics" className="text-white/90 hover:text-white font-medium transition-colors">
                 التحليلات
-              </a>
-            </Link>
+              </Link>
           </nav>
 
           {/* Auth & Actions */}
@@ -100,48 +90,34 @@ export function NasaqHeader() {
         {mobileMenuOpen && (
           <div className="md:hidden py-4 border-t border-white/20">
             <nav className="flex flex-col gap-3">
-              <Link href="/nasaq">
-                <a className="text-white/90 hover:text-white font-medium py-2">
+              <Link href="/nasaq" className="text-white/90 hover:text-white font-medium py-2">
                   الرئيسية
-                </a>
-              </Link>
-              <Link href="/nasaq/manage-offers">
-                <a className="text-white/90 hover:text-white font-medium py-2 flex items-center gap-2">
+                </Link>
+              <Link href="/nasaq/manage-offers" className="text-white/90 hover:text-white font-medium py-2 flex items-center gap-2">
                   <Package className="w-4 h-4" />
                   إدارة العروض
-                </a>
-              </Link>
-              <Link href="/nasaq/bookings">
-                <a className="text-white/90 hover:text-white font-medium py-2 flex items-center gap-2">
+                </Link>
+              <Link href="/nasaq/bookings" className="text-white/90 hover:text-white font-medium py-2 flex items-center gap-2">
                   <BarChart3 className="w-4 h-4" />
                   الحجوزات
-                </a>
-              </Link>
-              <Link href="/nasaq/analytics">
-                <a className="text-white/90 hover:text-white font-medium py-2">
+                </Link>
+              <Link href="/nasaq/analytics" className="text-white/90 hover:text-white font-medium py-2">
                   التحليلات
-                </a>
-              </Link>
+                </Link>
               {!loading && user && (
                 <>
-                  <Link href="/nasaq/notifications">
-                    <a className="text-white/90 hover:text-white font-medium py-2 flex items-center gap-2">
+                  <Link href="/nasaq/notifications" className="text-white/90 hover:text-white font-medium py-2 flex items-center gap-2">
                       <Bell className="w-4 h-4" />
                       الإشعارات
-                    </a>
-                  </Link>
-                  <Link href="/nasaq/settings">
-                    <a className="text-white/90 hover:text-white font-medium py-2 flex items-center gap-2">
+                    </Link>
+                  <Link href="/nasaq/settings" className="text-white/90 hover:text-white font-medium py-2 flex items-center gap-2">
                       <Settings className="w-4 h-4" />
                       الإعدادات
-                    </a>
-                  </Link>
-                  <Link href="/nasaq/profile">
-                    <a className="text-white/90 hover:text-white font-medium py-2 flex items-center gap-2">
+                    </Link>
+                  <Link href="/nasaq/profile" className="text-white/90 hover:text-white font-medium py-2 flex items-center gap-2">
                       <User className="w-4 h-4" />
                       الملف الشخصي
-                    </a>
-                  </Link>
+                    </Link>
                   <Link href="/nasaq/add-offer">
                     <Button className="bg-white hover:bg-white/90 text-[var(--nasaq-primary)] font-semibold w-full mt-2">
                       إضافة عرض
