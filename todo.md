@@ -1726,3 +1726,141 @@
 - [ ] AdminReviews
 - [ ] AdminSettings
 - [ ] AdminWithdrawals
+
+
+---
+
+## 🚀 **مهمة إكمال CRUD للكيانات الحرجة** (06 فبراير 2026 - المرحلة 2)
+
+### الهدف: رفع نسبة الجاهزية من 85% إلى 95%+
+
+### 1. Coupons (كوبونات الخصم) ⭐⭐⭐
+**السبب:** ضروري للسوق والعروض الترويجية
+- [ ] Backend APIs:
+  - [ ] createCoupon (إنشاء كوبون)
+  - [ ] getCoupons (جلب جميع الكوبونات)
+  - [ ] getCouponByCode (جلب كوبون بالكود)
+  - [ ] updateCoupon (تحديث كوبون)
+  - [ ] deleteCoupon (حذف كوبون)
+  - [ ] validateCoupon (التحقق من صلاحية الكوبون)
+- [ ] Frontend (Admin):
+  - [ ] صفحة إدارة الكوبونات (AdminCoupons)
+  - [ ] نموذج إضافة/تعديل كوبون
+  - [ ] جدول عرض الكوبونات
+  - [ ] إحصائيات الاستخدام
+- [ ] Frontend (Customer):
+  - [ ] حقل إدخال كود الكوبون في صفحة الدفع
+  - [ ] عرض الخصم المطبق
+
+### 2. Reviews (التقييمات) ⭐⭐⭐
+**السبب:** بناء الثقة في السوق
+- [ ] Backend APIs:
+  - [ ] createReview (إضافة تقييم)
+  - [ ] getReviews (جلب تقييمات منشأة)
+  - [ ] updateReview (تحديث تقييم)
+  - [ ] deleteReview (حذف تقييم)
+  - [ ] getAverageRating (حساب متوسط التقييم)
+- [ ] Frontend:
+  - [ ] نموذج إضافة تقييم (مع نجوم + نص)
+  - [ ] عرض التقييمات في بروفايل المنشأة
+  - [ ] عرض متوسط التقييم في البطاقات
+  - [ ] فلتر التقييمات حسب عدد النجوم
+
+### 3. Loyalty Points (نقاط الولاء) ⭐⭐
+**السبب:** تحفيز العملاء على العودة
+- [ ] Backend APIs:
+  - [ ] addPoints (إضافة نقاط)
+  - [ ] deductPoints (خصم نقاط)
+  - [ ] getPointsBalance (جلب رصيد النقاط)
+  - [ ] getPointsHistory (سجل النقاط)
+- [ ] Frontend (Customer):
+  - [ ] عرض رصيد النقاط في Dashboard
+  - [ ] صفحة سجل النقاط
+  - [ ] استخدام النقاط في الدفع
+- [ ] Frontend (Admin):
+  - [ ] صفحة إدارة نقاط الولاء (AdminLoyalty)
+  - [ ] إعدادات نظام النقاط
+
+### 4. Invoices (الفواتير) ⭐⭐
+**السبب:** إدارة مالية احترافية
+- [ ] Backend APIs:
+  - [ ] createInvoice (إنشاء فاتورة)
+  - [ ] getInvoices (جلب الفواتير)
+  - [ ] getInvoiceById (جلب فاتورة محددة)
+  - [ ] updateInvoiceStatus (تحديث حالة الفاتورة)
+- [ ] Frontend (Customer):
+  - [ ] صفحة الفواتير في ClientPortal
+  - [ ] عرض تفاصيل الفاتورة
+  - [ ] تحميل الفاتورة PDF
+- [ ] Frontend (Vendor):
+  - [ ] صفحة الفواتير في VendorDashboard
+  - [ ] إحصائيات الفواتير
+
+### 5. Referrals (الإحالات) ⭐
+**السبب:** نمو العملاء عبر التسويق بالإحالة
+- [ ] Backend APIs:
+  - [ ] createReferral (إنشاء إحالة)
+  - [ ] getReferrals (جلب الإحالات)
+  - [ ] getReferralStats (إحصائيات الإحالات)
+- [ ] Frontend:
+  - [ ] صفحة الإحالات في Dashboard
+  - [ ] رابط الإحالة الشخصي
+  - [ ] إحصائيات الإحالات الناجحة
+  - [ ] مكافآت الإحالات
+
+
+---
+
+## 🚨 **مهمة Release Manager + QA Lead + Architect** (06 فبراير 2026 - النسخة النهائية)
+
+### الهدف: إنهاء مشكلة التكرار/النسيان/عدم معرفة الموجود، وتجهيز إصدار جاهز للإطلاق
+
+### قواعد صارمة:
+1. ❌ ممنوع تطوير جديد قبل إنشاء ذاكرة مشروع داخل الريبو
+2. ❌ ممنوع تقول "تم" بدون دليل (روابط/لقطات/اختبارات)
+3. ❌ أي شيء غير موثق في السجلات الرسمية = يعتبر غير موجود
+4. ❌ ممنوع حلول مؤقتة أو ترقيع
+5. ✅ أي ميزة تعتبر DONE فقط إذا: DB + API + UI + Validation + Tests + Docs
+
+### المرحلة 1: إنشاء ذاكرة المشروع (إجباري)
+- [x] docs/BUILD_LEDGER.md (موجود مسبقاً)
+- [x] docs/ROUTE_MAP.md (جديد - 210 routes)
+- [x] docs/API_INVENTORY.md (جديد - 400+ procedures)
+- [x] docs/ENTITY_MATRIX.md (دمج مع CRUD_STATUS_TABLE.md)
+- [x] docs/RELEASE_CHECKLIST.md (جديد - مع بروتوكول منع التكرار)
+
+### المرحلة 2: Discovery شامل
+- [x] ROUTE_MAP.md: استخراج جميع Routes (210 routes موثقة)
+- [x] API_INVENTORY.md: استخراج جميع endpoints (400+ procedures موثقة)
+- [x] تحديث BUILD_LEDGER.md بالمزايا الفعلية
+
+### المرحلة 3: مصفوفة CRUD
+- [x] ENTITY_MATRIX.md: جدول CRUD لكل كيان (5 كيانات حرجة موثقة) (Users, Vendors, Offers, Bookings, Products, Services, Plans, Subscriptions, إلخ)
+
+### المرحلة 4: بروتوكول منع التكرار
+- [x] إضافة قسم "Duplicate Prevention Protocol" في RELEASE_CHECKLIST.md
+- [x] تطبيق البروتوكول قبل أي عمل جديد
+
+### المرحلة 5: Hardening Sprint - P0 Blockers
+- [ ] RBAC/Redirects خاطئة
+- [ ] صفحات Broken/Crash
+- [ ] أي Flow يوقف onboarding أو إنشاء عرض/حجز
+- [ ] أي رجوع للثيم القديم في بوابة غلط
+
+### المرحلة 6: Hardening Sprint - P1 Core
+- [ ] استكمال CRUD الناقص للكيانات الحرجة
+- [ ] توحيد UI components
+- [ ] تحسين رسائل الأخطاء وحالات empty/loading
+
+### المرحلة 7: اختبارات E2E واقعية
+- [ ] Admin: إنشاء Vendor + تعيين باقة + تفعيل حساب
+- [ ] Vendor: إكمال onboarding
+- [ ] Vendor: إنشاء Offer (نوعين)
+- [ ] Client: إجراء عملية (حجز/طلب/اشتراك)
+- [ ] RBAC: تحقق أن كل دور يشوف الصح
+
+### المرحلة 8: قرار Go/No-Go النهائي
+- [ ] تقرير نهائي: نسبة الجاهزية
+- [ ] قائمة P0 المتبقية (إن وجدت)
+- [ ] قرار Go أو No-Go مع السبب
+- [ ] روابط الملفات الخمسة داخل docs
