@@ -167,6 +167,59 @@ export default defineConfig({
   build: {
     outDir: path.resolve(import.meta.dirname, "dist/public"),
     emptyOutDir: true,
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          // Vendor chunks
+          if (id.includes('node_modules')) {
+            if (id.includes('react') || id.includes('react-dom')) {
+              return 'vendor-react';
+            }
+            if (id.includes('wouter')) {
+              return 'vendor-router';
+            }
+            if (id.includes('@trpc') || id.includes('@tanstack/react-query')) {
+              return 'vendor-trpc';
+            }
+            if (id.includes('lucide-react') || id.includes('sonner') || id.includes('date-fns')) {
+              return 'vendor-ui';
+            }
+            // باقي المكتبات
+            return 'vendor';
+          }
+          
+          // Admin pages
+          if (id.includes('/pages/admin/')) {
+            return 'admin';
+          }
+          
+          // Marketplace pages
+          if (id.includes('/pages/marketplace/')) {
+            return 'marketplace';
+          }
+          
+          // Vendor pages
+          if (id.includes('/pages/vendor/')) {
+            return 'vendor';
+          }
+          
+          // Facility pages
+          if (id.includes('/pages/facility/') || id.includes('Facility')) {
+            return 'facility';
+          }
+          
+          // Business pages
+          if (id.includes('/pages/business/')) {
+            return 'business';
+          }
+          
+          // Client pages
+          if (id.includes('/pages/client/')) {
+            return 'client';
+          }
+        },
+      },
+    },
   },
   server: {
     host: true,
