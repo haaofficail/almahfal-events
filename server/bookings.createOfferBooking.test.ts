@@ -95,7 +95,7 @@ describe("Bookings - createOfferBooking", () => {
     });
 
     expect(result.success).toBe(true);
-    expect(result.id).toBeGreaterThan(0);
+    expect(result.bookingId).toBeGreaterThan(0);
   });
 
   it("يجب أن يفشل إذا كان العرض غير موجود", async () => {

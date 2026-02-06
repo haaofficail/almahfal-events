@@ -218,7 +218,7 @@ export const couponsRouter = router({
     .mutation(async ({ input, ctx }) => {
       const validation = await dbCoupons.validateCoupon(
         input.code,
-        Number(ctx.user.openId), // Using openId as userId
+        ctx.user.id, // Using user id
         input.serviceId,
         input.categoryId,
         input.orderAmount

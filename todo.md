@@ -2957,3 +2957,19 @@
 
 ### الاختبارات
 - [x] كتابة 20 اختبار vitest (rsvp-export.test.ts) - جميعها ناجحة ✅
+
+
+## 🔧 إصلاح الأخطاء - فحص شامل (06 فبراير 2026)
+
+### الأخطاء المكتشفة والإصلاحات
+- [x] **خطأ اختبارات الكوبونات (11 فشل)**: حقل `validTo` تم تغييره إلى `validUntil` في API لكن الاختبارات لم تُحدّث → أعيد كتابة الاختبارات بالكامل مع أكواد فريدة `uid()` لتجنب التكرار ✅
+- [x] **خطأ NaN في validate coupon**: `Number(ctx.user.openId)` يرجع NaN لأن openId هو string → تم تغييره إلى `ctx.user.id` (إصلاح جذري في routers-coupons.ts) ✅
+- [x] **خطأ اختبار حجز العروض (1 فشل)**: API يرجع `bookingId` لكن الاختبار يتوقع `id` → تم تصحيح الاختبار ليستخدم `result.bookingId` ✅
+- [x] **خطأ serviceId/categoryId مفقودة في validate**: اختبارات validate لم تمرر serviceId و categoryId المطلوبين → تمت إضافتهما ✅
+- [x] **خطأ discountValue string vs number**: قاعدة البيانات تخزن decimal كـ string "10.00" لكن الاختبار يتوقع number 10 → تم استخدام `parseFloat()` ✅
+- [x] **خطأ toggleStatus يتطلب isActive**: API يتطلب `isActive` boolean لكن الاختبار لم يمرره → تمت إضافته ✅
+
+### النتيجة النهائية
+- [x] 0 أخطاء TypeScript ✅
+- [x] 586/586 اختبار ناجح (41 ملف) ✅
+- [x] الخادم يعمل بدون أخطاء ✅
