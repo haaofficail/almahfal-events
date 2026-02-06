@@ -15,8 +15,8 @@ describe("MainLanding Page", () => {
   });
 
   it("contains hero section with correct heading", () => {
-    expect(content).toContain("نظّم مناسباتك");
-    expect(content).toContain("بذكاء واحترافية");
+    expect(content).toContain("كل ما تحتاجه لمناسبتك");
+    expect(content).toContain("في منصة واحدة متكاملة");
   });
 
   it("contains the three system cards (محفل, السوق, نسق) in SYSTEMS config", () => {
@@ -32,10 +32,10 @@ describe("MainLanding Page", () => {
   });
 
   it("contains stats section with correct labels", () => {
-    expect(content).toContain("مستخدم نشط");
-    expect(content).toContain("مورد معتمد");
-    expect(content).toContain("حجز ناجح");
-    expect(content).toContain("رضا العملاء");
+    expect(content).toContain("صفحة متكاملة");
+    expect(content).toContain("جدول بيانات");
+    expect(content).toContain("أنظمة متكاملة");
+    expect(content).toContain("جاهز للإطلاق");
   });
 
   it("contains CTA section", () => {
@@ -49,13 +49,12 @@ describe("MainLanding Page", () => {
   });
 
   it("contains 'Why Mahfal' section features", () => {
-    expect(content).toContain("تجربة لا مثيل لها");
-    expect(content).toContain("سرعة وسهولة");
-    expect(content).toContain("أمان وموثوقية");
+    expect(content).toContain("سرعة فائقة");
+    expect(content).toContain("أمان بمعايير عالمية");
+    expect(content).toContain("دقة متناهية");
     expect(content).toContain("تغطية شاملة");
-    expect(content).toContain("دعم متواصل");
     expect(content).toContain("جودة مضمونة");
-    expect(content).toContain("توفير الوقت");
+    expect(content).toContain("توفير الوقت والمال");
   });
 
   it("uses correct auth imports", () => {
@@ -69,9 +68,10 @@ describe("MainLanding Page", () => {
     expect(content).toContain('href="/facility"');
   });
 
-  it("contains AnimatedCounter component", () => {
-    expect(content).toContain("function AnimatedCounter");
+  it("contains Counter component with requestAnimationFrame", () => {
+    expect(content).toContain("function Counter");
     expect(content).toContain("IntersectionObserver");
+    expect(content).toContain("requestAnimationFrame");
   });
 
   it("uses inline styles for reliable rendering (no CSS dependency)", () => {
@@ -79,9 +79,10 @@ describe("MainLanding Page", () => {
     expect(content).toContain('direction: "rtl"');
   });
 
-  it("contains responsive design with md: breakpoint classes", () => {
-    expect(content).toContain("md:flex");
-    expect(content).toContain("md:hidden");
+  it("contains responsive design with useMediaQuery hook", () => {
+    expect(content).toContain("function useMediaQuery");
+    expect(content).toContain("isDesktop");
+    expect(content).toContain("isLarge");
   });
 
   it("contains proper RTL direction via inline style", () => {
@@ -89,7 +90,13 @@ describe("MainLanding Page", () => {
   });
 
   it("contains mobile menu toggle", () => {
-    expect(content).toContain("mobileMenu");
-    expect(content).toContain("setMobileMenu");
+    expect(content).toContain("menu");
+    expect(content).toContain("setMenu");
+  });
+
+  it("contains 6 features per system", () => {
+    // Each system has exactly 6 features
+    const mahfalFeatures = (content.match(/تخطيط ذكي بالذكاء الاصطناعي|إدارة المهام والجدول الزمني|ميزانية ذكية|دعوات إلكترونية مع RSVP|موقع إلكتروني لمناسبتك|تنسيق تلقائي مع الموردين/g) || []).length;
+    expect(mahfalFeatures).toBe(6);
   });
 });
