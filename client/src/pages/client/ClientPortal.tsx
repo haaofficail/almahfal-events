@@ -199,15 +199,16 @@ export default function ClientPortal() {
                   الكل
                 </Button>
                 {eventTypes.map((type) => (
-                  <Button 
-                    key={type.id} 
-                    variant="outline" 
-                    size="sm" 
-                    className="shrink-0 gap-2 border-[var(--mahfal-primary)]/30 hover:bg-[var(--mahfal-primary)]/10 hover:border-[var(--mahfal-primary)] text-gray-700 hover:text-[var(--mahfal-primary)] transition-all"
-                  >
-                    <type.icon className="w-4 h-4" />
-                    {type.label}
-                  </Button>
+                  <Link key={type.id} href={`/events/new?type=${type.id}`}>
+                    <Button 
+                      variant="outline" 
+                      size="sm" 
+                      className="shrink-0 gap-2 border-[var(--mahfal-primary)]/30 hover:bg-[var(--mahfal-primary)]/10 hover:border-[var(--mahfal-primary)] text-gray-700 hover:text-[var(--mahfal-primary)] transition-all"
+                    >
+                      <type.icon className="w-4 h-4" />
+                      {type.label}
+                    </Button>
+                  </Link>
                 ))}
               </div>
 

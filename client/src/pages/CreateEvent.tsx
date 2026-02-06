@@ -26,12 +26,18 @@ export default function CreateEvent() {
   const { showToast } = useToast();
   const [step, setStep] = useState(1);
   const [selectedTemplate, setSelectedTemplate] = useState<number | null>(null);
+  
+  // قراءة نوع المناسبة من URL
+  const urlParams = new URLSearchParams(window.location.search);
+  const eventTypeFromUrl = urlParams.get('type') || '';
+  
   const [formData, setFormData] = useState({
     name: "",
     description: "",
     eventDate: "",
     location: "",
     budget: "",
+    eventType: eventTypeFromUrl, // تحديد نوع المناسبة تلقائياً
   });
 
   const { data: templates, isLoading: templatesLoading } = trpc.tasks.getTemplates.useQuery();
@@ -51,9 +57,20 @@ export default function CreateEvent() {
       return;
     }
 
+    // تحويل أنواع المناسبات من URL إلى الأنواع المسموحة
+    const eventTypeMap: Record<string, string> = {
+      'wedding': 'wedding',
+      'birthday': 'birthday',
+      'graduation': 'graduation',
+      'corporate': 'corporate',
+      'baby_shower': 'other',
+      'engagement': 'engagement',
+    };
+    const eventType = eventTypeMap[formData.eventType] || 'other';
+    
     createEvent.mutate({
       title: formData.name,
-      type: "other", // TODO: إضافة حقل نوع الحدث في النموذج
+      type: eventType as any, // استخدام نوع المناسبة من النموذج
       description: formData.description || undefined,
       startDate: formData.eventDate ? new Date(formData.eventDate).getTime() : Date.now(),
       endDate: formData.eventDate ? new Date(formData.eventDate).getTime() + 86400000 : Date.now() + 86400000,
