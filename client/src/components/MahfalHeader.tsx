@@ -27,26 +27,26 @@ export function MahfalHeader() {
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center gap-6">
             <Link href="/mahfal">
-              <a className="text-gray-700 hover:text-[var(--mahfal-primary)] font-medium transition-colors">
+              <span className="text-gray-700 hover:text-[var(--mahfal-primary)] font-medium transition-colors cursor-pointer">
                 الرئيسية
-              </a>
+              </span>
             </Link>
             <Link href="/mahfal/events">
-              <a className="text-gray-700 hover:text-[var(--mahfal-primary)] font-medium transition-colors flex items-center gap-2">
+              <span className="text-gray-700 hover:text-[var(--mahfal-primary)] font-medium transition-colors flex items-center gap-2 cursor-pointer">
                 <Calendar className="w-4 h-4" />
                 فعالياتي
-              </a>
+              </span>
             </Link>
             <Link href="/mahfal/browse-offers">
-              <a className="text-gray-700 hover:text-[var(--mahfal-primary)] font-medium transition-colors flex items-center gap-2">
+              <span className="text-gray-700 hover:text-[var(--mahfal-primary)] font-medium transition-colors flex items-center gap-2 cursor-pointer">
                 <Search className="w-4 h-4" />
                 تصفح العروض
-              </a>
+              </span>
             </Link>
             <Link href="/mahfal/browse-vendors">
-              <a className="text-gray-700 hover:text-[var(--mahfal-primary)] font-medium transition-colors">
+              <span className="text-gray-700 hover:text-[var(--mahfal-primary)] font-medium transition-colors cursor-pointer">
                 الموردين
-              </a>
+              </span>
             </Link>
           </nav>
 
@@ -96,40 +96,40 @@ export function MahfalHeader() {
           <div className="md:hidden py-4 border-t border-gray-200">
             <nav className="flex flex-col gap-3">
               <Link href="/mahfal">
-                <a className="text-gray-700 hover:text-[var(--mahfal-primary)] font-medium py-2">
+                <span className="text-gray-700 hover:text-[var(--mahfal-primary)] font-medium py-2 cursor-pointer block">
                   الرئيسية
-                </a>
+                </span>
               </Link>
               <Link href="/mahfal/events">
-                <a className="text-gray-700 hover:text-[var(--mahfal-primary)] font-medium py-2 flex items-center gap-2">
+                <span className="text-gray-700 hover:text-[var(--mahfal-primary)] font-medium py-2 flex items-center gap-2 cursor-pointer">
                   <Calendar className="w-4 h-4" />
                   فعالياتي
-                </a>
+                </span>
               </Link>
               <Link href="/mahfal/browse-offers">
-                <a className="text-gray-700 hover:text-[var(--mahfal-primary)] font-medium py-2 flex items-center gap-2">
+                <span className="text-gray-700 hover:text-[var(--mahfal-primary)] font-medium py-2 flex items-center gap-2 cursor-pointer">
                   <Search className="w-4 h-4" />
                   تصفح العروض
-                </a>
+                </span>
               </Link>
               <Link href="/mahfal/browse-vendors">
-                <a className="text-gray-700 hover:text-[var(--mahfal-primary)] font-medium py-2">
+                <span className="text-gray-700 hover:text-[var(--mahfal-primary)] font-medium py-2 cursor-pointer block">
                   الموردين
-                </a>
+                </span>
               </Link>
               {!loading && user && (
                 <>
                   <Link href="/mahfal/notifications">
-                    <a className="text-gray-700 hover:text-[var(--mahfal-primary)] font-medium py-2 flex items-center gap-2">
+                    <span className="text-gray-700 hover:text-[var(--mahfal-primary)] font-medium py-2 flex items-center gap-2 cursor-pointer">
                       <Bell className="w-4 h-4" />
                       الإشعارات
-                    </a>
+                    </span>
                   </Link>
                   <Link href="/mahfal/profile">
-                    <a className="text-gray-700 hover:text-[var(--mahfal-primary)] font-medium py-2 flex items-center gap-2">
+                    <span className="text-gray-700 hover:text-[var(--mahfal-primary)] font-medium py-2 flex items-center gap-2 cursor-pointer">
                       <User className="w-4 h-4" />
                       الملف الشخصي
-                    </a>
+                    </span>
                   </Link>
                   <Link href="/mahfal/create-event">
                     <Button className="bg-[var(--yellow-500)] hover:bg-[var(--yellow-500)]/90 text-white w-full mt-2">
