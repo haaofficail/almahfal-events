@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import {
   ArrowRight, UserCheck, UserX, HelpCircle, Users, Copy, ExternalLink,
-  Search, Calendar, MessageSquare, Share2
+  Search, Calendar, MessageSquare, Share2, FileSpreadsheet, Download, Loader2
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
@@ -26,6 +26,36 @@ export default function EventRsvp() {
 
   const { data, isLoading } = trpc.events.getEventRsvps.useQuery({ eventId });
   const { data: website } = trpc.events.getEventWebsite.useQuery({ eventId });
+
+  const exportMutation = trpc.eventShare.exportRsvpExcel.useMutation({
+    onSuccess: (result) => {
+      // تحويل base64 إلى Blob وتحميل الملف
+      const byteCharacters = atob(result.base64);
+      const byteNumbers = new Array(byteCharacters.length);
+      for (let i = 0; i < byteCharacters.length; i++) {
+        byteNumbers[i] = byteCharacters.charCodeAt(i);
+      }
+      const byteArray = new Uint8Array(byteNumbers);
+      const blob = new Blob([byteArray], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+      
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = result.filename;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+
+      toast({
+        title: "تم تصدير القائمة بنجاح",
+        description: `${result.totalRsvps} رد - ${result.attending} سيحضرون - ${result.totalGuests} مرافق`,
+      });
+    },
+    onError: () => {
+      toast({ title: "حدث خطأ أثناء التصدير", variant: "destructive" });
+    },
+  });
 
   const filteredRsvps = useMemo(() => {
     if (!data?.rsvps) return [];
@@ -73,18 +103,36 @@ export default function EventRsvp() {
                 <p className="text-sm text-muted-foreground">{stats?.total || 0} رد</p>
               </div>
             </div>
-            {publicUrl && (
-              <div className="flex items-center gap-2">
-                <Button variant="outline" size="sm" onClick={copyLink} className="gap-1.5">
-                  <Copy className="h-3.5 w-3.5" /> نسخ رابط الدعوة
+            <div className="flex items-center gap-2">
+              {(data?.rsvps?.length ?? 0) > 0 && (
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => exportMutation.mutate({ eventId })}
+                  disabled={exportMutation.isPending}
+                  className="gap-1.5"
+                >
+                  {exportMutation.isPending ? (
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                  ) : (
+                    <FileSpreadsheet className="h-3.5 w-3.5" />
+                  )}
+                  {exportMutation.isPending ? "جاري التصدير..." : "تصدير Excel"}
                 </Button>
-                <Link href={`/event/${website?.slug}`}>
-                  <Button variant="outline" size="sm" className="gap-1.5">
-                    <ExternalLink className="h-3.5 w-3.5" /> معاينة الصفحة
+              )}
+              {publicUrl && (
+                <>
+                  <Button variant="outline" size="sm" onClick={copyLink} className="gap-1.5">
+                    <Copy className="h-3.5 w-3.5" /> نسخ رابط الدعوة
                   </Button>
-                </Link>
-              </div>
-            )}
+                  <Link href={`/event/${website?.slug}`}>
+                    <Button variant="outline" size="sm" className="gap-1.5">
+                      <ExternalLink className="h-3.5 w-3.5" /> معاينة الصفحة
+                    </Button>
+                  </Link>
+                </>
+              )}
+            </div>
           </div>
         </div>
       </div>
