@@ -88,7 +88,7 @@ const getGradientStyle = (color: string) => {
     return { background: `linear-gradient(to bottom right, ${colors.from}, ${colors.to})` };
   }
   // لون افتراضي
-  return { background: 'linear-gradient(to bottom right, #8B1538, #6B0F2B)' };
+  return { background: 'linear-gradient(to bottom right, var(--mahfal-primary), #6B0F2B)' };
 };
 
 export default function PlanTemplates() {

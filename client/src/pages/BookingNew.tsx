@@ -126,7 +126,7 @@ export default function BookingNew() {
       toast.success("تم إنشاء الحجز بنجاح!");
       setLocation(`/payment/${data.bookingId}`);
     },
-    onError: (error) => {
+    onError: (error: any) => {
       toast.error(error.message || "حدث خطأ أثناء إنشاء الحجز");
       setIsSubmitting(false);
     },

@@ -58,7 +58,7 @@ export default function ClientDashboard() {
       setDeleteDialogOpen(false);
       setEventToDelete(null);
     },
-    onError: (error) => {
+    onError: (error: any) => {
       toast.error(error.message || "حدث خطأ أثناء حذف المناسبة");
     },
   });
@@ -66,24 +66,24 @@ export default function ClientDashboard() {
   const handleDeleteClick = (e: React.MouseEvent, event: { id: number; name: string }) => {
     e.preventDefault();
     e.stopPropagation();
-    setEventToDelete(event);
+    setEventToDelete(event as any);
     setDeleteDialogOpen(true);
   };
 
   const confirmDelete = () => {
     if (eventToDelete) {
-      deleteEventMutation.mutate({ eventId: eventToDelete.id });
+      deleteEventMutation.mutate({ id: eventToDelete.id });
     }
   };
 
   // تقسيم المناسبات إلى قادمة ومنتهية
   const now = new Date();
-  const upcomingEvents = events?.filter(event => {
+  const upcomingEvents = events?.events?.filter(event => {
     if (!event.eventDate) return true; // المناسبات بدون تاريخ تعتبر قادمة
     return new Date(event.eventDate) >= now;
   }) || [];
   
-  const pastEvents = events?.filter(event => {
+  const pastEvents = events?.events?.filter(event => {
     if (!event.eventDate) return false;
     return new Date(event.eventDate) < now;
   }) || [];
@@ -330,7 +330,7 @@ export default function ClientDashboard() {
               }
             </p>
             
-            {displayedEvents.map((event) => {
+            {displayedEvents.map((event: any) => {
               // حساب نسبة الإنجاز
               const totalTasks = event.stats?.totalTasks || 0;
               const completedTasks = event.stats?.completedTasks || 0;

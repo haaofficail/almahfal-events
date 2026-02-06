@@ -152,7 +152,7 @@ export default function AdminUsersManagement() {
   });
   
   // جلب جميع المستخدمين
-  const { data: usersData, isLoading, refetch } = trpc.admin.getAllUsers.useQuery();
+  const { data: usersData, isLoading, refetch } = trpc.admin.listUsers.useQuery();
   
   // Mutations
   const createUserMutation = trpc.admin.createUser.useMutation({
@@ -162,20 +162,20 @@ export default function AdminUsersManagement() {
       setShowCreateDialog(false);
       resetForm();
     },
-    onError: (error) => {
+    onError: (error: any) => {
       toast.error(error.message || "فشل إنشاء المستخدم");
     },
   });
 
   const activateTrialMutation = trpc.admin.activateTrial.useMutation({
-    onSuccess: (data) => {
+    onSuccess: (data: any) => {
       toast.success(data.message);
       refetch();
       setShowTrialDialog(false);
       setTrialDuration("7");
       setCustomDuration("");
     },
-    onError: (error) => {
+    onError: (error: any) => {
       toast.error(error.message || "فشل تفعيل التجربة");
     },
   });
@@ -184,9 +184,9 @@ export default function AdminUsersManagement() {
 
   // فلترة وترقيم المستخدمين
   const filteredUsers = useMemo(() => {
-    if (!usersData) return [];
+    if (!usersData || !usersData.users) return [];
     
-    let filtered = usersData.filter((u: any) => {
+    let filtered = usersData.users.filter((u: any) => {
       const matchesSearch = 
         u.name?.toLowerCase().includes(searchQuery.toLowerCase()) || 
         u.phone?.includes(searchQuery) ||
@@ -209,13 +209,13 @@ export default function AdminUsersManagement() {
 
   // إحصائيات
   const stats = useMemo(() => {
-    if (!usersData) return { total: 0, admins: 0, vendors: 0, users: 0 };
+    if (!usersData || !usersData.users) return { total: 0, admins: 0, vendors: 0, users: 0 };
     
     return {
-      total: usersData.length,
-      admins: usersData.filter((u: any) => u.role === 'admin').length,
-      vendors: usersData.filter((u: any) => u.role === 'vendor').length,
-      users: usersData.filter((u: any) => u.role === 'user').length,
+      total: usersData.users.length,
+      admins: usersData.users.filter((u: any) => u.role === 'admin').length,
+      vendors: usersData.users.filter((u: any) => u.role === 'provider').length,
+      users: usersData.users.filter((u: any) => u.role === 'user').length,
     };
   }, [usersData]);
 

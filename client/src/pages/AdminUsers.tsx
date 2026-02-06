@@ -23,12 +23,12 @@ export default function AdminUsers() {
   
   const { data: users, refetch } = trpc.admin.getAllUsers.useQuery();
   
-  const updateUserRole = trpc.admin.updateUserRole.useMutation({
+  const updateUserRole = trpc.admin.updateUser.useMutation({
     onSuccess: () => {
       toast.success("تم تحديث صلاحيات المستخدم بنجاح");
       refetch();
     },
-    onError: (error) => {
+    onError: (error: any) => {
       toast.error(error.message || "فشل في تحديث صلاحيات المستخدم");
     },
   });

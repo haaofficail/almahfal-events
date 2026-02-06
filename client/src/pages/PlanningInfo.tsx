@@ -11,7 +11,7 @@ import {
 
 /**
  * صفحة تعريفية لمهام محفل
- * التصميم: عنابي Maroon (#8B1538) + ذهبي
+ * التصميم: عنابي Maroon (var(--mahfal-primary)) + ذهبي
  * الجمهور: منظمي المناسبات
  */
 export default function PlanningInfo() {

@@ -13,7 +13,7 @@ import { useLocation, Link } from "wouter";
 const MAHFAL_COLORS = {
   maroon: "var(--mahfal-primary)",
   maroonDark: "#722F37",
-  gradient: "linear-gradient(135deg, #8B1538 0%, #722F37 100%)",
+  gradient: "linear-gradient(135deg, var(--mahfal-primary) 0%, #722F37 100%)",
 };
 
 // ألوان نسق

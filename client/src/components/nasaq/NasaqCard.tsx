@@ -95,7 +95,7 @@ const colorMap = {
     bg: "rgba(124, 58, 237, 0.08)", 
     text: "var(--souq-primary)", 
     icon: "var(--souq-primary)", 
-    gradient: "linear-gradient(to left, #7C3AED, #6366F1)" 
+    gradient: "linear-gradient(to left, var(--souq-primary), #6366F1)" 
   },
   amber: { 
     bg: "rgba(245, 158, 11, 0.08)", 

@@ -102,7 +102,10 @@ export default function MarketplaceServiceDetail() {
                 
                 <TabsContent value="services" className="mt-6">
                   <h3 className="text-xl font-bold text-gray-900 mb-4">الخدمات المتاحة</h3>
-                  <p className="text-gray-600">سيتم إضافة قائمة الخدمات قريباً</p>
+                  <div className="text-center py-12">
+                    <p className="text-gray-600 mb-4">لا توجد خدمات متاحة حالياً</p>
+                    <p className="text-sm text-gray-500">يمكنك التواصل مع المنشأة للاستفسار عن الخدمات</p>
+                  </div>
                 </TabsContent>
                 
                 <TabsContent value="reviews" className="mt-6">

@@ -329,7 +329,7 @@ export default function AdminReportsDashboard() {
             />
             <StatCard 
               title="إجمالي الحجوزات" 
-              value={stats.totalBookings}
+              value={0}
               icon={ShoppingCart}
               color="bg-gradient-to-l from-blue-500 to-blue-600"
               isLoading={isLoading}
@@ -343,7 +343,7 @@ export default function AdminReportsDashboard() {
             />
             <StatCard 
               title="إجمالي الخدمات" 
-              value={stats.totalServices}
+              value={0}
               icon={Package}
               color="bg-gradient-to-l from-amber-500 to-amber-600"
               isLoading={isLoading}

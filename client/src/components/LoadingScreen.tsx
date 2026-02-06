@@ -11,7 +11,7 @@ import { Loader2 } from "lucide-react";
 // ألوان محفل
 const MAHFAL_COLORS = {
   maroon: "var(--mahfal-primary)",
-  gradient: "linear-gradient(135deg, #8B1538 0%, #722F37 100%)",
+  gradient: "linear-gradient(135deg, var(--mahfal-primary) 0%, #722F37 100%)",
 };
 
 // ألوان نسق

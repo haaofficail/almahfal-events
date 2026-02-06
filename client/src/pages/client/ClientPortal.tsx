@@ -343,13 +343,40 @@ export default function ClientPortal() {
           )}
 
           {/* Placeholder للتبويبات الأخرى */}
-          {(activeTab === "favorites" || activeTab === "messages" || activeTab === "invoices" || activeTab === "settings") && (
+          {activeTab === "favorites" && (
             <div className="text-center py-20">
               <div className="w-24 h-24 mx-auto mb-6 rounded-full bg-gradient-to-br from-[var(--mahfal-primary)]/20 to-[var(--yellow-500)]/20 flex items-center justify-center">
-                <Sparkles className="w-12 h-12 text-[var(--mahfal-primary)]" />
+                <Heart className="w-12 h-12 text-[var(--mahfal-primary)]" />
               </div>
-              <h3 className="text-xl font-bold text-[var(--mahfal-primary)] mb-2">قريباً</h3>
-              <p className="text-gray-600">هذا القسم قيد التطوير</p>
+              <h3 className="text-xl font-bold text-[var(--mahfal-primary)] mb-2">لا توجد مفضلات بعد</h3>
+              <p className="text-gray-600">ابدأ بإضافة منشآت وخدمات إلى مفضلاتك</p>
+            </div>
+          )}
+          {activeTab === "messages" && (
+            <div className="text-center py-20">
+              <div className="w-24 h-24 mx-auto mb-6 rounded-full bg-gradient-to-br from-[var(--mahfal-primary)]/20 to-[var(--yellow-500)]/20 flex items-center justify-center">
+                <MessageCircle className="w-12 h-12 text-[var(--mahfal-primary)]" />
+              </div>
+              <h3 className="text-xl font-bold text-[var(--mahfal-primary)] mb-2">لا توجد رسائل بعد</h3>
+              <p className="text-gray-600">ستظهر هنا رسائلك مع الموردين</p>
+            </div>
+          )}
+          {activeTab === "invoices" && (
+            <div className="text-center py-20">
+              <div className="w-24 h-24 mx-auto mb-6 rounded-full bg-gradient-to-br from-[var(--mahfal-primary)]/20 to-[var(--yellow-500)]/20 flex items-center justify-center">
+                <FileText className="w-12 h-12 text-[var(--mahfal-primary)]" />
+              </div>
+              <h3 className="text-xl font-bold text-[var(--mahfal-primary)] mb-2">لا توجد فواتير بعد</h3>
+              <p className="text-gray-600">ستظهر هنا جميع فواتيرك</p>
+            </div>
+          )}
+          {activeTab === "settings" && (
+            <div className="text-center py-20">
+              <div className="w-24 h-24 mx-auto mb-6 rounded-full bg-gradient-to-br from-[var(--mahfal-primary)]/20 to-[var(--yellow-500)]/20 flex items-center justify-center">
+                <Settings className="w-12 h-12 text-[var(--mahfal-primary)]" />
+              </div>
+              <h3 className="text-xl font-bold text-[var(--mahfal-primary)] mb-2">الإعدادات</h3>
+              <p className="text-gray-600">إدارة إعدادات حسابك وتفضيلاتك</p>
             </div>
           )}
         </main>

@@ -50,7 +50,7 @@ const CHART_GRADIENTS = [
   'linear-gradient(180deg, #4facfe 0%, #00f2fe 100%)',
   'linear-gradient(180deg, #10B981 0%, #34D399 100%)',
   'linear-gradient(180deg, #C4B5FD 0%, #A5B4FC 100%)',
-  'linear-gradient(180deg, #7C3AED 0%, #4F46E5 100%)',
+  'linear-gradient(180deg, var(--souq-primary) 0%, #4F46E5 100%)',
   'linear-gradient(180deg, #8B5CF6 0%, #6366F1 100%)',
 ];
 

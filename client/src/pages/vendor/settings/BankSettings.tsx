@@ -25,7 +25,7 @@ const nasaqColors = {
   primary: "var(--souq-primary)",
   primaryLight: "var(--souq-primary-light)",
   primaryDark: "var(--souq-primary-dark)",
-  gradient: "linear-gradient(135deg, #7C3AED 0%, #5B21B6 100%)",
+  gradient: "linear-gradient(135deg, var(--souq-primary) 0%, #5B21B6 100%)",
 };
 
 export default function BankSettings() {

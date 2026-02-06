@@ -38,7 +38,7 @@ export default function CreateEvent() {
   const createEvent = trpc.events.create.useMutation({
     onSuccess: (data) => {
       showToast({ type: "success", title: "نجاح", message: "تم إنشاء المناسبة بنجاح" });
-      navigate(`/events/${data.id}`);
+      navigate(`/events/${data.event.id}`);
     },
     onError: (error) => {
       showToast({ type: "error", title: "خطأ", message: error.message || "حدث خطأ أثناء إنشاء المناسبة" });

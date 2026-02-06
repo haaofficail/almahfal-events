@@ -52,7 +52,7 @@ const nasaqColors = {
   
   // التدرجات الرسمية
   gradient: "linear-gradient(to left, #8B5CF6, #6366F1)",
-  gradientHover: "linear-gradient(to left, #7C3AED, #4F46E5)",
+  gradientHover: "linear-gradient(to left, var(--souq-primary), #4F46E5)",
   gradientSoft: "linear-gradient(135deg, rgba(139, 92, 246, 0.08), rgba(99, 102, 241, 0.03))",
   gradientBg: "linear-gradient(to bottom right, #FAF5FF, #EEF2FF, #FAFAF9)",
   

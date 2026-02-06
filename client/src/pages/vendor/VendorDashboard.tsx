@@ -33,7 +33,7 @@ const NASAQ_COLORS = {
   
   // التدرجات الرسمية
   gradient: "linear-gradient(to left, #8B5CF6, #6366F1)",
-  gradientHover: "linear-gradient(to left, #7C3AED, #4F46E5)",
+  gradientHover: "linear-gradient(to left, var(--souq-primary), #4F46E5)",
   gradientSoft: "linear-gradient(135deg, rgba(139, 92, 246, 0.08), rgba(99, 102, 241, 0.03))",
   gradientBg: "linear-gradient(to bottom right, #FAF5FF, #EEF2FF, #FAFAF9)",
   gradientHeader: "linear-gradient(to left, #8B5CF6, #6366F1)",
@@ -296,7 +296,7 @@ export default function VendorDashboard() {
     'linear-gradient(180deg, #4facfe 0%, #00f2fe 100%)',
     'linear-gradient(180deg, #10B981 0%, #34D399 100%)',
     'linear-gradient(180deg, #C4B5FD 0%, #A5B4FC 100%)',
-    'linear-gradient(180deg, #7C3AED 0%, #4F46E5 100%)',
+    'linear-gradient(180deg, var(--souq-primary) 0%, #4F46E5 100%)',
     'linear-gradient(180deg, #8B5CF6 0%, #6366F1 100%)',
   ];
 

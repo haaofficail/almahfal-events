@@ -214,7 +214,7 @@ export default function Payment() {
     }
     
     .header {
-      background: linear-gradient(135deg, #8B1538 0%, #5c0f26 100%);
+      background: linear-gradient(135deg, var(--mahfal-primary) 0%, #5c0f26 100%);
       color: white;
       padding: 30px;
       text-align: center;
@@ -256,7 +256,7 @@ export default function Payment() {
       font-size: 16px;
       margin-bottom: 15px;
       padding-right: 12px;
-      border-right: 4px solid #8B1538;
+      border-right: 4px solid var(--mahfal-primary);
     }
     
     .info-row {
@@ -290,7 +290,7 @@ export default function Payment() {
     
     .total-section {
       background: linear-gradient(135deg, rgba(139,21,56,0.1) 0%, rgba(139,21,56,0.05) 100%);
-      border: 2px solid #8B1538;
+      border: 2px solid var(--mahfal-primary);
     }
     
     .total-amount { text-align: center; padding: 15px 0; }

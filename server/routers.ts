@@ -880,7 +880,7 @@ export const appRouter = router({
       }),
   }),
 
-  admin: router({
+  adminOld: router({
     getAllUsers: adminProcedure.query(async () => {
       return await db.getAllUsers();
     }),
