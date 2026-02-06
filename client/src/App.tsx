@@ -197,7 +197,7 @@ function Router() {
       <Route path="/my-bookings" component={() => { window.location.href = "/mahfal/bookings"; return null; }} />
       <Route path="/my-projects" component={() => { window.location.href = "/mahfal/projects"; return null; }} />
       <Route path="/my-subscription" component={() => { window.location.href = "/mahfal/subscription"; return null; }} />
-      <Route path="/client" component={() => { window.location.href = "/mahfal"; return null; }} />
+      <Route path="/client" component={ClientDashboard} />
       <Route path="/vendor" component={() => { window.location.href = "/nasaq/dashboard"; return null; }} />
       <Route path="/vendors" component={() => { window.location.href = "/nasaq"; return null; }} />
       <Route path="/join" component={() => { window.location.href = "/nasaq/join"; return null; }} />
