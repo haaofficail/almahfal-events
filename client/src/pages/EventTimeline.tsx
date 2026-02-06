@@ -1,5 +1,5 @@
 import { ArrowLeft, Calendar, Clock, MapPin, Users, Plus, Edit, Trash2 } from "lucide-react";
-import { useLocation, useRoute } from "wouter";
+import { useLocation, useParams } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -13,8 +13,8 @@ import { toast } from "sonner";
 
 export default function EventTimeline() {
   const [, setLocation] = useLocation();
-  const [, params] = useRoute("/event/:id/timeline");
-  const eventId = params?.id ? parseInt(params.id) : null;
+  const { eventId: eventIdParam } = useParams<{ eventId: string }>();
+  const eventId = eventIdParam ? parseInt(eventIdParam) : null;
 
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
   const [newActivity, setNewActivity] = useState({
@@ -24,7 +24,7 @@ export default function EventTimeline() {
     location: "",
   });
 
-  // جلب الجدول الزمني من Backend (افتراضي)
+  // جلب الجدول الزمني من Backend
   const { data: timeline, isLoading, refetch } = trpc.events.getEventTimeline.useQuery(
     { eventId: eventId! },
     { enabled: !!eventId }
@@ -50,15 +50,9 @@ export default function EventTimeline() {
     });
   };
 
-  const formatTime = (time: string) => {
-    if (!time) return "";
-    const date = new Date(time);
-    return date.toLocaleTimeString("ar-SA", { hour: "2-digit", minute: "2-digit" });
-  };
-
   if (!eventId) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-rose-50 via-white to-amber-50 p-8">
+      <div className="min-h-screen bg-gradient-to-br from-rose-50 via-white to-amber-50 p-8" dir="rtl">
         <div className="max-w-5xl mx-auto">
           <Card className="p-6">
             <p className="text-center text-gray-600">لم يتم العثور على المناسبة</p>
@@ -69,9 +63,9 @@ export default function EventTimeline() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-rose-50 via-white to-amber-50 p-8">
+    <div className="min-h-screen bg-gradient-to-br from-rose-50 via-white to-amber-50 p-8" dir="rtl">
       <div className="max-w-5xl mx-auto">
-        <Button variant="ghost" onClick={() => setLocation("/my-events")} className="mb-4">
+        <Button variant="ghost" onClick={() => setLocation("/mahfal/events")} className="mb-4">
           <ArrowLeft className="w-4 h-4 ml-2" />
           العودة للمناسبات
         </Button>

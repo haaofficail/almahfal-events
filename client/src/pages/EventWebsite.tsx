@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { ArrowLeft, Globe, Eye, EyeOff, Save, ExternalLink } from "lucide-react";
-import { useLocation } from "wouter";
+import { ArrowLeft, Globe, Eye, EyeOff, Save, ExternalLink, Calendar, MapPin, Mail, Users } from "lucide-react";
+import { useLocation, useParams } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -11,6 +11,7 @@ import { useToast } from "@/hooks/use-toast";
 
 export default function EventWebsite() {
   const [, setLocation] = useLocation();
+  const { eventId } = useParams<{ eventId: string }>();
   const { toast } = useToast();
   const [saving, setSaving] = useState(false);
 
@@ -20,7 +21,7 @@ export default function EventWebsite() {
     subtitle: "نسعد بحضوركم",
     description: "يسرنا دعوتكم لحضور حفل زفافنا المبارك",
     theme: "elegant",
-    primaryColor: "var(--souq-primary)",
+    primaryColor: "#8B1538",
     coverImage: "",
     welcomeMessage: "أهلاً وسهلاً بكم في موقع حفلنا",
     showGuestList: false,
@@ -36,7 +37,7 @@ export default function EventWebsite() {
     await new Promise(resolve => setTimeout(resolve, 1000));
     setSaving(false);
     toast({
-      title: "✅ تم الحفظ بنجاح",
+      title: "تم الحفظ بنجاح",
       description: "تم حفظ تغييرات صفحة الويب",
     });
   };
@@ -44,7 +45,7 @@ export default function EventWebsite() {
   const handlePublish = async () => {
     setWebsite({ ...website, isPublished: !website.isPublished });
     toast({
-      title: website.isPublished ? "📴 تم إلغاء النشر" : "✅ تم النشر بنجاح",
+      title: website.isPublished ? "تم إلغاء النشر" : "تم النشر بنجاح",
       description: website.isPublished 
         ? "صفحة الويب غير متاحة للعامة الآن"
         : "صفحة الويب متاحة الآن للمدعوين",
@@ -52,12 +53,12 @@ export default function EventWebsite() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-white to-blue-50 p-4 md:p-8">
+    <div className="min-h-screen bg-gradient-to-br from-rose-50 via-white to-amber-50 p-4 md:p-8" dir="rtl">
       {/* Header */}
       <div className="max-w-5xl mx-auto mb-6">
         <Button
           variant="ghost"
-          onClick={() => setLocation("/my-events")}
+          onClick={() => setLocation("/mahfal/events")}
           className="mb-4"
         >
           <ArrowLeft className="w-4 h-4 ml-2" />
@@ -66,7 +67,7 @@ export default function EventWebsite() {
 
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-purple-500 to-blue-500 flex items-center justify-center">
+            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[var(--mahfal-primary)] to-[var(--mahfal-gold)] flex items-center justify-center">
               <Globe className="w-6 h-6 text-white" />
             </div>
             <div>
@@ -99,7 +100,7 @@ export default function EventWebsite() {
             <Button
               onClick={handleSave}
               disabled={saving}
-              className="gap-2 bg-gradient-to-r from-purple-600 to-blue-600"
+              className="gap-2 bg-[var(--mahfal-primary)]"
             >
               <Save className="w-4 h-4" />
               {saving ? "جاري الحفظ..." : "حفظ"}
@@ -171,7 +172,7 @@ export default function EventWebsite() {
                   <Input
                     value={website.primaryColor}
                     onChange={(e) => setWebsite({ ...website, primaryColor: e.target.value })}
-                    placeholder="var(--souq-primary)"
+                    placeholder="#8B1538"
                   />
                 </div>
               </div>
@@ -264,23 +265,27 @@ export default function EventWebsite() {
                 {/* Features */}
                 <div className="grid grid-cols-2 gap-2 mt-4">
                   {website.showTimeline && (
-                    <div className="p-3 bg-gray-50 rounded text-center text-sm">
-                      📅 الجدول الزمني
+                    <div className="p-3 bg-gray-50 rounded text-center text-sm flex items-center justify-center gap-2">
+                      <Calendar className="w-4 h-4 text-[var(--mahfal-primary)]" />
+                      الجدول الزمني
                     </div>
                   )}
                   {website.showLocation && (
-                    <div className="p-3 bg-gray-50 rounded text-center text-sm">
-                      📍 الموقع
+                    <div className="p-3 bg-gray-50 rounded text-center text-sm flex items-center justify-center gap-2">
+                      <MapPin className="w-4 h-4 text-[var(--mahfal-primary)]" />
+                      الموقع
                     </div>
                   )}
                   {website.showRSVP && (
-                    <div className="p-3 bg-gray-50 rounded text-center text-sm">
-                      ✉️ تأكيد الحضور
+                    <div className="p-3 bg-gray-50 rounded text-center text-sm flex items-center justify-center gap-2">
+                      <Mail className="w-4 h-4 text-[var(--mahfal-primary)]" />
+                      تأكيد الحضور
                     </div>
                   )}
                   {website.showGuestList && (
-                    <div className="p-3 bg-gray-50 rounded text-center text-sm">
-                      👥 المدعوين
+                    <div className="p-3 bg-gray-50 rounded text-center text-sm flex items-center justify-center gap-2">
+                      <Users className="w-4 h-4 text-[var(--mahfal-primary)]" />
+                      المدعوين
                     </div>
                   )}
                 </div>
@@ -292,7 +297,7 @@ export default function EventWebsite() {
               <div className="flex items-center justify-between text-sm">
                 <span className="text-gray-600">الحالة:</span>
                 <span className={`font-medium ${website.isPublished ? 'text-green-600' : 'text-gray-500'}`}>
-                  {website.isPublished ? "منشور ✅" : "مسودة 📝"}
+                  {website.isPublished ? "منشور" : "مسودة"}
                 </span>
               </div>
               {website.isPublished && (

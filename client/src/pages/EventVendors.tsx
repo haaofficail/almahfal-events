@@ -1,5 +1,5 @@
 import { ArrowLeft, Building2, Phone, Mail, MapPin, Star, CheckCircle, Plus } from "lucide-react";
-import { useLocation, useRoute } from "wouter";
+import { useLocation, useParams } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -8,8 +8,8 @@ import { toast } from "sonner";
 
 export default function EventVendors() {
   const [, setLocation] = useLocation();
-  const [, params] = useRoute("/event/:id/vendors");
-  const eventId = params?.id ? parseInt(params.id) : null;
+  const { eventId: eventIdParam } = useParams<{ eventId: string }>();
+  const eventId = eventIdParam ? parseInt(eventIdParam) : null;
 
   // جلب الموردين المرتبطين بالمناسبة
   const { data: vendors, isLoading } = trpc.events.getEventVendors.useQuery(
@@ -25,7 +25,7 @@ export default function EventVendors() {
 
   if (!eventId) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-rose-50 via-white to-amber-50 p-8">
+      <div className="min-h-screen bg-gradient-to-br from-rose-50 via-white to-amber-50 p-8" dir="rtl">
         <div className="max-w-7xl mx-auto">
           <Card className="p-6">
             <p className="text-center text-gray-600">لم يتم العثور على المناسبة</p>
@@ -36,16 +36,16 @@ export default function EventVendors() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-rose-50 via-white to-amber-50 p-8">
+    <div className="min-h-screen bg-gradient-to-br from-rose-50 via-white to-amber-50 p-8" dir="rtl">
       <div className="max-w-7xl mx-auto">
-        <Button variant="ghost" onClick={() => setLocation("/my-events")} className="mb-4">
+        <Button variant="ghost" onClick={() => setLocation("/mahfal/events")} className="mb-4">
           <ArrowLeft className="w-4 h-4 ml-2" />
           العودة للمناسبات
         </Button>
 
         <div className="flex justify-between items-center mb-6">
           <h1 className="text-3xl font-bold text-[var(--mahfal-primary)]">موردو المناسبة</h1>
-          <Button onClick={() => setLocation("/marketplace")} className="bg-[var(--mahfal-primary)]">
+          <Button onClick={() => setLocation("/souq")} className="bg-[var(--mahfal-primary)]">
             <Plus className="w-4 h-4 ml-2" />
             إضافة مورد
           </Button>
@@ -125,7 +125,7 @@ export default function EventVendors() {
                   <Button
                     variant="outline"
                     size="sm"
-                    onClick={() => setLocation(`/facility/${vendor.facilityId}`)}
+                    onClick={() => setLocation(`/souq/facilities/${vendor.facilityId}`)}
                     className="flex-1"
                   >
                     عرض التفاصيل
@@ -149,7 +149,7 @@ export default function EventVendors() {
             <p className="text-gray-600 mb-4">
               ابدأ بإضافة موردين لمناسبتك من السوق
             </p>
-            <Button onClick={() => setLocation("/marketplace")} className="bg-[var(--mahfal-primary)]">
+            <Button onClick={() => setLocation("/souq")} className="bg-[var(--mahfal-primary)]">
               <Plus className="w-4 h-4 ml-2" />
               تصفح السوق
             </Button>

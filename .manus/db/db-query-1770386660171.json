@@ -1,0 +1,76 @@
+{
+  "query": "SELECT id, name, user_id, status FROM client_events WHERE user_id = 1;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute SELECT id, name, user_id, status FROM client_events WHERE user_id = 1;",
+  "rows": [
+    {
+      "id": "30001",
+      "name": "حفل تخرج",
+      "user_id": "1",
+      "status": "planning"
+    },
+    {
+      "id": "210001",
+      "name": "حفل زفاف",
+      "user_id": "1",
+      "status": "planning"
+    },
+    {
+      "id": "210002",
+      "name": "حفل زفاف",
+      "user_id": "1",
+      "status": "planning"
+    },
+    {
+      "id": "210003",
+      "name": "حفل زفاف كامل",
+      "user_id": "1",
+      "status": "planning"
+    },
+    {
+      "id": "210004",
+      "name": "حفل زفاف كامل",
+      "user_id": "1",
+      "status": "planning"
+    },
+    {
+      "id": "210005",
+      "name": "حفل مولود",
+      "user_id": "1",
+      "status": "planning"
+    },
+    {
+      "id": "210006",
+      "name": "حفل زفاف",
+      "user_id": "1",
+      "status": "planning"
+    },
+    {
+      "id": "210007",
+      "name": "حفل زفاف",
+      "user_id": "1",
+      "status": "planning"
+    },
+    {
+      "id": "210008",
+      "name": "حفل زفاف",
+      "user_id": "1",
+      "status": "planning"
+    },
+    {
+      "id": "210009",
+      "name": "حفل زفاف",
+      "user_id": "1",
+      "status": "planning"
+    },
+    {
+      "id": "210010",
+      "name": "حفل زفاف",
+      "user_id": "1",
+      "status": "planning"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\tname\tuser_id\tstatus\n30001\tحفل تخرج\t1\tplanning\n210001\tحفل زفاف\t1\tplanning\n210002\tحفل زفاف\t1\tplanning\n210003\tحفل زفاف كامل\t1\tplanning\n210004\tحفل زفاف كامل\t1\tplanning\n210005\tحفل مولود\t1\tplanning\n210006\tحفل زفاف\t1\tplanning\n210007\tحفل زفاف\t1\tplanning\n210008\tحفل زفاف\t1\tplanning\n210009\tحفل زفاف\t1\tplanning\n210010\tحفل زفاف\t1\tplanning\n",
+  "stderr": "",
+  "execution_time_ms": 1594
+}

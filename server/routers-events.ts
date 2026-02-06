@@ -2,7 +2,7 @@ import { z } from "zod";
 import { publicProcedure, protectedProcedure, router } from "./_core/trpc";
 import { getDb } from "./db";
 import { 
-  clientEvents, facilities, services, bookings, users
+  clientEvents, clientTasks, facilities, services, bookings, users
 } from "../drizzle/schema";
 import { eq, and, desc, gte, lte, or, inArray, sql } from "drizzle-orm";
 import { TRPCError } from "@trpc/server";
@@ -90,7 +90,34 @@ export const eventsRouter = router({
         .limit(limit)
         .offset(offset);
 
-      const events = await query;
+      const rawEvents = await query;
+
+      // جلب إحصائيات المهام لكل مناسبة
+      const events = await Promise.all(
+        rawEvents.map(async (event) => {
+          const eventTasks = await db.select({
+            id: clientTasks.id,
+            status: clientTasks.status,
+            estimatedCost: clientTasks.estimatedCost,
+          }).from(clientTasks)
+            .where(eq(clientTasks.eventId, event.id));
+
+          const totalTasks = eventTasks.length;
+          const completedTasks = eventTasks.filter(t => t.status === "completed").length;
+          const progressPercent = totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0;
+          const totalCost = eventTasks.reduce((sum, t) => sum + parseFloat(t.estimatedCost || "0"), 0);
+
+          return {
+            ...event,
+            stats: {
+              totalTasks,
+              completedTasks,
+              progressPercent,
+              totalCost,
+            },
+          };
+        })
+      );
 
       // إحصائيات سريعة
       const allEvents = await db.select({ status: clientEvents.status })
@@ -129,6 +156,17 @@ export const eventsRouter = router({
         throw new TRPCError({ code: "NOT_FOUND", message: "الحدث غير موجود" });
       }
 
+      // جلب المهام المرتبطة بالمناسبة
+      const tasks = await db.select().from(clientTasks)
+        .where(eq(clientTasks.eventId, input.id))
+        .orderBy(clientTasks.sortOrder, clientTasks.createdAt);
+
+      // حساب الإحصائيات
+      const totalTasks = tasks.length;
+      const completedTasks = tasks.filter(t => t.status === "completed").length;
+      const progressPercent = totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0;
+      const totalCost = tasks.reduce((sum, t) => sum + parseFloat(t.estimatedCost || "0"), 0);
+
       // جلب الحجوزات المرتبطة
       const eventBookings = await db.select({
         id: bookings.id,
@@ -148,6 +186,13 @@ export const eventsRouter = router({
       const budgetNum = parseFloat(event.budget || "0");
       return {
         ...event,
+        tasks,
+        stats: {
+          totalTasks,
+          completedTasks,
+          progressPercent,
+          totalCost,
+        },
         bookings: eventBookings,
         budgetSummary: {
           total: budgetNum,
@@ -155,7 +200,6 @@ export const eventsRouter = router({
           remaining: budgetNum - totalSpent,
           percentage: budgetNum > 0 ? Math.round((totalSpent / budgetNum) * 100) : 0,
         },
-        // بيانات وهمية للـ timeline والضيوف (سيتم ربطها بالجداول لاحقاً)
         timeline: [],
         guests: { total: 0, confirmed: 0, pending: 0, declined: 0 },
       };

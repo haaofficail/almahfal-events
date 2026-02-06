@@ -1,5 +1,5 @@
 import { ArrowLeft, CheckCircle2, Circle, Clock, AlertCircle, Plus } from "lucide-react";
-import { useLocation, useRoute } from "wouter";
+import { useLocation, useParams } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -14,8 +14,8 @@ import { toast } from "sonner";
 
 export default function EventTasks() {
   const [, setLocation] = useLocation();
-  const [, params] = useRoute("/event/:id/tasks");
-  const eventId = params?.id ? parseInt(params.id) : null;
+  const { eventId: eventIdParam } = useParams<{ eventId: string }>();
+  const eventId = eventIdParam ? parseInt(eventIdParam) : null;
 
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
   const [newTask, setNewTask] = useState({
@@ -25,7 +25,7 @@ export default function EventTasks() {
     priority: "medium" as "low" | "medium" | "high",
   });
 
-  // جلب المهام من Backend (افتراضي - يمكن ربطه بـ API حقيقي)
+  // جلب المهام من Backend
   const { data: tasks, isLoading, refetch } = trpc.events.getEventTasks.useQuery(
     { eventId: eventId! },
     { enabled: !!eventId }
@@ -112,7 +112,7 @@ export default function EventTasks() {
 
   if (!eventId) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-rose-50 via-white to-amber-50 p-8">
+      <div className="min-h-screen bg-gradient-to-br from-rose-50 via-white to-amber-50 p-8" dir="rtl">
         <div className="max-w-6xl mx-auto">
           <Card className="p-6">
             <AlertCircle className="w-12 h-12 text-red-500 mx-auto mb-4" />
@@ -124,9 +124,9 @@ export default function EventTasks() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-rose-50 via-white to-amber-50 p-8">
+    <div className="min-h-screen bg-gradient-to-br from-rose-50 via-white to-amber-50 p-8" dir="rtl">
       <div className="max-w-6xl mx-auto">
-        <Button variant="ghost" onClick={() => setLocation("/my-events")} className="mb-4">
+        <Button variant="ghost" onClick={() => setLocation("/mahfal/events")} className="mb-4">
           <ArrowLeft className="w-4 h-4 ml-2" />
           العودة للمناسبات
         </Button>

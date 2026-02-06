@@ -344,20 +344,20 @@ function Router() {
       <Route path="/souq" component={MarketplaceHome} />
       <Route path="/souq/facilities/:id" component={FacilityDetails} />
       <Route path="/mahfal/events" component={ClientDashboard} />
+      <Route path="/mahfal/events/new" component={CreateEvent} />
       <Route path="/mahfal/events/:eventId/website" component={EventWebsite} />
       <Route path="/mahfal/events/:eventId/guests" component={EventGuests} />
       <Route path="/mahfal/events/:eventId/budget" component={EventBudget} />
       <Route path="/mahfal/events/:eventId/timeline" component={EventTimeline} />
       <Route path="/mahfal/events/:eventId/vendors" component={EventVendors} />
       <Route path="/mahfal/events/:eventId/tasks" component={EventTasks} />
+      <Route path="/mahfal/events/:id" component={EventDetail} />
+      <Route path="/events/new" component={CreateEvent} />
+      <Route path="/events/:id" component={EventDetail} />
       <Route path="/business" component={BusinessDashboard} />
       <Route path="/mahfal" component={ClientPortal} />
       <Route path="/mahfal/invitations" component={Invitations} />
       <Route path="/mahfal/features" component={Features} />
-      <Route path="/mahfal/events/new" component={CreateEvent} />
-      <Route path="/events/new" component={CreateEvent} />
-      <Route path="/events/:id" component={EventDetail} />
-      <Route path="/mahfal/events/:id" component={EventDetail} />
       {/* مسارات facility القديمة - توجيه إلى بوابة المورد */}
       <Route path="/souq/facilities/dashboard" component={FacilityRedirect} />
       <Route path="/souq/facilities/:id/employees" component={FacilityRedirect} />

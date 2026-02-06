@@ -223,7 +223,7 @@ export default function PlanEvent() {
     onSuccess: (data) => {
       localStorage.removeItem("selectedTemplateId");
       showToast({ type: "success", title: "تم", message: "تم إنشاء المناسبة بنجاح" });
-      navigate(`/event/${data.id}`);
+      navigate(`/events/${data.id}`);
     },
     onError: (error) => {
       showToast({ type: "error", title: "خطأ", message: error.message });

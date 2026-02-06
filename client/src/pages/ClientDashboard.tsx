@@ -202,7 +202,7 @@ export default function ClientDashboard() {
             </h2>
             <div className="grid grid-cols-3 gap-3">
               {/* صفحة الويب */}
-              <button onClick={() => navigate(`/event/${upcomingEvents[0]?.id || 1}/website`)} className="bg-white rounded-xl p-4 shadow-sm hover:shadow-md transition-all group">
+              <button onClick={() => navigate(`/mahfal/events/${(upcomingEvents[0] || events[0])?.id}/website`)} className="bg-white rounded-xl p-4 shadow-sm hover:shadow-md transition-all group">
                 <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[var(--mahfal-primary)]/10 to-[var(--mahfal-gold)]/10 flex items-center justify-center mx-auto mb-2 group-hover:scale-110 transition-transform">
                   <Globe className="w-6 h-6 text-[var(--mahfal-primary)]" />
                 </div>
@@ -210,7 +210,7 @@ export default function ClientDashboard() {
               </button>
 
               {/* المدعوين */}
-              <button onClick={() => navigate(`/event/${upcomingEvents[0]?.id || 1}/guests`)} className="bg-white rounded-xl p-4 shadow-sm hover:shadow-md transition-all group">
+              <button onClick={() => navigate(`/mahfal/events/${(upcomingEvents[0] || events[0])?.id}/guests`)} className="bg-white rounded-xl p-4 shadow-sm hover:shadow-md transition-all group">
                 <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[var(--mahfal-gold)]/10 to-[var(--mahfal-primary)]/10 flex items-center justify-center mx-auto mb-2 group-hover:scale-110 transition-transform">
                   <Users className="w-6 h-6 text-[var(--mahfal-gold)]" />
                 </div>
@@ -218,7 +218,7 @@ export default function ClientDashboard() {
               </button>
 
               {/* الميزانية */}
-              <button onClick={() => navigate(`/event/${upcomingEvents[0]?.id || 1}/budget`)} className="bg-white rounded-xl p-4 shadow-sm hover:shadow-md transition-all group">
+              <button onClick={() => navigate(`/mahfal/events/${(upcomingEvents[0] || events[0])?.id}/budget`)} className="bg-white rounded-xl p-4 shadow-sm hover:shadow-md transition-all group">
                 <div className="w-12 h-12 rounded-full bg-gradient-to-br from-green-100 to-emerald-100 flex items-center justify-center mx-auto mb-2 group-hover:scale-110 transition-transform">
                   <DollarSign className="w-6 h-6 text-green-600" />
                 </div>
@@ -226,7 +226,7 @@ export default function ClientDashboard() {
               </button>
 
               {/* الجدول الزمني */}
-              <button onClick={() => navigate(`/event/${upcomingEvents[0]?.id || 1}/timeline`)} className="bg-white rounded-xl p-4 shadow-sm hover:shadow-md transition-all group">
+              <button onClick={() => navigate(`/mahfal/events/${(upcomingEvents[0] || events[0])?.id}/timeline`)} className="bg-white rounded-xl p-4 shadow-sm hover:shadow-md transition-all group">
                 <div className="w-12 h-12 rounded-full bg-gradient-to-br from-orange-100 to-amber-100 flex items-center justify-center mx-auto mb-2 group-hover:scale-110 transition-transform">
                   <Clock className="w-6 h-6 text-orange-600" />
                 </div>
@@ -234,7 +234,7 @@ export default function ClientDashboard() {
               </button>
 
               {/* المهام */}
-              <button onClick={() => navigate(`/event/${upcomingEvents[0]?.id || 1}/tasks`)} className="bg-white rounded-xl p-4 shadow-sm hover:shadow-md transition-all group">
+              <button onClick={() => navigate(`/mahfal/events/${(upcomingEvents[0] || events[0])?.id}/tasks`)} className="bg-white rounded-xl p-4 shadow-sm hover:shadow-md transition-all group">
                 <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[var(--mahfal-primary)]/10 to-pink-100 flex items-center justify-center mx-auto mb-2 group-hover:scale-110 transition-transform">
                   <ListChecks className="w-6 h-6 text-[var(--mahfal-primary)]" />
                 </div>
@@ -242,7 +242,7 @@ export default function ClientDashboard() {
               </button>
 
               {/* الموردين */}
-              <button onClick={() => navigate(`/event/${upcomingEvents[0]?.id || 1}/vendors`)} className="bg-white rounded-xl p-4 shadow-sm hover:shadow-md transition-all group">
+              <button onClick={() => navigate(`/mahfal/events/${(upcomingEvents[0] || events[0])?.id}/vendors`)} className="bg-white rounded-xl p-4 shadow-sm hover:shadow-md transition-all group">
                 <div className="w-12 h-12 rounded-full bg-gradient-to-br from-indigo-100 to-[var(--mahfal-gold)]/10 flex items-center justify-center mx-auto mb-2 group-hover:scale-110 transition-transform">
                   <Store className="w-6 h-6 text-indigo-600" />
                 </div>
@@ -347,7 +347,7 @@ export default function ClientDashboard() {
 
               return (
                 <div key={event.id} className="relative">
-                  <Link href={`/events/${event.id}`}>
+                  <Link href={`/mahfal/events/${event.id}`}>
                     <div className={`bg-white rounded-2xl p-5 shadow-sm hover:shadow-lg transition-all cursor-pointer group border border-[var(--mahfal-primary)]/10 ${isPast ? 'opacity-75' : ''}`}>
                       <div className="flex items-center justify-between mb-4">
                         <div className="flex items-center gap-4">

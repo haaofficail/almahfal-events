@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ArrowLeft, DollarSign, Plus, TrendingUp, TrendingDown, AlertCircle } from "lucide-react";
-import { useLocation } from "wouter";
+import { useLocation, useParams } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -26,6 +26,7 @@ const dummyBudgetItems = [
 
 export default function EventBudget() {
   const [, setLocation] = useLocation();
+  const { eventId } = useParams<{ eventId: string }>();
   const { toast } = useToast();
   const [budgetItems, setBudgetItems] = useState(dummyBudgetItems);
   const [totalBudget, setTotalBudget] = useState(150000);
@@ -46,7 +47,7 @@ export default function EventBudget() {
   const handleAddItem = () => {
     if (!newItem.category || !newItem.item || newItem.estimated <= 0) {
       toast({
-        title: "❌ خطأ",
+        title: "خطأ",
         description: "الرجاء إدخال جميع البيانات المطلوبة",
         variant: "destructive",
       });
@@ -66,7 +67,7 @@ export default function EventBudget() {
     setDialogOpen(false);
     
     toast({
-      title: "✅ تم الإضافة",
+      title: "تم الإضافة",
       description: `تمت إضافة ${newItem.item} إلى الميزانية`,
     });
   };
@@ -91,12 +92,12 @@ export default function EventBudget() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-green-50 via-white to-blue-50 p-4 md:p-8">
+    <div className="min-h-screen bg-gradient-to-br from-rose-50 via-white to-amber-50 p-4 md:p-8" dir="rtl">
       {/* Header */}
       <div className="max-w-7xl mx-auto mb-6">
         <Button
           variant="ghost"
-          onClick={() => setLocation("/my-events")}
+          onClick={() => setLocation("/mahfal/events")}
           className="mb-4"
         >
           <ArrowLeft className="w-4 h-4 ml-2" />
@@ -105,7 +106,7 @@ export default function EventBudget() {
 
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-green-500 to-blue-500 flex items-center justify-center">
+            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[var(--mahfal-primary)] to-[var(--mahfal-gold)] flex items-center justify-center">
               <DollarSign className="w-6 h-6 text-white" />
             </div>
             <div>
@@ -118,7 +119,7 @@ export default function EventBudget() {
 
           <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
             <DialogTrigger asChild>
-              <Button className="gap-2 bg-gradient-to-r from-green-600 to-blue-600">
+              <Button className="gap-2 bg-[var(--mahfal-primary)]">
                 <Plus className="w-4 h-4" />
                 إضافة بند
               </Button>
@@ -156,7 +157,7 @@ export default function EventBudget() {
                     placeholder="50000"
                   />
                 </div>
-                <Button onClick={handleAddItem} className="w-full">
+                <Button onClick={handleAddItem} className="w-full bg-[var(--mahfal-primary)]">
                   إضافة
                 </Button>
               </div>
@@ -183,13 +184,13 @@ export default function EventBudget() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-            <div className="p-4 bg-blue-50 rounded-lg">
+            <div className="p-4 bg-[var(--mahfal-primary)]/5 rounded-lg">
               <div className="text-sm text-gray-600 mb-1">المبلغ المقدر</div>
-              <div className="text-2xl font-bold text-blue-600">{formatCurrency(stats.estimated)}</div>
+              <div className="text-2xl font-bold text-[var(--mahfal-primary)]">{formatCurrency(stats.estimated)}</div>
             </div>
-            <div className="p-4 bg-purple-50 rounded-lg">
+            <div className="p-4 bg-amber-50 rounded-lg">
               <div className="text-sm text-gray-600 mb-1">المبلغ الفعلي</div>
-              <div className="text-2xl font-bold text-purple-600">{formatCurrency(stats.actual)}</div>
+              <div className="text-2xl font-bold text-amber-700">{formatCurrency(stats.actual)}</div>
             </div>
             <div className="p-4 bg-green-50 rounded-lg">
               <div className="text-sm text-gray-600 mb-1">المدفوع</div>
@@ -212,7 +213,7 @@ export default function EventBudget() {
             </div>
             <div className="w-full h-3 bg-gray-200 rounded-full overflow-hidden">
               <div
-                className={`h-full transition-all ${stats.actual > totalBudget ? 'bg-red-500' : 'bg-green-500'}`}
+                className={`h-full transition-all ${stats.actual > totalBudget ? 'bg-red-500' : 'bg-[var(--mahfal-primary)]'}`}
                 style={{ width: `${Math.min((stats.actual / totalBudget) * 100, 100)}%` }}
               />
             </div>

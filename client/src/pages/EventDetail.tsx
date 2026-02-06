@@ -48,7 +48,7 @@ export default function EventDetail() {
   });
 
   const eventId = parseInt(id || "0");
-  const { data: event, isLoading, refetch } = trpc.events.getById.useQuery({ eventId });
+  const { data: event, isLoading, refetch } = trpc.events.getById.useQuery({ id: eventId });
   
   // عداد تنازلي
   const [countdown, setCountdown] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });

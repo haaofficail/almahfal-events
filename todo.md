@@ -2792,3 +2792,47 @@
   - [ ] إنشاء مكون PageFooter موحد
   - [ ] تطبيقهما على جميع الصفحات
 - [ ] **اختبار يدوي شامل** لجميع الصفحات بعد التوحيد
+
+
+---
+
+## 🚨 **إصلاح جذري شامل - الجلسة الحالية** (6 فبراير 2026)
+
+### 1. إصلاح مسارات المناسبات المكسورة (Route Mismatch)
+- [ ] إضافة مسارات redirect من `/event/:id/*` إلى `/mahfal/events/:id/*`
+- [ ] إصلاح useRoute في EventTasks.tsx (يستخدم `/event/:id/tasks` بدلاً من `/mahfal/events/:eventId/tasks`)
+- [ ] إصلاح useRoute في EventTimeline.tsx
+- [ ] إصلاح useRoute في EventVendors.tsx
+- [ ] إصلاح روابط ClientDashboard.tsx (تستخدم `/event/` بدلاً من `/mahfal/events/`)
+- [ ] إصلاح navigate في PlanEvent.tsx (يستخدم `/event/`)
+- [ ] اختبار جميع المسارات الفرعية
+
+### 2. إنشاء بيانات تجريبية (Seed Data)
+- [ ] إنشاء مناسبات تجريبية في قاعدة البيانات
+- [ ] إضافة ضيوف وميزانيات وجداول زمنية ومهام
+
+### 3. توحيد Header
+- [ ] إنشاء مكون UnifiedHeader يدعم 3 ثيمات
+- [ ] استبدال MahfalHeader و SouqHeader و NasaqHeader
+- [ ] تطبيق UnifiedHeader على جميع الصفحات
+
+### 4. استبدال الرموز التعبيرية المتبقية
+- [ ] فحص جميع الصفحات للعثور على emojis
+- [ ] استبدالها بأيقونات lucide-react احترافية
+
+### 5. إصلاح لوحة تحكم العميل
+- [ ] تطبيق التصميم الاحترافي على صفحة /client
+
+
+---
+
+## 🚨 **إصلاح جذري شامل** (06 فبراير 2026)
+
+### إصلاح المسارات المكسورة (Route Mismatch) ✅
+- [x] إصلاح المسارات المكسورة (Route Mismatch) - الصفحات الفرعية لا تعمل ✅
+- [x] إصلاح getById API ليرجع tasks و stats ✅
+- [x] إصلاح getMyEvents API ليرجع stats لكل مناسبة ✅
+- [x] إصلاح الروابط في ClientDashboard (من /event/ إلى /mahfal/events/) ✅
+- [x] إصلاح الاختصارات لتستخدم أول مناسبة فعلية بدلاً من ID=1 ✅
+- [x] كتابة اختبارات vitest للإصلاحات (5 اختبارات - جميعها ناجحة) ✅
+- [x] إعادة ترتيب المسارات (/mahfal/events/new قبل /mahfal/events/:id) ✅

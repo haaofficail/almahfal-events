@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ArrowLeft, Users, Plus, Search, Download, Mail, Phone, CheckCircle, XCircle, Clock } from "lucide-react";
-import { useLocation } from "wouter";
+import { useLocation, useParams } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -26,6 +26,7 @@ const dummyGuests = [
 
 export default function EventGuests() {
   const [, setLocation] = useLocation();
+  const { eventId } = useParams<{ eventId: string }>();
   const { toast } = useToast();
   const [guests, setGuests] = useState(dummyGuests);
   const [searchQuery, setSearchQuery] = useState("");
@@ -53,7 +54,7 @@ export default function EventGuests() {
   const handleAddGuest = () => {
     if (!newGuest.name) {
       toast({
-        title: "❌ خطأ",
+        title: "خطأ",
         description: "الرجاء إدخال اسم المدعو",
         variant: "destructive",
       });
@@ -73,7 +74,7 @@ export default function EventGuests() {
     setDialogOpen(false);
     
     toast({
-      title: "✅ تم الإضافة",
+      title: "تم الإضافة",
       description: `تمت إضافة ${newGuest.name} إلى قائمة المدعوين`,
     });
   };
@@ -90,12 +91,12 @@ export default function EventGuests() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 p-4 md:p-8">
+    <div className="min-h-screen bg-gradient-to-br from-rose-50 via-white to-amber-50 p-4 md:p-8" dir="rtl">
       {/* Header */}
       <div className="max-w-7xl mx-auto mb-6">
         <Button
           variant="ghost"
-          onClick={() => setLocation("/my-events")}
+          onClick={() => setLocation("/mahfal/events")}
           className="mb-4"
         >
           <ArrowLeft className="w-4 h-4 ml-2" />
@@ -104,7 +105,7 @@ export default function EventGuests() {
 
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-purple-500 flex items-center justify-center">
+            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[var(--mahfal-primary)] to-[var(--mahfal-gold)] flex items-center justify-center">
               <Users className="w-6 h-6 text-white" />
             </div>
             <div>
@@ -123,7 +124,7 @@ export default function EventGuests() {
             
             <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
               <DialogTrigger asChild>
-                <Button className="gap-2 bg-gradient-to-r from-blue-600 to-purple-600">
+                <Button className="gap-2 bg-[var(--mahfal-primary)]">
                   <Plus className="w-4 h-4" />
                   إضافة مدعو
                 </Button>
@@ -175,7 +176,7 @@ export default function EventGuests() {
                       <option value="أخرى">أخرى</option>
                     </select>
                   </div>
-                  <Button onClick={handleAddGuest} className="w-full">
+                  <Button onClick={handleAddGuest} className="w-full bg-[var(--mahfal-primary)]">
                     إضافة
                   </Button>
                 </div>
@@ -190,7 +191,7 @@ export default function EventGuests() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           <Card className="p-4">
             <div className="text-center">
-              <div className="text-3xl font-bold text-blue-600">{stats.total}</div>
+              <div className="text-3xl font-bold text-[var(--mahfal-primary)]">{stats.total}</div>
               <div className="text-sm text-gray-600 mt-1">إجمالي المدعوين</div>
             </div>
           </Card>
@@ -255,12 +256,12 @@ export default function EventGuests() {
                     <td className="px-6 py-4 whitespace-nowrap">
                       <div className="flex gap-2">
                         {guest.phone && (
-                          <a href={`tel:${guest.phone}`} className="text-blue-600 hover:text-blue-800">
+                          <a href={`tel:${guest.phone}`} className="text-[var(--mahfal-primary)] hover:opacity-80">
                             <Phone className="w-4 h-4" />
                           </a>
                         )}
                         {guest.email && (
-                          <a href={`mailto:${guest.email}`} className="text-blue-600 hover:text-blue-800">
+                          <a href={`mailto:${guest.email}`} className="text-[var(--mahfal-primary)] hover:opacity-80">
                             <Mail className="w-4 h-4" />
                           </a>
                         )}
@@ -274,7 +275,7 @@ export default function EventGuests() {
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
                       {guest.plusOne ? (
-                        <Badge className="bg-purple-100 text-purple-700 hover:bg-purple-100">نعم</Badge>
+                        <Badge className="bg-amber-100 text-amber-700 hover:bg-amber-100">نعم</Badge>
                       ) : (
                         <span className="text-gray-400">-</span>
                       )}
