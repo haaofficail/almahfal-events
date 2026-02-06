@@ -1,0 +1,135 @@
+{
+  "query": "SELECT id, name, status FROM event_guests WHERE event_id = 450003 LIMIT 30",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute SELECT id, name, status FROM event_guests WHERE event_id = 450003 LIMIT 30",
+  "rows": [
+    {
+      "id": "1",
+      "name": "عبدالله بن محمد (والد العريس)",
+      "status": "confirmed"
+    },
+    {
+      "id": "2",
+      "name": "نورة بنت سعد (والدة العريس)",
+      "status": "confirmed"
+    },
+    {
+      "id": "3",
+      "name": "خالد بن عبدالله (أخ العريس)",
+      "status": "confirmed"
+    },
+    {
+      "id": "4",
+      "name": "فهد بن عبدالله (أخ العريس)",
+      "status": "confirmed"
+    },
+    {
+      "id": "5",
+      "name": "سلطان بن محمد (عم العريس)",
+      "status": "confirmed"
+    },
+    {
+      "id": "6",
+      "name": "ناصر بن محمد (عم العريس)",
+      "status": "confirmed"
+    },
+    {
+      "id": "7",
+      "name": "تركي بن سلطان (ابن عم)",
+      "status": "confirmed"
+    },
+    {
+      "id": "8",
+      "name": "محمد العتيبي (صديق العريس)",
+      "status": "confirmed"
+    },
+    {
+      "id": "9",
+      "name": "عبدالرحمن الشمري (صديق)",
+      "status": "confirmed"
+    },
+    {
+      "id": "10",
+      "name": "يوسف القحطاني (زميل عمل)",
+      "status": "pending"
+    },
+    {
+      "id": "11",
+      "name": "سعد الدوسري (زميل عمل)",
+      "status": "pending"
+    },
+    {
+      "id": "12",
+      "name": "بندر المطيري (صديق)",
+      "status": "declined"
+    },
+    {
+      "id": "13",
+      "name": "إبراهيم بن علي (والد العروس)",
+      "status": "confirmed"
+    },
+    {
+      "id": "14",
+      "name": "هند بنت سالم (والدة العروس)",
+      "status": "confirmed"
+    },
+    {
+      "id": "15",
+      "name": "ريم بنت إبراهيم (أخت العروس)",
+      "status": "confirmed"
+    },
+    {
+      "id": "16",
+      "name": "لمى بنت إبراهيم (أخت العروس)",
+      "status": "confirmed"
+    },
+    {
+      "id": "17",
+      "name": "فاطمة بنت علي (عمة العروس)",
+      "status": "confirmed"
+    },
+    {
+      "id": "18",
+      "name": "منيرة بنت علي (عمة العروس)",
+      "status": "confirmed"
+    },
+    {
+      "id": "19",
+      "name": "نوف الحربي (صديقة العروس)",
+      "status": "confirmed"
+    },
+    {
+      "id": "20",
+      "name": "دانة السبيعي (صديقة)",
+      "status": "confirmed"
+    },
+    {
+      "id": "21",
+      "name": "أريج الغامدي (صديقة)",
+      "status": "pending"
+    },
+    {
+      "id": "22",
+      "name": "مها العنزي (زميلة عمل)",
+      "status": "invited"
+    },
+    {
+      "id": "23",
+      "name": "سارة الزهراني (زميلة)",
+      "status": "invited"
+    },
+    {
+      "id": "24",
+      "name": "عائشة البقمي (جارة)",
+      "status": "declined"
+    },
+    {
+      "id": "25",
+      "name": "هيفاء الرشيدي (قريبة)",
+      "status": "confirmed"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\tname\tstatus\n1\tعبدالله بن محمد (والد العريس)\tconfirmed\n2\tنورة بنت سعد (والدة العريس)\tconfirmed\n3\tخالد بن عبدالله (أخ العريس)\tconfirmed\n4\tفهد بن عبدالله (أخ العريس)\tconfirmed\n5\tسلطان بن محمد (عم العريس)\tconfirmed\n6\tناصر بن محمد (عم العريس)\tconfirmed\n7\tتركي بن سلطان (ابن عم)\tconfirmed\n8\tمحمد العتيبي (صديق العريس)\tconfirmed\n9\tعبدالرحمن الشمري (صديق)\tconfirmed\n10\tيوسف القحطاني (زميل عمل)\tpending\n11\tسعد الدوسري (زميل عمل)\tpending\n12\tبندر المطيري (صديق)\tdeclined\n13\tإبراهيم بن علي (والد العروس)\tconfirmed\n14\tهند بنت سالم (والدة العروس)\tconfirmed\n15\tريم بنت إبراهيم (أخت العروس)\tconfirmed\n16\tلمى بنت إبراهيم (أخت العروس)\tconfirmed\n17\tفاطمة بنت علي (عمة العروس)\tconfirmed\n18\tمنيرة بنت علي (عمة العروس)\tconfirmed\n19\tنوف الحربي (صديقة العروس)\tconfirmed\n20\tدانة السبيعي (صديقة)\tconfirmed\n21\tأريج الغامدي (صديقة)\tpending\n22\tمها العنزي (زميلة عمل)\tinvited\n23\tسارة الزهراني (زميلة)\tinvited\n24\tعائشة البقمي (جارة)\tdeclined\n25\tهيفاء الرشيدي (قريبة)\tconfirmed\n",
+  "stderr": "",
+  "execution_time_ms": 1559
+}

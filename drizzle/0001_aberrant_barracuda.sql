@@ -1,0 +1,1 @@
+ALTER TABLE `event_share_settings` MODIFY COLUMN `theme_color` varchar(20) DEFAULT '#7A1B3E';

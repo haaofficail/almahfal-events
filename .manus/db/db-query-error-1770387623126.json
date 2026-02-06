@@ -1,0 +1,23 @@
+{
+  "query": "SELECT id, name, nameAr FROM categories ORDER BY id; SELECT id, name, user_id FROM facilities WHERE is_active = 1 LIMIT 10;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute SELECT id, name, nameAr FROM categories ORDER BY id; SELECT id, name, user_id FROM facilities WHERE is_active = 1 LIMIT 10;",
+  "returncode": 1,
+  "logs": [
+    "id\tname\tnameAr",
+    "1\tParties & Events\tحفلات ومناسبات",
+    "2\tTrips & Camping\tرحلات وتخييم",
+    "3\tFurniture\tأثاث وفرش",
+    "4\tWedding Equipment\tمعدات أفراح",
+    "5\tAdditional Services\tخدمات إضافية",
+    "30001\tTest Category\tفئة تجريبية",
+    "120002\tHalls\tقاعات ومناسبات",
+    "120003\tPhotography\tتصوير فوتوغرافي",
+    "120004\tCatering\tضيافة وطعام",
+    "120005\tFlowers\tزهور وتنسيقات",
+    "120006\tDecoration\tديكور وتجهيزات",
+    "120007\tLighting\tإضاءة وصوتيات",
+    "120008\tMusic\tفرق موسيقية",
+    "120009\tTransport\tنقل وسيارات",
+    "ERROR 1054 (42S22) at line 1: Unknown column 'is_active' in 'where clause'"
+  ]
+}

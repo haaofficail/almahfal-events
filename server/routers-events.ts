@@ -2,7 +2,8 @@ import { z } from "zod";
 import { publicProcedure, protectedProcedure, router } from "./_core/trpc";
 import { getDb } from "./db";
 import { 
-  clientEvents, clientTasks, facilities, services, bookings, users
+  clientEvents, clientTasks, facilities, services, bookings, users,
+  eventGuests, eventTimeline, eventWebsites
 } from "../drizzle/schema";
 import { eq, and, desc, gte, lte, or, inArray, sql } from "drizzle-orm";
 import { TRPCError } from "@trpc/server";
@@ -200,8 +201,20 @@ export const eventsRouter = router({
           remaining: budgetNum - totalSpent,
           percentage: budgetNum > 0 ? Math.round((totalSpent / budgetNum) * 100) : 0,
         },
-        timeline: [],
-        guests: { total: 0, confirmed: 0, pending: 0, declined: 0 },
+        timeline: await db.select().from(eventTimeline)
+          .where(eq(eventTimeline.eventId, input.id))
+          .orderBy(eventTimeline.sortOrder, eventTimeline.time),
+        guests: await (async () => {
+          const allGuests = await db.select({ status: eventGuests.status })
+            .from(eventGuests)
+            .where(eq(eventGuests.eventId, input.id));
+          return {
+            total: allGuests.length,
+            confirmed: allGuests.filter(g => g.status === 'confirmed').length,
+            pending: allGuests.filter(g => g.status === 'pending' || g.status === 'invited').length,
+            declined: allGuests.filter(g => g.status === 'declined').length,
+          };
+        })(),
       };
     }),
 
@@ -447,36 +460,11 @@ export const eventsRouter = router({
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
       
-      // للتبسيط، نرجع بيانات وهمية (يمكن ربطها بجدول حقيقي لاحقاً)
-      return [
-        {
-          id: 1,
-          eventId: input.eventId,
-          title: "حجز القاعة",
-          description: "حجز قاعة الاحتفالات",
-          status: "completed" as const,
-          priority: "high" as const,
-          createdAt: new Date(),
-        },
-        {
-          id: 2,
-          eventId: input.eventId,
-          title: "اختيار الموردين",
-          description: "اختيار موردي الطعام والتصوير",
-          status: "in_progress" as const,
-          priority: "high" as const,
-          createdAt: new Date(),
-        },
-        {
-          id: 3,
-          eventId: input.eventId,
-          title: "إرسال الدعوات",
-          description: "إرسال الدعوات للضيوف",
-          status: "pending" as const,
-          priority: "medium" as const,
-          createdAt: new Date(),
-        },
-      ];
+      const tasks = await db.select().from(clientTasks)
+        .where(eq(clientTasks.eventId, input.eventId))
+        .orderBy(clientTasks.sortOrder, clientTasks.createdAt);
+      
+      return tasks;
     }),
 
   createEventTask: protectedProcedure
@@ -521,26 +509,25 @@ export const eventsRouter = router({
   getEventTimeline: protectedProcedure
     .input(z.object({ eventId: z.number() }))
     .query(async ({ ctx, input }) => {
-      return [
-        {
-          id: 1,
-          eventId: input.eventId,
-          time: "10:00 AM",
-          title: "استقبال الضيوف",
-          description: "استقبال الضيوف في المدخل",
-          location: "المدخل الرئيسي",
-          createdAt: new Date(),
-        },
-        {
-          id: 2,
-          eventId: input.eventId,
-          time: "11:00 AM",
-          title: "بدء الحفل",
-          description: "بدء فعاليات الحفل",
-          location: "القاعة الرئيسية",
-          createdAt: new Date(),
-        },
-      ];
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
+      
+      const timeline = await db.select().from(eventTimeline)
+        .where(eq(eventTimeline.eventId, input.eventId))
+        .orderBy(eventTimeline.sortOrder, eventTimeline.time);
+      
+      return timeline.map(t => ({
+        id: t.id,
+        eventId: t.eventId,
+        time: t.time ? new Date(t.time).toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit', hour12: true }) : '',
+        endTime: t.endTime ? new Date(t.endTime).toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit', hour12: true }) : undefined,
+        title: t.activity,
+        description: t.description || '',
+        location: '',
+        assignedTo: t.assignedToName || '',
+        status: t.status,
+        createdAt: t.createdAt,
+      }));
     }),
 
   createTimelineActivity: protectedProcedure
@@ -552,10 +539,26 @@ export const eventsRouter = router({
       location: z.string().optional(),
     }))
     .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
+      
+      const maxOrder = await db.select({ max: sql<number>`MAX(sort_order)` })
+        .from(eventTimeline)
+        .where(eq(eventTimeline.eventId, input.eventId));
+      
+      const result = await db.insert(eventTimeline).values({
+        eventId: input.eventId,
+        time: new Date(`2026-01-01 ${input.time}`),
+        activity: input.title,
+        description: input.description || '',
+        sortOrder: (maxOrder[0]?.max || 0) + 1,
+        status: 'pending',
+      }).$returningId();
+      
       return {
         success: true,
         activity: {
-          id: Math.floor(Math.random() * 1000),
+          id: result[0].id,
           ...input,
           createdAt: new Date(),
         },
@@ -569,34 +572,330 @@ export const eventsRouter = router({
   getEventVendors: protectedProcedure
     .input(z.object({ eventId: z.number() }))
     .query(async ({ ctx, input }) => {
-      return [
-        {
-          id: 1,
-          eventId: input.eventId,
-          vendorName: "مطعم الفخامة",
-          category: "طعام",
-          contactName: "أحمد محمد",
-          contactPhone: "+966501234567",
-          estimatedCost: 15000,
-          status: "confirmed" as const,
-        },
-        {
-          id: 2,
-          eventId: input.eventId,
-          vendorName: "استوديو النور",
-          category: "تصوير",
-          contactName: "فاطمة علي",
-          contactPhone: "+966507654321",
-          estimatedCost: 8000,
-          status: "pending" as const,
-        },
-      ];
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
+      
+      // جلب الحجوزات المرتبطة بالمناسبة عبر المهام
+      const eventTasks = await db.select({
+        bookingId: clientTasks.mahfalBookingId,
+        category: clientTasks.category,
+        estimatedCost: clientTasks.estimatedCost,
+        status: clientTasks.status,
+        vendorName: clientTasks.externalVendorName,
+        vendorPhone: clientTasks.externalVendorPhone,
+        name: clientTasks.name,
+        executionType: clientTasks.executionType,
+      }).from(clientTasks)
+        .where(and(
+          eq(clientTasks.eventId, input.eventId),
+          sql`${clientTasks.mahfalBookingId} IS NOT NULL OR ${clientTasks.externalVendorName} IS NOT NULL`
+        ));
+      
+      // جلب معلومات الخدمات والمنشآت
+      const vendors = await Promise.all(
+        eventTasks.map(async (task, idx) => {
+          let vendorName = task.vendorName || 'غير محدد';
+          let contactPhone = task.vendorPhone || '';
+          let category = task.category || 'أخرى';
+          
+          let contactEmail = '';
+          let contactWhatsapp = '';
+          let facilityId: number | null = null;
+          let facilitySlug: string | null = null;
+          let serviceName = '';
+          
+          if (task.bookingId) {
+            const [bk] = await db.select({
+              serviceId: bookings.serviceId,
+            }).from(bookings)
+              .where(eq(bookings.id, task.bookingId))
+              .limit(1);
+            
+            const svcId = bk?.serviceId;
+            const [svc] = svcId ? await db.select({
+              title: services.title,
+              facilityId: services.facilityId,
+              supplierName: services.supplierName,
+              supplierPhone: services.supplierPhone,
+              supplierEmail: services.supplierEmail,
+            }).from(services)
+              .where(eq(services.id, svcId))
+              .limit(1) : [undefined];
+            
+            if (svc) {
+              serviceName = svc.title || '';
+              vendorName = svc.supplierName || svc.title || vendorName;
+              contactPhone = svc.supplierPhone || contactPhone;
+              contactEmail = svc.supplierEmail || '';
+              
+              if (svc.facilityId) {
+                const [fac] = await db.select({
+                  id: facilities.id,
+                  name: facilities.name,
+                  phone: facilities.phone,
+                  email: facilities.email,
+                  whatsapp: facilities.whatsapp,
+                  slug: facilities.slug,
+                  city: facilities.city,
+                  logo: facilities.logo,
+                  rating: facilities.rating,
+                }).from(facilities)
+                  .where(eq(facilities.id, svc.facilityId))
+                  .limit(1);
+                
+                if (fac) {
+                  facilityId = fac.id;
+                  vendorName = fac.name;
+                  contactPhone = fac.phone || contactPhone;
+                  contactEmail = fac.email || contactEmail;
+                  contactWhatsapp = fac.whatsapp || '';
+                  facilitySlug = fac.slug || null;
+                }
+              }
+            }
+          }
+          
+          return {
+            id: idx + 1,
+            eventId: input.eventId,
+            vendorName,
+            serviceName,
+            category,
+            contactName: vendorName,
+            contactPhone,
+            contactEmail,
+            contactWhatsapp,
+            facilityId,
+            facilitySlug,
+            facilityPageUrl: facilityId ? `/souq/facility/${facilityId}` : null,
+            estimatedCost: parseFloat(task.estimatedCost || '0'),
+            status: task.status === 'completed' ? 'confirmed' as const : 'pending' as const,
+            bookingId: task.bookingId,
+          };
+        })
+      );
+      
+      return vendors;
     }),
 
   removeEventVendor: protectedProcedure
     .input(z.object({ vendorId: z.number() }))
     .mutation(async ({ ctx, input }) => {
       return { success: true };
+    }),
+
+  // ====================
+  // Event Guests APIs
+  // ====================
+  
+  getEventGuests: protectedProcedure
+    .input(z.object({ eventId: z.number() }))
+    .query(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
+      
+      const guests = await db.select().from(eventGuests)
+        .where(eq(eventGuests.eventId, input.eventId))
+        .orderBy(eventGuests.createdAt);
+      
+      return guests;
+    }),
+
+  addGuest: protectedProcedure
+    .input(z.object({
+      eventId: z.number(),
+      name: z.string().min(1),
+      phone: z.string().optional(),
+      email: z.string().optional(),
+      relationship: z.string().optional(),
+      side: z.enum(['groom', 'bride', 'both', 'other']).default('both'),
+      plusOnes: z.number().default(0),
+      tableNumber: z.number().optional(),
+    }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
+      
+      const result = await db.insert(eventGuests).values({
+        eventId: input.eventId,
+        name: input.name,
+        phone: input.phone || null,
+        email: input.email || null,
+        relationship: input.relationship || null,
+        side: input.side,
+        status: 'pending',
+        plusOnes: input.plusOnes,
+        tableNumber: input.tableNumber || null,
+      }).$returningId();
+      
+      return { success: true, id: result[0].id };
+    }),
+
+  updateGuestStatus: protectedProcedure
+    .input(z.object({
+      guestId: z.number(),
+      status: z.enum(['invited', 'confirmed', 'declined', 'pending']),
+    }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
+      
+      await db.update(eventGuests)
+        .set({ status: input.status, updatedAt: new Date() })
+        .where(eq(eventGuests.id, input.guestId));
+      
+      return { success: true };
+    }),
+
+  deleteGuest: protectedProcedure
+    .input(z.object({ guestId: z.number() }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
+      
+      await db.delete(eventGuests).where(eq(eventGuests.id, input.guestId));
+      
+      return { success: true };
+    }),
+
+  // ====================
+  // Event Website APIs
+  // ====================
+  
+  getEventWebsite: protectedProcedure
+    .input(z.object({ eventId: z.number() }))
+    .query(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
+      
+      const [website] = await db.select().from(eventWebsites)
+        .where(eq(eventWebsites.eventId, input.eventId))
+        .limit(1);
+      
+      return website || null;
+    }),
+
+  saveEventWebsite: protectedProcedure
+    .input(z.object({
+      eventId: z.number(),
+      title: z.string().optional(),
+      subtitle: z.string().optional(),
+      description: z.string().optional(),
+      theme: z.string().optional(),
+      primaryColor: z.string().optional(),
+      coverImage: z.string().optional(),
+      welcomeMessage: z.string().optional(),
+      showGuestList: z.boolean().optional(),
+      showTimeline: z.boolean().optional(),
+      showLocation: z.boolean().optional(),
+      showRSVP: z.boolean().optional(),
+      isPublished: z.boolean().optional(),
+    }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
+      
+      const [existing] = await db.select().from(eventWebsites)
+        .where(eq(eventWebsites.eventId, input.eventId))
+        .limit(1);
+      
+      const updateData: any = {};
+      if (input.title !== undefined) updateData.title = input.title;
+      if (input.subtitle !== undefined) updateData.subtitle = input.subtitle;
+      if (input.description !== undefined) updateData.description = input.description;
+      if (input.theme !== undefined) updateData.theme = input.theme;
+      if (input.primaryColor !== undefined) updateData.primaryColor = input.primaryColor;
+      if (input.coverImage !== undefined) updateData.coverImage = input.coverImage;
+      if (input.welcomeMessage !== undefined) updateData.welcomeMessage = input.welcomeMessage;
+      if (input.showGuestList !== undefined) updateData.showGuestList = input.showGuestList;
+      if (input.showTimeline !== undefined) updateData.showTimeline = input.showTimeline;
+      if (input.showLocation !== undefined) updateData.showLocation = input.showLocation;
+      if (input.showRSVP !== undefined) updateData.showRSVP = input.showRSVP;
+      if (input.isPublished !== undefined) {
+        updateData.isPublished = input.isPublished;
+        if (input.isPublished) updateData.publishedAt = new Date();
+      }
+      
+      if (existing) {
+        await db.update(eventWebsites)
+          .set(updateData)
+          .where(eq(eventWebsites.id, existing.id));
+      } else {
+        const slug = `event-${input.eventId}-${Date.now()}`;
+        await db.insert(eventWebsites).values({
+          eventId: input.eventId,
+          userId: ctx.user.id,
+          slug,
+          title: input.title || 'مناسبتي',
+          ...updateData,
+        });
+      }
+      
+      return { success: true };
+    }),
+
+  // ====================
+  // Event Budget APIs
+  // ====================
+  
+  getEventBudget: protectedProcedure
+    .input(z.object({ eventId: z.number() }))
+    .query(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
+      
+      // جلب المهام مع التكاليف
+      const tasks = await db.select({
+        id: clientTasks.id,
+        title: clientTasks.name,
+        category: clientTasks.category,
+        estimatedCost: clientTasks.estimatedCost,
+        actualCost: clientTasks.actualCost,
+        paidAmount: clientTasks.paidAmount,
+        status: clientTasks.status,
+        vendorName: clientTasks.externalVendorName,
+        bookingId: clientTasks.mahfalBookingId,
+      }).from(clientTasks)
+        .where(eq(clientTasks.eventId, input.eventId))
+        .orderBy(clientTasks.category, clientTasks.sortOrder);
+      
+      // جلب ميزانية الحدث
+      const [event] = await db.select({
+        budget: clientEvents.budget,
+      }).from(clientEvents)
+        .where(eq(clientEvents.id, input.eventId))
+        .limit(1);
+      
+      const totalBudget = parseFloat(event?.budget || '0');
+      const totalEstimated = tasks.reduce((sum, t) => sum + parseFloat(t.estimatedCost || '0'), 0);
+      const totalPaid = tasks.reduce((sum, t) => sum + parseFloat(t.paidAmount || '0'), 0);
+      
+      // تجميع حسب التصنيف
+      const categoryMap = new Map<string, { estimated: number; paid: number; items: typeof tasks }>(); 
+      tasks.forEach(t => {
+        const cat = t.category || 'أخرى';
+        if (!categoryMap.has(cat)) categoryMap.set(cat, { estimated: 0, paid: 0, items: [] });
+        const entry = categoryMap.get(cat)!;
+        entry.estimated += parseFloat(t.estimatedCost || '0');
+        entry.paid += parseFloat(t.paidAmount || '0');
+        entry.items.push(t);
+      });
+      
+      const categories = Array.from(categoryMap.entries()).map(([name, data]) => ({
+        name,
+        estimated: data.estimated,
+        paid: data.paid,
+        items: data.items,
+      }));
+      
+      return {
+        totalBudget,
+        totalEstimated,
+        totalPaid,
+        remaining: totalBudget - totalPaid,
+        categories,
+        items: tasks,
+      };
     }),
 
   // نسخ حدث (كقالب)

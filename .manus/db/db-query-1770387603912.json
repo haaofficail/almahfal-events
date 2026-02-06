@@ -1,0 +1,126 @@
+{
+  "query": "SELECT id, name, nameAr, slug FROM categories; SELECT id, title, categoryId, userId, facilityId, pricePerDay, city, sale_type FROM services WHERE isAvailable = 1 LIMIT 30;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute SELECT id, name, nameAr, slug FROM categories; SELECT id, title, categoryId, userId, facilityId, pricePerDay, city, sale_type FROM services WHERE isAvailable = 1 LIMIT 30;",
+  "rows": [
+    {
+      "id": "1",
+      "name": "Parties & Events",
+      "nameAr": "حفلات ومناسبات",
+      "slug": "parties"
+    },
+    {
+      "id": "2",
+      "name": "Trips & Camping",
+      "nameAr": "رحلات وتخييم",
+      "slug": "trips"
+    },
+    {
+      "id": "3",
+      "name": "Furniture",
+      "nameAr": "أثاث وفرش",
+      "slug": "furniture"
+    },
+    {
+      "id": "4",
+      "name": "Wedding Equipment",
+      "nameAr": "معدات أفراح",
+      "slug": "events"
+    },
+    {
+      "id": "5",
+      "name": "Additional Services",
+      "nameAr": "خدمات إضافية",
+      "slug": "services"
+    },
+    {
+      "id": "30001",
+      "name": "Test Category",
+      "nameAr": "فئة تجريبية",
+      "slug": "test-category"
+    },
+    {
+      "id": "120002",
+      "name": "Halls",
+      "nameAr": "قاعات ومناسبات",
+      "slug": "halls"
+    },
+    {
+      "id": "120003",
+      "name": "Photography",
+      "nameAr": "تصوير فوتوغرافي",
+      "slug": "photography"
+    },
+    {
+      "id": "120004",
+      "name": "Catering",
+      "nameAr": "ضيافة وطعام",
+      "slug": "catering"
+    },
+    {
+      "id": "120005",
+      "name": "Flowers",
+      "nameAr": "زهور وتنسيقات",
+      "slug": "flowers"
+    },
+    {
+      "id": "120006",
+      "name": "Decoration",
+      "nameAr": "ديكور وتجهيزات",
+      "slug": "decoration"
+    },
+    {
+      "id": "120007",
+      "name": "Lighting",
+      "nameAr": "إضاءة وصوتيات",
+      "slug": "lighting"
+    },
+    {
+      "id": "120008",
+      "name": "Music",
+      "nameAr": "فرق موسيقية",
+      "slug": "music"
+    },
+    {
+      "id": "120009",
+      "name": "Transport",
+      "nameAr": "نقل وسيارات",
+      "slug": "transport"
+    }
+  ],
+  "messages": [
+    "id\ttitle\tcategoryId\tuserId\tfacilityId\tpricePerDay\tcity\tsale_type",
+    "1\tقاعة الفخامة الملكية\t1\tNULL\tNULL\t15000.00\tالرياض\toutside_mahfal",
+    "2\tكوشة الأحلام الذهبية\t1\tNULL\tNULL\t8000.00\tالرياض\toutside_mahfal",
+    "3\tقاعة النخبة للمناسبات\t1\tNULL\tNULL\t10000.00\tالرياض\toutside_mahfal",
+    "4\tخيمة عائلية فاخرة 8 أشخاص\t2\tNULL\tNULL\t500.00\tالرياض\toutside_mahfal",
+    "5\tطقم تخييم كامل للعائلة\t2\tNULL\tNULL\t800.00\tالرياض\toutside_mahfal",
+    "6\tخيمة VIP للرحلات الفاخرة\t2\tNULL\tNULL\t1200.00\tجدة\toutside_mahfal",
+    "7\tطقم كراسي نابليون ذهبية (100 كرسي)\t3\tNULL\tNULL\t2000.00\tالرياض\toutside_mahfal",
+    "8\tطاولات بوفيه فاخرة (10 طاولات)\t3\tNULL\tNULL\t1500.00\tجدة\toutside_mahfal",
+    "9\tسجاد فارسي فاخر للمناسبات\t3\tNULL\tNULL\t3000.00\tالدمام\toutside_mahfal",
+    "10\tنظام إضاءة LED احترافي\t4\tNULL\tNULL\t4000.00\tجدة\toutside_mahfal",
+    "11\tنظام صوت احترافي للأفراح\t4\tNULL\tNULL\t3500.00\tالرياض\toutside_mahfal",
+    "12\tديكورات زفاف فاخرة\t4\tNULL\tNULL\t6000.00\tالرياض\toutside_mahfal",
+    "13\tخدمة تصوير احترافية للمناسبات\t5\tNULL\tNULL\t5000.00\tجدة\toutside_mahfal",
+    "14\tخدمة تنظيم وتنسيق المناسبات\t5\tNULL\tNULL\t8000.00\tالرياض\toutside_mahfal",
+    "15\tخدمة ضيافة فاخرة\t5\tNULL\tNULL\t4000.00\tالرياض\toutside_mahfal",
+    "16\tقاعة الياقوت للمناسبات - جدة\t1\tNULL\tNULL\t12000.00\tجدة\toutside_mahfal",
+    "17\tمعدات تخييم صحراوية - الطائف\t2\tNULL\tNULL\t600.00\tالطائف\toutside_mahfal",
+    "18\tإضاءة وصوتيات للفعاليات - الدمام\t4\tNULL\tNULL\t5000.00\tالدمام\toutside_mahfal",
+    "19\tأثاث حدائق للمناسبات الخارجية\t3\tNULL\tNULL\t2500.00\tالرياض\toutside_mahfal",
+    "20\tفرقة موسيقية للمناسبات\t5\tNULL\tNULL\t7000.00\tجدة\toutside_mahfal",
+    "120003\tقاعة الماسة الملكية\t120002\tNULL\tNULL\t25000.00\tالرياض\toutside_mahfal",
+    "120004\tقاعة النخيل الذهبية\t120002\tNULL\tNULL\t18000.00\tجدة\toutside_mahfal",
+    "120005\tقاعة الفردوس\t120002\tNULL\tNULL\t15000.00\tمكة المكرمة\toutside_mahfal",
+    "120006\tقاعة الأمراء\t120002\tNULL\tNULL\t22000.00\tالدمام\toutside_mahfal",
+    "120007\tقاعة السلام\t120002\tNULL\tNULL\t8000.00\tالطائف\toutside_mahfal",
+    "120008\tاستوديو لحظات الفرح\t120003\tNULL\tNULL\t8000.00\tالرياض\toutside_mahfal",
+    "120009\tعدسة الذكريات\t120003\tNULL\tNULL\t6000.00\tجدة\toutside_mahfal",
+    "120010\tفوتو ماجيك\t120003\tNULL\tNULL\t5000.00\tالدمام\toutside_mahfal",
+    "120011\tلقطة العمر\t120003\tNULL\tNULL\t7000.00\tمكة المكرمة\toutside_mahfal",
+    "120012\tضيافة الكرم العربي\t120004\tNULL\tNULL\t150.00\tالرياض\toutside_mahfal"
+  ],
+  "stdout": "id\tname\tnameAr\tslug\n1\tParties & Events\tحفلات ومناسبات\tparties\n2\tTrips & Camping\tرحلات وتخييم\ttrips\n3\tFurniture\tأثاث وفرش\tfurniture\n4\tWedding Equipment\tمعدات أفراح\tevents\n5\tAdditional Services\tخدمات إضافية\tservices\n30001\tTest Category\tفئة تجريبية\ttest-category\n120002\tHalls\tقاعات ومناسبات\thalls\n120003\tPhotography\tتصوير فوتوغرافي\tphotography\n120004\tCatering\tضيافة وطعام\tcatering\n120005\tFlowers\tزهور وتنسيقات\tflowers\n120006\tDecoration\tديكور وتجهيزات\tdecoration\n120007\tLighting\tإضاءة وصوتيات\tlighting\n120008\tMusic\tفرق موسيقية\tmusic\n120009\tTransport\tنقل وسيارات\ttransport\nid\ttitle\tcategoryId\tuserId\tfacilityId\tpricePerDay\tcity\tsale_type\n1\tقاعة الفخامة الملكية\t1\tNULL\tNULL\t15000.00\tالرياض\toutside_mahfal\n2\tكوشة الأحلام الذهبية\t1\tNULL\tNULL\t8000.00\tالرياض\toutside_mahfal\n3\tقاعة النخبة للمناسبات\t1\tNULL\tNULL\t10000.00\tالرياض\toutside_mahfal\n4\tخيمة عائلية فاخرة 8 أشخاص\t2\tNULL\tNULL\t500.00\tالرياض\toutside_mahfal\n5\tطقم تخييم كامل للعائلة\t2\tNULL\tNULL\t800.00\tالرياض\toutside_mahfal\n6\tخيمة VIP للرحلات الفاخرة\t2\tNULL\tNULL\t1200.00\tجدة\toutside_mahfal\n7\tطقم كراسي نابليون ذهبية (100 كرسي)\t3\tNULL\tNULL\t2000.00\tالرياض\toutside_mahfal\n8\tطاولات بوفيه فاخرة (10 طاولات)\t3\tNULL\tNULL\t1500.00\tجدة\toutside_mahfal\n9\tسجاد فارسي فاخر للمناسبات\t3\tNULL\tNULL\t3000.00\tالدمام\toutside_mahfal\n10\tنظام إضاءة LED احترافي\t4\tNULL\tNULL\t4000.00\tجدة\toutside_mahfal\n11\tنظام صوت احترافي للأفراح\t4\tNULL\tNULL\t3500.00\tالرياض\toutside_mahfal\n12\tديكورات زفاف فاخرة\t4\tNULL\tNULL\t6000.00\tالرياض\toutside_mahfal\n13\tخدمة تصوير احترافية للمناسبات\t5\tNULL\tNULL\t5000.00\tجدة\toutside_mahfal\n14\tخدمة تنظيم وتنسيق المناسبات\t5\tNULL\tNULL\t8000.00\tالرياض\toutside_mahfal\n15\tخدمة ضيافة فاخرة\t5\tNULL\tNULL\t4000.00\tالرياض\toutside_mahfal\n16\tقاعة الياقوت للمناسبات - جدة\t1\tNULL\tNULL\t12000.00\tجدة\toutside_mahfal\n17\tمعدات تخييم صحراوية - الطائف\t2\tNULL\tNULL\t600.00\tالطائف\toutside_mahfal\n18\tإضاءة وصوتيات للفعاليات - الدمام\t4\tNULL\tNULL\t5000.00\tالدمام\toutside_mahfal\n19\tأثاث حدائق للمناسبات الخارجية\t3\tNULL\tNULL\t2500.00\tالرياض\toutside_mahfal\n20\tفرقة موسيقية للمناسبات\t5\tNULL\tNULL\t7000.00\tجدة\toutside_mahfal\n120003\tقاعة الماسة الملكية\t120002\tNULL\tNULL\t25000.00\tالرياض\toutside_mahfal\n120004\tقاعة النخيل الذهبية\t120002\tNULL\tNULL\t18000.00\tجدة\toutside_mahfal\n120005\tقاعة الفردوس\t120002\tNULL\tNULL\t15000.00\tمكة المكرمة\toutside_mahfal\n120006\tقاعة الأمراء\t120002\tNULL\tNULL\t22000.00\tالدمام\toutside_mahfal\n120007\tقاعة السلام\t120002\tNULL\tNULL\t8000.00\tالطائف\toutside_mahfal\n120008\tاستوديو لحظات الفرح\t120003\tNULL\tNULL\t8000.00\tالرياض\toutside_mahfal\n120009\tعدسة الذكريات\t120003\tNULL\tNULL\t6000.00\tجدة\toutside_mahfal\n120010\tفوتو ماجيك\t120003\tNULL\tNULL\t5000.00\tالدمام\toutside_mahfal\n120011\tلقطة العمر\t120003\tNULL\tNULL\t7000.00\tمكة المكرمة\toutside_mahfal\n120012\tضيافة الكرم العربي\t120004\tNULL\tNULL\t150.00\tالرياض\toutside_mahfal\n",
+  "stderr": "",
+  "execution_time_ms": 1831
+}

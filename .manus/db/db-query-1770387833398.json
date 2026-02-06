@@ -1,0 +1,28 @@
+{
+  "query": "SELECT TABLE_NAME FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME IN ('event_rsvp', 'event_websites', 'event_guests', 'event_timeline', 'event_members', 'event_share_settings');",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute SELECT TABLE_NAME FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME IN ('event_rsvp', 'event_websites', 'event_guests', 'event_timeline', 'event_members', 'event_share_settings');",
+  "rows": [
+    {
+      "TABLE_NAME": "event_members"
+    },
+    {
+      "TABLE_NAME": "event_timeline"
+    },
+    {
+      "TABLE_NAME": "event_guests"
+    },
+    {
+      "TABLE_NAME": "event_rsvp"
+    },
+    {
+      "TABLE_NAME": "event_share_settings"
+    },
+    {
+      "TABLE_NAME": "event_websites"
+    }
+  ],
+  "messages": [],
+  "stdout": "TABLE_NAME\nevent_members\nevent_timeline\nevent_guests\nevent_rsvp\nevent_share_settings\nevent_websites\n",
+  "stderr": "",
+  "execution_time_ms": 1689
+}

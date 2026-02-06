@@ -1,0 +1,60 @@
+{
+  "query": "SELECT id, name, city FROM facilities LIMIT 10;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute SELECT id, name, city FROM facilities LIMIT 10;",
+  "rows": [
+    {
+      "id": "2",
+      "name": "قاعة الماسة",
+      "city": "جدة"
+    },
+    {
+      "id": "30001",
+      "name": "قصر الأفراح الملكي",
+      "city": "الرياض"
+    },
+    {
+      "id": "30002",
+      "name": "استوديو الذكريات",
+      "city": "الرياض"
+    },
+    {
+      "id": "30003",
+      "name": "مطابخ الضيافة",
+      "city": "الرياض"
+    },
+    {
+      "id": "90001",
+      "name": "قاعة الريتز كارلتون",
+      "city": "الرياض"
+    },
+    {
+      "id": "90002",
+      "name": "قاعة الفيصلية",
+      "city": "الرياض"
+    },
+    {
+      "id": "90003",
+      "name": "قاعة فورسيزونز",
+      "city": "الرياض"
+    },
+    {
+      "id": "90004",
+      "name": "قاعة هيلتون جدة",
+      "city": "جدة"
+    },
+    {
+      "id": "90005",
+      "name": "قاعة موفنبيك جدة",
+      "city": "جدة"
+    },
+    {
+      "id": "90006",
+      "name": "قاعة الخزامى",
+      "city": "الرياض"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\tname\tcity\n2\tقاعة الماسة\tجدة\n30001\tقصر الأفراح الملكي\tالرياض\n30002\tاستوديو الذكريات\tالرياض\n30003\tمطابخ الضيافة\tالرياض\n90001\tقاعة الريتز كارلتون\tالرياض\n90002\tقاعة الفيصلية\tالرياض\n90003\tقاعة فورسيزونز\tالرياض\n90004\tقاعة هيلتون جدة\tجدة\n90005\tقاعة موفنبيك جدة\tجدة\n90006\tقاعة الخزامى\tالرياض\n",
+  "stderr": "",
+  "execution_time_ms": 1499
+}

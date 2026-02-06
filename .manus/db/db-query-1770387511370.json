@@ -1,0 +1,43 @@
+{
+  "query": "SHOW TABLES LIKE 'client_events%'; SHOW TABLES LIKE 'event_%';",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute SHOW TABLES LIKE 'client_events%'; SHOW TABLES LIKE 'event_%';",
+  "rows": [
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH (client_events%)": "client_events"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH (client_events%)": "client_events_advanced"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH (client_events%)": "Tables_in_RJ75q8zpdyiixTqpSiryPH (event_%)"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH (client_events%)": "event_guests"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH (client_events%)": "event_items"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH (client_events%)": "event_members"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH (client_events%)": "event_rsvp"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH (client_events%)": "event_share_settings"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH (client_events%)": "event_templates"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH (client_events%)": "event_templates_advanced"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH (client_events%)": "event_timeline"
+    }
+  ],
+  "messages": [],
+  "stdout": "Tables_in_RJ75q8zpdyiixTqpSiryPH (client_events%)\nclient_events\nclient_events_advanced\nTables_in_RJ75q8zpdyiixTqpSiryPH (event_%)\nevent_guests\nevent_items\nevent_members\nevent_rsvp\nevent_share_settings\nevent_templates\nevent_templates_advanced\nevent_timeline\n",
+  "stderr": "",
+  "execution_time_ms": 1734
+}

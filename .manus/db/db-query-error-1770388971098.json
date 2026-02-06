@@ -1,0 +1,8 @@
+{
+  "query": "SELECT ct.id, ct.name, ct.mahfal_booking_id, ct.category, b.service_id, s.title as service_title, s.facility_id, f.name as facility_name FROM client_tasks ct LEFT JOIN bookings b ON ct.mahfal_booking_id = b.id LEFT JOIN services s ON b.service_id = s.id LEFT JOIN facilities f ON s.facility_id = f.id WHERE ct.event_id = 450003 AND ct.mahfal_booking_id IS NOT NULL LIMIT 10",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute SELECT ct.id, ct.name, ct.mahfal_booking_id, ct.category, b.service_id, s.title as service_title, s.facility_id, f.name as facility_name FROM client_tasks ct LEFT JOIN bookings b ON ct.mahfal_booking_id = b.id LEFT JOIN services s ON b.service_id = s.id LEFT JOIN facilities f ON s.facility_id = f.id WHERE ct.event_id = 450003 AND ct.mahfal_booking_id IS NOT NULL LIMIT 10",
+  "returncode": 1,
+  "logs": [
+    "ERROR 1054 (42S22) at line 1: Unknown column 'b.service_id' in 'on clause'"
+  ]
+}
