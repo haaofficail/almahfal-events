@@ -7,7 +7,7 @@ import {
   Plus, Calendar, ChevronLeft, Sparkles, CheckCircle2,
   Home, ShoppingBag, User, Bell, Trash2, Clock, PartyPopper,
   AlertCircle, MoreVertical, Globe, Users, DollarSign, 
-  ListChecks, Store, Timer, Target, TrendingUp
+  ListChecks, Store, Timer, Target, TrendingUp, ClipboardList
 } from "lucide-react";
 import { toArabicNumber, formatTaskCountArabic } from "@/lib/arabicNumbers";
 import {
@@ -247,6 +247,22 @@ export default function ClientDashboard() {
                   <Store className="w-6 h-6 text-indigo-600" />
                 </div>
                 <p className="text-xs font-medium text-gray-700">الموردين</p>
+              </button>
+
+              {/* مهامي المسندة */}
+              <button onClick={() => navigate('/mahfal/my-tasks')} className="bg-white rounded-xl p-4 shadow-sm hover:shadow-md transition-all group relative">
+                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-teal-100 to-cyan-100 flex items-center justify-center mx-auto mb-2 group-hover:scale-110 transition-transform">
+                  <ClipboardList className="w-6 h-6 text-teal-600" />
+                </div>
+                <p className="text-xs font-medium text-gray-700">مهامي</p>
+              </button>
+
+              {/* فريق التنظيم */}
+              <button onClick={() => navigate(`/mahfal/events/${(upcomingEvents[0] || events[0])?.id}/members`)} className="bg-white rounded-xl p-4 shadow-sm hover:shadow-md transition-all group">
+                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-violet-100 to-purple-100 flex items-center justify-center mx-auto mb-2 group-hover:scale-110 transition-transform">
+                  <Users className="w-6 h-6 text-violet-600" />
+                </div>
+                <p className="text-xs font-medium text-gray-700">فريق التنظيم</p>
               </button>
             </div>
           </div>

@@ -1113,11 +1113,27 @@ export const eventMembers = mysqlTable("event_members", {
 export const taskAssignments = mysqlTable("task_assignments", {
   id: int("id").primaryKey().autoincrement(),
   taskId: int("task_id").notNull(),
-  memberId: int("member_id").notNull(),
-  assignedBy: int("assigned_by").notNull(),
+  eventId: int("event_id").notNull(), // المناسبة
+  assignedToUserId: int("assigned_to_user_id").notNull(), // المستخدم المسند إليه (بالـ userId)
+  memberId: int("member_id"), // عضو الفريق (اختياري - للتوافق)
+  assignedBy: int("assigned_by").notNull(), // من قام بالإسناد
+  
+  // إسناد جزئي
+  isPartial: boolean("is_partial").default(false), // هل الإسناد لجزء من المهمة فقط؟
+  partialDescription: text("partial_description"), // وصف الجزء المسند
+  partialPercentage: int("partial_percentage"), // نسبة الجزء (0-100)
+  
+  // حالة الإسناد
+  status: varchar("status", { length: 50 }).default("pending"), // pending, accepted, in_progress, completed, declined
+  completedAt: timestamp("completed_at"),
+  
+  declineReason: text("decline_reason"), // سبب الرفض
   assignedAt: timestamp("assigned_at").defaultNow(),
   notes: text("notes"),
 });
+
+export type TaskAssignment = typeof taskAssignments.$inferSelect;
+export type InsertTaskAssignment = typeof taskAssignments.$inferInsert;
 
 // مرفقات المهام
 export const taskAttachments = mysqlTable("task_attachments", {

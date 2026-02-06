@@ -1,0 +1,1 @@
+ALTER TABLE `task_assignments` ADD `decline_reason` text;

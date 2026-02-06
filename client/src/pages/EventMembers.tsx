@@ -68,7 +68,8 @@ export default function EventMembers() {
   const assignTaskMutation = trpc.events.assignTaskToMember.useMutation({
     onSuccess: () => {
       utils.events.getEventMembers.invalidate({ eventId });
-      toast({ title: "تم إسناد المهمة بنجاح" });
+      utils.events.getEventTasksWithAssignees.invalidate({ eventId });
+      toast({ title: "تم إسناد المهمة بنجاح وإرسال إشعار للعضو" });
       setShowAssignDialog(false);
     },
   });
@@ -76,6 +77,7 @@ export default function EventMembers() {
   const unassignTaskMutation = trpc.events.unassignTask.useMutation({
     onSuccess: () => {
       utils.events.getEventMembers.invalidate({ eventId });
+      utils.events.getEventTasksWithAssignees.invalidate({ eventId });
       toast({ title: "تم إلغاء الإسناد" });
     },
   });
@@ -257,25 +259,52 @@ export default function EventMembers() {
                             المهام المسندة ({member.assignedTasks.length})
                           </p>
                           <div className="flex flex-wrap gap-2">
-                            {member.assignedTasks.map((task: any) => (
-                              <div key={task.id} className="flex items-center gap-1.5 bg-muted/50 rounded-lg px-3 py-1.5 text-sm">
-                                {task.taskStatus === "completed" ? (
-                                  <CheckCircle2 className="h-3.5 w-3.5 text-green-600" />
-                                ) : task.taskStatus === "in_progress" ? (
-                                  <Clock className="h-3.5 w-3.5 text-blue-600" />
-                                ) : (
-                                  <AlertCircle className="h-3.5 w-3.5 text-amber-600" />
-                                )}
-                                <span>{task.taskName}</span>
-                                <button
-                                  onClick={() => unassignTaskMutation.mutate({ assignmentId: task.id })}
-                                  className="text-red-400 hover:text-red-600 mr-1"
-                                  title="إلغاء الإسناد"
-                                >
-                                  ×
-                                </button>
-                              </div>
-                            ))}
+                            {member.assignedTasks.map((task: any) => {
+                              const assignStatusColors: Record<string, string> = {
+                                pending: "border-amber-200 bg-amber-50",
+                                accepted: "border-blue-200 bg-blue-50",
+                                in_progress: "border-indigo-200 bg-indigo-50",
+                                completed: "border-green-200 bg-green-50",
+                                declined: "border-red-200 bg-red-50",
+                              };
+                              const assignStatusLabels: Record<string, string> = {
+                                pending: "بانتظار القبول",
+                                accepted: "مقبولة",
+                                in_progress: "قيد التنفيذ",
+                                completed: "مكتملة",
+                                declined: "مرفوضة",
+                              };
+                              const aStatus = task.assignmentStatus || task.taskStatus || "pending";
+                              return (
+                                <div key={task.id} className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm border ${assignStatusColors[aStatus] || "bg-muted/50"}`}>
+                                  {aStatus === "completed" ? (
+                                    <CheckCircle2 className="h-3.5 w-3.5 text-green-600" />
+                                  ) : aStatus === "in_progress" ? (
+                                    <Clock className="h-3.5 w-3.5 text-indigo-600" />
+                                  ) : aStatus === "declined" ? (
+                                    <AlertCircle className="h-3.5 w-3.5 text-red-600" />
+                                  ) : aStatus === "accepted" ? (
+                                    <CheckCircle2 className="h-3.5 w-3.5 text-blue-600" />
+                                  ) : (
+                                    <Clock className="h-3.5 w-3.5 text-amber-600" />
+                                  )}
+                                  <span>{task.taskName}</span>
+                                  <Badge variant="outline" className="text-[10px] px-1.5 py-0">
+                                    {assignStatusLabels[aStatus] || aStatus}
+                                  </Badge>
+                                  {task.isPartial && (
+                                    <span className="text-[10px] text-indigo-600">جزئي {task.partialPercentage || 0}%</span>
+                                  )}
+                                  <button
+                                    onClick={() => unassignTaskMutation.mutate({ assignmentId: task.id })}
+                                    className="text-red-400 hover:text-red-600 mr-1"
+                                    title="إلغاء الإسناد"
+                                  >
+                                    ×
+                                  </button>
+                                </div>
+                              );
+                            })}
                           </div>
                         </div>
                       )}
@@ -371,9 +400,12 @@ export default function EventMembers() {
                   disabled={!selectedTaskId || !selectedMemberId || assignTaskMutation.isPending}
                   onClick={() => {
                     if (selectedMemberId && selectedTaskId) {
+                      const member = members?.find(m => m.id === selectedMemberId);
                       assignTaskMutation.mutate({
                         taskId: Number(selectedTaskId),
+                        eventId,
                         memberId: selectedMemberId,
+                        assignedToUserId: member?.userId || 0,
                       });
                     }
                   }}

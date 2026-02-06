@@ -512,7 +512,12 @@ export const tasksRouter = router({
   assignTask: protectedProcedure
     .input(z.object({
       taskId: z.number(),
-      memberId: z.number(),
+      eventId: z.number(),
+      memberId: z.number().optional(),
+      assignedToUserId: z.number(),
+      isPartial: z.boolean().optional(),
+      partialDescription: z.string().optional(),
+      partialPercentage: z.number().optional(),
       notes: z.string().optional(),
     }))
     .mutation(async ({ ctx, input }) => {
@@ -521,9 +526,15 @@ export const tasksRouter = router({
       
       const [result] = await db.insert(taskAssignments).values({
         taskId: input.taskId,
+        eventId: input.eventId,
+        assignedToUserId: input.assignedToUserId,
         memberId: input.memberId,
         assignedBy: ctx.user.id,
+        isPartial: input.isPartial || false,
+        partialDescription: input.partialDescription,
+        partialPercentage: input.partialPercentage,
         notes: input.notes,
+        status: "pending",
       });
       
       return { id: result.insertId, message: "تم إسناد المهمة بنجاح" };

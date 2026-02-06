@@ -3,7 +3,8 @@ import { publicProcedure, protectedProcedure, router } from "./_core/trpc";
 import { getDb } from "./db";
 import { 
   clientEvents, clientTasks, facilities, services, bookings, users,
-  eventGuests, eventTimeline, eventWebsites, eventMembers, taskAssignments, eventRsvp
+  eventGuests, eventTimeline, eventWebsites, eventMembers, taskAssignments, eventRsvp,
+  notifications
 } from "../drizzle/schema";
 import { eq, and, desc, gte, lte, or, inArray, sql } from "drizzle-orm";
 import { TRPCError } from "@trpc/server";
@@ -1037,23 +1038,59 @@ export const eventsRouter = router({
       return { success: true };
     }),
 
+  // ====================
+  // نظام المهام المشتركة - إسناد كامل أو جزئي بالـ userId
+  // ====================
+
   assignTaskToMember: protectedProcedure
     .input(z.object({
       taskId: z.number(),
-      memberId: z.number(),
+      eventId: z.number(),
+      assignedToUserId: z.number(), // الإسناد بالـ userId مباشرة
+      memberId: z.number().optional(), // عضو الفريق (اختياري)
+      isPartial: z.boolean().default(false),
+      partialDescription: z.string().optional(),
+      partialPercentage: z.number().min(1).max(100).optional(),
       notes: z.string().optional(),
     }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
 
+      // التحقق من وجود المهمة
+      const [task] = await db.select().from(clientTasks).where(eq(clientTasks.id, input.taskId)).limit(1);
+      if (!task) throw new TRPCError({ code: "NOT_FOUND", message: "المهمة غير موجودة" });
+
+      // التحقق من وجود المستخدم المسند إليه
+      const [assignedUser] = await db.select({ id: users.id, name: users.name }).from(users).where(eq(users.id, input.assignedToUserId)).limit(1);
+      if (!assignedUser) throw new TRPCError({ code: "NOT_FOUND", message: "المستخدم غير موجود" });
+
+      // إنشاء الإسناد
       const result = await db.insert(taskAssignments).values({
         taskId: input.taskId,
-        memberId: input.memberId,
+        eventId: input.eventId,
+        assignedToUserId: input.assignedToUserId,
+        memberId: input.memberId || null,
         assignedBy: ctx.user.id,
+        isPartial: input.isPartial,
+        partialDescription: input.isPartial ? (input.partialDescription || null) : null,
+        partialPercentage: input.isPartial ? (input.partialPercentage || null) : null,
+        status: "pending",
         assignedAt: new Date(),
         notes: input.notes || null,
       }).$returningId();
+
+      // إرسال إشعار للعضو المسند إليه
+      const [event] = await db.select({ name: clientEvents.name }).from(clientEvents).where(eq(clientEvents.id, input.eventId)).limit(1);
+      await db.insert(notifications).values({
+        userId: input.assignedToUserId,
+        title: "مهمة جديدة مسندة إليك",
+        message: `تم إسناد ${input.isPartial ? 'جزء من ' : ''}المهمة "${task.name}" إليك في مناسبة "${event?.name || 'غير محدد'}"${input.isPartial && input.partialDescription ? ` - ${input.partialDescription}` : ''}`,
+        type: "system",
+        priority: "high",
+        isRead: false,
+        createdAt: new Date(),
+      });
 
       return { success: true, id: result[0].id };
     }),
@@ -1064,9 +1101,260 @@ export const eventsRouter = router({
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
 
+      // جلب بيانات الإسناد قبل الحذف لإرسال إشعار
+      const [assignment] = await db.select().from(taskAssignments).where(eq(taskAssignments.id, input.assignmentId)).limit(1);
+      if (assignment) {
+        const [task] = await db.select({ name: clientTasks.name }).from(clientTasks).where(eq(clientTasks.id, assignment.taskId)).limit(1);
+        await db.insert(notifications).values({
+          userId: assignment.assignedToUserId,
+          title: "تم إلغاء إسناد مهمة",
+          message: `تم إلغاء إسنادك من المهمة "${task?.name || 'غير محدد'}"`,
+          type: "system",
+          priority: "medium",
+          isRead: false,
+          createdAt: new Date(),
+        });
+      }
+
       await db.delete(taskAssignments).where(eq(taskAssignments.id, input.assignmentId));
 
       return { success: true };
+    }),
+
+  // قبول المهمة المسندة
+  acceptAssignment: protectedProcedure
+    .input(z.object({ assignmentId: z.number() }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
+
+      const [assignment] = await db.select().from(taskAssignments).where(
+        and(eq(taskAssignments.id, input.assignmentId), eq(taskAssignments.assignedToUserId, ctx.user.id))
+      ).limit(1);
+      if (!assignment) throw new TRPCError({ code: "NOT_FOUND", message: "الإسناد غير موجود" });
+      if (assignment.status !== "pending") throw new TRPCError({ code: "BAD_REQUEST", message: "لا يمكن قبول هذا الإسناد" });
+
+      await db.update(taskAssignments).set({ status: "accepted" }).where(eq(taskAssignments.id, input.assignmentId));
+
+      // إشعار صاحب المناسبة
+      const [task] = await db.select({ name: clientTasks.name }).from(clientTasks).where(eq(clientTasks.id, assignment.taskId)).limit(1);
+      await db.insert(notifications).values({
+        userId: assignment.assignedBy,
+        title: "تم قبول المهمة",
+        message: `قبل ${ctx.user.name || 'عضو'} المهمة "${task?.name || 'غير محدد'}"`,
+        type: "system",
+        priority: "medium",
+        isRead: false,
+        createdAt: new Date(),
+      });
+
+      return { success: true };
+    }),
+
+  // رفض المهمة المسندة
+  declineAssignment: protectedProcedure
+    .input(z.object({
+      assignmentId: z.number(),
+      reason: z.string().optional(),
+    }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
+
+      const [assignment] = await db.select().from(taskAssignments).where(
+        and(eq(taskAssignments.id, input.assignmentId), eq(taskAssignments.assignedToUserId, ctx.user.id))
+      ).limit(1);
+      if (!assignment) throw new TRPCError({ code: "NOT_FOUND", message: "الإسناد غير موجود" });
+      if (assignment.status !== "pending") throw new TRPCError({ code: "BAD_REQUEST", message: "لا يمكن رفض هذا الإسناد" });
+
+      await db.update(taskAssignments).set({
+        status: "declined",
+        declineReason: input.reason || null,
+      }).where(eq(taskAssignments.id, input.assignmentId));
+
+      // إشعار صاحب المناسبة
+      const [task] = await db.select({ name: clientTasks.name }).from(clientTasks).where(eq(clientTasks.id, assignment.taskId)).limit(1);
+      await db.insert(notifications).values({
+        userId: assignment.assignedBy,
+        title: "تم رفض المهمة",
+        message: `رفض ${ctx.user.name || 'عضو'} المهمة "${task?.name || 'غير محدد'}"${input.reason ? ` - السبب: ${input.reason}` : ''}`,
+        type: "system",
+        priority: "high",
+        isRead: false,
+        createdAt: new Date(),
+      });
+
+      return { success: true };
+    }),
+
+  // تحديث حالة الإسناد (من العضو المسند إليه)
+  updateAssignmentStatus: protectedProcedure
+    .input(z.object({
+      assignmentId: z.number(),
+      status: z.enum(["in_progress", "completed"]),
+    }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
+
+      const [assignment] = await db.select().from(taskAssignments).where(
+        and(eq(taskAssignments.id, input.assignmentId), eq(taskAssignments.assignedToUserId, ctx.user.id))
+      ).limit(1);
+      if (!assignment) throw new TRPCError({ code: "NOT_FOUND", message: "الإسناد غير موجود" });
+      if (assignment.status === "declined" || assignment.status === "pending") {
+        throw new TRPCError({ code: "BAD_REQUEST", message: "يجب قبول المهمة أولاً" });
+      }
+
+      await db.update(taskAssignments).set({
+        status: input.status,
+        completedAt: input.status === "completed" ? new Date() : null,
+      }).where(eq(taskAssignments.id, input.assignmentId));
+
+      // إشعار صاحب المناسبة
+      const [task] = await db.select({ name: clientTasks.name }).from(clientTasks).where(eq(clientTasks.id, assignment.taskId)).limit(1);
+      const statusLabel = input.status === "completed" ? "مكتملة" : "قيد التنفيذ";
+      await db.insert(notifications).values({
+        userId: assignment.assignedBy,
+        title: `تحديث مهمة: ${statusLabel}`,
+        message: `حدّث ${ctx.user.name || 'عضو'} حالة المهمة "${task?.name || 'غير محدد'}" إلى ${statusLabel}`,
+        type: "system",
+        priority: input.status === "completed" ? "high" : "medium",
+        isRead: false,
+        createdAt: new Date(),
+      });
+
+      return { success: true };
+    }),
+
+  // جلب المهام المسندة للمستخدم الحالي (من جميع المناسبات)
+  getMyAssignedTasks: protectedProcedure
+    .query(async ({ ctx }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
+
+      const assignments = await db.select({
+        id: taskAssignments.id,
+        taskId: taskAssignments.taskId,
+        eventId: taskAssignments.eventId,
+        isPartial: taskAssignments.isPartial,
+        partialDescription: taskAssignments.partialDescription,
+        partialPercentage: taskAssignments.partialPercentage,
+        status: taskAssignments.status,
+        completedAt: taskAssignments.completedAt,
+        assignedAt: taskAssignments.assignedAt,
+        notes: taskAssignments.notes,
+        assignedBy: taskAssignments.assignedBy,
+        // بيانات المهمة
+        taskName: clientTasks.name,
+        taskDescription: clientTasks.description,
+        taskStatus: clientTasks.status,
+        taskPriority: clientTasks.priority,
+        taskCategory: clientTasks.category,
+        taskDueDate: clientTasks.dueDate,
+        // بيانات المناسبة
+        eventName: clientEvents.name,
+        eventDate: clientEvents.eventDate,
+      })
+      .from(taskAssignments)
+      .leftJoin(clientTasks, eq(taskAssignments.taskId, clientTasks.id))
+      .leftJoin(clientEvents, eq(taskAssignments.eventId, clientEvents.id))
+      .where(eq(taskAssignments.assignedToUserId, ctx.user.id))
+      .orderBy(desc(taskAssignments.assignedAt));
+
+      // إحصائيات
+      const stats = {
+        total: assignments.length,
+        pending: assignments.filter(a => a.status === 'pending').length,
+        accepted: assignments.filter(a => a.status === 'accepted').length,
+        inProgress: assignments.filter(a => a.status === 'in_progress').length,
+        completed: assignments.filter(a => a.status === 'completed').length,
+        declined: assignments.filter(a => a.status === 'declined').length,
+      };
+
+      return { assignments, stats };
+    }),
+
+  // عدد المهام المعلقة للـ badge
+  getMyAssignedTasksCount: protectedProcedure
+    .query(async ({ ctx }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
+
+      const [result] = await db.select({ count: sql<number>`COUNT(*)` })
+        .from(taskAssignments)
+        .where(and(
+          eq(taskAssignments.assignedToUserId, ctx.user.id),
+          inArray(taskAssignments.status, ["pending", "accepted", "in_progress"])
+        ));
+
+      return { count: result?.count || 0 };
+    }),
+
+  // جلب مهام المناسبة مع أسماء الأعضاء المسندين
+  getEventTasksWithAssignees: protectedProcedure
+    .input(z.object({ eventId: z.number() }))
+    .query(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
+
+      // جلب المهام
+      const tasks = await db.select().from(clientTasks)
+        .where(eq(clientTasks.eventId, input.eventId))
+        .orderBy(clientTasks.sortOrder, clientTasks.createdAt);
+
+      // جلب جميع الإسنادات لهذه المناسبة
+      const allAssignments = await db.select({
+        id: taskAssignments.id,
+        taskId: taskAssignments.taskId,
+        assignedToUserId: taskAssignments.assignedToUserId,
+        isPartial: taskAssignments.isPartial,
+        partialDescription: taskAssignments.partialDescription,
+        partialPercentage: taskAssignments.partialPercentage,
+        status: taskAssignments.status,
+        completedAt: taskAssignments.completedAt,
+        assignedAt: taskAssignments.assignedAt,
+        notes: taskAssignments.notes,
+        declineReason: taskAssignments.declineReason,
+        // اسم العضو
+        assigneeName: users.name,
+        assigneeAvatar: users.avatar,
+      })
+      .from(taskAssignments)
+      .leftJoin(users, eq(taskAssignments.assignedToUserId, users.id))
+      .where(eq(taskAssignments.eventId, input.eventId));
+
+      // جلب أعضاء الفريق للـ dropdown
+      const members = await db.select({
+        id: eventMembers.id,
+        userId: eventMembers.userId,
+        invitedName: eventMembers.invitedName,
+        role: eventMembers.role,
+        status: eventMembers.status,
+      }).from(eventMembers)
+        .where(eq(eventMembers.eventId, input.eventId));
+
+      // جلب أسماء المستخدمين المرتبطين بالأعضاء
+      const memberUserIds = members.filter(m => m.userId).map(m => m.userId!);
+      let memberUsers: { id: number; name: string | null }[] = [];
+      if (memberUserIds.length > 0) {
+        memberUsers = await db.select({ id: users.id, name: users.name })
+          .from(users)
+          .where(inArray(users.id, memberUserIds));
+      }
+
+      const membersWithNames = members.map(m => ({
+        ...m,
+        userName: m.userId ? memberUsers.find(u => u.id === m.userId)?.name : null,
+        displayName: m.invitedName || (m.userId ? memberUsers.find(u => u.id === m.userId)?.name : null) || 'عضو',
+      }));
+
+      return {
+        tasks: tasks.map(task => ({
+          ...task,
+          assignments: allAssignments.filter(a => a.taskId === task.id),
+        })),
+        members: membersWithNames,
+      };
     }),
 
   // ====================
