@@ -1,11 +1,17 @@
-import { useState } from "react";
+/**
+ * صفحة عروض السوق — تصميم متوافق مع هوية السوق الموحدة
+ * المبدأ: عدالة كاملة — بدون توصيات لأحد
+ */
+import { useState, useMemo } from "react";
+import { Link } from "wouter";
 import { trpc } from "@/lib/trpc";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { 
-  Star, MapPin, Users, Clock, Filter, 
-  ArrowUpDown, Eye, TrendingUp, TrendingDown, Minus
+import { Input } from "@/components/ui/input";
+import {
+  Star, MapPin, Users, Clock, Search,
+  ArrowUpDown, Eye, Package, SlidersHorizontal, X, ArrowLeft
 } from "lucide-react";
 import {
   Select,
@@ -15,295 +21,338 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
-/**
- * صفحة عرض العروض المحايدة
- * 
- * المبدأ الأساسي: عدالة كاملة - بدون توصيات لأحد
- * - جميع البطاقات بنفس الحجم والتصميم
- * - بدون أي تمييز أو ترتيب تفضيلي
- * - المستخدم يختار طريقة الترتيب
- * - ملاحظات محايدة فقط عن السعر والميزانية
- */
+/* ═══ ألوان السوق ═══ */
+const S = {
+  primary: "oklch(0.42 0.25 295)",
+  dark: "oklch(0.35 0.25 295)",
+  darker: "oklch(0.28 0.20 290)",
+  light: "oklch(0.55 0.20 295)",
+  lighter: "oklch(0.68 0.14 295)",
+  bg: "oklch(0.98 0.005 290)",
+};
+
 export default function MarketplaceOffers() {
-  const [category, setCategory] = useState<string>("");
-  const [eventType, setEventType] = useState<string>("");
-  const [sortBy, setSortBy] = useState<'price_asc' | 'price_desc' | 'rating_desc' | 'reviews_desc' | 'newest'>('newest');
+  const [category, setCategory] = useState<string>("all");
+  const [eventType, setEventType] = useState<string>("all");
+  const [sortBy, setSortBy] = useState<"price_asc" | "price_desc" | "rating_desc" | "reviews_desc" | "newest">("newest");
   const [minPrice, setMinPrice] = useState<number | undefined>();
   const [maxPrice, setMaxPrice] = useState<number | undefined>();
+  const [searchQuery, setSearchQuery] = useState("");
+  const [showFilters, setShowFilters] = useState(false);
 
   const { data: offers, isLoading } = trpc.serviceOffers.getOffers.useQuery({
-    category: category || undefined,
-    eventType: eventType || undefined,
+    category: category === "all" ? undefined : category,
+    eventType: eventType === "all" ? undefined : eventType,
     sortBy,
     minPrice,
     maxPrice,
     isActive: true,
   });
 
+  const filteredOffers = useMemo(() => {
+    if (!offers || !searchQuery.trim()) return offers;
+    const q = searchQuery.toLowerCase();
+    return offers.filter((o: any) =>
+      o.title?.toLowerCase().includes(q) ||
+      o.description?.toLowerCase().includes(q) ||
+      o.location?.toLowerCase().includes(q)
+    );
+  }, [offers, searchQuery]);
+
+  const activeFiltersCount = [
+    category !== "all" ? 1 : 0,
+    eventType !== "all" ? 1 : 0,
+    minPrice ? 1 : 0,
+    maxPrice ? 1 : 0,
+  ].reduce((a, b) => a + b, 0);
+
+  const clearFilters = () => {
+    setCategory("all");
+    setEventType("all");
+    setMinPrice(undefined);
+    setMaxPrice(undefined);
+    setSearchQuery("");
+  };
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
-      {/* Header */}
-      <div className="border-b border-purple-500/20 bg-slate-900/50 backdrop-blur-md">
-        <div className="container mx-auto px-4 py-6">
-          <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-purple-400">
-                سوق محفل
-              </h1>
-              <p className="text-slate-400 mt-1">
-                اكتشف أفضل العروض لمناسبتك - عرض محايد وعادل للجميع
-              </p>
-            </div>
-            <div className="flex items-center gap-2 text-sm text-slate-400">
-              <Eye className="w-4 h-4" />
-              <span>{offers?.length || 0} عرض متاح</span>
+    <div className="min-h-screen bg-background">
+      {/* Hero Section */}
+      <div
+        className="relative overflow-hidden text-white"
+        style={{ background: `linear-gradient(135deg, ${S.darker}, ${S.dark}, ${S.primary})` }}
+      >
+        <div className="absolute inset-0 opacity-10">
+          <div className="absolute top-10 left-10 w-64 h-64 rounded-full blur-[100px]" style={{ background: S.light }} />
+          <div className="absolute bottom-10 right-10 w-48 h-48 rounded-full blur-[80px]" style={{ background: S.lighter }} />
+        </div>
+        <div className="relative container py-10 md:py-14">
+          <Link href="/souq" className="inline-flex items-center gap-2 opacity-70 hover:opacity-100 transition-opacity mb-4 text-sm">
+            <ArrowLeft className="w-4 h-4" />
+            العودة للسوق
+          </Link>
+          <h1 className="text-3xl md:text-4xl font-bold mb-2">عروض السوق</h1>
+          <p className="opacity-70 max-w-xl">اكتشف أفضل العروض لمناسبتك — عرض محايد وعادل للجميع</p>
+
+          {/* Search */}
+          <div className="mt-6 max-w-xl">
+            <div className="relative">
+              <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 opacity-50" />
+              <Input
+                placeholder="ابحث في العروض..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="pr-10 bg-white/10 border-white/20 text-white placeholder:text-white/40 focus:border-white/50 h-12 text-base"
+              />
+              {searchQuery && (
+                <button onClick={() => setSearchQuery("")} className="absolute left-3 top-1/2 -translate-y-1/2 opacity-60 hover:opacity-100">
+                  <X className="w-4 h-4" />
+                </button>
+              )}
             </div>
           </div>
         </div>
       </div>
 
-      <div className="container mx-auto px-4 py-8">
-        {/* Filters & Sort */}
-        <Card className="bg-slate-800/50 border-purple-500/20 backdrop-blur-sm p-6 mb-8">
-          <div className="flex items-center gap-2 mb-4">
-            <Filter className="w-5 h-5 text-purple-400" />
-            <h2 className="text-lg font-semibold text-white">الفلاتر والترتيب</h2>
+      <div className="container py-8">
+        {/* Toolbar */}
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+          <div className="flex items-center gap-3">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setShowFilters(!showFilters)}
+              className="gap-2"
+            >
+              <SlidersHorizontal className="w-4 h-4" />
+              الفلاتر
+              {activeFiltersCount > 0 && (
+                <Badge
+                  className="text-white text-xs px-1.5 py-0 min-w-[20px] h-5"
+                  style={{ background: S.primary }}
+                >
+                  {activeFiltersCount}
+                </Badge>
+              )}
+            </Button>
+            {activeFiltersCount > 0 && (
+              <Button variant="ghost" size="sm" onClick={clearFilters} className="text-muted-foreground text-xs gap-1">
+                <X className="w-3 h-3" /> مسح الكل
+              </Button>
+            )}
+            <span className="text-sm text-muted-foreground">
+              <Eye className="w-4 h-4 inline ml-1" />
+              {filteredOffers?.length || 0} عرض
+            </span>
           </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-            {/* Category Filter */}
-            <div>
-              <label className="text-sm text-slate-400 mb-2 block">الفئة</label>
-              <Select value={category} onValueChange={setCategory}>
-                <SelectTrigger className="bg-slate-700/50 border-purple-500/30 text-white">
-                  <SelectValue placeholder="جميع الفئات" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="">جميع الفئات</SelectItem>
-                  <SelectItem value="venue">قاعات وأماكن</SelectItem>
-                  <SelectItem value="catering">تموين وضيافة</SelectItem>
-                  <SelectItem value="decoration">تزيين وديكور</SelectItem>
-                  <SelectItem value="photography">تصوير</SelectItem>
-                  <SelectItem value="entertainment">ترفيه</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
 
-            {/* Event Type Filter */}
-            <div>
-              <label className="text-sm text-slate-400 mb-2 block">نوع المناسبة</label>
-              <Select value={eventType} onValueChange={setEventType}>
-                <SelectTrigger className="bg-slate-700/50 border-purple-500/30 text-white">
-                  <SelectValue placeholder="جميع المناسبات" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="">جميع المناسبات</SelectItem>
-                  <SelectItem value="wedding">زفاف</SelectItem>
-                  <SelectItem value="birthday">عيد ميلاد</SelectItem>
-                  <SelectItem value="corporate">مؤسسي</SelectItem>
-                  <SelectItem value="graduation">تخرج</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
+          <Select value={sortBy} onValueChange={(v: any) => setSortBy(v)}>
+            <SelectTrigger className="w-[180px] h-9 text-sm">
+              <ArrowUpDown className="w-3.5 h-3.5 ml-2" />
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="newest">الأحدث</SelectItem>
+              <SelectItem value="price_asc">الأقل سعراً</SelectItem>
+              <SelectItem value="price_desc">الأعلى سعراً</SelectItem>
+              <SelectItem value="rating_desc">الأعلى تقييماً</SelectItem>
+              <SelectItem value="reviews_desc">الأكثر تقييمات</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
 
-            {/* Price Range */}
-            <div>
-              <label className="text-sm text-slate-400 mb-2 block">نطاق السعر</label>
-              <div className="flex gap-2">
-                <input
+        {/* Filters Panel */}
+        {showFilters && (
+          <Card className="p-5 mb-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div>
+                <label className="text-xs font-medium text-muted-foreground mb-1.5 block">الفئة</label>
+                <Select value={category} onValueChange={setCategory}>
+                  <SelectTrigger className="h-9 text-sm"><SelectValue placeholder="جميع الفئات" /></SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">جميع الفئات</SelectItem>
+                    <SelectItem value="venue">قاعات وأماكن</SelectItem>
+                    <SelectItem value="catering">تموين وضيافة</SelectItem>
+                    <SelectItem value="decoration">تزيين وديكور</SelectItem>
+                    <SelectItem value="photography">تصوير</SelectItem>
+                    <SelectItem value="entertainment">ترفيه</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+              <div>
+                <label className="text-xs font-medium text-muted-foreground mb-1.5 block">نوع المناسبة</label>
+                <Select value={eventType} onValueChange={setEventType}>
+                  <SelectTrigger className="h-9 text-sm"><SelectValue placeholder="جميع المناسبات" /></SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">جميع المناسبات</SelectItem>
+                    <SelectItem value="wedding">زفاف</SelectItem>
+                    <SelectItem value="birthday">عيد ميلاد</SelectItem>
+                    <SelectItem value="corporate">مؤسسي</SelectItem>
+                    <SelectItem value="graduation">تخرج</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+              <div>
+                <label className="text-xs font-medium text-muted-foreground mb-1.5 block">السعر من</label>
+                <Input
                   type="number"
-                  placeholder="من"
-                  className="w-full px-3 py-2 bg-slate-700/50 border border-purple-500/30 rounded-md text-white text-sm"
-                  value={minPrice || ''}
+                  placeholder="0"
+                  value={minPrice || ""}
                   onChange={(e) => setMinPrice(e.target.value ? Number(e.target.value) : undefined)}
+                  className="h-9 text-sm"
                 />
-                <input
+              </div>
+              <div>
+                <label className="text-xs font-medium text-muted-foreground mb-1.5 block">السعر إلى</label>
+                <Input
                   type="number"
-                  placeholder="إلى"
-                  className="w-full px-3 py-2 bg-slate-700/50 border border-purple-500/30 rounded-md text-white text-sm"
-                  value={maxPrice || ''}
+                  placeholder="بلا حد"
+                  value={maxPrice || ""}
                   onChange={(e) => setMaxPrice(e.target.value ? Number(e.target.value) : undefined)}
+                  className="h-9 text-sm"
                 />
               </div>
             </div>
-
-            {/* Sort By */}
-            <div>
-              <label className="text-sm text-slate-400 mb-2 block flex items-center gap-2">
-                <ArrowUpDown className="w-4 h-4" />
-                ترتيب حسب
-              </label>
-              <Select value={sortBy} onValueChange={(v: any) => setSortBy(v)}>
-                <SelectTrigger className="bg-slate-700/50 border-purple-500/30 text-white">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="newest">الأحدث</SelectItem>
-                  <SelectItem value="price_asc">الأقل سعراً</SelectItem>
-                  <SelectItem value="price_desc">الأعلى سعراً</SelectItem>
-                  <SelectItem value="rating_desc">الأعلى تقييماً</SelectItem>
-                  <SelectItem value="reviews_desc">الأكثر تقييمات</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-          </div>
-        </Card>
+          </Card>
+        )}
 
         {/* Offers Grid */}
         {isLoading ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {[1, 2, 3, 4, 5, 6].map((i) => (
-              <Card key={i} className="bg-slate-800/50 border-purple-500/20 p-6 animate-pulse">
-                <div className="h-48 bg-slate-700/50 rounded-lg mb-4"></div>
-                <div className="h-6 bg-slate-700/50 rounded mb-2"></div>
-                <div className="h-4 bg-slate-700/50 rounded w-3/4"></div>
+              <Card key={i} className="overflow-hidden animate-pulse">
+                <div className="h-48 bg-muted" />
+                <div className="p-4 space-y-3">
+                  <div className="h-5 bg-muted rounded w-3/4" />
+                  <div className="h-4 bg-muted rounded w-1/2" />
+                  <div className="h-8 bg-muted rounded w-1/3 mt-4" />
+                </div>
               </Card>
             ))}
           </div>
-        ) : offers && offers.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {offers.map((offer) => (
+        ) : filteredOffers && filteredOffers.length > 0 ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {filteredOffers.map((offer: any) => (
               <OfferCard key={offer.id} offer={offer} />
             ))}
           </div>
         ) : (
-          <Card className="bg-slate-800/50 border-purple-500/20 p-12 text-center">
-            <div className="text-slate-400 text-lg">
-              لا توجد عروض متاحة حالياً
-            </div>
-            <p className="text-slate-500 text-sm mt-2">
-              جرب تغيير الفلاتر أو العودة لاحقاً
-            </p>
-          </Card>
+          <div className="text-center py-20">
+            <Package className="w-16 h-16 text-muted-foreground/30 mx-auto mb-4" />
+            <h3 className="text-lg font-semibold text-foreground mb-1">لا توجد عروض</h3>
+            <p className="text-sm text-muted-foreground mb-4">جرب تغيير الفلاتر أو العودة لاحقاً</p>
+            {activeFiltersCount > 0 && (
+              <Button variant="outline" size="sm" onClick={clearFilters}>مسح الفلاتر</Button>
+            )}
+          </div>
         )}
       </div>
     </div>
   );
 }
 
-/**
- * بطاقة عرض محايدة
- * جميع البطاقات متساوية تماماً في الحجم والتصميم
- */
+/* ─── بطاقة عرض محايدة ─── */
 function OfferCard({ offer }: { offer: any }) {
-  const price = parseFloat(offer.price);
-  
-  // Budget status indicator (neutral, factual only)
-  const getBudgetIndicator = () => {
-    // This would be calculated based on user's budget if available
-    // For now, just show the price
-    return null;
-  };
+  const price = parseFloat(offer.price || "0");
 
   return (
-    <Card className="group bg-slate-800/50 border-purple-500/20 backdrop-blur-sm overflow-hidden hover:border-purple-400/40 transition-all duration-300">
-      {/* Image */}
-      <div className="relative h-48 bg-gradient-to-br from-purple-500/10 to-purple-500/10 overflow-hidden">
-        {offer.images && offer.images.length > 0 ? (
-          <img
-            src={offer.images[0]}
-            alt={offer.title}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-          />
-        ) : (
-          <div className="w-full h-full flex items-center justify-center">
-            <div className="text-6xl text-purple-400/20">🎉</div>
-          </div>
-        )}
-        
-        {/* Rating Badge */}
-        <div className="absolute top-3 right-3 bg-slate-900/90 backdrop-blur-sm px-3 py-1 rounded-full flex items-center gap-1">
-          <Star className="w-4 h-4 text-yellow-400 fill-yellow-400" />
-          <span className="text-white text-sm font-semibold">
-            {parseFloat(offer.averageRating).toFixed(1)}
-          </span>
-          <span className="text-slate-400 text-xs">
-            ({offer.totalReviews})
-          </span>
-        </div>
-      </div>
-
-      {/* Content */}
-      <div className="p-5">
-        {/* Title */}
-        <h3 className="text-lg font-bold text-white mb-2 line-clamp-2 group-hover:text-purple-400 transition-colors">
-          {offer.title}
-        </h3>
-
-        {/* Description */}
-        <p className="text-slate-400 text-sm mb-4 line-clamp-2">
-          {offer.description}
-        </p>
-
-        {/* Meta Info */}
-        <div className="space-y-2 mb-4">
-          {offer.location && (
-            <div className="flex items-center gap-2 text-sm text-slate-400">
-              <MapPin className="w-4 h-4 text-purple-400" />
-              <span>{offer.location}</span>
+    <Link href={`/souq/offer/${offer.id}`}>
+      <Card className="group overflow-hidden border-border/50 hover:shadow-lg transition-all duration-300 cursor-pointer h-full flex flex-col"
+        style={{ ["--hover-border" as any]: S.light }}
+      >
+        {/* Image */}
+        <div className="relative h-48 bg-muted overflow-hidden">
+          {offer.images && offer.images.length > 0 ? (
+            <img
+              src={offer.images[0]}
+              alt={offer.title}
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+          ) : (
+            <div className="w-full h-full flex items-center justify-center" style={{ background: `linear-gradient(135deg, ${S.bg}, oklch(0.95 0.01 295))` }}>
+              <Package className="w-12 h-12 opacity-30" style={{ color: S.primary }} />
             </div>
           )}
-          
-          {offer.capacity && (
-            <div className="flex items-center gap-2 text-sm text-slate-400">
-              <Users className="w-4 h-4 text-purple-400" />
-              <span>حتى {offer.capacity} شخص</span>
+
+          {/* Rating */}
+          {parseFloat(offer.averageRating) > 0 && (
+            <div className="absolute top-3 right-3 bg-black/70 backdrop-blur-sm px-2.5 py-1 rounded-full flex items-center gap-1">
+              <Star className="w-3.5 h-3.5 text-yellow-400 fill-yellow-400" />
+              <span className="text-white text-xs font-semibold">{parseFloat(offer.averageRating).toFixed(1)}</span>
+              <span className="text-white/60 text-[10px]">({offer.totalReviews})</span>
             </div>
           )}
-          
-          {offer.duration && (
-            <div className="flex items-center gap-2 text-sm text-slate-400">
-              <Clock className="w-4 h-4 text-purple-400" />
-              <span>{offer.duration}</span>
+
+          {/* Image count */}
+          {offer.images && offer.images.length > 1 && (
+            <div className="absolute bottom-3 left-3 bg-black/60 backdrop-blur-sm px-2 py-0.5 rounded text-[10px] text-white/80">
+              +{offer.images.length - 1} صور
             </div>
           )}
         </div>
 
-        {/* Price */}
-        <div className="flex items-center justify-between pt-4 border-t border-purple-500/20">
-          <div>
-            <div className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-purple-400">
-              {price.toLocaleString('ar-SA')} {offer.currency || 'ريال'}
-            </div>
-            {offer.viewCount > 0 && (
-              <div className="text-xs text-slate-500 mt-1">
-                {offer.viewCount} مشاهدة
+        {/* Content */}
+        <div className="p-4 flex flex-col flex-1">
+          <h3 className="font-bold text-foreground mb-1 line-clamp-2 transition-colors"
+            style={{ ["--tw-group-hover-color" as any]: S.primary }}
+          >
+            {offer.title}
+          </h3>
+          <p className="text-muted-foreground text-sm mb-3 line-clamp-2 flex-1">
+            {offer.description}
+          </p>
+
+          {/* Meta */}
+          <div className="space-y-1.5 mb-3">
+            {offer.location && (
+              <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                <MapPin className="w-3.5 h-3.5" style={{ color: S.primary }} />
+                <span className="truncate">{offer.location}</span>
+              </div>
+            )}
+            {offer.capacity && (
+              <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                <Users className="w-3.5 h-3.5" style={{ color: S.primary }} />
+                <span>حتى {offer.capacity} شخص</span>
+              </div>
+            )}
+            {offer.duration && (
+              <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                <Clock className="w-3.5 h-3.5" style={{ color: S.primary }} />
+                <span>{offer.duration}</span>
               </div>
             )}
           </div>
-          
-          <Button
-            className="bg-gradient-to-r from-purple-500 to-purple-500 hover:from-purple-600 hover:to-purple-600 text-white"
-          >
-            عرض التفاصيل
-          </Button>
-        </div>
 
-        {/* Features Preview */}
-        {offer.features && offer.features.length > 0 && (
-          <div className="mt-4 pt-4 border-t border-purple-500/20">
-            <div className="flex flex-wrap gap-2">
+          {/* Price + CTA */}
+          <div className="flex items-center justify-between pt-3 border-t border-border/50 mt-auto">
+            <div>
+              <span className="text-lg font-bold" style={{ color: S.dark }}>
+                {price.toLocaleString("ar-SA")}
+              </span>
+              <span className="text-xs text-muted-foreground mr-1">{offer.currency || "ريال"}</span>
+            </div>
+            <span className="text-xs font-medium group-hover:underline" style={{ color: S.primary }}>
+              عرض التفاصيل ←
+            </span>
+          </div>
+
+          {/* Features */}
+          {offer.features && offer.features.length > 0 && (
+            <div className="flex flex-wrap gap-1.5 mt-3 pt-3 border-t border-border/30">
               {offer.features.slice(0, 3).map((feature: string, idx: number) => (
-                <Badge
-                  key={idx}
-                  variant="outline"
-                  className="bg-purple-500/10 border-purple-500/30 text-purple-400 text-xs"
-                >
+                <Badge key={idx} variant="secondary" className="text-[10px] px-2 py-0">
                   {feature}
                 </Badge>
               ))}
               {offer.features.length > 3 && (
-                <Badge
-                  variant="outline"
-                  className="bg-slate-700/50 border-slate-600 text-slate-400 text-xs"
-                >
-                  +{offer.features.length - 3} المزيد
+                <Badge variant="outline" className="text-[10px] px-2 py-0">
+                  +{offer.features.length - 3}
                 </Badge>
               )}
             </div>
-          </div>
-        )}
-      </div>
-    </Card>
+          )}
+        </div>
+      </Card>
+    </Link>
   );
 }

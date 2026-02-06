@@ -1,64 +1,61 @@
+/**
+ * صفحة تفاصيل العرض — تصميم متوافق مع هوية السوق الموحدة
+ * بيانات حقيقية من API + معرض صور + حجز + عروض مشابهة
+ */
 import { useParams, Link, useLocation } from "wouter";
 import { trpc } from "@/lib/trpc";
-import { ArrowRight, Star, MapPin, Calendar, Tag, Share2, Heart, Phone, Mail, ExternalLink, Clock, TrendingUp, Award, Shield, CheckCircle2, XCircle, AlertCircle } from "lucide-react";
+import { useAuth } from "@/_core/hooks/useAuth";
+import { getLoginUrl } from "@/const";
+import {
+  ArrowRight, Star, MapPin, Calendar, Tag, Share2, Heart,
+  ExternalLink, Clock, Shield, CheckCircle2,
+  ChevronLeft, Package, Loader2, MessageSquare
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { toast } from "sonner";
 import { BookingDialog } from "@/components/BookingDialog";
+
+/* ═══ ألوان السوق ═══ */
+const S = {
+  primary: "oklch(0.42 0.25 295)",
+  dark: "oklch(0.35 0.25 295)",
+  darker: "oklch(0.28 0.20 290)",
+  light: "oklch(0.55 0.20 295)",
+  bg: "oklch(0.98 0.005 290)",
+};
 
 export default function OfferDetails() {
   const { id } = useParams<{ id: string }>();
   const [, setLocation] = useLocation();
+  const { user } = useAuth();
   const [selectedImage, setSelectedImage] = useState(0);
   const [isFavorite, setIsFavorite] = useState(false);
   const [isBookingDialogOpen, setIsBookingDialogOpen] = useState(false);
 
   const offerId = parseInt(id || "0");
-  const { data: offer, isLoading } = trpc.offers.getById.useQuery({ id: offerId });
+  const { data: offer, isLoading, error } = trpc.offers.getById.useQuery(
+    { id: offerId },
+    { enabled: offerId > 0 }
+  );
 
-  // Dummy data للصور (سيتم استبدالها بصور حقيقية من API)
-  const images = [
-    offer?.imageUrl || "https://images.unsplash.com/photo-1519167758481-83f29da8c6b6?w=800",
-    "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=800",
-    "https://images.unsplash.com/photo-1478146896981-b80fe463b330?w=800",
-    "https://images.unsplash.com/photo-1519741497674-611481863552?w=800",
-  ];
+  // عروض مشابهة
+  const { data: publicOffers } = trpc.offers.getPublicOffers.useQuery(
+    { limit: 4 },
+    { enabled: !!offer }
+  );
 
-  // Dummy data للمميزات
-  const features = [
-    { icon: CheckCircle2, text: "تكييف مركزي", available: true },
-    { icon: CheckCircle2, text: "إضاءة LED احترافية", available: true },
-    { icon: CheckCircle2, text: "نظام صوتي متطور", available: true },
-    { icon: CheckCircle2, text: "موقف سيارات واسع", available: true },
-    { icon: CheckCircle2, text: "خدمة ضيافة", available: true },
-    { icon: XCircle, text: "مسبح", available: false },
-  ];
-
-  // Dummy data للتقييمات
-  const reviews = [
-    { id: 1, name: "أحمد محمد", rating: 5, date: "منذ أسبوع", comment: "قاعة رائعة والخدمة ممتازة! ننصح بها بشدة" },
-    { id: 2, name: "فاطمة علي", rating: 4, date: "منذ أسبوعين", comment: "جيدة جداً، لكن الموقع بعيد قليلاً" },
-    { id: 3, name: "محمد خالد", rating: 5, date: "منذ 3 أسابيع", comment: "تجربة رائعة من البداية للنهاية" },
-  ];
-
-  // Dummy data للعروض المشابهة
-  const similarOffers = [
-    { id: 2, title: "قاعة الأنوار", price: 4500, image: "https://images.unsplash.com/photo-1519167758481-83f29da8c6b6?w=400", rating: 4.7 },
-    { id: 3, title: "قاعة الياسمين", price: 5500, image: "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=400", rating: 4.9 },
-    { id: 4, title: "قاعة الزهور", price: 4000, image: "https://images.unsplash.com/photo-1478146896981-b80fe463b330?w=400", rating: 4.6 },
-    { id: 5, title: "قاعة النخيل", price: 6000, image: "https://images.unsplash.com/photo-1519741497674-611481863552?w=400", rating: 4.8 },
-  ];
+  const similarOffers = useMemo(() => {
+    if (!publicOffers || !offer) return [];
+    return (publicOffers.offers || []).filter((o: any) => o.id !== offer.id).slice(0, 4);
+  }, [publicOffers, offer]);
 
   const handleShare = () => {
     if (navigator.share) {
-      navigator.share({
-        title: offer?.title,
-        text: offer?.description,
-        url: window.location.href,
-      });
+      navigator.share({ title: offer?.title, text: offer?.description, url: window.location.href });
     } else {
       navigator.clipboard.writeText(window.location.href);
       toast.success("تم نسخ الرابط!");
@@ -71,365 +68,369 @@ export default function OfferDetails() {
   };
 
   const handleBookNow = () => {
+    if (!user) {
+      toast.info("يرجى تسجيل الدخول أولاً للحجز");
+      window.location.href = getLoginUrl();
+      return;
+    }
     setIsBookingDialogOpen(true);
   };
 
+  /* ─── Loading ─── */
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-purple-50 via-white to-purple-50 flex items-center justify-center">
-        <div className="text-center">
-          <div className="w-16 h-16 border-4 border-purple-600 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
-          <p className="text-purple-900 font-medium">جاري التحميل...</p>
+      <div className="min-h-screen flex items-center justify-center bg-background">
+        <div className="text-center space-y-3">
+          <Loader2 className="w-8 h-8 animate-spin mx-auto" style={{ color: S.primary }} />
+          <p className="text-muted-foreground text-sm">جاري تحميل العرض...</p>
         </div>
       </div>
     );
   }
 
-  if (!offer) {
+  /* ─── Not Found ─── */
+  if (error || !offer) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-purple-50 via-white to-purple-50 flex items-center justify-center">
-        <Card className="max-w-md mx-auto text-center p-8">
-          <AlertCircle className="w-16 h-16 text-purple-600 mx-auto mb-4" />
-          <h2 className="text-2xl font-bold text-purple-900 mb-2">العرض غير موجود</h2>
-          <p className="text-purple-700 mb-6">عذراً، لم نتمكن من العثور على هذا العرض</p>
-          <Button onClick={() => setLocation("/souq")} className="bg-purple-600 hover:bg-purple-700">
+      <div className="min-h-screen flex items-center justify-center bg-background">
+        <Card className="max-w-md w-full mx-4 text-center p-8">
+          <Package className="w-16 h-16 mx-auto mb-4 text-muted-foreground/30" />
+          <h2 className="text-xl font-bold mb-2">العرض غير موجود</h2>
+          <p className="text-muted-foreground text-sm mb-6">ربما تم حذف هذا العرض أو انتهت صلاحيته</p>
+          <Button onClick={() => setLocation("/souq/offers")} style={{ background: S.primary }} className="text-white">
             <ArrowRight className="ml-2 h-4 w-4" />
-            العودة للسوق
+            تصفح العروض
           </Button>
         </Card>
       </div>
     );
   }
 
+  /* ─── Data ─── */
+  const images: string[] = [offer.imageUrl].filter(Boolean) as string[];
+  if (images.length === 0) images.push("");
+
+  const daysLeft = offer.daysUntilExpiry || 0;
+  const urgencyBadge = daysLeft <= 3
+    ? { text: `ينتهي خلال ${daysLeft} أيام`, color: "bg-red-500" }
+    : daysLeft <= 7
+    ? { text: `متبقي ${daysLeft} أيام`, color: "bg-orange-500" }
+    : null;
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-white to-purple-50">
-      {/* Header مع زر الرجوع */}
-      <div className="bg-white border-b border-purple-100 sticky top-0 z-40 shadow-sm">
-        <div className="container mx-auto px-4 py-3">
+    <div className="min-h-screen bg-background">
+      {/* Breadcrumb Bar */}
+      <div className="border-b bg-card">
+        <div className="container py-3">
           <div className="flex items-center justify-between">
-            <Button
-              variant="ghost"
-              onClick={() => setLocation("/souq")}
-              className="text-purple-900 hover:text-purple-700 hover:bg-purple-50"
-            >
-              <ArrowRight className="ml-2 h-5 w-5" />
-              العودة للسوق
-            </Button>
-            <div className="flex items-center gap-2">
-              <Button
-                variant="ghost"
-                size="icon"
-                onClick={handleShare}
-                className="text-purple-900 hover:text-purple-700 hover:bg-purple-50"
-              >
-                <Share2 className="h-5 w-5" />
+            <div className="flex items-center gap-2 text-sm text-muted-foreground">
+              <Link href="/souq" className="hover:text-foreground transition-colors">السوق</Link>
+              <ChevronLeft className="w-3.5 h-3.5" />
+              <Link href="/souq/offers" className="hover:text-foreground transition-colors">العروض</Link>
+              <ChevronLeft className="w-3.5 h-3.5" />
+              <span className="text-foreground font-medium truncate max-w-[200px]">{offer.title}</span>
+            </div>
+            <div className="flex items-center gap-1">
+              <Button variant="ghost" size="icon" onClick={handleShare} className="h-8 w-8">
+                <Share2 className="h-4 w-4" />
               </Button>
               <Button
                 variant="ghost"
                 size="icon"
                 onClick={handleFavorite}
-                className={`${isFavorite ? "text-red-500" : "text-purple-900"} hover:text-red-500 hover:bg-purple-50`}
+                className={`h-8 w-8 ${isFavorite ? "text-red-500" : ""}`}
               >
-                <Heart className={`h-5 w-5 ${isFavorite ? "fill-current" : ""}`} />
+                <Heart className={`h-4 w-4 ${isFavorite ? "fill-current" : ""}`} />
               </Button>
             </div>
           </div>
         </div>
       </div>
 
-      <div className="container mx-auto px-4 py-6 max-w-7xl">
+      <div className="container py-6 max-w-7xl">
         <div className="grid lg:grid-cols-3 gap-6">
-          {/* القسم الأيسر: معرض الصور والتفاصيل */}
+          {/* ═══ القسم الرئيسي ═══ */}
           <div className="lg:col-span-2 space-y-6">
             {/* معرض الصور */}
-            <Card className="overflow-hidden border-purple-100">
-              <div className="relative aspect-video bg-purple-100">
-                <img
-                  src={images[selectedImage]}
-                  alt={offer.title}
-                  className="w-full h-full object-cover"
-                />
-                {offer.urgencyColor && (
-                  <div className={`absolute top-4 right-4 px-4 py-2 rounded-full text-white font-bold shadow-lg ${
-                    offer.urgencyColor === 'red' ? 'bg-red-500' :
-                    offer.urgencyColor === 'orange' ? 'bg-orange-500' :
-                    offer.urgencyColor === 'yellow' ? 'bg-yellow-500' : 'bg-green-500'
-                  }`}>
-                    <Clock className="inline-block w-4 h-4 ml-1" />
-                    {offer.urgencyMessage}
+            <Card className="overflow-hidden">
+              <div className="relative aspect-[16/9] bg-muted">
+                {images[selectedImage] ? (
+                  <img
+                    src={images[selectedImage]}
+                    alt={offer.title}
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  <div className="w-full h-full flex items-center justify-center" style={{ background: `linear-gradient(135deg, ${S.bg}, oklch(0.95 0.01 295))` }}>
+                    <Package className="w-20 h-20 opacity-20" style={{ color: S.primary }} />
+                  </div>
+                )}
+
+                {/* Urgency Badge */}
+                {urgencyBadge && (
+                  <div className={`absolute top-4 right-4 ${urgencyBadge.color} text-white px-3 py-1.5 rounded-full text-sm font-semibold shadow-lg flex items-center gap-1.5`}>
+                    <Clock className="w-3.5 h-3.5" />
+                    {urgencyBadge.text}
+                  </div>
+                )}
+
+                {/* Discount Badge */}
+                {offer.discountPercent && offer.discountPercent > 0 && (
+                  <div className="absolute top-4 left-4 bg-green-500 text-white px-3 py-1.5 rounded-full text-sm font-bold shadow-lg">
+                    خصم {offer.discountPercent}%
                   </div>
                 )}
               </div>
-              <div className="p-4 bg-white">
-                <div className="grid grid-cols-4 gap-2">
+
+              {/* Thumbnails */}
+              {images.length > 1 && (
+                <div className="p-3 flex gap-2 overflow-x-auto">
                   {images.map((img, idx) => (
                     <button
                       key={idx}
                       onClick={() => setSelectedImage(idx)}
-                      className={`relative aspect-video rounded-lg overflow-hidden border-2 transition-all ${
-                        selectedImage === idx ? "border-purple-600 ring-2 ring-purple-200" : "border-purple-100 hover:border-purple-300"
+                      className={`relative w-20 h-14 rounded-lg overflow-hidden border-2 flex-shrink-0 transition-all ${
+                        selectedImage === idx
+                          ? "ring-1"
+                          : "border-border hover:border-muted-foreground/30"
                       }`}
+                      style={selectedImage === idx ? { borderColor: S.primary } : {}}
                     >
                       <img src={img} alt={`صورة ${idx + 1}`} className="w-full h-full object-cover" />
                     </button>
                   ))}
                 </div>
-              </div>
+              )}
             </Card>
 
-            {/* معلومات العرض */}
-            <Card className="border-purple-100">
-              <CardHeader className="bg-gradient-to-r from-purple-50 to-white border-b border-purple-100">
-                <div className="flex items-start justify-between">
+            {/* تفاصيل العرض */}
+            <Card>
+              <CardHeader className="pb-4">
+                <div className="flex items-start justify-between gap-4">
                   <div className="flex-1">
-                    <CardTitle className="text-2xl font-bold text-purple-900 mb-2">{offer.title}</CardTitle>
-                    <div className="flex items-center gap-4 text-sm">
-                      <div className="flex items-center gap-1 text-purple-700">
-                        <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
-                        <span className="font-bold">{offer.facilityRating || "4.8"}</span>
-                        <span className="text-purple-600">(120 تقييم)</span>
-                      </div>
+                    <CardTitle className="text-2xl font-bold mb-3">{offer.title}</CardTitle>
+                    <div className="flex flex-wrap items-center gap-3 text-sm">
+                      {offer.facilityRating && (
+                        <div className="flex items-center gap-1">
+                          <Star className="w-4 h-4 text-yellow-500 fill-yellow-500" />
+                          <span className="font-semibold">{Number(offer.facilityRating).toFixed(1)}</span>
+                        </div>
+                      )}
                       {offer.facilityIsVerified && (
-                        <Badge variant="outline" className="bg-green-50 text-green-700 border-green-200">
+                        <Badge variant="secondary" className="text-green-700 bg-green-50 border-green-200 text-xs">
                           <Shield className="w-3 h-3 ml-1" />
                           موثق
                         </Badge>
                       )}
-                      <div className="flex items-center gap-1 text-purple-600">
-                        <TrendingUp className="w-4 h-4" />
-                        <span>{(offer as any).viewCount || 0} مشاهدة</span>
-                      </div>
+                      <span className="text-muted-foreground flex items-center gap-1">
+                        <Calendar className="w-3.5 h-3.5" />
+                        صالح حتى {new Date(offer.validUntil).toLocaleDateString("ar-SA")}
+                      </span>
                     </div>
                   </div>
-                  {offer.discountPercent && offer.discountPercent > 0 && (
-                    <Badge className="bg-red-500 text-white text-lg px-3 py-1">
-                      <Tag className="w-4 h-4 ml-1" />
-                      خصم {offer.discountPercent}%
-                    </Badge>
-                  )}
                 </div>
               </CardHeader>
-              <CardContent className="p-6 space-y-6">
+
+              <CardContent className="space-y-6">
                 {/* الوصف */}
-                <div>
-                  <h3 className="text-lg font-bold text-purple-900 mb-3 flex items-center gap-2">
-                    <Award className="w-5 h-5 text-purple-600" />
-                    الوصف
-                  </h3>
-                  <p className="text-purple-800 leading-relaxed">
-                    {offer.description || "قاعة فاخرة مجهزة بأحدث التقنيات والمرافق لاستضافة مناسباتكم الخاصة. تتميز بتصميم عصري وأنيق يناسب جميع المناسبات من حفلات الزفاف إلى المؤتمرات والفعاليات الخاصة. نوفر خدمة متكاملة تشمل الإضاءة والصوتيات والضيافة لضمان نجاح مناسبتكم."}
-                  </p>
-                </div>
-
-                <Separator className="bg-purple-100" />
-
-                {/* المميزات */}
-                <div>
-                  <h3 className="text-lg font-bold text-purple-900 mb-3 flex items-center gap-2">
-                    <CheckCircle2 className="w-5 h-5 text-purple-600" />
-                    المميزات
-                  </h3>
-                  <div className="grid sm:grid-cols-2 gap-3">
-                    {features.map((feature, idx) => (
-                      <div
-                        key={idx}
-                        className={`flex items-center gap-2 p-3 rounded-lg border ${
-                          feature.available
-                            ? "bg-green-50 border-green-200 text-green-800"
-                            : "bg-gray-50 border-gray-200 text-gray-500"
-                        }`}
-                      >
-                        <feature.icon className="w-5 h-5 flex-shrink-0" />
-                        <span className="font-medium">{feature.text}</span>
-                      </div>
-                    ))}
+                {offer.description && (
+                  <div>
+                    <h3 className="text-base font-semibold mb-2">وصف العرض</h3>
+                    <p className="text-muted-foreground leading-relaxed whitespace-pre-line">{offer.description}</p>
                   </div>
-                </div>
+                )}
 
-                <Separator className="bg-purple-100" />
+                <Separator />
 
                 {/* الشروط والأحكام */}
-                <div>
-                  <h3 className="text-lg font-bold text-purple-900 mb-3 flex items-center gap-2">
-                    <AlertCircle className="w-5 h-5 text-purple-600" />
-                    الشروط والأحكام
-                  </h3>
-                  <div className="bg-purple-50 border border-purple-200 rounded-lg p-4 space-y-2">
-                    <p className="text-purple-800">
-                      {offer.terms || "• دفعة مقدمة 30% عند الحجز\n• الإلغاء قبل 7 أيام من الموعد\n• يمنع التدخين داخل القاعة\n• الالتزام بالمواعيد المحددة"}
-                    </p>
+                {offer.terms && (
+                  <div>
+                    <h3 className="text-base font-semibold mb-2 flex items-center gap-2">
+                      <CheckCircle2 className="w-4 h-4" style={{ color: S.primary }} />
+                      الشروط والأحكام
+                    </h3>
+                    <div className="rounded-lg p-4 text-sm leading-relaxed whitespace-pre-line border" style={{ background: `color-mix(in oklch, ${S.primary} 5%, transparent)` }}>
+                      {offer.terms}
+                    </div>
                   </div>
-                </div>
-
-                <Separator className="bg-purple-100" />
-
-                {/* التقييمات */}
-                <div>
-                  <h3 className="text-lg font-bold text-purple-900 mb-3 flex items-center gap-2">
-                    <Star className="w-5 h-5 text-purple-600" />
-                    التقييمات ({reviews.length})
-                  </h3>
-                  <div className="space-y-4">
-                    {reviews.map((review) => (
-                      <div key={review.id} className="bg-purple-50 border border-purple-200 rounded-lg p-4">
-                        <div className="flex items-start justify-between mb-2">
-                          <div>
-                            <p className="font-bold text-purple-900">{review.name}</p>
-                            <p className="text-sm text-purple-600">{review.date}</p>
-                          </div>
-                          <div className="flex items-center gap-1">
-                            {Array.from({ length: review.rating }).map((_, i) => (
-                              <Star key={i} className="w-4 h-4 fill-yellow-400 text-yellow-400" />
-                            ))}
-                          </div>
-                        </div>
-                        <p className="text-purple-800">{review.comment}</p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
+                )}
               </CardContent>
             </Card>
           </div>
 
-          {/* القسم الأيمن: معلومات الحجز والمورد */}
-          <div className="space-y-6">
+          {/* ═══ القسم الجانبي ═══ */}
+          <div className="space-y-5">
             {/* بطاقة السعر والحجز */}
-            <Card className="border-purple-200 sticky top-20">
-              <CardHeader className="bg-gradient-to-br from-purple-600 to-purple-700 text-white">
-                <div className="space-y-2">
-                  {offer.originalPrice && offer.originalPrice > offer.discountedPrice && (
-                    <p className="text-purple-200 line-through text-lg">
-                      {offer.originalPrice.toLocaleString()} ريال
+            <Card className="sticky top-4 overflow-hidden">
+              <div className="p-6 text-white" style={{ background: `linear-gradient(135deg, ${S.darker}, ${S.primary})` }}>
+                <div className="space-y-1">
+                  {offer.originalPrice && Number(offer.originalPrice) > Number(offer.discountedPrice) && (
+                    <p className="line-through opacity-60 text-lg">
+                      {Number(offer.originalPrice).toLocaleString("ar-SA")} ريال
                     </p>
                   )}
                   <div className="flex items-baseline gap-2">
-                    <span className="text-4xl font-bold">{offer.discountedPrice.toLocaleString()}</span>
-                    <span className="text-xl text-purple-200">ريال/اليوم</span>
+                    <span className="text-4xl font-bold">{Number(offer.discountedPrice).toLocaleString("ar-SA")}</span>
+                    <span className="text-lg opacity-70">ريال</span>
                   </div>
                   {offer.discountPercent && offer.discountPercent > 0 && (
-                    <p className="text-green-300 font-medium">
-                      وفر {((offer.originalPrice || 0) - offer.discountedPrice).toLocaleString()} ريال!
+                    <p className="text-green-300 text-sm font-medium">
+                      وفر {(Number(offer.originalPrice || 0) - Number(offer.discountedPrice)).toLocaleString("ar-SA")} ريال
                     </p>
                   )}
                 </div>
-              </CardHeader>
-              <CardContent className="p-6 space-y-4">
-                <div className="space-y-3 text-sm">
-                  <div className="flex items-center gap-2 text-purple-700">
-                    <Calendar className="w-4 h-4 text-purple-600" />
+              </div>
+
+              <CardContent className="p-5 space-y-4">
+                <div className="space-y-2.5 text-sm">
+                  <div className="flex items-center gap-2 text-muted-foreground">
+                    <Calendar className="w-4 h-4 flex-shrink-0" style={{ color: S.primary }} />
                     <span>صالح حتى: {new Date(offer.validUntil).toLocaleDateString("ar-SA")}</span>
                   </div>
-                  <div className="flex items-center gap-2 text-purple-700">
-                    <MapPin className="w-4 h-4 text-purple-600" />
-                    <span>الموقع: الرياض</span>
-                  </div>
+                  {offer.facilityName && (
+                    <div className="flex items-center gap-2 text-muted-foreground">
+                      <MapPin className="w-4 h-4 flex-shrink-0" style={{ color: S.primary }} />
+                      <span>{offer.facilityName}</span>
+                    </div>
+                  )}
                 </div>
-                <Separator className="bg-purple-100" />
+
+                <Separator />
+
                 <Button
                   onClick={handleBookNow}
-                  className="w-full bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800 text-white font-bold py-6 text-lg shadow-lg hover:shadow-xl transition-all"
+                  className="w-full text-white font-bold py-6 text-base shadow-md hover:shadow-lg transition-all"
+                  style={{ background: `linear-gradient(135deg, ${S.primary}, ${S.dark})` }}
                 >
                   احجز الآن
                 </Button>
-                <p className="text-xs text-center text-purple-600">
-                  ✓ حجز فوري • ✓ دفع آمن • ✓ إلغاء مجاني
+                <p className="text-[11px] text-center text-muted-foreground">
+                  حجز فوري &middot; دفع آمن &middot; إلغاء مجاني
                 </p>
               </CardContent>
             </Card>
 
             {/* بطاقة المورد */}
-            <Card className="border-purple-100">
-              <CardHeader className="bg-gradient-to-r from-purple-50 to-white border-b border-purple-100">
-                <CardTitle className="text-lg font-bold text-purple-900">معلومات المورد</CardTitle>
+            <Card>
+              <CardHeader className="pb-3">
+                <CardTitle className="text-base font-semibold">معلومات المورد</CardTitle>
               </CardHeader>
-              <CardContent className="p-6 space-y-4">
+              <CardContent className="space-y-4">
                 <div className="flex items-center gap-3">
                   {offer.facilityLogo ? (
-                    <img src={offer.facilityLogo} alt={offer.facilityName} className="w-16 h-16 rounded-full object-cover border-2 border-purple-200" />
+                    <img
+                      src={offer.facilityLogo}
+                      alt={offer.facilityName}
+                      className="w-14 h-14 rounded-full object-cover border-2 border-border"
+                    />
                   ) : (
-                    <div className="w-16 h-16 rounded-full bg-purple-100 flex items-center justify-center text-purple-600 font-bold text-xl border-2 border-purple-200">
-                      {offer.facilityName?.charAt(0)}
+                    <div
+                      className="w-14 h-14 rounded-full flex items-center justify-center text-white text-lg font-bold"
+                      style={{ background: S.primary }}
+                    >
+                      {(offer.facilityName || "م").charAt(0)}
                     </div>
                   )}
-                  <div className="flex-1">
-                    <p className="font-bold text-purple-900">{offer.facilityName}</p>
-                    <div className="flex items-center gap-1 text-sm text-purple-600">
-                      <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
-                      <span className="font-bold">{offer.facilityRating || "4.9"}</span>
-                      <span>(500 تقييم)</span>
+                  <div className="flex-1 min-w-0">
+                    <p className="font-bold truncate">{offer.facilityName}</p>
+                    <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                      {offer.facilityRating && (
+                        <span className="flex items-center gap-0.5">
+                          <Star className="w-3.5 h-3.5 text-yellow-500 fill-yellow-500" />
+                          {Number(offer.facilityRating).toFixed(1)}
+                        </span>
+                      )}
+                      {offer.facilityIsVerified && (
+                        <Badge variant="outline" className="text-green-600 border-green-200 text-[10px] px-1.5 py-0">
+                          <Shield className="w-2.5 h-2.5 ml-0.5" />
+                          موثق
+                        </Badge>
+                      )}
                     </div>
                   </div>
                 </div>
-                <Separator className="bg-purple-100" />
+
+                <Separator />
+
                 <div className="space-y-2">
-                  <Button variant="outline" className="w-full justify-start text-purple-900 border-purple-200 hover:bg-purple-50">
-                    <Phone className="ml-2 h-4 w-4" />
-                    اتصل بالمورد
-                  </Button>
-                  <Button variant="outline" className="w-full justify-start text-purple-900 border-purple-200 hover:bg-purple-50">
-                    <Mail className="ml-2 h-4 w-4" />
+                  <Button variant="outline" size="sm" className="w-full justify-start text-sm gap-2" onClick={() => toast.info("قريباً — نظام المراسلة")}>
+                    <MessageSquare className="h-4 w-4" />
                     أرسل رسالة
                   </Button>
-                  <Link href={`/souq/facility/${offer.facilityId}`}>
-                    <Button variant="outline" className="w-full justify-start text-purple-900 border-purple-200 hover:bg-purple-50">
-                      <ExternalLink className="ml-2 h-4 w-4" />
-                      عرض الملف الشخصي
-                    </Button>
-                  </Link>
+                  {offer.facilityId && (
+                    <Link href={`/souq/facility/${offer.facilityId}`}>
+                      <Button variant="outline" size="sm" className="w-full justify-start text-sm gap-2">
+                        <ExternalLink className="h-4 w-4" />
+                        عرض الملف الشخصي
+                      </Button>
+                    </Link>
+                  )}
                 </div>
               </CardContent>
             </Card>
           </div>
         </div>
 
-        {/* العروض المشابهة */}
-        <div className="mt-12">
-          <h2 className="text-2xl font-bold text-purple-900 mb-6 flex items-center gap-2">
-            <Tag className="w-6 h-6 text-purple-600" />
-            عروض مشابهة
-          </h2>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {similarOffers.map((similar) => (
-              <Link key={similar.id} href={`/souq/offer/${similar.id}`}>
-                <Card className="group hover:shadow-xl transition-all duration-300 cursor-pointer border-purple-100 hover:border-purple-300">
-                  <div className="relative aspect-video overflow-hidden">
-                    <img
-                      src={similar.image}
-                      alt={similar.title}
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
-                    />
-                  </div>
-                  <CardContent className="p-4">
-                    <h3 className="font-bold text-purple-900 mb-2 group-hover:text-purple-700 transition-colors">
-                      {similar.title}
-                    </h3>
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-1 text-sm text-purple-600">
-                        <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
-                        <span className="font-bold">{similar.rating}</span>
-                      </div>
-                      <p className="text-lg font-bold text-purple-900">
-                        {similar.price.toLocaleString()} <span className="text-sm font-normal text-purple-600">ريال</span>
-                      </p>
+        {/* عروض مشابهة */}
+        {similarOffers.length > 0 && (
+          <div className="mt-10">
+            <h2 className="text-xl font-bold mb-5 flex items-center gap-2">
+              <Tag className="w-5 h-5" style={{ color: S.primary }} />
+              عروض مشابهة
+            </h2>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {similarOffers.map((similar: any) => (
+                <Link key={similar.id} href={`/souq/offer/${similar.id}`}>
+                  <Card className="group overflow-hidden hover:shadow-lg transition-all duration-300 cursor-pointer h-full">
+                    <div className="relative aspect-video bg-muted overflow-hidden">
+                      {similar.imageUrl ? (
+                        <img
+                          src={similar.imageUrl}
+                          alt={similar.title}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        />
+                      ) : (
+                        <div className="w-full h-full flex items-center justify-center" style={{ background: `linear-gradient(135deg, ${S.bg}, oklch(0.95 0.01 295))` }}>
+                          <Package className="w-10 h-10 opacity-20" style={{ color: S.primary }} />
+                        </div>
+                      )}
+                      {similar.discountPercent > 0 && (
+                        <Badge className="absolute top-2 left-2 bg-green-500 text-white text-[10px]">
+                          -{similar.discountPercent}%
+                        </Badge>
+                      )}
                     </div>
-                  </CardContent>
-                </Card>
-              </Link>
-            ))}
+                    <CardContent className="p-3">
+                      <h3 className="font-semibold text-sm mb-1.5 line-clamp-1 group-hover:underline">
+                        {similar.title}
+                      </h3>
+                      <div className="flex items-center justify-between">
+                        {similar.facilityName && (
+                          <span className="text-xs text-muted-foreground truncate max-w-[120px]">{similar.facilityName}</span>
+                        )}
+                        <span className="text-sm font-bold" style={{ color: S.dark }}>
+                          {Number(similar.discountedPrice).toLocaleString("ar-SA")} <span className="text-[10px] font-normal text-muted-foreground">ريال</span>
+                        </span>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </Link>
+              ))}
+            </div>
           </div>
-        </div>
+        )}
       </div>
-      
+
       {/* Booking Dialog */}
-      <BookingDialog
-        open={isBookingDialogOpen}
-        onOpenChange={setIsBookingDialogOpen}
-        offerId={offerId}
-        offerTitle={offer.title}
-        basePrice={offer.discountedPrice}
-        vendorId={offer.userId}
-      />
+      {offer && (
+        <BookingDialog
+          open={isBookingDialogOpen}
+          onOpenChange={setIsBookingDialogOpen}
+          offerId={offerId}
+          offerTitle={offer.title}
+          basePrice={offer.discountedPrice}
+          vendorId={offer.userId}
+        />
+      )}
     </div>
   );
 }
