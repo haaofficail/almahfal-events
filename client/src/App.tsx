@@ -467,6 +467,7 @@ function Router() {
       <Route path="/mahfal/invitations" component={Invitations} />
       <Route path="/mahfal/features" component={Features} />
       <Route path="/mahfal/events/new" component={CreateEvent} />
+      <Route path="/events/new" component={CreateEvent} />
       <Route path="/mahfal/events/:id" component={EventDetail} />
       {/* مسارات facility القديمة - توجيه إلى بوابة المورد */}
       <Route path="/souq/facilities/dashboard" component={FacilityRedirect} />
