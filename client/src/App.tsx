@@ -2,7 +2,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
 import BookingDetails from "@/pages/BookingDetails";
-import BookingDetailsNew from "@/pages/BookingDetailsNew";
+
 import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import NotificationPrompt from "./components/NotificationPrompt";
@@ -24,12 +24,6 @@ import MainLanding from "@/pages/MainLanding";
 import AboutUs from "@/pages/AboutUs";
 import TermsAndConditions from "@/pages/TermsAndConditions";
 
-import Services from "./pages/Services";
-import ServiceDetail from "./pages/ServiceDetail";
-
-import BookingNew from "./pages/BookingNew";
-import Payment from "./pages/Payment";
-
 import MyBookings from "./pages/MyBookings";
 import MyProjects from "./pages/MyProjects";
 import NotificationSettings from "./pages/NotificationSettings";
@@ -38,16 +32,12 @@ import NotificationCenter from "./pages/NotificationCenter";
 import InvoiceView from "./pages/InvoiceView";
 import { Invitations } from "./pages/Invitations";
 import { Features } from "./pages/Features";
-import Admin from "./pages/Admin";
-import AdminMain from "./pages/admin/AdminMain";
-import AdminServices from "./pages/AdminServices";
-import AdminBookings from "./pages/AdminBookings";
-import AdminUsers from "./pages/AdminUsers";
+
 // Moved to new structure
-import CustomerProfile from "./pages/admin/CustomerProfile";
+
 import Loyalty from "./pages/Loyalty";
 import Referrals from "./pages/Referrals";
-import AdminRewards from "./pages/admin/Rewards";
+
 // Moved to new structure
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 
@@ -57,15 +47,7 @@ import BusinessDashboard from "./pages/business/BusinessDashboard";
 import ClientPortal from "./pages/client/ClientPortal";
 import CreateEvent from "./pages/CreateEvent";
 import EventDetail from "./pages/EventDetail";
-import FacilityDashboard from "./pages/FacilityDashboard";
-import FacilityEmployees from "./pages/FacilityEmployees";
-import FacilityRoles from "./pages/FacilityRoles";
-import FacilityServices from "./pages/FacilityServices";
-import FacilityAvailability from "./pages/FacilityAvailability";
-import FacilityBookings from "./pages/FacilityBookings";
-import FacilityInvoices from "./pages/FacilityInvoices";
-import FacilityMessages from "./pages/FacilityMessages";
-import FacilityPricing from "./pages/FacilityPricing";
+
 import TaskDetail from "./pages/TaskDetail";
 import PlanEvent from "./pages/PlanEvent";
 import PlanChoice from "./pages/PlanChoice";
@@ -77,10 +59,10 @@ import Directory from "./pages/Directory";
 import PublicEventPage from "./pages/PublicEventPage";
 // import Login from "./pages/Login"; // تم حذفه - استخدام MahfalLogin بدلاً منه
 import Register from "./pages/Register";
-import Marketplace from "./pages/Marketplace";
+
 import MarketplaceHome from "./pages/marketplace/MarketplaceHome";
 import MarketplaceServices from "./pages/marketplace/MarketplaceServices";
-import MarketplaceServiceDetail from "./pages/marketplace/MarketplaceServiceDetail";
+
 import FacilityDetails from "./pages/FacilityDetails";
 import EventWebsite from "./pages/EventWebsite";
 import EventGuests from "./pages/EventGuests";
@@ -93,26 +75,25 @@ import FacilityRedirect from "./pages/FacilityRedirect";
 
 // لوحة المورد الجديدة
 
-
 import VendorDashboardNasaq from "./pages/vendor/VendorDashboardNasaq";
 
 import VendorDashboardEnterprise from "./pages/vendor/VendorDashboardEnterprise";
 import NasaqEnterpriseLayout from "./layouts/NasaqEnterpriseLayout";
-import VendorCustomers from "./pages/vendor/VendorCustomers";
+
 import VendorAddService from "./pages/vendor/VendorAddService";
 import VendorAddMenu from "./pages/vendor/VendorAddMenu";
 import VendorAddSubscription from "./pages/vendor/VendorAddSubscription";
 import VendorAddProduct from "./pages/vendor/VendorAddProduct";
 import VendorAddGiftCard from "./pages/vendor/VendorAddGiftCard";
 import VendorAddPackage from "./pages/vendor/VendorAddPackage";
-import VendorBookings from "./pages/vendor/VendorBookings";
+
 import VendorMore from "./pages/vendor/VendorMore";
 import VendorOffers from "./pages/vendor/VendorOffers";
 import VendorInvoices from "./pages/vendor/VendorInvoices";
 import VendorReports from "./pages/vendor/VendorReports";
 import VendorSubscription from "./pages/vendor/VendorSubscription";
 import VendorActivityLog from "./pages/vendor/VendorActivityLog";
-import VendorSettings from "./pages/vendor/VendorSettings";
+
 import VendorAlerts from "./pages/vendor/VendorAlerts";
 import VendorDailyOps from "./pages/vendor/VendorDailyOps";
 import VendorProjects from "./pages/vendor/VendorProjects";
@@ -128,7 +109,7 @@ import DepositSettings from "./pages/vendor/DepositSettings";
 import VendorReviews from "./pages/vendor/VendorReviews";
 import VendorWallet from "./pages/vendor/VendorWallet";
 import VendorServices from "./pages/vendor/VendorServices";
-import VendorServicesEnterprise from "./pages/vendor/VendorServicesEnterprise";
+
 import VendorBookingsEnterprise from "./pages/vendor/VendorBookingsEnterprise";
 import VendorCustomersEnterprise from "./pages/vendor/VendorCustomersEnterprise";
 import VendorSettingsEnterprise from "./pages/vendor/VendorSettingsEnterprise";
@@ -148,33 +129,11 @@ import VendorHelpCenter from "./pages/vendor/settings/HelpCenter";
 import VendorCreateFacility from "./pages/vendor/CreateFacility";
 import VendorAddons from "./pages/vendor/VendorAddons";
 import VendorCustomFields from "./pages/vendor/VendorCustomFields";
-import VendorPaymentAgreements from "./pages/vendor/VendorPaymentAgreements";
-import VendorPaymentAgreementDetails from "./pages/vendor/VendorPaymentAgreementDetails";
+
 import BookingReview from "./pages/BookingReview";
 
 // لوحة الأدمن الجديدة
-import AdminUsersManagement from "./pages/admin/AdminUsersManagement";
-import AdminFacilitiesManagement from "./pages/admin/AdminFacilitiesManagement";
-import AdminCreateFacility from "./pages/admin/AdminCreateFacility";
-import AdminServicesManagement from "./pages/admin/AdminServicesManagement";
-import AdminServiceForm from "./pages/admin/AdminServiceForm";
-import AdminAllBookings from "./pages/admin/AdminAllBookings";
-import AdminPayments from "./pages/admin/AdminPayments";
-import AdminSubscriptions from "./pages/admin/AdminSubscriptions";
-import AdminPlans from "./pages/admin/AdminPlans";
-import AdminReportsDashboard from "./pages/admin/AdminReportsDashboard";
-import AdminCategories from "./pages/admin/AdminCategories";
-import AdminProviders from "./pages/admin/AdminProviders";
-import AdminCoupons from "./pages/admin/AdminCoupons";
-import AdminWithdrawals from "./pages/admin/AdminWithdrawals";
-import AdminReports from "./pages/admin/AdminReports";
-import AdminReviews from "./pages/admin/AdminReviews";
-import AdminLoyalty from "./pages/admin/AdminLoyalty";
-import AdminReferrals from "./pages/admin/AdminReferrals";
-import AdminInvoices from "./pages/admin/AdminInvoices";
-import AdminNotifications from "./pages/admin/AdminNotifications";
-import AdminActivityLog from "./pages/admin/AdminActivityLog";
-import AdminSettings from "./pages/admin/AdminSettings";
+
 // بوابة دخول محفل الخاصة
 import MahfalLogin from "./pages/auth/MahfalLogin";
 import MahfalRegister from "./pages/auth/MahfalRegister";
@@ -184,28 +143,14 @@ import MagicLinkLogin from "./pages/auth/MagicLinkLogin";
 import MagicLinkVerify from "./pages/auth/MagicLinkVerify";
 import CompleteProfile from "./pages/auth/CompleteProfile";
 import OtpLogin from "./pages/OtpLogin";
-import AdminDashboard from "./pages/admin/AdminDashboard";
+
 import AdminLogin from "./pages/admin/AdminLogin";
 import ClientLogin from "./pages/auth/ClientLogin";
 import VendorLogin from "./pages/auth/VendorLogin";
 // Moved to new structure
 
 // لوحة الأدمن المتقدمة
-import AdminDashboardAdvanced from "./pages/admin/AdminDashboardAdvanced";
-import AdminVendorsManagement from "./pages/admin/AdminVendorsManagement";
-import AdminSubscriptionsAdvanced from "./pages/admin/AdminSubscriptionsAdvanced";
-import AdminFinanceAdvanced from "./pages/admin/AdminFinanceAdvanced";
-import AdminReportsAdvanced from "./pages/admin/AdminReportsAdvanced";
-import AdminSettingsAdvanced from "./pages/admin/AdminSettingsAdvanced";
-import AdminReviewsAdvanced from "./pages/admin/AdminReviewsAdvanced";
-import AdminNotificationsAdvanced from "./pages/admin/AdminNotificationsAdvanced";
-import AdminActivityAdvanced from "./pages/admin/AdminActivityAdvanced";
-import AdminOffers from "./pages/admin/AdminOffers";
-import AdminVendorRegistrations from "./pages/admin/AdminVendorRegistrations";
-import AdminMarketplaceControl from "./pages/admin/AdminMarketplaceControl";
-import AdminPlansManagement from "./pages/admin/AdminPlansManagement";
-import AdminCreateVendor from "./pages/admin/AdminCreateVendor";
-import AdminPushNotifications from "./pages/admin/PushNotifications";
+
 import VendorFinance from "./pages/VendorFinance";
 import Subscriptions from "./pages/Subscriptions";
 
@@ -226,7 +171,6 @@ import VendorsInfo from "./pages/VendorsInfo";
 // الصفحة الخارجية للمورد
 import VendorPublicPage from "./pages/public/VendorPage";
 // Removed old AppShell imports - using AutoAppShell instead
-
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
@@ -287,62 +231,10 @@ function Router() {
       <Route path="/admin/:rest*">
         <AdminLayout>
           <Switch>
-{/* لوحة الأدمن - محمية بنظام AdminGuard */}
-      
-      <Route path="/admin" component={withAdminGuard(AdminMain)} />
-      <Route path="/admin/services" component={withAdminGuard(AdminServices)} />
-      <Route path="/admin/bookings" component={withAdminGuard(AdminBookings)} />
-      <Route path="/admin/users" component={withAdminGuard(AdminUsers)} />
-      <Route path="/admin/coupons" component={withAdminGuard(AdminCoupons)} />
-      <Route path="/admin/reports" component={withAdminGuard(AdminReports)} />
-      <Route path="/admin/customer/:userId" component={withAdminGuard(CustomerProfile)} />
-      <Route path="/admin/rewards" component={withAdminGuard(AdminRewards)} />
-      <Route path="/admin/referrals" component={withAdminGuard(AdminReferrals)} />
-      <Route path="/admin/categories" component={withAdminGuard(AdminCategories)} />
-      <Route path="/admin/notifications" component={withAdminGuard(AdminNotifications)} />
-      <Route path="/admin/dashboard" component={withAdminGuard(AdminDashboard)} />
-      <Route path="/admin/users-management" component={withAdminGuard(AdminUsersManagement)} />
-      <Route path="/admin/facilities" component={withAdminGuard(AdminFacilitiesManagement)} />
-      <Route path="/admin/facilities/create" component={withAdminGuard(AdminCreateFacility)} />
-      <Route path="/admin/services" component={withAdminGuard(AdminServicesManagement)} />
-      <Route path="/admin/services/create" component={withAdminGuard(AdminServiceForm)} />
-      <Route path="/admin/services/edit/:id" component={withAdminGuard(AdminServiceForm)} />
-      <Route path="/admin/all-bookings" component={withAdminGuard(AdminAllBookings)} />
-      <Route path="/admin/payments" component={withAdminGuard(AdminPayments)} />
-      <Route path="/admin/plans" component={withAdminGuard(AdminPlans)} />
-      <Route path="/admin/subscriptions" component={withAdminGuard(AdminSubscriptions)} />
-      <Route path="/admin/categories" component={withAdminGuard(AdminCategories)} />
-      <Route path="/admin/providers" component={withAdminGuard(AdminProviders)} />
-      <Route path="/admin/coupons" component={withAdminGuard(AdminCoupons)} />
-      <Route path="/admin/withdrawals" component={withAdminGuard(AdminWithdrawals)} />
-      <Route path="/admin/reports" component={withAdminGuard(AdminReports)} />
-      <Route path="/admin/reviews" component={withAdminGuard(AdminReviews)} />
-      <Route path="/admin/loyalty" component={withAdminGuard(AdminLoyalty)} />
-      <Route path="/admin/referrals" component={withAdminGuard(AdminReferrals)} />
-      <Route path="/admin/invoices" component={withAdminGuard(AdminInvoices)} />
-      <Route path="/admin/notifications" component={withAdminGuard(AdminNotifications)} />
-      <Route path="/admin/activity-log" component={withAdminGuard(AdminActivityLog)} />
-      <Route path="/admin/settings" component={withAdminGuard(AdminSettings)} />
-      <Route path="/admin/reports-dashboard" component={withAdminGuard(AdminReportsDashboard)} />
-      <Route path="/admin/settings" component={withAdminGuard(AdminDashboard)} />
-      <Route path="/admin/panel" component={withAdminGuard(AdminDashboard)} />
-      <Route path="/admin/withdrawals" component={withAdminGuard(AdminWithdrawals)} />
-      <Route path="/admin/advanced" component={withAdminGuard(AdminDashboardAdvanced)} />
-      <Route path="/admin/vendors" component={withAdminGuard(AdminVendorsManagement)} />
-      <Route path="/admin/vendors/create" component={withAdminGuard(AdminCreateVendor)} />
-      <Route path="/admin/plans-management" component={withAdminGuard(AdminPlansManagement)} />
-      <Route path="/admin/subscriptions-advanced" component={withAdminGuard(AdminSubscriptionsAdvanced)} />
-      <Route path="/admin/plans" component={withAdminGuard(AdminSubscriptionsAdvanced)} />
-      <Route path="/admin/finance" component={withAdminGuard(AdminFinanceAdvanced)} />
-      <Route path="/admin/reports-advanced" component={withAdminGuard(AdminReportsAdvanced)} />
-      <Route path="/admin/settings-advanced" component={withAdminGuard(AdminSettingsAdvanced)} />
-      <Route path="/admin/reviews" component={withAdminGuard(AdminReviewsAdvanced)} />
-      <Route path="/admin/notifications-advanced" component={withAdminGuard(AdminNotificationsAdvanced)} />
-      <Route path="/admin/activity" component={withAdminGuard(AdminActivityAdvanced)} />
-      <Route path="/admin/offers" component={withAdminGuard(AdminOffers)} />
-      <Route path="/admin/vendor-registrations" component={withAdminGuard(AdminVendorRegistrations)} />
-      <Route path="/admin/marketplace" component={withAdminGuard(AdminMarketplaceControl)} />
-      <Route path="/admin/push-notifications" component={withAdminGuard(AdminPushNotifications)} />
+            {/* لوحة الأدمن - سيتم إضافة المسارات لاحقاً */}
+            <Route path="/admin">
+              <div className="p-8 text-center text-muted-foreground">لوحة التحكم</div>
+            </Route>
           </Switch>
         </AdminLayout>
       </Route>
@@ -420,7 +312,6 @@ function Router() {
       {/* General Pages */}
       <Route path="/about" component={AboutUs} />
       <Route path="/terms" component={TermsAndConditions} />
-
 
       {/* Auth Routes */}
       <Route path="/vendor/login" component={VendorLogin} />

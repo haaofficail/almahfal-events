@@ -237,32 +237,24 @@ export default defineConfig({
       deny: ["**/.*"],
     },
     watch: {
-      // تقليل عدد الملفات المراقبة لحل مشكلة "too many open files"
+      usePolling: true,
+      interval: 1500,
+      binaryInterval: 3000,
       ignored: [
         "**/node_modules/**",
         "**/.git/**",
         "**/dist/**",
         "**/.manus-logs/**",
         "**/coverage/**",
-        "**/.turbo/**",
         "**/build/**",
-        "**/.next/**",
         "**/.cache/**",
         "**/tmp/**",
         "**/temp/**",
         "**/*.log",
         "**/.DS_Store",
-        "**/Thumbs.db",
+        "**/attached_assets/**",
+        "**/storage/**",
       ],
-      // استخدام polling بدلاً من native file watching (أقل استهلاكاً للملفات)
-      usePolling: true,
-      interval: 2000, // فحص كل ثانيتين
-      // تعطيل chokidar لتقليل عدد الملفات المفتوحة
-      disableGlobbing: true,
-      awaitWriteFinish: {
-        stabilityThreshold: 500,
-        pollInterval: 100,
-      }
     },
   },
 });

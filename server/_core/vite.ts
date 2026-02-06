@@ -11,6 +11,26 @@ export async function setupVite(app: Express, server: Server) {
     middlewareMode: true,
     hmr: { server },
     allowedHosts: true as const,
+    watch: {
+      usePolling: true,
+      interval: 1500,
+      binaryInterval: 3000,
+      ignored: [
+        "**/node_modules/**",
+        "**/.git/**",
+        "**/dist/**",
+        "**/.manus-logs/**",
+        "**/coverage/**",
+        "**/build/**",
+        "**/.cache/**",
+        "**/tmp/**",
+        "**/temp/**",
+        "**/*.log",
+        "**/.DS_Store",
+        "**/attached_assets/**",
+        "**/storage/**",
+      ],
+    },
   };
 
   const vite = await createViteServer({

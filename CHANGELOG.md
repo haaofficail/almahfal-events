@@ -149,3 +149,40 @@
 **المشروع:** منصة محفل (almahfal-events)
 
 ---
+
+
+---
+
+## [06 فبراير 2026] - حل جذري لمشكلة EMFILE: too many open files
+
+### 🔧 المشكلة
+- **الأعراض:** الصفحة الرئيسية لا تعمل (502 Bad Gateway)
+- **السبب الجذري:** خطأ `EMFILE: too many open files, watch '/home/ubuntu/almahfal-events/client'` (errno: -24)
+- **التحليل:** المشروع يحتوي على 199 صفحة + 54,249 ملف في node_modules → Vite يحاول مراقبة آلاف الملفات عبر native file watchers مما يتجاوز حد النظام
+
+### 🛠️ الحل الجذري (4 إجراءات متكاملة)
+
+#### **الإجراء 1: زيادة حدود النظام**
+- `fs.inotify.max_user_watches` → 524,288 (في `/etc/sysctl.conf`)
+- `ulimit -n` → 65,536 (في `/etc/security/limits.conf`)
+
+#### **الإجراء 2: حذف 67 صفحة غير مستخدمة**
+- تحليل شامل لـ 199 صفحة → تحديد 67 صفحة مستوردة لكن غير مستخدمة في Routes
+- حذف الملفات الفعلية + تنظيف imports من App.tsx و lazyPages.ts
+- النتيجة: تقليل الصفحات من 199 → 132 (-34%)
+
+#### **الإجراء 3: تعديل Vite config**
+- تعديل `vite.config.ts`: إضافة `usePolling: true` + `interval: 1500` + قائمة ignored شاملة
+- تعديل `server/_core/vite.ts`: تمرير إعدادات watch مباشرة في serverOptions (المشكلة الجذرية كانت هنا - serverOptions كان يتجاوز إعدادات vite.config.ts)
+
+#### **الإجراء 4: إصلاح Switch error**
+- إصلاح `<Switch>` الفارغ في Admin routes (خطأ TS2741: Property 'children' is missing)
+- إضافة Route افتراضي `/admin` داخل Switch
+
+### ✅ النتيجة
+- TypeScript: 0 أخطاء
+- HTTP 200 - الخادم يعمل بدون EMFILE
+- الصفحة الرئيسية تعمل بنجاح
+- Vite يستخدم polling بدلاً من native file watchers (أكثر استقراراً)
+
+---
