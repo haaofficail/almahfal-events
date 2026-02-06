@@ -245,9 +245,24 @@ export default defineConfig({
         "**/.manus-logs/**",
         "**/coverage/**",
         "**/.turbo/**",
+        "**/build/**",
+        "**/.next/**",
+        "**/.cache/**",
+        "**/tmp/**",
+        "**/temp/**",
+        "**/*.log",
+        "**/.DS_Store",
+        "**/Thumbs.db",
       ],
-      // استخدام polling بدلاً من native file watching
-      usePolling: false,
+      // استخدام polling بدلاً من native file watching (أقل استهلاكاً للملفات)
+      usePolling: true,
+      interval: 2000, // فحص كل ثانيتين
+      // تعطيل chokidar لتقليل عدد الملفات المفتوحة
+      disableGlobbing: true,
+      awaitWriteFinish: {
+        stabilityThreshold: 500,
+        pollInterval: 100,
+      }
     },
   },
 });
