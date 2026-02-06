@@ -133,7 +133,7 @@ export default function EventVendors() {
                   <Button
                     variant="outline"
                     size="sm"
-                    onClick={() => removeVendorMutation.mutate({ eventId, vendorId: vendor.id })}
+                    onClick={() => removeVendorMutation.mutate({ vendorId: vendor.id })}
                     className="text-red-600 hover:text-red-700"
                   >
                     إزالة

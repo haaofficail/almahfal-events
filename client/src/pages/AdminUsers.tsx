@@ -21,7 +21,8 @@ export default function AdminUsers() {
   const [roleFilter, setRoleFilter] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState("");
   
-  const { data: users, refetch } = trpc.admin.getAllUsers.useQuery();
+  const { data: usersData, refetch } = trpc.admin.listUsers.useQuery({ page: 1, limit: 100 });
+  const users = usersData?.users || [];
   
   const updateUserRole = trpc.admin.updateUser.useMutation({
     onSuccess: () => {
@@ -56,7 +57,7 @@ export default function AdminUsers() {
     
     if (confirm(`هل أنت متأكد من تغيير صلاحيات هذا المستخدم إلى "${newRole === 'admin' ? 'مسؤول' : 'مستخدم عادي'}"؟`)) {
       updateUserRole.mutate({
-        userId,
+        id: userId,
         role: newRole as 'admin' | 'user',
       });
     }

@@ -115,10 +115,11 @@ export default function BookingNew() {
   const [questionAnswers, setQuestionAnswers] = useState<Record<number, string>>({});
 
   // جلب مناسبات المستخدم
-  const { data: userEvents } = trpc.events.getMyEvents.useQuery(
+  const { data: userEventsData } = trpc.events.getMyEvents.useQuery(
     undefined,
     { enabled: !!user }
   );
+  const userEvents = userEventsData?.events || [];
 
   // إنشاء الحجز
   const createBooking = trpc.booking.create.useMutation({

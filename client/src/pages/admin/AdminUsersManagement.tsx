@@ -757,7 +757,7 @@ export default function AdminUsersManagement() {
             </Button>
             <Button
               onClick={handleConfirmTrial}
-              disabled={activateTrialMutation.isPending}
+              disabled={activateTrialMutation.isLoading}
               className="bg-[var(--mahfal-primary)] hover:bg-[#6B0F2B]"
             >
               {activateTrialMutation.isLoading ? (
