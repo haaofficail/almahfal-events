@@ -198,9 +198,9 @@ export default defineConfig({
             return 'marketplace';
           }
           
-          // Vendor pages
+          // Vendor pages (renamed to avoid conflict with node_modules 'vendor' chunk)
           if (id.includes('/pages/vendor/')) {
-            return 'vendor';
+            return 'vendor-pages';
           }
           
           // Facility pages

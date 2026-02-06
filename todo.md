@@ -2559,3 +2559,12 @@
   - [x] RevealOnScroll animations ✅
   - [x] تصميم RTL متجاوب ✅
 - [x] اختبار شامل (15 اختبار vitest) وحفظ checkpoint ✅
+
+
+---
+
+## 🚨 **مشكلة عاجلة** (06 فبراير 2026 - الجولة الثانية)
+- [x] الصفحة الرئيسية بيضاء على getnasaq.com (Production) مرة أخرى ✅
+  - [x] تشخيص السبب: تعارض في chunk naming (vendor pages و vendor libs نفس الاسم) ✅
+  - [x] إصلاح: فصل vendor-pages عن vendor في vite.config.ts ✅
+  - [x] اختبار شامل وحفظ checkpoint ✅
