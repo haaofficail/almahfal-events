@@ -2241,3 +2241,37 @@
 - [ ] اختبار التصميم النهائي
 
 ---
+
+
+---
+
+## 🎨 **تطبيق Themes على الصفحات** (06 فبراير 2026)
+
+### المهام:
+- [x] 1. إنشاء Theme Provider لتطبيق CSS Variables تلقائياً
+  - [x] إنشاء ThemeProvider component
+  - [x] كتابة دالة لتحويل Theme Object إلى CSS Variables
+  - [x] ربط ThemeProvider بـ App.tsx
+  
+- [ ] 2. تطبيق mahfal.theme على صفحات محفل
+  - [ ] تطبيق على MahfalHeader
+  - [ ] تطبيق على صفحات محفل الرئيسية
+  
+- [ ] 3. تطبيق nasaq.theme على صفحات نسق
+  - [ ] تطبيق على NasaqHeader
+  - [ ] تطبيق على صفحات نسق الرئيسية
+  
+- [ ] 4. تطبيق marketplace.theme على صفحات السوق
+  - [ ] تطبيق على MarketplaceHeader
+  - [ ] تطبيق على صفحات السوق الرئيسية
+  
+- [ ] 5. تطبيق admin.theme على صفحات الأدمن
+  - [ ] تطبيق على AdminDashboard
+  - [ ] تطبيق على الصفحات الأربعة (Coupons, Loyalty, Referrals, Invoices)
+  
+- [ ] 6. اختبار التصميم النهائي
+  - [ ] اختبار جميع الـ Portals
+  - [ ] التأكد من عدم وجود Nested anchor tags
+  - [ ] التأكد من تطبيق Themes بشكل صحيح
+
+---
