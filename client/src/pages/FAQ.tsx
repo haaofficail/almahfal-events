@@ -163,7 +163,7 @@ export default function FAQ() {
                   onClick={() => setSelectedCategory(category)}
                   className={`px-6 py-3 rounded-full font-medium transition-all ${
                     selectedCategory === category
-                      ? "bg-[#7F011A] text-white shadow-lg"
+                      ? "bg-[var(--mahfal-primary)] text-white shadow-lg"
                       : "bg-gray-100 text-gray-700 hover:bg-gray-200"
                   }`}
                 >
@@ -185,7 +185,7 @@ export default function FAQ() {
                   className="w-full px-6 py-5 flex items-center justify-between text-right bg-white hover:bg-gray-50 transition-colors"
                 >
                   <div className="flex-1">
-                    <span className="text-sm text-[#7F011A] font-medium mb-1 block">
+                    <span className="text-sm text-[var(--mahfal-primary)] font-medium mb-1 block">
                       {item.category}
                     </span>
                     <h3 className="text-lg font-semibold text-gray-900">
@@ -211,7 +211,7 @@ export default function FAQ() {
           </div>
 
           {/* Contact Section */}
-          <div className="mt-16 bg-gradient-to-l from-[#7F011A]/10 to-[#5A0112]/10 rounded-lg p-8 border border-[#7F011A]/20">
+          <div className="mt-16 bg-gradient-to-l from-[#7F011A]/10 to-[#5A0112]/10 rounded-lg p-8 border border-[var(--mahfal-primary)]/20">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">
               لم تجد إجابة لسؤالك؟
             </h2>
@@ -221,7 +221,7 @@ export default function FAQ() {
             <div className="flex flex-wrap gap-4">
               <a
                 href="mailto:support@almahfal.sa"
-                className="px-6 py-3 bg-[#7F011A] text-white rounded-lg hover:bg-[#5A0112] transition-colors font-medium"
+                className="px-6 py-3 bg-[var(--mahfal-primary)] text-white rounded-lg hover:bg-[#5A0112] transition-colors font-medium"
               >
                 راسلنا عبر البريد
               </a>

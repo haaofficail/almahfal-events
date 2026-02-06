@@ -46,7 +46,7 @@ export default function FacilityNew() {
   return (
     <div className="min-h-screen bg-gray-50" dir="rtl">
       {/* Header */}
-      <header className="bg-[#7F011A] text-white py-4">
+      <header className="bg-[var(--mahfal-primary)] text-white py-4">
         <div className="container">
           <div className="flex items-center gap-4">
             <Link href="/souq/facilities/dashboard">
@@ -202,7 +202,7 @@ export default function FacilityNew() {
               <div className="flex gap-3 pt-4">
                 <Button
                   type="submit"
-                  className="flex-1 bg-[#7F011A] hover:bg-[#5a0112]"
+                  className="flex-1 bg-[var(--mahfal-primary)] hover:bg-[#5a0112]"
                   disabled={createFacility.isPending}
                 >
                   {createFacility.isPending ? (

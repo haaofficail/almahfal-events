@@ -21,14 +21,14 @@ export default function PrivacyPolicy() {
         <div className="max-w-4xl mx-auto prose prose-lg prose-slate">
           
           <section className="mb-12">
-            <h2 className="text-3xl font-bold text-[#7F011A] mb-6">مقدمة</h2>
+            <h2 className="text-3xl font-bold text-[var(--mahfal-primary)] mb-6">مقدمة</h2>
             <p className="text-gray-700 leading-relaxed">
               نحن في منصة المحفل نلتزم بحماية خصوصيتك وبياناتك الشخصية. توضح هذه السياسة كيفية جمعنا واستخدامنا وحمايتنا للمعلومات التي تقدمها لنا عند استخدام منصتنا لحجز الفعاليات والمناسبات.
             </p>
           </section>
 
           <section className="mb-12">
-            <h2 className="text-3xl font-bold text-[#7F011A] mb-6">المعلومات التي نجمعها</h2>
+            <h2 className="text-3xl font-bold text-[var(--mahfal-primary)] mb-6">المعلومات التي نجمعها</h2>
             
             <h3 className="text-2xl font-semibold text-gray-900 mb-4 mt-8">1. المعلومات الشخصية</h3>
             <p className="text-gray-700 leading-relaxed mb-4">
@@ -61,7 +61,7 @@ export default function PrivacyPolicy() {
           </section>
 
           <section className="mb-12">
-            <h2 className="text-3xl font-bold text-[#7F011A] mb-6">كيفية استخدام معلوماتك</h2>
+            <h2 className="text-3xl font-bold text-[var(--mahfal-primary)] mb-6">كيفية استخدام معلوماتك</h2>
             <p className="text-gray-700 leading-relaxed mb-4">
               نستخدم المعلومات التي نجمعها للأغراض التالية:
             </p>
@@ -77,7 +77,7 @@ export default function PrivacyPolicy() {
           </section>
 
           <section className="mb-12">
-            <h2 className="text-3xl font-bold text-[#7F011A] mb-6">مشاركة المعلومات</h2>
+            <h2 className="text-3xl font-bold text-[var(--mahfal-primary)] mb-6">مشاركة المعلومات</h2>
             <p className="text-gray-700 leading-relaxed mb-4">
               نحن لا نبيع أو نؤجر معلوماتك الشخصية لأطراف ثالثة. قد نشارك معلوماتك فقط في الحالات التالية:
             </p>
@@ -90,7 +90,7 @@ export default function PrivacyPolicy() {
           </section>
 
           <section className="mb-12">
-            <h2 className="text-3xl font-bold text-[#7F011A] mb-6">حماية معلوماتك</h2>
+            <h2 className="text-3xl font-bold text-[var(--mahfal-primary)] mb-6">حماية معلوماتك</h2>
             <p className="text-gray-700 leading-relaxed mb-4">
               نتخذ تدابير أمنية صارمة لحماية معلوماتك الشخصية، بما في ذلك:
             </p>
@@ -104,7 +104,7 @@ export default function PrivacyPolicy() {
           </section>
 
           <section className="mb-12">
-            <h2 className="text-3xl font-bold text-[#7F011A] mb-6">حقوقك</h2>
+            <h2 className="text-3xl font-bold text-[var(--mahfal-primary)] mb-6">حقوقك</h2>
             <p className="text-gray-700 leading-relaxed mb-4">
               لديك الحقوق التالية فيما يتعلق بمعلوماتك الشخصية:
             </p>
@@ -121,28 +121,28 @@ export default function PrivacyPolicy() {
           </section>
 
           <section className="mb-12">
-            <h2 className="text-3xl font-bold text-[#7F011A] mb-6">الاحتفاظ بالبيانات</h2>
+            <h2 className="text-3xl font-bold text-[var(--mahfal-primary)] mb-6">الاحتفاظ بالبيانات</h2>
             <p className="text-gray-700 leading-relaxed">
               نحتفظ بمعلوماتك الشخصية طالما كان حسابك نشطاً أو حسب الحاجة لتقديم خدماتنا. قد نحتفظ ببعض المعلومات لفترة أطول للامتثال للالتزامات القانونية، أو حل النزاعات، أو إنفاذ اتفاقياتنا.
             </p>
           </section>
 
           <section className="mb-12">
-            <h2 className="text-3xl font-bold text-[#7F011A] mb-6">خصوصية الأطفال</h2>
+            <h2 className="text-3xl font-bold text-[var(--mahfal-primary)] mb-6">خصوصية الأطفال</h2>
             <p className="text-gray-700 leading-relaxed">
               منصتنا غير موجهة للأطفال دون سن 18 عاماً. نحن لا نجمع عن قصد معلومات شخصية من الأطفال. إذا علمنا أننا جمعنا معلومات من طفل، سنتخذ خطوات لحذف تلك المعلومات فوراً.
             </p>
           </section>
 
           <section className="mb-12">
-            <h2 className="text-3xl font-bold text-[#7F011A] mb-6">التغييرات على سياسة الخصوصية</h2>
+            <h2 className="text-3xl font-bold text-[var(--mahfal-primary)] mb-6">التغييرات على سياسة الخصوصية</h2>
             <p className="text-gray-700 leading-relaxed">
               قد نقوم بتحديث سياسة الخصوصية هذه من وقت لآخر. سنخطرك بأي تغييرات جوهرية عن طريق نشر السياسة الجديدة على هذه الصفحة وتحديث تاريخ "آخر تحديث" أعلاه. ننصحك بمراجعة هذه السياسة بشكل دوري.
             </p>
           </section>
 
           <section className="mb-12">
-            <h2 className="text-3xl font-bold text-[#7F011A] mb-6">اتصل بنا</h2>
+            <h2 className="text-3xl font-bold text-[var(--mahfal-primary)] mb-6">اتصل بنا</h2>
             <p className="text-gray-700 leading-relaxed mb-4">
               إذا كان لديك أي أسئلة أو استفسارات حول سياسة الخصوصية هذه، يرجى التواصل معنا:
             </p>

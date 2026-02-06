@@ -8,17 +8,72 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { ArrowLeft, PartyPopper, Heart, GraduationCap, Baby, Briefcase, Star, Clock } from "lucide-react";
+import { 
+  ArrowLeft, PartyPopper, Heart, GraduationCap, Baby, Briefcase, Star, Clock,
+  Users, Plane, Tent, Mic, Wrench, Rocket, Building, Award, Palette, FileText,
+  Film, Trophy, Utensils, Flame, Waves, Moon, Gift, BookOpen, Activity,
+  HeartHandshake, Sparkles, Music, Camera, MapPin, Flower2, Shirt, Car, UserPlus,
+  Cake, Bird, Building2, Medal, Palette as PaletteIcon, Baby as BabyIcon, FileSignature,
+  Clapperboard, Trophy as TrophyIcon, UtensilsCrossed, Beef, CloudMoon, Croissant,
+  PartyPopper as PartyIcon, Book, Dumbbell, PersonStanding, Heart as HeartIcon, Handshake,
+  Circle
+} from "lucide-react";
 import { useToast } from "@/contexts/ToastContext";
 import { CountdownTimer } from "@/components/CountdownTimer";
 
-// أيقونات القوالب
+// أيقونات القوالب - أيقونات احترافية من lucide-react
 const templateIcons: Record<string, any> = {
+  // مناسبات شخصية
   wedding: Heart,
+  baby_shower: Baby,
   graduation: GraduationCap,
-  baby: Baby,
-  corporate: Briefcase,
+  marriage_contract: Sparkles,
+  birthday: Cake,
+  funeral: Bird,
+  
+  // مناسبات عمل
+  corporate_meeting: Briefcase,
+  seminar: BookOpen,
+  retirement: Medal,
+  promotion: Trophy,
+  
+  // مناسبات عائلية
+  family_gathering: Users,
+  family_dinner: Utensils,
+  family_trip: Plane,
+  camping: Tent,
+  
+  // مناسبات مهنية
+  conference: Mic,
+  workshop: Wrench,
+  product_launch: Rocket,
+  branch_opening: Building,
+  engagement: HeartIcon,
+  employee_recognition: Award,
+  exhibition: Palette,
+  baby_naming: BabyIcon,
+  agreement_signing: FileSignature,
+  inauguration: Clapperboard,
+  awards_ceremony: TrophyIcon,
+  
+  // مناسبات اجتماعية
+  invitation: UtensilsCrossed,
+  barbecue: Beef,
+  pool_party: Waves, // حفلة مسبح
+  evening_gathering: CloudMoon,
+  ramadan_iftar: Croissant,
+  eid_celebration: PartyIcon,
+  quran_completion: Book,
+  
+  // مناسبات رياضية وخيرية
+  sports_tournament: Circle, // رياضة
+  marathon: Activity,
+  charity_event: HeartHandshake,
+  charity_auction: Handshake,
+  
+  // افتراضي
   default: PartyPopper,
+  custom: Star,
 };
 
 export default function CreateEvent() {
@@ -83,7 +138,7 @@ export default function CreateEvent() {
     <div className="min-h-screen bg-gray-50" dir="rtl">
       <MahfalHeader />
       {/* Header */}
-      <header className="bg-[#7F011A] text-white py-4">
+      <header className="bg-[var(--mahfal-primary)] text-white py-4" style={{ backgroundColor: 'oklch(0.42 0.16 15 / 0.9)' }}>
         <div className="container">
           <div className="flex items-center justify-between">
             <div>
@@ -110,15 +165,19 @@ export default function CreateEvent() {
 
             {templatesLoading ? (
               <div className="flex justify-center py-12">
-                <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#7F011A]"></div>
+                <div className="animate-spin rounded-full h-12 w-12 border-b-2" style={{ borderColor: 'oklch(0.42 0.16 15)' }}></div>
               </div>
             ) : (
               <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-8">
                 {/* خيار بدون قالب */}
                 <Card 
-                  className={`cursor-pointer transition-all hover:border-[#7F011A] ${
-                    selectedTemplate === null ? "border-[#7F011A] ring-2 ring-[#7F011A]/20" : ""
+                  className={`cursor-pointer transition-all ${
+                    selectedTemplate === null ? "ring-2" : ""
                   }`}
+                  style={{
+                    borderColor: selectedTemplate === null ? 'oklch(0.42 0.16 15)' : undefined,
+                    '--tw-ring-color': 'oklch(0.42 0.16 15 / 0.2)'
+                  } as any}
                   onClick={() => setSelectedTemplate(null)}
                 >
                   <CardContent className="p-4 text-center">
@@ -135,19 +194,23 @@ export default function CreateEvent() {
                   return (
                     <Card 
                       key={template.id}
-                      className={`cursor-pointer transition-all hover:border-[#7F011A] ${
-                        selectedTemplate === template.id ? "border-[#7F011A] ring-2 ring-[#7F011A]/20" : ""
+                      className={`cursor-pointer transition-all ${
+                        selectedTemplate === template.id ? "ring-2" : ""
                       }`}
+                      style={{
+                        borderColor: selectedTemplate === template.id ? 'oklch(0.42 0.16 15)' : undefined,
+                        '--tw-ring-color': 'oklch(0.42 0.16 15 / 0.2)'
+                      } as any}
                       onClick={() => setSelectedTemplate(template.id)}
                     >
                       <CardContent className="p-4 text-center">
                         <div 
                           className="w-16 h-12 rounded-full flex items-center justify-center mx-auto mb-4"
-                          style={{ backgroundColor: `${template.color || "#7F011A"}20` }}
+                          style={{ backgroundColor: template.color ? `${template.color}20` : 'oklch(0.42 0.16 15 / 0.15)' }}
                         >
                           <IconComponent 
                             className="w-8 h-8" 
-                            style={{ color: template.color || "#7F011A" }} 
+                            style={{ color: template.color || 'oklch(0.42 0.16 15)' }} 
                           />
                         </div>
                         <h3 className="font-semibold">{template.name}</h3>
@@ -164,7 +227,8 @@ export default function CreateEvent() {
             <div className="flex justify-end">
               <Button 
                 onClick={() => setStep(2)}
-                className="bg-[#7F011A] hover:bg-[#6a0116]"
+                className="bg-[var(--mahfal-primary)] hover:opacity-90"
+                style={{ backgroundColor: 'oklch(0.42 0.16 15)' }}
               >
                 التالي
               </Button>
@@ -255,7 +319,8 @@ export default function CreateEvent() {
                 <Button 
                   onClick={handleSubmit}
                   disabled={createEvent.isPending}
-                  className="bg-[#7F011A] hover:bg-[#6a0116]"
+                  className="bg-[var(--mahfal-primary)] hover:opacity-90"
+                style={{ backgroundColor: 'oklch(0.42 0.16 15)' }}
                 >
                   {createEvent.isPending ? "جاري الإنشاء..." : "إنشاء المناسبة"}
                 </Button>
