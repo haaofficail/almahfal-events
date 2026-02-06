@@ -1,0 +1,55 @@
+{
+  "query": "SELECT 'tasks' as tbl, status, COUNT(*) as cnt FROM client_tasks WHERE event_id = 450003 GROUP BY status UNION ALL SELECT 'guests', status, COUNT(*) FROM event_guests WHERE event_id = 450003 GROUP BY status UNION ALL SELECT 'timeline', 'total', COUNT(*) FROM event_timeline WHERE event_id = 450003 UNION ALL SELECT 'website', 'total', COUNT(*) FROM event_websites WHERE event_id = 450003;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute SELECT 'tasks' as tbl, status, COUNT(*) as cnt FROM client_tasks WHERE event_id = 450003 GROUP BY status UNION ALL SELECT 'guests', status, COUNT(*) FROM event_guests WHERE event_id = 450003 GROUP BY status UNION ALL SELECT 'timeline', 'total', COUNT(*) FROM event_timeline WHERE event_id = 450003 UNION ALL SELECT 'website', 'total', COUNT(*) FROM event_websites WHERE event_id = 450003;",
+  "rows": [
+    {
+      "tbl": "guests",
+      "status": "pending",
+      "cnt": "3"
+    },
+    {
+      "tbl": "guests",
+      "status": "invited",
+      "cnt": "2"
+    },
+    {
+      "tbl": "guests",
+      "status": "confirmed",
+      "cnt": "18"
+    },
+    {
+      "tbl": "guests",
+      "status": "declined",
+      "cnt": "2"
+    },
+    {
+      "tbl": "website",
+      "status": "total",
+      "cnt": "1"
+    },
+    {
+      "tbl": "tasks",
+      "status": "completed",
+      "cnt": "10"
+    },
+    {
+      "tbl": "tasks",
+      "status": "pending",
+      "cnt": "2"
+    },
+    {
+      "tbl": "tasks",
+      "status": "in_progress",
+      "cnt": "3"
+    },
+    {
+      "tbl": "timeline",
+      "status": "total",
+      "cnt": "13"
+    }
+  ],
+  "messages": [],
+  "stdout": "tbl\tstatus\tcnt\nguests\tpending\t3\nguests\tinvited\t2\nguests\tconfirmed\t18\nguests\tdeclined\t2\nwebsite\ttotal\t1\ntasks\tcompleted\t10\ntasks\tpending\t2\ntasks\tin_progress\t3\ntimeline\ttotal\t13\n",
+  "stderr": "",
+  "execution_time_ms": 1496
+}

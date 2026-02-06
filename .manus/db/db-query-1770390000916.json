@@ -1,0 +1,19 @@
+{
+  "query": "\n-- 1. الحدث الرئيسي\nSELECT id, name, description, event_date, location, budget, status FROM client_events WHERE id = 450003;\n",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute \n-- 1. الحدث الرئيسي\nSELECT id, name, description, event_date, location, budget, status FROM client_events WHERE id = 450003;\n",
+  "rows": [
+    {
+      "id": "450003",
+      "name": "حفل زفاف أحمد وسارة",
+      "description": "حفل زفاف فاخر في قاعة الماسة الملكية بالرياض. يتضمن حفل استقبال للرجال وقاعة نساء منفصلة مع كوشة فاخرة وبوفيه مفتوح وتصوير احترافي وفرقة موسيقية.",
+      "event_date": "2026-03-23 18:00:00",
+      "location": "قاعة الماسة الملكية - حي الملقا - الرياض",
+      "budget": "85000.00",
+      "status": "planning"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\tname\tdescription\tevent_date\tlocation\tbudget\tstatus\n450003\tحفل زفاف أحمد وسارة\tحفل زفاف فاخر في قاعة الماسة الملكية بالرياض. يتضمن حفل استقبال للرجال وقاعة نساء منفصلة مع كوشة فاخرة وبوفيه مفتوح وتصوير احترافي وفرقة موسيقية.\t2026-03-23 18:00:00\tقاعة الماسة الملكية - حي الملقا - الرياض\t85000.00\tplanning\n",
+  "stderr": "",
+  "execution_time_ms": 1504
+}
