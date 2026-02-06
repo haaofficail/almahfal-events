@@ -25,6 +25,7 @@ import {
   CalendarDays,
   Receipt,
   MessageSquare,
+  MessageCircle,
   Gift,
   Cake,
   GraduationCap,

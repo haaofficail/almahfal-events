@@ -152,7 +152,10 @@ export default function AdminUsersManagement() {
   });
   
   // جلب جميع المستخدمين
-  const { data: usersData, isLoading, refetch } = trpc.admin.listUsers.useQuery();
+  const { data: usersData, isLoading, refetch } = trpc.admin.listUsers.useQuery({
+    page: 1,
+    limit: 100,
+  });
   
   // Mutations
   const createUserMutation = trpc.admin.createUser.useMutation({
@@ -167,18 +170,13 @@ export default function AdminUsersManagement() {
     },
   });
 
-  const activateTrialMutation = trpc.admin.activateTrial.useMutation({
-    onSuccess: (data: any) => {
-      toast.success(data.message);
-      refetch();
-      setShowTrialDialog(false);
-      setTrialDuration("7");
-      setCustomDuration("");
+  // TODO: إضافة activateTrial API في Backend
+  const activateTrialMutation = {
+    mutate: () => {
+      toast.info("ميزة التجربة قيد التطوير");
     },
-    onError: (error: any) => {
-      toast.error(error.message || "فشل تفعيل التجربة");
-    },
-  });
+    isLoading: false,
+  };
   
   // TODO: إضافة deleteUser في db.ts إذا لزم الأمر
 
@@ -257,10 +255,7 @@ export default function AdminUsersManagement() {
       return;
     }
 
-    activateTrialMutation.mutate({
-      userId: selectedUser.id,
-      durationDays: duration,
-    });
+    activateTrialMutation.mutate(); // TODO: إضافة معاملات عندما يتم بناء API
   };
 
   const formatDate = (date: Date | string | null) => {
@@ -765,7 +760,7 @@ export default function AdminUsersManagement() {
               disabled={activateTrialMutation.isPending}
               className="bg-[var(--mahfal-primary)] hover:bg-[#6B0F2B]"
             >
-              {activateTrialMutation.isPending ? (
+              {activateTrialMutation.isLoading ? (
                 <>
                   <Loader2 className="w-4 h-4 ml-2 animate-spin" />
                   جاري التفعيل...

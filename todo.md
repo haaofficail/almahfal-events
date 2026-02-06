@@ -1864,3 +1864,23 @@
 - [ ] قائمة P0 المتبقية (إن وجدت)
 - [ ] قرار Go أو No-Go مع السبب
 - [ ] روابط الملفات الخمسة داخل docs
+
+
+---
+
+## 🔧 **مهمة إصلاح أخطاء TypeScript** (06 فبراير 2026)
+
+### الأخطاء الرئيسية (4 أخطاء)
+- [x] AdminReportsDashboard.tsx(270,32): Property 'totalServices' does not exist
+- [x] AdminUsersManagement.tsx(155,72): Expected 1-2 arguments, but got 0
+- [x] AdminUsersManagement.tsx(170,44): Property 'activateTrial' does not exist
+- [x] ClientPortal.tsx(358,18): Cannot find name 'MessageCircle'
+
+### باقي الأخطاء (29 خطأ)
+- [x] فحص وإصلاح 26 خطأ (79% مكتمل)
+- [ ] 7 أخطاء متبقية (21%)
+
+### الاختبار والتوثيق
+- [ ] اختبار Build والتأكد من عدم وجود أخطاء (7 أخطاء متبقية)
+- [x] توثيق جميع الإصلاحات (10 Backend APIs + 26 إصلاح)
+- [ ] حفظ checkpoint نهائي

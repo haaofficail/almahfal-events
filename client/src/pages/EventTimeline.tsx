@@ -20,8 +20,7 @@ export default function EventTimeline() {
   const [newActivity, setNewActivity] = useState({
     title: "",
     description: "",
-    startTime: "",
-    endTime: "",
+    time: "",
     location: "",
   });
 
@@ -35,7 +34,7 @@ export default function EventTimeline() {
     onSuccess: () => {
       toast.success("تم إضافة النشاط بنجاح");
       setIsAddDialogOpen(false);
-      setNewActivity({ title: "", description: "", startTime: "", endTime: "", location: "" });
+      setNewActivity({ title: "", description: "", time: "", location: "" });
       refetch();
     },
     onError: () => {
@@ -115,16 +114,10 @@ export default function EventTimeline() {
                     )}
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
-                      {activity.startTime && (
-                        <div className="flex items-center gap-2 text-gray-600">
-                          <Clock className="w-4 h-4 text-[var(--mahfal-primary)]" />
-                          <span>البداية: {formatTime(activity.startTime)}</span>
-                        </div>
-                      )}
-                      {activity.endTime && (
-                        <div className="flex items-center gap-2 text-gray-600">
-                          <Clock className="w-4 h-4 text-[var(--mahfal-primary)]" />
-                          <span>النهاية: {formatTime(activity.endTime)}</span>
+                      {activity.time && (
+                        <div className="flex items-center gap-2 text-sm text-gray-600">
+                          <Clock className="w-4 h-4" />
+                          <span>{activity.time}</span>
                         </div>
                       )}
                       {activity.location && (
@@ -177,19 +170,11 @@ export default function EventTimeline() {
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <Label>وقت البداية</Label>
+                  <Label>الوقت</Label>
                   <Input
                     type="time"
-                    value={newActivity.startTime}
-                    onChange={(e) => setNewActivity({ ...newActivity, startTime: e.target.value })}
-                  />
-                </div>
-                <div>
-                  <Label>وقت النهاية</Label>
-                  <Input
-                    type="time"
-                    value={newActivity.endTime}
-                    onChange={(e) => setNewActivity({ ...newActivity, endTime: e.target.value })}
+                    value={newActivity.time}
+                    onChange={(e) => setNewActivity({ ...newActivity, time: e.target.value })}
                   />
                 </div>
               </div>

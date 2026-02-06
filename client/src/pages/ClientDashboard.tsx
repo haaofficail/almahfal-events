@@ -44,9 +44,10 @@ export default function ClientDashboard() {
     }
   }, [authLoading, isAuthenticated, navigate]);
   
-  const { data: events, isLoading, refetch } = trpc.events.getMyEvents.useQuery(undefined, {
+  const { data: eventsData, isLoading, refetch } = trpc.events.getMyEvents.useQuery(undefined, {
     enabled: isAuthenticated, // فقط إذا كان المستخدم مسجل دخول
   });
+  const events = eventsData?.events || [];
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [eventToDelete, setEventToDelete] = useState<{ id: number; name: string } | null>(null);
   const [activeTab, setActiveTab] = useState<"upcoming" | "past">("upcoming");
@@ -78,12 +79,12 @@ export default function ClientDashboard() {
 
   // تقسيم المناسبات إلى قادمة ومنتهية
   const now = new Date();
-  const upcomingEvents = events?.events?.filter(event => {
+  const upcomingEvents = events.filter((event: any) => {
     if (!event.eventDate) return true; // المناسبات بدون تاريخ تعتبر قادمة
     return new Date(event.eventDate) >= now;
   }) || [];
   
-  const pastEvents = events?.events?.filter(event => {
+  const pastEvents = events.filter((event: any) => {
     if (!event.eventDate) return false;
     return new Date(event.eventDate) < now;
   }) || [];

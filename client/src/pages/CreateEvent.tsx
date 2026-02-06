@@ -52,10 +52,11 @@ export default function CreateEvent() {
     }
 
     createEvent.mutate({
-      templateId: selectedTemplate || undefined,
-      name: formData.name,
+      title: formData.name,
+      type: "other", // TODO: إضافة حقل نوع الحدث في النموذج
       description: formData.description || undefined,
-      eventDate: formData.eventDate || undefined,
+      startDate: formData.eventDate ? new Date(formData.eventDate).getTime() : Date.now(),
+      endDate: formData.eventDate ? new Date(formData.eventDate).getTime() + 86400000 : Date.now() + 86400000,
       location: formData.location || undefined,
       budget: formData.budget ? parseFloat(formData.budget) : undefined,
     });

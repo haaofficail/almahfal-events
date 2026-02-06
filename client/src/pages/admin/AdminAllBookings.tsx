@@ -125,7 +125,8 @@ export default function AdminAllBookings() {
   const pageSize = 10;
   
   // جلب جميع الحجوزات
-  const { data: bookings, isLoading, refetch } = trpc.admin.getAllBookings.useQuery();
+  const { data: bookingsData, isLoading, refetch } = trpc.admin.getAllBookings.useQuery({ page: 1, limit: 100 });
+  const bookings = bookingsData?.bookings || [];
   
   // mutation لتحديث حالة الحجز
   const updateStatusMutation = trpc.admin.updateBookingStatus.useMutation({
@@ -140,7 +141,7 @@ export default function AdminAllBookings() {
   });
 
   const filteredBookings = useMemo(() => {
-    if (!bookings) return [];
+    if (!bookings || bookings.length === 0) return [];
     
     let filtered = bookings.filter((b: any) => {
       const matchesSearch = 

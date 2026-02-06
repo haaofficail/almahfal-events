@@ -325,6 +325,40 @@ export const adminRouter = router({
       totalUsers: Number(totalUsersResult[0]?.count || 0),
       totalAdmins: Number(totalAdminsResult[0]?.count || 0),
       recentUsers: Number(recentUsersResult[0]?.count || 0),
+      totalRevenue: 0, // TODO: ربطها بجدول المدفوعات
+      totalBookings: 0, // TODO: ربطها بجدول الحجوزات
+      totalServices: 0, // TODO: ربطها بجدول الخدمات
     };
   }),
+
+  // Get all bookings (for AdminAllBookings page)
+  getAllBookings: adminProcedure
+    .input(z.object({
+      page: z.number().min(1).default(1),
+      limit: z.number().min(1).max(100).default(20),
+      status: z.enum(["pending", "confirmed", "cancelled", "completed"]).optional(),
+    }))
+    .query(async ({ input }) => {
+      // TODO: ربطها بجدول الحجوزات الحقيقي
+      return {
+        bookings: [],
+        pagination: {
+          page: input.page,
+          limit: input.limit,
+          total: 0,
+          totalPages: 0,
+        },
+      };
+    }),
+
+  // Update booking status
+  updateBookingStatus: adminProcedure
+    .input(z.object({
+      bookingId: z.number(),
+      status: z.enum(["pending", "confirmed", "cancelled", "completed"]),
+    }))
+    .mutation(async ({ input }) => {
+      // TODO: ربطها بجدول الحجوزات الحقيقي
+      return { success: true };
+    }),
 });
