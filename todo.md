@@ -1443,3 +1443,35 @@
 - [ ] تقرير إغلاق
 - [ ] System Map
 - [ ] إثبات منع رجوع الثيم
+
+
+---
+
+## 🎯 **P0 الكامل - العمل المستقل** (06 فبراير 2026)
+
+### **RBAC + Admin Panel** (المرحلة 1)
+- [ ] إنشاء Permissions System (view/create/edit/delete)
+- [ ] إضافة adminProcedure في routers
+- [ ] Admin Panel: إدارة المستخدمين (list/create/edit/delete/change role)
+- [ ] Admin Panel: إحصائيات شاملة
+
+### **صفحات Login/Register فاخرة** (المرحلة 3)
+- [ ] صفحة Login فاخرة (Email/Password)
+- [ ] صفحة Register فاخرة (Email/Password/Name/Phone)
+- [ ] صفحة Forgot Password
+- [ ] صفحة Reset Password
+- [ ] تطبيق Design System على جميع الصفحات
+
+### **إصلاح TypeScript** (المرحلة 4)
+- [ ] إصلاح 14 خطأ TypeScript المتبقية
+
+### **الاختبارات** (المرحلة 5)
+- [ ] Unit tests لـ authSimpleRouter
+- [ ] Integration tests للـ RBAC
+- [ ] E2E tests للـ Login/Register flow
+
+### **مراجعة UI** (المرحلة 6)
+- [ ] مراجعة RTL في جميع الصفحات
+- [ ] إضافة Empty States
+- [ ] مراجعة Loading States
+- [ ] مراجعة Error States

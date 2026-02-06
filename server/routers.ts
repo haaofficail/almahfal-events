@@ -32,6 +32,7 @@ import { vendorMarketplaceStatusRouter } from "./routers-vendor-marketplace-stat
 import { vendorNotificationsRouter } from "./routers-vendor-notifications";
 import { mahfalAuthRouter } from "./routers-mahfal-auth";
 import { authSimpleRouter } from "./routers-auth-simple";
+import { adminRouter } from "./routers-admin";
 import { bookingRouter } from "./routers-booking";
 import { remindersRouter } from "./routers-reminders";
 import { vendorBookingRouter } from "./routers-vendor-booking";
@@ -1016,6 +1017,8 @@ export const appRouter = router({
   depositCalculator: depositCalculatorRouter,
 
   // ============ لوحة تحكم الأدمن المتقدمة ============
+  // إدارة المستخدمين (RBAC)
+  admin: adminRouter,
   // إدارة الموردين والمنشآت
   adminVendors: adminVendorsRouter,
   // إدارة الاشتراكات المتقدمة
