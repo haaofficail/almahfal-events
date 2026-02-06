@@ -2275,3 +2275,46 @@
   - [ ] التأكد من تطبيق Themes بشكل صحيح
 
 ---
+
+
+---
+
+## 🎨 **تطبيق CSS Variables والتحسينات النهائية** (06 فبراير 2026)
+
+### المهام:
+- [x] 1. تطبيق CSS Variables على MahfalHeader وصفحات محفل
+  - [x] استبدال الألوان المكتوبة يدوياً بـ CSS Variables
+  - [x] تطبيق Gradients على Header
+  - [x] تحسين Shadows والحركات
+  
+- [ ] 2. تطبيق CSS Variables على NasaqHeader وصفحات نسق
+  - [ ] استبدال الألوان المكتوبة يدوياً بـ CSS Variables
+  - [ ] تطبيق Gradients على Header
+  - [ ] تحسين Shadows والحركات
+  
+- [ ] 3. تطبيق CSS Variables على صفحات السوق
+  - [ ] استبدال الألوان المكتوبة يدوياً بـ CSS Variables
+  - [ ] تطبيق Gradients على البطاقات
+  - [ ] تحسين Shadows والحركات
+  
+- [ ] 4. تطبيق CSS Variables على صفحات الأدمن (4 صفحات)
+  - [ ] AdminCoupons
+  - [ ] AdminLoyalty
+  - [ ] AdminReferrals
+  - [ ] AdminInvoices
+  
+- [ ] 5. إضافة Gradient Backgrounds على Headers والبطاقات
+  - [ ] تطبيق --color-primary-gradient
+  - [ ] تطبيق --color-bg-gradient-subtle
+  
+- [ ] 6. تحسين Micro-interactions (حركات + ظلال)
+  - [ ] استخدام --transition-duration-*
+  - [ ] استخدام --shadow-*
+  - [ ] إضافة hover effects فاخرة
+  
+- [ ] 7. اختبار التصميم النهائي
+  - [ ] اختبار جميع الـ Portals
+  - [ ] التأكد من تطبيق Themes بشكل صحيح
+  - [ ] التأكد من عدم وجود ألوان مكتوبة يدوياً
+
+---
