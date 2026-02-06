@@ -207,6 +207,8 @@ function Router() {
       <Route path="/vendors" component={() => { window.location.href = "/nasaq"; return null; }} />
       <Route path="/join" component={() => { window.location.href = "/nasaq/join"; return null; }} />
       <Route path="/partner" component={() => { window.location.href = "/nasaq/join"; return null; }} />
+      <Route path="/marketplace/services" component={() => { window.location.href = "/souq/services"; return null; }} />
+      <Route path="/marketplace/:rest*" component={() => { window.location.href = "/souq"; return null; }} />
       <Route path="/marketplace" component={() => { window.location.href = "/souq"; return null; }} />
       <Route path="/market" component={() => { window.location.href = "/souq"; return null; }} />
       <Route path="/offers" component={() => { window.location.href = "/souq/offers"; return null; }} />
@@ -253,6 +255,7 @@ function Router() {
       <Route path="/marketplace-info" component={MarketplaceInfo} />
       <Route path="/planning-info" component={PlanningInfo} />
       <Route path="/vendors-info" component={VendorsInfo} />
+      <Route path="/facility/:id">{(params: {id: string}) => { window.location.href = `/souq/facilities/${params.id}`; return null; }}</Route>
       <Route path="/facility" component={VendorsInfo} />
       <Route path="/mahfal/subscription" component={MySubscription} />
       <Route path="/settings" component={Settings} />
