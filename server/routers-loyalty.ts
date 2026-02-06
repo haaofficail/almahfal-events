@@ -178,6 +178,39 @@ export const loyaltyRouter = router({
   }),
 
   /**
+   * Admin: Get all users with their loyalty points
+   */
+  getAllUsersWithPoints: adminProcedure.query(async () => {
+    const database = await import("./db").then((m) => m.getDb());
+    if (!database) throw new Error("Database not available");
+    
+    const { loyaltyPoints, users } = await import("../drizzle/schema");
+    const { eq } = await import("drizzle-orm");
+    
+    const usersWithPoints = await database
+      .select({
+        userId: loyaltyPoints.userId,
+        points: loyaltyPoints.points,
+        lifetimePoints: loyaltyPoints.lifetimePoints,
+        userName: users.name,
+        userEmail: users.email,
+      })
+      .from(loyaltyPoints)
+      .leftJoin(users, eq(loyaltyPoints.userId, users.id))
+      .orderBy(loyaltyPoints.lifetimePoints);
+    
+    // Add tier to each user
+    return usersWithPoints.map((u) => {
+      let tier: "bronze" | "silver" | "gold" | "platinum" = "bronze";
+      if (u.lifetimePoints >= 10000) tier = "platinum";
+      else if (u.lifetimePoints >= 5000) tier = "gold";
+      else if (u.lifetimePoints >= 2000) tier = "silver";
+      
+      return { ...u, tier };
+    });
+  }),
+
+  /**
    * Admin: Manually add points to user
    */
   addPointsToUser: adminProcedure

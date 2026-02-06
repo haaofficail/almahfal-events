@@ -171,6 +171,7 @@ import AdminReports from "./pages/admin/AdminReports";
 import AdminReviews from "./pages/admin/AdminReviews";
 import AdminLoyalty from "./pages/admin/AdminLoyalty";
 import AdminReferrals from "./pages/admin/AdminReferrals";
+import AdminInvoices from "./pages/admin/AdminInvoices";
 import AdminNotifications from "./pages/admin/AdminNotifications";
 import AdminActivityLog from "./pages/admin/AdminActivityLog";
 import AdminSettings from "./pages/admin/AdminSettings";
@@ -323,6 +324,7 @@ function Router() {
       <Route path="/admin/reviews" component={withAdminGuard(AdminReviews)} />
       <Route path="/admin/loyalty" component={withAdminGuard(AdminLoyalty)} />
       <Route path="/admin/referrals" component={withAdminGuard(AdminReferrals)} />
+      <Route path="/admin/invoices" component={withAdminGuard(AdminInvoices)} />
       <Route path="/admin/notifications" component={withAdminGuard(AdminNotifications)} />
       <Route path="/admin/activity-log" component={withAdminGuard(AdminActivityLog)} />
       <Route path="/admin/settings" component={withAdminGuard(AdminSettings)} />

@@ -2000,3 +2000,35 @@
   - [x] زر تحميل PDF (جاهز للربط بـ Backend) ✅
   - [x] Badges للحالات ✅
 
+
+
+---
+
+## 🚀 **المهام الجديدة** (06 فبراير 2026 - إكمال CRUD UI)
+
+### إكمال ربط وتحسين الصفحات الأربعة ⭐⭐⭐
+**السبب:** الصفحات جاهزة لكن غير مربوطة بالـ Navigation ونحتاج تحسينات
+
+- [x] 1. ربط الصفحات الأربعة بالـ Navigation في AdminDashboard
+  - [x] إضافة رابط AdminCoupons في Sidebar
+  - [x] إضافة رابط AdminLoyalty في Sidebar
+  - [x] إضافة رابط AdminReferrals في Sidebar
+  - [x] إضافة رابط AdminInvoices في Sidebar
+  - [x] إضافة الأيقونات المناسبة لكل رابط
+
+- [x] 2. تحسين AdminLoyalty بإضافة جدول المستخدمين الفعلي
+  - [x] إنشاء API endpoint لجلب جميع المستخدمين مع نقاطهم
+  - [x] إضافة جدول المستخدمين في تبويب "المستخدمون"
+  - [x] إضافة زر "إضافة نقاط" لكل مستخدم
+  - [x] إضافة Dialog لإضافة/خصم النقاط يدوياً
+  - [x] عرض المستوى (Tier) لكل مستخدم مع Badge ملون
+
+- [ ] 3. اختبار يدوي موثق لجميع الصفحات الأربعة
+  - [ ] اختبار CRUD كامل لـ AdminCoupons (Create, Read, Update, Delete)
+  - [ ] اختبار CRUD كامل لـ AdminLoyalty (Add/Deduct Points)
+  - [ ] اختبار CRUD كامل لـ AdminReferrals (View Stats)
+  - [ ] اختبار CRUD كامل لـ AdminInvoices (View, Preview, Download)
+  - [ ] توثيق النتائج بالفيديو أو Screenshots
+  - [ ] إعداد تقرير CRUD بالجدول المطلوب
+
+---

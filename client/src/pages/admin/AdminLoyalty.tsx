@@ -36,13 +36,13 @@ export default function AdminLoyalty() {
   const utils = trpc.useUtils();
 
   // Queries
-  const { data: stats } = trpc.loyalty.getStatistics.useQuery();
-
-  // Mutations
+  const { data: stats, isLoading } = trpc.loyalty.getStatistics.useQuery();
+  const { data: usersWithPoints, isLoading: isLoadingUsers } = trpc.loyalty.getAllUsersWithPoints.useQuery();
   const addPointsMutation = trpc.loyalty.addPointsToUser.useMutation({
     onSuccess: () => {
       toast({ title: "✅ تم إضافة النقاط بنجاح" });
       utils.loyalty.getStatistics.invalidate();
+      utils.loyalty.getAllUsersWithPoints.invalidate();
       handleCloseAddPointsDialog();
     },
     onError: (error) => {
@@ -170,15 +170,56 @@ export default function AdminLoyalty() {
               <CardDescription>جميع المستخدمين ونقاطهم</CardDescription>
             </CardHeader>
             <CardContent>
-              {!stats ? (
+              {isLoadingUsers ? (
+                <div className="text-center py-12">
+                  <p className="text-slate-500">جاري التحميل...</p>
+                </div>
+              ) : !usersWithPoints || usersWithPoints.length === 0 ? (
                 <div className="text-center py-12">
                   <p className="text-slate-500">لا توجد بيانات حالياً</p>
                 </div>
               ) : (
                 <div className="overflow-x-auto">
-                  <div className="text-center py-12">
-                    <p className="text-slate-500">عرض المستخدمين قيد التطوير</p>
-                  </div>
+                  <Table>
+                    <TableHeader>
+                      <TableRow>
+                        <TableHead>المستخدم</TableHead>
+                        <TableHead>المستوى</TableHead>
+                        <TableHead>النقاط الحالية</TableHead>
+                        <TableHead>إجمالي النقاط</TableHead>
+                        <TableHead className="text-left">الإجراءات</TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      {usersWithPoints.map((user: any) => (
+                        <TableRow key={user.userId}>
+                          <TableCell className="font-medium">
+                            <div>
+                              <p className="font-semibold">{user.userName || `مستخدم #${user.userId}`}</p>
+                              <p className="text-sm text-slate-500">{user.userEmail || "-"}</p>
+                            </div>
+                          </TableCell>
+                          <TableCell>{getTierBadge(user.tier)}</TableCell>
+                          <TableCell className="font-semibold text-blue-600">
+                            {user.points.toLocaleString()}
+                          </TableCell>
+                          <TableCell className="text-slate-600">
+                            {user.lifetimePoints.toLocaleString()}
+                          </TableCell>
+                          <TableCell>
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              onClick={() => handleOpenAddPointsDialog(user.userId)}
+                            >
+                              <Plus className="w-4 h-4 ml-1" />
+                              إضافة نقاط
+                            </Button>
+                          </TableCell>
+                        </TableRow>
+                      ))}
+                    </TableBody>
+                  </Table>
                 </div>
               )}
             </CardContent>
