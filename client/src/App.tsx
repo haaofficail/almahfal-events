@@ -26,10 +26,10 @@ import TermsAndConditions from "@/pages/TermsAndConditions";
 
 import Services from "./pages/Services";
 import ServiceDetail from "./pages/ServiceDetail";
-import Booking from "./pages/Booking";
+
 import BookingNew from "./pages/BookingNew";
 import Payment from "./pages/Payment";
-import Dashboard from "./pages/Dashboard";
+
 import MyBookings from "./pages/MyBookings";
 import MyProjects from "./pages/MyProjects";
 import NotificationSettings from "./pages/NotificationSettings";
@@ -92,10 +92,10 @@ import CompareFacilities from "./pages/marketplace/CompareFacilities";
 import FacilityRedirect from "./pages/FacilityRedirect";
 
 // لوحة المورد الجديدة
-import VendorDashboard from "./pages/vendor/VendorDashboard";
-import VendorDashboardNew from "./pages/vendor/VendorDashboardNew";
+
+
 import VendorDashboardNasaq from "./pages/vendor/VendorDashboardNasaq";
-import VendorDashboardGrid from "./pages/vendor/VendorDashboardGrid";
+
 import VendorDashboardEnterprise from "./pages/vendor/VendorDashboardEnterprise";
 import NasaqEnterpriseLayout from "./layouts/NasaqEnterpriseLayout";
 import VendorCustomers from "./pages/vendor/VendorCustomers";
@@ -369,7 +369,7 @@ function Router() {
         </NasaqEnterpriseLayout>
       )} />
       <Route path="/nasaq/dashboard" component={withVendorGuard(VendorDashboardNasaq)} />
-      <Route path="/vendor-old" component={withVendorGuard(VendorDashboard)} />
+
       <Route path="/vendor/customers" component={VendorCustomersEnterprise} />
       <Route path="/vendor/add" component={VendorAddMenu} />
       <Route path="/vendor/add/service" component={VendorAddService} />

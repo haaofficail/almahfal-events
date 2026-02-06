@@ -13,10 +13,10 @@ export const AboutUs = lazy(() => import('@/pages/AboutUs'));
 export const TermsAndConditions = lazy(() => import('@/pages/TermsAndConditions'));
 export const Services = lazy(() => import('./pages/Services'));
 export const ServiceDetail = lazy(() => import('./pages/ServiceDetail'));
-export const Booking = lazy(() => import('./pages/Booking'));
+
 export const BookingNew = lazy(() => import('./pages/BookingNew'));
 export const Payment = lazy(() => import('./pages/Payment'));
-export const Dashboard = lazy(() => import('./pages/Dashboard'));
+
 export const MyBookings = lazy(() => import('./pages/MyBookings'));
 export const MyProjects = lazy(() => import('./pages/MyProjects'));
 export const NotificationSettings = lazy(() => import('./pages/NotificationSettings'));
@@ -71,10 +71,10 @@ export const EventVendors = lazy(() => import('./pages/EventVendors'));
 export const EventTasks = lazy(() => import('./pages/EventTasks'));
 export const CompareFacilities = lazy(() => import('./pages/marketplace/CompareFacilities'));
 export const FacilityRedirect = lazy(() => import('./pages/FacilityRedirect'));
-export const VendorDashboard = lazy(() => import('./pages/vendor/VendorDashboard'));
-export const VendorDashboardNew = lazy(() => import('./pages/vendor/VendorDashboardNew'));
+
+
 export const VendorDashboardNasaq = lazy(() => import('./pages/vendor/VendorDashboardNasaq'));
-export const VendorDashboardGrid = lazy(() => import('./pages/vendor/VendorDashboardGrid'));
+
 export const VendorDashboardEnterprise = lazy(() => import('./pages/vendor/VendorDashboardEnterprise'));
 export const VendorCustomers = lazy(() => import('./pages/vendor/VendorCustomers'));
 export const VendorAddService = lazy(() => import('./pages/vendor/VendorAddService'));
