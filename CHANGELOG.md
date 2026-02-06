@@ -186,3 +186,32 @@
 - Vite يستخدم polling بدلاً من native file watchers (أكثر استقراراً)
 
 ---
+
+
+---
+
+### 🎨 تطوير الثيم الشامل (2026-02-06)
+
+| الملف | السبب | الإجراء | التأثير |
+|-------|-------|---------|---------|
+| `design-system/tokens/colors.ts` | ألوان لا تتطابق مع DESIGN_SYSTEM.md | تحديث شامل: محفل بنفسجي (#8B5CF6)، نسق وردي (#EC4899)، السوق برتقالي (#F59E0B)، أدمن أزرق (#3B82F6) | ألوان متناسقة مع المرجعية |
+| `design-system/tokens/typography.ts` | خطوط IBM Plex فقط بدل Cairo/Tajawal | إضافة Cairo, Tajawal, Almarai كخطوط أساسية | خطوط عربية احترافية |
+| `design-system/tokens/shadows.ts` | ظلال بسيطة | نظام 8 مستويات + colored shadows | ظلال متدرجة احترافية |
+| `design-system/tokens/radii.ts` | زوايا محدودة | نظام كامل من xs إلى 3xl | زوايا ناعمة متنوعة |
+| `design-system/themes/theme.mahfal.ts` | ثيم قديم عنابي | بنفسجي فاخر + وردي + ذهبي مع gradients | هوية بصرية فاخرة |
+| `design-system/themes/theme.nasaq.ts` | ثيم أزرق بسيط | وردي-بنفسجي مبتكر مع conic gradient | هوية مميزة لنسق |
+| `design-system/themes/theme.souq.ts` | ثيم أخضر بسيط | برتقالي نابض + أحمر + بنفسجي | هوية حيوية للسوق |
+| `client/src/index.css` | متغيرات CSS قديمة | تحديث شامل: @theme inline (OKLCH)، 4 ثيمات، animations، gradients، glass effects، glow | نظام تصميم متكامل |
+| `client/index.html` | خطوط محدودة | إضافة Cairo, Tajawal, Almarai من Google Fonts + theme-color بنفسجي | خطوط عربية جديدة |
+
+**الميزات الجديدة في الثيم:**
+- نظام ألوان OKLCH متوافق مع Tailwind CSS 4
+- 4 ثيمات: محفل (بنفسجي)، نسق (وردي)، السوق (برتقالي)، أدمن (أزرق)
+- Dark mode كامل لجميع الثيمات
+- Animations: fadeIn, slideUp, slideDown, scaleIn, float, pulseGlow, shimmer
+- Glass effects, glow effects, text gradients
+- نظام spacing (Base Unit: 4px)
+- نظام shadows (8 مستويات + colored)
+- أنماط بطاقات (standard, hover, compact, spacious, gradient)
+- أزرار (primary, secondary, ghost)
+- Accessibility: prefers-reduced-motion, prefers-contrast, focus-visible

@@ -1,7 +1,9 @@
 /**
- * Souq Theme - السوق (بنفسجي)
- * Primary brand color: Purple/Violet
- * Accent color: Pink-purple
+ * Souq Theme - السوق (برتقالي نابض)
+ * مرجعية: DESIGN_SYSTEM.md
+ * Primary: #F59E0B → #FBBF24 (برتقالي)
+ * Secondary: #EF4444 → #F87171 (أحمر)
+ * Accent: #8B5CF6 → #A78BFA (بنفسجي)
  */
 
 import { colorTokens } from '../tokens/colors';
@@ -11,12 +13,17 @@ export const souqTheme = {
   displayName: 'السوق',
   
   colors: {
-    // Primary brand colors
+    // Primary brand colors (برتقالي)
     primary: colorTokens.souq.primary,
     primaryLight: colorTokens.souq.primaryLight,
     primaryDark: colorTokens.souq.primaryDark,
     
-    // Accent colors
+    // Secondary colors (أحمر)
+    secondary: colorTokens.souq.secondary,
+    secondaryLight: colorTokens.souq.secondaryLight,
+    secondaryDark: colorTokens.souq.secondaryDark,
+    
+    // Accent colors (بنفسجي)
     accent: colorTokens.souq.accent,
     accentLight: colorTokens.souq.accentLight,
     accentDark: colorTokens.souq.accentDark,
@@ -49,17 +56,28 @@ export const souqTheme = {
     infoBg: colorTokens.status.infoBg,
   },
   
+  // Gradients (مبتكرة حسب DESIGN_SYSTEM.md)
+  gradients: {
+    primary: 'linear-gradient(135deg, #F59E0B, #FBBF24)',
+    secondary: 'linear-gradient(90deg, #EF4444, #F87171)',
+    accent: 'radial-gradient(circle, #8B5CF6, #A78BFA)',
+    hero: 'linear-gradient(135deg, #F59E0B 0%, #EF4444 50%, #8B5CF6 100%)',
+  },
+  
   // CSS Variables mapping
   cssVariables: {
     '--brand-primary': colorTokens.souq.primary,
     '--brand-primary-light': colorTokens.souq.primaryLight,
     '--brand-primary-dark': colorTokens.souq.primaryDark,
+    '--brand-secondary': colorTokens.souq.secondary,
     '--brand-accent': colorTokens.souq.accent,
     '--brand-accent-light': colorTokens.souq.accentLight,
     '--brand-accent-dark': colorTokens.souq.accentDark,
     
     '--primary': colorTokens.souq.primary,
-    '--primary-foreground': colorTokens.neutral.white,
+    '--primary-foreground': colorTokens.neutral.black,
+    '--secondary': colorTokens.souq.secondary,
+    '--secondary-foreground': colorTokens.neutral.white,
     '--accent': colorTokens.souq.accent,
     '--accent-foreground': colorTokens.neutral.white,
     
