@@ -162,6 +162,9 @@ import NasaqLanding from "./pages/NasaqLanding";
 import NasaqLogin from "./pages/nasaq/NasaqLogin";
 import NasaqServices from "./pages/nasaq/NasaqServices";
 import NasaqBookings from "./pages/nasaq/NasaqBookings";
+import NasaqServiceForm from "./pages/nasaq/NasaqServiceForm";
+import NasaqBookingDetails from "./pages/nasaq/NasaqBookingDetails";
+import NasaqCalendar from "./pages/nasaq/NasaqCalendar";
 import SouqLogin from "./pages/souq/SouqLogin";
 import SouqLanding from "./pages/SouqLanding";
 import MahfalLanding from "./pages/MahfalLanding";
@@ -291,6 +294,26 @@ function Router() {
       <Route path="/nasaq/bookings" component={() => (
         <NasaqEnterpriseLayout>
           <NasaqBookings />
+        </NasaqEnterpriseLayout>
+      )} />
+      <Route path="/nasaq/bookings/:id" component={() => (
+        <NasaqEnterpriseLayout>
+          <NasaqBookingDetails />
+        </NasaqEnterpriseLayout>
+      )} />
+      <Route path="/nasaq/services/new" component={() => (
+        <NasaqEnterpriseLayout>
+          <NasaqServiceForm />
+        </NasaqEnterpriseLayout>
+      )} />
+      <Route path="/nasaq/services/:id/edit" component={() => (
+        <NasaqEnterpriseLayout>
+          <NasaqServiceForm />
+        </NasaqEnterpriseLayout>
+      )} />
+      <Route path="/nasaq/calendar" component={() => (
+        <NasaqEnterpriseLayout>
+          <NasaqCalendar />
         </NasaqEnterpriseLayout>
       )} />
       {/* Removed duplicate /nasaq/dashboard */}

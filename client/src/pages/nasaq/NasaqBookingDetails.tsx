@@ -1,0 +1,165 @@
+import { useParams, useRouter } from "wouter";
+import { trpc } from "@/lib/trpc";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { useToast } from "@/hooks/use-toast";
+import { ArrowRight, Calendar, User, Phone, Mail, MapPin, DollarSign, Clock, CheckCircle, XCircle, AlertCircle, Package } from "lucide-react";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+
+export default function NasaqBookingDetails() {
+  const params = useParams();
+  const [, navigate] = useRouter();
+  const { toast } = useToast();
+  const bookingId = parseInt(params.id!);
+
+  const { data: booking, isLoading, refetch } = trpc.vendor.getBookingDetails.useQuery({ id: bookingId });
+
+  const updateStatusMutation = trpc.vendor.updateBookingStatus.useMutation({
+    onSuccess: () => {
+      toast({ title: "تم تحديث حالة الحجز" });
+      refetch();
+    },
+    onError: (error) => {
+      toast({ title: "خطأ في تحديث الحالة", description: error.message, variant: "destructive" });
+    },
+  });
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-indigo-50 p-6 flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
+          <p className="text-gray-600">جاري التحميل...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (!booking) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-indigo-50 p-6 flex items-center justify-center">
+        <Card className="max-w-md">
+          <CardContent className="pt-6 text-center">
+            <AlertCircle className="h-12 w-12 text-red-500 mx-auto mb-4" />
+            <h2 className="text-xl font-bold mb-2">الحجز غير موجود</h2>
+            <Button onClick={() => navigate("/nasaq/bookings")}>رجوع للحجوزات</Button>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
+
+  const getStatusBadge = (status: string) => {
+    const map: Record<string, { label: string; variant: "default" | "secondary" | "destructive" | "outline" }> = {
+      pending: { label: "قيد الانتظار", variant: "secondary" },
+      confirmed: { label: "مؤكد", variant: "default" },
+      cancelled: { label: "ملغي", variant: "destructive" },
+      completed: { label: "مكتمل", variant: "outline" },
+    };
+    const { label, variant } = map[status] || { label: status, variant: "outline" };
+    return <Badge variant={variant}>{label}</Badge>;
+  };
+
+  const handleStatusChange = (newStatus: string) => {
+    if (newStatus === booking.status) return;
+    updateStatusMutation.mutate({ id: bookingId, status: newStatus as any });
+  };
+
+  const startDate = new Date(Number(booking.startDate));
+  const endDate = new Date(Number(booking.endDate));
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-indigo-50 p-6">
+      <div className="max-w-6xl mx-auto">
+        <div className="mb-8">
+          <Button variant="ghost" onClick={() => navigate("/nasaq/bookings")} className="mb-4">
+            <ArrowRight className="ml-2 h-4 w-4" />
+            رجوع للحجوزات
+          </Button>
+          <div className="flex items-center justify-between">
+            <div>
+              <h1 className="text-4xl font-bold text-blue-900">تفاصيل الحجز #{booking.id}</h1>
+            </div>
+            <div>{getStatusBadge(booking.status)}</div>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div className="lg:col-span-2 space-y-6">
+            <Card>
+              <CardHeader><CardTitle>معلومات الخدمة</CardTitle></CardHeader>
+              <CardContent>
+                <h3 className="text-xl font-bold mb-2">{booking.service.title}</h3>
+                <p className="text-gray-600 mb-2">{booking.service.description}</p>
+                <div className="flex items-center gap-2 text-gray-600">
+                  <MapPin className="h-4 w-4" />
+                  {booking.service.city} - {booking.service.location}
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader><CardTitle>معلومات العميل</CardTitle></CardHeader>
+              <CardContent className="space-y-3">
+                <div className="flex items-center gap-3">
+                  <User className="h-5 w-5 text-gray-400" />
+                  <div><p className="text-sm text-gray-500">الاسم</p><p className="font-medium">{booking.customer?.name || "غير متوفر"}</p></div>
+                </div>
+                <div className="flex items-center gap-3">
+                  <Mail className="h-5 w-5 text-gray-400" />
+                  <div><p className="text-sm text-gray-500">البريد</p><p className="font-medium">{booking.customer?.email || "غير متوفر"}</p></div>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader><CardTitle>التفاصيل المالية</CardTitle></CardHeader>
+              <CardContent>
+                <div className="flex justify-between items-center">
+                  <span className="text-gray-600">المبلغ الإجمالي</span>
+                  <span className="text-2xl font-bold text-blue-600">{booking.totalPrice} ريال</span>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+
+          <div className="space-y-6">
+            <Card>
+              <CardHeader><CardTitle>إدارة الحالة</CardTitle></CardHeader>
+              <CardContent>
+                <Select value={booking.status} onValueChange={handleStatusChange} disabled={updateStatusMutation.isPending}>
+                  <SelectTrigger><SelectValue /></SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="pending">قيد الانتظار</SelectItem>
+                    <SelectItem value="confirmed">مؤكد</SelectItem>
+                    <SelectItem value="completed">مكتمل</SelectItem>
+                    <SelectItem value="cancelled">ملغي</SelectItem>
+                  </SelectContent>
+                </Select>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader><CardTitle>Timeline</CardTitle></CardHeader>
+              <CardContent className="space-y-4">
+                <div className="flex gap-3">
+                  <div className="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center"><Calendar className="h-4 w-4 text-blue-600" /></div>
+                  <div><p className="font-medium">تم إنشاء الحجز</p><p className="text-sm text-gray-500">{new Date(booking.createdAt).toLocaleDateString("ar-SA")}</p></div>
+                </div>
+                <div className="flex gap-3">
+                  <div className="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center"><CheckCircle className="h-4 w-4 text-green-600" /></div>
+                  <div><p className="font-medium">تاريخ البداية</p><p className="text-sm text-gray-500">{startDate.toLocaleDateString("ar-SA")}</p></div>
+                </div>
+                <div className="flex gap-3">
+                  <div className="w-8 h-8 rounded-full bg-purple-100 flex items-center justify-center"><CheckCircle className="h-4 w-4 text-purple-600" /></div>
+                  <div><p className="font-medium">تاريخ النهاية</p><p className="text-sm text-gray-500">{endDate.toLocaleDateString("ar-SA")}</p></div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
