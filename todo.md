@@ -4518,3 +4518,29 @@
 - [ ] قبول/رفض الوثائق مع ملاحظات
 - [ ] صفحة مراجعة المعاملات المالية
 - [ ] تقارير وإحصائيات
+
+
+---
+
+## 🔧 **المرحلة الحالية: إكمال Procedures المفقودة وإصلاح TypeScript Errors** (07 فبراير 2026)
+
+### Vendor Router Procedures
+- [x] إضافة getBookingsForCalendar procedure ✅
+- [x] إضافة getFacility procedure ✅
+- [x] إضافة updatePaymentMethods procedure ✅
+
+### Admin Router Procedures
+- [x] إضافة getAllFacilitiesForReview procedure ✅
+- [x] إضافة approveLegalDocuments procedure ✅
+- [x] إضافة rejectLegalDocuments procedure ✅
+
+### إصلاحات TypeScript
+- [x] إصلاح legalVerificationDate → verifiedAt ✅
+- [ ] إصلاح null safety في NasaqBookingDetails (booking.service)
+- [ ] إصلاح isTemporarilyClosed في MarketplaceStores
+- [ ] إصلاح error type في جميع الصفحات
+
+### النظام المالي
+- [ ] إعادة بناء routers-financial.ts متوافق مع schema
+- [ ] إضافة procedures: createTransaction, generateInvoice, processRefund
+- [ ] ربط النظام المالي مع routers.ts

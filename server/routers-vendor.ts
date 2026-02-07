@@ -1431,4 +1431,81 @@ export const vendorRouter = router({
         message: "تم إرسال طلب إعادة التفعيل. سيتم مراجعة الوثائق من قبل الإدارة." 
       };
     }),
+
+  /**
+   * جلب الحجوزات للتقويم
+   */
+  getBookingsForCalendar: protectedProcedure
+    .input(z.object({
+      startDate: z.number(),
+      endDate: z.number(),
+      serviceId: z.number().optional(),
+    }))
+    .query(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "فشل الاتصال بقاعدة البيانات" });
+
+      const [facility] = await db.select().from(facilities).where(eq(facilities.ownerId, ctx.user.id)).limit(1);
+      if (!facility) throw new TRPCError({ code: "NOT_FOUND", message: "لم يتم العثور على المنشأة" });
+
+      const conditions = [eq(services.facilityId, facility.id)];
+      if (input.serviceId) {
+        conditions.push(eq(bookings.serviceId, input.serviceId));
+      }
+
+      const results = await db.select({
+        id: bookings.id,
+        startDate: bookings.startDate,
+        endDate: bookings.endDate,
+        status: bookings.status,
+        serviceName: services.title,
+        customerName: users.name,
+      })
+        .from(bookings)
+        .leftJoin(services, eq(bookings.serviceId, services.id))
+        .leftJoin(users, eq(bookings.userId, users.id))
+        .where(and(...conditions));
+
+      return results;
+    }),
+
+  /**
+   * جلب بيانات المنشأة
+   */
+  getFacility: protectedProcedure
+    .query(async ({ ctx }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "فشل الاتصال بقاعدة البيانات" });
+
+      const [facility] = await db.select().from(facilities).where(eq(facilities.ownerId, ctx.user.id)).limit(1);
+      if (!facility) throw new TRPCError({ code: "NOT_FOUND", message: "لم يتم العثور على المنشأة" });
+
+      return facility;
+    }),
+
+  /**
+   * تحديث طرق الدفع
+   */
+  updatePaymentMethods: protectedProcedure
+    .input(z.object({
+      supportsMada: z.boolean().optional(),
+      supportsVisa: z.boolean().optional(),
+      supportsMastercard: z.boolean().optional(),
+      supportsApplePay: z.boolean().optional(),
+      supportsTabby: z.boolean().optional(),
+      supportsTamara: z.boolean().optional(),
+      supportsCash: z.boolean().optional(),
+      supportsBankTransfer: z.boolean().optional(),
+    }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "فشل الاتصال بقاعدة البيانات" });
+
+      const [facility] = await db.select().from(facilities).where(eq(facilities.ownerId, ctx.user.id)).limit(1);
+      if (!facility) throw new TRPCError({ code: "NOT_FOUND", message: "لم يتم العثور على المنشأة" });
+
+      await db.update(facilities).set(input).where(eq(facilities.id, facility.id));
+
+      return { success: true, message: "تم تحديث طرق الدفع بنجاح" };
+    }),
 });

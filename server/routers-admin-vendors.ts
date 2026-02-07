@@ -871,4 +871,104 @@ export const adminVendorsRouter = router({
         count: vendors.length,
       };
     }),
+
+  /**
+   * جلب جميع المنشآت للمراجعة (الوثائق القانونية)
+   */
+  getAllFacilitiesForReview: adminProcedure
+    .query(async ({ ctx }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: 'Database not available' });
+
+      const results = await db
+        .select({
+          id: facilities.id,
+          name: facilities.name,
+          ownerId: facilities.ownerId,
+          ownerName: users.name,
+          documentType: facilities.documentType,
+          commercialRegisterNumber: facilities.commercialRegisterNumber,
+          commercialRegisterExpiryDate: facilities.commercialRegisterExpiryDate,
+          freelanceDocumentNumber: facilities.freelanceDocumentNumber,
+          freelanceDocumentExpiryDate: facilities.freelanceDocumentExpiryDate,
+          legalVerificationStatus: facilities.legalVerificationStatus,
+          verifiedAt: facilities.verifiedAt,
+          isTemporarilyClosed: facilities.isTemporarilyClosed,
+          createdAt: facilities.createdAt,
+        })
+        .from(facilities)
+        .leftJoin(users, eq(facilities.ownerId, users.id))
+        .orderBy(desc(facilities.createdAt));
+
+      return results;
+    }),
+
+  /**
+   * الموافقة على الوثائق القانونية
+   */
+  approveLegalDocuments: adminProcedure
+    .input(z.object({
+      facilityId: z.number(),
+    }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: 'Database not available' });
+
+      await db.update(facilities)
+        .set({
+          legalVerificationStatus: 'verified',
+          verifiedAt: new Date(),
+          isTemporarilyClosed: false,
+          updatedAt: new Date(),
+        })
+        .where(eq(facilities.id, input.facilityId));
+
+      // تسجيل النشاط
+      await logAdminActivity(
+        ctx.user.id,
+        'legal_documents_approved',
+        'facilities',
+        `الموافقة على الوثائق القانونية للمنشأة`,
+        'facility',
+        input.facilityId
+      );
+
+      return { success: true, message: 'تمت الموافقة على الوثائق بنجاح' };
+    }),
+
+  /**
+   * رفض الوثائق القانونية
+   */
+  rejectLegalDocuments: adminProcedure
+    .input(z.object({
+      facilityId: z.number(),
+      reason: z.string().optional(),
+    }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: 'Database not available' });
+
+      await db.update(facilities)
+        .set({
+          legalVerificationStatus: 'rejected',
+          verifiedAt: new Date(),
+          isTemporarilyClosed: true,
+          updatedAt: new Date(),
+        })
+        .where(eq(facilities.id, input.facilityId));
+
+      // تسجيل النشاط
+      await logAdminActivity(
+        ctx.user.id,
+        'legal_documents_rejected',
+        'facilities',
+        `رفض الوثائق القانونية للمنشأة${input.reason ? ': ' + input.reason : ''}`,
+        'facility',
+        input.facilityId,
+        undefined,
+        { reason: input.reason }
+      );
+
+      return { success: true, message: 'تم رفض الوثائق' };
+    }),
 });
