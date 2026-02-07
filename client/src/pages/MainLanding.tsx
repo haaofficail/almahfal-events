@@ -11,7 +11,10 @@ import {
   Users, Sparkles, CheckCircle, Zap, Globe,
   Menu, X,
   CreditCard, MessageSquare, FileText, TrendingUp, Award,
-  Layers, Target, Palette, Bell, Lock
+  Layers, Target, Palette, Bell, Lock, Heart, Gift, Clock,
+  ListChecks, DollarSign, MapPin, Camera, Cake, Music,
+  Truck, Home, Utensils, Lightbulb, PieChart, Smartphone,
+  Headphones, ThumbsUp, Package, Settings, BarChart
 } from "lucide-react";
 
 /* ═══ Config ═══ */
@@ -22,11 +25,10 @@ const PORTALS = [
     tagline: "خطّط مناسبتك باحترافية",
     desc: "نظام متكامل لتخطيط وإدارة المناسبات — من الفكرة إلى التنفيذ. ميزانية ذكية، مهام، دعوات إلكترونية، وموقع خاص بمناسبتك.",
     href: "/mahfal",
-    logo: "https://files.manuscdn.com/user_upload_by_module/session_file/116034946/xrNbPXnpyNxdjuKh.png",
-    bgClass: "bg-[var(--mahfal-bg-light)]",
-    borderClass: "border-[var(--mahfal-border)]",
-    textClass: "text-[var(--mahfal-primary)]",
-    btnClass: "bg-[var(--mahfal-primary)] hover:bg-[var(--mahfal-primary-dark)]",
+    logo: "https://files.manuscdn.com/user_upload_by_module/session_file/116034946/CYdhyISqtMSpqjkS.png",
+    primaryColor: "#8B1538",
+    secondaryColor: "#F59E0B",
+    bgGradient: "from-[#8B1538]/10 via-[#F59E0B]/5 to-white",
     features: [
       { icon: Calendar, label: "تخطيط ذكي بالذكاء الاصطناعي" },
       { icon: Target, label: "إدارة المهام والجدول الزمني" },
@@ -34,26 +36,33 @@ const PORTALS = [
       { icon: MessageSquare, label: "دعوات إلكترونية مع RSVP" },
       { icon: Globe, label: "موقع إلكتروني لمناسبتك" },
       { icon: Users, label: "تنسيق تلقائي مع الموردين" },
+      { icon: ListChecks, label: "قوائم مهام تفصيلية" },
+      { icon: Bell, label: "تذكيرات ذكية" },
+      { icon: PieChart, label: "تقارير مفصلة" },
+      { icon: Heart, label: "إدارة الضيوف والحضور" },
     ],
   },
   {
     id: "souq",
-    name: "السوق",
+    name: "سوق",
     tagline: "اكتشف أفضل الخدمات",
     desc: "سوق متكامل لخدمات المناسبات — قاعات، تصوير، ضيافة، ديكور وأكثر. قارن الأسعار، اقرأ التقييمات، واحجز فوراً.",
     href: "/souq",
-    logo: "https://files.manuscdn.com/user_upload_by_module/session_file/116034946/sHJZIjtMdQuvcvPS.png",
-    bgClass: "bg-[var(--souq-bg-light)]",
-    borderClass: "border-[var(--souq-border)]",
-    textClass: "text-[var(--souq-primary)]",
-    btnClass: "bg-[var(--souq-primary)] hover:bg-[var(--souq-primary-dark)]",
+    logo: "https://files.manuscdn.com/user_upload_by_module/session_file/116034946/AfOXEwNPPoYvuJcM.png",
+    primaryColor: "#b57edc",
+    secondaryColor: "#9333ea",
+    bgGradient: "from-[#b57edc]/10 via-purple-50 to-white",
     features: [
       { icon: ShoppingBag, label: "آلاف الموردين المعتمدين" },
       { icon: Zap, label: "حجز فوري مع تأكيد لحظي" },
       { icon: BarChart3, label: "مقارنة الأسعار والتقييمات" },
       { icon: Award, label: "عروض حصرية وخصومات" },
       { icon: Shield, label: "ضمان جودة الخدمة" },
-      { icon: Bell, label: "دعم ما بعد الحجز" },
+      { icon: MapPin, label: "بحث حسب الموقع" },
+      { icon: Camera, label: "معرض صور احترافي" },
+      { icon: ThumbsUp, label: "تقييمات موثوقة" },
+      { icon: Headphones, label: "دعم ما بعد الحجز" },
+      { icon: Package, label: "باقات متنوعة" },
     ],
   },
   {
@@ -63,10 +72,9 @@ const PORTALS = [
     desc: "لوحة تحكم متكاملة للموردين — حجوزات، فواتير، تقارير مالية، إدارة فريق العمل، وتسويق ذكي. كل شيء في مكان واحد.",
     href: "/nasaq",
     logo: "https://files.manuscdn.com/user_upload_by_module/session_file/116034946/hHLDikuLyAztVMhv.png",
-    bgClass: "bg-[var(--nasaq-bg-light)]",
-    borderClass: "border-[var(--nasaq-border)]",
-    textClass: "text-[var(--nasaq-primary)]",
-    btnClass: "bg-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary-dark)]",
+    primaryColor: "#3B82F6",
+    secondaryColor: "#1E40AF",
+    bgGradient: "from-blue-50 via-blue-50/50 to-white",
     features: [
       { icon: Layers, label: "لوحة تحكم متكاملة" },
       { icon: Calendar, label: "إدارة الحجوزات والمواعيد" },
@@ -74,6 +82,10 @@ const PORTALS = [
       { icon: TrendingUp, label: "تقارير مالية مفصّلة" },
       { icon: Lock, label: "إدارة فريق العمل والصلاحيات" },
       { icon: Palette, label: "تسويق ذكي وعروض ترويجية" },
+      { icon: BarChart, label: "تحليلات متقدمة" },
+      { icon: Smartphone, label: "تطبيق موبايل" },
+      { icon: DollarSign, label: "إدارة المدفوعات" },
+      { icon: Settings, label: "إعدادات مخصصة" },
     ],
   },
 ];
@@ -134,29 +146,48 @@ function AnimatedCounter({ target, suffix }: { target: number; suffix: string })
 /* ═══ Portal Card ═══ */
 function PortalCard({ portal }: { portal: typeof PORTALS[0] }) {
   return (
-    <div className={`rounded-2xl border ${portal.borderClass} ${portal.bgClass} p-6 md:p-7 transition-all duration-300 hover:shadow-lg hover:-translate-y-1`}>
-      <div className="flex items-center gap-3 mb-4">
-        <img src={portal.logo} alt={portal.name} className="h-11 w-11 rounded-xl object-contain" />
+    <div 
+      className={`rounded-3xl border-2 p-8 transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 bg-gradient-to-br ${portal.bgGradient}`}
+      style={{ borderColor: `${portal.primaryColor}40` }}
+    >
+      <div className="flex items-center gap-4 mb-6">
+        <div 
+          className="h-16 w-16 rounded-2xl flex items-center justify-center shadow-lg"
+          style={{ backgroundColor: `${portal.primaryColor}20` }}
+        >
+          <img src={portal.logo} alt={portal.name} className="h-10 w-10 object-contain" />
+        </div>
         <div>
-          <h3 className={`text-lg font-bold ${portal.textClass}`}>{portal.name}</h3>
-          <p className="text-xs text-muted-foreground">{portal.tagline}</p>
+          <h3 className="text-2xl font-bold" style={{ color: portal.primaryColor }}>{portal.name}</h3>
+          <p className="text-sm text-gray-600">{portal.tagline}</p>
         </div>
       </div>
-      <p className="text-sm text-muted-foreground leading-relaxed mb-5">{portal.desc}</p>
-      <ul className="space-y-2.5 mb-6">
+      
+      <p className="text-base text-gray-700 leading-relaxed mb-6">{portal.desc}</p>
+      
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
         {portal.features.map((f, i) => (
-          <li key={i} className="flex items-center gap-2.5 text-sm text-foreground/85">
-            <f.icon className={`h-4 w-4 shrink-0 ${portal.textClass}`} />
-            <span>{f.label}</span>
-          </li>
+          <div key={i} className="flex items-center gap-2.5 text-sm text-gray-800">
+            <div 
+              className="h-8 w-8 rounded-lg flex items-center justify-center shrink-0"
+              style={{ backgroundColor: `${portal.primaryColor}15` }}
+            >
+              <f.icon className="h-4 w-4" style={{ color: portal.primaryColor }} />
+            </div>
+            <span className="font-medium">{f.label}</span>
+          </div>
         ))}
-      </ul>
+      </div>
+      
       <Link
         href={portal.href}
-        className={`flex items-center justify-center gap-2 w-full py-2.5 text-sm font-semibold text-white ${portal.btnClass} rounded-xl transition-all hover:shadow-md`}
+        className="flex items-center justify-center gap-2 w-full py-3.5 text-base font-bold text-white rounded-xl transition-all hover:shadow-xl transform hover:scale-105"
+        style={{ 
+          background: `linear-gradient(135deg, ${portal.primaryColor} 0%, ${portal.secondaryColor} 100%)` 
+        }}
       >
         استكشف {portal.name}
-        <ArrowLeft className="h-4 w-4" />
+        <ArrowLeft className="h-5 w-5" />
       </Link>
     </div>
   );
@@ -167,7 +198,6 @@ export default function MainLanding() {
   const { user } = useAuth();
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenu, setMobileMenu] = useState(false);
-  const [activePortal, setActivePortal] = useState(0);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -176,19 +206,19 @@ export default function MainLanding() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-white">
       {/* ═══ Header ═══ */}
       <header
         className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
           scrolled
-            ? "bg-background/90 backdrop-blur-xl border-b border-border shadow-sm"
+            ? "bg-white/95 backdrop-blur-xl border-b border-gray-200 shadow-sm"
             : "bg-transparent"
         }`}
       >
-        <div className="max-w-[1200px] mx-auto px-4 md:px-6 h-16 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-4 md:px-6 h-16 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2.5">
-            <img src="https://files.manuscdn.com/user_upload_by_module/session_file/116034946/xrNbPXnpyNxdjuKh.png" alt="محفل" className="h-9 w-9 rounded-lg" />
-            <span className="text-lg font-bold text-foreground">محفل<sup className="text-[10px] text-muted-foreground mr-0.5">®</sup></span>
+            <img src="https://files.manuscdn.com/user_upload_by_module/session_file/116034946/CYdhyISqtMSpqjkS.png" alt="محفل" className="h-10 w-10 rounded-xl" />
+            <span className="text-xl font-bold text-gray-900">محفل<sup className="text-xs text-gray-500 mr-0.5">®</sup></span>
           </Link>
 
           <nav className="hidden md:flex items-center gap-1">
@@ -196,61 +226,66 @@ export default function MainLanding() {
               <Link
                 key={p.id}
                 href={p.href}
-                className="px-3.5 py-2 text-sm font-medium text-muted-foreground hover:text-foreground rounded-lg hover:bg-muted/60 transition-colors"
+                className="px-4 py-2 text-sm font-semibold text-gray-700 hover:text-gray-900 rounded-lg hover:bg-gray-100 transition-colors"
               >
                 {p.name}
               </Link>
             ))}
-            <Link href="/about" className="px-3.5 py-2 text-sm font-medium text-muted-foreground hover:text-foreground rounded-lg hover:bg-muted/60 transition-colors">
+            <Link href="/about" className="px-4 py-2 text-sm font-semibold text-gray-700 hover:text-gray-900 rounded-lg hover:bg-gray-100 transition-colors">
               عن المنصة
             </Link>
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-3">
             {user ? (
-              <Link href="/mahfal/events" className="hidden md:inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-[var(--mahfal-primary)] hover:bg-[var(--mahfal-primary-dark)] rounded-xl transition-all shadow-sm hover:shadow-md">
+              <Link href="/mahfal/events" className="hidden md:inline-flex items-center gap-2 px-5 py-2.5 text-sm font-bold text-white bg-gradient-to-l from-[#8B1538] to-[#A01D48] rounded-xl transition-all shadow-md hover:shadow-xl">
                 لوحة التحكم
               </Link>
             ) : (
               <>
-                <a href={getLoginUrl()} className="hidden md:inline-flex px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
+                <a href={getLoginUrl()} className="hidden md:inline-flex px-5 py-2.5 text-sm font-semibold text-gray-700 hover:text-gray-900 transition-colors">
                   تسجيل الدخول
                 </a>
-                <a href={getLoginUrl()} className="hidden md:inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-[var(--mahfal-primary)] hover:bg-[var(--mahfal-primary-dark)] rounded-xl transition-all shadow-sm hover:shadow-md">
+                <a href={getLoginUrl()} className="hidden md:inline-flex items-center gap-2 px-5 py-2.5 text-sm font-bold text-white bg-gradient-to-l from-[#8B1538] to-[#A01D48] rounded-xl transition-all shadow-md hover:shadow-xl">
                   ابدأ مجاناً
                 </a>
               </>
             )}
             <button
               onClick={() => setMobileMenu(!mobileMenu)}
-              className="md:hidden p-2 rounded-lg hover:bg-muted/60 text-foreground"
+              className="md:hidden p-2 rounded-lg hover:bg-gray-100 text-gray-900"
               aria-label="القائمة"
             >
-              {mobileMenu ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              {mobileMenu ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             </button>
           </div>
         </div>
 
         {mobileMenu && (
-          <div className="md:hidden bg-background/95 backdrop-blur-xl border-b border-border">
+          <div className="md:hidden bg-white/98 backdrop-blur-xl border-b border-gray-200">
             <div className="px-4 py-3 space-y-1">
               {PORTALS.map((p) => (
-                <Link key={p.id} href={p.href} onClick={() => setMobileMenu(false)} className="block px-4 py-2.5 text-sm font-medium text-foreground rounded-lg hover:bg-muted/60">
+                <Link key={p.id} href={p.href} onClick={() => setMobileMenu(false)} className="block px-4 py-3 text-sm font-semibold text-gray-900 rounded-lg hover:bg-gray-100">
                   {p.name}
                 </Link>
               ))}
-              <Link href="/about" onClick={() => setMobileMenu(false)} className="block px-4 py-2.5 text-sm font-medium text-foreground rounded-lg hover:bg-muted/60">
+              <Link href="/about" onClick={() => setMobileMenu(false)} className="block px-4 py-3 text-sm font-semibold text-gray-900 rounded-lg hover:bg-gray-100">
                 عن المنصة
               </Link>
-              <div className="pt-2 border-t border-border mt-2">
+              <div className="pt-2 border-t border-gray-200 mt-2">
                 {user ? (
-                  <Link href="/mahfal/events" onClick={() => setMobileMenu(false)} className="block w-full text-center px-4 py-2.5 text-sm font-semibold text-white bg-[var(--mahfal-primary)] rounded-xl">
+                  <Link href="/mahfal/events" onClick={() => setMobileMenu(false)} className="block w-full text-center px-4 py-3 text-sm font-bold text-white bg-gradient-to-l from-[#8B1538] to-[#A01D48] rounded-xl">
                     لوحة التحكم
                   </Link>
                 ) : (
-                  <a href={getLoginUrl()} className="block w-full text-center px-4 py-2.5 text-sm font-semibold text-white bg-[var(--mahfal-primary)] rounded-xl">
-                    تسجيل الدخول
-                  </a>
+                  <>
+                    <a href={getLoginUrl()} onClick={() => setMobileMenu(false)} className="block w-full text-center px-4 py-2.5 text-sm font-semibold text-gray-700 mb-2">
+                      تسجيل الدخول
+                    </a>
+                    <a href={getLoginUrl()} onClick={() => setMobileMenu(false)} className="block w-full text-center px-4 py-3 text-sm font-bold text-white bg-gradient-to-l from-[#8B1538] to-[#A01D48] rounded-xl">
+                      ابدأ مجاناً
+                    </a>
+                  </>
                 )}
               </div>
             </div>
@@ -259,211 +294,345 @@ export default function MainLanding() {
       </header>
 
       {/* ═══ Hero Section ═══ */}
-      <section className="relative pt-28 pb-16 md:pt-36 md:pb-24 overflow-hidden">
-        <div className="absolute inset-0 bg-mesh opacity-60" />
-        <div className="absolute top-20 left-1/4 w-72 h-72 bg-[var(--mahfal-primary)/0.04] rounded-full blur-3xl" />
-        <div className="absolute bottom-10 right-1/4 w-96 h-96 bg-[var(--souq-primary)/0.03] rounded-full blur-3xl" />
-
-        <div className="relative max-w-[1200px] mx-auto px-4 md:px-6 text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 mb-6 rounded-full bg-[var(--mahfal-primary)/0.06] border border-[var(--mahfal-primary)/0.10]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[var(--success)] animate-pulse" />
-            <span className="text-xs font-medium text-[var(--mahfal-primary)]">المنصة الأولى لتنظيم المناسبات في المملكة</span>
-          </div>
-
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold leading-[1.1] mb-6">
-            <span className="text-foreground">كل ما تحتاجه</span>
-            <br />
-            <span className="text-foreground">لمناسبتك في </span>
-            <span className="text-hero-gradient">منصة واحدة</span>
-          </h1>
-
-          <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto mb-10 leading-relaxed">
-            ثلاثة أنظمة متكاملة تجمع تخطيط المناسبات، سوق الخدمات، وإدارة أعمال الموردين
-            <br className="hidden md:block" />
-            كل شيء مصمم بعناية فائقة لتجربة استثنائية
-          </p>
-
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-12">
-            <Link
-              href={user ? "/mahfal/events" : "/souq"}
-              className="inline-flex items-center gap-2 px-7 py-3.5 text-sm font-semibold text-white bg-[var(--mahfal-primary)] hover:bg-[var(--mahfal-primary-dark)] rounded-xl transition-all shadow-md hover:shadow-lg hover:-translate-y-0.5"
-            >
-              ابدأ التخطيط مجاناً
-              <ArrowLeft className="h-4 w-4" />
-            </Link>
-            <Link
-              href="/souq"
-              className="inline-flex items-center gap-2 px-7 py-3.5 text-sm font-semibold text-foreground bg-card hover:bg-muted/60 border border-border rounded-xl transition-all hover:shadow-sm"
-            >
-              تصفّح السوق
-            </Link>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-center gap-6 text-xs text-muted-foreground">
-            <span className="flex items-center gap-1.5">
-              <Shield className="h-3.5 w-3.5 text-[var(--success)]" />
-              دفع آمن 100%
-            </span>
-            <span className="flex items-center gap-1.5">
-              <Star className="h-3.5 w-3.5 text-[var(--warning)]" />
-              تقييم 4.9/5
-            </span>
-            <span className="flex items-center gap-1.5">
-              <Users className="h-3.5 w-3.5 text-[var(--souq-primary)]" />
-              +10,000 مستخدم
-            </span>
+      <section className="relative pt-32 pb-20 px-4 overflow-hidden bg-gradient-to-br from-gray-50 via-white to-gray-50">
+        {/* Decorative Elements */}
+        <div className="absolute top-20 right-10 w-96 h-96 rounded-full opacity-10 blur-3xl bg-[#8B1538]" />
+        <div className="absolute bottom-20 left-10 w-96 h-96 rounded-full opacity-10 blur-3xl bg-[#b57edc]" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full opacity-5 blur-3xl bg-[#3B82F6]" />
+        
+        <div className="max-w-7xl mx-auto relative z-10">
+          <div className="text-center max-w-4xl mx-auto mb-16">
+            <div className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-[#8B1538]/10 via-[#b57edc]/10 to-[#3B82F6]/10 border-2 border-gray-200 mb-8">
+              <Sparkles className="h-5 w-5 text-[#8B1538]" />
+              <span className="text-sm font-bold text-gray-900">
+                منصة متكاملة لتنظيم المناسبات وإدارة الأعمال
+              </span>
+            </div>
+            
+            <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-8">
+              <span className="block text-gray-900">كل ما تحتاجه</span>
+              <span className="block bg-gradient-to-l from-[#8B1538] via-[#b57edc] to-[#3B82F6] bg-clip-text text-transparent">
+                لمناسبة مثالية
+              </span>
+            </h1>
+            
+            <p className="text-xl md:text-2xl text-gray-700 leading-relaxed mb-12 max-w-3xl mx-auto">
+              ثلاثة أنظمة متكاملة في منصة واحدة: <strong className="text-[#8B1538]">محفل</strong> للتخطيط، 
+              <strong className="text-[#b57edc]"> سوق</strong> للتسوق، و
+              <strong className="text-[#3B82F6]">نسق</strong> لإدارة الأعمال
+            </p>
+            
+            <div className="flex flex-wrap justify-center gap-4">
+              <Link href="/mahfal">
+                <button className="px-8 py-4 text-lg font-bold text-white bg-gradient-to-l from-[#8B1538] to-[#A01D48] rounded-xl shadow-xl hover:shadow-2xl transition-all transform hover:scale-105">
+                  <Calendar className="inline-block ml-2 h-6 w-6" />
+                  ابدأ التخطيط
+                </button>
+              </Link>
+              <Link href="/souq">
+                <button className="px-8 py-4 text-lg font-bold text-white bg-gradient-to-l from-[#b57edc] to-[#9333ea] rounded-xl shadow-xl hover:shadow-2xl transition-all transform hover:scale-105">
+                  <ShoppingBag className="inline-block ml-2 h-6 w-6" />
+                  تصفح السوق
+                </button>
+              </Link>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* ═══ Three Portals ═══ */}
-      <section className="py-16 md:py-24 bg-background">
-        <div className="max-w-[1200px] mx-auto px-4 md:px-6">
-          <div className="text-center mb-12 md:mb-16">
-            <h2 className="text-2xl md:text-4xl font-bold text-foreground mb-3">ثلاثة أنظمة جبارة</h2>
-            <p className="text-muted-foreground max-w-lg mx-auto">كل نظام صُمم بعناية ليخدم فئة محددة بأعلى معايير الجودة</p>
+      {/* ═══ What Makes Us Special ═══ */}
+      <section className="py-20 px-4 bg-white">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-16">
+            <div className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-[#8B1538]/10 to-[#3B82F6]/10 mb-6">
+              <Star className="h-5 w-5 text-[#F59E0B]" />
+              <span className="text-sm font-bold text-gray-900">ما يميزنا</span>
+            </div>
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+              لماذا <span className="text-[#8B1538]">محفل</span>؟
+            </h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              منصة متكاملة تجمع بين التخطيط الذكي، السوق الشامل، وإدارة الأعمال الاحترافية
+            </p>
           </div>
-
-          <div className="flex md:hidden gap-1 p-1 mb-6 bg-muted/50 rounded-xl">
-            {PORTALS.map((p, i) => (
-              <button
-                key={p.id}
-                onClick={() => setActivePortal(i)}
-                className={`flex-1 py-2.5 text-xs font-semibold rounded-lg transition-all ${
-                  activePortal === i ? "bg-card text-foreground shadow-sm" : "text-muted-foreground"
-                }`}
+          
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {[
+              {
+                icon: Zap,
+                title: "تكامل تلقائي",
+                description: "عند الحجز من سوق، يُربط تلقائياً بمناسبتك في محفل. لا حاجة لإدخال بيانات مكررة.",
+                color: "#8B1538"
+              },
+              {
+                icon: Shield,
+                title: "موردون موثوقون",
+                description: "جميع الموردين معتمدون ومراجعون. تقييمات حقيقية من عملاء سابقين.",
+                color: "#b57edc"
+              },
+              {
+                icon: Target,
+                title: "تخطيط ذكي",
+                description: "الذكاء الاصطناعي يساعدك في التخطيط، تحديد الميزانية، واقتراح الموردين المناسبين.",
+                color: "#3B82F6"
+              },
+              {
+                icon: DollarSign,
+                title: "شفافية الأسعار",
+                description: "قارن الأسعار بسهولة، لا رسوم خفية، وضمان أفضل الأسعار في السوق.",
+                color: "#10b981"
+              },
+              {
+                icon: Clock,
+                title: "توفير الوقت",
+                description: "كل شيء في مكان واحد. لا حاجة للتنقل بين منصات متعددة.",
+                color: "#F59E0B"
+              },
+              {
+                icon: Headphones,
+                title: "دعم متواصل",
+                description: "فريق دعم متاح 24/7 لمساعدتك في كل خطوة من رحلتك.",
+                color: "#ec4899"
+              }
+            ].map((item, index) => (
+              <div 
+                key={index}
+                className="p-8 rounded-2xl border-2 hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 bg-white"
+                style={{ borderColor: `${item.color}20` }}
               >
-                {p.name}
-              </button>
+                <div 
+                  className="h-14 w-14 rounded-2xl flex items-center justify-center mb-6 shadow-lg"
+                  style={{ backgroundColor: `${item.color}20` }}
+                >
+                  <item.icon className="h-7 w-7" style={{ color: item.color }} />
+                </div>
+                <h3 className="text-xl font-bold text-gray-900 mb-3">{item.title}</h3>
+                <p className="text-gray-600 leading-relaxed">{item.description}</p>
+              </div>
             ))}
           </div>
+        </div>
+      </section>
 
-          <div className="hidden md:grid md:grid-cols-3 gap-6">
+      {/* ═══ Systems Cards ═══ */}
+      <section className="py-20 px-4 bg-gradient-to-br from-gray-50 via-white to-gray-50">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-16">
+            <div className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-[#8B1538]/10 via-[#b57edc]/10 to-[#3B82F6]/10 mb-6">
+              <Layers className="h-5 w-5 text-[#8B1538]" />
+              <span className="text-sm font-bold text-gray-900">أنظمتنا الثلاثة</span>
+            </div>
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+              اختر النظام المناسب لك
+            </h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              ثلاثة أنظمة متكاملة، كل واحد مصمم لتلبية احتياجاتك الخاصة
+            </p>
+          </div>
+          
+          <div className="grid lg:grid-cols-3 gap-8">
             {PORTALS.map((portal) => (
               <PortalCard key={portal.id} portal={portal} />
-            ))}
-          </div>
-          <div className="md:hidden">
-            <PortalCard portal={PORTALS[activePortal]} />
-          </div>
-        </div>
-      </section>
-
-      {/* ═══ Stats ═══ */}
-      <section className="py-16 md:py-20 bg-[var(--muted)]">
-        <div className="max-w-[1200px] mx-auto px-4 md:px-6">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
-            {STATS.map((stat, i) => (
-              <div key={i} className="text-center">
-                <AnimatedCounter target={stat.value} suffix={stat.suffix} />
-                <p className="text-sm text-muted-foreground mt-1">{stat.label}</p>
-              </div>
             ))}
           </div>
         </div>
       </section>
 
       {/* ═══ How It Works ═══ */}
-      <section className="py-16 md:py-24 bg-background">
-        <div className="max-w-[1200px] mx-auto px-4 md:px-6">
-          <div className="text-center mb-12">
-            <h2 className="text-2xl md:text-4xl font-bold text-foreground mb-3">كيف تعمل المنصة؟</h2>
-            <p className="text-muted-foreground max-w-lg mx-auto">ثلاث خطوات بسيطة لتنظيم مناسبتك المثالية</p>
+      <section className="py-20 px-4 bg-white">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-16">
+            <div className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-[#8B1538]/10 to-[#3B82F6]/10 mb-6">
+              <Lightbulb className="h-5 w-5 text-[#F59E0B]" />
+              <span className="text-sm font-bold text-gray-900">كيف تعمل المنظومة</span>
+            </div>
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+              من <span className="text-[#8B1538]">الفكرة</span> إلى <span className="text-[#10b981]">الاحتفال</span>
+            </h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              رحلة سلسة ومتكاملة لتنظيم مناسبتك المثالية
+            </p>
           </div>
-
-          <div className="grid md:grid-cols-3 gap-8 md:gap-12">
+          
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             {[
-              { step: "01", title: "أنشئ مناسبتك", desc: "حدد نوع المناسبة والتاريخ والميزانية، ودع النظام يقترح لك الخطة المثالية.", icon: Sparkles },
-              { step: "02", title: "اختر الخدمات", desc: "تصفّح السوق، قارن بين الموردين، واحجز الخدمات التي تناسبك بأفضل الأسعار.", icon: ShoppingBag },
-              { step: "03", title: "تابع وأدر", desc: "تابع المهام، أرسل الدعوات، وتحكم بكل التفاصيل من لوحة تحكم واحدة.", icon: CheckCircle },
-            ].map((item, i) => (
-              <div key={i} className="relative text-center md:text-right">
-                <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-[var(--mahfal-primary)/0.06] mb-4">
-                  <item.icon className="h-6 w-6 text-[var(--mahfal-primary)]" />
+              {
+                step: "1",
+                icon: Calendar,
+                title: "خطط في محفل",
+                description: "ابدأ بإنشاء مناسبتك، حدد التاريخ، الميزانية، والمهام المطلوبة.",
+                color: "#8B1538"
+              },
+              {
+                step: "2",
+                icon: ShoppingBag,
+                title: "تسوق من سوق",
+                description: "تصفح آلاف الموردين، قارن الأسعار، واحجز الخدمات التي تحتاجها.",
+                color: "#b57edc"
+              },
+              {
+                step: "3",
+                icon: CheckCircle,
+                title: "ربط تلقائي",
+                description: "كل حجز يُضاف تلقائياً لمناسبتك. تابع التقدم والميزانية في مكان واحد.",
+                color: "#3B82F6"
+              },
+              {
+                step: "4",
+                icon: Heart,
+                title: "استمتع بمناسبتك",
+                description: "كل شيء منظم ومجهز. استمتع بمناسبتك دون قلق أو نسيان.",
+                color: "#10b981"
+              }
+            ].map((item, index) => (
+              <div 
+                key={index}
+                className="text-center p-8 rounded-2xl border-2 hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 bg-white relative"
+                style={{ borderColor: `${item.color}20` }}
+              >
+                <div 
+                  className="absolute -top-5 left-1/2 -translate-x-1/2 h-12 w-12 rounded-full flex items-center justify-center text-xl font-bold text-white shadow-xl"
+                  style={{ backgroundColor: item.color }}
+                >
+                  {item.step}
                 </div>
-                <div className="text-xs font-bold text-[var(--warning)] mb-2">{item.step}</div>
-                <h3 className="text-lg font-bold text-foreground mb-2">{item.title}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">{item.desc}</p>
+                
+                <div 
+                  className="h-16 w-16 rounded-2xl flex items-center justify-center mx-auto mb-6 mt-4 shadow-lg"
+                  style={{ backgroundColor: `${item.color}20` }}
+                >
+                  <item.icon className="h-8 w-8" style={{ color: item.color }} />
+                </div>
+                
+                <h3 className="text-xl font-bold text-gray-900 mb-4">{item.title}</h3>
+                <p className="text-gray-600 leading-relaxed">{item.description}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ═══ CTA ═══ */}
-      <section className="py-16 md:py-24">
-        <div className="max-w-[1200px] mx-auto px-4 md:px-6">
-          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[var(--mahfal-primary)] via-[var(--mahfal-primary-dark)] to-[var(--mahfal-primary)] p-8 md:p-14 text-center">
-            <div className="absolute top-0 left-0 w-64 h-64 bg-white/5 rounded-full -translate-x-1/2 -translate-y-1/2" />
-            <div className="absolute bottom-0 right-0 w-48 h-48 bg-white/5 rounded-full translate-x-1/3 translate-y-1/3" />
-
-            <div className="relative">
-              <h2 className="text-2xl md:text-4xl font-bold text-white mb-4">جاهز لتنظيم مناسبتك القادمة؟</h2>
-              <p className="text-white/75 max-w-lg mx-auto mb-8 text-sm md:text-base">
-                انضم لآلاف المستخدمين الذين يثقون بمحفل لتنظيم أجمل لحظاتهم
-              </p>
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-                <Link
-                  href={user ? "/mahfal/events" : "/souq"}
-                  className="inline-flex items-center gap-2 px-7 py-3.5 text-sm font-semibold text-[var(--mahfal-primary)] bg-white hover:bg-white/90 rounded-xl transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5"
-                >
-                  ابدأ الآن مجاناً
-                  <ArrowLeft className="h-4 w-4" />
-                </Link>
-                <Link
-                  href="/nasaq"
-                  className="inline-flex items-center gap-2 px-7 py-3.5 text-sm font-semibold text-white border border-white/25 hover:bg-white/10 rounded-xl transition-all"
-                >
-                  انضم كمورد
-                </Link>
+      {/* ═══ Stats Section ═══ */}
+      <section className="py-20 px-4 bg-gradient-to-br from-[#8B1538] via-[#A01D48] to-[#8B1538] text-white">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold mb-6">محفل بالأرقام</h2>
+            <p className="text-xl opacity-90">
+              أرقام حقيقية تعكس ثقة مستخدمينا
+            </p>
+          </div>
+          
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
+            {STATS.map((stat, index) => (
+              <div 
+                key={index} 
+                className="text-center p-10 rounded-3xl bg-white/10 backdrop-blur-sm hover:bg-white/20 transition-all duration-300 transform hover:scale-105"
+              >
+                <AnimatedCounter target={stat.value} suffix={stat.suffix} />
+                <div className="text-lg font-medium mt-3 opacity-90">
+                  {stat.label}
+                </div>
               </div>
-            </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ═══ CTA Section ═══ */}
+      <section className="py-24 px-4 bg-white">
+        <div className="max-w-5xl mx-auto text-center">
+          <div 
+            className="inline-flex h-20 w-20 items-center justify-center rounded-full mb-8 shadow-2xl bg-gradient-to-br from-[#8B1538] via-[#b57edc] to-[#3B82F6]"
+          >
+            <Sparkles className="h-10 w-10 text-white" />
+          </div>
+          
+          <h2 className="text-5xl md:text-6xl font-bold mb-6 text-gray-900">
+            ابدأ رحلتك <span className="text-[#8B1538]">اليوم</span>
+          </h2>
+          
+          <p className="text-2xl text-gray-600 mb-12 max-w-3xl mx-auto leading-relaxed">
+            انضم إلى <strong>آلاف المستخدمين</strong> الذين يثقون بمحفل لتنظيم مناسباتهم وإدارة أعمالهم
+          </p>
+          
+          <div className="flex flex-wrap justify-center gap-6">
+            <Link href="/mahfal">
+              <button className="px-12 py-5 text-xl font-bold text-white bg-gradient-to-l from-[#8B1538] to-[#A01D48] rounded-xl shadow-2xl hover:shadow-3xl transition-all transform hover:scale-105">
+                <Calendar className="inline-block ml-2 h-7 w-7" />
+                ابدأ التخطيط الآن
+              </button>
+            </Link>
+            <Link href="/souq">
+              <button className="px-12 py-5 text-xl font-bold text-white bg-gradient-to-l from-[#b57edc] to-[#9333ea] rounded-xl shadow-2xl hover:shadow-3xl transition-all transform hover:scale-105">
+                <ShoppingBag className="inline-block ml-2 h-7 w-7" />
+                تصفح السوق
+              </button>
+            </Link>
+            <Link href="/nasaq">
+              <button className="px-12 py-5 text-xl font-bold text-white bg-gradient-to-l from-[#3B82F6] to-[#1E40AF] rounded-xl shadow-2xl hover:shadow-3xl transition-all transform hover:scale-105">
+                <BarChart3 className="inline-block ml-2 h-7 w-7" />
+                انضم كمورد
+              </button>
+            </Link>
           </div>
         </div>
       </section>
 
       {/* ═══ Footer ═══ */}
-      <footer className="border-t border-border bg-[var(--muted)]">
-        <div className="max-w-[1200px] mx-auto px-4 md:px-6 py-12 md:py-16">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
-            <div className="col-span-2 md:col-span-1">
-              <Link href="/" className="flex items-center gap-2.5 mb-4">
-                <img src="https://files.manuscdn.com/user_upload_by_module/session_file/116034946/xrNbPXnpyNxdjuKh.png" alt="محفل" className="h-8 w-8 rounded-lg" />
-                <span className="text-base font-bold text-foreground">محفل<sup className="text-[9px] text-muted-foreground mr-0.5">®</sup></span>
-              </Link>
-              <p className="text-xs text-muted-foreground leading-relaxed mb-4">
-                المنصة الأولى لتنظيم المناسبات في المملكة العربية السعودية. نجمع بين التخطيط الذكي وسوق الخدمات وإدارة الأعمال.
+      <footer className="bg-gray-900 text-white py-12 px-4">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+            {/* About */}
+            <div>
+              <div className="flex items-center gap-3 mb-4">
+                <img src="https://files.manuscdn.com/user_upload_by_module/session_file/116034946/CYdhyISqtMSpqjkS.png" alt="محفل" className="h-10 w-10 rounded-xl" />
+                <span className="text-xl font-bold">محفل<sup className="text-xs">®</sup></span>
+              </div>
+              <p className="text-gray-400 leading-relaxed">
+                منصة متكاملة لتنظيم المناسبات وإدارة الأعمال في المملكة العربية السعودية
               </p>
             </div>
+            
+            {/* Systems */}
             <div>
-              <h4 className="text-sm font-semibold text-foreground mb-3">الأنظمة</h4>
+              <h4 className="text-lg font-bold mb-4">أنظمتنا</h4>
               <ul className="space-y-2">
-                <li><Link href="/mahfal" className="text-xs text-muted-foreground hover:text-foreground transition-colors">محفل — للعملاء</Link></li>
-                <li><Link href="/souq" className="text-xs text-muted-foreground hover:text-foreground transition-colors">السوق — للتصفح والحجز</Link></li>
-                <li><Link href="/nasaq" className="text-xs text-muted-foreground hover:text-foreground transition-colors">نسق — للموردين</Link></li>
+                {PORTALS.map((p) => (
+                  <li key={p.id}>
+                    <Link href={p.href} className="text-gray-400 hover:text-white transition-colors">
+                      {p.name} - {p.tagline}
+                    </Link>
+                  </li>
+                ))}
               </ul>
             </div>
+            
+            {/* Quick Links */}
             <div>
-              <h4 className="text-sm font-semibold text-foreground mb-3">روابط مهمة</h4>
+              <h4 className="text-lg font-bold mb-4">روابط سريعة</h4>
               <ul className="space-y-2">
-                <li><Link href="/about" className="text-xs text-muted-foreground hover:text-foreground transition-colors">عن المنصة</Link></li>
-                <li><Link href="/faq" className="text-xs text-muted-foreground hover:text-foreground transition-colors">الأسئلة الشائعة</Link></li>
-                <li><Link href="/terms" className="text-xs text-muted-foreground hover:text-foreground transition-colors">الشروط والأحكام</Link></li>
-                <li><Link href="/privacy" className="text-xs text-muted-foreground hover:text-foreground transition-colors">سياسة الخصوصية</Link></li>
+                <li><Link href="/about" className="text-gray-400 hover:text-white transition-colors">عن المنصة</Link></li>
+                <li><Link href="/terms" className="text-gray-400 hover:text-white transition-colors">الشروط والأحكام</Link></li>
+                <li><a href={getLoginUrl()} className="text-gray-400 hover:text-white transition-colors">تسجيل الدخول</a></li>
               </ul>
             </div>
+            
+            {/* Contact */}
             <div>
-              <h4 className="text-sm font-semibold text-foreground mb-3">تواصل معنا</h4>
-              <ul className="space-y-2">
-                <li className="text-xs text-muted-foreground">info@mahfal.sa</li>
-                <li className="text-xs text-muted-foreground">+966 50 000 0000</li>
-                <li className="text-xs text-muted-foreground">المملكة العربية السعودية</li>
+              <h4 className="text-lg font-bold mb-4">تواصل معنا</h4>
+              <ul className="space-y-2 text-gray-400">
+                <li>info@mahfal.sa</li>
+                <li>+966 50 123 4567</li>
+                <li>الرياض، المملكة العربية السعودية</li>
               </ul>
             </div>
           </div>
-          <div className="mt-10 pt-6 border-t border-border flex flex-col md:flex-row items-center justify-between gap-3">
-            <p className="text-xs text-muted-foreground">© {new Date().getFullYear()} محفل®. جميع الحقوق محفوظة.</p>
-            <p className="text-xs text-muted-foreground">مدعوم بنظام <span className="font-semibold text-[var(--nasaq-primary)]">نسق</span>®</p>
+          
+          <div className="border-t border-gray-800 pt-8 text-center text-gray-400">
+            <p>© {new Date().getFullYear()} محفل. جميع الحقوق محفوظة.</p>
+            <p className="mt-2 text-sm">
+              مدعوم بنظام <Link href="/nasaq" className="text-[#3B82F6] hover:text-[#1E40AF] font-semibold transition-colors">نسق®</Link>
+            </p>
           </div>
         </div>
       </footer>
