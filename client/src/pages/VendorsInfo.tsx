@@ -90,23 +90,23 @@ export default function VendorsInfo() {
       </nav>
 
       {/* Hero Section */}
-      <section className="bg-[#1E3A5F] text-white py-20">
+      <section className="bg-gradient-to-b from-gray-50 to-white py-20">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center">
-            <div className="inline-block bg-white/10 border border-white/20 rounded-full px-6 py-2 mb-8">
-              <span className="text-sm">⭐ نظام إدارة أعمال متكامل</span>
+            <div className="inline-block bg-[#5B9BD5]/10 border border-[#5B9BD5]/20 rounded-full px-6 py-2 mb-8">
+              <span className="text-sm text-[#5B9BD5]">⭐ نظام إدارة أعمال متكامل</span>
             </div>
-            <h1 className="text-4xl md:text-6xl font-bold mb-6">أدِر أعمالك بـ<span className="text-[#5B9BD5]">ذكاء</span></h1>
-            <p className="text-xl text-white/80 mb-10 leading-relaxed">
+            <h1 className="text-4xl md:text-6xl font-bold text-gray-900 mb-6">أدِر أعمالك بـ<span className="text-[#5B9BD5]">ذكاء</span></h1>
+            <p className="text-xl text-gray-600 mb-10 leading-relaxed">
               نظام متكامل لإدارة الحجوزات والمبيعات والعملاء. كل ما تحتاجه في مكان واحد.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center mb-16">
               <Link href="/nasaq">
-                <Button size="lg" className="bg-white text-[#1E3A5F] hover:bg-gray-100 text-lg px-8 py-6">
+                <Button size="lg" className="bg-[#5B9BD5] text-white hover:bg-[#4A8BC4] text-lg px-8 py-6">
                   ابدأ مجاناً
                 </Button>
               </Link>
-              <Button size="lg" variant="outline" className="border-white text-white hover:bg-white/10 text-lg px-8 py-6">
+              <Button size="lg" variant="outline" className="border-[#5B9BD5] text-[#5B9BD5] hover:bg-[#5B9BD5]/10 text-lg px-8 py-6">
                 اكتشف المميزات
               </Button>
             </div>
@@ -120,8 +120,8 @@ export default function VendorsInfo() {
                 { value: "98%", label: "رضا العملاء" },
               ].map((stat, i) => (
                 <div key={i} className="text-center">
-                  <div className="text-3xl md:text-4xl font-bold mb-2">{stat.value}</div>
-                  <div className="text-white/60 text-sm">{stat.label}</div>
+                  <div className="text-3xl md:text-4xl font-bold text-[#5B9BD5] mb-2">{stat.value}</div>
+                  <div className="text-gray-600 text-sm">{stat.label}</div>
                 </div>
               ))}
             </div>
@@ -291,12 +291,12 @@ export default function VendorsInfo() {
       </section>
 
       {/* Registration Form */}
-      <section className="py-16 bg-[#1E3A5F] text-white">
+      <section className="py-16 bg-gray-50">
         <div className="container mx-auto px-4">
           <div className="max-w-2xl mx-auto">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold mb-4">سجّل منشأتك الآن</h2>
-              <p className="text-white/80">ابدأ مجاناً وطوّر أعمالك</p>
+              <h2 className="text-3xl font-bold text-gray-900 mb-4">سجّل منشأتك الآن</h2>
+              <p className="text-gray-600">ابدأ مجاناً وطوّر أعمالك</p>
             </div>
             <Card className="p-8 bg-white">
               <form className="space-y-6">
@@ -370,7 +370,7 @@ export default function VendorsInfo() {
       </section>
 
       {/* Footer */}
-      <footer className="bg-[#1A2F4A] text-white py-12">
+      <footer className="bg-gray-900 text-white py-12">
         <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-4 gap-8 mb-8">
             <div>
