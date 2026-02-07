@@ -121,6 +121,14 @@ export const appRouter = router({
     auth: souqAuthRouter,
   }),
   
+  // نظام المصادقة لمحفل (Mahfal Auth - بسيط بدون OTP)
+  mahfal: router({
+    auth: router({
+      register: mahfalAuthRouter._def.procedures.register,
+      login: mahfalAuthRouter._def.procedures.loginWithPassword,
+    }),
+  }),
+  
   // إدارة الباقات (Plans CRUD)
   plans: plansRouter,
 

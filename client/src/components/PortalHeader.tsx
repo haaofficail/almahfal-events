@@ -33,7 +33,6 @@ const PORTAL_CONFIG = {
       { href: "/mahfal", label: "الرئيسية" },
       { href: "/mahfal/events", label: "فعالياتي", icon: Calendar },
       { href: "/mahfal/bookings", label: "حجوزاتي" },
-      { href: "/souq", label: "السوق", icon: ShoppingBag },
     ],
     dashboardHref: "/mahfal/events",
   },

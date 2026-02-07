@@ -234,7 +234,7 @@ export default function NasaqLanding() {
       {/* ═══════════════════════════════════════════════════════════════════════
           Hero Section - القسم الرئيسي
           ═══════════════════════════════════════════════════════════════════════ */}
-      <section className="relative pt-32 pb-20 px-4 overflow-hidden bg-gradient-to-br from-blue-50 via-white to-blue-50">
+      <section className="relative pt-32 pb-20 px-4 overflow-hidden bg-white">
         {/* خلفية ديناميكية */}
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(91,155,213,0.1),transparent_50%)]"></div>
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_80%,rgba(91,155,213,0.08),transparent_50%)]"></div>
@@ -321,7 +321,7 @@ export default function NasaqLanding() {
       {/* ═══════════════════════════════════════════════════════════════════════
           قسم "كيف يخدمك نسق؟" - Tabs للأنشطة المختلفة
           ═══════════════════════════════════════════════════════════════════════ */}
-      <section className="py-20 px-4 bg-gradient-to-br from-white to-blue-50">
+      <section className="py-20 px-4 bg-white">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
@@ -965,7 +965,7 @@ export default function NasaqLanding() {
       {/* ═══════════════════════════════════════════════════════════════════════
           قسم "قبل نسق / بعد نسق"
           ═══════════════════════════════════════════════════════════════════════ */}
-      <section className="py-20 px-4 bg-gradient-to-br from-gray-50 to-blue-50">
+      <section className="py-20 px-4 bg-gray-50">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
@@ -1072,13 +1072,13 @@ export default function NasaqLanding() {
       {/* ═══════════════════════════════════════════════════════════════════════
           الإحصائيات
           ═══════════════════════════════════════════════════════════════════════ */}
-      <section className="py-20 px-4 bg-gradient-to-br from-[#5B9BD5] to-[#4A8BC2]">
+      <section className="py-20 px-4 bg-white">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
               نسق بالأرقام
             </h2>
-            <p className="text-blue-100 text-lg max-w-2xl mx-auto">
+            <p className="text-gray-600 text-lg max-w-2xl mx-auto">
               أرقام حقيقية تعكس ثقة عملائنا
             </p>
           </div>
@@ -1146,7 +1146,7 @@ export default function NasaqLanding() {
       {/* ═══════════════════════════════════════════════════════════════════════
           الأسئلة الشائعة
           ═══════════════════════════════════════════════════════════════════════ */}
-      <section className="py-20 px-4 bg-gradient-to-br from-gray-50 to-blue-50">
+      <section className="py-20 px-4 bg-gray-50">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">

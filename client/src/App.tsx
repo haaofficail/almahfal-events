@@ -162,6 +162,7 @@ import NasaqLanding from "./pages/NasaqLanding";
 import NasaqLogin from "./pages/nasaq/NasaqLogin";
 import SouqLogin from "./pages/souq/SouqLogin";
 import MahfalLanding from "./pages/MahfalLanding";
+import MahfalLoginNew from "./pages/mahfal/MahfalLogin";
 import ManageOffers from "./pages/ManageOffers";
 import OfferDetail from "./pages/OfferDetail";
 import OfferDetails from "./pages/OfferDetails";
@@ -225,6 +226,7 @@ function Router() {
       
       {/* صفحة الهبوط للعملاء */}
       <Route path="/mahfal" component={MahfalLanding} />
+      <Route path="/mahfal/auth/login" component={MahfalLoginNew} />
       <Route path="/nasaq/offers" component={ManageOffers} />
       <Route path="/b/:slug" component={VendorPublicPage} />
       <Route path="/mahfal/favorites" component={Favorites} />

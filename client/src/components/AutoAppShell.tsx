@@ -28,6 +28,10 @@ export function getShellType(path: string): ShellType {
   if (path === "/404") return "none";
   if (path.startsWith("/login") || path.startsWith("/register")) return "none";
   if (path.startsWith("/invoice/")) return "none";
+  // صفحات المصادقة للأنظمة الثلاثة (بدون header/footer)
+  if (path.startsWith("/mahfal/auth/")) return "none";
+  if (path.startsWith("/nasaq/auth/")) return "none";
+  if (path.startsWith("/souq/auth/")) return "none";
 
   // نسق Enterprise (sidebar layout) — لا shell
   if (path.startsWith("/nasaq/dashboard") || path.startsWith("/vendor/")) return "none";
