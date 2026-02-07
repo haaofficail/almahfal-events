@@ -216,9 +216,13 @@ export default function MainLanding() {
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 md:px-6 h-16 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2.5">
-            <img src="https://files.manuscdn.com/user_upload_by_module/session_file/116034946/CYdhyISqtMSpqjkS.png" alt="محفل" className="h-10 w-10 rounded-xl" />
-            <span className="text-xl font-bold text-gray-900">محفل<sup className="text-xs text-gray-500 mr-0.5">®</sup></span>
+          <Link href="/" className="flex items-center gap-2.5 group">
+            <img 
+              src="https://files.manuscdn.com/user_upload_by_module/session_file/116034946/CYdhyISqtMSpqjkS.png" 
+              alt="محفل" 
+              className="h-20 md:h-24 w-auto object-contain rounded-xl transition-all duration-300 ease-out group-hover:scale-110 group-hover:brightness-110 cursor-pointer" 
+            />
+            <span className="text-xl font-bold text-gray-900 transition-all duration-300 group-hover:scale-105">محفل<sup className="text-xs text-gray-500 mr-0.5">®</sup></span>
           </Link>
 
           <nav className="hidden md:flex items-center gap-1">

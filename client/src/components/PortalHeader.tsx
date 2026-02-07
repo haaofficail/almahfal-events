@@ -101,9 +101,13 @@ export function PortalHeader({ portal }: PortalHeaderProps) {
     >
       <div className="max-w-[1200px] mx-auto px-4 md:px-6 h-14 flex items-center justify-between">
         {/* Logo + Portal Name */}
-        <Link href={config.navItems[0]?.href || "/"} className="flex items-center gap-2.5 shrink-0">
-          <img src={config.logo} alt={config.name} className="h-32 w-auto object-contain" />
-          <span className={`text-base font-bold ${config.accentClass}`}>
+        <Link href={config.navItems[0]?.href || "/"} className="flex items-center gap-2.5 shrink-0 group">
+          <img 
+            src={config.logo} 
+            alt={config.name} 
+            className="h-20 md:h-32 w-auto object-contain transition-all duration-300 ease-out group-hover:scale-110 group-hover:brightness-110 cursor-pointer" 
+          />
+          <span className={`text-base font-bold ${config.accentClass} transition-all duration-300 group-hover:scale-105`}>
             {config.name}
           </span>
         </Link>
