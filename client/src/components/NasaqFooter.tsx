@@ -39,6 +39,22 @@ export function NasaqFooter() {
             </ul>
           </div>
 
+          {/* Our Systems */}
+          <div>
+            <h4 className="text-lg font-bold mb-4">أنظمتنا</h4>
+            <ul className="space-y-2">
+              <li>
+                <Link href="/mahfal" className="text-white/80 hover:text-white transition-colors">محفل - تنظيم المناسبات</Link>
+              </li>
+              <li>
+                <Link href="/nasaq" className="text-white/80 hover:text-white transition-colors">نسق - للموردين</Link>
+              </li>
+              <li>
+                <Link href="/souq" className="text-white/80 hover:text-white transition-colors">سوق - التسوق الذكي</Link>
+              </li>
+            </ul>
+          </div>
+
           {/* Tools */}
           <div>
             <h4 className="text-lg font-bold mb-4">الأدوات</h4>

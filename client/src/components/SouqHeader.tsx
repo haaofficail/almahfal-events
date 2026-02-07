@@ -15,11 +15,11 @@ export function SouqHeader() {
           {/* Logo */}
           <Link href="/souq" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
               <img 
-                src="https://files.manuscdn.com/user_upload_by_module/session_file/116034946/sHJZIjtMdQuvcvPS.png" 
-                alt="السوق" 
+                src="https://files.manuscdn.com/user_upload_by_module/session_file/116034946/AfOXEwNPPoYvuJcM.png" 
+                alt="سوق" 
                 className="h-10 w-auto"
               />
-              <span className="text-2xl font-bold text-white">السوق</span>
+              <span className="text-2xl font-bold text-white">سوق</span>
             </Link>
 
           {/* Desktop Navigation */}

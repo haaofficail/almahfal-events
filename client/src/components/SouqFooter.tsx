@@ -12,8 +12,8 @@ export function SouqFooter() {
           {/* About Section */}
           <div>
             <div className="flex items-center gap-3 mb-4">
-              <img src="https://files.manuscdn.com/user_upload_by_module/session_file/116034946/sHJZIjtMdQuvcvPS.png" alt="السوق" className="h-12 w-auto" />
-              <h3 className="text-2xl font-bold">السوق</h3>
+              <img src="https://files.manuscdn.com/user_upload_by_module/session_file/116034946/AfOXEwNPPoYvuJcM.png" alt="سوق" className="h-12 w-auto" />
+              <h3 className="text-2xl font-bold">سوق</h3>
             </div>
             <p className="text-white/80 leading-relaxed">
               سوق متكامل للعروض والخدمات المتعلقة بالفعاليات والمناسبات مع أفضل الموردين
@@ -35,6 +35,22 @@ export function SouqFooter() {
               </li>
               <li>
                 <Link href="/souq/offers" className="text-white/80 hover:text-white transition-colors">العروض</Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Our Systems */}
+          <div>
+            <h4 className="text-lg font-bold mb-4">أنظمتنا</h4>
+            <ul className="space-y-2">
+              <li>
+                <Link href="/mahfal" className="text-white/80 hover:text-white transition-colors">محفل - تنظيم المناسبات</Link>
+              </li>
+              <li>
+                <Link href="/nasaq" className="text-white/80 hover:text-white transition-colors">نسق - للموردين</Link>
+              </li>
+              <li>
+                <Link href="/souq" className="text-white/80 hover:text-white transition-colors">سوق - التسوق الذكي</Link>
               </li>
             </ul>
           </div>
