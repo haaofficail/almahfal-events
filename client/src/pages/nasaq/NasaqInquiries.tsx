@@ -1,0 +1,354 @@
+import { useState } from "react";
+import { trpc } from "@/lib/trpc";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { 
+  MessageSquare, Search, Send, Clock, CheckCircle2, 
+  User, Package, Calendar 
+} from "lucide-react";
+import { toast } from "sonner";
+
+export default function NasaqInquiries() {
+  const [status, setStatus] = useState<"all" | "pending" | "answered">("all");
+  const [search, setSearch] = useState("");
+  const [page, setPage] = useState(1);
+  const [selectedInquiry, setSelectedInquiry] = useState<any>(null);
+  const [replyMessage, setReplyMessage] = useState("");
+
+  // الحصول على الاستفسارات
+  const { data, isLoading, refetch } = trpc.vendor.getInquiries.useQuery({
+    status,
+    search,
+    page,
+    limit: 20,
+  });
+
+  // الرد على استفسار
+  const replyMutation = trpc.vendor.replyToInquiry.useMutation({
+    onSuccess: () => {
+      toast.success("تم إرسال الرد بنجاح");
+      setReplyMessage("");
+      setSelectedInquiry(null);
+      refetch();
+    },
+    onError: (error) => {
+      toast.error(error.message || "حدث خطأ أثناء إرسال الرد");
+    },
+  });
+
+  // قوالب الردود
+  const { data: templates } = trpc.vendor.getInquiryTemplates.useQuery();
+
+  const handleReply = () => {
+    if (!selectedInquiry || !replyMessage.trim()) {
+      toast.error("يرجى كتابة رد");
+      return;
+    }
+
+    replyMutation.mutate({
+      inquiryId: selectedInquiry.id,
+      message: replyMessage,
+    });
+  };
+
+  const useTemplate = (content: string) => {
+    setReplyMessage(content);
+  };
+
+  const stats = {
+    total: data?.total || 0,
+    pending: data?.inquiries.filter(i => i.status === "pending").length || 0,
+    answered: data?.inquiries.filter(i => i.status === "answered").length || 0,
+  };
+
+  return (
+    <div className="p-6 space-y-6">
+      {/* Header */}
+      <div>
+        <h1 className="text-3xl font-bold text-gray-900 flex items-center gap-3">
+          <MessageSquare className="w-8 h-8 text-blue-600" />
+          إدارة الاستفسارات
+        </h1>
+        <p className="text-gray-600 mt-2">
+          الرد على استفسارات العملاء حول خدماتك
+        </p>
+      </div>
+
+      {/* KPIs */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <Card className="p-6 bg-gradient-to-br from-blue-50 to-blue-100 border-blue-200">
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-sm text-blue-600 font-medium mb-1">إجمالي الاستفسارات</p>
+              <p className="text-3xl font-bold text-blue-900">{stats.total}</p>
+            </div>
+            <MessageSquare className="w-12 h-12 text-blue-600 opacity-50" />
+          </div>
+        </Card>
+
+        <Card className="p-6 bg-gradient-to-br from-yellow-50 to-yellow-100 border-yellow-200">
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-sm text-yellow-600 font-medium mb-1">بانتظار الرد</p>
+              <p className="text-3xl font-bold text-yellow-900">{stats.pending}</p>
+            </div>
+            <Clock className="w-12 h-12 text-yellow-600 opacity-50" />
+          </div>
+        </Card>
+
+        <Card className="p-6 bg-gradient-to-br from-green-50 to-green-100 border-green-200">
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-sm text-green-600 font-medium mb-1">تم الرد عليها</p>
+              <p className="text-3xl font-bold text-green-900">{stats.answered}</p>
+            </div>
+            <CheckCircle2 className="w-12 h-12 text-green-600 opacity-50" />
+          </div>
+        </Card>
+      </div>
+
+      {/* الفلاتر */}
+      <Card className="p-6">
+        <div className="flex flex-col md:flex-row gap-4">
+          <div className="flex-1 relative">
+            <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+            <Input
+              type="text"
+              placeholder="بحث في الاستفسارات..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className="pr-10"
+            />
+          </div>
+
+          <div className="flex gap-2">
+            <Button
+              variant={status === "all" ? "default" : "outline"}
+              onClick={() => setStatus("all")}
+              className={status === "all" ? "bg-blue-600" : ""}
+            >
+              الكل ({stats.total})
+            </Button>
+            <Button
+              variant={status === "pending" ? "default" : "outline"}
+              onClick={() => setStatus("pending")}
+              className={status === "pending" ? "bg-yellow-600" : ""}
+            >
+              معلقة ({stats.pending})
+            </Button>
+            <Button
+              variant={status === "answered" ? "default" : "outline"}
+              onClick={() => setStatus("answered")}
+              className={status === "answered" ? "bg-green-600" : ""}
+            >
+              مجابة ({stats.answered})
+            </Button>
+          </div>
+        </div>
+      </Card>
+
+      {/* قائمة الاستفسارات */}
+      {isLoading ? (
+        <div className="flex items-center justify-center h-64">
+          <div className="text-center">
+            <div className="w-16 h-16 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+            <p className="text-gray-600">جاري التحميل...</p>
+          </div>
+        </div>
+      ) : data?.inquiries.length === 0 ? (
+        <Card className="p-12 text-center">
+          <MessageSquare className="w-16 h-16 text-gray-300 mx-auto mb-4" />
+          <h3 className="text-xl font-semibold text-gray-600 mb-2">لا توجد استفسارات</h3>
+          <p className="text-gray-500">لم يتم استلام أي استفسارات بعد</p>
+        </Card>
+      ) : (
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {data?.inquiries.map((inquiry) => (
+            <Card 
+              key={inquiry.id} 
+              className={`p-6 hover:shadow-lg transition-shadow cursor-pointer ${
+                selectedInquiry?.id === inquiry.id ? "ring-2 ring-blue-500" : ""
+              }`}
+              onClick={() => setSelectedInquiry(inquiry)}
+            >
+              {/* Header */}
+              <div className="flex items-start justify-between mb-4">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
+                    <User className="w-5 h-5 text-blue-600" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold text-gray-900">{inquiry.customerName}</h3>
+                    <p className="text-sm text-gray-500">{inquiry.customerEmail}</p>
+                  </div>
+                </div>
+                <span className={`px-3 py-1 rounded-full text-xs font-semibold ${
+                  inquiry.status === "pending" 
+                    ? "bg-yellow-100 text-yellow-700" 
+                    : "bg-green-100 text-green-700"
+                }`}>
+                  {inquiry.status === "pending" ? "معلق" : "تم الرد"}
+                </span>
+              </div>
+
+              {/* الخدمة */}
+              <div className="flex items-center gap-2 mb-3 text-sm text-gray-600">
+                <Package className="w-4 h-4" />
+                <span>{inquiry.serviceName}</span>
+              </div>
+
+              {/* السؤال */}
+              <div className="mb-4">
+                <p className="text-gray-800 leading-relaxed">{inquiry.question}</p>
+              </div>
+
+              {/* التاريخ */}
+              <div className="flex items-center gap-2 text-xs text-gray-500">
+                <Calendar className="w-4 h-4" />
+                <span>{new Date(inquiry.createdAt).toLocaleDateString("ar-SA")}</span>
+              </div>
+
+              {/* الردود */}
+              {inquiry.replies && inquiry.replies.length > 0 && (
+                <div className="mt-4 pt-4 border-t space-y-3">
+                  {inquiry.replies.map((reply: any) => (
+                    <div 
+                      key={reply.id}
+                      className={`p-3 rounded-lg ${
+                        reply.isVendor 
+                          ? "bg-blue-50 border border-blue-200" 
+                          : "bg-gray-50 border border-gray-200"
+                      }`}
+                    >
+                      <p className="text-sm text-gray-800">{reply.message}</p>
+                      <p className="text-xs text-gray-500 mt-1">
+                        {new Date(reply.createdAt).toLocaleDateString("ar-SA")}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {/* زر الرد */}
+              {inquiry.status === "pending" && (
+                <Button
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setSelectedInquiry(inquiry);
+                  }}
+                  className="w-full mt-4 bg-blue-600 hover:bg-blue-700"
+                >
+                  <Send className="w-4 h-4 mr-2" />
+                  الرد على الاستفسار
+                </Button>
+              )}
+            </Card>
+          ))}
+        </div>
+      )}
+
+      {/* نافذة الرد */}
+      {selectedInquiry && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+          <Card className="w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+            <div className="p-6 space-y-6">
+              {/* Header */}
+              <div className="flex items-start justify-between">
+                <div>
+                  <h2 className="text-2xl font-bold text-gray-900 mb-2">
+                    الرد على الاستفسار
+                  </h2>
+                  <p className="text-gray-600">
+                    من: {selectedInquiry.customerName}
+                  </p>
+                </div>
+                <Button
+                  variant="outline"
+                  onClick={() => {
+                    setSelectedInquiry(null);
+                    setReplyMessage("");
+                  }}
+                >
+                  إغلاق
+                </Button>
+              </div>
+
+              {/* السؤال */}
+              <div className="p-4 bg-gray-50 rounded-lg border">
+                <p className="text-sm text-gray-500 mb-2">السؤال:</p>
+                <p className="text-gray-900">{selectedInquiry.question}</p>
+              </div>
+
+              {/* قوالب الردود */}
+              {templates && templates.length > 0 && (
+                <div>
+                  <p className="text-sm font-semibold text-gray-700 mb-2">
+                    قوالب جاهزة:
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {templates.map((template: any) => (
+                      <Button
+                        key={template.id}
+                        variant="outline"
+                        size="sm"
+                        onClick={() => useTemplate(template.content)}
+                      >
+                        {template.title}
+                      </Button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* حقل الرد */}
+              <div>
+                <label className="block text-sm font-semibold text-gray-700 mb-2">
+                  الرد:
+                </label>
+                <Textarea
+                  value={replyMessage}
+                  onChange={(e) => setReplyMessage(e.target.value)}
+                  placeholder="اكتب ردك هنا..."
+                  rows={6}
+                  className="resize-none"
+                />
+              </div>
+
+              {/* زر الإرسال */}
+              <div className="flex justify-end gap-3">
+                <Button
+                  variant="outline"
+                  onClick={() => {
+                    setSelectedInquiry(null);
+                    setReplyMessage("");
+                  }}
+                >
+                  إلغاء
+                </Button>
+                <Button
+                  onClick={handleReply}
+                  disabled={!replyMessage.trim() || replyMutation.isPending}
+                  className="bg-blue-600 hover:bg-blue-700"
+                >
+                  {replyMutation.isPending ? (
+                    <>
+                      <Send className="w-4 h-4 mr-2 animate-pulse" />
+                      جاري الإرسال...
+                    </>
+                  ) : (
+                    <>
+                      <Send className="w-4 h-4 mr-2" />
+                      إرسال الرد
+                    </>
+                  )}
+                </Button>
+              </div>
+            </div>
+          </Card>
+        </div>
+      )}
+    </div>
+  );
+}

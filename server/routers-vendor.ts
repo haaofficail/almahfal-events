@@ -989,4 +989,333 @@ export const vendorRouter = router({
         examples,
       };
     }),
+
+  // ============================================
+  // نظام الاستفسارات الذكي - Inquiry System
+  // ============================================
+
+  // الحصول على استفسارات المورد
+  getInquiries: protectedProcedure
+    .input(z.object({
+      status: z.enum(["all", "pending", "answered"]).default("all"),
+      search: z.string().optional(),
+      page: z.number().default(1),
+      limit: z.number().default(20),
+    }))
+    .query(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
+
+      const { inquiries: inquiriesTable, inquiryReplies } = await import("../drizzle/schema");
+
+      // الحصول على المنشأة
+      const [facility] = await db.select().from(facilities).where(eq(facilities.ownerId, ctx.user.id)).limit(1);
+      if (!facility) return { inquiries: [], total: 0, pages: 0 };
+
+      // الحصول على خدمات المنشأة
+      const facilityServices = await db.select().from(services).where(eq(services.facilityId, facility.id));
+      const serviceIds = facilityServices.map(s => s.id);
+      if (serviceIds.length === 0) return { inquiries: [], total: 0, pages: 0 };
+
+      // بناء الاستعلام
+      const offset = (input.page - 1) * input.limit;
+      let whereConditions = sql`${inquiriesTable.serviceId} IN (${serviceIds.join(",")})`;
+
+      if (input.status === "pending") {
+        const statusCondition = and(whereConditions, eq(inquiriesTable.status, "pending"));
+        if (statusCondition) whereConditions = statusCondition;
+      } else if (input.status === "answered") {
+        const statusCondition = and(whereConditions, eq(inquiriesTable.status, "answered"));
+        if (statusCondition) whereConditions = statusCondition;
+      }
+
+      if (input.search) {
+        const searchCondition = and(
+          whereConditions,
+          or(
+            like(inquiriesTable.question, `%${input.search}%`),
+            like(inquiriesTable.customerName, `%${input.search}%`)
+          )
+        );
+        if (searchCondition) whereConditions = searchCondition;
+      }
+
+      // الحصول على الاستفسارات
+      const inquiriesList = await db
+        .select()
+        .from(inquiriesTable)
+        .where(whereConditions)
+        .orderBy(desc(inquiriesTable.createdAt))
+        .limit(input.limit)
+        .offset(offset);
+
+      // إضافة معلومات الخدمة والردود
+      const enrichedInquiries = await Promise.all(
+        inquiriesList.map(async (inquiry) => {
+          const service = facilityServices.find(s => s.id === inquiry.serviceId);
+          
+          // الحصول على الردود
+          const replies = await db
+            .select()
+            .from(inquiryReplies)
+            .where(eq(inquiryReplies.inquiryId, inquiry.id))
+            .orderBy(inquiryReplies.createdAt);
+
+          return {
+            ...inquiry,
+            serviceName: service?.title || "خدمة غير معروفة",
+            serviceImage: null, // services table doesn't have images field
+            replies: replies.map(r => ({
+              id: r.id,
+              message: r.reply,
+              isVendor: true, // all replies from vendor
+              createdAt: r.createdAt,
+            })),
+          };
+        })
+      );
+
+      // حساب العدد الإجمالي
+      const totalResult = await db
+        .select({ count: count() })
+        .from(inquiriesTable)
+        .where(whereConditions);
+
+      const total = Number(totalResult[0]?.count || 0);
+
+      return {
+        inquiries: enrichedInquiries,
+        total,
+        pages: Math.ceil(total / input.limit),
+      };
+    }),
+
+  // الرد على استفسار
+  replyToInquiry: protectedProcedure
+    .input(z.object({
+      inquiryId: z.number(),
+      message: z.string().min(1),
+    }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
+
+      const { inquiries: inquiriesTable, inquiryReplies } = await import("../drizzle/schema");
+
+      // التحقق من الاستفسار
+      const [inquiry] = await db
+        .select()
+        .from(inquiriesTable)
+        .where(eq(inquiriesTable.id, input.inquiryId))
+        .limit(1);
+
+      if (!inquiry) {
+        throw new TRPCError({ code: "NOT_FOUND", message: "الاستفسار غير موجود" });
+      }
+
+      // التحقق من ملكية الخدمة
+      const [service] = await db.select().from(services).where(eq(services.id, inquiry.serviceId)).limit(1);
+      if (!service) throw new TRPCError({ code: "NOT_FOUND", message: "الخدمة غير موجودة" });
+
+      const [facility] = await db.select().from(facilities).where(eq(facilities.id, service.facilityId || 0)).limit(1);
+      if (!facility || facility.ownerId !== ctx.user.id) {
+        throw new TRPCError({ code: "FORBIDDEN", message: "غير مصرح لك بالرد على هذا الاستفسار" });
+      }
+
+      // إضافة الرد
+      await db.insert(inquiryReplies).values({
+        inquiryId: input.inquiryId,
+        vendorId: ctx.user.id,
+        reply: input.message,
+        isAutoReply: false,
+        createdAt: new Date(),
+      });
+
+      // تحديث حالة الاستفسار
+      await db
+        .update(inquiriesTable)
+        .set({
+          status: "answered",
+          answeredAt: new Date(),
+        })
+        .where(eq(inquiriesTable.id, input.inquiryId));
+
+      // إرسال إشعار للعميل
+      if (inquiry.userId) {
+        await db.insert(notifications).values({
+          userId: inquiry.userId,
+          type: "custom",
+          title: "رد جديد على استفسارك",
+          message: `تم الرد على استفسارك حول ${service.title}`,
+          relatedId: inquiry.id,
+          isRead: false,
+          createdAt: new Date(),
+        });
+      }
+
+      return { success: true };
+    }),
+
+  // الحصول على قوالب الردود
+  getInquiryTemplates: protectedProcedure
+    .query(async ({ ctx }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
+
+      const { inquiryTemplates } = await import("../drizzle/schema");
+
+      // الحصول على المنشأة
+      const [facility] = await db.select().from(facilities).where(eq(facilities.ownerId, ctx.user.id)).limit(1);
+      if (!facility) return [];
+
+      const templates = await db
+        .select()
+        .from(inquiryTemplates)
+        .where(eq(inquiryTemplates.vendorId, ctx.user.id))
+        .orderBy(inquiryTemplates.title);
+
+      return templates;
+    }),
+
+  // إضافة قالب رد
+  createInquiryTemplate: protectedProcedure
+    .input(z.object({
+      title: z.string().min(1),
+      content: z.string().min(1),
+    }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
+
+      const { inquiryTemplates } = await import("../drizzle/schema");
+
+      const [facility] = await db.select().from(facilities).where(eq(facilities.ownerId, ctx.user.id)).limit(1);
+      if (!facility) throw new TRPCError({ code: "NOT_FOUND", message: "لم يتم العثور على المنشأة" });
+
+      await db.insert(inquiryTemplates).values({
+        vendorId: ctx.user.id,
+        title: input.title,
+        content: input.content,
+        createdAt: new Date(),
+      });
+
+      return { success: true };
+    }),
+
+  // حذف قالب رد
+  deleteInquiryTemplate: protectedProcedure
+    .input(z.object({
+      templateId: z.number(),
+    }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
+
+      const { inquiryTemplates } = await import("../drizzle/schema");
+
+      const [facility] = await db.select().from(facilities).where(eq(facilities.ownerId, ctx.user.id)).limit(1);
+      if (!facility) throw new TRPCError({ code: "NOT_FOUND", message: "لم يتم العثور على المنشأة" });
+
+      await db
+        .delete(inquiryTemplates)
+        .where(
+          and(
+            eq(inquiryTemplates.id, input.templateId),
+            eq(inquiryTemplates.vendorId, ctx.user.id)
+          )
+        );
+
+      return { success: true };
+    }),
+
+  // ============================================
+  // نظام البيانات القانونية والتوثيق
+  // ============================================
+
+  // رفع الوثائق القانونية
+  uploadLegalDocuments: protectedProcedure
+    .input(z.object({
+      commercialRegisterFile: z.string().optional(),
+      activityLicense: z.string().optional(),
+      activityLicenseFile: z.string().optional(),
+      taxCertificateFile: z.string().optional(),
+      ownerIdNumber: z.string().optional(),
+      ownerIdFile: z.string().optional(),
+    }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
+
+      const [facility] = await db.select().from(facilities).where(eq(facilities.ownerId, ctx.user.id)).limit(1);
+      if (!facility) throw new TRPCError({ code: "NOT_FOUND", message: "لم يتم العثور على المنشأة" });
+
+      // تحديث الوثائق
+      const updateData: any = { updatedAt: new Date() };
+      
+      if (input.commercialRegisterFile) updateData.commercialRegisterFile = input.commercialRegisterFile;
+      if (input.activityLicense) updateData.activityLicense = input.activityLicense;
+      if (input.activityLicenseFile) updateData.activityLicenseFile = input.activityLicenseFile;
+      if (input.taxCertificateFile) updateData.taxCertificateFile = input.taxCertificateFile;
+      if (input.ownerIdNumber) updateData.ownerIdNumber = input.ownerIdNumber;
+      if (input.ownerIdFile) updateData.ownerIdFile = input.ownerIdFile;
+
+      // تحديث حالة التوثيق إلى "قيد المراجعة" إذا كانت فارغة أو مرفوضة
+      if (!facility.legalVerificationStatus || facility.legalVerificationStatus === "rejected") {
+        updateData.legalVerificationStatus = "pending";
+        updateData.rejectionReason = null;
+      }
+
+      await db.update(facilities).set(updateData).where(eq(facilities.id, facility.id));
+
+      return { success: true };
+    }),
+
+  // الحصول على حالة التوثيق القانوني
+  getLegalVerificationStatus: protectedProcedure
+    .query(async ({ ctx }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
+
+      const [facility] = await db.select().from(facilities).where(eq(facilities.ownerId, ctx.user.id)).limit(1);
+      if (!facility) return null;
+
+      return {
+        status: facility.legalVerificationStatus || "not_submitted",
+        verifiedAt: facility.verifiedAt,
+        rejectionReason: facility.rejectionReason,
+        documents: {
+          commercialRegisterFile: facility.commercialRegisterFile,
+          activityLicense: facility.activityLicense,
+          activityLicenseFile: facility.activityLicenseFile,
+          taxCertificateFile: facility.taxCertificateFile,
+          ownerIdNumber: facility.ownerIdNumber,
+          ownerIdFile: facility.ownerIdFile,
+        },
+      };
+    }),
+
+  // طلب إعادة المراجعة بعد الرفض
+  requestReVerification: protectedProcedure
+    .mutation(async ({ ctx }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
+
+      const [facility] = await db.select().from(facilities).where(eq(facilities.ownerId, ctx.user.id)).limit(1);
+      if (!facility) throw new TRPCError({ code: "NOT_FOUND", message: "لم يتم العثور على المنشأة" });
+
+      if (facility.legalVerificationStatus !== "rejected") {
+        throw new TRPCError({ code: "BAD_REQUEST", message: "لا يمكن طلب إعادة المراجعة إلا للطلبات المرفوضة" });
+      }
+
+      await db
+        .update(facilities)
+        .set({
+          legalVerificationStatus: "pending",
+          rejectionReason: null,
+          updatedAt: new Date(),
+        })
+        .where(eq(facilities.id, facility.id));
+
+      return { success: true };
+    }),
 });
