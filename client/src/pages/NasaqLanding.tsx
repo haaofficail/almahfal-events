@@ -1085,19 +1085,40 @@ export default function NasaqLanding() {
           </div>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {stats.map((stat, idx) => (
-              <div key={idx} className="text-center">
-                <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center">
-                  <stat.icon className="w-8 h-8 text-white" />
+            {stats.map((stat, idx) => {
+              // تحديد اللون حسب نوع الإحصائية
+              const getStatColor = (label: string) => {
+                if (label.includes('رضا')) return 'var(--color-achievement)'; // 98% رضا
+                if (label.includes('معاملات')) return 'var(--color-profit)'; // 5M+ ريال
+                return 'var(--nasaq-primary)'; // باقي الإحصائيات
+              };
+              
+              const statColor = getStatColor(stat.label);
+              
+              return (
+                <div 
+                  key={idx} 
+                  className="text-center p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300"
+                  style={{ 
+                    background: 'linear-gradient(135deg, white, var(--nasaq-bg-warm))',
+                    border: '2px solid var(--nasaq-primary-lighter)'
+                  }}
+                >
+                  <div 
+                    className="w-16 h-16 mx-auto mb-4 rounded-2xl flex items-center justify-center"
+                    style={{ background: `${statColor}15` }}
+                  >
+                    <stat.icon className="w-8 h-8" style={{ color: statColor }} />
+                  </div>
+                  <div className="text-4xl md:text-5xl font-bold mb-2" style={{ color: statColor }}>
+                    {stat.value}
+                  </div>
+                  <div className="text-gray-700 text-sm md:text-base font-medium">
+                    {stat.label}
+                  </div>
                 </div>
-                <div className="text-4xl md:text-5xl font-bold text-white mb-2">
-                  {stat.value}
-                </div>
-                <div className="text-blue-100 text-sm md:text-base">
-                  {stat.label}
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>

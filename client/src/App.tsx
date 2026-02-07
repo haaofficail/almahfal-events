@@ -161,6 +161,7 @@ import Subscriptions from "./pages/Subscriptions";
 import NasaqLanding from "./pages/NasaqLanding";
 import NasaqLogin from "./pages/nasaq/NasaqLogin";
 import SouqLogin from "./pages/souq/SouqLogin";
+import SouqLanding from "./pages/SouqLanding";
 import MahfalLanding from "./pages/MahfalLanding";
 import MahfalLoginNew from "./pages/mahfal/MahfalLogin";
 import ManageOffers from "./pages/ManageOffers";
@@ -222,6 +223,7 @@ function Router() {
       <Route path="/nasaq/join" component={NasaqLanding} />
       <Route path="/nasaq" component={NasaqLanding} />
       <Route path="/nasaq/auth/login" component={NasaqLogin} />
+      <Route path="/souq" component={SouqLanding} />
       <Route path="/souq/auth/login" component={SouqLogin} />
       
       {/* صفحة الهبوط للعملاء */}
@@ -348,7 +350,6 @@ function Router() {
       <Route path="/mahfal/plan/drafts" component={BudgetDrafts} />
       <Route path="/mahfal/plan/:templateId" component={PlanEvent} />
       <Route path="/souq/directory" component={Directory} />
-      <Route path="/souq" component={MarketplaceHome} />
       <Route path="/souq/services" component={MarketplaceServices} />
       <Route path="/souq/facilities/compare" component={CompareFacilities} />
       <Route path="/souq/facilities/:id" component={FacilityDetails} />

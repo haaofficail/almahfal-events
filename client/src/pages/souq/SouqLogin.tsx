@@ -119,7 +119,7 @@ export default function SouqLogin() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-[#7C3AED] via-[#6D28D9] to-[#5B21B6]" dir="rtl">
+    <div className="min-h-screen flex items-center justify-center p-4" style={{ background: 'var(--gradient-souq)' }} dir="rtl">
       {/* خلفية ديناميكية */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.1),transparent_50%)]"></div>
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_80%,rgba(255,255,255,0.08),transparent_50%)]"></div>
@@ -127,11 +127,11 @@ export default function SouqLogin() {
       <Card className="w-full max-w-md relative z-10 shadow-2xl">
         <CardHeader className="text-center pb-4">
           {/* شعار السوق */}
-          <div className="w-20 h-20 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-[#7C3AED] to-[#6D28D9] flex items-center justify-center shadow-lg">
+          <div className="w-20 h-20 mx-auto mb-4 rounded-2xl flex items-center justify-center shadow-lg" style={{ background: 'var(--gradient-souq)' }}>
             <ShoppingBag className="w-10 h-10 text-white" />
           </div>
-          <CardTitle className="text-2xl font-bold text-gray-900">
-            مرحباً بك في السوق
+          <CardTitle className="text-2xl font-bold" style={{ color: 'var(--souq-primary-dark)' }}>
+            مرحباً بك في سوق
           </CardTitle>
           <CardDescription className="text-base">
             اكتشف أفضل الخدمات والمنتجات للحفلات
@@ -196,7 +196,8 @@ export default function SouqLogin() {
 
                 <Button
                   type="submit"
-                  className="w-full bg-gradient-to-l from-[#7C3AED] to-[#6D28D9] hover:shadow-xl transition-all duration-300 text-lg py-6"
+                  className="w-full hover:shadow-xl transition-all duration-300 text-lg py-6 text-white"
+                  style={{ background: 'var(--gradient-souq)', border: 'none' }}
                   disabled={loginMutation.isPending}
                 >
                   {loginMutation.isPending ? "جاري تسجيل الدخول..." : "تسجيل الدخول"}
@@ -310,7 +311,8 @@ export default function SouqLogin() {
 
                 <Button
                   type="submit"
-                  className="w-full bg-gradient-to-l from-[#7C3AED] to-[#6D28D9] hover:shadow-xl transition-all duration-300 text-lg py-6"
+                  className="w-full hover:shadow-xl transition-all duration-300 text-lg py-6 text-white"
+                  style={{ background: 'var(--gradient-souq)', border: 'none' }}
                   disabled={registerMutation.isPending}
                 >
                   {registerMutation.isPending ? "جاري إنشاء الحساب..." : "إنشاء حساب"}
@@ -321,8 +323,8 @@ export default function SouqLogin() {
 
           {/* رابط العودة */}
           <div className="mt-6 text-center">
-            <a href="/marketplace" className="text-sm text-[#7C3AED] hover:underline">
-              العودة إلى السوق
+            <a href="/souq" className="text-sm hover:underline" style={{ color: 'var(--souq-primary)' }}>
+              العودة إلى سوق
             </a>
           </div>
         </CardContent>
