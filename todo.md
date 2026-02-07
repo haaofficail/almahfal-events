@@ -4543,3 +4543,15 @@
 - [ ] إعادة بناء routers-financial.ts متوافق مع schema
 - [ ] إضافة procedures: createTransaction, generateInvoice, processRefund
 - [ ] ربط النظام المالي مع routers.ts
+
+
+---
+
+## 🔧 **إصلاح صفحة /about (Neutral Page)**
+
+- [x] تحليل المشكلة في AboutUs.tsx ✅
+- [x] إزالة Footer المكرر ✅
+- [x] جعل الصفحة محايدة (بدون تبعية لنظام معين) ✅
+- [x] إزالة "مدعوم بنظام نسق" من Footer ✅
+- [x] توحيد Footer لجميع الصفحات المحايدة ✅
+- [x] اختبار الصفحة والتأكد من عدم وجود تكرار ✅

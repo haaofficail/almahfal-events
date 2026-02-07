@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { Building2, Users, Target, Award, ArrowRight } from "lucide-react";
+import { Building2, Users, Target, Award, ArrowRight, Sparkles, Zap, Handshake, Lightbulb, Calendar, ShoppingBag, Briefcase } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 
@@ -9,9 +9,9 @@ export default function AboutUs() {
       {/* Header */}
       <header className="border-b bg-white/80 backdrop-blur-sm sticky top-0 z-50">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-          <Link href="/" className="text-2xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
-              منصة محفل
-            </Link>
+          <Link href="/" className="text-2xl font-bold text-slate-800">
+            منصة محفل
+          </Link>
           <Link href="/">
             <Button variant="outline" size="sm">
               <ArrowRight className="h-4 w-4 ml-2" />
@@ -25,7 +25,7 @@ export default function AboutUs() {
       <section className="py-16 md:py-24">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto text-center">
-            <h1 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+            <h1 className="text-4xl md:text-5xl font-bold mb-6 text-slate-800">
               من نحن
             </h1>
             <p className="text-xl text-slate-600 leading-relaxed">
@@ -39,10 +39,10 @@ export default function AboutUs() {
       <section className="py-12 bg-white">
         <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-            <Card className="p-8 border-2 border-purple-100 hover:border-purple-300 transition-all">
+            <Card className="p-8 border-2 border-slate-200 hover:border-slate-300 transition-all">
               <div className="flex items-center gap-4 mb-4">
-                <div className="p-3 bg-[var(--nasaq-bg-light)] rounded-xl">
-                  <Target className="h-8 w-8 text-[var(--nasaq-primary)]" />
+                <div className="p-3 bg-slate-100 rounded-xl">
+                  <Target className="h-8 w-8 text-slate-700" />
                 </div>
                 <h2 className="text-2xl font-bold text-slate-800">رؤيتنا</h2>
               </div>
@@ -51,10 +51,10 @@ export default function AboutUs() {
               </p>
             </Card>
 
-            <Card className="p-8 border-2 border-pink-100 hover:border-pink-300 transition-all">
+            <Card className="p-8 border-2 border-slate-200 hover:border-slate-300 transition-all">
               <div className="flex items-center gap-4 mb-4">
-                <div className="p-3 bg-pink-100 rounded-xl">
-                  <Award className="h-8 w-8 text-pink-600" />
+                <div className="p-3 bg-slate-100 rounded-xl">
+                  <Award className="h-8 w-8 text-slate-700" />
                 </div>
                 <h2 className="text-2xl font-bold text-slate-800">رسالتنا</h2>
               </div>
@@ -66,56 +66,126 @@ export default function AboutUs() {
         </div>
       </section>
 
-      {/* Our Systems */}
+      {/* Our Systems - Directory */}
       <section className="py-16">
         <div className="container mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-12 text-slate-800">
+          <h2 className="text-3xl font-bold text-center mb-4 text-slate-800">
             أنظمتنا المتكاملة
           </h2>
+          <p className="text-center text-slate-600 mb-12 max-w-2xl mx-auto">
+            ثلاثة أنظمة متكاملة تخدم جميع احتياجاتك في تنظيم المناسبات وإدارة الأعمال
+          </p>
+          
           <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
             {/* Mahfal */}
-            <Card className="p-6 border-2 border-[var(--mahfal-primary)] hover:shadow-xl transition-all">
-              <div className="p-4 bg-gradient-to-br from-[var(--mahfal-primary)] to-[var(--mahfal-gold)] rounded-xl mb-4 inline-block">
-                <Building2 className="h-10 w-10 text-white" />
+            <Card className="p-8 border-2 border-purple-200 hover:shadow-xl transition-all group">
+              <div className="flex justify-center mb-6">
+                <div className="p-6 bg-gradient-to-br from-purple-500 to-pink-500 rounded-2xl group-hover:scale-110 transition-transform">
+                  <Calendar className="h-12 w-12 text-white" />
+                </div>
               </div>
-              <h3 className="text-2xl font-bold mb-3 text-[var(--mahfal-primary)]">محفل</h3>
-              <p className="text-slate-600 leading-relaxed mb-4">
-                نظام تخطيط المناسبات الذكي للعملاء، يوفر أدوات متقدمة لإدارة المهام، الميزانية، والجدول الزمني بكفاءة عالية.
+              <h3 className="text-2xl font-bold mb-4 text-center text-purple-600">محفل</h3>
+              <p className="text-slate-600 leading-relaxed mb-6 text-center">
+                نظام تخطيط المناسبات الذكي للعملاء
               </p>
-              <Link href="/client">
-                <Button className="w-full bg-[var(--mahfal-primary)] hover:bg-[#6B0F28]">
+              
+              <div className="space-y-3 mb-6">
+                <div className="flex items-start gap-2">
+                  <div className="mt-1 h-1.5 w-1.5 rounded-full bg-purple-500 flex-shrink-0"></div>
+                  <p className="text-sm text-slate-600">إدارة المهام والجدول الزمني</p>
+                </div>
+                <div className="flex items-start gap-2">
+                  <div className="mt-1 h-1.5 w-1.5 rounded-full bg-purple-500 flex-shrink-0"></div>
+                  <p className="text-sm text-slate-600">تتبع الميزانية والمصروفات</p>
+                </div>
+                <div className="flex items-start gap-2">
+                  <div className="mt-1 h-1.5 w-1.5 rounded-full bg-purple-500 flex-shrink-0"></div>
+                  <p className="text-sm text-slate-600">إدارة قوائم الضيوف والدعوات</p>
+                </div>
+                <div className="flex items-start gap-2">
+                  <div className="mt-1 h-1.5 w-1.5 rounded-full bg-purple-500 flex-shrink-0"></div>
+                  <p className="text-sm text-slate-600">التعاون مع فريق التنظيم</p>
+                </div>
+              </div>
+              
+              <Link href="/mahfal">
+                <Button className="w-full bg-purple-600 hover:bg-purple-700">
                   استكشف محفل
                 </Button>
               </Link>
             </Card>
 
-            {/* Marketplace */}
-            <Card className="p-6 border-2 border-[var(--nasaq-primary)] hover:shadow-xl transition-all">
-              <div className="p-4 bg-gradient-to-br from-[var(--nasaq-primary)] to-[var(--nasaq-primary-light)] rounded-xl mb-4 inline-block">
-                <Users className="h-10 w-10 text-white" />
+            {/* Souq */}
+            <Card className="p-8 border-2 border-blue-200 hover:shadow-xl transition-all group">
+              <div className="flex justify-center mb-6">
+                <div className="p-6 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-2xl group-hover:scale-110 transition-transform">
+                  <ShoppingBag className="h-12 w-12 text-white" />
+                </div>
               </div>
-              <h3 className="text-2xl font-bold mb-3 text-[var(--nasaq-primary)]">السوق</h3>
-              <p className="text-slate-600 leading-relaxed mb-4">
-                سوق متكامل للخدمات والمنتجات، يربط العملاء بأفضل الموردين والمنشآت المتخصصة في تنظيم المناسبات والفعاليات.
+              <h3 className="text-2xl font-bold mb-4 text-center text-blue-600">السوق</h3>
+              <p className="text-slate-600 leading-relaxed mb-6 text-center">
+                سوق متكامل للخدمات والمنتجات
               </p>
+              
+              <div className="space-y-3 mb-6">
+                <div className="flex items-start gap-2">
+                  <div className="mt-1 h-1.5 w-1.5 rounded-full bg-blue-500 flex-shrink-0"></div>
+                  <p className="text-sm text-slate-600">تصفح المنشآت والخدمات</p>
+                </div>
+                <div className="flex items-start gap-2">
+                  <div className="mt-1 h-1.5 w-1.5 rounded-full bg-blue-500 flex-shrink-0"></div>
+                  <p className="text-sm text-slate-600">مقارنة الأسعار والعروض</p>
+                </div>
+                <div className="flex items-start gap-2">
+                  <div className="mt-1 h-1.5 w-1.5 rounded-full bg-blue-500 flex-shrink-0"></div>
+                  <p className="text-sm text-slate-600">الحجز والدفع الإلكتروني</p>
+                </div>
+                <div className="flex items-start gap-2">
+                  <div className="mt-1 h-1.5 w-1.5 rounded-full bg-blue-500 flex-shrink-0"></div>
+                  <p className="text-sm text-slate-600">تقييمات ومراجعات الموردين</p>
+                </div>
+              </div>
+              
               <Link href="/souq">
-                <Button className="w-full bg-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary-dark)]">
+                <Button className="w-full bg-blue-600 hover:bg-blue-700">
                   تصفح السوق
                 </Button>
               </Link>
             </Card>
 
             {/* Nasaq */}
-            <Card className="p-6 border-2 border-[var(--souq-primary)] hover:shadow-xl transition-all">
-              <div className="p-4 bg-gradient-to-br from-[var(--souq-primary)] to-[var(--souq-accent)] rounded-xl mb-4 inline-block">
-                <Award className="h-10 w-10 text-white" />
+            <Card className="p-8 border-2 border-amber-200 hover:shadow-xl transition-all group">
+              <div className="flex justify-center mb-6">
+                <div className="p-6 bg-gradient-to-br from-amber-500 to-orange-500 rounded-2xl group-hover:scale-110 transition-transform">
+                  <Briefcase className="h-12 w-12 text-white" />
+                </div>
               </div>
-              <h3 className="text-2xl font-bold mb-3 text-[var(--souq-primary)]">نسق</h3>
-              <p className="text-slate-600 leading-relaxed mb-4">
-                نظام إدارة احترافي للموردين والمنشآت، يوفر أدوات متقدمة لإدارة العروض، الحجوزات، والفواتير بكفاءة عالية.
+              <h3 className="text-2xl font-bold mb-4 text-center text-amber-600">نسق</h3>
+              <p className="text-slate-600 leading-relaxed mb-6 text-center">
+                نظام إدارة احترافي للموردين
               </p>
-              <Link href="/facility">
-                <Button className="w-full bg-[var(--souq-primary)] hover:bg-[var(--souq-primary-dark)]">
+              
+              <div className="space-y-3 mb-6">
+                <div className="flex items-start gap-2">
+                  <div className="mt-1 h-1.5 w-1.5 rounded-full bg-amber-500 flex-shrink-0"></div>
+                  <p className="text-sm text-slate-600">إدارة المنشآت والخدمات</p>
+                </div>
+                <div className="flex items-start gap-2">
+                  <div className="mt-1 h-1.5 w-1.5 rounded-full bg-amber-500 flex-shrink-0"></div>
+                  <p className="text-sm text-slate-600">متابعة الحجوزات والطلبات</p>
+                </div>
+                <div className="flex items-start gap-2">
+                  <div className="mt-1 h-1.5 w-1.5 rounded-full bg-amber-500 flex-shrink-0"></div>
+                  <p className="text-sm text-slate-600">إصدار الفواتير الإلكترونية</p>
+                </div>
+                <div className="flex items-start gap-2">
+                  <div className="mt-1 h-1.5 w-1.5 rounded-full bg-amber-500 flex-shrink-0"></div>
+                  <p className="text-sm text-slate-600">تقارير مالية وإحصائيات</p>
+                </div>
+              </div>
+              
+              <Link href="/nasaq">
+                <Button className="w-full bg-amber-600 hover:bg-amber-700">
                   انضم لنسق
                 </Button>
               </Link>
@@ -125,38 +195,54 @@ export default function AboutUs() {
       </section>
 
       {/* Values */}
-      <section className="py-16 bg-gradient-to-br from-purple-50 to-pink-50">
+      <section className="py-16 bg-white">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-12 text-slate-800">
             قيمنا الأساسية
           </h2>
           <div className="grid md:grid-cols-4 gap-6 max-w-6xl mx-auto">
-            <Card className="p-6 text-center hover:shadow-lg transition-all">
-              <div className="text-4xl mb-3">🎯</div>
+            <Card className="p-6 text-center hover:shadow-lg transition-all border-2 border-slate-100">
+              <div className="flex justify-center mb-4">
+                <div className="p-3 bg-slate-100 rounded-full">
+                  <Sparkles className="h-8 w-8 text-slate-700" />
+                </div>
+              </div>
               <h3 className="font-bold text-lg mb-2 text-slate-800">الجودة</h3>
               <p className="text-sm text-slate-600">
                 نلتزم بأعلى معايير الجودة في كل ما نقدمه
               </p>
             </Card>
 
-            <Card className="p-6 text-center hover:shadow-lg transition-all">
-              <div className="text-4xl mb-3">⚡</div>
+            <Card className="p-6 text-center hover:shadow-lg transition-all border-2 border-slate-100">
+              <div className="flex justify-center mb-4">
+                <div className="p-3 bg-slate-100 rounded-full">
+                  <Zap className="h-8 w-8 text-slate-700" />
+                </div>
+              </div>
               <h3 className="font-bold text-lg mb-2 text-slate-800">الكفاءة</h3>
               <p className="text-sm text-slate-600">
                 نوفر حلول سريعة وفعالة لتوفير وقتك
               </p>
             </Card>
 
-            <Card className="p-6 text-center hover:shadow-lg transition-all">
-              <div className="text-4xl mb-3">🤝</div>
+            <Card className="p-6 text-center hover:shadow-lg transition-all border-2 border-slate-100">
+              <div className="flex justify-center mb-4">
+                <div className="p-3 bg-slate-100 rounded-full">
+                  <Handshake className="h-8 w-8 text-slate-700" />
+                </div>
+              </div>
               <h3 className="font-bold text-lg mb-2 text-slate-800">الشراكة</h3>
               <p className="text-sm text-slate-600">
                 نبني علاقات طويلة الأمد مع عملائنا وشركائنا
               </p>
             </Card>
 
-            <Card className="p-6 text-center hover:shadow-lg transition-all">
-              <div className="text-4xl mb-3">💡</div>
+            <Card className="p-6 text-center hover:shadow-lg transition-all border-2 border-slate-100">
+              <div className="flex justify-center mb-4">
+                <div className="p-3 bg-slate-100 rounded-full">
+                  <Lightbulb className="h-8 w-8 text-slate-700" />
+                </div>
+              </div>
               <h3 className="font-bold text-lg mb-2 text-slate-800">الابتكار</h3>
               <p className="text-sm text-slate-600">
                 نطور حلول مبتكرة لتحسين تجربتك
@@ -167,7 +253,7 @@ export default function AboutUs() {
       </section>
 
       {/* CTA */}
-      <section className="py-16 bg-gradient-to-r from-purple-600 to-pink-600 text-white">
+      <section className="py-16 bg-gradient-to-r from-slate-700 to-slate-900 text-white">
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-3xl md:text-4xl font-bold mb-6">
             ابدأ رحلتك معنا اليوم
@@ -176,12 +262,12 @@ export default function AboutUs() {
             انضم إلى آلاف العملاء والموردين الذين يثقون بمنصة محفل لتنظيم مناسباتهم وإدارة أعمالهم
           </p>
           <div className="flex gap-4 justify-center flex-wrap">
-            <Link href="/client">
+            <Link href="/mahfal">
               <Button size="lg" variant="secondary" className="text-lg px-8">
                 ابدأ كعميل
               </Button>
             </Link>
-            <Link href="/facility">
+            <Link href="/nasaq">
               <Button size="lg" variant="outline" className="text-lg px-8 bg-white/10 hover:bg-white/20 border-white text-white">
                 انضم كمورد
               </Button>
@@ -190,17 +276,7 @@ export default function AboutUs() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="bg-slate-900 text-white py-8">
-        <div className="container mx-auto px-4 text-center">
-          <p className="text-slate-400">
-            © 2026 منصة محفل. جميع الحقوق محفوظة.
-          </p>
-          <p className="text-sm text-slate-500 mt-2">
-            مدعوم بنظام نسق
-          </p>
-        </div>
-      </footer>
+      {/* NO FOOTER - This is a directory/index page */}
     </div>
   );
 }
