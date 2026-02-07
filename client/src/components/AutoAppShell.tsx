@@ -31,9 +31,6 @@ export function getShellType(path: string): ShellType {
 
   // نسق Enterprise (sidebar layout) — لا shell
   if (path.startsWith("/nasaq/dashboard") || path.startsWith("/vendor/")) return "none";
-  
-  // صفحة نسق الرئيسية لها header خاص داخلي
-  if (path === "/nasaq" || path === "/nasaq/join") return "none";
 
   // بوابات محددة
   if (path.startsWith("/mahfal")) return "mahfal";

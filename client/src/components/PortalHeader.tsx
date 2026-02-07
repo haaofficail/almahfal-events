@@ -54,8 +54,8 @@ const PORTAL_CONFIG = {
   nasaq: {
     logo: "https://files.manuscdn.com/user_upload_by_module/session_file/116034946/hHLDikuLyAztVMhv.png",
     name: "نسق",
-    accentClass: "text-[var(--nasaq-primary)]",
-    btnClass: "bg-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary-dark)] text-white",
+    accentClass: "text-[#5B9BD5]",
+    btnClass: "bg-[#5B9BD5] hover:bg-[#4A8AC5] text-white",
     navItems: [
       { href: "/nasaq", label: "الرئيسية" },
       { href: "/nasaq/join", label: "انضم كمورد" },

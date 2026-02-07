@@ -206,49 +206,7 @@ export default function NasaqLanding() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-white via-gray-50 to-blue-50" dir="rtl">
       
-      {/* ═══════════════════════════════════════════════════════════════════════
-          Header - الهيدر
-          ═══════════════════════════════════════════════════════════════════════ */}
-      <header className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-        isScrolled ? "bg-[#5B9BD5] backdrop-blur-md shadow-lg" : "bg-transparent"
-      )}>
-        <div className="max-w-6xl mx-auto px-4">
-          <div className="flex items-center justify-between h-12">
-            {/* Logo - شعار نسق الرسمي */}
-            <Link href="/nasaq">
-              <div className="flex items-center gap-2 cursor-pointer">
-                <img 
-                  src="https://files.manuscdn.com/user_upload_by_module/session_file/116034946/qPHqAErzgXHSQpCO.png" 
-                  alt="نَسق" 
-                  className="h-12 w-auto object-contain"
-                />
-              </div>
-            </Link>
-
-            {/* Nav Links */}
-            <nav className="hidden md:flex items-center gap-4">
-              <a href="#features" className="text-sm text-white/80 hover:text-white transition-colors font-medium">المميزات</a>
-              <a href="#pricing" className="text-sm text-white/80 hover:text-white transition-colors font-medium">الباقات</a>
-              <a href="#register" className="text-sm text-white/80 hover:text-white transition-colors font-medium">التسجيل</a>
-            </nav>
-
-            {/* CTA */}
-            <div className="flex items-center gap-2">
-              <Link href="/vendor/login">
-                <Button variant="ghost" size="sm" className="text-white/90 hover:text-white hover:bg-white/10 text-sm font-medium">
-                  دخول
-                </Button>
-              </Link>
-              <a href="#register">
-                <Button size="sm" className="bg-white text-[#5B9BD5] hover:bg-blue-50 text-sm px-5 py-2 rounded-lg font-semibold shadow-md hover:shadow-lg transition-all">
-                  سجّل الآن
-                </Button>
-              </a>
-            </div>
-          </div>
-        </div>
-      </header>
+      {/* الهيدر يأتي من AutoAppShell تلقائياً */}
 
       {/* ═══════════════════════════════════════════════════════════════════════
           Hero Section - القسم الرئيسي
