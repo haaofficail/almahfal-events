@@ -160,6 +160,8 @@ import Subscriptions from "./pages/Subscriptions";
 
 import NasaqLanding from "./pages/NasaqLanding";
 import NasaqLogin from "./pages/nasaq/NasaqLogin";
+import NasaqServices from "./pages/nasaq/NasaqServices";
+import NasaqBookings from "./pages/nasaq/NasaqBookings";
 import SouqLogin from "./pages/souq/SouqLogin";
 import SouqLanding from "./pages/SouqLanding";
 import MahfalLanding from "./pages/MahfalLanding";
@@ -279,6 +281,16 @@ function Router() {
       <Route path="/nasaq/dashboard" component={() => (
         <NasaqEnterpriseLayout>
           <VendorDashboardEnterprise />
+        </NasaqEnterpriseLayout>
+      )} />
+      <Route path="/nasaq/services" component={() => (
+        <NasaqEnterpriseLayout>
+          <NasaqServices />
+        </NasaqEnterpriseLayout>
+      )} />
+      <Route path="/nasaq/bookings" component={() => (
+        <NasaqEnterpriseLayout>
+          <NasaqBookings />
         </NasaqEnterpriseLayout>
       )} />
       {/* Removed duplicate /nasaq/dashboard */}
