@@ -199,10 +199,10 @@ export function PortalHeader({ portal }: PortalHeaderProps) {
             </>
           ) : (
             <div className="hidden md:flex items-center gap-2">
-              <a href={getLoginUrl()} className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors px-3 py-2">
+              <a href={getLoginUrl(portal)} className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors px-3 py-2">
                 تسجيل الدخول
               </a>
-              <a href={getLoginUrl()} className={`text-sm font-semibold px-4 py-2 rounded-xl transition-all shadow-sm hover:shadow-md ${config.btnClass}`}>
+              <a href={getLoginUrl(portal)} className={`text-sm font-semibold px-4 py-2 rounded-xl transition-all shadow-sm hover:shadow-md ${config.btnClass}`}>
                 ابدأ مجاناً
               </a>
             </div>
@@ -239,7 +239,7 @@ export function PortalHeader({ portal }: PortalHeaderProps) {
             })}
             {!user && (
               <div className="pt-2 border-t border-border mt-2">
-                <a href={getLoginUrl()} className={`block w-full text-center px-4 py-2.5 text-sm font-semibold rounded-xl ${config.btnClass}`}>
+                <a href={getLoginUrl(portal)} className={`block w-full text-center px-4 py-2.5 text-sm font-semibold rounded-xl ${config.btnClass}`}>
                   تسجيل الدخول
                 </a>
               </div>

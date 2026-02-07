@@ -25,7 +25,15 @@ const redirectToLoginIfUnauthorized = (error: unknown) => {
 
   if (!isUnauthorized) return;
 
-  window.location.href = getLoginUrl();
+  // تحديد البوابة حسب المسار الحالي
+  const path = window.location.pathname;
+  let portal: 'mahfal' | 'nasaq' | 'souq' = 'mahfal';
+  
+  if (path.startsWith('/nasaq')) portal = 'nasaq';
+  else if (path.startsWith('/souq')) portal = 'souq';
+  else if (path.startsWith('/mahfal')) portal = 'mahfal';
+  
+  window.location.href = getLoginUrl(portal);
 };
 
 queryClient.getQueryCache().subscribe(event => {

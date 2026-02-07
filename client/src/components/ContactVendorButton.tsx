@@ -78,7 +78,7 @@ export function ContactVendorButton({
         description: "يجب تسجيل الدخول للتواصل مع المنشأة",
         variant: "destructive",
       });
-      navigate("/auth/login");
+      navigate("/souq/auth/login");
       return;
     }
 
@@ -111,7 +111,7 @@ export function ContactVendorButton({
         description: "يجب تسجيل الدخول للتواصل مع المنشأة",
         variant: "destructive",
       });
-      navigate("/auth/login");
+      navigate("/souq/auth/login");
       return;
     }
 
@@ -226,7 +226,7 @@ export function QuickContactButton({
         description: "يجب تسجيل الدخول للتواصل مع المنشأة",
         variant: "destructive",
       });
-      navigate("/auth/login");
+      navigate("/souq/auth/login");
       return;
     }
 

@@ -10,7 +10,7 @@
 
 @theme inline {
   /* ── Base System (Default = محفل) ── */
-  --color-background: oklch(0.98 0.003 60);
+  --color-background: oklch(1 0 0);
   --color-foreground: oklch(0.15 0.02 280);
   --color-card: oklch(1 0 0);
   --color-card-foreground: oklch(0.15 0.02 280);
@@ -52,7 +52,7 @@
 
 :root {
   /* ── Semantic Colors ── */
-  --background: oklch(0.98 0.003 60);
+  --background: oklch(1 0 0);
   --foreground: oklch(0.15 0.02 280);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.15 0.02 280);
@@ -95,8 +95,8 @@
   --mahfal-gold: oklch(0.72 0.10 80);
   --mahfal-gold-light: oklch(0.82 0.07 80);
   --mahfal-gold-shimmer: oklch(0.88 0.05 80);
-  --mahfal-bg: oklch(0.98 0.005 40);
-  --mahfal-bg-warm: oklch(0.97 0.008 40);
+  --mahfal-bg: oklch(1 0 0);
+  --mahfal-bg-warm: oklch(1 0 0);
 
   /* ═══ Brand Identity — السوق (الخزامى #b57edc) ═══ */
   --souq-primary: oklch(0.65 0.18 300);

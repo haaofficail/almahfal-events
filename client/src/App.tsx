@@ -382,13 +382,8 @@ function Router() {
       <Route path="/souq/facilities/:id/pricing" component={FacilityRedirect} />
       <Route path="/task/:id" component={TaskDetail} />
       <Route path="/e/:slug" component={PublicEventPage} />
-      {/* تم حذف /login القديم - استخدام /auth/login بدلاً منه */}
-      <Route path="/login" component={() => { window.location.href = "/auth/login"; return null; }} />
+      {/* تم حذف /login و /auth/login - استخدام /mahfal/auth/login, /nasaq/auth/login, /souq/auth/login بدلاً منها */}
       <Route path="/register" component={Register} />
-      
-      {/* بوابة دخول محفل الخاصة */}
-      <Route path="/auth/login" component={MahfalLogin} />
-      <Route path="/auth/register" component={MahfalRegister} />
       
       {/* نظام Magic Link للتسجيل الموحد */}
       <Route path="/auth/magic-login" component={MagicLinkLogin} />

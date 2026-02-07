@@ -270,7 +270,7 @@ export function ReviewSection({ serviceId }: ReviewSectionProps) {
               سجل دخولك لتتمكن من كتابة تقييم
             </p>
             <Button asChild variant="outline">
-              <a href={getLoginUrl()}>تسجيل الدخول</a>
+              <a href={getLoginUrl('souq')}>تسجيل الدخول</a>
             </Button>
           </div>
         )}
