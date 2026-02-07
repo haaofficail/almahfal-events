@@ -692,4 +692,221 @@ export const vendorRouter = router({
 
       return { success: true };
     }),
+
+  // CRUD للخدمات
+  createService: protectedProcedure
+    .input(z.object({
+      title: z.string(),
+      description: z.string(),
+      categoryId: z.number(),
+      pricePerDay: z.number(),
+      pricePerHour: z.number().optional(),
+      deposit: z.number().optional(),
+      location: z.string(),
+      city: z.string(),
+      capacity: z.number().optional(),
+      features: z.array(z.string()).optional(),
+      images: z.array(z.string()).optional(),
+    }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
+
+      const [facility] = await db.select().from(facilities).where(eq(facilities.ownerId, ctx.user.id)).limit(1);
+      if (!facility) throw new TRPCError({ code: "NOT_FOUND", message: "لم يتم العثور على المنشأة" });
+
+      const [service] = await db.insert(services).values({
+        facilityId: facility.id,
+        categoryId: input.categoryId,
+        title: input.title,
+        description: input.description,
+        pricePerDay: input.pricePerDay,
+        pricePerHour: input.pricePerHour,
+        deposit: input.deposit,
+        location: input.location,
+        city: input.city,
+        capacity: input.capacity,
+        features: input.features ? JSON.stringify(input.features) : null,
+        images: input.images ? JSON.stringify(input.images) : null,
+        isActive: true,
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      }).returning();
+
+      return service;
+    }),
+
+  updateService: protectedProcedure
+    .input(z.object({
+      id: z.number(),
+      title: z.string().optional(),
+      description: z.string().optional(),
+      pricePerDay: z.number().optional(),
+      pricePerHour: z.number().optional(),
+      deposit: z.number().optional(),
+      location: z.string().optional(),
+      city: z.string().optional(),
+      capacity: z.number().optional(),
+      features: z.array(z.string()).optional(),
+      images: z.array(z.string()).optional(),
+    }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
+
+      const [facility] = await db.select().from(facilities).where(eq(facilities.ownerId, ctx.user.id)).limit(1);
+      if (!facility) throw new TRPCError({ code: "NOT_FOUND", message: "لم يتم العثور على المنشأة" });
+
+      const [service] = await db.select().from(services).where(and(eq(services.id, input.id), eq(services.facilityId, facility.id))).limit(1);
+      if (!service) throw new TRPCError({ code: "NOT_FOUND", message: "الخدمة غير موجودة" });
+
+      const updateData: any = { updatedAt: new Date() };
+      if (input.title !== undefined) updateData.title = input.title;
+      if (input.description !== undefined) updateData.description = input.description;
+      if (input.pricePerDay !== undefined) updateData.pricePerDay = input.pricePerDay;
+      if (input.pricePerHour !== undefined) updateData.pricePerHour = input.pricePerHour;
+      if (input.deposit !== undefined) updateData.deposit = input.deposit;
+      if (input.location !== undefined) updateData.location = input.location;
+      if (input.city !== undefined) updateData.city = input.city;
+      if (input.capacity !== undefined) updateData.capacity = input.capacity;
+      if (input.features !== undefined) updateData.features = JSON.stringify(input.features);
+      if (input.images !== undefined) updateData.images = JSON.stringify(input.images);
+
+      await db.update(services).set(updateData).where(eq(services.id, input.id));
+      return { success: true };
+    }),
+
+  deleteService: protectedProcedure
+    .input(z.object({ id: z.number() }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
+
+      const [facility] = await db.select().from(facilities).where(eq(facilities.ownerId, ctx.user.id)).limit(1);
+      if (!facility) throw new TRPCError({ code: "NOT_FOUND", message: "لم يتم العثور على المنشأة" });
+
+      const bookingsCount = await db.select({ count: sql<number>`count(*)` }).from(bookings).where(eq(bookings.serviceId, input.id));
+      if (bookingsCount[0].count > 0) {
+        throw new TRPCError({ code: "BAD_REQUEST", message: "لا يمكن حذف خدمة لها حجوزات" });
+      }
+
+      await db.delete(services).where(and(eq(services.id, input.id), eq(services.facilityId, facility.id)));
+      return { success: true };
+    }),
+
+  toggleServiceStatus: protectedProcedure
+    .input(z.object({ id: z.number(), isActive: z.boolean() }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
+
+      const [facility] = await db.select().from(facilities).where(eq(facilities.ownerId, ctx.user.id)).limit(1);
+      if (!facility) throw new TRPCError({ code: "NOT_FOUND", message: "لم يتم العثور على المنشأة" });
+
+      await db.update(services).set({ isActive: input.isActive, updatedAt: new Date() }).where(and(eq(services.id, input.id), eq(services.facilityId, facility.id)));
+      return { success: true };
+    }),
+
+  // إدارة الحجوزات
+  getBookingDetails: protectedProcedure
+    .input(z.object({ id: z.number() }))
+    .query(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
+
+      const [booking] = await db.select({
+        id: bookings.id,
+        startDate: bookings.startDate,
+        endDate: bookings.endDate,
+        totalPrice: bookings.totalPrice,
+        status: bookings.status,
+        createdAt: bookings.createdAt,
+        service: {
+          id: services.id,
+          title: services.title,
+          description: services.description,
+          city: services.city,
+          location: services.location,
+        },
+        customer: {
+          id: user.id,
+          name: user.name,
+          email: user.email,
+        },
+      }).from(bookings)
+        .leftJoin(services, eq(bookings.serviceId, services.id))
+        .leftJoin(user, eq(bookings.userId, user.id))
+        .where(eq(bookings.id, input.id))
+        .limit(1);
+
+      if (!booking) throw new TRPCError({ code: "NOT_FOUND", message: "الحجز غير موجود" });
+      return booking;
+    }),
+
+  updateBookingStatus: protectedProcedure
+    .input(z.object({ id: z.number(), status: z.enum(["pending", "confirmed", "cancelled", "completed"]) }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
+
+      await db.update(bookings).set({ status: input.status, updatedAt: new Date() }).where(eq(bookings.id, input.id));
+      return { success: true };
+    }),
+
+  getBookingsForCalendar: protectedProcedure
+    .input(z.object({ startDate: z.number(), endDate: z.number(), serviceId: z.number().optional() }))
+    .query(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
+
+      const [facility] = await db.select().from(facilities).where(eq(facilities.ownerId, ctx.user.id)).limit(1);
+      if (!facility) return [];
+
+      let query = db.select({
+        id: bookings.id,
+        startDate: bookings.startDate,
+        endDate: bookings.endDate,
+        status: bookings.status,
+        serviceName: services.title,
+        customerName: user.name,
+      }).from(bookings)
+        .leftJoin(services, eq(bookings.serviceId, services.id))
+        .leftJoin(user, eq(bookings.userId, user.id))
+        .where(and(
+          eq(services.facilityId, facility.id),
+          gte(bookings.startDate, input.startDate),
+          lte(bookings.endDate, input.endDate)
+        ));
+
+      if (input.serviceId) {
+        query = query.where(eq(bookings.serviceId, input.serviceId));
+      }
+
+      return await query;
+    }),
+
+  rescheduleBooking: protectedProcedure
+    .input(z.object({ id: z.number(), startDate: z.number(), endDate: z.number() }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
+
+      const [booking] = await db.select().from(bookings).where(eq(bookings.id, input.id)).limit(1);
+      if (!booking) throw new TRPCError({ code: "NOT_FOUND", message: "الحجز غير موجود" });
+
+      const [service] = await db.select().from(services).where(eq(services.id, booking.serviceId)).limit(1);
+      if (!service) throw new TRPCError({ code: "NOT_FOUND", message: "الخدمة غير موجودة" });
+
+      const days = Math.ceil((input.endDate - input.startDate) / (1000 * 60 * 60 * 24));
+      const newTotalPrice = service.pricePerDay * days;
+
+      await db.update(bookings).set({
+        startDate: input.startDate,
+        endDate: input.endDate,
+        totalPrice: newTotalPrice,
+        updatedAt: new Date(),
+      }).where(eq(bookings.id, input.id));
+
+      return { success: true, newTotalPrice };
+    }),
 });
