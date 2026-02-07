@@ -12,7 +12,7 @@ export function NasaqFooter() {
           {/* About Section */}
           <div>
             <div className="flex items-center gap-3 mb-4">
-              <img src="https://files.manuscdn.com/user_upload_by_module/session_file/116034946/hHLDikuLyAztVMhv.png" alt="نسق" className="h-12 w-auto" />
+              <img src="https://files.manuscdn.com/user_upload_by_module/session_file/116034946/pVztIdCGOttAxkPQ.png" alt="نسق" className="h-20 w-auto" />
               <h3 className="text-2xl font-bold">نسق</h3>
             </div>
             <p className="text-white/80 leading-relaxed">

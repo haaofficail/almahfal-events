@@ -25,10 +25,10 @@ import { trpc } from "@/lib/trpc";
 /* ═══ Portal Config ═══ */
 const PORTAL_CONFIG = {
   mahfal: {
-    logo: "https://files.manuscdn.com/user_upload_by_module/session_file/116034946/xrNbPXnpyNxdjuKh.png",
+    logo: "/mahfal-logo.png",
     name: "محفل",
-    accentClass: "text-[var(--mahfal-primary)]",
-    btnClass: "bg-[var(--mahfal-primary)] hover:bg-[var(--mahfal-primary-dark)] text-white",
+    accentClass: "text-[#7e001c]",
+    btnClass: "bg-[#7e001c] hover:bg-[#5a0014] text-white",
     navItems: [
       { href: "/mahfal", label: "الرئيسية" },
       { href: "/mahfal/events", label: "فعالياتي", icon: Calendar },
@@ -102,7 +102,7 @@ export function PortalHeader({ portal }: PortalHeaderProps) {
       <div className="max-w-[1200px] mx-auto px-4 md:px-6 h-14 flex items-center justify-between">
         {/* Logo + Portal Name */}
         <Link href={config.navItems[0]?.href || "/"} className="flex items-center gap-2.5 shrink-0">
-          <img src={config.logo} alt={config.name} className="h-8 w-8 rounded-lg object-contain" />
+          <img src={config.logo} alt={config.name} className="h-20 w-auto object-contain" />
           <span className={`text-base font-bold ${config.accentClass}`}>
             {config.name}
           </span>

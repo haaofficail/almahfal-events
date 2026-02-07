@@ -12,7 +12,7 @@ export function MahfalFooter() {
           {/* About Section */}
           <div>
             <div className="flex items-center gap-3 mb-4">
-              <img src="https://files.manuscdn.com/user_upload_by_module/session_file/116034946/CYdhyISqtMSpqjkS.png" alt="محفل" className="h-12 w-auto" />
+              <img src="/mahfal-logo.png" alt="محفل" className="h-20 w-auto" />
               <h3 className="text-2xl font-bold text-[var(--yellow-500)]">محفل</h3>
             </div>
             <p className="text-white/80 leading-relaxed">
