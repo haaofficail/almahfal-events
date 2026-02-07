@@ -1,291 +1,145 @@
-import { useState } from "react";
-import { Link, useLocation } from "wouter";
-import { 
-  Home, Users, Plus, Calendar, MoreHorizontal, 
-  ArrowLeft, Crown, Check, Star, Zap, Shield,
-  Infinity, Clock, MessageSquare, BarChart3
-} from "lucide-react";
+import { trpc } from "@/lib/trpc";
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { toArabicNumber } from "@/lib/arabicNumbers";
-import { toast } from "sonner";
+import { Badge } from "@/components/ui/badge";
+import { useToast } from "@/hooks/use-toast";
+import { Link } from "wouter";
+import { AlertCircle, CheckCircle, Loader2, Star } from "lucide-react";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
-// مكون التنقل السفلي
-// الباقات المتاحة
-const plans = [
-  {
-    id: 'free',
-    name: 'الباقة المجانية',
-    price: 0,
-    period: 'مجاناً',
-    color: 'from-gray-400 to-gray-500',
-    icon: Star,
-    features: [
-      { text: 'حتى ١٠ حجوزات شهرياً', included: true },
-      { text: 'خدمة واحدة', included: true },
-      { text: 'الدعم عبر البريد', included: true },
-      { text: 'التقارير الأساسية', included: true },
-      { text: 'العروض والخصومات', included: false },
-      { text: 'الفواتير المخصصة', included: false },
-      { text: 'الدعم الفوري', included: false },
-      { text: 'التقارير المتقدمة', included: false },
-    ],
-    popular: false,
-  },
-  {
-    id: 'silver',
-    name: 'الباقة الفضية',
-    price: 99,
-    period: '/شهر',
-    color: 'from-gray-300 to-gray-400',
-    icon: Shield,
-    features: [
-      { text: 'حتى ٥٠ حجز شهرياً', included: true },
-      { text: 'حتى ٥ خدمات', included: true },
-      { text: 'الدعم عبر البريد والهاتف', included: true },
-      { text: 'التقارير الأساسية', included: true },
-      { text: 'العروض والخصومات', included: true },
-      { text: 'الفواتير المخصصة', included: false },
-      { text: 'الدعم الفوري', included: false },
-      { text: 'التقارير المتقدمة', included: false },
-    ],
-    popular: false,
-  },
-  {
-    id: 'gold',
-    name: 'الباقة الذهبية',
-    price: 199,
-    period: '/شهر',
-    color: 'from-amber-400 to-amber-600',
-    icon: Crown,
-    features: [
-      { text: 'حتى ١٠٠ حجز شهرياً', included: true },
-      { text: 'حتى ١٥ خدمة', included: true },
-      { text: 'الدعم الفوري ٢٤/٧', included: true },
-      { text: 'التقارير المتقدمة', included: true },
-      { text: 'العروض والخصومات', included: true },
-      { text: 'الفواتير المخصصة', included: true },
-      { text: 'أولوية في نتائج البحث', included: true },
-      { text: 'شارة التوثيق', included: false },
-    ],
-    popular: true,
-  },
-  {
-    id: 'platinum',
-    name: 'الباقة البلاتينية',
-    price: 399,
-    period: '/شهر',
-    color: 'from-[var(--nasaq-primary)] to-[var(--nasaq-primary-dark)]',
-    icon: Zap,
-    features: [
-      { text: 'حجوزات غير محدودة', included: true },
-      { text: 'خدمات غير محدودة', included: true },
-      { text: 'مدير حساب مخصص', included: true },
-      { text: 'التقارير المتقدمة + التصدير', included: true },
-      { text: 'العروض والخصومات', included: true },
-      { text: 'الفواتير المخصصة', included: true },
-      { text: 'أولوية قصوى في البحث', included: true },
-      { text: 'شارة التوثيق الذهبية', included: true },
-    ],
-    popular: false,
-  },
-];
+const VendorSubscription = () => {
+  const { toast } = useToast();
 
-// مكون بطاقة الباقة
-function PlanCard({ plan, isCurrentPlan, onSelect }: { plan: any; isCurrentPlan: boolean; onSelect: () => void }) {
-  const Icon = plan.icon;
-  
-  return (
-    <div className={`relative bg-white rounded-2xl shadow-sm overflow-hidden ${plan.popular ? 'ring-2 ring-[var(--nasaq-primary)]' : ''}`}>
-      {plan.popular && (
-        <div className="absolute top-0 right-0 bg-[var(--nasaq-primary)] text-white text-xs font-medium px-3 py-1 rounded-bl-xl">
-          الأكثر طلباً
-        </div>
-      )}
-      
-      {/* Header */}
-      <div className={`bg-gradient-to-l ${plan.color} p-5 text-white`}>
-        <div className="flex items-center gap-3 mb-3">
-          <div className="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center">
-            <Icon className="w-6 h-6" />
-          </div>
-          <div>
-            <h3 className="font-bold text-lg">{plan.name}</h3>
-            {isCurrentPlan && (
-              <span className="text-xs bg-white/30 px-2 py-0.5 rounded-full">باقتك الحالية</span>
-            )}
-          </div>
-        </div>
-        <div className="flex items-baseline gap-1">
-          <span className="text-3xl font-bold">{toArabicNumber(plan.price)}</span>
-          <span className="text-white/80">ر.س {plan.period}</span>
-        </div>
-      </div>
-      
-      {/* Features */}
-      <div className="p-5">
-        <ul className="space-y-3 mb-5">
-          {plan.features.map((feature: any, i: number) => (
-            <li key={i} className="flex items-center gap-2">
-              <div className={`w-5 h-5 rounded-full flex items-center justify-center ${
-                feature.included ? 'bg-green-100 text-green-600' : 'bg-gray-100 text-gray-400'
-              }`}>
-                {feature.included ? <Check className="w-3 h-3" /> : '−'}
-              </div>
-              <span className={feature.included ? 'text-foreground' : 'text-gray-400'}>
-                {feature.text}
-              </span>
-            </li>
-          ))}
-        </ul>
-        
-        <Button 
-          onClick={onSelect}
-          disabled={isCurrentPlan}
-          className={`w-full rounded-xl py-6 ${
-            isCurrentPlan 
-              ? 'bg-gray-100 text-gray-500' 
-              : plan.popular 
-                ? 'bg-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary-dark)]' 
-                : 'bg-gray-900 hover:bg-gray-800'
-          }`}
-        >
-          {isCurrentPlan ? 'باقتك الحالية' : 'اختر هذه الباقة'}
-        </Button>
-      </div>
-    </div>
-  );
-}
+  const { data: currentSubscription, isLoading: isLoadingSubscription, error: subscriptionError } = trpc.subscriptions.getMySubscription.useQuery();
+  const { data: plans, isLoading: isLoadingPlans, error: plansError } = trpc.subscriptions.getPlans.useQuery({});
 
-export default function VendorSubscription() {
-  const [currentPlan] = useState('gold'); // الباقة الحالية
-  const [billingPeriod, setBillingPeriod] = useState<'monthly' | 'yearly'>('monthly');
-
-  const handleSelectPlan = (planId: string) => {
-    if (planId === currentPlan) return;
-    toast.info('سيتم توجيهك لصفحة الدفع...');
-    // هنا يتم التوجيه لصفحة الدفع
+  const handleUpgrade = (planId: number) => {
+    toast({
+      title: "قريباً",
+      description: "ميزة الترقية ستكون متاحة قريباً.",
+    });
   };
 
+  if (isLoadingSubscription || isLoadingPlans) {
+    return (
+      <div className="flex items-center justify-center h-64">
+        <Loader2 className="h-8 w-8 animate-spin text-primary" />
+        <p className="mr-4 text-lg">جاري تحميل بيانات الاشتراك...</p>
+      </div>
+    );
+  }
+
+  if (subscriptionError || plansError) {
+    return (
+      <Alert variant="destructive">
+        <AlertCircle className="h-4 w-4" />
+        <AlertTitle>خطأ</AlertTitle>
+        <AlertDescription>حدث خطأ أثناء جلب البيانات. يرجى المحاولة مرة أخرى لاحقاً.</AlertDescription>
+      </Alert>
+    );
+  }
+
+  const planName = currentSubscription?.planNameAr || currentSubscription?.planName || "غير محدد";
+  const features = currentSubscription?.planFeatures ? JSON.parse(currentSubscription.planFeatures) : [];
+  const endDate = currentSubscription?.endDate ? new Date(currentSubscription.endDate).toLocaleDateString('ar-EG') : "غير محدد";
+
   return (
-    <div className="min-h-screen bg-background pb-24" dir="rtl">
-      {/* Header */}
-      <header className="bg-white sticky top-0 z-40 shadow-sm">
-        <div className="px-5 py-4">
-          <div className="flex items-center gap-3 mb-4">
-            <Link href="/vendor/more">
-              <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center">
-                <ArrowLeft className="w-5 h-5 text-gray-600 rotate-180" />
+    <div className="space-y-8">
+      <h1 className="text-3xl font-bold">إدارة الاشتراك</h1>
+
+      {currentSubscription ? (
+        <Card>
+          <CardHeader>
+            <CardTitle>خطتك الحالية</CardTitle>
+            <CardDescription>تفاصيل اشتراكك الحالي في محفل.</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex items-center justify-between">
+              <span className="font-semibold">الخطة:</span>
+              <Badge variant="default" className="bg-purple-100 text-purple-800">{planName}</Badge>
+            </div>
+            <div className="flex items-center justify-between">
+              <span className="font-semibold">الحالة:</span>
+              <Badge variant={currentSubscription.isActive ? 'default' : 'secondary'}>
+                {currentSubscription.isActive ? 'نشط' : currentSubscription.isExpired ? 'منتهي' : 'غير نشط'}
+              </Badge>
+            </div>
+            <div className="flex items-center justify-between">
+              <span className="font-semibold">الأيام المتبقية:</span>
+              <span>{currentSubscription.daysRemaining} يوم</span>
+            </div>
+            <div className="flex items-center justify-between">
+              <span className="font-semibold">تاريخ الانتهاء:</span>
+              <span>{endDate}</span>
+            </div>
+            {Array.isArray(features) && features.length > 0 && (
+              <div>
+                <h4 className="font-semibold mb-2">المميزات المضمنة:</h4>
+                <ul className="space-y-2 text-sm text-muted-foreground">
+                  {features.map((feature: string, index: number) => (
+                    <li key={index} className="flex items-center">
+                      <CheckCircle className="h-4 w-4 ml-2 text-green-500" />
+                      <span>{feature}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-            </Link>
-            <h1 className="text-xl font-bold text-foreground">الاشتراكات والباقات</h1>
-          </div>
-          
-          {/* تبديل الفترة */}
-          <div className="flex gap-2 bg-gray-100 p-1 rounded-xl">
-            <button
-              onClick={() => setBillingPeriod('monthly')}
-              className={`flex-1 py-2 rounded-lg font-medium transition-all ${
-                billingPeriod === 'monthly' 
-                  ? 'bg-white text-foreground shadow-sm' 
-                  : 'text-gray-500'
-              }`}
-            >
-              شهري
-            </button>
-            <button
-              onClick={() => setBillingPeriod('yearly')}
-              className={`flex-1 py-2 rounded-lg font-medium transition-all ${
-                billingPeriod === 'yearly' 
-                  ? 'bg-white text-foreground shadow-sm' 
-                  : 'text-gray-500'
-              }`}
-            >
-              سنوي (وفر ٢٠٪)
-            </button>
-          </div>
-        </div>
-      </header>
+            )}
+          </CardContent>
+          <CardFooter>
+            <Button variant="outline" asChild>
+              <Link href="/vendor/invoices">عرض الفواتير</Link>
+            </Button>
+          </CardFooter>
+        </Card>
+      ) : (
+        <Alert>
+          <Star className="h-4 w-4" />
+          <AlertTitle>لا يوجد اشتراك حالي</AlertTitle>
+          <AlertDescription>ليس لديك أي اشتراك نشط. اختر إحدى الخطط أدناه للبدء.</AlertDescription>
+        </Alert>
+      )}
 
-      <main className="px-5 py-6 space-y-6">
-        {/* معلومات الاشتراك الحالي */}
-        <div className="bg-gradient-to-l from-amber-400 to-amber-600 rounded-2xl p-5 text-white">
-          <div className="flex items-center gap-3 mb-4">
-            <div className="w-14 h-14 rounded-xl bg-white/20 flex items-center justify-center">
-              <Crown className="w-7 h-7" />
-            </div>
-            <div>
-              <h3 className="font-bold text-lg">الباقة الذهبية</h3>
-              <p className="text-white/80 text-sm">اشتراكك الحالي</p>
-            </div>
-          </div>
-          <div className="grid grid-cols-3 gap-3">
-            <div className="bg-white/20 rounded-xl p-3 text-center">
-              <Clock className="w-5 h-5 mx-auto mb-1" />
-              <span className="text-xs">ينتهي في</span>
-              <p className="font-bold">١٥ فبراير</p>
-            </div>
-            <div className="bg-white/20 rounded-xl p-3 text-center">
-              <Calendar className="w-5 h-5 mx-auto mb-1" />
-              <span className="text-xs">الحجوزات</span>
-              <p className="font-bold">{toArabicNumber(45)}/{toArabicNumber(100)}</p>
-            </div>
-            <div className="bg-white/20 rounded-xl p-3 text-center">
-              <BarChart3 className="w-5 h-5 mx-auto mb-1" />
-              <span className="text-xs">الخدمات</span>
-              <p className="font-bold">{toArabicNumber(8)}/{toArabicNumber(15)}</p>
-            </div>
-          </div>
-        </div>
-
-        {/* قائمة الباقات */}
-        <div className="space-y-4">
-          <h2 className="text-lg font-bold text-foreground">اختر باقتك</h2>
-          {plans.map((plan) => (
-            <PlanCard 
-              key={plan.id} 
-              plan={plan}
-              isCurrentPlan={plan.id === currentPlan}
-              onSelect={() => handleSelectPlan(plan.id)}
-            />
+      <Card>
+        <CardHeader>
+          <CardTitle>الخطط المتاحة</CardTitle>
+          <CardDescription>اختر الخطة التي تناسب احتياجاتك.</CardDescription>
+        </CardHeader>
+        <CardContent className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {plans?.map((plan: any) => (
+            <Card key={plan.id} className="flex flex-col">
+              <CardHeader>
+                <CardTitle className="flex items-center justify-between">
+                  <span>{plan.nameAr || plan.name}</span>
+                </CardTitle>
+                <p className="text-2xl font-bold">{plan.price} ر.س <span className="text-sm font-normal text-muted-foreground">/{plan.billingCycle === 'monthly' ? 'شهرياً' : 'سنوياً'}</span></p>
+              </CardHeader>
+              <CardContent className="flex-grow">
+                {plan.features && (
+                  <ul className="space-y-2 text-sm">
+                    {JSON.parse(plan.features).map((feature: string, index: number) => (
+                      <li key={index} className="flex items-center">
+                        <CheckCircle className="h-4 w-4 ml-2 text-green-500" />
+                        <span>{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </CardContent>
+              <CardFooter>
+                <Button
+                  className="w-full bg-purple-600 hover:bg-purple-700 text-white"
+                  onClick={() => handleUpgrade(plan.id)}
+                >
+                  اختر الخطة
+                </Button>
+              </CardFooter>
+            </Card>
           ))}
-        </div>
-
-        {/* مميزات إضافية */}
-        <div className="bg-white rounded-2xl p-5 shadow-sm">
-          <h3 className="font-bold text-foreground mb-4">لماذا تختار محفل؟</h3>
-          <div className="space-y-4">
-            <div className="flex items-start gap-3">
-              <div className="w-10 h-10 rounded-xl bg-green-100 flex items-center justify-center flex-shrink-0">
-                <Shield className="w-5 h-5 text-green-600" />
-              </div>
-              <div>
-                <h4 className="font-medium text-foreground">دفع آمن</h4>
-                <p className="text-sm text-gray-500">جميع المعاملات مشفرة ومحمية</p>
-              </div>
-            </div>
-            <div className="flex items-start gap-3">
-              <div className="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center flex-shrink-0">
-                <MessageSquare className="w-5 h-5 text-blue-600" />
-              </div>
-              <div>
-                <h4 className="font-medium text-foreground">دعم فني متميز</h4>
-                <p className="text-sm text-gray-500">فريق دعم متاح على مدار الساعة</p>
-              </div>
-            </div>
-            <div className="flex items-start gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[var(--nasaq-bg-light)] flex items-center justify-center flex-shrink-0">
-                <Infinity className="w-5 h-5 text-[var(--nasaq-primary)]" />
-              </div>
-              <div>
-                <h4 className="font-medium text-foreground">إلغاء في أي وقت</h4>
-                <p className="text-sm text-gray-500">بدون رسوم إلغاء أو التزامات</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </main>
-
-      {/* التنقل السفلي */}
-</div>
+        </CardContent>
+      </Card>
+    </div>
   );
-}
+};
+
+export default VendorSubscription;

@@ -1,426 +1,150 @@
-import { useState, useMemo, useCallback } from "react";
-import { toast } from "sonner";
-import { Link, useLocation } from "wouter";
-import { 
-  Home, Users, Plus, Calendar, MoreHorizontal, 
-  ArrowLeft, BarChart3, TrendingUp, TrendingDown,
-  DollarSign, ShoppingCart, Star, Download, Loader2
-} from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { toArabicNumber } from "@/lib/arabicNumbers";
+import { useState } from "react";
 import { trpc } from "@/lib/trpc";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Link } from "wouter";
+import { DollarSign, Users, Calendar, Star, TrendingUp, TrendingDown } from 'lucide-react';
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 
-// مكون التنقل السفلي
-// مكون بطاقة الإحصائية
-function StatCard({ 
-  title, 
-  value, 
-  change, 
-  icon: Icon, 
-  color,
-  prefix = '',
-  suffix = '',
-  isLoading = false
-}: { 
-  title: string; 
-  value: number; 
-  change: number; 
-  icon: any; 
-  color: string;
-  prefix?: string;
-  suffix?: string;
-  isLoading?: boolean;
-}) {
-  const isPositive = change >= 0;
-  
+const StatCard = ({ title, value, icon: Icon, change, changeType }: { title: string; value: string | number; icon: React.ElementType; change?: string; changeType?: string }) => (
+  <Card>
+    <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+      <CardTitle className="text-sm font-medium">{title}</CardTitle>
+      <Icon className="h-4 w-4 text-muted-foreground" />
+    </CardHeader>
+    <CardContent>
+      <div className="text-2xl font-bold">{value}</div>
+      {change && (
+        <p className="text-xs text-muted-foreground flex items-center">
+          {changeType === 'increase' ? <TrendingUp className="h-4 w-4 mr-1 text-green-500" /> : <TrendingDown className="h-4 w-4 mr-1 text-red-500" />}
+          {change}
+        </p>
+      )}
+    </CardContent>
+  </Card>
+);
+
+type PeriodType = "today" | "week" | "month" | "year";
+
+const VendorReports = () => {
+  const [period, setPeriod] = useState<PeriodType>("month");
+
+  const { data: stats, isLoading: isLoadingStats, error: statsError } = trpc.vendor.getStats.useQuery({ period });
+  const { data: revenueChartData, isLoading: isLoadingChart, error: chartError } = trpc.vendor.getRevenueChart.useQuery({ period: period === 'today' ? 'week' : period as 'week' | 'month' | 'year' });
+  const { data: bookingsData, isLoading: isLoadingBookings, error: bookingsError } = trpc.vendor.getBookings.useQuery({ page: 1, limit: 10 });
+
+  const formatCurrency = (amount: number) => {
+    return new Intl.NumberFormat('ar-SA', { style: 'currency', currency: 'SAR' }).format(amount);
+  };
+
+  if (isLoadingStats || isLoadingChart || isLoadingBookings) {
+    return <div className="flex items-center justify-center h-full">جاري تحميل التقارير...</div>;
+  }
+
+  if (statsError || chartError || bookingsError) {
+    return <div className="flex items-center justify-center h-full text-red-500">حدث خطأ أثناء تحميل البيانات.</div>;
+  }
+
+  const bookingsList = bookingsData?.bookings || [];
+
   return (
-    <div className="bg-white rounded-xl p-4 shadow-sm">
-      <div className="flex items-center justify-between mb-3">
-        <div className={`w-10 h-10 rounded-xl ${color} flex items-center justify-center`}>
-          <Icon className="w-5 h-5 text-white" />
-        </div>
-        {!isLoading && (
-          <div className={`flex items-center gap-1 text-xs ${isPositive ? 'text-green-600' : 'text-red-600'}`}>
-            {isPositive ? <TrendingUp className="w-3 h-3" /> : <TrendingDown className="w-3 h-3" />}
-            <span>{toArabicNumber(Math.abs(change).toFixed(1))}٪</span>
-          </div>
-        )}
+    <div className="space-y-6 p-4 md:p-6">
+      <div className="flex items-center justify-between">
+        <h1 className="text-2xl font-bold">التقارير</h1>
+        <Select value={period} onValueChange={(v) => setPeriod(v as PeriodType)}>
+          <SelectTrigger className="w-[180px]">
+            <SelectValue placeholder="اختر الفترة" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="today">آخر 24 ساعة</SelectItem>
+            <SelectItem value="week">آخر 7 أيام</SelectItem>
+            <SelectItem value="month">آخر 30 يومًا</SelectItem>
+            <SelectItem value="year">آخر 12 شهرًا</SelectItem>
+          </SelectContent>
+        </Select>
       </div>
-      {isLoading ? (
-        <div className="h-8 bg-gray-100 rounded animate-pulse mb-1" />
-      ) : (
-        <div className="text-2xl font-bold text-foreground">
-          {prefix}{toArabicNumber(typeof value === 'number' ? value.toLocaleString() : value)}{suffix}
-        </div>
-      )}
-      <div className="text-sm text-gray-500">{title}</div>
-    </div>
-  );
-}
 
-// مكون الرسم البياني البسيط
-function SimpleChart({ data, label, isLoading }: { data: { date: string; revenue: number }[]; label: string; isLoading: boolean }) {
-  const chartData = useMemo(() => {
-    if (!data || data.length === 0) {
-      return Array(7).fill(0);
-    }
-    return data.slice(-7).map(d => d.revenue);
-  }, [data]);
-  
-  const max = Math.max(...chartData, 1);
-  const days = ['س', 'أ', 'ث', 'أ', 'خ', 'ج', 'س'];
-  
-  return (
-    <div className="bg-white rounded-xl p-5 shadow-sm">
-      <h3 className="font-bold text-foreground mb-4">{label}</h3>
-      {isLoading ? (
-        <div className="flex items-end justify-between h-40 gap-2">
-          {Array(7).fill(0).map((_, i) => (
-            <div key={i} className="flex-1 flex flex-col items-center gap-2">
-              <div className="w-full h-20 bg-gray-100 rounded-t-lg animate-pulse" />
-              <span className="text-xs text-gray-500">{days[i]}</span>
-            </div>
-          ))}
-        </div>
-      ) : (
-        <div className="flex items-end justify-between h-40 gap-2">
-          {chartData.map((value, i) => {
-            const height = max > 0 ? (value / max) * 100 : 0;
-            return (
-              <div key={i} className="flex-1 flex flex-col items-center gap-2">
-                <span className="text-xs text-gray-500">{toArabicNumber(Math.round(value / 1000))}k</span>
-                <div 
-                  className="w-full bg-gradient-to-t from-[var(--nasaq-primary)] to-[#D4A574] rounded-t-lg transition-all hover:opacity-80"
-                  style={{ height: `${Math.max(height, 5)}%` }}
-                />
-                <span className="text-xs text-gray-500">{days[i % 7]}</span>
-              </div>
-            );
-          })}
-        </div>
-      )}
-    </div>
-  );
-}
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        <StatCard title="إجمالي الإيرادات" value={formatCurrency(stats?.totalRevenue || 0)} icon={DollarSign} change={stats?.revenueGrowth ? `${stats.revenueGrowth}%` : undefined} changeType={stats?.revenueGrowth && stats.revenueGrowth > 0 ? 'increase' : 'decrease'} />
+        <StatCard title="الحجوزات" value={stats?.totalBookings || 0} icon={Calendar} change={stats?.bookingsGrowth ? `${stats.bookingsGrowth}%` : undefined} changeType={stats?.bookingsGrowth && stats.bookingsGrowth > 0 ? 'increase' : 'decrease'} />
+        <StatCard title="العملاء" value={stats?.totalCustomers || 0} icon={Users} />
+        <StatCard title="متوسط التقييم" value={stats?.averageRating?.toFixed(1) || 'N/A'} icon={Star} />
+      </div>
 
-// مكون أفضل الخدمات
-function TopServices({ services, isLoading }: { services: any[]; isLoading: boolean }) {
-  return (
-    <div className="bg-white rounded-xl p-5 shadow-sm">
-      <h3 className="font-bold text-foreground mb-4">أفضل الخدمات</h3>
-      {isLoading ? (
-        <div className="space-y-3">
-          {Array(5).fill(0).map((_, i) => (
-            <div key={i} className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-full bg-gray-100 animate-pulse" />
-              <div className="flex-1">
-                <div className="h-4 bg-gray-100 rounded animate-pulse mb-1 w-3/4" />
-                <div className="h-3 bg-gray-100 rounded animate-pulse w-1/2" />
-              </div>
-            </div>
-          ))}
-        </div>
-      ) : services.length === 0 ? (
-        <p className="text-gray-500 text-center py-8">لا توجد بيانات متاحة</p>
-      ) : (
-        <div className="space-y-3">
-          {services.map((service, i) => (
-            <div key={i} className="flex items-center gap-3">
-              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-white font-bold text-sm
-                ${i === 0 ? 'bg-amber-500' : i === 1 ? 'bg-gray-400' : i === 2 ? 'bg-amber-700' : 'bg-gray-300'}`}>
-                {toArabicNumber(i + 1)}
-              </div>
-              <div className="flex-1">
-                <p className="font-medium text-foreground">{service.name || service.serviceName}</p>
-                <p className="text-sm text-gray-500">{toArabicNumber(service.bookings)} حجز</p>
-              </div>
-              <div className="text-left">
-                <p className="font-bold text-[var(--nasaq-primary)]">{toArabicNumber(Math.round(service.revenue).toLocaleString())} ر.س</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      )}
-    </div>
-  );
-}
-
-export default function VendorReports() {
-  const [period, setPeriod] = useState<'week' | 'month' | 'year'>('week');
-  
-  // جلب الإحصائيات الحقيقية
-  const { data: stats, isLoading: statsLoading } = trpc.vendor.getStats.useQuery({
-    period: period === 'week' ? 'week' : period === 'month' ? 'month' : 'year',
-  });
-  
-  // جلب بيانات الرسم البياني
-  const { data: chartData, isLoading: chartLoading } = trpc.vendor.getRevenueChart.useQuery({
-    period,
-  });
-  
-  // جلب أفضل الخدمات من الحجوزات
-  const { data: bookingsData, isLoading: bookingsLoading } = trpc.vendor.getBookings.useQuery({
-    status: 'all',
-    page: 1,
-    limit: 100,
-  });
-  
-  // حساب أفضل الخدمات من الحجوزات
-  const topServices = useMemo(() => {
-    if (!bookingsData?.bookings) return [];
-    
-    const serviceMap = new Map<string, { name: string; bookings: number; revenue: number }>();
-    
-    bookingsData.bookings.forEach(booking => {
-      const serviceName = booking.serviceName || 'خدمة غير معروفة';
-      const existing = serviceMap.get(serviceName);
-      
-      if (existing) {
-        existing.bookings += 1;
-        existing.revenue += parseFloat(booking.totalPrice || '0');
-      } else {
-        serviceMap.set(serviceName, {
-          name: serviceName,
-          bookings: 1,
-          revenue: parseFloat(booking.totalPrice || '0'),
-        });
-      }
-    });
-    
-    return Array.from(serviceMap.values())
-      .sort((a, b) => b.revenue - a.revenue)
-      .slice(0, 5);
-  }, [bookingsData]);
-  
-  // حساب الإحصائيات الإضافية
-  const additionalStats = useMemo(() => {
-    if (!bookingsData?.bookings) {
-      return {
-        completionRate: 0,
-        cancellationRate: 0,
-        avgBookingValue: 0,
-        repeatCustomerRate: 0,
-      };
-    }
-    
-    const total = bookingsData.bookings.length;
-    const completed = bookingsData.bookings.filter(b => b.status === 'completed').length;
-    const cancelled = bookingsData.bookings.filter(b => b.status === 'cancelled').length;
-    
-    const totalRevenue = bookingsData.bookings.reduce((sum, b) => sum + parseFloat(b.totalPrice || '0'), 0);
-    const avgValue = total > 0 ? totalRevenue / total : 0;
-    
-    // حساب العملاء المتكررين
-    const customerCounts = new Map<string, number>();
-    bookingsData.bookings.forEach(b => {
-      const phone = b.customerPhone || '';
-      customerCounts.set(phone, (customerCounts.get(phone) || 0) + 1);
-    });
-    const repeatCustomers = Array.from(customerCounts.values()).filter(c => c > 1).length;
-    const totalCustomers = customerCounts.size;
-    
-    return {
-      completionRate: total > 0 ? (completed / total) * 100 : 0,
-      cancellationRate: total > 0 ? (cancelled / total) * 100 : 0,
-      avgBookingValue: avgValue,
-      repeatCustomerRate: totalCustomers > 0 ? (repeatCustomers / totalCustomers) * 100 : 0,
-    };
-  }, [bookingsData]);
-  
-  const isLoading = statsLoading || chartLoading || bookingsLoading;
-
-  // وظيفة تصدير التقرير
-  const handleExport = useCallback(() => {
-    if (isLoading) {
-      toast.error("يرجى الانتظار حتى اكتمال تحميل البيانات");
-      return;
-    }
-
-    try {
-      // إعداد بيانات التقرير
-      const periodLabel = period === 'week' ? 'الأسبوع' : period === 'month' ? 'الشهر' : 'السنة';
-      const reportDate = new Date().toLocaleDateString('ar-SA');
-      
-      // إنشاء محتوى CSV
-      let csvContent = "\uFEFF"; // BOM for Arabic support
-      csvContent += `تقرير أداء ${periodLabel}\n`;
-      csvContent += `تاريخ التقرير: ${reportDate}\n\n`;
-      
-      // الإحصائيات الرئيسية
-      csvContent += "الإحصائيات الرئيسية\n";
-      csvContent += "البند,القيمة\n";
-      csvContent += `الإيرادات,${stats?.totalRevenue || 0} ر.س\n`;
-      csvContent += `الحجوزات,${stats?.totalBookings || 0}\n`;
-      csvContent += `متوسط التقييم,${stats?.averageRating || 0}\n`;
-      csvContent += `العملاء,${stats?.totalCustomers || 0}\n\n`;
-      
-      // ملخص الأداء
-      csvContent += "ملخص الأداء\n";
-      csvContent += "البند,النسبة\n";
-      csvContent += `معدل إتمام الحجوزات,${additionalStats.completionRate.toFixed(1)}%\n`;
-      csvContent += `معدل الإلغاء,${additionalStats.cancellationRate.toFixed(1)}%\n`;
-      csvContent += `متوسط قيمة الحجز,${Math.round(additionalStats.avgBookingValue)} ر.س\n`;
-      csvContent += `العملاء المتكررين,${additionalStats.repeatCustomerRate.toFixed(1)}%\n\n`;
-      
-      // أفضل الخدمات
-      if (topServices.length > 0) {
-        csvContent += "أفضل الخدمات\n";
-        csvContent += "الخدمة,عدد الحجوزات,الإيرادات\n";
-        topServices.forEach(service => {
-          csvContent += `${service.name},${service.bookings},${Math.round(service.revenue)} ر.س\n`;
-        });
-      }
-      
-      // إنشاء وتحميل الملف
-      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-      const link = document.createElement('a');
-      const url = URL.createObjectURL(blob);
-      link.setAttribute('href', url);
-      link.setAttribute('download', `تقرير_الأداء_${periodLabel}_${reportDate.replace(/\//g, '-')}.csv`);
-      link.style.visibility = 'hidden';
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      
-      toast.success("تم تصدير التقرير بنجاح");
-    } catch (error) {
-      toast.error("حدث خطأ أثناء تصدير التقرير");
-    }
-  }, [stats, additionalStats, topServices, period, isLoading]);
-
-  return (
-    <div className="min-h-screen bg-background pb-24" dir="rtl">
-      {/* Header */}
-      <header className="bg-white sticky top-0 z-40 shadow-sm">
-        <div className="px-5 py-4">
-          <div className="flex items-center justify-between mb-4">
-            <div className="flex items-center gap-3">
-              <Link href="/vendor/more">
-                <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center">
-                  <ArrowLeft className="w-5 h-5 text-gray-600 rotate-180" />
-                </div>
-              </Link>
-              <h1 className="text-xl font-bold text-foreground">التقارير</h1>
-            </div>
-<Button 
-              variant="outline" 
-              size="sm" 
-              className="rounded-xl"
-              onClick={handleExport}
-              disabled={isLoading}
-            >
-              <Download className="w-4 h-4 ml-2" />
-              تصدير
-            </Button>
-          </div>
-          
-          {/* فلتر الفترة */}
-          <div className="flex gap-2">
-            {[
-              { id: 'week', label: 'أسبوع' },
-              { id: 'month', label: 'شهر' },
-              { id: 'year', label: 'سنة' },
-            ].map((p) => (
-              <button
-                key={p.id}
-                onClick={() => setPeriod(p.id as any)}
-                className={`flex-1 py-2 rounded-xl font-medium transition-all ${
-                  period === p.id 
-                    ? 'bg-[var(--nasaq-primary)] text-white' 
-                    : 'bg-gray-100 text-gray-600'
-                }`}
-              >
-                {p.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      <main className="px-5 py-6 space-y-6">
-        {/* الإحصائيات الرئيسية */}
-        <div className="grid grid-cols-2 gap-4">
-          <StatCard 
-            title="الإيرادات" 
-            value={stats?.totalRevenue || 0} 
-            change={stats?.revenueGrowth || 0}
-            icon={DollarSign} 
-            color="bg-green-500"
-            suffix=" ر.س"
-            isLoading={statsLoading}
-          />
-          <StatCard 
-            title="الحجوزات" 
-            value={stats?.totalBookings || 0} 
-            change={stats?.bookingsGrowth || 0}
-            icon={ShoppingCart} 
-            color="bg-blue-500"
-            isLoading={statsLoading}
-          />
-          <StatCard 
-            title="متوسط التقييم" 
-            value={stats?.averageRating || 0} 
-            change={0}
-            icon={Star} 
-            color="bg-amber-500"
-            isLoading={statsLoading}
-          />
-          <StatCard 
-            title="العملاء" 
-            value={stats?.totalCustomers || 0} 
-            change={0}
-            icon={Users} 
-            color="bg-purple-500"
-            isLoading={statsLoading}
-          />
-        </div>
-
-        {/* رسم بياني الإيرادات */}
-        <SimpleChart 
-          data={chartData || []} 
-          label={`إيرادات ${period === 'week' ? 'الأسبوع' : period === 'month' ? 'الشهر' : 'السنة'}`} 
-          isLoading={chartLoading}
-        />
-
-        {/* أفضل الخدمات */}
-        <TopServices services={topServices} isLoading={bookingsLoading} />
-
-        {/* ملخص سريع */}
-        <div className="bg-gradient-to-l from-[var(--nasaq-primary)] to-[var(--nasaq-primary-dark)] rounded-xl p-5 text-white">
-          <h3 className="font-bold text-lg mb-4">ملخص الأداء</h3>
-          {isLoading ? (
-            <div className="space-y-3">
-              {Array(4).fill(0).map((_, i) => (
-                <div key={i} className="flex items-center justify-between">
-                  <div className="h-4 bg-white/20 rounded animate-pulse w-1/3" />
-                  <div className="h-4 bg-white/20 rounded animate-pulse w-16" />
-                </div>
-              ))}
-            </div>
+      <Card>
+        <CardHeader>
+          <CardTitle>نظرة عامة على الإيرادات</CardTitle>
+        </CardHeader>
+        <CardContent>
+          {revenueChartData && revenueChartData.length > 0 ? (
+            <ResponsiveContainer width="100%" height={300}>
+              <BarChart data={revenueChartData}>
+                <CartesianGrid strokeDasharray="3 3" />
+                <XAxis dataKey="name" reversed={true} />
+                <YAxis tickFormatter={(v: number) => formatCurrency(v)} />
+                <Tooltip contentStyle={{ backgroundColor: '#1f2937', border: 'none', borderRadius: '0.5rem' }} labelStyle={{ color: '#f9fafb' }} formatter={(value: number) => [formatCurrency(value), 'الإيرادات']} />
+                <Legend formatter={() => 'الإيرادات'} />
+                <Bar dataKey="revenue" fill="#8b5cf6" name="الإيرادات" />
+              </BarChart>
+            </ResponsiveContainer>
           ) : (
-            <div className="space-y-3">
-              <div className="flex items-center justify-between">
-                <span className="text-white/80">معدل إتمام الحجوزات</span>
-                <span className="font-bold">{toArabicNumber(additionalStats.completionRate.toFixed(0))}٪</span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-white/80">معدل الإلغاء</span>
-                <span className="font-bold">{toArabicNumber(additionalStats.cancellationRate.toFixed(0))}٪</span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-white/80">متوسط قيمة الحجز</span>
-                <span className="font-bold">{toArabicNumber(Math.round(additionalStats.avgBookingValue).toLocaleString())} ر.س</span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-white/80">العملاء المتكررين</span>
-                <span className="font-bold">{toArabicNumber(additionalStats.repeatCustomerRate.toFixed(0))}٪</span>
-              </div>
+            <div className="flex items-center justify-center h-[300px]">
+              <p>لا توجد بيانات لعرضها.</p>
             </div>
           )}
-        </div>
-      </main>
+        </CardContent>
+      </Card>
 
-      {/* التنقل السفلي */}
-</div>
+      <Card>
+        <CardHeader>
+          <CardTitle>آخر الحجوزات</CardTitle>
+        </CardHeader>
+        <CardContent>
+          {bookingsList.length > 0 ? (
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>العميل</TableHead>
+                  <TableHead>الخدمة</TableHead>
+                  <TableHead>التاريخ</TableHead>
+                  <TableHead>الحالة</TableHead>
+                  <TableHead className="text-left">المبلغ</TableHead>
+                  <TableHead></TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {bookingsList.map((booking: typeof bookingsList[number]) => (
+                  <TableRow key={booking.id}>
+                    <TableCell>{booking.customerName}</TableCell>
+                    <TableCell>{booking.serviceName}</TableCell>
+                    <TableCell>{new Date(booking.startDate).toLocaleDateString('ar-EG')}</TableCell>
+                    <TableCell>
+                      <Badge variant={booking.status === 'confirmed' ? 'default' : 'secondary'}>
+                        {booking.status === 'confirmed' ? 'مؤكد' : booking.status === 'completed' ? 'مكتمل' : booking.status === 'cancelled' ? 'ملغي' : 'قيد الانتظار'}
+                      </Badge>
+                    </TableCell>
+                    <TableCell className="text-left">{formatCurrency(parseFloat(booking.totalPrice))}</TableCell>
+                    <TableCell className="text-left">
+                      <Link href={`/vendor/bookings/${booking.id}`}>
+                        <Button variant="outline" size="sm">عرض</Button>
+                      </Link>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          ) : (
+            <div className="flex items-center justify-center py-10">
+              <p>لا توجد حجوزات حديثة.</p>
+            </div>
+          )}
+        </CardContent>
+      </Card>
+    </div>
   );
-}
+};
+
+export default VendorReports;

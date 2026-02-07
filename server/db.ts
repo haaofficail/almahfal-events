@@ -1809,7 +1809,7 @@ export async function getMarketplaceFacilities(filters?: {
       isVerified: facilities.isVerified,
       isFeatured: facilities.isFeatured,
       categoryId: facilities.categoryId,
-      categoryName: categories.name,
+      categoryName: categories.nameAr,
     })
     .from(facilities)
     .leftJoin(categories, eq(facilities.categoryId, categories.id))
@@ -1874,7 +1874,7 @@ export async function getMarketplaceFacilityById(facilityId: number) {
       workingHours: facilities.workingHours,
       socialMedia: facilities.socialMedia,
       categoryId: facilities.categoryId,
-      categoryName: categories.name,
+      categoryName: categories.nameAr,
     })
     .from(facilities)
     .leftJoin(categories, eq(facilities.categoryId, categories.id))

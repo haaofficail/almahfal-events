@@ -161,217 +161,187 @@ export function generateInvoiceHTML(data: InvoiceData): string {
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>فاتورة ${data.invoiceNumber}</title>
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
     
     body {
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       background: #f8f9fa;
       color: #1a1a1a;
-      line-height: 1.6;
+      line-height: 1.5;
     }
     
     .invoice-container {
       max-width: 800px;
-      margin: 20px auto;
+      margin: 0 auto;
       background: white;
       box-shadow: 0 4px 20px rgba(0,0,0,0.1);
-      border-radius: 16px;
+      border-radius: 12px;
       overflow: hidden;
     }
     
+    /* === Header مدمج === */
     .invoice-header {
       background: linear-gradient(135deg, #8B1538 0%, #5c0f26 100%);
       color: white;
-      padding: 30px;
+      padding: 18px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
-    
-    .logo-section h1 {
-      font-size: 28px;
-      margin-bottom: 5px;
-    }
-    
-    .logo-section p {
-      opacity: 0.9;
-      font-size: 14px;
-    }
-    
-    .invoice-number-section {
-      text-align: left;
-    }
-    
-    .invoice-number {
-      font-size: 24px;
-      font-weight: bold;
-      margin-bottom: 5px;
-    }
-    
-    .invoice-date {
-      opacity: 0.9;
-      font-size: 14px;
-    }
-    
+    .logo-section h1 { font-size: 20px; margin-bottom: 2px; }
+    .logo-section p { opacity: 0.9; font-size: 12px; }
+    .invoice-number-section { text-align: left; }
+    .invoice-number { font-size: 18px; font-weight: bold; margin-bottom: 2px; }
+    .invoice-date { opacity: 0.9; font-size: 12px; }
     .status-badge {
       display: inline-block;
-      padding: 8px 16px;
+      padding: 4px 12px;
       border-radius: 20px;
-      font-size: 14px;
+      font-size: 11px;
       font-weight: bold;
-      margin-top: 10px;
+      margin-top: 6px;
       background: ${status.color};
     }
     
-    .invoice-body {
-      padding: 30px;
-    }
+    /* === Body مدمج === */
+    .invoice-body { padding: 18px 24px; }
     
     .parties-section {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 30px;
-      margin-bottom: 30px;
+      gap: 16px;
+      margin-bottom: 16px;
     }
-    
     .party-card {
       background: #f8f9fa;
-      padding: 20px;
-      border-radius: 12px;
+      padding: 12px 14px;
+      border-radius: 8px;
     }
-    
     .party-card h3 {
-      color: var(--mahfal-primary);
-      margin-bottom: 15px;
-      font-size: 16px;
-      border-bottom: 2px solid #8B1538;
-      padding-bottom: 8px;
-    }
-    
-    .party-card p {
+      color: #8B1538;
       margin-bottom: 8px;
-      font-size: 14px;
+      font-size: 13px;
+      border-bottom: 2px solid #8B1538;
+      padding-bottom: 4px;
     }
+    .party-card p { margin-bottom: 4px; font-size: 12px; }
+    .party-card .name { font-weight: bold; font-size: 13px; color: #1a1a1a; }
     
-    .party-card .name {
-      font-weight: bold;
-      font-size: 16px;
-      color: #1a1a1a;
-    }
-    
-    .service-section {
-      margin-bottom: 30px;
-    }
-    
-    .service-section h3 {
-      color: var(--mahfal-primary);
-      margin-bottom: 15px;
-      font-size: 18px;
-    }
-    
-    .service-table {
-      width: 100%;
-      border-collapse: collapse;
-    }
-    
+    /* === جدول الخدمة === */
+    .service-section { margin-bottom: 14px; }
+    .service-section h3 { color: #8B1538; margin-bottom: 8px; font-size: 14px; }
+    .service-table { width: 100%; border-collapse: collapse; }
     .service-table th {
-      background: var(--mahfal-primary);
+      background: #8B1538;
       color: white;
-      padding: 12px 15px;
+      padding: 8px 12px;
       text-align: right;
       font-weight: 600;
+      font-size: 12px;
     }
+    .service-table td { padding: 10px 12px; border-bottom: 1px solid #eee; font-size: 12px; }
+    .service-table tr:last-child td { border-bottom: none; }
     
-    .service-table td {
-      padding: 15px;
-      border-bottom: 1px solid #eee;
-    }
-    
-    .service-table tr:last-child td {
-      border-bottom: none;
-    }
-    
+    /* === المجاميع === */
     .totals-section {
       background: #f8f9fa;
-      padding: 20px;
-      border-radius: 12px;
-      margin-bottom: 30px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin-bottom: 14px;
     }
-    
     .total-row {
       display: flex;
       justify-content: space-between;
-      padding: 10px 0;
+      padding: 6px 0;
       border-bottom: 1px solid #e5e5e5;
+      font-size: 13px;
     }
-    
-    .total-row:last-child {
-      border-bottom: none;
-    }
-    
+    .total-row:last-child { border-bottom: none; }
     .total-row.grand-total {
-      font-size: 20px;
+      font-size: 16px;
       font-weight: bold;
-      color: var(--mahfal-primary);
-      padding-top: 15px;
-      margin-top: 10px;
+      color: #8B1538;
+      padding-top: 10px;
+      margin-top: 6px;
       border-top: 2px solid #8B1538;
     }
+    .total-row.remaining { color: #dc2626; font-weight: bold; }
     
-    .total-row.remaining {
-      color: var(--red-500);
-      font-weight: bold;
-    }
-    
+    /* === QR مصغّر === */
     .qr-section {
       text-align: center;
-      padding: 20px;
-      background: #f8f9fa;
-      border-radius: 12px;
-    }
-    
-    .qr-section h4 {
-      margin-bottom: 15px;
-      color: #666;
-    }
-    
-    .qr-code {
-      width: 120px;
-      height: 120px;
-      background: white;
       padding: 10px;
+      background: #f8f9fa;
       border-radius: 8px;
+      margin-bottom: 14px;
+    }
+    .qr-section h4 { margin-bottom: 6px; color: #666; font-size: 11px; }
+    .qr-code {
+      width: 80px; height: 80px;
+      background: white;
+      padding: 6px;
+      border-radius: 6px;
       margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: center;
     }
+    .qr-section .qr-label { margin-top: 4px; font-size: 10px; color: #999; }
     
+    /* === Footer محفل === */
     .invoice-footer {
       background: #1a1a1a;
       color: white;
-      padding: 20px 30px;
+      padding: 12px 24px;
       text-align: center;
-      font-size: 14px;
+      font-size: 12px;
     }
+    .invoice-footer .thanks { opacity: 0.95; margin-bottom: 4px; }
+    .invoice-footer .contact { opacity: 0.7; font-size: 11px; }
     
-    .invoice-footer a {
-      color: var(--mahfal-primary);
+    /* === بصمة نسق الاحترافية === */
+    .nasaq-branding {
+      background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 50%, #f5f3ff 100%);
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-top: 1px solid #e9e5f5;
+    }
+    .nasaq-branding .nasaq-icon {
+      width: 18px; height: 18px;
+      background: linear-gradient(135deg, #7C3AED, #5B21B6);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .nasaq-branding .nasaq-icon svg { width: 11px; height: 11px; }
+    .nasaq-branding .nasaq-text {
+      font-size: 10px;
+      color: #7C3AED;
+      letter-spacing: 0.3px;
+    }
+    .nasaq-branding .nasaq-text strong {
+      font-weight: 700;
+      color: #5B21B6;
+    }
+    .nasaq-branding .nasaq-dot {
+      width: 3px; height: 3px;
+      background: #c4b5fd;
+      border-radius: 50%;
+    }
+    .nasaq-branding .nasaq-url {
+      font-size: 9px;
+      color: #a78bfa;
       text-decoration: none;
+      letter-spacing: 0.2px;
     }
     
     @media print {
-      body {
-        background: white;
-      }
-      .invoice-container {
-        box-shadow: none;
-        margin: 0;
-      }
+      body { background: white; }
+      .invoice-container { box-shadow: none; margin: 0; border-radius: 0; }
     }
   </style>
 </head>
@@ -379,7 +349,7 @@ export function generateInvoiceHTML(data: InvoiceData): string {
   <div class="invoice-container">
     <header class="invoice-header">
       <div class="logo-section">
-        <h1>🎉 ${data.vendorName}</h1>
+        <h1>${data.vendorName}</h1>
         <p>فاتورة خدمات</p>
       </div>
       <div class="invoice-number-section">
@@ -466,31 +436,37 @@ export function generateInvoiceHTML(data: InvoiceData): string {
       <div class="qr-section">
         <h4>امسح للتحقق من الفاتورة</h4>
         <div class="qr-code" id="qrcode">
-          <!-- QR Code يُولّد بـ JavaScript -->
-          <svg viewBox="0 0 100 100" width="100" height="100">
-            <rect fill="var(--mahfal-primary)" x="10" y="10" width="20" height="20"/>
-            <rect fill="var(--mahfal-primary)" x="70" y="10" width="20" height="20"/>
-            <rect fill="var(--mahfal-primary)" x="10" y="70" width="20" height="20"/>
-            <rect fill="var(--mahfal-primary)" x="40" y="40" width="20" height="20"/>
-            <rect fill="var(--mahfal-primary)" x="35" y="15" width="10" height="10"/>
-            <rect fill="var(--mahfal-primary)" x="55" y="35" width="10" height="10"/>
-            <rect fill="var(--mahfal-primary)" x="15" y="45" width="10" height="10"/>
-            <rect fill="var(--mahfal-primary)" x="75" y="55" width="10" height="10"/>
-            <rect fill="var(--mahfal-primary)" x="45" y="75" width="10" height="10"/>
+          <svg viewBox="0 0 100 100" width="60" height="60">
+            <rect fill="#8B1538" x="10" y="10" width="20" height="20"/>
+            <rect fill="#8B1538" x="70" y="10" width="20" height="20"/>
+            <rect fill="#8B1538" x="10" y="70" width="20" height="20"/>
+            <rect fill="#8B1538" x="40" y="40" width="20" height="20"/>
+            <rect fill="#8B1538" x="35" y="15" width="10" height="10"/>
+            <rect fill="#8B1538" x="55" y="35" width="10" height="10"/>
+            <rect fill="#8B1538" x="15" y="45" width="10" height="10"/>
+            <rect fill="#8B1538" x="75" y="55" width="10" height="10"/>
+            <rect fill="#8B1538" x="45" y="75" width="10" height="10"/>
           </svg>
         </div>
-        <p style="margin-top: 10px; font-size: 12px; color: #666;">
-          رقم الفاتورة: ${data.invoiceNumber}
-        </p>
+        <p class="qr-label">${data.invoiceNumber}</p>
       </div>
     </div>
     
     <footer class="invoice-footer">
-      <p>شكراً لاختياركم محفل لتنظيم مناسباتكم</p>
-      <p style="margin-top: 5px; opacity: 0.8;">
-        للاستفسارات: support@mahfal.sa | www.mahfal.sa
-      </p>
+      <p class="thanks">شكراً لاختياركم محفل لتنظيم مناسباتكم</p>
+      <p class="contact">للاستفسارات: support@mahfal.sa | www.mahfal.sa</p>
     </footer>
+    
+    <div class="nasaq-branding">
+      <div class="nasaq-icon">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <span class="nasaq-text">صادرة من نظام <strong>نسق</strong> لإدارة الأعمال</span>
+      <span class="nasaq-dot"></span>
+      <a href="https://getnasaq.com" class="nasaq-url">getnasaq.com</a>
+    </div>
   </div>
 </body>
 </html>

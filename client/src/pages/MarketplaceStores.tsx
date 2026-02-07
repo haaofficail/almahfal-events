@@ -143,7 +143,7 @@ export default function MarketplaceStores() {
                 <SelectItem value="all">جميع الفئات</SelectItem>
                 {categoriesList.map((cat: any) => (
                   <SelectItem key={cat.id} value={cat.id.toString()}>
-                    {cat.name}
+                    {cat.nameAr || cat.name}
                   </SelectItem>
                 ))}
               </SelectContent>

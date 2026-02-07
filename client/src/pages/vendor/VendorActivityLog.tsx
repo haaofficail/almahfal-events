@@ -1,251 +1,184 @@
-import { useState } from "react";
-import { Link, useLocation } from "wouter";
-import { 
-  Home, Users, Plus, Calendar, MoreHorizontal, 
-  ArrowLeft, History, Filter, Search, CheckCircle2,
-  XCircle, Edit, DollarSign, User, Settings,
-  Bell, FileText, Star
-} from "lucide-react";
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
-import { toArabicNumber } from "@/lib/arabicNumbers";
 
-// مكون التنقل السفلي
-// أنواع الأنشطة
-const activityTypes = [
-  { id: 'all', label: 'الكل' },
-  { id: 'booking', label: 'حجوزات' },
-  { id: 'payment', label: 'مدفوعات' },
-  { id: 'service', label: 'خدمات' },
-  { id: 'review', label: 'تقييمات' },
-  { id: 'settings', label: 'إعدادات' },
-];
+import { useState, useMemo } from 'react';
+import { trpc } from '@/lib/trpc';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Badge } from '@/components/ui/badge';
+import { Input } from '@/components/ui/input';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Button } from '@/components/ui/button';
+import { Calendar, Filter, List, Loader2 } from 'lucide-react';
+import { useToast } from '@/hooks/use-toast';
+import { Link } from 'wouter';
 
-// مكون عنصر النشاط
-function ActivityItem({ activity }: { activity: any }) {
-  const getIcon = () => {
-    switch (activity.type) {
-      case 'booking_created': return <Calendar className="w-5 h-5 text-blue-600" />;
-      case 'booking_confirmed': return <CheckCircle2 className="w-5 h-5 text-green-600" />;
-      case 'booking_cancelled': return <XCircle className="w-5 h-5 text-red-600" />;
-      case 'payment_received': return <DollarSign className="w-5 h-5 text-green-600" />;
-      case 'service_added': return <Plus className="w-5 h-5 text-[var(--nasaq-primary)]" />;
-      case 'service_updated': return <Edit className="w-5 h-5 text-amber-600" />;
-      case 'review_received': return <Star className="w-5 h-5 text-amber-500" />;
-      case 'settings_updated': return <Settings className="w-5 h-5 text-gray-600" />;
-      default: return <Bell className="w-5 h-5 text-gray-500" />;
+// Mapping for booking status to Arabic
+const bookingStatusMap: { [key: string]: string } = {
+  PENDING: 'قيد الانتظار',
+  CONFIRMED: 'مؤكد',
+  CANCELLED: 'ملغي',
+  COMPLETED: 'مكتمل',
+};
+
+const VendorActivityLogPage = () => {
+  const { toast } = useToast();
+  const [activityType, setActivityType] = useState('all');
+  const [dateFilter, setDateFilter] = useState('');
+
+  const { data: bookingsData, isLoading: isLoadingBookings, error: bookingsError } = trpc.vendor.getBookings.useQuery({ page: 1, limit: 50 });
+  const { data: statsData, isLoading: isLoadingStats, error: statsError } = trpc.vendor.getStats.useQuery({ period: 'month' });
+
+  const activityLog = useMemo(() => {
+    if (!bookingsData && !statsData) return [];
+
+    const activities: any[] = [];
+
+    // Process bookings
+    if (bookingsData) {
+      bookingsData.bookings.forEach((booking: any) => {
+        activities.push({
+          type: 'حجز',
+          date: new Date(booking.createdAt).toISOString(),
+          description: `حجز جديد من العميل ${booking.customerName} لخدمة ${booking.serviceName}`,
+          status: booking.status,
+          id: booking.id,
+        });
+      });
     }
-  };
 
-  const getBgColor = () => {
-    switch (activity.type) {
-      case 'booking_created': return 'bg-blue-100';
-      case 'booking_confirmed': return 'bg-green-100';
-      case 'booking_cancelled': return 'bg-red-100';
-      case 'payment_received': return 'bg-green-100';
-      case 'service_added': return 'bg-[var(--nasaq-bg-light)]';
-      case 'service_updated': return 'bg-amber-100';
-      case 'review_received': return 'bg-amber-100';
-      case 'settings_updated': return 'bg-gray-100';
-      default: return 'bg-gray-100';
+    // Process stats as activities
+    if (statsData) {
+        Object.entries(statsData).forEach(([key, value]) => {
+            if(typeof value === 'object' && value !== null && 'count' in value && 'total' in value) {
+                const v = value as { count: number; total: number };
+                activities.push({
+                    type: 'إحصائية',
+                    date: new Date().toISOString(),
+                    description: `إحصائية ${key}: ${v.count} عمليات بقيمة ${v.total}`,
+                    status: 'معلومات',
+                });
+            } else {
+                activities.push({
+                    type: 'إحصائية',
+                    date: new Date().toISOString(),
+                    description: `إحصائية ${key}: ${value}`,
+                    status: 'معلومات',
+                });
+            }
+        });
+    }
+
+    return activities.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+  }, [bookingsData, statsData]);
+
+  const filteredActivityLog = useMemo(() => {
+    return activityLog.filter(activity => {
+      const typeMatch = activityType === 'all' || activity.type === activityType;
+      const dateMatch = !dateFilter || activity.date.startsWith(dateFilter);
+      return typeMatch && dateMatch;
+    });
+  }, [activityLog, activityType, dateFilter]);
+
+  if (bookingsError || statsError) {
+    toast({ title: 'خطأ', description: 'فشل تحميل سجل النشاط.', variant: 'destructive' });
+  }
+
+  const renderStatusBadge = (status: string) => {
+    const arabicStatus = bookingStatusMap[status] || 'غير معروف';
+    switch (status) {
+      case 'PENDING':
+        return <Badge variant="secondary">{arabicStatus}</Badge>;
+      case 'CONFIRMED':
+        return <Badge className="bg-green-500 text-white">{arabicStatus}</Badge>;
+      case 'CANCELLED':
+        return <Badge variant="destructive">{arabicStatus}</Badge>;
+      case 'COMPLETED':
+        return <Badge variant="default">{arabicStatus}</Badge>;
+      default:
+        return <Badge variant="outline">{status}</Badge>;
     }
   };
 
   return (
-    <div className="flex items-start gap-4 p-4 bg-white rounded-xl shadow-sm">
-      <div className={`w-12 h-12 rounded-xl ${getBgColor()} flex items-center justify-center flex-shrink-0`}>
-        {getIcon()}
-      </div>
-      <div className="flex-1 min-w-0">
-        <p className="font-medium text-foreground">{activity.title}</p>
-        <p className="text-sm text-gray-500 mt-1">{activity.description}</p>
-        {activity.details && (
-          <div className="mt-2 p-2 bg-gray-50 rounded-lg text-sm text-gray-600">
-            {activity.details}
+    <Card className="rtl">
+      <CardHeader>
+        <CardTitle>سجل النشاط</CardTitle>
+        <CardDescription>عرض وتتبع جميع الأنشطة المتعلقة بحسابك.</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <div className="flex flex-col md:flex-row gap-4 mb-6">
+          <div className="flex-1">
+            <Select value={activityType} onValueChange={setActivityType}>
+              <SelectTrigger>
+                <Filter className="h-4 w-4 ml-2" />
+                <SelectValue placeholder="فلتر حسب النوع" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">كل الأنواع</SelectItem>
+                <SelectItem value="حجز">حجوزات</SelectItem>
+                <SelectItem value="إحصائية">إحصائيات</SelectItem>
+              </SelectContent>
+            </Select>
           </div>
-        )}
-      </div>
-      <div className="text-left flex-shrink-0">
-        <p className="text-xs text-gray-400">{activity.time}</p>
-        <p className="text-xs text-gray-400">{activity.date}</p>
-      </div>
-    </div>
-  );
-}
-
-export default function VendorActivityLog() {
-  const [searchQuery, setSearchQuery] = useState("");
-  const [selectedType, setSelectedType] = useState("all");
-  
-  // بيانات تجريبية
-  const activities = [
-    { 
-      id: 1, 
-      type: 'booking_confirmed', 
-      title: 'تم تأكيد الحجز #١٠٠١', 
-      description: 'حجز أحمد محمد لخدمة استقبال مواليد',
-      details: 'المبلغ: ٨٠٠ ر.س | التاريخ: ٢٨ يناير ٢٠٢٦',
-      time: '١٠:٣٠ ص',
-      date: '٢٦ يناير ٢٠٢٦',
-      category: 'booking'
-    },
-    { 
-      id: 2, 
-      type: 'payment_received', 
-      title: 'تم استلام دفعة جديدة', 
-      description: 'دفعة من حجز #١٠٠١',
-      details: 'المبلغ: ٨٠٠ ر.س | طريقة الدفع: بطاقة ائتمان',
-      time: '١٠:٣٥ ص',
-      date: '٢٦ يناير ٢٠٢٦',
-      category: 'payment'
-    },
-    { 
-      id: 3, 
-      type: 'booking_created', 
-      title: 'حجز جديد #١٠٠٢', 
-      description: 'سارة علي طلبت حجز تصوير حفل زفاف',
-      time: '٩:١٥ ص',
-      date: '٢٦ يناير ٢٠٢٦',
-      category: 'booking'
-    },
-    { 
-      id: 4, 
-      type: 'review_received', 
-      title: 'تقييم جديد ⭐⭐⭐⭐⭐', 
-      description: 'خالد عبدالله قيّم خدمة قاعة VIP',
-      details: '"خدمة ممتازة وتنظيم رائع، شكراً لكم"',
-      time: '٣:٤٥ م',
-      date: '٢٥ يناير ٢٠٢٦',
-      category: 'review'
-    },
-    { 
-      id: 5, 
-      type: 'service_updated', 
-      title: 'تم تحديث خدمة', 
-      description: 'تم تعديل سعر خدمة استقبال مواليد',
-      details: 'السعر القديم: ٧٠٠ ر.س → السعر الجديد: ٨٠٠ ر.س',
-      time: '١١:٠٠ ص',
-      date: '٢٥ يناير ٢٠٢٦',
-      category: 'service'
-    },
-    { 
-      id: 6, 
-      type: 'booking_cancelled', 
-      title: 'تم إلغاء الحجز #٩٩٨', 
-      description: 'محمد فهد ألغى حجز حفل تخرج',
-      details: 'سبب الإلغاء: تغيير في الموعد',
-      time: '٢:٣٠ م',
-      date: '٢٤ يناير ٢٠٢٦',
-      category: 'booking'
-    },
-    { 
-      id: 7, 
-      type: 'service_added', 
-      title: 'تم إضافة خدمة جديدة', 
-      description: 'خدمة تصوير حفلات تخرج',
-      details: 'السعر: ٢,٥٠٠ ر.س | المدة: ٤ ساعات',
-      time: '٤:٠٠ م',
-      date: '٢٣ يناير ٢٠٢٦',
-      category: 'service'
-    },
-    { 
-      id: 8, 
-      type: 'settings_updated', 
-      title: 'تم تحديث الإعدادات', 
-      description: 'تم تغيير رقم الجوال',
-      time: '١٠:٠٠ ص',
-      date: '٢٢ يناير ٢٠٢٦',
-      category: 'settings'
-    },
-  ];
-
-  const filteredActivities = activities.filter(a => {
-    const matchesSearch = a.title.includes(searchQuery) || a.description.includes(searchQuery);
-    const matchesType = selectedType === 'all' || a.category === selectedType;
-    return matchesSearch && matchesType;
-  });
-
-  // تجميع الأنشطة حسب التاريخ
-  const groupedActivities = filteredActivities.reduce((groups: any, activity) => {
-    const date = activity.date;
-    if (!groups[date]) {
-      groups[date] = [];
-    }
-    groups[date].push(activity);
-    return groups;
-  }, {});
-
-  return (
-    <div className="min-h-screen bg-background pb-24" dir="rtl">
-      {/* Header */}
-      <header className="bg-white sticky top-0 z-40 shadow-sm">
-        <div className="px-5 py-4">
-          <div className="flex items-center gap-3 mb-4">
-            <Link href="/vendor/more">
-              <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center">
-                <ArrowLeft className="w-5 h-5 text-gray-600 rotate-180" />
-              </div>
-            </Link>
-            <div>
-              <h1 className="text-xl font-bold text-foreground">سجل النشاط</h1>
-              <p className="text-sm text-gray-500">جميع العمليات والتغييرات</p>
+          <div className="flex-1">
+            <div className="relative">
+                <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-500" />
+                <Input
+                    type="date"
+                    value={dateFilter}
+                    onChange={(e) => setDateFilter(e.target.value)}
+                    className="pr-3 pl-10"
+                    placeholder="فلتر حسب التاريخ"
+                />
             </div>
           </div>
-          
-          {/* البحث */}
-          <div className="relative mb-4">
-            <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
-            <Input
-              placeholder="بحث في السجل..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="pr-10 bg-gray-50 border-0 rounded-xl"
-            />
-          </div>
-
-          {/* فلاتر */}
-          <div className="flex gap-2 overflow-x-auto pb-2 -mx-5 px-5">
-            {activityTypes.map((type) => (
-              <button
-                key={type.id}
-                onClick={() => setSelectedType(type.id)}
-                className={`
-                  px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all
-                  ${selectedType === type.id 
-                    ? 'bg-[var(--nasaq-primary)] text-white' 
-                    : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}
-                `}
-              >
-                {type.label}
-              </button>
-            ))}
-          </div>
         </div>
-      </header>
 
-      <main className="px-5 py-6">
-        {Object.keys(groupedActivities).length === 0 ? (
-          <div className="text-center py-12">
-            <History className="w-16 h-16 mx-auto text-gray-300 mb-4" />
-            <p className="text-gray-500">لا توجد أنشطة</p>
+        {(isLoadingBookings || isLoadingStats) ? (
+          <div className="flex justify-center items-center h-64">
+            <Loader2 className="h-8 w-8 animate-spin text-purple-600" />
+            <p className="mr-4">جاري تحميل الأنشطة...</p>
+          </div>
+        ) : filteredActivityLog.length === 0 ? (
+          <div className="text-center py-16">
+            <List className="mx-auto h-12 w-12 text-gray-400" />
+            <h3 className="mt-4 text-lg font-medium">لا توجد أنشطة</h3>
+            <p className="mt-2 text-sm text-gray-500">لم يتم العثور على أنشطة تطابق الفلاتر المحددة.</p>
           </div>
         ) : (
-          <div className="space-y-6">
-            {Object.entries(groupedActivities).map(([date, activities]: [string, any]) => (
-              <div key={date}>
-                <h3 className="text-sm font-medium text-gray-500 mb-3">{date}</h3>
-                <div className="space-y-3">
-                  {activities.map((activity: any) => (
-                    <ActivityItem key={activity.id} activity={activity} />
-                  ))}
-                </div>
-              </div>
-            ))}
+          <div className="overflow-x-auto">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>النوع</TableHead>
+                  <TableHead>التاريخ</TableHead>
+                  <TableHead>الوصف</TableHead>
+                  <TableHead>الحالة</TableHead>
+                  <TableHead>الإجراءات</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {filteredActivityLog.map((activity, index) => (
+                  <TableRow key={index}>
+                    <TableCell><Badge variant="outline">{activity.type}</Badge></TableCell>
+                    <TableCell>{new Date(activity.date).toLocaleDateString('ar-SA')}</TableCell>
+                    <TableCell className="max-w-sm truncate">{activity.description}</TableCell>
+                    <TableCell>{renderStatusBadge(activity.status)}</TableCell>
+                    <TableCell>
+                      {activity.type === 'حجز' && (
+                        <Link href={`/vendor/bookings/${activity.id}`}>
+                          <Button variant="outline" size="sm">عرض الحجز</Button>
+                        </Link>
+                      )}
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
           </div>
         )}
-      </main>
-
-      {/* التنقل السفلي */}
-</div>
+      </CardContent>
+    </Card>
   );
-}
+};
+
+export default VendorActivityLogPage;

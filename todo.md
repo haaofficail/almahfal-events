@@ -3192,3 +3192,60 @@
 - [x] عرض سنة مجانية + دخول السوق مجاناً
 - [x] عرض +36 خاصية مقسمة على 6 تصنيفات
 - [x] قصص نجاح + إحصائيات + أسئلة شائعة
+
+
+## 🔧 المهام الحالية (07 فبراير 2026 — الجولة الثانية)
+
+### 1. لوحة Feature Flags في الأدمن
+- [ ] صفحة إدارة Feature Flags تفاعلية
+- [ ] تشغيل/إيقاف أي ميزة بنقرة واحدة
+- [ ] إضافة feature flags جديدة
+- [ ] ربط بـ flexibility router الموجود
+
+### 2. ربط إدارة الإضافات في نسق بنظام المرونة
+- [ ] صفحة إدارة الإضافات للمورد
+- [ ] تشغيل/إيقاف الإضافات
+- [ ] تعديل الأسعار
+- [ ] ربط بـ flexibility.getAddonsPricing
+
+### 3. تفعيل نظام الإشعارات الحقيقي
+- [ ] ربط الإشعارات بالحجوزات
+- [ ] ربط الإشعارات بالتحديثات
+- [ ] صفحة الإشعارات للمورد والعميل
+
+
+## 🔥 المهام الحالية (07 فبراير 2026 — الأولويات الأربع)
+
+### 1. إعادة بناء VendorsInfo بتصميم فاخر
+- [ ] تصميم فاخر مع عرض سنة مجانية + دخول السوق مجاناً
+- [ ] عرض +36 خاصية مقسمة على تصنيفات
+- [ ] إحصائيات + قصص نجاح + أسئلة شائعة
+
+### 2. ربط 15 صفحة وهمية في Nasaq بالـ backend
+- [ ] VendorInvoices → invoicePdf.getMyInvoices
+- [ ] VendorActivityLog → adminActivity API
+- [ ] BookingSettings → vendorBooking settings
+- [ ] VendorSubscription → subscriptions.getMySubscription
+- [ ] WorkingHoursSettings → availability APIs
+- [ ] NotificationSettings → vendor notifications
+- [ ] PaymentMethodsSettings → vendor finance
+- [ ] CommissionsSettings → vendor finance
+- [ ] SecuritySettings → auth settings
+- [ ] VendorReports → reports APIs
+- [ ] VendorDailyOps → vendor.getBookings
+- [ ] VendorCustomersEnterprise → vendor.getCustomers
+- [ ] VendorBookingsEnterprise → vendor.getBookings
+- [ ] VendorProjects → project APIs
+- [ ] SystemStats (Admin) → system stats
+
+### 3. إصلاح التصنيفات العربية في السوق
+- [ ] MarketplaceStores: تغيير cat.name → cat.nameAr
+
+### 4. إصلاح popup الإشعارات المزعج
+- [ ] إصلاح NotificationBell ليكون dropdown فقط بدون popup
+
+- [ ] إضافة بصمة نسق احترافية في أسفل كل فاتورة PDF كدعاية راقية
+
+## 🎨 تحسين التصميم حسب معايير نسق (07 فبراير)
+- [ ] فحص معايير تصميم نسق من https://getnasaq.com/nasaq
+- [ ] تطبيق معايير التصميم على الصفحات المعاد كتابتها
