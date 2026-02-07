@@ -829,13 +829,13 @@ export const vendorRouter = router({
           location: services.location,
         },
         customer: {
-          id: user.id,
-          name: user.name,
-          email: user.email,
+          id: users.id,
+          name: users.name,
+          email: users.email,
         },
       }).from(bookings)
         .leftJoin(services, eq(bookings.serviceId, services.id))
-        .leftJoin(user, eq(bookings.userId, user.id))
+        .leftJoin(users, eq(bookings.userId, users.id))
         .where(eq(bookings.id, input.id))
         .limit(1);
 
@@ -868,10 +868,10 @@ export const vendorRouter = router({
         endDate: bookings.endDate,
         status: bookings.status,
         serviceName: services.title,
-        customerName: user.name,
+        customerName: users.name,
       }).from(bookings)
         .leftJoin(services, eq(bookings.serviceId, services.id))
-        .leftJoin(user, eq(bookings.userId, user.id))
+        .leftJoin(users, eq(bookings.userId, users.id))
         .where(and(
           eq(services.facilityId, facility.id),
           gte(bookings.startDate, input.startDate),
