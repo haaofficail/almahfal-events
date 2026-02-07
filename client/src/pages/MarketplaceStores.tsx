@@ -91,9 +91,9 @@ export default function MarketplaceStores() {
   const categoriesList = categories || [];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-white to-purple-50">
+    <div className="min-h-screen bg-background">
       {/* Hero Section */}
-      <div className="bg-gradient-to-r from-purple-600 to-violet-600 text-white py-16">
+      <div className="bg-gradient-to-r from-[var(--souq-primary)] to-[var(--souq-primary-dark)] text-white py-16">
         <div className="container">
           <div className="max-w-3xl mx-auto text-center">
             <div className="flex items-center justify-center gap-3 mb-4">
@@ -111,9 +111,9 @@ export default function MarketplaceStores() {
 
       <div className="container py-8">
         {/* Filters */}
-        <Card className="p-6 mb-8 shadow-lg border-purple-100">
+        <Card className="p-6 mb-8 shadow-lg border-border">
           <div className="flex items-center gap-2 mb-4">
-            <Filter className="w-5 h-5 text-[var(--nasaq-primary)]" />
+            <Filter className="w-5 h-5 text-[var(--souq-primary)]" />
             <h2 className="text-lg font-semibold">البحث والتصفية</h2>
           </div>
 
@@ -191,7 +191,7 @@ export default function MarketplaceStores() {
               size="sm"
               onClick={requestLocation}
               disabled={isLoadingLocation}
-              className={sortByDistance ? "bg-[var(--nasaq-primary)] hover:bg-purple-700" : ""}
+              className={sortByDistance ? "bg-[var(--souq-primary)] hover:bg-[var(--souq-primary-dark)]" : ""}
             >
               <Navigation className="w-4 h-4 ml-2" />
               {isLoadingLocation ? "جاري التحديد..." : sortByDistance ? "مرتب حسب المسافة" : "الأقرب فالأقرب"}
@@ -228,10 +228,10 @@ export default function MarketplaceStores() {
         ) : facilities && facilities.length > 0 ? (
           <>
             <div className="mb-6">
-              <p className="text-gray-600">
-                عرض <span className="font-semibold text-[var(--nasaq-primary)]">{facilities.length}</span> منشأة
+              <p className="text-muted-foreground">
+                عرض <span className="font-semibold text-[var(--souq-primary)]">{facilities.length}</span> منشأة
                 {sortByDistance && userLocation && (
-                  <span className="mr-2 text-[var(--nasaq-primary)]">• مرتبة حسب المسافة</span>
+                  <span className="mr-2 text-[var(--souq-primary)]">• مرتبة حسب المسافة</span>
                 )}
               </p>
             </div>
@@ -239,9 +239,9 @@ export default function MarketplaceStores() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {facilities.map((facility) => (
                 <Link key={facility.id} href={`/souq/store/${facility.id}`}>
-                  <Card className="group hover:shadow-2xl transition-all duration-300 overflow-hidden cursor-pointer border-purple-100 hover:border-purple-300">
+                  <Card className="group hover:shadow-2xl transition-all duration-300 overflow-hidden cursor-pointer border-border hover:border-[var(--souq-primary)]/40">
                     {/* Cover Image */}
-                    <div className="relative aspect-video overflow-hidden bg-gradient-to-br from-purple-100 to-purple-100">
+                    <div className="relative aspect-video overflow-hidden bg-muted">
                       {facility.coverImage ? (
                         <img
                           src={facility.coverImage}
@@ -250,7 +250,7 @@ export default function MarketplaceStores() {
                         />
                       ) : (
                         <div className="w-full h-full flex items-center justify-center">
-                          <Store className="w-16 h-16 text-purple-300" />
+                          <Store className="w-16 h-16 text-muted-foreground/30" />
                         </div>
                       )}
 
@@ -263,7 +263,7 @@ export default function MarketplaceStores() {
                           </Badge>
                         )}
                         {facility.isVerified && (
-                          <Badge className="bg-[var(--nasaq-primary)] text-white shadow-lg">
+                          <Badge className="bg-[var(--souq-primary)] text-white shadow-lg">
                             <CheckCircle2 className="w-3 h-3 ml-1" />
                             موثقة
                           </Badge>
@@ -279,22 +279,22 @@ export default function MarketplaceStores() {
                           <img
                             src={facility.logo}
                             alt={facility.name}
-                            className="w-12 h-12 rounded-lg object-cover border-2 border-purple-100"
+                            className="w-12 h-12 rounded-lg object-cover border-2 border-border"
                           />
                         )}
                         <div className="flex-1 min-w-0">
-                          <h3 className="font-bold text-lg text-gray-900 group-hover:text-[var(--nasaq-primary)] transition-colors truncate">
+                          <h3 className="font-bold text-lg text-foreground group-hover:text-[var(--souq-primary)] transition-colors truncate">
                             {facility.name}
                           </h3>
                           {facility.categoryName && (
-                            <p className="text-sm text-gray-500">{facility.categoryName}</p>
+                            <p className="text-sm text-muted-foreground">{facility.categoryName}</p>
                           )}
                         </div>
                       </div>
 
                       {/* Description */}
                       {facility.shortDescription && (
-                        <p className="text-gray-600 text-sm mb-4 line-clamp-2">
+                        <p className="text-muted-foreground text-sm mb-4 line-clamp-2">
                           {facility.shortDescription}
                         </p>
                       )}
@@ -302,8 +302,8 @@ export default function MarketplaceStores() {
                       {/* Location */}
                       <div className="space-y-2 mb-3">
                         {(facility.city || facility.region) && (
-                          <div className="flex items-center gap-2 text-sm text-gray-500">
-                            <MapPin className="w-4 h-4 text-[var(--nasaq-primary)]" />
+                          <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                            <MapPin className="w-4 h-4 text-[var(--souq-primary)]" />
                             <span>
                               {facility.city}
                               {facility.region && `, ${facility.region}`}
@@ -334,18 +334,18 @@ export default function MarketplaceStores() {
                       </div>
 
                       {/* Rating & Bookings */}
-                      <div className="flex items-center justify-between pt-3 border-t border-gray-100">
+                      <div className="flex items-center justify-between pt-3 border-t border-border">
                         <div className="flex items-center gap-1">
                           <Star className="w-4 h-4 fill-amber-400 text-amber-400" />
-                          <span className="font-semibold text-gray-900">
+                          <span className="font-semibold text-foreground">
                             {facility.rating || "0.00"}
                           </span>
-                          <span className="text-sm text-gray-500">
+                          <span className="text-sm text-muted-foreground">
                             ({facility.totalReviews || 0})
                           </span>
                         </div>
 
-                        <div className="text-sm text-gray-500">
+                        <div className="text-sm text-muted-foreground">
                           {facility.totalBookings || 0} حجز
                         </div>
                       </div>
@@ -357,11 +357,11 @@ export default function MarketplaceStores() {
           </>
         ) : (
           <Card className="p-12 text-center">
-            <Store className="w-16 h-16 text-gray-300 mx-auto mb-4" />
-            <h3 className="text-xl font-semibold text-gray-900 mb-2">
+            <Store className="w-16 h-16 text-muted-foreground/30 mx-auto mb-4" />
+            <h3 className="text-xl font-semibold text-foreground mb-2">
               لا توجد منشآت
             </h3>
-            <p className="text-gray-600">
+            <p className="text-muted-foreground">
               جرب تغيير معايير البحث
             </p>
           </Card>
