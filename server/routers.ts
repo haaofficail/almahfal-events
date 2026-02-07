@@ -85,6 +85,7 @@ import { themeRouter } from "./routers-theme";
 import { nasaqAuthRouter } from "./routers-nasaq-auth";
 import { souqAuthRouter } from "./routers-souq-auth";
 import { inquiriesRouter } from "./routers-inquiries";
+// import { financialRouter } from "./routers-financial"; // Temporarily disabled
 
 // Admin procedure - يتحقق من أن المستخدم مسؤول
 const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
@@ -1035,6 +1036,7 @@ export const appRouter = router({
   
   // Inquiries router (الاستفسارات - للعملاء)
   inquiries: inquiriesRouter,
+  // financial: financialRouter, // Temporarily disabled
 
   // Deposit router (نظام العربون)
   depositSettings: depositSettingsRouter,

@@ -149,6 +149,8 @@ import OtpLogin from "./pages/OtpLogin";
 
 import AdminLogin from "./pages/admin/AdminLogin";
 import AdminThemeSettings from "./pages/admin/AdminThemeSettings";
+import AdminLegalDocuments from "./pages/admin/AdminLegalDocuments";
+import AdminFinancialTransactions from "./pages/admin/AdminFinancialTransactions";
 import ClientLogin from "./pages/auth/ClientLogin";
 import VendorLogin from "./pages/auth/VendorLogin";
 // Moved to new structure
@@ -259,6 +261,8 @@ function Router() {
         <AdminLayout>
           <Switch>
             <Route path="/admin/theme" component={AdminThemeSettings} />
+            <Route path="/admin/legal-documents" component={AdminLegalDocuments} />
+            <Route path="/admin/financial-transactions" component={AdminFinancialTransactions} />
             <Route path="/admin">
               <div className="p-8 text-center text-muted-foreground">لوحة التحكم</div>
             </Route>

@@ -9,7 +9,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 
 export default function NasaqBookingDetails() {
   const params = useParams();
-  const [, navigate] = useRouter();
+  const routerResult = useRouter();
+  const setLocation = routerResult[1];
   const { toast } = useToast();
   const bookingId = parseInt(params.id!);
 
@@ -43,7 +44,7 @@ export default function NasaqBookingDetails() {
           <CardContent className="pt-6 text-center">
             <AlertCircle className="h-12 w-12 text-red-500 mx-auto mb-4" />
             <h2 className="text-xl font-bold mb-2">الحجز غير موجود</h2>
-            <Button onClick={() => navigate("/nasaq/bookings")}>رجوع للحجوزات</Button>
+            <Button onClick={() => setLocation("/nasaq/bookings")}>رجوع للحجوزات</Button>
           </CardContent>
         </Card>
       </div>
@@ -73,7 +74,7 @@ export default function NasaqBookingDetails() {
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-indigo-50 p-6">
       <div className="max-w-6xl mx-auto">
         <div className="mb-8">
-          <Button variant="ghost" onClick={() => navigate("/nasaq/bookings")} className="mb-4">
+          <Button variant="ghost" onClick={() => setLocation("/nasaq/bookings")} className="mb-4">
             <ArrowRight className="ml-2 h-4 w-4" />
             رجوع للحجوزات
           </Button>

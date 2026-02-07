@@ -7,7 +7,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { ChevronLeft, ChevronRight, Filter } from "lucide-react";
 
 export default function NasaqCalendar() {
-  const [, navigate] = useRouter();
+  const routerResult = useRouter();
+  const setLocation = routerResult[1];
   const [currentDate, setCurrentDate] = useState(new Date());
   const [selectedService, setSelectedService] = useState<string>("all");
 
@@ -139,7 +140,7 @@ export default function NasaqCalendar() {
                           </div>
                           <div className="space-y-1">
                             {dayBookings.slice(0, 3).map((booking: any) => (
-                              <button key={booking.id} onClick={() => navigate(`/nasaq/bookings/${booking.id}`)} className={`w-full text-right text-xs p-1.5 rounded border cursor-pointer hover:shadow-md transition-shadow ${getStatusColor(booking.status)}`}>
+                              <button key={booking.id} onClick={() => setLocation(`/nasaq/bookings/${booking.id}`)} className={`w-full text-right text-xs p-1.5 rounded border cursor-pointer hover:shadow-md transition-shadow ${getStatusColor(booking.status)}`}>
                                 <div className="font-medium truncate">{booking.serviceName}</div>
                                 <div className="truncate opacity-75">{booking.customerName}</div>
                               </button>

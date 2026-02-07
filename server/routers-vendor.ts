@@ -723,13 +723,14 @@ export const vendorRouter = router({
         supplierName: facility.name,
         supplierPhone: facility.phone,
         supplierEmail: facility.email || "",
-        pricePerDay: input.pricePerDay,
+        pricePerDay: input.pricePerDay.toString(),
+        pricePerHour: input.pricePerHour?.toString(),
+        deposit: input.deposit?.toString(),
         location: facility.address,
         city: facility.city,
         capacity: input.capacity,
         features: input.features ? JSON.stringify(input.features) : null,
         isAvailable: true,
-        createdAt: new Date(),
       });
       
       const [service] = await db.select().from(services).where(eq(services.facilityId, facility.id)).orderBy(desc(services.id)).limit(1);
@@ -1332,7 +1333,8 @@ export const vendorRouter = router({
       const { calculateDaysRemaining, getDocumentStatus } = await import("./document-expiry");
       
       const db = await getDb();
-      const [facility] = await db.select().from(facilities).where(eq(facilities.vendorId, ctx.user.id)).limit(1);
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "فشل الاتصال بقاعدة البيانات" });
+      const [facility] = await db.select().from(facilities).where(eq(facilities.ownerId, ctx.user.id)).limit(1);
       if (!facility) {
         throw new TRPCError({ code: "NOT_FOUND", message: "لم يتم العثور على المنشأة" });
       }
@@ -1383,7 +1385,8 @@ export const vendorRouter = router({
     }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
-      const [facility] = await db.select().from(facilities).where(eq(facilities.vendorId, ctx.user.id)).limit(1);
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "فشل الاتصال بقاعدة البيانات" });
+      const [facility] = await db.select().from(facilities).where(eq(facilities.ownerId, ctx.user.id)).limit(1);
       if (!facility) {
         throw new TRPCError({ code: "NOT_FOUND", message: "لم يتم العثور على المنشأة" });
       }
@@ -1407,7 +1410,8 @@ export const vendorRouter = router({
       const { reactivateFacility } = await import("./document-expiry");
       
       const db = await getDb();
-      const [facility] = await db.select().from(facilities).where(eq(facilities.vendorId, ctx.user.id)).limit(1);
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "فشل الاتصال بقاعدة البيانات" });
+      const [facility] = await db.select().from(facilities).where(eq(facilities.ownerId, ctx.user.id)).limit(1);
       if (!facility) {
         throw new TRPCError({ code: "NOT_FOUND", message: "لم يتم العثور على المنشأة" });
       }

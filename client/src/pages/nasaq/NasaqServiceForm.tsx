@@ -14,7 +14,8 @@ import { Separator } from "@/components/ui/separator";
 
 export default function NasaqServiceForm() {
   const params = useParams();
-  const [, navigate] = useRouter();
+  const routerResult = useRouter();
+  const setLocation = routerResult[1];
   const { toast } = useToast();
   const isEdit = !!params.id;
   
@@ -63,7 +64,7 @@ export default function NasaqServiceForm() {
         });
       }
       toast({ title: "تم إنشاء الخدمة بنجاح" });
-      navigate("/nasaq/services");
+      setLocation("/nasaq/services");
     },
     onError: (error) => {
       toast({ title: "خطأ في إنشاء الخدمة", description: error.message, variant: "destructive" });
@@ -73,7 +74,7 @@ export default function NasaqServiceForm() {
   const updateMutation = trpc.vendor.updateService.useMutation({
     onSuccess: () => {
       toast({ title: "تم تحديث الخدمة بنجاح" });
-      navigate("/nasaq/services");
+      setLocation("/nasaq/services");
     },
     onError: (error) => {
       toast({ title: "خطأ في تحديث الخدمة", description: error.message, variant: "destructive" });
@@ -562,7 +563,7 @@ export default function NasaqServiceForm() {
           <Button
             type="button"
             variant="outline"
-            onClick={() => navigate("/nasaq/services")}
+            onClick={() => setLocation("/nasaq/services")}
           >
             إلغاء
           </Button>

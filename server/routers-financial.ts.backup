@@ -1,0 +1,317 @@
+import { router, protectedProcedure } from "./_core/trpc";
+import { z } from "zod";
+import { getDb } from "./db";
+import { paymentTransactions, zatcaInvoices, refunds, facilities, users } from "../drizzle/schema";
+import { eq, and, desc } from "drizzle-orm";
+import { TRPCError } from "@trpc/server";
+
+/**
+ * Financial Routers - نظام المعاملات المالية والفواتير
+ * 
+ * يوفر APIs لـ:
+ * - إنشاء معاملات مالية
+ * - توليد فواتير إلكترونية (ZATCA Compliant)
+ * - معالجة المرتجعات
+ * - عرض سجل المعاملات
+ */
+
+export const financialRouter = router({
+  /**
+   * إنشاء معاملة مالية جديدة
+   */
+  createTransaction: protectedProcedure
+    .input(
+      z.object({
+        bookingId: z.number(),
+        facilityId: z.number(),
+        paymentMethod: z.enum(["card", "tabby", "tamara", "cash", "bank_transfer"]),
+        paymentType: z.enum(["deposit", "remaining", "full"]),
+        amount: z.number().positive(),
+        referenceNumber: z.string().optional(),
+        bankName: z.string().optional(),
+        senderName: z.string().optional(),
+        receiptUrl: z.string().optional(),
+        notes: z.string().optional(),
+      })
+    )
+    .mutation(async ({ input, ctx }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
+
+      const VAT_RATE = 0.15; // 15% ضريبة القيمة المضافة
+      const vatAmount = input.amount * VAT_RATE;
+      const totalAmount = input.amount + vatAmount;
+
+      const transactionId = `TXN-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
+      const [transaction] = await db.insert(paymentTransactions).values({
+        transactionId,
+        bookingId: input.bookingId,
+        facilityId: input.facilityId,
+        userId: ctx.user.id,
+        paymentMethod: input.paymentMethod,
+        paymentType: input.paymentType,
+        amount: input.amount.toString(),
+        currency: "SAR",
+        vatAmount: vatAmount.toString(),
+        totalAmount: totalAmount.toString(),
+        status: input.paymentMethod === "cash" || input.paymentMethod === "bank_transfer" ? "pending" : "completed",
+        referenceNumber: input.referenceNumber || `TXN-${Date.now()}`,
+        transactionDate: new Date(),
+        bankName: input.bankName,
+        senderName: input.senderName,
+        receiptUrl: input.receiptUrl,
+        notes: input.notes,
+        ipAddress: ctx.req.ip || "unknown",
+        userAgent: ctx.req.headers["user-agent"] || "unknown",
+      });
+
+      return { success: true, transactionId: transaction.insertId };
+    }),
+
+  /**
+   * توليد فاتورة إلكترونية (ZATCA)
+   */
+  generateInvoice: protectedProcedure
+    .input(
+      z.object({
+        transactionId: z.number(),
+      })
+    )
+    .mutation(async ({ input, ctx }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
+
+      // جلب المعاملة
+      const [transaction] = await db
+        .select()
+        .from(paymentTransactions)
+        .where(eq(paymentTransactions.id, input.transactionId));
+
+      if (!transaction) {
+        throw new TRPCError({ code: "NOT_FOUND", message: "Transaction not found" });
+      }
+
+      // جلب بيانات المنشأة (البائع)
+      const [facility] = await db
+        .select()
+        .from(facilities)
+        .where(eq(facilities.id, transaction.facilityId));
+
+      if (!facility) {
+        throw new TRPCError({ code: "NOT_FOUND", message: "Facility not found" });
+      }
+
+      // جلب بيانات العميل (المشتري)
+      const [buyer] = await db
+        .select()
+        .from(users)
+        .where(eq(users.id, transaction.userId));
+
+      if (!buyer) {
+        throw new TRPCError({ code: "NOT_FOUND", message: "Buyer not found" });
+      }
+
+      // توليد رقم فاتورة فريد
+      const invoiceNumber = `INV-${Date.now()}-${transaction.id}`;
+
+      // بيانات البائع
+      const sellerInfo = {
+        name: facility.name,
+        commercialRegister: facility.commercialRegister || "N/A",
+        taxNumber: facility.taxNumber || "N/A",
+        address: facility.address || "N/A",
+        city: facility.city || "N/A",
+        phone: facility.phone || "N/A",
+        email: facility.email || "N/A",
+      };
+
+      // بيانات المشتري
+      const buyerInfo = {
+        name: buyer.name || "N/A",
+        email: buyer.email || "N/A",
+        phone: buyer.phone || "N/A",
+        address: "N/A", // لا يوجد في users table
+      };
+
+      // بنود الفاتورة
+      const lineItems = [
+        {
+          description: `خدمة من ${facility.name}`,
+          quantity: 1,
+          unitPrice: transaction.amount,
+          total: transaction.amount,
+        },
+      ];
+
+      // توليد QR Code data (حسب متطلبات ZATCA)
+      const qrCodeData = JSON.stringify({
+        sellerName: sellerInfo.name,
+        taxNumber: sellerInfo.taxNumber,
+        invoiceDate: new Date().toISOString(),
+        totalAmount: transaction.totalAmount,
+        vatAmount: transaction.vatAmount,
+      });
+
+      // إنشاء الفاتورة
+      const invoiceUuid = `INV-UUID-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
+      const [invoice] = await db.insert(zatcaInvoices).values({
+        invoiceUuid,
+        paymentTransactionId: transaction.id,
+        bookingId: transaction.bookingId,
+        facilityId: transaction.facilityId,
+        userId: transaction.userId,
+        invoiceNumber,
+        sellerName: sellerInfo.name,
+        sellerCommercialRegister: sellerInfo.commercialRegister,
+        sellerTaxNumber: sellerInfo.taxNumber,
+        sellerAddress: sellerInfo.address,
+        sellerPhone: sellerInfo.phone,
+        sellerEmail: sellerInfo.email,
+        buyerName: buyerInfo.name,
+        buyerPhone: buyerInfo.phone,
+        buyerEmail: buyerInfo.email,
+        buyerAddress: buyerInfo.address,
+        invoiceDate: new Date(),
+        dueDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000), // 30 يوم
+        lineItems: JSON.stringify(lineItems),
+        subtotal: transaction.amount.toString(),
+        vatAmount: transaction.vatAmount.toString(),
+        totalAmount: transaction.totalAmount.toString(),
+        currency: "SAR",
+        qrCodeData,
+        status: "issued",
+      });
+
+      return {
+        success: true,
+        invoiceId: invoice.insertId,
+        invoiceNumber,
+        qrCodeData,
+      };
+    }),
+
+  /**
+   * معالجة مرتجع (Refund)
+   */
+  processRefund: protectedProcedure
+    .input(
+      z.object({
+        transactionId: z.number(),
+        refundAmount: z.number().positive(),
+        refundReason: z.string(),
+      })
+    )
+    .mutation(async ({ input, ctx }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
+
+      // التحقق من صلاحية Admin
+      if (ctx.user.role !== "admin") {
+        throw new TRPCError({ code: "FORBIDDEN", message: "Only admins can process refunds" });
+      }
+
+      // جلب المعاملة الأصلية
+      const [transaction] = await db
+        .select()
+        .from(paymentTransactions)
+        .where(eq(paymentTransactions.id, input.transactionId));
+
+      if (!transaction) {
+        throw new TRPCError({ code: "NOT_FOUND", message: "Transaction not found" });
+      }
+
+      const totalAmountNum = typeof transaction.totalAmount === 'string' ? parseFloat(transaction.totalAmount) : transaction.totalAmount;
+      if (input.refundAmount > totalAmountNum) {
+        throw new TRPCError({ code: "BAD_REQUEST", message: "Refund amount exceeds transaction amount" });
+      }
+
+      const vatAmount = input.refundAmount * 0.15;
+      const totalRefundAmount = input.refundAmount + vatAmount;
+      const refundId = `REF-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
+
+      // إنشاء المرتجع
+      const [refund] = await db.insert(refunds).values({
+        refundId,
+        originalTransactionId: transaction.id,
+        facilityId: transaction.facilityId,
+        userId: transaction.userId,
+        refundAmount: input.refundAmount.toString(),
+        vatAmount: vatAmount.toString(),
+        totalRefundAmount: totalRefundAmount.toString(),
+        refundReason: input.refundReason,
+        requestedBy: ctx.user.id,
+        approvedBy: ctx.user.id,
+        approvedAt: new Date(),
+        status: "approved",
+      });
+
+      // تحديث حالة المعاملة
+      await db
+        .update(paymentTransactions)
+        .set({ status: "refunded" })
+        .where(eq(paymentTransactions.id, transaction.id));
+
+      return { success: true, refundId: refund.insertId };
+    }),
+
+  /**
+   * عرض سجل المعاملات (للمستخدم)
+   */
+  getMyTransactions: protectedProcedure.query(async ({ ctx }) => {
+    const db = await getDb();
+    if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
+
+    const transactions = await db
+      .select()
+      .from(paymentTransactions)
+      .where(eq(paymentTransactions.userId, ctx.user.id))
+      .orderBy(desc(paymentTransactions.createdAt));
+
+    return transactions;
+  }),
+
+  /**
+   * عرض سجل المعاملات (للمورد)
+   */
+  getVendorTransactions: protectedProcedure.query(async ({ ctx }) => {
+    const db = await getDb();
+    if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
+
+    // جلب منشأة المورد
+    const [facility] = await db
+      .select()
+      .from(facilities)
+      .where(eq(facilities.ownerId, ctx.user.id));
+
+    if (!facility) {
+      return [];
+    }
+
+    const transactions = await db
+      .select()
+      .from(paymentTransactions)
+      .where(eq(paymentTransactions.facilityId, facility.id))
+      .orderBy(desc(paymentTransactions.createdAt));
+
+    return transactions;
+  }),
+
+  /**
+   * عرض جميع المعاملات (Admin فقط)
+   */
+  getAllTransactions: protectedProcedure.query(async ({ ctx }) => {
+    const db = await getDb();
+    if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
+
+    if (ctx.user.role !== "admin") {
+      throw new TRPCError({ code: "FORBIDDEN", message: "Admin only" });
+    }
+
+    const transactions = await db
+      .select()
+      .from(paymentTransactions)
+      .orderBy(desc(paymentTransactions.createdAt));
+
+    return transactions;
+  }),
+});

@@ -14,7 +14,7 @@ interface FacilityBadgesProps {
  * - مميز (ذهبي)
  * - تقييم عالي (أخضر)
  */
-export default function FacilityBadges({
+export function FacilityBadges({
   isVerified = false,
   isFeatured = false,
   hasHighRating = false,

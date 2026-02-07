@@ -15,7 +15,7 @@ interface PaymentMethodIconsProps {
  * - الأيقونات الأساسية دائماً ظاهرة: مدى، فيزا، ماستركارد، Apple Pay
  * - الأيقونات المشروطة: تابي، تمارا (تظهر فقط إذا فعّلها المتجر)
  */
-export default function PaymentMethodIcons({
+export function PaymentMethodIcons({
   supportedMethods = {
     mada: true,
     visa: true,
