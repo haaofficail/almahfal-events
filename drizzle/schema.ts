@@ -706,8 +706,20 @@ export const facilities = mysqlTable("facilities", {
   region: varchar("region", { length: 100 }), // المنطقة
   latitude: varchar("latitude", { length: 50 }),
   longitude: varchar("longitude", { length: 50 }),
+  // البيانات القانونية
   commercialRegister: varchar("commercialRegister", { length: 50 }),
+  commercialRegisterFile: varchar("commercialRegisterFile", { length: 500 }), // ملف السجل التجاري
+  activityLicense: varchar("activityLicense", { length: 50 }), // رخصة النشاط
+  activityLicenseFile: varchar("activityLicenseFile", { length: 500 }), // ملف رخصة النشاط
   taxNumber: varchar("taxNumber", { length: 50 }),
+  taxCertificateFile: varchar("taxCertificateFile", { length: 500 }), // ملف شهادة الضريبة
+  ownerIdNumber: varchar("ownerIdNumber", { length: 20 }), // رقم هوية المالك
+  ownerIdFile: varchar("ownerIdFile", { length: 500 }), // صورة هوية المالك
+  // حالة التوثيق القانوني
+  legalVerificationStatus: mysqlEnum("legalVerificationStatus", ["pending", "verified", "rejected"]).default("pending"),
+  verifiedAt: timestamp("verifiedAt"), // تاريخ التوثيق
+  verifiedBy: int("verifiedBy"), // الأدمن الذي وثّق
+  rejectionReason: text("rejectionReason"), // سبب رفض التوثيق
   categoryId: int("categoryId"), // التصنيف الرئيسي للمنشأة
   rating: decimal("rating", { precision: 3, scale: 2 }).default("0.00"), // التقييم العام
   totalReviews: int("totalReviews").default(0), // عدد التقييمات
@@ -5570,3 +5582,75 @@ export const themeSettings = mysqlTable("theme_settings", {
 });
 export type ThemeSetting = typeof themeSettings.$inferSelect;
 export type InsertThemeSetting = typeof themeSettings.$inferInsert;
+
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// نظام الاستفسارات - Inquiries System
+// ═══════════════════════════════════════════════════════════════════════════════
+
+/**
+ * جدول الاستفسارات - استفسارات العملاء عن المنتجات والخدمات
+ */
+export const inquiries = mysqlTable("inquiries", {
+  id: int("id").primaryKey().autoincrement(),
+  serviceId: int("service_id").notNull(), // الخدمة المستفسر عنها
+  userId: int("user_id").notNull(), // العميل
+  vendorId: int("vendor_id").notNull(), // التاجر (صاحب الخدمة)
+  
+  // محتوى الاستفسار
+  question: text("question").notNull(), // السؤال
+  customerName: varchar("customer_name", { length: 100 }), // اسم العميل (اختياري)
+  customerPhone: varchar("customer_phone", { length: 20 }), // رقم العميل (اختياري)
+  customerEmail: varchar("customer_email", { length: 320 }), // بريد العميل (اختياري)
+  
+  // الحالة
+  status: mysqlEnum("status", ["pending", "answered", "closed"]).default("pending").notNull(),
+  isPublic: boolean("is_public").default(false).notNull(), // هل يُنشر في FAQ؟
+  isHelpful: boolean("is_helpful"), // هل كان الرد مفيداً؟ (تقييم العميل)
+  
+  // التوقيتات
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  answeredAt: timestamp("answered_at"),
+  closedAt: timestamp("closed_at"),
+});
+
+export type Inquiry = typeof inquiries.$inferSelect;
+export type InsertInquiry = typeof inquiries.$inferInsert;
+
+/**
+ * جدول ردود الاستفسارات
+ */
+export const inquiryReplies = mysqlTable("inquiry_replies", {
+  id: int("id").primaryKey().autoincrement(),
+  inquiryId: int("inquiry_id").notNull(), // الاستفسار
+  vendorId: int("vendor_id").notNull(), // التاجر (المجيب)
+  
+  // محتوى الرد
+  reply: text("reply").notNull(),
+  isAutoReply: boolean("is_auto_reply").default(false).notNull(), // رد تلقائي؟
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export type InquiryReply = typeof inquiryReplies.$inferSelect;
+export type InsertInquiryReply = typeof inquiryReplies.$inferInsert;
+
+/**
+ * جدول قوالب الردود الجاهزة
+ */
+export const inquiryTemplates = mysqlTable("inquiry_templates", {
+  id: int("id").primaryKey().autoincrement(),
+  vendorId: int("vendor_id").notNull(), // التاجر
+  
+  title: varchar("title", { length: 100 }).notNull(), // عنوان القالب
+  content: text("content").notNull(), // محتوى الرد
+  
+  // الإحصائيات
+  usageCount: int("usage_count").default(0).notNull(), // عدد مرات الاستخدام
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+
+export type InquiryTemplate = typeof inquiryTemplates.$inferSelect;
+export type InsertInquiryTemplate = typeof inquiryTemplates.$inferInsert;

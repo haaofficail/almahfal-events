@@ -4001,3 +4001,140 @@
 - [x] تأكيد ذكي قبل الحجز
 - [x] اقتراح الخيار الأوفر
 
+
+---
+
+## 🛒 **نظام الشراء الشامل في سوق - خطة التطوير**
+
+### المرحلة 1: قاعدة البيانات
+- [ ] جدول products (المنتجات)
+- [ ] جدول product_variants (خيارات المنتج: مقاس، لون)
+- [ ] جدول cart (سلة المشتريات)
+- [ ] جدول cart_items (عناصر السلة)
+- [ ] جدول orders (الطلبات)
+- [ ] جدول order_items (عناصر الطلب)
+- [ ] جدول reviews (التقييمات)
+- [ ] جدول favorites (المفضلة)
+- [ ] جدول coupons (كوبونات الخصم)
+
+### المرحلة 2: Backend Procedures
+- [ ] إدارة المنتجات: createProduct, updateProduct, deleteProduct, getProducts
+- [ ] إدارة السلة: addToCart, updateCartItem, removeFromCart, getCart
+- [ ] إدارة الطلبات: createOrder, getOrders, getOrderDetails, updateOrderStatus
+- [ ] التقييمات: createReview, getReviews
+- [ ] المفضلة: addToFavorites, removeFromFavorites, getFavorites
+- [ ] الكوبونات: validateCoupon, applyCoupon
+
+### المرحلة 3: نسق - إدارة المنتجات
+- [ ] صفحة قائمة المنتجات /nasaq/products
+- [ ] صفحة إضافة/تعديل منتج /nasaq/products/form
+- [ ] إدارة المخزون
+- [ ] إدارة خيارات المنتج (variants)
+- [ ] صفحة الطلبات الواردة /nasaq/orders
+- [ ] تحديث حالة الطلب وإدارة الشحنات
+
+### المرحلة 4: سوق - تجربة التسوق
+- [ ] صفحة المنتجات /souq/products مع بحث وفلترة
+- [ ] صفحة تفاصيل المنتج /souq/products/:id
+- [ ] سلة المشتريات /souq/cart
+- [ ] صفحة الدفع /souq/checkout
+- [ ] صفحة طلباتي /souq/my-orders
+- [ ] صفحة تفاصيل الطلب /souq/orders/:id
+
+### المرحلة 5: المميزات الذكية
+- [ ] نظام التقييمات والمراجعات
+- [ ] المفضلة
+- [ ] المقارنة بين المنتجات
+- [ ] كوبونات الخصم
+- [ ] اقتراحات ذكية
+
+
+---
+
+## 💬 **نظام الاستفسارات الذكي - خطة التطوير**
+
+### المرحلة 1: قاعدة البيانات
+- [ ] جدول inquiries (الاستفسارات)
+  - service_id, user_id, question, status, created_at
+- [ ] جدول inquiry_replies (الردود)
+  - inquiry_id, vendor_id, reply, created_at
+
+### المرحلة 2: Backend Procedures
+- [ ] createInquiry - إنشاء استفسار جديد
+- [ ] getInquiries - جلب استفسارات العميل
+- [ ] getVendorInquiries - جلب استفسارات التاجر
+- [ ] replyToInquiry - الرد على استفسار
+- [ ] getSimilarInquiries - جلب أسئلة مشابهة
+- [ ] markInquiryAsAnswered - تحديد الاستفسار كمجاب
+
+### المرحلة 3: سوق - واجهة العميل
+- [ ] زر "استفسر عن المنتج" في صفحة التفاصيل
+- [ ] نموذج استفسار ذكي
+- [ ] عرض أسئلة مشابهة تلقائياً
+- [ ] صفحة "استفساراتي" /souq/my-inquiries
+- [ ] إشعارات الردود
+
+### المرحلة 4: نسق - واجهة التاجر
+- [ ] صفحة "الاستفسارات الواردة" /nasaq/inquiries
+- [ ] الرد السريع
+- [ ] قوالب ردود جاهزة
+- [ ] إحصائيات الاستفسارات
+- [ ] تحويل استفسار إلى FAQ
+
+### المرحلة 5: الميزات الذكية
+- [ ] رد تلقائي فوري "سنرد خلال ساعة"
+- [ ] تقييم الرد (هل كان مفيداً؟)
+- [ ] نشر الأسئلة المفيدة في FAQ
+- [ ] إشعارات فورية للتاجر
+
+
+---
+
+## ⚖️ **نظام البيانات القانونية والتوثيق - خطة التطوير**
+
+### المرحلة 1: قاعدة البيانات
+- [ ] تحديث جدول facilities بالحقول القانونية
+  - commercial_registration, commercial_registration_file
+  - activity_license, activity_license_file
+  - tax_number, tax_certificate_file
+  - owner_id_number, owner_id_file
+  - legal_verification_status, verified_at, verified_by, rejection_reason
+
+### المرحلة 2: Backend Procedures
+- [ ] uploadLegalDocument - رفع وثيقة قانونية
+- [ ] getLegalDocuments - جلب الوثائق القانونية
+- [ ] submitForVerification - تقديم طلب توثيق
+- [ ] verifyFacility - توثيق منشأة (Admin)
+- [ ] rejectVerification - رفض توثيق مع سبب
+
+### المرحلة 3: نسق - البيانات القانونية
+- [ ] صفحة "البيانات القانونية" /nasaq/legal-documents
+- [ ] رفع الوثائق المطلوبة
+- [ ] عرض حالة التوثيق
+- [ ] إشعار عند الموافقة/الرفض
+
+### المرحلة 4: سوق - شارة الموثق
+- [ ] شارة "موثق ⭐" في بطاقات المنشآت
+- [ ] عرض السجل التجاري والرقم الضريبي
+- [ ] زر "عرض الوثائق" للشفافية
+- [ ] فلترة المنشآت الموثقة
+
+### المرحلة 5: Admin - مراجعة التوثيق
+- [ ] صفحة "طلبات التوثيق" /admin/verification-requests
+- [ ] مراجعة الوثائق
+- [ ] قبول/رفض مع سبب
+- [ ] إشعار للتاجر
+
+
+---
+
+## ✅ **المكتمل - قاعدة البيانات للنظامين**
+
+- [x] جدول inquiries (الاستفسارات)
+- [x] جدول inquiry_replies (الردود)
+- [x] جدول inquiry_templates (قوالب الردود)
+- [x] تحديث جدول facilities بالحقول القانونية
+  - [x] commercialRegisterFile, activityLicense, activityLicenseFile
+  - [x] taxCertificateFile, ownerIdNumber, ownerIdFile
+  - [x] legalVerificationStatus, verifiedAt, verifiedBy, rejectionReason
+
