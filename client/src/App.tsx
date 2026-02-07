@@ -270,6 +270,7 @@ function Router() {
       <Route path="/souq/offers" component={MarketplaceOffers} />
       <Route path="/souq/offer/:id" component={OfferDetails} />
       <Route path="/offer/:id" component={OfferDetail} />
+      <Route path="/souq/marketplace" component={() => { window.location.href = "/souq/stores"; return null; }} />
       <Route path="/souq/stores" component={MarketplaceStores} />
       <Route path="/souq/store/:id" component={MarketplaceStoreProfile} />
       <Route path="/marketplace-info" component={MarketplaceInfo} />

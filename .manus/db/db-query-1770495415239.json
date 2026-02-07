@@ -1,0 +1,9 @@
+{
+  "query": "ALTER TABLE facilities \nADD COLUMN IF NOT EXISTS documentType ENUM('commercial_register', 'freelance_document'),\nADD COLUMN IF NOT EXISTS commercialRegisterExpiryDate DATE,\nADD COLUMN IF NOT EXISTS freelanceDocumentNumber VARCHAR(50),\nADD COLUMN IF NOT EXISTS freelanceDocumentExpiryDate DATE,\nADD COLUMN IF NOT EXISTS isTemporarilyClosed BOOLEAN DEFAULT FALSE,\nADD COLUMN IF NOT EXISTS closureReason TEXT;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute ALTER TABLE facilities \nADD COLUMN IF NOT EXISTS documentType ENUM('commercial_register', 'freelance_document'),\nADD COLUMN IF NOT EXISTS commercialRegisterExpiryDate DATE,\nADD COLUMN IF NOT EXISTS freelanceDocumentNumber VARCHAR(50),\nADD COLUMN IF NOT EXISTS freelanceDocumentExpiryDate DATE,\nADD COLUMN IF NOT EXISTS isTemporarilyClosed BOOLEAN DEFAULT FALSE,\nADD COLUMN IF NOT EXISTS closureReason TEXT;",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 4652
+}

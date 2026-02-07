@@ -1319,4 +1319,112 @@ export const vendorRouter = router({
 
       return { success: true };
     }),
+
+  // ═══════════════════════════════════════════════════════════════════════════
+  // نظام الوثائق الذكي - Document Expiry System
+  // ═══════════════════════════════════════════════════════════════════════════
+
+  /**
+   * الحصول على حالة الوثائق مع العداد التنازلي
+   */
+  getDocumentExpiryStatus: protectedProcedure
+    .query(async ({ ctx }) => {
+      const { calculateDaysRemaining, getDocumentStatus } = await import("./document-expiry");
+      
+      const db = await getDb();
+      const [facility] = await db.select().from(facilities).where(eq(facilities.vendorId, ctx.user.id)).limit(1);
+      if (!facility) {
+        throw new TRPCError({ code: "NOT_FOUND", message: "لم يتم العثور على المنشأة" });
+      }
+
+      // حساب حالة السجل التجاري
+      const commercialRegisterDays = calculateDaysRemaining(facility.commercialRegisterExpiryDate);
+      const commercialRegisterStatus = getDocumentStatus(commercialRegisterDays);
+
+      // حساب حالة وثيقة العمل الحر
+      const freelanceDays = calculateDaysRemaining(facility.freelanceDocumentExpiryDate);
+      const freelanceStatus = getDocumentStatus(freelanceDays);
+
+      return {
+        facility: {
+          id: facility.id,
+          name: facility.name,
+          documentType: facility.documentType,
+          isTemporarilyClosed: facility.isTemporarilyClosed,
+          closureReason: facility.closureReason,
+        },
+        commercialRegister: {
+          expiryDate: facility.commercialRegisterExpiryDate,
+          daysRemaining: commercialRegisterDays,
+          status: commercialRegisterStatus.status,
+          color: commercialRegisterStatus.color,
+          message: commercialRegisterStatus.message,
+        },
+        freelanceDocument: {
+          number: facility.freelanceDocumentNumber,
+          expiryDate: facility.freelanceDocumentExpiryDate,
+          daysRemaining: freelanceDays,
+          status: freelanceStatus.status,
+          color: freelanceStatus.color,
+          message: freelanceStatus.message,
+        },
+      };
+    }),
+
+  /**
+   * تحديث تاريخ انتهاء الوثائق
+   */
+  updateDocumentExpiry: protectedProcedure
+    .input(z.object({
+      documentType: z.enum(["commercial_register", "freelance_document"]),
+      commercialRegisterExpiryDate: z.string().optional(),
+      freelanceDocumentNumber: z.string().optional(),
+      freelanceDocumentExpiryDate: z.string().optional(),
+    }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      const [facility] = await db.select().from(facilities).where(eq(facilities.vendorId, ctx.user.id)).limit(1);
+      if (!facility) {
+        throw new TRPCError({ code: "NOT_FOUND", message: "لم يتم العثور على المنشأة" });
+      }
+
+      await db.update(facilities).set({
+        documentType: input.documentType,
+        commercialRegisterExpiryDate: input.commercialRegisterExpiryDate ? new Date(input.commercialRegisterExpiryDate) : undefined,
+        freelanceDocumentNumber: input.freelanceDocumentNumber,
+        freelanceDocumentExpiryDate: input.freelanceDocumentExpiryDate ? new Date(input.freelanceDocumentExpiryDate) : undefined,
+        updatedAt: new Date(),
+      }).where(eq(facilities.id, facility.id));
+
+      return { success: true, message: "تم تحديث تواريخ الوثائق بنجاح" };
+    }),
+
+  /**
+   * طلب إعادة تفعيل بعد تجديد الوثائق
+   */
+  requestReactivation: protectedProcedure
+    .mutation(async ({ ctx }) => {
+      const { reactivateFacility } = await import("./document-expiry");
+      
+      const db = await getDb();
+      const [facility] = await db.select().from(facilities).where(eq(facilities.vendorId, ctx.user.id)).limit(1);
+      if (!facility) {
+        throw new TRPCError({ code: "NOT_FOUND", message: "لم يتم العثور على المنشأة" });
+      }
+
+      if (!facility.isTemporarilyClosed) {
+        throw new TRPCError({ code: "BAD_REQUEST", message: "المنشأة غير مغلقة" });
+      }
+
+      const success = await reactivateFacility(facility.id);
+      
+      if (!success) {
+        throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "فشل إعادة التفعيل" });
+      }
+
+      return { 
+        success: true, 
+        message: "تم إرسال طلب إعادة التفعيل. سيتم مراجعة الوثائق من قبل الإدارة." 
+      };
+    }),
 });

@@ -714,12 +714,19 @@ export const facilities = mysqlTable("facilities", {
   taxNumber: varchar("taxNumber", { length: 50 }),
   taxCertificateFile: varchar("taxCertificateFile", { length: 500 }), // ملف شهادة الضريبة
   ownerIdNumber: varchar("ownerIdNumber", { length: 20 }), // رقم هوية المالك
-  ownerIdFile: varchar("ownerIdFile", { length: 500 }), // صورة هوية المالك
-  // حالة التوثيق القانوني
+  ownerIdFile: varchar("ownerIdFile", { length: 500 }), // صورة هوية الما  // حالة التوثيق القانوني
   legalVerificationStatus: mysqlEnum("legalVerificationStatus", ["pending", "verified", "rejected"]).default("pending"),
   verifiedAt: timestamp("verifiedAt"), // تاريخ التوثيق
   verifiedBy: int("verifiedBy"), // الأدمن الذي وثّق
-  rejectionReason: text("rejectionReason"), // سبب رفض التوثيق
+  rejectionReason: text("rejectionReason"), // سبب الرفض (إن وجد)
+  
+  // نظام الوثائق الذكي مع العداد التنازلي
+  documentType: mysqlEnum("documentType", ["commercial_register", "freelance_document"]), // نوع الوثيقة
+  commercialRegisterExpiryDate: date("commercialRegisterExpiryDate"), // تاريخ انتهاء السجل التجاري
+  freelanceDocumentNumber: varchar("freelanceDocumentNumber", { length: 50 }), // رقم وثيقة العمل الحر
+  freelanceDocumentExpiryDate: date("freelanceDocumentExpiryDate"), // تاريخ انتهاء وثيقة العمل الحر
+  isTemporarilyClosed: boolean("isTemporarilyClosed").default(false), // إغلاق مؤقت بسبب انتهاء الوثائق
+  closureReason: text("closureReason"), // سبب الإغلاق
   categoryId: int("categoryId"), // التصنيف الرئيسي للمنشأة
   rating: decimal("rating", { precision: 3, scale: 2 }).default("0.00"), // التقييم العام
   totalReviews: int("totalReviews").default(0), // عدد التقييمات
