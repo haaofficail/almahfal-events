@@ -715,7 +715,9 @@ export const vendorRouter = router({
       const [facility] = await db.select().from(facilities).where(eq(facilities.ownerId, ctx.user.id)).limit(1);
       if (!facility) throw new TRPCError({ code: "NOT_FOUND", message: "لم يتم العثور على المنشأة" });
 
-      await db.insert(services).values({
+      // Define typed payload explicitly
+      type ServiceInsert = typeof services.$inferInsert;
+      const payload: ServiceInsert = {
         facilityId: facility.id,
         categoryId: input.categoryId,
         title: input.title,
@@ -731,7 +733,9 @@ export const vendorRouter = router({
         capacity: input.capacity,
         features: input.features ? JSON.stringify(input.features) : null,
         isAvailable: true,
-      });
+      };
+
+      await db.insert(services).values(payload);
       
       const [service] = await db.select().from(services).where(eq(services.facilityId, facility.id)).orderBy(desc(services.id)).limit(1);
       

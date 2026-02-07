@@ -4271,8 +4271,7 @@
 - [ ] إرسال إشعار للمورد بعد المراجعة
 
 ### 5. إصلاح أخطاء TypeScript ⚠️
-**السبب:** حل مشاكل services table في routers-vendor.ts
-- [ ] إصلاح خطأ facilityId في services
+**السبب:** حل مشاكل services table في routers-vendor.ts- [x] إصلاح facilityId في createService ✅
 - [ ] إصلاح خطأ isActive في services
 - [ ] إصلاح خطأ returning() method
 - [ ] التأكد من عدم وجود أخطاء TypeScript
