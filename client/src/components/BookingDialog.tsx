@@ -200,7 +200,7 @@ export function BookingDialog({
                     <DollarSign className="h-5 w-5" />
                     الإجمالي:
                   </span>
-                  <span className="text-2xl font-bold text-purple-600">
+                  <span className="text-2xl font-bold text-[var(--nasaq-primary)]">
                     {totalPrice.toLocaleString("ar-SA")} ريال
                   </span>
                 </div>

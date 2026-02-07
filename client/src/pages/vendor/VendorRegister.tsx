@@ -21,9 +21,9 @@ import { useToast } from "@/contexts/ToastContext";
 
 // ألوان نسق الرسمية
 const NASAQ_COLORS = {
-  violet: "oklch(0.52 0.18 240)",
-  indigo: "oklch(0.48 0.18 240)",
-  gradient: "linear-gradient(to left, oklch(0.52 0.18 240), oklch(0.48 0.18 240))",
+  violet: "var(--nasaq-primary)",
+  indigo: "var(--nasaq-primary-dark)",
+  gradient: "linear-gradient(to left, var(--nasaq-primary), var(--nasaq-primary-dark))",
 };
 
 export default function VendorRegister() {
@@ -73,7 +73,7 @@ export default function VendorRegister() {
     <div 
       className="min-h-screen flex items-center justify-center p-4"
       style={{
-        background: 'linear-gradient(135deg, #FAF5FF 0%, #EEF2FF 50%, #FAFAF9 100%)'
+        background: 'var(--nasaq-gradient-soft)'
       }}
       dir="rtl"
     >
@@ -104,7 +104,7 @@ export default function VendorRegister() {
               >
                 نَسق
               </span>
-              <p className="text-sm text-[#78716C] mt-1">نظام إدارة الأعمال</p>
+              <p className="text-sm text-muted-foreground mt-1">نظام إدارة الأعمال</p>
             </div>
           </Link>
           <h1 
@@ -117,7 +117,7 @@ export default function VendorRegister() {
           >
             إنشاء حساب جديد
           </h1>
-          <p className="text-[#78716C] mt-1">انضم لأكثر من 500 مقدم خدمة</p>
+          <p className="text-muted-foreground mt-1">انضم لأكثر من 500 مقدم خدمة</p>
         </div>
 
         <Card 
@@ -127,10 +127,10 @@ export default function VendorRegister() {
           }}
         >
           <CardHeader className="text-center pb-2 pt-6">
-            <CardTitle className="text-xl text-[#1C1917]">
+            <CardTitle className="text-xl text-foreground">
               بيانات الحساب
             </CardTitle>
-            <CardDescription className="text-[#78716C]">
+            <CardDescription className="text-muted-foreground">
               أدخل بياناتك لإنشاء حساب مقدم خدمة
             </CardDescription>
           </CardHeader>
@@ -138,61 +138,61 @@ export default function VendorRegister() {
           <CardContent className="space-y-4 pb-6">
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="name" className="text-[#44403C]">الاسم الكامل *</Label>
+                <Label htmlFor="name" className="text-foreground">الاسم الكامل *</Label>
                 <div className="relative">
-                  <User className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#A8A29E]" />
+                  <User className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                   <Input
                     id="name"
                     placeholder="أدخل اسمك"
                     value={formData.name}
                     onChange={(e) => setFormData({...formData, name: e.target.value})}
-                    className="pr-10 h-12 rounded-xl border-[#E7E5E4] focus:border-[oklch(0.52 0.18 240)] focus:ring-[oklch(0.52 0.18 240)]/20"
+                    className="pr-10 h-12 rounded-xl border-border focus:border-[var(--nasaq-primary)] focus:ring-[var(--nasaq-primary)]/20"
                   />
                 </div>
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="phone" className="text-[#44403C]">رقم الجوال *</Label>
+                <Label htmlFor="phone" className="text-foreground">رقم الجوال *</Label>
                 <div className="relative">
-                  <Phone className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#A8A29E]" />
+                  <Phone className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                   <Input
                     id="phone"
                     type="tel"
                     placeholder="05xxxxxxxx"
                     value={formData.phone}
                     onChange={(e) => setFormData({...formData, phone: e.target.value})}
-                    className="pr-10 text-left h-12 rounded-xl border-[#E7E5E4] focus:border-[oklch(0.52 0.18 240)] focus:ring-[oklch(0.52 0.18 240)]/20"
+                    className="pr-10 text-left h-12 rounded-xl border-border focus:border-[var(--nasaq-primary)] focus:ring-[var(--nasaq-primary)]/20"
                     dir="ltr"
                   />
                 </div>
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="password" className="text-[#44403C]">كلمة المرور *</Label>
+                <Label htmlFor="password" className="text-foreground">كلمة المرور *</Label>
                 <div className="relative">
-                  <KeyRound className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#A8A29E]" />
+                  <KeyRound className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                   <Input
                     id="password"
                     type="password"
                     placeholder="6 أحرف على الأقل"
                     value={formData.password}
                     onChange={(e) => setFormData({...formData, password: e.target.value})}
-                    className="pr-10 h-12 rounded-xl border-[#E7E5E4] focus:border-[oklch(0.52 0.18 240)] focus:ring-[oklch(0.52 0.18 240)]/20"
+                    className="pr-10 h-12 rounded-xl border-border focus:border-[var(--nasaq-primary)] focus:ring-[var(--nasaq-primary)]/20"
                   />
                 </div>
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="confirmPassword" className="text-[#44403C]">تأكيد كلمة المرور *</Label>
+                <Label htmlFor="confirmPassword" className="text-foreground">تأكيد كلمة المرور *</Label>
                 <div className="relative">
-                  <KeyRound className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#A8A29E]" />
+                  <KeyRound className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                   <Input
                     id="confirmPassword"
                     type="password"
                     placeholder="أعد إدخال كلمة المرور"
                     value={formData.confirmPassword}
                     onChange={(e) => setFormData({...formData, confirmPassword: e.target.value})}
-                    className="pr-10 h-12 rounded-xl border-[#E7E5E4] focus:border-[oklch(0.52 0.18 240)] focus:ring-[oklch(0.52 0.18 240)]/20"
+                    className="pr-10 h-12 rounded-xl border-border focus:border-[var(--nasaq-primary)] focus:ring-[var(--nasaq-primary)]/20"
                   />
                 </div>
               </div>
@@ -218,13 +218,13 @@ export default function VendorRegister() {
 
         {/* Footer Links */}
         <div className="text-center mt-6 space-y-3">
-          <p className="text-sm text-[#78716C]">
+          <p className="text-sm text-muted-foreground">
             لديك حساب بالفعل؟{' '}
             <Link href="/vendor/login" className="font-medium" style={{ color: NASAQ_COLORS.violet }}>
               سجل دخولك
             </Link>
           </p>
-          <p className="text-xs text-[#A8A29E]">
+          <p className="text-xs text-muted-foreground">
             هل أنت عميل؟{' '}
             <Link href="/mahfal/login" className="font-medium" style={{ color: NASAQ_COLORS.violet }}>
               بوابة محفل للعملاء

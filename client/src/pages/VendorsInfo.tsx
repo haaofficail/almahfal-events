@@ -32,7 +32,7 @@ export default function VendorsInfo() {
           {/* Logo + Back Button */}
           <div className="flex items-center justify-between mb-12">
             <Link href="/">
-              <img src="/nasaq-logo.png" alt="نسق" className="h-16 w-auto" />
+              <img src="https://files.manuscdn.com/user_upload_by_module/session_file/116034946/hHLDikuLyAztVMhv.png" alt="نسق" className="h-16 w-auto" />
             </Link>
             <Link href="/">
               <Button 

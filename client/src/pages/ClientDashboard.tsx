@@ -138,9 +138,9 @@ export default function ClientDashboard() {
                 { icon: DollarSign, label: "الميزانية", color: "text-green-600", bg: "bg-green-50", path: `/mahfal/events/${(upcomingEvents[0] || events[0])?.id}/budget` },
                 { icon: Clock, label: "الجدول", color: "text-amber-600", bg: "bg-amber-50", path: `/mahfal/events/${(upcomingEvents[0] || events[0])?.id}/timeline` },
                 { icon: ListChecks, label: "المهام", color: "text-[var(--mahfal-primary)]", bg: "bg-[var(--mahfal-primary)]/5", path: `/mahfal/events/${(upcomingEvents[0] || events[0])?.id}/tasks` },
-                { icon: Store, label: "الموردين", color: "text-indigo-600", bg: "bg-indigo-50", path: `/mahfal/events/${(upcomingEvents[0] || events[0])?.id}/vendors` },
+                { icon: Store, label: "الموردين", color: "text-[var(--nasaq-primary)]", bg: "bg-indigo-50", path: `/mahfal/events/${(upcomingEvents[0] || events[0])?.id}/vendors` },
                 { icon: ClipboardList, label: "مهامي", color: "text-teal-600", bg: "bg-teal-50", path: '/mahfal/my-tasks' },
-                { icon: Users, label: "فريق التنظيم", color: "text-violet-600", bg: "bg-violet-50", path: `/mahfal/events/${(upcomingEvents[0] || events[0])?.id}/members` },
+                { icon: Users, label: "فريق التنظيم", color: "text-[var(--nasaq-primary)]", bg: "bg-violet-50", path: `/mahfal/events/${(upcomingEvents[0] || events[0])?.id}/members` },
               ].map((item, i) => (
                 <button key={i} onClick={() => navigate(item.path)} className="bg-card rounded-xl p-3 border border-border hover:border-[var(--mahfal-primary)]/20 hover:shadow-sm transition-all group text-center">
                   <div className={`w-9 h-9 rounded-lg ${item.bg} flex items-center justify-center mx-auto mb-1.5 group-hover:scale-105 transition-transform`}>

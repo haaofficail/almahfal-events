@@ -288,7 +288,7 @@ export default function EventTasks() {
                               <div>
                                 <span className="text-sm font-medium">{a.assigneeName || `مستخدم #${a.assignedToUserId}`}</span>
                                 {a.isPartial && (
-                                  <span className="text-xs text-indigo-600 mr-2">
+                                  <span className="text-xs text-[var(--nasaq-primary)] mr-2">
                                     <Percent className="w-3 h-3 inline" /> جزئي {a.partialPercentage}%
                                     {a.partialDescription && ` - ${a.partialDescription}`}
                                   </span>

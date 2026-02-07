@@ -36,7 +36,7 @@ export function MahfalHeader() {
               }}
             >
               <img 
-                src="/mahfal-logo.png" 
+                src="https://files.manuscdn.com/user_upload_by_module/session_file/116034946/CYdhyISqtMSpqjkS.png" 
                 alt="محفل" 
                 className="h-10 w-auto"
               />

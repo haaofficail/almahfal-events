@@ -43,7 +43,7 @@ export default function CommissionsSettings() {
           <div className="flex items-center gap-3">
             <Link href="/nasaq/dashboard">
               <button className="p-2 hover:bg-purple-50 rounded-xl transition-colors">
-                <ArrowRight className="w-5 h-5 text-purple-600" />
+                <ArrowRight className="w-5 h-5 text-[var(--nasaq-primary)]" />
               </button>
             </Link>
             <div>
@@ -60,7 +60,7 @@ export default function CommissionsSettings() {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 bg-purple-600 rounded-xl flex items-center justify-center">
+                <div className="w-12 h-12 bg-[var(--nasaq-primary)] rounded-xl flex items-center justify-center">
                   <TrendingUp className="w-6 h-6 text-white" />
                 </div>
                 <div>
@@ -69,7 +69,7 @@ export default function CommissionsSettings() {
                 </div>
               </div>
               <Link href="/vendor/subscription">
-                <button className="px-4 py-2 bg-purple-600 text-white rounded-xl text-sm font-medium hover:bg-purple-700 transition-colors">
+                <button className="px-4 py-2 bg-[var(--nasaq-primary)] text-white rounded-xl text-sm font-medium hover:bg-purple-700 transition-colors">
                   ترقية الباقة
                 </button>
               </Link>
@@ -80,7 +80,7 @@ export default function CommissionsSettings() {
         {/* Commission Rates */}
         <div className="grid gap-4">
           <h2 className="text-lg font-semibold text-gray-900 flex items-center gap-2">
-            <Percent className="w-5 h-5 text-purple-600" />
+            <Percent className="w-5 h-5 text-[var(--nasaq-primary)]" />
             نسب العمولة
           </h2>
 
@@ -106,7 +106,7 @@ export default function CommissionsSettings() {
                 <h3 className="font-semibold text-gray-900 mb-1">عمولة الحجوزات</h3>
                 <p className="text-sm text-gray-500 mb-3">تُخصم عند إتمام كل حجز</p>
                 <div className="flex items-baseline gap-1">
-                  <span className="text-3xl font-bold text-purple-600">{rates.bookingCommission}</span>
+                  <span className="text-3xl font-bold text-[var(--nasaq-primary)]">{rates.bookingCommission}</span>
                   <span className="text-lg text-gray-500">%</span>
                 </div>
               </CardContent>
@@ -144,7 +144,7 @@ export default function CommissionsSettings() {
         {/* Processing Fees */}
         <div className="grid gap-4">
           <h2 className="text-lg font-semibold text-gray-900 flex items-center gap-2">
-            <CreditCard className="w-5 h-5 text-purple-600" />
+            <CreditCard className="w-5 h-5 text-[var(--nasaq-primary)]" />
             رسوم المعالجة
           </h2>
 
@@ -209,7 +209,7 @@ export default function CommissionsSettings() {
                   <tr className="border-b border-gray-200">
                     <th className="text-right py-3 px-2 font-medium text-gray-600">الميزة</th>
                     <th className="text-center py-3 px-2 font-medium text-gray-600">المبتدئ</th>
-                    <th className="text-center py-3 px-2 font-medium text-purple-600 bg-purple-50 rounded-t-lg">الاحترافي</th>
+                    <th className="text-center py-3 px-2 font-medium text-[var(--nasaq-primary)] bg-purple-50 rounded-t-lg">الاحترافي</th>
                     <th className="text-center py-3 px-2 font-medium text-gray-600">المؤسسي</th>
                   </tr>
                 </thead>

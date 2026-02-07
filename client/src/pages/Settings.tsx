@@ -23,7 +23,7 @@ function SettingItem({ icon: Icon, title, description, onClick, hasArrow = true,
         <Icon className={`w-6 h-6 ${danger ? 'text-red-500' : 'text-[var(--mahfal-primary)]'}`} />
       </div>
       <div className="flex-1 text-right">
-        <p className={`font-medium ${danger ? 'text-red-600' : 'text-[#1A1A1A]'}`}>{title}</p>
+        <p className={`font-medium ${danger ? 'text-red-600' : 'text-foreground'}`}>{title}</p>
         {description && <p className="text-sm text-gray-500">{description}</p>}
       </div>
       {hasArrow && <ChevronLeft className={`w-5 h-5 ${danger ? 'text-red-400' : 'text-gray-400'}`} />}
@@ -39,7 +39,7 @@ function SettingToggle({ icon: Icon, title, description, checked, onChange, disa
         <Icon className="w-6 h-6 text-[var(--mahfal-primary)]" />
       </div>
       <div className="flex-1 text-right">
-        <p className="font-medium text-[#1A1A1A]">{title}</p>
+        <p className="font-medium text-foreground">{title}</p>
         {description && <p className="text-sm text-gray-500">{description}</p>}
       </div>
       <Switch checked={checked} onCheckedChange={onChange} disabled={disabled} />
@@ -80,7 +80,7 @@ export default function Settings() {
   // التحقق من تسجيل الدخول
   if (authLoading) {
     return (
-      <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center" dir="rtl">
+      <div className="min-h-screen bg-background flex items-center justify-center" dir="rtl">
         <Loader2 className="w-8 h-8 animate-spin text-[var(--mahfal-primary)]" />
       </div>
     );
@@ -88,11 +88,11 @@ export default function Settings() {
 
   if (!user) {
     return (
-      <div className="min-h-screen bg-[#FAFAFA] flex flex-col items-center justify-center p-6" dir="rtl">
+      <div className="min-h-screen bg-background flex flex-col items-center justify-center p-6" dir="rtl">
         <div className="w-20 h-20 rounded-full bg-[var(--mahfal-primary)]/10 flex items-center justify-center mb-6">
           <SettingsIcon className="w-10 h-10 text-[var(--mahfal-primary)]" />
         </div>
-        <h1 className="text-2xl font-bold text-[#1A1A1A] mb-2">الإعدادات</h1>
+        <h1 className="text-2xl font-bold text-foreground mb-2">الإعدادات</h1>
         <p className="text-gray-500 text-center mb-6">يرجى تسجيل الدخول للوصول إلى الإعدادات</p>
         <Link href="/auth/login">
           <Button className="bg-[var(--mahfal-primary)] hover:bg-[#6B102B] text-white rounded-xl px-8">
@@ -106,14 +106,14 @@ export default function Settings() {
   // قسم إعدادات الإشعارات
   if (activeSection === 'notifications') {
     return (
-      <div className="min-h-screen bg-[#FAFAFA] pb-24" dir="rtl">
+      <div className="min-h-screen bg-background pb-24" dir="rtl">
         <header className="bg-white sticky top-0 z-40 shadow-sm">
           <div className="px-5 py-4">
             <div className="flex items-center gap-3">
               <button onClick={() => setActiveSection(null)} className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center">
                 <ArrowLeft className="w-5 h-5 text-gray-600 rotate-180" />
               </button>
-              <h1 className="text-xl font-bold text-[#1A1A1A]">إعدادات الإشعارات</h1>
+              <h1 className="text-xl font-bold text-foreground">إعدادات الإشعارات</h1>
             </div>
           </div>
         </header>
@@ -126,7 +126,7 @@ export default function Settings() {
           ) : (
             <>
               <div className="bg-white rounded-xl p-4 shadow-sm">
-                <h3 className="font-bold text-[#1A1A1A] mb-4">إشعارات الحجوزات</h3>
+                <h3 className="font-bold text-foreground mb-4">إشعارات الحجوزات</h3>
                 <div className="space-y-4">
                   <SettingToggle
                     icon={Bell}
@@ -153,7 +153,7 @@ export default function Settings() {
               </div>
 
               <div className="bg-white rounded-xl p-4 shadow-sm">
-                <h3 className="font-bold text-[#1A1A1A] mb-4">أنواع الإشعارات</h3>
+                <h3 className="font-bold text-foreground mb-4">أنواع الإشعارات</h3>
                 <div className="space-y-4">
                   <SettingToggle
                     icon={CreditCard}
@@ -181,21 +181,21 @@ export default function Settings() {
   // قسم الخصوصية والأمان
   if (activeSection === 'privacy') {
     return (
-      <div className="min-h-screen bg-[#FAFAFA] pb-24" dir="rtl">
+      <div className="min-h-screen bg-background pb-24" dir="rtl">
         <header className="bg-white sticky top-0 z-40 shadow-sm">
           <div className="px-5 py-4">
             <div className="flex items-center gap-3">
               <button onClick={() => setActiveSection(null)} className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center">
                 <ArrowLeft className="w-5 h-5 text-gray-600 rotate-180" />
               </button>
-              <h1 className="text-xl font-bold text-[#1A1A1A]">الخصوصية والأمان</h1>
+              <h1 className="text-xl font-bold text-foreground">الخصوصية والأمان</h1>
             </div>
           </div>
         </header>
 
         <main className="px-5 py-6 space-y-4">
           <div className="bg-white rounded-xl p-4 shadow-sm">
-            <h3 className="font-bold text-[#1A1A1A] mb-4">إعدادات الأمان</h3>
+            <h3 className="font-bold text-foreground mb-4">إعدادات الأمان</h3>
             <div className="space-y-3">
               <SettingItem
                 icon={Lock}
@@ -213,7 +213,7 @@ export default function Settings() {
           </div>
 
           <div className="bg-white rounded-xl p-4 shadow-sm">
-            <h3 className="font-bold text-[#1A1A1A] mb-4">الخصوصية</h3>
+            <h3 className="font-bold text-foreground mb-4">الخصوصية</h3>
             <div className="space-y-3">
               <Link href="/privacy">
                 <SettingItem
@@ -238,14 +238,14 @@ export default function Settings() {
 
   // الصفحة الرئيسية للإعدادات
   return (
-    <div className="min-h-screen bg-[#FAFAFA] pb-24" dir="rtl">
+    <div className="min-h-screen bg-background pb-24" dir="rtl">
       <header className="bg-white sticky top-0 z-40 shadow-sm">
         <div className="px-5 py-4">
           <div className="flex items-center gap-3">
             <button onClick={() => window.history.back()} className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center">
               <ArrowLeft className="w-5 h-5 text-gray-600 rotate-180" />
             </button>
-            <h1 className="text-xl font-bold text-[#1A1A1A]">الإعدادات</h1>
+            <h1 className="text-xl font-bold text-foreground">الإعدادات</h1>
           </div>
         </div>
       </header>
@@ -258,7 +258,7 @@ export default function Settings() {
               <User className="w-8 h-8 text-[var(--mahfal-primary)]" />
             </div>
             <div className="flex-1">
-              <h2 className="text-lg font-bold text-[#1A1A1A]">{user.name || 'مستخدم'}</h2>
+              <h2 className="text-lg font-bold text-foreground">{user.name || 'مستخدم'}</h2>
               <p className="text-sm text-gray-500">{user.phone || user.email || 'لا يوجد بيانات'}</p>
             </div>
             <Link href="/customer/profile">

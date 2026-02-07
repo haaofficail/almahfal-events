@@ -45,8 +45,8 @@ export default function NotFound() {
       dir="rtl"
       style={{
         background: isNasaqSection 
-          ? 'linear-gradient(135deg, #FAF5FF 0%, #EEF2FF 50%, #FAFAF9 100%)'
-          : '#FAFAFA'
+          ? 'var(--nasaq-gradient-soft)'
+          : "var(--background)"
       }}
     >
       {/* الشعار */}
@@ -82,7 +82,7 @@ export default function NotFound() {
       </h1>
 
       {/* العنوان */}
-      <h2 className="text-xl font-semibold text-[#1A1A1A] mb-4">
+      <h2 className="text-xl font-semibold text-foreground mb-4">
         الصفحة غير موجودة
       </h2>
 

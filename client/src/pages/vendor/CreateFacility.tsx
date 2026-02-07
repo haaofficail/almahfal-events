@@ -32,12 +32,6 @@ import {
 } from "lucide-react";
 
 // ألوان نسق الرسمية
-const nasaqColors = {
-  primary: "var(--souq-primary)",
-  primaryLight: "var(--souq-primary-light)",
-  primaryDark: "var(--souq-primary-dark)",
-};
-
 export default function CreateFacility() {
   const [, navigate] = useLocation();
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -102,7 +96,7 @@ export default function CreateFacility() {
   if (limitsLoading) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <Loader2 className="h-8 w-8 animate-spin text-purple-600" />
+        <Loader2 className="h-8 w-8 animate-spin text-[var(--nasaq-primary)]" />
       </div>
     );
   }
@@ -112,7 +106,7 @@ export default function CreateFacility() {
       {/* Header */}
       <div 
         className="py-8 px-4"
-        style={{ background: `linear-gradient(135deg, ${nasaqColors.primary} 0%, ${nasaqColors.primaryDark} 100%)` }}
+        style={{ background: `linear-gradient(135deg, ${"var(--nasaq-primary)"} 0%, ${"var(--nasaq-primary-dark)"} 100%)` }}
       >
         <div className="container max-w-4xl mx-auto">
           <Button 
@@ -136,7 +130,7 @@ export default function CreateFacility() {
         <Card className="mb-6 border-purple-200 bg-purple-50/50">
           <CardHeader className="pb-3">
             <CardTitle className="text-lg flex items-center gap-2">
-              <Crown className="h-5 w-5 text-purple-600" />
+              <Crown className="h-5 w-5 text-[var(--nasaq-primary)]" />
               حدود باقتك الحالية
             </CardTitle>
           </CardHeader>
@@ -265,7 +259,7 @@ export default function CreateFacility() {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <Building2 className="h-5 w-5 text-purple-600" />
+                <Building2 className="h-5 w-5 text-[var(--nasaq-primary)]" />
                 بيانات المنشأة
               </CardTitle>
               <CardDescription>أدخل المعلومات الأساسية للمنشأة</CardDescription>
@@ -422,7 +416,7 @@ export default function CreateFacility() {
                 <Button 
                   type="submit"
                   disabled={!canCreate || isSubmitting}
-                  style={{ backgroundColor: nasaqColors.primary }}
+                  style={{ backgroundColor: "var(--nasaq-primary)" }}
                   className="hover:opacity-90"
                 >
                   {isSubmitting ? (

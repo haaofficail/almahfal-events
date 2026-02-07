@@ -41,8 +41,8 @@ export default function AboutUs() {
           <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
             <Card className="p-8 border-2 border-purple-100 hover:border-purple-300 transition-all">
               <div className="flex items-center gap-4 mb-4">
-                <div className="p-3 bg-purple-100 rounded-xl">
-                  <Target className="h-8 w-8 text-purple-600" />
+                <div className="p-3 bg-[var(--nasaq-bg-light)] rounded-xl">
+                  <Target className="h-8 w-8 text-[var(--nasaq-primary)]" />
                 </div>
                 <h2 className="text-2xl font-bold text-slate-800">رؤيتنا</h2>
               </div>

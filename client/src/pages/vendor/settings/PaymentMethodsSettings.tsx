@@ -82,7 +82,7 @@ export default function PaymentMethodsSettings() {
       name: "STC Pay",
       description: "محفظة STC Pay",
       icon: <Wallet className="w-5 h-5" />,
-      color: "bg-purple-100 text-purple-600",
+      color: "bg-[var(--nasaq-bg-light)] text-[var(--nasaq-primary)]",
       popular: false,
     },
     {
@@ -131,7 +131,7 @@ export default function PaymentMethodsSettings() {
             <div className="flex items-center gap-3">
               <Link href="/nasaq/dashboard">
                 <button className="p-2 hover:bg-purple-50 rounded-xl transition-colors">
-                  <ArrowRight className="w-5 h-5 text-purple-600" />
+                  <ArrowRight className="w-5 h-5 text-[var(--nasaq-primary)]" />
                 </button>
               </Link>
               <div>
@@ -142,7 +142,7 @@ export default function PaymentMethodsSettings() {
             <Button 
               onClick={handleSave} 
               disabled={isLoading}
-              className="bg-purple-600 hover:bg-purple-700"
+              className="bg-[var(--nasaq-primary)] hover:bg-purple-700"
             >
               {isLoading ? "جاري الحفظ..." : "حفظ التغييرات"}
             </Button>
@@ -155,7 +155,7 @@ export default function PaymentMethodsSettings() {
         <Card className="border-gray-200">
           <CardHeader>
             <CardTitle className="text-lg flex items-center gap-2">
-              <CreditCard className="w-5 h-5 text-purple-600" />
+              <CreditCard className="w-5 h-5 text-[var(--nasaq-primary)]" />
               طرق الدفع الأساسية
             </CardTitle>
             <CardDescription>اختر طرق الدفع التي تريد قبولها من عملائك</CardDescription>
@@ -174,7 +174,7 @@ export default function PaymentMethodsSettings() {
                     <div className="flex items-center gap-2">
                       <h3 className="font-semibold text-gray-900">{method.name}</h3>
                       {method.popular && (
-                        <Badge variant="secondary" className="text-xs bg-purple-100 text-purple-700">
+                        <Badge variant="secondary" className="text-xs bg-[var(--nasaq-bg-light)] text-purple-700">
                           شائع
                         </Badge>
                       )}
@@ -195,7 +195,7 @@ export default function PaymentMethodsSettings() {
         <Card className="border-gray-200">
           <CardHeader>
             <CardTitle className="text-lg flex items-center gap-2">
-              <Wallet className="w-5 h-5 text-purple-600" />
+              <Wallet className="w-5 h-5 text-[var(--nasaq-primary)]" />
               اشترِ الآن وادفع لاحقاً
             </CardTitle>
             <CardDescription>خيارات التقسيط والدفع الآجل</CardDescription>

@@ -22,11 +22,11 @@ const PORTALS = [
     tagline: "خطّط مناسبتك باحترافية",
     desc: "نظام متكامل لتخطيط وإدارة المناسبات — من الفكرة إلى التنفيذ. ميزانية ذكية، مهام، دعوات إلكترونية، وموقع خاص بمناسبتك.",
     href: "/mahfal",
-    logo: "/mahfal-logo-color.png",
-    bgClass: "bg-[oklch(0.97_0.008_350)]",
-    borderClass: "border-[oklch(0.35_0.14_350/0.15)]",
-    textClass: "text-[oklch(0.35_0.14_350)]",
-    btnClass: "bg-[oklch(0.35_0.14_350)] hover:bg-[oklch(0.30_0.14_350)]",
+    logo: "https://files.manuscdn.com/user_upload_by_module/session_file/116034946/xrNbPXnpyNxdjuKh.png",
+    bgClass: "bg-[var(--mahfal-bg-light)]",
+    borderClass: "border-[var(--mahfal-border)]",
+    textClass: "text-[var(--mahfal-primary)]",
+    btnClass: "bg-[var(--mahfal-primary)] hover:bg-[var(--mahfal-primary-dark)]",
     features: [
       { icon: Calendar, label: "تخطيط ذكي بالذكاء الاصطناعي" },
       { icon: Target, label: "إدارة المهام والجدول الزمني" },
@@ -42,11 +42,11 @@ const PORTALS = [
     tagline: "اكتشف أفضل الخدمات",
     desc: "سوق متكامل لخدمات المناسبات — قاعات، تصوير، ضيافة، ديكور وأكثر. قارن الأسعار، اقرأ التقييمات، واحجز فوراً.",
     href: "/souq",
-    logo: "/souq-logo.png",
-    bgClass: "bg-[oklch(0.97_0.008_295)]",
-    borderClass: "border-[oklch(0.42_0.25_295/0.15)]",
-    textClass: "text-[oklch(0.42_0.25_295)]",
-    btnClass: "bg-[oklch(0.42_0.25_295)] hover:bg-[oklch(0.38_0.25_295)]",
+    logo: "https://files.manuscdn.com/user_upload_by_module/session_file/116034946/sHJZIjtMdQuvcvPS.png",
+    bgClass: "bg-[var(--souq-bg-light)]",
+    borderClass: "border-[var(--souq-border)]",
+    textClass: "text-[var(--souq-primary)]",
+    btnClass: "bg-[var(--souq-primary)] hover:bg-[var(--souq-primary-dark)]",
     features: [
       { icon: ShoppingBag, label: "آلاف الموردين المعتمدين" },
       { icon: Zap, label: "حجز فوري مع تأكيد لحظي" },
@@ -62,11 +62,11 @@ const PORTALS = [
     tagline: "أدر أعمالك باحترافية",
     desc: "لوحة تحكم متكاملة للموردين — حجوزات، فواتير، تقارير مالية، إدارة فريق العمل، وتسويق ذكي. كل شيء في مكان واحد.",
     href: "/nasaq",
-    logo: "/nasaq-logo.png",
-    bgClass: "bg-[oklch(0.97_0.008_260)]",
-    borderClass: "border-[oklch(0.45_0.22_260/0.15)]",
-    textClass: "text-[oklch(0.45_0.22_260)]",
-    btnClass: "bg-[oklch(0.45_0.22_260)] hover:bg-[oklch(0.40_0.22_260)]",
+    logo: "https://files.manuscdn.com/user_upload_by_module/session_file/116034946/hHLDikuLyAztVMhv.png",
+    bgClass: "bg-[var(--nasaq-bg-light)]",
+    borderClass: "border-[var(--nasaq-border)]",
+    textClass: "text-[var(--nasaq-primary)]",
+    btnClass: "bg-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary-dark)]",
     features: [
       { icon: Layers, label: "لوحة تحكم متكاملة" },
       { icon: Calendar, label: "إدارة الحجوزات والمواعيد" },
@@ -187,7 +187,7 @@ export default function MainLanding() {
       >
         <div className="max-w-[1200px] mx-auto px-4 md:px-6 h-16 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2.5">
-            <img src="/mahfal-logo-color.png" alt="محفل" className="h-9 w-9 rounded-lg" />
+            <img src="https://files.manuscdn.com/user_upload_by_module/session_file/116034946/xrNbPXnpyNxdjuKh.png" alt="محفل" className="h-9 w-9 rounded-lg" />
             <span className="text-lg font-bold text-foreground">محفل<sup className="text-[10px] text-muted-foreground mr-0.5">®</sup></span>
           </Link>
 
@@ -261,13 +261,13 @@ export default function MainLanding() {
       {/* ═══ Hero Section ═══ */}
       <section className="relative pt-28 pb-16 md:pt-36 md:pb-24 overflow-hidden">
         <div className="absolute inset-0 bg-mesh opacity-60" />
-        <div className="absolute top-20 left-1/4 w-72 h-72 bg-[oklch(0.35_0.14_350/0.04)] rounded-full blur-3xl" />
-        <div className="absolute bottom-10 right-1/4 w-96 h-96 bg-[oklch(0.42_0.25_295/0.03)] rounded-full blur-3xl" />
+        <div className="absolute top-20 left-1/4 w-72 h-72 bg-[var(--mahfal-primary)/0.04] rounded-full blur-3xl" />
+        <div className="absolute bottom-10 right-1/4 w-96 h-96 bg-[var(--souq-primary)/0.03] rounded-full blur-3xl" />
 
         <div className="relative max-w-[1200px] mx-auto px-4 md:px-6 text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 mb-6 rounded-full bg-[oklch(0.35_0.14_350/0.06)] border border-[oklch(0.35_0.14_350/0.10)]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[oklch(0.55_0.18_155)] animate-pulse" />
-            <span className="text-xs font-medium text-[oklch(0.35_0.14_350)]">المنصة الأولى لتنظيم المناسبات في المملكة</span>
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 mb-6 rounded-full bg-[var(--mahfal-primary)/0.06] border border-[var(--mahfal-primary)/0.10]">
+            <span className="w-1.5 h-1.5 rounded-full bg-[var(--success)] animate-pulse" />
+            <span className="text-xs font-medium text-[var(--mahfal-primary)]">المنصة الأولى لتنظيم المناسبات في المملكة</span>
           </div>
 
           <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold leading-[1.1] mb-6">
@@ -301,15 +301,15 @@ export default function MainLanding() {
 
           <div className="flex flex-wrap items-center justify-center gap-6 text-xs text-muted-foreground">
             <span className="flex items-center gap-1.5">
-              <Shield className="h-3.5 w-3.5 text-[oklch(0.55_0.18_155)]" />
+              <Shield className="h-3.5 w-3.5 text-[var(--success)]" />
               دفع آمن 100%
             </span>
             <span className="flex items-center gap-1.5">
-              <Star className="h-3.5 w-3.5 text-[oklch(0.72_0.10_80)]" />
+              <Star className="h-3.5 w-3.5 text-[var(--warning)]" />
               تقييم 4.9/5
             </span>
             <span className="flex items-center gap-1.5">
-              <Users className="h-3.5 w-3.5 text-[oklch(0.42_0.25_295)]" />
+              <Users className="h-3.5 w-3.5 text-[var(--souq-primary)]" />
               +10,000 مستخدم
             </span>
           </div>
@@ -350,7 +350,7 @@ export default function MainLanding() {
       </section>
 
       {/* ═══ Stats ═══ */}
-      <section className="py-16 md:py-20 bg-[oklch(0.97_0.004_60)]">
+      <section className="py-16 md:py-20 bg-[var(--muted)]">
         <div className="max-w-[1200px] mx-auto px-4 md:px-6">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
             {STATS.map((stat, i) => (
@@ -378,10 +378,10 @@ export default function MainLanding() {
               { step: "03", title: "تابع وأدر", desc: "تابع المهام، أرسل الدعوات، وتحكم بكل التفاصيل من لوحة تحكم واحدة.", icon: CheckCircle },
             ].map((item, i) => (
               <div key={i} className="relative text-center md:text-right">
-                <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-[oklch(0.35_0.14_350/0.06)] mb-4">
-                  <item.icon className="h-6 w-6 text-[oklch(0.35_0.14_350)]" />
+                <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-[var(--mahfal-primary)/0.06] mb-4">
+                  <item.icon className="h-6 w-6 text-[var(--mahfal-primary)]" />
                 </div>
-                <div className="text-xs font-bold text-[oklch(0.72_0.10_80)] mb-2">{item.step}</div>
+                <div className="text-xs font-bold text-[var(--warning)] mb-2">{item.step}</div>
                 <h3 className="text-lg font-bold text-foreground mb-2">{item.title}</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">{item.desc}</p>
               </div>
@@ -393,7 +393,7 @@ export default function MainLanding() {
       {/* ═══ CTA ═══ */}
       <section className="py-16 md:py-24">
         <div className="max-w-[1200px] mx-auto px-4 md:px-6">
-          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[oklch(0.35_0.14_350)] via-[oklch(0.38_0.13_355)] to-[oklch(0.42_0.12_5)] p-8 md:p-14 text-center">
+          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[var(--mahfal-primary)] via-[var(--mahfal-primary-dark)] to-[var(--mahfal-primary)] p-8 md:p-14 text-center">
             <div className="absolute top-0 left-0 w-64 h-64 bg-white/5 rounded-full -translate-x-1/2 -translate-y-1/2" />
             <div className="absolute bottom-0 right-0 w-48 h-48 bg-white/5 rounded-full translate-x-1/3 translate-y-1/3" />
 
@@ -405,7 +405,7 @@ export default function MainLanding() {
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
                 <Link
                   href={user ? "/mahfal/events" : "/souq"}
-                  className="inline-flex items-center gap-2 px-7 py-3.5 text-sm font-semibold text-[oklch(0.35_0.14_350)] bg-white hover:bg-white/90 rounded-xl transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5"
+                  className="inline-flex items-center gap-2 px-7 py-3.5 text-sm font-semibold text-[var(--mahfal-primary)] bg-white hover:bg-white/90 rounded-xl transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5"
                 >
                   ابدأ الآن مجاناً
                   <ArrowLeft className="h-4 w-4" />
@@ -423,12 +423,12 @@ export default function MainLanding() {
       </section>
 
       {/* ═══ Footer ═══ */}
-      <footer className="border-t border-border bg-[oklch(0.97_0.004_60)]">
+      <footer className="border-t border-border bg-[var(--muted)]">
         <div className="max-w-[1200px] mx-auto px-4 md:px-6 py-12 md:py-16">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
             <div className="col-span-2 md:col-span-1">
               <Link href="/" className="flex items-center gap-2.5 mb-4">
-                <img src="/mahfal-logo-color.png" alt="محفل" className="h-8 w-8 rounded-lg" />
+                <img src="https://files.manuscdn.com/user_upload_by_module/session_file/116034946/xrNbPXnpyNxdjuKh.png" alt="محفل" className="h-8 w-8 rounded-lg" />
                 <span className="text-base font-bold text-foreground">محفل<sup className="text-[9px] text-muted-foreground mr-0.5">®</sup></span>
               </Link>
               <p className="text-xs text-muted-foreground leading-relaxed mb-4">
@@ -463,7 +463,7 @@ export default function MainLanding() {
           </div>
           <div className="mt-10 pt-6 border-t border-border flex flex-col md:flex-row items-center justify-between gap-3">
             <p className="text-xs text-muted-foreground">© {new Date().getFullYear()} محفل®. جميع الحقوق محفوظة.</p>
-            <p className="text-xs text-muted-foreground">مدعوم بنظام <span className="font-semibold text-[oklch(0.45_0.22_260)]">نسق</span>®</p>
+            <p className="text-xs text-muted-foreground">مدعوم بنظام <span className="font-semibold text-[var(--nasaq-primary)]">نسق</span>®</p>
           </div>
         </div>
       </footer>

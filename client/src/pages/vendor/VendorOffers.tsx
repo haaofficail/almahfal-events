@@ -30,54 +30,6 @@ import {
 } from "@/components/ui/select";
 
 // مكون التنقل السفلي
-function BottomNav() {
-  const [location] = useLocation();
-  
-  const navItems = [
-    { path: "/vendor", icon: Home, label: "الرئيسية" },
-    { path: "/vendor/customers", icon: Users, label: "العملاء" },
-    { path: "/vendor/add", icon: Plus, label: "إضافة", isMain: true },
-    { path: "/vendor/bookings", icon: Calendar, label: "الحجوزات" },
-    { path: "/vendor/more", icon: MoreHorizontal, label: "المزيد" },
-  ];
-  
-  return (
-    <nav className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-100 z-50 safe-area-bottom">
-      <div className="flex items-center justify-around py-2">
-        {navItems.map((item) => {
-          const isActive = location === item.path || 
-            (item.path !== "/vendor" && location.startsWith(item.path));
-          const Icon = item.icon;
-          
-          if (item.isMain) {
-            return (
-              <Link key={item.path} href={item.path}>
-                <div className="flex flex-col items-center -mt-6">
-                  <div className="w-14 h-14 rounded-full bg-[#7B61FF] flex items-center justify-center shadow-lg">
-                    <Icon className="w-7 h-7 text-white" />
-                  </div>
-                  <span className="text-xs text-[#7B61FF] font-medium mt-1">{item.label}</span>
-                </div>
-              </Link>
-            );
-          }
-          
-          return (
-            <Link key={item.path} href={item.path}>
-              <div className="flex flex-col items-center py-2 px-4">
-                <Icon className={`w-6 h-6 ${isActive ? 'text-[#7B61FF]' : 'text-gray-400'}`} />
-                <span className={`text-xs mt-1 ${isActive ? 'text-[#7B61FF] font-medium' : 'text-gray-400'}`}>
-                  {item.label}
-                </span>
-              </div>
-            </Link>
-          );
-        })}
-      </div>
-    </nav>
-  );
-}
-
 // مكون بطاقة العرض
 function OfferCard({ offer, onToggle, onDelete, onEdit }: { 
   offer: any; 
@@ -98,7 +50,7 @@ function OfferCard({ offer, onToggle, onDelete, onEdit }: {
               <Percent className={`w-6 h-6 ${offer.isActive && !isExpired ? 'text-green-600' : 'text-gray-400'}`} />
             </div>
             <div>
-              <h4 className="font-bold text-[#1A1A1A]">{offer.title}</h4>
+              <h4 className="font-bold text-foreground">{offer.title}</h4>
               <p className="text-sm text-gray-500 line-clamp-1">{offer.description || 'بدون وصف'}</p>
             </div>
           </div>
@@ -112,19 +64,19 @@ function OfferCard({ offer, onToggle, onDelete, onEdit }: {
         <div className="grid grid-cols-3 gap-3 mb-3">
           <div className="bg-gray-50 rounded-lg p-2 text-center">
             <span className="text-xs text-gray-500">نسبة الخصم</span>
-            <p className="font-bold text-[#7B61FF]">
+            <p className="font-bold text-[var(--nasaq-primary)]">
               {offer.discountPercent ? `${toArabicNumber(offer.discountPercent)}٪` : '-'}
             </p>
           </div>
           <div className="bg-gray-50 rounded-lg p-2 text-center">
             <span className="text-xs text-gray-500">الاستخدام</span>
-            <p className="font-bold text-[#1A1A1A]">
+            <p className="font-bold text-foreground">
               {toArabicNumber(offer.currentRedemptions || 0)} / {offer.maxRedemptions ? toArabicNumber(offer.maxRedemptions) : '∞'}
             </p>
           </div>
           <div className="bg-gray-50 rounded-lg p-2 text-center">
             <span className="text-xs text-gray-500">{isExpired ? 'انتهى' : 'متبقي'}</span>
-            <p className={`font-bold ${isExpired ? 'text-red-600' : 'text-[#1A1A1A]'}`}>
+            <p className={`font-bold ${isExpired ? 'text-red-600' : 'text-foreground'}`}>
               {isExpired ? 'منتهي' : `${toArabicNumber(daysLeft)} يوم`}
             </p>
           </div>
@@ -164,14 +116,14 @@ function CouponCard({ coupon, onCopy, onToggle, onDelete }: {
       <div className="p-4">
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center gap-3">
-            <div className={`w-12 h-12 rounded-xl ${coupon.isActive && !isExpired ? 'bg-purple-100' : 'bg-gray-100'} flex items-center justify-center`}>
-              <Tag className={`w-6 h-6 ${coupon.isActive && !isExpired ? 'text-purple-600' : 'text-gray-400'}`} />
+            <div className={`w-12 h-12 rounded-xl ${coupon.isActive && !isExpired ? 'bg-[var(--nasaq-bg-light)]' : 'bg-gray-100'} flex items-center justify-center`}>
+              <Tag className={`w-6 h-6 ${coupon.isActive && !isExpired ? 'text-[var(--nasaq-primary)]' : 'text-gray-400'}`} />
             </div>
             <div>
-              <h4 className="font-bold text-[#1A1A1A]">{coupon.description || 'كوبون خصم'}</h4>
+              <h4 className="font-bold text-foreground">{coupon.description || 'كوبون خصم'}</h4>
               <div className="flex items-center gap-2">
                 <code className="bg-gray-100 px-2 py-0.5 rounded text-sm font-mono">{coupon.code}</code>
-                <button onClick={onCopy} className="text-[#7B61FF]">
+                <button onClick={onCopy} className="text-[var(--nasaq-primary)]">
                   <Copy className="w-4 h-4" />
                 </button>
               </div>
@@ -194,7 +146,7 @@ function CouponCard({ coupon, onCopy, onToggle, onDelete }: {
         <div className="grid grid-cols-3 gap-3">
           <div className="bg-gray-50 rounded-lg p-2 text-center">
             <span className="text-xs text-gray-500">الخصم</span>
-            <p className="font-bold text-[#7B61FF]">
+            <p className="font-bold text-[var(--nasaq-primary)]">
               {coupon.discountType === 'percentage' 
                 ? `${toArabicNumber(Number(coupon.discountValue))}٪` 
                 : `${toArabicNumber(Number(coupon.discountValue))} ر.س`}
@@ -202,13 +154,13 @@ function CouponCard({ coupon, onCopy, onToggle, onDelete }: {
           </div>
           <div className="bg-gray-50 rounded-lg p-2 text-center">
             <span className="text-xs text-gray-500">الاستخدام</span>
-            <p className="font-bold text-[#1A1A1A]">
+            <p className="font-bold text-foreground">
               {toArabicNumber(coupon.usageCount)} / {coupon.usageLimit ? toArabicNumber(coupon.usageLimit) : '∞'}
             </p>
           </div>
           <div className="bg-gray-50 rounded-lg p-2 text-center">
             <span className="text-xs text-gray-500">الصلاحية</span>
-            <p className="font-bold text-[#1A1A1A] text-xs">
+            <p className="font-bold text-foreground text-xs">
               {new Date(coupon.validUntil).toLocaleDateString('ar-SA')}
             </p>
           </div>
@@ -330,7 +282,7 @@ export default function VendorOffers() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA] pb-24" dir="rtl">
+    <div className="min-h-screen bg-background pb-24" dir="rtl">
       {/* Header */}
       <header className="bg-white sticky top-0 z-40 shadow-sm">
         <div className="px-5 py-4">
@@ -340,7 +292,7 @@ export default function VendorOffers() {
                 <ArrowLeft className="w-5 h-5 text-gray-600 rotate-180" />
               </div>
             </Link>
-            <h1 className="text-xl font-bold text-[#1A1A1A]">العروض والخصومات</h1>
+            <h1 className="text-xl font-bold text-foreground">العروض والخصومات</h1>
           </div>
           
           {/* التبويبات */}
@@ -349,7 +301,7 @@ export default function VendorOffers() {
               onClick={() => setActiveTab('offers')}
               className={`flex-1 py-3 rounded-xl font-medium transition-all ${
                 activeTab === 'offers' 
-                  ? 'bg-[#7B61FF] text-white' 
+                  ? 'bg-[var(--nasaq-primary)] text-white' 
                   : 'bg-gray-100 text-gray-600'
               }`}
             >
@@ -359,7 +311,7 @@ export default function VendorOffers() {
               onClick={() => setActiveTab('coupons')}
               className={`flex-1 py-3 rounded-xl font-medium transition-all ${
                 activeTab === 'coupons' 
-                  ? 'bg-[#7B61FF] text-white' 
+                  ? 'bg-[var(--nasaq-primary)] text-white' 
                   : 'bg-gray-100 text-gray-600'
               }`}
             >
@@ -399,7 +351,7 @@ export default function VendorOffers() {
                 }
                 setShowAddOffer(true);
               }}
-              className="w-full bg-[#7B61FF] hover:bg-[#5B41DF] rounded-xl py-6"
+              className="w-full bg-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary-dark)] rounded-xl py-6"
               disabled={!subscription?.hasSubscription}
             >
               <Plus className="w-5 h-5 ml-2" />
@@ -409,7 +361,7 @@ export default function VendorOffers() {
             {/* قائمة العروض */}
             {offersLoading ? (
               <div className="flex items-center justify-center py-12">
-                <Loader2 className="w-8 h-8 animate-spin text-[#7B61FF]" />
+                <Loader2 className="w-8 h-8 animate-spin text-[var(--nasaq-primary)]" />
               </div>
             ) : offers && offers.length > 0 ? (
               offers.map((offer) => (
@@ -438,7 +390,7 @@ export default function VendorOffers() {
             {/* زر إضافة كوبون */}
             <Button 
               onClick={() => setShowAddCoupon(true)}
-              className="w-full bg-[#7B61FF] hover:bg-[#5B41DF] rounded-xl py-6"
+              className="w-full bg-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary-dark)] rounded-xl py-6"
             >
               <Plus className="w-5 h-5 ml-2" />
               إنشاء كوبون جديد
@@ -552,7 +504,7 @@ export default function VendorOffers() {
             <Button 
               onClick={handleCreateOffer}
               disabled={createOffer.isPending}
-              className="bg-[#7B61FF] hover:bg-[#5B41DF]"
+              className="bg-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary-dark)]"
             >
               {createOffer.isPending ? (
                 <Loader2 className="w-4 h-4 animate-spin" />
@@ -646,7 +598,7 @@ export default function VendorOffers() {
                 }
               }}
               disabled={updateOffer.isPending}
-              className="bg-[#7B61FF] hover:bg-[#5B41DF]"
+              className="bg-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary-dark)]"
             >
               {updateOffer.isPending ? (
                 <Loader2 className="w-4 h-4 animate-spin" />
@@ -682,8 +634,6 @@ export default function VendorOffers() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
-
-      <BottomNav />
-    </div>
+</div>
   );
 }

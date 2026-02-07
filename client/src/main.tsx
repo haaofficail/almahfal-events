@@ -10,6 +10,7 @@ import { getLoginUrl } from "./const";
 import "./index.css";
 import { ToastProvider } from "@/contexts/ToastContext";
 import { PortalThemeProvider } from "@/themes";
+import DynamicThemeProvider from "@/themes/DynamicThemeProvider";
 
 // Initialize Sentry for error tracking
 initSentry();
@@ -64,9 +65,11 @@ createRoot(document.getElementById("root")!).render(
   <trpc.Provider client={trpcClient} queryClient={queryClient}>
     <QueryClientProvider client={queryClient}>
       <PortalThemeProvider defaultPortal="neutral">
-        <ToastProvider>
-          <App />
-        </ToastProvider>
+        <DynamicThemeProvider>
+          <ToastProvider>
+            <App />
+          </ToastProvider>
+        </DynamicThemeProvider>
       </PortalThemeProvider>
     </QueryClientProvider>
   </trpc.Provider>

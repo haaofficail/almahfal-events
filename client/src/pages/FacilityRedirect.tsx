@@ -17,7 +17,7 @@ export default function FacilityRedirect() {
   }, [setLocation]);
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-[#FAFAFA]" dir="rtl">
+    <div className="min-h-screen flex flex-col items-center justify-center bg-background" dir="rtl">
       <Loader2 className="h-8 w-8 animate-spin text-[var(--mahfal-primary)] mb-4" />
       <p className="text-gray-600">جاري التوجيه إلى لوحة التحكم...</p>
     </div>

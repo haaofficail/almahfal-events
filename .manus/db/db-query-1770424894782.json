@@ -1,0 +1,22 @@
+{
+  "query": "SELECT portal, COUNT(*) as cnt FROM theme_settings GROUP BY portal;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute SELECT portal, COUNT(*) as cnt FROM theme_settings GROUP BY portal;",
+  "rows": [
+    {
+      "portal": "nasaq",
+      "cnt": "70"
+    },
+    {
+      "portal": "souq",
+      "cnt": "70"
+    },
+    {
+      "portal": "mahfal",
+      "cnt": "70"
+    }
+  ],
+  "messages": [],
+  "stdout": "portal\tcnt\nnasaq\t70\nsouq\t70\nmahfal\t70\n",
+  "stderr": "",
+  "execution_time_ms": 1586
+}

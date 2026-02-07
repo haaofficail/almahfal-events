@@ -56,7 +56,7 @@ export default function OfferDetail() {
   // حالة التحميل
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-[#FAFAFA]" dir="rtl">
+      <div className="min-h-screen bg-background" dir="rtl">
         {/* Header */}
         <header className="sticky top-0 z-50 bg-white border-b border-[#EEE] px-4 py-3">
           <div className="max-w-4xl mx-auto flex items-center justify-between">
@@ -81,7 +81,7 @@ export default function OfferDetail() {
   // حالة الخطأ أو العرض غير موجود
   if (error || !offer) {
     return (
-      <div className="min-h-screen bg-[#FAFAFA]" dir="rtl">
+      <div className="min-h-screen bg-background" dir="rtl">
         {/* Header */}
         <header className="sticky top-0 z-50 bg-white border-b border-[#EEE] px-4 py-3">
           <div className="max-w-4xl mx-auto flex items-center justify-between">
@@ -99,7 +99,7 @@ export default function OfferDetail() {
           <div className="w-20 h-20 rounded-full bg-[var(--mahfal-primary)]/10 flex items-center justify-center mx-auto mb-6">
             <AlertCircle className="w-10 h-10 text-[var(--mahfal-primary)]" />
           </div>
-          <h1 className="text-2xl font-bold text-[#1A1A1A] mb-3">العرض غير موجود</h1>
+          <h1 className="text-2xl font-bold text-foreground mb-3">العرض غير موجود</h1>
           <p className="text-[#666] mb-8">
             عذراً، العرض الذي تبحث عنه غير متاح حالياً.
             <br />
@@ -147,7 +147,7 @@ export default function OfferDetail() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA]" dir="rtl">
+    <div className="min-h-screen bg-background" dir="rtl">
       {/* Header مع شعار محفل الكبير */}
       <header className="sticky top-0 z-50 bg-white border-b border-[#EEE] px-4 py-3 shadow-sm">
         <div className="max-w-4xl mx-auto flex items-center justify-between">
@@ -223,7 +223,7 @@ export default function OfferDetail() {
 
         {/* معلومات العرض */}
         <div className="bg-white rounded-2xl p-6 shadow-sm mb-6">
-          <h1 className="text-2xl font-bold text-[#1A1A1A] mb-3">{offer.title}</h1>
+          <h1 className="text-2xl font-bold text-foreground mb-3">{offer.title}</h1>
           
           {offer.description && (
             <p className="text-[#666] leading-relaxed mb-4">{offer.description}</p>
@@ -275,7 +275,7 @@ export default function OfferDetail() {
             <div className="p-4 bg-[#F5F5F5] rounded-xl">
               <div className="flex items-center gap-2 mb-2">
                 <Info className="w-5 h-5 text-[#666]" />
-                <h3 className="font-medium text-[#1A1A1A]">شروط العرض</h3>
+                <h3 className="font-medium text-foreground">شروط العرض</h3>
               </div>
               <p className="text-sm text-[#666] leading-relaxed">{offer.terms}</p>
             </div>
@@ -286,7 +286,7 @@ export default function OfferDetail() {
         <Card className="mb-6 overflow-hidden">
           <CardContent className="p-0">
             <Link href={`/facility/${offer.facilityId}`}>
-              <div className="p-6 hover:bg-[#FAFAFA] transition-colors cursor-pointer">
+              <div className="p-6 hover:bg-background transition-colors cursor-pointer">
                 <div className="flex items-start gap-4">
                   {/* شعار المنشأة */}
                   <div className="w-20 h-20 rounded-xl bg-[var(--mahfal-primary)]/10 flex items-center justify-center overflow-hidden flex-shrink-0">
@@ -303,7 +303,7 @@ export default function OfferDetail() {
 
                   <div className="flex-1">
                     <div className="flex items-center gap-2 mb-1">
-                      <h3 className="text-lg font-bold text-[#1A1A1A]">{offer.facilityName}</h3>
+                      <h3 className="text-lg font-bold text-foreground">{offer.facilityName}</h3>
                       {offer.facilityIsVerified && (
                         <BadgeCheck className="w-5 h-5 text-[var(--mahfal-primary)]" />
                       )}

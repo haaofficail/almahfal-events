@@ -60,7 +60,7 @@ export default function BookingSettings() {
             <div className="flex items-center gap-3">
               <Link href="/nasaq/dashboard">
                 <button className="p-2 hover:bg-purple-50 rounded-xl transition-colors">
-                  <ArrowRight className="w-5 h-5 text-purple-600" />
+                  <ArrowRight className="w-5 h-5 text-[var(--nasaq-primary)]" />
                 </button>
               </Link>
               <div>
@@ -71,7 +71,7 @@ export default function BookingSettings() {
             <Button 
               onClick={handleSave} 
               disabled={isLoading}
-              className="bg-purple-600 hover:bg-purple-700"
+              className="bg-[var(--nasaq-primary)] hover:bg-purple-700"
             >
               {isLoading ? "جاري الحفظ..." : "حفظ التغييرات"}
             </Button>
@@ -84,7 +84,7 @@ export default function BookingSettings() {
         <Card className="border-gray-200">
           <CardHeader>
             <CardTitle className="text-lg flex items-center gap-2">
-              <Clock className="w-5 h-5 text-purple-600" />
+              <Clock className="w-5 h-5 text-[var(--nasaq-primary)]" />
               الحد الأدنى للحجز
             </CardTitle>
             <CardDescription>حدد أقل مدة يمكن للعميل حجزها</CardDescription>
@@ -102,7 +102,7 @@ export default function BookingSettings() {
                     step={1}
                     className="flex-1"
                   />
-                  <span className="w-16 text-center font-semibold text-purple-600">
+                  <span className="w-16 text-center font-semibold text-[var(--nasaq-primary)]">
                     {settings.minBookingHours} ساعة
                   </span>
                 </div>
@@ -118,7 +118,7 @@ export default function BookingSettings() {
                     step={1}
                     className="flex-1"
                   />
-                  <span className="w-16 text-center font-semibold text-purple-600">
+                  <span className="w-16 text-center font-semibold text-[var(--nasaq-primary)]">
                     {settings.minBookingDays} يوم
                   </span>
                 </div>
@@ -131,7 +131,7 @@ export default function BookingSettings() {
         <Card className="border-gray-200">
           <CardHeader>
             <CardTitle className="text-lg flex items-center gap-2">
-              <Ban className="w-5 h-5 text-purple-600" />
+              <Ban className="w-5 h-5 text-[var(--nasaq-primary)]" />
               سياسة الإلغاء
             </CardTitle>
             <CardDescription>حدد شروط إلغاء الحجوزات</CardDescription>
@@ -196,7 +196,7 @@ export default function BookingSettings() {
         <Card className="border-gray-200">
           <CardHeader>
             <CardTitle className="text-lg flex items-center gap-2">
-              <Calendar className="w-5 h-5 text-purple-600" />
+              <Calendar className="w-5 h-5 text-[var(--nasaq-primary)]" />
               الحجز المسبق
             </CardTitle>
             <CardDescription>حدد نطاق الحجز المسموح</CardDescription>
@@ -258,7 +258,7 @@ export default function BookingSettings() {
         <Card className="border-gray-200">
           <CardHeader>
             <CardTitle className="text-lg flex items-center gap-2">
-              <Settings className="w-5 h-5 text-purple-600" />
+              <Settings className="w-5 h-5 text-[var(--nasaq-primary)]" />
               إعدادات إضافية
             </CardTitle>
           </CardHeader>
@@ -297,7 +297,7 @@ export default function BookingSettings() {
                     step={5}
                     className="flex-1"
                   />
-                  <span className="w-16 text-center font-semibold text-purple-600">
+                  <span className="w-16 text-center font-semibold text-[var(--nasaq-primary)]">
                     {settings.depositPercentage}%
                   </span>
                 </div>

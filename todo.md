@@ -3131,3 +3131,33 @@
 ## إصلاح مسارات مكسورة — 404 (07 فبراير 2026)
 - [x] /marketplace/services → 404 — إضافة المسار أو redirect
 - [x] /facility/:id → 404 — إضافة المسار أو redirect
+
+
+## ✅ **إنجازات 07 فبراير 2026 — مركزة الثيم + لوحة التحكم**
+
+### مركزة الثيم بالكامل ✅
+- [x] تحويل كل الألوان اليدوية (oklch, hex) إلى CSS variables مرجعية
+- [x] صفر oklch يدوي في pages (0 ملف)
+- [x] صفر oklch يدوي في components (0 ملف)
+- [x] صفر #FAFAF يدوي في كل المشروع
+- [x] صفر #7B61FF يدوي في كل المشروع
+- [x] إزالة 13 BottomNav/MobileNav غير مستخدمة من vendor pages
+- [x] إزالة كل nasaq-gradient-bg واستبدالها بـ bg-background
+- [x] تغيير الخلفية الأساسية إلى أبيض نقي/محايد فاتح جداً
+
+### نظام الثيم الديناميكي ✅
+- [x] إنشاء جدول theme_settings في DB (210 إعداد: 70 لكل بوابة)
+- [x] إنشاء theme router كامل (getAll, getByPortal, update, reset, uploadAsset, getPublicTheme)
+- [x] إنشاء DynamicThemeProvider يطبق الثيم من DB فوراً
+- [x] ربط DynamicThemeProvider في main.tsx
+
+### لوحة تحكم الثيم ✅
+- [x] صفحة AdminThemeSettings مع 3 تبويبات (محفل/السوق/نسق)
+- [x] تعريب أسماء الأقسام (الهوية البصرية، التخطيط، التأثيرات، متنوع)
+- [x] color picker مع دعم oklch
+- [x] رفع صور (شعار، بنر، أيقونة)
+- [x] حقول عرض/ارتفاع الشعار
+- [x] زر حفظ + إعادة تعيين
+- [x] ربط المسار /admin/theme في App.tsx
+- [x] 12 اختبار vitest ناجح
+- [x] 593/594 اختبار إجمالي ناجح (99.8%)

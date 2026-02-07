@@ -54,7 +54,7 @@ export default function HelpCenter() {
       title: "الدردشة المباشرة",
       description: "تحدث مع فريق الدعم مباشرة",
       action: "ابدأ المحادثة",
-      color: "bg-purple-100 text-purple-600",
+      color: "bg-[var(--nasaq-bg-light)] text-[var(--nasaq-primary)]",
       available: true,
     },
     {
@@ -104,7 +104,7 @@ export default function HelpCenter() {
           <div className="flex items-center gap-3">
             <Link href="/nasaq/dashboard">
               <button className="p-2 hover:bg-purple-50 rounded-xl transition-colors">
-                <ArrowRight className="w-5 h-5 text-purple-600" />
+                <ArrowRight className="w-5 h-5 text-[var(--nasaq-primary)]" />
               </button>
             </Link>
             <div>
@@ -158,7 +158,7 @@ export default function HelpCenter() {
         <Card className="border-gray-200">
           <CardHeader>
             <CardTitle className="text-lg flex items-center gap-2">
-              <HelpCircle className="w-5 h-5 text-purple-600" />
+              <HelpCircle className="w-5 h-5 text-[var(--nasaq-primary)]" />
               الأسئلة الشائعة
             </CardTitle>
             <CardDescription>إجابات على الأسئلة الأكثر شيوعاً</CardDescription>
@@ -229,7 +229,7 @@ export default function HelpCenter() {
             <Headphones className="w-12 h-12 mx-auto mb-4 opacity-90" />
             <h3 className="text-xl font-bold mb-2">لم تجد إجابة لسؤالك؟</h3>
             <p className="text-purple-100 mb-4">فريق الدعم متاح على مدار الساعة لمساعدتك</p>
-            <Button className="bg-white text-purple-600 hover:bg-purple-50">
+            <Button className="bg-white text-[var(--nasaq-primary)] hover:bg-purple-50">
               تواصل مع الدعم
             </Button>
           </CardContent>

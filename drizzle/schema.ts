@@ -5541,3 +5541,26 @@ export const eventWebsites = mysqlTable("event_websites", {
 export type EventWebsite = typeof eventWebsites.$inferSelect;
 export type InsertEventWebsite = typeof eventWebsites.$inferInsert;
 
+
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// نظام الثيم المركزي - Theme Settings
+// ═══════════════════════════════════════════════════════════════════════════════
+export const themeSettings = mysqlTable("theme_settings", {
+  id: int("id").primaryKey().autoincrement(),
+  portal: varchar("portal", { length: 20 }).notNull(), // mahfal | souq | nasaq
+  category: varchar("category", { length: 50 }).notNull(), // branding | colors | typography | layout | shadows | gradients | borders | misc
+  settingKey: varchar("setting_key", { length: 100 }).notNull(),
+  settingValue: text("setting_value").notNull(),
+  valueType: varchar("value_type", { length: 30 }).notNull(), // color | url | text | size | font | number | shadow | gradient
+  labelAr: varchar("label_ar", { length: 100 }),
+  labelEn: varchar("label_en", { length: 100 }),
+  sortOrder: int("sort_order").default(0).notNull(),
+  defaultValue: text("default_value"),
+  isActive: boolean("is_active").default(true).notNull(),
+  updatedBy: int("updated_by"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+export type ThemeSetting = typeof themeSettings.$inferSelect;
+export type InsertThemeSetting = typeof themeSettings.$inferInsert;

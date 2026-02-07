@@ -29,7 +29,7 @@ export function KPICard({ title, value, icon: Icon, trend, subtitle }: KPICardPr
           )}
         </div>
         <div className="w-10 h-10 rounded-lg bg-purple-50 flex items-center justify-center">
-          <Icon className="w-5 h-5 text-purple-600" />
+          <Icon className="w-5 h-5 text-[var(--nasaq-primary)]" />
         </div>
       </div>
     </div>
@@ -83,8 +83,8 @@ export function KPIGrid({ children, cards }: KPIGridProps) {
                   card.color === "blue" ? "text-blue-600" :
                   card.color === "green" ? "text-green-600" :
                   card.color === "yellow" ? "text-yellow-600" :
-                  card.color === "purple" ? "text-purple-600" :
-                  "text-purple-600"
+                  card.color === "purple" ? "text-[var(--nasaq-primary)]" :
+                  "text-[var(--nasaq-primary)]"
                 }`}>{card.icon}</span>
               </div>
             </div>

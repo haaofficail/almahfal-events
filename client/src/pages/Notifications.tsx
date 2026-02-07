@@ -19,7 +19,7 @@ const notificationIcons: Record<string, any> = {
 const notificationColors: Record<string, string> = {
   booking: "bg-blue-100 text-blue-600",
   payment: "bg-green-100 text-green-600",
-  message: "bg-purple-100 text-purple-600",
+  message: "bg-[var(--nasaq-bg-light)] text-[var(--nasaq-primary)]",
   review: "bg-yellow-100 text-yellow-600",
   facility: "bg-[var(--mahfal-primary)]/10 text-[var(--mahfal-primary)]",
   system: "bg-gray-100 text-gray-600",
@@ -72,10 +72,10 @@ export default function Notifications() {
 
   if (!user) {
     return (
-      <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center p-4">
+      <div className="min-h-screen bg-background flex items-center justify-center p-4">
         <div className="text-center">
           <Bell className="w-16 h-16 text-[var(--mahfal-primary)]/30 mx-auto mb-4" />
-          <h2 className="text-xl font-bold text-[#1A1A1A] mb-2">سجل دخولك</h2>
+          <h2 className="text-xl font-bold text-foreground mb-2">سجل دخولك</h2>
           <p className="text-[#666] mb-4">لعرض الإشعارات الخاصة بك</p>
           <Link href="/">
             <Button className="bg-[var(--mahfal-primary)] hover:bg-[#6D1029]">
@@ -88,7 +88,7 @@ export default function Notifications() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA]">
+    <div className="min-h-screen bg-background">
       {/* Header */}
       <header className="bg-white sticky top-0 z-50 shadow-sm">
         <div className="px-5 py-4">
@@ -99,7 +99,7 @@ export default function Notifications() {
                 <span>رجوع</span>
               </button>
             </Link>
-            <h1 className="text-lg font-bold text-[#1A1A1A]">الإشعارات</h1>
+            <h1 className="text-lg font-bold text-foreground">الإشعارات</h1>
             <div className="w-16" />
           </div>
         </div>
@@ -158,7 +158,7 @@ export default function Notifications() {
                     <div className="flex-1 min-w-0">
                       <div className="flex items-start justify-between gap-2">
                         <div>
-                          <h3 className={`font-bold text-[#1A1A1A] ${!notification.isRead ? '' : 'font-medium'}`}>
+                          <h3 className={`font-bold text-foreground ${!notification.isRead ? '' : 'font-medium'}`}>
                             {notification.title}
                           </h3>
                           <p className="text-sm text-[#666] mt-1 line-clamp-2">
@@ -203,7 +203,7 @@ export default function Notifications() {
             <div className="w-20 h-20 rounded-full bg-[var(--mahfal-primary)]/10 flex items-center justify-center mx-auto mb-4">
               <Bell className="w-10 h-10 text-[var(--mahfal-primary)]/50" />
             </div>
-            <h3 className="text-lg font-bold text-[#1A1A1A] mb-2">لا توجد إشعارات</h3>
+            <h3 className="text-lg font-bold text-foreground mb-2">لا توجد إشعارات</h3>
             <p className="text-[#666]">ستظهر هنا الإشعارات الجديدة</p>
           </div>
         )}

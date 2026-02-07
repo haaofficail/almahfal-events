@@ -148,6 +148,7 @@ import CompleteProfile from "./pages/auth/CompleteProfile";
 import OtpLogin from "./pages/OtpLogin";
 
 import AdminLogin from "./pages/admin/AdminLogin";
+import AdminThemeSettings from "./pages/admin/AdminThemeSettings";
 import ClientLogin from "./pages/auth/ClientLogin";
 import VendorLogin from "./pages/auth/VendorLogin";
 // Moved to new structure
@@ -238,7 +239,7 @@ function Router() {
       <Route path="/admin/:rest*">
         <AdminLayout>
           <Switch>
-            {/* لوحة الأدمن - سيتم إضافة المسارات لاحقاً */}
+            <Route path="/admin/theme" component={AdminThemeSettings} />
             <Route path="/admin">
               <div className="p-8 text-center text-muted-foreground">لوحة التحكم</div>
             </Route>

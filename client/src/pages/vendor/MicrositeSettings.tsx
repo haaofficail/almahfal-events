@@ -33,54 +33,6 @@ import { Link, useLocation } from "wouter";
 import VendorQRCode from "@/components/VendorQRCode";
 
 // مكون التنقل السفلي
-function BottomNav() {
-  const [location] = useLocation();
-  
-  const navItems = [
-    { path: "/vendor", icon: Home, label: "الرئيسية" },
-    { path: "/vendor/customers", icon: Users, label: "العملاء" },
-    { path: "/vendor/add", icon: Plus, label: "إضافة", isMain: true },
-    { path: "/vendor/bookings", icon: Calendar, label: "الحجوزات" },
-    { path: "/vendor/more", icon: MoreHorizontal, label: "المزيد" },
-  ];
-  
-  return (
-    <nav className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-100 z-50">
-      <div className="flex items-center justify-around py-2">
-        {navItems.map((item) => {
-          const isActive = location === item.path || 
-            (item.path !== "/vendor" && location.startsWith(item.path));
-          const Icon = item.icon;
-          
-          if (item.isMain) {
-            return (
-              <Link key={item.path} href={item.path}>
-                <div className="flex flex-col items-center -mt-6">
-                  <div className="w-14 h-14 rounded-full bg-[#7B61FF] flex items-center justify-center shadow-lg">
-                    <Icon className="w-7 h-7 text-white" />
-                  </div>
-                  <span className="text-xs text-[#7B61FF] font-medium mt-1">{item.label}</span>
-                </div>
-              </Link>
-            );
-          }
-          
-          return (
-            <Link key={item.path} href={item.path}>
-              <div className="flex flex-col items-center py-2 px-4">
-                <Icon className={`w-6 h-6 ${isActive ? 'text-[#7B61FF]' : 'text-gray-400'}`} />
-                <span className={`text-xs mt-1 ${isActive ? 'text-[#7B61FF] font-medium' : 'text-gray-400'}`}>
-                  {item.label}
-                </span>
-              </div>
-            </Link>
-          );
-        })}
-      </div>
-    </nav>
-  );
-}
-
 export default function MicrositeSettings() {
   const [activeTab, setActiveTab] = useState("general");
   
@@ -207,21 +159,20 @@ export default function MicrositeSettings() {
   if (isLoading) {
     return (
       <div className="min-h-screen bg-gray-50 pb-20" dir="rtl">
-        <div className="bg-gradient-to-l from-[#7B61FF] to-[#5B41DF] text-white p-6">
+        <div className="bg-gradient-to-l from-[var(--nasaq-primary)] to-[var(--nasaq-primary-dark)] text-white p-6">
           <Skeleton className="h-8 w-48 bg-white/20" />
         </div>
         <div className="container py-6">
           <Skeleton className="h-64 w-full" />
         </div>
-        <BottomNav />
-      </div>
+</div>
     );
   }
 
   return (
     <div className="min-h-screen bg-gray-50 pb-20" dir="rtl">
       {/* Header */}
-      <div className="bg-gradient-to-l from-[#7B61FF] to-[#5B41DF] text-white p-6">
+      <div className="bg-gradient-to-l from-[var(--nasaq-primary)] to-[var(--nasaq-primary-dark)] text-white p-6">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             <Globe className="h-8 w-8" />
@@ -268,7 +219,7 @@ export default function MicrositeSettings() {
                       إيقاف
                     </Button>
                   ) : (
-                    <Button onClick={handlePublish} className="bg-[#7B61FF] hover:bg-[#5B41DF]">
+                    <Button onClick={handlePublish} className="bg-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary-dark)]">
                       <Eye className="h-4 w-4 ml-2" />
                       نشر
                     </Button>
@@ -636,8 +587,6 @@ export default function MicrositeSettings() {
           </Button>
         </div>
       </div>
-
-      <BottomNav />
-    </div>
+</div>
   );
 }

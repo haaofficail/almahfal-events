@@ -181,7 +181,7 @@ export default function BudgetDrafts() {
                 <CardContent className="p-4">
                   <div className="flex items-start justify-between mb-3">
                     <div>
-                      <h3 className="font-bold text-lg text-[#1A1A1A]">
+                      <h3 className="font-bold text-lg text-foreground">
                         {draft.eventName || draft.templateName || "مسودة بدون اسم"}
                       </h3>
                       <div className="flex items-center gap-3 text-sm text-gray-500 mt-1">
@@ -280,7 +280,7 @@ export default function BudgetDrafts() {
           <Card>
             <CardContent className="p-12 text-center">
               <Sparkles className="w-16 h-16 text-gray-300 mx-auto mb-4" />
-              <h3 className="text-lg font-medium text-[#1A1A1A] mb-2">
+              <h3 className="text-lg font-medium text-foreground mb-2">
                 لا توجد مسودات محفوظة
               </h3>
               <p className="text-gray-500 mb-4">

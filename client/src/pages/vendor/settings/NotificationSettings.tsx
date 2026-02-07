@@ -22,13 +22,6 @@ import {
 } from "lucide-react";
 
 // ألوان نسق الرسمية
-const nasaqColors = {
-  primary: "var(--souq-primary)",
-  primaryLight: "var(--souq-primary-light)",
-  primaryDark: "var(--souq-primary-dark)",
-  gradient: "linear-gradient(135deg, var(--souq-primary) 0%, #5B21B6 100%)",
-};
-
 interface NotificationSetting {
   id: string;
   title: string;
@@ -172,7 +165,7 @@ export default function VendorNotificationSettings() {
       {/* الهيدر */}
       <div 
         className="sticky top-0 z-50 px-4 py-3 text-white"
-        style={{ background: nasaqColors.gradient }}
+        style={{ background: "var(--nasaq-gradient)" }}
       >
         <div className="max-w-4xl mx-auto flex items-center gap-3">
           <button 
@@ -193,7 +186,7 @@ export default function VendorNotificationSettings() {
         <Card className="border-0 shadow-lg">
           <CardHeader className="pb-4">
             <CardTitle className="flex items-center gap-2 text-lg">
-              <Volume2 className="w-5 h-5" style={{ color: nasaqColors.primary }} />
+              <Volume2 className="w-5 h-5" style={{ color: "var(--nasaq-primary)" }} />
               الإعدادات العامة
             </CardTitle>
           </CardHeader>
@@ -283,7 +276,7 @@ export default function VendorNotificationSettings() {
                   className="grid grid-cols-4 gap-4 items-center p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"
                 >
                   <div className="col-span-1 flex items-center gap-2">
-                    <div className="p-1.5 bg-purple-100 rounded-lg" style={{ color: nasaqColors.primary }}>
+                    <div className="p-1.5 bg-[var(--nasaq-bg-light)] rounded-lg" style={{ color: "var(--nasaq-primary)" }}>
                       {setting.icon}
                     </div>
                     <div>
@@ -338,7 +331,7 @@ export default function VendorNotificationSettings() {
             onClick={handleSave}
             disabled={isLoading}
             className="w-full h-12 text-lg font-semibold text-white"
-            style={{ background: nasaqColors.gradient }}
+            style={{ background: "var(--nasaq-gradient)" }}
           >
             {isLoading ? (
               <>

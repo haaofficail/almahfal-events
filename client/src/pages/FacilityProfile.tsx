@@ -51,7 +51,7 @@ export default function FacilityProfile() {
   
   if (error || !facility) {
     return (
-      <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center p-4" dir="rtl">
+      <div className="min-h-screen bg-background flex items-center justify-center p-4" dir="rtl">
         <div className="text-center">
           <Building2 className="w-12 h-12 text-gray-300 mx-auto mb-3" />
           <h1 className="text-sm font-bold mb-1">المنشأة غير موجودة</h1>
@@ -75,7 +75,7 @@ export default function FacilityProfile() {
     : facility.services.slice(0, 4);
   
   return (
-    <div className="min-h-screen bg-[#FAFAFA]" dir="rtl">
+    <div className="min-h-screen bg-background" dir="rtl">
       {/* Header مضغوط */}
       <header className="bg-white sticky top-0 z-50 shadow-sm">
         <div className="h-11 px-3 flex items-center justify-between">
@@ -84,7 +84,7 @@ export default function FacilityProfile() {
               <ArrowRight className="w-4 h-4 text-[#333]" />
             </button>
           </Link>
-          <h1 className="text-xs font-semibold text-[#1A1A1A] truncate max-w-[200px]">{facility.name}</h1>
+          <h1 className="text-xs font-semibold text-foreground truncate max-w-[200px]">{facility.name}</h1>
           <div className="flex items-center gap-1">
             <button className="w-8 h-8 rounded-full bg-[#F5F5F5] flex items-center justify-center">
               <Heart className="w-4 h-4 text-[#666]" />
@@ -163,7 +163,7 @@ export default function FacilityProfile() {
               
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-1.5 mb-0.5">
-                  <h1 className="text-sm font-bold text-[#1A1A1A] truncate">{facility.name}</h1>
+                  <h1 className="text-sm font-bold text-foreground truncate">{facility.name}</h1>
                   {facility.isVerified && (
                     <CheckCircle className="w-4 h-4 text-blue-500 fill-blue-500 flex-shrink-0" />
                   )}
@@ -194,17 +194,17 @@ export default function FacilityProfile() {
             {/* Stats */}
             <div className="flex items-center justify-around mt-3 pt-3 border-t border-gray-100">
               <div className="text-center">
-                <p className="text-sm font-bold text-[#1A1A1A]">{facility.services.length}</p>
+                <p className="text-sm font-bold text-foreground">{facility.services.length}</p>
                 <p className="text-[9px] text-gray-500">خدمة</p>
               </div>
               <div className="w-px h-6 bg-gray-200" />
               <div className="text-center">
-                <p className="text-sm font-bold text-[#1A1A1A]">{facility.totalBookings || 0}</p>
+                <p className="text-sm font-bold text-foreground">{facility.totalBookings || 0}</p>
                 <p className="text-[9px] text-gray-500">حجز</p>
               </div>
               <div className="w-px h-6 bg-gray-200" />
               <div className="text-center">
-                <p className="text-sm font-bold text-[#1A1A1A]">{facility.totalReviews}</p>
+                <p className="text-sm font-bold text-foreground">{facility.totalReviews}</p>
                 <p className="text-[9px] text-gray-500">تقييم</p>
               </div>
             </div>
@@ -305,7 +305,7 @@ export default function FacilityProfile() {
         {facility.description && (
           <section className="px-3 pb-3">
             <div className="bg-white rounded-xl shadow-sm p-3">
-              <h2 className="text-xs font-bold text-[#1A1A1A] mb-2">عن المنشأة</h2>
+              <h2 className="text-xs font-bold text-foreground mb-2">عن المنشأة</h2>
               <p className="text-[10px] text-gray-600 leading-relaxed whitespace-pre-line">
                 {facility.description}
               </p>
@@ -316,7 +316,7 @@ export default function FacilityProfile() {
         {/* Services - مضغوط */}
         <section className="px-3 pb-3">
           <div className="flex items-center justify-between mb-2">
-            <h2 className="text-xs font-bold text-[#1A1A1A]">الخدمات المقدمة</h2>
+            <h2 className="text-xs font-bold text-foreground">الخدمات المقدمة</h2>
             <Badge variant="secondary" className="text-[9px] h-5 bg-[var(--mahfal-primary)]/10 text-[var(--mahfal-primary)]">
               {facility.services.length} خدمة
             </Badge>
@@ -341,13 +341,13 @@ export default function FacilityProfile() {
                           </div>
                         )}
                         <div className="absolute top-1.5 right-1.5">
-                          <Badge className="bg-white/90 text-[#1A1A1A] text-[9px] px-1.5 py-0 h-4">
+                          <Badge className="bg-white/90 text-foreground text-[9px] px-1.5 py-0 h-4">
                             {Number(service.pricePerDay).toLocaleString()} ر.س
                           </Badge>
                         </div>
                       </div>
                       <div className="p-2">
-                        <h3 className="font-bold text-[10px] text-[#1A1A1A] line-clamp-1 mb-0.5">
+                        <h3 className="font-bold text-[10px] text-foreground line-clamp-1 mb-0.5">
                           {service.title}
                         </h3>
                         <div className="flex items-center justify-between text-[9px]">
@@ -391,7 +391,7 @@ export default function FacilityProfile() {
         {/* Reviews - مضغوط */}
         <section className="px-3 pb-3">
           <div className="flex items-center justify-between mb-2">
-            <h2 className="text-xs font-bold text-[#1A1A1A]">التقييمات</h2>
+            <h2 className="text-xs font-bold text-foreground">التقييمات</h2>
             <Badge variant="secondary" className="text-[9px] h-5 bg-amber-100 text-amber-700">
               {facility.totalReviews} تقييم
             </Badge>
@@ -489,7 +489,7 @@ export default function FacilityProfile() {
 
 function FacilityProfileSkeleton() {
   return (
-    <div className="min-h-screen bg-[#FAFAFA]" dir="rtl">
+    <div className="min-h-screen bg-background" dir="rtl">
       <header className="bg-white sticky top-0 z-50 shadow-sm">
         <div className="h-11 px-3 flex items-center justify-between">
           <Skeleton className="w-8 h-8 rounded-full" />

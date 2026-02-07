@@ -78,7 +78,7 @@ export default function MarketplaceHome() {
   return (
     <div className="min-h-[calc(100vh-130px)]" dir="rtl">
       {/* Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-bl from-[oklch(0.42_0.25_295)] via-[oklch(0.36_0.22_290)] to-[oklch(0.30_0.20_285)] text-white py-10 md:py-14">
+      <section className="relative overflow-hidden bg-gradient-to-bl from-[var(--souq-primary)] via-[var(--souq-primary-dark)] to-[var(--souq-primary-dark)] text-white py-10 md:py-14">
         <div className="absolute inset-0 opacity-10">
           <div className="absolute top-0 left-1/4 w-72 h-72 bg-white rounded-full blur-3xl" />
           <div className="absolute bottom-0 right-1/4 w-72 h-72 bg-pink-300 rounded-full blur-3xl" />
@@ -108,7 +108,7 @@ export default function MarketplaceHome() {
                     className="pr-9 h-9 border-0 text-sm text-gray-900 placeholder:text-gray-400 focus-visible:ring-0"
                   />
                 </div>
-                <Button size="sm" className="bg-[oklch(0.42_0.25_295)] hover:bg-[oklch(0.36_0.22_290)] text-white px-4 text-xs">
+                <Button size="sm" className="bg-[var(--souq-primary)] hover:bg-[var(--souq-primary-dark)] text-white px-4 text-xs">
                   بحث
                 </Button>
               </div>
@@ -137,7 +137,7 @@ export default function MarketplaceHome() {
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-base font-bold text-foreground">تصفح حسب الفئة</h2>
             <Link href="/marketplace/services">
-              <button className="text-xs text-[oklch(0.42_0.25_295)] hover:underline flex items-center gap-0.5">
+              <button className="text-xs text-[var(--souq-primary)] hover:underline flex items-center gap-0.5">
                 عرض الكل <ChevronLeft className="w-3 h-3" />
               </button>
             </Link>
@@ -148,10 +148,10 @@ export default function MarketplaceHome() {
               return (
                 <Link key={category.id} href={`/marketplace/services?category=${category.id}`}>
                   <div className="shrink-0 w-24 text-center group cursor-pointer">
-                    <div className="w-14 h-14 mx-auto mb-1.5 rounded-2xl bg-[oklch(0.42_0.25_295)]/10 flex items-center justify-center group-hover:bg-[oklch(0.42_0.25_295)] transition-all">
-                      <IconComponent className="w-6 h-6 text-[oklch(0.42_0.25_295)] group-hover:text-white transition-colors" />
+                    <div className="w-14 h-14 mx-auto mb-1.5 rounded-2xl bg-[var(--souq-primary)]/10 flex items-center justify-center group-hover:bg-[var(--souq-primary)] transition-all">
+                      <IconComponent className="w-6 h-6 text-[var(--souq-primary)] group-hover:text-white transition-colors" />
                     </div>
-                    <span className="text-[11px] font-medium text-foreground group-hover:text-[oklch(0.42_0.25_295)] transition-colors line-clamp-1">
+                    <span className="text-[11px] font-medium text-foreground group-hover:text-[var(--souq-primary)] transition-colors line-clamp-1">
                       {category.nameAr}
                     </span>
                     <span className="text-[10px] text-muted-foreground">{category.count || 0}</span>
@@ -169,7 +169,7 @@ export default function MarketplaceHome() {
           <div className="flex items-center justify-between mb-4 gap-3">
             <div>
               <h2 className="text-base font-bold text-foreground flex items-center gap-1.5">
-                <TrendingUp className="w-4 h-4 text-[oklch(0.42_0.25_295)]" />
+                <TrendingUp className="w-4 h-4 text-[var(--souq-primary)]" />
                 الخدمات المميزة
               </h2>
               <p className="text-[11px] text-muted-foreground">{filteredFacilities.length} نتيجة</p>
@@ -178,7 +178,7 @@ export default function MarketplaceHome() {
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
-                className="text-xs px-2.5 py-1.5 border border-border rounded-lg bg-background text-foreground focus:outline-none focus:border-[oklch(0.42_0.25_295)]"
+                className="text-xs px-2.5 py-1.5 border border-border rounded-lg bg-background text-foreground focus:outline-none focus:border-[var(--souq-primary)]"
               >
                 <option value="newest">الأحدث</option>
                 <option value="rating">الأعلى تقييماً</option>
@@ -190,7 +190,7 @@ export default function MarketplaceHome() {
                     <SlidersHorizontal className="w-3.5 h-3.5" />
                     فلاتر
                     {activeFiltersCount > 0 && (
-                      <Badge className="absolute -top-1.5 -right-1.5 bg-[oklch(0.42_0.25_295)] text-white text-[9px] px-1 py-0 h-4 min-w-4">
+                      <Badge className="absolute -top-1.5 -right-1.5 bg-[var(--souq-primary)] text-white text-[9px] px-1 py-0 h-4 min-w-4">
                         {activeFiltersCount}
                       </Badge>
                     )}
@@ -198,7 +198,7 @@ export default function MarketplaceHome() {
                 </SheetTrigger>
                 <SheetContent side="right" className="w-full sm:max-w-sm">
                   <SheetHeader>
-                    <SheetTitle className="text-lg font-bold text-[oklch(0.42_0.25_295)]">فلاتر البحث</SheetTitle>
+                    <SheetTitle className="text-lg font-bold text-[var(--souq-primary)]">فلاتر البحث</SheetTitle>
                     <SheetDescription className="text-xs">اختر الفلاتر لتضييق البحث</SheetDescription>
                   </SheetHeader>
                   <div className="mt-6 space-y-6">
@@ -218,8 +218,8 @@ export default function MarketplaceHome() {
                             onClick={() => setMinRating(r)}
                             className={`flex items-center gap-0.5 px-2.5 py-1.5 rounded-lg border text-xs transition-all ${
                               minRating === r
-                                ? "border-[oklch(0.42_0.25_295)] bg-[oklch(0.42_0.25_295)]/10 text-[oklch(0.42_0.25_295)]"
-                                : "border-border text-muted-foreground hover:border-[oklch(0.42_0.25_295)]/50"
+                                ? "border-[var(--souq-primary)] bg-[var(--souq-primary)]/10 text-[var(--souq-primary)]"
+                                : "border-border text-muted-foreground hover:border-[var(--souq-primary)]/50"
                             }`}
                           >
                             <Star className={`w-3 h-3 ${minRating === r ? "fill-amber-400 text-amber-400" : ""}`} />
@@ -239,7 +239,7 @@ export default function MarketplaceHome() {
                       <Button onClick={resetFilters} variant="outline" size="sm" className="flex-1 text-xs gap-1">
                         <X className="w-3 h-3" /> إعادة تعيين
                       </Button>
-                      <Button onClick={() => setIsFilterOpen(false)} size="sm" className="flex-1 text-xs gap-1 bg-[oklch(0.42_0.25_295)] hover:bg-[oklch(0.36_0.22_290)] text-white">
+                      <Button onClick={() => setIsFilterOpen(false)} size="sm" className="flex-1 text-xs gap-1 bg-[var(--souq-primary)] hover:bg-[var(--souq-primary-dark)] text-white">
                         <Filter className="w-3 h-3" /> تطبيق
                       </Button>
                     </div>
@@ -258,7 +258,7 @@ export default function MarketplaceHome() {
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
               {filteredFacilities.map((facility: any) => (
                 <Link key={facility.id} href={`/facility/${facility.id}`}>
-                  <div className="group bg-card rounded-xl overflow-hidden border border-border hover:border-[oklch(0.42_0.25_295)]/40 hover:shadow-md transition-all cursor-pointer">
+                  <div className="group bg-card rounded-xl overflow-hidden border border-border hover:border-[var(--souq-primary)]/40 hover:shadow-md transition-all cursor-pointer">
                     <div className="relative aspect-[4/3] overflow-hidden bg-muted">
                       {facility.images?.[0] ? (
                         <img src={facility.images[0]} alt={facility.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
@@ -275,7 +275,7 @@ export default function MarketplaceHome() {
                       </button>
                     </div>
                     <div className="p-2.5">
-                      <h3 className="text-xs font-bold text-foreground mb-0.5 line-clamp-1 group-hover:text-[oklch(0.42_0.25_295)] transition-colors">
+                      <h3 className="text-xs font-bold text-foreground mb-0.5 line-clamp-1 group-hover:text-[var(--souq-primary)] transition-colors">
                         {facility.name}
                       </h3>
                       <p className="text-[10px] text-muted-foreground line-clamp-1 mb-1.5">
@@ -301,8 +301,8 @@ export default function MarketplaceHome() {
             </div>
           ) : (
             <div className="text-center py-16">
-              <div className="w-14 h-14 mx-auto mb-3 rounded-2xl bg-[oklch(0.42_0.25_295)]/10 flex items-center justify-center">
-                <Store className="w-7 h-7 text-[oklch(0.42_0.25_295)]" />
+              <div className="w-14 h-14 mx-auto mb-3 rounded-2xl bg-[var(--souq-primary)]/10 flex items-center justify-center">
+                <Store className="w-7 h-7 text-[var(--souq-primary)]" />
               </div>
               <h3 className="text-sm font-bold text-foreground mb-1">لا توجد نتائج</h3>
               <p className="text-xs text-muted-foreground mb-3">جرب تعديل الفلاتر أو البحث بكلمات مختلفة</p>
@@ -315,7 +315,7 @@ export default function MarketplaceHome() {
           {filteredFacilities.length > 0 && (
             <div className="text-center mt-6">
               <Link href="/marketplace/services">
-                <Button size="sm" className="bg-[oklch(0.42_0.25_295)] hover:bg-[oklch(0.36_0.22_290)] text-white text-xs gap-1 px-6">
+                <Button size="sm" className="bg-[var(--souq-primary)] hover:bg-[var(--souq-primary-dark)] text-white text-xs gap-1 px-6">
                   عرض جميع النتائج
                   <ArrowLeft className="w-3.5 h-3.5" />
                 </Button>
@@ -326,14 +326,14 @@ export default function MarketplaceHome() {
       </section>
 
       {/* CTA */}
-      <section className="py-10 bg-gradient-to-l from-[oklch(0.42_0.25_295)] to-[oklch(0.30_0.20_285)] text-white">
+      <section className="py-10 bg-gradient-to-l from-[var(--souq-primary)] to-[var(--souq-primary-dark)] text-white">
         <div className="max-w-[1200px] mx-auto px-4 text-center">
           <h2 className="text-xl md:text-2xl font-bold mb-2">هل أنت مقدم خدمة؟</h2>
           <p className="text-sm text-white/80 mb-5 max-w-md mx-auto">
             انضم إلى منصتنا واعرض خدماتك لآلاف العملاء
           </p>
           <Link href="/vendors-info">
-            <Button size="sm" className="bg-white text-[oklch(0.42_0.25_295)] hover:bg-white/90 text-xs gap-1 px-6">
+            <Button size="sm" className="bg-white text-[var(--souq-primary)] hover:bg-white/90 text-xs gap-1 px-6">
               سجل كمقدم خدمة
               <ArrowLeft className="w-3.5 h-3.5" />
             </Button>

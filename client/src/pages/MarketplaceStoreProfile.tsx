@@ -102,7 +102,7 @@ export default function MarketplaceStoreProfile() {
             </Badge>
           )}
           {facility.isVerified && (
-            <Badge className="bg-purple-600 text-white shadow-lg text-base px-4 py-2">
+            <Badge className="bg-[var(--nasaq-primary)] text-white shadow-lg text-base px-4 py-2">
               <CheckCircle2 className="w-4 h-4 ml-2" />
               موثقة
             </Badge>
@@ -141,13 +141,13 @@ export default function MarketplaceStoreProfile() {
                 {facility.name}
               </h1>
               {facility.categoryName && (
-                <p className="text-lg text-purple-600 mb-4">{facility.categoryName}</p>
+                <p className="text-lg text-[var(--nasaq-primary)] mb-4">{facility.categoryName}</p>
               )}
 
               {/* Location */}
               {(facility.city || facility.region) && (
                 <div className="flex items-center gap-2 text-gray-600 mb-4">
-                  <MapPin className="w-5 h-5 text-purple-600" />
+                  <MapPin className="w-5 h-5 text-[var(--nasaq-primary)]" />
                   <span>
                     {facility.city}
                     {facility.region && `, ${facility.region}`}
@@ -185,7 +185,7 @@ export default function MarketplaceStoreProfile() {
                     اتصل الآن
                   </Button>
                 )}
-                <Button className="bg-purple-600 hover:bg-purple-700">
+                <Button className="bg-[var(--nasaq-primary)] hover:bg-purple-700">
                   احجز الآن
                 </Button>
               </div>
@@ -244,24 +244,24 @@ export default function MarketplaceStoreProfile() {
               <div className="space-y-3">
                 {facility.phone && (
                   <div className="flex items-center gap-3 text-gray-700">
-                    <Phone className="w-5 h-5 text-purple-600" />
+                    <Phone className="w-5 h-5 text-[var(--nasaq-primary)]" />
                     <span>{facility.phone}</span>
                   </div>
                 )}
                 {facility.email && (
                   <div className="flex items-center gap-3 text-gray-700">
-                    <Mail className="w-5 h-5 text-purple-600" />
+                    <Mail className="w-5 h-5 text-[var(--nasaq-primary)]" />
                     <span>{facility.email}</span>
                   </div>
                 )}
                 {facility.website && (
                   <div className="flex items-center gap-3 text-gray-700">
-                    <Globe className="w-5 h-5 text-purple-600" />
+                    <Globe className="w-5 h-5 text-[var(--nasaq-primary)]" />
                     <a
                       href={facility.website}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-purple-600 hover:underline"
+                      className="text-[var(--nasaq-primary)] hover:underline"
                     >
                       {facility.website}
                     </a>
@@ -269,12 +269,12 @@ export default function MarketplaceStoreProfile() {
                 )}
                 {facility.instagram && (
                   <div className="flex items-center gap-3 text-gray-700">
-                    <Instagram className="w-5 h-5 text-purple-600" />
+                    <Instagram className="w-5 h-5 text-[var(--nasaq-primary)]" />
                     <a
                       href={`https://instagram.com/${facility.instagram}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-purple-600 hover:underline"
+                      className="text-[var(--nasaq-primary)] hover:underline"
                     >
                       @{facility.instagram}
                     </a>
@@ -282,12 +282,12 @@ export default function MarketplaceStoreProfile() {
                 )}
                 {facility.twitter && (
                   <div className="flex items-center gap-3 text-gray-700">
-                    <Twitter className="w-5 h-5 text-purple-600" />
+                    <Twitter className="w-5 h-5 text-[var(--nasaq-primary)]" />
                     <a
                       href={`https://twitter.com/${facility.twitter}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-purple-600 hover:underline"
+                      className="text-[var(--nasaq-primary)] hover:underline"
                     >
                       @{facility.twitter}
                     </a>
@@ -295,7 +295,7 @@ export default function MarketplaceStoreProfile() {
                 )}
                 {facility.address && (
                   <div className="flex items-center gap-3 text-gray-700">
-                    <MapPin className="w-5 h-5 text-purple-600" />
+                    <MapPin className="w-5 h-5 text-[var(--nasaq-primary)]" />
                     <span>{facility.address}</span>
                   </div>
                 )}
@@ -307,7 +307,7 @@ export default function MarketplaceStoreProfile() {
               <Card className="p-6">
                 <h2 className="text-2xl font-bold text-gray-900 mb-4">ساعات العمل</h2>
                 <div className="flex items-center gap-2 text-gray-700">
-                  <Clock className="w-5 h-5 text-purple-600" />
+                  <Clock className="w-5 h-5 text-[var(--nasaq-primary)]" />
                   <span>متاح على مدار الأسبوع</span>
                 </div>
               </Card>
@@ -322,7 +322,7 @@ export default function MarketplaceStoreProfile() {
                   <Link key={service.id} href={`/souq/service/${service.id}`}>
                     <Card className="group hover:shadow-xl transition-all duration-300 overflow-hidden cursor-pointer">
                       <div className="p-4">
-                        <h3 className="font-bold text-lg text-gray-900 mb-2 group-hover:text-purple-600 transition-colors">
+                        <h3 className="font-bold text-lg text-gray-900 mb-2 group-hover:text-[var(--nasaq-primary)] transition-colors">
                           {service.title || service.name}
                         </h3>
                         {service.description && (
@@ -331,7 +331,7 @@ export default function MarketplaceStoreProfile() {
                           </p>
                         )}
                         <div className="flex items-center justify-between">
-                          <Button size="sm" className="bg-purple-600 hover:bg-purple-700">
+                          <Button size="sm" className="bg-[var(--nasaq-primary)] hover:bg-purple-700">
                             عرض التفاصيل
                           </Button>
                         </div>
@@ -410,8 +410,8 @@ export default function MarketplaceStoreProfile() {
                           className="w-12 h-12 rounded-full object-cover"
                         />
                       ) : (
-                        <div className="w-12 h-12 rounded-full bg-purple-100 flex items-center justify-center">
-                          <span className="text-purple-600 font-semibold">
+                        <div className="w-12 h-12 rounded-full bg-[var(--nasaq-bg-light)] flex items-center justify-center">
+                          <span className="text-[var(--nasaq-primary)] font-semibold">
                             {review.userName?.charAt(0) || "م"}
                           </span>
                         </div>

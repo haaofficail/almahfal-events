@@ -149,7 +149,7 @@ export default function BudgetComparison({
                     {level.icon}
                   </div>
                   <div>
-                    <h4 className="font-bold text-[#1A1A1A]">{level.name}</h4>
+                    <h4 className="font-bold text-foreground">{level.name}</h4>
                     <p className="text-xs text-gray-500">{level.description}</p>
                   </div>
                 </div>
@@ -192,7 +192,7 @@ export default function BudgetComparison({
     <div className="space-y-4">
       {/* العنوان */}
       <div className="text-center mb-6">
-        <h3 className="text-lg font-bold text-[#1A1A1A] mb-1">قارن بين مستويات الميزانية</h3>
+        <h3 className="text-lg font-bold text-foreground mb-1">قارن بين مستويات الميزانية</h3>
         <p className="text-sm text-gray-500">
           اختر المستوى المناسب لـ {guestCount} ضيف
         </p>

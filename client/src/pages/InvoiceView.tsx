@@ -47,7 +47,7 @@ const invoiceStatuses: Record<string, { label: string; color: string; icon: any 
   paid: { label: "مدفوعة", color: "bg-green-100 text-green-700", icon: CheckCircle2 },
   partial: { label: "مدفوعة جزئياً", color: "bg-blue-100 text-blue-700", icon: AlertTriangle },
   cancelled: { label: "ملغاة", color: "bg-red-100 text-red-700", icon: XCircle },
-  refunded: { label: "مستردة", color: "bg-purple-100 text-purple-700", icon: CreditCard },
+  refunded: { label: "مستردة", color: "bg-[var(--nasaq-bg-light)] text-purple-700", icon: CreditCard },
 };
 
 export default function InvoiceView() {

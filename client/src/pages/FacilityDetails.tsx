@@ -106,7 +106,7 @@ export default function FacilityDetails() {
                 variant="ghost"
                 size="icon"
                 onClick={() => navigate("/marketplace")}
-                className="text-purple-600 hover:bg-purple-50"
+                className="text-[var(--nasaq-primary)] hover:bg-purple-50"
               >
                 <ArrowLeft className="w-5 h-5" />
               </Button>
@@ -127,13 +127,13 @@ export default function FacilityDetails() {
                 onClick={handleToggleFavorite}
                 className={`border-2 ${isFavorite ? "border-red-500 bg-red-50" : "border-purple-200"}`}
               >
-                <Heart className={`w-5 h-5 ${isFavorite ? "fill-red-500 text-red-500" : "text-purple-600"}`} />
+                <Heart className={`w-5 h-5 ${isFavorite ? "fill-red-500 text-red-500" : "text-[var(--nasaq-primary)]"}`} />
               </Button>
               <Button
                 variant="outline"
                 size="icon"
                 onClick={handleShare}
-                className="border-2 border-purple-200 text-purple-600 hover:bg-purple-50"
+                className="border-2 border-purple-200 text-[var(--nasaq-primary)] hover:bg-purple-50"
               >
                 <Share2 className="w-5 h-5" />
               </Button>
@@ -260,12 +260,12 @@ export default function FacilityDetails() {
                   <h2 className="text-3xl font-bold text-gray-900 mb-2">{facility.name}</h2>
                   <div className="flex items-center gap-4 text-gray-600">
                     <div className="flex items-center gap-1">
-                      <MapPin className="w-5 h-5 text-purple-600" />
+                      <MapPin className="w-5 h-5 text-[var(--nasaq-primary)]" />
                       <span>{facility.address || facility.city || "الرياض"}</span>
                     </div>
                     {(facility as any).capacity && (
                       <div className="flex items-center gap-1">
-                        <Users className="w-5 h-5 text-purple-600" />
+                        <Users className="w-5 h-5 text-[var(--nasaq-primary)]" />
                         <span>سعة {(facility as any).capacity} شخص</span>
                       </div>
                     )}
@@ -306,7 +306,7 @@ export default function FacilityDetails() {
             {/* ساعات العمل */}
             <div className="bg-white rounded-2xl p-8 shadow-lg border-2 border-purple-100">
               <h3 className="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-2">
-                <Clock className="w-6 h-6 text-purple-600" />
+                <Clock className="w-6 h-6 text-[var(--nasaq-primary)]" />
                 ساعات العمل
               </h3>
               <div className="space-y-3">
@@ -331,7 +331,7 @@ export default function FacilityDetails() {
               <div className="bg-gradient-to-br from-purple-50 to-violet-50 rounded-xl p-6 mb-6">
                 <div className="flex items-center gap-8">
                   <div className="text-center">
-                    <div className="text-5xl font-bold text-purple-600 mb-2">
+                    <div className="text-5xl font-bold text-[var(--nasaq-primary)] mb-2">
                       {facility.rating || "5.0"}
                     </div>
                     <div className="flex items-center gap-1 mb-2">
@@ -400,7 +400,7 @@ export default function FacilityDetails() {
 
               <Button 
                 variant="outline"
-                className="w-full mt-6 border-2 border-purple-200 text-purple-600 hover:bg-purple-50"
+                className="w-full mt-6 border-2 border-purple-200 text-[var(--nasaq-primary)] hover:bg-purple-50"
               >
                 عرض جميع التقييمات
               </Button>
@@ -413,7 +413,7 @@ export default function FacilityDetails() {
             <div className="bg-white rounded-2xl p-6 shadow-lg border-2 border-purple-100 sticky top-24">
               <div className="mb-6">
                 <div className="flex items-baseline gap-2 mb-2">
-                  <span className="text-3xl font-bold text-purple-600">
+                  <span className="text-3xl font-bold text-[var(--nasaq-primary)]">
                     {(facility as any).price || "500"}
                   </span>
                   <span className="text-gray-600">ريال / اليوم</span>
@@ -458,10 +458,10 @@ export default function FacilityDetails() {
                 {facility.phone && (
                   <a 
                     href={`tel:${facility.phone}`}
-                    className="flex items-center gap-3 text-gray-700 hover:text-purple-600 transition-colors"
+                    className="flex items-center gap-3 text-gray-700 hover:text-[var(--nasaq-primary)] transition-colors"
                   >
-                    <div className="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center">
-                      <Phone className="w-5 h-5 text-purple-600" />
+                    <div className="w-10 h-10 bg-[var(--nasaq-bg-light)] rounded-lg flex items-center justify-center">
+                      <Phone className="w-5 h-5 text-[var(--nasaq-primary)]" />
                     </div>
                     <span>{facility.phone}</span>
                   </a>
@@ -469,10 +469,10 @@ export default function FacilityDetails() {
                 {facility.email && (
                   <a 
                     href={`mailto:${facility.email}`}
-                    className="flex items-center gap-3 text-gray-700 hover:text-purple-600 transition-colors"
+                    className="flex items-center gap-3 text-gray-700 hover:text-[var(--nasaq-primary)] transition-colors"
                   >
-                    <div className="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center">
-                      <Mail className="w-5 h-5 text-purple-600" />
+                    <div className="w-10 h-10 bg-[var(--nasaq-bg-light)] rounded-lg flex items-center justify-center">
+                      <Mail className="w-5 h-5 text-[var(--nasaq-primary)]" />
                     </div>
                     <span>{facility.email}</span>
                   </a>
@@ -482,10 +482,10 @@ export default function FacilityDetails() {
                     href={facility.website}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-3 text-gray-700 hover:text-purple-600 transition-colors"
+                    className="flex items-center gap-3 text-gray-700 hover:text-[var(--nasaq-primary)] transition-colors"
                   >
-                    <div className="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center">
-                      <Globe className="w-5 h-5 text-purple-600" />
+                    <div className="w-10 h-10 bg-[var(--nasaq-bg-light)] rounded-lg flex items-center justify-center">
+                      <Globe className="w-5 h-5 text-[var(--nasaq-primary)]" />
                     </div>
                     <span>زيارة الموقع</span>
                   </a>
@@ -506,7 +506,7 @@ export default function FacilityDetails() {
               </p>
               <Button 
                 variant="outline"
-                className="w-full border-2 border-purple-200 text-purple-600 hover:bg-purple-50"
+                className="w-full border-2 border-purple-200 text-[var(--nasaq-primary)] hover:bg-purple-50"
               >
                 <MapPin className="w-4 h-4 ml-2" />
                 احصل على الاتجاهات
@@ -538,7 +538,7 @@ export default function FacilityDetails() {
                     )}
                   </div>
                   <div className="p-4">
-                    <h3 className="font-bold text-gray-900 mb-2 group-hover:text-purple-600 transition-colors">
+                    <h3 className="font-bold text-gray-900 mb-2 group-hover:text-[var(--nasaq-primary)] transition-colors">
                       {similar.name}
                     </h3>
                     <div className="flex items-center justify-between text-sm">

@@ -63,8 +63,8 @@ const DOCUMENT_TYPES = [
 ];
 
 const PROFILE_SECTIONS = [
-  { id: "personal", label: "البيانات الشخصية", icon: User, color: "oklch(0.52 0.18 240)" },
-  { id: "business", label: "بيانات المنشأة", icon: Building2, color: "oklch(0.48 0.18 240)" },
+  { id: "personal", label: "البيانات الشخصية", icon: User, color: "var(--nasaq-primary)" },
+  { id: "business", label: "بيانات المنشأة", icon: Building2, color: "var(--nasaq-primary-dark)" },
   { id: "contact", label: "معلومات التواصل", icon: Phone, color: "#EC4899" },
   { id: "address", label: "العنوان", icon: MapPin, color: "var(--green-500)" },
   { id: "tax", label: "الضريبة", icon: Receipt, color: "var(--yellow-500)" },
@@ -131,24 +131,24 @@ export default function VendorProfile() {
 
   if (profileLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#FAFAF9]">
+      <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="text-center">
-          <div className="w-12 h-12 border-4 border-[oklch(0.52 0.18 240)] border-t-transparent rounded-full animate-spin mx-auto mb-4" />
-          <p className="text-[#78716C]">جاري تحميل البروفايل...</p>
+          <div className="w-12 h-12 border-4 border-[var(--nasaq-primary)] border-t-transparent rounded-full animate-spin mx-auto mb-4" />
+          <p className="text-muted-foreground">جاري تحميل البروفايل...</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#FAFAF9] pb-32" dir="rtl">
+    <div className="min-h-screen bg-background pb-32" dir="rtl">
       {/* ═══════════════════════════════════════════════════════════════════════
           Header - الهيدر
           ═══════════════════════════════════════════════════════════════════════ */}
       <header className="sticky top-0 z-40">
         <div 
           className="px-5 py-4"
-          style={{ background: 'linear-gradient(to left, oklch(0.52 0.18 240), oklch(0.48 0.18 240))' }}
+          style={{ background: 'linear-gradient(to left, var(--nasaq-primary), var(--nasaq-primary-dark))' }}
         >
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
@@ -166,7 +166,7 @@ export default function VendorProfile() {
               onClick={() => setIsEditing(!isEditing)}
               className={`px-4 py-2 rounded-xl font-medium transition-all ${
                 isEditing 
-                  ? 'bg-white text-[oklch(0.52 0.18 240)]' 
+                  ? 'bg-white text-[var(--nasaq-primary)]' 
                   : 'bg-white/20 text-white hover:bg-white/30'
               }`}
             >
@@ -194,7 +194,7 @@ export default function VendorProfile() {
           {/* صورة الغلاف */}
           <div 
             className="h-24 relative"
-            style={{ background: 'linear-gradient(135deg, oklch(0.52 0.18 240) 0%, oklch(0.48 0.18 240) 50%, #EC4899 100%)' }}
+            style={{ background: 'linear-gradient(135deg, var(--nasaq-primary) 0%, var(--nasaq-primary-dark) 50%, #EC4899 100%)' }}
           >
             <div className="absolute inset-0 bg-[url('/pattern.svg')] opacity-10" />
           </div>
@@ -209,14 +209,14 @@ export default function VendorProfile() {
                 ) : (
                   <div 
                     className="w-full h-full flex items-center justify-center text-3xl font-bold text-white"
-                    style={{ background: 'linear-gradient(135deg, oklch(0.52 0.18 240), oklch(0.48 0.18 240))' }}
+                    style={{ background: 'linear-gradient(135deg, var(--nasaq-primary), var(--nasaq-primary-dark))' }}
                   >
                     {(currentFacility?.name || user?.name || 'م').charAt(0)}
                   </div>
                 )}
               </div>
               {isEditing && (
-                <button className="absolute -bottom-1 -left-1 w-8 h-8 rounded-full bg-[oklch(0.52 0.18 240)] text-white flex items-center justify-center shadow-lg hover:bg-[oklch(0.44 0.18 240)] transition-colors">
+                <button className="absolute -bottom-1 -left-1 w-8 h-8 rounded-full bg-[var(--nasaq-primary)] text-white flex items-center justify-center shadow-lg hover:bg-[var(--nasaq-primary-dark)] transition-colors">
                   <Camera className="w-4 h-4" />
                 </button>
               )}
@@ -224,10 +224,10 @@ export default function VendorProfile() {
             
             {/* الاسم والمعلومات */}
             <div className="mt-3">
-              <h2 className="text-xl font-bold text-[#1C1917]">
+              <h2 className="text-xl font-bold text-foreground">
                 {currentFacility?.name || user?.name || 'اسم المنشأة'}
               </h2>
-              <p className="text-[#78716C] text-sm mt-1">
+              <p className="text-muted-foreground text-sm mt-1">
                 {profile?.businessType ? BUSINESS_TYPES.find(t => t.value === profile.businessType)?.label : 'نوع المنشأة'}
               </p>
               
@@ -246,7 +246,7 @@ export default function VendorProfile() {
                   </Badge>
                 )}
                 {documents && documents.length >= 2 && (
-                  <Badge className="bg-[oklch(0.52 0.18 240)]/10 text-[oklch(0.52 0.18 240)] border-0">
+                  <Badge className="bg-[var(--nasaq-primary)]/10 text-[var(--nasaq-primary)] border-0">
                     <FileText className="w-3 h-3 ml-1" />
                     وثائق مكتملة
                   </Badge>
@@ -257,8 +257,8 @@ export default function VendorProfile() {
             {/* شريط الاكتمال */}
             <div className="mt-4 p-4 rounded-xl bg-[#FAF5FF] border border-[#E9D5FF]/50">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-sm font-medium text-[#1C1917]">اكتمال البروفايل</span>
-                <span className="text-sm font-bold text-[oklch(0.52 0.18 240)]">{toArabicNumber(completionPercentage)}٪</span>
+                <span className="text-sm font-medium text-foreground">اكتمال البروفايل</span>
+                <span className="text-sm font-bold text-[var(--nasaq-primary)]">{toArabicNumber(completionPercentage)}٪</span>
               </div>
               <div className="h-2 bg-[#E9D5FF]/50 rounded-full overflow-hidden">
                 <div 
@@ -267,12 +267,12 @@ export default function VendorProfile() {
                     width: `${completionPercentage}%`,
                     background: completionPercentage === 100 
                       ? 'linear-gradient(to left, #10B981, #059669)' 
-                      : 'linear-gradient(to left, oklch(0.52 0.18 240), oklch(0.48 0.18 240))'
+                      : 'linear-gradient(to left, var(--nasaq-primary), var(--nasaq-primary-dark))'
                   }}
                 />
               </div>
               {completionPercentage < 100 && (
-                <p className="text-xs text-[#78716C] mt-2 flex items-center gap-1">
+                <p className="text-xs text-muted-foreground mt-2 flex items-center gap-1">
                   <Info className="w-3 h-3" />
                   أكمل بياناتك لزيادة ثقة العملاء وتفعيل جميع المميزات
                 </p>
@@ -304,11 +304,11 @@ export default function VendorProfile() {
                   className={`w-8 h-8 rounded-lg flex items-center justify-center transition-all ${
                     isActive ? '' : 'opacity-60'
                   }`}
-                  style={{ background: isActive ? `${section.color}15` : '#F5F5F4' }}
+                  style={{ background: isActive ? `${section.color}15` : "var(--muted)" }}
                 >
-                  <Icon className="w-4 h-4" style={{ color: isActive ? section.color : '#78716C' }} />
+                  <Icon className="w-4 h-4" style={{ color: isActive ? section.color : "var(--muted-foreground)" }} />
                 </div>
-                <span className={`text-sm font-medium ${isActive ? 'text-[#1C1917]' : 'text-[#78716C]'}`}>
+                <span className={`text-sm font-medium ${isActive ? 'text-foreground' : 'text-muted-foreground'}`}>
                   {section.label}
                 </span>
               </button>
@@ -350,8 +350,7 @@ export default function VendorProfile() {
       {/* ═══════════════════════════════════════════════════════════════════════
           Bottom Navigation
           ═══════════════════════════════════════════════════════════════════════ */}
-      <BottomNav />
-    </div>
+</div>
   );
 }
 
@@ -366,7 +365,7 @@ function PersonalSection({ user, isEditing }: { user: any; isEditing: boolean })
         title="البيانات الشخصية" 
         description="معلوماتك الأساسية كمالك للمنشأة"
         icon={User}
-        color="oklch(0.52 0.18 240)"
+        color="var(--nasaq-primary)"
       >
         <div className="space-y-4">
           <InfoRow 
@@ -464,7 +463,7 @@ function BusinessSection({ profile, isEditing, onRefetch }: { profile: any; isEd
         title="بيانات المنشأة" 
         description="المعلومات الرسمية لمنشأتك"
         icon={Building2}
-        color="oklch(0.48 0.18 240)"
+        color="var(--nasaq-primary-dark)"
         onSave={isEditing ? handleSave : undefined}
         isSaving={upsertProfile.isPending}
       >
@@ -477,7 +476,7 @@ function BusinessSection({ profile, isEditing, onRefetch }: { profile: any; isEd
                   value={formData.businessNameAr}
                   onChange={(e) => setFormData({ ...formData, businessNameAr: e.target.value })}
                   placeholder="مثال: شركة الفعاليات المتميزة"
-                  className="bg-[#FAFAF9] border-[#E7E5E4] focus:border-[oklch(0.52 0.18 240)] focus:ring-[oklch(0.52 0.18 240)]/20"
+                  className="bg-background border-border focus:border-[var(--nasaq-primary)] focus:ring-[var(--nasaq-primary)]/20"
                 />
               </div>
               <div>
@@ -487,7 +486,7 @@ function BusinessSection({ profile, isEditing, onRefetch }: { profile: any; isEd
                   onChange={(e) => setFormData({ ...formData, businessNameEn: e.target.value })}
                   placeholder="e.g. Premium Events Co."
                   dir="ltr"
-                  className="bg-[#FAFAF9] border-[#E7E5E4] focus:border-[oklch(0.52 0.18 240)] focus:ring-[oklch(0.52 0.18 240)]/20"
+                  className="bg-background border-border focus:border-[var(--nasaq-primary)] focus:ring-[var(--nasaq-primary)]/20"
                 />
               </div>
               <div>
@@ -496,7 +495,7 @@ function BusinessSection({ profile, isEditing, onRefetch }: { profile: any; isEd
                   value={formData.businessType}
                   onValueChange={(value) => setFormData({ ...formData, businessType: value })}
                 >
-                  <SelectTrigger className="bg-[#FAFAF9] border-[#E7E5E4]">
+                  <SelectTrigger className="bg-background border-border">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -518,7 +517,7 @@ function BusinessSection({ profile, isEditing, onRefetch }: { profile: any; isEd
                   onChange={(e) => setFormData({ ...formData, commercialRegNumber: e.target.value })}
                   placeholder="1010XXXXXX"
                   dir="ltr"
-                  className="bg-[#FAFAF9] border-[#E7E5E4] focus:border-[oklch(0.52 0.18 240)] focus:ring-[oklch(0.52 0.18 240)]/20"
+                  className="bg-background border-border focus:border-[var(--nasaq-primary)] focus:ring-[var(--nasaq-primary)]/20"
                 />
               </div>
             </>
@@ -611,7 +610,7 @@ function ContactSection({ profile, isEditing, onRefetch }: { profile: any; isEdi
                 onChange={(e) => setFormData({ ...formData, businessPhone: e.target.value })}
                 placeholder="05XXXXXXXX"
                 dir="ltr"
-                className="bg-[#FAFAF9] border-[#E7E5E4] focus:border-[#EC4899] focus:ring-[#EC4899]/20"
+                className="bg-background border-border focus:border-[#EC4899] focus:ring-[#EC4899]/20"
               />
             </div>
             <div>
@@ -622,7 +621,7 @@ function ContactSection({ profile, isEditing, onRefetch }: { profile: any; isEdi
                 onChange={(e) => setFormData({ ...formData, businessEmail: e.target.value })}
                 placeholder="info@example.com"
                 dir="ltr"
-                className="bg-[#FAFAF9] border-[#E7E5E4] focus:border-[#EC4899] focus:ring-[#EC4899]/20"
+                className="bg-background border-border focus:border-[#EC4899] focus:ring-[#EC4899]/20"
               />
             </div>
             <div>
@@ -632,7 +631,7 @@ function ContactSection({ profile, isEditing, onRefetch }: { profile: any; isEdi
                 onChange={(e) => setFormData({ ...formData, businessWebsite: e.target.value })}
                 placeholder="https://example.com"
                 dir="ltr"
-                className="bg-[#FAFAF9] border-[#E7E5E4] focus:border-[#EC4899] focus:ring-[#EC4899]/20"
+                className="bg-background border-border focus:border-[#EC4899] focus:ring-[#EC4899]/20"
               />
             </div>
           </>
@@ -721,7 +720,7 @@ function AddressSection({ profile, isEditing, onRefetch }: { profile: any; isEdi
                 value={formData.businessCity}
                 onChange={(e) => setFormData({ ...formData, businessCity: e.target.value })}
                 placeholder="الرياض"
-                className="bg-[#FAFAF9] border-[#E7E5E4] focus:border-[var(--green-500)] focus:ring-[var(--green-500)]/20"
+                className="bg-background border-border focus:border-[var(--green-500)] focus:ring-[var(--green-500)]/20"
               />
             </div>
             <div>
@@ -730,7 +729,7 @@ function AddressSection({ profile, isEditing, onRefetch }: { profile: any; isEdi
                 value={formData.businessDistrict}
                 onChange={(e) => setFormData({ ...formData, businessDistrict: e.target.value })}
                 placeholder="حي العليا"
-                className="bg-[#FAFAF9] border-[#E7E5E4] focus:border-[var(--green-500)] focus:ring-[var(--green-500)]/20"
+                className="bg-background border-border focus:border-[var(--green-500)] focus:ring-[var(--green-500)]/20"
               />
             </div>
             <div>
@@ -739,7 +738,7 @@ function AddressSection({ profile, isEditing, onRefetch }: { profile: any; isEdi
                 value={formData.businessAddress}
                 onChange={(e) => setFormData({ ...formData, businessAddress: e.target.value })}
                 placeholder="شارع العليا، مبنى رقم 123"
-                className="bg-[#FAFAF9] border-[#E7E5E4] focus:border-[var(--green-500)] focus:ring-[var(--green-500)]/20"
+                className="bg-background border-border focus:border-[var(--green-500)] focus:ring-[var(--green-500)]/20"
               />
             </div>
             <div>
@@ -749,7 +748,7 @@ function AddressSection({ profile, isEditing, onRefetch }: { profile: any; isEdi
                 onChange={(e) => setFormData({ ...formData, businessPostalCode: e.target.value })}
                 placeholder="12345"
                 dir="ltr"
-                className="bg-[#FAFAF9] border-[#E7E5E4] focus:border-[var(--green-500)] focus:ring-[var(--green-500)]/20"
+                className="bg-background border-border focus:border-[var(--green-500)] focus:ring-[var(--green-500)]/20"
               />
             </div>
           </>
@@ -820,9 +819,9 @@ function TaxSection({ settings, isEditing, onRefetch }: { settings: any; isEditi
                 onChange={(e) => setFormData({ ...formData, vatNumber: e.target.value })}
                 placeholder="300XXXXXXXXX003"
                 dir="ltr"
-                className="bg-[#FAFAF9] border-[#E7E5E4] focus:border-[var(--yellow-500)] focus:ring-[var(--yellow-500)]/20"
+                className="bg-background border-border focus:border-[var(--yellow-500)] focus:ring-[var(--yellow-500)]/20"
               />
-              <p className="text-xs text-[#78716C] mt-1">الرقم الضريبي المكون من 15 رقم</p>
+              <p className="text-xs text-muted-foreground mt-1">الرقم الضريبي المكون من 15 رقم</p>
             </div>
             <div>
               <Label className="text-[#57534E] text-sm mb-2 block">نسبة الضريبة (%)</Label>
@@ -833,13 +832,13 @@ function TaxSection({ settings, isEditing, onRefetch }: { settings: any; isEditi
                 min={0}
                 max={100}
                 dir="ltr"
-                className="bg-[#FAFAF9] border-[#E7E5E4] focus:border-[var(--yellow-500)] focus:ring-[var(--yellow-500)]/20"
+                className="bg-background border-border focus:border-[var(--yellow-500)] focus:ring-[var(--yellow-500)]/20"
               />
             </div>
-            <div className="flex items-center justify-between p-3 rounded-xl bg-[#FAFAF9]">
+            <div className="flex items-center justify-between p-3 rounded-xl bg-background">
               <div>
-                <p className="font-medium text-[#1C1917]">معفى من الضريبة</p>
-                <p className="text-xs text-[#78716C]">تفعيل هذا الخيار إذا كانت منشأتك معفاة</p>
+                <p className="font-medium text-foreground">معفى من الضريبة</p>
+                <p className="text-xs text-muted-foreground">تفعيل هذا الخيار إذا كانت منشأتك معفاة</p>
               </div>
               <Switch 
                 checked={formData.isVatExempt}
@@ -917,8 +916,8 @@ function BankSection({ accounts, isEditing, onRefetch }: { accounts: any[]; isEd
             <div className="w-16 h-16 rounded-2xl bg-[var(--nasaq-primary)]/10 flex items-center justify-center mx-auto mb-4">
               <CreditCard className="w-8 h-8 text-[var(--nasaq-primary)]" />
             </div>
-            <h3 className="font-medium text-[#1C1917] mb-1">لا توجد حسابات بنكية</h3>
-            <p className="text-sm text-[#78716C] mb-4">أضف حسابك البنكي لاستقبال المدفوعات</p>
+            <h3 className="font-medium text-foreground mb-1">لا توجد حسابات بنكية</h3>
+            <p className="text-sm text-muted-foreground mb-4">أضف حسابك البنكي لاستقبال المدفوعات</p>
             {isEditing && (
               <Button 
                 onClick={() => setShowAddForm(true)}
@@ -936,7 +935,7 @@ function BankSection({ accounts, isEditing, onRefetch }: { accounts: any[]; isEd
               return (
                 <div 
                   key={account.id}
-                  className="flex items-center justify-between p-4 rounded-xl bg-[#FAFAF9] border border-[#F5F5F4]"
+                  className="flex items-center justify-between p-4 rounded-xl bg-background border border-[#F5F5F4]"
                 >
                   <div className="flex items-center gap-3">
                     <div 
@@ -946,8 +945,8 @@ function BankSection({ accounts, isEditing, onRefetch }: { accounts: any[]; isEd
                       {bank?.code?.substring(0, 2) || 'BK'}
                     </div>
                     <div>
-                      <p className="font-medium text-[#1C1917]">{bank?.name || account.bankCode}</p>
-                      <p className="text-sm text-[#78716C] font-mono" dir="ltr">{account.iban}</p>
+                      <p className="font-medium text-foreground">{bank?.name || account.bankCode}</p>
+                      <p className="text-sm text-muted-foreground font-mono" dir="ltr">{account.iban}</p>
                       {account.isPrimary && (
                         <Badge className="mt-1 bg-[var(--nasaq-primary)]/10 text-[var(--nasaq-primary)] border-0">
                           الحساب الرئيسي
@@ -1000,7 +999,7 @@ function BankSection({ accounts, isEditing, onRefetch }: { accounts: any[]; isEd
                   setNewAccount({ ...newAccount, bankCode: value, bankName: bank?.name || value });
                 }}
               >
-                <SelectTrigger className="bg-[#FAFAF9] border-[#E7E5E4]">
+                <SelectTrigger className="bg-background border-border">
                   <SelectValue placeholder="اختر البنك" />
                 </SelectTrigger>
                 <SelectContent>
@@ -1026,7 +1025,7 @@ function BankSection({ accounts, isEditing, onRefetch }: { accounts: any[]; isEd
                 value={newAccount.accountHolderName}
                 onChange={(e) => setNewAccount({ ...newAccount, accountHolderName: e.target.value })}
                 placeholder="الاسم كما هو في البنك"
-                className="bg-[#FAFAF9] border-[#E7E5E4]"
+                className="bg-background border-border"
               />
             </div>
             <div>
@@ -1036,13 +1035,13 @@ function BankSection({ accounts, isEditing, onRefetch }: { accounts: any[]; isEd
                 onChange={(e) => setNewAccount({ ...newAccount, iban: e.target.value.toUpperCase() })}
                 placeholder="SA0000000000000000000000"
                 dir="ltr"
-                className="bg-[#FAFAF9] border-[#E7E5E4] font-mono"
+                className="bg-background border-border font-mono"
               />
             </div>
-            <div className="flex items-center justify-between p-3 rounded-xl bg-[#FAFAF9]">
+            <div className="flex items-center justify-between p-3 rounded-xl bg-background">
               <div>
-                <p className="font-medium text-[#1C1917]">حساب رئيسي</p>
-                <p className="text-xs text-[#78716C]">استخدم هذا الحساب لاستقبال المدفوعات</p>
+                <p className="font-medium text-foreground">حساب رئيسي</p>
+                <p className="text-xs text-muted-foreground">استخدم هذا الحساب لاستقبال المدفوعات</p>
               </div>
               <Switch 
                 checked={newAccount.isPrimary}
@@ -1094,7 +1093,7 @@ function DocumentsSection({ documents, isEditing, onRefetch }: { documents: any[
               className={`flex items-center justify-between p-4 rounded-xl border transition-all ${
                 uploadedDoc 
                   ? 'bg-[var(--green-500)]/5 border-[var(--green-500)]/20' 
-                  : 'bg-[#FAFAF9] border-[#F5F5F4]'
+                  : 'bg-background border-[#F5F5F4]'
               }`}
             >
               <div className="flex items-center gap-3">
@@ -1103,11 +1102,11 @@ function DocumentsSection({ documents, isEditing, onRefetch }: { documents: any[
                     uploadedDoc ? 'bg-[var(--green-500)]/10' : 'bg-[#F5F5F4]'
                   }`}
                 >
-                  <Icon className={`w-5 h-5 ${uploadedDoc ? 'text-[var(--green-500)]' : 'text-[#78716C]'}`} />
+                  <Icon className={`w-5 h-5 ${uploadedDoc ? 'text-[var(--green-500)]' : 'text-muted-foreground'}`} />
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <p className="font-medium text-[#1C1917]">{docType.label}</p>
+                    <p className="font-medium text-foreground">{docType.label}</p>
                     {docType.required && (
                       <Badge variant="outline" className="text-xs border-[var(--red-500)]/30 text-[var(--red-500)]">
                         مطلوب
@@ -1120,7 +1119,7 @@ function DocumentsSection({ documents, isEditing, onRefetch }: { documents: any[
                       تم الرفع
                     </p>
                   ) : (
-                    <p className="text-xs text-[#78716C] mt-1">لم يتم الرفع بعد</p>
+                    <p className="text-xs text-muted-foreground mt-1">لم يتم الرفع بعد</p>
                   )}
                 </div>
               </div>
@@ -1169,40 +1168,40 @@ function SecuritySection({ user, isEditing }: { user: any; isEditing: boolean })
         color="#14B8A6"
       >
         <div className="space-y-4">
-          <div className="flex items-center justify-between p-4 rounded-xl bg-[#FAFAF9] border border-[#F5F5F4]">
+          <div className="flex items-center justify-between p-4 rounded-xl bg-background border border-[#F5F5F4]">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-lg bg-[#14B8A6]/10 flex items-center justify-center">
                 <Lock className="w-5 h-5 text-[#14B8A6]" />
               </div>
               <div>
-                <p className="font-medium text-[#1C1917]">تغيير كلمة المرور</p>
-                <p className="text-xs text-[#78716C]">قم بتغيير كلمة المرور بشكل دوري</p>
+                <p className="font-medium text-foreground">تغيير كلمة المرور</p>
+                <p className="text-xs text-muted-foreground">قم بتغيير كلمة المرور بشكل دوري</p>
               </div>
             </div>
-            <ChevronRight className="w-5 h-5 text-[#A8A29E]" />
+            <ChevronRight className="w-5 h-5 text-muted-foreground" />
           </div>
           
-          <div className="flex items-center justify-between p-4 rounded-xl bg-[#FAFAF9] border border-[#F5F5F4]">
+          <div className="flex items-center justify-between p-4 rounded-xl bg-background border border-[#F5F5F4]">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-lg bg-[#14B8A6]/10 flex items-center justify-center">
                 <Smartphone className="w-5 h-5 text-[#14B8A6]" />
               </div>
               <div>
-                <p className="font-medium text-[#1C1917]">التحقق بخطوتين</p>
-                <p className="text-xs text-[#78716C]">أضف طبقة حماية إضافية</p>
+                <p className="font-medium text-foreground">التحقق بخطوتين</p>
+                <p className="text-xs text-muted-foreground">أضف طبقة حماية إضافية</p>
               </div>
             </div>
             <Switch />
           </div>
           
-          <div className="flex items-center justify-between p-4 rounded-xl bg-[#FAFAF9] border border-[#F5F5F4]">
+          <div className="flex items-center justify-between p-4 rounded-xl bg-background border border-[#F5F5F4]">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-lg bg-[#14B8A6]/10 flex items-center justify-center">
                 <Bell className="w-5 h-5 text-[#14B8A6]" />
               </div>
               <div>
-                <p className="font-medium text-[#1C1917]">إشعارات تسجيل الدخول</p>
-                <p className="text-xs text-[#78716C]">تنبيهك عند تسجيل دخول جديد</p>
+                <p className="font-medium text-foreground">إشعارات تسجيل الدخول</p>
+                <p className="text-xs text-muted-foreground">تنبيهك عند تسجيل دخول جديد</p>
               </div>
             </div>
             <Switch defaultChecked />
@@ -1214,13 +1213,13 @@ function SecuritySection({ user, isEditing }: { user: any; isEditing: boolean })
         title="سجل النشاط" 
         description="آخر عمليات تسجيل الدخول"
         icon={Clock}
-        color="oklch(0.48 0.18 240)"
+        color="var(--nasaq-primary-dark)"
       >
         <div className="space-y-3">
-          <div className="flex items-center justify-between p-3 rounded-lg bg-[#FAFAF9]">
+          <div className="flex items-center justify-between p-3 rounded-lg bg-background">
             <div>
-              <p className="text-sm font-medium text-[#1C1917]">تسجيل دخول ناجح</p>
-              <p className="text-xs text-[#78716C]">الآن - الرياض، السعودية</p>
+              <p className="text-sm font-medium text-foreground">تسجيل دخول ناجح</p>
+              <p className="text-xs text-muted-foreground">الآن - الرياض، السعودية</p>
             </div>
             <Badge className="bg-[var(--green-500)]/10 text-[var(--green-500)] border-0">نشط</Badge>
           </div>
@@ -1263,8 +1262,8 @@ function SectionCard({
               <Icon className="w-5 h-5" style={{ color }} />
             </div>
             <div>
-              <h3 className="font-bold text-[#1C1917]">{title}</h3>
-              <p className="text-xs text-[#78716C]">{description}</p>
+              <h3 className="font-bold text-foreground">{title}</h3>
+              <p className="text-xs text-muted-foreground">{description}</p>
             </div>
           </div>
           {onSave && (
@@ -1272,7 +1271,7 @@ function SectionCard({
               size="sm"
               onClick={onSave}
               disabled={isSaving}
-              className="bg-[oklch(0.52 0.18 240)] hover:bg-[oklch(0.44 0.18 240)]"
+              className="bg-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary-dark)]"
             >
               {isSaving ? (
                 <span className="flex items-center gap-2">
@@ -1317,7 +1316,7 @@ function InfoRow({
 }) {
   return (
     <div className="flex items-center justify-between py-3 border-b border-[#F5F5F4] last:border-0">
-      <div className="flex items-center gap-2 text-[#78716C]">
+      <div className="flex items-center gap-2 text-muted-foreground">
         <Icon className="w-4 h-4" />
         <span className="text-sm">{label}</span>
       </div>
@@ -1326,7 +1325,7 @@ function InfoRow({
           href={value.startsWith('http') ? value : `https://${value}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-sm font-medium text-[oklch(0.52 0.18 240)] hover:underline flex items-center gap-1"
+          className="text-sm font-medium text-[var(--nasaq-primary)] hover:underline flex items-center gap-1"
           dir={dir}
         >
           {value}
@@ -1336,7 +1335,7 @@ function InfoRow({
         <span 
           className="text-sm font-medium" 
           dir={dir}
-          style={{ color: valueColor || (value === 'غير محدد' ? '#A8A29E' : '#1C1917') }}
+          style={{ color: valueColor || (value === 'غير محدد' ? "var(--muted-foreground)" : "var(--foreground)") }}
         >
           {value}
         </span>
@@ -1357,7 +1356,7 @@ function StatusRow({ label, status }: { label: string; status: 'verified' | 'pen
   
   return (
     <div className="flex items-center justify-between py-3 border-b border-[#F5F5F4] last:border-0">
-      <span className="text-sm text-[#78716C]">{label}</span>
+      <span className="text-sm text-muted-foreground">{label}</span>
       <Badge 
         className="border-0"
         style={{ background: `${config.color}15`, color: config.color }}
@@ -1373,27 +1372,3 @@ function StatusRow({ label, status }: { label: string; status: 'verified' | 'pen
 // التنقل السفلي
 // ═══════════════════════════════════════════════════════════════════════════════
 
-function BottomNav() {
-  return (
-    <nav className="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-lg border-t border-[#F5F5F4] z-30 safe-area-bottom">
-      <div className="flex items-center justify-around py-3 px-4">
-        {[
-          { path: "/vendor", icon: Building2, label: "الرئيسية" },
-          { path: "/vendor/customers", icon: User, label: "العملاء" },
-          { path: "/vendor/bookings", icon: Calendar, label: "الحجوزات" },
-          { path: "/vendor/more", icon: Settings, label: "المزيد" },
-        ].map((item) => {
-          const Icon = item.icon;
-          return (
-            <Link key={item.path} href={item.path}>
-              <div className="flex flex-col items-center py-1 px-4 rounded-xl">
-                <Icon className="w-6 h-6 text-[#A8A29E]" />
-                <span className="text-xs mt-1 text-[#A8A29E]">{item.label}</span>
-              </div>
-            </Link>
-          );
-        })}
-      </div>
-    </nav>
-  );
-}

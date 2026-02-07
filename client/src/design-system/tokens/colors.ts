@@ -14,94 +14,94 @@ export const colorTokens = {
   // MAHFAL COLORS - محفل (بنفسجي فاخر + وردي + ذهبي)
   // ═══════════════════════════════════════════════════════════════════════════════
   mahfal: {
-    primary: 'oklch(0.55 0.22 285)',        // #8B5CF6 - بنفسجي راقي
-    primaryLight: 'oklch(0.65 0.18 285)',    // #A78BFA - بنفسجي فاتح
-    primaryDark: 'oklch(0.45 0.24 285)',     // #7C3AED - بنفسجي داكن
-    secondary: 'oklch(0.60 0.24 340)',       // #EC4899 - وردي فاخر
-    secondaryLight: 'oklch(0.70 0.20 340)',  // #F472B6 - وردي فاتح
-    secondaryDark: 'oklch(0.50 0.26 340)',   // #DB2777 - وردي داكن
-    gold: 'oklch(0.75 0.16 85)',             // #F59E0B - ذهبي
-    goldLight: 'oklch(0.82 0.12 85)',        // #FBBF24 - ذهبي فاتح
-    goldDark: 'oklch(0.65 0.18 85)',         // #D97706 - ذهبي داكن
+    primary: 'var(--souq-primary)',        // #8B5CF6 - بنفسجي راقي
+    primaryLight: 'var(--souq-primary-light)',    // #A78BFA - بنفسجي فاتح
+    primaryDark: 'var(--souq-primary-dark)',     // #7C3AED - بنفسجي داكن
+    secondary: 'var(--mahfal-primary)',       // #EC4899 - وردي فاخر
+    secondaryLight: 'var(--mahfal-primary-light)',  // #F472B6 - وردي فاتح
+    secondaryDark: 'var(--muted-foreground)',   // #DB2777 - وردي داكن
+    gold: 'var(--muted-foreground)',             // #F59E0B - ذهبي
+    goldLight: 'var(--muted-foreground)',        // #FBBF24 - ذهبي فاتح
+    goldDark: 'var(--muted-foreground)',         // #D97706 - ذهبي داكن
   },
 
   // ═══════════════════════════════════════════════════════════════════════════════
   // NASAQ COLORS - نسق (وردي-بنفسجي مبتكر)
   // ═══════════════════════════════════════════════════════════════════════════════
   nasaq: {
-    primary: 'oklch(0.60 0.24 340)',         // #EC4899 - وردي
-    primaryLight: 'oklch(0.70 0.20 340)',    // #F472B6 - وردي فاتح
-    primaryDark: 'oklch(0.50 0.26 340)',     // #DB2777 - وردي داكن
-    secondary: 'oklch(0.58 0.22 295)',       // #A855F7 - بنفسجي
-    secondaryLight: 'oklch(0.68 0.18 295)',  // #C084FC - بنفسجي فاتح
-    secondaryDark: 'oklch(0.48 0.24 295)',   // #9333EA - بنفسجي داكن
-    accent: 'oklch(0.75 0.16 85)',           // #FBBF24 - ذهبي
-    accentLight: 'oklch(0.82 0.12 85)',
-    accentDark: 'oklch(0.65 0.18 85)',
+    primary: 'var(--mahfal-primary)',         // #EC4899 - وردي
+    primaryLight: 'var(--mahfal-primary-light)',    // #F472B6 - وردي فاتح
+    primaryDark: 'var(--muted-foreground)',     // #DB2777 - وردي داكن
+    secondary: 'var(--muted-foreground)',       // #A855F7 - بنفسجي
+    secondaryLight: 'var(--muted-foreground)',  // #C084FC - بنفسجي فاتح
+    secondaryDark: 'var(--muted-foreground)',   // #9333EA - بنفسجي داكن
+    accent: 'var(--muted-foreground)',           // #FBBF24 - ذهبي
+    accentLight: 'var(--muted-foreground)',
+    accentDark: 'var(--muted-foreground)',
   },
 
   // ═══════════════════════════════════════════════════════════════════════════════
   // SOUQ COLORS - السوق (برتقالي نابض)
   // ═══════════════════════════════════════════════════════════════════════════════
   souq: {
-    primary: 'oklch(0.75 0.16 85)',          // #F59E0B - برتقالي
-    primaryLight: 'oklch(0.82 0.12 85)',     // #FBBF24 - برتقالي فاتح
-    primaryDark: 'oklch(0.65 0.18 85)',      // #D97706 - برتقالي داكن
-    secondary: 'oklch(0.55 0.22 25)',        // #EF4444 - أحمر
-    secondaryLight: 'oklch(0.65 0.18 25)',   // #F87171 - أحمر فاتح
-    secondaryDark: 'oklch(0.45 0.24 25)',    // #DC2626 - أحمر داكن
-    accent: 'oklch(0.55 0.22 285)',          // #8B5CF6 - بنفسجي
-    accentLight: 'oklch(0.65 0.18 285)',     // #A78BFA - بنفسجي فاتح
-    accentDark: 'oklch(0.45 0.24 285)',      // #7C3AED - بنفسجي داكن
+    primary: 'var(--muted-foreground)',          // #F59E0B - برتقالي
+    primaryLight: 'var(--muted-foreground)',     // #FBBF24 - برتقالي فاتح
+    primaryDark: 'var(--muted-foreground)',      // #D97706 - برتقالي داكن
+    secondary: 'var(--muted-foreground)',        // #EF4444 - أحمر
+    secondaryLight: 'var(--muted-foreground)',   // #F87171 - أحمر فاتح
+    secondaryDark: 'var(--muted-foreground)',    // #DC2626 - أحمر داكن
+    accent: 'var(--souq-primary)',          // #8B5CF6 - بنفسجي
+    accentLight: 'var(--souq-primary-light)',     // #A78BFA - بنفسجي فاتح
+    accentDark: 'var(--souq-primary-dark)',      // #7C3AED - بنفسجي داكن
   },
 
   // ═══════════════════════════════════════════════════════════════════════════════
   // ADMIN COLORS - الأدمن (أزرق محايد احترافي)
   // ═══════════════════════════════════════════════════════════════════════════════
   admin: {
-    primary: 'oklch(0.55 0.18 250)',         // #3B82F6 - أزرق
-    primaryLight: 'oklch(0.65 0.14 250)',    // #60A5FA - أزرق فاتح
-    primaryDark: 'oklch(0.45 0.20 250)',     // #2563EB - أزرق داكن
-    secondary: 'oklch(0.55 0.02 250)',       // #6B7280 - رمادي محايد
-    accent: 'oklch(0.60 0.16 160)',          // #10B981 - أخضر
-    accentLight: 'oklch(0.70 0.14 160)',     // #34D399 - أخضر فاتح
-    accentDark: 'oklch(0.50 0.18 160)',      // #059669 - أخضر داكن
+    primary: 'var(--muted-foreground)',         // #3B82F6 - أزرق
+    primaryLight: 'var(--muted-foreground)',    // #60A5FA - أزرق فاتح
+    primaryDark: 'var(--muted-foreground)',     // #2563EB - أزرق داكن
+    secondary: 'var(--muted-foreground)',       // #6B7280 - رمادي محايد
+    accent: 'var(--muted-foreground)',          // #10B981 - أخضر
+    accentLight: 'var(--muted-foreground)',     // #34D399 - أخضر فاتح
+    accentDark: 'var(--muted-foreground)',      // #059669 - أخضر داكن
   },
 
   // ═══════════════════════════════════════════════════════════════════════════════
   // NEUTRAL COLORS - ألوان محايدة (مشتركة بين جميع الأنظمة)
   // ═══════════════════════════════════════════════════════════════════════════════
   neutral: {
-    white: 'oklch(1 0 0)',
-    black: 'oklch(0.15 0 0)',
-    gray50: 'oklch(0.99 0 0)',
-    gray100: 'oklch(0.97 0 0)',
-    gray200: 'oklch(0.93 0 0)',
-    gray300: 'oklch(0.87 0 0)',
-    gray400: 'oklch(0.72 0 0)',
-    gray500: 'oklch(0.55 0 0)',
-    gray600: 'oklch(0.45 0 0)',
-    gray700: 'oklch(0.35 0 0)',
-    gray800: 'oklch(0.25 0 0)',
-    gray900: 'oklch(0.15 0 0)',
+    white: 'var(--muted-foreground)',
+    black: 'var(--muted-foreground)',
+    gray50: 'var(--muted-foreground)',
+    gray100: 'var(--muted-foreground)',
+    gray200: 'var(--muted-foreground)',
+    gray300: 'var(--muted-foreground)',
+    gray400: 'var(--muted-foreground)',
+    gray500: 'var(--muted-foreground)',
+    gray600: 'var(--muted-foreground)',
+    gray700: 'var(--muted-foreground)',
+    gray800: 'var(--muted-foreground)',
+    gray900: 'var(--muted-foreground)',
   },
 
   // ═══════════════════════════════════════════════════════════════════════════════
   // STATUS COLORS - ألوان الحالة (مشتركة)
   // ═══════════════════════════════════════════════════════════════════════════════
   status: {
-    success: 'oklch(0.60 0.16 160)',         // #10B981
-    successBg: 'oklch(0.95 0.04 160)',       // #D1FAE5
-    successDark: 'oklch(0.40 0.10 160)',     // #065F46
-    error: 'oklch(0.55 0.22 25)',            // #EF4444
-    errorBg: 'oklch(0.95 0.04 25)',          // #FEE2E2
-    errorDark: 'oklch(0.35 0.12 25)',        // #991B1B
-    warning: 'oklch(0.75 0.16 85)',          // #F59E0B
-    warningBg: 'oklch(0.97 0.04 85)',        // #FEF3C7
-    warningDark: 'oklch(0.50 0.12 85)',      // #92400E
-    info: 'oklch(0.55 0.18 250)',            // #3B82F6
-    infoBg: 'oklch(0.95 0.04 250)',          // #DBEAFE
-    infoDark: 'oklch(0.40 0.14 250)',        // #1E40AF
+    success: 'var(--muted-foreground)',         // #10B981
+    successBg: 'var(--muted-foreground)',       // #D1FAE5
+    successDark: 'var(--muted-foreground)',     // #065F46
+    error: 'var(--muted-foreground)',            // #EF4444
+    errorBg: 'var(--muted-foreground)',          // #FEE2E2
+    errorDark: 'var(--muted-foreground)',        // #991B1B
+    warning: 'var(--muted-foreground)',          // #F59E0B
+    warningBg: 'var(--muted-foreground)',        // #FEF3C7
+    warningDark: 'var(--muted-foreground)',      // #92400E
+    info: 'var(--muted-foreground)',            // #3B82F6
+    infoBg: 'var(--muted-foreground)',          // #DBEAFE
+    infoDark: 'var(--muted-foreground)',        // #1E40AF
   },
 } as const;
 

@@ -138,7 +138,7 @@ export default function CreateEvent() {
     <div className="min-h-screen bg-gray-50" dir="rtl">
 
       {/* Header */}
-      <header className="bg-[var(--mahfal-primary)] text-white py-4" style={{ backgroundColor: 'oklch(0.42 0.16 15 / 0.9)' }}>
+      <header className="bg-[var(--mahfal-primary)] text-white py-4" style={{ backgroundColor: 'var(--mahfal-primary)' }}>
         <div className="container">
           <div className="flex items-center justify-between">
             <div>
@@ -165,7 +165,7 @@ export default function CreateEvent() {
 
             {templatesLoading ? (
               <div className="flex justify-center py-12">
-                <div className="animate-spin rounded-full h-12 w-12 border-b-2" style={{ borderColor: 'oklch(0.42 0.16 15)' }}></div>
+                <div className="animate-spin rounded-full h-12 w-12 border-b-2" style={{ borderColor: 'var(--mahfal-primary)' }}></div>
               </div>
             ) : (
               <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-8">
@@ -175,8 +175,8 @@ export default function CreateEvent() {
                     selectedTemplate === null ? "ring-2" : ""
                   }`}
                   style={{
-                    borderColor: selectedTemplate === null ? 'oklch(0.42 0.16 15)' : undefined,
-                    '--tw-ring-color': 'oklch(0.42 0.16 15 / 0.2)'
+                    borderColor: selectedTemplate === null ? 'var(--mahfal-primary)' : undefined,
+                    '--tw-ring-color': 'var(--mahfal-primary)'
                   } as any}
                   onClick={() => setSelectedTemplate(null)}
                 >
@@ -198,19 +198,19 @@ export default function CreateEvent() {
                         selectedTemplate === template.id ? "ring-2" : ""
                       }`}
                       style={{
-                        borderColor: selectedTemplate === template.id ? 'oklch(0.42 0.16 15)' : undefined,
-                        '--tw-ring-color': 'oklch(0.42 0.16 15 / 0.2)'
+                        borderColor: selectedTemplate === template.id ? 'var(--mahfal-primary)' : undefined,
+                        '--tw-ring-color': 'var(--mahfal-primary)'
                       } as any}
                       onClick={() => setSelectedTemplate(template.id)}
                     >
                       <CardContent className="p-4 text-center">
                         <div 
                           className="w-16 h-12 rounded-full flex items-center justify-center mx-auto mb-4"
-                          style={{ backgroundColor: template.color ? `${template.color}20` : 'oklch(0.42 0.16 15 / 0.15)' }}
+                          style={{ backgroundColor: template.color ? `${template.color}20` : 'var(--mahfal-primary)' }}
                         >
                           <IconComponent 
                             className="w-8 h-8" 
-                            style={{ color: template.color || 'oklch(0.42 0.16 15)' }} 
+                            style={{ color: template.color || 'var(--mahfal-primary)' }} 
                           />
                         </div>
                         <h3 className="font-semibold">{template.name}</h3>
@@ -228,7 +228,7 @@ export default function CreateEvent() {
               <Button 
                 onClick={() => setStep(2)}
                 className="bg-[var(--mahfal-primary)] hover:opacity-90"
-                style={{ backgroundColor: 'oklch(0.42 0.16 15)' }}
+                style={{ backgroundColor: 'var(--mahfal-primary)' }}
               >
                 التالي
               </Button>
@@ -320,7 +320,7 @@ export default function CreateEvent() {
                   onClick={handleSubmit}
                   disabled={createEvent.isPending}
                   className="bg-[var(--mahfal-primary)] hover:opacity-90"
-                style={{ backgroundColor: 'oklch(0.42 0.16 15)' }}
+                style={{ backgroundColor: 'var(--mahfal-primary)' }}
                 >
                   {createEvent.isPending ? "جاري الإنشاء..." : "إنشاء المناسبة"}
                 </Button>

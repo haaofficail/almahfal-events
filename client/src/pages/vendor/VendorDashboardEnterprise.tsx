@@ -5,10 +5,10 @@ import { useLocation, Link } from "wouter";
 import { useState } from "react";
 
 const NASAQ = {
-  blue: "oklch(0.52 0.18 240)",
-  blueDark: "oklch(0.44 0.18 240)",
-  blueLight: "oklch(0.92 0.04 240)",
-  gradient: "linear-gradient(135deg, oklch(0.52 0.18 240), oklch(0.44 0.18 240))",
+  blue: "var(--nasaq-primary)",
+  blueDark: "var(--nasaq-primary-dark)",
+  blueLight: "var(--nasaq-border)",
+  gradient: "var(--nasaq-gradient)",
 };
 
 export default function VendorDashboardEnterprise() {
@@ -198,7 +198,7 @@ export default function VendorDashboardEnterprise() {
           { href: "/vendor/reports", icon: BarChart3, label: "التقارير" },
         ].map((action) => (
           <Link key={action.href} href={action.href}>
-            <div className="bg-card rounded-xl border border-border p-3 flex items-center gap-2.5 hover:shadow-sm hover:border-[oklch(0.52_0.18_240)]/30 transition-all cursor-pointer">
+            <div className="bg-card rounded-xl border border-border p-3 flex items-center gap-2.5 hover:shadow-sm hover:border-[var(--nasaq-primary)]/30 transition-all cursor-pointer">
               <div className="w-9 h-9 rounded-lg flex items-center justify-center" style={{ background: `${NASAQ.blue}10` }}>
                 <action.icon className="w-4 h-4" style={{ color: NASAQ.blue }} />
               </div>

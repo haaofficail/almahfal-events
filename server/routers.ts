@@ -81,6 +81,7 @@ import { adminPermissionsRouter } from "./routers-admin-permissions";
 import { paymentAgreementsRouter } from "./routers-payment-agreements";
 import { serviceOffersRouter } from "./routers-service-offers";
 import { marketplaceFacilitiesRouter } from "./routers-marketplace-facilities";
+import { themeRouter } from "./routers-theme";
 
 // Admin procedure - يتحقق من أن المستخدم مسؤول
 const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
@@ -1059,6 +1060,9 @@ export const appRouter = router({
   marketplaceFacilities: marketplaceFacilitiesRouter,
   
   // الخصائص الستة للمناسبات (Six Event Features) - temporarily disabled
+
+  // نظام الثيم المركزي
+  theme: themeRouter,
 });
 
 export type AppRouter = typeof appRouter;

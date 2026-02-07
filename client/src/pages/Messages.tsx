@@ -142,8 +142,8 @@ export default function Messages() {
               </Button>
             </Link>
             <div>
-              <h1 className="text-xl font-bold text-[#1C1917]">المحادثات</h1>
-              <p className="text-sm text-[#78716C]">تواصل مع مقدمي الخدمات</p>
+              <h1 className="text-xl font-bold text-foreground">المحادثات</h1>
+              <p className="text-sm text-muted-foreground">تواصل مع مقدمي الخدمات</p>
             </div>
           </div>
         </div>
@@ -205,7 +205,7 @@ export default function Messages() {
                       </Avatar>
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center justify-between">
-                          <h3 className="font-semibold text-[#1C1917] truncate">
+                          <h3 className="font-semibold text-foreground truncate">
                             {conv.vendor?.name || "منشأة"}
                           </h3>
                           <span className="text-xs text-gray-400">
@@ -242,7 +242,7 @@ export default function Messages() {
                       </AvatarFallback>
                     </Avatar>
                     <div>
-                      <h3 className="font-semibold text-[#1C1917]">
+                      <h3 className="font-semibold text-foreground">
                         {conversationInfo?.otherUser?.name || "منشأة"}
                       </h3>
                       {conversationInfo?.facility && (
@@ -291,7 +291,7 @@ export default function Messages() {
                               "max-w-[70%] rounded-2xl px-4 py-2",
                               isMe
                                 ? "bg-[var(--mahfal-primary)] text-white rounded-br-sm"
-                                : "bg-white text-[#1C1917] rounded-bl-sm shadow-sm"
+                                : "bg-white text-foreground rounded-bl-sm shadow-sm"
                             )}
                           >
                             <p className="text-sm">{msg.content}</p>

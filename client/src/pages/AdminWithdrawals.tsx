@@ -134,8 +134,8 @@ export default function AdminWithdrawals() {
           <Card className="border-0 shadow-sm">
             <CardContent className="p-4">
               <div className="flex items-center justify-between mb-2">
-                <div className="w-10 h-10 rounded-xl bg-purple-100 flex items-center justify-center">
-                  <Users className="w-5 h-5 text-purple-600" />
+                <div className="w-10 h-10 rounded-xl bg-[var(--nasaq-bg-light)] flex items-center justify-center">
+                  <Users className="w-5 h-5 text-[var(--nasaq-primary)]" />
                 </div>
               </div>
               <p className="text-sm text-muted-foreground mb-1">الموردين النشطين</p>

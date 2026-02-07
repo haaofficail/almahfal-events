@@ -45,8 +45,8 @@ export default function TermsAndConditions() {
             {/* Introduction */}
             <Card className="p-8 border-2 border-purple-100">
               <div className="flex items-start gap-4 mb-4">
-                <div className="p-2 bg-purple-100 rounded-lg">
-                  <AlertCircle className="h-6 w-6 text-purple-600" />
+                <div className="p-2 bg-[var(--nasaq-bg-light)] rounded-lg">
+                  <AlertCircle className="h-6 w-6 text-[var(--nasaq-primary)]" />
                 </div>
                 <div>
                   <h2 className="text-2xl font-bold text-slate-800 mb-3">مقدمة</h2>
@@ -60,7 +60,7 @@ export default function TermsAndConditions() {
             {/* Section 1 */}
             <Card className="p-8">
               <h2 className="text-2xl font-bold text-slate-800 mb-4 flex items-center gap-3">
-                <span className="flex items-center justify-center w-8 h-8 bg-purple-600 text-white rounded-full text-sm">1</span>
+                <span className="flex items-center justify-center w-8 h-8 bg-[var(--nasaq-primary)] text-white rounded-full text-sm">1</span>
                 تعريف الخدمات
               </h2>
               <div className="space-y-3 text-slate-600 leading-relaxed mr-11">
@@ -87,7 +87,7 @@ export default function TermsAndConditions() {
             {/* Section 2 */}
             <Card className="p-8">
               <h2 className="text-2xl font-bold text-slate-800 mb-4 flex items-center gap-3">
-                <span className="flex items-center justify-center w-8 h-8 bg-purple-600 text-white rounded-full text-sm">2</span>
+                <span className="flex items-center justify-center w-8 h-8 bg-[var(--nasaq-primary)] text-white rounded-full text-sm">2</span>
                 شروط الاستخدام
               </h2>
               <div className="space-y-3 text-slate-600 leading-relaxed mr-11">
@@ -96,23 +96,23 @@ export default function TermsAndConditions() {
                 </p>
                 <ul className="space-y-2 mr-6">
                   <li className="flex items-start gap-2">
-                    <span className="text-purple-600">•</span>
+                    <span className="text-[var(--nasaq-primary)]">•</span>
                     <span>تقديم معلومات دقيقة وصحيحة عند التسجيل</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <span className="text-purple-600">•</span>
+                    <span className="text-[var(--nasaq-primary)]">•</span>
                     <span>الحفاظ على سرية بيانات حسابك وكلمة المرور</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <span className="text-purple-600">•</span>
+                    <span className="text-[var(--nasaq-primary)]">•</span>
                     <span>عدم استخدام المنصة لأغراض غير قانونية أو غير أخلاقية</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <span className="text-purple-600">•</span>
+                    <span className="text-[var(--nasaq-primary)]">•</span>
                     <span>احترام حقوق الملكية الفكرية للمنصة والمستخدمين الآخرين</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <span className="text-purple-600">•</span>
+                    <span className="text-[var(--nasaq-primary)]">•</span>
                     <span>الالتزام بجميع القوانين والأنظمة المعمول بها في المملكة العربية السعودية</span>
                   </li>
                 </ul>
@@ -122,7 +122,7 @@ export default function TermsAndConditions() {
             {/* Section 3 */}
             <Card className="p-8">
               <h2 className="text-2xl font-bold text-slate-800 mb-4 flex items-center gap-3">
-                <span className="flex items-center justify-center w-8 h-8 bg-purple-600 text-white rounded-full text-sm">3</span>
+                <span className="flex items-center justify-center w-8 h-8 bg-[var(--nasaq-primary)] text-white rounded-full text-sm">3</span>
                 الحجوزات والمدفوعات
               </h2>
               <div className="space-y-3 text-slate-600 leading-relaxed mr-11">
@@ -131,19 +131,19 @@ export default function TermsAndConditions() {
                 </p>
                 <ul className="space-y-2 mr-6">
                   <li className="flex items-start gap-2">
-                    <span className="text-purple-600">•</span>
+                    <span className="text-[var(--nasaq-primary)]">•</span>
                     <span>الأسعار المعروضة قابلة للتغيير دون إشعار مسبق</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <span className="text-purple-600">•</span>
+                    <span className="text-[var(--nasaq-primary)]">•</span>
                     <span>يجب إتمام الدفع خلال المدة المحددة لتأكيد الحجز</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <span className="text-purple-600">•</span>
+                    <span className="text-[var(--nasaq-primary)]">•</span>
                     <span>سياسة الإلغاء والاسترجاع تخضع لشروط كل مورد على حدة</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <span className="text-purple-600">•</span>
+                    <span className="text-[var(--nasaq-primary)]">•</span>
                     <span>المنصة تعمل كوسيط بين العملاء والموردين ولا تتحمل مسؤولية جودة الخدمات المقدمة</span>
                   </li>
                 </ul>
@@ -153,7 +153,7 @@ export default function TermsAndConditions() {
             {/* Section 4 */}
             <Card className="p-8">
               <h2 className="text-2xl font-bold text-slate-800 mb-4 flex items-center gap-3">
-                <span className="flex items-center justify-center w-8 h-8 bg-purple-600 text-white rounded-full text-sm">4</span>
+                <span className="flex items-center justify-center w-8 h-8 bg-[var(--nasaq-primary)] text-white rounded-full text-sm">4</span>
                 مسؤوليات الموردين
               </h2>
               <div className="space-y-3 text-slate-600 leading-relaxed mr-11">
@@ -162,19 +162,19 @@ export default function TermsAndConditions() {
                 </p>
                 <ul className="space-y-2 mr-6">
                   <li className="flex items-start gap-2">
-                    <span className="text-purple-600">•</span>
+                    <span className="text-[var(--nasaq-primary)]">•</span>
                     <span>تقديم معلومات دقيقة عن خدماتهم ومنتجاتهم</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <span className="text-purple-600">•</span>
+                    <span className="text-[var(--nasaq-primary)]">•</span>
                     <span>الالتزام بالمواعيد والجودة المتفق عليها</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <span className="text-purple-600">•</span>
+                    <span className="text-[var(--nasaq-primary)]">•</span>
                     <span>الرد على استفسارات العملاء في الوقت المناسب</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <span className="text-purple-600">•</span>
+                    <span className="text-[var(--nasaq-primary)]">•</span>
                     <span>امتلاك التراخيص والتصاريح اللازمة لمزاولة نشاطهم</span>
                   </li>
                 </ul>
@@ -184,7 +184,7 @@ export default function TermsAndConditions() {
             {/* Section 5 */}
             <Card className="p-8">
               <h2 className="text-2xl font-bold text-slate-800 mb-4 flex items-center gap-3">
-                <span className="flex items-center justify-center w-8 h-8 bg-purple-600 text-white rounded-full text-sm">5</span>
+                <span className="flex items-center justify-center w-8 h-8 bg-[var(--nasaq-primary)] text-white rounded-full text-sm">5</span>
                 الخصوصية وحماية البيانات
               </h2>
               <div className="space-y-3 text-slate-600 leading-relaxed mr-11">
@@ -193,19 +193,19 @@ export default function TermsAndConditions() {
                 </p>
                 <ul className="space-y-2 mr-6">
                   <li className="flex items-start gap-2">
-                    <span className="text-purple-600">•</span>
+                    <span className="text-[var(--nasaq-primary)]">•</span>
                     <span>نجمع ونستخدم بياناتك الشخصية فقط للأغراض المحددة</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <span className="text-purple-600">•</span>
+                    <span className="text-[var(--nasaq-primary)]">•</span>
                     <span>لن نشارك بياناتك مع أطراف ثالثة دون موافقتك</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <span className="text-purple-600">•</span>
+                    <span className="text-[var(--nasaq-primary)]">•</span>
                     <span>نستخدم تقنيات أمان متقدمة لحماية بياناتك</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <span className="text-purple-600">•</span>
+                    <span className="text-[var(--nasaq-primary)]">•</span>
                     <span>لك الحق في الوصول إلى بياناتك وتعديلها أو حذفها</span>
                   </li>
                 </ul>
@@ -215,7 +215,7 @@ export default function TermsAndConditions() {
             {/* Section 6 */}
             <Card className="p-8">
               <h2 className="text-2xl font-bold text-slate-800 mb-4 flex items-center gap-3">
-                <span className="flex items-center justify-center w-8 h-8 bg-purple-600 text-white rounded-full text-sm">6</span>
+                <span className="flex items-center justify-center w-8 h-8 bg-[var(--nasaq-primary)] text-white rounded-full text-sm">6</span>
                 إخلاء المسؤولية
               </h2>
               <div className="space-y-3 text-slate-600 leading-relaxed mr-11">
@@ -224,15 +224,15 @@ export default function TermsAndConditions() {
                 </p>
                 <ul className="space-y-2 mr-6">
                   <li className="flex items-start gap-2">
-                    <span className="text-purple-600">•</span>
+                    <span className="text-[var(--nasaq-primary)]">•</span>
                     <span>لا نضمن توفر الخدمة بشكل دائم أو خالي من الأخطاء</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <span className="text-purple-600">•</span>
+                    <span className="text-[var(--nasaq-primary)]">•</span>
                     <span>لا نتحمل مسؤولية أي أضرار مباشرة أو غير مباشرة ناتجة عن استخدام المنصة</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <span className="text-purple-600">•</span>
+                    <span className="text-[var(--nasaq-primary)]">•</span>
                     <span>المعاملات تتم بين العملاء والموردين مباشرة، والمنصة ليست طرفاً فيها</span>
                   </li>
                 </ul>
@@ -242,7 +242,7 @@ export default function TermsAndConditions() {
             {/* Section 7 */}
             <Card className="p-8">
               <h2 className="text-2xl font-bold text-slate-800 mb-4 flex items-center gap-3">
-                <span className="flex items-center justify-center w-8 h-8 bg-purple-600 text-white rounded-full text-sm">7</span>
+                <span className="flex items-center justify-center w-8 h-8 bg-[var(--nasaq-primary)] text-white rounded-full text-sm">7</span>
                 التعديلات على الشروط والأحكام
               </h2>
               <div className="space-y-3 text-slate-600 leading-relaxed mr-11">
@@ -255,8 +255,8 @@ export default function TermsAndConditions() {
             {/* Section 8 */}
             <Card className="p-8 border-2 border-purple-100">
               <div className="flex items-start gap-4">
-                <div className="p-2 bg-purple-100 rounded-lg">
-                  <Shield className="h-6 w-6 text-purple-600" />
+                <div className="p-2 bg-[var(--nasaq-bg-light)] rounded-lg">
+                  <Shield className="h-6 w-6 text-[var(--nasaq-primary)]" />
                 </div>
                 <div>
                   <h2 className="text-2xl font-bold text-slate-800 mb-3">القانون الحاكم</h2>

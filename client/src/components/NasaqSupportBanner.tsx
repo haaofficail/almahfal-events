@@ -47,8 +47,8 @@ export default function NasaqSupportBanner() {
                 href={nasaqWebsiteUrl}
                 className="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-gray-50 transition-colors"
               >
-                <div className="w-8 h-8 bg-violet-100 rounded-lg flex items-center justify-center">
-                  <ExternalLink className="h-4 w-4 text-violet-600" />
+                <div className="w-8 h-8 bg-[var(--nasaq-bg-light)] rounded-lg flex items-center justify-center">
+                  <ExternalLink className="h-4 w-4 text-[var(--nasaq-primary)]" />
                 </div>
                 <div>
                   <p className="text-sm font-medium text-gray-900">موقع نَسق</p>

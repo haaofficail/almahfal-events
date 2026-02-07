@@ -53,7 +53,7 @@ export default function NotificationDropdown() {
       case "review":
         return <Star className="w-5 h-5 text-amber-500" />;
       case "message":
-        return <MessageCircle className="w-5 h-5 text-purple-600" />;
+        return <MessageCircle className="w-5 h-5 text-[var(--nasaq-primary)]" />;
       default:
         return <Bell className="w-5 h-5 text-gray-600" />;
     }

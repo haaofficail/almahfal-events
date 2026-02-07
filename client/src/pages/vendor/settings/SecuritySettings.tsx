@@ -90,7 +90,7 @@ export default function SecuritySettings() {
           <div className="flex items-center gap-3">
             <Link href="/nasaq/dashboard">
               <button className="p-2 hover:bg-purple-50 rounded-xl transition-colors">
-                <ArrowRight className="w-5 h-5 text-purple-600" />
+                <ArrowRight className="w-5 h-5 text-[var(--nasaq-primary)]" />
               </button>
             </Link>
             <div>
@@ -107,7 +107,7 @@ export default function SecuritySettings() {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 bg-purple-600 rounded-xl flex items-center justify-center">
+                <div className="w-12 h-12 bg-[var(--nasaq-primary)] rounded-xl flex items-center justify-center">
                   <Shield className="w-6 h-6 text-white" />
                 </div>
                 <div>
@@ -128,7 +128,7 @@ export default function SecuritySettings() {
         <Card className="border-gray-200">
           <CardHeader>
             <CardTitle className="text-lg flex items-center gap-2">
-              <Smartphone className="w-5 h-5 text-purple-600" />
+              <Smartphone className="w-5 h-5 text-[var(--nasaq-primary)]" />
               التحقق بخطوتين
             </CardTitle>
             <CardDescription>أضف طبقة حماية إضافية لحسابك</CardDescription>
@@ -178,7 +178,7 @@ export default function SecuritySettings() {
         <Card className="border-gray-200">
           <CardHeader>
             <CardTitle className="text-lg flex items-center gap-2">
-              <Key className="w-5 h-5 text-purple-600" />
+              <Key className="w-5 h-5 text-[var(--nasaq-primary)]" />
               تغيير كلمة المرور
             </CardTitle>
             <CardDescription>قم بتحديث كلمة المرور بشكل دوري للحفاظ على أمان حسابك</CardDescription>
@@ -227,7 +227,7 @@ export default function SecuritySettings() {
             <Button 
               onClick={handlePasswordChange}
               disabled={isLoading || !passwordForm.currentPassword || !passwordForm.newPassword}
-              className="bg-purple-600 hover:bg-purple-700"
+              className="bg-[var(--nasaq-primary)] hover:bg-purple-700"
             >
               {isLoading ? "جاري التحديث..." : "تحديث كلمة المرور"}
             </Button>
@@ -238,7 +238,7 @@ export default function SecuritySettings() {
         <Card className="border-gray-200">
           <CardHeader>
             <CardTitle className="text-lg flex items-center gap-2">
-              <Shield className="w-5 h-5 text-purple-600" />
+              <Shield className="w-5 h-5 text-[var(--nasaq-primary)]" />
               إعدادات الجلسة
             </CardTitle>
           </CardHeader>
@@ -268,7 +268,7 @@ export default function SecuritySettings() {
                     onClick={() => setSettings(s => ({ ...s, sessionTimeout: minutes }))}
                     className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                       settings.sessionTimeout === minutes
-                        ? "bg-purple-600 text-white"
+                        ? "bg-[var(--nasaq-primary)] text-white"
                         : "bg-gray-100 text-gray-700 hover:bg-gray-200"
                     }`}
                   >

@@ -1,4 +1,4 @@
-export { NasaqLayout, nasaqColors } from "./NasaqLayout";
+export { NasaqLayout } from "./NasaqLayout";
 export { NasaqCard, NasaqStatCard, NasaqFeatureCard, NasaqActionCard, NasaqBookingCard } from "./NasaqCard";
 
 // Enterprise Dashboard Components

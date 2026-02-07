@@ -15,7 +15,7 @@ export function NasaqHeader() {
           {/* Logo */}
           <Link href="/nasaq" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
               <img 
-                src="/nasaq-logo.png" 
+                src="https://files.manuscdn.com/user_upload_by_module/session_file/116034946/hHLDikuLyAztVMhv.png" 
                 alt="نسق" 
                 className="h-10 w-auto"
               />

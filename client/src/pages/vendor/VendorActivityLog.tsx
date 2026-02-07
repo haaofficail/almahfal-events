@@ -11,54 +11,6 @@ import { Button } from "@/components/ui/button";
 import { toArabicNumber } from "@/lib/arabicNumbers";
 
 // مكون التنقل السفلي
-function BottomNav() {
-  const [location] = useLocation();
-  
-  const navItems = [
-    { path: "/vendor", icon: Home, label: "الرئيسية" },
-    { path: "/vendor/customers", icon: Users, label: "العملاء" },
-    { path: "/vendor/add", icon: Plus, label: "إضافة", isMain: true },
-    { path: "/vendor/bookings", icon: Calendar, label: "الحجوزات" },
-    { path: "/vendor/more", icon: MoreHorizontal, label: "المزيد" },
-  ];
-  
-  return (
-    <nav className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-100 z-50 safe-area-bottom">
-      <div className="flex items-center justify-around py-2">
-        {navItems.map((item) => {
-          const isActive = location === item.path || 
-            (item.path !== "/vendor" && location.startsWith(item.path));
-          const Icon = item.icon;
-          
-          if (item.isMain) {
-            return (
-              <Link key={item.path} href={item.path}>
-                <div className="flex flex-col items-center -mt-6">
-                  <div className="w-14 h-14 rounded-full bg-[#7B61FF] flex items-center justify-center shadow-lg">
-                    <Icon className="w-7 h-7 text-white" />
-                  </div>
-                  <span className="text-xs text-[#7B61FF] font-medium mt-1">{item.label}</span>
-                </div>
-              </Link>
-            );
-          }
-          
-          return (
-            <Link key={item.path} href={item.path}>
-              <div className="flex flex-col items-center py-2 px-4">
-                <Icon className={`w-6 h-6 ${isActive ? 'text-[#7B61FF]' : 'text-gray-400'}`} />
-                <span className={`text-xs mt-1 ${isActive ? 'text-[#7B61FF] font-medium' : 'text-gray-400'}`}>
-                  {item.label}
-                </span>
-              </div>
-            </Link>
-          );
-        })}
-      </div>
-    </nav>
-  );
-}
-
 // أنواع الأنشطة
 const activityTypes = [
   { id: 'all', label: 'الكل' },
@@ -77,7 +29,7 @@ function ActivityItem({ activity }: { activity: any }) {
       case 'booking_confirmed': return <CheckCircle2 className="w-5 h-5 text-green-600" />;
       case 'booking_cancelled': return <XCircle className="w-5 h-5 text-red-600" />;
       case 'payment_received': return <DollarSign className="w-5 h-5 text-green-600" />;
-      case 'service_added': return <Plus className="w-5 h-5 text-purple-600" />;
+      case 'service_added': return <Plus className="w-5 h-5 text-[var(--nasaq-primary)]" />;
       case 'service_updated': return <Edit className="w-5 h-5 text-amber-600" />;
       case 'review_received': return <Star className="w-5 h-5 text-amber-500" />;
       case 'settings_updated': return <Settings className="w-5 h-5 text-gray-600" />;
@@ -91,7 +43,7 @@ function ActivityItem({ activity }: { activity: any }) {
       case 'booking_confirmed': return 'bg-green-100';
       case 'booking_cancelled': return 'bg-red-100';
       case 'payment_received': return 'bg-green-100';
-      case 'service_added': return 'bg-purple-100';
+      case 'service_added': return 'bg-[var(--nasaq-bg-light)]';
       case 'service_updated': return 'bg-amber-100';
       case 'review_received': return 'bg-amber-100';
       case 'settings_updated': return 'bg-gray-100';
@@ -105,7 +57,7 @@ function ActivityItem({ activity }: { activity: any }) {
         {getIcon()}
       </div>
       <div className="flex-1 min-w-0">
-        <p className="font-medium text-[#1A1A1A]">{activity.title}</p>
+        <p className="font-medium text-foreground">{activity.title}</p>
         <p className="text-sm text-gray-500 mt-1">{activity.description}</p>
         {activity.details && (
           <div className="mt-2 p-2 bg-gray-50 rounded-lg text-sm text-gray-600">
@@ -224,7 +176,7 @@ export default function VendorActivityLog() {
   }, {});
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA] pb-24" dir="rtl">
+    <div className="min-h-screen bg-background pb-24" dir="rtl">
       {/* Header */}
       <header className="bg-white sticky top-0 z-40 shadow-sm">
         <div className="px-5 py-4">
@@ -235,7 +187,7 @@ export default function VendorActivityLog() {
               </div>
             </Link>
             <div>
-              <h1 className="text-xl font-bold text-[#1A1A1A]">سجل النشاط</h1>
+              <h1 className="text-xl font-bold text-foreground">سجل النشاط</h1>
               <p className="text-sm text-gray-500">جميع العمليات والتغييرات</p>
             </div>
           </div>
@@ -260,7 +212,7 @@ export default function VendorActivityLog() {
                 className={`
                   px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all
                   ${selectedType === type.id 
-                    ? 'bg-[#7B61FF] text-white' 
+                    ? 'bg-[var(--nasaq-primary)] text-white' 
                     : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}
                 `}
               >
@@ -294,7 +246,6 @@ export default function VendorActivityLog() {
       </main>
 
       {/* التنقل السفلي */}
-      <BottomNav />
-    </div>
+</div>
   );
 }

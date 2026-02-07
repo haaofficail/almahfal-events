@@ -65,7 +65,7 @@ const notificationColors: Record<string, string> = {
   payment_failed: "bg-red-100 text-red-600",
   payment_refund: "bg-yellow-100 text-yellow-600",
   review_request: "bg-yellow-100 text-yellow-600",
-  review_reply: "bg-purple-100 text-purple-600",
+  review_reply: "bg-[var(--nasaq-bg-light)] text-[var(--nasaq-primary)]",
   promotion: "bg-[var(--mahfal-primary)]/10 text-[var(--mahfal-primary)]",
   announcement: "bg-blue-100 text-blue-600",
   system: "bg-gray-100 text-gray-600",

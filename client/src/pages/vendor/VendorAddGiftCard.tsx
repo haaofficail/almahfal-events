@@ -47,7 +47,7 @@ export default function VendorAddGiftCard() {
   });
 
   const designs = [
-    { value: 'classic', label: 'كلاسيكي', color: '#7B61FF' },
+    { value: 'classic', label: 'كلاسيكي', color: "var(--nasaq-primary)" },
     { value: 'modern', label: 'عصري', color: "var(--nasaq-primary)" },
     { value: 'elegant', label: 'أنيق', color: "var(--mahfal-gold)" },
     { value: 'festive', label: 'احتفالي', color: '#22C55E' },
@@ -133,14 +133,14 @@ export default function VendorAddGiftCard() {
             <div key={step} className="flex items-center">
               <div className={`w-10 h-10 rounded-full flex items-center justify-center font-bold ${
                 currentStep >= step 
-                  ? 'bg-[#7B61FF] text-white' 
+                  ? 'bg-[var(--nasaq-primary)] text-white' 
                   : 'bg-gray-200 text-gray-500'
               }`}>
                 {currentStep > step ? <CheckCircle className="w-5 h-5" /> : step}
               </div>
               {step < 3 && (
                 <div className={`w-16 h-1 mx-2 ${
-                  currentStep > step ? 'bg-[#7B61FF]' : 'bg-gray-200'
+                  currentStep > step ? 'bg-[var(--nasaq-primary)]' : 'bg-gray-200'
                 }`} />
               )}
             </div>
@@ -152,7 +152,7 @@ export default function VendorAddGiftCard() {
           <Card className="max-w-2xl mx-auto">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <Gift className="w-5 h-5 text-[#7B61FF]" />
+                <Gift className="w-5 h-5 text-[var(--nasaq-primary)]" />
                 معلومات قسيمة الهدية
               </CardTitle>
               <CardDescription>أدخل المعلومات الأساسية لقسيمة الهدية</CardDescription>
@@ -187,7 +187,7 @@ export default function VendorAddGiftCard() {
                       onClick={() => setFormData({ ...formData, design: design.value })}
                       className={`p-4 rounded-xl border-2 transition-all ${
                         formData.design === design.value 
-                          ? 'border-[#7B61FF] bg-[#7B61FF]/5' 
+                          ? 'border-[var(--nasaq-primary)] bg-[var(--nasaq-primary)]/5' 
                           : 'border-gray-200 hover:border-gray-300'
                       }`}
                     >
@@ -202,7 +202,7 @@ export default function VendorAddGiftCard() {
               </div>
 
               <div className="flex justify-end">
-                <Button onClick={() => setCurrentStep(2)} className="bg-[#7B61FF] hover:bg-[#5B41DF]">
+                <Button onClick={() => setCurrentStep(2)} className="bg-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary-dark)]">
                   التالي
                   <ArrowLeft className="w-4 h-4 mr-2" />
                 </Button>
@@ -225,13 +225,13 @@ export default function VendorAddGiftCard() {
                   {formData.amounts.map(amount => (
                     <div 
                       key={amount}
-                      className="flex items-center gap-2 bg-[#7B61FF]/10 text-[#7B61FF] px-4 py-2 rounded-full"
+                      className="flex items-center gap-2 bg-[var(--nasaq-primary)]/10 text-[var(--nasaq-primary)] px-4 py-2 rounded-full"
                     >
                       <span className="font-bold">{amount} ر.س</span>
                       <button
                         type="button"
                         onClick={() => removeAmount(amount)}
-                        className="hover:bg-[#7B61FF]/20 rounded-full p-1"
+                        className="hover:bg-[var(--nasaq-primary)]/20 rounded-full p-1"
                       >
                         <Trash2 className="w-3 h-3" />
                       </button>
@@ -301,7 +301,7 @@ export default function VendorAddGiftCard() {
                   <ArrowRight className="w-4 h-4 ml-2" />
                   السابق
                 </Button>
-                <Button onClick={() => setCurrentStep(3)} className="bg-[#7B61FF] hover:bg-[#5B41DF]">
+                <Button onClick={() => setCurrentStep(3)} className="bg-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary-dark)]">
                   التالي
                   <ArrowLeft className="w-4 h-4 mr-2" />
                 </Button>
@@ -321,7 +321,7 @@ export default function VendorAddGiftCard() {
               {/* Preview Card */}
               <div 
                 className="rounded-2xl p-6 text-white"
-                style={{ backgroundColor: designs.find(d => d.value === formData.design)?.color || '#7B61FF' }}
+                style={{ backgroundColor: designs.find(d => d.value === formData.design)?.color || "var(--nasaq-primary)" }}
               >
                 <div className="flex items-center gap-3 mb-4">
                   <Gift className="w-8 h-8" />
@@ -354,7 +354,7 @@ export default function VendorAddGiftCard() {
                 <Button 
                   onClick={handleSubmit} 
                   disabled={isSubmitting}
-                  className="bg-[#7B61FF] hover:bg-[#5B41DF]"
+                  className="bg-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary-dark)]"
                 >
                   {isSubmitting ? (
                     <>

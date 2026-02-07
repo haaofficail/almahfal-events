@@ -4,7 +4,7 @@
  * Nasaq Login Page - Vendor Portal
  * ═══════════════════════════════════════════════════════════════════════════════
  * 
- * الهوية البصرية: تدرج بنفسجي (oklch(0.52 0.18 240)) ↔ أزرق هادئ (oklch(0.48 0.18 240))
+ * الهوية البصرية: تدرج بنفسجي (var(--nasaq-primary)) ↔ أزرق هادئ (var(--nasaq-primary-dark))
  * الأسلوب: SaaS حديث | Minimal | راقٍ
  * 
  * ═══════════════════════════════════════════════════════════════════════════════
@@ -97,7 +97,7 @@ export default function VendorLogin() {
     <div 
       className="min-h-screen flex items-center justify-center p-4"
       style={{
-        background: 'linear-gradient(135deg, #FAF5FF 0%, #EEF2FF 50%, #FAFAF9 100%)'
+        background: 'var(--nasaq-gradient-soft)'
       }}
       dir="rtl"
     >
@@ -121,27 +121,27 @@ export default function VendorLogin() {
               <span 
                 className="text-4xl font-bold tracking-tight"
                 style={{
-                  background: 'linear-gradient(to left, oklch(0.52 0.18 240), oklch(0.48 0.18 240))',
+                  background: 'linear-gradient(to left, var(--nasaq-primary), var(--nasaq-primary-dark))',
                   WebkitBackgroundClip: 'text',
                   WebkitTextFillColor: 'transparent'
                 }}
               >
                 نَسق
               </span>
-              <p className="text-sm text-[#78716C] mt-1">نظام إدارة الأعمال</p>
+              <p className="text-sm text-muted-foreground mt-1">نظام إدارة الأعمال</p>
             </div>
           </Link>
           <h1 
             className="text-2xl font-bold mt-6"
             style={{
-              background: 'linear-gradient(to left, oklch(0.52 0.18 240), oklch(0.48 0.18 240))',
+              background: 'linear-gradient(to left, var(--nasaq-primary), var(--nasaq-primary-dark))',
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent'
             }}
           >
             بوابة مقدمي الخدمات
           </h1>
-          <p className="text-[#78716C] mt-1">سجل دخولك لإدارة أعمالك</p>
+          <p className="text-muted-foreground mt-1">سجل دخولك لإدارة أعمالك</p>
         </div>
 
         <Card 
@@ -151,8 +151,8 @@ export default function VendorLogin() {
           }}
         >
           <CardHeader className="text-center pb-2 pt-6">
-            <CardTitle className="text-xl text-[#1C1917]">تسجيل الدخول</CardTitle>
-            <CardDescription className="text-[#78716C]">
+            <CardTitle className="text-xl text-foreground">تسجيل الدخول</CardTitle>
+            <CardDescription className="text-muted-foreground">
               {step === 'phone' && 'أدخل رقم هاتفك للمتابعة'}
               {step === 'otp' && 'أدخل رمز التحقق المرسل إلى هاتفك'}
               {step === 'password' && 'أدخل كلمة المرور'}
@@ -167,10 +167,10 @@ export default function VendorLogin() {
               borderColor: 'rgba(139, 92, 246, 0.1)'
             }}
           >
-            <p className="text-xs font-medium mb-1" style={{ color: "oklch(0.44 0.18 240)" }}>للاختبار - أرقام الديمو:</p>
-            <div className="text-xs space-y-0.5" style={{ color: 'oklch(0.48 0.18 240)' }}>
+            <p className="text-xs font-medium mb-1" style={{ color: "var(--nasaq-primary-dark)" }}>للاختبار - أرقام الديمو:</p>
+            <div className="text-xs space-y-0.5" style={{ color: "var(--nasaq-primary-dark)" }}>
               <p>• مورد: 0500000001</p>
-              <p className="font-medium" style={{ color: "oklch(0.52 0.18 240)" }}>رمز OTP: 123456 | كلمة المرور: password</p>
+              <p className="font-medium" style={{ color: "var(--nasaq-primary)" }}>رمز OTP: 123456 | كلمة المرور: password</p>
             </div>
           </div>
 
@@ -178,16 +178,16 @@ export default function VendorLogin() {
             {step === 'phone' && (
               <form onSubmit={usePassword ? handleLoginWithPassword : handleSendOTP} className="space-y-4">
                 <div className="space-y-2">
-                  <Label htmlFor="phone" className="text-[#44403C]">رقم الهاتف</Label>
+                  <Label htmlFor="phone" className="text-foreground">رقم الهاتف</Label>
                   <div className="relative">
-                    <Phone className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#A8A29E]" />
+                    <Phone className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                     <Input
                       id="phone"
                       type="tel"
                       placeholder="05xxxxxxxx"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      className="pr-10 text-left h-12 rounded-xl border-[#E7E5E4] focus:border-[oklch(0.52 0.18 240)] focus:ring-[oklch(0.52 0.18 240)]/20"
+                      className="pr-10 text-left h-12 rounded-xl border-border focus:border-[var(--nasaq-primary)] focus:ring-[var(--nasaq-primary)]/20"
                       dir="ltr"
                     />
                   </div>
@@ -195,16 +195,16 @@ export default function VendorLogin() {
 
                 {usePassword && (
                   <div className="space-y-2">
-                    <Label htmlFor="password" className="text-[#44403C]">كلمة المرور</Label>
+                    <Label htmlFor="password" className="text-foreground">كلمة المرور</Label>
                     <div className="relative">
-                      <Lock className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#A8A29E]" />
+                      <Lock className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                       <Input
                         id="password"
                         type="password"
                         placeholder="••••••••"
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
-                        className="pr-10 h-12 rounded-xl border-[#E7E5E4] focus:border-[oklch(0.52 0.18 240)] focus:ring-[oklch(0.52 0.18 240)]/20"
+                        className="pr-10 h-12 rounded-xl border-border focus:border-[var(--nasaq-primary)] focus:ring-[var(--nasaq-primary)]/20"
                       />
                     </div>
                   </div>
@@ -214,7 +214,7 @@ export default function VendorLogin() {
                   type="submit" 
                   className="w-full h-12 rounded-full font-medium transition-all"
                   style={{
-                    background: 'linear-gradient(to left, oklch(0.52 0.18 240), oklch(0.48 0.18 240))',
+                    background: 'linear-gradient(to left, var(--nasaq-primary), var(--nasaq-primary-dark))',
                     boxShadow: '0 4px 16px rgba(139, 92, 246, 0.25)'
                   }}
                   disabled={sendOTPMutation.isPending || loginWithPasswordMutation.isPending}
@@ -228,7 +228,7 @@ export default function VendorLogin() {
                 <Button
                   type="button"
                   variant="ghost"
-                  className="w-full text-[#78716C] hover:text-[oklch(0.52 0.18 240)] hover:bg-[#FAF5FF]"
+                  className="w-full text-muted-foreground hover:text-[var(--nasaq-primary)] hover:bg-[#FAF5FF]"
                   onClick={() => setUsePassword(!usePassword)}
                 >
                   <KeyRound className="h-4 w-4 ml-2" />
@@ -240,18 +240,18 @@ export default function VendorLogin() {
             {step === 'otp' && (
               <form onSubmit={handleVerifyOTP} className="space-y-4">
                 <div className="space-y-2">
-                  <Label htmlFor="otp" className="text-[#44403C]">رمز التحقق</Label>
+                  <Label htmlFor="otp" className="text-foreground">رمز التحقق</Label>
                   <Input
                     id="otp"
                     type="text"
                     placeholder="000000"
                     value={otp}
                     onChange={(e) => setOtp(e.target.value.replace(/\D/g, '').slice(0, 6))}
-                    className="text-center text-2xl tracking-widest h-14 rounded-xl border-[#E7E5E4] focus:border-[oklch(0.52 0.18 240)] focus:ring-[oklch(0.52 0.18 240)]/20"
+                    className="text-center text-2xl tracking-widest h-14 rounded-xl border-border focus:border-[var(--nasaq-primary)] focus:ring-[var(--nasaq-primary)]/20"
                     maxLength={6}
                     dir="ltr"
                   />
-                  <p className="text-xs text-[#A8A29E] text-center">
+                  <p className="text-xs text-muted-foreground text-center">
                     تم إرسال الرمز إلى {phone}
                   </p>
                 </div>
@@ -260,7 +260,7 @@ export default function VendorLogin() {
                   type="submit" 
                   className="w-full h-12 rounded-full font-medium transition-all"
                   style={{
-                    background: 'linear-gradient(to left, oklch(0.52 0.18 240), oklch(0.48 0.18 240))',
+                    background: 'linear-gradient(to left, var(--nasaq-primary), var(--nasaq-primary-dark))',
                     boxShadow: '0 4px 16px rgba(139, 92, 246, 0.25)'
                   }}
                   disabled={verifyOTPMutation.isPending}
@@ -276,7 +276,7 @@ export default function VendorLogin() {
                     type="button"
                     variant="ghost"
                     size="sm"
-                    className="text-[#78716C] hover:text-[oklch(0.52 0.18 240)] hover:bg-[#FAF5FF]"
+                    className="text-muted-foreground hover:text-[var(--nasaq-primary)] hover:bg-[#FAF5FF]"
                     onClick={() => setStep('phone')}
                   >
                     <ArrowLeft className="h-4 w-4 ml-1" />
@@ -286,7 +286,7 @@ export default function VendorLogin() {
                     type="button"
                     variant="ghost"
                     size="sm"
-                    className="text-[#78716C] hover:text-[oklch(0.52 0.18 240)] hover:bg-[#FAF5FF]"
+                    className="text-muted-foreground hover:text-[var(--nasaq-primary)] hover:bg-[#FAF5FF]"
                     onClick={() => sendOTPMutation.mutate({ phone })}
                     disabled={sendOTPMutation.isPending}
                   >
@@ -298,17 +298,17 @@ export default function VendorLogin() {
 
             <div className="relative my-6">
               <div className="absolute inset-0 flex items-center">
-                <span className="w-full border-t border-[#E7E5E4]" />
+                <span className="w-full border-t border-border" />
               </div>
               <div className="relative flex justify-center text-xs uppercase">
-                <span className="bg-white px-2 text-[#A8A29E]">أو</span>
+                <span className="bg-white px-2 text-muted-foreground">أو</span>
               </div>
             </div>
 
             <div className="text-center">
-              <p className="text-sm text-[#78716C]">
+              <p className="text-sm text-muted-foreground">
                 تريد تسجيل منشأتك؟{' '}
-                <Link href="/nasaq" className="font-medium hover:underline" style={{ color: "oklch(0.52 0.18 240)" }}>
+                <Link href="/nasaq" className="font-medium hover:underline" style={{ color: "var(--nasaq-primary)" }}>
                   سجّل كمقدم خدمة
                 </Link>
               </p>
@@ -318,10 +318,10 @@ export default function VendorLogin() {
 
         {/* Footer */}
         <div className="text-center mt-8">
-          <Link href="/" className="text-sm hover:underline" style={{ color: "oklch(0.52 0.18 240)" }}>
+          <Link href="/" className="text-sm hover:underline" style={{ color: "var(--nasaq-primary)" }}>
             العودة للصفحة الرئيسية
           </Link>
-          <p className="text-xs text-[#A8A29E] mt-2">
+          <p className="text-xs text-muted-foreground mt-2">
             © {new Date().getFullYear()} نَسق. جميع الحقوق محفوظة.
           </p>
         </div>

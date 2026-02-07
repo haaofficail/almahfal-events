@@ -17,54 +17,6 @@ import {
 import { toArabicNumber } from "@/lib/arabicNumbers";
 
 // مكون التنقل السفلي
-function BottomNav() {
-  const [location] = useLocation();
-  
-  const navItems = [
-    { path: "/vendor", icon: Home, label: "الرئيسية" },
-    { path: "/vendor/customers", icon: Users, label: "العملاء" },
-    { path: "/vendor/add", icon: Plus, label: "إضافة", isMain: true },
-    { path: "/vendor/bookings", icon: Calendar, label: "الحجوزات" },
-    { path: "/vendor/more", icon: MoreHorizontal, label: "المزيد" },
-  ];
-  
-  return (
-    <nav className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-100 z-50 safe-area-bottom">
-      <div className="flex items-center justify-around py-2">
-        {navItems.map((item) => {
-          const isActive = location === item.path || 
-            (item.path !== "/vendor" && location.startsWith(item.path));
-          const Icon = item.icon;
-          
-          if (item.isMain) {
-            return (
-              <Link key={item.path} href={item.path}>
-                <div className="flex flex-col items-center -mt-5">
-                  <div className="w-14 h-14 rounded-full bg-[#7B61FF] flex items-center justify-center shadow-lg">
-                    <Icon className="w-7 h-7 text-white" />
-                  </div>
-                  <span className="text-xs text-gray-500 mt-1">{item.label}</span>
-                </div>
-              </Link>
-            );
-          }
-          
-          return (
-            <Link key={item.path} href={item.path}>
-              <div className="flex flex-col items-center py-1">
-                <Icon className={`w-6 h-6 ${isActive ? "text-[#7B61FF]" : "text-gray-400"}`} />
-                <span className={`text-xs mt-1 ${isActive ? "text-[#7B61FF] font-medium" : "text-gray-400"}`}>
-                  {item.label}
-                </span>
-              </div>
-            </Link>
-          );
-        })}
-      </div>
-    </nav>
-  );
-}
-
 export default function VendorWallet() {
   const [withdrawAmount, setWithdrawAmount] = useState("");
   const [isWithdrawOpen, setIsWithdrawOpen] = useState(false);
@@ -182,7 +134,7 @@ export default function VendorWallet() {
 
   if (balanceLoading) {
     return (
-      <div className="min-h-screen bg-[#FAFAFA]" dir="rtl">
+      <div className="min-h-screen bg-background" dir="rtl">
         {/* Header */}
         <header className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-sm border-b border-gray-100">
           <div className="container">
@@ -193,7 +145,7 @@ export default function VendorWallet() {
                   رجوع
                 </button>
               </Link>
-              <span className="text-sm font-bold text-[#7B61FF]">المحفظة</span>
+              <span className="text-sm font-bold text-[var(--nasaq-primary)]">المحفظة</span>
               <div className="w-16" />
             </div>
           </div>
@@ -205,13 +157,12 @@ export default function VendorWallet() {
             <div className="h-20 bg-gray-200 rounded-xl" />
           </div>
         </div>
-        <BottomNav />
-      </div>
+</div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA]" dir="rtl">
+    <div className="min-h-screen bg-background" dir="rtl">
       {/* Header */}
       <header className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-sm border-b border-gray-100">
         <div className="container">
@@ -222,7 +173,7 @@ export default function VendorWallet() {
                 رجوع
               </button>
             </Link>
-            <span className="text-sm font-bold text-[#7B61FF]">المحفظة</span>
+            <span className="text-sm font-bold text-[var(--nasaq-primary)]">المحفظة</span>
             <div className="w-16" />
           </div>
         </div>
@@ -230,7 +181,7 @@ export default function VendorWallet() {
 
       <div className="container pt-20 pb-24 px-4 space-y-6">
         {/* بطاقة الرصيد الرئيسية */}
-        <Card className="bg-gradient-to-br from-[#7B61FF] to-[#5B41DF] text-white border-0 overflow-hidden relative">
+        <Card className="bg-gradient-to-br from-[var(--nasaq-primary)] to-[var(--nasaq-primary-dark)] text-white border-0 overflow-hidden relative">
           <div className="absolute top-0 left-0 w-full h-full opacity-10">
             <div className="absolute top-4 left-4 w-32 h-32 rounded-full bg-white/20" />
             <div className="absolute bottom-4 right-4 w-24 h-24 rounded-full bg-white/20" />
@@ -269,7 +220,7 @@ export default function VendorWallet() {
         <div className="grid grid-cols-2 gap-4">
           <Dialog open={isWithdrawOpen} onOpenChange={setIsWithdrawOpen}>
             <DialogTrigger asChild>
-              <Button className="h-14 bg-[#7B61FF] hover:bg-[#5B41DF] rounded-xl">
+              <Button className="h-14 bg-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary-dark)] rounded-xl">
                 <Banknote className="w-5 h-5 ml-2" />
                 طلب سحب
               </Button>
@@ -299,7 +250,7 @@ export default function VendorWallet() {
                   </p>
                 </div>
                 <Button 
-                  className="w-full bg-[#7B61FF] hover:bg-[#5B41DF]"
+                  className="w-full bg-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary-dark)]"
                   onClick={handleWithdraw}
                   disabled={withdrawMutation.isPending}
                 >
@@ -358,7 +309,7 @@ export default function VendorWallet() {
                   />
                 </div>
                 <Button 
-                  className="w-full bg-[#7B61FF] hover:bg-[#5B41DF]"
+                  className="w-full bg-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary-dark)]"
                   onClick={handleUpdateBank}
                   disabled={updateBankMutation.isPending}
                 >
@@ -373,7 +324,7 @@ export default function VendorWallet() {
         <Card className="border-0 shadow-sm">
           <CardHeader className="pb-3">
             <CardTitle className="text-lg flex items-center gap-2">
-              <Clock className="w-5 h-5 text-[#7B61FF]" />
+              <Clock className="w-5 h-5 text-[var(--nasaq-primary)]" />
               المعاملات الأخيرة
             </CardTitle>
           </CardHeader>
@@ -428,8 +379,6 @@ export default function VendorWallet() {
           </CardContent>
         </Card>
       </div>
-
-      <BottomNav />
-    </div>
+</div>
   );
 }

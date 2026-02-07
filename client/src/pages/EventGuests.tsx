@@ -110,7 +110,7 @@ export default function EventGuests() {
     switch (side) {
       case "groom": return <Badge variant="outline" className="text-blue-600 border-blue-200">العريس</Badge>;
       case "bride": return <Badge variant="outline" className="text-pink-600 border-pink-200">العروس</Badge>;
-      case "both": return <Badge variant="outline" className="text-purple-600 border-purple-200">مشترك</Badge>;
+      case "both": return <Badge variant="outline" className="text-[var(--nasaq-primary)] border-purple-200">مشترك</Badge>;
       default: return <Badge variant="outline">أخرى</Badge>;
     }
   };

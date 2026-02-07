@@ -152,7 +152,7 @@ export default function Calendar() {
 
   if (authLoading) {
     return (
-      <div className="min-h-screen bg-[#FAFAF9] flex items-center justify-center" dir="rtl">
+      <div className="min-h-screen bg-background flex items-center justify-center" dir="rtl">
         <Loader2 className="w-8 h-8 animate-spin" style={{ color: MAHFAL_COLORS.maroon }} />
       </div>
     );
@@ -160,11 +160,11 @@ export default function Calendar() {
 
   if (!user) {
     return (
-      <div className="min-h-screen bg-[#FAFAF9] flex items-center justify-center p-4" dir="rtl">
+      <div className="min-h-screen bg-background flex items-center justify-center p-4" dir="rtl">
         <Card className="max-w-md w-full text-center p-8">
           <CalendarIcon className="w-16 h-16 mx-auto mb-4" style={{ color: MAHFAL_COLORS.maroon }} />
-          <h2 className="text-xl font-bold text-[#1C1917] mb-2">سجل دخولك لعرض التقويم</h2>
-          <p className="text-[#78716C] mb-6">نظم مناسباتك ومواعيدك في مكان واحد</p>
+          <h2 className="text-xl font-bold text-foreground mb-2">سجل دخولك لعرض التقويم</h2>
+          <p className="text-muted-foreground mb-6">نظم مناسباتك ومواعيدك في مكان واحد</p>
           <Link href="/auth/login">
             <Button 
               className="text-white"
@@ -179,7 +179,7 @@ export default function Calendar() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FAFAF9]" dir="rtl">
+    <div className="min-h-screen bg-background" dir="rtl">
       {/* Header */}
       <div 
         className="py-6 px-4"
@@ -287,7 +287,7 @@ export default function Calendar() {
                 {/* Weekday Headers */}
                 <div className="grid grid-cols-7 gap-1 mb-2">
                   {WEEKDAYS.map(day => (
-                    <div key={day} className="text-center text-xs font-medium text-[#78716C] py-2">
+                    <div key={day} className="text-center text-xs font-medium text-muted-foreground py-2">
                       {day}
                     </div>
                   ))}
@@ -325,7 +325,7 @@ export default function Calendar() {
                             </div>
                           ))}
                           {day.events.length > 2 && (
-                            <div className="text-[10px] text-[#78716C]">
+                            <div className="text-[10px] text-muted-foreground">
                               +{day.events.length - 2} المزيد
                             </div>
                           )}
@@ -353,7 +353,7 @@ export default function Calendar() {
                     <Loader2 className="w-6 h-6 animate-spin mx-auto" style={{ color: MAHFAL_COLORS.maroon }} />
                   </div>
                 ) : !upcomingEvents || upcomingEvents.length === 0 ? (
-                  <div className="text-center py-8 text-[#78716C]">
+                  <div className="text-center py-8 text-muted-foreground">
                     <CalendarIcon className="w-10 h-10 mx-auto mb-2 text-[#D6D3D1]" />
                     <p className="text-sm">لا توجد أحداث قادمة</p>
                   </div>
@@ -370,10 +370,10 @@ export default function Calendar() {
                             style={{ backgroundColor: event.color || "var(--mahfal-primary)" }}
                           />
                           <div className="flex-1 min-w-0">
-                            <h4 className="font-medium text-sm text-[#1C1917] truncate">
+                            <h4 className="font-medium text-sm text-foreground truncate">
                               {event.title}
                             </h4>
-                            <div className="flex items-center gap-1 text-xs text-[#78716C] mt-1">
+                            <div className="flex items-center gap-1 text-xs text-muted-foreground mt-1">
                               <Clock className="w-3 h-3" />
                               {new Date(event.eventDate).toLocaleDateString('ar-SA', {
                                 weekday: 'short',

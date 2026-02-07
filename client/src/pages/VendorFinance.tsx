@@ -95,7 +95,7 @@ export default function VendorFinance() {
       withdrawal: { label: "سحب", color: "bg-blue-100 text-blue-800", icon: <ArrowUpCircle className="h-4 w-4" /> },
       refund: { label: "استرداد", color: "bg-red-100 text-red-800", icon: <ArrowUpCircle className="h-4 w-4" /> },
       adjustment: { label: "تعديل", color: "bg-gray-100 text-gray-800", icon: <History className="h-4 w-4" /> },
-      bonus: { label: "مكافأة", color: "bg-purple-100 text-purple-800", icon: <ArrowDownCircle className="h-4 w-4" /> },
+      bonus: { label: "مكافأة", color: "bg-[var(--nasaq-bg-light)] text-purple-800", icon: <ArrowDownCircle className="h-4 w-4" /> },
     };
     return labels[type] || { label: type, color: "bg-gray-100 text-gray-800", icon: null };
   };

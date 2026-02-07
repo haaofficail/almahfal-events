@@ -105,8 +105,8 @@ export function ServiceComparison({
                     <Scale className="w-5 h-5" />
                   </div>
                   <div>
-                    <p className="font-bold text-[#1C1917]">قارن الخدمات</p>
-                    <p className="text-sm text-[#78716C]">{services.length} خدمات مختارة</p>
+                    <p className="font-bold text-foreground">قارن الخدمات</p>
+                    <p className="text-sm text-muted-foreground">{services.length} خدمات مختارة</p>
                   </div>
                 </div>
                 <Button

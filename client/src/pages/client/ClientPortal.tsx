@@ -74,7 +74,7 @@ export default function ClientPortal() {
   return (
     <div dir="rtl" className="min-h-[calc(100vh-130px)]">
       {/* Quick Stats Bar — compact */}
-      <div className="bg-gradient-to-l from-[oklch(0.35_0.14_350)] to-[oklch(0.28_0.12_350)] text-white">
+      <div className="bg-gradient-to-l from-[var(--mahfal-primary)] to-[var(--mahfal-primary-dark)] text-white">
         <div className="max-w-[1200px] mx-auto px-4 py-4">
           <div className="flex items-center justify-between mb-3">
             <div>
@@ -97,7 +97,7 @@ export default function ClientPortal() {
               <Link key={action.label} href={action.href}>
                 <button className={`shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
                   action.accent
-                    ? "bg-white text-[oklch(0.35_0.14_350)]"
+                    ? "bg-white text-[var(--mahfal-primary)]"
                     : "bg-white/10 text-white/90 hover:bg-white/20"
                 }`}>
                   <action.icon className="w-3.5 h-3.5" />
@@ -121,7 +121,7 @@ export default function ClientPortal() {
                   onClick={() => setActiveTab(tab.id)}
                   className={`shrink-0 flex items-center gap-1.5 px-3 py-2.5 text-xs font-medium border-b-2 transition-colors ${
                     isActive
-                      ? "border-[oklch(0.35_0.14_350)] text-[oklch(0.35_0.14_350)]"
+                      ? "border-[var(--mahfal-primary)] text-[var(--mahfal-primary)]"
                       : "border-transparent text-muted-foreground hover:text-foreground hover:border-border"
                   }`}
                 >
@@ -147,20 +147,20 @@ export default function ClientPortal() {
             {/* Section Header */}
             <div className="flex items-center justify-between">
               <h2 className="text-base font-bold text-foreground flex items-center gap-1.5">
-                <Sparkles className="w-4 h-4 text-[oklch(0.55_0.18_75)]" />
+                <Sparkles className="w-4 h-4 text-[var(--warning)]" />
                 مناسباتي
               </h2>
               <div className="flex items-center gap-2">
                 <div className="flex border border-border rounded-lg overflow-hidden">
                   <button
                     onClick={() => setViewMode("grid")}
-                    className={`p-1.5 transition-colors ${viewMode === "grid" ? "bg-[oklch(0.35_0.14_350)] text-white" : "text-muted-foreground hover:bg-muted"}`}
+                    className={`p-1.5 transition-colors ${viewMode === "grid" ? "bg-[var(--mahfal-primary)] text-white" : "text-muted-foreground hover:bg-muted"}`}
                   >
                     <LayoutGrid className="w-3.5 h-3.5" />
                   </button>
                   <button
                     onClick={() => setViewMode("list")}
-                    className={`p-1.5 transition-colors ${viewMode === "list" ? "bg-[oklch(0.35_0.14_350)] text-white" : "text-muted-foreground hover:bg-muted"}`}
+                    className={`p-1.5 transition-colors ${viewMode === "list" ? "bg-[var(--mahfal-primary)] text-white" : "text-muted-foreground hover:bg-muted"}`}
                   >
                     <List className="w-3.5 h-3.5" />
                   </button>
@@ -170,12 +170,12 @@ export default function ClientPortal() {
 
             {/* Event Type Filters — compact chips */}
             <div className="flex gap-1.5 overflow-x-auto pb-1 scrollbar-hide">
-              <button className="shrink-0 px-3 py-1 rounded-full text-[11px] font-medium bg-[oklch(0.35_0.14_350)] text-white">
+              <button className="shrink-0 px-3 py-1 rounded-full text-[11px] font-medium bg-[var(--mahfal-primary)] text-white">
                 الكل
               </button>
               {eventTypes.map((type) => (
                 <Link key={type.id} href={`/mahfal/events/new?type=${type.id}`}>
-                  <button className="shrink-0 flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-medium border border-border text-muted-foreground hover:border-[oklch(0.35_0.14_350)] hover:text-[oklch(0.35_0.14_350)] transition-colors">
+                  <button className="shrink-0 flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-medium border border-border text-muted-foreground hover:border-[var(--mahfal-primary)] hover:text-[var(--mahfal-primary)] transition-colors">
                     <type.icon className="w-3 h-3" />
                     {type.label}
                   </button>
@@ -190,17 +190,17 @@ export default function ClientPortal() {
                   const daysLeft = event.eventDate ? differenceInDays(new Date(event.eventDate), new Date()) : null;
                   return (
                     <Link key={event.id} href={`/mahfal/events/${event.id}`}>
-                      <Card className="hover:shadow-md hover:border-[oklch(0.35_0.14_350)]/30 transition-all cursor-pointer group">
+                      <Card className="hover:shadow-md hover:border-[var(--mahfal-primary)]/30 transition-all cursor-pointer group">
                         <CardContent className="p-3">
                           <div className="flex items-start justify-between mb-2">
                             <Badge variant="outline" className="text-[10px]">{event.eventType}</Badge>
                             {daysLeft !== null && daysLeft >= 0 && (
-                              <span className="text-[10px] text-[oklch(0.55_0.18_75)] font-medium">
+                              <span className="text-[10px] text-[var(--warning)] font-medium">
                                 {daysLeft === 0 ? "اليوم!" : `${daysLeft} يوم`}
                               </span>
                             )}
                           </div>
-                          <h3 className="text-sm font-bold text-foreground mb-1 group-hover:text-[oklch(0.35_0.14_350)] transition-colors">{event.name}</h3>
+                          <h3 className="text-sm font-bold text-foreground mb-1 group-hover:text-[var(--mahfal-primary)] transition-colors">{event.name}</h3>
                           <div className="flex items-center gap-3 text-[11px] text-muted-foreground">
                             {event.eventDate && (
                               <span className="flex items-center gap-0.5">
@@ -223,13 +223,13 @@ export default function ClientPortal() {
               </div>
             ) : (
               <div className="text-center py-16">
-                <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-[oklch(0.35_0.14_350)]/10 flex items-center justify-center">
-                  <PartyPopper className="w-8 h-8 text-[oklch(0.35_0.14_350)]" />
+                <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-[var(--mahfal-primary)]/10 flex items-center justify-center">
+                  <PartyPopper className="w-8 h-8 text-[var(--mahfal-primary)]" />
                 </div>
                 <h3 className="text-sm font-bold text-foreground mb-1">لا توجد مناسبات بعد</h3>
                 <p className="text-xs text-muted-foreground mb-4">ابدأ بإنشاء مناسبتك الأولى</p>
                 <Link href="/mahfal/events/new">
-                  <Button size="sm" className="gap-1.5 bg-[oklch(0.35_0.14_350)] hover:bg-[oklch(0.30_0.14_350)] text-xs">
+                  <Button size="sm" className="gap-1.5 bg-[var(--mahfal-primary)] hover:bg-[var(--mahfal-primary-dark)] text-xs">
                     <Plus className="w-3.5 h-3.5" />
                     إنشاء مناسبة جديدة
                   </Button>
@@ -243,7 +243,7 @@ export default function ClientPortal() {
         {activeTab === "bookings" && (
           <div className="space-y-4">
             <h2 className="text-base font-bold text-foreground flex items-center gap-1.5">
-              <Calendar className="w-4 h-4 text-[oklch(0.35_0.14_350)]" />
+              <Calendar className="w-4 h-4 text-[var(--mahfal-primary)]" />
               حجوزاتي
             </h2>
 
@@ -254,8 +254,8 @@ export default function ClientPortal() {
                     <CardContent className="p-3">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 rounded-xl bg-[oklch(0.35_0.14_350)]/10 flex items-center justify-center shrink-0">
-                            <Calendar className="w-5 h-5 text-[oklch(0.35_0.14_350)]" />
+                          <div className="w-10 h-10 rounded-xl bg-[var(--mahfal-primary)]/10 flex items-center justify-center shrink-0">
+                            <Calendar className="w-5 h-5 text-[var(--mahfal-primary)]" />
                           </div>
                           <div>
                             <h3 className="text-sm font-semibold text-foreground">{booking.facilityName}</h3>
@@ -330,7 +330,7 @@ export default function ClientPortal() {
         {activeTab === "settings" && (
           <div className="space-y-3">
             <h2 className="text-base font-bold text-foreground flex items-center gap-1.5">
-              <Settings className="w-4 h-4 text-[oklch(0.35_0.14_350)]" />
+              <Settings className="w-4 h-4 text-[var(--mahfal-primary)]" />
               الإعدادات
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -341,11 +341,11 @@ export default function ClientPortal() {
                 { label: "الإعدادات العامة", href: "/settings", icon: Settings },
               ].map((item) => (
                 <Link key={item.href} href={item.href}>
-                  <Card className="hover:shadow-sm hover:border-[oklch(0.35_0.14_350)]/30 transition-all cursor-pointer group">
+                  <Card className="hover:shadow-sm hover:border-[var(--mahfal-primary)]/30 transition-all cursor-pointer group">
                     <CardContent className="p-3 flex items-center justify-between">
                       <div className="flex items-center gap-2.5">
                         <div className="w-8 h-8 rounded-lg bg-muted flex items-center justify-center">
-                          <item.icon className="w-4 h-4 text-muted-foreground group-hover:text-[oklch(0.35_0.14_350)] transition-colors" />
+                          <item.icon className="w-4 h-4 text-muted-foreground group-hover:text-[var(--mahfal-primary)] transition-colors" />
                         </div>
                         <span className="text-sm font-medium text-foreground">{item.label}</span>
                       </div>
@@ -380,14 +380,14 @@ function EmptyState({
 }) {
   return (
     <div className="text-center py-16">
-      <div className="w-14 h-14 mx-auto mb-3 rounded-2xl bg-[oklch(0.35_0.14_350)]/10 flex items-center justify-center">
-        <Icon className="w-7 h-7 text-[oklch(0.35_0.14_350)]" />
+      <div className="w-14 h-14 mx-auto mb-3 rounded-2xl bg-[var(--mahfal-primary)]/10 flex items-center justify-center">
+        <Icon className="w-7 h-7 text-[var(--mahfal-primary)]" />
       </div>
       <h3 className="text-sm font-bold text-foreground mb-1">{title}</h3>
       <p className="text-xs text-muted-foreground mb-4">{desc}</p>
       {actionLabel && actionHref && (
         <Link href={actionHref}>
-          <Button size="sm" variant="outline" className="gap-1.5 text-xs border-[oklch(0.35_0.14_350)]/30 text-[oklch(0.35_0.14_350)] hover:bg-[oklch(0.35_0.14_350)]/10">
+          <Button size="sm" variant="outline" className="gap-1.5 text-xs border-[var(--mahfal-primary)]/30 text-[var(--mahfal-primary)] hover:bg-[var(--mahfal-primary)]/10">
             {ActionIcon && <ActionIcon className="w-3.5 h-3.5" />}
             {actionLabel}
           </Button>

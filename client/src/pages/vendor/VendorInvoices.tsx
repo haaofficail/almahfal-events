@@ -10,54 +10,6 @@ import { Button } from "@/components/ui/button";
 import { toArabicNumber } from "@/lib/arabicNumbers";
 
 // مكون التنقل السفلي
-function BottomNav() {
-  const [location] = useLocation();
-  
-  const navItems = [
-    { path: "/vendor", icon: Home, label: "الرئيسية" },
-    { path: "/vendor/customers", icon: Users, label: "العملاء" },
-    { path: "/vendor/add", icon: Plus, label: "إضافة", isMain: true },
-    { path: "/vendor/bookings", icon: Calendar, label: "الحجوزات" },
-    { path: "/vendor/more", icon: MoreHorizontal, label: "المزيد" },
-  ];
-  
-  return (
-    <nav className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-100 z-50 safe-area-bottom">
-      <div className="flex items-center justify-around py-2">
-        {navItems.map((item) => {
-          const isActive = location === item.path || 
-            (item.path !== "/vendor" && location.startsWith(item.path));
-          const Icon = item.icon;
-          
-          if (item.isMain) {
-            return (
-              <Link key={item.path} href={item.path}>
-                <div className="flex flex-col items-center -mt-6">
-                  <div className="w-14 h-14 rounded-full bg-[#7B61FF] flex items-center justify-center shadow-lg">
-                    <Icon className="w-7 h-7 text-white" />
-                  </div>
-                  <span className="text-xs text-[#7B61FF] font-medium mt-1">{item.label}</span>
-                </div>
-              </Link>
-            );
-          }
-          
-          return (
-            <Link key={item.path} href={item.path}>
-              <div className="flex flex-col items-center py-2 px-4">
-                <Icon className={`w-6 h-6 ${isActive ? 'text-[#7B61FF]' : 'text-gray-400'}`} />
-                <span className={`text-xs mt-1 ${isActive ? 'text-[#7B61FF] font-medium' : 'text-gray-400'}`}>
-                  {item.label}
-                </span>
-              </div>
-            </Link>
-          );
-        })}
-      </div>
-    </nav>
-  );
-}
-
 // حالات الفاتورة
 const invoiceStatuses = [
   { id: 'all', label: 'الكل' },
@@ -76,8 +28,8 @@ function InvoiceCard({ invoice }: { invoice: any }) {
         <div className="flex items-start justify-between mb-3">
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <Receipt className="w-5 h-5 text-[#7B61FF]" />
-              <span className="font-bold text-[#1A1A1A]">فاتورة #{toArabicNumber(invoice.id)}</span>
+              <Receipt className="w-5 h-5 text-[var(--nasaq-primary)]" />
+              <span className="font-bold text-foreground">فاتورة #{toArabicNumber(invoice.id)}</span>
             </div>
             <p className="text-sm text-gray-500">{invoice.customerName}</p>
           </div>
@@ -89,15 +41,15 @@ function InvoiceCard({ invoice }: { invoice: any }) {
         <div className="bg-gray-50 rounded-lg p-3 mb-3">
           <div className="flex items-center justify-between mb-2">
             <span className="text-sm text-gray-500">الخدمة</span>
-            <span className="font-medium text-[#1A1A1A]">{invoice.serviceName}</span>
+            <span className="font-medium text-foreground">{invoice.serviceName}</span>
           </div>
           <div className="flex items-center justify-between mb-2">
             <span className="text-sm text-gray-500">التاريخ</span>
-            <span className="font-medium text-[#1A1A1A]">{invoice.date}</span>
+            <span className="font-medium text-foreground">{invoice.date}</span>
           </div>
           <div className="flex items-center justify-between pt-2 border-t border-gray-200">
             <span className="text-sm text-gray-500">المبلغ الإجمالي</span>
-            <span className="font-bold text-lg text-[#7B61FF]">{toArabicNumber(invoice.amount)} ر.س</span>
+            <span className="font-bold text-lg text-[var(--nasaq-primary)]">{toArabicNumber(invoice.amount)} ر.س</span>
           </div>
         </div>
         
@@ -145,7 +97,7 @@ export default function VendorInvoices() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA] pb-24" dir="rtl">
+    <div className="min-h-screen bg-background pb-24" dir="rtl">
       {/* Header */}
       <header className="bg-white sticky top-0 z-40 shadow-sm">
         <div className="px-5 py-4">
@@ -156,12 +108,12 @@ export default function VendorInvoices() {
                   <ArrowLeft className="w-5 h-5 text-gray-600 rotate-180" />
                 </div>
               </Link>
-              <h1 className="text-xl font-bold text-[#1A1A1A]">الفواتير</h1>
+              <h1 className="text-xl font-bold text-foreground">الفواتير</h1>
             </div>
             <Button 
               onClick={() => setShowCreateInvoice(true)}
               size="sm" 
-              className="bg-[#7B61FF] hover:bg-[#5B41DF] rounded-xl"
+              className="bg-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary-dark)] rounded-xl"
             >
               <Plus className="w-4 h-4 ml-1" />
               فاتورة جديدة
@@ -188,7 +140,7 @@ export default function VendorInvoices() {
                 className={`
                   px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all
                   ${selectedStatus === status.id 
-                    ? 'bg-[#7B61FF] text-white' 
+                    ? 'bg-[var(--nasaq-primary)] text-white' 
                     : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}
                 `}
               >
@@ -211,7 +163,7 @@ export default function VendorInvoices() {
             <div className="text-xs text-gray-500">معلق</div>
           </div>
           <div className="bg-white rounded-xl p-3 text-center shadow-sm">
-            <div className="text-xl font-bold text-[#7B61FF]">{toArabicNumber(stats.count)}</div>
+            <div className="text-xl font-bold text-[var(--nasaq-primary)]">{toArabicNumber(stats.count)}</div>
             <div className="text-xs text-gray-500">عدد الفواتير</div>
           </div>
         </div>
@@ -236,7 +188,7 @@ export default function VendorInvoices() {
         <div className="fixed inset-0 bg-black/50 z-50 flex items-end">
           <div className="bg-white w-full rounded-t-3xl p-5 max-h-[80vh] overflow-y-auto">
             <div className="flex items-center justify-between mb-6">
-              <h3 className="text-lg font-bold text-[#1A1A1A]">إنشاء فاتورة جديدة</h3>
+              <h3 className="text-lg font-bold text-foreground">إنشاء فاتورة جديدة</h3>
               <button onClick={() => setShowCreateInvoice(false)} className="text-gray-500">✕</button>
             </div>
             
@@ -264,7 +216,7 @@ export default function VendorInvoices() {
                 <Input placeholder="ملاحظات إضافية (اختياري)" className="rounded-xl" />
               </div>
               
-              <Button className="w-full bg-[#7B61FF] hover:bg-[#5B41DF] rounded-xl py-6 mt-4">
+              <Button className="w-full bg-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary-dark)] rounded-xl py-6 mt-4">
                 إنشاء الفاتورة
               </Button>
             </div>
@@ -273,7 +225,6 @@ export default function VendorInvoices() {
       )}
 
       {/* التنقل السفلي */}
-      <BottomNav />
-    </div>
+</div>
   );
 }

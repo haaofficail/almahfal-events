@@ -261,7 +261,7 @@ export default function NasaqLanding() {
               نظام إدارة أعمال متكامل
             </div>
             <h1 className="text-2xl md:text-3xl lg:text-5xl font-bold text-white mb-4 leading-tight">
-              أدِر أعمالك بـ<span className="bg-gradient-to-l from-[var(--nasaq-primary)] to-[oklch(0.48 0.18 240)] bg-clip-text text-transparent">ذكاء</span>
+              أدِر أعمالك بـ<span className="bg-gradient-to-l from-[var(--nasaq-primary)] to-[var(--nasaq-primary-dark)] bg-clip-text text-transparent">ذكاء</span>
             </h1>
             <p className="text-blue-100 text-base md:text-lg max-w-xl mx-auto mb-6">
               نظام متكامل لإدارة الحجوزات والمبيعات والعملاء. كل ما تحتاجه في مكان واحد.
@@ -340,12 +340,12 @@ export default function NasaqLanding() {
 
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
             {allFeatures.map((feature, i) => (
-              <div key={i} className="bg-[#FAFAF9] rounded-xl p-4 border border-[#F5F5F4] hover:border-[#E9D5FF] hover:bg-white transition-all group">
-                <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-[#FAF5FF] to-[#EEF2FF] flex items-center justify-center mb-3 group-hover:from-[var(--nasaq-primary)] group-hover:to-[oklch(0.48 0.18 240)] transition-all">
+              <div key={i} className="bg-background rounded-xl p-4 border border-[#F5F5F4] hover:border-[#E9D5FF] hover:bg-white transition-all group">
+                <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-[#FAF5FF] to-[#EEF2FF] flex items-center justify-center mb-3 group-hover:from-[var(--nasaq-primary)] group-hover:to-[var(--nasaq-primary-dark)] transition-all">
                   <feature.icon className="w-4.5 h-4.5 text-[var(--nasaq-primary)] group-hover:text-white transition-colors" />
                 </div>
-                <h3 className="text-sm font-semibold text-[#1C1917] mb-1">{feature.title}</h3>
-                <p className="text-xs text-[#78716C] leading-relaxed">{feature.desc}</p>
+                <h3 className="text-sm font-semibold text-foreground mb-1">{feature.title}</h3>
+                <p className="text-xs text-muted-foreground leading-relaxed">{feature.desc}</p>
               </div>
             ))}
           </div>
@@ -366,11 +366,11 @@ export default function NasaqLanding() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
             {steps.map((step, i) => (
               <div key={i} className="text-center">
-                <div className="w-12 h-12 mx-auto mb-3 rounded-full bg-gradient-to-br from-[var(--nasaq-primary)] to-[oklch(0.48 0.18 240)] flex items-center justify-center text-white font-bold text-lg shadow-md">
+                <div className="w-12 h-12 mx-auto mb-3 rounded-full bg-gradient-to-br from-[var(--nasaq-primary)] to-[var(--nasaq-primary-dark)] flex items-center justify-center text-white font-bold text-lg shadow-md">
                   {step.num}
                 </div>
-                <h3 className="text-sm font-semibold text-[#1C1917] mb-1">{step.title}</h3>
-                <p className="text-xs text-[#78716C]">{step.desc}</p>
+                <h3 className="text-sm font-semibold text-foreground mb-1">{step.title}</h3>
+                <p className="text-xs text-muted-foreground">{step.desc}</p>
               </div>
             ))}
           </div>
@@ -380,7 +380,7 @@ export default function NasaqLanding() {
       {/* ═══════════════════════════════════════════════════════════════════════
           Pricing - الباقات (جنب بعض)
           ═══════════════════════════════════════════════════════════════════════ */}
-      <section id="pricing" className="py-12 px-4 bg-[#FAFAF9]">
+      <section id="pricing" className="py-12 px-4 bg-background">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-8">
             <div className="inline-flex items-center gap-1.5 bg-blue-800/30 backdrop-blur-sm text-blue-200 text-xs px-3 py-1.5 rounded-full mb-3 border border-blue-700/50">
@@ -405,7 +405,7 @@ export default function NasaqLanding() {
                 )}
               >
                 {plan.popular && (
-                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-gradient-to-l from-[var(--nasaq-primary)] to-[oklch(0.48 0.18 240)] text-white text-xs px-3 py-1 rounded-full">
+                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-gradient-to-l from-[var(--nasaq-primary)] to-[var(--nasaq-primary-dark)] text-white text-xs px-3 py-1 rounded-full">
                     الأكثر شيوعاً
                   </div>
                 )}
@@ -475,7 +475,7 @@ export default function NasaqLanding() {
                 </div>
                 <p className="text-sm text-blue-100 mb-3 leading-relaxed">"{t.content}"</p>
                 <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[var(--nasaq-primary)] to-[oklch(0.48 0.18 240)] flex items-center justify-center text-white text-xs font-bold">
+                  <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[var(--nasaq-primary)] to-[var(--nasaq-primary-dark)] flex items-center justify-center text-white text-xs font-bold">
                     {t.name.charAt(0)}
                   </div>
                   <div>
@@ -585,9 +585,9 @@ export default function NasaqLanding() {
                     id="terms"
                     checked={formData.termsAccepted}
                     onChange={(e) => setFormData({ ...formData, termsAccepted: e.target.checked })}
-                    className="mt-0.5 w-4 h-4 rounded border-[#E7E5E4] text-[var(--nasaq-primary)]"
+                    className="mt-0.5 w-4 h-4 rounded border-border text-[var(--nasaq-primary)]"
                   />
-                  <label htmlFor="terms" className="text-xs text-[#78716C]">
+                  <label htmlFor="terms" className="text-xs text-muted-foreground">
                     أوافق على <a href="#" className="text-[var(--nasaq-primary)] hover:underline">الشروط والأحكام</a>
                   </label>
                 </div>
@@ -595,7 +595,7 @@ export default function NasaqLanding() {
                 <Button 
                   type="submit" 
                   disabled={registerMutation.isPending}
-                  className="w-full h-11 bg-gradient-to-l from-[var(--nasaq-primary)] to-[oklch(0.48 0.18 240)] text-white rounded-full border-0 shadow-md text-sm font-medium"
+                  className="w-full h-11 bg-gradient-to-l from-[var(--nasaq-primary)] to-[var(--nasaq-primary-dark)] text-white rounded-full border-0 shadow-md text-sm font-medium"
                 >
                   {registerMutation.isPending ? (
                     <><Loader2 className="w-4 h-4 animate-spin ml-2" /> جاري التسجيل...</>
@@ -617,15 +617,15 @@ export default function NasaqLanding() {
           <div className="flex flex-col items-center gap-4">
             <div className="flex flex-col md:flex-row items-center justify-between gap-4 w-full">
               <div className="flex items-center gap-2">
-                <img src="/nasaq-logo-white.png" alt="نَسق" className="w-9 h-9" />
+                <img src="https://files.manuscdn.com/user_upload_by_module/session_file/116034946/DhjbjPuChFLHkgLs.png" alt="نَسق" className="w-9 h-9" />
                 <span className="font-bold">نَسق</span>
               </div>
-              <div className="flex items-center gap-4 text-sm text-[#A8A29E]">
+              <div className="flex items-center gap-4 text-sm text-muted-foreground">
                 <a href="#" className="hover:text-white transition-colors">الشروط</a>
                 <a href="#" className="hover:text-white transition-colors">الخصوصية</a>
                 <a href="#" className="hover:text-white transition-colors">الدعم</a>
               </div>
-              <div className="text-xs text-[#78716C]">
+              <div className="text-xs text-muted-foreground">
                 © 2026 نَسق®. جميع الحقوق محفوظة
               </div>
             </div>
@@ -633,7 +633,7 @@ export default function NasaqLanding() {
             <div className="text-xs text-[#57534E] pt-3 border-t border-[#292524] w-full text-center">
               <span className="text-[var(--souq-accent)] font-medium">نَسق®</span>
               <span> - المشغل الرسمي لمنصة </span>
-              <span className="text-[#A8A29E]">محفل®</span>
+              <span className="text-muted-foreground">محفل®</span>
               <span> وجميع الأنظمة التابعة</span>
             </div>
           </div>

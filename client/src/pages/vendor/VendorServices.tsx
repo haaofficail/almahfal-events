@@ -17,7 +17,7 @@ import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { useToast } from "@/hooks/use-toast";
 import { toArabicNumber } from "@/lib/arabicNumbers";
-import { NasaqLayout, nasaqColors } from "@/components/nasaq";
+import { NasaqLayout } from "@/components/nasaq";
 import { NasaqCard } from "@/components/nasaq";
 
 // مكون بطاقة الخدمة بهوية نسق
@@ -38,7 +38,7 @@ function ServiceCard({ service, onEdit, onDelete, onToggle }: {
           />
         ) : (
           <div className="w-full h-28 bg-slate-100 flex items-center justify-center">
-            <ImageIcon className="w-8 h-8" style={{ color: nasaqColors.textMuted }} />
+            <ImageIcon className="w-8 h-8" style={{ color: "var(--muted-foreground)" }} />
           </div>
         )}
         <Badge 
@@ -49,10 +49,10 @@ function ServiceCard({ service, onEdit, onDelete, onToggle }: {
       </div>
       
       <div className="p-3">
-        <h3 className="font-semibold text-sm mb-1 line-clamp-1" style={{ color: nasaqColors.text }}>
+        <h3 className="font-semibold text-sm mb-1 line-clamp-1" style={{ color: "var(--foreground)" }}>
           {service.title}
         </h3>
-        <p className="text-xs line-clamp-2 mb-2" style={{ color: nasaqColors.textMuted }}>
+        <p className="text-xs line-clamp-2 mb-2" style={{ color: "var(--muted-foreground)" }}>
           {service.description}
         </p>
         
@@ -60,11 +60,11 @@ function ServiceCard({ service, onEdit, onDelete, onToggle }: {
           <div className="flex items-center gap-1 text-amber-500">
             <Star className="w-3 h-3 fill-current" />
             <span className="text-xs font-medium">{toArabicNumber(parseFloat(service.rating || "0").toFixed(1))}</span>
-            <span className="text-[10px]" style={{ color: nasaqColors.textMuted }}>
+            <span className="text-[10px]" style={{ color: "var(--muted-foreground)" }}>
               ({toArabicNumber(service.totalReviews || 0)})
             </span>
           </div>
-          <div className="font-bold text-sm" style={{ color: nasaqColors.primary }}>
+          <div className="font-bold text-sm" style={{ color: "var(--nasaq-primary)" }}>
             {toArabicNumber(parseFloat(service.pricePerDay || "0").toLocaleString())} ر.س
           </div>
         </div>
@@ -156,7 +156,7 @@ export default function VendorServices() {
 
   // Header مخصص مع إحصائيات
   const customHeader = (
-    <div className="p-4 border-b border-slate-100" style={{ backgroundColor: nasaqColors.primary }}>
+    <div className="p-4 border-b border-slate-100" style={{ backgroundColor: "var(--nasaq-primary)" }}>
       <div className="flex items-center justify-between mb-3">
         <Link href="/vendor/more">
           <Button variant="ghost" size="sm" className="text-white hover:bg-white/20 h-8 w-8 p-0">
@@ -202,7 +202,7 @@ export default function VendorServices() {
       <div className="px-4 py-4" dir="rtl">
         {/* البحث */}
         <div className="relative mb-4">
-          <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: nasaqColors.textMuted }} />
+          <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: "var(--muted-foreground)" }} />
           <Input
             placeholder="ابحث في خدماتك..."
             value={searchQuery}
@@ -227,13 +227,13 @@ export default function VendorServices() {
           </div>
         ) : filteredServices.length === 0 ? (
           <NasaqCard className="p-6 text-center">
-            <AlertCircle className="w-10 h-10 mx-auto mb-3" style={{ color: nasaqColors.textMuted }} />
-            <h3 className="font-semibold text-sm mb-1" style={{ color: nasaqColors.text }}>لا توجد خدمات</h3>
-            <p className="text-xs mb-3" style={{ color: nasaqColors.textMuted }}>
+            <AlertCircle className="w-10 h-10 mx-auto mb-3" style={{ color: "var(--muted-foreground)" }} />
+            <h3 className="font-semibold text-sm mb-1" style={{ color: "var(--foreground)" }}>لا توجد خدمات</h3>
+            <p className="text-xs mb-3" style={{ color: "var(--muted-foreground)" }}>
               {searchQuery ? 'لم يتم العثور على خدمات تطابق البحث' : 'لم تقم بإضافة أي خدمات بعد'}
             </p>
             <Link href="/vendor/add">
-              <Button size="sm" className="rounded-lg text-xs" style={{ backgroundColor: nasaqColors.primary }}>
+              <Button size="sm" className="rounded-lg text-xs" style={{ backgroundColor: "var(--nasaq-primary)" }}>
                 <Plus className="w-3 h-3 ml-1" />
                 إضافة خدمة جديدة
               </Button>
@@ -258,7 +258,7 @@ export default function VendorServices() {
           <Link href="/vendor/add">
             <Button 
               className="fixed bottom-24 left-4 w-12 h-12 rounded-full shadow-lg"
-              style={{ backgroundColor: nasaqColors.primary }}
+              style={{ backgroundColor: "var(--nasaq-primary)" }}
             >
               <Plus className="w-5 h-5" />
             </Button>
@@ -272,7 +272,7 @@ export default function VendorServices() {
           <DialogHeader>
             <DialogTitle className="text-sm">تأكيد الحذف</DialogTitle>
           </DialogHeader>
-          <p className="text-xs" style={{ color: nasaqColors.textMuted }}>
+          <p className="text-xs" style={{ color: "var(--muted-foreground)" }}>
             هل أنت متأكد من حذف الخدمة "{selectedService?.title}"؟
             <br />
             <span className="text-red-600">هذا الإجراء لا يمكن التراجع عنه.</span>

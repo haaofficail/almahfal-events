@@ -26,54 +26,6 @@ import { formatDistanceToNow } from "date-fns";
 import { ar } from "date-fns/locale";
 
 // مكون التنقل السفلي
-function BottomNav() {
-  const [location] = useLocation();
-  
-  const navItems = [
-    { path: "/vendor", icon: Home, label: "الرئيسية" },
-    { path: "/vendor/customers", icon: Users, label: "العملاء" },
-    { path: "/vendor/add", icon: Plus, label: "إضافة", isMain: true },
-    { path: "/vendor/bookings", icon: Calendar, label: "الحجوزات" },
-    { path: "/vendor/more", icon: MoreHorizontal, label: "المزيد" },
-  ];
-  
-  return (
-    <nav className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-100 z-50 safe-area-bottom">
-      <div className="flex items-center justify-around py-2">
-        {navItems.map((item) => {
-          const isActive = location === item.path || 
-            (item.path !== "/vendor" && location.startsWith(item.path));
-          const Icon = item.icon;
-          
-          if (item.isMain) {
-            return (
-              <Link key={item.path} href={item.path}>
-                <div className="flex flex-col items-center -mt-6">
-                  <div className="w-14 h-14 rounded-full bg-[#7B61FF] flex items-center justify-center shadow-lg">
-                    <Icon className="w-7 h-7 text-white" />
-                  </div>
-                  <span className="text-xs text-[#7B61FF] font-medium mt-1">{item.label}</span>
-                </div>
-              </Link>
-            );
-          }
-          
-          return (
-            <Link key={item.path} href={item.path}>
-              <div className="flex flex-col items-center py-2 px-4">
-                <Icon className={`w-6 h-6 ${isActive ? 'text-[#7B61FF]' : 'text-gray-400'}`} />
-                <span className={`text-xs mt-1 ${isActive ? 'text-[#7B61FF] font-medium' : 'text-gray-400'}`}>
-                  {item.label}
-                </span>
-              </div>
-            </Link>
-          );
-        })}
-      </div>
-    </nav>
-  );
-}
-
 // مكون شارة الحالة
 function StatusBadge({ status }: { status: string }) {
   const statusConfig: Record<string, { label: string; className: string; icon: any }> = {
@@ -119,18 +71,18 @@ function OfferCard({ offer, onDelete, onEdit }: {
   return (
     <div className="bg-white rounded-2xl shadow-sm overflow-hidden border border-gray-100">
       {/* صورة العرض */}
-      <div className="h-32 bg-gradient-to-br from-[#7B61FF]/10 to-[#7B61FF]/5 relative overflow-hidden">
+      <div className="h-32 bg-gradient-to-br from-[var(--nasaq-primary)]/10 to-[var(--nasaq-primary)]/5 relative overflow-hidden">
         {offer.imageUrl ? (
           <img src={offer.imageUrl} alt={offer.title} className="w-full h-full object-cover" />
         ) : (
           <div className="w-full h-full flex items-center justify-center">
-            <Gift className="w-12 h-12 text-[#7B61FF]/30" />
+            <Gift className="w-12 h-12 text-[var(--nasaq-primary)]/30" />
           </div>
         )}
         
         {/* شارة الخصم */}
         {offer.discountPercent && (
-          <div className="absolute top-3 right-3 bg-[#7B61FF] text-white px-3 py-1 rounded-full text-sm font-bold flex items-center gap-1">
+          <div className="absolute top-3 right-3 bg-[var(--nasaq-primary)] text-white px-3 py-1 rounded-full text-sm font-bold flex items-center gap-1">
             <Percent className="w-3.5 h-3.5" />
             {toArabicNumber(offer.discountPercent)}%
           </div>
@@ -145,7 +97,7 @@ function OfferCard({ offer, onDelete, onEdit }: {
       <div className="p-4">
         <div className="flex items-start justify-between mb-3">
           <div>
-            <h4 className="font-bold text-[#1A1A1A] mb-1">{offer.title}</h4>
+            <h4 className="font-bold text-foreground mb-1">{offer.title}</h4>
             <p className="text-sm text-gray-500 line-clamp-1">{offer.description || 'بدون وصف'}</p>
           </div>
           
@@ -153,7 +105,7 @@ function OfferCard({ offer, onDelete, onEdit }: {
         
         {/* الأسعار */}
         <div className="flex items-center gap-3 mb-3">
-          <span className="text-xl font-bold text-[#7B61FF]">
+          <span className="text-xl font-bold text-[var(--nasaq-primary)]">
             {toArabicNumber(parseFloat(offer.discountedPrice || 0))} ر.س
           </span>
           {offer.originalPrice && (
@@ -168,14 +120,14 @@ function OfferCard({ offer, onDelete, onEdit }: {
           <div className="bg-gray-50 rounded-lg p-2 text-center">
             <Eye className="w-4 h-4 text-gray-400 mx-auto mb-1" />
             <span className="text-xs text-gray-500">المشاهدات</span>
-            <p className="font-bold text-[#1A1A1A] text-sm">
+            <p className="font-bold text-foreground text-sm">
               {toArabicNumber(offer.viewCount || 0)}
             </p>
           </div>
           <div className="bg-gray-50 rounded-lg p-2 text-center">
             <Package className="w-4 h-4 text-gray-400 mx-auto mb-1" />
             <span className="text-xs text-gray-500">الاستخدام</span>
-            <p className="font-bold text-[#1A1A1A] text-sm">
+            <p className="font-bold text-foreground text-sm">
               {toArabicNumber(offer.currentRedemptions || 0)} / {offer.maxRedemptions ? toArabicNumber(offer.maxRedemptions) : '∞'}
             </p>
           </div>
@@ -183,7 +135,7 @@ function OfferCard({ offer, onDelete, onEdit }: {
             <Timer className="w-4 h-4 text-gray-400 mx-auto mb-1" />
             <span className="text-xs text-gray-500">{isExpired ? 'انتهى' : 'متبقي'}</span>
             <p className={`font-bold text-sm ${
-              isExpired ? 'text-red-600' : isExpiringSoon ? 'text-amber-600' : 'text-[#1A1A1A]'
+              isExpired ? 'text-red-600' : isExpiringSoon ? 'text-amber-600' : 'text-foreground'
             }`}>
               {isExpired ? 'منتهي' : `${toArabicNumber(daysLeft)} يوم`}
             </p>
@@ -226,7 +178,7 @@ function StatsCards({ stats }: { stats: any }) {
         <div className="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center mx-auto mb-2">
           <Package className="w-4 h-4 text-blue-600" />
         </div>
-        <p className="text-lg font-bold text-[#1A1A1A]">{toArabicNumber(stats?.total || 0)}</p>
+        <p className="text-lg font-bold text-foreground">{toArabicNumber(stats?.total || 0)}</p>
         <span className="text-xs text-gray-500">الكل</span>
       </div>
       <div className="bg-white rounded-xl p-3 text-center shadow-sm">
@@ -333,7 +285,7 @@ export default function VendorOffersNew() {
   }) || [];
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA] pb-24" dir="rtl">
+    <div className="min-h-screen bg-background pb-24" dir="rtl">
       {/* Header */}
       <header className="bg-white sticky top-0 z-40 shadow-sm">
         <div className="px-5 py-4">
@@ -344,7 +296,7 @@ export default function VendorOffersNew() {
               </div>
             </Link>
             <div>
-              <h1 className="text-xl font-bold text-[#1A1A1A]">إدارة العروض</h1>
+              <h1 className="text-xl font-bold text-foreground">إدارة العروض</h1>
               <p className="text-xs text-gray-500">أنشئ عروضاً مميزة لجذب العملاء</p>
             </div>
           </div>
@@ -362,7 +314,7 @@ export default function VendorOffersNew() {
                 onClick={() => setFilter(item.key as any)}
                 className={`px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all ${
                   filter === item.key 
-                    ? 'bg-[#7B61FF] text-white' 
+                    ? 'bg-[var(--nasaq-primary)] text-white' 
                     : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
                 }`}
               >
@@ -380,7 +332,7 @@ export default function VendorOffersNew() {
         {/* زر إضافة عرض */}
         <Button 
           onClick={() => setShowAddOffer(true)}
-          className="w-full bg-[#7B61FF] hover:bg-[#5B41DF] rounded-xl py-6 mb-6"
+          className="w-full bg-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary-dark)] rounded-xl py-6 mb-6"
         >
           <Plus className="w-5 h-5 ml-2" />
           إنشاء عرض جديد
@@ -389,7 +341,7 @@ export default function VendorOffersNew() {
         {/* قائمة العروض */}
         {isLoading ? (
           <div className="flex items-center justify-center py-12">
-            <Loader2 className="w-8 h-8 animate-spin text-[#7B61FF]" />
+            <Loader2 className="w-8 h-8 animate-spin text-[var(--nasaq-primary)]" />
           </div>
         ) : filteredOffers.length > 0 ? (
           <div className="space-y-4">
@@ -421,7 +373,7 @@ export default function VendorOffersNew() {
         <DialogContent className="sm:max-w-md" dir="rtl">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              <Gift className="w-5 h-5 text-[#7B61FF]" />
+              <Gift className="w-5 h-5 text-[var(--nasaq-primary)]" />
               إنشاء عرض جديد
             </DialogTitle>
             <DialogDescription>
@@ -503,7 +455,7 @@ export default function VendorOffersNew() {
             <Button 
               onClick={handleCreateOffer}
               disabled={createOffer.isPending}
-              className="bg-[#7B61FF] hover:bg-[#5B41DF]"
+              className="bg-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary-dark)]"
             >
               {createOffer.isPending ? (
                 <Loader2 className="w-4 h-4 animate-spin ml-2" />
@@ -513,8 +465,6 @@ export default function VendorOffersNew() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
-
-      <BottomNav />
-    </div>
+</div>
   );
 }

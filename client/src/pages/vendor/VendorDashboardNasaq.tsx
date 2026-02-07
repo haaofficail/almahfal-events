@@ -37,7 +37,7 @@ const toArabicNumber = (num: number): string => {
 
 // تدرجات متنوعة للبطاقات - ألوان نسق الرسمية (بنفسجي)
 const CARD_GRADIENTS = [
-  { bg: 'linear-gradient(135deg, oklch(0.52 0.18 240 / 0.08) 0%, oklch(0.48 0.18 240 / 0.08) 100%)', icon: 'linear-gradient(135deg, oklch(0.52 0.18 240) 0%, oklch(0.48 0.18 240) 100%)' },
+  { bg: 'linear-gradient(135deg, var(--nasaq-primary) / 0.08 0%, var(--nasaq-primary-dark) / 0.08 100%)', icon: 'linear-gradient(135deg, var(--nasaq-primary) 0%, var(--nasaq-primary-dark) 100%)' },
   { bg: 'linear-gradient(135deg, rgba(167, 139, 250, 0.08) 0%, rgba(129, 140, 248, 0.08) 100%)', icon: 'linear-gradient(135deg, #A78BFA 0%, #818CF8 100%)' },
   { bg: 'linear-gradient(135deg, rgba(79, 172, 254, 0.08) 0%, rgba(0, 242, 254, 0.08) 100%)', icon: 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)' },
   { bg: 'linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(52, 211, 153, 0.08) 100%)', icon: 'linear-gradient(135deg, #10B981 0%, #34D399 100%)' },
@@ -45,13 +45,13 @@ const CARD_GRADIENTS = [
 
 // تدرجات أعمدة الرسم البياني - ألوان نسق الرسمية (بنفسجي)
 const CHART_GRADIENTS = [
-  'linear-gradient(180deg, oklch(0.52 0.18 240) 0%, oklch(0.48 0.18 240) 100%)',
+  'linear-gradient(180deg, var(--nasaq-primary) 0%, var(--nasaq-primary-dark) 100%)',
   'linear-gradient(180deg, #A78BFA 0%, #818CF8 100%)',
   'linear-gradient(180deg, #4facfe 0%, #00f2fe 100%)',
   'linear-gradient(180deg, #10B981 0%, #34D399 100%)',
   'linear-gradient(180deg, #C4B5FD 0%, #A5B4FC 100%)',
-  'linear-gradient(180deg, oklch(0.44 0.18 240) 0%, oklch(0.44 0.18 240) 100%)',
-  'linear-gradient(180deg, oklch(0.52 0.18 240) 0%, oklch(0.48 0.18 240) 100%)',
+  'linear-gradient(180deg, var(--nasaq-primary-dark) 0%, var(--nasaq-primary-dark) 100%)',
+  'linear-gradient(180deg, var(--nasaq-primary) 0%, var(--nasaq-primary-dark) 100%)',
 ];
 
 export default function VendorDashboardNasaq() {
@@ -92,7 +92,7 @@ export default function VendorDashboardNasaq() {
         <div className="text-center">
           <div 
             className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg"
-            style={{ background: 'linear-gradient(135deg, oklch(0.52 0.18 240) 0%, oklch(0.44 0.18 240) 100%)' }}
+            style={{ background: 'linear-gradient(135deg, var(--nasaq-primary) 0%, var(--nasaq-primary-dark) 100%)' }}
           >
             <Sparkles className="w-7 h-7 text-white" />
           </div>
@@ -133,7 +133,7 @@ export default function VendorDashboardNasaq() {
       {/* Header بتدرج أنيق */}
       <header 
         className="px-4 pt-5 pb-4 shadow-lg"
-        style={{ background: 'linear-gradient(135deg, oklch(0.52 0.18 240) 0%, oklch(0.44 0.18 240) 100%)' }}
+        style={{ background: 'linear-gradient(135deg, var(--nasaq-primary) 0%, var(--nasaq-primary-dark) 100%)' }}
       >
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -191,7 +191,7 @@ export default function VendorDashboardNasaq() {
               )}
               style={{
                 background: activeTab === tab.id ? 'white' : 'transparent',
-                color: activeTab === tab.id ? 'oklch(0.52 0.18 240)' : 'rgba(255,255,255,0.9)',
+                color: activeTab === tab.id ? "var(--nasaq-primary)" : 'rgba(255,255,255,0.9)',
               }}
             >
               {tab.label}
@@ -314,7 +314,7 @@ export default function VendorDashboardNasaq() {
                 <Link href="/vendor/reports">
                   <span 
                     className="text-sm font-medium px-3 py-1.5 rounded-lg transition-all hover:shadow-sm"
-                    style={{ background: 'linear-gradient(135deg, oklch(0.52 0.18 240 / 0.1) 0%, rgba(118, 75, 162, 0.1) 100%)', color: 'oklch(0.52 0.18 240)' }}
+                    style={{ background: 'linear-gradient(135deg, var(--nasaq-primary) / 0.1 0%, var(--nasaq-primary) / 0.1 100%)', color: "var(--nasaq-primary)" }}
                   >
                     التفاصيل
                   </span>
@@ -352,14 +352,14 @@ export default function VendorDashboardNasaq() {
                 <h3 className="font-bold text-gray-800 flex items-center gap-2">
                   <span 
                     className="w-1 h-5 rounded-full"
-                    style={{ background: 'linear-gradient(180deg, oklch(0.52 0.18 240) 0%, oklch(0.48 0.18 240) 100%)' }}
+                    style={{ background: 'linear-gradient(180deg, var(--nasaq-primary) 0%, var(--nasaq-primary-dark) 100%)' }}
                   />
                   آخر الحجوزات
                 </h3>
                 <Link href="/vendor/bookings">
                   <span 
                     className="text-sm font-medium px-3 py-1.5 rounded-lg transition-all hover:shadow-sm"
-                    style={{ background: 'linear-gradient(135deg, oklch(0.52 0.18 240 / 0.1) 0%, oklch(0.48 0.18 240 / 0.1) 100%)', color: "oklch(0.52 0.18 240)" }}
+                    style={{ background: 'linear-gradient(135deg, var(--nasaq-primary) / 0.1 0%, var(--nasaq-primary-dark) / 0.1 100%)', color: "var(--nasaq-primary)" }}
                   >
                     عرض الكل
                   </span>
@@ -372,7 +372,7 @@ export default function VendorDashboardNasaq() {
               ) : recentBookings.length === 0 ? (
                 <div 
                   className="text-center py-8 rounded-xl"
-                  style={{ background: 'linear-gradient(135deg, oklch(0.52 0.18 240 / 0.05) 0%, oklch(0.48 0.18 240 / 0.05) 100%)' }}
+                  style={{ background: 'linear-gradient(135deg, var(--nasaq-primary) / 0.05 0%, var(--nasaq-primary-dark) / 0.05 100%)' }}
                 >
                   <Calendar className="w-12 h-12 mx-auto mb-3 text-blue-300" />
                   <p className="text-gray-500">لا توجد حجوزات</p>
@@ -432,7 +432,7 @@ export default function VendorDashboardNasaq() {
             <div className="text-center">
               <div 
                 className="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg"
-                style={{ background: 'linear-gradient(135deg, oklch(0.52 0.18 240) 0%, oklch(0.44 0.18 240) 100%)' }}
+                style={{ background: 'linear-gradient(135deg, var(--nasaq-primary) 0%, var(--nasaq-primary-dark) 100%)' }}
               >
                 <Calendar className="w-8 h-8 text-white" />
               </div>
@@ -441,7 +441,7 @@ export default function VendorDashboardNasaq() {
               <Link href="/vendor/bookings">
                 <button 
                   className="px-6 py-3 rounded-xl text-white font-bold shadow-lg hover:shadow-xl transition-all hover:scale-105"
-                  style={{ background: 'linear-gradient(135deg, oklch(0.52 0.18 240) 0%, oklch(0.44 0.18 240) 100%)' }}
+                  style={{ background: 'linear-gradient(135deg, var(--nasaq-primary) 0%, var(--nasaq-primary-dark) 100%)' }}
                 >
                   عرض الحجوزات
                 </button>
@@ -502,7 +502,7 @@ export default function VendorDashboardNasaq() {
                   <div className="flex flex-col items-center -mt-6">
                     <div 
                       className="w-14 h-14 rounded-2xl flex items-center justify-center shadow-xl transition-transform hover:scale-110"
-                      style={{ background: 'linear-gradient(135deg, oklch(0.52 0.18 240) 0%, oklch(0.44 0.18 240) 100%)' }}
+                      style={{ background: 'linear-gradient(135deg, var(--nasaq-primary) 0%, var(--nasaq-primary-dark) 100%)' }}
                     >
                       <Icon className="w-7 h-7 text-white" />
                     </div>

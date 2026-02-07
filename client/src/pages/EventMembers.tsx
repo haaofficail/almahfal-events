@@ -22,7 +22,7 @@ const roleLabels: Record<string, string> = {
 
 const roleColors: Record<string, string> = {
   owner: "bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-300",
-  admin: "bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-300",
+  admin: "bg-[var(--nasaq-bg-light)] text-purple-800 dark:bg-purple-900/30 dark:text-purple-300",
   member: "bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300",
   viewer: "bg-gray-100 text-gray-800 dark:bg-gray-900/30 dark:text-gray-300",
 };
@@ -194,7 +194,7 @@ export default function EventMembers() {
           </Card>
           <Card>
             <CardContent className="p-4 text-center">
-              <Shield className="h-8 w-8 mx-auto text-purple-600 mb-2" />
+              <Shield className="h-8 w-8 mx-auto text-[var(--nasaq-primary)] mb-2" />
               <div className="text-2xl font-bold">{stats.admins}</div>
               <div className="text-sm text-muted-foreground">مديرون</div>
             </CardContent>
@@ -280,7 +280,7 @@ export default function EventMembers() {
                                   {aStatus === "completed" ? (
                                     <CheckCircle2 className="h-3.5 w-3.5 text-green-600" />
                                   ) : aStatus === "in_progress" ? (
-                                    <Clock className="h-3.5 w-3.5 text-indigo-600" />
+                                    <Clock className="h-3.5 w-3.5 text-[var(--nasaq-primary)]" />
                                   ) : aStatus === "declined" ? (
                                     <AlertCircle className="h-3.5 w-3.5 text-red-600" />
                                   ) : aStatus === "accepted" ? (
@@ -293,7 +293,7 @@ export default function EventMembers() {
                                     {assignStatusLabels[aStatus] || aStatus}
                                   </Badge>
                                   {task.isPartial && (
-                                    <span className="text-[10px] text-indigo-600">جزئي {task.partialPercentage || 0}%</span>
+                                    <span className="text-[10px] text-[var(--nasaq-primary)]">جزئي {task.partialPercentage || 0}%</span>
                                   )}
                                   <button
                                     onClick={() => unassignTaskMutation.mutate({ assignmentId: task.id })}

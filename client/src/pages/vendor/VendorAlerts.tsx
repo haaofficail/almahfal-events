@@ -18,54 +18,6 @@ import { Badge } from "@/components/ui/badge";
 import { toArabicNumber } from "@/lib/arabicNumbers";
 
 // مكون التنقل السفلي
-function BottomNav() {
-  const [location] = useLocation();
-  
-  const navItems = [
-    { path: "/vendor", icon: Home, label: "الرئيسية" },
-    { path: "/vendor/customers", icon: Users, label: "العملاء" },
-    { path: "/vendor/add", icon: Plus, label: "إضافة", isMain: true },
-    { path: "/vendor/bookings", icon: Calendar, label: "الحجوزات" },
-    { path: "/vendor/more", icon: MoreHorizontal, label: "المزيد" },
-  ];
-  
-  return (
-    <nav className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-100 z-50 safe-area-bottom">
-      <div className="flex items-center justify-around py-2">
-        {navItems.map((item) => {
-          const isActive = location === item.path || 
-            (item.path !== "/vendor" && location.startsWith(item.path));
-          const Icon = item.icon;
-          
-          if (item.isMain) {
-            return (
-              <Link key={item.path} href={item.path}>
-                <div className="flex flex-col items-center -mt-6">
-                  <div className="w-14 h-14 rounded-full bg-[#7B61FF] flex items-center justify-center shadow-lg">
-                    <Icon className="w-7 h-7 text-white" />
-                  </div>
-                  <span className="text-xs text-[#7B61FF] font-medium mt-1">{item.label}</span>
-                </div>
-              </Link>
-            );
-          }
-          
-          return (
-            <Link key={item.path} href={item.path}>
-              <div className="flex flex-col items-center py-2 px-4">
-                <Icon className={`w-6 h-6 ${isActive ? 'text-[#7B61FF]' : 'text-gray-400'}`} />
-                <span className={`text-xs mt-1 ${isActive ? 'text-[#7B61FF] font-medium' : 'text-gray-400'}`}>
-                  {item.label}
-                </span>
-              </div>
-            </Link>
-          );
-        })}
-      </div>
-    </nav>
-  );
-}
-
 // أيقونات التنبيهات حسب النوع
 const alertIcons: Record<string, any> = {
   high_demand_period: Calendar,
@@ -110,7 +62,7 @@ function AlertCard({ alert }: { alert: any }) {
           
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 mb-1">
-              <h3 className="font-bold text-[#1A1A1A] truncate">{alert.title}</h3>
+              <h3 className="font-bold text-foreground truncate">{alert.title}</h3>
               <Badge variant="outline" className={`${colors.text} ${colors.border} text-xs`}>
                 {priorityLabels[alert.priority]}
               </Badge>
@@ -128,7 +80,7 @@ function AlertCard({ alert }: { alert: any }) {
                 <ul className="space-y-1">
                   {alert.suggestions.slice(0, 3).map((suggestion: string, index: number) => (
                     <li key={index} className="text-xs text-gray-600 flex items-start gap-2">
-                      <span className="text-[#7B61FF]">•</span>
+                      <span className="text-[var(--nasaq-primary)]">•</span>
                       {suggestion}
                     </li>
                   ))}
@@ -198,7 +150,7 @@ function QuickStats() {
       label: 'مناسبات اليوم', 
       value: todayStats?.upcomingToday || 0, 
       icon: Zap,
-      color: 'text-purple-600',
+      color: 'text-[var(--nasaq-primary)]',
       bg: 'bg-purple-50'
     },
   ];
@@ -215,7 +167,7 @@ function QuickStats() {
               </div>
               <span className="text-xs text-gray-500">{stat.label}</span>
             </div>
-            <div className="text-xl font-bold text-[#1A1A1A]">
+            <div className="text-xl font-bold text-foreground">
               {typeof stat.value === 'number' ? toArabicNumber(stat.value) : stat.value}
             </div>
           </div>
@@ -250,7 +202,7 @@ function PatternsAnalysis() {
     <Card className="mb-6 border-0 shadow-sm">
       <CardHeader className="pb-2">
         <CardTitle className="text-lg flex items-center gap-2">
-          <BarChart3 className="w-5 h-5 text-[#7B61FF]" />
+          <BarChart3 className="w-5 h-5 text-[var(--nasaq-primary)]" />
           تحليل أنماط الحجز
         </CardTitle>
       </CardHeader>
@@ -260,7 +212,7 @@ function PatternsAnalysis() {
             <h4 className="text-sm font-medium text-gray-700 mb-2">أيام الذروة</h4>
             <div className="flex flex-wrap gap-2">
               {patterns.peakDays.map((day, index) => (
-                <Badge key={index} variant="secondary" className="bg-[#7B61FF]/10 text-[#7B61FF]">
+                <Badge key={index} variant="secondary" className="bg-[var(--nasaq-primary)]/10 text-[var(--nasaq-primary)]">
                   {day}
                 </Badge>
               ))}
@@ -284,7 +236,7 @@ function PatternsAnalysis() {
         {patterns.averageLeadTime > 0 && (
           <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
             <span className="text-sm text-gray-600">متوسط وقت الحجز المسبق</span>
-            <span className="font-bold text-[#7B61FF]">
+            <span className="font-bold text-[var(--nasaq-primary)]">
               {toArabicNumber(Math.round(patterns.averageLeadTime))} يوم
             </span>
           </div>
@@ -320,7 +272,7 @@ export default function VendorAlerts() {
   const otherAlerts = alerts?.filter(a => a.priority !== 'urgent' && a.priority !== 'high') || [];
   
   return (
-    <div className="min-h-screen bg-[#FAFAFA] pb-24" dir="rtl">
+    <div className="min-h-screen bg-background pb-24" dir="rtl">
       {/* Header */}
       <header className="bg-white sticky top-0 z-40 shadow-sm">
         <div className="px-5 py-4">
@@ -330,7 +282,7 @@ export default function VendorAlerts() {
                 <ChevronLeft className="w-5 h-5 text-gray-600 rotate-180" />
               </button>
               <div>
-                <h1 className="font-bold text-[#1A1A1A]">التنبيهات الذكية</h1>
+                <h1 className="font-bold text-foreground">التنبيهات الذكية</h1>
                 <p className="text-xs text-gray-500">تحليلات وتوصيات لتحسين أدائك</p>
               </div>
             </div>
@@ -356,14 +308,14 @@ export default function VendorAlerts() {
         {/* التنبيهات */}
         {isLoading ? (
           <div className="flex items-center justify-center py-12">
-            <Loader2 className="w-8 h-8 animate-spin text-[#7B61FF]" />
+            <Loader2 className="w-8 h-8 animate-spin text-[var(--nasaq-primary)]" />
           </div>
         ) : alerts && alerts.length > 0 ? (
           <div className="space-y-6">
             {/* تنبيهات عاجلة */}
             {urgentAlerts.length > 0 && (
               <section>
-                <h2 className="text-lg font-bold text-[#1A1A1A] mb-3 flex items-center gap-2">
+                <h2 className="text-lg font-bold text-foreground mb-3 flex items-center gap-2">
                   <AlertTriangle className="w-5 h-5 text-red-500" />
                   تنبيهات عاجلة
                 </h2>
@@ -378,7 +330,7 @@ export default function VendorAlerts() {
             {/* تنبيهات مهمة */}
             {highAlerts.length > 0 && (
               <section>
-                <h2 className="text-lg font-bold text-[#1A1A1A] mb-3 flex items-center gap-2">
+                <h2 className="text-lg font-bold text-foreground mb-3 flex items-center gap-2">
                   <Bell className="w-5 h-5 text-orange-500" />
                   تنبيهات مهمة
                 </h2>
@@ -393,7 +345,7 @@ export default function VendorAlerts() {
             {/* تنبيهات أخرى */}
             {otherAlerts.length > 0 && (
               <section>
-                <h2 className="text-lg font-bold text-[#1A1A1A] mb-3 flex items-center gap-2">
+                <h2 className="text-lg font-bold text-foreground mb-3 flex items-center gap-2">
                   <Lightbulb className="w-5 h-5 text-blue-500" />
                   اقتراحات وتوصيات
                 </h2>
@@ -411,14 +363,12 @@ export default function VendorAlerts() {
               <div className="w-16 h-16 rounded-full bg-green-50 flex items-center justify-center mx-auto mb-4">
                 <CheckCircle2 className="w-8 h-8 text-green-500" />
               </div>
-              <h3 className="font-bold text-lg text-[#1A1A1A] mb-2">كل شيء على ما يرام!</h3>
+              <h3 className="font-bold text-lg text-foreground mb-2">كل شيء على ما يرام!</h3>
               <p className="text-gray-500">لا توجد تنبيهات تحتاج انتباهك حالياً</p>
             </CardContent>
           </Card>
         )}
       </main>
-
-      <BottomNav />
-    </div>
+</div>
   );
 }

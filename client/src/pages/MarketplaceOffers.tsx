@@ -23,12 +23,12 @@ import {
 
 /* ═══ ألوان السوق ═══ */
 const S = {
-  primary: "oklch(0.42 0.25 295)",
-  dark: "oklch(0.35 0.25 295)",
-  darker: "oklch(0.28 0.20 290)",
-  light: "oklch(0.55 0.20 295)",
-  lighter: "oklch(0.68 0.14 295)",
-  bg: "oklch(0.98 0.005 290)",
+  primary: "var(--souq-primary)",
+  dark: "var(--souq-primary-dark)",
+  darker: "var(--souq-primary-dark)",
+  light: "var(--souq-primary-light)",
+  lighter: "var(--souq-primary-light)",
+  bg: "var(--souq-bg-light)",
 };
 
 export default function MarketplaceOffers() {
@@ -268,7 +268,7 @@ function OfferCard({ offer }: { offer: any }) {
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
             />
           ) : (
-            <div className="w-full h-full flex items-center justify-center" style={{ background: `linear-gradient(135deg, ${S.bg}, oklch(0.95 0.01 295))` }}>
+            <div className="w-full h-full flex items-center justify-center" style={{ background: `linear-gradient(135deg, ${S.bg}, var(--souq-bg-light))` }}>
               <Package className="w-12 h-12 opacity-30" style={{ color: S.primary }} />
             </div>
           )}

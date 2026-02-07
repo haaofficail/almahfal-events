@@ -21,13 +21,6 @@ import {
 } from "lucide-react";
 
 // ألوان نسق الرسمية
-const nasaqColors = {
-  primary: "var(--souq-primary)",
-  primaryLight: "var(--souq-primary-light)",
-  primaryDark: "var(--souq-primary-dark)",
-  gradient: "linear-gradient(135deg, var(--souq-primary) 0%, #5B21B6 100%)",
-};
-
 export default function FacilitySettings() {
   const [, navigate] = useLocation();
   const { toast } = useToast();
@@ -144,7 +137,7 @@ export default function FacilitySettings() {
       {/* الهيدر */}
       <div 
         className="sticky top-0 z-50 px-4 py-3 text-white"
-        style={{ background: nasaqColors.gradient }}
+        style={{ background: "var(--nasaq-gradient)" }}
       >
         <div className="max-w-4xl mx-auto flex items-center gap-3">
           <button 
@@ -165,7 +158,7 @@ export default function FacilitySettings() {
         <Card className="border-0 shadow-lg">
           <CardHeader className="pb-4">
             <CardTitle className="flex items-center gap-2 text-lg">
-              <Building2 className="w-5 h-5" style={{ color: nasaqColors.primary }} />
+              <Building2 className="w-5 h-5" style={{ color: "var(--nasaq-primary)" }} />
               المعلومات الأساسية
             </CardTitle>
             <CardDescription>اسم المنشأة ووصفها</CardDescription>
@@ -240,7 +233,7 @@ export default function FacilitySettings() {
         <Card className="border-0 shadow-lg">
           <CardHeader className="pb-4">
             <CardTitle className="flex items-center gap-2 text-lg">
-              <Phone className="w-5 h-5" style={{ color: nasaqColors.primary }} />
+              <Phone className="w-5 h-5" style={{ color: "var(--nasaq-primary)" }} />
               معلومات التواصل
             </CardTitle>
             <CardDescription>طرق التواصل مع المنشأة</CardDescription>
@@ -286,7 +279,7 @@ export default function FacilitySettings() {
         <Card className="border-0 shadow-lg">
           <CardHeader className="pb-4">
             <CardTitle className="flex items-center gap-2 text-lg">
-              <MapPin className="w-5 h-5" style={{ color: nasaqColors.primary }} />
+              <MapPin className="w-5 h-5" style={{ color: "var(--nasaq-primary)" }} />
               الموقع الجغرافي
             </CardTitle>
             <CardDescription>عنوان وموقع المنشأة</CardDescription>
@@ -370,7 +363,7 @@ export default function FacilitySettings() {
         <Card className="border-0 shadow-lg">
           <CardHeader className="pb-4">
             <CardTitle className="flex items-center gap-2 text-lg">
-              <Camera className="w-5 h-5" style={{ color: nasaqColors.primary }} />
+              <Camera className="w-5 h-5" style={{ color: "var(--nasaq-primary)" }} />
               الصور والشعار
             </CardTitle>
             <CardDescription>شعار المنشأة وصورة الغلاف</CardDescription>
@@ -419,7 +412,7 @@ export default function FacilitySettings() {
         <Card className="border-0 shadow-lg">
           <CardHeader className="pb-4">
             <CardTitle className="flex items-center gap-2 text-lg">
-              <Globe className="w-5 h-5" style={{ color: nasaqColors.primary }} />
+              <Globe className="w-5 h-5" style={{ color: "var(--nasaq-primary)" }} />
               المعلومات التجارية
             </CardTitle>
             <CardDescription>السجل التجاري والرقم الضريبي</CardDescription>
@@ -458,7 +451,7 @@ export default function FacilitySettings() {
             onClick={handleSave}
             disabled={isLoading}
             className="w-full h-12 text-lg font-semibold text-white"
-            style={{ background: nasaqColors.gradient }}
+            style={{ background: "var(--nasaq-gradient)" }}
           >
             {isLoading ? (
               <>

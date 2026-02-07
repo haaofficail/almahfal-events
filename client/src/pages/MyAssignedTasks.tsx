@@ -140,9 +140,9 @@ export default function MyAssignedTasks() {
               <div className="text-xs text-blue-600">مقبولة</div>
             </Card>
             <Card className="p-3 text-center bg-indigo-50 border-indigo-200">
-              <Play className="w-5 h-5 mx-auto mb-1 text-indigo-600" />
+              <Play className="w-5 h-5 mx-auto mb-1 text-[var(--nasaq-primary)]" />
               <div className="text-2xl font-bold text-indigo-700">{data.stats.inProgress}</div>
-              <div className="text-xs text-indigo-600">قيد التنفيذ</div>
+              <div className="text-xs text-[var(--nasaq-primary)]">قيد التنفيذ</div>
             </Card>
             <Card className="p-3 text-center bg-green-50 border-green-200">
               <Check className="w-5 h-5 mx-auto mb-1 text-green-600" />
@@ -324,7 +324,7 @@ export default function MyAssignedTasks() {
                       {assignment.status === "accepted" && (
                         <Button
                           size="sm"
-                          className="bg-indigo-600 hover:bg-indigo-700 text-white gap-1"
+                          className="bg-[var(--nasaq-primary)] hover:bg-indigo-700 text-white gap-1"
                           onClick={() => updateStatusMutation.mutate({ assignmentId: assignment.id, status: "in_progress" })}
                           disabled={updateStatusMutation.isPending}
                         >

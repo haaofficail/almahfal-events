@@ -113,7 +113,7 @@ export default function MarketplaceStores() {
         {/* Filters */}
         <Card className="p-6 mb-8 shadow-lg border-purple-100">
           <div className="flex items-center gap-2 mb-4">
-            <Filter className="w-5 h-5 text-purple-600" />
+            <Filter className="w-5 h-5 text-[var(--nasaq-primary)]" />
             <h2 className="text-lg font-semibold">البحث والتصفية</h2>
           </div>
 
@@ -191,7 +191,7 @@ export default function MarketplaceStores() {
               size="sm"
               onClick={requestLocation}
               disabled={isLoadingLocation}
-              className={sortByDistance ? "bg-purple-600 hover:bg-purple-700" : ""}
+              className={sortByDistance ? "bg-[var(--nasaq-primary)] hover:bg-purple-700" : ""}
             >
               <Navigation className="w-4 h-4 ml-2" />
               {isLoadingLocation ? "جاري التحديد..." : sortByDistance ? "مرتب حسب المسافة" : "الأقرب فالأقرب"}
@@ -229,9 +229,9 @@ export default function MarketplaceStores() {
           <>
             <div className="mb-6">
               <p className="text-gray-600">
-                عرض <span className="font-semibold text-purple-600">{facilities.length}</span> منشأة
+                عرض <span className="font-semibold text-[var(--nasaq-primary)]">{facilities.length}</span> منشأة
                 {sortByDistance && userLocation && (
-                  <span className="mr-2 text-purple-600">• مرتبة حسب المسافة</span>
+                  <span className="mr-2 text-[var(--nasaq-primary)]">• مرتبة حسب المسافة</span>
                 )}
               </p>
             </div>
@@ -263,7 +263,7 @@ export default function MarketplaceStores() {
                           </Badge>
                         )}
                         {facility.isVerified && (
-                          <Badge className="bg-purple-600 text-white shadow-lg">
+                          <Badge className="bg-[var(--nasaq-primary)] text-white shadow-lg">
                             <CheckCircle2 className="w-3 h-3 ml-1" />
                             موثقة
                           </Badge>
@@ -283,7 +283,7 @@ export default function MarketplaceStores() {
                           />
                         )}
                         <div className="flex-1 min-w-0">
-                          <h3 className="font-bold text-lg text-gray-900 group-hover:text-purple-600 transition-colors truncate">
+                          <h3 className="font-bold text-lg text-gray-900 group-hover:text-[var(--nasaq-primary)] transition-colors truncate">
                             {facility.name}
                           </h3>
                           {facility.categoryName && (
@@ -303,7 +303,7 @@ export default function MarketplaceStores() {
                       <div className="space-y-2 mb-3">
                         {(facility.city || facility.region) && (
                           <div className="flex items-center gap-2 text-sm text-gray-500">
-                            <MapPin className="w-4 h-4 text-purple-600" />
+                            <MapPin className="w-4 h-4 text-[var(--nasaq-primary)]" />
                             <span>
                               {facility.city}
                               {facility.region && `, ${facility.region}`}

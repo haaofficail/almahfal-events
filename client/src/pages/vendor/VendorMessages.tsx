@@ -24,17 +24,6 @@ import { format, isToday, isYesterday } from "date-fns";
 import { ar } from "date-fns/locale";
 
 // ألوان نسق
-const nasaqColors = {
-  primary: "oklch(0.52 0.18 240)",
-  primaryDark: "oklch(0.44 0.18 240)",
-  secondary: "oklch(0.48 0.18 240)",
-  background: "#FAFAF9",
-  surface: "var(--white)",
-  text: "#1C1917",
-  textSecondary: "#57534E",
-  border: "#E7E5E4",
-};
-
 export default function VendorMessages() {
   const [, navigate] = useLocation();
   const { user, loading: authLoading } = useAuth();
@@ -111,8 +100,8 @@ export default function VendorMessages() {
 
   if (authLoading) {
     return (
-      <div className="min-h-screen bg-[#FAFAF9] flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-[oklch(0.52 0.18 240)]" />
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <Loader2 className="w-8 h-8 animate-spin text-[var(--nasaq-primary)]" />
       </div>
     );
   }
@@ -143,9 +132,9 @@ export default function VendorMessages() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAFAF9]" dir="rtl">
+    <div className="min-h-screen bg-background" dir="rtl">
       {/* Header */}
-      <header className="bg-white border-b border-[#E7E5E4] sticky top-0 z-10">
+      <header className="bg-white border-b border-border sticky top-0 z-10">
         <div className="container py-4">
           <div className="flex items-center gap-3">
             <Link href="/nasaq/dashboard">
@@ -154,8 +143,8 @@ export default function VendorMessages() {
               </Button>
             </Link>
             <div>
-              <h1 className="text-xl font-bold text-[#1C1917]">المحادثات</h1>
-              <p className="text-sm text-[#78716C]">تواصل مع عملائك</p>
+              <h1 className="text-xl font-bold text-foreground">المحادثات</h1>
+              <p className="text-sm text-muted-foreground">تواصل مع عملائك</p>
             </div>
           </div>
         </div>
@@ -164,8 +153,8 @@ export default function VendorMessages() {
       <div className="container py-4">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 h-[calc(100vh-140px)]">
           {/* قائمة المحادثات */}
-          <Card className="lg:col-span-1 overflow-hidden border-[#E7E5E4]">
-            <div className="p-4 border-b border-[#E7E5E4]">
+          <Card className="lg:col-span-1 overflow-hidden border-border">
+            <div className="p-4 border-b border-border">
               <div className="relative">
                 <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
                 <Input
@@ -204,20 +193,20 @@ export default function VendorMessages() {
                     key={conv.id}
                     onClick={() => setSelectedConversationId(conv.id)}
                     className={cn(
-                      "p-4 border-b border-[#E7E5E4] cursor-pointer transition-colors hover:bg-[oklch(0.52 0.18 240)]/5",
-                      selectedConversationId === conv.id && "bg-[oklch(0.52 0.18 240)]/10 border-r-2 border-r-[oklch(0.52 0.18 240)]"
+                      "p-4 border-b border-border cursor-pointer transition-colors hover:bg-[var(--nasaq-primary)]/5",
+                      selectedConversationId === conv.id && "bg-[var(--nasaq-primary)]/10 border-r-2 border-r-[var(--nasaq-primary)]"
                     )}
                   >
                     <div className="flex items-center gap-3">
                       <Avatar className="w-12 h-12">
                         <AvatarImage src={conv.customer?.avatar || ""} />
-                        <AvatarFallback className="bg-[oklch(0.52 0.18 240)]/10 text-[oklch(0.52 0.18 240)]">
+                        <AvatarFallback className="bg-[var(--nasaq-primary)]/10 text-[var(--nasaq-primary)]">
                           {conv.customer?.name?.charAt(0) || "ع"}
                         </AvatarFallback>
                       </Avatar>
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center justify-between">
-                          <h3 className="font-semibold text-[#1C1917] truncate">
+                          <h3 className="font-semibold text-foreground truncate">
                             {conv.customer?.name || "عميل"}
                           </h3>
                           <span className="text-xs text-gray-400">
@@ -229,7 +218,7 @@ export default function VendorMessages() {
                         </p>
                       </div>
                       {conv.vendorUnreadCount > 0 && (
-                        <Badge className="bg-[oklch(0.52 0.18 240)] text-white min-w-[20px] h-5 flex items-center justify-center">
+                        <Badge className="bg-[var(--nasaq-primary)] text-white min-w-[20px] h-5 flex items-center justify-center">
                           {conv.vendorUnreadCount}
                         </Badge>
                       )}
@@ -241,20 +230,20 @@ export default function VendorMessages() {
           </Card>
 
           {/* نافذة المحادثة */}
-          <Card className="lg:col-span-2 flex flex-col overflow-hidden border-[#E7E5E4]">
+          <Card className="lg:col-span-2 flex flex-col overflow-hidden border-border">
             {selectedConversationId ? (
               <>
                 {/* رأس المحادثة */}
-                <div className="p-4 border-b border-[#E7E5E4] bg-white flex items-center justify-between">
+                <div className="p-4 border-b border-border bg-white flex items-center justify-between">
                   <div className="flex items-center gap-3">
                     <Avatar className="w-10 h-10">
                       <AvatarImage src={conversationInfo?.otherUser?.avatar || ""} />
-                      <AvatarFallback className="bg-[oklch(0.52 0.18 240)]/10 text-[oklch(0.52 0.18 240)]">
+                      <AvatarFallback className="bg-[var(--nasaq-primary)]/10 text-[var(--nasaq-primary)]">
                         {conversationInfo?.otherUser?.name?.charAt(0) || "ع"}
                       </AvatarFallback>
                     </Avatar>
                     <div>
-                      <h3 className="font-semibold text-[#1C1917]">
+                      <h3 className="font-semibold text-foreground">
                         {conversationInfo?.otherUser?.name || "عميل"}
                       </h3>
                       {conversationInfo?.otherUser?.phone && (
@@ -278,10 +267,10 @@ export default function VendorMessages() {
                 </div>
 
                 {/* الرسائل */}
-                <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-[#FAFAF9]">
+                <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-background">
                   {messagesLoading ? (
                     <div className="flex justify-center py-8">
-                      <Loader2 className="w-6 h-6 animate-spin text-[oklch(0.52 0.18 240)]" />
+                      <Loader2 className="w-6 h-6 animate-spin text-[var(--nasaq-primary)]" />
                     </div>
                   ) : messages?.length === 0 ? (
                     <div className="text-center py-8">
@@ -303,8 +292,8 @@ export default function VendorMessages() {
                             className={cn(
                               "max-w-[70%] rounded-2xl px-4 py-2",
                               isMe
-                                ? "bg-gradient-to-l from-[oklch(0.52 0.18 240)] to-[oklch(0.48 0.18 240)] text-white rounded-br-sm"
-                                : "bg-white text-[#1C1917] rounded-bl-sm shadow-sm"
+                                ? "bg-gradient-to-l from-[var(--nasaq-primary)] to-[var(--nasaq-primary-dark)] text-white rounded-br-sm"
+                                : "bg-white text-foreground rounded-bl-sm shadow-sm"
                             )}
                           >
                             <p className="text-sm">{msg.content}</p>
@@ -335,7 +324,7 @@ export default function VendorMessages() {
                 </div>
 
                 {/* حقل الإرسال */}
-                <div className="p-4 border-t border-[#E7E5E4] bg-white">
+                <div className="p-4 border-t border-border bg-white">
                   <div className="flex items-center gap-2">
                     <Button variant="ghost" size="icon">
                       <Paperclip className="w-5 h-5 text-gray-400" />
@@ -353,7 +342,7 @@ export default function VendorMessages() {
                     <Button 
                       onClick={handleSendMessage}
                       disabled={!messageInput.trim() || sendMessageMutation.isPending}
-                      className="bg-gradient-to-l from-[oklch(0.52 0.18 240)] to-[oklch(0.48 0.18 240)] hover:opacity-90"
+                      className="bg-gradient-to-l from-[var(--nasaq-primary)] to-[var(--nasaq-primary-dark)] hover:opacity-90"
                     >
                       {sendMessageMutation.isPending ? (
                         <Loader2 className="w-4 h-4 animate-spin" />
@@ -365,7 +354,7 @@ export default function VendorMessages() {
                 </div>
               </>
             ) : (
-              <div className="flex-1 flex items-center justify-center bg-[#FAFAF9]">
+              <div className="flex-1 flex items-center justify-center bg-background">
                 <div className="text-center">
                   <MessageSquare className="w-16 h-16 mx-auto text-gray-300 mb-4" />
                   <h3 className="text-lg font-semibold text-gray-600 mb-2">

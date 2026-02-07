@@ -42,7 +42,7 @@ export default function VendorSettingsEnterprise() {
         {/* معلومات المنشأة */}
         <div className="bg-white rounded-lg border border-gray-200 p-6">
           <div className="flex items-center gap-2 mb-4">
-            <Building2 className="w-5 h-5 text-purple-600" />
+            <Building2 className="w-5 h-5 text-[var(--nasaq-primary)]" />
             <h3 className="text-lg font-semibold text-gray-900">معلومات المنشأة</h3>
           </div>
           
@@ -93,7 +93,7 @@ export default function VendorSettingsEnterprise() {
         {/* معلومات الاتصال */}
         <div className="bg-white rounded-lg border border-gray-200 p-6">
           <div className="flex items-center gap-2 mb-4">
-            <Phone className="w-5 h-5 text-purple-600" />
+            <Phone className="w-5 h-5 text-[var(--nasaq-primary)]" />
             <h3 className="text-lg font-semibold text-gray-900">معلومات الاتصال</h3>
           </div>
           
@@ -134,7 +134,7 @@ export default function VendorSettingsEnterprise() {
         {/* سياسات العمل */}
         <div className="bg-white rounded-lg border border-gray-200 p-6">
           <div className="flex items-center gap-2 mb-4">
-            <Clock className="w-5 h-5 text-purple-600" />
+            <Clock className="w-5 h-5 text-[var(--nasaq-primary)]" />
             <h3 className="text-lg font-semibold text-gray-900">سياسات العمل</h3>
           </div>
           
@@ -167,7 +167,7 @@ export default function VendorSettingsEnterprise() {
           <Button type="button" variant="outline">
             إلغاء
           </Button>
-          <Button type="submit" disabled={updateProfile.isPending} className="bg-purple-600 hover:bg-purple-700">
+          <Button type="submit" disabled={updateProfile.isPending} className="bg-[var(--nasaq-primary)] hover:bg-purple-700">
             <Save className="w-4 h-4 ml-2" />
             {updateProfile.isPending ? "جاري الحفظ..." : "حفظ التغييرات"}
           </Button>

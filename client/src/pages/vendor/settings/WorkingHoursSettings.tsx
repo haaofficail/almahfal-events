@@ -132,7 +132,7 @@ export default function WorkingHoursSettings() {
             <div className="flex items-center gap-3">
               <Link href="/nasaq/dashboard">
                 <button className="p-2 hover:bg-purple-50 rounded-xl transition-colors">
-                  <ArrowRight className="w-5 h-5 text-purple-600" />
+                  <ArrowRight className="w-5 h-5 text-[var(--nasaq-primary)]" />
                 </button>
               </Link>
               <div>
@@ -143,7 +143,7 @@ export default function WorkingHoursSettings() {
             <Button 
               onClick={handleSave} 
               disabled={isLoading}
-              className="bg-purple-600 hover:bg-purple-700"
+              className="bg-[var(--nasaq-primary)] hover:bg-purple-700"
             >
               {isLoading ? "جاري الحفظ..." : "حفظ التغييرات"}
             </Button>
@@ -157,7 +157,7 @@ export default function WorkingHoursSettings() {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 bg-purple-600 rounded-xl flex items-center justify-center">
+                <div className="w-12 h-12 bg-[var(--nasaq-primary)] rounded-xl flex items-center justify-center">
                   <Clock className="w-6 h-6 text-white" />
                 </div>
                 <div>
@@ -176,7 +176,7 @@ export default function WorkingHoursSettings() {
         <Card className="border-gray-200">
           <CardHeader>
             <CardTitle className="text-lg flex items-center gap-2">
-              <Calendar className="w-5 h-5 text-purple-600" />
+              <Calendar className="w-5 h-5 text-[var(--nasaq-primary)]" />
               جدول الأسبوع
             </CardTitle>
             <CardDescription>حدد ساعات العمل لكل يوم</CardDescription>
@@ -210,7 +210,7 @@ export default function WorkingHoursSettings() {
                         variant="ghost"
                         size="sm"
                         onClick={() => copyToAll(day.id)}
-                        className="text-purple-600 hover:text-purple-700 hover:bg-purple-100"
+                        className="text-[var(--nasaq-primary)] hover:text-purple-700 hover:bg-[var(--nasaq-bg-light)]"
                       >
                         <Copy className="w-4 h-4 ml-1" />
                         نسخ للكل
@@ -219,7 +219,7 @@ export default function WorkingHoursSettings() {
                         variant="ghost"
                         size="sm"
                         onClick={() => addSlot(day.id)}
-                        className="text-purple-600 hover:text-purple-700 hover:bg-purple-100"
+                        className="text-[var(--nasaq-primary)] hover:text-purple-700 hover:bg-[var(--nasaq-bg-light)]"
                       >
                         <Plus className="w-4 h-4 ml-1" />
                         فترة

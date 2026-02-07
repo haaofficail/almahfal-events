@@ -44,10 +44,10 @@ export default function Favorites() {
 
   if (authLoading || isLoading) {
     return (
-      <div className="min-h-screen bg-[#FAFAF9] flex items-center justify-center" dir="rtl">
+      <div className="min-h-screen bg-background flex items-center justify-center" dir="rtl">
         <div className="text-center">
           <Loader2 className="w-8 h-8 animate-spin mx-auto mb-3" style={{ color: MAHFAL_COLORS.maroon }} />
-          <p className="text-[#78716C]">جاري التحميل...</p>
+          <p className="text-muted-foreground">جاري التحميل...</p>
         </div>
       </div>
     );
@@ -55,11 +55,11 @@ export default function Favorites() {
 
   if (!user) {
     return (
-      <div className="min-h-screen bg-[#FAFAF9] flex items-center justify-center p-4" dir="rtl">
+      <div className="min-h-screen bg-background flex items-center justify-center p-4" dir="rtl">
         <Card className="max-w-md w-full text-center p-8">
           <Heart className="w-16 h-16 mx-auto mb-4" style={{ color: MAHFAL_COLORS.maroon }} />
-          <h2 className="text-xl font-bold text-[#1C1917] mb-2">سجل دخولك لعرض المفضلة</h2>
-          <p className="text-[#78716C] mb-6">احفظ خدماتك المفضلة للوصول إليها بسهولة</p>
+          <h2 className="text-xl font-bold text-foreground mb-2">سجل دخولك لعرض المفضلة</h2>
+          <p className="text-muted-foreground mb-6">احفظ خدماتك المفضلة للوصول إليها بسهولة</p>
           <Link href="/auth/login">
             <Button 
               className="text-white"
@@ -74,7 +74,7 @@ export default function Favorites() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FAFAF9]" dir="rtl">
+    <div className="min-h-screen bg-background" dir="rtl">
       {/* Header */}
       <div 
         className="py-8 px-4"
@@ -99,10 +99,10 @@ export default function Favorites() {
           <Card className="text-center py-16">
             <CardContent>
               <HeartOff className="w-16 h-16 mx-auto mb-4 text-[#D6D3D1]" />
-              <h3 className="text-lg font-semibold text-[#1C1917] mb-2">
+              <h3 className="text-lg font-semibold text-foreground mb-2">
                 لا توجد خدمات محفوظة
               </h3>
-              <p className="text-[#78716C] mb-6">
+              <p className="text-muted-foreground mb-6">
                 تصفح السوق واضغط على قلب لحفظ الخدمات المفضلة
               </p>
               <Link href="/souq">
@@ -142,14 +142,14 @@ export default function Favorites() {
 
                     {/* Details */}
                     <div className="flex-1 py-3 pl-3">
-                      <h3 className="font-semibold text-[#1C1917] mb-1 line-clamp-1">
+                      <h3 className="font-semibold text-foreground mb-1 line-clamp-1">
                         {fav.serviceName || 'خدمة'}
                       </h3>
-                      <p className="text-sm text-[#78716C] line-clamp-2 mb-2">
+                      <p className="text-sm text-muted-foreground line-clamp-2 mb-2">
                         {fav.serviceDescription || ''}
                       </p>
                       
-                      <div className="flex items-center gap-4 text-sm text-[#78716C]">
+                      <div className="flex items-center gap-4 text-sm text-muted-foreground">
                         {fav.serviceCity && (
                           <span className="flex items-center gap-1">
                             <MapPin className="w-3 h-3" />

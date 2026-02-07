@@ -463,7 +463,7 @@ export default function EventWebsite() {
                 </Link>
                 <Link href={`/mahfal/events/${eventId}/members`}>
                   <Button variant="outline" className="w-full justify-start gap-3 h-12">
-                    <Users className="w-5 h-5 text-purple-600" />
+                    <Users className="w-5 h-5 text-[var(--nasaq-primary)]" />
                     <div className="text-right">
                       <div className="font-medium">فريق التنظيم</div>
                       <div className="text-xs text-muted-foreground">إدارة أعضاء فريق التنظيم</div>

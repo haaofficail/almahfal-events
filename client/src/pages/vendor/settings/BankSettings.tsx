@@ -21,13 +21,6 @@ import {
 } from "lucide-react";
 
 // ألوان نسق الرسمية
-const nasaqColors = {
-  primary: "var(--souq-primary)",
-  primaryLight: "var(--souq-primary-light)",
-  primaryDark: "var(--souq-primary-dark)",
-  gradient: "linear-gradient(135deg, var(--souq-primary) 0%, #5B21B6 100%)",
-};
-
 export default function BankSettings() {
   const [, navigate] = useLocation();
   const { toast } = useToast();
@@ -149,7 +142,7 @@ export default function BankSettings() {
       {/* الهيدر */}
       <div 
         className="sticky top-0 z-50 px-4 py-3 text-white"
-        style={{ background: nasaqColors.gradient }}
+        style={{ background: "var(--nasaq-gradient)" }}
       >
         <div className="max-w-4xl mx-auto flex items-center gap-3">
           <button 
@@ -181,8 +174,8 @@ export default function BankSettings() {
         <Card className="border-0 shadow-lg bg-gradient-to-r from-purple-50 to-indigo-50">
           <CardContent className="p-4">
             <div className="flex items-start gap-3">
-              <div className="p-2 bg-purple-100 rounded-full">
-                <Shield className="w-5 h-5" style={{ color: nasaqColors.primary }} />
+              <div className="p-2 bg-[var(--nasaq-bg-light)] rounded-full">
+                <Shield className="w-5 h-5" style={{ color: "var(--nasaq-primary)" }} />
               </div>
               <div>
                 <h3 className="font-semibold text-gray-900">معلومات آمنة</h3>
@@ -198,7 +191,7 @@ export default function BankSettings() {
         <Card className="border-0 shadow-lg">
           <CardHeader className="pb-4">
             <CardTitle className="flex items-center gap-2 text-lg">
-              <Building className="w-5 h-5" style={{ color: nasaqColors.primary }} />
+              <Building className="w-5 h-5" style={{ color: "var(--nasaq-primary)" }} />
               البنك
             </CardTitle>
             <CardDescription>اختر البنك الذي تريد استلام المدفوعات عليه</CardDescription>
@@ -237,7 +230,7 @@ export default function BankSettings() {
         <Card className="border-0 shadow-lg">
           <CardHeader className="pb-4">
             <CardTitle className="flex items-center gap-2 text-lg">
-              <CreditCard className="w-5 h-5" style={{ color: nasaqColors.primary }} />
+              <CreditCard className="w-5 h-5" style={{ color: "var(--nasaq-primary)" }} />
               بيانات الحساب
             </CardTitle>
             <CardDescription>معلومات الحساب البنكي</CardDescription>
@@ -275,7 +268,7 @@ export default function BankSettings() {
         <Card className="border-0 shadow-lg">
           <CardHeader className="pb-4">
             <CardTitle className="flex items-center gap-2 text-lg">
-              <User className="w-5 h-5" style={{ color: nasaqColors.primary }} />
+              <User className="w-5 h-5" style={{ color: "var(--nasaq-primary)" }} />
               صاحب الحساب
             </CardTitle>
             <CardDescription>اسم صاحب الحساب كما هو مسجل في البنك</CardDescription>
@@ -322,7 +315,7 @@ export default function BankSettings() {
             onClick={handleSave}
             disabled={isLoading || !bankData.bankName || !bankData.iban || !bankData.accountHolderName}
             className="w-full h-12 text-lg font-semibold text-white"
-            style={{ background: nasaqColors.gradient }}
+            style={{ background: "var(--nasaq-gradient)" }}
           >
             {isLoading ? (
               <>

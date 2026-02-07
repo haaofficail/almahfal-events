@@ -18,9 +18,9 @@ interface NasaqEnterpriseLayoutProps {
   children: ReactNode;
 }
 
-const NASAQ_BLUE = "oklch(0.52 0.18 240)";
-const NASAQ_BLUE_DARK = "oklch(0.44 0.18 240)";
-const NASAQ_BLUE_LIGHT = "oklch(0.92 0.04 240)";
+const NASAQ_BLUE = "var(--nasaq-primary)";
+const NASAQ_BLUE_DARK = "var(--nasaq-primary-dark)";
+const NASAQ_BLUE_LIGHT = "var(--nasaq-border)";
 
 const navigationItems = [
   { icon: LayoutDashboard, label: "لوحة التحكم", href: "/nasaq/dashboard" },
@@ -49,16 +49,16 @@ export default function NasaqEnterpriseLayout({ children }: NasaqEnterpriseLayou
   const sidebarWidth = sidebarCollapsed ? "w-16" : "w-56";
 
   return (
-    <div className="min-h-screen bg-[oklch(0.97_0.005_240)] flex" dir="rtl">
+    <div className="min-h-screen bg-[var(--nasaq-bg-light)] flex" dir="rtl">
       {/* Mobile overlay */}
       {mobileOpen && (
         <div className="fixed inset-0 bg-black/30 z-40 md:hidden" onClick={() => setMobileOpen(false)} />
       )}
 
       {/* Sidebar */}
-      <aside className={`${sidebarWidth} bg-white border-l border-[oklch(0.92_0.04_240)] flex-col fixed right-0 top-0 h-screen z-50 transition-all duration-200 hidden md:flex`}>
+      <aside className={`${sidebarWidth} bg-white border-l border-[var(--nasaq-border)] flex-col fixed right-0 top-0 h-screen z-50 transition-all duration-200 hidden md:flex`}>
         {/* Logo */}
-        <div className="h-12 flex items-center justify-between border-b border-[oklch(0.92_0.04_240)] px-3">
+        <div className="h-12 flex items-center justify-between border-b border-[var(--nasaq-border)] px-3">
           <Link href="/nasaq/dashboard">
             <div className="flex items-center gap-2">
               <div className="w-7 h-7 rounded-lg flex items-center justify-center text-white text-xs font-bold" style={{ background: `linear-gradient(135deg, ${NASAQ_BLUE}, ${NASAQ_BLUE_DARK})` }}>
@@ -69,7 +69,7 @@ export default function NasaqEnterpriseLayout({ children }: NasaqEnterpriseLayou
           </Link>
           <button
             onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
-            className="w-6 h-6 rounded flex items-center justify-center hover:bg-[oklch(0.92_0.04_240)] transition-colors"
+            className="w-6 h-6 rounded flex items-center justify-center hover:bg-[var(--nasaq-border)] transition-colors"
           >
             {sidebarCollapsed ? <ChevronLeft className="w-3.5 h-3.5 text-muted-foreground" /> : <ChevronRight className="w-3.5 h-3.5 text-muted-foreground" />}
           </button>
@@ -84,7 +84,7 @@ export default function NasaqEnterpriseLayout({ children }: NasaqEnterpriseLayou
               <Link key={item.href} href={item.href}>
                 <div className={`flex items-center gap-2.5 px-3 py-2 mx-1.5 my-0.5 rounded-lg text-xs font-medium transition-all cursor-pointer ${
                   isActive
-                    ? "bg-[oklch(0.92_0.04_240)] text-[oklch(0.44_0.18_240)]"
+                    ? "bg-[var(--nasaq-border)] text-[var(--nasaq-primary)]"
                     : "text-muted-foreground hover:bg-muted/50"
                 }`}>
                   <Icon className="w-4 h-4 shrink-0" />
@@ -97,7 +97,7 @@ export default function NasaqEnterpriseLayout({ children }: NasaqEnterpriseLayou
 
         {/* User Info */}
         {!sidebarCollapsed && (
-          <div className="border-t border-[oklch(0.92_0.04_240)] p-3">
+          <div className="border-t border-[var(--nasaq-border)] p-3">
             <div className="flex items-center gap-2 text-xs">
               <div className="w-7 h-7 rounded-full flex items-center justify-center text-white" style={{ background: `linear-gradient(135deg, ${NASAQ_BLUE}, ${NASAQ_BLUE_DARK})` }}>
                 <User className="w-3.5 h-3.5" />
@@ -112,8 +112,8 @@ export default function NasaqEnterpriseLayout({ children }: NasaqEnterpriseLayou
       </aside>
 
       {/* Mobile Sidebar */}
-      <aside className={`fixed right-0 top-0 h-screen w-56 bg-white border-l border-[oklch(0.92_0.04_240)] z-50 transition-transform duration-200 md:hidden ${mobileOpen ? "translate-x-0" : "translate-x-full"}`}>
-        <div className="h-12 flex items-center justify-between border-b border-[oklch(0.92_0.04_240)] px-3">
+      <aside className={`fixed right-0 top-0 h-screen w-56 bg-white border-l border-[var(--nasaq-border)] z-50 transition-transform duration-200 md:hidden ${mobileOpen ? "translate-x-0" : "translate-x-full"}`}>
+        <div className="h-12 flex items-center justify-between border-b border-[var(--nasaq-border)] px-3">
           <div className="flex items-center gap-2">
             <div className="w-7 h-7 rounded-lg flex items-center justify-center text-white text-xs font-bold" style={{ background: `linear-gradient(135deg, ${NASAQ_BLUE}, ${NASAQ_BLUE_DARK})` }}>
               ن
@@ -131,7 +131,7 @@ export default function NasaqEnterpriseLayout({ children }: NasaqEnterpriseLayou
             return (
               <Link key={item.href} href={item.href}>
                 <div onClick={() => setMobileOpen(false)} className={`flex items-center gap-2.5 px-3 py-2 mx-1.5 my-0.5 rounded-lg text-xs font-medium transition-all cursor-pointer ${
-                  isActive ? "bg-[oklch(0.92_0.04_240)] text-[oklch(0.44_0.18_240)]" : "text-muted-foreground hover:bg-muted/50"
+                  isActive ? "bg-[var(--nasaq-border)] text-[var(--nasaq-primary)]" : "text-muted-foreground hover:bg-muted/50"
                 }`}>
                   <Icon className="w-4 h-4 shrink-0" />
                   <span>{item.label}</span>
@@ -145,7 +145,7 @@ export default function NasaqEnterpriseLayout({ children }: NasaqEnterpriseLayou
       {/* Main Content */}
       <div className={`flex-1 transition-all duration-200 ${sidebarCollapsed ? "md:mr-16" : "md:mr-56"}`}>
         {/* Top Bar */}
-        <header className={`h-12 bg-white/80 backdrop-blur-sm border-b border-[oklch(0.92_0.04_240)] fixed top-0 left-0 z-30 transition-all duration-200 ${sidebarCollapsed ? "md:right-16" : "md:right-56"} right-0`}>
+        <header className={`h-12 bg-white/80 backdrop-blur-sm border-b border-[var(--nasaq-border)] fixed top-0 left-0 z-30 transition-all duration-200 ${sidebarCollapsed ? "md:right-16" : "md:right-56"} right-0`}>
           <div className="h-full px-4 flex items-center justify-between">
             <div className="flex items-center gap-2">
               <button onClick={() => setMobileOpen(true)} className="md:hidden w-8 h-8 rounded-lg flex items-center justify-center hover:bg-muted transition-colors">

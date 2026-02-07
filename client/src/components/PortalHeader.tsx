@@ -25,10 +25,10 @@ import { trpc } from "@/lib/trpc";
 /* ═══ Portal Config ═══ */
 const PORTAL_CONFIG = {
   mahfal: {
-    logo: "/mahfal-logo-color.png",
+    logo: "https://files.manuscdn.com/user_upload_by_module/session_file/116034946/xrNbPXnpyNxdjuKh.png",
     name: "محفل",
-    accentClass: "text-[oklch(0.35_0.14_350)]",
-    btnClass: "bg-[oklch(0.35_0.14_350)] hover:bg-[oklch(0.30_0.14_350)] text-white",
+    accentClass: "text-[var(--mahfal-primary)]",
+    btnClass: "bg-[var(--mahfal-primary)] hover:bg-[var(--mahfal-primary-dark)] text-white",
     navItems: [
       { href: "/mahfal", label: "الرئيسية" },
       { href: "/mahfal/events", label: "فعالياتي", icon: Calendar },
@@ -38,10 +38,10 @@ const PORTAL_CONFIG = {
     dashboardHref: "/mahfal/events",
   },
   souq: {
-    logo: "/souq-logo.png",
+    logo: "https://files.manuscdn.com/user_upload_by_module/session_file/116034946/sHJZIjtMdQuvcvPS.png",
     name: "السوق",
-    accentClass: "text-[oklch(0.42_0.25_295)]",
-    btnClass: "bg-[oklch(0.42_0.25_295)] hover:bg-[oklch(0.38_0.25_295)] text-white",
+    accentClass: "text-[var(--souq-primary)]",
+    btnClass: "bg-[var(--souq-primary)] hover:bg-[var(--souq-primary-dark)] text-white",
     navItems: [
       { href: "/souq", label: "الرئيسية" },
       { href: "/souq/services", label: "الخدمات" },
@@ -52,10 +52,10 @@ const PORTAL_CONFIG = {
     dashboardHref: "/mahfal/events",
   },
   nasaq: {
-    logo: "/nasaq-logo.png",
+    logo: "https://files.manuscdn.com/user_upload_by_module/session_file/116034946/hHLDikuLyAztVMhv.png",
     name: "نسق",
-    accentClass: "text-[oklch(0.45_0.22_260)]",
-    btnClass: "bg-[oklch(0.45_0.22_260)] hover:bg-[oklch(0.40_0.22_260)] text-white",
+    accentClass: "text-[var(--nasaq-primary)]",
+    btnClass: "bg-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary-dark)] text-white",
     navItems: [
       { href: "/nasaq", label: "الرئيسية" },
       { href: "/nasaq/join", label: "انضم كمورد" },

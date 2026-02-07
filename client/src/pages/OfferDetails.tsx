@@ -21,11 +21,11 @@ import { BookingDialog } from "@/components/BookingDialog";
 
 /* ═══ ألوان السوق ═══ */
 const S = {
-  primary: "oklch(0.42 0.25 295)",
-  dark: "oklch(0.35 0.25 295)",
-  darker: "oklch(0.28 0.20 290)",
-  light: "oklch(0.55 0.20 295)",
-  bg: "oklch(0.98 0.005 290)",
+  primary: "var(--souq-primary)",
+  dark: "var(--souq-primary-dark)",
+  darker: "var(--souq-primary-dark)",
+  light: "var(--souq-primary-light)",
+  bg: "var(--souq-bg-light)",
 };
 
 export default function OfferDetails() {
@@ -160,7 +160,7 @@ export default function OfferDetails() {
                     className="w-full h-full object-cover"
                   />
                 ) : (
-                  <div className="w-full h-full flex items-center justify-center" style={{ background: `linear-gradient(135deg, ${S.bg}, oklch(0.95 0.01 295))` }}>
+                  <div className="w-full h-full flex items-center justify-center" style={{ background: `linear-gradient(135deg, ${S.bg}, var(--souq-bg-light))` }}>
                     <Package className="w-20 h-20 opacity-20" style={{ color: S.primary }} />
                   </div>
                 )}
@@ -389,7 +389,7 @@ export default function OfferDetails() {
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                         />
                       ) : (
-                        <div className="w-full h-full flex items-center justify-center" style={{ background: `linear-gradient(135deg, ${S.bg}, oklch(0.95 0.01 295))` }}>
+                        <div className="w-full h-full flex items-center justify-center" style={{ background: `linear-gradient(135deg, ${S.bg}, var(--souq-bg-light))` }}>
                           <Package className="w-10 h-10 opacity-20" style={{ color: S.primary }} />
                         </div>
                       )}

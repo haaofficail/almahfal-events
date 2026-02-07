@@ -218,7 +218,7 @@ export default function OtpLogin() {
           {/* شعار محفل */}
           <div className="mx-auto mb-4">
             <img 
-              src="/logo.png" 
+              src="https://files.manuscdn.com/user_upload_by_module/session_file/116034946/yEZfYUmZWDexKVEZ.png" 
               alt="محفل®" 
               className="h-16 w-auto mx-auto"
               onError={(e) => {

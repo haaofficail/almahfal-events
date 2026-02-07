@@ -202,7 +202,7 @@ export default function VendorAddons() {
 
   if (authLoading || facilitiesLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center nasaq-gradient-bg">
+      <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="text-center">
           <div className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg nasaq-gradient-primary">
             <Sparkles className="w-7 h-7 text-white" />
@@ -220,7 +220,7 @@ export default function VendorAddons() {
 
   if (!facility) {
     return (
-      <div className="min-h-screen flex items-center justify-center nasaq-gradient-bg">
+      <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="text-center">
           <AlertCircle className="w-16 h-16 text-amber-500 mx-auto mb-4" />
           <h2 className="text-xl font-bold text-gray-800 mb-2">لا توجد منشأة</h2>
@@ -234,7 +234,7 @@ export default function VendorAddons() {
   }
 
   return (
-    <div className="min-h-screen nasaq-gradient-bg pb-24">
+    <div className="min-h-screen bg-background pb-24">
       {/* Header */}
       <div className="sticky top-0 z-40 bg-white/80 backdrop-blur-xl border-b border-gray-100">
         <div className="max-w-4xl mx-auto px-4 py-4">
@@ -288,7 +288,7 @@ export default function VendorAddons() {
         {/* Addons List */}
         {addonsLoading ? (
           <div className="flex justify-center py-12">
-            <Loader2 className="w-8 h-8 animate-spin text-purple-600" />
+            <Loader2 className="w-8 h-8 animate-spin text-[var(--nasaq-primary)]" />
           </div>
         ) : !addons || addons.length === 0 ? (
           <div className="bg-white rounded-2xl p-12 text-center shadow-sm border border-gray-100">
@@ -378,7 +378,7 @@ export default function VendorAddons() {
                       </span>
 
                       {addon.serviceId && (
-                        <span className="px-2 py-0.5 bg-purple-100 text-purple-700 text-xs rounded-full">
+                        <span className="px-2 py-0.5 bg-[var(--nasaq-bg-light)] text-purple-700 text-xs rounded-full">
                           خدمة محددة
                         </span>
                       )}

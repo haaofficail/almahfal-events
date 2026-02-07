@@ -172,10 +172,10 @@ export default function Onboarding({ variant, onComplete, storageKey }: Onboardi
 
         {/* Content */}
         <div className="p-6 text-center">
-          <h2 className="text-xl font-bold text-[#1C1917] mb-2">
+          <h2 className="text-xl font-bold text-foreground mb-2">
             {step.title}
           </h2>
-          <p className="text-[#78716C] leading-relaxed">
+          <p className="text-muted-foreground leading-relaxed">
             {step.description}
           </p>
         </div>
@@ -188,7 +188,7 @@ export default function Onboarding({ variant, onComplete, storageKey }: Onboardi
               onClick={() => setCurrentStep(index)}
               className="w-2 h-2 rounded-full transition-all"
               style={{
-                backgroundColor: index === currentStep ? primaryColor : '#E7E5E4',
+                backgroundColor: index === currentStep ? primaryColor : "var(--border)",
                 width: index === currentStep ? '24px' : '8px',
               }}
             />
@@ -196,12 +196,12 @@ export default function Onboarding({ variant, onComplete, storageKey }: Onboardi
         </div>
 
         {/* Actions */}
-        <div className="flex items-center justify-between p-4 border-t border-[#E7E5E4]">
+        <div className="flex items-center justify-between p-4 border-t border-border">
           <Button
             variant="ghost"
             onClick={handlePrev}
             disabled={currentStep === 0}
-            className="text-[#78716C]"
+            className="text-muted-foreground"
           >
             <ChevronRight className="w-4 h-4 ml-1" />
             السابق

@@ -62,7 +62,7 @@ export function RouteGuard({ children, portal, requireAuth = true }: RouteGuardP
     return (
       <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 to-slate-100">
         <div className="text-center">
-          <Loader2 className="h-12 w-12 animate-spin mx-auto mb-4 text-violet-600" />
+          <Loader2 className="h-12 w-12 animate-spin mx-auto mb-4 text-[var(--nasaq-primary)]" />
           <p className="text-slate-600 font-medium">جاري التحقق من الصلاحيات...</p>
         </div>
       </div>

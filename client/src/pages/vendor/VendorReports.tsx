@@ -11,54 +11,6 @@ import { toArabicNumber } from "@/lib/arabicNumbers";
 import { trpc } from "@/lib/trpc";
 
 // مكون التنقل السفلي
-function BottomNav() {
-  const [location] = useLocation();
-  
-  const navItems = [
-    { path: "/vendor", icon: Home, label: "الرئيسية" },
-    { path: "/vendor/customers", icon: Users, label: "العملاء" },
-    { path: "/vendor/add", icon: Plus, label: "إضافة", isMain: true },
-    { path: "/vendor/bookings", icon: Calendar, label: "الحجوزات" },
-    { path: "/vendor/more", icon: MoreHorizontal, label: "المزيد" },
-  ];
-  
-  return (
-    <nav className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-100 z-50 safe-area-bottom">
-      <div className="flex items-center justify-around py-2">
-        {navItems.map((item) => {
-          const isActive = location === item.path || 
-            (item.path !== "/vendor" && location.startsWith(item.path));
-          const Icon = item.icon;
-          
-          if (item.isMain) {
-            return (
-              <Link key={item.path} href={item.path}>
-                <div className="flex flex-col items-center -mt-6">
-                  <div className="w-14 h-14 rounded-full bg-[#7B61FF] flex items-center justify-center shadow-lg">
-                    <Icon className="w-7 h-7 text-white" />
-                  </div>
-                  <span className="text-xs text-[#7B61FF] font-medium mt-1">{item.label}</span>
-                </div>
-              </Link>
-            );
-          }
-          
-          return (
-            <Link key={item.path} href={item.path}>
-              <div className="flex flex-col items-center py-2 px-4">
-                <Icon className={`w-6 h-6 ${isActive ? 'text-[#7B61FF]' : 'text-gray-400'}`} />
-                <span className={`text-xs mt-1 ${isActive ? 'text-[#7B61FF] font-medium' : 'text-gray-400'}`}>
-                  {item.label}
-                </span>
-              </div>
-            </Link>
-          );
-        })}
-      </div>
-    </nav>
-  );
-}
-
 // مكون بطاقة الإحصائية
 function StatCard({ 
   title, 
@@ -97,7 +49,7 @@ function StatCard({
       {isLoading ? (
         <div className="h-8 bg-gray-100 rounded animate-pulse mb-1" />
       ) : (
-        <div className="text-2xl font-bold text-[#1A1A1A]">
+        <div className="text-2xl font-bold text-foreground">
           {prefix}{toArabicNumber(typeof value === 'number' ? value.toLocaleString() : value)}{suffix}
         </div>
       )}
@@ -120,7 +72,7 @@ function SimpleChart({ data, label, isLoading }: { data: { date: string; revenue
   
   return (
     <div className="bg-white rounded-xl p-5 shadow-sm">
-      <h3 className="font-bold text-[#1A1A1A] mb-4">{label}</h3>
+      <h3 className="font-bold text-foreground mb-4">{label}</h3>
       {isLoading ? (
         <div className="flex items-end justify-between h-40 gap-2">
           {Array(7).fill(0).map((_, i) => (
@@ -138,7 +90,7 @@ function SimpleChart({ data, label, isLoading }: { data: { date: string; revenue
               <div key={i} className="flex-1 flex flex-col items-center gap-2">
                 <span className="text-xs text-gray-500">{toArabicNumber(Math.round(value / 1000))}k</span>
                 <div 
-                  className="w-full bg-gradient-to-t from-[#7B61FF] to-[#D4A574] rounded-t-lg transition-all hover:opacity-80"
+                  className="w-full bg-gradient-to-t from-[var(--nasaq-primary)] to-[#D4A574] rounded-t-lg transition-all hover:opacity-80"
                   style={{ height: `${Math.max(height, 5)}%` }}
                 />
                 <span className="text-xs text-gray-500">{days[i % 7]}</span>
@@ -155,7 +107,7 @@ function SimpleChart({ data, label, isLoading }: { data: { date: string; revenue
 function TopServices({ services, isLoading }: { services: any[]; isLoading: boolean }) {
   return (
     <div className="bg-white rounded-xl p-5 shadow-sm">
-      <h3 className="font-bold text-[#1A1A1A] mb-4">أفضل الخدمات</h3>
+      <h3 className="font-bold text-foreground mb-4">أفضل الخدمات</h3>
       {isLoading ? (
         <div className="space-y-3">
           {Array(5).fill(0).map((_, i) => (
@@ -179,11 +131,11 @@ function TopServices({ services, isLoading }: { services: any[]; isLoading: bool
                 {toArabicNumber(i + 1)}
               </div>
               <div className="flex-1">
-                <p className="font-medium text-[#1A1A1A]">{service.name || service.serviceName}</p>
+                <p className="font-medium text-foreground">{service.name || service.serviceName}</p>
                 <p className="text-sm text-gray-500">{toArabicNumber(service.bookings)} حجز</p>
               </div>
               <div className="text-left">
-                <p className="font-bold text-[#7B61FF]">{toArabicNumber(Math.round(service.revenue).toLocaleString())} ر.س</p>
+                <p className="font-bold text-[var(--nasaq-primary)]">{toArabicNumber(Math.round(service.revenue).toLocaleString())} ر.س</p>
               </div>
             </div>
           ))}
@@ -337,7 +289,7 @@ export default function VendorReports() {
   }, [stats, additionalStats, topServices, period, isLoading]);
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA] pb-24" dir="rtl">
+    <div className="min-h-screen bg-background pb-24" dir="rtl">
       {/* Header */}
       <header className="bg-white sticky top-0 z-40 shadow-sm">
         <div className="px-5 py-4">
@@ -348,7 +300,7 @@ export default function VendorReports() {
                   <ArrowLeft className="w-5 h-5 text-gray-600 rotate-180" />
                 </div>
               </Link>
-              <h1 className="text-xl font-bold text-[#1A1A1A]">التقارير</h1>
+              <h1 className="text-xl font-bold text-foreground">التقارير</h1>
             </div>
 <Button 
               variant="outline" 
@@ -374,7 +326,7 @@ export default function VendorReports() {
                 onClick={() => setPeriod(p.id as any)}
                 className={`flex-1 py-2 rounded-xl font-medium transition-all ${
                   period === p.id 
-                    ? 'bg-[#7B61FF] text-white' 
+                    ? 'bg-[var(--nasaq-primary)] text-white' 
                     : 'bg-gray-100 text-gray-600'
                 }`}
               >
@@ -434,7 +386,7 @@ export default function VendorReports() {
         <TopServices services={topServices} isLoading={bookingsLoading} />
 
         {/* ملخص سريع */}
-        <div className="bg-gradient-to-l from-[#7B61FF] to-[#5B41DF] rounded-xl p-5 text-white">
+        <div className="bg-gradient-to-l from-[var(--nasaq-primary)] to-[var(--nasaq-primary-dark)] rounded-xl p-5 text-white">
           <h3 className="font-bold text-lg mb-4">ملخص الأداء</h3>
           {isLoading ? (
             <div className="space-y-3">
@@ -469,7 +421,6 @@ export default function VendorReports() {
       </main>
 
       {/* التنقل السفلي */}
-      <BottomNav />
-    </div>
+</div>
   );
 }

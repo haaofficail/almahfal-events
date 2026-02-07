@@ -28,8 +28,8 @@ export default function VendorCustomersEnterprise() {
       label: "اسم العميل",
       render: (row: any) => (
         <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-full bg-purple-100 flex items-center justify-center">
-            <span className="text-xs font-semibold text-purple-600">{row.name?.charAt(0) || "؟"}</span>
+          <div className="w-8 h-8 rounded-full bg-[var(--nasaq-bg-light)] flex items-center justify-center">
+            <span className="text-xs font-semibold text-[var(--nasaq-primary)]">{row.name?.charAt(0) || "؟"}</span>
           </div>
           <span className="font-medium text-gray-900">{row.name || "غير محدد"}</span>
         </div>

@@ -172,7 +172,7 @@ export default function CustomerProfile() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA] pb-24" dir="rtl">
+    <div className="min-h-screen bg-background pb-24" dir="rtl">
       {/* Header */}
       <header className="bg-gradient-to-br from-[var(--mahfal-primary)] to-[#6B0F2B] text-white">
         <div className="px-5 py-4">

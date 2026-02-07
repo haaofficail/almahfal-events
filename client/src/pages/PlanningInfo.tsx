@@ -32,7 +32,7 @@ export default function PlanningInfo() {
           {/* Logo + Back Button */}
           <div className="flex items-center justify-between mb-12">
             <Link href="/">
-              <img src="/mahfal-logo.png" alt="محفل" className="h-12 w-auto" />
+              <img src="https://files.manuscdn.com/user_upload_by_module/session_file/116034946/CYdhyISqtMSpqjkS.png" alt="محفل" className="h-12 w-auto" />
             </Link>
             <Link href="/">
               <Button 

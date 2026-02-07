@@ -173,7 +173,7 @@ export function VerifiedBadge({
     premium: {
       icon: Award,
       text: "مميز",
-      colors: "bg-purple-100 text-purple-700 border-purple-200",
+      colors: "bg-[var(--nasaq-bg-light)] text-purple-700 border-purple-200",
     },
     elite: {
       icon: Star,

@@ -359,8 +359,8 @@ export default function EventDetail() {
               </div>
             </Link>
             <Link href={`/mahfal/events/${eventId}/vendors`}>
-              <div className="p-3 rounded-xl bg-purple-50 hover:bg-purple-100 text-center transition-colors cursor-pointer border border-purple-100">
-                <Sparkles className="w-5 h-5 mx-auto mb-1 text-purple-600" />
+              <div className="p-3 rounded-xl bg-purple-50 hover:bg-[var(--nasaq-bg-light)] text-center transition-colors cursor-pointer border border-purple-100">
+                <Sparkles className="w-5 h-5 mx-auto mb-1 text-[var(--nasaq-primary)]" />
                 <span className="text-xs font-medium text-purple-700">الموردين</span>
               </div>
             </Link>
@@ -377,8 +377,8 @@ export default function EventDetail() {
               </div>
             </Link>
             <Link href={`/mahfal/events/${eventId}/members`}>
-              <div className="p-3 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-center transition-colors cursor-pointer border border-indigo-100">
-                <UserPlus className="w-5 h-5 mx-auto mb-1 text-indigo-600" />
+              <div className="p-3 rounded-xl bg-indigo-50 hover:bg-[var(--nasaq-bg-light)] text-center transition-colors cursor-pointer border border-indigo-100">
+                <UserPlus className="w-5 h-5 mx-auto mb-1 text-[var(--nasaq-primary)]" />
                 <span className="text-xs font-medium text-indigo-700">الفريق</span>
               </div>
             </Link>

@@ -7,10 +7,10 @@ import { ShellType } from "./AutoAppShell";
 
 const FOOTER_CONFIG = {
   mahfal: {
-    logo: "/mahfal-logo-color.png",
+    logo: "https://files.manuscdn.com/user_upload_by_module/session_file/116034946/xrNbPXnpyNxdjuKh.png",
     name: "محفل",
     desc: "المنصة الأولى لتنظيم المناسبات في المملكة العربية السعودية.",
-    accentClass: "text-[oklch(0.35_0.14_350)]",
+    accentClass: "text-[var(--mahfal-primary)]",
     links: [
       { href: "/mahfal", label: "الرئيسية" },
       { href: "/mahfal/events", label: "فعالياتي" },
@@ -19,10 +19,10 @@ const FOOTER_CONFIG = {
     ],
   },
   souq: {
-    logo: "/souq-logo.png",
+    logo: "https://files.manuscdn.com/user_upload_by_module/session_file/116034946/sHJZIjtMdQuvcvPS.png",
     name: "السوق",
     desc: "سوق متكامل لخدمات المناسبات — قاعات، تصوير، ضيافة، ديكور وأكثر.",
-    accentClass: "text-[oklch(0.42_0.25_295)]",
+    accentClass: "text-[var(--souq-primary)]",
     links: [
       { href: "/souq", label: "الرئيسية" },
       { href: "/souq/services", label: "الخدمات" },
@@ -31,10 +31,10 @@ const FOOTER_CONFIG = {
     ],
   },
   nasaq: {
-    logo: "/nasaq-logo.png",
+    logo: "https://files.manuscdn.com/user_upload_by_module/session_file/116034946/hHLDikuLyAztVMhv.png",
     name: "نسق",
     desc: "نظام متكامل لإدارة أعمال الموردين — حجوزات، فواتير، تقارير مالية.",
-    accentClass: "text-[oklch(0.45_0.22_260)]",
+    accentClass: "text-[var(--nasaq-primary)]",
     links: [
       { href: "/nasaq", label: "الرئيسية" },
       { href: "/nasaq/join", label: "انضم كمورد" },
@@ -63,7 +63,7 @@ export function PortalFooter({ portal }: PortalFooterProps) {
   const config = FOOTER_CONFIG[portal];
 
   return (
-    <footer className="border-t border-border bg-[oklch(0.97_0.004_60)]">
+    <footer className="border-t border-border bg-[var(--muted)]">
       <div className="max-w-[1200px] mx-auto px-4 md:px-6 py-10 md:py-14">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-10">
           {/* Brand */}

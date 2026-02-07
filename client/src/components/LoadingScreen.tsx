@@ -73,7 +73,7 @@ export default function LoadingScreen({
       </div>
 
       {/* Message */}
-      <p className="text-sm text-[#78716C] animate-pulse">
+      <p className="text-sm text-muted-foreground animate-pulse">
         {message}
       </p>
     </div>
@@ -92,8 +92,8 @@ export default function LoadingScreen({
       className="fixed inset-0 flex items-center justify-center z-50"
       style={{
         background: isNasaq 
-          ? 'linear-gradient(135deg, #FAF5FF 0%, #EEF2FF 50%, #FAFAF9 100%)'
-          : 'linear-gradient(135deg, #FEF7F7 0%, #FDF5F5 50%, #FAFAF9 100%)'
+          ? 'var(--nasaq-gradient-soft)'
+          : 'var(--mahfal-gradient-soft)'
       }}
       dir="rtl"
     >

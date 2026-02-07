@@ -39,7 +39,7 @@ export const mahfalTheme = {
     // الخلفيات (نظيفة ومريحة)
     background: {
       primary: "#FFFFFF",
-      secondary: "#FAFAFA",
+      secondary: "bg-background",
       tertiary: "#F5F5F5",
       elevated: "#FFFFFF",
       overlay: "rgba(0, 0, 0, 0.5)",

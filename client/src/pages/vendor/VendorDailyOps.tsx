@@ -89,7 +89,7 @@ function DailyBookingCard({ booking, onUpdateTask, onDelivery }: {
           
           <div className="flex flex-col items-end gap-2">
             {timeUntil > 0 && timeUntil < 24 * 60 * 60 * 1000 && (
-              <div className="flex items-center gap-1 text-[#7B61FF] font-medium text-sm">
+              <div className="flex items-center gap-1 text-[var(--nasaq-primary)] font-medium text-sm">
                 <Timer className="w-4 h-4" />
                 <span>
                   {hoursUntil > 0 ? `${toArabicNumber(hoursUntil)} ساعة` : ''} 
@@ -108,8 +108,8 @@ function DailyBookingCard({ booking, onUpdateTask, onDelivery }: {
           <div className="bg-white rounded-lg p-3 space-y-2">
             <h4 className="font-medium text-sm text-muted-foreground">معلومات العميل</h4>
             <div className="flex items-center gap-2">
-              <Phone className="w-4 h-4 text-[#7B61FF]" />
-              <a href={`tel:${booking.customerPhone}`} className="text-[#7B61FF] font-medium">
+              <Phone className="w-4 h-4 text-[var(--nasaq-primary)]" />
+              <a href={`tel:${booking.customerPhone}`} className="text-[var(--nasaq-primary)] font-medium">
                 {booking.customerPhone}
               </a>
             </div>
@@ -166,7 +166,7 @@ function DailyBookingCard({ booking, onUpdateTask, onDelivery }: {
           <div className="flex gap-2">
             {booking.status === 'confirmed' && !booking.deliveryStarted && (
               <Button 
-                className="flex-1 bg-[#7B61FF] hover:bg-[#5B41DF]"
+                className="flex-1 bg-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary-dark)]"
                 onClick={() => onDelivery(booking.id, 'start')}
               >
                 <Truck className="w-4 h-4 ml-2" />
@@ -175,7 +175,7 @@ function DailyBookingCard({ booking, onUpdateTask, onDelivery }: {
             )}
             {booking.deliveryStarted && !booking.deliveryCompleted && (
               <Button 
-                className="flex-1 bg-[#7B61FF] hover:bg-[#5B41DF]"
+                className="flex-1 bg-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary-dark)]"
                 onClick={() => onDelivery(booking.id, 'complete')}
               >
                 <Package className="w-4 h-4 ml-2" />
@@ -281,7 +281,7 @@ export default function VendorDailyOps() {
   return (
     <div className="min-h-screen bg-gray-50 pb-24">
       {/* Header */}
-      <header className="bg-[#7B61FF] text-white sticky top-0 z-40">
+      <header className="bg-[var(--nasaq-primary)] text-white sticky top-0 z-40">
         <div className="container py-4">
           <div className="flex items-center justify-between">
             <div>
@@ -303,7 +303,7 @@ export default function VendorDailyOps() {
       <div className="container py-4">
         <div className="grid grid-cols-4 gap-3">
           <div className="bg-white rounded-xl p-3 text-center shadow-sm">
-            <p className="text-2xl font-bold text-[#7B61FF]">{toArabicNumber(todayCount)}</p>
+            <p className="text-2xl font-bold text-[var(--nasaq-primary)]">{toArabicNumber(todayCount)}</p>
             <p className="text-xs text-muted-foreground">اليوم</p>
           </div>
           <div className="bg-white rounded-xl p-3 text-center shadow-sm">
@@ -339,7 +339,7 @@ export default function VendorDailyOps() {
           <div className="mt-4 space-y-4">
             {isLoading ? (
               <div className="flex items-center justify-center py-12">
-                <Loader2 className="w-8 h-8 animate-spin text-[#7B61FF]" />
+                <Loader2 className="w-8 h-8 animate-spin text-[var(--nasaq-primary)]" />
               </div>
             ) : bookings.length === 0 ? (
               <Card className="border-0 shadow-md">
@@ -370,7 +370,7 @@ export default function VendorDailyOps() {
       <div className="fixed bottom-24 left-4">
         <Button 
           size="icon"
-          className="w-12 h-12 rounded-full bg-[#7B61FF] hover:bg-[#5B41DF] shadow-lg"
+          className="w-12 h-12 rounded-full bg-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary-dark)] shadow-lg"
           onClick={() => {
             refetchToday();
             refetchTomorrow();

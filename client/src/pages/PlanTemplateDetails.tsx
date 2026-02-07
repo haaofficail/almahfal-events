@@ -867,7 +867,7 @@ export default function PlanTemplateDetails() {
                       <Calculator className="w-3 h-3 ml-1" />
                       حساب تلقائي
                     </Badge>
-                    <Badge variant="secondary" className="bg-purple-100 text-purple-700 text-xs">
+                    <Badge variant="secondary" className="bg-[var(--nasaq-bg-light)] text-purple-700 text-xs">
                       <Settings2 className="w-3 h-3 ml-1" />
                       مرونة كاملة
                     </Badge>
@@ -1042,7 +1042,7 @@ export default function PlanTemplateDetails() {
               const budgetSuggestions = [
                 { amount: min, label: 'بسيط', color: 'text-green-600' },
                 { amount: mid, label: 'متوسط', color: 'text-blue-600' },
-                { amount: max, label: 'فاخر', color: 'text-purple-600' },
+                { amount: max, label: 'فاخر', color: 'text-[var(--nasaq-primary)]' },
               ];
               return (
                 <div className="grid grid-cols-3 gap-2 mb-4">
@@ -1090,7 +1090,7 @@ export default function PlanTemplateDetails() {
                 message = 'ميزانية ممتازة تسمح بإضافة لمسات فاخرة ومميزة.';
               } else {
                 level = 'فاخرة جداً';
-                levelColor = 'text-purple-600 bg-purple-50';
+                levelColor = 'text-[var(--nasaq-primary)] bg-purple-50';
                 message = 'ميزانية استثنائية! يمكنك الحصول على أفضل الخدمات والتجارب.';
               }
               

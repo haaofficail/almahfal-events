@@ -197,14 +197,14 @@ export default function Home() {
               { icon: Shield, title: "أمان تام", desc: "حماية بياناتك بأعلى معايير الأمان", color: "text-green-600" },
               { icon: TrendingUp, title: "تقارير ذكية", desc: "تحليلات متقدمة لأداء أعمالك", color: "text-blue-600" },
               { icon: Heart, title: "دعم متواصل", desc: "فريق دعم متاح 24/7", color: "text-red-500" },
-              { icon: Clock, title: "توفير الوقت", desc: "أتمتة كاملة لجميع العمليات", color: "text-purple-600" },
+              { icon: Clock, title: "توفير الوقت", desc: "أتمتة كاملة لجميع العمليات", color: "text-[var(--nasaq-primary)]" },
               { icon: Award, title: "جودة عالية", desc: "خدمات بجودة عالمية", color: "text-orange-500" },
               { icon: CheckCircle, title: "سهولة الاستخدام", desc: "واجهة بسيطة وسهلة للجميع", color: "text-cyan-600" },
               { icon: Users, title: "مجتمع نشط", desc: "آلاف المستخدمين الراضين", color: "text-pink-600" },
             ].map((feature, idx) => (
               <Card key={idx} className="group hover:shadow-xl transition-all duration-300 hover:-translate-y-2 border-2 hover:border-[var(--mahfal-primary)]/20">
                 <CardContent className="p-6 space-y-4">
-                  <div className={`w-14 h-14 rounded-xl bg-gradient-to-br ${feature.color === "text-yellow-500" ? "from-yellow-100 to-orange-100" : feature.color === "text-green-600" ? "from-green-100 to-emerald-100" : feature.color === "text-blue-600" ? "from-blue-100 to-cyan-100" : feature.color === "text-red-500" ? "from-red-100 to-pink-100" : feature.color === "text-purple-600" ? "from-purple-100 to-pink-100" : feature.color === "text-orange-500" ? "from-orange-100 to-red-100" : feature.color === "text-cyan-600" ? "from-cyan-100 to-blue-100" : "from-pink-100 to-rose-100"} flex items-center justify-center group-hover:scale-110 transition-transform`}>
+                  <div className={`w-14 h-14 rounded-xl bg-gradient-to-br ${feature.color === "text-yellow-500" ? "from-yellow-100 to-orange-100" : feature.color === "text-green-600" ? "from-green-100 to-emerald-100" : feature.color === "text-blue-600" ? "from-blue-100 to-cyan-100" : feature.color === "text-red-500" ? "from-red-100 to-pink-100" : feature.color === "text-[var(--nasaq-primary)]" ? "from-purple-100 to-pink-100" : feature.color === "text-orange-500" ? "from-orange-100 to-red-100" : feature.color === "text-cyan-600" ? "from-cyan-100 to-blue-100" : "from-pink-100 to-rose-100"} flex items-center justify-center group-hover:scale-110 transition-transform`}>
                     <feature.icon className={`w-7 h-7 ${feature.color}`} />
                   </div>
                   <h3 className="text-xl font-bold text-slate-900">{feature.title}</h3>
@@ -368,7 +368,7 @@ export default function Home() {
                               <div className="flex gap-2">
                                 <span className="text-[9px] px-2 py-1 rounded-full bg-blue-100 text-blue-700 font-semibold">📧 إيميل</span>
                                 <span className="text-[9px] px-2 py-1 rounded-full bg-green-100 text-green-700 font-semibold">📱 SMS</span>
-                                <span className="text-[9px] px-2 py-1 rounded-full bg-purple-100 text-purple-700 font-semibold">🔔 إشعار</span>
+                                <span className="text-[9px] px-2 py-1 rounded-full bg-[var(--nasaq-bg-light)] text-purple-700 font-semibold">🔔 إشعار</span>
                               </div>
                             </div>
                           </div>
@@ -455,7 +455,7 @@ export default function Home() {
               <CardContent className="p-8 space-y-6">
                 <div className="flex items-start gap-4">
                   <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-purple-100 to-indigo-100 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
-                    <Sparkles className="w-8 h-8 text-purple-600" />
+                    <Sparkles className="w-8 h-8 text-[var(--nasaq-primary)]" />
                   </div>
                   <div className="flex-1">
                     <h3 className="text-2xl font-bold text-slate-900 mb-3">اقتراحات ذكية مخصصة</h3>
@@ -464,7 +464,7 @@ export default function Home() {
                     </p>
                     <div className="bg-gradient-to-r from-purple-500/5 to-indigo-500/5 rounded-lg p-4 mb-4 border border-purple-500/10">
                       <p className="text-sm text-slate-700">
-                        <strong className="text-purple-600">مثال سريع:</strong> فاطمة (عميلة دائمة) حصلت على اقتراح عرض خاص <strong>خصم 20%</strong> على قاعة مناسبات لأنها حجزت 3 مرات سابقاً
+                        <strong className="text-[var(--nasaq-primary)]">مثال سريع:</strong> فاطمة (عميلة دائمة) حصلت على اقتراح عرض خاص <strong>خصم 20%</strong> على قاعة مناسبات لأنها حجزت 3 مرات سابقاً
                       </p>
                     </div>
                     <div className="space-y-3">
