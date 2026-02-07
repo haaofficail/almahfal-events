@@ -3161,3 +3161,34 @@
 - [x] ربط المسار /admin/theme في App.tsx
 - [x] 12 اختبار vitest ناجح
 - [x] 593/594 اختبار إجمالي ناجح (99.8%)
+
+
+## ✅ **إنجازات 07 فبراير 2026 — نظام المرونة الديناميكي**
+
+### إصلاح الصفحات الوهمية ✅
+- [x] VendorInvoices — مربوطة بـ backend حقيقي (vendorOperations.getMyInvoices)
+- [x] VendorActivityLog — مربوط بـ backend حقيقي (vendorOperations.getActivityLog)
+- [x] BookingSettings — مربوطة بـ backend حقيقي (vendorOperations.getBookingSettings)
+- [x] SystemStats — مربوط بـ adminReports.getDashboardStats الحقيقي
+- [x] VendorSubscription — مربوطة بـ subscriptions.getPlans/getMySubscription الحقيقي
+
+### حذف صفحة VendorLogin ✅
+- [x] حذف VendorLogin نهائياً
+- [x] توجيه كل المسارات لـ /login مباشرة (OAuth)
+- [x] تحديث RouteGuard و VendorDashboardNasaq و App.tsx و lazyPages
+
+### نظام التصنيفات الشجري الديناميكي ✅
+- [x] تحديث schema — إضافة parentId, isHidden, color, level, path
+- [x] إنشاء db-categories.ts — CRUD + tree + reorder + toggle visibility
+- [x] إنشاء routers-categories.ts — 8 APIs كاملة
+- [x] إعادة بناء صفحة Categories في الأدمن — شجرية تفاعلية
+
+### نظام المرونة الديناميكي (المبادئ الـ13) ✅
+- [x] إنشاء routers-flexibility.ts — Feature Flags + Tenant Features + System Settings + Addons Pricing
+- [x] تسجيل flexibility router في appRouter
+
+### إعادة بناء VendorsInfo ✅
+- [x] صفحة فاخرة مغرية ثرية (726 سطر)
+- [x] عرض سنة مجانية + دخول السوق مجاناً
+- [x] عرض +36 خاصية مقسمة على 6 تصنيفات
+- [x] قصص نجاح + إحصائيات + أسئلة شائعة
