@@ -159,6 +159,7 @@ import VendorFinance from "./pages/VendorFinance";
 import Subscriptions from "./pages/Subscriptions";
 
 import NasaqLanding from "./pages/NasaqLanding";
+import NasaqLogin from "./pages/nasaq/NasaqLogin";
 import ManageOffers from "./pages/ManageOffers";
 import OfferDetail from "./pages/OfferDetail";
 import OfferDetails from "./pages/OfferDetails";
@@ -217,6 +218,7 @@ function Router() {
       {/* صفحة الهبوط للموردين */}
       <Route path="/nasaq/join" component={NasaqLanding} />
       <Route path="/nasaq" component={NasaqLanding} />
+      <Route path="/nasaq/auth/login" component={NasaqLogin} />
       <Route path="/nasaq/offers" component={ManageOffers} />
       <Route path="/b/:slug" component={VendorPublicPage} />
       <Route path="/mahfal/favorites" component={Favorites} />

@@ -267,130 +267,15 @@ export default function NasaqLanding() {
             </div>
           </div>
 
-          {/* Mockups للأجهزة (جوال، تابلت، كمبيوتر) */}
+          {/* Mockups للأجهزة (جوال، تابلت، كمبيوتر) - صورة احترافية */}
           <div className="mt-16 relative">
-            <div className="relative flex items-center justify-center gap-8 perspective-1000">
-              
-              {/* شاشة الكمبيوتر (في الخلف) */}
-              <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[420px] z-0 transform hover:scale-105 transition-all duration-500">
-                <div className="bg-gray-900 rounded-t-2xl p-2 shadow-2xl">
-                  <div className="bg-white rounded-t-xl overflow-hidden">
-                    {/* شريط العنوان */}
-                    <div className="bg-gray-100 px-4 py-2 flex items-center gap-2 border-b">
-                      <div className="flex gap-1.5">
-                        <div className="w-2.5 h-2.5 rounded-full bg-red-400"></div>
-                        <div className="w-2.5 h-2.5 rounded-full bg-yellow-400"></div>
-                        <div className="w-2.5 h-2.5 rounded-full bg-green-400"></div>
-                      </div>
-                      <div className="flex-1 bg-white rounded px-3 py-1 text-xs text-gray-500">nasaq.app/dashboard</div>
-                    </div>
-                    {/* محتوى لوحة التحكم */}
-                    <div className="bg-gradient-to-br from-blue-50 via-white to-blue-50 p-6 h-[360px]">
-                      <div className="grid grid-cols-4 gap-4 mb-4">
-                        <div className="bg-white rounded-lg p-3 shadow-sm">
-                          <div className="w-8 h-8 rounded-lg bg-blue-100 mb-2"></div>
-                          <div className="h-2 bg-gray-200 rounded w-16 mb-1"></div>
-                          <div className="h-4 bg-gray-300 rounded w-12"></div>
-                        </div>
-                        <div className="bg-white rounded-lg p-3 shadow-sm">
-                          <div className="w-8 h-8 rounded-lg bg-green-100 mb-2"></div>
-                          <div className="h-2 bg-gray-200 rounded w-16 mb-1"></div>
-                          <div className="h-4 bg-gray-300 rounded w-12"></div>
-                        </div>
-                        <div className="bg-white rounded-lg p-3 shadow-sm">
-                          <div className="w-8 h-8 rounded-lg bg-purple-100 mb-2"></div>
-                          <div className="h-2 bg-gray-200 rounded w-16 mb-1"></div>
-                          <div className="h-4 bg-gray-300 rounded w-12"></div>
-                        </div>
-                        <div className="bg-white rounded-lg p-3 shadow-sm">
-                          <div className="w-8 h-8 rounded-lg bg-orange-100 mb-2"></div>
-                          <div className="h-2 bg-gray-200 rounded w-16 mb-1"></div>
-                          <div className="h-4 bg-gray-300 rounded w-12"></div>
-                        </div>
-                      </div>
-                      <div className="bg-white rounded-xl p-4 shadow-sm">
-                        <div className="h-3 bg-gray-200 rounded w-32 mb-3"></div>
-                        <div className="space-y-2">
-                          <div className="h-2 bg-gray-100 rounded"></div>
-                          <div className="h-2 bg-gray-100 rounded w-5/6"></div>
-                          <div className="h-2 bg-gray-100 rounded w-4/6"></div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div className="bg-gray-800 h-6 rounded-b-2xl"></div>
-              </div>
-
-              {/* شاشة التابلت (في الوسط يسار) */}
-              <div className="relative z-10 w-[380px] h-[520px] transform -rotate-6 hover:rotate-0 transition-all duration-500 mr-[-100px] mt-12">
-                <div className="bg-gray-900 rounded-3xl p-3 shadow-2xl">
-                  <div className="bg-white rounded-2xl overflow-hidden h-full">
-                    <div className="bg-gradient-to-br from-purple-50 via-white to-purple-50 p-4 h-full">
-                      <div className="flex items-center gap-2 mb-4">
-                        <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#5B9BD5] to-[#4A8BC2]"></div>
-                        <div className="h-2 bg-gray-200 rounded w-24"></div>
-                      </div>
-                      <div className="space-y-3">
-                        <div className="bg-white rounded-xl p-3 shadow-sm">
-                          <div className="h-2 bg-gray-200 rounded w-20 mb-2"></div>
-                          <div className="h-3 bg-gray-300 rounded w-32"></div>
-                        </div>
-                        <div className="bg-white rounded-xl p-3 shadow-sm">
-                          <div className="h-2 bg-gray-200 rounded w-20 mb-2"></div>
-                          <div className="h-3 bg-gray-300 rounded w-32"></div>
-                        </div>
-                        <div className="bg-white rounded-xl p-3 shadow-sm">
-                          <div className="h-2 bg-gray-200 rounded w-20 mb-2"></div>
-                          <div className="h-3 bg-gray-300 rounded w-32"></div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* شاشة الجوال (في الوسط يمين) */}
-              <div className="relative z-20 w-[280px] h-[560px] transform rotate-6 hover:rotate-0 transition-all duration-500 ml-[-100px] mt-8">
-                <div className="bg-gray-900 rounded-[3rem] p-3 shadow-2xl">
-                  <div className="bg-white rounded-[2.5rem] overflow-hidden h-full relative">
-                    {/* نوتش */}
-                    <div className="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-6 bg-gray-900 rounded-b-3xl z-10"></div>
-                    <div className="bg-gradient-to-br from-blue-50 via-white to-blue-50 p-6 h-full pt-10">
-                      <div className="text-center mb-6">
-                        <div className="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-[#5B9BD5] to-[#4A8BC2] mb-3"></div>
-                        <div className="h-2 bg-gray-200 rounded w-24 mx-auto mb-1"></div>
-                        <div className="h-2 bg-gray-100 rounded w-32 mx-auto"></div>
-                      </div>
-                      <div className="space-y-3">
-                        <div className="bg-white rounded-2xl p-4 shadow-sm">
-                          <div className="flex items-center gap-3">
-                            <div className="w-10 h-10 rounded-xl bg-blue-100"></div>
-                            <div className="flex-1">
-                              <div className="h-2 bg-gray-200 rounded w-20 mb-1"></div>
-                              <div className="h-2 bg-gray-100 rounded w-16"></div>
-                            </div>
-                          </div>
-                        </div>
-                        <div className="bg-white rounded-2xl p-4 shadow-sm">
-                          <div className="flex items-center gap-3">
-                            <div className="w-10 h-10 rounded-xl bg-green-100"></div>
-                            <div className="flex-1">
-                              <div className="h-2 bg-gray-200 rounded w-20 mb-1"></div>
-                              <div className="h-2 bg-gray-100 rounded w-16"></div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
+            <div className="relative flex items-center justify-center">
+              <img 
+                src="https://private-us-east-1.manuscdn.com/sessionFile/36aRpPzP1E4A0zeM6c6lhd/sandbox/G3yIwt51Rf4x965CvES2Ar-img-1_1770480050000_na1fn_bmFzYXEtZGV2aWNlcy1tb2NrdXA.png?x-oss-process=image/resize,w_1920,h_1920/format,webp/quality,q_80&Expires=1798761600&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9wcml2YXRlLXVzLWVhc3QtMS5tYW51c2Nkbi5jb20vc2Vzc2lvbkZpbGUvMzZhUnBQelAxRTRBMHplTTZjNmxoZC9zYW5kYm94L0czeUl3dDUxUmY0eDk2NUN2RVMyQXItaW1nLTFfMTc3MDQ4MDA1MDAwMF9uYTFmbl9ibUZ6WVhFdFpHVjJhV05sY3kxdGIyTnJkWEEucG5nP3gtb3NzLXByb2Nlc3M9aW1hZ2UvcmVzaXplLHdfMTkyMCxoXzE5MjAvZm9ybWF0LHdlYnAvcXVhbGl0eSxxXzgwIiwiQ29uZGl0aW9uIjp7IkRhdGVMZXNzVGhhbiI6eyJBV1M6RXBvY2hUaW1lIjoxNzk4NzYxNjAwfX19XX0_&Key-Pair-Id=K2HSFNDJXOU9YS&Signature=nqrJrTm1mDkuorHhUkMhiunS4RFx5IH0Bze-6yA7LE0HvYFeDknwSj31g2zp9Q50wtzIZsNoDxqXF~bOkwmwlCE8LHwxxLdeeyIAKg2LlSjVY2V3QsqVxeoTz1k5g878rsMq~a84Ob8mj~UsdSRX1lnwZd1ZLNeREIoaVwpmHjxvJS~-U6BfUXFR3O0MHnXY0quHANksv5PAP3kZVA9Ek47MXhCE64FbgPSrH9hXRCcUc-rYepSJ5XumPKJ~Nq-KcpnUcrQZTVfsnzJfqxonZ2ndZMlDW06OByPlHKE5Fp-movcFy2tQS~BDd0wRJxhrFvYdiwHemKtex7HVVGqRSA__"
+                alt="نسق - نظام إدارة الأعمال على جميع الأجهزة"
+                className="w-full max-w-5xl mx-auto rounded-2xl shadow-2xl hover:scale-105 transition-transform duration-500"
+              />
             </div>
-            {/* تأثيرات ظل */}
-            <div className="absolute -bottom-4 -right-4 w-72 h-72 bg-[#5B9BD5]/10 rounded-full blur-3xl -z-10"></div>
-            <div className="absolute -top-4 -left-4 w-72 h-72 bg-blue-200/20 rounded-full blur-3xl -z-10"></div>
           </div>
         </div>
       </section>
