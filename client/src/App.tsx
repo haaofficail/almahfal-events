@@ -23,6 +23,7 @@ import MainLanding from "@/pages/MainLanding";
 
 import AboutUs from "@/pages/AboutUs";
 import TermsAndConditions from "@/pages/TermsAndConditions";
+import ImportantLinks from "@/pages/ImportantLinks";
 
 import MyBookings from "./pages/MyBookings";
 import MyProjects from "./pages/MyProjects";
@@ -385,6 +386,7 @@ function Router() {
       {/* General Pages */}
       <Route path="/about" component={AboutUs} />
       <Route path="/terms" component={TermsAndConditions} />
+      <Route path="/links" component={ImportantLinks} />
 
       <Route path="/booking-review/:id" component={BookingReview} />
       <Route path="/customer/profile" component={CustomerProfilePage} />

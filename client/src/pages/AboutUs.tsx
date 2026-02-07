@@ -9,8 +9,15 @@ export default function AboutUs() {
       {/* Header */}
       <header className="border-b bg-white/80 backdrop-blur-sm sticky top-0 z-50">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-          <Link href="/" className="text-2xl font-bold text-slate-800">
-            منصة محفل
+          <Link href="/" className="flex items-center gap-2.5 group">
+            <img 
+              src="https://files.manuscdn.com/user_upload_by_module/session_file/116034946/CYdhyISqtMSpqjkS.png" 
+              alt="محفل" 
+              className="h-20 md:h-24 w-auto object-contain transition-all duration-300 ease-out group-hover:scale-110 group-hover:brightness-110 cursor-pointer" 
+            />
+            <span className="text-2xl font-bold text-slate-800 transition-all duration-300 group-hover:scale-105">
+              منصة محفل
+            </span>
           </Link>
           <Link href="/">
             <Button variant="outline" size="sm">
