@@ -1810,6 +1810,15 @@ export async function getMarketplaceFacilities(filters?: {
       isFeatured: facilities.isFeatured,
       categoryId: facilities.categoryId,
       categoryName: categories.nameAr,
+      // طرق الدفع المدعومة
+      supportsMada: facilities.supportsMada,
+      supportsVisa: facilities.supportsVisa,
+      supportsMastercard: facilities.supportsMastercard,
+      supportsApplePay: facilities.supportsApplePay,
+      supportsTabby: facilities.supportsTabby,
+      supportsTamara: facilities.supportsTamara,
+      // حالة التوثيق القانوني
+      legalVerificationStatus: facilities.legalVerificationStatus,
     })
     .from(facilities)
     .leftJoin(categories, eq(facilities.categoryId, categories.id))

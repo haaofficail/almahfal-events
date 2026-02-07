@@ -43,6 +43,20 @@
       "when": 1770493393753,
       "tag": "0005_square_scream",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "5",
+      "when": 1770494568000,
+      "tag": "0006_wandering_speed",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "5",
+      "when": 1770495159818,
+      "tag": "0007_sticky_shadow_king",
+      "breakpoints": true
     }
   ]
 }

@@ -715,24 +715,25 @@ export const vendorRouter = router({
       const [facility] = await db.select().from(facilities).where(eq(facilities.ownerId, ctx.user.id)).limit(1);
       if (!facility) throw new TRPCError({ code: "NOT_FOUND", message: "لم يتم العثور على المنشأة" });
 
-      const [service] = await db.insert(services).values({
+      await db.insert(services).values({
         facilityId: facility.id,
         categoryId: input.categoryId,
         title: input.title,
         description: input.description,
+        supplierName: facility.name,
+        supplierPhone: facility.phone,
+        supplierEmail: facility.email || "",
         pricePerDay: input.pricePerDay,
-        pricePerHour: input.pricePerHour,
-        deposit: input.deposit,
-        location: input.location,
-        city: input.city,
+        location: facility.address,
+        city: facility.city,
         capacity: input.capacity,
         features: input.features ? JSON.stringify(input.features) : null,
-        images: input.images ? JSON.stringify(input.images) : null,
-        isActive: true,
+        isAvailable: true,
         createdAt: new Date(),
-        updatedAt: new Date(),
-      }).returning();
-
+      });
+      
+      const [service] = await db.select().from(services).where(eq(services.facilityId, facility.id)).orderBy(desc(services.id)).limit(1);
+      
       return service;
     }),
 
@@ -795,7 +796,7 @@ export const vendorRouter = router({
     }),
 
   toggleServiceStatus: protectedProcedure
-    .input(z.object({ id: z.number(), isActive: z.boolean() }))
+    .input(z.object({ id: z.number(), isAvailable: z.boolean() }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
@@ -803,7 +804,7 @@ export const vendorRouter = router({
       const [facility] = await db.select().from(facilities).where(eq(facilities.ownerId, ctx.user.id)).limit(1);
       if (!facility) throw new TRPCError({ code: "NOT_FOUND", message: "لم يتم العثور على المنشأة" });
 
-      await db.update(services).set({ isActive: input.isActive, updatedAt: new Date() }).where(and(eq(services.id, input.id), eq(services.facilityId, facility.id)));
+      await db.update(services).set({ isAvailable: input.isAvailable }).where(and(eq(services.id, input.id), eq(services.facilityId, facility.id)));
       return { success: true };
     }),
 

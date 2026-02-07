@@ -1,0 +1,9 @@
+{
+  "query": "ALTER TABLE facilities \nADD COLUMN IF NOT EXISTS supportsMada BOOLEAN DEFAULT TRUE,\nADD COLUMN IF NOT EXISTS supportsVisa BOOLEAN DEFAULT TRUE,\nADD COLUMN IF NOT EXISTS supportsMastercard BOOLEAN DEFAULT TRUE,\nADD COLUMN IF NOT EXISTS supportsApplePay BOOLEAN DEFAULT TRUE,\nADD COLUMN IF NOT EXISTS supportsTabby BOOLEAN DEFAULT FALSE,\nADD COLUMN IF NOT EXISTS supportsTamara BOOLEAN DEFAULT FALSE;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute ALTER TABLE facilities \nADD COLUMN IF NOT EXISTS supportsMada BOOLEAN DEFAULT TRUE,\nADD COLUMN IF NOT EXISTS supportsVisa BOOLEAN DEFAULT TRUE,\nADD COLUMN IF NOT EXISTS supportsMastercard BOOLEAN DEFAULT TRUE,\nADD COLUMN IF NOT EXISTS supportsApplePay BOOLEAN DEFAULT TRUE,\nADD COLUMN IF NOT EXISTS supportsTabby BOOLEAN DEFAULT FALSE,\nADD COLUMN IF NOT EXISTS supportsTamara BOOLEAN DEFAULT FALSE;",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 3375
+}

@@ -740,6 +740,17 @@ export const facilities = mysqlTable("facilities", {
   // إعدادات إضافية
   workingHours: text("workingHours"), // JSON
   socialMedia: text("socialMedia"), // JSON
+  
+  // طرق الدفع المدعومة
+  supportsMada: boolean("supportsMada").default(true), // مدى
+  supportsVisa: boolean("supportsVisa").default(true), // فيزا
+  supportsMastercard: boolean("supportsMastercard").default(true), // ماستركارد
+  supportsApplePay: boolean("supportsApplePay").default(true), // Apple Pay
+  supportsTabby: boolean("supportsTabby").default(false), // تابي (اختياري)
+  supportsTamara: boolean("supportsTamara").default(false), // تمارا (اختياري)
+  supportsCash: boolean("supportsCash").default(true), // نقداً
+  supportsBankTransfer: boolean("supportsBankTransfer").default(true), // حوالة بنكية
+  
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().notNull(),
 });
@@ -5654,3 +5665,207 @@ export const inquiryTemplates = mysqlTable("inquiry_templates", {
 
 export type InquiryTemplate = typeof inquiryTemplates.$inferSelect;
 export type InsertInquiryTemplate = typeof inquiryTemplates.$inferInsert;
+
+
+/**
+ * ═══════════════════════════════════════════════════════════════════════════
+ * النظام المالي القانوني (ZATCA Compliant)
+ * ═══════════════════════════════════════════════════════════════════════════
+ * نظام متكامل لتوثيق جميع المعاملات المالية والفواتير والمرتجعات
+ * حسب متطلبات هيئة الزكاة والضريبة والجمارك السعودية
+ */
+
+/**
+ * جدول المعاملات المالية - توثيق كامل لكل معاملة
+ * يحتوي على جميع التفاصيل القانونية المطلوبة
+ */
+export const paymentTransactions = mysqlTable("payment_transactions", {
+  id: int("id").autoincrement().primaryKey(),
+  // معرف فريد للمعاملة (UUID)
+  transactionId: varchar("transaction_id", { length: 100 }).notNull().unique(),
+  // الرقم المرجعي من البنك/البوابة
+  referenceNumber: varchar("reference_number", { length: 255 }),
+  
+  // الربط بالكيانات
+  bookingId: int("booking_id"), // رقم الحجز
+  facilityId: int("facility_id").notNull(), // المنشأة (البائع)
+  userId: int("user_id").notNull(), // العميل (المشتري)
+  
+  // تفاصيل الدفع
+  paymentMethod: mysqlEnum("payment_method", [
+    "card",           // بطاقة (مدى/فيزا/ماستركارد/Apple Pay)
+    "tabby",          // تابي
+    "tamara",         // تمارا
+    "cash",           // نقداً
+    "bank_transfer"   // حوالة بنكية
+  ]).notNull(),
+  paymentType: mysqlEnum("payment_type", [
+    "deposit",        // عربون
+    "remaining",      // الباقي
+    "full"            // المبلغ الكامل
+  ]).notNull(),
+  
+  // المبالغ المالية
+  amount: decimal("amount", { precision: 10, scale: 2 }).notNull(), // المبلغ الأساسي
+  vatRate: decimal("vat_rate", { precision: 5, scale: 2 }).default("15.00"), // نسبة الضريبة
+  vatAmount: decimal("vat_amount", { precision: 10, scale: 2 }).notNull(), // قيمة الضريبة
+  totalAmount: decimal("total_amount", { precision: 10, scale: 2 }).notNull(), // الإجمالي شامل الضريبة
+  currency: varchar("currency", { length: 3 }).default("SAR").notNull(),
+  
+  // حالة المعاملة
+  status: mysqlEnum("status", [
+    "pending",        // قيد الانتظار
+    "completed",      // مكتملة
+    "failed",         // فشلت
+    "refunded",       // مسترجعة
+    "cancelled"       // ملغاة
+  ]).default("pending").notNull(),
+  
+  // تفاصيل الحوالة البنكية (إن وجدت)
+  bankName: varchar("bank_name", { length: 100 }), // اسم البنك
+  senderName: varchar("sender_name", { length: 255 }), // اسم المحول
+  senderAccountNumber: varchar("sender_account_number", { length: 50 }), // رقم حساب المحول
+  receiptUrl: varchar("receipt_url", { length: 500 }), // صورة الإيصال
+  
+  // معلومات التوثيق
+  verifiedBy: int("verified_by"), // من وثّق الدفع (admin أو vendor)
+  verifiedAt: timestamp("verified_at"), // تاريخ التوثيق
+  rejectionReason: text("rejection_reason"), // سبب الرفض (إن وجد)
+  
+  // معلومات تقنية للتدقيق
+  ipAddress: varchar("ip_address", { length: 45 }), // عنوان IP
+  userAgent: text("user_agent"), // معلومات المتصفح
+  
+  // التواريخ
+  transactionDate: timestamp("transaction_date").notNull(), // تاريخ المعاملة
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+  
+  // ملاحظات إضافية
+  notes: text("notes"),
+});
+
+export type PaymentTransaction = typeof paymentTransactions.$inferSelect;
+export type InsertPaymentTransaction = typeof paymentTransactions.$inferInsert;
+
+/**
+ * جدول الفواتير الإلكترونية (ZATCA Compliant)
+ * فواتير رسمية متوافقة مع متطلبات هيئة الزكاة والضريبة والجمارك
+ */
+export const zatcaInvoices = mysqlTable("zatca_invoices", {
+  id: int("id").autoincrement().primaryKey(),
+  // رقم الفاتورة (تسلسلي فريد)
+  invoiceNumber: varchar("invoice_number", { length: 50 }).notNull().unique(),
+  // معرف فريد UUID
+  invoiceUuid: varchar("invoice_uuid", { length: 100 }).notNull().unique(),
+  
+  // الربط
+  bookingId: int("booking_id"),
+  facilityId: int("facility_id").notNull(), // البائع
+  userId: int("user_id").notNull(), // المشتري
+  paymentTransactionId: int("payment_transaction_id"), // المعاملة المرتبطة
+  
+  // بيانات البائع (المنشأة)
+  sellerName: varchar("seller_name", { length: 255 }).notNull(),
+  sellerCommercialRegister: varchar("seller_commercial_register", { length: 50 }), // السجل التجاري
+  sellerTaxNumber: varchar("seller_tax_number", { length: 50 }), // الرقم الضريبي
+  sellerAddress: text("seller_address"),
+  sellerPhone: varchar("seller_phone", { length: 20 }),
+  sellerEmail: varchar("seller_email", { length: 255 }),
+  
+  // بيانات المشتري
+  buyerName: varchar("buyer_name", { length: 255 }).notNull(),
+  buyerPhone: varchar("buyer_phone", { length: 20 }),
+  buyerEmail: varchar("buyer_email", { length: 255 }),
+  buyerAddress: text("buyer_address"),
+  buyerTaxNumber: varchar("buyer_tax_number", { length: 50 }), // إن وجد
+  
+  // تفاصيل الفاتورة
+  invoiceDate: timestamp("invoice_date").notNull(), // تاريخ الإصدار
+  dueDate: timestamp("due_date"), // تاريخ الاستحقاق
+  
+  // بنود الفاتورة (JSON)
+  lineItems: text("line_items").notNull(), // [{description, quantity, unitPrice, total, vatRate, vatAmount}]
+  
+  // المبالغ
+  subtotal: decimal("subtotal", { precision: 10, scale: 2 }).notNull(), // المجموع الفرعي
+  vatAmount: decimal("vat_amount", { precision: 10, scale: 2 }).notNull(), // الضريبة
+  totalAmount: decimal("total_amount", { precision: 10, scale: 2 }).notNull(), // الإجمالي
+  currency: varchar("currency", { length: 3 }).default("SAR").notNull(),
+  
+  // QR Code (ZATCA)
+  qrCode: text("qr_code"), // Base64 QR Code
+  qrCodeData: text("qr_code_data"), // البيانات المشفرة في QR
+  
+  // الحالة
+  status: mysqlEnum("status", [
+    "draft",          // مسودة
+    "issued",         // صادرة
+    "paid",           // مدفوعة
+    "cancelled",      // ملغاة
+    "refunded"        // مسترجعة
+  ]).default("draft").notNull(),
+  
+  // ملاحظات
+  notes: text("notes"),
+  
+  // التواريخ
+  paidAt: timestamp("paid_at"), // تاريخ الدفع
+  cancelledAt: timestamp("cancelled_at"), // تاريخ الإلغاء
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+
+export type ZatcaInvoice = typeof zatcaInvoices.$inferSelect;
+export type InsertZatcaInvoice = typeof zatcaInvoices.$inferInsert;
+
+/**
+ * جدول المرتجعات (Refunds)
+ * توثيق جميع عمليات استرجاع الأموال
+ */
+export const refunds = mysqlTable("refunds", {
+  id: int("id").autoincrement().primaryKey(),
+  // معرف فريد للاسترجاع
+  refundId: varchar("refund_id", { length: 100 }).notNull().unique(),
+  
+  // الربط
+  originalTransactionId: int("original_transaction_id").notNull(), // المعاملة الأصلية
+  invoiceId: int("invoice_id"), // الفاتورة المرتبطة
+  facilityId: int("facility_id").notNull(),
+  userId: int("user_id").notNull(),
+  
+  // تفاصيل الاسترجاع
+  refundReason: text("refund_reason").notNull(), // سبب الاسترجاع
+  refundAmount: decimal("refund_amount", { precision: 10, scale: 2 }).notNull(), // المبلغ المسترجع
+  vatAmount: decimal("vat_amount", { precision: 10, scale: 2 }), // الضريبة المستردة
+  totalRefundAmount: decimal("total_refund_amount", { precision: 10, scale: 2 }).notNull(),
+  currency: varchar("currency", { length: 3 }).default("SAR").notNull(),
+  
+  // الموافقة
+  requestedBy: int("requested_by").notNull(), // من طلب الاسترجاع
+  approvedBy: int("approved_by"), // من وافق (admin)
+  approvedAt: timestamp("approved_at"), // تاريخ الموافقة
+  
+  // الحالة
+  status: mysqlEnum("status", [
+    "pending",        // قيد المراجعة
+    "approved",       // موافق عليه
+    "rejected",       // مرفوض
+    "completed"       // مكتمل
+  ]).default("pending").notNull(),
+  
+  // الرقم المرجعي للاسترجاع (من البنك/البوابة)
+  refundReferenceNumber: varchar("refund_reference_number", { length: 255 }),
+  
+  // التواريخ
+  refundDate: timestamp("refund_date"), // تاريخ تنفيذ الاسترجاع
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+  
+  // ملاحظات
+  notes: text("notes"),
+  rejectionReason: text("rejection_reason"), // سبب الرفض (إن وجد)
+});
+
+export type Refund = typeof refunds.$inferSelect;
+export type InsertRefund = typeof refunds.$inferInsert;

@@ -84,6 +84,7 @@ import { marketplaceFacilitiesRouter } from "./routers-marketplace-facilities";
 import { themeRouter } from "./routers-theme";
 import { nasaqAuthRouter } from "./routers-nasaq-auth";
 import { souqAuthRouter } from "./routers-souq-auth";
+import { inquiriesRouter } from "./routers-inquiries";
 
 // Admin procedure - يتحقق من أن المستخدم مسؤول
 const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
@@ -1031,6 +1032,9 @@ export const appRouter = router({
   vendor: vendorRouter,
   vendorNotifications: vendorNotificationsRouter,
   vendorMarketplaceStatus: vendorMarketplaceStatusRouter,
+  
+  // Inquiries router (الاستفسارات - للعملاء)
+  inquiries: inquiriesRouter,
 
   // Deposit router (نظام العربون)
   depositSettings: depositSettingsRouter,
