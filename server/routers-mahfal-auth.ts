@@ -8,6 +8,9 @@ import * as bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import { ENV } from "./_core/env";
 
+// ⚠️ وضع التطوير: تعطيل OTP مؤقتاً لتجربة النظام
+const DEV_MODE = true; // تغيير إلى false لتفعيل OTP
+
 // أرقام الديمو التي تستخدم OTP ثابت (1234)
 const DEMO_PHONES = [
   "966500000001", // أدمن
@@ -118,6 +121,12 @@ export const mahfalAuthRouter = router({
       type: z.enum(["register", "login", "reset"]),
     }))
     .mutation(async ({ input }) => {
+      // ⚠️ وضع التطوير: تخطي OTP مؤقتاً
+      if (DEV_MODE) {
+        console.log(`[DEV MODE] تخطي التحقق من OTP لـ ${input.phone}`);
+        return { success: true, message: "تم التحقق بنجاح (وضع التطوير)", verified: true };
+      }
+      
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "فشل الاتصال بقاعدة البيانات" });
       

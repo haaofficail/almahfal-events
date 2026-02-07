@@ -336,26 +336,27 @@ export default function NasaqLanding() {
           <div className="mb-8">
             <div className="flex flex-wrap justify-center gap-3">
               {[
-                { id: "flowers", label: "🌹 محل ورد", emoji: "🌹" },
-                { id: "salon", label: "💆 صالون تجميل", emoji: "💆" },
-                { id: "hall", label: "🎊 قاعة أفراح", emoji: "🎊" },
-                { id: "chalet", label: "🏖️ شاليه", emoji: "🏖️" },
-                { id: "perfume", label: "🌸 عطور", emoji: "🌸" },
-                { id: "dress", label: "👗 فساتين", emoji: "👗" },
-                { id: "photo", label: "📸 تصوير", emoji: "📸" },
-                { id: "sweets", label: "🍰 حلويات", emoji: "🍰" },
+                { id: "flowers", label: "محل ورد", icon: Gift },
+                { id: "salon", label: "صالون تجميل", icon: Sparkles },
+                { id: "hall", label: "قاعة أفراح", icon: Building2 },
+                { id: "chalet", label: "شاليه", icon: MapPin },
+                { id: "perfume", label: "عطور", icon: ShoppingBag },
+                { id: "dress", label: "فساتين", icon: Shirt },
+                { id: "photo", label: "تصوير", icon: Camera },
+                { id: "sweets", label: "حلويات", icon: Cake },
               ].map((tab) => (
                 <button
                   key={tab.id}
                   onClick={() => setActiveIndustry(tab.id)}
                   className={cn(
-                    "px-6 py-3 rounded-xl font-medium transition-all duration-300",
+                    "px-6 py-3 rounded-xl font-medium transition-all duration-300 flex items-center gap-2",
                     "hover:scale-105 hover:shadow-lg",
                     activeIndustry === tab.id
-                      ? "bg-gradient-to-r from-[#5B9BD5] to-blue-600 text-white shadow-xl"
+                      ? "bg-gradient-to-r from-[#5B9BD5] to-[#4A8AC5] text-white shadow-xl"
                       : "bg-white text-gray-700 border-2 border-gray-200 hover:border-[#5B9BD5]"
                   )}
                 >
+                  <tab.icon className="w-5 h-5" />
                   {tab.label}
                 </button>
               ))}
@@ -367,8 +368,8 @@ export default function NasaqLanding() {
             {activeIndustry === "flowers" && (
               <div className="space-y-8">
                 <div className="flex items-center gap-4 mb-6">
-                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-pink-500 to-rose-600 flex items-center justify-center text-3xl">
-                    🌹
+                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#5B9BD5] to-[#4A8AC5] flex items-center justify-center">
+                    <Gift className="w-8 h-8 text-white" />
                   </div>
                   <div>
                     <h3 className="text-2xl font-bold text-gray-900">محل ورد وهدايا</h3>
@@ -444,8 +445,8 @@ export default function NasaqLanding() {
             {activeIndustry === "salon" && (
               <div className="space-y-8">
                 <div className="flex items-center gap-4 mb-6">
-                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-purple-500 to-pink-600 flex items-center justify-center text-3xl">
-                    💆
+                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#5B9BD5] to-[#4A8AC5] flex items-center justify-center">
+                    <Sparkles className="w-8 h-8 text-white" />
                   </div>
                   <div>
                     <h3 className="text-2xl font-bold text-gray-900">صالون تجميل / مساج</h3>
@@ -518,8 +519,8 @@ export default function NasaqLanding() {
             {activeIndustry === "hall" && (
               <div className="space-y-8">
                 <div className="flex items-center gap-4 mb-6">
-                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-3xl">
-                    🎊
+                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#5B9BD5] to-[#4A8AC5] flex items-center justify-center">
+                    <Building2 className="w-8 h-8 text-white" />
                   </div>
                   <div>
                     <h3 className="text-2xl font-bold text-gray-900">قاعة أفراح ومناسبات</h3>
@@ -592,8 +593,8 @@ export default function NasaqLanding() {
             {activeIndustry === "chalet" && (
               <div className="space-y-8">
                 <div className="flex items-center gap-4 mb-6">
-                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-teal-500 to-cyan-600 flex items-center justify-center text-3xl">
-                    🏖️
+                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#5B9BD5] to-[#4A8AC5] flex items-center justify-center">
+                    <MapPin className="w-8 h-8 text-white" />
                   </div>
                   <div>
                     <h3 className="text-2xl font-bold text-gray-900">شاليه / استراحة</h3>
@@ -666,8 +667,8 @@ export default function NasaqLanding() {
             {activeIndustry === "perfume" && (
               <div className="space-y-8">
                 <div className="flex items-center gap-4 mb-6">
-                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-violet-500 to-purple-600 flex items-center justify-center text-3xl">
-                    🌸
+                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#5B9BD5] to-[#4A8AC5] flex items-center justify-center">
+                    <ShoppingBag className="w-8 h-8 text-white" />
                   </div>
                   <div>
                     <h3 className="text-2xl font-bold text-gray-900">عطور ومستحضرات</h3>
@@ -740,8 +741,8 @@ export default function NasaqLanding() {
             {activeIndustry === "dress" && (
               <div className="space-y-8">
                 <div className="flex items-center gap-4 mb-6">
-                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-rose-500 to-pink-600 flex items-center justify-center text-3xl">
-                    👗
+                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#5B9BD5] to-[#4A8AC5] flex items-center justify-center">
+                    <Shirt className="w-8 h-8 text-white" />
                   </div>
                   <div>
                     <h3 className="text-2xl font-bold text-gray-900">فساتين سهرة / تأجير</h3>
@@ -814,8 +815,8 @@ export default function NasaqLanding() {
             {activeIndustry === "photo" && (
               <div className="space-y-8">
                 <div className="flex items-center gap-4 mb-6">
-                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-500 to-blue-600 flex items-center justify-center text-3xl">
-                    📸
+                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#5B9BD5] to-[#4A8AC5] flex items-center justify-center">
+                    <Camera className="w-8 h-8 text-white" />
                   </div>
                   <div>
                     <h3 className="text-2xl font-bold text-gray-900">استوديو تصوير</h3>
@@ -888,8 +889,8 @@ export default function NasaqLanding() {
             {activeIndustry === "sweets" && (
               <div className="space-y-8">
                 <div className="flex items-center gap-4 mb-6">
-                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center text-3xl">
-                    🍰
+                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#5B9BD5] to-[#4A8AC5] flex items-center justify-center">
+                    <Cake className="w-8 h-8 text-white" />
                   </div>
                   <div>
                     <h3 className="text-2xl font-bold text-gray-900">حلويات وكيك</h3>

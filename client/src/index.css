@@ -98,15 +98,15 @@
   --mahfal-bg: oklch(0.98 0.005 40);
   --mahfal-bg-warm: oklch(0.97 0.008 40);
 
-  /* ═══ Brand Identity — السوق (بنفسجي أنيق) ═══ */
-  --souq-primary: oklch(0.42 0.25 295);
-  --souq-primary-light: oklch(0.55 0.20 295);
-  --souq-primary-lighter: oklch(0.68 0.14 295);
-  --souq-primary-dark: oklch(0.35 0.25 295);
-  --souq-secondary: oklch(0.48 0.20 305);
-  --souq-accent: oklch(0.68 0.14 295);
-  --souq-bg: oklch(0.98 0.005 290);
-  --souq-bg-warm: oklch(0.97 0.008 290);
+  /* ═══ Brand Identity — السوق (الخزامى #b57edc) ═══ */
+  --souq-primary: oklch(0.65 0.18 300);
+  --souq-primary-light: oklch(0.75 0.14 300);
+  --souq-primary-lighter: oklch(0.85 0.10 300);
+  --souq-primary-dark: oklch(0.55 0.18 300);
+  --souq-secondary: oklch(0.70 0.14 310);
+  --souq-accent: oklch(0.75 0.14 300);
+  --souq-bg: oklch(0.98 0.005 300);
+  --souq-bg-warm: oklch(0.97 0.008 300);
 
   /* ═══ Brand Identity — نسق (أزرق احترافي) ═══ */
   --nasaq-primary: oklch(0.45 0.22 260);
@@ -139,8 +139,8 @@
   --gradient-mahfal-radial: radial-gradient(ellipse at 30% 20%, oklch(0.35 0.14 350 / 0.06), oklch(0.72 0.10 80 / 0.03), transparent 70%);
   --gradient-gold: linear-gradient(135deg, oklch(0.68 0.12 75), oklch(0.76 0.10 80), oklch(0.68 0.12 85));
   --gradient-gold-shimmer: linear-gradient(105deg, oklch(0.68 0.12 75), oklch(0.82 0.07 80), oklch(0.88 0.05 85), oklch(0.82 0.07 80), oklch(0.68 0.12 75));
-  --gradient-souq: linear-gradient(135deg, oklch(0.42 0.25 295), oklch(0.48 0.20 305), oklch(0.55 0.16 310));
-  --gradient-souq-subtle: linear-gradient(135deg, oklch(0.98 0.005 290), oklch(0.97 0.008 300), oklch(0.98 0.005 310));
+  --gradient-souq: linear-gradient(135deg, oklch(0.65 0.18 300), oklch(0.70 0.14 310), oklch(0.75 0.12 315));
+  --gradient-souq-subtle: linear-gradient(135deg, oklch(0.98 0.005 300), oklch(0.97 0.008 305), oklch(0.98 0.005 310));
   --gradient-nasaq: linear-gradient(135deg, oklch(0.45 0.22 260), oklch(0.50 0.18 250), oklch(0.55 0.14 245));
   --gradient-nasaq-subtle: linear-gradient(135deg, oklch(0.98 0.005 250), oklch(0.97 0.008 255), oklch(0.98 0.005 260));
   --gradient-glass: linear-gradient(135deg, oklch(1 0 0 / 0.65), oklch(1 0 0 / 0.35));

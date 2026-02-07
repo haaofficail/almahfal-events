@@ -39,8 +39,8 @@ const PORTAL_CONFIG = {
   souq: {
     logo: "https://files.manuscdn.com/user_upload_by_module/session_file/116034946/sHJZIjtMdQuvcvPS.png",
     name: "السوق",
-    accentClass: "text-[var(--souq-primary)]",
-    btnClass: "bg-[var(--souq-primary)] hover:bg-[var(--souq-primary-dark)] text-white",
+    accentClass: "text-[#b57edc]",
+    btnClass: "bg-[#b57edc] hover:bg-[#a060cc] text-white",
     navItems: [
       { href: "/souq", label: "الرئيسية" },
       { href: "/souq/services", label: "الخدمات" },
@@ -51,7 +51,7 @@ const PORTAL_CONFIG = {
     dashboardHref: "/mahfal/events",
   },
   nasaq: {
-    logo: "https://files.manuscdn.com/user_upload_by_module/session_file/116034946/hHLDikuLyAztVMhv.png",
+    logo: "https://files.manuscdn.com/user_upload_by_module/session_file/116034946/pVztIdCGOttAxkPQ.png",
     name: "نسق",
     accentClass: "text-[#5B9BD5]",
     btnClass: "bg-[#5B9BD5] hover:bg-[#4A8AC5] text-white",
