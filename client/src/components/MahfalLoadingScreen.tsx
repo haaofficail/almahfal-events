@@ -18,16 +18,6 @@ export function MahfalLoadingScreen() {
           />
         </div>
         
-        {/* Loading text */}
-        <div className="text-center space-y-3">
-          <p className="text-lg font-semibold text-[#7e001c] animate-fade-in">
-            جاري التحميل...
-          </p>
-          <p className="text-sm text-gray-500 animate-fade-in-delay">
-            محفل لتخطيط وإدارة المناسبات
-          </p>
-        </div>
-        
         {/* Loading dots */}
         <div className="flex gap-2">
           <div className="w-3 h-3 rounded-full bg-[#7e001c] animate-bounce" style={{ animationDelay: '0ms' }}></div>
