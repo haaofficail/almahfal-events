@@ -155,6 +155,7 @@ const faqs = [
 
 export default function NasaqLanding() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const [activeIndustry, setActiveIndustry] = useState<string>("flowers");
   const { toast } = useToast();
   const [formData, setFormData] = useState({
     businessName: "",
@@ -296,6 +297,650 @@ export default function NasaqLanding() {
                 </CardContent>
               </Card>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════════════════════════════════════
+          قسم "كيف يخدمك نسق؟" - Tabs للأنشطة المختلفة
+          ═══════════════════════════════════════════════════════════════════════ */}
+      <section className="py-20 px-4 bg-gradient-to-br from-white to-blue-50">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+              كيف يخدمك نسق؟
+            </h2>
+            <p className="text-gray-600 text-lg max-w-2xl mx-auto">
+              اختر نشاطك لتعرف كيف يحل نسق مشاكلك اليومية
+            </p>
+          </div>
+
+          {/* Tabs للأنشطة */}
+          <div className="mb-8">
+            <div className="flex flex-wrap justify-center gap-3">
+              {[
+                { id: "flowers", label: "🌹 محل ورد", emoji: "🌹" },
+                { id: "salon", label: "💆 صالون تجميل", emoji: "💆" },
+                { id: "hall", label: "🎊 قاعة أفراح", emoji: "🎊" },
+                { id: "chalet", label: "🏖️ شاليه", emoji: "🏖️" },
+                { id: "perfume", label: "🌸 عطور", emoji: "🌸" },
+                { id: "dress", label: "👗 فساتين", emoji: "👗" },
+                { id: "photo", label: "📸 تصوير", emoji: "📸" },
+                { id: "sweets", label: "🍰 حلويات", emoji: "🍰" },
+              ].map((tab) => (
+                <button
+                  key={tab.id}
+                  onClick={() => setActiveIndustry(tab.id)}
+                  className={cn(
+                    "px-6 py-3 rounded-xl font-medium transition-all duration-300",
+                    "hover:scale-105 hover:shadow-lg",
+                    activeIndustry === tab.id
+                      ? "bg-gradient-to-r from-[#5B9BD5] to-blue-600 text-white shadow-xl"
+                      : "bg-white text-gray-700 border-2 border-gray-200 hover:border-[#5B9BD5]"
+                  )}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* محتوى كل نشاط */}
+          <div className="bg-white rounded-2xl shadow-2xl p-8 md:p-12 border border-gray-100">
+            {activeIndustry === "flowers" && (
+              <div className="space-y-8">
+                <div className="flex items-center gap-4 mb-6">
+                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-pink-500 to-rose-600 flex items-center justify-center text-3xl">
+                    🌹
+                  </div>
+                  <div>
+                    <h3 className="text-2xl font-bold text-gray-900">محل ورد وهدايا</h3>
+                    <p className="text-gray-600">كيف يخدمك نسق في إدارة طلبات الورد والهدايا</p>
+                  </div>
+                </div>
+
+                <div className="grid md:grid-cols-2 gap-6">
+                  {/* المشاكل */}
+                  <div className="bg-red-50 rounded-xl p-6 border border-red-100">
+                    <h4 className="text-lg font-bold text-red-900 mb-4 flex items-center gap-2">
+                      <X className="w-5 h-5" /> المشاكل التي تواجهك
+                    </h4>
+                    <ul className="space-y-3 text-red-800">
+                      <li className="flex items-start gap-2">
+                        <span className="text-red-500 mt-1">•</span>
+                        <span>طلبات كثيرة عبر الهاتف ونسيان التفاصيل</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-red-500 mt-1">•</span>
+                        <span>صعوبة تتبع الطلبات والتسليمات</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-red-500 mt-1">•</span>
+                        <span>تضارب في مواعيد التوصيل</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-red-500 mt-1">•</span>
+                        <span>حسابات يدوية معقدة للفواتير</span>
+                      </li>
+                    </ul>
+                  </div>
+
+                  {/* الحلول */}
+                  <div className="bg-green-50 rounded-xl p-6 border border-green-100">
+                    <h4 className="text-lg font-bold text-green-900 mb-4 flex items-center gap-2">
+                      <Check className="w-5 h-5" /> كيف يحلها نسق
+                    </h4>
+                    <ul className="space-y-3 text-green-800">
+                      <li className="flex items-start gap-2">
+                        <span className="text-green-500 mt-1">✓</span>
+                        <span>نظام حجز إلكتروني يحفظ كل التفاصيل</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-green-500 mt-1">✓</span>
+                        <span>تتبع حالة كل طلب (قيد التحضير، جاهز، تم التوصيل)</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-green-500 mt-1">✓</span>
+                        <span>تقويم ذكي لجدولة التوصيلات بدون تضارب</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-green-500 mt-1">✓</span>
+                        <span>فواتير تلقائية مع حساب الضريبة</span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+
+                {/* مثال عملي */}
+                <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-6 border border-blue-200">
+                  <h4 className="text-lg font-bold text-blue-900 mb-3 flex items-center gap-2">
+                    <Lightbulb className="w-5 h-5" /> مثال عملي
+                  </h4>
+                  <p className="text-blue-800 leading-relaxed">
+                    <strong>محل ورد الياسمين</strong> كان يستقبل 50+ طلب يومياً عبر الهاتف، مما يسبب نسيان التفاصيل وتأخير التوصيل. 
+                    بعد استخدام نسق، أصبح العملاء يحجزون مباشرة عبر الموقع مع اختيار موعد التوصيل، وزادت الطلبات 35% في شهرين!
+                  </p>
+                </div>
+              </div>
+            )}
+
+            {activeIndustry === "salon" && (
+              <div className="space-y-8">
+                <div className="flex items-center gap-4 mb-6">
+                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-purple-500 to-pink-600 flex items-center justify-center text-3xl">
+                    💆
+                  </div>
+                  <div>
+                    <h3 className="text-2xl font-bold text-gray-900">صالون تجميل / مساج</h3>
+                    <p className="text-gray-600">كيف يخدمك نسق في إدارة المواعيد والعملاء</p>
+                  </div>
+                </div>
+
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="bg-red-50 rounded-xl p-6 border border-red-100">
+                    <h4 className="text-lg font-bold text-red-900 mb-4 flex items-center gap-2">
+                      <X className="w-5 h-5" /> المشاكل التي تواجهك
+                    </h4>
+                    <ul className="space-y-3 text-red-800">
+                      <li className="flex items-start gap-2">
+                        <span className="text-red-500 mt-1">•</span>
+                        <span>تضارب المواعيد وازدحام غير متوقع</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-red-500 mt-1">•</span>
+                        <span>عدم حضور العملاء بدون إشعار مسبق</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-red-500 mt-1">•</span>
+                        <span>صعوبة تتبع تفضيلات كل عميلة</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-red-500 mt-1">•</span>
+                        <span>إدارة يدوية لمواعيد عدة موظفات</span>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div className="bg-green-50 rounded-xl p-6 border border-green-100">
+                    <h4 className="text-lg font-bold text-green-900 mb-4 flex items-center gap-2">
+                      <Check className="w-5 h-5" /> كيف يحلها نسق
+                    </h4>
+                    <ul className="space-y-3 text-green-800">
+                      <li className="flex items-start gap-2">
+                        <span className="text-green-500 mt-1">✓</span>
+                        <span>تقويم ذكي يمنع التضارب تلقائياً</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-green-500 mt-1">✓</span>
+                        <span>تذكير تلقائي للعميلات عبر WhatsApp</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-green-500 mt-1">✓</span>
+                        <span>ملف شامل لكل عميلة (الخدمات السابقة، التفضيلات)</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-green-500 mt-1">✓</span>
+                        <span>جدولة متعددة لكل موظفة بشكل منفصل</span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-6 border border-blue-200">
+                  <h4 className="text-lg font-bold text-blue-900 mb-3 flex items-center gap-2">
+                    <Lightbulb className="w-5 h-5" /> مثال عملي
+                  </h4>
+                  <p className="text-blue-800 leading-relaxed">
+                    <strong>صالون الأناقة</strong> كان يعاني من 30% نسبة عدم حضور بدون إلغاء. 
+                    بعد استخدام نسق والتذكير التلقائي عبر WhatsApp، انخفضت النسبة إلى 5% فقط، وزادت الإيرادات 25%!
+                  </p>
+                </div>
+              </div>
+            )}
+
+            {activeIndustry === "hall" && (
+              <div className="space-y-8">
+                <div className="flex items-center gap-4 mb-6">
+                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-3xl">
+                    🎊
+                  </div>
+                  <div>
+                    <h3 className="text-2xl font-bold text-gray-900">قاعة أفراح ومناسبات</h3>
+                    <p className="text-gray-600">كيف يخدمك نسق في إدارة الحجوزات والمدفوعات</p>
+                  </div>
+                </div>
+
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="bg-red-50 rounded-xl p-6 border border-red-100">
+                    <h4 className="text-lg font-bold text-red-900 mb-4 flex items-center gap-2">
+                      <X className="w-5 h-5" /> المشاكل التي تواجهك
+                    </h4>
+                    <ul className="space-y-3 text-red-800">
+                      <li className="flex items-start gap-2">
+                        <span className="text-red-500 mt-1">•</span>
+                        <span>حجوزات متضاربة في نفس التاريخ</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-red-500 mt-1">•</span>
+                        <span>صعوبة تتبع المدفوعات والمبالغ المتبقية</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-red-500 mt-1">•</span>
+                        <span>عقود ورقية معقدة وسهلة الضياع</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-red-500 mt-1">•</span>
+                        <span>اتصالات متكررة للتأكيد والمتابعة</span>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div className="bg-green-50 rounded-xl p-6 border border-green-100">
+                    <h4 className="text-lg font-bold text-green-900 mb-4 flex items-center gap-2">
+                      <Check className="w-5 h-5" /> كيف يحلها نسق
+                    </h4>
+                    <ul className="space-y-3 text-green-800">
+                      <li className="flex items-start gap-2">
+                        <span className="text-green-500 mt-1">✓</span>
+                        <span>تقويم يمنع الحجز المزدوج تلقائياً</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-green-500 mt-1">✓</span>
+                        <span>نظام دفع آمن مع تتبع المبالغ المدفوعة</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-green-500 mt-1">✓</span>
+                        <span>عقود إلكترونية محفوظة في السحابة</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-green-500 mt-1">✓</span>
+                        <span>تذكير تلقائي للعملاء قبل الموعد</span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-6 border border-blue-200">
+                  <h4 className="text-lg font-bold text-blue-900 mb-3 flex items-center gap-2">
+                    <Lightbulb className="w-5 h-5" /> مثال عملي
+                  </h4>
+                  <p className="text-blue-800 leading-relaxed">
+                    <strong>قاعة الماسة</strong> كانت تواجه 3-4 حالات حجز مزدوج شهرياً مما يسبب إحراج وخسائر. 
+                    بعد استخدام نسق، أصبح التقويم يمنع أي تضارب، وزادت ثقة العملاء والحجوزات 40%!
+                  </p>
+                </div>
+              </div>
+            )}
+
+            {activeIndustry === "chalet" && (
+              <div className="space-y-8">
+                <div className="flex items-center gap-4 mb-6">
+                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-teal-500 to-cyan-600 flex items-center justify-center text-3xl">
+                    🏖️
+                  </div>
+                  <div>
+                    <h3 className="text-2xl font-bold text-gray-900">شاليه / استراحة</h3>
+                    <p className="text-gray-600">كيف يخدمك نسق في إدارة الحجوزات الموسمية</p>
+                  </div>
+                </div>
+
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="bg-red-50 rounded-xl p-6 border border-red-100">
+                    <h4 className="text-lg font-bold text-red-900 mb-4 flex items-center gap-2">
+                      <X className="w-5 h-5" /> المشاكل التي تواجهك
+                    </h4>
+                    <ul className="space-y-3 text-red-800">
+                      <li className="flex items-start gap-2">
+                        <span className="text-red-500 mt-1">•</span>
+                        <span>حجوزات متداخلة في المواسم</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-red-500 mt-1">•</span>
+                        <span>صعوبة إدارة الأسعار حسب الموسم</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-red-500 mt-1">•</span>
+                        <span>تأخر في استلام المدفوعات</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-red-500 mt-1">•</span>
+                        <span>عدم معرفة الأيام الشاغرة بسرعة</span>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div className="bg-green-50 rounded-xl p-6 border border-green-100">
+                    <h4 className="text-lg font-bold text-green-900 mb-4 flex items-center gap-2">
+                      <Check className="w-5 h-5" /> كيف يحلها نسق
+                    </h4>
+                    <ul className="space-y-3 text-green-800">
+                      <li className="flex items-start gap-2">
+                        <span className="text-green-500 mt-1">✓</span>
+                        <span>تقويم سنوي يمنع التداخل</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-green-500 mt-1">✓</span>
+                        <span>تسعير ديناميكي حسب الموسم والعطلات</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-green-500 mt-1">✓</span>
+                        <span>دفع فوري عبر بوابات الدفع الإلكترونية</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-green-500 mt-1">✓</span>
+                        <span>عرض الأيام المتاحة مباشرة للعملاء</span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-6 border border-blue-200">
+                  <h4 className="text-lg font-bold text-blue-900 mb-3 flex items-center gap-2">
+                    <Lightbulb className="w-5 h-5" /> مثال عملي
+                  </h4>
+                  <p className="text-blue-800 leading-relaxed">
+                    <strong>شاليهات الواحة</strong> كانت تخسر 20% من الحجوزات بسبب عدم معرفة العملاء بالأيام المتاحة. 
+                    بعد استخدام نسق، أصبح التقويم متاحاً مباشرة، وزادت الحجوزات 50% في موسم الصيف!
+                  </p>
+                </div>
+              </div>
+            )}
+
+            {activeIndustry === "perfume" && (
+              <div className="space-y-8">
+                <div className="flex items-center gap-4 mb-6">
+                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-violet-500 to-purple-600 flex items-center justify-center text-3xl">
+                    🌸
+                  </div>
+                  <div>
+                    <h3 className="text-2xl font-bold text-gray-900">عطور ومستحضرات</h3>
+                    <p className="text-gray-600">كيف يخدمك نسق في إدارة المبيعات والمخزون</p>
+                  </div>
+                </div>
+
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="bg-red-50 rounded-xl p-6 border border-red-100">
+                    <h4 className="text-lg font-bold text-red-900 mb-4 flex items-center gap-2">
+                      <X className="w-5 h-5" /> المشاكل التي تواجهك
+                    </h4>
+                    <ul className="space-y-3 text-red-800">
+                      <li className="flex items-start gap-2">
+                        <span className="text-red-500 mt-1">•</span>
+                        <span>صعوبة تتبع المخزون والكميات</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-red-500 mt-1">•</span>
+                        <span>طلبات عبر الهاتف وإنستغرام بدون تنظيم</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-red-500 mt-1">•</span>
+                        <span>فواتير يدوية معقدة</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-red-500 mt-1">•</span>
+                        <span>عدم معرفة المنتجات الأكثر مبيعاً</span>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div className="bg-green-50 rounded-xl p-6 border border-green-100">
+                    <h4 className="text-lg font-bold text-green-900 mb-4 flex items-center gap-2">
+                      <Check className="w-5 h-5" /> كيف يحلها نسق
+                    </h4>
+                    <ul className="space-y-3 text-green-800">
+                      <li className="flex items-start gap-2">
+                        <span className="text-green-500 mt-1">✓</span>
+                        <span>نظام مخزون ذكي مع تنبيهات عند النقص</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-green-500 mt-1">✓</span>
+                        <span>متجر إلكتروني متكامل للطلبات المباشرة</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-green-500 mt-1">✓</span>
+                        <span>فواتير إلكترونية تلقائية مع الضريبة</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-green-500 mt-1">✓</span>
+                        <span>تقارير مبيعات تفصيلية لكل منتج</span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-6 border border-blue-200">
+                  <h4 className="text-lg font-bold text-blue-900 mb-3 flex items-center gap-2">
+                    <Lightbulb className="w-5 h-5" /> مثال عملي
+                  </h4>
+                  <p className="text-blue-800 leading-relaxed">
+                    <strong>عطور الفخامة</strong> كانت تفقد 15% من المبيعات بسبب نفاذ المنتجات الشهيرة دون علم مسبق. 
+                    بعد استخدام نسق وتفعيل التنبيهات، أصبح المخزون منظماً وزادت المبيعات 30%!
+                  </p>
+                </div>
+              </div>
+            )}
+
+            {activeIndustry === "dress" && (
+              <div className="space-y-8">
+                <div className="flex items-center gap-4 mb-6">
+                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-rose-500 to-pink-600 flex items-center justify-center text-3xl">
+                    👗
+                  </div>
+                  <div>
+                    <h3 className="text-2xl font-bold text-gray-900">فساتين سهرة / تأجير</h3>
+                    <p className="text-gray-600">كيف يخدمك نسق في إدارة التأجير والحجوزات</p>
+                  </div>
+                </div>
+
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="bg-red-50 rounded-xl p-6 border border-red-100">
+                    <h4 className="text-lg font-bold text-red-900 mb-4 flex items-center gap-2">
+                      <X className="w-5 h-5" /> المشاكل التي تواجهك
+                    </h4>
+                    <ul className="space-y-3 text-red-800">
+                      <li className="flex items-start gap-2">
+                        <span className="text-red-500 mt-1">•</span>
+                        <span>حجز نفس الفستان لأكثر من عميلة</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-red-500 mt-1">•</span>
+                        <span>صعوبة تتبع الفساتين المؤجرة والمرتجعة</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-red-500 mt-1">•</span>
+                        <span>تأخر في استلام المبالغ والتأمينات</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-red-500 mt-1">•</span>
+                        <span>عدم معرفة الفساتين المتاحة بسرعة</span>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div className="bg-green-50 rounded-xl p-6 border border-green-100">
+                    <h4 className="text-lg font-bold text-green-900 mb-4 flex items-center gap-2">
+                      <Check className="w-5 h-5" /> كيف يحلها نسق
+                    </h4>
+                    <ul className="space-y-3 text-green-800">
+                      <li className="flex items-start gap-2">
+                        <span className="text-green-500 mt-1">✓</span>
+                        <span>تقويم لكل فستان يمنع الحجز المزدوج</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-green-500 mt-1">✓</span>
+                        <span>نظام تتبع شامل (مؤجر، مرتجع، قيد التنظيف)</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-green-500 mt-1">✓</span>
+                        <span>دفع فوري مع احتساب التأمين تلقائياً</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-green-500 mt-1">✓</span>
+                        <span>معرض صور للفساتين المتاحة مع الحجز المباشر</span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-6 border border-blue-200">
+                  <h4 className="text-lg font-bold text-blue-900 mb-3 flex items-center gap-2">
+                    <Lightbulb className="w-5 h-5" /> مثال عملي
+                  </h4>
+                  <p className="text-blue-800 leading-relaxed">
+                    <strong>فساتين الأميرات</strong> كانت تواجه 5-6 حالات حجز مزدوج شهرياً مما يسبب إحراج. 
+                    بعد استخدام نسق، أصبح كل فستان له تقويم خاص، وانخفضت المشاكل إلى صفر!
+                  </p>
+                </div>
+              </div>
+            )}
+
+            {activeIndustry === "photo" && (
+              <div className="space-y-8">
+                <div className="flex items-center gap-4 mb-6">
+                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-500 to-blue-600 flex items-center justify-center text-3xl">
+                    📸
+                  </div>
+                  <div>
+                    <h3 className="text-2xl font-bold text-gray-900">استوديو تصوير</h3>
+                    <p className="text-gray-600">كيف يخدمك نسق في إدارة الجلسات والمواعيد</p>
+                  </div>
+                </div>
+
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="bg-red-50 rounded-xl p-6 border border-red-100">
+                    <h4 className="text-lg font-bold text-red-900 mb-4 flex items-center gap-2">
+                      <X className="w-5 h-5" /> المشاكل التي تواجهك
+                    </h4>
+                    <ul className="space-y-3 text-red-800">
+                      <li className="flex items-start gap-2">
+                        <span className="text-red-500 mt-1">•</span>
+                        <span>تضارب مواعيد الجلسات</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-red-500 mt-1">•</span>
+                        <span>صعوبة تتبع الباقات والخدمات المقدمة</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-red-500 mt-1">•</span>
+                        <span>تأخر في تسليم الصور والألبومات</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-red-500 mt-1">•</span>
+                        <span>عدم حضور العملاء بدون إشعار</span>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div className="bg-green-50 rounded-xl p-6 border border-green-100">
+                    <h4 className="text-lg font-bold text-green-900 mb-4 flex items-center gap-2">
+                      <Check className="w-5 h-5" /> كيف يحلها نسق
+                    </h4>
+                    <ul className="space-y-3 text-green-800">
+                      <li className="flex items-start gap-2">
+                        <span className="text-green-500 mt-1">✓</span>
+                        <span>تقويم ذكي يمنع التضارب تلقائياً</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-green-500 mt-1">✓</span>
+                        <span>نظام باقات متكامل مع تتبع الخدمات</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-green-500 mt-1">✓</span>
+                        <span>تذكير تلقائي بمواعيد التسليم</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-green-500 mt-1">✓</span>
+                        <span>تذكير WhatsApp قبل الموعد بـ 24 ساعة</span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-6 border border-blue-200">
+                  <h4 className="text-lg font-bold text-blue-900 mb-3 flex items-center gap-2">
+                    <Lightbulb className="w-5 h-5" /> مثال عملي
+                  </h4>
+                  <p className="text-blue-800 leading-relaxed">
+                    <strong>استوديو النور</strong> كان يعاني من 25% نسبة عدم حضور. 
+                    بعد استخدام نسق والتذكير التلقائي، انخفضت النسبة إلى 8%، وزادت الجلسات الشهرية 35%!
+                  </p>
+                </div>
+              </div>
+            )}
+
+            {activeIndustry === "sweets" && (
+              <div className="space-y-8">
+                <div className="flex items-center gap-4 mb-6">
+                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center text-3xl">
+                    🍰
+                  </div>
+                  <div>
+                    <h3 className="text-2xl font-bold text-gray-900">حلويات وكيك</h3>
+                    <p className="text-gray-600">كيف يخدمك نسق في إدارة الطلبات والتوصيل</p>
+                  </div>
+                </div>
+
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="bg-red-50 rounded-xl p-6 border border-red-100">
+                    <h4 className="text-lg font-bold text-red-900 mb-4 flex items-center gap-2">
+                      <X className="w-5 h-5" /> المشاكل التي تواجهك
+                    </h4>
+                    <ul className="space-y-3 text-red-800">
+                      <li className="flex items-start gap-2">
+                        <span className="text-red-500 mt-1">•</span>
+                        <span>طلبات كثيرة عبر الهاتف ونسيان التفاصيل</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-red-500 mt-1">•</span>
+                        <span>صعوبة تتبع الطلبات الخاصة (تصاميم مخصصة)</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-red-500 mt-1">•</span>
+                        <span>تضارب في مواعيد التسليم</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-red-500 mt-1">•</span>
+                        <span>حسابات يدوية معقدة للفواتير</span>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div className="bg-green-50 rounded-xl p-6 border border-green-100">
+                    <h4 className="text-lg font-bold text-green-900 mb-4 flex items-center gap-2">
+                      <Check className="w-5 h-5" /> كيف يحلها نسق
+                    </h4>
+                    <ul className="space-y-3 text-green-800">
+                      <li className="flex items-start gap-2">
+                        <span className="text-green-500 mt-1">✓</span>
+                        <span>نظام حجز إلكتروني يحفظ كل التفاصيل والصور</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-green-500 mt-1">✓</span>
+                        <span>تتبع حالة كل طلب (قيد التحضير، جاهز، تم التسليم)</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-green-500 mt-1">✓</span>
+                        <span>تقويم ذكي لجدولة التسليمات بدون تضارب</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-green-500 mt-1">✓</span>
+                        <span>فواتير تلقائية مع حساب الضريبة</span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-6 border border-blue-200">
+                  <h4 className="text-lg font-bold text-blue-900 mb-3 flex items-center gap-2">
+                    <Lightbulb className="w-5 h-5" /> مثال عملي
+                  </h4>
+                  <p className="text-blue-800 leading-relaxed">
+                    <strong>حلويات السعادة</strong> كانت تستقبل 40+ طلب يومياً عبر الهاتف، مما يسبب نسيان التفاصيل. 
+                    بعد استخدام نسق، أصبح العملاء يحجزون مباشرة مع رفع صور التصميم، وزادت الطلبات 45%!
+                  </p>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </section>
