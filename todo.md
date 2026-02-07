@@ -3377,3 +3377,20 @@
 - [x] إصلاح خطأ useNavigate في NasaqLogin.tsx (استخدام useLocation بدلاً منه) ✅
 - [x] اختبار صفحة تسجيل دخول نسق /nasaq/auth/login ✅
 - [x] التأكد من عمل النظام الكامل بدون أخطاء ✅
+
+
+## 🔐 إضافة بوابة تسجيل دخول مستقلة للسوق (07 فبراير - عاجل)
+- [ ] إنشاء صفحة تسجيل دخول السوق `/souq/auth/login`:
+  - [ ] تصميم فاخر بنفسجي (#7C3AED)
+  - [ ] نموذج تسجيل دخول (بريد + كلمة مرور)
+  - [ ] نموذج إنشاء حساب
+  - [ ] شعار السوق
+  - [ ] رابط العودة للصفحة الرئيسية
+- [ ] إضافة Backend APIs للسوق:
+  - [ ] إنشاء `souqAuthRouter` في `server/routers-souq-auth.ts`
+  - [ ] API: `souq.auth.register`
+  - [ ] API: `souq.auth.login`
+  - [ ] ربط `souqAuthRouter` بـ `appRouter`
+- [ ] إضافة المسار `/souq/auth/login` في App.tsx
+- [ ] اختبار التسجيل والدخول
+- [ ] حفظ checkpoint

@@ -83,6 +83,7 @@ import { serviceOffersRouter } from "./routers-service-offers";
 import { marketplaceFacilitiesRouter } from "./routers-marketplace-facilities";
 import { themeRouter } from "./routers-theme";
 import { nasaqAuthRouter } from "./routers-nasaq-auth";
+import { souqAuthRouter } from "./routers-souq-auth";
 
 // Admin procedure - يتحقق من أن المستخدم مسؤول
 const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
@@ -109,6 +110,16 @@ export const appRouter = router({
   
   // نظام المصادقة البسيط (Email/Password بدون OTP)
   authSimple: authSimpleRouter,
+  
+  // نظام المصادقة لنسق (Nasaq Auth)
+  nasaq: router({
+    auth: nasaqAuthRouter,
+  }),
+  
+  // نظام المصادقة للسوق (Souq Auth)
+  souq: router({
+    auth: souqAuthRouter,
+  }),
   
   // إدارة الباقات (Plans CRUD)
   plans: plansRouter,
@@ -142,11 +153,6 @@ export const appRouter = router({
   
   // بوابة دخول محفل الخاصة
   mahfalAuth: mahfalAuthRouter,
-  
-  // بوابة تسجيل نسق المستقلة
-  nasaq: router({
-    auth: nasaqAuthRouter,
-  }),
   
   // نظام Magic Link للتسجيل الموحد
   magicLink: magicLinkRouter,
