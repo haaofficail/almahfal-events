@@ -69,17 +69,21 @@ export default function VendorsInfo() {
   return (
     <div className="min-h-screen bg-white">
       {/* Navigation */}
-      <nav className="bg-white border-b border-gray-200 sticky top-0 z-50">
+      <nav className="bg-white/95 backdrop-blur-sm border-b border-gray-200 sticky top-0 z-50">
         <div className="container mx-auto px-4">
           <div className="flex items-center justify-between h-16">
-            <Link href="/">
-              <span className="text-2xl font-bold text-[#5B9BD5]">نسق</span>
-            </Link>
-            <div className="hidden md:flex items-center gap-8">
-              <Link href="/"><span className="text-gray-600 hover:text-[#5B9BD5] transition-colors">الرئيسية</span></Link>
-              <Link href="/vendors-info"><span className="text-gray-600 hover:text-[#5B9BD5] transition-colors">انضم كمورد</span></Link>
-              <Link href="/nasaq"><Button variant="ghost" className="text-gray-600">تسجيل الدخول</Button></Link>
-              <Link href="/nasaq"><Button className="bg-[#5B9BD5] hover:bg-[#4A8BC4] text-white">ابدأ مجاناً</Button></Link>
+            <div className="flex items-center gap-8">
+              <Link href="/">
+                <span className="text-2xl font-bold text-[#5B9BD5]">نسق</span>
+              </Link>
+              <div className="hidden md:flex items-center gap-6">
+                <Link href="/"><span className="text-gray-700 hover:text-[#5B9BD5] transition-colors text-sm">الرئيسية</span></Link>
+                <Link href="/vendors-info"><span className="text-gray-700 hover:text-[#5B9BD5] transition-colors text-sm">انضم كمورد</span></Link>
+                <Link href="/nasaq"><span className="text-gray-700 hover:text-[#5B9BD5] transition-colors text-sm">تسجيل الدخول</span></Link>
+              </div>
+            </div>
+            <div className="flex items-center gap-3">
+              <Link href="/nasaq"><Button className="bg-[#5B9BD5] hover:bg-[#4A8BC4] text-white text-sm px-6">ابدأ مجاناً</Button></Link>
             </div>
           </div>
         </div>
