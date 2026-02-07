@@ -146,6 +146,12 @@ export const services = mysqlTable("services", {
   isPinned: boolean("isPinned").default(false), // مثبت من الأدمن
   pinnedAt: timestamp("pinnedAt"), // تاريخ التثبيت
   pinnedBy: int("pinnedBy"), // الأدمن الذي ثبت الخدمة
+  // إعدادات الحجز الذكي
+  allowDailyBooking: boolean("allowDailyBooking").default(true).notNull(), // السماح بالحجز اليومي
+  allowHourlyBooking: boolean("allowHourlyBooking").default(false).notNull(), // السماح بالحجز بالساعات
+  allowMultipleDays: boolean("allowMultipleDays").default(true).notNull(), // السماح بالحجز لعدة أيام
+  minHours: int("minHours").default(2), // الحد الأدنى للساعات (إذا كان hourly مفعل)
+  bookingExamples: text("bookingExamples"), // أمثلة جاهزة مخصصة (JSON)
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
 });

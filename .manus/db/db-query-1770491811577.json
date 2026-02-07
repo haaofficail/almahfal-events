@@ -1,0 +1,9 @@
+{
+  "query": "ALTER TABLE services \nADD COLUMN allowDailyBooking BOOLEAN NOT NULL DEFAULT TRUE COMMENT 'السماح بالحجز اليومي',\nADD COLUMN allowHourlyBooking BOOLEAN NOT NULL DEFAULT FALSE COMMENT 'السماح بالحجز بالساعات',\nADD COLUMN allowMultipleDays BOOLEAN NOT NULL DEFAULT TRUE COMMENT 'السماح بالحجز لعدة أيام',\nADD COLUMN minHours INT DEFAULT 2 COMMENT 'الحد الأدنى للساعات',\nADD COLUMN bookingExamples TEXT COMMENT 'أمثلة جاهزة مخصصة (JSON)';",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute ALTER TABLE services \nADD COLUMN allowDailyBooking BOOLEAN NOT NULL DEFAULT TRUE COMMENT 'السماح بالحجز اليومي',\nADD COLUMN allowHourlyBooking BOOLEAN NOT NULL DEFAULT FALSE COMMENT 'السماح بالحجز بالساعات',\nADD COLUMN allowMultipleDays BOOLEAN NOT NULL DEFAULT TRUE COMMENT 'السماح بالحجز لعدة أيام',\nADD COLUMN minHours INT DEFAULT 2 COMMENT 'الحد الأدنى للساعات',\nADD COLUMN bookingExamples TEXT COMMENT 'أمثلة جاهزة مخصصة (JSON)';",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 4184
+}

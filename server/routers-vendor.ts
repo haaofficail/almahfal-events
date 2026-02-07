@@ -843,70 +843,150 @@ export const vendorRouter = router({
       return booking;
     }),
 
-  updateBookingStatus: protectedProcedure
-    .input(z.object({ id: z.number(), status: z.enum(["pending", "confirmed", "cancelled", "completed"]) }))
+  // إعدادات الحجز الذكي
+  updateBookingSettings: protectedProcedure
+    .input(z.object({
+      serviceId: z.number(),
+      allowDailyBooking: z.boolean().optional(),
+      allowHourlyBooking: z.boolean().optional(),
+      allowMultipleDays: z.boolean().optional(),
+      minHours: z.number().optional(),
+    }))
     .mutation(async ({ ctx, input }) => {
-      const db = await getDb();
-      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
-
-      await db.update(bookings).set({ status: input.status, updatedAt: new Date() }).where(eq(bookings.id, input.id));
-      return { success: true };
-    }),
-
-  getBookingsForCalendar: protectedProcedure
-    .input(z.object({ startDate: z.number(), endDate: z.number(), serviceId: z.number().optional() }))
-    .query(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
 
       const [facility] = await db.select().from(facilities).where(eq(facilities.ownerId, ctx.user.id)).limit(1);
-      if (!facility) return [];
+      if (!facility) throw new TRPCError({ code: "NOT_FOUND", message: "لم يتم العثور على المنشأة" });
 
-      let query = db.select({
-        id: bookings.id,
-        startDate: bookings.startDate,
-        endDate: bookings.endDate,
-        status: bookings.status,
-        serviceName: services.title,
-        customerName: users.name,
-      }).from(bookings)
-        .leftJoin(services, eq(bookings.serviceId, services.id))
-        .leftJoin(users, eq(bookings.userId, users.id))
-        .where(and(
-          eq(services.facilityId, facility.id),
-          gte(bookings.startDate, input.startDate),
-          lte(bookings.endDate, input.endDate)
-        ));
+      const [service] = await db.select().from(services).where(and(eq(services.id, input.serviceId), eq(services.facilityId, facility.id))).limit(1);
+      if (!service) throw new TRPCError({ code: "NOT_FOUND", message: "الخدمة غير موجودة" });
 
-      if (input.serviceId) {
-        query = query.where(eq(bookings.serviceId, input.serviceId));
-      }
+      const updateData: any = { updatedAt: new Date() };
+      if (input.allowDailyBooking !== undefined) updateData.allowDailyBooking = input.allowDailyBooking;
+      if (input.allowHourlyBooking !== undefined) updateData.allowHourlyBooking = input.allowHourlyBooking;
+      if (input.allowMultipleDays !== undefined) updateData.allowMultipleDays = input.allowMultipleDays;
+      if (input.minHours !== undefined) updateData.minHours = input.minHours;
 
-      return await query;
+      await db.update(services).set(updateData).where(eq(services.id, input.serviceId));
+      return { success: true };
     }),
 
-  rescheduleBooking: protectedProcedure
-    .input(z.object({ id: z.number(), startDate: z.number(), endDate: z.number() }))
+  addBookingExample: protectedProcedure
+    .input(z.object({
+      serviceId: z.number(),
+      title: z.string(),
+      description: z.string().optional(),
+      durationType: z.enum(["daily", "hourly", "multiple_days"]),
+      duration: z.number(), // عدد الأيام أو الساعات
+      price: z.number(),
+    }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
 
-      const [booking] = await db.select().from(bookings).where(eq(bookings.id, input.id)).limit(1);
-      if (!booking) throw new TRPCError({ code: "NOT_FOUND", message: "الحجز غير موجود" });
+      const [facility] = await db.select().from(facilities).where(eq(facilities.ownerId, ctx.user.id)).limit(1);
+      if (!facility) throw new TRPCError({ code: "NOT_FOUND", message: "لم يتم العثور على المنشأة" });
 
-      const [service] = await db.select().from(services).where(eq(services.id, booking.serviceId)).limit(1);
+      const [service] = await db.select().from(services).where(and(eq(services.id, input.serviceId), eq(services.facilityId, facility.id))).limit(1);
       if (!service) throw new TRPCError({ code: "NOT_FOUND", message: "الخدمة غير موجودة" });
 
-      const days = Math.ceil((input.endDate - input.startDate) / (1000 * 60 * 60 * 24));
-      const newTotalPrice = service.pricePerDay * days;
+      // جلب الأمثلة الحالية
+      let examples = [];
+      if (service.bookingExamples) {
+        try {
+          examples = JSON.parse(service.bookingExamples);
+        } catch (e) {
+          examples = [];
+        }
+      }
 
-      await db.update(bookings).set({
-        startDate: input.startDate,
-        endDate: input.endDate,
-        totalPrice: newTotalPrice,
+      // إضافة مثال جديد
+      const newExample = {
+        id: Date.now().toString(),
+        title: input.title,
+        description: input.description,
+        durationType: input.durationType,
+        duration: input.duration,
+        price: input.price,
+      };
+      examples.push(newExample);
+
+      await db.update(services).set({
+        bookingExamples: JSON.stringify(examples),
         updatedAt: new Date(),
-      }).where(eq(bookings.id, input.id));
+      }).where(eq(services.id, input.serviceId));
 
-      return { success: true, newTotalPrice };
+      return { success: true, example: newExample };
+    }),
+
+  deleteBookingExample: protectedProcedure
+    .input(z.object({
+      serviceId: z.number(),
+      exampleId: z.string(),
+    }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
+
+      const [facility] = await db.select().from(facilities).where(eq(facilities.ownerId, ctx.user.id)).limit(1);
+      if (!facility) throw new TRPCError({ code: "NOT_FOUND", message: "لم يتم العثور على المنشأة" });
+
+      const [service] = await db.select().from(services).where(and(eq(services.id, input.serviceId), eq(services.facilityId, facility.id))).limit(1);
+      if (!service) throw new TRPCError({ code: "NOT_FOUND", message: "الخدمة غير موجودة" });
+
+      // جلب الأمثلة الحالية
+      let examples = [];
+      if (service.bookingExamples) {
+        try {
+          examples = JSON.parse(service.bookingExamples);
+        } catch (e) {
+          examples = [];
+        }
+      }
+
+      // حذف المثال
+      examples = examples.filter((ex: any) => ex.id !== input.exampleId);
+
+      await db.update(services).set({
+        bookingExamples: JSON.stringify(examples),
+        updatedAt: new Date(),
+      }).where(eq(services.id, input.serviceId));
+
+      return { success: true };
+    }),
+
+  getBookingSettings: protectedProcedure
+    .input(z.object({ serviceId: z.number() }))
+    .query(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
+
+      const [service] = await db.select({
+        allowDailyBooking: services.allowDailyBooking,
+        allowHourlyBooking: services.allowHourlyBooking,
+        allowMultipleDays: services.allowMultipleDays,
+        minHours: services.minHours,
+        bookingExamples: services.bookingExamples,
+      }).from(services).where(eq(services.id, input.serviceId)).limit(1);
+
+      if (!service) throw new TRPCError({ code: "NOT_FOUND", message: "الخدمة غير موجودة" });
+
+      let examples = [];
+      if (service.bookingExamples) {
+        try {
+          examples = JSON.parse(service.bookingExamples);
+        } catch (e) {
+          examples = [];
+        }
+      }
+
+      return {
+        allowDailyBooking: service.allowDailyBooking,
+        allowHourlyBooking: service.allowHourlyBooking,
+        allowMultipleDays: service.allowMultipleDays,
+        minHours: service.minHours,
+        examples,
+      };
     }),
 });

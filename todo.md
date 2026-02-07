@@ -3935,3 +3935,69 @@
 - [x] Loading states وerror handling
 - [x] Toast notifications للعمليات
 
+
+---
+
+## 🚀 **نظام الحجز الذكي المتكامل** (قيد التطوير)
+
+### قاعدة البيانات
+- [ ] إضافة حقول إعدادات الحجز في جدول services:
+  - [ ] allowDailyBooking (boolean) - السماح بالحجز اليومي
+  - [ ] allowHourlyBooking (boolean) - السماح بالحجز بالساعات
+  - [ ] allowMultipleDays (boolean) - السماح بالحجز لعدة أيام
+  - [ ] minHours (integer) - الحد الأدنى للساعات
+  - [ ] bookingExamples (json) - أمثلة جاهزة مخصصة
+
+### Backend (نسق)
+- [ ] إضافة procedures لإعدادات الحجز:
+  - [ ] updateBookingSettings - تحديث إعدادات الحجز للخدمة
+  - [ ] addBookingExample - إضافة مثال جاهز
+  - [ ] deleteBookingExample - حذف مثال جاهز
+  - [ ] getBookingSettings - جلب إعدادات الحجز
+
+### Frontend (نسق)
+- [ ] صفحة إعدادات الحجز في NasaqServiceForm:
+  - [ ] قسم "إعدادات الحجز" مع checkboxes
+  - [ ] حقل "الحد الأدنى للساعات" (إذا كان hourly مفعل)
+  - [ ] قسم "الأمثلة الجاهزة" مع إضافة/حذف
+  - [ ] معاينة فورية للإعدادات
+
+### Frontend (محفل/سوق)
+- [ ] واجهة حجز ذكية في صفحة تفاصيل الخدمة:
+  - [ ] عرض الخيارات المتاحة فقط (يومي/ساعات/عدة أيام)
+  - [ ] أزرار سريعة للأمثلة الجاهزة
+  - [ ] حساب السعر التلقائي أثناء الاختيار
+  - [ ] اقتراح الخيار الأوفر
+  - [ ] تأكيد ذكي قبل الحجز
+  - [ ] منع التضارب مع حجوزات موجودة
+  - [ ] date picker فاخر وأنيق
+  - [ ] time picker احترافي
+
+### التكامل
+- [ ] ربط إعدادات الحجز مع صفحة الحجز
+- [ ] حساب السعر الديناميكي حسب النوع
+- [ ] التحقق من التوفر حسب النوع
+- [ ] إرسال إشعارات مخصصة حسب نوع الحجز
+
+
+---
+
+## ✅ **نظام الحجز الذكي - مكتمل**
+
+### Backend:
+- [x] إضافة حقول إعدادات الحجز في قاعدة البيانات (allowDailyBooking, allowHourlyBooking, allowMultipleDays, minHours, bookingExamples)
+- [x] إضافة procedures: updateBookingSettings, addBookingExample, deleteBookingExample, getBookingSettings
+
+### نسق (التاجر):
+- [x] صفحة إعدادات الحجز في NasaqServiceForm
+- [x] واجهة إدارة الأمثلة الجاهزة
+- [x] تبديل خيارات الحجز (Switch components)
+
+### محفل/سوق (العميل):
+- [x] إنشاء SmartBookingWidget component
+- [x] عرض الخيارات المتاحة فقط حسب إعدادات التاجر
+- [x] حساب تلقائي للسعر
+- [x] عرض الأمثلة الجاهزة
+- [x] تأكيد ذكي قبل الحجز
+- [x] اقتراح الخيار الأوفر
+
