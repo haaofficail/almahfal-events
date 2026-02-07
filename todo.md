@@ -4615,6 +4615,30 @@
 - [ ] إنشاء `MahfalLoadingScreen.tsx` مع لوقو أحمر عنابي ولون `#7e001c`
 
 ### الدمج
+- [ - [x] دمج Loading Screens في AutoAppShell ✅
+- [x] عرض Loading Screen المناسب حسب النظام ✅ام الحالي
+
+### الاختبار
+- [ ] اختبار Loading Screen في نسق
+- [ ] اختبار Loading Screen في السوق
+- [ ] اختبار Loading Screen في محفل
+
+
+---
+
+## 🔄 **إنشاء صفحات التحميل (Loading Screens)**
+
+### المواصفات
+- خلفية بيضاء نقية `#ffffff`
+- أنيميشن راقي وجميل للشعار (pulse + fade + scale)
+- كل نظام يعرض شعاره الملون الخاص
+
+### إنشاء المكونات
+- [ ] إنشاء `NasaqLoadingScreen.tsx` مع لوقو أزرق
+- [ ] إنشاء `SouqLoadingScreen.tsx` مع لوقو بنفسجي
+- [ ] إنشاء `MahfalLoadingScreen.tsx` مع لوقو أحمر عنابي
+
+### الدمج
 - [ ] دمج Loading Screens في `AutoAppShell.tsx`
 - [ ] عرض Loading Screen المناسب حسب النظام الحالي
 
@@ -4622,3 +4646,8 @@
 - [ ] اختبار Loading Screen في نسق
 - [ ] اختبار Loading Screen في السوق
 - [ ] اختبار Loading Screen في محفل
+
+
+### تكبير الشعار في Headers
+- [x] تكبير الشعار في PortalHeader من `h-20` إلى `h-32` ✅
+- [x] التأكد من أن الشعار أكبر من اسم الموقع ✅

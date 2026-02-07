@@ -15,6 +15,10 @@ import { ReactNode, useMemo } from "react";
 import { useLocation } from "wouter";
 import { PortalHeader } from "./PortalHeader";
 import { PortalFooter } from "./PortalFooter";
+import { NasaqLoadingScreen } from "./NasaqLoadingScreen";
+import { SouqLoadingScreen } from "./SouqLoadingScreen";
+import { MahfalLoadingScreen } from "./MahfalLoadingScreen";
+import { useAuth } from "@/_core/hooks/useAuth";
 
 export type ShellType = "mahfal" | "souq" | "nasaq" | "none";
 
@@ -58,7 +62,15 @@ interface AutoAppShellProps {
 
 export default function AutoAppShell({ children }: AutoAppShellProps) {
   const [location] = useLocation();
+  const { loading } = useAuth();
   const shellType = useMemo(() => getShellType(location), [location]);
+
+  // عرض Loading Screen أثناء تحميل المصادقة
+  if (loading && shellType !== "none") {
+    if (shellType === "nasaq") return <NasaqLoadingScreen />;
+    if (shellType === "souq") return <SouqLoadingScreen />;
+    if (shellType === "mahfal") return <MahfalLoadingScreen />;
+  }
 
   if (shellType === "none") {
     return <>{children}</>;
