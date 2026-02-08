@@ -18,6 +18,8 @@ import {
   Star,
   Store,
   Filter,
+  ChevronLeft,
+  ChevronRight,
   Navigation,
   AlertCircle,
   MessageCircle,
@@ -384,15 +386,75 @@ export default function MarketplaceStores() {
                   </div>
                 </Card>
               ))}
-            </div>
+                 </div>
+
+            {/* Pagination */}
+            {storesData && storesData.totalPages > 1 && (
+              <div className="mt-12 flex items-center justify-center gap-2">
+                {/* Previous Button */}
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
+                  disabled={currentPage === 1}
+                  className="gap-2"
+                >
+                  <ChevronRight className="h-4 w-4" />
+                  السابق
+                </Button>
+
+                {/* Page Numbers */}
+                <div className="flex gap-1">
+                  {Array.from({ length: storesData.totalPages }, (_, i) => i + 1).map((pageNum) => {
+                    // Show first, last, current, and adjacent pages
+                    const showPage = 
+                      pageNum === 1 ||
+                      pageNum === storesData.totalPages ||
+                      Math.abs(pageNum - currentPage) <= 1;
+                    
+                    const showEllipsis = 
+                      (pageNum === 2 && currentPage > 3) ||
+                      (pageNum === storesData.totalPages - 1 && currentPage < storesData.totalPages - 2);
+
+                    if (showEllipsis) {
+                      return <span key={pageNum} className="px-2 text-muted-foreground">…</span>;
+                    }
+
+                    if (!showPage) return null;
+
+                    return (
+                      <Button
+                        key={pageNum}
+                        variant={currentPage === pageNum ? "default" : "outline"}
+                        size="sm"
+                        onClick={() => setCurrentPage(pageNum)}
+                        className={currentPage === pageNum ? "bg-[var(--souq-primary)] hover:bg-[var(--souq-primary)]/90" : ""}
+                      >
+                        {pageNum}
+                      </Button>
+                    );
+                  })}
+                </div>
+
+                {/* Next Button */}
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setCurrentPage(p => Math.min(storesData.totalPages, p + 1))}
+                  disabled={currentPage === storesData.totalPages}
+                  className="gap-2"
+                >
+                  التالي
+                  <ChevronLeft className="h-4 w-4" />
+                </Button>
+              </div>
+            )}
           </>
         ) : (
           <Card className="p-12 text-center">
-            <Store className="w-16 h-16 mx-auto mb-4 text-muted-foreground/30" />
+            <ShoppingBag className="mx-auto h-16 w-16 text-muted-foreground/30 mb-4" />
             <h3 className="text-xl font-semibold mb-2">لا توجد منشآت</h3>
-            <p className="text-muted-foreground">
-              لم يتم العثور على منشآت تطابق معايير البحث
-            </p>
+            <p className="text-muted-foreground">جرب تغيير الفلاتر أو البحث بكلمات أخرى</p>
           </Card>
         )}
       </div>
