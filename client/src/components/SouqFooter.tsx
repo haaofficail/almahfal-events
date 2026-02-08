@@ -12,9 +12,9 @@ export function SouqFooter() {
           {/* About Section */}
           <div>
             <div className="flex items-center gap-3 mb-4">
-              <img src="https://files.manuscdn.com/user_upload_by_module/session_file/116034946/AfOXEwNPPoYvuJcM.png" alt="سوق" className="h-12 w-auto" />
-              <h3 className="text-2xl font-bold">سوق</h3>
+              <img src="https://files.manuscdn.com/user_upload_by_module/session_file/116034946/gLUiqmJbNYxnmNun.png" alt="سوق" className="h-16 w-auto" />
             </div>
+            <h3 className="text-xl font-bold mb-2">سوق | منصة الحفلات والمناسبات</h3>
             <p className="text-white/80 leading-relaxed">
               سوق متكامل للعروض والخدمات المتعلقة بالفعاليات والمناسبات مع أفضل الموردين
             </p>
