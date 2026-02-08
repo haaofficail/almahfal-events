@@ -327,4 +327,13 @@
 - [x] تحديث souq.ts - brandName + logoSrc ✅
 - [x] تحديث SouqFooter - اللوقو + النص "سوق | منصة الحفلات والمناسبات" ✅
 - [x] اختبار على /souq/stores - اللوقو والنص يظهران بشكل صحيح ✅
+- [x] حفظ checkpoint (427b1dfb) ✅
+
+
+## 🎨 إنشاء Favicon للسوق ✅
+- [x] إنشاء favicon بحجم 16x16 و 32x32 باستخدام ImageMagick ✅
+- [x] تحويل الصور إلى .ico format (5.4KB) ✅
+- [x] حفظ في client/public/souq-favicon.ico ✅
+- [x] souq.ts يستخدم faviconSrc: '/souq-favicon.ico' ✅
+- [x] اختبار على /souq/stores - favicon يظهر بشكل صحيح ✅
 - [ ] حفظ checkpoint
