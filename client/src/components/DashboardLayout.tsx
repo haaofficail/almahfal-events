@@ -148,6 +148,20 @@ export default function DashboardLayout({
   if (!user) {
     // تحديد البوابة من المسار الحالي
     const currentPath = window.location.pathname;
+    
+    // الأدمن يوجه إلى /admin/login مباشرة
+    if (currentPath.startsWith('/admin')) {
+      window.location.href = '/admin/login';
+      return (
+        <div className="flex items-center justify-center min-h-screen">
+          <div className="flex flex-col items-center gap-4">
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+            <p className="text-sm text-muted-foreground">جاري التوجيه لصفحة تسجيل الدخول...</p>
+          </div>
+        </div>
+      );
+    }
+    
     let loginPortal: 'mahfal' | 'nasaq' | 'souq' = 'mahfal';
     
     if (currentPath.startsWith('/nasaq') || currentPath.startsWith('/vendor')) {
