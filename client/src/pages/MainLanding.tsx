@@ -222,7 +222,6 @@ export default function MainLanding() {
               alt="محفل" 
               className="h-20 md:h-24 w-auto object-contain rounded-xl transition-all duration-300 ease-out group-hover:scale-110 group-hover:brightness-110 cursor-pointer" 
             />
-            <span className="text-xl font-bold text-gray-900 transition-all duration-300 group-hover:scale-105">محفل<sup className="text-xs text-gray-500 mr-0.5">®</sup></span>
           </Link>
 
           <nav className="hidden md:flex items-center gap-1">
