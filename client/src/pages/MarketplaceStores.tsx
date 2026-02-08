@@ -159,14 +159,14 @@ export default function MarketplaceStores() {
 
             {/* Category */}
             <Select
-              value={categoryId?.toString()}
-              onValueChange={(val) => setCategoryId(val ? parseInt(val) : undefined)}
+              value={categoryId?.toString() || "all"}
+              onValueChange={(val) => setCategoryId(val === "all" ? undefined : parseInt(val))}
             >
               <SelectTrigger>
                 <SelectValue placeholder="التصنيف" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="">الكل</SelectItem>
+                <SelectItem value="all">الكل</SelectItem>
                 {categoriesList.map((cat: any) => (
                   <SelectItem key={cat.id} value={cat.id.toString()}>
                     {cat.name}
@@ -184,14 +184,14 @@ export default function MarketplaceStores() {
 
             {/* Verified Filter */}
             <Select
-              value={isVerified === undefined ? "" : isVerified.toString()}
-              onValueChange={(val) => setIsVerified(val === "" ? undefined : val === "true")}
+              value={isVerified === undefined ? "all" : isVerified.toString()}
+              onValueChange={(val) => setIsVerified(val === "all" ? undefined : val === "true")}
             >
               <SelectTrigger>
                 <SelectValue placeholder="التوثيق" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="">الكل</SelectItem>
+                <SelectItem value="all">الكل</SelectItem>
                 <SelectItem value="true">موثقة فقط</SelectItem>
                 <SelectItem value="false">غير موثقة</SelectItem>
               </SelectContent>

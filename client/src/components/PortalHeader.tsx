@@ -37,7 +37,7 @@ const PORTAL_CONFIG = {
     dashboardHref: "/mahfal/events",
   },
   souq: {
-    logo: "https://files.manuscdn.com/user_upload_by_module/session_file/116034946/AfOXEwNPPoYvuJcM.png",
+    logo: "https://files.manuscdn.com/user_upload_by_module/session_file/116034946/cSbwvBCjIGnisWLg.png",
     name: "سوق",
     accentClass: "text-[#b57edc]",
     btnClass: "bg-[#b57edc] hover:bg-[#a060cc] text-white",
