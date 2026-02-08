@@ -48,6 +48,14 @@
   --radius-xl: 20px;
   --font-sans: 'IBM Plex Sans Arabic', system-ui, sans-serif;
   --font-mono: 'Fira Code', 'JetBrains Mono', monospace;
+
+  /* ── Portal Theme Variables (Dynamic) ── */
+  --portal-primary: var(--color-primary);
+  --portal-primary-dark: oklch(0.30 0.14 350);
+  --portal-primary-light: oklch(0.40 0.14 350);
+  --portal-border: var(--color-border);
+  --portal-bg-light: oklch(0.98 0.003 60);
+  --portal-gradient: linear-gradient(135deg, var(--portal-primary), var(--portal-primary-dark));
 }
 
 :root {

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { trpc } from "@/lib/trpc";
-import DashboardLayout from "@/components/DashboardLayout";
+// DashboardLayout removed - using NasaqEnterpriseLayout from App.tsx
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -64,11 +64,9 @@ export default function VendorReviews() {
 
   if (isLoading) {
     return (
-      <DashboardLayout>
-        <div className="flex items-center justify-center h-64">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
-        </div>
-      </DashboardLayout>
+      <div className="flex items-center justify-center h-64">
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+      </div>
     );
   }
 
@@ -76,8 +74,7 @@ export default function VendorReviews() {
   const stats = data?.stats || { total: 0, pending: 0, approved: 0, rejected: 0, averageRating: 0 };
 
   return (
-    <DashboardLayout>
-      <div className="space-y-6">
+    <div className="space-y-6">
         {/* Header */}
         <div>
           <h1 className="text-2xl font-bold">التقييمات</h1>
@@ -224,10 +221,9 @@ export default function VendorReviews() {
             )}
           </CardContent>
         </Card>
-      </div>
 
-      {/* Response Dialog */}
-      <Dialog open={showResponseDialog} onOpenChange={setShowResponseDialog}>
+        {/* Response Dialog */}
+        <Dialog open={showResponseDialog} onOpenChange={setShowResponseDialog}>
         <DialogContent>
           <DialogHeader>
             <DialogTitle>الرد على التقييم</DialogTitle>
@@ -261,7 +257,7 @@ export default function VendorReviews() {
             </Button>
           </DialogFooter>
         </DialogContent>
-      </Dialog>
-    </DashboardLayout>
-  );
+        </Dialog>
+      </div>
+    );
 }
