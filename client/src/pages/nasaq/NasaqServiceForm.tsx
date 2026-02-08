@@ -15,8 +15,7 @@ import { Separator } from "@/components/ui/separator";
 
 export default function NasaqServiceForm() {
   const params = useParams();
-  const routerResult = useRouter();
-  const setLocation = routerResult[1];
+  const [, setLocation] = useRouter();
   const { toast } = useToast();
   const isEdit = !!params.id;
   

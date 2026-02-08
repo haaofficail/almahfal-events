@@ -152,8 +152,6 @@ import OtpLogin from "./pages/OtpLogin";
 import AdminLogin from "./pages/admin/AdminLogin";
 import SystemStats from "./pages/admin/SystemStats";
 import AdminThemeSettings from "./pages/admin/AdminThemeSettings";
-import AdminLegalDocuments from "./pages/admin/AdminLegalDocuments";
-import AdminFinancialTransactions from "./pages/admin/AdminFinancialTransactions";
 import AdminUsersRBAC from "./pages/admin/AdminUsersRBAC";
 import Categories from "./pages/admin/Categories";
 import Coupons from "./pages/admin/Coupons";
@@ -273,8 +271,6 @@ function Router() {
             <Route path="/admin/coupons" component={Coupons} />
             <Route path="/admin/reports" component={Reports} />
             <Route path="/admin/theme" component={AdminThemeSettings} />
-            <Route path="/admin/legal-documents" component={AdminLegalDocuments} />
-            <Route path="/admin/financial-transactions" component={AdminFinancialTransactions} />
             <Route path="/admin/dashboard" component={SystemStats} />
             <Route path="/admin" component={SystemStats} />
           </Switch>

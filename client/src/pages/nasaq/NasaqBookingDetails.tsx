@@ -93,7 +93,7 @@ export default function NasaqBookingDetails() {
               <CardHeader><CardTitle>معلومات الخدمة</CardTitle></CardHeader>
               <CardContent>
                 <h3 className="text-xl font-bold mb-2">{booking.service.title}</h3>
-                <p className="text-gray-600 mb-2">{booking.service.description}</p>
+                <p className="text-gray-600 mb-2">{booking.service?.description ?? ''}</p>
                 <div className="flex items-center gap-2 text-gray-600">
                   <MapPin className="h-4 w-4" />
                   {booking.service.city} - {booking.service.location}

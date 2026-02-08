@@ -887,7 +887,7 @@ export const adminVendorsRouter = router({
           ownerId: facilities.ownerId,
           ownerName: users.name,
           documentType: facilities.documentType,
-          commercialRegisterNumber: facilities.commercialRegisterNumber,
+          commercialRegister: facilities.commercialRegister,
           commercialRegisterExpiryDate: facilities.commercialRegisterExpiryDate,
           freelanceDocumentNumber: facilities.freelanceDocumentNumber,
           freelanceDocumentExpiryDate: facilities.freelanceDocumentExpiryDate,
