@@ -26,9 +26,9 @@ const PORTALS = [
     desc: "نظام متكامل لتخطيط وإدارة المناسبات — من الفكرة إلى التنفيذ. ميزانية ذكية، مهام، دعوات إلكترونية، وموقع خاص بمناسبتك.",
     href: "/mahfal",
     logo: "https://files.manuscdn.com/user_upload_by_module/session_file/116034946/CYdhyISqtMSpqjkS.png",
-    primaryColor: "#8B1538",
+    primaryColor: "#7e001c",
     secondaryColor: "#F59E0B",
-    bgGradient: "from-[#8B1538]/10 via-[#F59E0B]/5 to-white",
+    bgGradient: "from-[#7e001c]/10 via-[#F59E0B]/5 to-white",
     features: [
       { icon: Calendar, label: "تخطيط ذكي بالذكاء الاصطناعي" },
       { icon: Target, label: "إدارة المهام والجدول الزمني" },
@@ -242,7 +242,7 @@ export default function MainLanding() {
 
           <div className="flex items-center gap-3">
             {user ? (
-              <Link href="/mahfal/events" className="hidden md:inline-flex items-center gap-2 px-5 py-2.5 text-sm font-bold text-white bg-gradient-to-l from-[#8B1538] to-[#A01D48] rounded-xl transition-all shadow-md hover:shadow-xl">
+              <Link href="/mahfal/events" className="hidden md:inline-flex items-center gap-2 px-5 py-2.5 text-sm font-bold text-white bg-gradient-to-l from-[#7e001c] to-[#5a0014] rounded-xl transition-all shadow-md hover:shadow-xl">
                 لوحة التحكم
               </Link>
             ) : (
@@ -250,7 +250,7 @@ export default function MainLanding() {
                 <a href={getLoginUrl()} className="hidden md:inline-flex px-5 py-2.5 text-sm font-semibold text-gray-700 hover:text-gray-900 transition-colors">
                   تسجيل الدخول
                 </a>
-                <a href={getLoginUrl()} className="hidden md:inline-flex items-center gap-2 px-5 py-2.5 text-sm font-bold text-white bg-gradient-to-l from-[#8B1538] to-[#A01D48] rounded-xl transition-all shadow-md hover:shadow-xl">
+                <a href={getLoginUrl()} className="hidden md:inline-flex items-center gap-2 px-5 py-2.5 text-sm font-bold text-white bg-gradient-to-l from-[#7e001c] to-[#5a0014] rounded-xl transition-all shadow-md hover:shadow-xl">
                   ابدأ مجاناً
                 </a>
               </>
@@ -278,7 +278,7 @@ export default function MainLanding() {
               </Link>
               <div className="pt-2 border-t border-gray-200 mt-2">
                 {user ? (
-                  <Link href="/mahfal/events" onClick={() => setMobileMenu(false)} className="block w-full text-center px-4 py-3 text-sm font-bold text-white bg-gradient-to-l from-[#8B1538] to-[#A01D48] rounded-xl">
+                  <Link href="/mahfal/events" onClick={() => setMobileMenu(false)} className="block w-full text-center px-4 py-3 text-sm font-bold text-white bg-gradient-to-l from-[#7e001c] to-[#5a0014] rounded-xl">
                     لوحة التحكم
                   </Link>
                 ) : (
@@ -286,7 +286,7 @@ export default function MainLanding() {
                     <a href={getLoginUrl()} onClick={() => setMobileMenu(false)} className="block w-full text-center px-4 py-2.5 text-sm font-semibold text-gray-700 mb-2">
                       تسجيل الدخول
                     </a>
-                    <a href={getLoginUrl()} onClick={() => setMobileMenu(false)} className="block w-full text-center px-4 py-3 text-sm font-bold text-white bg-gradient-to-l from-[#8B1538] to-[#A01D48] rounded-xl">
+                    <a href={getLoginUrl()} onClick={() => setMobileMenu(false)} className="block w-full text-center px-4 py-3 text-sm font-bold text-white bg-gradient-to-l from-[#7e001c] to-[#5a0014] rounded-xl">
                       ابدأ مجاناً
                     </a>
                   </>
@@ -300,14 +300,14 @@ export default function MainLanding() {
       {/* ═══ Hero Section ═══ */}
       <section className="relative pt-32 pb-20 px-4 overflow-hidden bg-gradient-to-br from-gray-50 via-white to-gray-50">
         {/* Decorative Elements */}
-        <div className="absolute top-20 right-10 w-96 h-96 rounded-full opacity-10 blur-3xl bg-[#8B1538]" />
+        <div className="absolute top-20 right-10 w-96 h-96 rounded-full opacity-10 blur-3xl bg-[#7e001c]" />
         <div className="absolute bottom-20 left-10 w-96 h-96 rounded-full opacity-10 blur-3xl bg-[#b57edc]" />
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full opacity-5 blur-3xl bg-[#3B82F6]" />
         
         <div className="max-w-7xl mx-auto relative z-10">
           <div className="text-center max-w-4xl mx-auto mb-16">
-            <div className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-[#8B1538]/10 via-[#b57edc]/10 to-[#3B82F6]/10 border-2 border-gray-200 mb-8">
-              <Sparkles className="h-5 w-5 text-[#8B1538]" />
+            <div className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-[#7e001c]/10 via-[#b57edc]/10 to-[#3B82F6]/10 border-2 border-gray-200 mb-8">
+              <Sparkles className="h-5 w-5 text-[#7e001c]" />
               <span className="text-sm font-bold text-gray-900">
                 منصة متكاملة لتنظيم المناسبات وإدارة الأعمال
               </span>
@@ -315,20 +315,20 @@ export default function MainLanding() {
             
             <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-8">
               <span className="block text-gray-900">كل ما تحتاجه</span>
-              <span className="block bg-gradient-to-l from-[#8B1538] via-[#b57edc] to-[#3B82F6] bg-clip-text text-transparent">
+              <span className="block bg-gradient-to-l from-[#7e001c] via-[#b57edc] to-[#3B82F6] bg-clip-text text-transparent">
                 لمناسبة مثالية
               </span>
             </h1>
             
             <p className="text-xl md:text-2xl text-gray-700 leading-relaxed mb-12 max-w-3xl mx-auto">
-              ثلاثة أنظمة متكاملة في منصة واحدة: <strong className="text-[#8B1538]">محفل</strong> للتخطيط، 
+              ثلاثة أنظمة متكاملة في منصة واحدة: <strong className="text-[#7e001c]">محفل</strong> للتخطيط، 
               <strong className="text-[#b57edc]"> سوق</strong> للتسوق، و
               <strong className="text-[#3B82F6]">نسق</strong> لإدارة الأعمال
             </p>
             
             <div className="flex flex-wrap justify-center gap-4">
               <Link href="/mahfal">
-                <button className="px-8 py-4 text-lg font-bold text-white bg-gradient-to-l from-[#8B1538] to-[#A01D48] rounded-xl shadow-xl hover:shadow-2xl transition-all transform hover:scale-105">
+                <button className="px-8 py-4 text-lg font-bold text-white bg-gradient-to-l from-[#7e001c] to-[#5a0014] rounded-xl shadow-xl hover:shadow-2xl transition-all transform hover:scale-105">
                   <Calendar className="inline-block ml-2 h-6 w-6" />
                   ابدأ التخطيط
                 </button>
@@ -348,12 +348,12 @@ export default function MainLanding() {
       <section className="py-20 px-4 bg-white">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
-            <div className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-[#8B1538]/10 to-[#3B82F6]/10 mb-6">
+            <div className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-[#7e001c]/10 to-[#3B82F6]/10 mb-6">
               <Star className="h-5 w-5 text-[#F59E0B]" />
               <span className="text-sm font-bold text-gray-900">ما يميزنا</span>
             </div>
             <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-              لماذا <span className="text-[#8B1538]">محفل</span>؟
+              لماذا <span className="text-[#7e001c]">محفل</span>؟
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
               منصة متكاملة تجمع بين التخطيط الذكي، السوق الشامل، وإدارة الأعمال الاحترافية
@@ -422,8 +422,8 @@ export default function MainLanding() {
       <section className="py-20 px-4 bg-gradient-to-br from-gray-50 via-white to-gray-50">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
-            <div className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-[#8B1538]/10 via-[#b57edc]/10 to-[#3B82F6]/10 mb-6">
-              <Layers className="h-5 w-5 text-[#8B1538]" />
+            <div className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-[#7e001c]/10 via-[#b57edc]/10 to-[#3B82F6]/10 mb-6">
+              <Layers className="h-5 w-5 text-[#7e001c]" />
               <span className="text-sm font-bold text-gray-900">أنظمتنا الثلاثة</span>
             </div>
             <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
@@ -446,12 +446,12 @@ export default function MainLanding() {
       <section className="py-20 px-4 bg-white">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
-            <div className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-[#8B1538]/10 to-[#3B82F6]/10 mb-6">
+            <div className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-[#7e001c]/10 to-[#3B82F6]/10 mb-6">
               <Lightbulb className="h-5 w-5 text-[#F59E0B]" />
               <span className="text-sm font-bold text-gray-900">كيف تعمل المنظومة</span>
             </div>
             <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-              من <span className="text-[#8B1538]">الفكرة</span> إلى <span className="text-[#10b981]">الاحتفال</span>
+              من <span className="text-[#7e001c]">الفكرة</span> إلى <span className="text-[#10b981]">الاحتفال</span>
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
               رحلة سلسة ومتكاملة لتنظيم مناسبتك المثالية
@@ -517,7 +517,7 @@ export default function MainLanding() {
       </section>
 
       {/* ═══ Stats Section ═══ */}
-      <section className="py-20 px-4 bg-gradient-to-br from-[#8B1538] via-[#A01D48] to-[#8B1538] text-white">
+      <section className="py-20 px-4 bg-gradient-to-br from-[#7e001c] via-[#A01D48] to-[#8B1538] text-white">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold mb-6">محفل بالأرقام</h2>
@@ -546,13 +546,13 @@ export default function MainLanding() {
       <section className="py-24 px-4 bg-white">
         <div className="max-w-5xl mx-auto text-center">
           <div 
-            className="inline-flex h-20 w-20 items-center justify-center rounded-full mb-8 shadow-2xl bg-gradient-to-br from-[#8B1538] via-[#b57edc] to-[#3B82F6]"
+            className="inline-flex h-20 w-20 items-center justify-center rounded-full mb-8 shadow-2xl bg-gradient-to-br from-[#7e001c] via-[#b57edc] to-[#3B82F6]"
           >
             <Sparkles className="h-10 w-10 text-white" />
           </div>
           
           <h2 className="text-5xl md:text-6xl font-bold mb-6 text-gray-900">
-            ابدأ رحلتك <span className="text-[#8B1538]">اليوم</span>
+            ابدأ رحلتك <span className="text-[#7e001c]">اليوم</span>
           </h2>
           
           <p className="text-2xl text-gray-600 mb-12 max-w-3xl mx-auto leading-relaxed">
@@ -561,7 +561,7 @@ export default function MainLanding() {
           
           <div className="flex flex-wrap justify-center gap-6">
             <Link href="/mahfal">
-              <button className="px-12 py-5 text-xl font-bold text-white bg-gradient-to-l from-[#8B1538] to-[#A01D48] rounded-xl shadow-2xl hover:shadow-3xl transition-all transform hover:scale-105">
+              <button className="px-12 py-5 text-xl font-bold text-white bg-gradient-to-l from-[#7e001c] to-[#5a0014] rounded-xl shadow-2xl hover:shadow-3xl transition-all transform hover:scale-105">
                 <Calendar className="inline-block ml-2 h-7 w-7" />
                 ابدأ التخطيط الآن
               </button>

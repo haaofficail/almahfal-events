@@ -85,38 +85,38 @@ export default function AboutUs() {
           
           <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
             {/* Mahfal */}
-            <Card className="p-8 border-2 border-purple-200 hover:shadow-xl transition-all group">
+            <Card className="p-8 border-2 border-[#7e001c]/20 hover:shadow-xl transition-all group">
               <div className="flex justify-center mb-6">
-                <div className="p-6 bg-gradient-to-br from-purple-500 to-pink-500 rounded-2xl group-hover:scale-110 transition-transform">
+                <div className="p-6 bg-gradient-to-br from-[#7e001c] to-[#5a0014] rounded-2xl group-hover:scale-110 transition-transform">
                   <Calendar className="h-12 w-12 text-white" />
                 </div>
               </div>
-              <h3 className="text-2xl font-bold mb-4 text-center text-purple-600">محفل</h3>
+              <h3 className="text-2xl font-bold mb-4 text-center text-[#7e001c]">محفل</h3>
               <p className="text-slate-600 leading-relaxed mb-6 text-center">
                 نظام تخطيط المناسبات الذكي للعملاء
               </p>
               
               <div className="space-y-3 mb-6">
                 <div className="flex items-start gap-2">
-                  <div className="mt-1 h-1.5 w-1.5 rounded-full bg-purple-500 flex-shrink-0"></div>
+                  <div className="mt-1 h-1.5 w-1.5 rounded-full bg-[#7e001c] flex-shrink-0"></div>
                   <p className="text-sm text-slate-600">إدارة المهام والجدول الزمني</p>
                 </div>
                 <div className="flex items-start gap-2">
-                  <div className="mt-1 h-1.5 w-1.5 rounded-full bg-purple-500 flex-shrink-0"></div>
+                  <div className="mt-1 h-1.5 w-1.5 rounded-full bg-[#7e001c] flex-shrink-0"></div>
                   <p className="text-sm text-slate-600">تتبع الميزانية والمصروفات</p>
                 </div>
                 <div className="flex items-start gap-2">
-                  <div className="mt-1 h-1.5 w-1.5 rounded-full bg-purple-500 flex-shrink-0"></div>
+                  <div className="mt-1 h-1.5 w-1.5 rounded-full bg-[#7e001c] flex-shrink-0"></div>
                   <p className="text-sm text-slate-600">إدارة قوائم الضيوف والدعوات</p>
                 </div>
                 <div className="flex items-start gap-2">
-                  <div className="mt-1 h-1.5 w-1.5 rounded-full bg-purple-500 flex-shrink-0"></div>
+                  <div className="mt-1 h-1.5 w-1.5 rounded-full bg-[#7e001c] flex-shrink-0"></div>
                   <p className="text-sm text-slate-600">التعاون مع فريق التنظيم</p>
                 </div>
               </div>
               
               <Link href="/mahfal">
-                <Button className="w-full bg-purple-600 hover:bg-purple-700">
+                <Button className="w-full bg-[#7e001c] hover:bg-[#5a0014]">
                   استكشف محفل
                 </Button>
               </Link>
