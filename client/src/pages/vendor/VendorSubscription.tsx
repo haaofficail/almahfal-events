@@ -44,8 +44,8 @@ const VendorSubscription = () => {
   const endDate = currentSubscription?.endDate ? new Date(currentSubscription.endDate).toLocaleDateString('ar-EG') : "غير محدد";
 
   return (
-    <div className="space-y-8">
-      <h1 className="text-3xl font-bold">إدارة الاشتراك</h1>
+    <div className="space-y-5">
+      <h1 className="text-2xl font-bold">إدارة الاشتراك</h1>
 
       {currentSubscription ? (
         <Card>
@@ -105,7 +105,7 @@ const VendorSubscription = () => {
           <CardTitle>الخطط المتاحة</CardTitle>
           <CardDescription>اختر الخطة التي تناسب احتياجاتك.</CardDescription>
         </CardHeader>
-        <CardContent className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <CardContent className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {plans?.map((plan: any) => (
             <Card key={plan.id} className="flex flex-col">
               <CardHeader>

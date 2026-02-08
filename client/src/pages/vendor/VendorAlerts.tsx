@@ -35,7 +35,7 @@ const alertIcons: Record<string, any> = {
 const priorityColors: Record<string, { bg: string; text: string; border: string }> = {
   urgent: { bg: 'bg-red-50', text: 'text-red-700', border: 'border-red-200' },
   high: { bg: 'bg-orange-50', text: 'text-orange-700', border: 'border-orange-200' },
-  medium: { bg: 'bg-blue-50', text: 'text-blue-700', border: 'border-blue-200' },
+  medium: { bg: 'bg-blue-50', text: 'text-[color:var(--nasaq-primary-dark)]', border: 'border-blue-200' },
   low: { bg: 'bg-green-50', text: 'text-green-700', border: 'border-green-200' },
 };
 
@@ -129,7 +129,7 @@ function QuickStats() {
       label: 'حجوزات اليوم', 
       value: todayStats?.todayBookings || 0, 
       icon: Calendar,
-      color: 'text-blue-600',
+      color: 'text-[color:var(--nasaq-primary)]',
       bg: 'bg-blue-50'
     },
     { 
@@ -187,7 +187,7 @@ function PatternsAnalysis() {
         <CardContent className="p-4">
           <div className="animate-pulse space-y-3">
             <div className="h-4 bg-gray-200 rounded w-1/3" />
-            <div className="h-20 bg-gray-200 rounded" />
+            <div className="h-16 bg-gray-200 rounded" />
           </div>
         </CardContent>
       </Card>
@@ -225,7 +225,7 @@ function PatternsAnalysis() {
             <h4 className="text-sm font-medium text-gray-700 mb-2">أشهر الذروة</h4>
             <div className="flex flex-wrap gap-2">
               {patterns.peakMonths.map((month, index) => (
-                <Badge key={index} variant="secondary" className="bg-blue-50 text-blue-700">
+                <Badge key={index} variant="secondary" className="bg-blue-50 text-[color:var(--nasaq-primary-dark)]">
                   {month}
                 </Badge>
               ))}
@@ -298,7 +298,7 @@ export default function VendorAlerts() {
         </div>
       </header>
 
-      <main className="px-5 py-6">
+      <main className="px-5 py-4">
         {/* إحصائيات سريعة */}
         <QuickStats />
         
@@ -311,7 +311,7 @@ export default function VendorAlerts() {
             <Loader2 className="w-8 h-8 animate-spin text-[var(--nasaq-primary)]" />
           </div>
         ) : alerts && alerts.length > 0 ? (
-          <div className="space-y-6">
+          <div className="space-y-4">
             {/* تنبيهات عاجلة */}
             {urgentAlerts.length > 0 && (
               <section>
@@ -346,7 +346,7 @@ export default function VendorAlerts() {
             {otherAlerts.length > 0 && (
               <section>
                 <h2 className="text-lg font-bold text-foreground mb-3 flex items-center gap-2">
-                  <Lightbulb className="w-5 h-5 text-blue-500" />
+                  <Lightbulb className="w-5 h-5 text-[color:var(--nasaq-primary)]" />
                   اقتراحات وتوصيات
                 </h2>
                 <div className="space-y-3">
@@ -360,7 +360,7 @@ export default function VendorAlerts() {
         ) : (
           <Card className="border-0 shadow-sm">
             <CardContent className="py-12 text-center">
-              <div className="w-16 h-16 rounded-full bg-green-50 flex items-center justify-center mx-auto mb-4">
+              <div className="w-16 h-14 rounded-full bg-green-50 flex items-center justify-center mx-auto mb-4">
                 <CheckCircle2 className="w-8 h-8 text-green-500" />
               </div>
               <h3 className="font-bold text-lg text-foreground mb-2">كل شيء على ما يرام!</h3>

@@ -70,15 +70,15 @@ export default function NasaqPaymentSettings() {
   }
 
   return (
-    <div className="container max-w-4xl py-8">
+    <div className="container max-w-4xl py-5">
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-foreground mb-2">طرق الدفع</h1>
+        <h1 className="text-2xl font-bold text-foreground mb-2">طرق الدفع</h1>
         <p className="text-muted-foreground">
           إدارة طرق الدفع المتاحة لعملائك في السوق
         </p>
       </div>
 
-      <Card className="p-6">
+      <Card className="p-5">
         <div className="flex items-center gap-3 mb-6">
           <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
             <CreditCard className="w-6 h-6 text-primary" />
@@ -91,7 +91,7 @@ export default function NasaqPaymentSettings() {
           </div>
         </div>
 
-        <div className="space-y-6">
+        <div className="space-y-4">
           {/* طرق الدفع الأساسية (دائماً مفعلة) */}
           <div className="border-b border-border pb-6">
             <h3 className="text-lg font-semibold text-foreground mb-4">

@@ -158,7 +158,7 @@ export default function VendorAddProduct() {
       </header>
 
       {/* Progress Steps */}
-      <div className="container py-6">
+      <div className="container py-4">
         <div className="flex items-center justify-center gap-4 mb-8">
           {[1, 2, 3].map((step) => (
             <div key={step} className="flex items-center">
@@ -188,7 +188,7 @@ export default function VendorAddProduct() {
               </CardTitle>
               <CardDescription>أدخل المعلومات الأساسية للمنتج</CardDescription>
             </CardHeader>
-            <CardContent className="space-y-6">
+            <CardContent className="space-y-4">
               <div className="space-y-2">
                 <Label>اسم المنتج *</Label>
                 <Input
@@ -244,7 +244,7 @@ export default function VendorAddProduct() {
               <CardTitle>التسعير والمخزون</CardTitle>
               <CardDescription>حدد سعر المنتج وكمية المخزون</CardDescription>
             </CardHeader>
-            <CardContent className="space-y-6">
+            <CardContent className="space-y-4">
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <Label>السعر (ر.س) *</Label>
@@ -391,8 +391,8 @@ export default function VendorAddProduct() {
               <CardTitle>مراجعة وتأكيد</CardTitle>
               <CardDescription>راجع بيانات المنتج قبل الحفظ</CardDescription>
             </CardHeader>
-            <CardContent className="space-y-6">
-              <div className="bg-gray-50 rounded-xl p-6 space-y-4">
+            <CardContent className="space-y-4">
+              <div className="bg-gray-50 rounded-xl p-5 space-y-4">
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">اسم المنتج</span>
                   <span className="font-medium">{formData.name || '-'}</span>

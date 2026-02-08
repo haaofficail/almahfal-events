@@ -111,7 +111,7 @@ export default function ExternalBookings() {
       case "confirmed":
         return <Badge variant="outline" className="bg-green-50 text-green-700 border-green-200">مؤكد</Badge>;
       case "completed":
-        return <Badge variant="outline" className="bg-blue-50 text-blue-700 border-blue-200">مكتمل</Badge>;
+        return <Badge variant="outline" className="bg-blue-50 text-[color:var(--nasaq-primary-dark)] border-blue-200">مكتمل</Badge>;
       case "cancelled":
         return <Badge variant="outline" className="bg-red-50 text-red-700 border-red-200">ملغي</Badge>;
       default:
@@ -134,10 +134,10 @@ export default function ExternalBookings() {
   if (isLoading) {
     return (
       <div className="min-h-screen bg-gray-50 pb-20" dir="rtl">
-        <div className="bg-gradient-to-l from-[var(--nasaq-primary)] to-[var(--nasaq-primary-dark)] text-white p-6">
+        <div className="bg-gradient-to-l from-[var(--nasaq-primary)] to-[var(--nasaq-primary-dark)] text-white p-5">
           <Skeleton className="h-8 w-48 bg-white/20" />
         </div>
-        <div className="container py-6 space-y-4">
+        <div className="container py-4 space-y-4">
           {[1, 2, 3].map((i) => (
             <Skeleton key={i} className="h-32 w-full" />
           ))}
@@ -149,7 +149,7 @@ export default function ExternalBookings() {
   return (
     <div className="min-h-screen bg-gray-50 pb-20" dir="rtl">
       {/* Header */}
-      <div className="bg-gradient-to-l from-[var(--nasaq-primary)] to-[var(--nasaq-primary-dark)] text-white p-6">
+      <div className="bg-gradient-to-l from-[var(--nasaq-primary)] to-[var(--nasaq-primary-dark)] text-white p-5">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             <Link href="/vendor/bookings">
@@ -345,7 +345,7 @@ export default function ExternalBookings() {
         </div>
       </div>
 
-      <div className="container py-6">
+      <div className="container py-4">
         {/* Search & Filter */}
         <div className="flex gap-3 mb-6">
           <div className="flex-1 relative">
@@ -392,7 +392,7 @@ export default function ExternalBookings() {
           </Card>
           <Card>
             <CardContent className="pt-4 text-center">
-              <p className="text-2xl font-bold text-blue-600">
+              <p className="text-2xl font-bold text-[color:var(--nasaq-primary)]">
                 {toArabicNumber(bookings?.bookings?.filter((b: any) => b.status === "completed").length || 0)}
               </p>
               <p className="text-xs text-muted-foreground">مكتمل</p>

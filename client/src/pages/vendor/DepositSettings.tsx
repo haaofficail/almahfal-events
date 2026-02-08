@@ -108,7 +108,7 @@ export default function DepositSettings() {
         </div>
       </header>
       
-      <div className="container py-6 space-y-6">
+      <div className="container py-4 space-y-4">
         {/* تفعيل العربون */}
         <Card>
           <CardHeader>
@@ -137,7 +137,7 @@ export default function DepositSettings() {
                   نسبة العربون
                 </CardTitle>
               </CardHeader>
-              <CardContent className="space-y-6">
+              <CardContent className="space-y-4">
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
                     <Label>النسبة الافتراضية</Label>

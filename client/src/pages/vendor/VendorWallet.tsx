@@ -90,7 +90,7 @@ export default function VendorWallet() {
       case "commission_deducted":
         return <ArrowUpCircle className="w-5 h-5 text-orange-500" />;
       case "withdrawal":
-        return <Banknote className="w-5 h-5 text-blue-500" />;
+        return <Banknote className="w-5 h-5 text-[color:var(--nasaq-primary)]" />;
       case "refund":
         return <ArrowUpCircle className="w-5 h-5 text-red-500" />;
       case "bonus":
@@ -153,8 +153,8 @@ export default function VendorWallet() {
         <div className="container pt-20 pb-24 px-4">
           <div className="animate-pulse space-y-4">
             <div className="h-40 bg-gray-200 rounded-2xl" />
-            <div className="h-20 bg-gray-200 rounded-xl" />
-            <div className="h-20 bg-gray-200 rounded-xl" />
+            <div className="h-16 bg-gray-200 rounded-xl" />
+            <div className="h-16 bg-gray-200 rounded-xl" />
           </div>
         </div>
 </div>
@@ -179,14 +179,14 @@ export default function VendorWallet() {
         </div>
       </header>
 
-      <div className="container pt-20 pb-24 px-4 space-y-6">
+      <div className="container pt-20 pb-24 px-4 space-y-4">
         {/* بطاقة الرصيد الرئيسية */}
         <Card className="bg-gradient-to-br from-[var(--nasaq-primary)] to-[var(--nasaq-primary-dark)] text-white border-0 overflow-hidden relative">
           <div className="absolute top-0 left-0 w-full h-full opacity-10">
             <div className="absolute top-4 left-4 w-32 h-32 rounded-full bg-white/20" />
             <div className="absolute bottom-4 right-4 w-24 h-24 rounded-full bg-white/20" />
           </div>
-          <CardContent className="p-6 relative z-10">
+          <CardContent className="p-5 relative z-10">
             <div className="flex items-center justify-between mb-6">
               <div className="flex items-center gap-3">
                 <div className="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center">
@@ -194,7 +194,7 @@ export default function VendorWallet() {
                 </div>
                 <div>
                   <p className="text-white/70 text-sm">الرصيد المتاح</p>
-                  <p className="text-3xl font-bold">{formatPrice(balance?.availableBalance)} <span className="text-lg">ر.س</span></p>
+                  <p className="text-2xl font-bold">{formatPrice(balance?.availableBalance)} <span className="text-lg">ر.س</span></p>
                 </div>
               </div>
             </div>
@@ -371,7 +371,7 @@ export default function VendorWallet() {
                 ))}
               </div>
             ) : (
-              <div className="text-center py-8">
+              <div className="text-center py-5">
                 <Wallet className="w-12 h-12 text-gray-300 mx-auto mb-3" />
                 <p className="text-gray-500">لا توجد معاملات بعد</p>
               </div>

@@ -99,6 +99,7 @@ export const categories = mysqlTable("categories", {
   id: int("id").autoincrement().primaryKey(),
   name: varchar("name", { length: 100 }).notNull(),
   nameAr: varchar("nameAr", { length: 100 }).notNull(),
+  nameEn: varchar("nameEn", { length: 100 }),
   slug: varchar("slug", { length: 100 }).notNull().unique(),
   description: text("description"),
   icon: varchar("icon", { length: 50 }),

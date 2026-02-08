@@ -222,7 +222,7 @@ export default function VendorAddons() {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="text-center">
-          <AlertCircle className="w-16 h-16 text-amber-500 mx-auto mb-4" />
+          <AlertCircle className="w-16 h-14 text-amber-500 mx-auto mb-4" />
           <h2 className="text-xl font-bold text-gray-800 mb-2">لا توجد منشأة</h2>
           <p className="text-gray-600 mb-4">يجب إنشاء منشأة أولاً لإدارة الإضافات</p>
           <Button onClick={() => navigate('/vendor/dashboard')}>
@@ -263,7 +263,7 @@ export default function VendorAddons() {
       </div>
 
       {/* Content */}
-      <div className="max-w-4xl mx-auto px-4 py-6">
+      <div className="max-w-4xl mx-auto px-4 py-4">
         {/* Filter by Service */}
         <div className="bg-white rounded-2xl p-4 mb-6 shadow-sm border border-gray-100">
           <Label className="text-sm text-gray-600 mb-2 block">تصفية حسب الخدمة</Label>
@@ -292,7 +292,7 @@ export default function VendorAddons() {
           </div>
         ) : !addons || addons.length === 0 ? (
           <div className="bg-white rounded-2xl p-12 text-center shadow-sm border border-gray-100">
-            <Package className="w-16 h-16 text-gray-300 mx-auto mb-4" />
+            <Package className="w-16 h-14 text-gray-300 mx-auto mb-4" />
             <h3 className="text-lg font-semibold text-gray-800 mb-2">لا توجد إضافات</h3>
             <p className="text-gray-500 mb-6">أضف إضافات اختيارية لخدماتك لزيادة الإيرادات</p>
             <Button onClick={handleOpenCreate} className="nasaq-gradient-primary text-white rounded-xl">
@@ -317,7 +317,7 @@ export default function VendorAddons() {
                   </div>
 
                   {/* Image */}
-                  <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-purple-100 to-pink-100 flex items-center justify-center flex-shrink-0">
+                  <div className="w-16 h-14 rounded-xl bg-gradient-to-br from-purple-100 to-pink-100 flex items-center justify-center flex-shrink-0">
                     {addon.image ? (
                       <img src={addon.image} alt={addon.name} className="w-full h-full object-cover rounded-xl" />
                     ) : (

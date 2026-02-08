@@ -104,7 +104,7 @@ const NotificationSettings = () => {
             تحكم في الإشعارات التي تصلك عبر البريد الإلكتر الإلكتروني والتنبيهات داخل المنصة.
           </CardDescription>
         </CardHeader>
-        <CardContent className="space-y-6">
+        <CardContent className="space-y-4">
           <div className="flex items-center justify-between p-4 border rounded-lg">
             <div>
               <h4 className="font-medium">إشعارات الحجوزات الجديدة</h4>
@@ -161,7 +161,7 @@ const NotificationSettings = () => {
             />
           </div>
         </CardContent>
-        <CardFooter className="border-t px-6 py-4">
+        <CardFooter className="border-t px-5 py-4">
           <Button type="submit" disabled={updateProfileMutation.isPending}>
             {updateProfileMutation.isPending ? (
               <><Loader2 className="ml-2 h-4 w-4 animate-spin" /> جاري الحفظ...</>

@@ -153,7 +153,7 @@ export default function FacilitySettings() {
         </div>
       </div>
 
-      <div className="max-w-4xl mx-auto p-4 space-y-6 pb-24">
+      <div className="max-w-4xl mx-auto p-4 space-y-4 pb-24">
         {/* معلومات أساسية */}
         <Card className="border-0 shadow-lg">
           <CardHeader className="pb-4">
@@ -383,7 +383,7 @@ export default function FacilitySettings() {
                   <img 
                     src={facilityData.logo} 
                     alt="شعار المنشأة" 
-                    className="w-20 h-20 object-contain rounded-lg border"
+                    className="w-20 h-16 object-contain rounded-lg border"
                   />
                 )}
               </div>

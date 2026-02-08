@@ -321,7 +321,7 @@ export default function VendorOffers() {
         </div>
       </header>
 
-      <main className="px-5 py-6">
+      <main className="px-5 py-4">
         {activeTab === 'offers' ? (
           <div className="space-y-4">
             {/* تنبيه الاشتراك */}
@@ -351,7 +351,7 @@ export default function VendorOffers() {
                 }
                 setShowAddOffer(true);
               }}
-              className="w-full bg-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary-dark)] rounded-xl py-6"
+              className="w-full bg-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary-dark)] rounded-xl py-4"
               disabled={!subscription?.hasSubscription}
             >
               <Plus className="w-5 h-5 ml-2" />
@@ -379,7 +379,7 @@ export default function VendorOffers() {
               ))
             ) : (
               <div className="text-center py-12">
-                <Percent className="w-16 h-16 text-gray-300 mx-auto mb-4" />
+                <Percent className="w-16 h-14 text-gray-300 mx-auto mb-4" />
                 <p className="text-gray-500">لا توجد عروض حالياً</p>
                 <p className="text-sm text-gray-400 mt-1">أنشئ عرضاً جديداً لجذب المزيد من العملاء</p>
               </div>
@@ -390,7 +390,7 @@ export default function VendorOffers() {
             {/* زر إضافة كوبون */}
             <Button 
               onClick={() => setShowAddCoupon(true)}
-              className="w-full bg-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary-dark)] rounded-xl py-6"
+              className="w-full bg-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary-dark)] rounded-xl py-4"
             >
               <Plus className="w-5 h-5 ml-2" />
               إنشاء كوبون جديد
@@ -406,7 +406,7 @@ export default function VendorOffers() {
             
             {/* قائمة الكوبونات - فارغة حالياً */}
             <div className="text-center py-12">
-              <Tag className="w-16 h-16 text-gray-300 mx-auto mb-4" />
+              <Tag className="w-16 h-14 text-gray-300 mx-auto mb-4" />
               <p className="text-gray-500">لا توجد كوبونات حالياً</p>
               <p className="text-sm text-gray-400 mt-1">تواصل مع الإدارة لإنشاء كوبونات خصم</p>
             </div>
@@ -620,8 +620,8 @@ export default function VendorOffers() {
             </DialogDescription>
           </DialogHeader>
           
-          <div className="py-8 text-center">
-            <Tag className="w-16 h-16 text-gray-300 mx-auto mb-4" />
+          <div className="py-5 text-center">
+            <Tag className="w-16 h-14 text-gray-300 mx-auto mb-4" />
             <p className="text-gray-600">
               لإنشاء كوبونات خصم، يرجى التواصل مع إدارة المنصة
             </p>

@@ -291,7 +291,7 @@ export default function VendorCustomFields() {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="text-center">
-          <AlertCircle className="w-16 h-16 text-amber-500 mx-auto mb-4" />
+          <AlertCircle className="w-16 h-14 text-amber-500 mx-auto mb-4" />
           <h2 className="text-xl font-bold text-gray-800 mb-2">لا توجد منشأة</h2>
           <p className="text-gray-600 mb-4">يجب إنشاء منشأة أولاً لإدارة الأسئلة</p>
           <Button onClick={() => navigate('/vendor/dashboard')}>
@@ -332,7 +332,7 @@ export default function VendorCustomFields() {
       </div>
 
       {/* Content */}
-      <div className="max-w-4xl mx-auto px-4 py-6">
+      <div className="max-w-4xl mx-auto px-4 py-4">
         {/* Filter by Scope */}
         <div className="bg-white rounded-2xl p-4 mb-6 shadow-sm border border-gray-100">
           <Label className="text-sm text-gray-600 mb-2 block">تصفية حسب النطاق</Label>
@@ -372,7 +372,7 @@ export default function VendorCustomFields() {
           </div>
         ) : !filteredFields || filteredFields.length === 0 ? (
           <div className="bg-white rounded-2xl p-12 text-center shadow-sm border border-gray-100">
-            <HelpCircle className="w-16 h-16 text-gray-300 mx-auto mb-4" />
+            <HelpCircle className="w-16 h-14 text-gray-300 mx-auto mb-4" />
             <h3 className="text-lg font-semibold text-gray-800 mb-2">لا توجد أسئلة</h3>
             <p className="text-gray-500 mb-6">أضف أسئلة مخصصة لجمع معلومات إضافية من العملاء</p>
             <Button onClick={handleOpenCreate} className="nasaq-gradient-primary text-white rounded-xl">
@@ -438,7 +438,7 @@ export default function VendorCustomFields() {
                           {getFieldTypeLabel(field.fieldType)}
                         </span>
                         
-                        <span className="px-2 py-0.5 bg-blue-100 text-blue-700 text-xs rounded-full">
+                        <span className="px-2 py-0.5 bg-blue-100 text-[color:var(--nasaq-primary-dark)] text-xs rounded-full">
                           {getScopeLabel(field.scope)}
                         </span>
                         

@@ -165,7 +165,7 @@ export default function VendorAddPackage() {
       </header>
 
       {/* Progress Steps */}
-      <div className="container py-6">
+      <div className="container py-4">
         <div className="flex items-center justify-center gap-4 mb-8">
           {[1, 2, 3].map((step) => (
             <div key={step} className="flex items-center">
@@ -195,7 +195,7 @@ export default function VendorAddPackage() {
               </CardTitle>
               <CardDescription>أدخل المعلومات الأساسية للباقة</CardDescription>
             </CardHeader>
-            <CardContent className="space-y-6">
+            <CardContent className="space-y-4">
               <div className="space-y-2">
                 <Label>اسم الباقة *</Label>
                 <Input
@@ -253,7 +253,7 @@ export default function VendorAddPackage() {
               <CardTitle>خدمات الباقة</CardTitle>
               <CardDescription>أضف الخدمات التي تتضمنها الباقة</CardDescription>
             </CardHeader>
-            <CardContent className="space-y-6">
+            <CardContent className="space-y-4">
               {/* Search Services */}
               <div className="space-y-2">
                 <Label>البحث عن خدمة</Label>
@@ -381,20 +381,20 @@ export default function VendorAddPackage() {
               <CardTitle>مراجعة وتأكيد</CardTitle>
               <CardDescription>راجع بيانات الباقة قبل الحفظ</CardDescription>
             </CardHeader>
-            <CardContent className="space-y-6">
-              <div className="bg-gradient-to-br from-[var(--nasaq-primary)] to-[var(--nasaq-primary-dark)] rounded-2xl p-6 text-white">
+            <CardContent className="space-y-4">
+              <div className="bg-gradient-to-br from-[var(--nasaq-primary)] to-[var(--nasaq-primary-dark)] rounded-2xl p-5 text-white">
                 <div className="flex items-center gap-3 mb-4">
                   <Layers className="w-8 h-8" />
                   <span className="text-2xl font-bold">{formData.name || 'اسم الباقة'}</span>
                 </div>
                 <p className="opacity-80 text-sm mb-4">{formData.description || 'وصف الباقة'}</p>
                 <div className="flex items-baseline gap-2">
-                  <span className="text-4xl font-bold">{formData.price || '0'}</span>
+                  <span className="text-3xl font-bold">{formData.price || '0'}</span>
                   <span className="text-lg">ر.س</span>
                 </div>
               </div>
 
-              <div className="bg-gray-50 rounded-xl p-6 space-y-4">
+              <div className="bg-gray-50 rounded-xl p-5 space-y-4">
                 <h4 className="font-bold">محتويات الباقة:</h4>
                 {formData.services.map(s => (
                   <div key={s.serviceId} className="flex justify-between">

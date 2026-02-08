@@ -200,7 +200,7 @@ export default function NasaqLogin() {
 
                 <Button
                   type="submit"
-                  className="w-full bg-gradient-to-l from-[#5B9BD5] to-[#4A8BC2] hover:shadow-xl transition-all duration-300 text-lg py-6"
+                  className="w-full bg-gradient-to-l from-[#5B9BD5] to-[#4A8BC2] hover:shadow-xl transition-all duration-300 text-lg py-4"
                   disabled={loginMutation.isPending}
                 >
                   {loginMutation.isPending ? "جاري تسجيل الدخول..." : "تسجيل الدخول"}
@@ -306,7 +306,7 @@ export default function NasaqLogin() {
 
                 <Button
                   type="submit"
-                  className="w-full bg-gradient-to-l from-[#5B9BD5] to-[#4A8BC2] hover:shadow-xl transition-all duration-300 text-lg py-6"
+                  className="w-full bg-gradient-to-l from-[#5B9BD5] to-[#4A8BC2] hover:shadow-xl transition-all duration-300 text-lg py-4"
                   disabled={registerMutation.isPending}
                 >
                   {registerMutation.isPending ? "جاري إنشاء الحساب..." : "إنشاء حساب"}

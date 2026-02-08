@@ -25,7 +25,7 @@ export default function SecuritySettings() {
   }
 
   return (
-    <div dir="rtl" className="space-y-6">
+    <div dir="rtl" className="space-y-4">
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
@@ -64,7 +64,7 @@ export default function SecuritySettings() {
         </CardHeader>
         <CardContent>
           {/* Placeholder for connected devices list */}
-          <div className="text-center text-gray-500 py-8">
+          <div className="text-center text-gray-500 py-5">
             <p>لا توجد أجهزة متصلة حالياً.</p>
             <p className="text-sm">سيتم عرض قائمة الأجهزة هنا عند توفر الميزة.</p>
           </div>

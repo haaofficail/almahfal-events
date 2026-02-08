@@ -95,7 +95,7 @@ export default function VendorRegister() {
           <Link href="/nasaq">
             <div className="inline-flex flex-col items-center cursor-pointer group">
               <span 
-                className="text-4xl font-bold tracking-tight"
+                className="text-3xl font-bold tracking-tight"
                 style={{
                   background: NASAQ_COLORS.gradient,
                   WebkitBackgroundClip: 'text',

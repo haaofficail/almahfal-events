@@ -317,29 +317,29 @@ export const bulkUploadRouter = router({
       }
       
       // إدخال البيانات
-      const insertedServices = [];
+      let insertedCount = 0;
       for (const row of validationResult.validRows) {
-        const [inserted] = await db.insert(services).values({
+        await db.insert(services).values({
           facilityId: input.facilityId,
-          name: row.name,
+          userId: ctx.user.id,
+          categoryId: 1, // سيتم تحديثه لاحقاً بناءً على category name
+          title: row.name,
           description: row.description,
-          basePrice: row.price.toString(),
-          priceType: row.priceType,
-          category: row.category,
-          duration: row.duration,
-          maxGuests: row.maxGuests,
-          available: row.available,
-          createdAt: new Date(),
-          updatedAt: new Date()
-        }).returning();
-        
-        insertedServices.push(inserted);
+          supplierName: facility.name,
+          supplierPhone: facility.phone || "",
+          supplierEmail: facility.email || "",
+          pricePerDay: row.price.toString(),
+          location: facility.address || "",
+          city: facility.city || "",
+          capacity: row.maxGuests,
+          isAvailable: row.available
+        });
+        insertedCount++;
       }
       
       return {
         success: true,
-        insertedCount: insertedServices.length,
-        services: insertedServices
+        insertedCount
       };
     })
 });

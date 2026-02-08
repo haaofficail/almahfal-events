@@ -105,7 +105,7 @@ export default function CreateFacility() {
     <div className="min-h-screen bg-gray-50" dir="rtl">
       {/* Header */}
       <div 
-        className="py-8 px-4"
+        className="py-5 px-4"
         style={{ background: `linear-gradient(135deg, ${"var(--nasaq-primary)"} 0%, ${"var(--nasaq-primary-dark)"} 100%)` }}
       >
         <div className="container max-w-4xl mx-auto">
@@ -125,7 +125,7 @@ export default function CreateFacility() {
         </div>
       </div>
 
-      <div className="container max-w-4xl mx-auto py-8 px-4">
+      <div className="container max-w-4xl mx-auto py-5 px-4">
         {/* بطاقة الحدود والاستخدام */}
         <Card className="mb-6 border-purple-200 bg-purple-50/50">
           <CardHeader className="pb-3">
@@ -264,7 +264,7 @@ export default function CreateFacility() {
               </CardTitle>
               <CardDescription>أدخل المعلومات الأساسية للمنشأة</CardDescription>
             </CardHeader>
-            <CardContent className="space-y-6">
+            <CardContent className="space-y-4">
               {/* الاسم */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-2">

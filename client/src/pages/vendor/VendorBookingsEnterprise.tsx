@@ -46,7 +46,7 @@ const VendorBookingsEnterprise = () => {
     : bookingsList;
 
   return (
-    <div className="space-y-6 rtl">
+    <div className="space-y-4 rtl">
       <Card>
         <CardHeader>
           <CardTitle>إدارة الحجوزات</CardTitle>
@@ -82,7 +82,7 @@ const VendorBookingsEnterprise = () => {
             </div>
           ) : isError || filteredBookings.length === 0 ? (
             <div className="flex flex-col justify-center items-center h-64 text-center">
-              <Frown className="h-16 w-16 text-gray-400 mb-4" />
+              <Frown className="h-14 w-16 text-gray-400 mb-4" />
               <h3 className="text-xl font-semibold">لا توجد حجوزات</h3>
               <p className="text-gray-500">لم يتم العثور على حجوزات تطابق معايير البحث.</p>
             </div>
@@ -113,7 +113,7 @@ const VendorBookingsEnterprise = () => {
                           variant={booking.status === 'confirmed' ? 'default' : booking.status === 'pending' ? 'secondary' : 'destructive'}
                           className={
                             booking.status === 'confirmed' ? 'bg-green-500 text-white' :
-                            booking.status === 'completed' ? 'bg-blue-500 text-white' :
+                            booking.status === 'completed' ? 'bg-[color:var(--nasaq-primary)] text-white' :
                             booking.status === 'pending' ? 'bg-yellow-500 text-white' : ''
                           }
                         >

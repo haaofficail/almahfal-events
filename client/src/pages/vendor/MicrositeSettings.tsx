@@ -159,10 +159,10 @@ export default function MicrositeSettings() {
   if (isLoading) {
     return (
       <div className="min-h-screen bg-gray-50 pb-20" dir="rtl">
-        <div className="bg-gradient-to-l from-[var(--nasaq-primary)] to-[var(--nasaq-primary-dark)] text-white p-6">
+        <div className="bg-gradient-to-l from-[var(--nasaq-primary)] to-[var(--nasaq-primary-dark)] text-white p-5">
           <Skeleton className="h-8 w-48 bg-white/20" />
         </div>
-        <div className="container py-6">
+        <div className="container py-4">
           <Skeleton className="h-64 w-full" />
         </div>
 </div>
@@ -172,7 +172,7 @@ export default function MicrositeSettings() {
   return (
     <div className="min-h-screen bg-gray-50 pb-20" dir="rtl">
       {/* Header */}
-      <div className="bg-gradient-to-l from-[var(--nasaq-primary)] to-[var(--nasaq-primary-dark)] text-white p-6">
+      <div className="bg-gradient-to-l from-[var(--nasaq-primary)] to-[var(--nasaq-primary-dark)] text-white p-5">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             <Globe className="h-8 w-8" />
@@ -192,7 +192,7 @@ export default function MicrositeSettings() {
         </div>
       </div>
 
-      <div className="container py-6">
+      <div className="container py-4">
         {/* Quick Actions */}
         {settings && settings.slug && (
           <Card className="mb-6">
@@ -379,7 +379,7 @@ export default function MicrositeSettings() {
                 <CardTitle>إعدادات الحجز</CardTitle>
                 <CardDescription>تحكم في كيفية استقبال الحجوزات</CardDescription>
               </CardHeader>
-              <CardContent className="space-y-6">
+              <CardContent className="space-y-4">
                 <div className="flex items-center justify-between">
                   <div>
                     <Label>قبول الحجوزات تلقائياً</Label>
@@ -493,7 +493,7 @@ export default function MicrositeSettings() {
 
           {/* Share */}
           <TabsContent value="share">
-            <div className="space-y-6">
+            <div className="space-y-4">
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">

@@ -176,7 +176,7 @@ function StatsCards({ stats }: { stats: any }) {
     <div className="grid grid-cols-4 gap-2 mb-6">
       <div className="bg-white rounded-xl p-3 text-center shadow-sm">
         <div className="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center mx-auto mb-2">
-          <Package className="w-4 h-4 text-blue-600" />
+          <Package className="w-4 h-4 text-[color:var(--nasaq-primary)]" />
         </div>
         <p className="text-lg font-bold text-foreground">{toArabicNumber(stats?.total || 0)}</p>
         <span className="text-xs text-gray-500">الكل</span>
@@ -325,14 +325,14 @@ export default function VendorOffersNew() {
         </div>
       </header>
 
-      <main className="px-5 py-6">
+      <main className="px-5 py-4">
         {/* إحصائيات */}
         <StatsCards stats={offersData?.stats} />
         
         {/* زر إضافة عرض */}
         <Button 
           onClick={() => setShowAddOffer(true)}
-          className="w-full bg-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary-dark)] rounded-xl py-6 mb-6"
+          className="w-full bg-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary-dark)] rounded-xl py-4 mb-6"
         >
           <Plus className="w-5 h-5 ml-2" />
           إنشاء عرض جديد
@@ -361,7 +361,7 @@ export default function VendorOffersNew() {
           </div>
         ) : (
           <div className="text-center py-12 bg-white rounded-2xl">
-            <Gift className="w-16 h-16 text-gray-300 mx-auto mb-4" />
+            <Gift className="w-16 h-14 text-gray-300 mx-auto mb-4" />
             <p className="text-gray-500 font-medium">لا توجد عروض {filter !== 'all' ? 'في هذه الفئة' : ''}</p>
             <p className="text-sm text-gray-400 mt-1">أنشئ عرضاً جديداً لجذب المزيد من العملاء</p>
           </div>

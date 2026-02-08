@@ -74,7 +74,7 @@ export default function VendorReviews() {
   const stats = data?.stats || { total: 0, pending: 0, approved: 0, rejected: 0, averageRating: 0 };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
         {/* Header */}
         <div>
           <h1 className="text-2xl font-bold">التقييمات</h1>

@@ -70,7 +70,7 @@ export default function HelpCenter() {
       title: "البريد الإلكتروني",
       description: "support@nasaq.sa",
       action: "أرسل رسالة",
-      color: "bg-blue-100 text-blue-600",
+      color: "bg-blue-100 text-[color:var(--nasaq-primary)]",
       available: true,
     },
   ];
@@ -115,10 +115,10 @@ export default function HelpCenter() {
         </div>
       </div>
 
-      <div className="max-w-4xl mx-auto px-4 py-6 space-y-6">
+      <div className="max-w-4xl mx-auto px-4 py-4 space-y-4">
         {/* Search */}
         <Card className="border-purple-200 bg-gradient-to-r from-purple-50 to-violet-50">
-          <CardContent className="p-6">
+          <CardContent className="p-5">
             <div className="text-center mb-4">
               <h2 className="text-xl font-bold text-gray-900 mb-2">كيف يمكننا مساعدتك؟</h2>
               <p className="text-gray-600">ابحث في الأسئلة الشائعة أو تواصل مع فريق الدعم</p>
@@ -129,7 +129,7 @@ export default function HelpCenter() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="ابحث عن سؤال..."
-                className="pr-12 py-6 text-lg bg-white"
+                className="pr-12 py-4 text-lg bg-white"
               />
             </div>
           </CardContent>
@@ -189,7 +189,7 @@ export default function HelpCenter() {
             ))}
 
             {filteredFaqs.length === 0 && (
-              <div className="text-center py-8 text-gray-500">
+              <div className="text-center py-5 text-gray-500">
                 <HelpCircle className="w-12 h-12 mx-auto mb-3 text-gray-300" />
                 <p>لم نجد نتائج لبحثك</p>
                 <p className="text-sm">جرب كلمات مختلفة أو تواصل مع الدعم</p>
@@ -225,7 +225,7 @@ export default function HelpCenter() {
 
         {/* Contact Support */}
         <Card className="border-purple-200 bg-gradient-to-r from-purple-600 to-violet-600 text-white">
-          <CardContent className="p-6 text-center">
+          <CardContent className="p-5 text-center">
             <Headphones className="w-12 h-12 mx-auto mb-4 opacity-90" />
             <h3 className="text-xl font-bold mb-2">لم تجد إجابة لسؤالك؟</h3>
             <p className="text-purple-100 mb-4">فريق الدعم متاح على مدار الساعة لمساعدتك</p>

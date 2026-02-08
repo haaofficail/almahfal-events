@@ -59,7 +59,7 @@ export default function VendorInvoices() {
   };
 
   return (
-    <div dir="rtl" className="space-y-6 p-4 md:p-8">
+    <div dir="rtl" className="space-y-4 p-4 md:p-6">
       <Card className="bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <CardHeader>
           <CardTitle className="text-purple-700">فواتيري</CardTitle>

@@ -119,7 +119,7 @@ export default function VendorLogin() {
           <Link href="/nasaq">
             <div className="inline-flex flex-col items-center cursor-pointer group">
               <span 
-                className="text-4xl font-bold tracking-tight"
+                className="text-3xl font-bold tracking-tight"
                 style={{
                   background: 'linear-gradient(to left, var(--nasaq-primary), var(--nasaq-primary-dark))',
                   WebkitBackgroundClip: 'text',

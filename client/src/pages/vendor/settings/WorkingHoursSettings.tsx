@@ -113,7 +113,7 @@ const WorkingHoursSettings = () => {
           حدد الأيام والأوقات التي تكون فيها متاحًا لاستقبال الحجوزات. سيتم إخفاء الأيام المغلقة من صفحة الحجز الخاصة بك.
         </CardDescription>
       </CardHeader>
-      <CardContent className="space-y-6">
+      <CardContent className="space-y-4">
         {workingHours.map((dayInfo, index) => (
           <div key={dayInfo.day} className="flex items-center justify-between p-4 border rounded-lg">
             <div className="flex items-center space-x-4 space-x-reverse">

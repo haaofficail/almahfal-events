@@ -175,7 +175,7 @@ export default function CalendarSync() {
   };
 
   return (
-    <div className="p-6 max-w-4xl mx-auto space-y-6">
+    <div className="p-5 max-w-4xl mx-auto space-y-4">
       {/* Header */}
       <div className="text-right">
         <h1 className="text-2xl font-bold text-gray-900">مزامنة التقويم</h1>
@@ -242,7 +242,7 @@ export default function CalendarSync() {
               </div>
               
               <div className="mt-4 p-4 bg-blue-50 rounded-lg text-right">
-                <h4 className="font-medium text-blue-900 mb-2">كيفية الاستخدام:</h4>
+                <h4 className="font-medium text-[color:var(--nasaq-primary-dark)] mb-2">كيفية الاستخدام:</h4>
                 <ol className="text-sm text-blue-800 space-y-1 list-decimal list-inside">
                   <li>انسخ الرابط أعلاه</li>
                   <li>اذهب إلى إعدادات التقويم في Airbnb أو قذرن</li>
@@ -252,7 +252,7 @@ export default function CalendarSync() {
               </div>
             </div>
           ) : (
-            <div className="text-center py-8 text-gray-500">
+            <div className="text-center py-5 text-gray-500">
               <Calendar className="h-12 w-12 mx-auto mb-3 text-gray-300" />
               <p>لم يتم إنشاء رابط تصدير بعد</p>
               <p className="text-sm">أنشئ رابطاً لمشاركة حجوزاتك مع منصات أخرى</p>
@@ -396,7 +396,7 @@ export default function CalendarSync() {
               ))}
             </div>
           ) : (
-            <div className="text-center py-8 text-gray-500">
+            <div className="text-center py-5 text-gray-500">
               <RefreshCw className="h-12 w-12 mx-auto mb-3 text-gray-300" />
               <p>لم يتم إضافة تقويمات خارجية بعد</p>
               <p className="text-sm">أضف روابط iCal من Airbnb أو قذرن لمزامنة الحجوزات</p>

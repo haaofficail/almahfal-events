@@ -35,12 +35,12 @@ export default function VendorSettingsEnterprise() {
   };
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="p-5 space-y-4">
       <PageHeader title="الإعدادات" description="إدارة معلومات المنشأة والإعدادات العامة" />
 
-      <form onSubmit={handleSubmit} className="space-y-6">
+      <form onSubmit={handleSubmit} className="space-y-4">
         {/* معلومات المنشأة */}
-        <div className="bg-white rounded-lg border border-gray-200 p-6">
+        <div className="bg-white rounded-lg border border-gray-200 p-5">
           <div className="flex items-center gap-2 mb-4">
             <Building2 className="w-5 h-5 text-[var(--nasaq-primary)]" />
             <h3 className="text-lg font-semibold text-gray-900">معلومات المنشأة</h3>
@@ -91,7 +91,7 @@ export default function VendorSettingsEnterprise() {
         </div>
 
         {/* معلومات الاتصال */}
-        <div className="bg-white rounded-lg border border-gray-200 p-6">
+        <div className="bg-white rounded-lg border border-gray-200 p-5">
           <div className="flex items-center gap-2 mb-4">
             <Phone className="w-5 h-5 text-[var(--nasaq-primary)]" />
             <h3 className="text-lg font-semibold text-gray-900">معلومات الاتصال</h3>
@@ -132,7 +132,7 @@ export default function VendorSettingsEnterprise() {
         </div>
 
         {/* سياسات العمل */}
-        <div className="bg-white rounded-lg border border-gray-200 p-6">
+        <div className="bg-white rounded-lg border border-gray-200 p-5">
           <div className="flex items-center gap-2 mb-4">
             <Clock className="w-5 h-5 text-[var(--nasaq-primary)]" />
             <h3 className="text-lg font-semibold text-gray-900">سياسات العمل</h3>

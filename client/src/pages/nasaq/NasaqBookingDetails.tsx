@@ -28,7 +28,7 @@ export default function NasaqBookingDetails() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-[background-color:var(--nasaq-bg-light)] via-white to-indigo-50 p-6 flex items-center justify-center">
+      <div className="min-h-screen bg-gradient-to-br from-[background-color:var(--nasaq-bg-light)] via-white to-indigo-50 p-5 flex items-center justify-center">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[color:var(--nasaq-primary)] mx-auto mb-4"></div>
           <p className="text-gray-600">جاري التحميل...</p>
@@ -39,7 +39,7 @@ export default function NasaqBookingDetails() {
 
   if (!booking) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-[background-color:var(--nasaq-bg-light)] via-white to-indigo-50 p-6 flex items-center justify-center">
+      <div className="min-h-screen bg-gradient-to-br from-[background-color:var(--nasaq-bg-light)] via-white to-indigo-50 p-5 flex items-center justify-center">
         <Card className="max-w-md">
           <CardContent className="pt-6 text-center">
             <AlertCircle className="h-12 w-12 text-red-500 mx-auto mb-4" />
@@ -71,7 +71,7 @@ export default function NasaqBookingDetails() {
   const endDate = new Date(Number(booking.endDate));
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[background-color:var(--nasaq-bg-light)] via-white to-indigo-50 p-6">
+    <div className="min-h-screen bg-gradient-to-br from-[background-color:var(--nasaq-bg-light)] via-white to-indigo-50 p-5">
       <div className="max-w-6xl mx-auto">
         <div className="mb-8">
           <Button variant="ghost" onClick={() => setLocation("/nasaq/bookings")} className="mb-4">
@@ -80,14 +80,14 @@ export default function NasaqBookingDetails() {
           </Button>
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-4xl font-bold text-text-gray-900">تفاصيل الحجز #{booking.id}</h1>
+              <h1 className="text-3xl font-bold text-text-gray-900">تفاصيل الحجز #{booking.id}</h1>
             </div>
             <div>{getStatusBadge(booking.status)}</div>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div className="lg:col-span-2 space-y-6">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div className="lg:col-span-2 space-y-4">
             <Card>
               <CardHeader><CardTitle>معلومات الخدمة</CardTitle></CardHeader>
               <CardContent>
@@ -125,7 +125,7 @@ export default function NasaqBookingDetails() {
             </Card>
           </div>
 
-          <div className="space-y-6">
+          <div className="space-y-4">
             <Card>
               <CardHeader><CardTitle>إدارة الحالة</CardTitle></CardHeader>
               <CardContent>

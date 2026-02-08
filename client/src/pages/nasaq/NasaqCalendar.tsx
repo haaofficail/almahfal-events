@@ -74,10 +74,10 @@ export default function NasaqCalendar() {
   const isToday = (date: Date) => date.toDateString() === new Date().toDateString();
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[background-color:var(--nasaq-bg-light)] via-white to-indigo-50 p-6">
+    <div className="min-h-screen bg-gradient-to-br from-[background-color:var(--nasaq-bg-light)] via-white to-indigo-50 p-5">
       <div className="max-w-7xl mx-auto">
         <div className="mb-8">
-          <h1 className="text-4xl font-bold text-text-gray-900 mb-2">تقويم الحجوزات</h1>
+          <h1 className="text-3xl font-bold text-text-gray-900 mb-2">تقويم الحجوزات</h1>
           <p className="text-gray-600">عرض شامل لجميع الحجوزات على التقويم</p>
         </div>
         <Card className="mb-6">

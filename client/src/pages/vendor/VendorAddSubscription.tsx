@@ -127,7 +127,7 @@ export default function VendorAddSubscription() {
       </header>
 
       {/* Progress Steps */}
-      <div className="container py-6">
+      <div className="container py-4">
         <div className="flex items-center justify-center gap-4 mb-8">
           {[1, 2, 3].map((step) => (
             <div key={step} className="flex items-center">
@@ -157,7 +157,7 @@ export default function VendorAddSubscription() {
               </CardTitle>
               <CardDescription>أدخل المعلومات الأساسية للاشتراك</CardDescription>
             </CardHeader>
-            <CardContent className="space-y-6">
+            <CardContent className="space-y-4">
               <div className="space-y-2">
                 <Label>اسم الاشتراك *</Label>
                 <Input
@@ -224,7 +224,7 @@ export default function VendorAddSubscription() {
               <CardTitle>مميزات الاشتراك</CardTitle>
               <CardDescription>أضف المميزات التي يحصل عليها المشترك</CardDescription>
             </CardHeader>
-            <CardContent className="space-y-6">
+            <CardContent className="space-y-4">
               <div className="space-y-2">
                 <Label>إضافة ميزة</Label>
                 <div className="flex gap-2">
@@ -314,8 +314,8 @@ export default function VendorAddSubscription() {
               <CardTitle>مراجعة وتأكيد</CardTitle>
               <CardDescription>راجع بيانات الاشتراك قبل الحفظ</CardDescription>
             </CardHeader>
-            <CardContent className="space-y-6">
-              <div className="bg-gray-50 rounded-xl p-6 space-y-4">
+            <CardContent className="space-y-4">
+              <div className="bg-gray-50 rounded-xl p-5 space-y-4">
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">اسم الاشتراك</span>
                   <span className="font-medium">{formData.name || '-'}</span>

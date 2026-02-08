@@ -87,7 +87,7 @@ export default function VendorCustomersEnterprise() {
   });
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="p-5 space-y-4">
       <PageHeader title="العملاء" description="إدارة قاعدة بيانات العملاء وتفاعلاتهم" />
       
       <KPIGrid

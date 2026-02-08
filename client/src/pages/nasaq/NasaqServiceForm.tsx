@@ -179,9 +179,9 @@ export default function NasaqServiceForm() {
   };
 
   return (
-    <div className="container mx-auto py-8 max-w-5xl">
+    <div className="container mx-auto py-5 max-w-5xl">
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-[color:var(--nasaq-primary)] mb-2">
+        <h1 className="text-2xl font-bold text-[color:var(--nasaq-primary)] mb-2">
           {isEdit ? "تعديل الخدمة" : "إضافة خدمة جديدة"}
         </h1>
         <p className="text-gray-600">
@@ -189,7 +189,7 @@ export default function NasaqServiceForm() {
         </p>
       </div>
 
-      <form onSubmit={handleSubmit} className="space-y-6">
+      <form onSubmit={handleSubmit} className="space-y-4">
         {/* معلومات الخدمة الأساسية */}
         <Card>
           <CardHeader>
@@ -317,7 +317,7 @@ export default function NasaqServiceForm() {
               حدد أنواع الحجز المتاحة للعملاء لهذه الخدمة
             </CardDescription>
           </CardHeader>
-          <CardContent className="space-y-6">
+          <CardContent className="space-y-4">
             {/* خيارات الحجز */}
             <div className="space-y-4">
               <div className="flex items-center justify-between p-4 bg-white rounded-lg border">

@@ -180,7 +180,7 @@ export default function VendorMessages() {
                   ))}
                 </div>
               ) : filteredConversations?.length === 0 ? (
-                <div className="p-8 text-center">
+                <div className="p-6 text-center">
                   <MessageSquare className="w-12 h-12 mx-auto text-gray-300 mb-3" />
                   <p className="text-gray-500">لا توجد محادثات</p>
                   <p className="text-sm text-gray-400 mt-1">
@@ -269,11 +269,11 @@ export default function VendorMessages() {
                 {/* الرسائل */}
                 <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-background">
                   {messagesLoading ? (
-                    <div className="flex justify-center py-8">
+                    <div className="flex justify-center py-5">
                       <Loader2 className="w-6 h-6 animate-spin text-[var(--nasaq-primary)]" />
                     </div>
                   ) : messages?.length === 0 ? (
-                    <div className="text-center py-8">
+                    <div className="text-center py-5">
                       <MessageSquare className="w-12 h-12 mx-auto text-gray-300 mb-3" />
                       <p className="text-gray-500">ابدأ المحادثة</p>
                     </div>
@@ -356,7 +356,7 @@ export default function VendorMessages() {
             ) : (
               <div className="flex-1 flex items-center justify-center bg-background">
                 <div className="text-center">
-                  <MessageSquare className="w-16 h-16 mx-auto text-gray-300 mb-4" />
+                  <MessageSquare className="w-16 h-14 mx-auto text-gray-300 mb-4" />
                   <h3 className="text-lg font-semibold text-gray-600 mb-2">
                     اختر محادثة
                   </h3>

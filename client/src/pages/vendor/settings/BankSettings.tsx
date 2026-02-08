@@ -169,7 +169,7 @@ export default function BankSettings() {
         </div>
       </div>
 
-      <div className="max-w-4xl mx-auto p-4 space-y-6 pb-24">
+      <div className="max-w-4xl mx-auto p-4 space-y-4 pb-24">
         {/* تنبيه الأمان */}
         <Card className="border-0 shadow-lg bg-gradient-to-r from-purple-50 to-indigo-50">
           <CardContent className="p-4">

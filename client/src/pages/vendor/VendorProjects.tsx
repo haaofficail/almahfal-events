@@ -16,7 +16,7 @@ export default function VendorProjects() {
 
   const getStatusBadge = (status: string) => {
     switch (status) {
-      case "pending": return <Badge className="bg-blue-100 text-blue-700">جديد</Badge>;
+      case "pending": return <Badge className="bg-blue-100 text-[color:var(--nasaq-primary-dark)]">جديد</Badge>;
       case "confirmed": return <Badge className="bg-yellow-100 text-yellow-700">قيد التنفيذ</Badge>;
       case "completed": return <Badge className="bg-emerald-100 text-emerald-700">مكتمل</Badge>;
       case "cancelled": return <Badge className="bg-red-100 text-red-700">ملغي</Badge>;
@@ -25,7 +25,7 @@ export default function VendorProjects() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 p-4 md:p-6">
+    <div className="min-h-screen bg-gray-50 p-4 md:p-5">
       <div className="mb-6">
         <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
           <FolderKanban className="w-6 h-6 text-purple-600" />
@@ -67,7 +67,7 @@ export default function VendorProjects() {
         </Card>
       ) : filtered.length === 0 ? (
         <Card className="p-12 text-center">
-          <FolderKanban className="w-16 h-16 text-gray-300 mx-auto mb-4" />
+          <FolderKanban className="w-16 h-14 text-gray-300 mx-auto mb-4" />
           <h3 className="text-lg font-semibold text-gray-900 mb-2">لا توجد مشاريع</h3>
           <p className="text-gray-500 text-sm">ستظهر مشاريعك هنا عند إنشائها</p>
         </Card>

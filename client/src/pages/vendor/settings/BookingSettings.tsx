@@ -62,7 +62,7 @@ export default function BookingSettings() {
         <CardDescription>تحكم في سياسات الحجز والإلغاء والعربون.</CardDescription>
       </CardHeader>
       <CardContent>
-        <form onSubmit={onSubmit} className="space-y-6">
+        <form onSubmit={onSubmit} className="space-y-4">
           <div className="space-y-2">
             <Label>سياسة الإلغاء</Label>
             <Select value={cancellationPolicy} onValueChange={setCancellationPolicy}>

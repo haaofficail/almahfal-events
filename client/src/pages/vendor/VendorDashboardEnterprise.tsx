@@ -57,7 +57,7 @@ export default function VendorDashboardEnterprise() {
   const dayNames = ["أحد", "اثن", "ثلا", "أرب", "خمي", "جمع", "سبت"];
 
   return (
-    <div className="p-4 md:p-6 space-y-4" dir="rtl">
+    <div className="p-4 md:p-5 space-y-4" dir="rtl">
       {/* Page Title */}
       <div className="flex items-center justify-between">
         <div>
@@ -149,11 +149,11 @@ export default function VendorDashboardEnterprise() {
             </Link>
           </div>
           {bookingsLoading ? (
-            <div className="flex justify-center py-8">
+            <div className="flex justify-center py-5">
               <Loader2 className="w-5 h-5 animate-spin" style={{ color: NASAQ.blue }} />
             </div>
           ) : recentBookings.length === 0 ? (
-            <div className="text-center py-8">
+            <div className="text-center py-5">
               <Calendar className="w-8 h-8 mx-auto mb-2 text-muted-foreground/30" />
               <p className="text-xs text-muted-foreground">لا توجد حجوزات</p>
             </div>

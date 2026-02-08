@@ -127,7 +127,7 @@ export default function VendorAddGiftCard() {
       </header>
 
       {/* Progress Steps */}
-      <div className="container py-6">
+      <div className="container py-4">
         <div className="flex items-center justify-center gap-4 mb-8">
           {[1, 2, 3].map((step) => (
             <div key={step} className="flex items-center">
@@ -157,7 +157,7 @@ export default function VendorAddGiftCard() {
               </CardTitle>
               <CardDescription>أدخل المعلومات الأساسية لقسيمة الهدية</CardDescription>
             </CardHeader>
-            <CardContent className="space-y-6">
+            <CardContent className="space-y-4">
               <div className="space-y-2">
                 <Label>اسم قسيمة الهدية *</Label>
                 <Input
@@ -192,7 +192,7 @@ export default function VendorAddGiftCard() {
                       }`}
                     >
                       <div 
-                        className="w-full h-20 rounded-lg mb-2"
+                        className="w-full h-16 rounded-lg mb-2"
                         style={{ backgroundColor: design.color }}
                       />
                       <span className="font-medium">{design.label}</span>
@@ -218,7 +218,7 @@ export default function VendorAddGiftCard() {
               <CardTitle>المبالغ والإعدادات</CardTitle>
               <CardDescription>حدد المبالغ المتاحة لقسيمة الهدية</CardDescription>
             </CardHeader>
-            <CardContent className="space-y-6">
+            <CardContent className="space-y-4">
               <div className="space-y-2">
                 <Label>المبالغ المتاحة (ر.س)</Label>
                 <div className="flex flex-wrap gap-2 mb-3">
@@ -317,10 +317,10 @@ export default function VendorAddGiftCard() {
               <CardTitle>مراجعة وتأكيد</CardTitle>
               <CardDescription>راجع بيانات قسيمة الهدية قبل الحفظ</CardDescription>
             </CardHeader>
-            <CardContent className="space-y-6">
+            <CardContent className="space-y-4">
               {/* Preview Card */}
               <div 
-                className="rounded-2xl p-6 text-white"
+                className="rounded-2xl p-5 text-white"
                 style={{ backgroundColor: designs.find(d => d.value === formData.design)?.color || "var(--nasaq-primary)" }}
               >
                 <div className="flex items-center gap-3 mb-4">
@@ -331,7 +331,7 @@ export default function VendorAddGiftCard() {
                 <p className="opacity-80 text-sm">{formData.description || 'وصف القسيمة'}</p>
               </div>
 
-              <div className="bg-gray-50 rounded-xl p-6 space-y-4">
+              <div className="bg-gray-50 rounded-xl p-5 space-y-4">
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">المبالغ المتاحة</span>
                   <span className="font-medium">{formData.amounts.join('، ')} ر.س</span>

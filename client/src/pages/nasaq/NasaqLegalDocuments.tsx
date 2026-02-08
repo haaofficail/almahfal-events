@@ -133,7 +133,7 @@ export default function NasaqLegalDocuments() {
     return (
       <div className="flex items-center justify-center h-96">
         <div className="text-center">
-          <div className="w-16 h-16 border-4 border-[color:var(--nasaq-primary)] border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+          <div className="w-16 h-14 border-4 border-[color:var(--nasaq-primary)] border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
           <p className="text-gray-600">جاري التحميل...</p>
         </div>
       </div>
@@ -141,11 +141,11 @@ export default function NasaqLegalDocuments() {
   }
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="p-5 space-y-4">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900 flex items-center gap-3">
+          <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-3">
             <Shield className="w-8 h-8 text-[color:var(--nasaq-primary)]" />
             البيانات القانونية والتوثيق
           </h1>
@@ -158,7 +158,7 @@ export default function NasaqLegalDocuments() {
 
       {/* رسالة الحالة */}
       {verificationStatus?.status === "verified" && (
-        <Card className="p-6 bg-green-50 border-green-200">
+        <Card className="p-5 bg-green-50 border-green-200">
           <div className="flex items-start gap-4">
             <CheckCircle2 className="w-6 h-6 text-green-600 flex-shrink-0 mt-1" />
             <div>
@@ -179,7 +179,7 @@ export default function NasaqLegalDocuments() {
       )}
 
       {verificationStatus?.status === "pending" && (
-        <Card className="p-6 bg-yellow-50 border-yellow-200">
+        <Card className="p-5 bg-yellow-50 border-yellow-200">
           <div className="flex items-start gap-4">
             <Clock className="w-6 h-6 text-yellow-600 flex-shrink-0 mt-1" />
             <div>
@@ -198,7 +198,7 @@ export default function NasaqLegalDocuments() {
       )}
 
       {verificationStatus?.status === "rejected" && (
-        <Card className="p-6 bg-red-50 border-red-200">
+        <Card className="p-5 bg-red-50 border-red-200">
           <div className="flex items-start gap-4">
             <XCircle className="w-6 h-6 text-red-600 flex-shrink-0 mt-1" />
             <div className="flex-1">
@@ -222,13 +222,13 @@ export default function NasaqLegalDocuments() {
       )}
 
       {/* نموذج رفع الوثائق */}
-      <Card className="p-6">
+      <Card className="p-5">
         <h2 className="text-xl font-bold text-gray-900 mb-6 flex items-center gap-2">
           <FileText className="w-6 h-6 text-[color:var(--nasaq-primary)]" />
           الوثائق المطلوبة
         </h2>
 
-        <div className="space-y-6">
+        <div className="space-y-4">
           {/* السجل التجاري */}
           <div className="space-y-2">
             <Label className="text-base font-semibold">
@@ -389,7 +389,7 @@ export default function NasaqLegalDocuments() {
       </Card>
 
       {/* معلومات إضافية */}
-      <Card className="p-6 bg-[background-color:var(--nasaq-bg-light)] border-blue-200">
+      <Card className="p-5 bg-[background-color:var(--nasaq-bg-light)] border-blue-200">
         <h3 className="font-bold text-text-gray-900 mb-3 flex items-center gap-2">
           <AlertCircle className="w-5 h-5" />
           ملاحظات هامة

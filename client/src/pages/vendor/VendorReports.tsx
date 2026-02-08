@@ -51,7 +51,7 @@ const VendorReports = () => {
   const bookingsList = bookingsData?.bookings || [];
 
   return (
-    <div className="space-y-6 p-4 md:p-6">
+    <div className="space-y-4 p-4 md:p-5">
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-bold">التقارير</h1>
         <Select value={period} onValueChange={(v) => setPeriod(v as PeriodType)}>

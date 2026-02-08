@@ -208,7 +208,7 @@ export default function VendorProfile() {
                   <img src={currentFacility.logo} alt="" className="w-full h-full object-cover" />
                 ) : (
                   <div 
-                    className="w-full h-full flex items-center justify-center text-3xl font-bold text-white"
+                    className="w-full h-full flex items-center justify-center text-2xl font-bold text-white"
                     style={{ background: 'linear-gradient(135deg, var(--nasaq-primary), var(--nasaq-primary-dark))' }}
                   >
                     {(currentFacility?.name || user?.name || 'م').charAt(0)}
@@ -912,8 +912,8 @@ function BankSection({ accounts, isEditing, onRefetch }: { accounts: any[]; isEd
         color="var(--nasaq-primary)"
       >
         {accounts.length === 0 ? (
-          <div className="text-center py-8">
-            <div className="w-16 h-16 rounded-2xl bg-[var(--nasaq-primary)]/10 flex items-center justify-center mx-auto mb-4">
+          <div className="text-center py-5">
+            <div className="w-16 h-14 rounded-2xl bg-[var(--nasaq-primary)]/10 flex items-center justify-center mx-auto mb-4">
               <CreditCard className="w-8 h-8 text-[var(--nasaq-primary)]" />
             </div>
             <h3 className="font-medium text-foreground mb-1">لا توجد حسابات بنكية</h3>

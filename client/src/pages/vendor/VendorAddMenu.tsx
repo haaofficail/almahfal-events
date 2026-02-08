@@ -87,7 +87,7 @@ export default function VendorAddMenu() {
         </div>
       </header>
 
-      <main className="px-5 py-6">
+      <main className="px-5 py-4">
         {/* وصف الصفحة */}
         <p className="text-gray-600 mb-6">يمكنك إنشاء خدماتك وإدارتها من هذه الصفحة</p>
 
@@ -104,15 +104,15 @@ export default function VendorAddMenu() {
         </div>
 
         {/* قائمة الخدمات الحالية (فارغة) */}
-        <div className="bg-white rounded-2xl p-8 text-center shadow-sm">
-          <div className="w-16 h-16 rounded-full bg-gray-100 flex items-center justify-center mx-auto mb-4">
+        <div className="bg-white rounded-2xl p-6 text-center shadow-sm">
+          <div className="w-16 h-14 rounded-full bg-gray-100 flex items-center justify-center mx-auto mb-4">
             <CalendarCheck className="w-8 h-8 text-gray-400" />
           </div>
           <h3 className="text-lg font-bold text-foreground mb-2">لا توجد خدمات</h3>
           <p className="text-gray-500 mb-4">ابدأ بإضافة خدمتك الأولى</p>
           <button 
             onClick={() => setShowMenu(true)}
-            className="inline-flex items-center gap-2 px-6 py-3 bg-[var(--nasaq-primary)] text-white rounded-xl hover:bg-[var(--nasaq-primary-dark)] transition-colors"
+            className="inline-flex items-center gap-2 px-5 py-3 bg-[var(--nasaq-primary)] text-white rounded-xl hover:bg-[var(--nasaq-primary-dark)] transition-colors"
           >
             <Plus className="w-5 h-5" />
             <span>إضافة خدمة</span>

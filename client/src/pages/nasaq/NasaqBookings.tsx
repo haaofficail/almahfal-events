@@ -85,7 +85,7 @@ export default function NasaqBookings() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       {/* Page Header */}
       <div>
         <h1 className="text-2xl font-bold text-foreground flex items-center gap-2">
@@ -174,13 +174,13 @@ export default function NasaqBookings() {
           <TableBody>
             {isLoading ? (
               <TableRow>
-                <TableCell colSpan={7} className="text-center py-8 text-muted-foreground">
+                <TableCell colSpan={7} className="text-center py-5 text-muted-foreground">
                   جاري التحميل...
                 </TableCell>
               </TableRow>
             ) : bookings.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={7} className="text-center py-8">
+                <TableCell colSpan={7} className="text-center py-5">
                   <Calendar className="h-12 w-12 mx-auto mb-2 text-muted-foreground/30" />
                   <p className="text-sm text-muted-foreground">لا توجد حجوزات</p>
                 </TableCell>

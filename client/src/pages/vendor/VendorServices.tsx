@@ -226,7 +226,7 @@ export default function VendorServices() {
             ))}
           </div>
         ) : filteredServices.length === 0 ? (
-          <NasaqCard className="p-6 text-center">
+          <NasaqCard className="p-5 text-center">
             <AlertCircle className="w-10 h-10 mx-auto mb-3" style={{ color: "var(--muted-foreground)" }} />
             <h3 className="font-semibold text-sm mb-1" style={{ color: "var(--foreground)" }}>لا توجد خدمات</h3>
             <p className="text-xs mb-3" style={{ color: "var(--muted-foreground)" }}>
