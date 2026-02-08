@@ -661,4 +661,32 @@
   /* ═══ GRADIENTS (التدرجات) ═══ */
   --nasaq-gradient: linear-gradient(135deg, oklch(0.63 0.12 250), oklch(0.53 0.14 250));
   --nasaq-gradient-subtle: linear-gradient(135deg, oklch(0.98 0.005 250), oklch(0.97 0.008 255), oklch(0.98 0.005 260));
+  
+  /* ═══ MAPPING TO GLOBAL TOKENS (ربط بالأسماء العامة) ═══ */
+  /* هذه الأسماء تستخدمها الكومبوننتات (Button, Card, etc) */
+  --primary: var(--nasaq-primary);
+  --primary-foreground: oklch(1 0 0); /* أبيض على الأزرق */
+  --secondary: var(--nasaq-secondary);
+  --secondary-foreground: oklch(0.25 0.02 250);
+  --accent: var(--nasaq-accent);
+  --accent-foreground: oklch(0.25 0.02 250);
+  
+  --background: var(--nasaq-bg);
+  --foreground: var(--nasaq-text);
+  --card: var(--nasaq-surface);
+  --card-foreground: var(--nasaq-text);
+  --popover: var(--nasaq-surface);
+  --popover-foreground: var(--nasaq-text);
+  
+  --muted: var(--nasaq-surface-2);
+  --muted-foreground: var(--nasaq-muted-text);
+  
+  --border: var(--nasaq-border);
+  --input: var(--nasaq-border);
+  --ring: var(--nasaq-ring);
+  
+  --destructive: var(--nasaq-danger);
+  --destructive-foreground: oklch(1 0 0);
+  
+  --radius: var(--nasaq-radius-md);
 }

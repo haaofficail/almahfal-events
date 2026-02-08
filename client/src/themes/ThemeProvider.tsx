@@ -66,6 +66,9 @@ export function PortalThemeProvider({ children, defaultPortal = 'neutral' }: The
 
     // Add portal class to body
     document.body.className = `portal-${currentPortal}`;
+    
+    // Add data-portal attribute to <html> for CSS selector [data-portal="..."]
+    root.setAttribute('data-portal', currentPortal);
   }, [theme, currentPortal]);
 
   const value: ThemeContextValue = {

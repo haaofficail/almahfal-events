@@ -491,3 +491,20 @@
 - [x] إصلاح المشكلة: نقل toast() إلى useEffect ✅
 - [x] اختبار الحل على الموقع المحلي (200 OK) ✅
 - [ ] حفظ checkpoint ونشر الموقع
+
+
+## 🎨 تطبيق ثيم نسق المركزي الجديد (الأزرق) على لوحة الأدمن
+- [ ] تحليل الألوان من الصور (أزرق فاتح/سماوي + خلفية بيضاء)
+- [ ] تحديث index.css بالألوان الجديدة (primary = أزرق نسق)
+- [ ] تحديث DashboardLayout (Sidebar أزرق + أيقونات)
+- [ ] تحديث صفحات الأدمن (Dashboard, Stats, Users, etc)
+- [ ] اختبار الثيم الجديد
+- [ ] حفظ checkpoint
+
+
+## ✅ تطبيق ثيم نسق الأزرق السماوي على جميع صفحات Admin ✅
+- [x] إضافة data-portal="nasaq" على <html> عبر PortalThemeProvider ✅
+- [x] AdminLayout يستدعي setPortal('nasaq') تلقائياً ✅
+- [x] ربط جميع الألوان بـ [data-portal="nasaq"] في index.css ✅
+- [x] Mapping من --primary إلى --nasaq-primary ✅
+- [ ] حفظ checkpoint

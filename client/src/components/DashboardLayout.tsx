@@ -282,8 +282,8 @@ function DashboardLayoutContent({
               </button>
               {!isCollapsed ? (
                 <div className="flex items-center gap-2 min-w-0">
-                  <span className="font-bold text-lg tracking-tight truncate bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
-                    منصة محفل
+                  <span className="font-bold text-lg tracking-tight truncate" style={{ color: 'var(--nasaq-primary)' }}>
+                    لوحة التحكم
                   </span>
                 </div>
               ) : null}

@@ -14,9 +14,9 @@ interface AdminLayoutProps {
 export default function AdminLayout({ children }: AdminLayoutProps) {
   const { setPortal } = usePortalTheme();
 
-  // تطبيق ثيم الأدمن
+  // تطبيق ثيم نسق على لوحة الأدمن
   useEffect(() => {
-    setPortal('admin');
+    setPortal('nasaq');
   }, [setPortal]);
 
   // استخدام DashboardLayout مباشرة (يحتوي على Sidebar كاملة)
