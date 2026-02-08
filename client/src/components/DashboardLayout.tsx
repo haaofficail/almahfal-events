@@ -51,7 +51,7 @@ import { DashboardLayoutSkeleton } from './DashboardLayoutSkeleton';
 import { Button } from "./ui/button";
 
 // تنظيم القائمة في مجموعات منطقية
-const menuGroups = [
+const navigationGroups = [
   {
     label: "الرئيسية",
     items: [
@@ -61,9 +61,6 @@ const menuGroups = [
   {
     label: "إدارة المحتوى",
     items: [
-      { icon: Building2, label: "المنشآت", path: "/admin/facilities" },
-      { icon: Package, label: "الخدمات", path: "/admin/services" },
-      { icon: Calendar, label: "الحجوزات", path: "/admin/bookings" },
       { icon: FolderTree, label: "الفئات", path: "/admin/categories" },
     ],
   },
@@ -71,32 +68,19 @@ const menuGroups = [
     label: "إدارة المستخدمين",
     items: [
       { icon: Users, label: "المستخدمين", path: "/admin/users" },
-      { icon: Building2, label: "مقدمي الخدمات", path: "/admin/providers" },
-      { icon: Star, label: "التقييمات", path: "/admin/reviews" },
     ],
   },
   {
-    label: "المالية",
+    label: "المالية والتقارير",
     items: [
-      { icon: CreditCard, label: "الاشتراكات", path: "/admin/subscriptions" },
       { icon: Tag, label: "الكوبونات", path: "/admin/coupons" },
-      { icon: DollarSign, label: "طلبات السحب", path: "/admin/withdrawals" },
       { icon: FileText, label: "التقارير", path: "/admin/reports" },
-    ],
-  },
-  {
-    label: "التسويق",
-    items: [
-      { icon: Gift, label: "برنامج الولاء", path: "/admin/loyalty" },
-      { icon: UserPlus, label: "الإحالات", path: "/admin/referrals" },
     ],
   },
   {
     label: "النظام",
     items: [
-      { icon: Bell, label: "الإشعارات", path: "/admin/notifications" },
-      { icon: Activity, label: "سجل النشاط", path: "/admin/activity-log" },
-      { icon: Settings, label: "الإعدادات", path: "/admin/settings" },
+      { icon: Settings, label: "إعدادات الثيم", path: "/admin/theme" },
     ],
   },
 ];
@@ -291,7 +275,7 @@ function DashboardLayoutContent({
           </SidebarHeader>
 
           <SidebarContent className="gap-0 py-2">
-            {menuGroups.map((group, groupIndex) => (
+            {navigationGroups.map((group, groupIndex) => (
               <SidebarGroup key={groupIndex} className="px-2 py-1">
                 {!isCollapsed && (
                   <SidebarGroupLabel className="text-xs font-semibold text-muted-foreground px-2 py-2">

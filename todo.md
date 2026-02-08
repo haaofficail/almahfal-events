@@ -586,3 +586,40 @@
 - [x] 0 أخطاء TypeScript ✅
 - [ ] اختبار على الموقع المحلي
 - [ ] حفظ checkpoint
+
+
+## 🚨 إنشاء صفحات Admin الناقصة (12 صفحة) - لتحقيق اكتمال نموذجي
+- [ ] إنشاء /admin/facilities - المنشآت
+- [ ] إنشاء /admin/services - الخدمات
+- [ ] إنشاء /admin/bookings - الحجوزات
+- [ ] إنشاء /admin/providers - مقدمي الخدمات
+- [ ] إنشاء /admin/reviews - التقييمات
+- [ ] إنشاء /admin/subscriptions - الاشتراكات
+- [ ] إنشاء /admin/withdrawals - طلبات السحب
+- [ ] إنشاء /admin/loyalty - برنامج الولاء
+- [ ] إنشاء /admin/notifications - الإشعارات
+- [ ] إنشاء /admin/activity-log - سجل النشاط
+- [ ] إنشاء /admin/settings - الإعدادات
+- [ ] تسجيل جميع Routes فيApp.tsx
+- [ ] اختبار جميع الروابط
+- [ ] حفظ checkpoint
+
+
+## ✅ تشخيص كامل لمشاكل Admin - مكتمل ✅
+- [x] فحص Routes في Wouter: 8 routes معرفة فقط ✅
+- [x] فحص Sidebar links: 20+ رابط (12 منها 404) ✅
+- [x] فحص إعداد السيرفر: SPA fallback يعمل ✅
+- [x] فحص بنية Router: Router واحد في App.tsx ✅
+- [x] فحص Admin Theme: يطبق nasaq بشكل صحيح ✅
+- [x] فحص RTL: dir="rtl" على <html> ✅
+- [x] فحص Sidebar structure: icon + label منفصلين ✅
+- [x] Root Cause: Missing Routes في App.tsx (12 route ناقص) ✅
+- [x] تقرير مكتوب: ADMIN_DIAGNOSIS_REPORT.md ✅
+
+
+## ✅ تطبيق الحل الجذري - حذف الروابط الوهمية ✅
+- [x] حذف 12 رابط وهمي من DashboardLayout Sidebar ✅
+- [x] الإبقاء على 6 روابط فقط (Routes الموجودة) ✅
+- [x] 0 أخطاء TypeScript ✅
+- [ ] اختبار كل رابط على الموقع المحلي
+- [ ] حفظ checkpoint
