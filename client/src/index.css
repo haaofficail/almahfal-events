@@ -575,3 +575,65 @@
   background-size: 200% 200%;
   animation: nasaq-gradient 3s ease infinite;
 }
+
+
+/* ═══════════════════════════════════════════════════════════
+   🏛️ الأمر الدستوري رقم 1: نظام Tokens المركزي لنسق
+   ═══════════════════════════════════════════════════════════ */
+
+[data-portal="nasaq"] {
+  /* ═══ COLORS (الألوان) ═══ */
+  --nasaq-primary: oklch(0.63 0.12 250); /* #5B9BD5 - اللون الأساسي من getnasaq.com */
+  --nasaq-primary-hover: oklch(0.58 0.13 250); /* hover للون الأساسي */
+  --nasaq-primary-light: oklch(0.73 0.10 250);
+  --nasaq-primary-lighter: oklch(0.83 0.08 250);
+  --nasaq-primary-dark: oklch(0.53 0.14 250);
+  
+  --nasaq-accent: oklch(0.73 0.10 250); /* لون التمييز */
+  --nasaq-secondary: oklch(0.68 0.10 248);
+  
+  --nasaq-bg: oklch(1 0 0); /* أبيض نقي */
+  --nasaq-surface: oklch(0.99 0 0); /* السطح */
+  --nasaq-surface-2: oklch(0.98 0.002 250); /* السطح الثانوي */
+  
+  --nasaq-text: oklch(0.25 0.02 250); /* النص الأساسي */
+  --nasaq-muted-text: oklch(0.50 0.02 250); /* النص الخافت */
+  
+  --nasaq-border: oklch(0.90 0.01 250); /* الحدود */
+  --nasaq-ring: oklch(0.63 0.12 250); /* focus ring */
+  
+  --nasaq-link: oklch(0.63 0.12 250); /* الروابط */
+  --nasaq-link-hover: oklch(0.53 0.14 250); /* hover للروابط */
+  
+  --nasaq-success: oklch(0.55 0.18 155); /* النجاح */
+  --nasaq-warning: oklch(0.70 0.14 70); /* التحذير */
+  --nasaq-danger: oklch(0.55 0.22 27); /* الخطر */
+  
+  /* ═══ RADIUS (الزوايا) ═══ */
+  --nasaq-radius-sm: 0.5rem; /* 8px */
+  --nasaq-radius-md: 0.75rem; /* 12px */
+  --nasaq-radius-lg: 1rem; /* 16px */
+  
+  /* ═══ SHADOW (الظلال) ═══ */
+  --nasaq-shadow-sm: 0 2px 8px rgba(91, 155, 213, 0.08);
+  --nasaq-shadow-md: 0 4px 16px rgba(91, 155, 213, 0.12);
+  
+  /* ═══ TYPOGRAPHY (الخطوط) ═══ */
+  --nasaq-font-family-base: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif;
+  --nasaq-font-family-heading: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif;
+  --nasaq-font-size-base: 0.875rem; /* 14px */
+  --nasaq-font-weight-regular: 400;
+  --nasaq-font-weight-medium: 500;
+  --nasaq-font-weight-bold: 700;
+  
+  /* ═══ SPACING (المسافات) ═══ */
+  --nasaq-space-2: 0.5rem; /* 8px */
+  --nasaq-space-3: 0.75rem; /* 12px */
+  --nasaq-space-4: 1rem; /* 16px */
+  --nasaq-space-6: 1.5rem; /* 24px */
+  --nasaq-space-8: 2rem; /* 32px */
+  
+  /* ═══ GRADIENTS (التدرجات) ═══ */
+  --nasaq-gradient: linear-gradient(135deg, oklch(0.63 0.12 250), oklch(0.53 0.14 250));
+  --nasaq-gradient-subtle: linear-gradient(135deg, oklch(0.98 0.005 250), oklch(0.97 0.008 255), oklch(0.98 0.005 260));
+}

@@ -18,9 +18,7 @@ interface NasaqEnterpriseLayoutProps {
   children: ReactNode;
 }
 
-const NASAQ_BLUE = "var(--nasaq-primary)";
-const NASAQ_BLUE_DARK = "var(--nasaq-primary-dark)";
-const NASAQ_BLUE_LIGHT = "var(--nasaq-border)";
+// ✅ الألوان تُدار مركزياً عبر CSS Variables في index.css → [data-portal="nasaq"]
 
 const navigationItems = [
   { icon: LayoutDashboard, label: "لوحة التحكم", href: "/nasaq/dashboard" },
@@ -49,7 +47,7 @@ export default function NasaqEnterpriseLayout({ children }: NasaqEnterpriseLayou
   const sidebarWidth = sidebarCollapsed ? "w-16" : "w-64";
 
   return (
-    <div className="min-h-screen bg-white flex" dir="rtl">
+    <div className="min-h-screen bg-white flex" dir="rtl" data-portal="nasaq">
       {/* Mobile overlay */}
       {mobileOpen && (
         <div className="fixed inset-0 bg-black/30 z-40 md:hidden" onClick={() => setMobileOpen(false)} />
@@ -61,10 +59,10 @@ export default function NasaqEnterpriseLayout({ children }: NasaqEnterpriseLayou
         <div className="h-16 flex items-center justify-between border-b border-slate-100 px-4">
           <Link href="/nasaq/dashboard">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl flex items-center justify-center text-white text-base font-bold shadow-sm" style={{ background: `linear-gradient(135deg, ${NASAQ_BLUE}, ${NASAQ_BLUE_DARK})` }}>
+              <div className="w-10 h-10 rounded-xl flex items-center justify-center text-white text-base font-bold shadow-sm" style={{ background: 'var(--nasaq-gradient)' }}>
                 ن
               </div>
-              {!sidebarCollapsed && <span className="text-lg font-bold" style={{ color: NASAQ_BLUE }}>نَسق</span>}
+              {!sidebarCollapsed && <span className="text-lg font-bold" style={{ color: 'var(--nasaq-primary)' }}>نَسق</span>}
             </div>
           </Link>
           <button
@@ -99,7 +97,7 @@ export default function NasaqEnterpriseLayout({ children }: NasaqEnterpriseLayou
         {!sidebarCollapsed && (
           <div className="border-t border-slate-100 p-4">
             <div className="flex items-center gap-3 text-sm">
-              <div className="w-10 h-10 rounded-full flex items-center justify-center text-white shadow-sm" style={{ background: `linear-gradient(135deg, ${NASAQ_BLUE}, ${NASAQ_BLUE_DARK})` }}>
+              <div className="w-10 h-10 rounded-full flex items-center justify-center text-white shadow-sm" style={{ background: 'var(--nasaq-gradient)' }}>
                 <User className="w-5 h-5" />
               </div>
               <div className="flex-1 min-w-0">
@@ -115,10 +113,10 @@ export default function NasaqEnterpriseLayout({ children }: NasaqEnterpriseLayou
       <aside className={`fixed right-0 top-0 h-screen w-64 bg-white border-l border-slate-100 z-50 transition-transform duration-300 md:hidden shadow-lg ${mobileOpen ? "translate-x-0" : "translate-x-full"}`}>
         <div className="h-16 flex items-center justify-between border-b border-slate-100 px-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl flex items-center justify-center text-white text-base font-bold shadow-sm" style={{ background: `linear-gradient(135deg, ${NASAQ_BLUE}, ${NASAQ_BLUE_DARK})` }}>
+            <div className="w-10 h-10 rounded-xl flex items-center justify-center text-white text-base font-bold shadow-sm" style={{ background: 'var(--nasaq-gradient)' }}>
               ن
             </div>
-            <span className="text-lg font-bold" style={{ color: NASAQ_BLUE }}>نَسق</span>
+            <span className="text-lg font-bold" style={{ color: 'var(--nasaq-primary)' }}>نَسق</span>
           </div>
           <button onClick={() => setMobileOpen(false)} className="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-slate-50">
             <X className="w-5 h-5 text-slate-400" />

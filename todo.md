@@ -98,3 +98,39 @@
 - [x] تحسين spacing و visual hierarchy
 - [x] اختبار شامل للتصميم الجديد
 - [x] حفظ checkpoint
+
+
+## المرحلة 13: تطبيق هوية نسق على كل الصفحات بشكل احترافي ومركزي (متوافق مع AutoAppShell)
+- [ ] إنشاء `client/src/lib/nasaq-theme.ts` - ملف الهوية المركزي (يعمل مع index.css وAutoAppShell)
+- [ ] إنشاء shared components قابلة لإعادة الاستخدام:
+  - [ ] `NasaqCard` - بطاقات بهوية نسق
+  - [ ] `NasaqButton` - أزرار بهوية نسق
+  - [ ] `NasaqBadge` - شارات بهوية نسق
+  - [ ] `NasaqStat` - إحصائيات بهوية نسق
+- [ ] تطبيق الهوية على صفحة لوحة التحكم (VendorDashboardEnterprise)
+- [ ] تطبيق الهوية على صفحة الخدمات (VendorServices)
+- [ ] تطبيق الهوية على صفحة الحجوزات (VendorBookings)
+- [ ] تطبيق الهوية على صفحة العملاء (VendorCustomers)
+- [ ] تطبيق الهوية على صفحة الفواتير (VendorInvoices)
+- [ ] تطبيق الهوية على صفحة المحفظة (VendorWallet)
+- [ ] تطبيق الهوية على صفحة التقارير (VendorReports)
+- [ ] تطبيق الهوية على صفحة الرسائل (VendorMessages)
+- [ ] تطبيق الهوية على صفحة الإعدادات (VendorSettings)
+- [ ] تطبيق animations (nasaq-fade-in, nasaq-card-hover) على جميع الصفحات
+- [ ] اختبار شامل للتأكد من انعكاس التغييرات
+- [ ] حفظ checkpoint
+
+
+## المرحلة 14: تنفيذ نظام Tokens مركزي لنسق (إلزامي ونهائي)
+- [x] إنشاء CSS Variables في index.css تحت [data-portal="nasaq"]
+- [x] إنشاء nasaq-theme.ts كـ Contract/Mapping
+- [x] تحديث AutoAppShell لإضافة data-portal
+- [x] تحديث NasaqEnterpriseLayout لإزالة الألوان الصريحة
+- [ ] إصلاح VendorsInfo.tsx - استبدال #5B9BD5 بـ var(--nasaq-primary)
+- [ ] إصلاح NasaqLogin.tsx - استبدال #5B9BD5 بـ var(--nasaq-primary)
+- [ ] حذف nasaq.theme.ts (قديم ويخالف الدستور)
+- [ ] تحديث themes.ts - استبدال Hex بـ CSS Variables
+- [ ] Test B: No Duplication - إعادة الاختبار
+- [ ] Test C: Cross-Portal Isolation
+- [ ] إنشاء تقرير التسليم
+- [ ] حفظ checkpoint

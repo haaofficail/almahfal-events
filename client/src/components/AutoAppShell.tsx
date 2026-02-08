@@ -82,7 +82,10 @@ export default function AutoAppShell({ children }: AutoAppShellProps) {
   }
 
   return (
-    <div className={`min-h-screen flex flex-col bg-white theme-${shellType}`}>
+    <div 
+      className={`min-h-screen flex flex-col bg-white theme-${shellType}`}
+      data-portal={shellType}
+    >
       <PortalHeader portal={shellType} />
       <main className="flex-1">{children}</main>
       <PortalFooter portal={shellType} />
