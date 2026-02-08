@@ -40,18 +40,18 @@ export default function MarketplaceStores() {
   const [sortByDistance, setSortByDistance] = useState(false);
   const [isLoadingLocation, setIsLoadingLocation] = useState(false);
 
-  const { data: facilities, isLoading } = trpc.marketplaceFacilities.list.useQuery({
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const { data: storesData, isLoading } = trpc.marketplace.getStores.useQuery({
+    category: categoryId?.toString() || "all",
+    city: city || "all",
+    verified: isVerified === true ? "verified" : "all",
     search: search || undefined,
-    categoryId,
-    city,
-    minRating,
-    isVerified,
-    userLatitude: userLocation?.latitude,
-    userLongitude: userLocation?.longitude,
-    sortByDistance,
+    page: currentPage,
     limit: 12,
-    offset: 0,
   });
+
+  const facilities = storesData?.items || [];
 
   // طلب موقع المستخدم
   const requestLocation = () => {
@@ -89,7 +89,8 @@ export default function MarketplaceStores() {
     );
   };
 
-  const { data: categories } = trpc.categories.getAll.useQuery();
+  const { data: categories } = trpc.marketplace.getCategories.useQuery();
+  const { data: cities } = trpc.marketplace.getCities.useQuery();
   const categoriesList = categories || [];
 
   // Guest Browsing: زر استفسر
@@ -176,11 +177,22 @@ export default function MarketplaceStores() {
             </Select>
 
             {/* City */}
-            <Input
-              placeholder="المدينة"
-              value={city || ""}
-              onChange={(e) => setCity(e.target.value || undefined)}
-            />
+            <Select
+              value={city || "all"}
+              onValueChange={(val) => setCity(val === "all" ? undefined : val)}
+            >
+              <SelectTrigger>
+                <SelectValue placeholder="المدينة" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">الكل</SelectItem>
+                {cities?.map((cityName) => (
+                  <SelectItem key={cityName} value={cityName}>
+                    {cityName}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
 
             {/* Verified Filter */}
             <Select
@@ -242,13 +254,15 @@ export default function MarketplaceStores() {
           </div>
         ) : facilities && facilities.length > 0 ? (
           <>
-            <div className="mb-6">
+            <div className="mb-6 flex items-center justify-between">
               <p className="text-muted-foreground">
-                عرض <span className="font-semibold text-[var(--souq-primary)]">{facilities.length}</span> منشأة
-                {sortByDistance && userLocation && (
-                  <span className="mr-2 text-[var(--souq-primary)]">• مرتبة حسب المسافة</span>
-                )}
+                عرض <span className="font-semibold text-[var(--souq-primary)]">{storesData?.items.length || 0}</span> من أصل <span className="font-semibold">{storesData?.total || 0}</span> منشأة
               </p>
+              {storesData && storesData.totalPages > 1 && (
+                <p className="text-sm text-muted-foreground">
+                  الصفحة {currentPage} من {storesData.totalPages}
+                </p>
+              )}
             </div>
 
             {/* Grid ذكي: 1 col موبايل، 2 تابلت، 3-4 كمبيوتر */}
