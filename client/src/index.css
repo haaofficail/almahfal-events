@@ -116,15 +116,15 @@
   --souq-bg: oklch(0.98 0.005 300);
   --souq-bg-warm: oklch(0.97 0.008 300);
 
-  /* ═══ Brand Identity — نسق (أزرق احترافي) ═══ */
-  --nasaq-primary: oklch(0.45 0.22 260);
-  --nasaq-primary-light: oklch(0.58 0.16 260);
-  --nasaq-primary-lighter: oklch(0.70 0.10 260);
-  --nasaq-primary-dark: oklch(0.38 0.22 260);
-  --nasaq-secondary: oklch(0.50 0.18 250);
-  --nasaq-accent: oklch(0.65 0.12 260);
-  --nasaq-bg: oklch(0.98 0.005 250);
-  --nasaq-bg-warm: oklch(0.97 0.008 250);
+  /* ═══ Brand Identity — نسق (أزرق مريح للعين - getnasaq.com) ═══ */
+  --nasaq-primary: oklch(0.63 0.12 250); /* #5B9BD5 */
+  --nasaq-primary-light: oklch(0.73 0.10 250);
+  --nasaq-primary-lighter: oklch(0.83 0.08 250);
+  --nasaq-primary-dark: oklch(0.53 0.14 250);
+  --nasaq-secondary: oklch(0.68 0.10 248);
+  --nasaq-accent: oklch(0.73 0.10 250);
+  --nasaq-bg: oklch(1 0 0); /* أبيض نقي */
+  --nasaq-bg-warm: oklch(0.98 0.002 250); /* رمادي فاتح جداً */
 
   /* ═══ Brand Identity — الإدارة (رمادي مزرق) ═══ */
   --admin-primary: oklch(0.40 0.08 260);
@@ -510,3 +510,68 @@
 @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 @keyframes borderGlow { 0%, 100% { border-color: oklch(0.35 0.14 350 / 0.12); } 50% { border-color: oklch(0.35 0.14 350 / 0.30); } }
 @keyframes orbitSlow { from { transform: rotate(0deg) translateX(120px) rotate(0deg); } to { transform: rotate(360deg) translateX(120px) rotate(-360deg); } }
+
+
+/* ═══════════════════════════════════════════════════════════
+   نسق Animations - مريحة للعين وناعمة
+   ═══════════════════════════════════════════════════════════ */
+
+/* Smooth hover lift for cards */
+.nasaq-card-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.nasaq-card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(91, 155, 213, 0.12);
+}
+
+/* Smooth button transitions */
+.nasaq-button {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.nasaq-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(91, 155, 213, 0.15);
+}
+
+/* Smooth fade-in for content */
+@keyframes nasaq-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.nasaq-fade-in {
+  animation: nasaq-fade-in 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* Smooth scale for icons */
+.nasaq-icon-hover {
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.nasaq-icon-hover:hover {
+  transform: scale(1.1);
+}
+
+/* Smooth gradient animation */
+@keyframes nasaq-gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.nasaq-gradient-animate {
+  background-size: 200% 200%;
+  animation: nasaq-gradient 3s ease infinite;
+}

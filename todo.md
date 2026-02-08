@@ -85,3 +85,16 @@
 - [x] تبسيط VendorMore - إزالة NasaqLayout
 - [x] اختبار صفحة الخدمات بعد التوحيد
 - [x] توثيق التغييرات في CHANGELOG
+
+
+## المرحلة 12: رفع مستوى تصميم نسق ليطابق الصفحة التعريفية
+- [x] تحليل https://getnasaq.com/nasaq واستخراج الهوية البصرية الكاملة
+- [x] استخراج الألوان الدقيقة والتدرجات (#5B9BD5)
+- [x] استخراج Typography والخطوط المستخدمة (IBM Plex Sans Arabic)
+- [x] تطبيق الألوان والتدرجات على index.css
+- [x] تطبيق الخطوط على النظام (موجود مسبقاً)
+- [x] تحسين NasaqEnterpriseLayout ليطابق المستوى (spacing, shadows, border radius, transitions)
+- [x] إضافة animations ومؤثرات بصرية ناعمة
+- [x] تحسين spacing و visual hierarchy
+- [x] اختبار شامل للتصميم الجديد
+- [x] حفظ checkpoint
