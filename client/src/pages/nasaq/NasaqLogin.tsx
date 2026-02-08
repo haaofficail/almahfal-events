@@ -126,15 +126,19 @@ export default function NasaqLogin() {
 
       <Card className="w-full max-w-md relative z-10 shadow-2xl">
         <CardHeader className="text-center pb-4">
-          {/* شعار نسق */}
-          <div className="w-20 h-20 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-[#5B9BD5] to-[#4A8BC2] flex items-center justify-center shadow-lg">
-            <Building2 className="w-10 h-10 text-white" />
+          {/* شعار نسق الملون */}
+          <div className="mx-auto mb-6">
+            <img 
+              src="https://files.manuscdn.com/user_upload_by_module/session_file/116034946/PkRYyLenWeEWbSyx.png" 
+              alt="نسق" 
+              className="h-24 w-auto mx-auto object-contain drop-shadow-2xl" 
+            />
           </div>
-          <CardTitle className="text-2xl font-bold text-gray-900">
+          <CardTitle className="text-2xl font-bold bg-gradient-to-l from-[#5B9BD5] to-[#4A8BC2] bg-clip-text text-transparent">
             مرحباً بك في نسق
           </CardTitle>
-          <CardDescription className="text-base">
-            نظام إدارة أعمال متكامل
+          <CardDescription className="text-base text-gray-600 mt-2">
+            نظام إدارة أعمال ذكي ومتكامل
           </CardDescription>
         </CardHeader>
 

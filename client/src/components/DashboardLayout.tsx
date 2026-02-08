@@ -146,6 +146,16 @@ export default function DashboardLayout({
   }
 
   if (!user) {
+    // تحديد البوابة من المسار الحالي
+    const currentPath = window.location.pathname;
+    let loginPortal: 'mahfal' | 'nasaq' | 'souq' = 'mahfal';
+    
+    if (currentPath.startsWith('/nasaq') || currentPath.startsWith('/vendor')) {
+      loginPortal = 'nasaq';
+    } else if (currentPath.startsWith('/souq')) {
+      loginPortal = 'souq';
+    }
+
     return (
       <div className="flex items-center justify-center min-h-screen">
         <div className="flex flex-col items-center gap-8 p-8 max-w-md w-full">
@@ -159,7 +169,7 @@ export default function DashboardLayout({
           </div>
           <Button
             onClick={() => {
-              window.location.href = getLoginUrl('mahfal');
+              window.location.href = getLoginUrl(loginPortal);
             }}
             size="lg"
             className="w-full shadow-lg hover:shadow-xl transition-all"
