@@ -559,6 +559,21 @@ export default function MainLanding() {
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full opacity-[0.04] blur-3xl pointer-events-none" style={{ backgroundColor: '#2563EB' }} />
         
         <div className="max-w-5xl mx-auto relative z-10 text-center">
+          {/* Hero Logo — شعار محفل الكبير */}
+          <div className="hero-logo-container mb-6 relative inline-block">
+            <div className="hero-logo-float hero-logo-glow relative">
+              {/* Decorative rings */}
+              <div className="absolute inset-0 -m-6 md:-m-8 rounded-full border border-dashed hero-ring-rotate" style={{ borderColor: 'rgba(122, 27, 62, 0.12)' }} />
+              <div className="absolute inset-0 -m-12 md:-m-16 rounded-full border hero-ring-pulse" style={{ borderColor: 'rgba(122, 27, 62, 0.08)' }} />
+              {/* Logo */}
+              <img
+                src="https://files.manuscdn.com/user_upload_by_module/session_file/116034946/CYdhyISqtMSpqjkS.png"
+                alt="محفل"
+                className="h-32 w-32 md:h-44 md:w-44 lg:h-52 lg:w-52 object-contain drop-shadow-lg"
+              />
+            </div>
+          </div>
+
           {/* Badge */}
           <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white border border-gray-200 shadow-sm mb-7">
             <Sparkles className="h-4 w-4 text-amber-500" />

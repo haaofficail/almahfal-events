@@ -959,3 +959,13 @@
 ### المرحلة 3: اختبار وحفظ
 - [x] اختبار بصري
 - [x] حفظ checkpoint
+
+
+## تحسين Hero Section - شعار محفل كبير مع أنيميشن راقية
+- [x] إضافة شعار محفل كبير في Hero Section (فوق العنوان)
+- [x] أنيميشن fade-in + scale تدريجي عند التحميل (heroLogoReveal)
+- [x] أنيميشن float ناعمة مستمرة (heroLogoFloat 5s)
+- [x] تأثير glow/توهج خفيف عنابي حول الشعار (heroLogoGlow + drop-shadow)
+- [x] حجم كبير يعطي هيبة (h-32 → h-44 → h-52)
+- [x] متوافق مع الجوال والديسكتوب
+- [x] حلقات زخرفية دائرية (ring-rotate + ring-pulse)
