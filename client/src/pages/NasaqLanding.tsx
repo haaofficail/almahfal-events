@@ -267,14 +267,104 @@ export default function NasaqLanding() {
             </div>
           </div>
 
-          {/* Mockups للأجهزة (جوال، تابلت، كمبيوتر) - صورة احترافية */}
-          <div className="mt-16 relative">
-            <div className="relative flex items-center justify-center">
-              <img 
-                src="https://private-us-east-1.manuscdn.com/sessionFile/36aRpPzP1E4A0zeM6c6lhd/sandbox/G3yIwt51Rf4x965CvES2Ar-img-1_1770480050000_na1fn_bmFzYXEtZGV2aWNlcy1tb2NrdXA.png?x-oss-process=image/resize,w_1920,h_1920/format,webp/quality,q_80&Expires=1798761600&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9wcml2YXRlLXVzLWVhc3QtMS5tYW51c2Nkbi5jb20vc2Vzc2lvbkZpbGUvMzZhUnBQelAxRTRBMHplTTZjNmxoZC9zYW5kYm94L0czeUl3dDUxUmY0eDk2NUN2RVMyQXItaW1nLTFfMTc3MDQ4MDA1MDAwMF9uYTFmbl9ibUZ6WVhFdFpHVjJhV05sY3kxdGIyTnJkWEEucG5nP3gtb3NzLXByb2Nlc3M9aW1hZ2UvcmVzaXplLHdfMTkyMCxoXzE5MjAvZm9ybWF0LHdlYnAvcXVhbGl0eSxxXzgwIiwiQ29uZGl0aW9uIjp7IkRhdGVMZXNzVGhhbiI6eyJBV1M6RXBvY2hUaW1lIjoxNzk4NzYxNjAwfX19XX0_&Key-Pair-Id=K2HSFNDJXOU9YS&Signature=nqrJrTm1mDkuorHhUkMhiunS4RFx5IH0Bze-6yA7LE0HvYFeDknwSj31g2zp9Q50wtzIZsNoDxqXF~bOkwmwlCE8LHwxxLdeeyIAKg2LlSjVY2V3QsqVxeoTz1k5g878rsMq~a84Ob8mj~UsdSRX1lnwZd1ZLNeREIoaVwpmHjxvJS~-U6BfUXFR3O0MHnXY0quHANksv5PAP3kZVA9Ek47MXhCE64FbgPSrH9hXRCcUc-rYepSJ5XumPKJ~Nq-KcpnUcrQZTVfsnzJfqxonZ2ndZMlDW06OByPlHKE5Fp-movcFy2tQS~BDd0wRJxhrFvYdiwHemKtex7HVVGqRSA__"
-                alt="نسق - نظام إدارة الأعمال على جميع الأجهزة"
-                className="w-full max-w-5xl mx-auto rounded-2xl shadow-2xl hover:scale-105 transition-transform duration-500"
-              />
+          {/* Visual Element - Floating Business Cards */}
+          <div className="mt-16 relative h-[600px] hidden lg:block">
+            {/* Main Dashboard Card */}
+            <div 
+              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-96 rounded-3xl shadow-2xl p-8 transform rotate-3 hover:rotate-0 transition-all duration-500 bg-gradient-to-br from-[#5B9BD5] to-[#4A8BC2]"
+            >
+              <div className="h-full w-full rounded-2xl bg-white/95 backdrop-blur-sm p-6 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="h-12 w-12 rounded-full bg-[#5B9BD5]/10 flex items-center justify-center">
+                      <BarChart3 className="h-6 w-6 text-[#5B9BD5]" />
+                    </div>
+                    <div>
+                      <div className="text-sm font-bold text-gray-900">لوحة التحكم</div>
+                      <div className="text-xs text-gray-500">يناير 2026</div>
+                    </div>
+                  </div>
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between text-sm">
+                      <span className="text-gray-600">الحجوزات</span>
+                      <span className="font-bold text-[#5B9BD5]">+45%</span>
+                    </div>
+                    <div className="flex items-center justify-between text-sm">
+                      <span className="text-gray-600">الإيرادات</span>
+                      <span className="font-bold text-green-600">85,000 ر</span>
+                    </div>
+                    <div className="flex items-center justify-between text-sm">
+                      <span className="text-gray-600">العملاء</span>
+                      <span className="font-bold text-gray-900">320</span>
+                    </div>
+                  </div>
+                </div>
+                <div className="pt-4 border-t border-gray-200">
+                  <div className="text-xs text-gray-500 mb-2">معدل الرضا</div>
+                  <div className="h-2 bg-gray-200 rounded-full overflow-hidden">
+                    <div className="h-full bg-gradient-to-l from-[#5B9BD5] to-[#4A8BC2]" style={{ width: '98%' }} />
+                  </div>
+                  <div className="text-right text-xs text-[#5B9BD5] font-bold mt-1">98%</div>
+                </div>
+              </div>
+            </div>
+            
+            {/* Floating Cards */}
+            <div 
+              className="absolute top-10 right-10 p-5 rounded-2xl shadow-xl bg-white border-2 border-[#5B9BD5]/20 animate-float"
+              style={{ animationDelay: '0s' }}
+            >
+              <div className="flex items-center gap-3">
+                <div className="h-12 w-12 rounded-full flex items-center justify-center bg-green-100">
+                  <TrendingUp className="h-6 w-6 text-green-600" />
+                </div>
+                <div>
+                  <div className="text-xs text-gray-500">المبيعات</div>
+                  <div className="text-lg font-bold text-gray-900">+32%</div>
+                </div>
+              </div>
+            </div>
+            
+            <div 
+              className="absolute bottom-10 left-10 p-5 rounded-2xl shadow-xl bg-white border-2 border-[#5B9BD5]/20 animate-float"
+              style={{ animationDelay: '1s' }}
+            >
+              <div className="flex items-center gap-3">
+                <div className="h-12 w-12 rounded-full flex items-center justify-center bg-[#5B9BD5]/10">
+                  <Receipt className="h-6 w-6 text-[#5B9BD5]" />
+                </div>
+                <div>
+                  <div className="text-xs text-gray-500">الفواتير</div>
+                  <div className="text-2xl font-bold text-gray-900">156</div>
+                </div>
+              </div>
+            </div>
+            
+            {/* Tasks Card */}
+            <div 
+              className="absolute top-1/2 right-0 p-4 rounded-xl shadow-xl bg-white border-2 border-[#5B9BD5]/20 animate-float"
+              style={{ animationDelay: '2s' }}
+            >
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="h-5 w-5 text-green-500" />
+                <span className="text-sm font-semibold text-gray-900">12 مهمة مكتملة</span>
+              </div>
+            </div>
+            
+            {/* Notification Card */}
+            <div 
+              className="absolute bottom-1/3 right-1/4 p-3 rounded-lg shadow-xl bg-white border-2 border-orange-200 animate-float"
+              style={{ animationDelay: '0.5s' }}
+            >
+              <Bell className="h-5 w-5 text-orange-500" />
+            </div>
+            
+            {/* Star Card */}
+            <div 
+              className="absolute top-1/3 left-1/4 p-3 rounded-lg shadow-xl bg-white border-2 border-yellow-200 animate-float"
+              style={{ animationDelay: '1.5s' }}
+            >
+              <Star className="h-5 w-5 fill-yellow-500 text-yellow-500" />
             </div>
           </div>
         </div>
@@ -1378,6 +1468,22 @@ export default function NasaqLanding() {
           </div>
         </div>
       </footer>
+      
+      {/* Add floating animation */}
+      <style>{`
+        @keyframes float {
+          0%, 100% {
+            transform: translateY(0);
+          }
+          50% {
+            transform: translateY(-20px);
+          }
+        }
+        
+        .animate-float {
+          animation: float 3s ease-in-out infinite;
+        }
+      `}</style>
     </div>
   );
 }

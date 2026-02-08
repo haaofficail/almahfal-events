@@ -164,6 +164,33 @@ export default function MahfalLanding() {
                   </div>
                 </div>
               </div>
+              
+              {/* Cake Card */}
+              <div 
+                className="absolute top-1/2 right-0 p-4 rounded-xl shadow-xl bg-white border-2 border-[#8B1538]/20 animate-float"
+                style={{ animationDelay: '2s' }}
+              >
+                <div className="flex items-center gap-2">
+                  <Gift className="h-5 w-5 text-[#8B1538]" />
+                  <span className="text-sm font-semibold text-gray-900">كيك فاخر</span>
+                </div>
+              </div>
+              
+              {/* Heart Card */}
+              <div 
+                className="absolute bottom-1/3 right-1/4 p-3 rounded-lg shadow-xl bg-white border-2 border-red-200 animate-float"
+                style={{ animationDelay: '0.5s' }}
+              >
+                <Heart className="h-5 w-5 fill-red-500 text-red-500" />
+              </div>
+              
+              {/* Star Card */}
+              <div 
+                className="absolute top-1/3 left-1/4 p-3 rounded-lg shadow-xl bg-white border-2 border-[#F59E0B]/20 animate-float"
+                style={{ animationDelay: '1.5s' }}
+              >
+                <Star className="h-5 w-5 fill-[#F59E0B] text-[#F59E0B]" />
+              </div>
             </div>
           </div>
         </div>
