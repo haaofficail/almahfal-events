@@ -203,3 +203,24 @@
 - [ ] تحديد المرجع الوحيد (/themes)
 - [ ] نتيجة lint:theme (يجب أن تكون نظيفة 100%)
 - [ ] حفظ checkpoint نهائي
+
+
+## ✅ Core Flow Fix (مكتمل 100% - دورة الحياة تعمل)
+
+### المشكلة المكتشفة:
+- marketplace.getServices كان غير موجود في tRPC routers
+- السوق كان يعرض "0 خدمة متاحة"
+- دورة الحياة (نسق → سوق → حجز) كانت معطلة بالكامل
+
+### الإصلاح المنفّذ:
+- [x] إنشاء marketplace.getServices procedure ✅
+- [x] إنشاء marketplace.getServiceById procedure ✅
+- [x] إنشاء marketplace.createBooking procedure ✅
+- [x] ربط خدمات نسق بالسوق (نفس جدول services) ✅
+- [x] إنشاء صفحة ServiceDetails.tsx ✅
+- [x] إضافة route /souq/services/:id في App.tsx ✅
+- [x] اختبار: السوق يعرض 710 خدمة ✅
+- [x] اختبار: صفحة التفاصيل تعرض بيانات كاملة ✅
+- [x] اختبار: إنشاء حجز ينجح ويحفظ في DB ✅
+- [x] التأكد من دورة الحياة الكاملة: نسق → سوق → حجز ✅
+- [ ] حفظ checkpoint

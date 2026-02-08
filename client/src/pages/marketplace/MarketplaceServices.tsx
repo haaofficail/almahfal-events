@@ -17,12 +17,14 @@ export default function MarketplaceServices() {
   const { data: categories } = trpc.categories.getAll.useQuery();
   const { data: cities } = trpc.facilities.getCities.useQuery();
   
-  const { data: facilitiesData, isLoading } = trpc.facilities.getAll.useQuery({
+  // استخدام marketplace.getServices بدلاً من facilities.getAll
+  const { data: servicesData, isLoading } = trpc.marketplace.getServices.useQuery({
     search: searchQuery || undefined,
     city: selectedCity || undefined,
-    categoryId: selectedCategory,
+    category: selectedCategory,
+    sortBy: sortBy === "featured" ? "newest" : sortBy as any,
+    page: 1,
     limit: 12,
-    offset: 0,
   });
 
   const clearFilters = () => {
@@ -48,7 +50,7 @@ export default function MarketplaceServices() {
               <div>
                 <h1 className="text-2xl font-bold text-gray-900">تصفح الخدمات</h1>
                 <p className="text-sm text-gray-600">
-                  {facilitiesData?.total || 0} خدمة متاحة
+                  {servicesData?.total || 0} خدمة متاحة
                 </p>
               </div>
             </div>
@@ -148,10 +150,10 @@ export default function MarketplaceServices() {
               <ServiceCardSkeleton key={i} />
             ))}
           </div>
-        ) : facilitiesData && facilitiesData.facilities.length > 0 ? (
+        ) : servicesData && servicesData.items.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {facilitiesData.facilities.map((facility: any) => (
-              <ServiceCard key={facility.id} facility={facility} />
+            {servicesData.items.map((service: any) => (
+              <ServiceCard key={service.id} service={service} />
             ))}
           </div>
         ) : (
@@ -162,38 +164,34 @@ export default function MarketplaceServices() {
   );
 }
 
-function ServiceCard({ facility }: { facility: any }) {
+function ServiceCard({ service }: { service: any }) {
   return (
-    <Link href={`/facilities/${facility.id}`}>
+    <Link href={`/souq/services/${service.id}`}>
       <div className="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all border border-gray-200">
         <div className="relative h-56 overflow-hidden">
           <img
-            src={facility.images?.[0] || "/placeholder.png"}
-            alt={facility.name}
+            src={service.images?.[0] || "/placeholder.png"}
+            alt={service.title}
             className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
           />
-          {facility.featured && (
-            <Badge className="absolute top-3 right-3 bg-amber-500 text-white">
-              مميز
-            </Badge>
-          )}
         </div>
         
         <div className="p-5">
-          <h3 className="text-xl font-bold text-gray-900 mb-2 group-hover:text-[var(--mahfal-primary)] transition-colors">
-            {facility.name}
+          <h3 className="text-xl font-bold text-gray-900 mb-2 group-hover:text-[var(--souq-primary)] transition-colors">
+            {service.title}
           </h3>
-          <p className="text-gray-600 text-sm mb-4 line-clamp-2">{facility.description}</p>
+          <p className="text-gray-600 text-sm mb-3">{service.supplierName}</p>
+          <p className="text-gray-600 text-sm mb-4 line-clamp-2">{service.description}</p>
           
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-1.5">
               <MapPin className="w-4 h-4 text-gray-400" />
-              <span className="text-sm text-gray-600">{facility.city}</span>
+              <span className="text-sm text-gray-600">{service.city}</span>
             </div>
             <div className="flex items-center gap-1">
               <Star className="w-4 h-4 fill-amber-400 text-amber-400" />
-              <span className="font-semibold text-gray-900">{facility.rating || "5.0"}</span>
-              <span className="text-sm text-gray-500">({facility.reviewsCount || 0})</span>
+              <span className="font-semibold text-gray-900">{service.rating || "0.0"}</span>
+              <span className="text-sm text-gray-500">({service.totalReviews || 0})</span>
             </div>
           </div>
 

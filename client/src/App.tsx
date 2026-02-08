@@ -63,6 +63,7 @@ import Register from "./pages/Register";
 
 import MarketplaceHome from "./pages/marketplace/MarketplaceHome";
 import MarketplaceServices from "./pages/marketplace/MarketplaceServices";
+import ServiceDetails from "./pages/marketplace/ServiceDetails";
 
 import FacilityDetails from "./pages/FacilityDetails";
 import EventWebsite from "./pages/EventWebsite";
@@ -373,6 +374,7 @@ function Router() {
       <Route path="/mahfal/plan/drafts" component={BudgetDrafts} />
       <Route path="/mahfal/plan/:templateId" component={PlanEvent} />
       <Route path="/souq/directory" component={Directory} />
+      <Route path="/souq/services/:id" component={ServiceDetails} />
       <Route path="/souq/services" component={MarketplaceServices} />
       <Route path="/souq/facilities/compare" component={CompareFacilities} />
       <Route path="/souq/facilities/:id" component={FacilityDetails} />

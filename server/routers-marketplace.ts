@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { publicProcedure, protectedProcedure, router } from "./_core/trpc";
 import { getDb } from "./db";
-import { marketplaceOffers, marketplaceSubscriptions, facilities, users } from "../drizzle/schema";
+import { marketplaceOffers, marketplaceSubscriptions, facilities, users, services, bookings, serviceImages } from "../drizzle/schema";
 import { eq, and, desc, gte, like, sql, or } from "drizzle-orm";
 import { TRPCError } from "@trpc/server";
 
@@ -575,6 +575,219 @@ export const marketplaceSearchRouter = router({
           ...s,
           price: s.price ? parseFloat(s.price) : null,
         })),
+      };
+    }),
+
+  // ========== Core Flow APIs ==========
+  
+  // جلب جميع الخدمات المتاحة في السوق
+  getServices: publicProcedure
+    .input(z.object({
+      category: z.number().optional(),
+      search: z.string().optional(),
+      city: z.string().optional(),
+      sortBy: z.enum(["newest", "price_low", "price_high", "rating"]).optional().default("newest"),
+      page: z.number().default(1),
+      limit: z.number().default(12),
+    }))
+    .query(async ({ input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "فشل الاتصال بقاعدة البيانات" });
+      
+      const offset = (input.page - 1) * input.limit;
+      
+      // بناء شروط البحث
+      const conditions = [eq(services.isAvailable, true)];
+      
+      if (input.category) {
+        conditions.push(eq(services.categoryId, input.category));
+      }
+      
+      if (input.search) {
+        const searchTerm = `%${input.search}%`;
+        conditions.push(
+          or(
+            like(services.title, searchTerm),
+            like(services.description, searchTerm),
+            like(services.supplierName, searchTerm)
+          )!
+        );
+      }
+      
+      if (input.city) {
+        conditions.push(eq(services.city, input.city));
+      }
+      
+      // جلب الخدمات (بدون orderBy لتجنب مشاكل typing)
+      const baseQuery = db
+        .select({
+          id: services.id,
+          title: services.title,
+          description: services.description,
+          supplierName: services.supplierName,
+          pricePerDay: services.pricePerDay,
+          pricePerHour: services.pricePerHour,
+          location: services.location,
+          city: services.city,
+          capacity: services.capacity,
+          rating: services.rating,
+          totalReviews: services.totalReviews,
+          categoryId: services.categoryId,
+          userId: services.userId,
+          createdAt: services.createdAt,
+        })
+        .from(services)
+        .where(and(...conditions));
+      
+      // تطبيق الترتيب
+      let items;
+      switch (input.sortBy) {
+        case "price_low":
+          items = await baseQuery.orderBy(services.pricePerDay).limit(input.limit).offset(offset);
+          break;
+        case "price_high":
+          items = await baseQuery.orderBy(desc(services.pricePerDay)).limit(input.limit).offset(offset);
+          break;
+        case "rating":
+          items = await baseQuery.orderBy(desc(services.rating)).limit(input.limit).offset(offset);
+          break;
+        default:
+          items = await baseQuery.orderBy(desc(services.createdAt)).limit(input.limit).offset(offset);
+      }
+      
+      // الحصول على العدد الكلي
+      const countResult = await db
+        .select({ count: sql<number>`count(*)` })
+        .from(services)
+        .where(and(...conditions));
+      
+      const total = countResult[0]?.count || 0;
+      
+      // جلب الصور لكل خدمة
+      const serviceIds = items.map(s => s.id);
+      const images = serviceIds.length > 0 ? await db
+        .select()
+        .from(serviceImages)
+        .where(sql`${serviceImages.serviceId} IN (${sql.join(serviceIds.map(id => sql`${id}`), sql`, `)})`) : [];
+      
+      // تجميع الصور حسب serviceId
+      const imagesMap = new Map<number, string[]>();
+      images.forEach(img => {
+        if (!imagesMap.has(img.serviceId)) {
+          imagesMap.set(img.serviceId, []);
+        }
+        imagesMap.get(img.serviceId)!.push(img.imageUrl);
+      });
+      
+      return {
+        items: items.map(item => ({
+          ...item,
+          pricePerDay: item.pricePerDay ? parseFloat(item.pricePerDay) : 0,
+          pricePerHour: item.pricePerHour ? parseFloat(item.pricePerHour) : null,
+          rating: item.rating ? parseFloat(item.rating) : 0,
+          images: imagesMap.get(item.id) || [],
+        })),
+        total,
+        page: input.page,
+        limit: input.limit,
+        totalPages: Math.ceil(total / input.limit),
+      };
+    }),
+  
+  // جلب تفاصيل خدمة واحدة
+  getServiceById: publicProcedure
+    .input(z.object({
+      id: z.number(),
+    }))
+    .query(async ({ input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "فشل الاتصال بقاعدة البيانات" });
+      
+      const service = await db
+        .select()
+        .from(services)
+        .where(eq(services.id, input.id))
+        .limit(1);
+      
+      if (!service || service.length === 0) {
+        throw new TRPCError({ code: "NOT_FOUND", message: "الخدمة غير موجودة" });
+      }
+      
+      const item = service[0];
+      
+      // جلب الصور
+      const images = await db
+        .select()
+        .from(serviceImages)
+        .where(eq(serviceImages.serviceId, input.id));
+      
+      return {
+        ...item,
+        pricePerDay: item.pricePerDay ? parseFloat(item.pricePerDay) : 0,
+        pricePerHour: item.pricePerHour ? parseFloat(item.pricePerHour) : null,
+        deposit: item.deposit ? parseFloat(item.deposit) : null,
+        rating: item.rating ? parseFloat(item.rating) : 0,
+        latitude: item.latitude ? parseFloat(item.latitude) : null,
+        longitude: item.longitude ? parseFloat(item.longitude) : null,
+        images: images.map(img => img.imageUrl),
+        features: item.features ? JSON.parse(item.features) : [],
+      };
+    }),
+  
+  // إنشاء حجز بسيط
+  createBooking: protectedProcedure
+    .input(z.object({
+      serviceId: z.number(),
+      startDate: z.number(), // Unix timestamp in milliseconds
+      endDate: z.number(), // Unix timestamp in milliseconds
+      notes: z.string().optional(),
+    }))
+    .mutation(async ({ input, ctx }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "فشل الاتصال بقاعدة البيانات" });
+      
+      // التحقق من وجود الخدمة
+      const service = await db
+        .select()
+        .from(services)
+        .where(eq(services.id, input.serviceId))
+        .limit(1);
+      
+      if (!service || service.length === 0) {
+        throw new TRPCError({ code: "NOT_FOUND", message: "الخدمة غير موجودة" });
+      }
+      
+      if (!service[0].isAvailable) {
+        throw new TRPCError({ code: "BAD_REQUEST", message: "الخدمة غير متاحة حالياً" });
+      }
+      
+      // حساب السعر الإجمالي (بسيط - عدد الأيام × السعر)
+      const days = Math.ceil((input.endDate - input.startDate) / (1000 * 60 * 60 * 24));
+      const pricePerDay = service[0].pricePerDay ? parseFloat(service[0].pricePerDay) : 0;
+      const totalPrice = days * pricePerDay;
+      
+      // إنشاء الحجز
+      const result = await db.insert(bookings).values({
+        serviceId: input.serviceId,
+        userId: ctx.user.id,
+        providerId: service[0].userId || null,
+        startDate: input.startDate,
+        endDate: input.endDate,
+        totalPrice: totalPrice.toString(),
+        status: "pending",
+        notes: input.notes || null,
+        createdAt: new Date(),
+      });
+      
+      // MySQL insertId موجود في result[0].insertId
+      const bookingId = typeof result === 'object' && 'insertId' in result ? result.insertId : null;
+      
+      return {
+        id: bookingId,
+        serviceId: input.serviceId,
+        totalPrice,
+        status: "pending",
+        message: "تم إنشاء الحجز بنجاح",
       };
     }),
 });
