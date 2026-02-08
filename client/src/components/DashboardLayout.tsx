@@ -30,28 +30,32 @@ import {
   LogOut,
   PanelLeft,
   Users,
-  Calendar,
-  Package,
   Tag,
-  DollarSign,
   FileText,
-  CreditCard,
   FolderTree,
-  Star,
-  Gift,
-  UserPlus,
-  Bell,
-  Activity,
   Settings,
-  Building2,
 } from "lucide-react";
 import { CSSProperties, useEffect, useRef, useState } from "react";
 import { useLocation } from "wouter";
 import { DashboardLayoutSkeleton } from './DashboardLayoutSkeleton';
 import { Button } from "./ui/button";
+import type { LucideIcon } from "lucide-react";
 
-// تنظيم القائمة في مجموعات منطقية
-const navigationGroups = [
+// Types for navigation structure
+type NavigationItem = {
+  icon: LucideIcon;
+  label: string;
+  path: string;
+};
+
+type NavigationGroup = {
+  label: string;
+  items: NavigationItem[];
+};
+
+// Single source of truth for Admin navigation
+// ⚠️ أي رابط يُضاف هنا يجب أن يكون له Route فعلي في App.tsx
+const navigationGroups: NavigationGroup[] = [
   {
     label: "الرئيسية",
     items: [
@@ -290,7 +294,25 @@ function DashboardLayoutContent({
                         <SidebarMenuItem key={item.path}>
                           <SidebarMenuButton
                             isActive={isActive}
-                            onClick={() => setLocation(item.path)}
+                            onClick={() => {
+                              // Guard: تحذير في dev mode إذا كان الرابط غير معرف
+                              if (import.meta.env.DEV) {
+                                const validRoutes = [
+                                  '/admin/dashboard',
+                                  '/admin/categories',
+                                  '/admin/users',
+                                  '/admin/coupons',
+                                  '/admin/reports',
+                                  '/admin/theme',
+                                ];
+                                if (!validRoutes.includes(item.path)) {
+                                  console.error(
+                                    `⚠️ [Navigation Guard] الرابط "${item.path}" غير معرف في App.tsx Routes!`
+                                  );
+                                }
+                              }
+                              setLocation(item.path);
+                            }}
                             tooltip={item.label}
                             className={`h-9 transition-all font-normal`}
                           >
