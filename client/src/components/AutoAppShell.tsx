@@ -11,7 +11,7 @@
  * - "/admin/*" → لا shell
  * - "/b/*" أو "/e/*" → لا shell (صفحات عامة)
  */
-import { ReactNode, useMemo } from "react";
+import { ReactNode, useMemo, useEffect } from "react";
 import { useLocation } from "wouter";
 import { PortalHeader } from "./PortalHeader";
 import { PortalFooter } from "./PortalFooter";
@@ -20,6 +20,7 @@ import { SouqLoadingScreen } from "./SouqLoadingScreen";
 import { MahfalLoadingScreen } from "./MahfalLoadingScreen";
 import { useAuth } from "@/_core/hooks/useAuth";
 import NasaqEnterpriseLayout from "@/layouts/NasaqEnterpriseLayout";
+import { applyTheme, resolvePortalId } from "@/themes";
 
 export type ShellType = "mahfal" | "souq" | "nasaq" | "nasaq-enterprise" | "none";
 
@@ -65,6 +66,12 @@ export default function AutoAppShell({ children }: AutoAppShellProps) {
   const [location] = useLocation();
   const { loading } = useAuth();
   const shellType = useMemo(() => getShellType(location), [location]);
+
+  // تطبيق Theme Engine تلقائياً عند تغيير المسار
+  useEffect(() => {
+    const portalId = resolvePortalId();
+    applyTheme(portalId);
+  }, [location]);
 
   // عرض Loading Screen أثناء تحميل المصادقة
   if (loading && shellType !== "none") {

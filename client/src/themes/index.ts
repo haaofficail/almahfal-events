@@ -1,11 +1,15 @@
 /**
- * Theme System Exports
- * تصدير جميع ملفات الثيمات
+ * Theme Engine - Main Exports
+ * 
+ * Single Source of Truth للثيم
  */
 
-export * from './types';
-export * from './mahfal-theme';
-export * from './nasaq-theme';
-export * from './admin-theme';
-export * from './neutral-theme';
-export * from './ThemeProvider';
+export * from './tokens';
+export * from './applyTheme';
+export * from './portalResolver';
+export { PortalThemeProvider, usePortalTheme } from './ThemeProvider';
+
+// Portal themes
+export { nasaqTheme } from './portals/nasaq';
+export { souqTheme } from './portals/souq';
+export { mahfalTheme } from './portals/mahfal';

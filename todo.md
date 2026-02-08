@@ -134,3 +134,65 @@
 - [ ] Test C: Cross-Portal Isolation
 - [ ] إنشاء تقرير التسليم
 - [ ] حفظ checkpoint
+
+
+## المرحلة 15: Theme Engine مركزي 100% (Design Tokens) - إلزامي ونهائي
+- [ ] إنشاء /themes structure كامل:
+  - [ ] tokens.ts (تعريف شكل tokens + typing)
+  - [ ] portals/nasaq.ts (جميع tokens لنسق)
+  - [ ] portals/souq.ts (جميع tokens لسوق)
+  - [ ] portals/mahfal.ts (جميع tokens لمحفل)
+  - [ ] applyTheme.ts (تطبيق theme على DOM)
+  - [ ] portalResolver.ts (تحديد portalId)
+  - [ ] index.ts (exports)
+- [ ] إزالة جميع الألوان الصريحة من Components (Hex/RGB/HSL)
+- [ ] تحديث AutoAppShell لاستهلاك Theme Engine
+- [ ] مركزية Title/Favicon/Meta لكل بوابة
+- [ ] Test A: Global Change (تغيير token واحد ينعكس على كل الصفحات)
+- [ ] Test B: Cross-Portal Isolation (كل بوابة مستقلة تماماً)
+- [ ] Test C: No Hardcoded Colors (لا ألوان ثابتة خارج /themes)
+- [ ] Test D: Vendor Create Page (title/logo/borders صحيحة)
+- [ ] إنشاء تقرير التسليم
+- [ ] حفظ checkpoint
+
+
+## 🎯 التنفيذ الإلزامي: Single Source of Truth (MANDATORY CLEANUP)
+
+### المرحلة 1: حملة التنظيف الشاملة (Cleanup Sprint)
+- [ ] بحث شامل عن جميع قيم Hex (#) خارج /themes/portals
+- [ ] بحث شامل عن جميع rgb( / hsl( خارج /themes/portals
+- [ ] بحث شامل عن text-*-* / border-*-* / ring-*-* (ألوان ثابتة)
+- [ ] بحث شامل عن ملفات theme قديمة أو متوازية
+- [ ] إنشاء تقرير CLEANUP_VIOLATIONS.md بجميع المخالفات
+
+### المرحلة 2: حذف/دمج الملفات المتعارضة (DEPRECATED FILES)
+- [ ] حذف nasaq.theme.ts (قديم - يخالف الدستور)
+- [ ] حذف/تحديث themes.ts (قديم - يحتوي Hex)
+- [ ] حذف أي ملفات theme متعارضة أخرى
+- [ ] تحديث جميع الاستيرادات للمرجع المعتمد (/themes فقط)
+
+### المرحلة 3: استبدال الألوان الصريحة (NO HARDCODED COLORS)
+- [ ] استبدال جميع Hex في VendorsInfo.tsx بـ var(--nasaq-primary)
+- [ ] استبدال جميع Hex في NasaqLogin.tsx بـ var(--nasaq-primary)
+- [ ] استبدال جميع Hex في أي components أخرى
+- [ ] التأكد من عدم وجود ألوان صريحة في Layouts
+- [ ] التأكد من عدم وجود ألوان صريحة في Pages
+
+### المرحلة 4: إنشاء Gate لمنع رجوع الفوضى (LINT + GATE)
+- [ ] إنشاء script `yarn lint:theme`
+- [ ] إضافة قواعد ESLint لمنع Hex خارج /themes/portals
+- [ ] إضافة pre-commit hook لتشغيل lint:theme
+- [ ] اختبار lint:theme على المشروع بالكامل
+
+### المرحلة 5: اختبارات القبول الإلزامية (MANDATORY ACCEPTANCE TESTS)
+- [ ] Test A: "بحث Hex" - لا يوجد # خارج /themes/portals
+- [ ] Test B: "تغيير Token" - تغيير primary في nasaq.ts ينعكس فوراً على كل الصفحات
+- [ ] Test C: "لا تعارض" - لا ملفات theme قديمة مستخدمة في Imports
+- [ ] Test D: "Cross-Portal Isolation" - كل بوابة مستقلة تماماً
+
+### المرحلة 6: تقرير التسليم (DELIVERY REPORT)
+- [ ] إنشاء CLEANUP_DELIVERY_REPORT.md
+- [ ] قائمة الملفات المحذوفة/المدمجة
+- [ ] تحديد المرجع الوحيد (/themes)
+- [ ] نتيجة lint:theme (يجب أن تكون نظيفة 100%)
+- [ ] حفظ checkpoint نهائي
