@@ -23,6 +23,7 @@ import {
   SidebarGroupContent,
 } from "@/components/ui/sidebar";
 import { getLoginUrl } from "@/const";
+import { getPortalByRole, getHomePathByRole } from "@/lib/portal-utils";
 import { useIsMobile } from "@/hooks/useMobile";
 import {
   LayoutDashboard,
@@ -122,6 +123,26 @@ export default function DashboardLayout({
 
   if (loading) {
     return <DashboardLayoutSkeleton />
+  }
+
+  // تحويل المستخدم للبوابة الصحيحة حسب role
+  if (user && user.role) {
+    const correctPath = getHomePathByRole(user.role as 'user' | 'provider' | 'admin');
+    const currentPath = window.location.pathname;
+    
+    // إذا كان المستخدم في بوابة خاطئة، حوّله للبوابة الصحيحة
+    if (user.role === 'provider' && !currentPath.startsWith('/nasaq')) {
+      window.location.href = correctPath;
+      return <DashboardLayoutSkeleton />;
+    }
+    if (user.role === 'user' && !currentPath.startsWith('/mahfal')) {
+      window.location.href = correctPath;
+      return <DashboardLayoutSkeleton />;
+    }
+    if (user.role === 'admin' && !currentPath.startsWith('/admin')) {
+      window.location.href = correctPath;
+      return <DashboardLayoutSkeleton />;
+    }
   }
 
   if (!user) {
