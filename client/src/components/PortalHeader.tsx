@@ -105,7 +105,7 @@ export function PortalHeader({ portal }: PortalHeaderProps) {
           <img 
             src={config.logo} 
             alt={config.name} 
-            className="h-20 md:h-32 w-auto object-contain transition-all duration-300 ease-out group-hover:scale-110 group-hover:brightness-110 cursor-pointer" 
+            className="h-10 md:h-12 w-auto object-contain transition-all duration-300 ease-out group-hover:scale-110 group-hover:brightness-110 cursor-pointer" 
           />
           {portal !== "souq" && (
             <span className={`text-base font-bold ${config.accentClass} transition-all duration-300 group-hover:scale-105`}>

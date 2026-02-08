@@ -251,3 +251,11 @@
 
 ### المرحلة 4: Checkpoint
 - [ ] حفظ checkpoint نهائي
+
+
+## ✅ تصغير شعار سوق (UI Fix - مكتمل)
+- [x] تعديل حجم شعار سوق في PortalHeader.tsx (من h-20/h-32 إلى h-10/h-12)
+- [x] اختبار التغيير على /souq ✅
+- [x] اختبار التغيير على /souq/services ✅
+- [x] اختبار التغيير على /marketplace/services ✅
+- [ ] حفظ checkpoint
