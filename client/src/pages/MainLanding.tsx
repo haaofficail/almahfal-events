@@ -1,6 +1,6 @@
 /**
  * الصفحة الرئيسية — منصة محفل®
- * تصميم فاخر احترافي مع أنيميشن متقدم
+ * تصميم فاخر احترافي عالمي
  */
 import { useState, useEffect, useRef } from "react";
 import { Link } from "wouter";
@@ -11,12 +11,13 @@ import {
   Users, Sparkles, CheckCircle, Zap, Globe,
   Menu, X,
   CreditCard, MessageSquare, FileText, TrendingUp, Award,
-  Layers, Target, Palette, Bell, Lock, Heart, Gift, Clock,
-  ListChecks, DollarSign, MapPin, Camera,
-  Headphones, ThumbsUp, Package, Settings, BarChart, Lightbulb
+  Layers, Target, Palette, Lock, Heart, Clock,
+  DollarSign, MapPin,
+  Headphones, BarChart, Lightbulb,
+  ArrowUpRight
 } from "lucide-react";
 
-/* ═══ Config ═══ */
+/* ═══ Portal Config ═══ */
 const PORTALS = [
   {
     id: "mahfal",
@@ -25,9 +26,11 @@ const PORTALS = [
     desc: "نظام متكامل لتخطيط وإدارة المناسبات — من الفكرة إلى التنفيذ. ميزانية ذكية، مهام، دعوات إلكترونية، وموقع خاص بمناسبتك.",
     href: "/mahfal",
     logo: "https://files.manuscdn.com/user_upload_by_module/session_file/116034946/CYdhyISqtMSpqjkS.png",
-    primaryColor: "var(--mahfal-primary)",
-    secondaryColor: "var(--mahfal-primary-light)",
-    bgGradient: "from-[var(--mahfal-primary)]/20 via-[var(--mahfal-primary)]/5 to-white",
+    gradient: "linear-gradient(135deg, #7A1B3E, #9B2D5A)",
+    lightBg: "linear-gradient(135deg, #7A1B3E12, #9B2D5A08, #ffffff)",
+    color: "#7A1B3E",
+    colorLight: "#9B2D5A",
+    shadowColor: "rgba(122, 27, 62, 0.25)",
     features: [
       { icon: Calendar, label: "تخطيط ذكي بالذكاء الاصطناعي" },
       { icon: Target, label: "إدارة المهام والجدول الزمني" },
@@ -35,10 +38,6 @@ const PORTALS = [
       { icon: MessageSquare, label: "دعوات إلكترونية مع RSVP" },
       { icon: Globe, label: "موقع إلكتروني لمناسبتك" },
       { icon: Users, label: "تنسيق تلقائي مع الموردين" },
-      { icon: ListChecks, label: "قوائم مهام تفصيلية" },
-      { icon: Bell, label: "تذكيرات ذكية" },
-      { icon: BarChart, label: "تقارير مفصلة" },
-      { icon: Heart, label: "إدارة الضيوف والحضور" },
     ],
   },
   {
@@ -48,9 +47,11 @@ const PORTALS = [
     desc: "سوق متكامل لخدمات المناسبات — قاعات، تصوير، ضيافة، ديكور وأكثر. قارن الأسعار، اقرأ التقييمات، واحجز فوراً.",
     href: "/souq",
     logo: "https://files.manuscdn.com/user_upload_by_module/session_file/116034946/AfOXEwNPPoYvuJcM.png",
-    primaryColor: "var(--souq-primary)",
-    secondaryColor: "var(--souq-primary)",
-    bgGradient: "from-[var(--souq-primary)]/20 via-[var(--souq-primary)]/5 to-white",
+    gradient: "linear-gradient(135deg, #7C3AED, #A855F7)",
+    lightBg: "linear-gradient(135deg, #7C3AED12, #A855F708, #ffffff)",
+    color: "#7C3AED",
+    colorLight: "#A855F7",
+    shadowColor: "rgba(124, 58, 237, 0.25)",
     features: [
       { icon: ShoppingBag, label: "آلاف الموردين المعتمدين" },
       { icon: Zap, label: "حجز فوري مع تأكيد لحظي" },
@@ -58,10 +59,6 @@ const PORTALS = [
       { icon: Award, label: "عروض حصرية وخصومات" },
       { icon: Shield, label: "ضمان جودة الخدمة" },
       { icon: MapPin, label: "بحث حسب الموقع" },
-      { icon: Camera, label: "معرض صور احترافي" },
-      { icon: ThumbsUp, label: "تقييمات موثوقة" },
-      { icon: Headphones, label: "دعم ما بعد الحجز" },
-      { icon: Package, label: "باقات متنوعة" },
     ],
   },
   {
@@ -71,9 +68,11 @@ const PORTALS = [
     desc: "لوحة تحكم متكاملة للموردين — حجوزات، فواتير، تقارير مالية، إدارة فريق العمل، وتسويق ذكي. كل شيء في مكان واحد.",
     href: "/nasaq",
     logo: "https://files.manuscdn.com/user_upload_by_module/session_file/116034946/hHLDikuLyAztVMhv.png",
-    primaryColor: "var(--color-primary)",
-    secondaryColor: "#1E40AF",
-    bgGradient: "from-[var(--color-primary)]/20 via-[var(--color-primary)]/5 to-white",
+    gradient: "linear-gradient(135deg, #2563EB, #3B82F6)",
+    lightBg: "linear-gradient(135deg, #2563EB12, #3B82F608, #ffffff)",
+    color: "#2563EB",
+    colorLight: "#3B82F6",
+    shadowColor: "rgba(37, 99, 235, 0.25)",
     features: [
       { icon: Layers, label: "لوحة تحكم متكاملة" },
       { icon: Calendar, label: "إدارة الحجوزات والمواعيد" },
@@ -81,20 +80,116 @@ const PORTALS = [
       { icon: TrendingUp, label: "تقارير مالية مفصّلة" },
       { icon: Lock, label: "إدارة فريق العمل والصلاحيات" },
       { icon: Palette, label: "تسويق ذكي وعروض ترويجية" },
-      { icon: BarChart, label: "تحليلات متقدمة" },
-      { icon: Globe, label: "تطبيق موبايل" },
-      { icon: DollarSign, label: "إدارة المدفوعات" },
-      { icon: Settings, label: "إعدادات مخصصة" },
     ],
   },
 ];
 
 const STATS = [
-  { value: 10000, suffix: "+", label: "مستخدم نشط" },
-  { value: 5000, suffix: "+", label: "مناسبة نُظّمت" },
-  { value: 2500, suffix: "+", label: "مورد معتمد" },
-  { value: 98, suffix: "%", label: "رضا العملاء" },
+  { value: 10000, suffix: "+", label: "مستخدم نشط", icon: Users },
+  { value: 5000, suffix: "+", label: "مناسبة نُظّمت", icon: Calendar },
+  { value: 2500, suffix: "+", label: "مورد معتمد", icon: Shield },
+  { value: 98, suffix: "%", label: "رضا العملاء", icon: Heart },
 ];
+
+const FEATURES = [
+  {
+    icon: Zap,
+    title: "تكامل تلقائي",
+    description: "عند الحجز من سوق، يُربط تلقائياً بمناسبتك في محفل",
+    color: "#7A1B3E",
+    bgColor: "#7A1B3E10",
+  },
+  {
+    icon: Shield,
+    title: "موردون موثوقون",
+    description: "جميع الموردين معتمدون ومراجعون بتقييمات حقيقية",
+    color: "#7C3AED",
+    bgColor: "#7C3AED10",
+  },
+  {
+    icon: Target,
+    title: "تخطيط ذكي",
+    description: "الذكاء الاصطناعي يساعدك في التخطيط واقتراح الموردين",
+    color: "#2563EB",
+    bgColor: "#2563EB10",
+  },
+  {
+    icon: DollarSign,
+    title: "شفافية الأسعار",
+    description: "قارن الأسعار بسهولة، لا رسوم خفية",
+    color: "#059669",
+    bgColor: "#05966910",
+  },
+  {
+    icon: Clock,
+    title: "توفير الوقت",
+    description: "كل شيء في مكان واحد بدون تنقل بين منصات",
+    color: "#D97706",
+    bgColor: "#D9770610",
+  },
+  {
+    icon: Headphones,
+    title: "دعم متواصل",
+    description: "فريق دعم متاح على مدار الساعة لمساعدتك",
+    color: "#DC2626",
+    bgColor: "#DC262610",
+  },
+];
+
+const STEPS = [
+  {
+    step: "01",
+    icon: Calendar,
+    title: "خطط في محفل",
+    description: "ابدأ بإنشاء مناسبتك، حدد التاريخ، الميزانية، والمهام",
+    color: "#7A1B3E",
+  },
+  {
+    step: "02",
+    icon: ShoppingBag,
+    title: "تسوق من سوق",
+    description: "تصفح آلاف الموردين، قارن الأسعار، واحجز الخدمات",
+    color: "#7C3AED",
+  },
+  {
+    step: "03",
+    icon: CheckCircle,
+    title: "ربط تلقائي",
+    description: "كل حجز يُضاف تلقائياً لمناسبتك مع تتبع الميزانية",
+    color: "#2563EB",
+  },
+  {
+    step: "04",
+    icon: Heart,
+    title: "استمتع بمناسبتك",
+    description: "كل شيء منظم ومجهز، استمتع بمناسبتك دون قلق",
+    color: "#059669",
+  },
+];
+
+/* ═══ Hooks ═══ */
+function useScrollReveal() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.15, rootMargin: "0px 0px -50px 0px" }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return { ref, isVisible };
+}
 
 /* ═══ Animated Counter ═══ */
 function AnimatedCounter({ target, suffix }: { target: number; suffix: string }) {
@@ -109,11 +204,11 @@ function AnimatedCounter({ target, suffix }: { target: number; suffix: string })
       ([entry]) => {
         if (entry.isIntersecting && !animated.current) {
           animated.current = true;
-          const duration = 1800;
+          const duration = 2000;
           const start = performance.now();
           const step = (now: number) => {
             const progress = Math.min((now - start) / duration, 1);
-            const eased = 1 - Math.pow(1 - progress, 3);
+            const eased = 1 - Math.pow(1 - progress, 4);
             setCount(Math.floor(eased * target));
             if (progress < 1) requestAnimationFrame(step);
           };
@@ -136,99 +231,214 @@ function AnimatedCounter({ target, suffix }: { target: number; suffix: string })
     : count.toLocaleString("ar-SA");
 
   return (
-    <div ref={ref} className="text-4xl md:text-5xl font-bold tabular-nums">
+    <div ref={ref} className="text-3xl md:text-4xl font-black tabular-nums tracking-tight">
       {formatted}{suffix}
     </div>
   );
 }
 
-/* ═══ Portal Card ═══ */
-function PortalCard({ portal }: { portal: typeof PORTALS[0] }) {
+/* ═══ Section Header ═══ */
+function SectionHeader({ badge, badgeIcon: BadgeIcon, title, titleHighlight, subtitle, highlightColor }: {
+  badge: string;
+  badgeIcon: React.ElementType;
+  title: string;
+  titleHighlight?: string;
+  subtitle: string;
+  highlightColor?: string;
+}) {
+  const { ref, isVisible } = useScrollReveal();
   return (
-    <div 
-      className={`
-        relative group
-        rounded-3xl border-2 p-8 
-        transition-all duration-500
-        hover:shadow-2xl hover:-translate-y-3
-        bg-gradient-to-br ${portal.bgGradient}
-        backdrop-blur-sm
-      `}
-      style={{ 
-        borderColor: `${portal.primaryColor}30`,
-        boxShadow: `0 10px 40px ${portal.primaryColor}15`
-      }}
-    >
-      {/* Glow effect on hover */}
-      <div 
-        className="absolute inset-0 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-2xl -z-10"
-        style={{ background: `radial-gradient(circle at 50% 0%, ${portal.primaryColor}30, transparent 70%)` }}
-      />
-
-      <div className="flex items-center gap-4 mb-6">
-        <div 
-          className="relative h-16 w-16 rounded-2xl flex items-center justify-center shadow-lg transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3"
-          style={{ 
-            background: `linear-gradient(135deg, ${portal.primaryColor}30, ${portal.primaryColor}10)`,
-          }}
-        >
-          <img src={portal.logo} alt={portal.name} className="h-10 w-10 object-contain" />
-        </div>
-        <div>
-          <h3 className="text-2xl font-bold" style={{ color: portal.primaryColor }}>{portal.name}</h3>
-          <p className="text-sm text-gray-600">{portal.tagline}</p>
-        </div>
+    <div ref={ref} className={`text-center mb-14 transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+      <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-gray-200 shadow-sm mb-5 bg-white">
+        <BadgeIcon className="h-4 w-4" style={{ color: highlightColor || '#7A1B3E' }} />
+        <span className="text-xs font-bold text-gray-700 tracking-wide">{badge}</span>
       </div>
-      
-      <p className="text-base text-gray-700 leading-relaxed mb-6">{portal.desc}</p>
-      
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
-        {portal.features.map((f, i) => (
-          <div 
-            key={i} 
-            className="flex items-center gap-2.5 text-sm text-gray-800 group/item"
-            style={{
-              animation: `fadeInUp 0.5s ease-out ${i * 0.05}s both`
-            }}
-          >
-            <div 
-              className="relative h-8 w-8 rounded-lg flex items-center justify-center shrink-0 transition-all duration-300 group-hover/item:scale-110"
-              style={{ 
-                background: `linear-gradient(135deg, ${portal.primaryColor}20, ${portal.primaryColor}05)`,
-              }}
-            >
-              <f.icon className="h-4 w-4 transition-transform duration-300 group-hover/item:rotate-12" style={{ color: portal.primaryColor }} />
-            </div>
-            <span className="font-medium">{f.label}</span>
-          </div>
-        ))}
-      </div>
-      
-      <Link
-        href={portal.href}
-        className="
-          relative overflow-hidden
-          flex items-center justify-center gap-2 
-          w-full py-4 text-base font-bold text-white 
-          rounded-xl transition-all duration-300
-          hover:shadow-2xl transform hover:scale-105
-          group/btn
-        "
-        style={{ 
-          background: `linear-gradient(135deg, ${portal.primaryColor} 0%, ${portal.secondaryColor} 100%)`,
-          boxShadow: `0 10px 30px ${portal.primaryColor}40`
-        }}
-      >
-        <span className="relative z-10">استكشف {portal.name}</span>
-        <ArrowLeft className="h-5 w-5 relative z-10 transition-transform duration-300 group-hover/btn:-translate-x-1" />
-        {/* Shine effect */}
-        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover/btn:translate-x-full transition-transform duration-700" />
-      </Link>
+      <h2 className="text-3xl md:text-4xl lg:text-5xl font-black text-gray-900 mb-4 leading-tight">
+        {title}{' '}
+        {titleHighlight && (
+          <span style={{ color: highlightColor || '#7A1B3E' }}>{titleHighlight}</span>
+        )}
+      </h2>
+      <p className="text-base md:text-lg text-gray-500 max-w-2xl mx-auto leading-relaxed">
+        {subtitle}
+      </p>
     </div>
   );
 }
 
-/* ═══ Main Component ═══ */
+/* ═══ Portal Card — Compact & Luxurious ═══ */
+function PortalCard({ portal, index }: { portal: typeof PORTALS[0]; index: number }) {
+  const { ref, isVisible } = useScrollReveal();
+  
+  return (
+    <div 
+      ref={ref}
+      className={`transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}`}
+      style={{ transitionDelay: `${index * 150}ms` }}
+    >
+      <div 
+        className="relative group rounded-2xl overflow-hidden transition-all duration-500 hover:-translate-y-2"
+        style={{ 
+          boxShadow: `0 4px 24px ${portal.shadowColor}`,
+        }}
+      >
+        {/* Top gradient bar */}
+        <div className="h-1.5 w-full" style={{ background: portal.gradient }} />
+        
+        {/* Card body */}
+        <div className="p-6 bg-white relative">
+          {/* Subtle gradient overlay on hover */}
+          <div 
+            className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
+            style={{ background: portal.lightBg }}
+          />
+          
+          <div className="relative z-10">
+            {/* Logo + Name */}
+            <div className="flex items-center gap-3.5 mb-4">
+              <div 
+                className="h-14 w-14 rounded-xl flex items-center justify-center shadow-md transition-all duration-300 group-hover:scale-105 group-hover:shadow-lg"
+                style={{ background: portal.lightBg }}
+              >
+                <img src={portal.logo} alt={portal.name} className="h-9 w-9 object-contain" />
+              </div>
+              <div>
+                <h3 className="text-xl font-black" style={{ color: portal.color }}>{portal.name}</h3>
+                <p className="text-xs text-gray-500 font-medium">{portal.tagline}</p>
+              </div>
+            </div>
+            
+            {/* Description */}
+            <p className="text-sm text-gray-600 leading-relaxed mb-5">{portal.desc}</p>
+            
+            {/* Features Grid */}
+            <div className="grid grid-cols-2 gap-2 mb-5">
+              {portal.features.map((f, i) => (
+                <div 
+                  key={i} 
+                  className="flex items-center gap-2 px-3 py-2 rounded-lg transition-all duration-300 hover:shadow-sm"
+                  style={{ backgroundColor: `${portal.color}06` }}
+                >
+                  <div 
+                    className="h-7 w-7 rounded-md flex items-center justify-center shrink-0"
+                    style={{ backgroundColor: `${portal.color}12` }}
+                  >
+                    <f.icon className="h-3.5 w-3.5" style={{ color: portal.color }} />
+                  </div>
+                  <span className="text-xs font-semibold text-gray-700 leading-tight">{f.label}</span>
+                </div>
+              ))}
+            </div>
+            
+            {/* CTA Button */}
+            <Link href={portal.href}>
+              <button 
+                className="relative overflow-hidden w-full py-3 text-sm font-bold text-white rounded-xl transition-all duration-300 hover:shadow-xl group/btn flex items-center justify-center gap-2"
+                style={{ 
+                  background: portal.gradient,
+                  boxShadow: `0 8px 24px ${portal.shadowColor}`
+                }}
+              >
+                <span className="relative z-10">استكشف {portal.name}</span>
+                <ArrowLeft className="h-4 w-4 relative z-10 transition-transform duration-300 group-hover/btn:-translate-x-1" />
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover/btn:translate-x-full transition-transform duration-700" />
+              </button>
+            </Link>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ═══ Feature Card ═══ */
+function FeatureCard({ feature, index }: { feature: typeof FEATURES[0]; index: number }) {
+  const { ref, isVisible } = useScrollReveal();
+  
+  return (
+    <div 
+      ref={ref}
+      className={`transition-all duration-600 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
+      style={{ transitionDelay: `${index * 100}ms` }}
+    >
+      <div className="group relative p-5 rounded-xl bg-white border border-gray-100 transition-all duration-400 hover:shadow-lg hover:-translate-y-1 hover:border-gray-200">
+        <div 
+          className="h-11 w-11 rounded-lg flex items-center justify-center mb-3.5 transition-all duration-300 group-hover:scale-110 group-hover:shadow-md"
+          style={{ backgroundColor: feature.bgColor }}
+        >
+          <feature.icon className="h-5.5 w-5.5" style={{ color: feature.color }} />
+        </div>
+        <h3 className="text-base font-bold text-gray-900 mb-1.5">{feature.title}</h3>
+        <p className="text-sm text-gray-500 leading-relaxed">{feature.description}</p>
+      </div>
+    </div>
+  );
+}
+
+/* ═══ Step Card ═══ */
+function StepCard({ step, index, total }: { step: typeof STEPS[0]; index: number; total: number }) {
+  const { ref, isVisible } = useScrollReveal();
+  
+  return (
+    <div 
+      ref={ref}
+      className={`relative transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
+      style={{ transitionDelay: `${index * 150}ms` }}
+    >
+      <div className="group text-center relative">
+        {/* Connector line (not on last item) */}
+        {index < total - 1 && (
+          <div className="hidden lg:block absolute top-10 left-0 w-full h-px bg-gradient-to-l from-transparent via-gray-200 to-transparent -translate-x-1/2" />
+        )}
+        
+        {/* Step number badge */}
+        <div className="relative inline-flex mb-5">
+          <div 
+            className="h-20 w-20 rounded-2xl flex items-center justify-center shadow-lg transition-all duration-300 group-hover:scale-110 group-hover:shadow-xl group-hover:-translate-y-1"
+            style={{ 
+              background: `linear-gradient(135deg, ${step.color}, ${step.color}CC)`,
+              boxShadow: `0 8px 24px ${step.color}30`
+            }}
+          >
+            <step.icon className="h-9 w-9 text-white" />
+          </div>
+          <div 
+            className="absolute -top-2 -right-2 h-7 w-7 rounded-full flex items-center justify-center text-xs font-black text-white shadow-md"
+            style={{ backgroundColor: step.color }}
+          >
+            {step.step}
+          </div>
+        </div>
+        
+        <h3 className="text-lg font-bold text-gray-900 mb-2">{step.title}</h3>
+        <p className="text-sm text-gray-500 leading-relaxed max-w-[220px] mx-auto">{step.description}</p>
+      </div>
+    </div>
+  );
+}
+
+/* ═══ Stat Card ═══ */
+function StatCard({ stat, index }: { stat: typeof STATS[0]; index: number }) {
+  const { ref, isVisible } = useScrollReveal();
+  
+  return (
+    <div 
+      ref={ref}
+      className={`transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-8 scale-95'}`}
+      style={{ transitionDelay: `${index * 100}ms` }}
+    >
+      <div className="text-center p-6 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 transition-all duration-300 hover:bg-white/20 hover:border-white/25 hover:scale-105">
+        <stat.icon className="h-7 w-7 text-white/70 mx-auto mb-3" />
+        <AnimatedCounter target={stat.value} suffix={stat.suffix} />
+        <div className="text-sm font-medium mt-2 text-white/80">{stat.label}</div>
+      </div>
+    </div>
+  );
+}
+
+/* ═══════════════════════════════════════════════════════════
+   MAIN LANDING COMPONENT
+   ═══════════════════════════════════════════════════════════ */
 export default function MainLanding() {
   const { user } = useAuth();
   const [scrolled, setScrolled] = useState(false);
@@ -241,46 +451,49 @@ export default function MainLanding() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-white">
-      {/* Animations are defined in index.css */}
+    <div className="min-h-screen bg-white" dir="rtl">
 
-      {/* ═══ Header ═══ */}
+      {/* ═══════════════ HEADER ═══════════════ */}
       <header
         className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
           scrolled
-            ? "bg-white/95 backdrop-blur-xl border-b border-gray-200 shadow-lg"
+            ? "bg-white/95 backdrop-blur-xl shadow-sm border-b border-gray-100"
             : "bg-transparent"
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 md:px-6 h-16 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2.5 group">
+          {/* Logo */}
+          <Link href="/" className="flex items-center gap-2 group">
             <img 
               src="https://files.manuscdn.com/user_upload_by_module/session_file/116034946/CYdhyISqtMSpqjkS.png" 
               alt="محفل" 
-              className="h-20 md:h-24 w-auto object-contain rounded-xl transition-all duration-300 ease-out group-hover:scale-110 group-hover:brightness-110 cursor-pointer" 
+              className="h-16 md:h-20 w-auto object-contain transition-all duration-300 group-hover:scale-105" 
             />
           </Link>
 
+          {/* Desktop Nav */}
           <nav className="hidden md:flex items-center gap-1">
             {PORTALS.map((p) => (
               <Link
                 key={p.id}
                 href={p.href}
-                className="px-4 py-2 text-sm font-semibold text-gray-700 hover:text-gray-900 rounded-lg hover:bg-gray-100 transition-all duration-200"
+                className="px-4 py-2 text-sm font-semibold text-gray-600 hover:text-gray-900 rounded-lg hover:bg-gray-50 transition-all duration-200"
               >
                 {p.name}
               </Link>
             ))}
-            <Link href="/about" className="px-4 py-2 text-sm font-semibold text-gray-700 hover:text-gray-900 rounded-lg hover:bg-gray-100 transition-all duration-200">
+            <Link href="/about" className="px-4 py-2 text-sm font-semibold text-gray-600 hover:text-gray-900 rounded-lg hover:bg-gray-50 transition-all duration-200">
               عن المنصة
             </Link>
           </nav>
 
+          {/* Auth Buttons */}
           <div className="flex items-center gap-3">
             {user ? (
               <Link 
                 href="/mahfal/events" 
-                className="hidden md:inline-flex items-center gap-2 px-5 py-2.5 text-sm font-bold text-white bg-gradient-to-l from-[var(--mahfal-primary)] to-[var(--mahfal-primary-dark)] rounded-xl transition-all duration-300 shadow-lg hover:shadow-2xl hover:scale-105"
+                className="hidden md:inline-flex items-center gap-2 px-5 py-2 text-sm font-bold text-white rounded-lg transition-all duration-300 shadow-md hover:shadow-lg hover:scale-105"
+                style={{ background: 'linear-gradient(135deg, #7A1B3E, #9B2D5A)' }}
               >
                 لوحة التحكم
               </Link>
@@ -288,13 +501,14 @@ export default function MainLanding() {
               <>
                 <a 
                   href={getLoginUrl()} 
-                  className="hidden md:inline-flex px-5 py-2.5 text-sm font-semibold text-gray-700 hover:text-gray-900 transition-colors"
+                  className="hidden md:inline-flex px-4 py-2 text-sm font-semibold text-gray-600 hover:text-gray-900 transition-colors"
                 >
                   تسجيل الدخول
                 </a>
                 <a 
                   href={getLoginUrl()} 
-                  className="hidden md:inline-flex items-center gap-2 px-5 py-2.5 text-sm font-bold text-white bg-gradient-to-l from-[var(--mahfal-primary)] to-[var(--mahfal-primary-dark)] rounded-xl transition-all duration-300 shadow-lg hover:shadow-2xl hover:scale-105"
+                  className="hidden md:inline-flex items-center gap-2 px-5 py-2 text-sm font-bold text-white rounded-lg transition-all duration-300 shadow-md hover:shadow-lg hover:scale-105"
+                  style={{ background: 'linear-gradient(135deg, #7A1B3E, #9B2D5A)' }}
                 >
                   ابدأ مجاناً
                 </a>
@@ -302,39 +516,33 @@ export default function MainLanding() {
             )}
             <button
               onClick={() => setMobileMenu(!mobileMenu)}
-              className="md:hidden p-2 rounded-lg hover:bg-gray-100 text-gray-900 transition-colors"
+              className="md:hidden p-2 rounded-lg hover:bg-gray-100 text-gray-700 transition-colors"
               aria-label="القائمة"
             >
-              {mobileMenu ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+              {mobileMenu ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
           </div>
         </div>
 
+        {/* Mobile Menu */}
         {mobileMenu && (
-          <div className="md:hidden bg-white/98 backdrop-blur-xl border-b border-gray-200">
+          <div className="md:hidden bg-white/98 backdrop-blur-xl border-b border-gray-100 shadow-lg">
             <div className="px-4 py-3 space-y-1">
               {PORTALS.map((p) => (
-                <Link key={p.id} href={p.href} onClick={() => setMobileMenu(false)} className="block px-4 py-3 text-sm font-semibold text-gray-900 rounded-lg hover:bg-gray-100 transition-colors">
+                <Link key={p.id} href={p.href} onClick={() => setMobileMenu(false)} className="flex items-center gap-3 px-4 py-3 text-sm font-semibold text-gray-800 rounded-lg hover:bg-gray-50 transition-colors">
+                  <img src={p.logo} alt={p.name} className="h-6 w-6 rounded" />
                   {p.name}
                 </Link>
               ))}
-              <Link href="/about" onClick={() => setMobileMenu(false)} className="block px-4 py-3 text-sm font-semibold text-gray-900 rounded-lg hover:bg-gray-100 transition-colors">
-                عن المنصة
-              </Link>
-              <div className="pt-2 border-t border-gray-200 mt-2">
+              <div className="pt-2 border-t border-gray-100 mt-2">
                 {user ? (
-                  <Link href="/mahfal/events" onClick={() => setMobileMenu(false)} className="block w-full text-center px-4 py-3 text-sm font-bold text-white bg-gradient-to-l from-[var(--mahfal-primary)] to-[var(--mahfal-primary-dark)] rounded-xl shadow-lg">
+                  <Link href="/mahfal/events" onClick={() => setMobileMenu(false)} className="block w-full text-center px-4 py-3 text-sm font-bold text-white rounded-lg shadow-md" style={{ background: 'linear-gradient(135deg, #7A1B3E, #9B2D5A)' }}>
                     لوحة التحكم
                   </Link>
                 ) : (
-                  <>
-                    <a href={getLoginUrl()} onClick={() => setMobileMenu(false)} className="block w-full text-center px-4 py-2.5 text-sm font-semibold text-gray-700 mb-2">
-                      تسجيل الدخول
-                    </a>
-                    <a href={getLoginUrl()} onClick={() => setMobileMenu(false)} className="block w-full text-center px-4 py-3 text-sm font-bold text-white bg-gradient-to-l from-[var(--mahfal-primary)] to-[var(--mahfal-primary-dark)] rounded-xl shadow-lg">
-                      ابدأ مجاناً
-                    </a>
-                  </>
+                  <a href={getLoginUrl()} onClick={() => setMobileMenu(false)} className="block w-full text-center px-4 py-3 text-sm font-bold text-white rounded-lg shadow-md" style={{ background: 'linear-gradient(135deg, #7A1B3E, #9B2D5A)' }}>
+                    ابدأ مجاناً
+                  </a>
                 )}
               </div>
             </div>
@@ -342,479 +550,270 @@ export default function MainLanding() {
         )}
       </header>
 
-      {/* ═══ Hero Section ═══ */}
-      <section className="relative pt-32 pb-20 px-4 overflow-hidden bg-gradient-to-br from-gray-50 via-white to-gray-50">
-        {/* Animated Decorative Elements */}
-        <div className="absolute top-20 right-10 w-96 h-96 rounded-full opacity-20 blur-3xl bg-[var(--mahfal-primary)] animate-float" />
-        <div className="absolute bottom-20 left-10 w-96 h-96 rounded-full opacity-20 blur-3xl bg-[var(--souq-primary)] animate-float-delayed" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full opacity-10 blur-3xl bg-[var(--color-primary)] animate-pulse-glow" />
+      {/* ═══════════════ HERO ═══════════════ */}
+      <section className="relative pt-28 pb-16 md:pt-32 md:pb-20 px-4 overflow-hidden">
+        {/* Background decorations */}
+        <div className="absolute inset-0 bg-gradient-to-b from-gray-50/80 to-white pointer-events-none" />
+        <div className="absolute top-20 right-10 w-72 h-72 rounded-full opacity-[0.07] blur-3xl pointer-events-none" style={{ backgroundColor: '#7A1B3E' }} />
+        <div className="absolute bottom-10 left-10 w-72 h-72 rounded-full opacity-[0.07] blur-3xl pointer-events-none" style={{ backgroundColor: '#7C3AED' }} />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full opacity-[0.04] blur-3xl pointer-events-none" style={{ backgroundColor: '#2563EB' }} />
         
-        <div className="max-w-7xl mx-auto relative z-10">
-          <div className="text-center max-w-4xl mx-auto mb-16">
-            <div 
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/80 backdrop-blur-sm border-2 border-gray-200 shadow-lg mb-8 transition-all duration-300 hover:shadow-xl hover:scale-105"
-              style={{
-                background: 'linear-gradient(135deg, var(--mahfal-primary)/10, var(--souq-primary)/10, var(--color-primary)/10)'
-              }}
+        <div className="max-w-5xl mx-auto relative z-10 text-center">
+          {/* Badge */}
+          <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white border border-gray-200 shadow-sm mb-7">
+            <Sparkles className="h-4 w-4 text-amber-500" />
+            <span className="text-xs font-bold text-gray-700 tracking-wide">
+              منصة متكاملة لتنظيم المناسبات وإدارة الأعمال
+            </span>
+          </div>
+          
+          {/* Heading */}
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-black leading-[1.15] mb-6 text-gray-900">
+            كل ما تحتاجه{' '}
+            <span 
+              className="bg-clip-text text-transparent"
+              style={{ backgroundImage: 'linear-gradient(135deg, #7A1B3E, #7C3AED, #2563EB)' }}
             >
-              <Sparkles className="h-5 w-5 text-[var(--mahfal-primary)] animate-pulse" />
-              <span className="text-sm font-bold text-gray-900">
-                منصة متكاملة لتنظيم المناسبات وإدارة الأعمال
-              </span>
-            </div>
-            
-            <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-8 animate-reveal">
-              <span className="block text-gray-900">كل ما تحتاجه</span>
-              <span 
-                className="block bg-clip-text text-transparent"
-                style={{
-                  backgroundImage: 'linear-gradient(135deg, var(--mahfal-primary), var(--souq-primary), var(--color-primary))',
-                  backgroundSize: '200% 200%',
-                  animation: 'fadeInUp 0.8s ease-out 0.2s both'
-                }}
-              >
-                لمناسبة مثالية
-              </span>
-            </h1>
-            
-            <p className="text-xl md:text-2xl text-gray-700 leading-relaxed mb-12 max-w-3xl mx-auto animate-reveal stagger-2">
-              ثلاثة أنظمة متكاملة في منصة واحدة: <strong className="text-[var(--mahfal-primary)]">محفل</strong> للتخطيط، 
-              <strong className="text-[var(--souq-primary)]"> سوق</strong> للتسوق، و
-              <strong className="text-[var(--color-primary)]">نسق</strong> لإدارة الأعمال
-            </p>
-            
-            <div className="flex flex-wrap justify-center gap-4 animate-reveal stagger-3">
-              <Link href="/mahfal">
-                <button 
-                  className="
-                    relative overflow-hidden group
-                    px-8 py-4 text-lg font-bold text-white 
-                    rounded-xl shadow-2xl
-                    transition-all duration-300
-                    hover:shadow-3xl hover:scale-105
-                  "
-                  style={{
-                    background: 'linear-gradient(135deg, var(--mahfal-primary), var(--mahfal-primary-dark))',
-                    boxShadow: '0 20px 40px var(--mahfal-primary)/30'
-                  }}
-                >
-                  <span className="relative z-10 flex items-center gap-2">
-                    <Calendar className="h-6 w-6" />
-                    ابدأ التخطيط
-                  </span>
-                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
-                </button>
-              </Link>
-              <Link href="/souq">
-                <button 
-                  className="
-                    relative overflow-hidden group
-                    px-8 py-4 text-lg font-bold text-white 
-                    rounded-xl shadow-2xl
-                    transition-all duration-300
-                    hover:shadow-3xl hover:scale-105
-                  "
-                  style={{
-                    background: 'linear-gradient(135deg, var(--souq-primary), var(--souq-primary))',
-                    boxShadow: '0 20px 40px var(--souq-primary)/30'
-                  }}
-                >
-                  <span className="relative z-10 flex items-center gap-2">
-                    <ShoppingBag className="h-6 w-6" />
-                    تصفح السوق
-                  </span>
-                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
-                </button>
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ═══ What Makes Us Special ═══ */}
-      <section className="py-20 px-4 bg-white">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <div 
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-white/80 backdrop-blur-sm border-2 border-gray-200 shadow-lg mb-6 transition-all duration-300 hover:shadow-xl hover:scale-105"
-              style={{
-                background: 'linear-gradient(135deg, var(--mahfal-primary)/10, var(--color-primary)/10)'
-              }}
-            >
-              <Star className="h-5 w-5 text-[var(--mahfal-primary)]" />
-              <span className="text-sm font-bold text-gray-900">ما يميزنا</span>
-            </div>
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-              لماذا <span className="text-[var(--mahfal-primary)]">محفل</span>؟
-            </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              منصة متكاملة تجمع بين التخطيط الذكي، السوق الشامل، وإدارة الأعمال الاحترافية
-            </p>
-          </div>
+              لمناسبة مثالية
+            </span>
+          </h1>
           
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {[
-              {
-                icon: Zap,
-                title: "تكامل تلقائي",
-                description: "عند الحجز من سوق، يُربط تلقائياً بمناسبتك في محفل. لا حاجة لإدخال بيانات مكررة.",
-                color: "var(--mahfal-primary)"
-              },
-              {
-                icon: Shield,
-                title: "موردون موثوقون",
-                description: "جميع الموردين معتمدون ومراجعون. تقييمات حقيقية من عملاء سابقين.",
-                color: "var(--souq-primary)"
-              },
-              {
-                icon: Target,
-                title: "تخطيط ذكي",
-                description: "الذكاء الاصطناعي يساعدك في التخطيط، تحديد الميزانية، واقتراح الموردين المناسبين.",
-                color: "var(--color-primary)"
-              },
-              {
-                icon: DollarSign,
-                title: "شفافية الأسعار",
-                description: "قارن الأسعار بسهولة، لا رسوم خفية، وضمان أفضل الأسعار في السوق.",
-                color: "#10b981"
-              },
-              {
-                icon: Clock,
-                title: "توفير الوقت",
-                description: "كل شيء في مكان واحد. لا حاجة للتنقل بين منصات متعددة.",
-                color: "var(--mahfal-primary)"
-              },
-              {
-                icon: Headphones,
-                title: "دعم متواصل",
-                description: "فريق دعم متاح 24/7 لمساعدتك في كل خطوة من رحلتك.",
-                color: "#ec4899"
-              }
-            ].map((item, index) => (
-              <div 
-                key={index}
-                className="
-                  relative group
-                  p-8 rounded-2xl border-2 
-                  transition-all duration-500
-                  hover:shadow-2xl hover:-translate-y-3
-                  bg-white
-                "
-                style={{ 
-                  borderColor: `${item.color}30`,
-                  animation: `fadeInUp 0.5s ease-out ${index * 0.1}s both`
-                }}
-              >
-                {/* Glow effect */}
-                <div 
-                  className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-2xl -z-10"
-                  style={{ background: `radial-gradient(circle at 50% 0%, ${item.color}30, transparent 70%)` }}
-                />
-                
-                <div className="relative">
-                  {/* Icon with gradient background */}
-                  <div 
-                    className="relative h-14 w-14 rounded-2xl flex items-center justify-center mb-6 shadow-lg transition-all duration-300 group-hover:scale-110 group-hover:rotate-6"
-                    style={{ 
-                      background: `linear-gradient(135deg, ${item.color}30, ${item.color}10)`,
-                    }}
-                  >
-                    <item.icon className="h-7 w-7 transition-transform duration-300 group-hover:scale-110" style={{ color: item.color }} />
-                  </div>
-                  
-                  <h3 className="text-xl font-bold text-gray-900 mb-3">{item.title}</h3>
-                  <p className="text-gray-600 leading-relaxed">{item.description}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ═══ Systems Cards ═══ */}
-      <section className="py-20 px-4 bg-gradient-to-br from-gray-50 via-white to-gray-50">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <div 
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-white/80 backdrop-blur-sm border-2 border-gray-200 shadow-lg mb-6 transition-all duration-300 hover:shadow-xl hover:scale-105"
-              style={{
-                background: 'linear-gradient(135deg, var(--mahfal-primary)/10, var(--souq-primary)/10, var(--color-primary)/10)'
-              }}
-            >
-              <Layers className="h-5 w-5 text-[var(--mahfal-primary)]" />
-              <span className="text-sm font-bold text-gray-900">أنظمتنا الثلاثة</span>
-            </div>
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-              اختر النظام المناسب لك
-            </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              ثلاثة أنظمة متكاملة، كل واحد مصمم لتلبية احتياجاتك الخاصة
-            </p>
-          </div>
-          
-          <div className="grid lg:grid-cols-3 gap-8">
-            {PORTALS.map((portal, index) => (
-              <div key={portal.id} className={`animate-reveal stagger-${index + 1}`}>
-                <PortalCard portal={portal} />
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ═══ How It Works ═══ */}
-      <section className="py-20 px-4 bg-white">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <div 
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-white/80 backdrop-blur-sm border-2 border-gray-200 shadow-lg mb-6 transition-all duration-300 hover:shadow-xl hover:scale-105"
-              style={{
-                background: 'linear-gradient(135deg, var(--mahfal-primary)/10, var(--color-primary)/10)'
-              }}
-            >
-              <Lightbulb className="h-5 w-5 text-[var(--mahfal-primary)]" />
-              <span className="text-sm font-bold text-gray-900">كيف تعمل المنظومة</span>
-            </div>
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-              من <span className="text-[var(--mahfal-primary)]">الفكرة</span> إلى <span className="text-[#10b981]">الاحتفال</span>
-            </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              رحلة سلسة ومتكاملة لتنظيم مناسبتك المثالية
-            </p>
-          </div>
-          
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {[
-              {
-                step: "1",
-                icon: Calendar,
-                title: "خطط في محفل",
-                description: "ابدأ بإنشاء مناسبتك، حدد التاريخ، الميزانية، والمهام المطلوبة.",
-                color: "var(--mahfal-primary)"
-              },
-              {
-                step: "2",
-                icon: ShoppingBag,
-                title: "تسوق من سوق",
-                description: "تصفح آلاف الموردين، قارن الأسعار، واحجز الخدمات التي تحتاجها.",
-                color: "var(--souq-primary)"
-              },
-              {
-                step: "3",
-                icon: CheckCircle,
-                title: "ربط تلقائي",
-                description: "كل حجز يُضاف تلقائياً لمناسبتك. تابع التقدم والميزانية في مكان واحد.",
-                color: "var(--color-primary)"
-              },
-              {
-                step: "4",
-                icon: Heart,
-                title: "استمتع بمناسبتك",
-                description: "كل شيء منظم ومجهز. استمتع بمناسبتك دون قلق أو نسيان.",
-                color: "#10b981"
-              }
-            ].map((item, index) => (
-              <div 
-                key={index}
-                className="
-                  relative group
-                  text-center p-8 rounded-2xl border-2 
-                  transition-all duration-500
-                  hover:shadow-2xl hover:-translate-y-3
-                  bg-white
-                "
-                style={{ 
-                  borderColor: `${item.color}30`,
-                  animation: `fadeInUp 0.5s ease-out ${index * 0.15}s both`
-                }}
-              >
-                {/* Glow effect */}
-                <div 
-                  className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-2xl -z-10"
-                  style={{ background: `radial-gradient(circle at 50% 0%, ${item.color}30, transparent 70%)` }}
-                />
-                
-                {/* Step number */}
-                <div 
-                  className="absolute -top-5 left-1/2 -translate-x-1/2 h-12 w-12 rounded-full flex items-center justify-center text-xl font-bold text-white shadow-xl transition-all duration-300 group-hover:scale-110"
-                  style={{ backgroundColor: item.color }}
-                >
-                  {item.step}
-                </div>
-                
-                {/* Icon */}
-                <div 
-                  className="relative h-16 w-16 rounded-2xl flex items-center justify-center mx-auto mb-6 mt-4 shadow-lg transition-all duration-300 group-hover:scale-110 group-hover:rotate-6"
-                  style={{ 
-                    background: `linear-gradient(135deg, ${item.color}30, ${item.color}10)`,
-                  }}
-                >
-                  <item.icon className="h-8 w-8" style={{ color: item.color }} />
-                </div>
-                
-                <h3 className="text-xl font-bold text-gray-900 mb-4">{item.title}</h3>
-                <p className="text-gray-600 leading-relaxed">{item.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ═══ Stats Section ═══ */}
-      <section 
-        className="relative py-20 px-4 text-white overflow-hidden"
-        style={{
-          background: 'linear-gradient(135deg, var(--mahfal-primary), var(--mahfal-primary-dark))'
-        }}
-      >
-        {/* Animated background elements */}
-        <div className="absolute top-0 right-0 w-96 h-96 rounded-full opacity-20 blur-3xl bg-white animate-float" />
-        <div className="absolute bottom-0 left-0 w-96 h-96 rounded-full opacity-20 blur-3xl bg-white animate-float-delayed" />
-        
-        <div className="max-w-7xl mx-auto relative z-10">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-6">محفل بالأرقام</h2>
-            <p className="text-xl opacity-90">
-              أرقام حقيقية تعكس ثقة مستخدمينا
-            </p>
-          </div>
-          
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
-            {STATS.map((stat, index) => (
-              <div 
-                key={index} 
-                className="
-                  text-center p-10 rounded-3xl 
-                  bg-white/10 backdrop-blur-sm 
-                  border-2 border-white/20
-                  hover:bg-white/20 hover:border-white/30
-                  transition-all duration-300 
-                  transform hover:scale-105
-                  shadow-xl hover:shadow-2xl
-                "
-                className={`animate-reveal stagger-${index + 1}`}
-              >
-                <AnimatedCounter target={stat.value} suffix={stat.suffix} />
-                <div className="text-lg font-medium mt-3 opacity-90">
-                  {stat.label}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ═══ CTA Section ═══ */}
-      <section className="py-24 px-4 bg-white">
-        <div className="max-w-5xl mx-auto text-center">
-          <div 
-            className="relative inline-flex h-20 w-20 items-center justify-center rounded-full mb-8 shadow-2xl animate-float"
-            style={{
-              background: 'linear-gradient(135deg, var(--mahfal-primary), var(--souq-primary), var(--color-primary))'
-            }}
-          >
-            <Sparkles className="h-10 w-10 text-white" />
-          </div>
-          
-          <h2 className="text-5xl md:text-6xl font-bold mb-6 text-gray-900">
-            ابدأ رحلتك <span className="text-[var(--mahfal-primary)]">اليوم</span>
-          </h2>
-          
-          <p className="text-2xl text-gray-600 mb-12 max-w-3xl mx-auto leading-relaxed">
-            انضم إلى <strong>آلاف المستخدمين</strong> الذين يثقون بمحفل لتنظيم مناسباتهم وإدارة أعمالهم
+          {/* Subtitle */}
+          <p className="text-base md:text-lg text-gray-500 leading-relaxed mb-10 max-w-2xl mx-auto">
+            ثلاثة أنظمة متكاملة في منصة واحدة:{' '}
+            <strong style={{ color: '#7A1B3E' }}>محفل</strong> للتخطيط،{' '}
+            <strong style={{ color: '#7C3AED' }}>سوق</strong> للتسوق،{' '}
+            <strong style={{ color: '#2563EB' }}>نسق</strong> لإدارة الأعمال
           </p>
           
-          <div className="flex flex-wrap justify-center gap-6">
+          {/* CTA Buttons */}
+          <div className="flex flex-wrap justify-center gap-3">
             <Link href="/mahfal">
               <button 
-                className="
-                  relative overflow-hidden group
-                  px-12 py-5 text-xl font-bold text-white 
-                  rounded-xl shadow-2xl
-                  transition-all duration-300
-                  hover:shadow-3xl hover:scale-105
-                "
-                style={{
-                  background: 'linear-gradient(135deg, var(--mahfal-primary), var(--mahfal-primary-dark))',
-                  boxShadow: '0 20px 40px var(--mahfal-primary)/30'
+                className="relative overflow-hidden group px-7 py-3 text-sm font-bold text-white rounded-xl transition-all duration-300 hover:shadow-xl hover:scale-105 flex items-center gap-2"
+                style={{ 
+                  background: 'linear-gradient(135deg, #7A1B3E, #9B2D5A)',
+                  boxShadow: '0 8px 24px rgba(122, 27, 62, 0.3)'
                 }}
               >
-                <span className="relative z-10 flex items-center gap-2">
-                  <Calendar className="h-7 w-7" />
-                  ابدأ التخطيط الآن
-                </span>
-                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
+                <Calendar className="h-5 w-5" />
+                <span className="relative z-10">ابدأ التخطيط</span>
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/15 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
               </button>
             </Link>
             <Link href="/souq">
               <button 
-                className="
-                  relative overflow-hidden group
-                  px-12 py-5 text-xl font-bold text-white 
-                  rounded-xl shadow-2xl
-                  transition-all duration-300
-                  hover:shadow-3xl hover:scale-105
-                "
-                style={{
-                  background: 'linear-gradient(135deg, var(--souq-primary), var(--souq-primary))',
-                  boxShadow: '0 20px 40px var(--souq-primary)/30'
+                className="relative overflow-hidden group px-7 py-3 text-sm font-bold text-white rounded-xl transition-all duration-300 hover:shadow-xl hover:scale-105 flex items-center gap-2"
+                style={{ 
+                  background: 'linear-gradient(135deg, #7C3AED, #A855F7)',
+                  boxShadow: '0 8px 24px rgba(124, 58, 237, 0.3)'
                 }}
               >
-                <span className="relative z-10 flex items-center gap-2">
-                  <ShoppingBag className="h-7 w-7" />
-                  تصفح السوق
-                </span>
-                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
+                <ShoppingBag className="h-5 w-5" />
+                <span className="relative z-10">تصفح السوق</span>
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/15 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
               </button>
             </Link>
             <Link href="/nasaq">
               <button 
-                className="
-                  relative overflow-hidden group
-                  px-12 py-5 text-xl font-bold text-white 
-                  rounded-xl shadow-2xl
-                  transition-all duration-300
-                  hover:shadow-3xl hover:scale-105
-                "
-                style={{
-                  background: 'linear-gradient(135deg, var(--color-primary), #1E40AF)',
-                  boxShadow: '0 20px 40px var(--color-primary)/30'
+                className="group px-7 py-3 text-sm font-bold text-gray-700 bg-white border-2 border-gray-200 rounded-xl transition-all duration-300 hover:shadow-lg hover:scale-105 hover:border-gray-300 flex items-center gap-2"
+              >
+                <BarChart3 className="h-5 w-5 text-gray-500" />
+                <span>انضم كمورد</span>
+                <ArrowUpRight className="h-4 w-4 text-gray-400 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </button>
+            </Link>
+          </div>
+          
+          {/* Trust indicators */}
+          <div className="flex flex-wrap justify-center gap-6 mt-10 text-xs text-gray-400 font-medium">
+            <div className="flex items-center gap-1.5">
+              <Shield className="h-3.5 w-3.5" />
+              <span>بيانات محمية 100%</span>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <Zap className="h-3.5 w-3.5" />
+              <span>تفعيل فوري</span>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <Star className="h-3.5 w-3.5" />
+              <span>+10,000 مستخدم</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ═══════════════ WHAT MAKES US SPECIAL ═══════════════ */}
+      <section className="py-16 px-4 bg-gray-50/50">
+        <div className="max-w-6xl mx-auto">
+          <SectionHeader
+            badge="ما يميزنا"
+            badgeIcon={Star}
+            title="لماذا"
+            titleHighlight="محفل؟"
+            subtitle="منصة متكاملة تجمع بين التخطيط الذكي، السوق الشامل، وإدارة الأعمال الاحترافية"
+            highlightColor="#7A1B3E"
+          />
+          
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {FEATURES.map((feature, index) => (
+              <FeatureCard key={index} feature={feature} index={index} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ═══════════════ THREE SYSTEMS ═══════════════ */}
+      <section className="py-16 px-4 bg-white">
+        <div className="max-w-7xl mx-auto">
+          <SectionHeader
+            badge="أنظمتنا الثلاثة"
+            badgeIcon={Layers}
+            title="اختر النظام"
+            titleHighlight="المناسب لك"
+            subtitle="ثلاثة أنظمة متكاملة، كل واحد مصمم لتلبية احتياجاتك الخاصة"
+            highlightColor="#7C3AED"
+          />
+          
+          <div className="grid lg:grid-cols-3 gap-6">
+            {PORTALS.map((portal, index) => (
+              <PortalCard key={portal.id} portal={portal} index={index} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ═══════════════ HOW IT WORKS ═══════════════ */}
+      <section className="py-16 px-4 bg-gray-50/50">
+        <div className="max-w-5xl mx-auto">
+          <SectionHeader
+            badge="كيف تعمل المنظومة"
+            badgeIcon={Lightbulb}
+            title="من الفكرة إلى"
+            titleHighlight="الاحتفال"
+            subtitle="رحلة سلسة ومتكاملة لتنظيم مناسبتك المثالية"
+            highlightColor="#2563EB"
+          />
+          
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {STEPS.map((step, index) => (
+              <StepCard key={index} step={step} index={index} total={STEPS.length} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ═══════════════ STATS ═══════════════ */}
+      <section 
+        className="relative py-16 px-4 overflow-hidden"
+        style={{ background: 'linear-gradient(135deg, #7A1B3E, #5A1230, #3D0B20)' }}
+      >
+        {/* Decorative blurs */}
+        <div className="absolute top-0 right-0 w-64 h-64 rounded-full opacity-20 blur-3xl bg-white pointer-events-none" />
+        <div className="absolute bottom-0 left-0 w-64 h-64 rounded-full opacity-20 blur-3xl bg-white pointer-events-none" />
+        
+        <div className="max-w-5xl mx-auto relative z-10">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-black text-white mb-3">محفل بالأرقام</h2>
+            <p className="text-base text-white/70">أرقام حقيقية تعكس ثقة مستخدمينا</p>
+          </div>
+          
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            {STATS.map((stat, index) => (
+              <StatCard key={index} stat={stat} index={index} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ═══════════════ CTA ═══════════════ */}
+      <section className="py-20 px-4 bg-white">
+        <div className="max-w-3xl mx-auto text-center">
+          {/* Animated icon */}
+          <div 
+            className="inline-flex h-16 w-16 items-center justify-center rounded-2xl mb-7 shadow-lg"
+            style={{ background: 'linear-gradient(135deg, #7A1B3E, #7C3AED, #2563EB)' }}
+          >
+            <Sparkles className="h-8 w-8 text-white" />
+          </div>
+          
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-black mb-5 text-gray-900">
+            ابدأ رحلتك{' '}
+            <span style={{ color: '#7A1B3E' }}>اليوم</span>
+          </h2>
+          
+          <p className="text-base md:text-lg text-gray-500 mb-10 max-w-xl mx-auto leading-relaxed">
+            انضم إلى <strong className="text-gray-700">آلاف المستخدمين</strong> الذين يثقون بمحفل لتنظيم مناسباتهم وإدارة أعمالهم
+          </p>
+          
+          <div className="flex flex-wrap justify-center gap-3">
+            <Link href="/mahfal">
+              <button 
+                className="relative overflow-hidden group px-8 py-3.5 text-sm font-bold text-white rounded-xl transition-all duration-300 hover:shadow-xl hover:scale-105 flex items-center gap-2"
+                style={{ 
+                  background: 'linear-gradient(135deg, #7A1B3E, #9B2D5A)',
+                  boxShadow: '0 8px 24px rgba(122, 27, 62, 0.3)'
                 }}
               >
-                <span className="relative z-10 flex items-center gap-2">
-                  <BarChart3 className="h-7 w-7" />
-                  انضم كمورد
-                </span>
-                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
+                <Calendar className="h-5 w-5" />
+                <span className="relative z-10">ابدأ التخطيط الآن</span>
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/15 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
+              </button>
+            </Link>
+            <Link href="/souq">
+              <button 
+                className="relative overflow-hidden group px-8 py-3.5 text-sm font-bold text-white rounded-xl transition-all duration-300 hover:shadow-xl hover:scale-105 flex items-center gap-2"
+                style={{ 
+                  background: 'linear-gradient(135deg, #7C3AED, #A855F7)',
+                  boxShadow: '0 8px 24px rgba(124, 58, 237, 0.3)'
+                }}
+              >
+                <ShoppingBag className="h-5 w-5" />
+                <span className="relative z-10">تصفح السوق</span>
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/15 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
+              </button>
+            </Link>
+            <Link href="/nasaq">
+              <button 
+                className="relative overflow-hidden group px-8 py-3.5 text-sm font-bold text-white rounded-xl transition-all duration-300 hover:shadow-xl hover:scale-105 flex items-center gap-2"
+                style={{ 
+                  background: 'linear-gradient(135deg, #2563EB, #3B82F6)',
+                  boxShadow: '0 8px 24px rgba(37, 99, 235, 0.3)'
+                }}
+              >
+                <BarChart3 className="h-5 w-5" />
+                <span className="relative z-10">انضم كمورد</span>
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/15 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
               </button>
             </Link>
           </div>
         </div>
       </section>
 
-      {/* ═══ Footer ═══ */}
-      <footer className="bg-gray-900 text-white py-12 px-4">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+      {/* ═══════════════ FOOTER ═══════════════ */}
+      <footer className="bg-gray-950 text-white py-12 px-4">
+        <div className="max-w-6xl mx-auto">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-10">
             {/* About */}
             <div>
-              <div className="flex items-center gap-3 mb-4">
-                <img src="https://files.manuscdn.com/user_upload_by_module/session_file/116034946/CYdhyISqtMSpqjkS.png" alt="محفل" className="h-10 w-10 rounded-xl" />
-                <span className="text-xl font-bold">محفل<sup className="text-xs">®</sup></span>
+              <div className="flex items-center gap-2.5 mb-4">
+                <img src="https://files.manuscdn.com/user_upload_by_module/session_file/116034946/CYdhyISqtMSpqjkS.png" alt="محفل" className="h-8 w-8 rounded-lg" />
+                <span className="text-lg font-black">محفل<sup className="text-[10px] opacity-60">®</sup></span>
               </div>
-              <p className="text-gray-400 leading-relaxed">
+              <p className="text-sm text-gray-400 leading-relaxed">
                 منصة متكاملة لتنظيم المناسبات وإدارة الأعمال في المملكة العربية السعودية
               </p>
             </div>
             
             {/* Systems */}
             <div>
-              <h4 className="text-lg font-bold mb-4">أنظمتنا</h4>
-              <ul className="space-y-2">
+              <h4 className="text-sm font-bold mb-4 text-gray-300">أنظمتنا</h4>
+              <ul className="space-y-2.5">
                 {PORTALS.map((p) => (
                   <li key={p.id}>
-                    <Link href={p.href} className="text-gray-400 hover:text-white transition-colors">
-                      {p.name} - {p.tagline}
+                    <Link href={p.href} className="flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors">
+                      <img src={p.logo} alt={p.name} className="h-4 w-4 rounded" />
+                      {p.name} — {p.tagline}
                     </Link>
                   </li>
                 ))}
@@ -823,29 +822,41 @@ export default function MainLanding() {
             
             {/* Quick Links */}
             <div>
-              <h4 className="text-lg font-bold mb-4">روابط سريعة</h4>
-              <ul className="space-y-2">
-                <li><Link href="/about" className="text-gray-400 hover:text-white transition-colors">عن المنصة</Link></li>
-                <li><Link href="/terms" className="text-gray-400 hover:text-white transition-colors">الشروط والأحكام</Link></li>
-                <li><a href={getLoginUrl()} className="text-gray-400 hover:text-white transition-colors">تسجيل الدخول</a></li>
+              <h4 className="text-sm font-bold mb-4 text-gray-300">روابط سريعة</h4>
+              <ul className="space-y-2.5">
+                <li><Link href="/about" className="text-sm text-gray-400 hover:text-white transition-colors">عن المنصة</Link></li>
+                <li><Link href="/terms" className="text-sm text-gray-400 hover:text-white transition-colors">الشروط والأحكام</Link></li>
+                <li><a href={getLoginUrl()} className="text-sm text-gray-400 hover:text-white transition-colors">تسجيل الدخول</a></li>
               </ul>
             </div>
             
             {/* Contact */}
             <div>
-              <h4 className="text-lg font-bold mb-4">تواصل معنا</h4>
-              <ul className="space-y-2 text-gray-400">
-                <li>info@mahfal.sa</li>
-                <li>+966 50 123 4567</li>
-                <li>الرياض، المملكة العربية السعودية</li>
+              <h4 className="text-sm font-bold mb-4 text-gray-300">تواصل معنا</h4>
+              <ul className="space-y-2.5 text-sm text-gray-400">
+                <li className="flex items-center gap-2">
+                  <MessageSquare className="h-3.5 w-3.5" />
+                  info@mahfal.sa
+                </li>
+                <li className="flex items-center gap-2">
+                  <Globe className="h-3.5 w-3.5" />
+                  +966 50 123 4567
+                </li>
+                <li className="flex items-center gap-2">
+                  <MapPin className="h-3.5 w-3.5" />
+                  الرياض، السعودية
+                </li>
               </ul>
             </div>
           </div>
           
-          <div className="border-t border-gray-800 pt-8 text-center text-gray-400">
-            <p>© {new Date().getFullYear()} محفل. جميع الحقوق محفوظة.</p>
-            <p className="mt-2 text-sm">
-              مدعوم بنظام <Link href="/nasaq" className="text-[var(--color-primary)] hover:text-[#1E40AF] font-semibold transition-colors">نسق®</Link>
+          <div className="border-t border-gray-800 pt-6 flex flex-col md:flex-row items-center justify-between gap-3">
+            <p className="text-xs text-gray-500">© {new Date().getFullYear()} محفل. جميع الحقوق محفوظة.</p>
+            <p className="text-xs text-gray-500">
+              مدعوم بنظام{' '}
+              <Link href="/nasaq" className="font-semibold transition-colors" style={{ color: '#3B82F6' }}>
+                نسق®
+              </Link>
             </p>
           </div>
         </div>
