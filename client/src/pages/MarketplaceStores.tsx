@@ -28,6 +28,7 @@ import {
 import { useToast } from "@/hooks/use-toast";
 import { FacilityBadges } from "@/components/FacilityBadges";
 import { PaymentMethodIcons } from "@/components/PaymentMethodIcons";
+import VerifiedBadge from "@/components/VerifiedBadge";
 // Auth handled by trpc
 
 export default function MarketplaceStores() {
@@ -316,10 +317,17 @@ export default function MarketplaceStores() {
                   {/* Content - مدمج */}
                   <div className="p-4 flex-1 flex flex-col">
                     <Link href={`/souq/store/${facility.id}`} className="block flex-1">
-                      {/* Name */}
-                      <h3 className="font-bold text-base text-foreground group-hover:text-[var(--souq-primary)] transition-colors line-clamp-1 mb-1">
-                        {facility.name}
-                      </h3>
+                      {/* Name + Verified Badge */}
+                      <div className="flex items-center gap-2 mb-1">
+                        <h3 className="font-bold text-base text-foreground group-hover:text-[var(--souq-primary)] transition-colors line-clamp-1 flex-1">
+                          {facility.name}
+                        </h3>
+                        <VerifiedBadge 
+                          status={facility.legalVerificationStatus as any} 
+                          size="sm" 
+                          showLabel={false}
+                        />
+                      </div>
 
                       {/* Category */}
                       {facility.categoryName && (

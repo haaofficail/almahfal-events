@@ -752,3 +752,63 @@
 - [x] توثيق ما لم يُنفذ
 - [x] إنشاء STAGE_2_FINAL_REPORT.md
 - [ ] توثيق Blockers (إن وجدت)
+
+
+---
+
+## 🆕 **مهمة جديدة: إكمال نظام وثائق المنشآت (بدون إعادة بناء)**
+
+**التاريخ:** 2026-02-09  
+**الاستراتيجية:** Build First, Secure Later  
+**النطاق:** Internal Use Only
+
+### المرحلة 1: Audit سريع ✅
+- [x] تحليل الكود الحالي (Files/Routes/Components/Procedures)
+- [x] تحديد ما يعمل فعلياً
+- [x] تحديد ما هو ناقص بالضبط
+- [x] إنشاء تقرير Audit (DOCUMENTS_SYSTEM_AUDIT.md)
+
+### المرحلة 2: إكمال Vendor Side ✅
+- [x] قائمة الوثائق المطلوبة لكل منشأة (9 أنواع)
+- [x] Upload لكل وثيقة (مع حفظ record) - S3 حقيقي
+- [x] عرض حالة الوثيقة (pending/approved/rejected/not_uploaded)
+- [x] عرض سبب الرفض عند الرفض
+- [x] Loading/Empty/Error states + Toast
+- [x] Progress bar (5/9 وثائق مكتملة)
+- [x] زر "إعادة الرفع" للوثائق المرفوضة
+- [x] زر حذف للوثائق غير الموثقة
+### المرحلة 3: إكمال Admin Side ✅
+- [x] API Procedures (8 procedures)
+- [x] قائمة "معلقة" قابلة للفلترة (status, documentType, search)
+- [x] شاشة تفاصيل: عرض الملفات + بيانات المنشأة
+- [x] Approve/Reject (الرفض يتطلب سبب إلزامي 10+ أحرف)
+- [x] تحديث حالة الوثيقة فوراً
+- [x] Stats Cards (total, pending, approved, rejected, expired)
+- [x] Pagination
+- [x] Loading/Empty States
+- [x] Route: /admin/documentsا بعد القرار
+
+### المرحلة 4: Facility Verification Status ✅ (تخطي)
+- [x] حالة توثيق المنشأة موجودة مسبقاً (legalVerificationStatus)
+- [x] Admin API يحدّث الحالة عند approve/reject
+
+### المرحلة 5: Trust Badge ✅
+- [x] إنشاء <VerifiedBadge> Component (3 sizes, 3 statuses)
+- [x] عرض Badge في Marketplace Stores (MarketplaceStores.tsx)
+- [x] عرض Badge في Facility Profile (MarketplaceStoreProfile.tsx)
+- [x] Gradient background + icons + responsive
+- [x] بدون منع بيع أو تعطيل خدمات
+
+### المرحلة 6: Manual QA ✅
+- [x] Code Review شامل لجميع المكونات
+- [x] التحقق من Data Flow (السيناريو الكامل)
+- [x] Boundary Checks (Data isolation + Authorization)
+- [x] تقرير QA مفصل (DOCUMENTS_SYSTEM_QA_REPORT.md)
+- [x] النتيجة: لا توجد Blockers
+
+### المرحلة 7: التسليم ✅
+- [x] قائمة ما اكتمل (Vendor + Admin + Trust Badge)
+- [x] ما تم تأجيله (Security + Advanced Features + Payments)
+- [x] Blockers: لا توجد
+- [x] التقرير النهائي (DOCUMENTS_SYSTEM_FINAL_DELIVERY.md)
+- [ ] حفظ checkpoint نهائي

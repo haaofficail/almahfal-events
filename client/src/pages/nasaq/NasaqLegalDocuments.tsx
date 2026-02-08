@@ -1,52 +1,110 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { trpc } from "@/lib/trpc";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Progress } from "@/components/ui/progress";
 import { 
   FileText, Upload, CheckCircle2, XCircle, Clock, 
-  AlertCircle, Shield, Download 
+  AlertCircle, Shield, Download, RefreshCw
 } from "lucide-react";
 import { toast } from "sonner";
 
+// قائمة الوثائق المطلوبة (9 أنواع)
+const REQUIRED_DOCUMENTS = [
+  {
+    type: "commercial_register",
+    label: "السجل التجاري",
+    required: true,
+    description: "صورة من السجل التجاري الساري"
+  },
+  {
+    type: "municipal_license",
+    label: "الرخصة البلدية",
+    required: true,
+    description: "رخصة البلدية للمنشأة"
+  },
+  {
+    type: "vat_certificate",
+    label: "شهادة ضريبة القيمة المضافة",
+    required: false,
+    description: "شهادة التسجيل في ضريبة القيمة المضافة (إن وجدت)"
+  },
+  {
+    type: "national_id",
+    label: "الهوية الوطنية",
+    required: true,
+    description: "صورة من هوية المالك الوطنية"
+  },
+  {
+    type: "freelance_certificate",
+    label: "وثيقة العمل الحر",
+    required: false,
+    description: "وثيقة العمل الحر (للأفراد)"
+  },
+  {
+    type: "insurance_certificate",
+    label: "شهادة التأمين",
+    required: false,
+    description: "شهادة التأمين على المنشأة (إن وجدت)"
+  },
+  {
+    type: "health_certificate",
+    label: "الشهادة الصحية",
+    required: false,
+    description: "شهادة صحية للمنشأة (للمطاعم والمقاهي)"
+  },
+  {
+    type: "civil_defense_certificate",
+    label: "شهادة الدفاع المدني",
+    required: false,
+    description: "شهادة الدفاع المدني (إن وجدت)"
+  },
+  {
+    type: "other",
+    label: "وثائق أخرى",
+    required: false,
+    description: "أي وثائق إضافية تدعم طلب التوثيق"
+  }
+] as const;
+
+type DocumentType = typeof REQUIRED_DOCUMENTS[number]["type"];
+
 export default function NasaqLegalDocuments() {
-  const [uploading, setUploading] = useState(false);
-  const [documents, setDocuments] = useState({
-    commercialRegisterFile: "",
-    activityLicense: "",
-    activityLicenseFile: "",
-    taxCertificateFile: "",
-    ownerIdNumber: "",
-    ownerIdFile: "",
-  });
+  const [uploading, setUploading] = useState<DocumentType | null>(null);
 
-  // الحصول على حالة التوثيق
-  const { data: verificationStatus, isLoading, refetch } = trpc.vendor.getLegalVerificationStatus.useQuery();
+  // جلب الوثائق الحالية
+  const { data: documents, isLoading, refetch } = trpc.profiles.getDocuments.useQuery();
   
-  // رفع الوثائق
-  const uploadMutation = trpc.vendor.uploadLegalDocuments.useMutation({
+  // رفع وثيقة جديدة
+  const uploadMutation = trpc.profiles.uploadDocument.useMutation({
     onSuccess: () => {
-      toast.success("تم رفع الوثائق بنجاح");
+      toast.success("تم رفع الوثيقة بنجاح");
       refetch();
     },
     onError: (error) => {
-      toast.error(error.message || "حدث خطأ أثناء رفع الوثائق");
+      toast.error(error.message || "حدث خطأ أثناء رفع الوثيقة");
     },
   });
 
-  // طلب إعادة المراجعة
-  const reVerifyMutation = trpc.vendor.requestReVerification.useMutation({
+  // حذف وثيقة
+  const deleteMutation = trpc.profiles.deleteDocument.useMutation({
     onSuccess: () => {
-      toast.success("تم إرسال طلب إعادة المراجعة");
+      toast.success("تم حذف الوثيقة");
       refetch();
     },
     onError: (error) => {
-      toast.error(error.message || "حدث خطأ");
+      toast.error(error.message || "حدث خطأ أثناء حذف الوثيقة");
     },
   });
 
-  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>, field: string) => {
+  // رفع ملف إلى S3
+  const handleFileUpload = async (
+    e: React.ChangeEvent<HTMLInputElement>, 
+    documentType: DocumentType,
+    documentName: string
+  ) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
@@ -63,68 +121,103 @@ export default function NasaqLegalDocuments() {
       return;
     }
 
-    setUploading(true);
+    setUploading(documentType);
     try {
-      // رفع الملف إلى S3 (محاكاة)
-      // في الواقع، يجب استخدام storagePut من server/storage.ts
-      const formData = new FormData();
-      formData.append("file", file);
+      // تحويل الملف إلى Base64
+      const reader = new FileReader();
+      reader.readAsDataURL(file);
       
-      // محاكاة رفع الملف
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      const fileUrl = `https://files.manuscdn.com/legal-docs/${Date.now()}-${file.name}`;
-      
-      setDocuments(prev => ({ ...prev, [field]: fileUrl }));
+      await new Promise<void>((resolve, reject) => {
+        reader.onload = async () => {
+          try {
+            // رفع إلى S3 عبر tRPC
+            const uploadResult = await trpc.upload.uploadFile.mutate({
+              file: reader.result as string,
+              filename: `${documentType}-${Date.now()}-${file.name}`,
+              contentType: file.type
+            });
+
+            const url = uploadResult.url;
+
+            // حفظ في قاعدة البيانات
+            await uploadMutation.mutateAsync({
+              documentType,
+              documentName,
+              fileUrl: url,
+              fileType: file.type,
+              fileSize: file.size,
+            });
+
+            resolve();
+          } catch (error) {
+            reject(error);
+          }
+        };
+        reader.onerror = reject;
+      });
+
       toast.success("تم رفع الملف بنجاح");
     } catch (error) {
+      console.error("Upload error:", error);
       toast.error("حدث خطأ أثناء رفع الملف");
     } finally {
-      setUploading(false);
+      setUploading(null);
     }
   };
 
-  const handleSubmit = () => {
-    // التحقق من رفع جميع الوثائق المطلوبة
-    if (!documents.commercialRegisterFile || !documents.activityLicenseFile || 
-        !documents.taxCertificateFile || !documents.ownerIdFile || !documents.ownerIdNumber) {
-      toast.error("يرجى رفع جميع الوثائق المطلوبة");
-      return;
-    }
-
-    uploadMutation.mutate(documents);
-  };
-
-  const getStatusBadge = () => {
-    const status = verificationStatus?.status || "not_submitted";
+  // حساب التقدم
+  const getProgress = () => {
+    if (!documents) return 0;
     
+    const requiredDocs = REQUIRED_DOCUMENTS.filter(d => d.required);
+    const uploadedRequiredDocs = requiredDocs.filter(doc => 
+      documents.some(d => d.documentType === doc.type && d.status !== "rejected")
+    );
+    
+    return Math.round((uploadedRequiredDocs.length / requiredDocs.length) * 100);
+  };
+
+  // الحصول على حالة الوثيقة
+  const getDocumentStatus = (docType: DocumentType) => {
+    const doc = documents?.find(d => d.documentType === docType);
+    return doc?.status || "not_uploaded";
+  };
+
+  // الحصول على الوثيقة
+  const getDocument = (docType: DocumentType) => {
+    return documents?.find(d => d.documentType === docType);
+  };
+
+  // Badge للحالة
+  const StatusBadge = ({ status }: { status: string }) => {
     switch (status) {
-      case "verified":
+      case "approved":
         return (
-          <div className="flex items-center gap-2 px-4 py-2 bg-green-50 text-green-700 rounded-lg border border-green-200">
-            <CheckCircle2 className="w-5 h-5" />
-            <span className="font-semibold">موثق ✓</span>
-          </div>
+          <span className="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium bg-green-50 text-green-700 rounded-md border border-green-200">
+            <CheckCircle2 className="w-3 h-3" />
+            موثق
+          </span>
         );
       case "pending":
         return (
-          <div className="flex items-center gap-2 px-4 py-2 bg-yellow-50 text-yellow-700 rounded-lg border border-yellow-200">
-            <Clock className="w-5 h-5" />
-            <span className="font-semibold">قيد المراجعة</span>
-          </div>
+          <span className="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium bg-yellow-50 text-yellow-700 rounded-md border border-yellow-200">
+            <Clock className="w-3 h-3" />
+            قيد المراجعة
+          </span>
         );
       case "rejected":
         return (
-          <div className="flex items-center gap-2 px-4 py-2 bg-red-50 text-red-700 rounded-lg border border-red-200">
-            <XCircle className="w-5 h-5" />
-            <span className="font-semibold">مرفوض</span>
-          </div>
+          <span className="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium bg-red-50 text-red-700 rounded-md border border-red-200">
+            <XCircle className="w-3 h-3" />
+            مرفوض
+          </span>
         );
       default:
         return (
-          <div className="flex items-center gap-2 px-4 py-2 bg-gray-50 text-gray-700 rounded-lg border border-gray-200">
-            <AlertCircle className="w-5 h-5" />
-            <span className="font-semibold">لم يتم التقديم</span>
-          </div>
+          <span className="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium bg-gray-50 text-gray-700 rounded-md border border-gray-200">
+            <AlertCircle className="w-3 h-3" />
+            لم يتم الرفع
+          </span>
         );
     }
   };
@@ -133,290 +226,195 @@ export default function NasaqLegalDocuments() {
     return (
       <div className="flex items-center justify-center h-96">
         <div className="text-center">
-          <div className="w-16 h-14 border-4 border-[color:var(--nasaq-primary)] border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+          <div className="w-16 h-16 border-4 border-[color:var(--nasaq-primary)] border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
           <p className="text-gray-600">جاري التحميل...</p>
         </div>
       </div>
     );
   }
 
+  const progress = getProgress();
+  const requiredCount = REQUIRED_DOCUMENTS.filter(d => d.required).length;
+  const uploadedRequiredCount = REQUIRED_DOCUMENTS.filter(d => 
+    d.required && getDocumentStatus(d.type) !== "not_uploaded" && getDocumentStatus(d.type) !== "rejected"
+  ).length;
+
   return (
-    <div className="p-5 space-y-4">
+    <div className="p-6 space-y-6">
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex items-start justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-3">
+          <h1 className="text-3xl font-bold text-gray-900 flex items-center gap-3">
             <Shield className="w-8 h-8 text-[color:var(--nasaq-primary)]" />
-            البيانات القانونية والتوثيق
+            وثائق المنشأة
           </h1>
           <p className="text-gray-600 mt-2">
             رفع الوثائق القانونية للحصول على شارة "موثق" وزيادة ثقة العملاء
           </p>
         </div>
-        {getStatusBadge()}
       </div>
 
-      {/* رسالة الحالة */}
-      {verificationStatus?.status === "verified" && (
-        <Card className="p-5 bg-green-50 border-green-200">
-          <div className="flex items-start gap-4">
-            <CheckCircle2 className="w-6 h-6 text-green-600 flex-shrink-0 mt-1" />
-            <div>
-              <h3 className="font-bold text-green-900 text-lg mb-2">
-                تهانينا! منشأتك موثقة ✓
-              </h3>
-              <p className="text-green-700">
-                تم التحقق من وثائقك القانونية بنجاح. ستظهر شارة "موثق" على جميع خدماتك في السوق.
-              </p>
-              {verificationStatus.verifiedAt && (
-                <p className="text-sm text-green-600 mt-2">
-                  تاريخ التوثيق: {new Date(verificationStatus.verifiedAt).toLocaleDateString("ar-SA")}
-                </p>
-              )}
-            </div>
+      {/* Progress Card */}
+      <Card className="p-6 bg-gradient-to-br from-blue-50 to-indigo-50 border-blue-200">
+        <div className="flex items-start gap-4">
+          <div className="flex-shrink-0 w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-sm">
+            <FileText className="w-6 h-6 text-[color:var(--nasaq-primary)]" />
           </div>
-        </Card>
-      )}
-
-      {verificationStatus?.status === "pending" && (
-        <Card className="p-5 bg-yellow-50 border-yellow-200">
-          <div className="flex items-start gap-4">
-            <Clock className="w-6 h-6 text-yellow-600 flex-shrink-0 mt-1" />
-            <div>
-              <h3 className="font-bold text-yellow-900 text-lg mb-2">
-                طلبك قيد المراجعة
+          <div className="flex-1">
+            <div className="flex items-center justify-between mb-2">
+              <h3 className="text-lg font-bold text-gray-900">
+                التقدم في رفع الوثائق
               </h3>
-              <p className="text-yellow-700">
-                تم استلام وثائقك وهي الآن قيد المراجعة من قبل فريقنا. سنرسل لك إشعاراً عند اكتمال المراجعة.
-              </p>
-              <p className="text-sm text-yellow-600 mt-2">
-                المدة المتوقعة: 1-3 أيام عمل
-              </p>
+              <span className="text-2xl font-bold text-[color:var(--nasaq-primary)]">
+                {progress}%
+              </span>
             </div>
+            <Progress value={progress} className="h-3 mb-2" />
+            <p className="text-sm text-gray-600">
+              تم رفع {uploadedRequiredCount} من {requiredCount} وثائق إلزامية
+            </p>
           </div>
-        </Card>
-      )}
+        </div>
+      </Card>
 
-      {verificationStatus?.status === "rejected" && (
-        <Card className="p-5 bg-red-50 border-red-200">
-          <div className="flex items-start gap-4">
-            <XCircle className="w-6 h-6 text-red-600 flex-shrink-0 mt-1" />
-            <div className="flex-1">
-              <h3 className="font-bold text-red-900 text-lg mb-2">
-                تم رفض طلب التوثيق
-              </h3>
-              <p className="text-red-700 mb-3">
-                {verificationStatus.rejectionReason || "لم يتم توفير سبب الرفض"}
-              </p>
-              <Button
-                onClick={() => reVerifyMutation.mutate()}
-                disabled={reVerifyMutation.isPending}
-                variant="outline"
-                className="border-red-300 text-red-700 hover:bg-red-100"
-              >
-                {reVerifyMutation.isPending ? "جاري الإرسال..." : "طلب إعادة المراجعة"}
-              </Button>
-            </div>
-          </div>
-        </Card>
-      )}
-
-      {/* نموذج رفع الوثائق */}
-      <Card className="p-5">
-        <h2 className="text-xl font-bold text-gray-900 mb-6 flex items-center gap-2">
-          <FileText className="w-6 h-6 text-[color:var(--nasaq-primary)]" />
+      {/* قائمة الوثائق */}
+      <div className="space-y-4">
+        <h2 className="text-xl font-bold text-gray-900">
           الوثائق المطلوبة
         </h2>
 
-        <div className="space-y-4">
-          {/* السجل التجاري */}
-          <div className="space-y-2">
-            <Label className="text-base font-semibold">
-              السجل التجاري <span className="text-red-500">*</span>
-            </Label>
-            <div className="flex items-center gap-4">
-              <Input
-                type="file"
-                accept="image/*,application/pdf"
-                onChange={(e) => handleFileUpload(e, "commercialRegisterFile")}
-                disabled={uploading || verificationStatus?.status === "verified"}
-                className="flex-1"
-              />
-              {documents.commercialRegisterFile && (
-                <a 
-                  href={documents.commercialRegisterFile} 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="text-[color:var(--nasaq-primary)] hover:underline flex items-center gap-2"
-                >
-                  <Download className="w-4 h-4" />
-                  عرض
-                </a>
-              )}
-            </div>
-          </div>
+        {REQUIRED_DOCUMENTS.map((docDef) => {
+          const status = getDocumentStatus(docDef.type);
+          const doc = getDocument(docDef.type);
 
-          {/* رخصة النشاط */}
-          <div className="space-y-2">
-            <Label className="text-base font-semibold">
-              رقم رخصة النشاط <span className="text-red-500">*</span>
-            </Label>
-            <Input
-              type="text"
-              value={documents.activityLicense}
-              onChange={(e) => setDocuments(prev => ({ ...prev, activityLicense: e.target.value }))}
-              placeholder="أدخل رقم رخصة النشاط"
-              disabled={verificationStatus?.status === "verified"}
-            />
-          </div>
+          return (
+            <Card key={docDef.type} className="p-5">
+              <div className="flex items-start gap-4">
+                {/* Icon */}
+                <div className="flex-shrink-0 w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center">
+                  <FileText className="w-5 h-5 text-gray-600" />
+                </div>
 
-          <div className="space-y-2">
-            <Label className="text-base font-semibold">
-              ملف رخصة النشاط <span className="text-red-500">*</span>
-            </Label>
-            <div className="flex items-center gap-4">
-              <Input
-                type="file"
-                accept="image/*,application/pdf"
-                onChange={(e) => handleFileUpload(e, "activityLicenseFile")}
-                disabled={uploading || verificationStatus?.status === "verified"}
-                className="flex-1"
-              />
-              {documents.activityLicenseFile && (
-                <a 
-                  href={documents.activityLicenseFile} 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="text-[color:var(--nasaq-primary)] hover:underline flex items-center gap-2"
-                >
-                  <Download className="w-4 h-4" />
-                  عرض
-                </a>
-              )}
-            </div>
-          </div>
+                {/* Content */}
+                <div className="flex-1 space-y-3">
+                  {/* Header */}
+                  <div className="flex items-start justify-between">
+                    <div>
+                      <h3 className="font-semibold text-gray-900 flex items-center gap-2">
+                        {docDef.label}
+                        {docDef.required && (
+                          <span className="text-xs text-red-500">*إلزامي</span>
+                        )}
+                      </h3>
+                      <p className="text-sm text-gray-600 mt-1">
+                        {docDef.description}
+                      </p>
+                    </div>
+                    <StatusBadge status={status} />
+                  </div>
 
-          {/* الشهادة الضريبية */}
-          <div className="space-y-2">
-            <Label className="text-base font-semibold">
-              الشهادة الضريبية <span className="text-red-500">*</span>
-            </Label>
-            <div className="flex items-center gap-4">
-              <Input
-                type="file"
-                accept="image/*,application/pdf"
-                onChange={(e) => handleFileUpload(e, "taxCertificateFile")}
-                disabled={uploading || verificationStatus?.status === "verified"}
-                className="flex-1"
-              />
-              {documents.taxCertificateFile && (
-                <a 
-                  href={documents.taxCertificateFile} 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="text-[color:var(--nasaq-primary)] hover:underline flex items-center gap-2"
-                >
-                  <Download className="w-4 h-4" />
-                  عرض
-                </a>
-              )}
-            </div>
-          </div>
+                  {/* سبب الرفض */}
+                  {status === "rejected" && doc?.rejectionReason && (
+                    <div className="p-3 bg-red-50 border border-red-200 rounded-md">
+                      <p className="text-sm text-red-700">
+                        <strong>سبب الرفض:</strong> {doc.rejectionReason}
+                      </p>
+                    </div>
+                  )}
 
-          {/* هوية المالك */}
-          <div className="space-y-2">
-            <Label className="text-base font-semibold">
-              رقم هوية المالك <span className="text-red-500">*</span>
-            </Label>
-            <Input
-              type="text"
-              value={documents.ownerIdNumber}
-              onChange={(e) => setDocuments(prev => ({ ...prev, ownerIdNumber: e.target.value }))}
-              placeholder="أدخل رقم الهوية الوطنية"
-              disabled={verificationStatus?.status === "verified"}
-            />
-          </div>
+                  {/* Actions */}
+                  <div className="flex items-center gap-3">
+                    {/* Upload Button */}
+                    {(status === "not_uploaded" || status === "rejected") && (
+                      <div className="flex-1">
+                        <Label
+                          htmlFor={`upload-${docDef.type}`}
+                          className="inline-flex items-center gap-2 px-4 py-2 bg-[color:var(--nasaq-primary)] text-white rounded-md hover:opacity-90 cursor-pointer transition-opacity"
+                        >
+                          {uploading === docDef.type ? (
+                            <>
+                              <RefreshCw className="w-4 h-4 animate-spin" />
+                              جاري الرفع...
+                            </>
+                          ) : (
+                            <>
+                              <Upload className="w-4 h-4" />
+                              {status === "rejected" ? "إعادة الرفع" : "رفع الوثيقة"}
+                            </>
+                          )}
+                        </Label>
+                        <Input
+                          id={`upload-${docDef.type}`}
+                          type="file"
+                          accept="image/*,application/pdf"
+                          onChange={(e) => handleFileUpload(e, docDef.type, docDef.label)}
+                          disabled={uploading !== null}
+                          className="hidden"
+                        />
+                      </div>
+                    )}
 
-          <div className="space-y-2">
-            <Label className="text-base font-semibold">
-              صورة هوية المالك <span className="text-red-500">*</span>
-            </Label>
-            <div className="flex items-center gap-4">
-              <Input
-                type="file"
-                accept="image/*,application/pdf"
-                onChange={(e) => handleFileUpload(e, "ownerIdFile")}
-                disabled={uploading || verificationStatus?.status === "verified"}
-                className="flex-1"
-              />
-              {documents.ownerIdFile && (
-                <a 
-                  href={documents.ownerIdFile} 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="text-[color:var(--nasaq-primary)] hover:underline flex items-center gap-2"
-                >
-                  <Download className="w-4 h-4" />
-                  عرض
-                </a>
-              )}
-            </div>
-          </div>
-        </div>
+                    {/* View Button */}
+                    {doc && status !== "not_uploaded" && (
+                      <a
+                        href={doc.fileUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 px-4 py-2 bg-gray-100 text-gray-700 rounded-md hover:bg-gray-200 transition-colors"
+                      >
+                        <Download className="w-4 h-4" />
+                        عرض الملف
+                      </a>
+                    )}
 
-        {/* زر الإرسال */}
-        {verificationStatus?.status !== "verified" && verificationStatus?.status !== "pending" && (
-          <div className="mt-8 flex justify-end">
-            <Button
-              onClick={handleSubmit}
-              disabled={uploading || uploadMutation.isPending}
-              className="bg-[color:var(--nasaq-primary)] hover:bg-[color:var(--nasaq-primary-dark)] text-white px-8 py-3 text-lg"
-            >
-              {uploadMutation.isPending ? (
-                <>
-                  <Upload className="w-5 h-5 mr-2 animate-spin" />
-                  جاري الإرسال...
-                </>
-              ) : (
-                <>
-                  <Upload className="w-5 h-5 mr-2" />
-                  إرسال للمراجعة
-                </>
-              )}
-            </Button>
-          </div>
-        )}
-      </Card>
+                    {/* Delete Button */}
+                    {doc && status !== "approved" && (
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => {
+                          if (confirm("هل أنت متأكد من حذف هذه الوثيقة؟")) {
+                            deleteMutation.mutate({ id: doc.id });
+                          }
+                        }}
+                        disabled={deleteMutation.isPending}
+                        className="text-red-600 border-red-300 hover:bg-red-50"
+                      >
+                        <XCircle className="w-4 h-4" />
+                      </Button>
+                    )}
+                  </div>
 
-      {/* معلومات إضافية */}
-      <Card className="p-5 bg-[background-color:var(--nasaq-bg-light)] border-blue-200">
-        <h3 className="font-bold text-text-gray-900 mb-3 flex items-center gap-2">
-          <AlertCircle className="w-5 h-5" />
-          ملاحظات هامة
-        </h3>
-        <ul className="space-y-2 text-[color:var(--nasaq-primary-dark)]">
-          <li className="flex items-start gap-2">
-            <span className="text-[color:var(--nasaq-primary)] mt-1">•</span>
-            <span>جميع الوثائق يجب أن تكون سارية المفعول</span>
-          </li>
-          <li className="flex items-start gap-2">
-            <span className="text-[color:var(--nasaq-primary)] mt-1">•</span>
-            <span>الصور يجب أن تكون واضحة وقابلة للقراءة</span>
-          </li>
-          <li className="flex items-start gap-2">
-            <span className="text-[color:var(--nasaq-primary)] mt-1">•</span>
-            <span>حجم الملف الواحد يجب أن لا يتجاوز 5 ميجابايت</span>
-          </li>
-          <li className="flex items-start gap-2">
-            <span className="text-[color:var(--nasaq-primary)] mt-1">•</span>
-            <span>الصيغ المدعومة: JPG, PNG, PDF</span>
-          </li>
-          <li className="flex items-start gap-2">
-            <span className="text-[color:var(--nasaq-primary)] mt-1">•</span>
-            <span>مدة المراجعة: 1-3 أيام عمل</span>
-          </li>
-        </ul>
-      </Card>
+                  {/* معلومات إضافية */}
+                  {doc && (
+                    <div className="text-xs text-gray-500 space-y-1">
+                      <p>تاريخ الرفع: {new Date(doc.createdAt).toLocaleDateString("ar-SA")}</p>
+                      {doc.reviewedAt && (
+                        <p>تاريخ المراجعة: {new Date(doc.reviewedAt).toLocaleDateString("ar-SA")}</p>
+                      )}
+                    </div>
+                  )}
+                </div>
+              </div>
+            </Card>
+          );
+        })}
+      </div>
+
+      {/* Empty State */}
+      {documents && documents.length === 0 && (
+        <Card className="p-12 text-center">
+          <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <FileText className="w-8 h-8 text-gray-400" />
+          </div>
+          <h3 className="text-lg font-semibold text-gray-900 mb-2">
+            لم يتم رفع أي وثائق بعد
+          </h3>
+          <p className="text-gray-600 mb-4">
+            ابدأ برفع الوثائق الإلزامية للحصول على شارة "موثق"
+          </p>
+        </Card>
+      )}
     </div>
   );
 }

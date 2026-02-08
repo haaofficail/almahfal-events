@@ -23,6 +23,7 @@ import {
   Tag,
 } from "lucide-react";
 import { useState } from "react";
+import VerifiedBadge from "@/components/VerifiedBadge";
 
 export default function MarketplaceStoreProfile() {
   const [, params] = useRoute("/souq/store/:id");
@@ -137,9 +138,15 @@ export default function MarketplaceStoreProfile() {
 
             {/* Info */}
             <div className="flex-1">
-              <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-2">
-                {facility.name}
-              </h1>
+              <div className="flex items-center gap-3 mb-2">
+                <h1 className="text-3xl md:text-4xl font-bold text-gray-900">
+                  {facility.name}
+                </h1>
+                <VerifiedBadge 
+                  status={facility.legalVerificationStatus as any} 
+                  size="lg"
+                />
+              </div>
               {facility.categoryName && (
                 <p className="text-lg text-[var(--souq-primary)] mb-4">{facility.categoryName}</p>
               )}

@@ -154,6 +154,7 @@ import AdminLogin from "./pages/admin/AdminLogin";
 import SystemStats from "./pages/admin/SystemStats";
 import AdminThemeSettings from "./pages/admin/AdminThemeSettings";
 import AdminUsersRBAC from "./pages/admin/AdminUsersRBAC";
+import AdminDocuments from "./pages/admin/AdminDocuments";
 import Categories from "./pages/admin/Categories";
 import Coupons from "./pages/admin/Coupons";
 import Reports from "./pages/admin/Reports";
@@ -269,6 +270,7 @@ function Router() {
       <Route path="/admin/coupons" component={() => <AdminLayout><Coupons /></AdminLayout>} />
       <Route path="/admin/reports" component={() => <AdminLayout><Reports /></AdminLayout>} />
       <Route path="/admin/theme" component={() => <AdminLayout><AdminThemeSettings /></AdminLayout>} />
+      <Route path="/admin/documents" component={() => <AdminLayout><AdminDocuments /></AdminLayout>} />
       <Route path="/admin/dashboard" component={() => <AdminLayout><SystemStats /></AdminLayout>} />
       <Route path="/admin" component={() => <AdminLayout><SystemStats /></AdminLayout>} />
       <Route path="/subscriptions" component={Subscriptions} />

@@ -87,6 +87,8 @@ import { themeRouter } from "./routers-theme";
 import { nasaqAuthRouter } from "./routers-nasaq-auth";
 import { souqAuthRouter } from "./routers-souq-auth";
 import { inquiriesRouter } from "./routers-inquiries";
+import { uploadRouter } from "./routers-upload";
+import { adminDocumentsRouter } from "./routers-admin-documents";
 // import { financialRouter } from "./routers-financial"; // Temporarily disabled
 
 // Admin procedure - يتحقق من أن المستخدم مسؤول
@@ -224,6 +226,7 @@ export const appRouter = router({
   // بروفايلات احترافية
   vendorProfile: vendorProfileRouter,
   customerProfile: customerProfileRouter,
+  upload: uploadRouter,
 
   // الصفحة الخارجية والحجوزات الخارجية
   microsite: micrositeRouter,
@@ -1066,6 +1069,7 @@ export const appRouter = router({
   adminNotifications: adminNotificationsRouter,
   // سجل النشاط والأمان
   adminActivity: adminActivityRouter,
+  adminDocuments: adminDocumentsRouter,
   // إدارة الباقات والصلاحيات
   adminPermissions: adminPermissionsRouter,
   // إدارة عرض المنشآت في السوق
