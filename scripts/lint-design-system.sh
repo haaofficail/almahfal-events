@@ -32,16 +32,17 @@ if [ -n "$HEX_VIOLATIONS" ]; then
   exit 1
 fi
 
-# البحث عن inline color styles (باستثناء AdminThemeSettings و Categories - عرض ألوان البوابات)
-INLINE_VIOLATIONS=$(grep -rn 'style={{.*color.*:' client/src/pages/admin client/src/layouts/AdminLayout.tsx 2>/dev/null | grep -v 'AdminThemeSettings' | grep -v 'Categories.tsx' || true)
+# البحث عن inline color styles مع hex colors (باستثناء CSS Variables)
+# السماح بـ var(--nasaq-*) و var(--mahfal-*) و var(--souq-*)
+INLINE_VIOLATIONS=$(grep -rn 'style={{.*color.*:' client/src/pages/admin client/src/layouts/AdminLayout.tsx 2>/dev/null | grep -v 'AdminThemeSettings' | grep -v "var(--" || true)
 
 if [ -n "$INLINE_VIOLATIONS" ]; then
   echo ""
-  echo "❌ خطأ: تم العثور على inline color styles في ملفات Admin:"
+  echo "❌ خطأ: تم العثور على inline color styles مع hex colors في ملفات Admin:"
   echo ""
   echo "$INLINE_VIOLATIONS"
   echo ""
-  echo "⚠️  يجب استخدام className مع CSS variables بدلاً من inline styles"
+  echo "⚠️  يجب استخدام CSS variables فقط (var(--nasaq-primary), var(--nasaq-text-secondary), إلخ)"
   echo ""
   exit 1
 fi

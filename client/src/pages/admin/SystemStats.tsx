@@ -1,21 +1,25 @@
-
+import React, { useEffect } from "react";
 import { trpc } from "@/lib/trpc";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Users, Building, Package } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
-import { useEffect } from "react";
 
 const StatCard = ({ title, value, icon: Icon, isLoading }: { title: string; value: string | number; icon: any; isLoading: boolean }) => (
-  <Card>
+  <Card style={{ 
+    borderColor: 'var(--nasaq-border)',
+    boxShadow: '0 1px 3px 0 rgba(0, 0, 0, 0.1)',
+  }}>
     <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-      <CardTitle className="text-sm font-medium">{title}</CardTitle>
-      <Icon className="h-4 w-4 text-muted-foreground" />
+      <CardTitle className="text-sm font-medium" style={{ color: 'var(--nasaq-text-secondary)' }}>
+        {title}
+      </CardTitle>
+      <Icon className="h-4 w-4" style={{ color: 'var(--nasaq-text-muted)' }} />
     </CardHeader>
     <CardContent>
       {isLoading ? (
-        <div className="h-8 w-1/2 animate-pulse rounded-md bg-gray-200"></div>
+        <div className="h-8 w-1/2 animate-pulse rounded-md" style={{ backgroundColor: 'var(--nasaq-surface)' }}></div>
       ) : (
-        <div className="text-2xl font-bold">{value}</div>
+        <div className="text-2xl font-bold" style={{ color: 'var(--nasaq-primary)' }}>{value}</div>
       )}
     </CardContent>
   </Card>
@@ -39,9 +43,17 @@ export default function SystemStats() {
   }, [usersError, vendorsError, plansError, toast]);
 
   return (
-    <div className="container mx-auto p-4">
-      <h1 className="mb-4 text-2xl font-bold">إحصائيات النظام</h1>
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+    <div className="container mx-auto p-6">
+      <div className="mb-6">
+        <h1 className="text-3xl font-bold" style={{ color: 'var(--nasaq-primary)' }}>
+          إحصائيات النظام
+        </h1>
+        <p className="mt-2 text-sm" style={{ color: 'var(--nasaq-text-secondary)' }}>
+          نظرة عامة على إحصائيات المنصة
+        </p>
+      </div>
+      
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         <StatCard
           title="عدد المستخدمين"
           value={usersData?.pagination?.total ?? 0}

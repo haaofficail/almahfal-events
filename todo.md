@@ -537,3 +537,18 @@
 - [ ] التأكد من توحيد الشكل (خطوط/مسافات/أزرار/قائمة)
 - [ ] التأكد من عدم ظهور ألوان سوق/محفل في Admin
 - [ ] التأكد من عدم وجود تداخل نصوص في Sidebar
+
+
+## ✅ ربط ثيم الأدمن بنسق المركزي ✅
+- [x] التأكد من AdminLayout يطبق setPortal('nasaq') ✅
+- [x] تحديث SystemStats.tsx لاستخدام var(--nasaq-*) CSS Variables ✅
+- [x] تحديث Categories.tsx لاستخدام var(--nasaq-*) CSS Variables (4 مواضع) ✅
+- [x] Coupons.tsx - لا يحتوي على ألوان ثابتة ✅
+- [x] Reports.tsx - لا يحتوي على ألوان ثابتة ✅
+- [x] AdminUsersRBAC.tsx - لا يحتوي على ألوان ثابتة ✅
+- [x] ReferralsAdmin.tsx - لا يحتوي على ألوان ثابتة ✅
+- [x] AdminThemeSettings.tsx - يعرض ألوان البوابات (صحيح) ✅
+- [x] إزالة جميع الألوان الثابتة من صفحات Admin ✅
+- [x] 0 أخطاء TypeScript ✅
+- [ ] اختبار الثيم على الموقع المحلي
+- [ ] حفظ checkpoint
