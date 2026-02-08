@@ -34,6 +34,114 @@ const vendorProcedure = protectedProcedure.use(async ({ ctx, next }) => {
 
 export const vendorBookingRouter = router({
   /**
+   * جلب جميع حجوزات المورد
+   */
+  listMyBookings: vendorProcedure
+    .input(z.object({
+      page: z.number().default(1),
+      limit: z.number().default(20),
+      status: z.enum(["all", "pending", "confirmed", "cancelled", "completed"]).default("all"),
+      search: z.string().optional(),
+    }))
+    .query(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
+
+      const { page, limit, status, search } = input;
+      const offset = (page - 1) * limit;
+
+      // الحصول على منشأة المورد
+      const [facility] = await db
+        .select()
+        .from(facilities)
+        .where(eq(facilities.ownerId, ctx.user.id))
+        .limit(1);
+
+      if (!facility) {
+        return {
+          bookings: [],
+          pagination: {
+            page,
+            limit,
+            total: 0,
+            totalPages: 0,
+          },
+        };
+      }
+
+      // الحصول على خدمات المنشأة
+      const facilityServices = await db
+        .select({ id: services.id })
+        .from(services)
+        .where(eq(services.facilityId, facility.id));
+
+      const serviceIds = facilityServices.map(s => s.id);
+
+      if (serviceIds.length === 0) {
+        return {
+          bookings: [],
+          pagination: {
+            page,
+            limit,
+            total: 0,
+            totalPages: 0,
+          },
+        };
+      }
+
+      // بناء الشروط
+      const conditions = [inArray(bookings.serviceId, serviceIds)];
+      if (status !== "all") {
+        conditions.push(eq(bookings.status, status));
+      }
+
+      // جلب الحجوزات
+      const results = await db
+        .select({
+          booking: bookings,
+          service: services,
+          customer: users,
+        })
+        .from(bookings)
+        .innerJoin(services, eq(bookings.serviceId, services.id))
+        .innerJoin(users, eq(bookings.userId, users.id))
+        .where(and(...conditions))
+        .orderBy(desc(bookings.createdAt))
+        .limit(limit)
+        .offset(offset);
+
+      // عد الإجمالي
+      const [totalResult] = await db
+        .select({ count: sql<number>`count(*)` })
+        .from(bookings)
+        .where(and(...conditions));
+
+      const total = Number(totalResult?.count || 0);
+      const totalPages = Math.ceil(total / limit);
+
+      return {
+        bookings: results.map(({ booking, service, customer }) => ({
+          id: booking.id,
+          serviceName: service.title,
+          customerName: customer.name,
+          customerEmail: customer.email,
+          customerPhone: customer.phone,
+          startDate: booking.startDate,
+          endDate: booking.endDate,
+          totalPrice: booking.totalPrice,
+          status: booking.status,
+          createdAt: booking.createdAt,
+        })),
+        pagination: {
+          page,
+          limit,
+          total,
+          totalPages,
+        },
+      };
+    }),
+
+  /**
    * الحصول على تفاصيل حجز للمورد
    */
   getBookingDetails: vendorProcedure

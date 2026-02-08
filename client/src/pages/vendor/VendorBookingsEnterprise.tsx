@@ -25,10 +25,10 @@ const VendorBookingsEnterprise = () => {
   const [page, setPage] = useState(1);
   const [status, setStatus] = useState<string>("all");
 
-  const { data, isLoading, isError } = trpc.vendor.getBookings.useQuery({
+  const { data, isLoading, isError } = trpc.vendorBooking.listMyBookings.useQuery({
     page,
     limit: 20,
-    status: status === "all" ? undefined : status as BookingStatus,
+    status: status as "all" | "pending" | "confirmed" | "cancelled" | "completed",
   });
 
   const handleStatusChange = (newStatus: string) => {
@@ -37,7 +37,7 @@ const VendorBookingsEnterprise = () => {
   };
 
   const bookingsList = data?.bookings || [];
-  const totalPages = data?.pages || 1;
+  const totalPages = data?.pagination?.totalPages || 1;
 
   const filteredBookings = searchTerm
     ? bookingsList.filter((b: typeof bookingsList[number]) =>

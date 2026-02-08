@@ -711,3 +711,30 @@
 - [ ] اختبار يدوي لجميع CRUD
 - [ ] توثيق النتائج في جدول
 - [ ] حفظ checkpoint نهائي
+
+
+## 🚀 المرحلة 2: Vendor CRUD
+### Vendor Services CRUD
+- [x] فحص API الموجود (vendor services procedures)
+- [x] إضافة listMyServices procedure
+- [x] إنشاء Vendor Services Page (UI)
+- [x] List + Search + Pagination
+- [x] Update Service (Toggle isAvailable)
+- [x] Delete Service Confirmation
+- [x] Loading/Empty/Error States
+- [x] ربط UI بـ vendor.listMyServices API
+
+### Vendor Bookings CRUD
+- [x] فحص API الموجود (vendor bookings procedures)
+- [x] إضافة listMyBookings procedure
+- [x] إنشاء Vendor Bookings Page (UI)
+- [x] List + Filters (Status) + Search
+- [x] View Booking Details (Link to details page)
+- [x] Update Status (Confirm/Complete/Cancel) - موجود في details page
+- [x] Loading/Empty/Error States
+- [x] ربط UI بـ vendor.listMyBookings API
+
+### تسليم المرحلة 2
+- [ ] تقرير ما اكتمل (UI + API)
+- [ ] توثيق ما لم يُنفذ
+- [ ] توثيق Blockers (إن وجدت)

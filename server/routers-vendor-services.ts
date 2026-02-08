@@ -37,6 +37,96 @@ const serviceProviderSchema = z.object({
 });
 
 export const vendorServicesRouter = router({
+  // جلب خدمات المورد
+  listMyServices: protectedProcedure
+    .input(z.object({
+      page: z.number().default(1),
+      limit: z.number().default(20),
+      search: z.string().optional(),
+    }))
+    .query(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
+      
+      const userId = ctx.user.id;
+      const { page, limit, search } = input;
+      const offset = (page - 1) * limit;
+      
+      // جلب facilities المملوكة للمورد
+      const myFacilities = await db
+        .select({ id: facilities.id })
+        .from(facilities)
+        .where(eq(facilities.ownerId, userId));
+      
+      if (myFacilities.length === 0) {
+        return {
+          services: [],
+          pagination: {
+            page,
+            limit,
+            total: 0,
+            totalPages: 0,
+          },
+        };
+      }
+      
+      const facilityIds = myFacilities.map(f => f.id);
+      
+      // بناء الشروط
+      const conditions = [inArray(services.facilityId, facilityIds)];
+      if (search) {
+        conditions.push(
+          or(
+            like(services.title, `%${search}%`),
+            like(services.description, `%${search}%`)
+          )!
+        );
+      }
+      
+      // جلب الخدمات
+      const myServices = await db
+        .select({
+          id: services.id,
+          title: services.title,
+          description: services.description,
+          categoryId: services.categoryId,
+          pricePerDay: services.pricePerDay,
+          pricePerHour: services.pricePerHour,
+          deposit: services.deposit,
+          isAvailable: services.isAvailable,
+          rating: services.rating,
+          reviewCount: services.reviewCount,
+          city: services.city,
+          location: services.location,
+          features: services.features,
+          createdAt: services.createdAt,
+        })
+        .from(services)
+        .where(and(...conditions))
+        .orderBy(desc(services.createdAt))
+        .limit(limit)
+        .offset(offset);
+      
+      // عد الإجمالي
+      const [totalResult] = await db
+        .select({ count: count() })
+        .from(services)
+        .where(and(...conditions));
+      
+      const total = Number(totalResult?.count || 0);
+      const totalPages = Math.ceil(total / limit);
+      
+      return {
+        services: myServices,
+        pagination: {
+          page,
+          limit,
+          total,
+          totalPages,
+        },
+      };
+    }),
+
   // الحصول على التصنيفات
   getCategories: publicProcedure.query(async () => {
     const db = await getDb();

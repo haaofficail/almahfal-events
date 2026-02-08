@@ -108,14 +108,17 @@ export default function VendorServices() {
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [selectedService, setSelectedService] = useState<any>(null);
   
-  // جلب خدمات المورد
-  const { data: services, isLoading, refetch } = trpc.vendor.getServices.useQuery();
+  const [page, setPage] = useState(1);
   
-  // تصفية الخدمات
-  const filteredServices = services?.filter((service: any) =>
-    service.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    service.description?.toLowerCase().includes(searchQuery.toLowerCase())
-  ) || [];
+  // جلب خدمات المورد
+  const { data, isLoading, refetch } = trpc.vendorServices.listMyServices.useQuery({
+    page,
+    limit: 20,
+    search: searchQuery || undefined,
+  });
+  
+  const services = data?.services || [];
+  const filteredServices = services; // Search يتم في API
   
   // إحصائيات سريعة
   const stats = {
@@ -133,25 +136,52 @@ export default function VendorServices() {
     setDeleteDialogOpen(true);
   };
   
+  const deleteMutation = trpc.vendorServices.deleteService.useMutation({
+    onSuccess: () => {
+      toast({
+        title: "تم الحذف",
+        description: `تم حذف الخدمة "${selectedService?.title}" بنجاح`,
+      });
+      setDeleteDialogOpen(false);
+      setSelectedService(null);
+      refetch();
+    },
+    onError: (error) => {
+      toast({
+        title: "فشل الحذف",
+        description: error.message || "حدث خطأ أثناء حذف الخدمة",
+        variant: "destructive",
+      });
+    },
+  });
+  
   const confirmDelete = async () => {
     if (!selectedService) return;
-    
-    toast({
-      title: "تم الحذف",
-      description: `تم حذف الخدمة "${selectedService.title}" بنجاح`,
-    });
-    
-    setDeleteDialogOpen(false);
-    setSelectedService(null);
-    refetch();
+    deleteMutation.mutate({ serviceId: selectedService.id });
   };
   
+  const toggleMutation = trpc.vendorServices.updateService.useMutation({
+    onSuccess: () => {
+      toast({
+        title: "تم التحديث",
+        description: "تم تحديث حالة الخدمة بنجاح",
+      });
+      refetch();
+    },
+    onError: (error) => {
+      toast({
+        title: "فشل التحديث",
+        description: error.message || "حدث خطأ أثناء تحديث الخدمة",
+        variant: "destructive",
+      });
+    },
+  });
+  
   const handleToggle = async (service: any) => {
-    toast({
-      title: service.isAvailable ? "تم إيقاف الخدمة" : "تم تفعيل الخدمة",
-      description: `الخدمة "${service.title}" ${service.isAvailable ? 'غير متاحة الآن' : 'متاحة الآن'}`,
+    toggleMutation.mutate({
+      serviceId: service.id,
+      isAvailable: !service.isAvailable,
     });
-    refetch();
   };
 
   // Header مخصص مع إحصائيات
