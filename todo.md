@@ -552,3 +552,13 @@
 - [x] 0 أخطاء TypeScript ✅
 - [ ] اختبار الثيم على الموقع المحلي
 - [ ] حفظ checkpoint
+
+
+## ✅ مشكلة عاجلة: ألوان وردية في Admin Login - تم الإصلاح ✅
+- [x] فحص ملف client/src/themes/portals/nasaq.ts - صحيح 100% ✅
+- [x] فحص AdminLogin.tsx - كان لا يطبق setPortal('nasaq') ❌
+- [x] السبب: AdminLogin لا يستخدم AdminLayout ✅
+- [x] الحل: إضافة setPortal('nasaq') في useEffect ✅
+- [x] 0 أخطاء TypeScript ✅
+- [ ] اختبار على الموقع المنشور
+- [ ] حفظ checkpoint

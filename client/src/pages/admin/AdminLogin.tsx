@@ -12,6 +12,7 @@ import { useAuth } from "@/_core/hooks/useAuth";
 import { trpc } from "@/lib/trpc";
 import { Shield, ArrowLeft, Phone, Loader2, KeyRound, ArrowRight } from "lucide-react";
 import { toast } from "sonner";
+import { usePortalTheme } from "@/themes";
 
 export default function AdminLogin() {
   const { user, loading } = useAuth();
@@ -21,6 +22,12 @@ export default function AdminLogin() {
   const [phone, setPhone] = useState("");
   const [otp, setOtp] = useState("");
   const otpRef = useRef<HTMLInputElement>(null);
+  const { setPortal } = usePortalTheme();
+
+  // تطبيق ثيم نسق على صفحة تسجيل الدخول
+  useEffect(() => {
+    setPortal('nasaq');
+  }, [setPortal]);
 
   // إذا كان المستخدم مسجل دخول وأدمن → توجيه مباشر
   useEffect(() => {
