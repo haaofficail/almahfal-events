@@ -349,7 +349,7 @@ export default function MarketplaceStores() {
                       </div>
                     </Link>
 
-                    {/* Payment Icons - كبيرة وواضحة للغاية */}
+                    {/* Payment Icons */}
                     <div className="mb-3">
                       <PaymentMethodIcons
                         supportedMethods={{
@@ -360,7 +360,7 @@ export default function MarketplaceStores() {
                           tabby: facility?.supportsTabby ?? false,
                           tamara: facility?.supportsTamara ?? false,
                         }}
-                        size="lg"
+                        size="sm"
                       />
                     </div>
 
@@ -369,7 +369,7 @@ export default function MarketplaceStores() {
                       <Link href={`/souq/store/${facility.id}`} className="flex-1">
                         <Button 
                           size="sm" 
-                          className="w-full"
+                          className="w-full bg-[var(--souq-primary)] hover:bg-[var(--souq-primary-dark)] text-white"
                           disabled={!!facility?.isTemporarilyClosed}
                         >
                           عرض التفاصيل
