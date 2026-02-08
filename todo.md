@@ -224,3 +224,30 @@
 - [x] اختبار: إنشاء حجز ينجح ويحفظ في DB ✅
 - [x] التأكد من دورة الحياة الكاملة: نسق → سوق → حجز ✅
 - [ ] حفظ checkpoint
+
+
+## 🎯 Global Souq Theme Enforcement (أمر دستوري - إلزامي)
+
+### الهدف:
+فرض ثيم وLayout السوق تلقائياً على جميع مسارات /souq و /marketplace بدون معالجة يدوية لكل صفحة
+
+### المرحلة 1: Portal Resolver + SouqLayout
+- [x] تعديل portalResolver ليعيّن `souq` تلقائياً لـ `/souq/*` و `/marketplace/*`
+- [x] إنشاء SouqLayout واحد معتمد (Header + Footer + Content)
+- [x] التأكد من تعيين `document.documentElement.dataset.portal = "souq"`
+
+### المرحلة 2: AutoAppShell Integration
+- [x] تحديث AutoAppShell لتطبيق SouqLayout تلقائياً على مسارات السوق
+- [x] إزالة أي Layout يدوي من صفحات السوق (MarketplaceServices, ServiceDetails, إلخ)
+- [x] التأكد من ربط Theme Tokens (souq.ts) تلقائياً
+
+### المرحلة 3: Runtime Guard + Testing
+- [x] إضافة Runtime Guard للكشف عن أي كسر (console warning)
+- [x] اختبار: `/souq` → portalId = souq + SouqLayout ✅
+- [x] اختبار: `/souq/services` → portalId = souq + SouqLayout ✅
+- [x] اختبار: `/marketplace/services` → portalId = souq + SouqLayout ✅
+- [x] اختبار: `/souq/services/:id` → portalId = souq + SouqLayout ✅
+- [ ] Token Change Test: تغيير primary في souq.ts ينعكس فوراً على كل صفحات السوق
+
+### المرحلة 4: Checkpoint
+- [ ] حفظ checkpoint نهائي

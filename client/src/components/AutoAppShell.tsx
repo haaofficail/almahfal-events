@@ -44,7 +44,7 @@ export function getShellType(path: string): ShellType {
 
   // بوابات محددة
   if (path.startsWith("/mahfal")) return "mahfal";
-  if (path.startsWith("/souq")) return "souq";
+  if (path.startsWith("/souq") || path.startsWith("/marketplace")) return "souq";
   if (path.startsWith("/nasaq")) return "nasaq";
 
   // صفحات عامة
@@ -71,6 +71,17 @@ export default function AutoAppShell({ children }: AutoAppShellProps) {
   useEffect(() => {
     const portalId = resolvePortalId();
     applyTheme(portalId);
+
+    // Runtime Guard: كشف أي كسر في تطبيق ثيم السوق
+    if ((location.startsWith('/souq') || location.startsWith('/marketplace')) && portalId !== 'souq') {
+      console.error(
+        `⚠️ [Theme Guard] Portal mismatch detected!\n` +
+        `Path: ${location}\n` +
+        `Expected: souq\n` +
+        `Actual: ${portalId}\n` +
+        `This is a critical theme enforcement violation.`
+      );
+    }
   }, [location]);
 
   // عرض Loading Screen أثناء تحميل المصادقة

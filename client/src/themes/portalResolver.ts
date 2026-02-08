@@ -23,8 +23,8 @@ export function resolvePortalId(): PortalId {
     return 'nasaq';
   }
 
-  // سوق: /souq/*
-  if (path.startsWith('/souq')) {
+  // سوق: /souq/* أو /marketplace/*
+  if (path.startsWith('/souq') || path.startsWith('/marketplace')) {
     return 'souq';
   }
 
