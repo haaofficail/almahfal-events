@@ -349,7 +349,7 @@ export default function MarketplaceStores() {
                       </div>
                     </Link>
 
-                    {/* Payment Icons - صغيرة */}
+                    {/* Payment Icons - كبيرة وواضحة للغاية */}
                     <div className="mb-3">
                       <PaymentMethodIcons
                         supportedMethods={{
@@ -360,7 +360,7 @@ export default function MarketplaceStores() {
                           tabby: facility?.supportsTabby ?? false,
                           tamara: facility?.supportsTamara ?? false,
                         }}
-                        size="sm"
+                        size="lg"
                       />
                     </div>
 

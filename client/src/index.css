@@ -220,11 +220,12 @@
 /* ═══ Portal Theme Overrides ═══ */
 
 .theme-souq {
-  --brand-primary: oklch(0.42 0.25 295); --brand-primary-light: oklch(0.55 0.20 295); --brand-primary-dark: oklch(0.35 0.25 295);
-  --brand-secondary: oklch(0.48 0.20 305); --brand-accent: oklch(0.68 0.14 295);
-  --primary: oklch(0.42 0.25 295); --primary-foreground: oklch(0.98 0.005 295); --accent: oklch(0.68 0.14 295); --ring: oklch(0.42 0.25 295);
-  --sidebar-primary: oklch(0.42 0.25 295); --sidebar-ring: oklch(0.42 0.25 295);
-  --shadow-primary: 0 8px 32px oklch(0.42 0.25 295 / 0.12), 0 2px 8px oklch(0.42 0.25 295 / 0.06);
+  /* الهوية الرسمية للسوق - من souq.ts (#9333EA) */
+  --brand-primary: oklch(0.58 0.24 295); --brand-primary-light: oklch(0.68 0.20 295); --brand-primary-dark: oklch(0.48 0.24 295);
+  --brand-secondary: oklch(0.68 0.20 300); --brand-accent: oklch(0.68 0.20 295);
+  --primary: oklch(0.58 0.24 295); --primary-foreground: oklch(0.98 0.005 295); --accent: oklch(0.68 0.20 295); --ring: oklch(0.58 0.24 295);
+  --sidebar-primary: oklch(0.58 0.24 295); --sidebar-ring: oklch(0.58 0.24 295);
+  --shadow-primary: 0 8px 32px oklch(0.58 0.24 295 / 0.12), 0 2px 8px oklch(0.58 0.24 295 / 0.06);
 }
 
 .theme-nasaq {

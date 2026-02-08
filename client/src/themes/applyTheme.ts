@@ -38,9 +38,15 @@ export function applyTheme(portalId: PortalId, pageName?: string) {
   const root = document.documentElement;
 
   // ═══════════════════════════════════════════════════════════
-  // 1. تعيين data-portal
+  // 1. تعيين data-portal + theme class
   // ═══════════════════════════════════════════════════════════
   root.dataset.portal = portalId;
+  
+  // إزالة جميع theme classes القديمة
+  root.classList.remove('theme-mahfal', 'theme-souq', 'theme-nasaq', 'theme-admin');
+  
+  // تطبيق theme class الجديد
+  root.classList.add(`theme-${portalId}`);
 
   // ═══════════════════════════════════════════════════════════
   // 2. حقن CSS Variables
