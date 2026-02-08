@@ -36,7 +36,7 @@ import {
   Download,
 } from "lucide-react";
 
-const COLORS = ["var(--green-500)", "var(--nasaq-primary)", "var(--yellow-500)", "var(--red-500)", "var(--souq-primary-light)"];
+const COLORS = ["var(--green-500)", "var(--nasaq-primary)", "var(--yellow-500)", "var(--red-500)", "var(--nasaq-primary-light)"];
 
 export default function ReportsPage() {
   const [dateRange, setDateRange] = useState<"week" | "month" | "year" | "custom">("month");

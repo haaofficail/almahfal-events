@@ -562,3 +562,27 @@
 - [x] 0 أخطاء TypeScript ✅
 - [ ] اختبار على الموقع المنشور
 - [ ] حفظ checkpoint
+
+
+## ✅ قرار استراتيجي: فصل Admin Theme بشكل كامل ✅
+- [x] admin.ts theme موجود مسبقاً (أزرق محايد #2563EB) ✅
+- [x] تعديل AdminLayout ليطبق setPortal('admin') ✅
+- [x] تعديل AdminLogin ليطبق setPortal('admin') ✅
+- [x] إزالة var(--nasaq-*) من Categories.tsx (4 مواضع) ✅
+- [x] إزالة var(--nasaq-*) من SystemStats.tsx (7 مواضع) ✅
+- [x] إزالة var(--nasaq-*) من Reports.tsx (1 موضع) ✅
+- [x] 0 أخطاء TypeScript ✅
+- [ ] اختبار: data-portal="admin" على /admin/dashboard
+- [ ] اختبار Mobile Sidebar
+- [ ] حفظ checkpoint
+
+
+## ✅ إرجاع Admin لاستخدام ثيم Nasaq (الأزرق السماوي #5B9BD5) ✅
+- [x] إرجاع AdminLayout ليطبق setPortal('nasaq') ✅
+- [x] إرجاع AdminLogin ليطبق setPortal('nasaq') ✅
+- [x] Categories.tsx بالفعل يستخدم var(--nasaq-primary) ✅
+- [x] إرجاع SystemStats.tsx إلى var(--nasaq-*) (7 مواضع) ✅
+- [x] إرجاع Reports.tsx إلى var(--nasaq-primary) ✅
+- [x] 0 أخطاء TypeScript ✅
+- [ ] اختبار على الموقع المحلي
+- [ ] حفظ checkpoint

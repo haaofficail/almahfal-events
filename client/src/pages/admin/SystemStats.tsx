@@ -13,7 +13,7 @@ const StatCard = ({ title, value, icon: Icon, isLoading }: { title: string; valu
       <CardTitle className="text-sm font-medium" style={{ color: 'var(--nasaq-text-secondary)' }}>
         {title}
       </CardTitle>
-      <Icon className="h-4 w-4" style={{ color: 'var(--nasaq-text-muted)' }} />
+      <Icon className="h-4 w-4" style={{ color: 'var(--nasaq-text-secondary)' }} />
     </CardHeader>
     <CardContent>
       {isLoading ? (
