@@ -40,7 +40,7 @@ const mahfalSteps: OnboardingStep[] = [
     title: 'تصفح السوق',
     description: 'اكتشف أفضل مقدمي الخدمات من قاعات وتصوير وضيافة وغيرها.',
     icon: <ShoppingBag className="w-8 h-8" />,
-    color: "var(--mahfal-gold)",
+    color: "var(--mahfal-primary-light)",
   },
   {
     id: 'booking',

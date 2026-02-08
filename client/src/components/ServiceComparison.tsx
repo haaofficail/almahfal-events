@@ -14,11 +14,11 @@ import {
 } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
-// ألوان محفل
+// ألوان محفل (عنابي فقط)
 const MAHFAL_COLORS = {
   maroon: "var(--mahfal-primary)",
-  maroonLight: "#A91D45",
-  gold: "var(--mahfal-gold)",
+  maroonLight: "var(--mahfal-primary-light)",
+  accent: "var(--mahfal-primary)",
 };
 
 interface Service {

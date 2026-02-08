@@ -812,3 +812,47 @@
 - [x] Blockers: لا توجد
 - [x] التقرير النهائي (DOCUMENTS_SYSTEM_FINAL_DELIVERY.md)
 - [ ] حفظ checkpoint نهائي
+
+
+---
+
+## 🆕 **مهمة جديدة: إصلاح أخطاء التصميم في getnasaq.com**
+
+**التاريخ:** 2026-02-09  
+**الأولوية:** عالية  
+**المشكلة:** ظهرت أخطاء في البنرات، الأزرار، والشعارات
+
+### المرحلة 1: تشخيص الأخطاء ✅
+- [x] فحص البنرات (Banners) - الألوان صحيحة في index.css
+- [x] فحص الأزرار (Buttons) - تستخدم CSS Variables بشكل صحيح
+- [x] فحص الشعارات (Logos) - روابط CDN قديمة (9 مواضع)
+- [x] تحديد الملفات المتأثرة:
+  - MainLanding.tsx (3 logos)
+  - MahfalHeader.tsx (1 logo)
+  - SouqHeader.tsx (1 logo)
+  - NasaqHeader.tsx (1 logo)
+  - NasaqFooter.tsx (1 logo)
+  - PortalHeader.tsx (3 logos)
+  - NasaqLoadingScreen.tsx (1 logo)
+  - SouqLoadingScreen.tsx (1 logo)
+
+### المرحلة 2: إصلاح الأخطاء ✅
+- [x] إزالة الذهبي من محفل (عنابي فقط)
+  - [x] تحديث index.css (متغيرات محفل)
+  - [x] البحث عن استخدامات --mahfal-gold (6 مواضع)
+  - [x] البحث عن استخدامات --mahfal-accent
+  - [x] البحث عن استخدامات --color-warning (5 مواضع)
+  - [x] استبدالها بـ --mahfal-primary / --mahfal-primary-light
+  - [x] تحديث Gradients (عنابي فقط)
+  - [x] تحديث 7 ملفات:
+    - index.css
+    - MainLanding.tsx
+    - AdvancedFilters.tsx
+    - CountdownTimer.tsx
+    - LiveChat.tsx
+    - Onboarding.tsx
+    - ServiceComparison.tsx
+
+### المرحلة 3: الاختبار والتسليم
+- [ ] اختبار التصحيحات
+- [ ] حفظ checkpoint نهائي

@@ -19,11 +19,11 @@ import {
   Smile, Check, CheckCheck, Clock, AlertCircle
 } from "lucide-react";
 
-// ألوان محفل
+// ألوان محفل (عنابي فقط)
 const MAHFAL_COLORS = {
   maroon: "var(--mahfal-primary)",
-  maroonLight: "#A91D45",
-  gold: "var(--mahfal-gold)",
+  maroonLight: "var(--mahfal-primary-light)",
+  accent: "var(--mahfal-primary)",
 };
 
 interface Message {

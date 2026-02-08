@@ -27,8 +27,8 @@ const PORTALS = [
     href: "/mahfal",
     logo: "https://files.manuscdn.com/user_upload_by_module/session_file/116034946/CYdhyISqtMSpqjkS.png",
     primaryColor: "var(--mahfal-primary)",
-    secondaryColor: "var(--color-warning)",
-    bgGradient: "from-[var(--mahfal-primary)]/10 via-[var(--color-warning)]/5 to-white",
+    secondaryColor: "var(--mahfal-primary-light)",
+    bgGradient: "from-[var(--mahfal-primary)]/10 via-[var(--mahfal-primary-light)]/5 to-white",
     features: [
       { icon: Calendar, label: "تخطيط ذكي بالذكاء الاصطناعي" },
       { icon: Target, label: "إدارة المهام والجدول الزمني" },
@@ -348,7 +348,7 @@ export default function MainLanding() {
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
             <div className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-[var(--mahfal-primary)]/10 to-[var(--color-primary)]/10 mb-6">
-              <Star className="h-5 w-5 text-[var(--color-warning)]" />
+              <Star className="h-5 w-5 text-[var(--mahfal-primary)]" />
               <span className="text-sm font-bold text-gray-900">ما يميزنا</span>
             </div>
             <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
@@ -389,7 +389,7 @@ export default function MainLanding() {
                 icon: Clock,
                 title: "توفير الوقت",
                 description: "كل شيء في مكان واحد. لا حاجة للتنقل بين منصات متعددة.",
-                color: "var(--color-warning)"
+                color: "var(--mahfal-primary)"
               },
               {
                 icon: Headphones,
@@ -446,7 +446,7 @@ export default function MainLanding() {
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
             <div className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-[var(--mahfal-primary)]/10 to-[var(--color-primary)]/10 mb-6">
-              <Lightbulb className="h-5 w-5 text-[var(--color-warning)]" />
+              <Lightbulb className="h-5 w-5 text-[var(--mahfal-primary)]" />
               <span className="text-sm font-bold text-gray-900">كيف تعمل المنظومة</span>
             </div>
             <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">

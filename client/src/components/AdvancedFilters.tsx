@@ -21,11 +21,11 @@ import {
   Users, DollarSign, Filter, RotateCcw
 } from "lucide-react";
 
-// ألوان محفل
+// ألوان محفل (عنابي فقط)
 const MAHFAL_COLORS = {
   maroon: "var(--mahfal-primary)",
-  maroonLight: "#A91D45",
-  gold: "var(--mahfal-gold)",
+  maroonLight: "var(--mahfal-primary-light)",
+  accent: "var(--mahfal-primary)", /* عنابي بدلاً من الذهبي */
 };
 
 export interface FilterState {
@@ -190,7 +190,7 @@ export function AdvancedFilters({
             {/* التقييم */}
             <div className="space-y-3">
               <Label className="flex items-center gap-2 font-bold">
-                <Star className="w-4 h-4" style={{ color: MAHFAL_COLORS.gold }} />
+                <Star className="w-4 h-4" style={{ color: MAHFAL_COLORS.accent }} />
                 الحد الأدنى للتقييم
               </Label>
               <div className="flex gap-2">
