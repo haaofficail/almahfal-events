@@ -11,7 +11,9 @@
     "format": "prettier --write .",
     "test": "vitest run",
     "db:push": "drizzle-kit generate && drizzle-kit migrate",
-    "lint:theme": "bash scripts/lint-theme.sh"
+    "lint:theme": "bash scripts/lint-theme.sh",
+    "lint:design-system": "bash scripts/lint-design-system.sh",
+    "prebuild": "npm run lint:design-system"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.693.0",

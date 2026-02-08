@@ -79,7 +79,7 @@ export default function AdminLogin() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[#1E3A8A] via-[#2563EB] to-[#3B82F6]">
+      <div className="min-h-screen flex items-center justify-center bg-[var(--background)]">
         <Loader2 className="w-8 h-8 animate-spin text-white" />
       </div>
     );
@@ -88,7 +88,7 @@ export default function AdminLogin() {
   // إذا مسجل دخول لكن ليس أدمن
   if (user && user.role !== "admin") {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[#1E3A8A] via-[#2563EB] to-[#3B82F6] p-4" dir="rtl">
+      <div className="min-h-screen flex items-center justify-center bg-[var(--background)] p-4" dir="rtl">
         <Card className="w-full max-w-md shadow-2xl">
           <CardHeader className="text-center space-y-4">
             <div className="flex justify-center">
@@ -113,15 +113,15 @@ export default function AdminLogin() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[#1E3A8A] via-[#2563EB] to-[#3B82F6] p-4" dir="rtl">
+    <div className="min-h-screen flex items-center justify-center bg-[var(--background)] p-4" dir="rtl">
       <Card className="w-full max-w-md shadow-2xl">
         <CardHeader className="text-center space-y-4">
           <div className="flex justify-center">
-            <div className="w-24 h-24 bg-gradient-to-br from-[#1E3A8A] to-[#3B82F6] rounded-full flex items-center justify-center shadow-lg">
+            <div className="w-24 h-24 bg-[var(--primary)] rounded-full flex items-center justify-center shadow-lg">
               <Shield className="w-12 h-12 text-white" />
             </div>
           </div>
-          <CardTitle className="text-3xl font-bold bg-gradient-to-r from-[#1E3A8A] to-[#3B82F6] bg-clip-text text-transparent">
+          <CardTitle className="text-3xl font-bold text-[var(--primary)]">
             بوابة الأدمن
           </CardTitle>
           <CardDescription className="text-lg">
@@ -150,7 +150,7 @@ export default function AdminLogin() {
               <Button
                 type="submit"
                 disabled={sendOTPMutation.isPending || !phone}
-                className="w-full h-12 bg-gradient-to-r from-[#1E3A8A] to-[#3B82F6] hover:opacity-90 text-white gap-2"
+                className="w-full h-12 bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white gap-2"
                 size="lg"
               >
                 {sendOTPMutation.isPending ? (
@@ -186,7 +186,7 @@ export default function AdminLogin() {
               <Button
                 type="submit"
                 disabled={verifyOTPMutation.isPending || otp.length !== 6}
-                className="w-full h-12 bg-gradient-to-r from-[#1E3A8A] to-[#3B82F6] hover:opacity-90 text-white gap-2"
+                className="w-full h-12 bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white gap-2"
                 size="lg"
               >
                 {verifyOTPMutation.isPending ? (

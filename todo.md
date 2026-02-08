@@ -508,3 +508,32 @@
 - [x] ربط جميع الألوان بـ [data-portal="nasaq"] في index.css ✅
 - [x] Mapping من --primary إلى --nasaq-primary ✅
 - [ ] حفظ checkpoint
+
+
+## 🎨 Design System كامل لنسق (CRITICAL - مرحلة التأسيس)
+
+### المرحلة A: تأسيس نسق (Tokens + Components)
+- [ ] إنشاء Nasaq Theme Tokens (colors, spacing, typography, shadow, radius)
+- [ ] إنشاء Button component مرتبط بالتوكنز
+- [ ] إنشاء Input/Select components
+- [ ] إنشاء Card component
+- [ ] إنشاء Table component
+- [ ] إنشاء Badge component
+- [ ] إنشاء SidebarItem component
+
+### المرحلة B: Layout + Mobile
+- [ ] إنشاء Admin Layout قياسي (Header + Sidebar + Content)
+- [ ] إصلاح Mobile Sidebar (Drawer Overlay حقيقي)
+- [ ] منع Scroll بالخلفية عند فتح Sidebar
+- [ ] Grid Layout للأيقونات + النصوص (منع التداخل)
+
+### المرحلة C: Guardrails
+- [ ] إضافة ESLint rule لمنع hex colors في pages
+- [ ] إضافة ESLint rule لمنع inline styles للألوان
+- [ ] اختبار Build يفشل عند المخالفة
+
+### التحقق النهائي
+- [ ] اختبار 5 صفحات Admin على iPhone Safari
+- [ ] التأكد من توحيد الشكل (خطوط/مسافات/أزرار/قائمة)
+- [ ] التأكد من عدم ظهور ألوان سوق/محفل في Admin
+- [ ] التأكد من عدم وجود تداخل نصوص في Sidebar

@@ -1,0 +1,50 @@
+#!/bin/bash
+#
+# Nasaq Design System Guardrails
+# يفحص ملفات Admin للتأكد من عدم استخدام hex colors أو inline styles
+# 
+# ⚠️ CRITICAL: هذا Script إجباري - يفشل البناء إذا وجد مخالفات
+
+set -e
+
+echo "🎨 Nasaq Design System Guardrails - فحص المخالفات..."
+
+# البحث عن hex colors في ملفات Admin (باستثناء tokens/theme)
+HEX_VIOLATIONS=$(grep -rn '#[0-9A-Fa-f]\{3,6\}' client/src/pages/admin client/src/layouts/AdminLayout.tsx 2>/dev/null | grep -v 'tokens' | grep -v 'theme.css' | grep -v 'nasaq-theme' || true)
+
+if [ -n "$HEX_VIOLATIONS" ]; then
+  echo ""
+  echo "❌ خطأ: تم العثور على hex colors مباشرة في ملفات Admin:"
+  echo ""
+  echo "$HEX_VIOLATIONS"
+  echo ""
+  echo "⚠️  يجب استخدام CSS variables من Nasaq Design Tokens فقط:"
+  echo "   - --primary, --primary-hover, --primary-light"
+  echo "   - --background, --surface, --muted"
+  echo "   - --foreground, --text-muted"
+  echo "   - --border, --border-muted"
+  echo "   - --success, --warning, --danger, --info"
+  echo ""
+  echo "مثال صحيح:"
+  echo "  ❌ className=\"text-[#5B9BD5]\""
+  echo "  ✅ className=\"text-[var(--primary)]\""
+  echo ""
+  exit 1
+fi
+
+# البحث عن inline color styles (باستثناء AdminThemeSettings و Categories - عرض ألوان البوابات)
+INLINE_VIOLATIONS=$(grep -rn 'style={{.*color.*:' client/src/pages/admin client/src/layouts/AdminLayout.tsx 2>/dev/null | grep -v 'AdminThemeSettings' | grep -v 'Categories.tsx' || true)
+
+if [ -n "$INLINE_VIOLATIONS" ]; then
+  echo ""
+  echo "❌ خطأ: تم العثور على inline color styles في ملفات Admin:"
+  echo ""
+  echo "$INLINE_VIOLATIONS"
+  echo ""
+  echo "⚠️  يجب استخدام className مع CSS variables بدلاً من inline styles"
+  echo ""
+  exit 1
+fi
+
+echo "✅ لا توجد مخالفات - جميع الألوان تستخدم Design Tokens"
+echo ""

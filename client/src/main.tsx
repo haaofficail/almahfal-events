@@ -8,6 +8,7 @@ import superjson from "superjson";
 import App from "./App";
 import { getLoginUrl } from "./const";
 import "./index.css";
+import "./design-system/nasaq-theme.css";
 import { ToastProvider } from "@/contexts/ToastContext";
 import { PortalThemeProvider } from "@/themes";
 import DynamicThemeProvider from "@/themes/DynamicThemeProvider";
