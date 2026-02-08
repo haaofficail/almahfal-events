@@ -355,5 +355,32 @@
 - [x] السبب الجذري: MarketplaceServices.tsx يستخدم --mahfal-primary بدلاً من --souq-primary ✅
 - [x] الإصلاح: استبدال bg-[var(--mahfal-primary)] بـ bg-[var(--souq-primary)] ✅
 - [x] اختبار محلياً - الكود صحيح ✅
-- [ ] حفظ checkpoint
+- [x] حفظ checkpoint (f00043e0) ✅
 - [ ] التأكد من النشر الصحيح
+
+
+## ✅ إصلاح صفحة تسجيل دخول الأدمن (CRITICAL) ✅
+- [x] فحص /admin/* - تحديد سبب التحول إلى بوابة محفل ✅
+- [x] فحص portalResolver.ts وآلية تحديد البوابة ✅
+- [x] السبب الجذري: PortalId لم يحتوي 'admin' + portalResolver لم يتعرف على /admin/* ✅
+- [x] إصلاح: إضافة 'admin' إلى PortalId في tokens.ts ✅
+- [x] إصلاح: تحديث portalResolver.ts لدعم /admin/* ✅
+- [x] إصلاح: إنشاء admin.ts theme (أزرق محايد #2563EB) ✅
+- [x] إصلاح: تحديث applyTheme.ts لدعم admin theme ✅
+- [x] اختبار محلياً - ✅ portal=admin, theme-admin, primary=oklch(0.53 0.14 250) ✅
+- [ ] حفظ checkpoint
+
+
+## ✅ إصلاح جذري: جميع صفحات الأدمن تتحول إلى بوابة محفل (CRITICAL) ✅
+- [x] فحص /admin/* - تحديد سبب التحول إلى بوابة محفل ✅
+- [x] فحص portalResolver.ts وآلية تحديد البوابة ✅
+- [x] السبب الجذري: PortalId لم يحتوي 'admin' + portalResolver لم يتعرف على /admin/* ✅
+- [x] إصلاح: إضافة 'admin' إلى PortalId في tokens.ts ✅
+- [x] إصلاح: تحديث portalResolver.ts لدعم /admin/* ✅
+- [x] إصلاح: إنشاء admin.ts theme (أزرق محايد #2563EB) ✅
+- [x] إصلاح: تحديث applyTheme.ts لدعم admin theme ✅
+- [x] إصلاح: تحديث index.ts لتصدير adminTheme ✅
+- [x] اختبار محلياً - ✅ portal=admin, theme-admin, primary=oklch(0.53 0.14 250) ✅
+- [x] التحقق: .theme-admin موجود في index.css (السطر 240-246) ✅
+- [x] 0 أخطاء TypeScript ✅
+- [ ] حفظ checkpoint

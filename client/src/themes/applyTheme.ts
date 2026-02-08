@@ -8,6 +8,7 @@ import { ThemeTokens, PortalId, CSS_VAR_NAMES } from './tokens';
 import { nasaqTheme } from './portals/nasaq';
 import { souqTheme } from './portals/souq';
 import { mahfalTheme } from './portals/mahfal';
+import { adminTheme } from './portals/admin';
 
 /**
  * الحصول على theme حسب portalId
@@ -20,6 +21,8 @@ export function getTheme(portalId: PortalId): ThemeTokens {
       return souqTheme;
     case 'mahfal':
       return mahfalTheme;
+    case 'admin':
+      return adminTheme;
     default:
       return mahfalTheme;
   }
@@ -161,7 +164,7 @@ function updateThemeColor(color: string) {
  */
 export function getCurrentPortalId(): PortalId | null {
   const portalId = document.documentElement.dataset.portal;
-  if (portalId === 'nasaq' || portalId === 'souq' || portalId === 'mahfal') {
+  if (portalId === 'nasaq' || portalId === 'souq' || portalId === 'mahfal' || portalId === 'admin') {
     return portalId;
   }
   return null;

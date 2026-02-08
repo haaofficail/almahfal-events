@@ -137,7 +137,7 @@ export interface ThemeTokens {
 /**
  * Portal ID Type
  */
-export type PortalId = 'nasaq' | 'souq' | 'mahfal';
+export type PortalId = 'nasaq' | 'souq' | 'mahfal' | 'admin';
 
 /**
  * CSS Variable Names (موحدة عبر جميع البوابات)

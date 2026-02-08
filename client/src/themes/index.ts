@@ -13,3 +13,4 @@ export { PortalThemeProvider, usePortalTheme } from './ThemeProvider';
 export { nasaqTheme } from './portals/nasaq';
 export { souqTheme } from './portals/souq';
 export { mahfalTheme } from './portals/mahfal';
+export { adminTheme } from './portals/admin';

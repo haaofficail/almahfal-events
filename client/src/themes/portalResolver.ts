@@ -18,6 +18,11 @@ import { PortalId } from './tokens';
 export function resolvePortalId(): PortalId {
   const path = window.location.pathname;
 
+  // أدمن: /admin/*
+  if (path.startsWith('/admin')) {
+    return 'admin';
+  }
+
   // نسق: /nasaq/* أو /vendor/*
   if (path.startsWith('/nasaq') || path.startsWith('/vendor')) {
     return 'nasaq';
