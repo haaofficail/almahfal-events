@@ -346,4 +346,14 @@
 - [x] تطبيق هوية السوق - استبدال جميع الألوان بـ theme variables ✅
 - [x] اختبار على /souq/stores - الفوتر يظهر بشكل صحيح ✅
 - [x] اختبار /souq/services - الهوية مطبقة 100% ✅
+- [x] حفظ checkpoint (4db2c6bf) ✅
+
+
+## 🔴 تشخيص وإصلاح: الموقع المنشور ما زال يعرض اللون العنابي (CRITICAL) ✅
+- [x] فحص getnasaq.com/souq/services - الأزرار عنابية ✅
+- [x] فحص الكود المحلي - index.css و applyTheme.ts صحيحين ✅
+- [x] السبب الجذري: MarketplaceServices.tsx يستخدم --mahfal-primary بدلاً من --souq-primary ✅
+- [x] الإصلاح: استبدال bg-[var(--mahfal-primary)] بـ bg-[var(--souq-primary)] ✅
+- [x] اختبار محلياً - الكود صحيح ✅
 - [ ] حفظ checkpoint
+- [ ] التأكد من النشر الصحيح

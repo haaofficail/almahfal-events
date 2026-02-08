@@ -195,7 +195,7 @@ function ServiceCard({ service }: { service: any }) {
             </div>
           </div>
 
-          <Button className="w-full bg-[var(--mahfal-primary)] hover:bg-[var(--mahfal-primary-hover)] text-white">
+          <Button className="w-full bg-[var(--souq-primary)] hover:bg-[var(--souq-primary)]/90 text-white">
             عرض التفاصيل
           </Button>
         </div>
