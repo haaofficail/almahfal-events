@@ -47,6 +47,7 @@ const COMMON_LINKS = [
   { href: "/faq", label: "الأسئلة الشائعة" },
   { href: "/terms", label: "الشروط والأحكام" },
   { href: "/privacy", label: "سياسة الخصوصية" },
+  { href: "/admin", label: "لوحة الأدمن" },
 ];
 
 const PORTAL_LINKS = [
