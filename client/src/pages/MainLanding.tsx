@@ -1,6 +1,6 @@
 /**
  * الصفحة الرئيسية — منصة محفل®
- * تصميم عالمي احترافي — ثلاث هويات متكاملة
+ * تصميم فاخر احترافي مع أنيميشن متقدم
  */
 import { useState, useEffect, useRef } from "react";
 import { Link } from "wouter";
@@ -12,9 +12,8 @@ import {
   Menu, X,
   CreditCard, MessageSquare, FileText, TrendingUp, Award,
   Layers, Target, Palette, Bell, Lock, Heart, Gift, Clock,
-  ListChecks, DollarSign, MapPin, Camera, Cake, Music,
-  Truck, Home, Utensils, Lightbulb, PieChart, Smartphone,
-  Headphones, ThumbsUp, Package, Settings, BarChart
+  ListChecks, DollarSign, MapPin, Camera,
+  Headphones, ThumbsUp, Package, Settings, BarChart, Lightbulb
 } from "lucide-react";
 
 /* ═══ Config ═══ */
@@ -28,7 +27,7 @@ const PORTALS = [
     logo: "https://files.manuscdn.com/user_upload_by_module/session_file/116034946/CYdhyISqtMSpqjkS.png",
     primaryColor: "var(--mahfal-primary)",
     secondaryColor: "var(--mahfal-primary-light)",
-    bgGradient: "from-[var(--mahfal-primary)]/10 via-[var(--mahfal-primary-light)]/5 to-white",
+    bgGradient: "from-[var(--mahfal-primary)]/20 via-[var(--mahfal-primary)]/5 to-white",
     features: [
       { icon: Calendar, label: "تخطيط ذكي بالذكاء الاصطناعي" },
       { icon: Target, label: "إدارة المهام والجدول الزمني" },
@@ -38,7 +37,7 @@ const PORTALS = [
       { icon: Users, label: "تنسيق تلقائي مع الموردين" },
       { icon: ListChecks, label: "قوائم مهام تفصيلية" },
       { icon: Bell, label: "تذكيرات ذكية" },
-      { icon: PieChart, label: "تقارير مفصلة" },
+      { icon: BarChart, label: "تقارير مفصلة" },
       { icon: Heart, label: "إدارة الضيوف والحضور" },
     ],
   },
@@ -51,7 +50,7 @@ const PORTALS = [
     logo: "https://files.manuscdn.com/user_upload_by_module/session_file/116034946/AfOXEwNPPoYvuJcM.png",
     primaryColor: "var(--souq-primary)",
     secondaryColor: "var(--souq-primary)",
-    bgGradient: "from-[var(--souq-primary)]/10 via-purple-50 to-white",
+    bgGradient: "from-[var(--souq-primary)]/20 via-[var(--souq-primary)]/5 to-white",
     features: [
       { icon: ShoppingBag, label: "آلاف الموردين المعتمدين" },
       { icon: Zap, label: "حجز فوري مع تأكيد لحظي" },
@@ -74,7 +73,7 @@ const PORTALS = [
     logo: "https://files.manuscdn.com/user_upload_by_module/session_file/116034946/hHLDikuLyAztVMhv.png",
     primaryColor: "var(--color-primary)",
     secondaryColor: "#1E40AF",
-    bgGradient: "from-blue-50 via-blue-50/50 to-white",
+    bgGradient: "from-[var(--color-primary)]/20 via-[var(--color-primary)]/5 to-white",
     features: [
       { icon: Layers, label: "لوحة تحكم متكاملة" },
       { icon: Calendar, label: "إدارة الحجوزات والمواعيد" },
@@ -83,7 +82,7 @@ const PORTALS = [
       { icon: Lock, label: "إدارة فريق العمل والصلاحيات" },
       { icon: Palette, label: "تسويق ذكي وعروض ترويجية" },
       { icon: BarChart, label: "تحليلات متقدمة" },
-      { icon: Smartphone, label: "تطبيق موبايل" },
+      { icon: Globe, label: "تطبيق موبايل" },
       { icon: DollarSign, label: "إدارة المدفوعات" },
       { icon: Settings, label: "إعدادات مخصصة" },
     ],
@@ -137,7 +136,7 @@ function AnimatedCounter({ target, suffix }: { target: number; suffix: string })
     : count.toLocaleString("ar-SA");
 
   return (
-    <div ref={ref} className="text-3xl md:text-4xl font-bold tabular-nums">
+    <div ref={ref} className="text-4xl md:text-5xl font-bold tabular-nums">
       {formatted}{suffix}
     </div>
   );
@@ -147,13 +146,31 @@ function AnimatedCounter({ target, suffix }: { target: number; suffix: string })
 function PortalCard({ portal }: { portal: typeof PORTALS[0] }) {
   return (
     <div 
-      className={`rounded-3xl border-2 p-8 transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 bg-gradient-to-br ${portal.bgGradient}`}
-      style={{ borderColor: `${portal.primaryColor}40` }}
+      className={`
+        relative group
+        rounded-3xl border-2 p-8 
+        transition-all duration-500
+        hover:shadow-2xl hover:-translate-y-3
+        bg-gradient-to-br ${portal.bgGradient}
+        backdrop-blur-sm
+      `}
+      style={{ 
+        borderColor: `${portal.primaryColor}30`,
+        boxShadow: `0 10px 40px ${portal.primaryColor}15`
+      }}
     >
+      {/* Glow effect on hover */}
+      <div 
+        className="absolute inset-0 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-2xl -z-10"
+        style={{ background: `radial-gradient(circle at 50% 0%, ${portal.primaryColor}30, transparent 70%)` }}
+      />
+
       <div className="flex items-center gap-4 mb-6">
         <div 
-          className="h-16 w-16 rounded-2xl flex items-center justify-center shadow-lg"
-          style={{ backgroundColor: `${portal.primaryColor}20` }}
+          className="relative h-16 w-16 rounded-2xl flex items-center justify-center shadow-lg transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3"
+          style={{ 
+            background: `linear-gradient(135deg, ${portal.primaryColor}30, ${portal.primaryColor}10)`,
+          }}
         >
           <img src={portal.logo} alt={portal.name} className="h-10 w-10 object-contain" />
         </div>
@@ -167,12 +184,20 @@ function PortalCard({ portal }: { portal: typeof PORTALS[0] }) {
       
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
         {portal.features.map((f, i) => (
-          <div key={i} className="flex items-center gap-2.5 text-sm text-gray-800">
+          <div 
+            key={i} 
+            className="flex items-center gap-2.5 text-sm text-gray-800 group/item"
+            style={{
+              animation: `fadeInUp 0.5s ease-out ${i * 0.05}s both`
+            }}
+          >
             <div 
-              className="h-8 w-8 rounded-lg flex items-center justify-center shrink-0"
-              style={{ backgroundColor: `${portal.primaryColor}15` }}
+              className="relative h-8 w-8 rounded-lg flex items-center justify-center shrink-0 transition-all duration-300 group-hover/item:scale-110"
+              style={{ 
+                background: `linear-gradient(135deg, ${portal.primaryColor}20, ${portal.primaryColor}05)`,
+              }}
             >
-              <f.icon className="h-4 w-4" style={{ color: portal.primaryColor }} />
+              <f.icon className="h-4 w-4 transition-transform duration-300 group-hover/item:rotate-12" style={{ color: portal.primaryColor }} />
             </div>
             <span className="font-medium">{f.label}</span>
           </div>
@@ -181,13 +206,23 @@ function PortalCard({ portal }: { portal: typeof PORTALS[0] }) {
       
       <Link
         href={portal.href}
-        className="flex items-center justify-center gap-2 w-full py-3.5 text-base font-bold text-white rounded-xl transition-all hover:shadow-xl transform hover:scale-105"
+        className="
+          relative overflow-hidden
+          flex items-center justify-center gap-2 
+          w-full py-4 text-base font-bold text-white 
+          rounded-xl transition-all duration-300
+          hover:shadow-2xl transform hover:scale-105
+          group/btn
+        "
         style={{ 
-          background: `linear-gradient(135deg, ${portal.primaryColor} 0%, ${portal.secondaryColor} 100%)` 
+          background: `linear-gradient(135deg, ${portal.primaryColor} 0%, ${portal.secondaryColor} 100%)`,
+          boxShadow: `0 10px 30px ${portal.primaryColor}40`
         }}
       >
-        استكشف {portal.name}
-        <ArrowLeft className="h-5 w-5" />
+        <span className="relative z-10">استكشف {portal.name}</span>
+        <ArrowLeft className="h-5 w-5 relative z-10 transition-transform duration-300 group-hover/btn:-translate-x-1" />
+        {/* Shine effect */}
+        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover/btn:translate-x-full transition-transform duration-700" />
       </Link>
     </div>
   );
@@ -207,11 +242,43 @@ export default function MainLanding() {
 
   return (
     <div className="min-h-screen bg-white">
+      {/* ═══ Animations CSS ═══ */}
+      <style>{`
+        @keyframes fadeInUp {
+          from {
+            opacity: 0;
+            transform: translateY(20px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+        
+        @keyframes float {
+          0%, 100% { transform: translateY(0px); }
+          50% { transform: translateY(-10px); }
+        }
+        
+        @keyframes pulse-glow {
+          0%, 100% { opacity: 0.5; }
+          50% { opacity: 0.8; }
+        }
+        
+        .animate-float {
+          animation: float 3s ease-in-out infinite;
+        }
+        
+        .animate-float-delayed {
+          animation: float 3s ease-in-out 1.5s infinite;
+        }
+      `}</style>
+
       {/* ═══ Header ═══ */}
       <header
         className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
           scrolled
-            ? "bg-white/95 backdrop-blur-xl border-b border-gray-200 shadow-sm"
+            ? "bg-white/95 backdrop-blur-xl border-b border-gray-200 shadow-lg"
             : "bg-transparent"
         }`}
       >
@@ -229,34 +296,43 @@ export default function MainLanding() {
               <Link
                 key={p.id}
                 href={p.href}
-                className="px-4 py-2 text-sm font-semibold text-gray-700 hover:text-gray-900 rounded-lg hover:bg-gray-100 transition-colors"
+                className="px-4 py-2 text-sm font-semibold text-gray-700 hover:text-gray-900 rounded-lg hover:bg-gray-100 transition-all duration-200"
               >
                 {p.name}
               </Link>
             ))}
-            <Link href="/about" className="px-4 py-2 text-sm font-semibold text-gray-700 hover:text-gray-900 rounded-lg hover:bg-gray-100 transition-colors">
+            <Link href="/about" className="px-4 py-2 text-sm font-semibold text-gray-700 hover:text-gray-900 rounded-lg hover:bg-gray-100 transition-all duration-200">
               عن المنصة
             </Link>
           </nav>
 
           <div className="flex items-center gap-3">
             {user ? (
-              <Link href="/mahfal/events" className="hidden md:inline-flex items-center gap-2 px-5 py-2.5 text-sm font-bold text-white bg-gradient-to-l from-[var(--mahfal-primary)] to-[var(--mahfal-primary-dark)] rounded-xl transition-all shadow-md hover:shadow-xl">
+              <Link 
+                href="/mahfal/events" 
+                className="hidden md:inline-flex items-center gap-2 px-5 py-2.5 text-sm font-bold text-white bg-gradient-to-l from-[var(--mahfal-primary)] to-[var(--mahfal-primary-dark)] rounded-xl transition-all duration-300 shadow-lg hover:shadow-2xl hover:scale-105"
+              >
                 لوحة التحكم
               </Link>
             ) : (
               <>
-                <a href={getLoginUrl()} className="hidden md:inline-flex px-5 py-2.5 text-sm font-semibold text-gray-700 hover:text-gray-900 transition-colors">
+                <a 
+                  href={getLoginUrl()} 
+                  className="hidden md:inline-flex px-5 py-2.5 text-sm font-semibold text-gray-700 hover:text-gray-900 transition-colors"
+                >
                   تسجيل الدخول
                 </a>
-                <a href={getLoginUrl()} className="hidden md:inline-flex items-center gap-2 px-5 py-2.5 text-sm font-bold text-white bg-gradient-to-l from-[var(--mahfal-primary)] to-[var(--mahfal-primary-dark)] rounded-xl transition-all shadow-md hover:shadow-xl">
+                <a 
+                  href={getLoginUrl()} 
+                  className="hidden md:inline-flex items-center gap-2 px-5 py-2.5 text-sm font-bold text-white bg-gradient-to-l from-[var(--mahfal-primary)] to-[var(--mahfal-primary-dark)] rounded-xl transition-all duration-300 shadow-lg hover:shadow-2xl hover:scale-105"
+                >
                   ابدأ مجاناً
                 </a>
               </>
             )}
             <button
               onClick={() => setMobileMenu(!mobileMenu)}
-              className="md:hidden p-2 rounded-lg hover:bg-gray-100 text-gray-900"
+              className="md:hidden p-2 rounded-lg hover:bg-gray-100 text-gray-900 transition-colors"
               aria-label="القائمة"
             >
               {mobileMenu ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
@@ -268,16 +344,16 @@ export default function MainLanding() {
           <div className="md:hidden bg-white/98 backdrop-blur-xl border-b border-gray-200">
             <div className="px-4 py-3 space-y-1">
               {PORTALS.map((p) => (
-                <Link key={p.id} href={p.href} onClick={() => setMobileMenu(false)} className="block px-4 py-3 text-sm font-semibold text-gray-900 rounded-lg hover:bg-gray-100">
+                <Link key={p.id} href={p.href} onClick={() => setMobileMenu(false)} className="block px-4 py-3 text-sm font-semibold text-gray-900 rounded-lg hover:bg-gray-100 transition-colors">
                   {p.name}
                 </Link>
               ))}
-              <Link href="/about" onClick={() => setMobileMenu(false)} className="block px-4 py-3 text-sm font-semibold text-gray-900 rounded-lg hover:bg-gray-100">
+              <Link href="/about" onClick={() => setMobileMenu(false)} className="block px-4 py-3 text-sm font-semibold text-gray-900 rounded-lg hover:bg-gray-100 transition-colors">
                 عن المنصة
               </Link>
               <div className="pt-2 border-t border-gray-200 mt-2">
                 {user ? (
-                  <Link href="/mahfal/events" onClick={() => setMobileMenu(false)} className="block w-full text-center px-4 py-3 text-sm font-bold text-white bg-gradient-to-l from-[var(--mahfal-primary)] to-[var(--mahfal-primary-dark)] rounded-xl">
+                  <Link href="/mahfal/events" onClick={() => setMobileMenu(false)} className="block w-full text-center px-4 py-3 text-sm font-bold text-white bg-gradient-to-l from-[var(--mahfal-primary)] to-[var(--mahfal-primary-dark)] rounded-xl shadow-lg">
                     لوحة التحكم
                   </Link>
                 ) : (
@@ -285,7 +361,7 @@ export default function MainLanding() {
                     <a href={getLoginUrl()} onClick={() => setMobileMenu(false)} className="block w-full text-center px-4 py-2.5 text-sm font-semibold text-gray-700 mb-2">
                       تسجيل الدخول
                     </a>
-                    <a href={getLoginUrl()} onClick={() => setMobileMenu(false)} className="block w-full text-center px-4 py-3 text-sm font-bold text-white bg-gradient-to-l from-[var(--mahfal-primary)] to-[var(--mahfal-primary-dark)] rounded-xl">
+                    <a href={getLoginUrl()} onClick={() => setMobileMenu(false)} className="block w-full text-center px-4 py-3 text-sm font-bold text-white bg-gradient-to-l from-[var(--mahfal-primary)] to-[var(--mahfal-primary-dark)] rounded-xl shadow-lg">
                       ابدأ مجاناً
                     </a>
                   </>
@@ -298,44 +374,86 @@ export default function MainLanding() {
 
       {/* ═══ Hero Section ═══ */}
       <section className="relative pt-32 pb-20 px-4 overflow-hidden bg-gradient-to-br from-gray-50 via-white to-gray-50">
-        {/* Decorative Elements */}
-        <div className="absolute top-20 right-10 w-96 h-96 rounded-full opacity-10 blur-3xl bg-[var(--mahfal-primary)]" />
-        <div className="absolute bottom-20 left-10 w-96 h-96 rounded-full opacity-10 blur-3xl bg-[var(--souq-primary)]" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full opacity-5 blur-3xl bg-[var(--color-primary)]" />
+        {/* Animated Decorative Elements */}
+        <div className="absolute top-20 right-10 w-96 h-96 rounded-full opacity-20 blur-3xl bg-[var(--mahfal-primary)] animate-float" />
+        <div className="absolute bottom-20 left-10 w-96 h-96 rounded-full opacity-20 blur-3xl bg-[var(--souq-primary)] animate-float-delayed" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full opacity-10 blur-3xl bg-[var(--color-primary)]" style={{ animation: 'pulse-glow 4s ease-in-out infinite' }} />
         
         <div className="max-w-7xl mx-auto relative z-10">
           <div className="text-center max-w-4xl mx-auto mb-16">
-            <div className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-[var(--mahfal-primary)]/10 via-[var(--souq-primary)]/10 to-[var(--color-primary)]/10 border-2 border-gray-200 mb-8">
-              <Sparkles className="h-5 w-5 text-[var(--mahfal-primary)]" />
+            <div 
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/80 backdrop-blur-sm border-2 border-gray-200 shadow-lg mb-8 transition-all duration-300 hover:shadow-xl hover:scale-105"
+              style={{
+                background: 'linear-gradient(135deg, var(--mahfal-primary)/10, var(--souq-primary)/10, var(--color-primary)/10)'
+              }}
+            >
+              <Sparkles className="h-5 w-5 text-[var(--mahfal-primary)] animate-pulse" />
               <span className="text-sm font-bold text-gray-900">
                 منصة متكاملة لتنظيم المناسبات وإدارة الأعمال
               </span>
             </div>
             
-            <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-8">
+            <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-8" style={{ animation: 'fadeInUp 0.8s ease-out' }}>
               <span className="block text-gray-900">كل ما تحتاجه</span>
-              <span className="block bg-gradient-to-l from-[var(--mahfal-primary)] via-[var(--souq-primary)] to-[var(--color-primary)] bg-clip-text text-transparent">
+              <span 
+                className="block bg-clip-text text-transparent"
+                style={{
+                  backgroundImage: 'linear-gradient(135deg, var(--mahfal-primary), var(--souq-primary), var(--color-primary))',
+                  backgroundSize: '200% 200%',
+                  animation: 'fadeInUp 0.8s ease-out 0.2s both'
+                }}
+              >
                 لمناسبة مثالية
               </span>
             </h1>
             
-            <p className="text-xl md:text-2xl text-gray-700 leading-relaxed mb-12 max-w-3xl mx-auto">
+            <p className="text-xl md:text-2xl text-gray-700 leading-relaxed mb-12 max-w-3xl mx-auto" style={{ animation: 'fadeInUp 0.8s ease-out 0.4s both' }}>
               ثلاثة أنظمة متكاملة في منصة واحدة: <strong className="text-[var(--mahfal-primary)]">محفل</strong> للتخطيط، 
               <strong className="text-[var(--souq-primary)]"> سوق</strong> للتسوق، و
               <strong className="text-[var(--color-primary)]">نسق</strong> لإدارة الأعمال
             </p>
             
-            <div className="flex flex-wrap justify-center gap-4">
+            <div className="flex flex-wrap justify-center gap-4" style={{ animation: 'fadeInUp 0.8s ease-out 0.6s both' }}>
               <Link href="/mahfal">
-                <button className="px-8 py-4 text-lg font-bold text-white bg-gradient-to-l from-[var(--mahfal-primary)] to-[var(--mahfal-primary-dark)] rounded-xl shadow-xl hover:shadow-2xl transition-all transform hover:scale-105">
-                  <Calendar className="inline-block ml-2 h-6 w-6" />
-                  ابدأ التخطيط
+                <button 
+                  className="
+                    relative overflow-hidden group
+                    px-8 py-4 text-lg font-bold text-white 
+                    rounded-xl shadow-2xl
+                    transition-all duration-300
+                    hover:shadow-3xl hover:scale-105
+                  "
+                  style={{
+                    background: 'linear-gradient(135deg, var(--mahfal-primary), var(--mahfal-primary-dark))',
+                    boxShadow: '0 20px 40px var(--mahfal-primary)/30'
+                  }}
+                >
+                  <span className="relative z-10 flex items-center gap-2">
+                    <Calendar className="h-6 w-6" />
+                    ابدأ التخطيط
+                  </span>
+                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
                 </button>
               </Link>
               <Link href="/souq">
-                <button className="px-8 py-4 text-lg font-bold text-white bg-gradient-to-l from-[var(--souq-primary)] to-[var(--souq-primary)] rounded-xl shadow-xl hover:shadow-2xl transition-all transform hover:scale-105">
-                  <ShoppingBag className="inline-block ml-2 h-6 w-6" />
-                  تصفح السوق
+                <button 
+                  className="
+                    relative overflow-hidden group
+                    px-8 py-4 text-lg font-bold text-white 
+                    rounded-xl shadow-2xl
+                    transition-all duration-300
+                    hover:shadow-3xl hover:scale-105
+                  "
+                  style={{
+                    background: 'linear-gradient(135deg, var(--souq-primary), var(--souq-primary))',
+                    boxShadow: '0 20px 40px var(--souq-primary)/30'
+                  }}
+                >
+                  <span className="relative z-10 flex items-center gap-2">
+                    <ShoppingBag className="h-6 w-6" />
+                    تصفح السوق
+                  </span>
+                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
                 </button>
               </Link>
             </div>
@@ -347,7 +465,12 @@ export default function MainLanding() {
       <section className="py-20 px-4 bg-white">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
-            <div className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-[var(--mahfal-primary)]/10 to-[var(--color-primary)]/10 mb-6">
+            <div 
+              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-white/80 backdrop-blur-sm border-2 border-gray-200 shadow-lg mb-6 transition-all duration-300 hover:shadow-xl hover:scale-105"
+              style={{
+                background: 'linear-gradient(135deg, var(--mahfal-primary)/10, var(--color-primary)/10)'
+              }}
+            >
               <Star className="h-5 w-5 text-[var(--mahfal-primary)]" />
               <span className="text-sm font-bold text-gray-900">ما يميزنا</span>
             </div>
@@ -383,7 +506,7 @@ export default function MainLanding() {
                 icon: DollarSign,
                 title: "شفافية الأسعار",
                 description: "قارن الأسعار بسهولة، لا رسوم خفية، وضمان أفضل الأسعار في السوق.",
-                color: "var(--color-success)"
+                color: "#10b981"
               },
               {
                 icon: Clock,
@@ -400,17 +523,38 @@ export default function MainLanding() {
             ].map((item, index) => (
               <div 
                 key={index}
-                className="p-8 rounded-2xl border-2 hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 bg-white"
-                style={{ borderColor: `${item.color}20` }}
+                className="
+                  relative group
+                  p-8 rounded-2xl border-2 
+                  transition-all duration-500
+                  hover:shadow-2xl hover:-translate-y-3
+                  bg-white
+                "
+                style={{ 
+                  borderColor: `${item.color}30`,
+                  animation: `fadeInUp 0.5s ease-out ${index * 0.1}s both`
+                }}
               >
+                {/* Glow effect */}
                 <div 
-                  className="h-14 w-14 rounded-2xl flex items-center justify-center mb-6 shadow-lg"
-                  style={{ backgroundColor: `${item.color}20` }}
-                >
-                  <item.icon className="h-7 w-7" style={{ color: item.color }} />
+                  className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-2xl -z-10"
+                  style={{ background: `radial-gradient(circle at 50% 0%, ${item.color}30, transparent 70%)` }}
+                />
+                
+                <div className="relative">
+                  {/* Icon with gradient background */}
+                  <div 
+                    className="relative h-14 w-14 rounded-2xl flex items-center justify-center mb-6 shadow-lg transition-all duration-300 group-hover:scale-110 group-hover:rotate-6"
+                    style={{ 
+                      background: `linear-gradient(135deg, ${item.color}30, ${item.color}10)`,
+                    }}
+                  >
+                    <item.icon className="h-7 w-7 transition-transform duration-300 group-hover:scale-110" style={{ color: item.color }} />
+                  </div>
+                  
+                  <h3 className="text-xl font-bold text-gray-900 mb-3">{item.title}</h3>
+                  <p className="text-gray-600 leading-relaxed">{item.description}</p>
                 </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-3">{item.title}</h3>
-                <p className="text-gray-600 leading-relaxed">{item.description}</p>
               </div>
             ))}
           </div>
@@ -421,7 +565,12 @@ export default function MainLanding() {
       <section className="py-20 px-4 bg-gradient-to-br from-gray-50 via-white to-gray-50">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
-            <div className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-[var(--mahfal-primary)]/10 via-[var(--souq-primary)]/10 to-[var(--color-primary)]/10 mb-6">
+            <div 
+              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-white/80 backdrop-blur-sm border-2 border-gray-200 shadow-lg mb-6 transition-all duration-300 hover:shadow-xl hover:scale-105"
+              style={{
+                background: 'linear-gradient(135deg, var(--mahfal-primary)/10, var(--souq-primary)/10, var(--color-primary)/10)'
+              }}
+            >
               <Layers className="h-5 w-5 text-[var(--mahfal-primary)]" />
               <span className="text-sm font-bold text-gray-900">أنظمتنا الثلاثة</span>
             </div>
@@ -434,8 +583,10 @@ export default function MainLanding() {
           </div>
           
           <div className="grid lg:grid-cols-3 gap-8">
-            {PORTALS.map((portal) => (
-              <PortalCard key={portal.id} portal={portal} />
+            {PORTALS.map((portal, index) => (
+              <div key={portal.id} style={{ animation: `fadeInUp 0.6s ease-out ${index * 0.2}s both` }}>
+                <PortalCard portal={portal} />
+              </div>
             ))}
           </div>
         </div>
@@ -445,12 +596,17 @@ export default function MainLanding() {
       <section className="py-20 px-4 bg-white">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
-            <div className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-[var(--mahfal-primary)]/10 to-[var(--color-primary)]/10 mb-6">
+            <div 
+              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-white/80 backdrop-blur-sm border-2 border-gray-200 shadow-lg mb-6 transition-all duration-300 hover:shadow-xl hover:scale-105"
+              style={{
+                background: 'linear-gradient(135deg, var(--mahfal-primary)/10, var(--color-primary)/10)'
+              }}
+            >
               <Lightbulb className="h-5 w-5 text-[var(--mahfal-primary)]" />
               <span className="text-sm font-bold text-gray-900">كيف تعمل المنظومة</span>
             </div>
             <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-              من <span className="text-[var(--mahfal-primary)]">الفكرة</span> إلى <span className="text-[var(--color-success)]">الاحتفال</span>
+              من <span className="text-[var(--mahfal-primary)]">الفكرة</span> إلى <span className="text-[#10b981]">الاحتفال</span>
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
               رحلة سلسة ومتكاملة لتنظيم مناسبتك المثالية
@@ -485,24 +641,43 @@ export default function MainLanding() {
                 icon: Heart,
                 title: "استمتع بمناسبتك",
                 description: "كل شيء منظم ومجهز. استمتع بمناسبتك دون قلق أو نسيان.",
-                color: "var(--color-success)"
+                color: "#10b981"
               }
             ].map((item, index) => (
               <div 
                 key={index}
-                className="text-center p-8 rounded-2xl border-2 hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 bg-white relative"
-                style={{ borderColor: `${item.color}20` }}
+                className="
+                  relative group
+                  text-center p-8 rounded-2xl border-2 
+                  transition-all duration-500
+                  hover:shadow-2xl hover:-translate-y-3
+                  bg-white
+                "
+                style={{ 
+                  borderColor: `${item.color}30`,
+                  animation: `fadeInUp 0.5s ease-out ${index * 0.15}s both`
+                }}
               >
+                {/* Glow effect */}
                 <div 
-                  className="absolute -top-5 left-1/2 -translate-x-1/2 h-12 w-12 rounded-full flex items-center justify-center text-xl font-bold text-white shadow-xl"
+                  className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-2xl -z-10"
+                  style={{ background: `radial-gradient(circle at 50% 0%, ${item.color}30, transparent 70%)` }}
+                />
+                
+                {/* Step number */}
+                <div 
+                  className="absolute -top-5 left-1/2 -translate-x-1/2 h-12 w-12 rounded-full flex items-center justify-center text-xl font-bold text-white shadow-xl transition-all duration-300 group-hover:scale-110"
                   style={{ backgroundColor: item.color }}
                 >
                   {item.step}
                 </div>
                 
+                {/* Icon */}
                 <div 
-                  className="h-16 w-16 rounded-2xl flex items-center justify-center mx-auto mb-6 mt-4 shadow-lg"
-                  style={{ backgroundColor: `${item.color}20` }}
+                  className="relative h-16 w-16 rounded-2xl flex items-center justify-center mx-auto mb-6 mt-4 shadow-lg transition-all duration-300 group-hover:scale-110 group-hover:rotate-6"
+                  style={{ 
+                    background: `linear-gradient(135deg, ${item.color}30, ${item.color}10)`,
+                  }}
                 >
                   <item.icon className="h-8 w-8" style={{ color: item.color }} />
                 </div>
@@ -516,8 +691,17 @@ export default function MainLanding() {
       </section>
 
       {/* ═══ Stats Section ═══ */}
-      <section className="py-20 px-4 bg-gradient-to-br from-[var(--mahfal-primary)] via-[var(--mahfal-primary)] to-[var(--mahfal-primary)] text-white">
-        <div className="max-w-7xl mx-auto">
+      <section 
+        className="relative py-20 px-4 text-white overflow-hidden"
+        style={{
+          background: 'linear-gradient(135deg, var(--mahfal-primary), var(--mahfal-primary-dark))'
+        }}
+      >
+        {/* Animated background elements */}
+        <div className="absolute top-0 right-0 w-96 h-96 rounded-full opacity-20 blur-3xl bg-white animate-float" />
+        <div className="absolute bottom-0 left-0 w-96 h-96 rounded-full opacity-20 blur-3xl bg-white animate-float-delayed" />
+        
+        <div className="max-w-7xl mx-auto relative z-10">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold mb-6">محفل بالأرقام</h2>
             <p className="text-xl opacity-90">
@@ -529,7 +713,16 @@ export default function MainLanding() {
             {STATS.map((stat, index) => (
               <div 
                 key={index} 
-                className="text-center p-10 rounded-3xl bg-white/10 backdrop-blur-sm hover:bg-white/20 transition-all duration-300 transform hover:scale-105"
+                className="
+                  text-center p-10 rounded-3xl 
+                  bg-white/10 backdrop-blur-sm 
+                  border-2 border-white/20
+                  hover:bg-white/20 hover:border-white/30
+                  transition-all duration-300 
+                  transform hover:scale-105
+                  shadow-xl hover:shadow-2xl
+                "
+                style={{ animation: `fadeInUp 0.5s ease-out ${index * 0.1}s both` }}
               >
                 <AnimatedCounter target={stat.value} suffix={stat.suffix} />
                 <div className="text-lg font-medium mt-3 opacity-90">
@@ -545,7 +738,10 @@ export default function MainLanding() {
       <section className="py-24 px-4 bg-white">
         <div className="max-w-5xl mx-auto text-center">
           <div 
-            className="inline-flex h-20 w-20 items-center justify-center rounded-full mb-8 shadow-2xl bg-gradient-to-br from-[var(--mahfal-primary)] via-[var(--souq-primary)] to-[var(--color-primary)]"
+            className="relative inline-flex h-20 w-20 items-center justify-center rounded-full mb-8 shadow-2xl animate-float"
+            style={{
+              background: 'linear-gradient(135deg, var(--mahfal-primary), var(--souq-primary), var(--color-primary))'
+            }}
           >
             <Sparkles className="h-10 w-10 text-white" />
           </div>
@@ -560,21 +756,66 @@ export default function MainLanding() {
           
           <div className="flex flex-wrap justify-center gap-6">
             <Link href="/mahfal">
-              <button className="px-12 py-5 text-xl font-bold text-white bg-gradient-to-l from-[var(--mahfal-primary)] to-[var(--mahfal-primary-dark)] rounded-xl shadow-2xl hover:shadow-3xl transition-all transform hover:scale-105">
-                <Calendar className="inline-block ml-2 h-7 w-7" />
-                ابدأ التخطيط الآن
+              <button 
+                className="
+                  relative overflow-hidden group
+                  px-12 py-5 text-xl font-bold text-white 
+                  rounded-xl shadow-2xl
+                  transition-all duration-300
+                  hover:shadow-3xl hover:scale-105
+                "
+                style={{
+                  background: 'linear-gradient(135deg, var(--mahfal-primary), var(--mahfal-primary-dark))',
+                  boxShadow: '0 20px 40px var(--mahfal-primary)/30'
+                }}
+              >
+                <span className="relative z-10 flex items-center gap-2">
+                  <Calendar className="h-7 w-7" />
+                  ابدأ التخطيط الآن
+                </span>
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
               </button>
             </Link>
             <Link href="/souq">
-              <button className="px-12 py-5 text-xl font-bold text-white bg-gradient-to-l from-[var(--souq-primary)] to-[var(--souq-primary)] rounded-xl shadow-2xl hover:shadow-3xl transition-all transform hover:scale-105">
-                <ShoppingBag className="inline-block ml-2 h-7 w-7" />
-                تصفح السوق
+              <button 
+                className="
+                  relative overflow-hidden group
+                  px-12 py-5 text-xl font-bold text-white 
+                  rounded-xl shadow-2xl
+                  transition-all duration-300
+                  hover:shadow-3xl hover:scale-105
+                "
+                style={{
+                  background: 'linear-gradient(135deg, var(--souq-primary), var(--souq-primary))',
+                  boxShadow: '0 20px 40px var(--souq-primary)/30'
+                }}
+              >
+                <span className="relative z-10 flex items-center gap-2">
+                  <ShoppingBag className="h-7 w-7" />
+                  تصفح السوق
+                </span>
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
               </button>
             </Link>
             <Link href="/nasaq">
-              <button className="px-12 py-5 text-xl font-bold text-white bg-gradient-to-l from-[var(--color-primary)] to-[#1E40AF] rounded-xl shadow-2xl hover:shadow-3xl transition-all transform hover:scale-105">
-                <BarChart3 className="inline-block ml-2 h-7 w-7" />
-                انضم كمورد
+              <button 
+                className="
+                  relative overflow-hidden group
+                  px-12 py-5 text-xl font-bold text-white 
+                  rounded-xl shadow-2xl
+                  transition-all duration-300
+                  hover:shadow-3xl hover:scale-105
+                "
+                style={{
+                  background: 'linear-gradient(135deg, var(--color-primary), #1E40AF)',
+                  boxShadow: '0 20px 40px var(--color-primary)/30'
+                }}
+              >
+                <span className="relative z-10 flex items-center gap-2">
+                  <BarChart3 className="h-7 w-7" />
+                  انضم كمورد
+                </span>
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
               </button>
             </Link>
           </div>
