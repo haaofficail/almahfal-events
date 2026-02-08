@@ -1,10 +1,11 @@
 /**
  * Admin Layout - تخطيط بوابة الأدمن
- * يطبق theme الأدمن على جميع صفحات الأدمن
+ * يطبق theme الأدمن ويوفر Sidebar كاملة للتنقل
  */
 
 import { useEffect } from 'react';
 import { usePortalTheme } from '@/themes';
+import DashboardLayout from '@/components/DashboardLayout';
 
 interface AdminLayoutProps {
   children: React.ReactNode;
@@ -13,13 +14,11 @@ interface AdminLayoutProps {
 export default function AdminLayout({ children }: AdminLayoutProps) {
   const { setPortal } = usePortalTheme();
 
+  // تطبيق ثيم الأدمن
   useEffect(() => {
     setPortal('admin');
   }, [setPortal]);
 
-  return (
-    <div className="admin-portal">
-      {children}
-    </div>
-  );
+  // استخدام DashboardLayout مباشرة (يحتوي على Sidebar كاملة)
+  return <DashboardLayout>{children}</DashboardLayout>;
 }

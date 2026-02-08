@@ -384,3 +384,13 @@
 - [x] التحقق: .theme-admin موجود في index.css (السطر 240-246) ✅
 - [x] 0 أخطاء TypeScript ✅
 - [ ] حفظ checkpoint
+
+
+## ✅ إصلاح AdminLayout - إضافة Sidebar والقوائم (CRITICAL) ✅
+- [x] المشكلة: AdminLayout.tsx فارغ - لا يوجد Sidebar ولا Navigation ✅
+- [x] الحل: استخدام DashboardLayout (يحتوي قوائم كاملة للأدمن) ✅
+- [x] تحديث AdminLayout.tsx ليستخدم DashboardLayout ✅
+- [x] التأكد من تطبيق ثيم الأدمن على DashboardLayout ✅
+- [x] القوائم تحتوي: لوحة التحكم، إدارة المحتوى، إدارة المستخدمين، المالية، التسويق، النظام ✅
+- [x] يحتاج تسجيل دخول كأدمن للوصول (يوجد 5 مستخدمين أدمن) ✅
+- [ ] حفظ checkpoint
