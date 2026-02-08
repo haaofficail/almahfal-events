@@ -262,20 +262,14 @@ function Router() {
       <Route path="/nasaq/login" component={VendorLogin} />
       
       {/* جميع مسارات Admin محمية ومغلفة بـ AdminLayout */}
-      <Route path="/admin/:rest*">
-        <AdminLayout>
-          <Switch>
-            <Route path="/admin/stats" component={SystemStats} />
-            <Route path="/admin/users" component={AdminUsersRBAC} />
-            <Route path="/admin/categories" component={Categories} />
-            <Route path="/admin/coupons" component={Coupons} />
-            <Route path="/admin/reports" component={Reports} />
-            <Route path="/admin/theme" component={AdminThemeSettings} />
-            <Route path="/admin/dashboard" component={SystemStats} />
-            <Route path="/admin" component={SystemStats} />
-          </Switch>
-        </AdminLayout>
-      </Route>
+      <Route path="/admin/stats" component={() => <AdminLayout><SystemStats /></AdminLayout>} />
+      <Route path="/admin/users" component={() => <AdminLayout><AdminUsersRBAC /></AdminLayout>} />
+      <Route path="/admin/categories" component={() => <AdminLayout><Categories /></AdminLayout>} />
+      <Route path="/admin/coupons" component={() => <AdminLayout><Coupons /></AdminLayout>} />
+      <Route path="/admin/reports" component={() => <AdminLayout><Reports /></AdminLayout>} />
+      <Route path="/admin/theme" component={() => <AdminLayout><AdminThemeSettings /></AdminLayout>} />
+      <Route path="/admin/dashboard" component={() => <AdminLayout><SystemStats /></AdminLayout>} />
+      <Route path="/admin" component={() => <AdminLayout><SystemStats /></AdminLayout>} />
       <Route path="/subscriptions" component={Subscriptions} />
 
       <Route path="/souq/offers" component={MarketplaceOffers} />

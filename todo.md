@@ -42,3 +42,5 @@
 ## المرحلة 6: checkpoint نهائي
 
 - [ ] حفظ checkpoint نهائي
+
+- [x] إضافة redirect من /admin إلى /admin/dashboard ✅
