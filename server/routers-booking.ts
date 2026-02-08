@@ -313,4 +313,118 @@ export const bookingRouter = router({
       totalSpent: Number(stats.totalSpent) || 0,
     };
   }),
+
+  /**
+   * حذف حجز (للمستخدم أو الأدمن)
+   */
+  delete: protectedProcedure
+    .input(z.object({ id: z.number() }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
+
+      // جلب الحجز
+      const [booking] = await db
+        .select()
+        .from(bookings)
+        .where(eq(bookings.id, input.id))
+        .limit(1);
+
+      if (!booking) {
+        throw new TRPCError({ code: "NOT_FOUND", message: "الحجز غير موجود" });
+      }
+
+      // التحقق من الصلاحيات
+      const isOwner = booking.userId === ctx.user.id;
+      const isAdmin = ctx.user.role === "admin";
+
+      if (!isOwner && !isAdmin) {
+        throw new TRPCError({ code: "FORBIDDEN", message: "لا يمكنك حذف هذا الحجز" });
+      }
+
+      // حذف الحجز
+      await db.delete(bookings).where(eq(bookings.id, input.id));
+
+      return { success: true };
+    }),
+
+  /**
+   * جلب جميع الحجوزات (للأدمن فقط)
+   */
+  adminListAll: protectedProcedure
+    .input(
+      z.object({
+        page: z.number().min(1).default(1),
+        limit: z.number().min(1).max(100).default(20),
+        status: z.enum(["all", "pending", "confirmed", "cancelled", "completed"]).optional().default("all"),
+        search: z.string().optional(),
+      })
+    )
+    .query(async ({ ctx, input }) => {
+      if (ctx.user.role !== "admin") {
+        throw new TRPCError({ code: "FORBIDDEN", message: "Admin access required" });
+      }
+
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
+
+      const { page, limit, status, search } = input;
+      const offset = (page - 1) * limit;
+
+      let conditions = [];
+      if (status !== "all") {
+        conditions.push(eq(bookings.status, status));
+      }
+      if (search) {
+        // البحث في اسم العميل أو رقم الحجز
+        conditions.push(
+          sql`(${users.name} LIKE ${'%' + search + '%'} OR ${bookings.id} = ${parseInt(search) || 0})`
+        );
+      }
+
+      const whereClause = conditions.length > 0 ? and(...conditions) : undefined;
+
+      const [bookingsList, countResult] = await Promise.all([
+        db
+          .select({
+            booking: bookings,
+            service: services,
+            customer: {
+              id: users.id,
+              name: users.name,
+              email: users.email,
+              phone: users.phone,
+            },
+          })
+          .from(bookings)
+          .leftJoin(services, eq(bookings.serviceId, services.id))
+          .leftJoin(users, eq(bookings.userId, users.id))
+          .where(whereClause)
+          .limit(limit)
+          .offset(offset)
+          .orderBy(desc(bookings.createdAt)),
+        db
+          .select({ count: sql<number>`COUNT(*)` })
+          .from(bookings)
+          .leftJoin(users, eq(bookings.userId, users.id))
+          .where(whereClause),
+      ]);
+
+      const total = Number(countResult[0]?.count || 0);
+      const totalPages = Math.ceil(total / limit);
+
+      return {
+        bookings: bookingsList.map((row) => ({
+          ...row.booking,
+          serviceName: row.service?.title,
+          customer: row.customer,
+        })),
+        pagination: {
+          page,
+          limit,
+          total,
+          totalPages,
+        },
+      };
+    }),
 });

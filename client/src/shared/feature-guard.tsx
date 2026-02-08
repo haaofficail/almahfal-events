@@ -12,7 +12,7 @@
  * 4. Production mode: Draft features محظورة تماماً
  */
 
-import { useAuth } from "@/hooks/useAuth";
+import { useAuth } from "@/_core/hooks/useAuth";
 import { getFeatureByRoute, isReadyRoute } from "./feature-registry";
 import { useLocation } from "wouter";
 import { useEffect } from "react";
