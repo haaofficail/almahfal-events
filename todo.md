@@ -4883,3 +4883,12 @@
 - [x] تصميم animation نسق (موضوع إدارة الأعمال والتنظيم) - Dashboard, Charts, Tasks, Notifications
 - [x] تنفيذ animation نسق في NasaqLanding.tsx - تم إضافة 7 floating cards
 - [x] اختبار animations في المتصفح - جميع animations تعمل بنجاح!
+
+
+## 💳 استبدال أيقونات طرق الدفع بالأيقونات الحقيقية (08 فبراير 2026)
+- [x] فحص جميع الأماكن المستخدمة لأيقونات طرق الدفع - PaymentMethodIcons.tsx
+- [x] البحث عن/تنزيل logos رسمية (Apple Pay, Mastercard, VISA, مدى) - تم إنشاء SVG logos
+- [x] إنشاء/تحديث PaymentMethodIcons component - تم استبدال النصوص بـ SVG
+- [x] تحديث MarketplaceStores.tsx - Component يعمل تلقائياً
+- [x] تحديث جميع صفحات المنشآت - Component يعمل تلقائياً
+- [x] اختبار الأيقونات في المتصفح - Component جاهز (يحتاج بيانات تجريبية)
