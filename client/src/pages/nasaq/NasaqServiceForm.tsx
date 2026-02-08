@@ -181,7 +181,7 @@ export default function NasaqServiceForm() {
   return (
     <div className="container mx-auto py-8 max-w-5xl">
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-blue-600 mb-2">
+        <h1 className="text-3xl font-bold text-[color:var(--nasaq-primary)] mb-2">
           {isEdit ? "تعديل الخدمة" : "إضافة خدمة جديدة"}
         </h1>
         <p className="text-gray-600">
@@ -194,7 +194,7 @@ export default function NasaqServiceForm() {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <Package className="w-5 h-5 text-blue-600" />
+              <Package className="w-5 h-5 text-[color:var(--nasaq-primary)]" />
               معلومات الخدمة الأساسية
             </CardTitle>
           </CardHeader>
@@ -263,7 +263,7 @@ export default function NasaqServiceForm() {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <DollarSign className="w-5 h-5 text-blue-600" />
+              <DollarSign className="w-5 h-5 text-[color:var(--nasaq-primary)]" />
               التسعير
             </CardTitle>
           </CardHeader>
@@ -307,9 +307,9 @@ export default function NasaqServiceForm() {
         </Card>
 
         {/* إعدادات الحجز الذكي */}
-        <Card className="border-blue-200 bg-blue-50/30">
+        <Card className="border-blue-200 bg-[background-color:var(--nasaq-bg-light)]/30">
           <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-blue-600">
+            <CardTitle className="flex items-center gap-2 text-[color:var(--nasaq-primary)]">
               <Settings className="w-5 h-5" />
               إعدادات الحجز الذكي
             </CardTitle>
@@ -322,7 +322,7 @@ export default function NasaqServiceForm() {
             <div className="space-y-4">
               <div className="flex items-center justify-between p-4 bg-white rounded-lg border">
                 <div className="flex items-center gap-3">
-                  <Calendar className="w-5 h-5 text-blue-600" />
+                  <Calendar className="w-5 h-5 text-[color:var(--nasaq-primary)]" />
                   <div>
                     <p className="font-medium">الحجز اليومي</p>
                     <p className="text-sm text-gray-500">السماح بحجز يوم واحد فقط</p>
@@ -336,7 +336,7 @@ export default function NasaqServiceForm() {
 
               <div className="flex items-center justify-between p-4 bg-white rounded-lg border">
                 <div className="flex items-center gap-3">
-                  <Clock className="w-5 h-5 text-blue-600" />
+                  <Clock className="w-5 h-5 text-[color:var(--nasaq-primary)]" />
                   <div>
                     <p className="font-medium">الحجز بالساعات</p>
                     <p className="text-sm text-gray-500">السماح بحجز عدد ساعات محدد</p>
@@ -365,7 +365,7 @@ export default function NasaqServiceForm() {
 
               <div className="flex items-center justify-between p-4 bg-white rounded-lg border">
                 <div className="flex items-center gap-3">
-                  <Calendar className="w-5 h-5 text-blue-600" />
+                  <Calendar className="w-5 h-5 text-[color:var(--nasaq-primary)]" />
                   <div>
                     <p className="font-medium">الحجز لعدة أيام</p>
                     <p className="text-sm text-gray-500">السماح بحجز أكثر من يوم متتالي</p>
@@ -498,7 +498,7 @@ export default function NasaqServiceForm() {
             {formData.features.length > 0 && (
               <div className="flex flex-wrap gap-2">
                 {formData.features.map((feature, index) => (
-                  <div key={index} className="flex items-center gap-2 px-3 py-1 bg-blue-100 text-blue-700 rounded-full">
+                  <div key={index} className="flex items-center gap-2 px-3 py-1 bg-[background-color:var(--nasaq-bg-light)] text-[color:var(--nasaq-primary-dark)] rounded-full">
                     <span className="text-sm">{feature}</span>
                     <button type="button" onClick={() => removeFeature(index)}>
                       <X className="w-4 h-4" />
@@ -514,7 +514,7 @@ export default function NasaqServiceForm() {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <Upload className="w-5 h-5 text-blue-600" />
+              <Upload className="w-5 h-5 text-[color:var(--nasaq-primary)]" />
               الصور
             </CardTitle>
           </CardHeader>
@@ -554,7 +554,7 @@ export default function NasaqServiceForm() {
         <div className="flex gap-4">
           <Button
             type="submit"
-            className="flex-1 bg-blue-600 hover:bg-blue-700"
+            className="flex-1 bg-[color:var(--nasaq-primary)] hover:bg-[color:var(--nasaq-primary-dark)]"
             disabled={createMutation.isPending || updateMutation.isPending}
           >
             {isEdit ? "حفظ التعديلات" : "إنشاء الخدمة"}

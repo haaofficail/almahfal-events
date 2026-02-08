@@ -118,8 +118,8 @@ export default function NasaqPaymentSettings() {
               {/* فيزا */}
               <div className="flex items-center justify-between p-4 bg-muted/30 rounded-lg">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded bg-blue-100 flex items-center justify-center">
-                    <span className="text-xs font-bold text-blue-700">VISA</span>
+                  <div className="w-10 h-10 rounded bg-[background-color:var(--nasaq-bg-light)] flex items-center justify-center">
+                    <span className="text-xs font-bold text-[color:var(--nasaq-primary-dark)]">VISA</span>
                   </div>
                   <div>
                     <p className="font-semibold text-foreground">فيزا</p>
@@ -231,12 +231,12 @@ export default function NasaqPaymentSettings() {
       </Card>
 
       {/* ملاحظة */}
-      <Card className="p-4 mt-6 bg-blue-50 border-blue-200">
+      <Card className="p-4 mt-6 bg-[background-color:var(--nasaq-bg-light)] border-blue-200">
         <div className="flex gap-3">
-          <div className="text-blue-600">ℹ️</div>
+          <div className="text-[color:var(--nasaq-primary)]">ℹ️</div>
           <div>
-            <p className="text-sm font-medium text-blue-900 mb-1">ملاحظة مهمة</p>
-            <p className="text-sm text-blue-700">
+            <p className="text-sm font-medium text-text-gray-900 mb-1">ملاحظة مهمة</p>
+            <p className="text-sm text-[color:var(--nasaq-primary-dark)]">
               طرق الدفع الأساسية (مدى، فيزا، ماستركارد، Apple Pay) مفعلة دائماً لجميع المنشآت.
               يمكنك تفعيل طرق الدفع الاختيارية (تابي، تمارا) حسب رغبتك.
             </p>

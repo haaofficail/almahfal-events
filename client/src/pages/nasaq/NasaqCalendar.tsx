@@ -65,7 +65,7 @@ export default function NasaqCalendar() {
       pending: "bg-yellow-100 text-yellow-800 border-yellow-300",
       confirmed: "bg-green-100 text-green-800 border-green-300",
       cancelled: "bg-red-100 text-red-800 border-red-300",
-      completed: "bg-blue-100 text-blue-800 border-blue-300",
+      completed: "bg-[background-color:var(--nasaq-bg-light)] text-[color:var(--nasaq-primary-dark)] border-blue-300",
     };
     return colors[status] || "bg-gray-100 text-gray-800 border-gray-300";
   };
@@ -74,10 +74,10 @@ export default function NasaqCalendar() {
   const isToday = (date: Date) => date.toDateString() === new Date().toDateString();
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-indigo-50 p-6">
+    <div className="min-h-screen bg-gradient-to-br from-[background-color:var(--nasaq-bg-light)] via-white to-indigo-50 p-6">
       <div className="max-w-7xl mx-auto">
         <div className="mb-8">
-          <h1 className="text-4xl font-bold text-blue-900 mb-2">تقويم الحجوزات</h1>
+          <h1 className="text-4xl font-bold text-text-gray-900 mb-2">تقويم الحجوزات</h1>
           <p className="text-gray-600">عرض شامل لجميع الحجوزات على التقويم</p>
         </div>
         <Card className="mb-6">
@@ -91,7 +91,7 @@ export default function NasaqCalendar() {
                 <Button variant="outline" onClick={() => setCurrentDate(new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 1))}>
                   <ChevronLeft className="h-4 w-4" />
                 </Button>
-                <div className="text-xl font-bold text-blue-900 mr-4">
+                <div className="text-xl font-bold text-text-gray-900 mr-4">
                   {currentDate.toLocaleDateString("ar-SA", { year: "numeric", month: "long" })}
                 </div>
               </div>
@@ -116,7 +116,7 @@ export default function NasaqCalendar() {
           <CardContent className="p-0">
             {isLoading ? (
               <div className="p-12 text-center">
-                <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
+                <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[color:var(--nasaq-primary)] mx-auto mb-4"></div>
                 <p className="text-gray-600">جاري التحميل...</p>
               </div>
             ) : (
@@ -135,7 +135,7 @@ export default function NasaqCalendar() {
                       const isTodayDate = isToday(day);
                       return (
                         <div key={index} className={`min-h-[120px] border-b border-l last:border-l-0 p-2 ${isOtherMonth ? "bg-gray-50" : "bg-white"} ${isTodayDate ? "ring-2 ring-blue-400 ring-inset" : ""}`}>
-                          <div className={`text-sm font-medium mb-2 ${isOtherMonth ? "text-gray-400" : isTodayDate ? "text-blue-600 font-bold" : "text-gray-700"}`}>
+                          <div className={`text-sm font-medium mb-2 ${isOtherMonth ? "text-gray-400" : isTodayDate ? "text-[color:var(--nasaq-primary)] font-bold" : "text-gray-700"}`}>
                             {day.getDate()}
                           </div>
                           <div className="space-y-1">

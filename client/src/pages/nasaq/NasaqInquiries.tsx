@@ -68,7 +68,7 @@ export default function NasaqInquiries() {
       {/* Header */}
       <div>
         <h1 className="text-3xl font-bold text-gray-900 flex items-center gap-3">
-          <MessageSquare className="w-8 h-8 text-blue-600" />
+          <MessageSquare className="w-8 h-8 text-[color:var(--nasaq-primary)]" />
           إدارة الاستفسارات
         </h1>
         <p className="text-gray-600 mt-2">
@@ -78,13 +78,13 @@ export default function NasaqInquiries() {
 
       {/* KPIs */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <Card className="p-6 bg-gradient-to-br from-blue-50 to-blue-100 border-blue-200">
+        <Card className="p-6 bg-gradient-to-br from-[background-color:var(--nasaq-bg-light)] to-[background-color:var(--nasaq-bg-light)] border-blue-200">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-blue-600 font-medium mb-1">إجمالي الاستفسارات</p>
-              <p className="text-3xl font-bold text-blue-900">{stats.total}</p>
+              <p className="text-sm text-[color:var(--nasaq-primary)] font-medium mb-1">إجمالي الاستفسارات</p>
+              <p className="text-3xl font-bold text-text-gray-900">{stats.total}</p>
             </div>
-            <MessageSquare className="w-12 h-12 text-blue-600 opacity-50" />
+            <MessageSquare className="w-12 h-12 text-[color:var(--nasaq-primary)] opacity-50" />
           </div>
         </Card>
 
@@ -127,7 +127,7 @@ export default function NasaqInquiries() {
             <Button
               variant={status === "all" ? "default" : "outline"}
               onClick={() => setStatus("all")}
-              className={status === "all" ? "bg-blue-600" : ""}
+              className={status === "all" ? "bg-[color:var(--nasaq-primary)]" : ""}
             >
               الكل ({stats.total})
             </Button>
@@ -153,7 +153,7 @@ export default function NasaqInquiries() {
       {isLoading ? (
         <div className="flex items-center justify-center h-64">
           <div className="text-center">
-            <div className="w-16 h-16 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+            <div className="w-16 h-16 border-4 border-[color:var(--nasaq-primary)] border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
             <p className="text-gray-600">جاري التحميل...</p>
           </div>
         </div>
@@ -169,15 +169,15 @@ export default function NasaqInquiries() {
             <Card 
               key={inquiry.id} 
               className={`p-6 hover:shadow-lg transition-shadow cursor-pointer ${
-                selectedInquiry?.id === inquiry.id ? "ring-2 ring-blue-500" : ""
+                selectedInquiry?.id === inquiry.id ? "ring-2 ring-[background-color:var(--nasaq-bg-light)]0" : ""
               }`}
               onClick={() => setSelectedInquiry(inquiry)}
             >
               {/* Header */}
               <div className="flex items-start justify-between mb-4">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
-                    <User className="w-5 h-5 text-blue-600" />
+                  <div className="w-10 h-10 bg-[background-color:var(--nasaq-bg-light)] rounded-full flex items-center justify-center">
+                    <User className="w-5 h-5 text-[color:var(--nasaq-primary)]" />
                   </div>
                   <div>
                     <h3 className="font-semibold text-gray-900">{inquiry.customerName}</h3>
@@ -218,7 +218,7 @@ export default function NasaqInquiries() {
                       key={reply.id}
                       className={`p-3 rounded-lg ${
                         reply.isVendor 
-                          ? "bg-blue-50 border border-blue-200" 
+                          ? "bg-[background-color:var(--nasaq-bg-light)] border border-blue-200" 
                           : "bg-gray-50 border border-gray-200"
                       }`}
                     >
@@ -238,7 +238,7 @@ export default function NasaqInquiries() {
                     e.stopPropagation();
                     setSelectedInquiry(inquiry);
                   }}
-                  className="w-full mt-4 bg-blue-600 hover:bg-blue-700"
+                  className="w-full mt-4 bg-[color:var(--nasaq-primary)] hover:bg-[color:var(--nasaq-primary-dark)]"
                 >
                   <Send className="w-4 h-4 mr-2" />
                   الرد على الاستفسار
@@ -330,7 +330,7 @@ export default function NasaqInquiries() {
                 <Button
                   onClick={handleReply}
                   disabled={!replyMessage.trim() || replyMutation.isPending}
-                  className="bg-blue-600 hover:bg-blue-700"
+                  className="bg-[color:var(--nasaq-primary)] hover:bg-[color:var(--nasaq-primary-dark)]"
                 >
                   {replyMutation.isPending ? (
                     <>

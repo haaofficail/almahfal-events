@@ -277,7 +277,7 @@ export default function NasaqBookings() {
                           {booking.status === "confirmed" && (
                             <DropdownMenuItem
                               onClick={() => handleStatusChange(booking.id, "completed")}
-                              className="text-blue-600"
+                              className="text-[color:var(--nasaq-primary)]"
                             >
                               <CheckCircle className="ml-2 h-4 w-4" />
                               تم الإنجاز

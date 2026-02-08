@@ -133,7 +133,7 @@ export default function NasaqLegalDocuments() {
     return (
       <div className="flex items-center justify-center h-96">
         <div className="text-center">
-          <div className="w-16 h-16 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+          <div className="w-16 h-16 border-4 border-[color:var(--nasaq-primary)] border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
           <p className="text-gray-600">جاري التحميل...</p>
         </div>
       </div>
@@ -146,7 +146,7 @@ export default function NasaqLegalDocuments() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-3xl font-bold text-gray-900 flex items-center gap-3">
-            <Shield className="w-8 h-8 text-blue-600" />
+            <Shield className="w-8 h-8 text-[color:var(--nasaq-primary)]" />
             البيانات القانونية والتوثيق
           </h1>
           <p className="text-gray-600 mt-2">
@@ -224,7 +224,7 @@ export default function NasaqLegalDocuments() {
       {/* نموذج رفع الوثائق */}
       <Card className="p-6">
         <h2 className="text-xl font-bold text-gray-900 mb-6 flex items-center gap-2">
-          <FileText className="w-6 h-6 text-blue-600" />
+          <FileText className="w-6 h-6 text-[color:var(--nasaq-primary)]" />
           الوثائق المطلوبة
         </h2>
 
@@ -247,7 +247,7 @@ export default function NasaqLegalDocuments() {
                   href={documents.commercialRegisterFile} 
                   target="_blank" 
                   rel="noopener noreferrer"
-                  className="text-blue-600 hover:underline flex items-center gap-2"
+                  className="text-[color:var(--nasaq-primary)] hover:underline flex items-center gap-2"
                 >
                   <Download className="w-4 h-4" />
                   عرض
@@ -287,7 +287,7 @@ export default function NasaqLegalDocuments() {
                   href={documents.activityLicenseFile} 
                   target="_blank" 
                   rel="noopener noreferrer"
-                  className="text-blue-600 hover:underline flex items-center gap-2"
+                  className="text-[color:var(--nasaq-primary)] hover:underline flex items-center gap-2"
                 >
                   <Download className="w-4 h-4" />
                   عرض
@@ -314,7 +314,7 @@ export default function NasaqLegalDocuments() {
                   href={documents.taxCertificateFile} 
                   target="_blank" 
                   rel="noopener noreferrer"
-                  className="text-blue-600 hover:underline flex items-center gap-2"
+                  className="text-[color:var(--nasaq-primary)] hover:underline flex items-center gap-2"
                 >
                   <Download className="w-4 h-4" />
                   عرض
@@ -354,7 +354,7 @@ export default function NasaqLegalDocuments() {
                   href={documents.ownerIdFile} 
                   target="_blank" 
                   rel="noopener noreferrer"
-                  className="text-blue-600 hover:underline flex items-center gap-2"
+                  className="text-[color:var(--nasaq-primary)] hover:underline flex items-center gap-2"
                 >
                   <Download className="w-4 h-4" />
                   عرض
@@ -370,7 +370,7 @@ export default function NasaqLegalDocuments() {
             <Button
               onClick={handleSubmit}
               disabled={uploading || uploadMutation.isPending}
-              className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 text-lg"
+              className="bg-[color:var(--nasaq-primary)] hover:bg-[color:var(--nasaq-primary-dark)] text-white px-8 py-3 text-lg"
             >
               {uploadMutation.isPending ? (
                 <>
@@ -389,30 +389,30 @@ export default function NasaqLegalDocuments() {
       </Card>
 
       {/* معلومات إضافية */}
-      <Card className="p-6 bg-blue-50 border-blue-200">
-        <h3 className="font-bold text-blue-900 mb-3 flex items-center gap-2">
+      <Card className="p-6 bg-[background-color:var(--nasaq-bg-light)] border-blue-200">
+        <h3 className="font-bold text-text-gray-900 mb-3 flex items-center gap-2">
           <AlertCircle className="w-5 h-5" />
           ملاحظات هامة
         </h3>
-        <ul className="space-y-2 text-blue-800">
+        <ul className="space-y-2 text-[color:var(--nasaq-primary-dark)]">
           <li className="flex items-start gap-2">
-            <span className="text-blue-600 mt-1">•</span>
+            <span className="text-[color:var(--nasaq-primary)] mt-1">•</span>
             <span>جميع الوثائق يجب أن تكون سارية المفعول</span>
           </li>
           <li className="flex items-start gap-2">
-            <span className="text-blue-600 mt-1">•</span>
+            <span className="text-[color:var(--nasaq-primary)] mt-1">•</span>
             <span>الصور يجب أن تكون واضحة وقابلة للقراءة</span>
           </li>
           <li className="flex items-start gap-2">
-            <span className="text-blue-600 mt-1">•</span>
+            <span className="text-[color:var(--nasaq-primary)] mt-1">•</span>
             <span>حجم الملف الواحد يجب أن لا يتجاوز 5 ميجابايت</span>
           </li>
           <li className="flex items-start gap-2">
-            <span className="text-blue-600 mt-1">•</span>
+            <span className="text-[color:var(--nasaq-primary)] mt-1">•</span>
             <span>الصيغ المدعومة: JPG, PNG, PDF</span>
           </li>
           <li className="flex items-start gap-2">
-            <span className="text-blue-600 mt-1">•</span>
+            <span className="text-[color:var(--nasaq-primary)] mt-1">•</span>
             <span>مدة المراجعة: 1-3 أيام عمل</span>
           </li>
         </ul>

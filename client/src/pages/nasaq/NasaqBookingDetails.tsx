@@ -28,9 +28,9 @@ export default function NasaqBookingDetails() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-indigo-50 p-6 flex items-center justify-center">
+      <div className="min-h-screen bg-gradient-to-br from-[background-color:var(--nasaq-bg-light)] via-white to-indigo-50 p-6 flex items-center justify-center">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[color:var(--nasaq-primary)] mx-auto mb-4"></div>
           <p className="text-gray-600">جاري التحميل...</p>
         </div>
       </div>
@@ -39,7 +39,7 @@ export default function NasaqBookingDetails() {
 
   if (!booking) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-indigo-50 p-6 flex items-center justify-center">
+      <div className="min-h-screen bg-gradient-to-br from-[background-color:var(--nasaq-bg-light)] via-white to-indigo-50 p-6 flex items-center justify-center">
         <Card className="max-w-md">
           <CardContent className="pt-6 text-center">
             <AlertCircle className="h-12 w-12 text-red-500 mx-auto mb-4" />
@@ -71,7 +71,7 @@ export default function NasaqBookingDetails() {
   const endDate = new Date(Number(booking.endDate));
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-indigo-50 p-6">
+    <div className="min-h-screen bg-gradient-to-br from-[background-color:var(--nasaq-bg-light)] via-white to-indigo-50 p-6">
       <div className="max-w-6xl mx-auto">
         <div className="mb-8">
           <Button variant="ghost" onClick={() => setLocation("/nasaq/bookings")} className="mb-4">
@@ -80,7 +80,7 @@ export default function NasaqBookingDetails() {
           </Button>
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-4xl font-bold text-blue-900">تفاصيل الحجز #{booking.id}</h1>
+              <h1 className="text-4xl font-bold text-text-gray-900">تفاصيل الحجز #{booking.id}</h1>
             </div>
             <div>{getStatusBadge(booking.status)}</div>
           </div>
@@ -119,7 +119,7 @@ export default function NasaqBookingDetails() {
               <CardContent>
                 <div className="flex justify-between items-center">
                   <span className="text-gray-600">المبلغ الإجمالي</span>
-                  <span className="text-2xl font-bold text-blue-600">{booking.totalPrice} ريال</span>
+                  <span className="text-2xl font-bold text-[color:var(--nasaq-primary)]">{booking.totalPrice} ريال</span>
                 </div>
               </CardContent>
             </Card>
@@ -145,7 +145,7 @@ export default function NasaqBookingDetails() {
               <CardHeader><CardTitle>Timeline</CardTitle></CardHeader>
               <CardContent className="space-y-4">
                 <div className="flex gap-3">
-                  <div className="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center"><Calendar className="h-4 w-4 text-blue-600" /></div>
+                  <div className="w-8 h-8 rounded-full bg-[background-color:var(--nasaq-bg-light)] flex items-center justify-center"><Calendar className="h-4 w-4 text-[color:var(--nasaq-primary)]" /></div>
                   <div><p className="font-medium">تم إنشاء الحجز</p><p className="text-sm text-gray-500">{new Date(booking.createdAt).toLocaleDateString("ar-SA")}</p></div>
                 </div>
                 <div className="flex gap-3">
