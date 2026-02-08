@@ -100,7 +100,7 @@ const colorMap = {
     bg: "rgba(245, 158, 11, 0.08)", 
     text: "var(--yellow-500)", 
     icon: "var(--yellow-500)", 
-    gradient: "linear-gradient(to left, #5B9BD5, #4A8AC5)" 
+    gradient: "linear-gradient(to left, var(--nasaq-primary), var(--nasaq-primary-hover))" 
   },
 };
 

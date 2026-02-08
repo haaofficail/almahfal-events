@@ -241,25 +241,25 @@ export default function NasaqLanding() {
         
         <div className="max-w-6xl mx-auto relative z-10">
           <div className="text-center max-w-3xl mx-auto mb-12">
-            <div className="inline-flex items-center gap-2 bg-[#5B9BD5]/10 backdrop-blur-sm text-[#5B9BD5] text-sm px-4 py-2 rounded-full mb-6 border border-[#5B9BD5]/20">
+            <div className="inline-flex items-center gap-2 bg-[var(--nasaq-primary)]/10 backdrop-blur-sm text-[var(--nasaq-primary)] text-sm px-4 py-2 rounded-full mb-6 border border-[var(--nasaq-primary)]/20">
               <Sparkles className="w-4 h-4" />
               نظام إدارة أعمال متكامل
             </div>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-6 leading-tight">
-              أدِر أعمالك بـ<span className="bg-gradient-to-l from-[#5B9BD5] to-[#4A8BC2] bg-clip-text text-transparent">ذكاء</span>
+              أدِر أعمالك بـ<span className="bg-gradient-to-l from-[var(--nasaq-primary)] to-[var(--nasaq-primary-hover)] bg-clip-text text-transparent">ذكاء</span>
             </h1>
             <p className="text-gray-600 text-lg md:text-xl max-w-2xl mx-auto mb-8 leading-relaxed">
               نظام متكامل لإدارة الحجوزات والمبيعات والعملاء. كل ما تحتاجه في مكان واحد.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a href="#register">
-                <Button size="lg" className="bg-gradient-to-l from-[#5B9BD5] to-[#4A8BC2] hover:shadow-xl transition-all duration-300 text-lg px-8 py-6 rounded-xl">
+                <Button size="lg" className="bg-gradient-to-l from-[var(--nasaq-primary)] to-[var(--nasaq-primary-hover)] hover:shadow-xl transition-all duration-300 text-lg px-8 py-6 rounded-xl">
                   <Zap className="w-5 h-5 ml-2" />
                   ابدأ مجاناً
                 </Button>
               </a>
               <a href="#features">
-                <Button size="lg" variant="outline" className="border-2 border-[#5B9BD5] text-[#5B9BD5] hover:bg-[#5B9BD5]/5 text-lg px-8 py-6 rounded-xl">
+                <Button size="lg" variant="outline" className="border-2 border-[var(--nasaq-primary)] text-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary)]/5 text-lg px-8 py-6 rounded-xl">
                   <Calendar className="w-5 h-5 ml-2" />
                   احجز عرض توضيحي
                 </Button>
@@ -271,13 +271,13 @@ export default function NasaqLanding() {
           <div className="mt-16 relative h-[600px] hidden lg:block">
             {/* Main Dashboard Card */}
             <div 
-              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-96 rounded-3xl shadow-2xl p-8 transform rotate-3 hover:rotate-0 transition-all duration-500 bg-gradient-to-br from-[#5B9BD5] to-[#4A8BC2]"
+              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-96 rounded-3xl shadow-2xl p-8 transform rotate-3 hover:rotate-0 transition-all duration-500 bg-gradient-to-br from-[var(--nasaq-primary)] to-[var(--nasaq-primary-hover)]"
             >
               <div className="h-full w-full rounded-2xl bg-white/95 backdrop-blur-sm p-6 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center gap-3 mb-4">
-                    <div className="h-12 w-12 rounded-full bg-[#5B9BD5]/10 flex items-center justify-center">
-                      <BarChart3 className="h-6 w-6 text-[#5B9BD5]" />
+                    <div className="h-12 w-12 rounded-full bg-[var(--nasaq-primary)]/10 flex items-center justify-center">
+                      <BarChart3 className="h-6 w-6 text-[var(--nasaq-primary)]" />
                     </div>
                     <div>
                       <div className="text-sm font-bold text-gray-900">لوحة التحكم</div>
@@ -287,7 +287,7 @@ export default function NasaqLanding() {
                   <div className="space-y-3">
                     <div className="flex items-center justify-between text-sm">
                       <span className="text-gray-600">الحجوزات</span>
-                      <span className="font-bold text-[#5B9BD5]">+45%</span>
+                      <span className="font-bold text-[var(--nasaq-primary)]">+45%</span>
                     </div>
                     <div className="flex items-center justify-between text-sm">
                       <span className="text-gray-600">الإيرادات</span>
@@ -302,16 +302,16 @@ export default function NasaqLanding() {
                 <div className="pt-4 border-t border-gray-200">
                   <div className="text-xs text-gray-500 mb-2">معدل الرضا</div>
                   <div className="h-2 bg-gray-200 rounded-full overflow-hidden">
-                    <div className="h-full bg-gradient-to-l from-[#5B9BD5] to-[#4A8BC2]" style={{ width: '98%' }} />
+                    <div className="h-full bg-gradient-to-l from-[var(--nasaq-primary)] to-[var(--nasaq-primary-hover)]" style={{ width: '98%' }} />
                   </div>
-                  <div className="text-right text-xs text-[#5B9BD5] font-bold mt-1">98%</div>
+                  <div className="text-right text-xs text-[var(--nasaq-primary)] font-bold mt-1">98%</div>
                 </div>
               </div>
             </div>
             
             {/* Floating Cards */}
             <div 
-              className="absolute top-10 right-10 p-5 rounded-2xl shadow-xl bg-white border-2 border-[#5B9BD5]/20 animate-float"
+              className="absolute top-10 right-10 p-5 rounded-2xl shadow-xl bg-white border-2 border-[var(--nasaq-primary)]/20 animate-float"
               style={{ animationDelay: '0s' }}
             >
               <div className="flex items-center gap-3">
@@ -326,12 +326,12 @@ export default function NasaqLanding() {
             </div>
             
             <div 
-              className="absolute bottom-10 left-10 p-5 rounded-2xl shadow-xl bg-white border-2 border-[#5B9BD5]/20 animate-float"
+              className="absolute bottom-10 left-10 p-5 rounded-2xl shadow-xl bg-white border-2 border-[var(--nasaq-primary)]/20 animate-float"
               style={{ animationDelay: '1s' }}
             >
               <div className="flex items-center gap-3">
-                <div className="h-12 w-12 rounded-full flex items-center justify-center bg-[#5B9BD5]/10">
-                  <Receipt className="h-6 w-6 text-[#5B9BD5]" />
+                <div className="h-12 w-12 rounded-full flex items-center justify-center bg-[var(--nasaq-primary)]/10">
+                  <Receipt className="h-6 w-6 text-[var(--nasaq-primary)]" />
                 </div>
                 <div>
                   <div className="text-xs text-gray-500">الفواتير</div>
@@ -342,7 +342,7 @@ export default function NasaqLanding() {
             
             {/* Tasks Card */}
             <div 
-              className="absolute top-1/2 right-0 p-4 rounded-xl shadow-xl bg-white border-2 border-[#5B9BD5]/20 animate-float"
+              className="absolute top-1/2 right-0 p-4 rounded-xl shadow-xl bg-white border-2 border-[var(--nasaq-primary)]/20 animate-float"
               style={{ animationDelay: '2s' }}
             >
               <div className="flex items-center gap-2">
@@ -442,8 +442,8 @@ export default function NasaqLanding() {
                     "px-6 py-3 rounded-xl font-medium transition-all duration-300 flex items-center gap-2",
                     "hover:scale-105 hover:shadow-lg",
                     activeIndustry === tab.id
-                      ? "bg-gradient-to-r from-[#5B9BD5] to-[#4A8AC5] text-white shadow-xl"
-                      : "bg-white text-gray-700 border-2 border-gray-200 hover:border-[#5B9BD5]"
+                      ? "bg-gradient-to-r from-[var(--nasaq-primary)] to-[var(--nasaq-primary-hover)] text-white shadow-xl"
+                      : "bg-white text-gray-700 border-2 border-gray-200 hover:border-[var(--nasaq-primary)]"
                   )}
                 >
                   <tab.icon className="w-5 h-5" />
@@ -458,7 +458,7 @@ export default function NasaqLanding() {
             {activeIndustry === "flowers" && (
               <div className="space-y-8">
                 <div className="flex items-center gap-4 mb-6">
-                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#5B9BD5] to-[#4A8AC5] flex items-center justify-center">
+                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[var(--nasaq-primary)] to-[var(--nasaq-primary-hover)] flex items-center justify-center">
                     <Gift className="w-8 h-8 text-white" />
                   </div>
                   <div>
@@ -535,7 +535,7 @@ export default function NasaqLanding() {
             {activeIndustry === "salon" && (
               <div className="space-y-8">
                 <div className="flex items-center gap-4 mb-6">
-                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#5B9BD5] to-[#4A8AC5] flex items-center justify-center">
+                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[var(--nasaq-primary)] to-[var(--nasaq-primary-hover)] flex items-center justify-center">
                     <Sparkles className="w-8 h-8 text-white" />
                   </div>
                   <div>
@@ -609,7 +609,7 @@ export default function NasaqLanding() {
             {activeIndustry === "hall" && (
               <div className="space-y-8">
                 <div className="flex items-center gap-4 mb-6">
-                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#5B9BD5] to-[#4A8AC5] flex items-center justify-center">
+                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[var(--nasaq-primary)] to-[var(--nasaq-primary-hover)] flex items-center justify-center">
                     <Building2 className="w-8 h-8 text-white" />
                   </div>
                   <div>
@@ -683,7 +683,7 @@ export default function NasaqLanding() {
             {activeIndustry === "chalet" && (
               <div className="space-y-8">
                 <div className="flex items-center gap-4 mb-6">
-                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#5B9BD5] to-[#4A8AC5] flex items-center justify-center">
+                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[var(--nasaq-primary)] to-[var(--nasaq-primary-hover)] flex items-center justify-center">
                     <MapPin className="w-8 h-8 text-white" />
                   </div>
                   <div>
@@ -757,7 +757,7 @@ export default function NasaqLanding() {
             {activeIndustry === "perfume" && (
               <div className="space-y-8">
                 <div className="flex items-center gap-4 mb-6">
-                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#5B9BD5] to-[#4A8AC5] flex items-center justify-center">
+                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[var(--nasaq-primary)] to-[var(--nasaq-primary-hover)] flex items-center justify-center">
                     <ShoppingBag className="w-8 h-8 text-white" />
                   </div>
                   <div>
@@ -831,7 +831,7 @@ export default function NasaqLanding() {
             {activeIndustry === "dress" && (
               <div className="space-y-8">
                 <div className="flex items-center gap-4 mb-6">
-                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#5B9BD5] to-[#4A8AC5] flex items-center justify-center">
+                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[var(--nasaq-primary)] to-[var(--nasaq-primary-hover)] flex items-center justify-center">
                     <Shirt className="w-8 h-8 text-white" />
                   </div>
                   <div>
@@ -905,7 +905,7 @@ export default function NasaqLanding() {
             {activeIndustry === "photo" && (
               <div className="space-y-8">
                 <div className="flex items-center gap-4 mb-6">
-                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#5B9BD5] to-[#4A8AC5] flex items-center justify-center">
+                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[var(--nasaq-primary)] to-[var(--nasaq-primary-hover)] flex items-center justify-center">
                     <Camera className="w-8 h-8 text-white" />
                   </div>
                   <div>
@@ -979,7 +979,7 @@ export default function NasaqLanding() {
             {activeIndustry === "sweets" && (
               <div className="space-y-8">
                 <div className="flex items-center gap-4 mb-6">
-                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#5B9BD5] to-[#4A8AC5] flex items-center justify-center">
+                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[var(--nasaq-primary)] to-[var(--nasaq-primary-hover)] flex items-center justify-center">
                     <Cake className="w-8 h-8 text-white" />
                   </div>
                   <div>
@@ -1093,9 +1093,9 @@ export default function NasaqLanding() {
             </div>
 
             {/* بعد نسق */}
-            <div className="bg-gradient-to-br from-blue-100 to-blue-200 rounded-2xl p-8 border border-[#5B9BD5]/30 shadow-xl">
+            <div className="bg-gradient-to-br from-blue-100 to-blue-200 rounded-2xl p-8 border border-[var(--nasaq-primary)]/30 shadow-xl">
               <div className="flex items-center gap-3 mb-6">
-                <div className="w-12 h-12 rounded-xl bg-[#5B9BD5] flex items-center justify-center">
+                <div className="w-12 h-12 rounded-xl bg-[var(--nasaq-primary)] flex items-center justify-center">
                   <Check className="w-6 h-6 text-white" />
                 </div>
                 <h3 className="text-2xl font-bold text-gray-800">بعد نسق</h3>
@@ -1109,7 +1109,7 @@ export default function NasaqLanding() {
                   { icon: LayoutDashboard, text: "إدارة ذكية من مكان واحد" },
                 ].map((item, idx) => (
                   <div key={idx} className="flex items-center gap-3 bg-white/70 p-3 rounded-lg">
-                    <item.icon className="w-5 h-5 text-[#5B9BD5] flex-shrink-0" />
+                    <item.icon className="w-5 h-5 text-[var(--nasaq-primary)] flex-shrink-0" />
                     <span className="text-gray-800 font-medium">{item.text}</span>
                   </div>
                 ))}
@@ -1229,10 +1229,10 @@ export default function NasaqLanding() {
 
           <div className="grid md:grid-cols-3 gap-8">
             {testimonials.map((testimonial, idx) => (
-              <Card key={idx} className="border-[#5B9BD5]/20 hover:shadow-xl transition-all duration-300">
+              <Card key={idx} className="border-[var(--nasaq-primary)]/20 hover:shadow-xl transition-all duration-300">
                 <CardContent className="p-6">
                   <div className="flex items-center gap-3 mb-4">
-                    <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#5B9BD5] to-[#4A8BC2] flex items-center justify-center text-white font-bold">
+                    <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[var(--nasaq-primary)] to-[var(--nasaq-primary-hover)] flex items-center justify-center text-white font-bold">
                       {testimonial.avatar}
                     </div>
                     <div>
@@ -1279,7 +1279,7 @@ export default function NasaqLanding() {
                   <span className="font-semibold text-gray-900 text-lg">{faq.q}</span>
                   <ChevronDown
                     className={cn(
-                      "w-5 h-5 text-[#5B9BD5] transition-transform duration-300",
+                      "w-5 h-5 text-[var(--nasaq-primary)] transition-transform duration-300",
                       openFaq === idx && "rotate-180"
                     )}
                   />
@@ -1339,7 +1339,7 @@ export default function NasaqLanding() {
                     id="businessType"
                     value={formData.businessType}
                     onChange={(e) => setFormData({ ...formData, businessType: e.target.value })}
-                    className="mt-2 w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#5B9BD5]"
+                    className="mt-2 w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[var(--nasaq-primary)]"
                     required
                   >
                     <option value="">اختر نوع النشاط</option>
@@ -1360,7 +1360,7 @@ export default function NasaqLanding() {
                     id="city"
                     value={formData.city}
                     onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                    className="mt-2 w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#5B9BD5]"
+                    className="mt-2 w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[var(--nasaq-primary)]"
                     required
                   >
                     <option value="">اختر المدينة</option>
@@ -1419,7 +1419,7 @@ export default function NasaqLanding() {
                 <Button
                   type="submit"
                   size="lg"
-                  className="w-full bg-gradient-to-l from-[#5B9BD5] to-[#4A8BC2] hover:shadow-xl transition-all duration-300 text-lg py-6"
+                  className="w-full bg-gradient-to-l from-[var(--nasaq-primary)] to-[var(--nasaq-primary-hover)] hover:shadow-xl transition-all duration-300 text-lg py-6"
                   disabled={registerMutation.isPending}
                 >
                   {registerMutation.isPending ? (
@@ -1450,16 +1450,16 @@ export default function NasaqLanding() {
             <p className="text-gray-400">نظام إدارة أعمال متكامل</p>
           </div>
           <div className="flex flex-wrap justify-center gap-6 mb-6 text-sm">
-            <Link href="/about" className="hover:text-[#5B9BD5] transition-colors">
+            <Link href="/about" className="hover:text-[var(--nasaq-primary)] transition-colors">
               من نحن
             </Link>
-            <Link href="/terms" className="hover:text-[#5B9BD5] transition-colors">
+            <Link href="/terms" className="hover:text-[var(--nasaq-primary)] transition-colors">
               الشروط والأحكام
             </Link>
-            <Link href="/privacy" className="hover:text-[#5B9BD5] transition-colors">
+            <Link href="/privacy" className="hover:text-[var(--nasaq-primary)] transition-colors">
               سياسة الخصوصية
             </Link>
-            <Link href="/contact" className="hover:text-[#5B9BD5] transition-colors">
+            <Link href="/contact" className="hover:text-[var(--nasaq-primary)] transition-colors">
               تواصل معنا
             </Link>
           </div>

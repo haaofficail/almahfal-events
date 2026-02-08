@@ -190,7 +190,7 @@ export default function TaskOffersSheet({
                         <Button
                           size="sm"
                           variant={isSelected ? "default" : "outline"}
-                          className={isSelected ? "bg-[var(--mahfal-primary)] hover:bg-[#6d102c]" : ""}
+                          className={isSelected ? "bg-[var(--mahfal-primary)] hover:bg-[var(--mahfal-primary-hover)]" : ""}
                           onClick={() => onSelectOffer(offer)}
                         >
                           {isSelected ? (

@@ -119,7 +119,7 @@ export default function PublicEventPage() {
         className="h-56 md:h-72 relative"
         style={{ 
           backgroundColor: themeColor,
-          backgroundImage: settings.coverImage ? `url(${settings.coverImage})` : `linear-gradient(135deg, var(--mahfal-primary), #6B102B, var(--mahfal-primary-dark))`,
+          backgroundImage: settings.coverImage ? `url(${settings.coverImage})` : `linear-gradient(135deg, var(--mahfal-primary), var(--mahfal-primary-hover), var(--mahfal-primary-dark))`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
         }}
@@ -223,7 +223,7 @@ export default function PublicEventPage() {
           {!rsvpSubmitted ? (
             <div className="bg-muted/50 rounded-2xl p-5 mb-6 border border-border">
               <div className="flex items-center gap-3 mb-5">
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[var(--mahfal-primary)] to-[#6B102B] flex items-center justify-center flex-shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[var(--mahfal-primary)] to-[var(--mahfal-primary-hover)] flex items-center justify-center flex-shrink-0">
                   <UserPlus className="w-5 h-5 text-white" />
                 </div>
                 <div>
@@ -311,7 +311,7 @@ export default function PublicEventPage() {
                 <Button 
                   type="submit"
                   disabled={submitRsvpMutation.isPending}
-                  className="w-full bg-gradient-to-r from-[var(--mahfal-primary)] to-[#6B102B] hover:opacity-90 text-white font-bold py-5 text-base shadow-lg shadow-[var(--mahfal-primary)]/20 rounded-xl"
+                  className="w-full bg-gradient-to-r from-[var(--mahfal-primary)] to-[var(--mahfal-primary-hover)] hover:opacity-90 text-white font-bold py-5 text-base shadow-lg shadow-[var(--mahfal-primary)]/20 rounded-xl"
                 >
                   {submitRsvpMutation.isPending ? "جاري الإرسال..." : "تأكيد التسجيل"}
                 </Button>

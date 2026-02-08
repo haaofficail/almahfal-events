@@ -26,11 +26,11 @@ export const neutralTheme: ThemeConfig = {
     
     // Background
     background: "var(--white)",
-    foreground: '#111827', // gray-900
+    foreground: 'var(--color-text-primary)', // gray-900
     
     // Card
     card: "var(--white)",
-    cardForeground: '#111827',
+    cardForeground: 'var(--color-text-primary)',
     
     // Muted
     muted: "var(--gray-50)", // gray-50
@@ -48,9 +48,9 @@ export const neutralTheme: ThemeConfig = {
     // Brand Colors
     brand: "var(--gray-800)",
     brandLight: "var(--gray-700)",
-    brandDark: '#111827',
+    brandDark: 'var(--color-text-primary)',
   },
   
-  gradient: 'linear-gradient(135deg, #1F2937 0%, #374151 100%)',
+  gradient: 'linear-gradient(135deg, var(--color-text-primary) 0%, #374151 100%)',
   radius: '0.75rem',
 };

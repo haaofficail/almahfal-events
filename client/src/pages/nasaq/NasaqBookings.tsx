@@ -33,13 +33,13 @@ const NASAQ_BLUE = "var(--nasaq-primary)";
 const STATUS_CONFIG = {
   pending: {
     label: "معلق",
-    color: "#f59e0b",
+    color: "var(--color-warning)",
     icon: Clock,
     variant: "secondary" as const,
   },
   confirmed: {
     label: "مؤكد",
-    color: "#10b981",
+    color: "var(--color-success)",
     icon: CheckCircle,
     variant: "default" as const,
   },
@@ -51,7 +51,7 @@ const STATUS_CONFIG = {
   },
   cancelled: {
     label: "ملغي",
-    color: "#ef4444",
+    color: "var(--color-danger)",
     icon: XCircle,
     variant: "destructive" as const,
   },
@@ -101,8 +101,8 @@ export default function NasaqBookings() {
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         {[
           { label: "إجمالي الحجوزات", value: stats.total, icon: Calendar, color: NASAQ_BLUE },
-          { label: "معلقة", value: stats.pending, icon: Clock, color: "#f59e0b" },
-          { label: "مؤكدة", value: stats.confirmed, icon: CheckCircle, color: "#10b981" },
+          { label: "معلقة", value: stats.pending, icon: Clock, color: "var(--color-warning)" },
+          { label: "مؤكدة", value: stats.confirmed, icon: CheckCircle, color: "var(--color-success)" },
           { label: "مكتملة", value: stats.completed, icon: CheckCircle, color: "#3b82f6" },
         ].map((stat, i) => (
           <div key={i} className="bg-card rounded-lg border border-border p-4">

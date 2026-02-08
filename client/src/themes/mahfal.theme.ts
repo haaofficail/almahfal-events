@@ -13,45 +13,45 @@ export const mahfalTheme = {
   colors: {
     // الألوان الأساسية (Gradients مبتكرة)
     primary: {
-      gradient: "linear-gradient(135deg, #8B5CF6 0%, #A78BFA 100%)",
-      solid: "#8B5CF6",
-      light: "#A78BFA",
+      gradient: "linear-gradient(135deg, var(--color-accent) 0%, var(--souq-accent-light) 100%)",
+      solid: "var(--color-accent)",
+      light: "var(--souq-accent-light)",
       dark: "#7C3AED",
       rgb: "139, 92, 246",
     },
     
     secondary: {
-      gradient: "linear-gradient(135deg, #EC4899 0%, #F472B6 100%)",
-      solid: "#EC4899",
+      gradient: "linear-gradient(135deg, var(--color-danger) 0%, #F472B6 100%)",
+      solid: "var(--color-danger)",
       light: "#F472B6",
       dark: "#DB2777",
       rgb: "236, 72, 153",
     },
     
     accent: {
-      gradient: "radial-gradient(circle, #F59E0B 0%, #FBBF24 100%)",
-      solid: "#F59E0B",
-      light: "#FBBF24",
-      dark: "#D97706",
+      gradient: "radial-gradient(circle, var(--color-warning) 0%, var(--color-warning-alt) 100%)",
+      solid: "var(--color-warning)",
+      light: "var(--color-warning-alt)",
+      dark: "var(--color-warning-dark)",
       rgb: "245, 158, 11",
     },
     
     // الخلفيات (نظيفة ومريحة)
     background: {
-      primary: "#FFFFFF",
+      primary: "white",
       secondary: "bg-background",
-      tertiary: "#F5F5F5",
-      elevated: "#FFFFFF",
+      tertiary: "var(--color-bg-light)",
+      elevated: "white",
       overlay: "rgba(0, 0, 0, 0.5)",
     },
     
     // النصوص (واضحة ومقروءة)
     text: {
-      primary: "#1F2937",
-      secondary: "#6B7280",
-      tertiary: "#9CA3AF",
-      inverse: "#FFFFFF",
-      muted: "#D1D5DB",
+      primary: "var(--color-text-primary)",
+      secondary: "var(--color-text-secondary)",
+      tertiary: "var(--color-text-muted)",
+      inverse: "white",
+      muted: "var(--color-border)",
     },
     
     // الحدود (رقيقة وأنيقة)
@@ -64,31 +64,31 @@ export const mahfalTheme = {
     
     // الحالات (ملونة وواضحة)
     success: {
-      solid: "#10B981",
-      light: "#D1FAE5",
-      dark: "#059669",
-      gradient: "linear-gradient(135deg, #D1FAE5 0%, #A7F3D0 100%)",
+      solid: "var(--color-success)",
+      light: "var(--color-success-light)",
+      dark: "var(--color-success-dark)",
+      gradient: "linear-gradient(135deg, var(--color-success-light) 0%, #A7F3D0 100%)",
     },
     
     error: {
-      solid: "#EF4444",
-      light: "#FEE2E2",
-      dark: "#DC2626",
-      gradient: "linear-gradient(135deg, #FEE2E2 0%, #FECACA 100%)",
+      solid: "var(--color-danger)",
+      light: "var(--color-danger-light)",
+      dark: "var(--color-danger)",
+      gradient: "linear-gradient(135deg, var(--color-danger-light) 0%, var(--color-danger-light) 100%)",
     },
     
     warning: {
-      solid: "#F59E0B",
-      light: "#FEF3C7",
-      dark: "#D97706",
-      gradient: "linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%)",
+      solid: "var(--color-warning)",
+      light: "var(--color-warning-light)",
+      dark: "var(--color-warning-dark)",
+      gradient: "linear-gradient(135deg, var(--color-warning-light) 0%, var(--color-warning-light) 100%)",
     },
     
     info: {
-      solid: "#3B82F6",
-      light: "#DBEAFE",
+      solid: "var(--color-primary)",
+      light: "var(--color-info-light)",
       dark: "#2563EB",
-      gradient: "linear-gradient(135deg, #DBEAFE 0%, #BFDBFE 100%)",
+      gradient: "linear-gradient(135deg, var(--color-info-light) 0%, #BFDBFE 100%)",
     },
   },
   
@@ -235,14 +235,14 @@ export const mahfalTheme = {
   // 📦 البطاقات
   cards: {
     flat: {
-      background: "#FFFFFF",
+      background: "white",
       border: "1px solid rgba(0, 0, 0, 0.08)",
       shadow: "none",
       hoverShadow: "0 2px 4px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.02)",
     },
     
     elevated: {
-      background: "#FFFFFF",
+      background: "white",
       border: "none",
       shadow: "0 4px 8px rgba(0,0,0,0.06), 0 2px 4px rgba(0,0,0,0.03)",
       hoverShadow: "0 8px 16px rgba(0,0,0,0.08), 0 4px 8px rgba(0,0,0,0.04)",
@@ -251,13 +251,13 @@ export const mahfalTheme = {
     
     outlined: {
       background: "transparent",
-      border: "2px solid #8B5CF6",
+      border: "2px solid var(--color-accent)",
       shadow: "none",
       hoverBackground: "rgba(139, 92, 246, 0.05)",
     },
     
     gradient: {
-      background: "linear-gradient(135deg, #8B5CF6 0%, #A78BFA 100%)",
+      background: "linear-gradient(135deg, var(--color-accent) 0%, var(--souq-accent-light) 100%)",
       border: "none",
       shadow: "0 8px 24px rgba(139, 92, 246, 0.15)",
       hoverBrightness: "1.1",
@@ -298,8 +298,8 @@ export const mahfalTheme = {
     
     variants: {
       primary: {
-        background: "linear-gradient(135deg, #8B5CF6 0%, #A78BFA 100%)",
-        color: "#FFFFFF",
+        background: "linear-gradient(135deg, var(--color-accent) 0%, var(--souq-accent-light) 100%)",
+        color: "white",
         border: "none",
         shadow: "0 4px 8px rgba(0,0,0,0.06), 0 2px 4px rgba(0,0,0,0.03)",
         hoverShadow: "0 8px 16px rgba(0,0,0,0.08), 0 4px 8px rgba(0,0,0,0.04)",
@@ -309,8 +309,8 @@ export const mahfalTheme = {
       
       secondary: {
         background: "transparent",
-        color: "#8B5CF6",
-        border: "2px solid #8B5CF6",
+        color: "var(--color-accent)",
+        border: "2px solid var(--color-accent)",
         shadow: "none",
         hoverBackground: "rgba(139, 92, 246, 0.1)",
         hoverBorderColor: "#7C3AED",
@@ -318,16 +318,16 @@ export const mahfalTheme = {
       
       ghost: {
         background: "transparent",
-        color: "#6B7280",
+        color: "var(--color-text-secondary)",
         border: "none",
         shadow: "none",
         hoverBackground: "rgba(0, 0, 0, 0.05)",
-        hoverColor: "#1F2937",
+        hoverColor: "var(--color-text-primary)",
       },
       
       danger: {
-        background: "linear-gradient(135deg, #EF4444 0%, #F87171 100%)",
-        color: "#FFFFFF",
+        background: "linear-gradient(135deg, var(--color-danger) 0%, var(--color-danger-alt) 100%)",
+        color: "white",
         border: "none",
         shadow: "0 8px 24px rgba(239, 68, 68, 0.15)",
         hoverBrightness: "1.1",
@@ -350,7 +350,7 @@ export const mahfalTheme = {
       header: {
         background: "rgba(139, 92, 246, 0.05)",
         fontWeight: 600,
-        color: "#8B5CF6",
+        color: "var(--color-accent)",
       },
       
       rowHover: {
@@ -375,14 +375,14 @@ export const mahfalTheme = {
     header: {
       height: "4rem",              // 64px
       heightMobile: "3.5rem",      // 56px
-      background: "#FFFFFF",
+      background: "white",
       shadow: "0 2px 4px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.02)",
       padding: "1rem",             // 16px
     },
     
     footer: {
-      background: "#1F2937",
-      color: "#FFFFFF",
+      background: "var(--color-text-primary)",
+      color: "white",
       padding: "3rem 1rem",        // 48px 16px
     },
     

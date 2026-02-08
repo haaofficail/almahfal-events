@@ -105,7 +105,7 @@ export default function BudgetDrafts() {
             <h2 className="text-xl font-bold mb-2">يرجى تسجيل الدخول</h2>
             <p className="text-gray-500 mb-4">لعرض مسودات الميزانية الخاصة بك</p>
             <Link href="/login">
-              <Button className="bg-[var(--mahfal-primary)] hover:bg-[#6d102c]">
+              <Button className="bg-[var(--mahfal-primary)] hover:bg-[var(--mahfal-primary-hover)]">
                 تسجيل الدخول
               </Button>
             </Link>
@@ -152,7 +152,7 @@ export default function BudgetDrafts() {
 
         {/* زر إنشاء مسودة جديدة */}
         <Link href="/mahfal/plan">
-          <Button className="w-full mb-6 bg-[var(--mahfal-primary)] hover:bg-[#6d102c] py-6">
+          <Button className="w-full mb-6 bg-[var(--mahfal-primary)] hover:bg-[var(--mahfal-primary-hover)] py-6">
             <Plus className="w-5 h-5 ml-2" />
             إنشاء مسودة جديدة
           </Button>
@@ -250,7 +250,7 @@ export default function BudgetDrafts() {
                     <Button
                       variant="default"
                       size="sm"
-                      className="flex-1 bg-[var(--mahfal-primary)] hover:bg-[#6d102c]"
+                      className="flex-1 bg-[var(--mahfal-primary)] hover:bg-[var(--mahfal-primary-hover)]"
                       onClick={() => navigate(`/plan/details?draftId=${draft.id}`)}
                     >
                       <Edit className="w-4 h-4 ml-1" />
@@ -287,7 +287,7 @@ export default function BudgetDrafts() {
                 ابدأ بتخطيط مناسبتك واحفظها كمسودة للرجوع إليها لاحقاً
               </p>
               <Link href="/mahfal/plan">
-                <Button className="bg-[var(--mahfal-primary)] hover:bg-[#6d102c]">
+                <Button className="bg-[var(--mahfal-primary)] hover:bg-[var(--mahfal-primary-hover)]">
                   <Plus className="w-4 h-4 ml-2" />
                   ابدأ التخطيط
                 </Button>
@@ -330,7 +330,7 @@ export default function BudgetDrafts() {
           <AlertDialogFooter className="flex-row-reverse gap-2">
             <AlertDialogCancel>إلغاء</AlertDialogCancel>
             <AlertDialogAction
-              className="bg-[var(--mahfal-primary)] hover:bg-[#6d102c]"
+              className="bg-[var(--mahfal-primary)] hover:bg-[var(--mahfal-primary-hover)]"
               onClick={() => archiveId && archiveMutation.mutate({ id: archiveId })}
             >
               أرشفة

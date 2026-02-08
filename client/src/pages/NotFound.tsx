@@ -12,15 +12,15 @@ import { useLocation, Link } from "wouter";
 // ألوان محفل
 const MAHFAL_COLORS = {
   maroon: "var(--mahfal-primary)",
-  maroonDark: "#722F37",
-  gradient: "linear-gradient(135deg, var(--mahfal-primary) 0%, #722F37 100%)",
+  maroonDark: "var(--mahfal-gradient-end)",
+  gradient: "linear-gradient(135deg, var(--mahfal-primary) 0%, var(--mahfal-gradient-end) 100%)",
 };
 
 // ألوان نسق
 const NASAQ_COLORS = {
   violet: "var(--souq-primary-light)",
   indigo: "#6366F1",
-  gradient: "linear-gradient(to left, #8B5CF6, #6366F1)",
+  gradient: "linear-gradient(to left, var(--color-accent), #6366F1)",
 };
 
 export default function NotFound() {

@@ -40,6 +40,30 @@ export const mahfalTheme: ThemeTokens = {
     // Links
     link: '#A855F7',
     linkHover: '#9333EA',
+
+    // Payment methods (standard brand colors)
+    paymentVisa: '#1A1F71',
+    paymentMastercard: '#EB001B',
+    paymentMada: '#00A651',
+    paymentApplePay: '#000000',
+    paymentStc: '#4B0082',
+    paymentTabby: '#3EBDB6',
+    paymentTamara: '#00D09C',
+
+    // Charts (data visualization - محفل palette)
+    chartPrimary: '#A855F7',
+    chartSecondary: '#C084FC',
+    chartTertiary: '#9333EA',
+    chartQuaternary: '#D8B4FE',
+    chartQuinary: '#7E22CE',
+
+    // Status indicators (semantic)
+    statusPending: '#F59E0B',
+    statusConfirmed: '#10B981',
+    statusInProgress: '#3B82F6',
+    statusCompleted: '#10B981',
+    statusCancelled: '#6B7280',
+    statusRefunded: '#EF4444',
   },
 
   // ═══════════════════════════════════════════════════════════

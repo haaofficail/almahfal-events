@@ -131,7 +131,7 @@ export default function MahfalLogin() {
       <div className="min-h-[calc(100vh-200px)] bg-gradient-to-br from-[#5a1a1a] via-[#4a1515] to-[#3a1010] flex items-center justify-center p-4">
       {/* خلفية زخرفية */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-0 left-0 w-96 h-96 bg-[#8B2131]/20 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2" />
+        <div className="absolute top-0 left-0 w-96 h-96 bg-[var(--mahfal-primary-hover)]/20 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2" />
         <div className="absolute bottom-0 right-0 w-96 h-96 bg-[var(--mahfal-gold)]/10 rounded-full blur-3xl translate-x-1/2 translate-y-1/2" />
       </div>
 
@@ -139,7 +139,7 @@ export default function MahfalLogin() {
         <CardHeader className="text-center pb-2">
           {/* شعار محفل */}
           <div className="flex justify-center mb-4">
-            <div className="w-20 h-20 bg-gradient-to-br from-[#8B2131] to-[#5a1a1a] rounded-2xl flex items-center justify-center shadow-lg">
+            <div className="w-20 h-20 bg-gradient-to-br from-[var(--mahfal-primary-hover)] to-[#5a1a1a] rounded-2xl flex items-center justify-center shadow-lg">
               <span className="text-3xl font-bold text-[var(--mahfal-gold)]">م</span>
             </div>
           </div>
@@ -152,10 +152,10 @@ export default function MahfalLogin() {
         <CardContent className="space-y-6">
           <Tabs value={loginMethod} onValueChange={(v) => setLoginMethod(v as "password" | "otp")} className="w-full">
             <TabsList className="grid w-full grid-cols-2 bg-gray-100">
-              <TabsTrigger value="otp" className="data-[state=active]:bg-[#8B2131] data-[state=active]:text-white">
+              <TabsTrigger value="otp" className="data-[state=active]:bg-[var(--mahfal-primary-hover)] data-[state=active]:text-white">
                 رمز التحقق
               </TabsTrigger>
-              <TabsTrigger value="password" className="data-[state=active]:bg-[#8B2131] data-[state=active]:text-white">
+              <TabsTrigger value="password" className="data-[state=active]:bg-[var(--mahfal-primary-hover)] data-[state=active]:text-white">
                 كلمة المرور
               </TabsTrigger>
             </TabsList>
@@ -181,7 +181,7 @@ export default function MahfalLogin() {
                   <Button
                     onClick={handleSendOTP}
                     disabled={isAnyLoading}
-                    className="w-full bg-[#8B2131] hover:bg-[#6d1a27] text-white h-12"
+                    className="w-full bg-[var(--mahfal-primary-hover)] hover:bg-[var(--mahfal-primary-hover)] text-white h-12"
                   >
                     {sendOTPMutation.isPending ? (
                       <Loader2 className="h-5 w-5 animate-spin" />
@@ -212,7 +212,7 @@ export default function MahfalLogin() {
                   <Button
                     onClick={handleVerifyOTP}
                     disabled={isAnyLoading || otp.length !== 6}
-                    className="w-full bg-[#8B2131] hover:bg-[#6d1a27] text-white h-12"
+                    className="w-full bg-[var(--mahfal-primary-hover)] hover:bg-[var(--mahfal-primary-hover)] text-white h-12"
                   >
                     {verifyOTPMutation.isPending || loginWithOTPMutation.isPending ? (
                       <Loader2 className="h-5 w-5 animate-spin" />
@@ -274,7 +274,7 @@ export default function MahfalLogin() {
               <Button
                 onClick={handlePasswordLogin}
                 disabled={isAnyLoading}
-                className="w-full bg-[#8B2131] hover:bg-[#6d1a27] text-white h-12"
+                className="w-full bg-[var(--mahfal-primary-hover)] hover:bg-[var(--mahfal-primary-hover)] text-white h-12"
               >
                 {loginWithPasswordMutation.isPending ? (
                   <Loader2 className="h-5 w-5 animate-spin" />
@@ -285,7 +285,7 @@ export default function MahfalLogin() {
               <Button
                 variant="link"
                 onClick={() => setLocation("/auth/forgot-password")}
-                className="w-full text-[#8B2131]"
+                className="w-full text-[var(--mahfal-primary-hover)]"
               >
                 نسيت كلمة المرور؟
               </Button>
@@ -298,7 +298,7 @@ export default function MahfalLogin() {
               ليس لديك حساب؟{" "}
               <button
                 onClick={() => setLocation("/auth/register")}
-                className="text-[#8B2131] font-semibold hover:underline"
+                className="text-[var(--mahfal-primary-hover)] font-semibold hover:underline"
               >
                 سجل الآن
               </button>

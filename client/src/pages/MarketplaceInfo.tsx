@@ -11,7 +11,7 @@ import {
 
 /**
  * صفحة تعريفية لسوق محفل
- * التصميم: أزرق Teal (#8B5CF6)
+ * التصميم: أزرق Teal (var(--color-accent))
  * الجمهور: العملاء الباحثين عن خدمات
  */
 export default function MarketplaceInfo() {

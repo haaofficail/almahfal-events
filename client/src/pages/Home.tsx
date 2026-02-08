@@ -21,10 +21,10 @@ export default function Home() {
       <nav className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200/50">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="w-10 h-10 bg-gradient-to-br from-[var(--mahfal-primary)] to-[#6B1028] rounded-lg flex items-center justify-center">
+            <div className="w-10 h-10 bg-gradient-to-br from-[var(--mahfal-primary)] to-[var(--mahfal-primary-hover)] rounded-lg flex items-center justify-center">
               <Sparkles className="w-6 h-6 text-white" />
             </div>
-            <span className="text-2xl font-bold bg-gradient-to-r from-[var(--mahfal-primary)] to-[#6B1028] bg-clip-text text-transparent">
+            <span className="text-2xl font-bold bg-gradient-to-r from-[var(--mahfal-primary)] to-[var(--mahfal-primary-hover)] bg-clip-text text-transparent">
               محفل
             </span>
           </div>
@@ -43,7 +43,7 @@ export default function Home() {
               </Button>
             </Link>
             <Link href="/portal-selector">
-              <Button className="bg-gradient-to-r from-[var(--mahfal-primary)] to-[#6B1028] hover:from-[#6B1028] hover:to-[var(--mahfal-primary)]">
+              <Button className="bg-gradient-to-r from-[var(--mahfal-primary)] to-[var(--mahfal-primary-hover)] hover:from-[var(--mahfal-primary-hover)] hover:to-[var(--mahfal-primary)]">
                 ابدأ الآن
                 <ArrowRight className="w-4 h-4 mr-2" />
               </Button>
@@ -57,18 +57,18 @@ export default function Home() {
         {/* Decorative Background */}
         <div className="absolute inset-0 -z-10">
           <div className="absolute top-20 right-10 w-72 h-72 bg-[var(--mahfal-primary)]/5 rounded-full blur-3xl animate-float" />
-          <div className="absolute bottom-20 left-10 w-96 h-96 bg-[#0891B2]/5 rounded-full blur-3xl animate-float-delayed" />
+          <div className="absolute bottom-20 left-10 w-96 h-96 bg-[var(--color-info)]/5 rounded-full blur-3xl animate-float-delayed" />
         </div>
 
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center space-y-8 animate-fade-in">
-            <Badge className="bg-gradient-to-r from-[var(--mahfal-primary)]/10 to-[#6B1028]/10 text-[var(--mahfal-primary)] border-[var(--mahfal-primary)]/20 px-6 py-2 text-sm">
+            <Badge className="bg-gradient-to-r from-[var(--mahfal-primary)]/10 to-[var(--mahfal-primary-hover)]/10 text-[var(--mahfal-primary)] border-[var(--mahfal-primary)]/20 px-6 py-2 text-sm">
               <Sparkles className="w-4 h-4 ml-2" />
               منصة محفل المتكاملة
             </Badge>
 
             <h1 className="text-5xl md:text-7xl font-bold leading-tight">
-              <span className="bg-gradient-to-r from-[var(--mahfal-primary)] via-[#6B1028] to-[var(--mahfal-primary)] bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-[var(--mahfal-primary)] via-[var(--mahfal-primary-hover)] to-[var(--mahfal-primary)] bg-clip-text text-transparent">
                 منصة شاملة لإدارة
               </span>
               <br />
@@ -83,7 +83,7 @@ export default function Home() {
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
               <Link href="/portal-selector">
-                <Button size="lg" className="bg-gradient-to-r from-[var(--mahfal-primary)] to-[#6B1028] hover:from-[#6B1028] hover:to-[var(--mahfal-primary)] text-lg px-8 py-6 shadow-xl hover:shadow-2xl transition-all">
+                <Button size="lg" className="bg-gradient-to-r from-[var(--mahfal-primary)] to-[var(--mahfal-primary-hover)] hover:from-[var(--mahfal-primary-hover)] hover:to-[var(--mahfal-primary)] text-lg px-8 py-6 shadow-xl hover:shadow-2xl transition-all">
                   <Sparkles className="w-5 h-5 ml-2" />
                   ابدأ رحلتك الآن
                   <ArrowRight className="w-5 h-5 mr-2" />
@@ -120,13 +120,13 @@ export default function Home() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {[
               { icon: Users, label: "مستخدم نشط", value: "+10,000", color: "text-[var(--mahfal-primary)]" },
-              { icon: Store, label: "مقدم خدمة", value: "+500", color: "text-[#EC4899]" },
-              { icon: Calendar, label: "حجز شهرياً", value: "+10,000", color: "text-[#0891B2]" },
+              { icon: Store, label: "مقدم خدمة", value: "+500", color: "text-[var(--color-danger)]" },
+              { icon: Calendar, label: "حجز شهرياً", value: "+10,000", color: "text-[var(--color-info)]" },
               { icon: Star, label: "رضا العملاء", value: "98%", color: "text-yellow-500" },
             ].map((stat, idx) => (
               <div key={idx} className="text-center space-y-3 animate-fade-in-up" style={{ animationDelay: `${idx * 100}ms` }}>
                 <div className="flex justify-center">
-                  <div className={`w-16 h-16 rounded-full bg-gradient-to-br ${stat.color === "text-[var(--mahfal-primary)]" ? "from-[var(--mahfal-primary)]/10 to-[#6B1028]/10" : stat.color === "text-[#EC4899]" ? "from-[#EC4899]/10 to-[#D946EF]/10" : stat.color === "text-[#0891B2]" ? "from-[#0891B2]/10 to-[#0369A1]/10" : "from-yellow-100 to-orange-100"} flex items-center justify-center`}>
+                  <div className={`w-16 h-16 rounded-full bg-gradient-to-br ${stat.color === "text-[var(--mahfal-primary)]" ? "from-[var(--mahfal-primary)]/10 to-[var(--mahfal-primary-hover)]/10" : stat.color === "text-[var(--color-danger)]" ? "from-[var(--color-danger)]/10 to-[var(--souq-accent)]/10" : stat.color === "text-[var(--color-info)]" ? "from-[var(--color-info)]/10 to-[var(--color-info-dark)]/10" : "from-yellow-100 to-orange-100"} flex items-center justify-center`}>
                     <stat.icon className={`w-8 h-8 ${stat.color}`} />
                   </div>
                 </div>
@@ -235,10 +235,10 @@ export default function Home() {
           <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
             {/* إنجاز المهام بسرعة */}
             <Card className="group hover:shadow-2xl transition-all duration-300 border-2 hover:border-[var(--mahfal-primary)]/20 overflow-hidden">
-              <div className="h-1.5 bg-gradient-to-r from-[var(--mahfal-primary)] to-[#6B1028]" />
+              <div className="h-1.5 bg-gradient-to-r from-[var(--mahfal-primary)] to-[var(--mahfal-primary-hover)]" />
               <CardContent className="p-8 space-y-6">
                 <div className="flex items-start gap-4">
-                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[var(--mahfal-primary)]/10 to-[#6B1028]/10 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[var(--mahfal-primary)]/10 to-[var(--mahfal-primary-hover)]/10 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
                     <Zap className="w-8 h-8 text-[var(--mahfal-primary)]" />
                   </div>
                   <div className="flex-1">
@@ -246,7 +246,7 @@ export default function Home() {
                     <p className="text-slate-600 leading-relaxed mb-4">
                       نظام متكامل يساعدك على إنجاز مهامك في ثوانٍ معدودة بدلاً من ساعات
                     </p>
-                    <div className="bg-gradient-to-r from-[var(--mahfal-primary)]/5 to-[#6B1028]/5 rounded-lg p-4 mb-4 border border-[var(--mahfal-primary)]/10">
+                    <div className="bg-gradient-to-r from-[var(--mahfal-primary)]/5 to-[var(--mahfal-primary-hover)]/5 rounded-lg p-4 mb-4 border border-[var(--mahfal-primary)]/10">
                       <p className="text-sm text-slate-700">
                         <strong className="text-[var(--mahfal-primary)]">مثال سريع:</strong> أحمد احتاج قاعة أفراح، وجدها وحجزها ودفع العربون في <strong>3 دقائق فقط</strong> بدلاً من أيام من البحث والاتصالات
                       </p>
@@ -295,21 +295,21 @@ export default function Home() {
             </Card>
 
             {/* قوالب جاهزة */}
-            <Card className="group hover:shadow-2xl transition-all duration-300 border-2 hover:border-[#0891B2]/20 overflow-hidden">
-              <div className="h-1.5 bg-gradient-to-r from-[#0891B2] to-[#0369A1]" />
+            <Card className="group hover:shadow-2xl transition-all duration-300 border-2 hover:border-[var(--color-info)]/20 overflow-hidden">
+              <div className="h-1.5 bg-gradient-to-r from-[var(--color-info)] to-[var(--color-info-dark)]" />
               <CardContent className="p-8 space-y-6">
                 <div className="flex items-start gap-4">
-                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#0891B2]/10 to-[#0369A1]/10 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
-                    <FileText className="w-8 h-8 text-[#0891B2]" />
+                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[var(--color-info)]/10 to-[var(--color-info-dark)]/10 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+                    <FileText className="w-8 h-8 text-[var(--color-info)]" />
                   </div>
                   <div className="flex-1">
                     <h3 className="text-2xl font-bold text-slate-900 mb-3">قوالب جاهزة توفر وقتك</h3>
                     <p className="text-slate-600 leading-relaxed mb-4">
                       مكتبة ضخمة من القوالب الجاهزة لجميع أنواع الفعاليات والخدمات
                     </p>
-                    <div className="bg-gradient-to-r from-[#0891B2]/5 to-[#0369A1]/5 rounded-lg p-4 mb-4 border border-[#0891B2]/10">
+                    <div className="bg-gradient-to-r from-[var(--color-info)]/5 to-[var(--color-info-dark)]/5 rounded-lg p-4 mb-4 border border-[var(--color-info)]/10">
                       <p className="text-sm text-slate-700">
-                        <strong className="text-[#0891B2]">مثال سريع:</strong> سارة استخدمت قالب مؤتمر جاهز (قاعة + كوفي بريك + معدات) ووفرت <strong>5 ساعات تخطيط</strong> وحصلت على باقة متكاملة
+                        <strong className="text-[var(--color-info)]">مثال سريع:</strong> سارة استخدمت قالب مؤتمر جاهز (قاعة + كوفي بريك + معدات) ووفرت <strong>5 ساعات تخطيط</strong> وحصلت على باقة متكاملة
                       </p>
                     </div>
                     <div className="space-y-3">
@@ -332,31 +332,31 @@ export default function Home() {
             </Card>
 
             {/* تذكير ذكي */}
-            <Card className="group hover:shadow-2xl transition-all duration-300 border-2 hover:border-[#EC4899]/20 overflow-hidden">
-              <div className="h-1.5 bg-gradient-to-r from-[#EC4899] to-[#D946EF]" />
+            <Card className="group hover:shadow-2xl transition-all duration-300 border-2 hover:border-[var(--color-danger)]/20 overflow-hidden">
+              <div className="h-1.5 bg-gradient-to-r from-[var(--color-danger)] to-[var(--souq-accent)]" />
               <CardContent className="p-8 space-y-6">
                 <div className="flex items-start gap-4">
-                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#EC4899]/10 to-[#D946EF]/10 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
-                    <Clock className="w-8 h-8 text-[#EC4899]" />
+                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[var(--color-danger)]/10 to-[var(--souq-accent)]/10 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+                    <Clock className="w-8 h-8 text-[var(--color-danger)]" />
                   </div>
                   <div className="flex-1">
                     <h3 className="text-2xl font-bold text-slate-900 mb-3">تذكير ذكي لا ينسى</h3>
                     <p className="text-slate-600 leading-relaxed mb-4">
                       نظام تذكير متقدم يضمن عدم تفويت أي موعد أو مهمة مهمة
                     </p>
-                    <div className="bg-gradient-to-r from-[#EC4899]/5 to-[#D946EF]/5 rounded-lg p-4 mb-4 border border-[#EC4899]/10">
+                    <div className="bg-gradient-to-r from-[var(--color-danger)]/5 to-[var(--souq-accent)]/5 rounded-lg p-4 mb-4 border border-[var(--color-danger)]/10">
                       <p className="text-sm text-slate-700">
-                        <strong className="text-[#EC4899]">مثال سريع:</strong> محمد تلقى تذكير قبل موعد القسط بـ <strong>3 أيام</strong> عبر إشعار + إيميل + SMS، فدفع في الوقت وتجنب أي غرامات
+                        <strong className="text-[var(--color-danger)]">مثال سريع:</strong> محمد تلقى تذكير قبل موعد القسط بـ <strong>3 أيام</strong> عبر إشعار + إيميل + SMS، فدفع في الوقت وتجنب أي غرامات
                       </p>
                     </div>
                     
                     {/* Mockup: شكل التنبيه + الموقت + رسالة المورد */}
                     <div className="space-y-4 mb-4">
                       {/* تنبيه العميل */}
-                      <div className="relative rounded-xl overflow-hidden border-2 border-[#EC4899]/20 shadow-lg">
+                      <div className="relative rounded-xl overflow-hidden border-2 border-[var(--color-danger)]/20 shadow-lg">
                         <div className="bg-gradient-to-br from-slate-50 to-white p-5">
                           <div className="flex items-start gap-3">
-                            <div className="w-12 h-12 rounded-full bg-[#EC4899] flex items-center justify-center flex-shrink-0">
+                            <div className="w-12 h-12 rounded-full bg-[var(--color-danger)] flex items-center justify-center flex-shrink-0">
                               <Clock className="w-6 h-6 text-white" />
                             </div>
                             <div className="flex-1">
@@ -373,7 +373,7 @@ export default function Home() {
                             </div>
                           </div>
                         </div>
-                        <div className="absolute top-2 left-2 bg-[#EC4899] text-white text-[9px] px-2 py-1 rounded-full font-semibold">
+                        <div className="absolute top-2 left-2 bg-[var(--color-danger)] text-white text-[9px] px-2 py-1 rounded-full font-semibold">
                           تنبيه للعميل
                         </div>
                       </div>
@@ -490,7 +490,7 @@ export default function Home() {
           {/* CTA */}
           <div className="text-center mt-12">
             <Link href="/portal-selector">
-              <Button size="lg" className="bg-gradient-to-r from-[var(--mahfal-primary)] to-[#6B1028] hover:from-[#6B1028] hover:to-[var(--mahfal-primary)] text-lg px-8 py-6 shadow-xl">
+              <Button size="lg" className="bg-gradient-to-r from-[var(--mahfal-primary)] to-[var(--mahfal-primary-hover)] hover:from-[var(--mahfal-primary-hover)] hover:to-[var(--mahfal-primary)] text-lg px-8 py-6 shadow-xl">
                 <Sparkles className="w-5 h-5 ml-2" />
                 جرّب الآن مجاناً
                 <ArrowRight className="w-5 h-5 mr-2" />
@@ -519,9 +519,9 @@ export default function Home() {
             {/* Marketplace Portal */}
             <Link href="/souq">
               <Card className="group hover:shadow-2xl transition-all duration-300 hover:-translate-y-3 border-2 hover:border-[var(--mahfal-primary)]/30 cursor-pointer overflow-hidden">
-                <div className="h-2 bg-gradient-to-r from-[var(--mahfal-primary)] via-[#6B1028] to-[var(--mahfal-primary)]" />
+                <div className="h-2 bg-gradient-to-r from-[var(--mahfal-primary)] via-[var(--mahfal-primary-hover)] to-[var(--mahfal-primary)]" />
                 <CardContent className="p-8 space-y-6">
-                  <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-[var(--mahfal-primary)]/10 to-[#6B1028]/10 flex items-center justify-center group-hover:scale-110 transition-transform">
+                  <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-[var(--mahfal-primary)]/10 to-[var(--mahfal-primary-hover)]/10 flex items-center justify-center group-hover:scale-110 transition-transform">
                     <Store className="w-10 h-10 text-[var(--mahfal-primary)]" />
                   </div>
                   <div>
@@ -541,7 +541,7 @@ export default function Home() {
                       </div>
                     ))}
                   </div>
-                  <Button className="w-full bg-gradient-to-r from-[var(--mahfal-primary)] to-[#6B1028] hover:from-[#6B1028] hover:to-[var(--mahfal-primary)] group-hover:shadow-lg">
+                  <Button className="w-full bg-gradient-to-r from-[var(--mahfal-primary)] to-[var(--mahfal-primary-hover)] hover:from-[var(--mahfal-primary-hover)] hover:to-[var(--mahfal-primary)] group-hover:shadow-lg">
                     ابدأ التصفح
                     <ArrowRight className="w-4 h-4 mr-2" />
                   </Button>
@@ -551,11 +551,11 @@ export default function Home() {
 
             {/* Client Portal */}
             <Link href="/client">
-              <Card className="group hover:shadow-2xl transition-all duration-300 hover:-translate-y-3 border-2 hover:border-[#0891B2]/30 cursor-pointer overflow-hidden">
-                <div className="h-2 bg-gradient-to-r from-[#0891B2] via-[#0369A1] to-[#075985]" />
+              <Card className="group hover:shadow-2xl transition-all duration-300 hover:-translate-y-3 border-2 hover:border-[var(--color-info)]/30 cursor-pointer overflow-hidden">
+                <div className="h-2 bg-gradient-to-r from-[var(--color-info)] via-[var(--color-info-dark)] to-[#075985]" />
                 <CardContent className="p-8 space-y-6">
-                  <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-[#0891B2]/10 to-[#0369A1]/10 flex items-center justify-center group-hover:scale-110 transition-transform">
-                    <Calendar className="w-10 h-10 text-[#0891B2]" />
+                  <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-[var(--color-info)]/10 to-[var(--color-info-dark)]/10 flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <Calendar className="w-10 h-10 text-[var(--color-info)]" />
                   </div>
                   <div>
                     <h3 className="text-2xl font-bold text-slate-900 mb-2">بوابة محفل</h3>
@@ -569,12 +569,12 @@ export default function Home() {
                       "رسائل مباشرة"
                     ].map((item, idx) => (
                       <div key={idx} className="flex items-center gap-2 text-sm text-slate-600">
-                        <CheckCircle className="w-4 h-4 text-[#0891B2]" />
+                        <CheckCircle className="w-4 h-4 text-[var(--color-info)]" />
                         <span>{item}</span>
                       </div>
                     ))}
                   </div>
-                  <Button className="w-full bg-gradient-to-r from-[#0891B2] to-[#0369A1] hover:from-[#0369A1] hover:to-[#075985] group-hover:shadow-lg">
+                  <Button className="w-full bg-gradient-to-r from-[var(--color-info)] to-[var(--color-info-dark)] hover:from-[var(--color-info-dark)] hover:to-[#075985] group-hover:shadow-lg">
                     ابدأ الآن
                     <ArrowRight className="w-4 h-4 mr-2" />
                   </Button>
@@ -584,11 +584,11 @@ export default function Home() {
 
             {/* Vendor Portal */}
             <Link href="/nasaq">
-              <Card className="group hover:shadow-2xl transition-all duration-300 hover:-translate-y-3 border-2 hover:border-[#EC4899]/30 cursor-pointer overflow-hidden">
-                <div className="h-2 bg-gradient-to-r from-[#EC4899] via-[#D946EF] to-[var(--souq-primary-light)]" />
+              <Card className="group hover:shadow-2xl transition-all duration-300 hover:-translate-y-3 border-2 hover:border-[var(--color-danger)]/30 cursor-pointer overflow-hidden">
+                <div className="h-2 bg-gradient-to-r from-[var(--color-danger)] via-[var(--souq-accent)] to-[var(--souq-primary-light)]" />
                 <CardContent className="p-8 space-y-6">
-                  <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-[#EC4899]/10 to-[#D946EF]/10 flex items-center justify-center group-hover:scale-110 transition-transform">
-                    <BarChart3 className="w-10 h-10 text-[#EC4899]" />
+                  <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-[var(--color-danger)]/10 to-[var(--souq-accent)]/10 flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <BarChart3 className="w-10 h-10 text-[var(--color-danger)]" />
                   </div>
                   <div>
                     <h3 className="text-2xl font-bold text-slate-900 mb-2">بوابة نسق</h3>
@@ -602,12 +602,12 @@ export default function Home() {
                       "إدارة الخدمات"
                     ].map((item, idx) => (
                       <div key={idx} className="flex items-center gap-2 text-sm text-slate-600">
-                        <CheckCircle className="w-4 h-4 text-[#EC4899]" />
+                        <CheckCircle className="w-4 h-4 text-[var(--color-danger)]" />
                         <span>{item}</span>
                       </div>
                     ))}
                   </div>
-                  <Button className="w-full bg-gradient-to-r from-[#EC4899] to-[#D946EF] hover:from-[#D946EF] hover:to-[var(--souq-primary-light)] group-hover:shadow-lg">
+                  <Button className="w-full bg-gradient-to-r from-[var(--color-danger)] to-[var(--souq-accent)] hover:from-[var(--souq-accent)] hover:to-[var(--souq-primary-light)] group-hover:shadow-lg">
                     للأعمال
                     <ArrowRight className="w-4 h-4 mr-2" />
                   </Button>
@@ -619,7 +619,7 @@ export default function Home() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 bg-gradient-to-r from-[var(--mahfal-primary)] via-[#6B1028] to-[var(--mahfal-primary)] text-white relative overflow-hidden">
+      <section className="py-20 bg-gradient-to-r from-[var(--mahfal-primary)] via-[var(--mahfal-primary-hover)] to-[var(--mahfal-primary)] text-white relative overflow-hidden">
         <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSI+PHBhdGggZD0iTTM2IDE0YzMuMzEgMCA2LTIuNjkgNi02cy0yLjY5LTYtNi02LTYgMi42OS02IDYgMi42OSA2IDYgNnoiLz48L2c+PC9nPjwvc3ZnPg==')] opacity-30" />
         
         <div className="container mx-auto px-4 relative z-10">
@@ -652,7 +652,7 @@ export default function Home() {
           <div className="grid md:grid-cols-4 gap-8">
             <div className="space-y-4">
               <div className="flex items-center gap-2">
-                <div className="w-10 h-10 bg-gradient-to-br from-[var(--mahfal-primary)] to-[#6B1028] rounded-lg flex items-center justify-center">
+                <div className="w-10 h-10 bg-gradient-to-br from-[var(--mahfal-primary)] to-[var(--mahfal-primary-hover)] rounded-lg flex items-center justify-center">
                   <Sparkles className="w-6 h-6 text-white" />
                 </div>
                 <span className="text-2xl font-bold">محفل</span>

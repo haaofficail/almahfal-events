@@ -1,8 +1,8 @@
 /**
  * Mahfal Theme - محفل (عنابي/أحمر غامق)
  * مرجعية: PortalHeader.tsx (PORTAL_CONFIG) - الدستور الأعلى
- * Primary: #7e001c (عنابي/أحمر غامق)
- * Hover: #5a0014 (أغمق)
+ * Primary: var(--mahfal-primary) (عنابي/أحمر غامق)
+ * Hover: var(--mahfal-primary-dark) (أغمق)
  */
 
 import { colorTokens } from '../tokens/colors';
@@ -57,10 +57,10 @@ export const mahfalTheme = {
   
   // Gradients (مبتكرة حسب DESIGN_SYSTEM.md)
   gradients: {
-    primary: 'linear-gradient(135deg, #7e001c, #5a0014)',
-    secondary: 'linear-gradient(135deg, #7e001c, #5a0014)',
-    accent: 'radial-gradient(circle, #7e001c, #5a0014)',
-    hero: 'linear-gradient(135deg, #7e001c 0%, #5a0014 50%, #7e001c 100%)',
+    primary: 'linear-gradient(135deg, var(--mahfal-primary), var(--mahfal-primary-dark))',
+    secondary: 'linear-gradient(135deg, var(--mahfal-primary), var(--mahfal-primary-dark))',
+    accent: 'radial-gradient(circle, var(--mahfal-primary), var(--mahfal-primary-dark))',
+    hero: 'linear-gradient(135deg, var(--mahfal-primary) 0%, var(--mahfal-primary-dark) 50%, var(--mahfal-primary) 100%)',
   },
   
   // CSS Variables mapping

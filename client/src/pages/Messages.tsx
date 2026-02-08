@@ -340,7 +340,7 @@ export default function Messages() {
                     <Button 
                       onClick={handleSendMessage}
                       disabled={!messageInput.trim() || sendMessageMutation.isPending}
-                      className="bg-[var(--mahfal-primary)] hover:bg-[#6B102B]"
+                      className="bg-[var(--mahfal-primary)] hover:bg-[var(--mahfal-primary-hover)]"
                     >
                       {sendMessageMutation.isPending ? (
                         <Loader2 className="w-4 h-4 animate-spin" />

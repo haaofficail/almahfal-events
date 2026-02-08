@@ -13,47 +13,47 @@ export const marketplaceTheme = {
   colors: {
     // الألوان الأساسية (Gradients حيوية)
     primary: {
-      gradient: "linear-gradient(135deg, #F59E0B 0%, #FBBF24 100%)",
-      solid: "#F59E0B",
-      light: "#FBBF24",
-      dark: "#D97706",
+      gradient: "linear-gradient(135deg, var(--color-warning) 0%, var(--color-warning-alt) 100%)",
+      solid: "var(--color-warning)",
+      light: "var(--color-warning-alt)",
+      dark: "var(--color-warning-dark)",
       rgb: "245, 158, 11",
     },
     
     secondary: {
-      gradient: "linear-gradient(90deg, #EF4444 0%, #F87171 100%)",
-      solid: "#EF4444",
-      light: "#F87171",
-      dark: "#DC2626",
+      gradient: "linear-gradient(90deg, var(--color-danger) 0%, var(--color-danger-alt) 100%)",
+      solid: "var(--color-danger)",
+      light: "var(--color-danger-alt)",
+      dark: "var(--color-danger)",
       rgb: "239, 68, 68",
     },
     
     accent: {
-      gradient: "radial-gradient(circle, #8B5CF6 0%, #A78BFA 100%)",
-      solid: "#8B5CF6",
-      light: "#A78BFA",
+      gradient: "radial-gradient(circle, var(--color-accent) 0%, var(--souq-accent-light) 100%)",
+      solid: "var(--color-accent)",
+      light: "var(--souq-accent-light)",
       dark: "#7C3AED",
       rgb: "139, 92, 246",
     },
     
     // الخلفيات (نظيفة ومريحة)
     background: {
-      primary: "#FFFFFF",
+      primary: "white",
       secondary: "#FFFBF5",      // برتقالي فاتح جداً
       tertiary: "#FFF7ED",       // برتقالي فاتح
-      elevated: "#FFFFFF",
+      elevated: "white",
       overlay: "rgba(245, 158, 11, 0.1)",
-      gradientSubtle: "linear-gradient(180deg, #FFFFFF 0%, #FFFBF5 100%)",
+      gradientSubtle: "linear-gradient(180deg, white 0%, #FFFBF5 100%)",
     },
     
     // النصوص (واضحة ومقروءة)
     text: {
-      primary: "#1F2937",
-      secondary: "#6B7280",
-      tertiary: "#9CA3AF",
-      inverse: "#FFFFFF",
-      muted: "#D1D5DB",
-      accent: "#F59E0B",        // للتأكيد
+      primary: "var(--color-text-primary)",
+      secondary: "var(--color-text-secondary)",
+      tertiary: "var(--color-text-muted)",
+      inverse: "white",
+      muted: "var(--color-border)",
+      accent: "var(--color-warning)",        // للتأكيد
     },
     
     // الحدود (رقيقة وأنيقة)
@@ -66,31 +66,31 @@ export const marketplaceTheme = {
     
     // الحالات (ملونة وواضحة)
     success: {
-      solid: "#10B981",
-      light: "#D1FAE5",
-      dark: "#059669",
-      gradient: "linear-gradient(135deg, #D1FAE5 0%, #A7F3D0 100%)",
+      solid: "var(--color-success)",
+      light: "var(--color-success-light)",
+      dark: "var(--color-success-dark)",
+      gradient: "linear-gradient(135deg, var(--color-success-light) 0%, #A7F3D0 100%)",
     },
     
     error: {
-      solid: "#EF4444",
-      light: "#FEE2E2",
-      dark: "#DC2626",
-      gradient: "linear-gradient(135deg, #FEE2E2 0%, #FECACA 100%)",
+      solid: "var(--color-danger)",
+      light: "var(--color-danger-light)",
+      dark: "var(--color-danger)",
+      gradient: "linear-gradient(135deg, var(--color-danger-light) 0%, var(--color-danger-light) 100%)",
     },
     
     warning: {
-      solid: "#F59E0B",
-      light: "#FEF3C7",
-      dark: "#D97706",
-      gradient: "linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%)",
+      solid: "var(--color-warning)",
+      light: "var(--color-warning-light)",
+      dark: "var(--color-warning-dark)",
+      gradient: "linear-gradient(135deg, var(--color-warning-light) 0%, var(--color-warning-light) 100%)",
     },
     
     info: {
-      solid: "#3B82F6",
-      light: "#DBEAFE",
+      solid: "var(--color-primary)",
+      light: "var(--color-info-light)",
       dark: "#2563EB",
-      gradient: "linear-gradient(135deg, #DBEAFE 0%, #BFDBFE 100%)",
+      gradient: "linear-gradient(135deg, var(--color-info-light) 0%, #BFDBFE 100%)",
     },
   },
   
@@ -238,14 +238,14 @@ export const marketplaceTheme = {
   // 📦 البطاقات
   cards: {
     flat: {
-      background: "#FFFFFF",
+      background: "white",
       border: "1px solid rgba(245, 158, 11, 0.12)",
       shadow: "none",
       hoverShadow: "0 2px 4px rgba(245,158,11,0.06), 0 1px 2px rgba(245,158,11,0.03)",
     },
     
     elevated: {
-      background: "#FFFFFF",
+      background: "white",
       border: "none",
       shadow: "0 4px 8px rgba(245,158,11,0.08), 0 2px 4px rgba(245,158,11,0.04)",
       hoverShadow: "0 8px 16px rgba(245,158,11,0.10), 0 4px 8px rgba(245,158,11,0.05)",
@@ -254,13 +254,13 @@ export const marketplaceTheme = {
     
     outlined: {
       background: "transparent",
-      border: "2px solid #F59E0B",
+      border: "2px solid var(--color-warning)",
       shadow: "none",
       hoverBackground: "rgba(245, 158, 11, 0.05)",
     },
     
     gradient: {
-      background: "linear-gradient(135deg, #F59E0B 0%, #FBBF24 100%)",
+      background: "linear-gradient(135deg, var(--color-warning) 0%, var(--color-warning-alt) 100%)",
       border: "none",
       shadow: "0 8px 24px rgba(245, 158, 11, 0.20)",
       hoverBrightness: "1.1",
@@ -302,8 +302,8 @@ export const marketplaceTheme = {
     
     variants: {
       primary: {
-        background: "linear-gradient(135deg, #F59E0B 0%, #FBBF24 100%)",
-        color: "#FFFFFF",
+        background: "linear-gradient(135deg, var(--color-warning) 0%, var(--color-warning-alt) 100%)",
+        color: "white",
         border: "none",
         shadow: "0 4px 8px rgba(245,158,11,0.08), 0 2px 4px rgba(245,158,11,0.04)",
         hoverShadow: "0 8px 24px rgba(245, 158, 11, 0.20)",
@@ -313,25 +313,25 @@ export const marketplaceTheme = {
       
       secondary: {
         background: "transparent",
-        color: "#F59E0B",
-        border: "2px solid #F59E0B",
+        color: "var(--color-warning)",
+        border: "2px solid var(--color-warning)",
         shadow: "none",
         hoverBackground: "rgba(245, 158, 11, 0.1)",
-        hoverBorderColor: "#D97706",
+        hoverBorderColor: "var(--color-warning-dark)",
       },
       
       ghost: {
         background: "transparent",
-        color: "#6B7280",
+        color: "var(--color-text-secondary)",
         border: "none",
         shadow: "none",
         hoverBackground: "rgba(245, 158, 11, 0.08)",
-        hoverColor: "#F59E0B",
+        hoverColor: "var(--color-warning)",
       },
       
       danger: {
-        background: "linear-gradient(135deg, #EF4444 0%, #F87171 100%)",
-        color: "#FFFFFF",
+        background: "linear-gradient(135deg, var(--color-danger) 0%, var(--color-danger-alt) 100%)",
+        color: "white",
         border: "none",
         shadow: "0 8px 24px rgba(239, 68, 68, 0.15)",
         hoverBrightness: "1.1",
@@ -354,7 +354,7 @@ export const marketplaceTheme = {
       header: {
         background: "linear-gradient(180deg, rgba(245, 158, 11, 0.08) 0%, rgba(245, 158, 11, 0.04) 100%)",
         fontWeight: 600,
-        color: "#F59E0B",
+        color: "var(--color-warning)",
       },
       
       rowHover: {
@@ -379,14 +379,14 @@ export const marketplaceTheme = {
     header: {
       height: "4rem",              // 64px
       heightMobile: "3.5rem",      // 56px
-      background: "linear-gradient(180deg, #FFFFFF 0%, #FFFBF5 100%)",
+      background: "linear-gradient(180deg, white 0%, #FFFBF5 100%)",
       shadow: "0 2px 4px rgba(245,158,11,0.06), 0 1px 2px rgba(245,158,11,0.03)",
       padding: "1rem",             // 16px
     },
     
     footer: {
-      background: "linear-gradient(135deg, #F59E0B 0%, #FBBF24 100%)",
-      color: "#FFFFFF",
+      background: "linear-gradient(135deg, var(--color-warning) 0%, var(--color-warning-alt) 100%)",
+      color: "white",
       padding: "3rem 1rem",        // 48px 16px
     },
     

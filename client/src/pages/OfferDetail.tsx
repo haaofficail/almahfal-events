@@ -32,7 +32,7 @@ import { toast } from "sonner";
 const MahfalLogo = () => (
   <Link href="/">
     <div className="flex items-center gap-3 cursor-pointer">
-      <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[var(--mahfal-primary)] to-[#6B1028] flex items-center justify-center shadow-lg">
+      <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[var(--mahfal-primary)] to-[var(--mahfal-primary-hover)] flex items-center justify-center shadow-lg">
         <span className="text-white text-xl font-bold">م</span>
       </div>
       <div>
@@ -107,7 +107,7 @@ export default function OfferDetail() {
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Link href="/souq/offers">
-              <Button className="bg-[var(--mahfal-primary)] hover:bg-[#6B1028]">
+              <Button className="bg-[var(--mahfal-primary)] hover:bg-[var(--mahfal-primary-hover)]">
                 <Gift className="w-4 h-4 ml-2" />
                 تصفح العروض
               </Button>
@@ -272,7 +272,7 @@ export default function OfferDetail() {
 
           {/* الشروط والأحكام */}
           {offer.terms && (
-            <div className="p-4 bg-[#F5F5F5] rounded-xl">
+            <div className="p-4 bg-[var(--color-bg-light)] rounded-xl">
               <div className="flex items-center gap-2 mb-2">
                 <Info className="w-5 h-5 text-[#666]" />
                 <h3 className="font-medium text-foreground">شروط العرض</h3>
@@ -340,7 +340,7 @@ export default function OfferDetail() {
         <div className="sticky bottom-4 bg-white rounded-2xl p-4 shadow-lg border border-[#EEE]">
           <div className="flex gap-3">
             <Link href={`/facility/${offer.facilityId}`} className="flex-1">
-              <Button className="w-full bg-[var(--mahfal-primary)] hover:bg-[#6B1028] h-12 text-lg">
+              <Button className="w-full bg-[var(--mahfal-primary)] hover:bg-[var(--mahfal-primary-hover)] h-12 text-lg">
                 <Calendar className="w-5 h-5 ml-2" />
                 احجز الآن
               </Button>

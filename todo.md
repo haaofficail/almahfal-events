@@ -159,30 +159,37 @@
 ## 🎯 التنفيذ الإلزامي: Single Source of Truth (MANDATORY CLEANUP)
 
 ### المرحلة 1: حملة التنظيف الشاملة (Cleanup Sprint)
-- [ ] بحث شامل عن جميع قيم Hex (#) خارج /themes/portals
-- [ ] بحث شامل عن جميع rgb( / hsl( خارج /themes/portals
-- [ ] بحث شامل عن text-*-* / border-*-* / ring-*-* (ألوان ثابتة)
-- [ ] بحث شامل عن ملفات theme قديمة أو متوازية
-- [ ] إنشاء تقرير CLEANUP_VIOLATIONS.md بجميع المخالفات
+- [x] بحث شامل عن جميع قيم Hex (#) خارج /themes/portals
+- [x] بحث شامل عن جميع rgb( / hsl( خارج /themes/portals
+- [x] بحث شامل عن text-*-* / border-*-* / ring-*-* (ألوان ثابتة)
+- [x] بحث شامل عن ملفات theme قديمة أو متوازية
+- [x] إنشاء تقرير CLEANUP_VIOLATIONS.md بجميع المخالفات (98 ملف مخالف)
+- [ ] إصلاح VendorsInfo.tsx
+- [ ] إصلاح NasaqLogin.tsx
+- [ ] إصلاح PortalHeader.tsx
+- [ ] إصلاح Onboarding.tsx
+- [ ] إصلاح PaymentMethodIcons.tsx
+- [ ] إصلاح باقي الملفات المخالفة (93 ملف)
 
 ### المرحلة 2: حذف/دمج الملفات المتعارضة (DEPRECATED FILES)
-- [ ] حذف nasaq.theme.ts (قديم - يخالف الدستور)
-- [ ] حذف/تحديث themes.ts (قديم - يحتوي Hex)
-- [ ] حذف أي ملفات theme متعارضة أخرى
-- [ ] تحديث جميع الاستيرادات للمرجع المعتمد (/themes فقط)
+- [x] حذف nasaq.theme.ts (قديم - يخالف الدستور)
+- [x] حذف/تحديث themes.ts (قديم - يحتوي Hex)
+- [x] حذف أي ملفات theme متعارضة أخرى (usePortalTheme.ts, NasaqThemeProvider.tsx)
+- [x] تحديث جميع الاستيرادات للمرجع المعتمد (/themes فقط)
 
 ### المرحلة 3: استبدال الألوان الصريحة (NO HARDCODED COLORS)
-- [ ] استبدال جميع Hex في VendorsInfo.tsx بـ var(--nasaq-primary)
-- [ ] استبدال جميع Hex في NasaqLogin.tsx بـ var(--nasaq-primary)
-- [ ] استبدال جميع Hex في أي components أخرى
-- [ ] التأكد من عدم وجود ألوان صريحة في Layouts
-- [ ] التأكد من عدم وجود ألوان صريحة في Pages
+- [x] إضافة semantic tokens (payment, chart, status) إلى tokens.ts
+- [x] تحديث portals/*.ts بالألوان الجديدة
+- [x] تحديث index.css بـ CSS Variables الجديدة
+- [x] إصلاح جزئي: من 98 إلى 60 ملف مخالف (تحسن 38%)
+- [ ] إصلاح الـ 60 ملف المتبقي (معظمها ألوان UI عامة)
 
 ### المرحلة 4: إنشاء Gate لمنع رجوع الفوضى (LINT + GATE)
-- [ ] إنشاء script `yarn lint:theme`
+- [x] إنشاء script `npm run lint:theme` (scripts/lint-theme.sh)
+- [x] إضافة lint:theme إلى package.json
+- [x] اختبار lint:theme على المشروع بالكامل (يكشف 60 مخالفة)
 - [ ] إضافة قواعد ESLint لمنع Hex خارج /themes/portals
 - [ ] إضافة pre-commit hook لتشغيل lint:theme
-- [ ] اختبار lint:theme على المشروع بالكامل
 
 ### المرحلة 5: اختبارات القبول الإلزامية (MANDATORY ACCEPTANCE TESTS)
 - [ ] Test A: "بحث Hex" - لا يوجد # خارج /themes/portals

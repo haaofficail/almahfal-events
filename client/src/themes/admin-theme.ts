@@ -18,7 +18,7 @@ export const adminTheme: ThemeConfig = {
     
     // Secondary - رمادي فاتح
     secondary: '#F1F5F9', // slate-100
-    secondaryForeground: '#1A1A1A',
+    secondaryForeground: 'var(--color-bg-dark)',
     
     // Accent - أزرق فاتح
     accent: "var(--nasaq-primary-light)", // blue-400
@@ -53,6 +53,6 @@ export const adminTheme: ThemeConfig = {
   
   logo: '/admin-logo.svg',
   logoWhite: '/admin-logo-white.svg',
-  gradient: 'linear-gradient(135deg, #1E3A8A 0%, #1E40AF 50%, #3B82F6 100%)',
+  gradient: 'linear-gradient(135deg, #1E3A8A 0%, #1E40AF 50%, var(--color-primary) 100%)',
   radius: '0.5rem', // أقل استدارة للأدمن
 };

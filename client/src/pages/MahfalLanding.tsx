@@ -11,27 +11,27 @@ export default function MahfalLanding() {
         {/* Background Gradient */}
         <div 
           className="absolute inset-0 opacity-5"
-          style={{ background: 'linear-gradient(135deg, #8B1538 0%, #F59E0B 100%)' }}
+          style={{ background: 'linear-gradient(135deg, var(--mahfal-primary) 0%, var(--color-warning) 100%)' }}
         />
         
         {/* Decorative Elements */}
-        <div className="absolute top-20 right-10 w-72 h-72 rounded-full opacity-10 blur-3xl bg-[#8B1538]" />
-        <div className="absolute bottom-20 left-10 w-96 h-96 rounded-full opacity-10 blur-3xl bg-[#F59E0B]" />
+        <div className="absolute top-20 right-10 w-72 h-72 rounded-full opacity-10 blur-3xl bg-[var(--mahfal-primary)]" />
+        <div className="absolute bottom-20 left-10 w-96 h-96 rounded-full opacity-10 blur-3xl bg-[var(--color-warning)]" />
         
         <div className="container relative z-10 mx-auto max-w-7xl">
           <div className="grid gap-16 lg:grid-cols-2 items-center">
             {/* Text Content */}
             <div className="space-y-8">
-              <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#8B1538]/10 to-[#F59E0B]/10 border-2 border-[#8B1538]/20">
-                <Sparkles className="h-5 w-5 text-[#8B1538]" />
-                <span className="text-sm font-semibold text-[#8B1538]">
+              <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[var(--mahfal-primary)]/10 to-[var(--color-warning)]/10 border-2 border-[var(--mahfal-primary)]/20">
+                <Sparkles className="h-5 w-5 text-[var(--mahfal-primary)]" />
+                <span className="text-sm font-semibold text-[var(--mahfal-primary)]">
                   منصة تنظيم المناسبات الذكية
                 </span>
               </div>
               
               <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold leading-tight">
                 <span className="block text-gray-900">نظّم مناسبتك</span>
-                <span className="block bg-gradient-to-l from-[#8B1538] to-[#F59E0B] bg-clip-text text-transparent">
+                <span className="block bg-gradient-to-l from-[var(--mahfal-primary)] to-[var(--color-warning)] bg-clip-text text-transparent">
                   بكل سهولة
                 </span>
               </h1>
@@ -45,7 +45,7 @@ export default function MahfalLanding() {
                 <Link href="/mahfal/auth/login">
                   <Button 
                     size="lg" 
-                    className="text-lg px-10 py-6 shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:scale-105 bg-gradient-to-l from-[#8B1538] to-[#A01D48] text-white"
+                    className="text-lg px-10 py-6 shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:scale-105 bg-gradient-to-l from-[var(--mahfal-primary)] to-[var(--mahfal-primary)] text-white"
                   >
                     <Calendar className="ml-2 h-6 w-6" />
                     ابدأ التخطيط الآن
@@ -55,7 +55,7 @@ export default function MahfalLanding() {
                   <Button 
                     size="lg" 
                     variant="outline" 
-                    className="text-lg px-10 py-6 border-2 border-[#8B1538] text-[#8B1538] hover:bg-[#8B1538]/5 transition-all duration-300"
+                    className="text-lg px-10 py-6 border-2 border-[var(--mahfal-primary)] text-[var(--mahfal-primary)] hover:bg-[var(--mahfal-primary)]/5 transition-all duration-300"
                   >
                     كيف يعمل محفل؟
                     <ArrowRight className="mr-2 h-5 w-5" />
@@ -66,8 +66,8 @@ export default function MahfalLanding() {
               {/* Quick Stats */}
               <div className="flex flex-wrap gap-8 pt-6">
                 <div className="flex items-center gap-3">
-                  <div className="h-12 w-12 rounded-full flex items-center justify-center bg-[#8B1538]/10">
-                    <CheckCircle className="h-6 w-6 text-[#8B1538]" />
+                  <div className="h-12 w-12 rounded-full flex items-center justify-center bg-[var(--mahfal-primary)]/10">
+                    <CheckCircle className="h-6 w-6 text-[var(--mahfal-primary)]" />
                   </div>
                   <div>
                     <div className="text-sm font-semibold text-gray-900">سهل الاستخدام</div>
@@ -75,8 +75,8 @@ export default function MahfalLanding() {
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
-                  <div className="h-12 w-12 rounded-full flex items-center justify-center bg-[#F59E0B]/10">
-                    <Zap className="h-6 w-6 text-[#F59E0B]" />
+                  <div className="h-12 w-12 rounded-full flex items-center justify-center bg-[var(--color-warning)]/10">
+                    <Zap className="h-6 w-6 text-[var(--color-warning)]" />
                   </div>
                   <div>
                     <div className="text-sm font-semibold text-gray-900">ذكي ومتكامل</div>
@@ -90,13 +90,13 @@ export default function MahfalLanding() {
             <div className="relative h-[600px] hidden lg:block">
               {/* Main Card */}
               <div 
-                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-96 rounded-3xl shadow-2xl p-8 transform rotate-6 hover:rotate-0 transition-all duration-500 bg-gradient-to-br from-[#8B1538] to-[#A01D48]"
+                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-96 rounded-3xl shadow-2xl p-8 transform rotate-6 hover:rotate-0 transition-all duration-500 bg-gradient-to-br from-[var(--mahfal-primary)] to-[var(--mahfal-primary)]"
               >
                 <div className="h-full w-full rounded-2xl bg-white/95 backdrop-blur-sm p-6 flex flex-col justify-between">
                   <div>
                     <div className="flex items-center gap-3 mb-4">
-                      <div className="h-12 w-12 rounded-full bg-[#8B1538]/10 flex items-center justify-center">
-                        <Calendar className="h-6 w-6 text-[#8B1538]" />
+                      <div className="h-12 w-12 rounded-full bg-[var(--mahfal-primary)]/10 flex items-center justify-center">
+                        <Calendar className="h-6 w-6 text-[var(--mahfal-primary)]" />
                       </div>
                       <div>
                         <div className="text-sm font-bold text-gray-900">حفل زفاف</div>
@@ -125,10 +125,10 @@ export default function MahfalLanding() {
                   <div className="pt-4 border-t border-gray-200">
                     <div className="flex items-center justify-between text-sm">
                       <span className="text-gray-600">التقدم</span>
-                      <span className="font-bold text-[#8B1538]">65%</span>
+                      <span className="font-bold text-[var(--mahfal-primary)]">65%</span>
                     </div>
                     <div className="mt-2 h-2 bg-gray-200 rounded-full overflow-hidden">
-                      <div className="h-full bg-gradient-to-l from-[#8B1538] to-[#F59E0B]" style={{ width: '65%' }} />
+                      <div className="h-full bg-gradient-to-l from-[var(--mahfal-primary)] to-[var(--color-warning)]" style={{ width: '65%' }} />
                     </div>
                   </div>
                 </div>
@@ -136,7 +136,7 @@ export default function MahfalLanding() {
               
               {/* Floating Cards */}
               <div 
-                className="absolute top-10 right-10 p-5 rounded-2xl shadow-xl bg-white border-2 border-[#8B1538]/20 animate-float"
+                className="absolute top-10 right-10 p-5 rounded-2xl shadow-xl bg-white border-2 border-[var(--mahfal-primary)]/20 animate-float"
                 style={{ animationDelay: '0s' }}
               >
                 <div className="flex items-center gap-3">
@@ -151,12 +151,12 @@ export default function MahfalLanding() {
               </div>
               
               <div 
-                className="absolute bottom-10 left-10 p-5 rounded-2xl shadow-xl bg-white border-2 border-[#F59E0B]/20 animate-float"
+                className="absolute bottom-10 left-10 p-5 rounded-2xl shadow-xl bg-white border-2 border-[var(--color-warning)]/20 animate-float"
                 style={{ animationDelay: '1s' }}
               >
                 <div className="flex items-center gap-3">
-                  <div className="h-12 w-12 rounded-full flex items-center justify-center bg-[#F59E0B]/10">
-                    <Users className="h-6 w-6 text-[#F59E0B]" />
+                  <div className="h-12 w-12 rounded-full flex items-center justify-center bg-[var(--color-warning)]/10">
+                    <Users className="h-6 w-6 text-[var(--color-warning)]" />
                   </div>
                   <div>
                     <div className="text-xs text-gray-500">الضيوف</div>
@@ -167,11 +167,11 @@ export default function MahfalLanding() {
               
               {/* Cake Card */}
               <div 
-                className="absolute top-1/2 right-0 p-4 rounded-xl shadow-xl bg-white border-2 border-[#8B1538]/20 animate-float"
+                className="absolute top-1/2 right-0 p-4 rounded-xl shadow-xl bg-white border-2 border-[var(--mahfal-primary)]/20 animate-float"
                 style={{ animationDelay: '2s' }}
               >
                 <div className="flex items-center gap-2">
-                  <Gift className="h-5 w-5 text-[#8B1538]" />
+                  <Gift className="h-5 w-5 text-[var(--mahfal-primary)]" />
                   <span className="text-sm font-semibold text-gray-900">كيك فاخر</span>
                 </div>
               </div>
@@ -186,10 +186,10 @@ export default function MahfalLanding() {
               
               {/* Star Card */}
               <div 
-                className="absolute top-1/3 left-1/4 p-3 rounded-lg shadow-xl bg-white border-2 border-[#F59E0B]/20 animate-float"
+                className="absolute top-1/3 left-1/4 p-3 rounded-lg shadow-xl bg-white border-2 border-[var(--color-warning)]/20 animate-float"
                 style={{ animationDelay: '1.5s' }}
               >
-                <Star className="h-5 w-5 fill-[#F59E0B] text-[#F59E0B]" />
+                <Star className="h-5 w-5 fill-[var(--color-warning)] text-[var(--color-warning)]" />
               </div>
             </div>
           </div>
@@ -200,12 +200,12 @@ export default function MahfalLanding() {
       <section className="py-24 px-4 bg-gradient-to-b from-gray-50 to-white">
         <div className="container mx-auto max-w-7xl">
           <div className="text-center mb-16">
-            <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[#8B1538]/10 mb-6">
-              <Gift className="h-5 w-5 text-[#8B1538]" />
-              <span className="text-sm font-semibold text-[#8B1538]">ماذا تحصل؟</span>
+            <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[var(--mahfal-primary)]/10 mb-6">
+              <Gift className="h-5 w-5 text-[var(--mahfal-primary)]" />
+              <span className="text-sm font-semibold text-[var(--mahfal-primary)]">ماذا تحصل؟</span>
             </div>
             <h2 className="text-5xl font-bold mb-6 text-gray-900">
-              كيف تستفيد من <span className="text-[#8B1538]">محفل</span>؟
+              كيف تستفيد من <span className="text-[var(--mahfal-primary)]">محفل</span>؟
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
               أدوات ذكية تجعل تنظيم مناسبتك سهلاً وممتعاً
@@ -218,37 +218,37 @@ export default function MahfalLanding() {
                 icon: Calendar,
                 title: "تخطيط ذكي",
                 description: "خطط لمناسبتك بسهولة. أنشئ جدول زمني، حدد المهام، وتابع التقدم في مكان واحد.",
-                color: '#8B1538'
+                color: 'var(--mahfal-primary)'
               },
               {
                 icon: ListChecks,
                 title: "إدارة المهام",
                 description: "قائمة مهام ذكية تساعدك على تتبع كل شيء. لن تنسى أي تفصيلة مهمة.",
-                color: '#8B1538'
+                color: 'var(--mahfal-primary)'
               },
               {
                 icon: Users,
                 title: "إدارة الضيوف",
                 description: "أرسل الدعوات، تتبع الحضور، وإدارة RSVP بكل سهولة واحترافية.",
-                color: '#F59E0B'
+                color: 'var(--color-warning)'
               },
               {
                 icon: ShoppingBag,
                 title: "التسوق من سوق",
                 description: "احجز جميع خدماتك (قاعة، تصوير، كوش، حلويات) من سوق مباشرة. كل شيء يُربط تلقائياً بمناسبتك.",
-                color: '#F59E0B'
+                color: 'var(--color-warning)'
               },
               {
                 icon: TrendingUp,
                 title: "إدارة الميزانية",
                 description: "تتبع مصروفاتك، قارن الأسعار، واحصل على نصائح ذكية للتوفير.",
-                color: '#10b981'
+                color: 'var(--color-success)'
               },
               {
                 icon: Bell,
                 title: "تذكيرات ذكية",
                 description: "لن تفوتك أي مهمة. تذكيرات تلقائية لكل موعد وخطوة مهمة.",
-                color: '#10b981'
+                color: 'var(--color-success)'
               }
             ].map((feature, index) => (
               <Card 
@@ -278,12 +278,12 @@ export default function MahfalLanding() {
       <section id="how-it-works" className="py-24 px-4 bg-white">
         <div className="container mx-auto max-w-7xl">
           <div className="text-center mb-16">
-            <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[#8B1538]/10 mb-6">
-              <Target className="h-5 w-5 text-[#8B1538]" />
-              <span className="text-sm font-semibold text-[#8B1538]">رحلتك مع محفل</span>
+            <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[var(--mahfal-primary)]/10 mb-6">
+              <Target className="h-5 w-5 text-[var(--mahfal-primary)]" />
+              <span className="text-sm font-semibold text-[var(--mahfal-primary)]">رحلتك مع محفل</span>
             </div>
             <h2 className="text-5xl font-bold mb-6 text-gray-900">
-              من <span className="text-[#8B1538]">التخطيط</span> إلى <span className="text-[#F59E0B]">الاحتفال</span>
+              من <span className="text-[var(--mahfal-primary)]">التخطيط</span> إلى <span className="text-[var(--color-warning)]">الاحتفال</span>
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
               خطوات بسيطة لمناسبة مثالية
@@ -297,28 +297,28 @@ export default function MahfalLanding() {
                 icon: Lightbulb,
                 title: "التخطيط",
                 description: "ابدأ بإنشاء مناسبتك. حدد التاريخ، النوع (زفاف، عيد ميلاد، إلخ)، وعدد الضيوف.",
-                color: '#8B1538'
+                color: 'var(--mahfal-primary)'
               },
               {
                 step: "2",
                 icon: ShoppingBag,
                 title: "الحجز",
                 description: "تصفح سوق واحجز جميع الخدمات التي تحتاجها. كل حجز يُضاف تلقائياً لمناسبتك.",
-                color: '#8B1538'
+                color: 'var(--mahfal-primary)'
               },
               {
                 step: "3",
                 icon: ListChecks,
                 title: "التنظيم",
                 description: "تابع مهامك، أدر ميزانيتك، وأرسل الدعوات. محفل يذكرك بكل شيء.",
-                color: '#F59E0B'
+                color: 'var(--color-warning)'
               },
               {
                 step: "4",
                 icon: Heart,
                 title: "الاحتفال",
                 description: "استمتع بمناسبتك! كل شيء منظم ومجهز. لا قلق، لا نسيان.",
-                color: '#F59E0B'
+                color: 'var(--color-warning)'
               }
             ].map((item, index) => (
               <Card 
@@ -350,17 +350,17 @@ export default function MahfalLanding() {
       </section>
 
       {/* Integration with Souq */}
-      <section className="py-24 px-4 bg-gradient-to-br from-[#8B1538]/5 via-white to-[#F59E0B]/5">
+      <section className="py-24 px-4 bg-gradient-to-br from-[var(--mahfal-primary)]/5 via-white to-[var(--color-warning)]/5">
         <div className="container mx-auto max-w-6xl">
           <div className="text-center mb-12">
             <div 
-              className="inline-flex h-20 w-20 items-center justify-center rounded-full mb-8 shadow-2xl bg-gradient-to-br from-[#8B1538] to-[#F59E0B]"
+              className="inline-flex h-20 w-20 items-center justify-center rounded-full mb-8 shadow-2xl bg-gradient-to-br from-[var(--mahfal-primary)] to-[var(--color-warning)]"
             >
               <Zap className="h-10 w-10 text-white" />
             </div>
             
             <h2 className="text-5xl font-bold mb-6 text-gray-900">
-              التكامل مع <span className="text-[#b57edc]">سوق</span>
+              التكامل مع <span className="text-[var(--souq-primary)]">سوق</span>
             </h2>
             
             <p className="text-2xl text-gray-700 leading-relaxed mb-8 max-w-3xl mx-auto">
@@ -373,18 +373,18 @@ export default function MahfalLanding() {
             </p>
             
             <div className="grid gap-6 md:grid-cols-3 max-w-4xl mx-auto">
-              <div className="flex flex-col items-center gap-3 p-6 rounded-2xl bg-white shadow-lg border-2 border-[#b57edc]/20">
+              <div className="flex flex-col items-center gap-3 p-6 rounded-2xl bg-white shadow-lg border-2 border-[var(--souq-primary)]/20">
                 <CheckCircle className="h-8 w-8 text-green-500" />
                 <span className="font-semibold text-gray-900">ربط تلقائي</span>
                 <span className="text-sm text-gray-600 text-center">كل حجز يُضاف لمناسبتك فوراً</span>
               </div>
-              <div className="flex flex-col items-center gap-3 p-6 rounded-2xl bg-white shadow-lg border-2 border-[#b57edc]/20">
+              <div className="flex flex-col items-center gap-3 p-6 rounded-2xl bg-white shadow-lg border-2 border-[var(--souq-primary)]/20">
                 <TrendingUp className="h-8 w-8 text-blue-500" />
                 <span className="font-semibold text-gray-900">تتبع فوري</span>
                 <span className="text-sm text-gray-600 text-center">راقب حالة كل طلب لحظة بلحظة</span>
               </div>
-              <div className="flex flex-col items-center gap-3 p-6 rounded-2xl bg-white shadow-lg border-2 border-[#b57edc]/20">
-                <Award className="h-8 w-8 text-[#F59E0B]" />
+              <div className="flex flex-col items-center gap-3 p-6 rounded-2xl bg-white shadow-lg border-2 border-[var(--souq-primary)]/20">
+                <Award className="h-8 w-8 text-[var(--color-warning)]" />
                 <span className="font-semibold text-gray-900">مجاني 100%</span>
                 <span className="text-sm text-gray-600 text-center">بدون رسوم إضافية</span>
               </div>
@@ -394,7 +394,7 @@ export default function MahfalLanding() {
       </section>
 
       {/* Stats Section */}
-      <section className="py-24 px-4 bg-gradient-to-br from-[#8B1538] via-[#A01D48] to-[#8B1538] text-white">
+      <section className="py-24 px-4 bg-gradient-to-br from-[var(--mahfal-primary)] via-[var(--mahfal-primary)] to-[var(--mahfal-primary)] text-white">
         <div className="container mx-auto max-w-7xl">
           <div className="text-center mb-16">
             <h2 className="text-5xl font-bold mb-6">محفل بالأرقام</h2>
@@ -431,13 +431,13 @@ export default function MahfalLanding() {
       <section className="py-24 px-4 bg-white">
         <div className="container mx-auto max-w-5xl text-center">
           <div 
-            className="inline-flex h-20 w-20 items-center justify-center rounded-full mb-8 shadow-2xl bg-gradient-to-br from-[#8B1538] to-[#F59E0B]"
+            className="inline-flex h-20 w-20 items-center justify-center rounded-full mb-8 shadow-2xl bg-gradient-to-br from-[var(--mahfal-primary)] to-[var(--color-warning)]"
           >
             <Sparkles className="h-10 w-10 text-white" />
           </div>
           
           <h2 className="text-5xl md:text-6xl font-bold mb-6 text-gray-900">
-            ابدأ تنظيم مناسبتك <span className="text-[#8B1538]">اليوم</span>
+            ابدأ تنظيم مناسبتك <span className="text-[var(--mahfal-primary)]">اليوم</span>
           </h2>
           
           <p className="text-2xl text-gray-600 mb-12 max-w-3xl mx-auto leading-relaxed">
@@ -448,7 +448,7 @@ export default function MahfalLanding() {
             <Link href="/mahfal/auth/login">
               <Button 
                 size="lg" 
-                className="text-xl px-12 py-8 shadow-2xl hover:shadow-3xl transition-all duration-300 transform hover:scale-105 bg-gradient-to-l from-[#8B1538] to-[#A01D48] text-white"
+                className="text-xl px-12 py-8 shadow-2xl hover:shadow-3xl transition-all duration-300 transform hover:scale-105 bg-gradient-to-l from-[var(--mahfal-primary)] to-[var(--mahfal-primary)] text-white"
               >
                 <Calendar className="ml-2 h-7 w-7" />
                 ابدأ التخطيط الآن
@@ -458,7 +458,7 @@ export default function MahfalLanding() {
               <Button 
                 size="lg" 
                 variant="outline" 
-                className="text-xl px-12 py-8 border-4 border-[#b57edc] text-[#b57edc] hover:bg-[#b57edc]/5 transition-all duration-300 transform hover:scale-105"
+                className="text-xl px-12 py-8 border-4 border-[var(--souq-primary)] text-[var(--souq-primary)] hover:bg-[var(--souq-primary)]/5 transition-all duration-300 transform hover:scale-105"
               >
                 <ShoppingBag className="ml-2 h-7 w-7" />
                 تصفح سوق

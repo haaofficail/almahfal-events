@@ -57,9 +57,9 @@ const CATEGORY_META: Record<string, { name: string; icon: any; desc: string }> =
 function oklchToHex(oklch: string): string {
   try {
     if (oklch.startsWith('#')) return oklch;
-    if (oklch.startsWith('rgb')) return '#000000';
+    if (oklch.startsWith('rgb')) return 'black';
     const match = oklch.match(/oklch\(([\d.]+)\s+([\d.]+)\s+([\d.]+)/);
-    if (!match) return '#000000';
+    if (!match) return 'black';
     const [, L, C, H] = match.map(Number);
     // Simplified oklch → sRGB approximation
     const hRad = (H * Math.PI) / 180;
@@ -81,7 +81,7 @@ function oklchToHex(oklch: string): string {
     };
     const toHex = (x: number) => Math.round(Math.max(0, Math.min(255, toSRGB(x) * 255))).toString(16).padStart(2, '0');
     return `#${toHex(r)}${toHex(g)}${toHex(bv)}`;
-  } catch { return '#000000'; }
+  } catch { return 'black'; }
 }
 
 function ColorInput({ value, onChange, label }: { value: string; onChange: (v: string) => void; label: string }) {

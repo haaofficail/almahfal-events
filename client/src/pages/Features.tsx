@@ -75,7 +75,7 @@ export function Features() {
 
       <main className="flex-1 container py-8">
         <div className="text-center mb-12">
-          <h1 className="text-5xl font-bold text-[#8B0000] mb-4">
+          <h1 className="text-5xl font-bold text-[var(--mahfal-primary-dark)] mb-4">
             اكتشف مميزات محفل
           </h1>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
@@ -85,7 +85,7 @@ export function Features() {
 
         <section className="mb-16">
           <div className="text-center mb-8">
-            <h2 className="text-3xl font-bold text-[#8B0000] mb-2">
+            <h2 className="text-3xl font-bold text-[var(--mahfal-primary-dark)] mb-2">
               خطط الاشتراك
             </h2>
             <p className="text-gray-600">اختر الخطة المناسبة لاحتياجاتك</p>
@@ -99,28 +99,28 @@ export function Features() {
                   key={plan.id}
                   className={`p-8 relative ${
                     plan.popular
-                      ? "border-2 border-[#8B0000] shadow-xl scale-105"
+                      ? "border-2 border-[var(--mahfal-primary-dark)] shadow-xl scale-105"
                       : ""
                   }`}
                 >
                   {plan.popular && (
-                    <Badge className="absolute top-4 left-4 bg-[#8B0000] text-white">
+                    <Badge className="absolute top-4 left-4 bg-[var(--mahfal-primary-dark)] text-white">
                       الأكثر شعبية
                     </Badge>
                   )}
 
                   <div className="text-center mb-6">
-                    <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-[#8B0000]/10 flex items-center justify-center">
-                      <Icon className="w-8 h-8 text-[#8B0000]" />
+                    <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-[var(--mahfal-primary-dark)]/10 flex items-center justify-center">
+                      <Icon className="w-8 h-8 text-[var(--mahfal-primary-dark)]" />
                     </div>
-                    <h3 className="text-2xl font-bold text-[#8B0000] mb-2">
+                    <h3 className="text-2xl font-bold text-[var(--mahfal-primary-dark)] mb-2">
                       {plan.name}
                     </h3>
                     <p className="text-gray-600 text-sm mb-4">
                       {plan.description}
                     </p>
                     <div className="flex items-baseline justify-center gap-2">
-                      <span className="text-5xl font-bold text-[#8B0000]">
+                      <span className="text-5xl font-bold text-[var(--mahfal-primary-dark)]">
                         {plan.price}
                       </span>
                       {plan.price > 0 && (
@@ -152,8 +152,8 @@ export function Features() {
                   <Button
                     className={`w-full ${
                       plan.popular
-                        ? "bg-[#8B0000] hover:bg-[#6B0000] text-white"
-                        : "bg-white border-2 border-[#8B0000] text-[#8B0000] hover:bg-[#8B0000] hover:text-white"
+                        ? "bg-[var(--mahfal-primary-dark)] hover:bg-[#6B0000] text-white"
+                        : "bg-white border-2 border-[var(--mahfal-primary-dark)] text-[var(--mahfal-primary-dark)] hover:bg-[var(--mahfal-primary-dark)] hover:text-white"
                     }`}
                   >
                     {plan.price === 0 ? "ابدأ مجاناً" : "اشترك الآن"}
@@ -164,7 +164,7 @@ export function Features() {
           </div>
         </section>
 
-        <section className="text-center py-16 bg-gradient-to-r from-[#8B0000] to-[#6B0000] rounded-2xl text-white">
+        <section className="text-center py-16 bg-gradient-to-r from-[var(--mahfal-primary-dark)] to-[#6B0000] rounded-2xl text-white">
           <Crown className="w-16 h-16 mx-auto mb-6" />
           <h2 className="text-4xl font-bold mb-4">
             جاهز لتنظيم مناسبتك القادمة؟
@@ -175,14 +175,14 @@ export function Features() {
           <div className="flex gap-4 justify-center">
             <Button
               size="lg"
-              className="bg-white text-[#8B0000] hover:bg-gray-100"
+              className="bg-white text-[var(--mahfal-primary-dark)] hover:bg-gray-100"
             >
               ابدأ مجاناً
             </Button>
             <Button
               size="lg"
               variant="outline"
-              className="border-2 border-white text-white hover:bg-white hover:text-[#8B0000]"
+              className="border-2 border-white text-white hover:bg-white hover:text-[var(--mahfal-primary-dark)]"
             >
               تواصل معنا
             </Button>

@@ -39,6 +39,30 @@ export interface ThemeTokens {
     // Links
     link: string;
     linkHover: string;
+
+    // Payment methods (semantic colors for icons)
+    paymentVisa: string;
+    paymentMastercard: string;
+    paymentMada: string;
+    paymentApplePay: string;
+    paymentStc: string;
+    paymentTabby: string;
+    paymentTamara: string;
+
+    // Charts (data visualization)
+    chartPrimary: string;
+    chartSecondary: string;
+    chartTertiary: string;
+    chartQuaternary: string;
+    chartQuinary: string;
+
+    // Status indicators
+    statusPending: string;
+    statusConfirmed: string;
+    statusInProgress: string;
+    statusCompleted: string;
+    statusCancelled: string;
+    statusRefunded: string;
   };
 
   // ═══════════════════════════════════════════════════════════
@@ -137,6 +161,30 @@ export const CSS_VAR_NAMES = {
   colorDanger: '--color-danger',
   colorLink: '--color-link',
   colorLinkHover: '--color-link-hover',
+
+  // Payment
+  paymentVisa: '--payment-visa',
+  paymentMastercard: '--payment-mastercard',
+  paymentMada: '--payment-mada',
+  paymentApplePay: '--payment-applepay',
+  paymentStc: '--payment-stc',
+  paymentTabby: '--payment-tabby',
+  paymentTamara: '--payment-tamara',
+
+  // Charts
+  chartPrimary: '--chart-primary',
+  chartSecondary: '--chart-secondary',
+  chartTertiary: '--chart-tertiary',
+  chartQuaternary: '--chart-quaternary',
+  chartQuinary: '--chart-quinary',
+
+  // Status
+  statusPending: '--status-pending',
+  statusConfirmed: '--status-confirmed',
+  statusInProgress: '--status-inprogress',
+  statusCompleted: '--status-completed',
+  statusCancelled: '--status-cancelled',
+  statusRefunded: '--status-refunded',
 
   // Borders
   borderDefault: '--border-default',

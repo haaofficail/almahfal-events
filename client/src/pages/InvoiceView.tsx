@@ -107,7 +107,7 @@ export default function InvoiceView() {
             <Receipt className="w-16 h-16 mx-auto mb-4 text-muted-foreground" />
             <p className="text-lg text-muted-foreground mb-4">يجب تسجيل الدخول لعرض الفاتورة</p>
             <a href={getLoginUrl()}>
-              <Button className="bg-[var(--mahfal-primary)] hover:bg-[#6d1029]">تسجيل الدخول</Button>
+              <Button className="bg-[var(--mahfal-primary)] hover:bg-[var(--mahfal-primary-hover)]">تسجيل الدخول</Button>
             </a>
           </CardContent>
         </Card>
@@ -320,7 +320,7 @@ export default function InvoiceView() {
                   </p>
                 </div>
                 <Link href={`/payment/${invoice.bookingId}`}>
-                  <Button className="bg-[var(--mahfal-primary)] hover:bg-[#6d1029]">
+                  <Button className="bg-[var(--mahfal-primary)] hover:bg-[var(--mahfal-primary-hover)]">
                     <CreditCard className="w-4 h-4 ml-2" />
                     ادفع الآن
                   </Button>

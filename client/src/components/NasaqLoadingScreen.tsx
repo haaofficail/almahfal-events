@@ -20,9 +20,9 @@ export function NasaqLoadingScreen() {
         
         {/* Loading dots */}
         <div className="flex gap-2">
-          <div className="w-3 h-3 rounded-full bg-[#5B9BD5] animate-bounce" style={{ animationDelay: '0ms' }}></div>
-          <div className="w-3 h-3 rounded-full bg-[#5B9BD5] animate-bounce" style={{ animationDelay: '150ms' }}></div>
-          <div className="w-3 h-3 rounded-full bg-[#5B9BD5] animate-bounce" style={{ animationDelay: '300ms' }}></div>
+          <div className="w-3 h-3 rounded-full bg-[var(--nasaq-primary)] animate-bounce" style={{ animationDelay: '0ms' }}></div>
+          <div className="w-3 h-3 rounded-full bg-[var(--nasaq-primary)] animate-bounce" style={{ animationDelay: '150ms' }}></div>
+          <div className="w-3 h-3 rounded-full bg-[var(--nasaq-primary)] animate-bounce" style={{ animationDelay: '300ms' }}></div>
         </div>
       </div>
       

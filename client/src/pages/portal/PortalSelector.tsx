@@ -31,21 +31,21 @@ export default function PortalSelector() {
 
             {/* Nav Links */}
             <div className="hidden md:flex items-center gap-6 text-sm">
-              <a href="#features" className="text-gray-700 hover:text-[#0891B2] transition-colors">المميزات</a>
-              <a href="#how-it-works" className="text-gray-700 hover:text-[#0891B2] transition-colors">كيف يعمل</a>
-              <a href="#portals" className="text-gray-700 hover:text-[#0891B2] transition-colors">البوابات</a>
-              <a href="#faq" className="text-gray-700 hover:text-[#0891B2] transition-colors">الأسئلة الشائعة</a>
+              <a href="#features" className="text-gray-700 hover:text-[var(--color-info)] transition-colors">المميزات</a>
+              <a href="#how-it-works" className="text-gray-700 hover:text-[var(--color-info)] transition-colors">كيف يعمل</a>
+              <a href="#portals" className="text-gray-700 hover:text-[var(--color-info)] transition-colors">البوابات</a>
+              <a href="#faq" className="text-gray-700 hover:text-[var(--color-info)] transition-colors">الأسئلة الشائعة</a>
             </div>
 
             {/* CTAs */}
             <div className="flex items-center gap-3">
               <Link href="/client/login">
-                <button className="px-4 py-2 text-sm font-medium text-gray-700 hover:text-[#0891B2] transition-colors border-2 border-dashed border-[#0891B2] rounded-lg hover:bg-[#0891B2]/5">
+                <button className="px-4 py-2 text-sm font-medium text-gray-700 hover:text-[var(--color-info)] transition-colors border-2 border-dashed border-[var(--color-info)] rounded-lg hover:bg-[var(--color-info)]/5">
                   تسجيل الدخول
                 </button>
               </Link>
               <Link href="/souq">
-                <button className="px-5 py-2 text-sm font-bold text-white bg-[#0891B2] hover:bg-[#0369A1] rounded-lg transition-all hover:scale-105 shadow-md">
+                <button className="px-5 py-2 text-sm font-bold text-white bg-[var(--color-info)] hover:bg-[var(--color-info-dark)] rounded-lg transition-all hover:scale-105 shadow-md">
                   ابدأ مجاناً
                 </button>
               </Link>
@@ -55,7 +55,7 @@ export default function PortalSelector() {
       </nav>
 
       {/* Hero Section - بسيط ومباشر */}
-      <section className="pt-32 pb-20 bg-gradient-to-br from-white via-gray-50 to-[#0891B2]/5">
+      <section className="pt-32 pb-20 bg-gradient-to-br from-white via-gray-50 to-[var(--color-info)]/5">
         <div className="container mx-auto px-4">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             {/* Left: Text */}
@@ -63,7 +63,7 @@ export default function PortalSelector() {
               <h1 className="text-5xl lg:text-6xl font-bold text-gray-900 mb-6 leading-tight">
                 حجوزات أكثر
                 <br />
-                <span className="text-[#0891B2]">بدون تعقيد</span>
+                <span className="text-[var(--color-info)]">بدون تعقيد</span>
               </h1>
               
               <p className="text-xl text-gray-600 mb-8 leading-relaxed max-w-2xl mx-auto lg:mx-0">
@@ -73,12 +73,12 @@ export default function PortalSelector() {
               {/* CTAs */}
               <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-8">
                 <Link href="/souq">
-                  <button className="w-full sm:w-auto px-8 py-4 text-lg font-bold text-white bg-[#0891B2] hover:bg-[#0369A1] rounded-xl transition-all hover:scale-105 shadow-lg flex items-center justify-center gap-2">
+                  <button className="w-full sm:w-auto px-8 py-4 text-lg font-bold text-white bg-[var(--color-info)] hover:bg-[var(--color-info-dark)] rounded-xl transition-all hover:scale-105 shadow-lg flex items-center justify-center gap-2">
                     <Sparkles className="w-5 h-5" />
                     جرب محفل الآن
                   </button>
                 </Link>
-                <button className="w-full sm:w-auto px-8 py-4 text-lg font-bold text-[#0891B2] bg-white hover:bg-gray-50 rounded-xl transition-all border-2 border-dashed border-[#0891B2] flex items-center justify-center gap-2">
+                <button className="w-full sm:w-auto px-8 py-4 text-lg font-bold text-[var(--color-info)] bg-white hover:bg-gray-50 rounded-xl transition-all border-2 border-dashed border-[var(--color-info)] flex items-center justify-center gap-2">
                   <Calendar className="w-5 h-5" />
                   احجز اجتماع مجاناً
                 </button>
@@ -87,11 +87,11 @@ export default function PortalSelector() {
               {/* Trust Indicators */}
               <div className="flex items-center justify-center lg:justify-start gap-6 text-sm text-gray-600">
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-5 h-5 text-[#0891B2]" />
+                  <CheckCircle2 className="w-5 h-5 text-[var(--color-info)]" />
                   <span>بدون بطاقة ائتمان</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-5 h-5 text-[#0891B2]" />
+                  <CheckCircle2 className="w-5 h-5 text-[var(--color-info)]" />
                   <span>إعداد في 3 دقائق</span>
                 </div>
               </div>
@@ -100,8 +100,8 @@ export default function PortalSelector() {
             {/* Right: Mockup */}
             <div className="relative">
               {/* Decorative Border - مستوحى من ركاز */}
-              <div className="absolute inset-0 border-4 border-dashed border-[#0891B2] rounded-3xl transform rotate-3 opacity-20" />
-              <div className="relative bg-white rounded-2xl shadow-2xl p-4 border-4 border-dashed border-[#0891B2]">
+              <div className="absolute inset-0 border-4 border-dashed border-[var(--color-info)] rounded-3xl transform rotate-3 opacity-20" />
+              <div className="relative bg-white rounded-2xl shadow-2xl p-4 border-4 border-dashed border-[var(--color-info)]">
                 <div className="aspect-[9/16] bg-gradient-to-br from-gray-50 to-gray-100 rounded-xl overflow-hidden">
                   {/* Mockup: Dashboard Preview */}
                   <div className="p-4 space-y-4">
@@ -109,7 +109,7 @@ export default function PortalSelector() {
                     <div className="flex items-center justify-between">
                       <div className="text-sm font-bold text-gray-900">الرئيسية</div>
                       <div className="flex items-center gap-2">
-                        <div className="w-8 h-8 bg-[#0891B2] rounded-full flex items-center justify-center">
+                        <div className="w-8 h-8 bg-[var(--color-info)] rounded-full flex items-center justify-center">
                           <Bell className="w-4 h-4 text-white" />
                         </div>
                       </div>
@@ -119,7 +119,7 @@ export default function PortalSelector() {
                     <div className="grid grid-cols-3 gap-2">
                       <div className="bg-white rounded-lg p-3 shadow-sm">
                         <div className="text-xs text-gray-600">الحجوزات</div>
-                        <div className="text-lg font-bold text-[#0891B2]">23</div>
+                        <div className="text-lg font-bold text-[var(--color-info)]">23</div>
                       </div>
                       <div className="bg-white rounded-lg p-3 shadow-sm">
                         <div className="text-xs text-gray-600">المدفوعات</div>
@@ -132,7 +132,7 @@ export default function PortalSelector() {
                     </div>
 
                     {/* Booking Card */}
-                    <div className="bg-gradient-to-br from-[#0891B2] to-[#0369A1] rounded-xl p-4 text-white">
+                    <div className="bg-gradient-to-br from-[var(--color-info)] to-[var(--color-info-dark)] rounded-xl p-4 text-white">
                       <div className="text-xs opacity-80 mb-1">الحجز القادم</div>
                       <div className="font-bold mb-2">حفل زفاف - قاعة الماسة</div>
                       <div className="flex items-center gap-2 text-sm">
@@ -148,11 +148,11 @@ export default function PortalSelector() {
                     {/* Quick Actions */}
                     <div className="grid grid-cols-2 gap-2">
                       <button className="bg-white rounded-lg p-3 shadow-sm flex items-center gap-2 text-sm font-medium text-gray-700">
-                        <CreditCard className="w-4 h-4 text-[#0891B2]" />
+                        <CreditCard className="w-4 h-4 text-[var(--color-info)]" />
                         مدفوعاتي
                       </button>
                       <button className="bg-white rounded-lg p-3 shadow-sm flex items-center gap-2 text-sm font-medium text-gray-700">
-                        <MessageSquare className="w-4 h-4 text-[#0891B2]" />
+                        <MessageSquare className="w-4 h-4 text-[var(--color-info)]" />
                         الرسائل
                       </button>
                     </div>
@@ -169,15 +169,15 @@ export default function PortalSelector() {
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
             <div>
-              <div className="text-5xl font-bold text-[#0891B2] mb-2">10K+</div>
+              <div className="text-5xl font-bold text-[var(--color-info)] mb-2">10K+</div>
               <div className="text-gray-600">مستخدم نشط</div>
             </div>
             <div>
-              <div className="text-5xl font-bold text-[#0891B2] mb-2">500+</div>
+              <div className="text-5xl font-bold text-[var(--color-info)] mb-2">500+</div>
               <div className="text-gray-600">مقدم خدمة معتمد</div>
             </div>
             <div>
-              <div className="text-5xl font-bold text-[#0891B2] mb-2">98%</div>
+              <div className="text-5xl font-bold text-[var(--color-info)] mb-2">98%</div>
               <div className="text-gray-600">رضا العملاء</div>
             </div>
           </div>
@@ -249,7 +249,7 @@ export default function PortalSelector() {
             </div>
 
             {/* After */}
-            <div className="bg-gradient-to-br from-[#0891B2] to-[#0369A1] rounded-2xl p-8 text-white border-4 border-dashed border-[#0891B2] shadow-xl">
+            <div className="bg-gradient-to-br from-[var(--color-info)] to-[var(--color-info-dark)] rounded-2xl p-8 text-white border-4 border-dashed border-[var(--color-info)] shadow-xl">
               <div className="text-center mb-6">
                 <div className="inline-flex items-center gap-2 px-4 py-2 bg-white/20 backdrop-blur-sm rounded-full font-bold text-sm">
                   <CheckCircle2 className="w-4 h-4" />
@@ -316,10 +316,10 @@ export default function PortalSelector() {
 
           <div className="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
             {/* 1. إنجاز المهام بسرعة */}
-            <div className="bg-white rounded-2xl p-8 border-4 border-dashed border-[#0891B2] hover:shadow-xl transition-shadow">
+            <div className="bg-white rounded-2xl p-8 border-4 border-dashed border-[var(--color-info)] hover:shadow-xl transition-shadow">
               <div className="flex items-start gap-4 mb-6">
-                <div className="bg-[#0891B2]/10 p-4 rounded-xl">
-                  <Zap className="w-8 h-8 text-[#0891B2]" />
+                <div className="bg-[var(--color-info)]/10 p-4 rounded-xl">
+                  <Zap className="w-8 h-8 text-[var(--color-info)]" />
                 </div>
                 <div>
                   <h3 className="text-2xl font-bold text-gray-900 mb-2">إنجاز المهام بسرعة</h3>
@@ -337,7 +337,7 @@ export default function PortalSelector() {
                 {/* Notification Card */}
                 <div className="bg-white rounded-lg p-4 shadow-md mb-3">
                   <div className="flex items-start gap-3">
-                    <div className="bg-[#0891B2] p-2 rounded-lg">
+                    <div className="bg-[var(--color-info)] p-2 rounded-lg">
                       <Bell className="w-5 h-5 text-white" />
                     </div>
                     <div className="flex-1">
@@ -566,9 +566,9 @@ export default function PortalSelector() {
 
             {/* Portal 2: محفل (العميل) */}
             <Link href="/client">
-              <div className="group bg-white rounded-2xl overflow-hidden border-4 border-dashed border-[#0891B2] hover:shadow-2xl transition-all hover:-translate-y-2">
+              <div className="group bg-white rounded-2xl overflow-hidden border-4 border-dashed border-[var(--color-info)] hover:shadow-2xl transition-all hover:-translate-y-2">
                 {/* Header */}
-                <div className="bg-gradient-to-br from-[#0891B2] to-[#0369A1] p-8 text-white text-center">
+                <div className="bg-gradient-to-br from-[var(--color-info)] to-[var(--color-info-dark)] p-8 text-white text-center">
                   <div className="inline-flex items-center justify-center w-16 h-16 bg-white/20 backdrop-blur-sm rounded-2xl mb-4">
                     <Building2 className="w-8 h-8" />
                   </div>
@@ -580,24 +580,24 @@ export default function PortalSelector() {
                 <div className="p-6">
                   <div className="space-y-3 mb-6">
                     <div className="flex items-center gap-3 text-sm">
-                      <CheckCircle2 className="w-5 h-5 text-[#0891B2] flex-shrink-0" />
+                      <CheckCircle2 className="w-5 h-5 text-[var(--color-info)] flex-shrink-0" />
                       <span className="text-gray-700">حجوزاتي ومواعيدي</span>
                     </div>
                     <div className="flex items-center gap-3 text-sm">
-                      <CheckCircle2 className="w-5 h-5 text-[#0891B2] flex-shrink-0" />
+                      <CheckCircle2 className="w-5 h-5 text-[var(--color-info)] flex-shrink-0" />
                       <span className="text-gray-700">تتبع المدفوعات</span>
                     </div>
                     <div className="flex items-center gap-3 text-sm">
-                      <CheckCircle2 className="w-5 h-5 text-[#0891B2] flex-shrink-0" />
+                      <CheckCircle2 className="w-5 h-5 text-[var(--color-info)] flex-shrink-0" />
                       <span className="text-gray-700">تقويم تفاعلي</span>
                     </div>
                     <div className="flex items-center gap-3 text-sm">
-                      <CheckCircle2 className="w-5 h-5 text-[#0891B2] flex-shrink-0" />
+                      <CheckCircle2 className="w-5 h-5 text-[var(--color-info)] flex-shrink-0" />
                       <span className="text-gray-700">رسائل مباشرة</span>
                     </div>
                   </div>
 
-                  <button className="w-full bg-gradient-to-r from-[#0891B2] to-[#0369A1] text-white font-bold py-3 rounded-xl hover:scale-105 transition-transform">
+                  <button className="w-full bg-gradient-to-r from-[var(--color-info)] to-[var(--color-info-dark)] text-white font-bold py-3 rounded-xl hover:scale-105 transition-transform">
                     ادخل لحسابك
                   </button>
                 </div>
@@ -608,7 +608,7 @@ export default function PortalSelector() {
             <Link href="/nasaq">
               <div className="group bg-white rounded-2xl overflow-hidden border-4 border-dashed border-[var(--souq-primary-light)] hover:shadow-2xl transition-all hover:-translate-y-2">
                 {/* Header */}
-                <div className="bg-gradient-to-br from-[#EC4899] via-[#D946EF] to-[var(--souq-primary-light)] p-8 text-white text-center">
+                <div className="bg-gradient-to-br from-[var(--color-danger)] via-[var(--souq-accent)] to-[var(--souq-primary-light)] p-8 text-white text-center">
                   <div className="inline-flex items-center justify-center w-16 h-16 bg-white/20 backdrop-blur-sm rounded-2xl mb-4">
                     <Store className="w-8 h-8" />
                   </div>
@@ -642,7 +642,7 @@ export default function PortalSelector() {
                     </div>
                   </div>
 
-                  <button className="w-full bg-gradient-to-r from-[#EC4899] via-[#D946EF] to-[var(--souq-primary-light)] text-white font-bold py-3 rounded-xl hover:scale-105 transition-transform">
+                  <button className="w-full bg-gradient-to-r from-[var(--color-danger)] via-[var(--souq-accent)] to-[var(--souq-primary-light)] text-white font-bold py-3 rounded-xl hover:scale-105 transition-transform">
                     ابدأ الإدارة
                   </button>
                 </div>
@@ -663,7 +663,7 @@ export default function PortalSelector() {
             <details className="group bg-gray-50 rounded-xl p-6 hover:bg-gray-100 transition-colors">
               <summary className="font-bold text-gray-900 cursor-pointer list-none flex items-center justify-between">
                 <span>هل أحتاج بطاقة ائتمان للتجربة؟</span>
-                <span className="text-[#0891B2] group-open:rotate-180 transition-transform">▼</span>
+                <span className="text-[var(--color-info)] group-open:rotate-180 transition-transform">▼</span>
               </summary>
               <p className="mt-4 text-gray-600">لا، التجربة مجانية بالكامل بدون الحاجة لبطاقة ائتمان.</p>
             </details>
@@ -671,7 +671,7 @@ export default function PortalSelector() {
             <details className="group bg-gray-50 rounded-xl p-6 hover:bg-gray-100 transition-colors">
               <summary className="font-bold text-gray-900 cursor-pointer list-none flex items-center justify-between">
                 <span>كم يستغرق إعداد الموقع؟</span>
-                <span className="text-[#0891B2] group-open:rotate-180 transition-transform">▼</span>
+                <span className="text-[var(--color-info)] group-open:rotate-180 transition-transform">▼</span>
               </summary>
               <p className="mt-4 text-gray-600">3 دقائق فقط! النظام يساعدك خطوة بخطوة.</p>
             </details>
@@ -679,7 +679,7 @@ export default function PortalSelector() {
             <details className="group bg-gray-50 rounded-xl p-6 hover:bg-gray-100 transition-colors">
               <summary className="font-bold text-gray-900 cursor-pointer list-none flex items-center justify-between">
                 <span>هل يدعم النظام الدفع بالأقساط؟</span>
-                <span className="text-[#0891B2] group-open:rotate-180 transition-transform">▼</span>
+                <span className="text-[var(--color-info)] group-open:rotate-180 transition-transform">▼</span>
               </summary>
               <p className="mt-4 text-gray-600">نعم، نظام الدفع المرن يدعم: نقدي، تحويل، أقساط، شيكات، آجل.</p>
             </details>
@@ -687,7 +687,7 @@ export default function PortalSelector() {
             <details className="group bg-gray-50 rounded-xl p-6 hover:bg-gray-100 transition-colors">
               <summary className="font-bold text-gray-900 cursor-pointer list-none flex items-center justify-between">
                 <span>هل يمكنني إدارة كل شيء من الجوال؟</span>
-                <span className="text-[#0891B2] group-open:rotate-180 transition-transform">▼</span>
+                <span className="text-[var(--color-info)] group-open:rotate-180 transition-transform">▼</span>
               </summary>
               <p className="mt-4 text-gray-600">نعم، المنصة متجاوبة بالكامل وتعمل بسلاسة على الجوال.</p>
             </details>
@@ -696,7 +696,7 @@ export default function PortalSelector() {
       </section>
 
       {/* Final CTA */}
-      <section className="py-20 bg-gradient-to-br from-[#0891B2] to-[#0369A1] text-white">
+      <section className="py-20 bg-gradient-to-br from-[var(--color-info)] to-[var(--color-info-dark)] text-white">
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-4xl font-bold mb-4">جاهز للبدء؟</h2>
           <p className="text-xl text-white/90 mb-8 max-w-2xl mx-auto">
@@ -705,7 +705,7 @@ export default function PortalSelector() {
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link href="/souq">
-              <button className="px-8 py-4 text-lg font-bold text-[#0891B2] bg-white hover:bg-gray-50 rounded-xl transition-all hover:scale-105 shadow-lg">
+              <button className="px-8 py-4 text-lg font-bold text-[var(--color-info)] bg-white hover:bg-gray-50 rounded-xl transition-all hover:scale-105 shadow-lg">
                 ابدأ مجاناً الآن
               </button>
             </Link>

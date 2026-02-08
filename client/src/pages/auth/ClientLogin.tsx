@@ -24,14 +24,14 @@ export default function ClientLogin() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[var(--mahfal-primary)] to-[#A91D42]">
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[var(--mahfal-primary)] to-[var(--mahfal-primary)]">
         <div className="text-white text-xl">جاري التحميل...</div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[var(--mahfal-primary)] to-[#A91D42] p-4">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[var(--mahfal-primary)] to-[var(--mahfal-primary)] p-4">
       <Card className="w-full max-w-md shadow-2xl">
         <CardHeader className="text-center space-y-4">
           {/* Logo */}
@@ -71,7 +71,7 @@ export default function ClientLogin() {
             onClick={() => {
               window.location.href = getLoginUrl();
             }}
-            className="w-full h-12 text-lg bg-gradient-to-r from-[var(--mahfal-primary)] to-[#A91D42] hover:opacity-90"
+            className="w-full h-12 text-lg bg-gradient-to-r from-[var(--mahfal-primary)] to-[var(--mahfal-primary)] hover:opacity-90"
           >
             تسجيل الدخول
           </Button>

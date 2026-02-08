@@ -42,7 +42,7 @@ export function PaymentMethodsIcons({
           className={cn(iconSize, "w-auto")}
           aria-label="Visa"
         >
-          <rect width="40" height="26" rx="3" fill="#1A1F71"/>
+          <rect width="40" height="26" rx="3" fill="var(--payment-visa)"/>
           <text x="20" y="17" textAnchor="middle" fill="white" fontSize="9" fontWeight="bold" fontFamily="Arial, sans-serif">VISA</text>
         </svg>
 
@@ -52,8 +52,8 @@ export function PaymentMethodsIcons({
           className={cn(iconSize, "w-auto")}
           aria-label="Mastercard"
         >
-          <rect width="40" height="26" rx="3" fill="#F5F5F5"/>
-          <circle cx="15" cy="13" r="6" fill="#EB001B"/>
+          <rect width="40" height="26" rx="3" fill="var(--color-bg-light)"/>
+          <circle cx="15" cy="13" r="6" fill="var(--payment-mastercard)"/>
           <circle cx="25" cy="13" r="6" fill="#F79E1B"/>
           <path d="M20 8.5c1.4 1.1 2.3 2.7 2.3 4.5s-.9 3.4-2.3 4.5c-1.4-1.1-2.3-2.7-2.3-4.5s.9-3.4 2.3-4.5z" fill="#FF5F00"/>
         </svg>
@@ -102,13 +102,13 @@ export function PaymentMethodsInline({ className }: { className?: string }) {
   return (
     <div className={cn("flex items-center gap-1.5", className)}>
       <svg viewBox="0 0 28 18" className="h-3.5 w-auto">
-        <rect width="28" height="18" rx="2" fill="#1A1F71"/>
+        <rect width="28" height="18" rx="2" fill="var(--payment-visa)"/>
         <text x="14" y="12" textAnchor="middle" fill="white" fontSize="7" fontWeight="bold" fontFamily="Arial">VISA</text>
       </svg>
       
       <svg viewBox="0 0 28 18" className="h-3.5 w-auto">
-        <rect width="28" height="18" rx="2" fill="#F5F5F5"/>
-        <circle cx="10" cy="9" r="4" fill="#EB001B"/>
+        <rect width="28" height="18" rx="2" fill="var(--color-bg-light)"/>
+        <circle cx="10" cy="9" r="4" fill="var(--payment-mastercard)"/>
         <circle cx="18" cy="9" r="4" fill="#F79E1B"/>
       </svg>
       

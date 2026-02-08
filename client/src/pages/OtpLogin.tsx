@@ -226,7 +226,7 @@ export default function OtpLogin() {
                 (e.target as HTMLImageElement).style.display = 'none';
                 const parent = (e.target as HTMLImageElement).parentElement;
                 if (parent) {
-                  parent.innerHTML = '<div class="w-16 h-16 bg-gradient-to-br from-[var(--mahfal-primary)] to-[#722F37] rounded-2xl flex items-center justify-center shadow-lg"><span class="text-white text-2xl font-bold">م</span></div>';
+                  parent.innerHTML = '<div class="w-16 h-16 bg-gradient-to-br from-[var(--mahfal-primary)] to-[var(--mahfal-gradient-end)] rounded-2xl flex items-center justify-center shadow-lg"><span class="text-white text-2xl font-bold">م</span></div>';
                 }
               }}
             />
@@ -265,7 +265,7 @@ export default function OtpLogin() {
               <Button
                 onClick={handleSendOtp}
                 disabled={sendOtpMutation.isPending || !phone}
-                className="w-full h-12 text-lg bg-[var(--mahfal-primary)] hover:bg-[#6B1028]"
+                className="w-full h-12 text-lg bg-[var(--mahfal-primary)] hover:bg-[var(--mahfal-primary-hover)]"
               >
                 {sendOtpMutation.isPending ? (
                   <Loader2 className="h-5 w-5 animate-spin ml-2" />
@@ -329,7 +329,7 @@ export default function OtpLogin() {
                 <Button
                   onClick={handleVerifyOtp}
                   disabled={verifyOtpMutation.isPending || otp.join("").length !== 6}
-                  className="w-full h-12 text-lg bg-[var(--mahfal-primary)] hover:bg-[#6B1028]"
+                  className="w-full h-12 text-lg bg-[var(--mahfal-primary)] hover:bg-[var(--mahfal-primary-hover)]"
                 >
                   {verifyOtpMutation.isPending ? (
                     <Loader2 className="h-5 w-5 animate-spin ml-2" />

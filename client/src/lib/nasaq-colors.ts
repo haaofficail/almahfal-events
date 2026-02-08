@@ -33,7 +33,7 @@ export const NASAQ_COLORS = {
   // ألوان الحدود
   border: "var(--nasaq-border)",
   borderLight: "var(--nasaq-border-light)",
-  borderAccent: "#E9D5FF",
+  borderAccent: "var(--souq-bg-light)",
   
   // التدرجات الرسمية
   gradient: "var(--nasaq-gradient)",
@@ -50,11 +50,11 @@ export const NASAQ_COLORS = {
   
   // أنماط الحالات
   status: {
-    pending: { bg: '#FEF3C7', text: '#92400E', gradient: 'linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%)' },
-    confirmed: { bg: '#E9D5FF', text: "var(--nasaq-primary-dark)", gradient: 'linear-gradient(135deg, #E9D5FF 0%, #C4B5FD 100%)' },
+    pending: { bg: 'var(--color-warning-light)', text: '#92400E', gradient: 'linear-gradient(135deg, var(--color-warning-light) 0%, var(--color-warning-light) 100%)' },
+    confirmed: { bg: 'var(--souq-bg-light)', text: "var(--nasaq-primary-dark)", gradient: 'linear-gradient(135deg, var(--souq-bg-light) 0%, #C4B5FD 100%)' },
     inProgress: { bg: 'var(--nasaq-bg-light)', text: 'var(--nasaq-primary-dark)', gradient: 'linear-gradient(135deg, var(--nasaq-bg-light) 0%, var(--nasaq-border-light) 100%)' },
-    completed: { bg: '#D1FAE5', text: '#065F46', gradient: 'linear-gradient(135deg, #D1FAE5 0%, #A7F3D0 100%)' },
-    cancelled: { bg: '#FEE2E2', text: '#991B1B', gradient: 'linear-gradient(135deg, #FEE2E2 0%, #FECACA 100%)' },
+    completed: { bg: 'var(--color-success-light)', text: '#065F46', gradient: 'linear-gradient(135deg, var(--color-success-light) 0%, #A7F3D0 100%)' },
+    cancelled: { bg: 'var(--color-danger-light)', text: '#991B1B', gradient: 'linear-gradient(135deg, var(--color-danger-light) 0%, var(--color-danger-light) 100%)' },
   },
   
   // أنماط البطاقات
@@ -76,7 +76,7 @@ export const NASAQ_COLORS = {
     },
     secondary: {
       bg: "transparent",
-      border: "#E9D5FF",
+      border: "var(--souq-bg-light)",
       text: "var(--nasaq-primary)",
       hoverBg: "var(--nasaq-bg-light)",
     },

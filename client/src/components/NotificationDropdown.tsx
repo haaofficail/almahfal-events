@@ -80,7 +80,7 @@ export default function NotificationDropdown() {
               variant="ghost"
               size="sm"
               onClick={() => markAllAsRead.mutate()}
-              className="text-xs text-[var(--mahfal-primary)] hover:text-[#6d1029]"
+              className="text-xs text-[var(--mahfal-primary)] hover:text-[var(--mahfal-primary-hover)]"
             >
               <CheckCheck className="w-4 h-4 ml-1" />
               تعليم الكل كمقروء
@@ -155,7 +155,7 @@ export default function NotificationDropdown() {
           <>
             <DropdownMenuSeparator />
             <div className="p-2">
-              <Button variant="ghost" className="w-full text-[var(--mahfal-primary)] hover:text-[#6d1029]">
+              <Button variant="ghost" className="w-full text-[var(--mahfal-primary)] hover:text-[var(--mahfal-primary-hover)]">
                 عرض جميع الإشعارات
               </Button>
             </div>

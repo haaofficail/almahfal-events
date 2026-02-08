@@ -172,7 +172,7 @@ export function ContactVendorButton({
           <Button
             onClick={handleStartConversation}
             disabled={getOrCreateConversation.isPending || sendMessage.isPending}
-            className="flex-1 bg-[var(--mahfal-primary)] hover:bg-[#6B102B]"
+            className="flex-1 bg-[var(--mahfal-primary)] hover:bg-[var(--mahfal-primary-hover)]"
           >
             {(getOrCreateConversation.isPending || sendMessage.isPending) ? (
               <Loader2 className="w-4 h-4 animate-spin ml-2" />

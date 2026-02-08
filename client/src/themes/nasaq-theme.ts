@@ -1,7 +1,7 @@
 /**
  * Nasaq Theme - ثيم نسق
  * لمقدمي الخدمات (Vendors/Suppliers)
- * اللون الأساسي: بنفسجي #8B5CF6
+ * اللون الأساسي: بنفسجي var(--color-accent)
  * المرجع: https://getnasaq.com/nasaq?locale=ar
  */
 
@@ -19,7 +19,7 @@ export const nasaqTheme: ThemeConfig = {
     
     // Secondary - وردي فاتح
     secondary: '#F3E8FF', // violet-100
-    secondaryForeground: '#1A1A1A',
+    secondaryForeground: 'var(--color-bg-dark)',
     
     // Accent - بنفسجي فاتح
     accent: "var(--souq-accent)", // violet-400
@@ -27,11 +27,11 @@ export const nasaqTheme: ThemeConfig = {
     
     // Background
     background: "var(--white)",
-    foreground: '#1A1A1A',
+    foreground: 'var(--color-bg-dark)',
     
     // Card
     card: "var(--white)",
-    cardForeground: '#1A1A1A',
+    cardForeground: 'var(--color-bg-dark)',
     
     // Muted
     muted: "var(--gray-50)",
@@ -56,6 +56,6 @@ export const nasaqTheme: ThemeConfig = {
   logoWhite: 'https://cdn.manus.space/kBCvBLwrmgRxGkYCpoLDrE/nasaq-logo-official-8e4e9c1e.png',
   
   // Gradient مريح للعين - بنفسجي أنيق
-  gradient: 'linear-gradient(135deg, #A78BFA 0%, #8B5CF6 50%, #6D28D9 100%)',
+  gradient: 'linear-gradient(135deg, var(--souq-accent-light) 0%, var(--color-accent) 50%, #6D28D9 100%)',
   radius: '0.75rem',
 };

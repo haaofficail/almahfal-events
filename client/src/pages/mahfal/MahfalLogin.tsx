@@ -75,7 +75,7 @@ export default function MahfalLogin() {
       <div className="w-full max-w-md">
         {/* Logo & Header */}
         <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-[#8B1538] to-[#A01D48] mb-4 shadow-lg">
+          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-[var(--mahfal-primary)] to-[var(--mahfal-primary)] mb-4 shadow-lg">
             <Heart className="w-8 h-8 text-white" />
           </div>
           <h1 className="text-3xl font-bold text-gray-900 mb-2">مرحباً بك في محفل</h1>
@@ -120,7 +120,7 @@ export default function MahfalLogin() {
 
               <Button
                 type="submit"
-                className="w-full bg-gradient-to-l from-[#8B1538] to-[#A01D48] hover:shadow-xl transition-all duration-300"
+                className="w-full bg-gradient-to-l from-[var(--mahfal-primary)] to-[var(--mahfal-primary)] hover:shadow-xl transition-all duration-300"
                 disabled={loginMutation.isPending}
               >
                 {loginMutation.isPending ? "جاري تسجيل الدخول..." : "تسجيل الدخول"}
@@ -173,7 +173,7 @@ export default function MahfalLogin() {
 
               <Button
                 type="submit"
-                className="w-full bg-gradient-to-l from-[#8B1538] to-[#A01D48] hover:shadow-xl transition-all duration-300"
+                className="w-full bg-gradient-to-l from-[var(--mahfal-primary)] to-[var(--mahfal-primary)] hover:shadow-xl transition-all duration-300"
                 disabled={registerMutation.isPending}
               >
                 {registerMutation.isPending ? "جاري إنشاء الحساب..." : "إنشاء حساب"}
@@ -186,7 +186,7 @@ export default function MahfalLogin() {
         {/* Footer */}
         <div className="mt-8 text-center">
           <Link href="/mahfal">
-            <a className="text-sm text-gray-600 hover:text-[#8B1538] transition-colors">
+            <a className="text-sm text-gray-600 hover:text-[var(--mahfal-primary)] transition-colors">
               ← العودة إلى الصفحة الرئيسية
             </a>
           </Link>

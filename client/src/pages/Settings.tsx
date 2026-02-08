@@ -95,7 +95,7 @@ export default function Settings() {
         <h1 className="text-2xl font-bold text-foreground mb-2">الإعدادات</h1>
         <p className="text-gray-500 text-center mb-6">يرجى تسجيل الدخول للوصول إلى الإعدادات</p>
         <Link href="/auth/login">
-          <Button className="bg-[var(--mahfal-primary)] hover:bg-[#6B102B] text-white rounded-xl px-8">
+          <Button className="bg-[var(--mahfal-primary)] hover:bg-[var(--mahfal-primary-hover)] text-white rounded-xl px-8">
             تسجيل الدخول
           </Button>
         </Link>

@@ -470,7 +470,7 @@ export default function VendorAddService() {
                   }
                 }}
                 disabled={createServiceMutation.isPending}
-                className="bg-[#1A1A1A] hover:bg-[#333] rounded-xl"
+                className="bg-[var(--color-bg-dark)] hover:bg-[#333] rounded-xl"
               >
                 {createServiceMutation.isPending ? 'جاري الحفظ...' : currentStep === 3 ? 'حفظ' : 'التالي'}
               </Button>
@@ -798,7 +798,7 @@ export default function VendorAddService() {
             )}
 
             {/* إضافات اختيارية مع الحجز */}
-            <section className="bg-[#F5F5F5] rounded-2xl p-5">
+            <section className="bg-[var(--color-bg-light)] rounded-2xl p-5">
               <div className="flex items-center justify-between mb-4">
                 <h3 className="font-bold text-foreground">إضافات اختيارية مع الحجز</h3>
                 {formData.addons.length > 0 && (
@@ -923,7 +923,7 @@ export default function VendorAddService() {
             </section>
 
             {/* معرض الصور */}
-            <section className="bg-[#F5F5F5] rounded-2xl p-5">
+            <section className="bg-[var(--color-bg-light)] rounded-2xl p-5">
               <div className="flex items-center justify-between mb-4">
                 <h3 className="font-bold text-foreground">معرض الصور</h3>
                 {formData.images.length > 0 && (
@@ -994,7 +994,7 @@ export default function VendorAddService() {
               <div className="flex items-center justify-between mb-4">
                 <h2 className="font-bold text-foreground">اختر مقدمي الخدمة <span className="text-red-500">*</span></h2>
                 <Link href="/vendor/providers">
-                  <Button size="sm" className="bg-[#1A1A1A] hover:bg-[#333] rounded-xl">
+                  <Button size="sm" className="bg-[var(--color-bg-dark)] hover:bg-[#333] rounded-xl">
                     <Plus className="w-4 h-4 ml-1" />
                     إدارة مقدمي الخدمة
                   </Button>
@@ -1088,7 +1088,7 @@ export default function VendorAddService() {
             </section>
 
             {/* إعدادات الحجز */}
-            <section className="bg-[#F5F5F5] rounded-2xl p-5">
+            <section className="bg-[var(--color-bg-light)] rounded-2xl p-5">
               <h3 className="font-bold text-foreground mb-4">اعدادات الحجز</h3>
               <div className="space-y-4">
                 {/* السماح للعميل باختيار مقدم الخدمة */}
@@ -1238,7 +1238,7 @@ export default function VendorAddService() {
               {/* زر إضافة سؤال */}
               <Button 
                 onClick={() => setShowQuestionTypes(true)}
-                className="w-full bg-[#1A1A1A] hover:bg-[#333] rounded-xl"
+                className="w-full bg-[var(--color-bg-dark)] hover:bg-[#333] rounded-xl"
               >
                 <Plus className="w-4 h-4 ml-2" />
                 إضافة سؤال مخصص

@@ -11,13 +11,13 @@ import { Loader2 } from "lucide-react";
 // ألوان محفل
 const MAHFAL_COLORS = {
   maroon: "var(--mahfal-primary)",
-  gradient: "linear-gradient(135deg, var(--mahfal-primary) 0%, #722F37 100%)",
+  gradient: "linear-gradient(135deg, var(--mahfal-primary) 0%, var(--mahfal-gradient-end) 100%)",
 };
 
 // ألوان نسق - من PortalHeader (PORTAL_CONFIG)
 const NASAQ_COLORS = {
-  violet: "#5B9BD5",
-  gradient: "linear-gradient(to left, #5B9BD5, #4A8AC5)",
+  violet: "var(--nasaq-primary)",
+  gradient: "linear-gradient(to left, var(--nasaq-primary), var(--nasaq-primary-hover))",
 };
 
 interface LoadingScreenProps {

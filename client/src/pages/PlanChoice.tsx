@@ -9,7 +9,7 @@ export default function PlanChoice() {
       <div className="container pt-8 pb-12 px-5">
         {/* العنوان الرئيسي */}
         <div className="text-center mb-10">
-          <div className="w-14 h-14 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-[var(--mahfal-primary)] to-[#6B102B] flex items-center justify-center shadow-lg shadow-[var(--mahfal-primary)]/20">
+          <div className="w-14 h-14 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-[var(--mahfal-primary)] to-[var(--mahfal-primary-hover)] flex items-center justify-center shadow-lg shadow-[var(--mahfal-primary)]/20">
             <Sparkles className="w-7 h-7 text-white" />
           </div>
           <h1 className="text-2xl font-bold text-foreground mb-2">كيف تريد التخطيط؟</h1>

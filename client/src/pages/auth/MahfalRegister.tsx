@@ -96,13 +96,13 @@ export default function MahfalRegister() {
     <div 
       className="min-h-screen flex items-center justify-center p-4 relative overflow-hidden"
       style={{
-        background: 'radial-gradient(ellipse at top, #1a0a0f 0%, #0a0506 50%, #000000 100%)'
+        background: 'radial-gradient(ellipse at top, #1a0a0f 0%, #0a0506 50%, black 100%)'
       }}
       dir="rtl"
     >
       {/* خلفية زخرفية متحركة */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-20 right-10 w-96 h-96 bg-[#8B2131]/20 rounded-full blur-3xl animate-pulse" style={{ animationDuration: '4s' }} />
+        <div className="absolute top-20 right-10 w-96 h-96 bg-[var(--mahfal-primary-hover)]/20 rounded-full blur-3xl animate-pulse" style={{ animationDuration: '4s' }} />
         <div className="absolute bottom-20 left-10 w-80 h-80 bg-[var(--mahfal-gold)]/15 rounded-full blur-3xl animate-pulse" style={{ animationDuration: '6s' }} />
       </div>
 
@@ -128,8 +128,8 @@ export default function MahfalRegister() {
           {/* الشعار */}
           <div className="flex justify-center mb-6">
             <div className="relative">
-              <div className="absolute inset-0 bg-gradient-to-br from-[var(--mahfal-gold)] to-[#8B2131] rounded-2xl blur-lg opacity-50" />
-              <div className="relative w-16 h-16 bg-gradient-to-br from-[#8B2131] to-[#6d1a27] rounded-2xl flex items-center justify-center shadow-xl">
+              <div className="absolute inset-0 bg-gradient-to-br from-[var(--mahfal-gold)] to-[var(--mahfal-primary-hover)] rounded-2xl blur-lg opacity-50" />
+              <div className="relative w-16 h-16 bg-gradient-to-br from-[var(--mahfal-primary-hover)] to-[var(--mahfal-primary-hover)] rounded-2xl flex items-center justify-center shadow-xl">
                 <span className="text-3xl font-bold text-[var(--mahfal-gold)]">م</span>
                 <Sparkles className="absolute -top-1 -right-1 w-4 h-4 text-[var(--mahfal-gold)] animate-pulse" />
               </div>
@@ -157,7 +157,7 @@ export default function MahfalRegister() {
                 <label
                   className={`flex flex-col items-center p-4 border-2 rounded-xl cursor-pointer transition-all ${
                     role === "user"
-                      ? "border-[#8B2131] bg-[#8B2131]/20"
+                      ? "border-[var(--mahfal-primary-hover)] bg-[var(--mahfal-primary-hover)]/20"
                       : "border-white/10 hover:border-white/20 bg-white/5"
                   }`}
                 >
@@ -171,7 +171,7 @@ export default function MahfalRegister() {
                 <label
                   className={`flex flex-col items-center p-4 border-2 rounded-xl cursor-pointer transition-all ${
                     role === "provider"
-                      ? "border-[#8B2131] bg-[#8B2131]/20"
+                      ? "border-[var(--mahfal-primary-hover)] bg-[var(--mahfal-primary-hover)]/20"
                       : "border-white/10 hover:border-white/20 bg-white/5"
                   }`}
                 >
@@ -256,7 +256,7 @@ export default function MahfalRegister() {
             <Button
               onClick={handleRegister}
               disabled={registerMutation.isPending}
-              className="w-full bg-gradient-to-r from-[#8B2131] to-[#6d1a27] hover:from-[#6d1a27] hover:to-[#5a1a1a] text-white h-12 font-medium shadow-lg hover:shadow-xl transition-all"
+              className="w-full bg-gradient-to-r from-[var(--mahfal-primary-hover)] to-[var(--mahfal-primary-hover)] hover:from-[var(--mahfal-primary-hover)] hover:to-[#5a1a1a] text-white h-12 font-medium shadow-lg hover:shadow-xl transition-all"
             >
               {registerMutation.isPending ? (
                 <Loader2 className="h-5 w-5 animate-spin" />

@@ -31,7 +31,7 @@ const addMenuItems = [
     description: 'مثال: اشتراك شهري.',
     icon: RefreshCw,
     path: '/vendor/add/subscription',
-    color: '#059669'
+    color: 'var(--color-success-dark)'
   },
   {
     id: 'product',
@@ -39,7 +39,7 @@ const addMenuItems = [
     description: 'مثال: تيشيرت، مجموعة منتجات.',
     icon: Package,
     path: '/vendor/add/product',
-    color: '#D97706'
+    color: 'var(--color-warning-dark)'
   },
   {
     id: 'gift',
@@ -47,7 +47,7 @@ const addMenuItems = [
     description: 'أنشئ قسائم هدايا بمبالغ ثابتة.',
     icon: Gift,
     path: '/vendor/add/gift',
-    color: '#EC4899'
+    color: 'var(--color-danger)'
   },
   {
     id: 'package',

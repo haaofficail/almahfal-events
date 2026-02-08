@@ -165,7 +165,7 @@ export default function VendorPage() {
   return (
     <div className="min-h-screen bg-gray-50" dir="rtl">
       {/* Hero Section with Cover Image */}
-      <div className="relative h-72 md:h-96 bg-gradient-to-br from-[#7c1d47] to-[#5c1535]">
+      <div className="relative h-72 md:h-96 bg-gradient-to-br from-[var(--mahfal-primary)] to-[var(--mahfal-primary-dark)]">
         {microsite.coverUrl ? (
           <img 
             src={microsite.coverUrl} 
@@ -173,7 +173,7 @@ export default function VendorPage() {
             className="w-full h-full object-cover"
           />
         ) : (
-          <div className="w-full h-full bg-gradient-to-br from-[#7c1d47] to-[#5c1535]" />
+          <div className="w-full h-full bg-gradient-to-br from-[var(--mahfal-primary)] to-[var(--mahfal-primary-dark)]" />
         )}
         
         {/* Overlay */}
@@ -221,7 +221,7 @@ export default function VendorPage() {
                     className="w-28 h-28 md:w-36 md:h-36 rounded-2xl object-cover border-4 border-white shadow-lg bg-white"
                   />
                 ) : (
-                  <div className="w-28 h-28 md:w-36 md:h-36 rounded-2xl bg-gradient-to-br from-[#7c1d47] to-[#9c2d5a] flex items-center justify-center border-4 border-white shadow-lg">
+                  <div className="w-28 h-28 md:w-36 md:h-36 rounded-2xl bg-gradient-to-br from-[var(--mahfal-primary)] to-[#9c2d5a] flex items-center justify-center border-4 border-white shadow-lg">
                     <span className="text-4xl md:text-5xl font-bold text-white">
                       {(microsite.displayName || facility?.name || "م").charAt(0)}
                     </span>
@@ -272,7 +272,7 @@ export default function VendorPage() {
                     {facility?.totalBookings && facility.totalBookings > 0 && (
                       <div className="text-center border-r pr-6">
                         <div className="flex items-center gap-1 justify-center">
-                          <Users className="h-5 w-5 text-[#7c1d47]" />
+                          <Users className="h-5 w-5 text-[var(--mahfal-primary)]" />
                           <span className="text-2xl font-bold">{facility.totalBookings}+</span>
                         </div>
                         <span className="text-xs text-gray-500">حجز مكتمل</span>
@@ -332,19 +332,19 @@ export default function VendorPage() {
             {/* Tabs Navigation */}
             <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
               <TabsList className="w-full justify-start bg-white border rounded-lg p-1 h-auto flex-wrap">
-                <TabsTrigger value="services" className="data-[state=active]:bg-[#7c1d47] data-[state=active]:text-white">
+                <TabsTrigger value="services" className="data-[state=active]:bg-[var(--mahfal-primary)] data-[state=active]:text-white">
                   الخدمات
                 </TabsTrigger>
-                <TabsTrigger value="gallery" className="data-[state=active]:bg-[#7c1d47] data-[state=active]:text-white">
+                <TabsTrigger value="gallery" className="data-[state=active]:bg-[var(--mahfal-primary)] data-[state=active]:text-white">
                   معرض الأعمال
                 </TabsTrigger>
-                <TabsTrigger value="offers" className="data-[state=active]:bg-[#7c1d47] data-[state=active]:text-white">
+                <TabsTrigger value="offers" className="data-[state=active]:bg-[var(--mahfal-primary)] data-[state=active]:text-white">
                   العروض
                 </TabsTrigger>
-                <TabsTrigger value="reviews" className="data-[state=active]:bg-[#7c1d47] data-[state=active]:text-white">
+                <TabsTrigger value="reviews" className="data-[state=active]:bg-[var(--mahfal-primary)] data-[state=active]:text-white">
                   التقييمات
                 </TabsTrigger>
-                <TabsTrigger value="about" className="data-[state=active]:bg-[#7c1d47] data-[state=active]:text-white">
+                <TabsTrigger value="about" className="data-[state=active]:bg-[var(--mahfal-primary)] data-[state=active]:text-white">
                   عن المنشأة
                 </TabsTrigger>
               </TabsList>
@@ -358,7 +358,7 @@ export default function VendorPage() {
                       variant={viewMode === "grid" ? "default" : "outline"}
                       size="icon"
                       onClick={() => setViewMode("grid")}
-                      className={viewMode === "grid" ? "bg-[#7c1d47]" : ""}
+                      className={viewMode === "grid" ? "bg-[var(--mahfal-primary)]" : ""}
                     >
                       <Grid3X3 className="h-4 w-4" />
                     </Button>
@@ -366,7 +366,7 @@ export default function VendorPage() {
                       variant={viewMode === "list" ? "default" : "outline"}
                       size="icon"
                       onClick={() => setViewMode("list")}
-                      className={viewMode === "list" ? "bg-[#7c1d47]" : ""}
+                      className={viewMode === "list" ? "bg-[var(--mahfal-primary)]" : ""}
                     >
                       <List className="h-4 w-4" />
                     </Button>
@@ -384,7 +384,7 @@ export default function VendorPage() {
                         key={service.id} 
                         className={`cursor-pointer transition-all hover:shadow-lg ${
                           selectedService === service.id 
-                            ? 'ring-2 ring-[#7c1d47] shadow-lg' 
+                            ? 'ring-2 ring-[var(--mahfal-primary)] shadow-lg' 
                             : ''
                         }`}
                         onClick={() => setSelectedService(
@@ -404,7 +404,7 @@ export default function VendorPage() {
                           <div className="flex justify-between items-start mb-2">
                             <h3 className="font-bold text-lg">{service.title}</h3>
                             {selectedService === service.id && (
-                              <CheckCircle2 className="h-5 w-5 text-[#7c1d47]" />
+                              <CheckCircle2 className="h-5 w-5 text-[var(--mahfal-primary)]" />
                             )}
                           </div>
                           <p className="text-gray-600 text-sm line-clamp-2 mb-3">
@@ -412,7 +412,7 @@ export default function VendorPage() {
                           </p>
                           <div className="flex items-center justify-between">
                             <div>
-                              <span className="text-2xl font-bold text-[#7c1d47]">
+                              <span className="text-2xl font-bold text-[var(--mahfal-primary)]">
                                 {Number(service.pricePerDay).toLocaleString()}
                               </span>
                               <span className="text-gray-500 text-sm mr-1">ر.س</span>
@@ -432,7 +432,7 @@ export default function VendorPage() {
                         key={service.id} 
                         className={`cursor-pointer transition-all hover:shadow-md ${
                           selectedService === service.id 
-                            ? 'ring-2 ring-[#7c1d47]' 
+                            ? 'ring-2 ring-[var(--mahfal-primary)]' 
                             : ''
                         }`}
                         onClick={() => setSelectedService(
@@ -454,13 +454,13 @@ export default function VendorPage() {
                             </p>
                           </div>
                           <div className="text-left">
-                            <span className="text-xl font-bold text-[#7c1d47]">
+                            <span className="text-xl font-bold text-[var(--mahfal-primary)]">
                               {Number(service.pricePerDay).toLocaleString()}
                             </span>
                             <span className="text-gray-500 text-sm mr-1">ر.س</span>
                           </div>
                           {selectedService === service.id && (
-                            <CheckCircle2 className="h-5 w-5 text-[#7c1d47]" />
+                            <CheckCircle2 className="h-5 w-5 text-[var(--mahfal-primary)]" />
                           )}
                         </CardContent>
                       </Card>
@@ -517,7 +517,7 @@ export default function VendorPage() {
                           <button
                             key={i}
                             className={`flex-shrink-0 w-20 h-20 rounded-lg overflow-hidden border-2 transition-all ${
-                              i === galleryIndex ? 'border-[#7c1d47]' : 'border-transparent opacity-70 hover:opacity-100'
+                              i === galleryIndex ? 'border-[var(--mahfal-primary)]' : 'border-transparent opacity-70 hover:opacity-100'
                             }`}
                             onClick={() => setGalleryIndex(i)}
                           >
@@ -538,15 +538,15 @@ export default function VendorPage() {
                     <p className="text-gray-500 text-sm">استفد من أفضل العروض والخصومات</p>
                   </div>
                   {offers.length > 0 && (
-                    <Badge variant="outline" className="border-[#7c1d47] text-[#7c1d47]">
+                    <Badge variant="outline" className="border-[var(--mahfal-primary)] text-[var(--mahfal-primary)]">
                       {offers.length} عروض متاحة
                     </Badge>
                   )}
                 </div>
                 {offers.length === 0 ? (
                   <Card className="p-12 text-center bg-gradient-to-br from-gray-50 to-white">
-                    <div className="w-20 h-20 rounded-full bg-[#7c1d47]/10 flex items-center justify-center mx-auto mb-4">
-                      <Tag className="h-10 w-10 text-[#7c1d47]/50" />
+                    <div className="w-20 h-20 rounded-full bg-[var(--mahfal-primary)]/10 flex items-center justify-center mx-auto mb-4">
+                      <Tag className="h-10 w-10 text-[var(--mahfal-primary)]/50" />
                     </div>
                     <h3 className="text-lg font-semibold text-gray-700 mb-2">لا توجد عروض حالياً</h3>
                     <p className="text-gray-500 text-sm">تابعنا للاطلاع على أحدث العروض والخصومات</p>
@@ -563,8 +563,8 @@ export default function VendorPage() {
                         : null);
                       
                       return (
-                        <Card key={offer.id} className="overflow-hidden border-[#7c1d47]/20 hover:shadow-lg transition-shadow group">
-                          <div className="h-48 bg-gradient-to-br from-[#7c1d47]/10 to-[#7c1d47]/5 relative overflow-hidden">
+                        <Card key={offer.id} className="overflow-hidden border-[var(--mahfal-primary)]/20 hover:shadow-lg transition-shadow group">
+                          <div className="h-48 bg-gradient-to-br from-[var(--mahfal-primary)]/10 to-[var(--mahfal-primary)]/5 relative overflow-hidden">
                             {offer.imageUrl ? (
                               <img 
                                 src={offer.imageUrl} 
@@ -573,12 +573,12 @@ export default function VendorPage() {
                               />
                             ) : (
                               <div className="w-full h-full flex items-center justify-center">
-                                <Tag className="h-16 w-16 text-[#7c1d47]/30" />
+                                <Tag className="h-16 w-16 text-[var(--mahfal-primary)]/30" />
                               </div>
                             )}
                             {/* شارة الخصم */}
                             {discountPercent && (
-                              <div className="absolute top-3 right-3 bg-[#7c1d47] text-white px-3 py-1.5 rounded-full text-sm font-bold flex items-center gap-1 shadow-lg">
+                              <div className="absolute top-3 right-3 bg-[var(--mahfal-primary)] text-white px-3 py-1.5 rounded-full text-sm font-bold flex items-center gap-1 shadow-lg">
                                 <Percent className="h-4 w-4" />
                                 {discountPercent}% خصم
                               </div>
@@ -601,7 +601,7 @@ export default function VendorPage() {
                             
                             {/* الأسعار */}
                             <div className="flex items-center gap-3 mb-4">
-                              <span className="text-2xl font-bold text-[#7c1d47]">
+                              <span className="text-2xl font-bold text-[var(--mahfal-primary)]">
                                 {parseFloat(offer.discountedPrice || 0).toLocaleString('ar-SA')} ر.س
                               </span>
                               {offer.originalPrice && (
@@ -620,7 +620,7 @@ export default function VendorPage() {
                             
                             {/* زر الحجز */}
                             <Button 
-                              className="w-full bg-[#7c1d47] hover:bg-[#5c1535] text-white"
+                              className="w-full bg-[var(--mahfal-primary)] hover:bg-[var(--mahfal-primary-dark)] text-white"
                               onClick={() => {
                                 setSelectedService(null);
                                 setBookingDialogOpen(true);
@@ -659,8 +659,8 @@ export default function VendorPage() {
                       <Card key={review.id}>
                         <CardContent className="p-4">
                           <div className="flex items-start gap-4">
-                            <div className="w-12 h-12 rounded-full bg-[#7c1d47]/10 flex items-center justify-center">
-                              <span className="text-[#7c1d47] font-bold">
+                            <div className="w-12 h-12 rounded-full bg-[var(--mahfal-primary)]/10 flex items-center justify-center">
+                              <span className="text-[var(--mahfal-primary)] font-bold">
                                 {review.customerName?.charAt(0) || "م"}
                               </span>
                             </div>
@@ -712,7 +712,7 @@ export default function VendorPage() {
                     {microsite.workingHours && (
                       <div>
                         <h3 className="font-semibold mb-3 flex items-center gap-2">
-                          <Clock className="h-5 w-5 text-[#7c1d47]" />
+                          <Clock className="h-5 w-5 text-[var(--mahfal-primary)]" />
                           ساعات العمل
                         </h3>
                         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -758,8 +758,8 @@ export default function VendorPage() {
 
           {/* Right Column - Booking Widget */}
           <div className="space-y-6">
-            <Card className="sticky top-4 shadow-lg border-[#7c1d47]/20">
-              <CardHeader className="bg-gradient-to-l from-[#7c1d47] to-[#9c2d5a] text-white rounded-t-lg">
+            <Card className="sticky top-4 shadow-lg border-[var(--mahfal-primary)]/20">
+              <CardHeader className="bg-gradient-to-l from-[var(--mahfal-primary)] to-[#9c2d5a] text-white rounded-t-lg">
                 <CardTitle className="flex items-center gap-2">
                   <CalendarIcon className="h-5 w-5" />
                   احجز الآن
@@ -771,7 +771,7 @@ export default function VendorPage() {
               <CardContent className="p-4 space-y-4">
                 {/* Selected Service */}
                 {selectedService && services.find(s => s.id === selectedService) && (
-                  <div className="p-3 bg-[#7c1d47]/5 rounded-lg border border-[#7c1d47]/20">
+                  <div className="p-3 bg-[var(--mahfal-primary)]/5 rounded-lg border border-[var(--mahfal-primary)]/20">
                     <div className="flex items-center justify-between">
                       <div>
                         <p className="text-sm text-gray-500">الخدمة المختارة</p>
@@ -779,7 +779,7 @@ export default function VendorPage() {
                           {services.find(s => s.id === selectedService)?.title}
                         </p>
                       </div>
-                      <p className="text-[#7c1d47] font-bold">
+                      <p className="text-[var(--mahfal-primary)] font-bold">
                         {Number(services.find(s => s.id === selectedService)?.pricePerDay).toLocaleString()} ر.س
                       </p>
                     </div>
@@ -818,7 +818,7 @@ export default function VendorPage() {
                 <Dialog open={bookingDialogOpen} onOpenChange={setBookingDialogOpen}>
                   <DialogTrigger asChild>
                     <Button 
-                      className="w-full bg-[#7c1d47] hover:bg-[#5c1535] text-lg py-6" 
+                      className="w-full bg-[var(--mahfal-primary)] hover:bg-[var(--mahfal-primary-dark)] text-lg py-6" 
                       size="lg"
                       disabled={!selectedDate || (availability && !availability.available)}
                     >
@@ -905,7 +905,7 @@ export default function VendorPage() {
                             </div>
                             <div className="flex justify-between pt-2 border-t">
                               <span className="font-semibold">الإجمالي</span>
-                              <span className="font-bold text-[#7c1d47]">
+                              <span className="font-bold text-[var(--mahfal-primary)]">
                                 {Number(services.find(s => s.id === selectedService)?.pricePerDay).toLocaleString()} ر.س
                               </span>
                             </div>
@@ -914,7 +914,7 @@ export default function VendorPage() {
                       </div>
 
                       <Button 
-                        className="w-full bg-[#7c1d47] hover:bg-[#5c1535]" 
+                        className="w-full bg-[var(--mahfal-primary)] hover:bg-[var(--mahfal-primary-dark)]" 
                         size="lg"
                         onClick={handleBooking}
                         disabled={createBooking.isPending}
@@ -947,7 +947,7 @@ export default function VendorPage() {
         <div className="container max-w-6xl mx-auto px-4 py-8">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-[#7c1d47] to-[#9c2d5a] flex items-center justify-center">
+              <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-[var(--mahfal-primary)] to-[#9c2d5a] flex items-center justify-center">
                 <span className="text-white font-bold text-lg">م</span>
               </div>
               <div>
@@ -956,9 +956,9 @@ export default function VendorPage() {
               </div>
             </div>
             <div className="flex items-center gap-4 text-sm text-gray-500">
-              <Link href="/" className="hover:text-[#7c1d47]">الرئيسية</Link>
-              <Link href="/souq/offers" className="hover:text-[#7c1d47]">العروض</Link>
-              <Link href="/vendor/register" className="hover:text-[#7c1d47]">انضم كمقدم خدمة</Link>
+              <Link href="/" className="hover:text-[var(--mahfal-primary)]">الرئيسية</Link>
+              <Link href="/souq/offers" className="hover:text-[var(--mahfal-primary)]">العروض</Link>
+              <Link href="/vendor/register" className="hover:text-[var(--mahfal-primary)]">انضم كمقدم خدمة</Link>
             </div>
             <p className="text-sm text-gray-400">
               © {new Date().getFullYear()} محفل - جميع الحقوق محفوظة

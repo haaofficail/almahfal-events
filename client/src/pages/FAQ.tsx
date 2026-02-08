@@ -137,7 +137,7 @@ export default function FAQ() {
   return (
     <div className="min-h-screen bg-white">
       {/* Header */}
-      <header className="bg-gradient-to-l from-[#7F011A] to-[#5A0112] text-white py-16">
+      <header className="bg-gradient-to-l from-[var(--mahfal-primary-dark)] to-[#5A0112] text-white py-16">
         <div className="container">
           <Link href="/" className="text-white/80 hover:text-white mb-4 inline-flex items-center gap-2 transition-colors">
               ← العودة للرئيسية
@@ -211,7 +211,7 @@ export default function FAQ() {
           </div>
 
           {/* Contact Section */}
-          <div className="mt-16 bg-gradient-to-l from-[#7F011A]/10 to-[#5A0112]/10 rounded-lg p-8 border border-[var(--mahfal-primary)]/20">
+          <div className="mt-16 bg-gradient-to-l from-[var(--mahfal-primary-dark)]/10 to-[#5A0112]/10 rounded-lg p-8 border border-[var(--mahfal-primary)]/20">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">
               لم تجد إجابة لسؤالك؟
             </h2>

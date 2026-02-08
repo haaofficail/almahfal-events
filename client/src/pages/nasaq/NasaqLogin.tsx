@@ -120,7 +120,7 @@ export default function NasaqLogin() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-[#5B9BD5] via-[#4A8BC2] to-[#3B7AB0]" dir="rtl">
+    <div className="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-[var(--nasaq-primary)] via-[var(--nasaq-primary-hover)] to-[#3B7AB0]" dir="rtl">
       {/* خلفية ديناميكية */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.1),transparent_50%)]"></div>
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_80%,rgba(255,255,255,0.08),transparent_50%)]"></div>
@@ -135,7 +135,7 @@ export default function NasaqLogin() {
               className="h-24 w-auto mx-auto object-contain drop-shadow-2xl" 
             />
           </div>
-          <CardTitle className="text-2xl font-bold bg-gradient-to-l from-[#5B9BD5] to-[#4A8BC2] bg-clip-text text-transparent">
+          <CardTitle className="text-2xl font-bold bg-gradient-to-l from-[var(--nasaq-primary)] to-[var(--nasaq-primary-hover)] bg-clip-text text-transparent">
             مرحباً بك في نسق
           </CardTitle>
           <CardDescription className="text-base text-gray-600 mt-2">
@@ -201,7 +201,7 @@ export default function NasaqLogin() {
 
                 <Button
                   type="submit"
-                  className="w-full bg-gradient-to-l from-[#5B9BD5] to-[#4A8BC2] hover:shadow-xl transition-all duration-300 text-lg py-4"
+                  className="w-full bg-gradient-to-l from-[var(--nasaq-primary)] to-[var(--nasaq-primary-hover)] hover:shadow-xl transition-all duration-300 text-lg py-4"
                   disabled={loginMutation.isPending}
                 >
                   {loginMutation.isPending ? "جاري تسجيل الدخول..." : "تسجيل الدخول"}
@@ -307,7 +307,7 @@ export default function NasaqLogin() {
 
                 <Button
                   type="submit"
-                  className="w-full bg-gradient-to-l from-[#5B9BD5] to-[#4A8BC2] hover:shadow-xl transition-all duration-300 text-lg py-4"
+                  className="w-full bg-gradient-to-l from-[var(--nasaq-primary)] to-[var(--nasaq-primary-hover)] hover:shadow-xl transition-all duration-300 text-lg py-4"
                   disabled={registerMutation.isPending}
                 >
                   {registerMutation.isPending ? "جاري إنشاء الحساب..." : "إنشاء حساب"}
@@ -318,7 +318,7 @@ export default function NasaqLogin() {
 
           {/* رابط العودة */}
           <div className="mt-6 text-center">
-            <a href="/nasaq" className="text-sm text-[#5B9BD5] hover:underline">
+            <a href="/nasaq" className="text-sm text-[var(--nasaq-primary)] hover:underline">
               العودة إلى الصفحة الرئيسية
             </a>
           </div>

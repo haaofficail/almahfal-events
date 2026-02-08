@@ -27,8 +27,8 @@ const PORTAL_CONFIG = {
   mahfal: {
     logo: "https://files.manuscdn.com/user_upload_by_module/session_file/116034946/wQcmJmeNTDjtLIZF.png",
     name: "محفل",
-    accentClass: "text-[#7e001c]",
-    btnClass: "bg-[#7e001c] hover:bg-[#5a0014] text-white",
+    accentClass: "text-[var(--mahfal-primary)]",
+    btnClass: "bg-[var(--mahfal-primary)] hover:bg-[var(--mahfal-primary-dark)] text-white",
     navItems: [
       { href: "/mahfal", label: "الرئيسية" },
       { href: "/mahfal/events", label: "فعالياتي", icon: Calendar },
@@ -39,8 +39,8 @@ const PORTAL_CONFIG = {
   souq: {
     logo: "https://files.manuscdn.com/user_upload_by_module/session_file/116034946/QEZMoVfSviCtdGIW.png",
     name: "سوق",
-    accentClass: "text-[#b57edc]",
-    btnClass: "bg-[#b57edc] hover:bg-[#a060cc] text-white",
+    accentClass: "text-[var(--souq-primary)]",
+    btnClass: "bg-[var(--souq-primary)] hover:bg-[var(--souq-primary-hover)] text-white",
     navItems: [
       { href: "/souq", label: "الرئيسية" },
       { href: "/souq/services", label: "الخدمات" },
@@ -53,8 +53,8 @@ const PORTAL_CONFIG = {
   nasaq: {
     logo: "https://files.manuscdn.com/user_upload_by_module/session_file/116034946/PkRYyLenWeEWbSyx.png",
     name: "نسق",
-    accentClass: "text-[#5B9BD5]",
-    btnClass: "bg-[#5B9BD5] hover:bg-[#4A8AC5] text-white",
+    accentClass: "text-[var(--nasaq-primary)]",
+    btnClass: "bg-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary-hover)] text-white",
     navItems: [
       { href: "/nasaq", label: "الرئيسية" },
       { href: "/nasaq/join", label: "انضم كمورد" },

@@ -5,7 +5,7 @@
  * جميع الألوان والتصاميم تُستورد من هنا فقط
  * 
  * القاعدة الذهبية:
- * - AutoAppShell = الدستور (الألوان #5B9BD5 لنسق)
+ * - AutoAppShell = الدستور (الألوان var(--nasaq-primary) لنسق)
  * - useNasaqTheme = النظام المركزي
  * - جميع الصفحات تستخدم هذا Hook بدون تكرار
  */
@@ -14,8 +14,8 @@ import { useMemo } from 'react';
 
 // ألوان نسق الرسمية من الدستور المرجعي (AutoAppShell)
 const NASAQ_COLORS = {
-  primary: '#5B9BD5',
-  primaryDark: '#4A8AC5',
+  primary: 'var(--nasaq-primary)',
+  primaryDark: 'var(--nasaq-primary-hover)',
   primaryLight: '#6BAAE0',
   primaryPale: '#E8F3FC',
 } as const;

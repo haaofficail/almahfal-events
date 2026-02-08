@@ -74,16 +74,16 @@ export default function VendorsInfo() {
           <div className="flex items-center justify-between h-16">
             <div className="flex items-center gap-8">
               <Link href="/">
-                <span className="text-2xl font-bold text-[#5B9BD5]">نسق</span>
+                <span className="text-2xl font-bold text-[var(--nasaq-primary)]">نسق</span>
               </Link>
               <div className="hidden md:flex items-center gap-6">
-                <Link href="/"><span className="text-gray-700 hover:text-[#5B9BD5] transition-colors text-sm">الرئيسية</span></Link>
-                <Link href="/vendors-info"><span className="text-gray-700 hover:text-[#5B9BD5] transition-colors text-sm">انضم كمورد</span></Link>
-                <Link href="/nasaq"><span className="text-gray-700 hover:text-[#5B9BD5] transition-colors text-sm">تسجيل الدخول</span></Link>
+                <Link href="/"><span className="text-gray-700 hover:text-[var(--nasaq-primary)] transition-colors text-sm">الرئيسية</span></Link>
+                <Link href="/vendors-info"><span className="text-gray-700 hover:text-[var(--nasaq-primary)] transition-colors text-sm">انضم كمورد</span></Link>
+                <Link href="/nasaq"><span className="text-gray-700 hover:text-[var(--nasaq-primary)] transition-colors text-sm">تسجيل الدخول</span></Link>
               </div>
             </div>
             <div className="flex items-center gap-3">
-              <Link href="/nasaq"><Button className="bg-[#5B9BD5] hover:bg-[#4A8BC4] text-white text-sm px-6">ابدأ مجاناً</Button></Link>
+              <Link href="/nasaq"><Button className="bg-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary-hover)] text-white text-sm px-6">ابدأ مجاناً</Button></Link>
             </div>
           </div>
         </div>
@@ -93,20 +93,20 @@ export default function VendorsInfo() {
       <section className="bg-gradient-to-b from-gray-50 to-white py-20">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center">
-            <div className="inline-block bg-[#5B9BD5]/10 border border-[#5B9BD5]/20 rounded-full px-6 py-2 mb-8">
-              <span className="text-sm text-[#5B9BD5]">⭐ نظام إدارة أعمال متكامل</span>
+            <div className="inline-block bg-[var(--nasaq-primary)]/10 border border-[var(--nasaq-primary)]/20 rounded-full px-6 py-2 mb-8">
+              <span className="text-sm text-[var(--nasaq-primary)]">⭐ نظام إدارة أعمال متكامل</span>
             </div>
-            <h1 className="text-4xl md:text-6xl font-bold text-gray-900 mb-6">أدِر أعمالك بـ<span className="text-[#5B9BD5]">ذكاء</span></h1>
+            <h1 className="text-4xl md:text-6xl font-bold text-gray-900 mb-6">أدِر أعمالك بـ<span className="text-[var(--nasaq-primary)]">ذكاء</span></h1>
             <p className="text-xl text-gray-600 mb-10 leading-relaxed">
               نظام متكامل لإدارة الحجوزات والمبيعات والعملاء. كل ما تحتاجه في مكان واحد.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center mb-16">
               <Link href="/nasaq">
-                <Button size="lg" className="bg-[#5B9BD5] text-white hover:bg-[#4A8BC4] text-lg px-8 py-6">
+                <Button size="lg" className="bg-[var(--nasaq-primary)] text-white hover:bg-[var(--nasaq-primary-hover)] text-lg px-8 py-6">
                   ابدأ مجاناً
                 </Button>
               </Link>
-              <Button size="lg" variant="outline" className="border-[#5B9BD5] text-[#5B9BD5] hover:bg-[#5B9BD5]/10 text-lg px-8 py-6">
+              <Button size="lg" variant="outline" className="border-[var(--nasaq-primary)] text-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary)]/10 text-lg px-8 py-6">
                 اكتشف المميزات
               </Button>
             </div>
@@ -120,7 +120,7 @@ export default function VendorsInfo() {
                 { value: "98%", label: "رضا العملاء" },
               ].map((stat, i) => (
                 <div key={i} className="text-center">
-                  <div className="text-3xl md:text-4xl font-bold text-[#5B9BD5] mb-2">{stat.value}</div>
+                  <div className="text-3xl md:text-4xl font-bold text-[var(--nasaq-primary)] mb-2">{stat.value}</div>
                   <div className="text-gray-600 text-sm">{stat.label}</div>
                 </div>
               ))}
@@ -139,7 +139,7 @@ export default function VendorsInfo() {
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 max-w-6xl mx-auto">
             {BUSINESS_TYPES.map((type, i) => (
               <Card key={i} className="p-6 text-center hover:shadow-md transition-shadow bg-white border border-gray-200">
-                <type.icon className="w-8 h-8 mx-auto mb-3 text-[#5B9BD5]" />
+                <type.icon className="w-8 h-8 mx-auto mb-3 text-[var(--nasaq-primary)]" />
                 <div className="text-sm font-medium text-gray-700">{type.label}</div>
               </Card>
             ))}
@@ -151,7 +151,7 @@ export default function VendorsInfo() {
       <section className="py-16 bg-white">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
-            <div className="inline-block bg-[#5B9BD5]/10 text-[#5B9BD5] px-4 py-1 rounded-full text-sm mb-4">
+            <div className="inline-block bg-[var(--nasaq-primary)]/10 text-[var(--nasaq-primary)] px-4 py-1 rounded-full text-sm mb-4">
               ⚡ مميزات شاملة
             </div>
             <h2 className="text-3xl font-bold text-gray-900 mb-4">كل ما تحتاجه لإدارة أعمالك</h2>
@@ -159,8 +159,8 @@ export default function VendorsInfo() {
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
             {FEATURES.map((feature, i) => (
-              <Card key={i} className="p-6 border border-gray-200 hover:border-[#5B9BD5] hover:shadow-md transition-all bg-white">
-                <feature.icon className="w-10 h-10 text-[#5B9BD5] mb-4" />
+              <Card key={i} className="p-6 border border-gray-200 hover:border-[var(--nasaq-primary)] hover:shadow-md transition-all bg-white">
+                <feature.icon className="w-10 h-10 text-[var(--nasaq-primary)] mb-4" />
                 <h3 className="font-bold text-gray-900 mb-2">{feature.title}</h3>
                 <p className="text-sm text-gray-600">{feature.desc}</p>
               </Card>
@@ -178,7 +178,7 @@ export default function VendorsInfo() {
           <div className="grid md:grid-cols-4 gap-8 max-w-5xl mx-auto">
             {STEPS.map((step, i) => (
               <div key={i} className="text-center">
-                <div className="w-16 h-16 bg-[#5B9BD5] text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">
+                <div className="w-16 h-16 bg-[var(--nasaq-primary)] text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">
                   {step.num}
                 </div>
                 <h3 className="font-bold text-gray-900 mb-2">{step.title}</h3>
@@ -207,19 +207,19 @@ export default function VendorsInfo() {
               <ul className="space-y-3 mb-8">
                 {["منشأة واحدة", "5 خدمات", "لوحة تحكم أساسية", "استقبال الحجوزات", "تنبيهات أساسية", "الظهور في السوق", "الفوترة الإلكترونية", "الدعم المميز"].map((item, i) => (
                   <li key={i} className="flex items-start gap-2 text-sm">
-                    <CheckCircle2 className="w-5 h-5 text-[#5B9BD5] flex-shrink-0" />
+                    <CheckCircle2 className="w-5 h-5 text-[var(--nasaq-primary)] flex-shrink-0" />
                     <span className="text-gray-700">{item}</span>
                   </li>
                 ))}
               </ul>
               <Link href="/nasaq">
-                <Button className="w-full bg-[#5B9BD5] hover:bg-[#4A8BC4] text-white">ابدأ مجاناً</Button>
+                <Button className="w-full bg-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary-hover)] text-white">ابدأ مجاناً</Button>
               </Link>
             </Card>
 
             {/* Pro */}
-            <Card className="p-8 border-2 border-[#5B9BD5] bg-white relative">
-              <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#5B9BD5] text-white px-4 py-1 rounded-full text-sm">
+            <Card className="p-8 border-2 border-[var(--nasaq-primary)] bg-white relative">
+              <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[var(--nasaq-primary)] text-white px-4 py-1 rounded-full text-sm">
                 الأكثر شيوعاً
               </div>
               <h3 className="text-xl font-bold mb-2">الاحترافي</h3>
@@ -231,13 +231,13 @@ export default function VendorsInfo() {
               <ul className="space-y-3 mb-8">
                 {["منشأة واحدة", "خدمات غير محدودة", "لوحة تحكم متكاملة", "الظهور في السوق", "الفوترة الإلكترونية", "5 مستخدمين", "تقارير متقدمة", "دعم أولوية", "مدير حساب مخصص"].map((item, i) => (
                   <li key={i} className="flex items-start gap-2 text-sm">
-                    <CheckCircle2 className="w-5 h-5 text-[#5B9BD5] flex-shrink-0" />
+                    <CheckCircle2 className="w-5 h-5 text-[var(--nasaq-primary)] flex-shrink-0" />
                     <span className="text-gray-700">{item}</span>
                   </li>
                 ))}
               </ul>
               <Link href="/nasaq">
-                <Button className="w-full bg-[#5B9BD5] hover:bg-[#4A8BC4] text-white">اشترك الآن</Button>
+                <Button className="w-full bg-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary-hover)] text-white">اشترك الآن</Button>
               </Link>
             </Card>
 
@@ -252,13 +252,13 @@ export default function VendorsInfo() {
               <ul className="space-y-3 mb-8">
                 {["منشآت غير محدودة", "خدمات غير محدودة", "الظهور المميز", "دعم VIP", "مدير حساب مخصص", "تكامل API", "تقارير مخصصة", "تدريب الفريق"].map((item, i) => (
                   <li key={i} className="flex items-start gap-2 text-sm">
-                    <CheckCircle2 className="w-5 h-5 text-[#5B9BD5] flex-shrink-0" />
+                    <CheckCircle2 className="w-5 h-5 text-[var(--nasaq-primary)] flex-shrink-0" />
                     <span className="text-gray-700">{item}</span>
                   </li>
                 ))}
               </ul>
               <Link href="/nasaq">
-                <Button className="w-full bg-[#5B9BD5] hover:bg-[#4A8BC4] text-white">تواصل معنا</Button>
+                <Button className="w-full bg-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary-hover)] text-white">تواصل معنا</Button>
               </Link>
             </Card>
           </div>
@@ -276,7 +276,7 @@ export default function VendorsInfo() {
               <Card key={i} className="p-6 bg-white border border-gray-200">
                 <p className="text-gray-700 mb-6 italic">"{testimonial.quote}"</p>
                 <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 bg-[#5B9BD5] text-white rounded-full flex items-center justify-center font-bold text-xl">
+                  <div className="w-12 h-12 bg-[var(--nasaq-primary)] text-white rounded-full flex items-center justify-center font-bold text-xl">
                     {testimonial.initial}
                   </div>
                   <div>
@@ -305,14 +305,14 @@ export default function VendorsInfo() {
                   <input
                     type="text"
                     placeholder="مثال: قاعة الماسة"
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-[#5B9BD5] text-gray-900"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-[var(--nasaq-primary)] text-gray-900"
                     value={formData.facilityName}
                     onChange={(e) => setFormData({...formData, facilityName: e.target.value})}
                   />
                 </div>
                 <div>
                   <label className="block text-gray-700 font-medium mb-2">نوع النشاط *</label>
-                  <select className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-[#5B9BD5] text-gray-900">
+                  <select className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-[var(--nasaq-primary)] text-gray-900">
                     <option>اختر</option>
                     <option>قاعات ومناسبات</option>
                     <option>تصوير</option>
@@ -325,12 +325,12 @@ export default function VendorsInfo() {
                   <input
                     type="text"
                     placeholder="الاسم الكامل"
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-[#5B9BD5] text-gray-900"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-[var(--nasaq-primary)] text-gray-900"
                   />
                 </div>
                 <div>
                   <label className="block text-gray-700 font-medium mb-2">المدينة *</label>
-                  <select className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-[#5B9BD5] text-gray-900">
+                  <select className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-[var(--nasaq-primary)] text-gray-900">
                     <option>اختر</option>
                     <option>الرياض</option>
                     <option>جدة</option>
@@ -343,7 +343,7 @@ export default function VendorsInfo() {
                   <input
                     type="tel"
                     placeholder="05xxxxxxxx"
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-[#5B9BD5] text-gray-900"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-[var(--nasaq-primary)] text-gray-900"
                   />
                 </div>
                 <div>
@@ -351,16 +351,16 @@ export default function VendorsInfo() {
                   <input
                     type="email"
                     placeholder="email@example.com"
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-[#5B9BD5] text-gray-900"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-[var(--nasaq-primary)] text-gray-900"
                   />
                 </div>
                 <div className="flex items-start gap-2">
                   <input type="checkbox" id="terms" className="mt-1" />
                   <label htmlFor="terms" className="text-sm text-gray-700">
-                    أوافق على <Link href="/terms"><span className="text-[#5B9BD5] underline">الشروط والأحكام</span></Link>
+                    أوافق على <Link href="/terms"><span className="text-[var(--nasaq-primary)] underline">الشروط والأحكام</span></Link>
                   </label>
                 </div>
-                <Button className="w-full bg-[#5B9BD5] hover:bg-[#4A8BC4] text-white py-6 text-lg">
+                <Button className="w-full bg-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary-hover)] text-white py-6 text-lg">
                   سجّل الآن
                 </Button>
               </form>

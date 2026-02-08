@@ -53,7 +53,7 @@ export default function PlanningInfo() {
 
             {/* Title */}
             <h1 className="text-5xl md:text-6xl font-bold mb-6">
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--mahfal-primary)] to-[#b91d47]">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--mahfal-primary)] to-[var(--mahfal-primary)]">
                 مهام
               </span>
               {" "}
@@ -74,7 +74,7 @@ export default function PlanningInfo() {
               <Link href="/client/register">
                 <Button 
                   size="lg"
-                  className="bg-gradient-to-r from-[var(--mahfal-primary)] to-[#b91d47] hover:from-[#6d1029] hover:to-[var(--mahfal-primary)] text-white text-lg px-8 py-6 shadow-lg shadow-[var(--mahfal-primary)]/30"
+                  className="bg-gradient-to-r from-[var(--mahfal-primary)] to-[var(--mahfal-primary)] hover:from-[var(--mahfal-primary-hover)] hover:to-[var(--mahfal-primary)] text-white text-lg px-8 py-6 shadow-lg shadow-[var(--mahfal-primary)]/30"
                 >
                   <Sparkles className="w-5 h-5 ml-2" />
                   ابدأ التخطيط الآن
@@ -123,7 +123,7 @@ export default function PlanningInfo() {
               icon={Brain}
               title="تخطيط ذكي"
               description="نظام ذكي يقترح عليك المهام المناسبة بناءً على نوع مناسبتك وميزانيتك. لن تنسى أي تفصيلة."
-              gradient="from-[var(--mahfal-primary)] to-[#b91d47]"
+              gradient="from-[var(--mahfal-primary)] to-[var(--mahfal-primary)]"
             />
             <FeatureCard
               icon={ListChecks}
@@ -135,7 +135,7 @@ export default function PlanningInfo() {
               icon={Calendar}
               title="جدول زمني ذكي"
               description="تتبع المواعيد النهائية بسهولة. تذكيرات تلقائية قبل كل مهمة لضمان عدم تفويت أي موعد."
-              gradient="from-[var(--mahfal-primary)] to-[#b91d47]"
+              gradient="from-[var(--mahfal-primary)] to-[var(--mahfal-primary)]"
             />
             <FeatureCard
               icon={Target}
@@ -147,7 +147,7 @@ export default function PlanningInfo() {
               icon={Zap}
               title="أتمتة ذكية"
               description="المهام تُنشأ وتُحدّث تلقائياً. النظام يتعلم من تفضيلاتك ويقترح الأفضل لك."
-              gradient="from-[var(--mahfal-primary)] to-[#b91d47]"
+              gradient="from-[var(--mahfal-primary)] to-[var(--mahfal-primary)]"
             />
             <FeatureCard
               icon={Shield}
@@ -231,7 +231,7 @@ export default function PlanningInfo() {
           <Link href="/client/register">
             <Button 
               size="lg"
-              className="bg-gradient-to-r from-[var(--mahfal-primary)] to-[#b91d47] hover:from-[#6d1029] hover:to-[var(--mahfal-primary)] text-white text-lg px-12 py-6 shadow-lg shadow-[var(--mahfal-primary)]/30"
+              className="bg-gradient-to-r from-[var(--mahfal-primary)] to-[var(--mahfal-primary)] hover:from-[var(--mahfal-primary-hover)] hover:to-[var(--mahfal-primary)] text-white text-lg px-12 py-6 shadow-lg shadow-[var(--mahfal-primary)]/30"
             >
               <Sparkles className="w-5 h-5 ml-2" />
               ابدأ التخطيط الآن
@@ -248,7 +248,7 @@ export default function PlanningInfo() {
 // Stat Card Component
 function StatCard({ icon: Icon, value, label, color }: { icon: any; value: string; label: string; color: 'maroon' | 'amber' }) {
   const bgColor = color === 'maroon' ? 'bg-[var(--mahfal-primary)]/20' : 'bg-amber-500/20';
-  const textColor = color === 'maroon' ? 'text-[#b91d47]' : 'text-amber-400';
+  const textColor = color === 'maroon' ? 'text-[var(--mahfal-primary)]' : 'text-amber-400';
   
   return (
     <div className="text-center">
@@ -287,7 +287,7 @@ function FeatureCard({
 // Step Card Component
 function StepCard({ number, title, description, color }: { number: string; title: string; description: string; color: 'maroon' | 'amber' }) {
   const gradient = color === 'maroon' 
-    ? 'from-[var(--mahfal-primary)] to-[#b91d47]' 
+    ? 'from-[var(--mahfal-primary)] to-[var(--mahfal-primary)]' 
     : 'from-amber-500 to-amber-600';
   
   return (

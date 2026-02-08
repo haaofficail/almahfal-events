@@ -140,7 +140,7 @@ export default function Subscriptions() {
         
         {/* Current Subscription Status */}
         {mySubscription && (
-          <Card className="mb-8 border-[#7c1d47]/20 bg-[#7c1d47]/5">
+          <Card className="mb-8 border-[var(--mahfal-primary)]/20 bg-[var(--mahfal-primary)]/5">
             <CardContent className="p-6">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div className="flex items-center gap-4">
@@ -194,14 +194,14 @@ export default function Subscriptions() {
         
         {/* Billing Toggle */}
         <div className="flex items-center justify-center gap-4 mb-8">
-          <span className={`text-sm font-medium ${billingCycle === "monthly" ? "text-[#7c1d47]" : "text-gray-500"}`}>
+          <span className={`text-sm font-medium ${billingCycle === "monthly" ? "text-[var(--mahfal-primary)]" : "text-gray-500"}`}>
             شهري
           </span>
           <Switch
             checked={billingCycle === "yearly"}
             onCheckedChange={(checked) => setBillingCycle(checked ? "yearly" : "monthly")}
           />
-          <span className={`text-sm font-medium ${billingCycle === "yearly" ? "text-[#7c1d47]" : "text-gray-500"}`}>
+          <span className={`text-sm font-medium ${billingCycle === "yearly" ? "text-[var(--mahfal-primary)]" : "text-gray-500"}`}>
             سنوي
             <Badge variant="secondary" className="mr-2 bg-green-100 text-green-700">
               وفر حتى 17%
@@ -212,7 +212,7 @@ export default function Subscriptions() {
         {/* Plans Grid */}
         {plansLoading ? (
           <div className="text-center py-12">
-            <RefreshCw className="w-8 h-8 animate-spin mx-auto text-[#7c1d47]" />
+            <RefreshCw className="w-8 h-8 animate-spin mx-auto text-[var(--mahfal-primary)]" />
             <p className="mt-4 text-gray-600">جاري تحميل الخطط...</p>
           </div>
         ) : (
@@ -227,11 +227,11 @@ export default function Subscriptions() {
                 <Card 
                   key={plan.id} 
                   className={`relative overflow-hidden transition-all hover:shadow-lg ${
-                    plan.isPopular ? "border-[#7c1d47] border-2 shadow-lg" : ""
+                    plan.isPopular ? "border-[var(--mahfal-primary)] border-2 shadow-lg" : ""
                   } ${isCurrentPlan ? "ring-2 ring-green-500" : ""}`}
                 >
                   {plan.isPopular && (
-                    <div className="absolute top-0 left-0 right-0 bg-[#7c1d47] text-white text-center py-1 text-sm font-medium">
+                    <div className="absolute top-0 left-0 right-0 bg-[var(--mahfal-primary)] text-white text-center py-1 text-sm font-medium">
                       الأكثر شعبية
                     </div>
                   )}
@@ -244,7 +244,7 @@ export default function Subscriptions() {
                   <CardHeader className={plan.isPopular || isCurrentPlan ? "pt-10" : ""}>
                     <div className="flex items-center gap-3 mb-2">
                       <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${
-                        plan.isPopular ? "bg-[#7c1d47] text-white" : "bg-gray-100"
+                        plan.isPopular ? "bg-[var(--mahfal-primary)] text-white" : "bg-gray-100"
                       }`}>
                         <Icon className="w-5 h-5" />
                       </div>
@@ -288,7 +288,7 @@ export default function Subscriptions() {
                   
                   <CardFooter>
                     <Button 
-                      className={`w-full ${plan.isPopular ? "bg-[#7c1d47] hover:bg-[#5c1535]" : ""}`}
+                      className={`w-full ${plan.isPopular ? "bg-[var(--mahfal-primary)] hover:bg-[var(--mahfal-primary-dark)]" : ""}`}
                       variant={plan.isPopular ? "default" : "outline"}
                       onClick={() => handleSelectPlan(plan)}
                       disabled={isCurrentPlan && subscriptionStatus?.isActive}
@@ -309,8 +309,8 @@ export default function Subscriptions() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
             <Card>
               <CardContent className="p-6 text-center">
-                <div className="w-12 h-12 mx-auto mb-4 rounded-full bg-[#7c1d47]/10 flex items-center justify-center">
-                  <Zap className="w-6 h-6 text-[#7c1d47]" />
+                <div className="w-12 h-12 mx-auto mb-4 rounded-full bg-[var(--mahfal-primary)]/10 flex items-center justify-center">
+                  <Zap className="w-6 h-6 text-[var(--mahfal-primary)]" />
                 </div>
                 <h3 className="font-semibold mb-2">وصول كامل</h3>
                 <p className="text-sm text-gray-600">
@@ -321,8 +321,8 @@ export default function Subscriptions() {
             
             <Card>
               <CardContent className="p-6 text-center">
-                <div className="w-12 h-12 mx-auto mb-4 rounded-full bg-[#7c1d47]/10 flex items-center justify-center">
-                  <Crown className="w-6 h-6 text-[#7c1d47]" />
+                <div className="w-12 h-12 mx-auto mb-4 rounded-full bg-[var(--mahfal-primary)]/10 flex items-center justify-center">
+                  <Crown className="w-6 h-6 text-[var(--mahfal-primary)]" />
                 </div>
                 <h3 className="font-semibold mb-2">دعم مميز</h3>
                 <p className="text-sm text-gray-600">
@@ -333,8 +333,8 @@ export default function Subscriptions() {
             
             <Card>
               <CardContent className="p-6 text-center">
-                <div className="w-12 h-12 mx-auto mb-4 rounded-full bg-[#7c1d47]/10 flex items-center justify-center">
-                  <RefreshCw className="w-6 h-6 text-[#7c1d47]" />
+                <div className="w-12 h-12 mx-auto mb-4 rounded-full bg-[var(--mahfal-primary)]/10 flex items-center justify-center">
+                  <RefreshCw className="w-6 h-6 text-[var(--mahfal-primary)]" />
                 </div>
                 <h3 className="font-semibold mb-2">تحديثات مستمرة</h3>
                 <p className="text-sm text-gray-600">
@@ -399,7 +399,7 @@ export default function Subscriptions() {
             <Button 
               onClick={handleConfirmSubscription}
               disabled={createSubscription.isPending}
-              className="bg-[#7c1d47] hover:bg-[#5c1535]"
+              className="bg-[var(--mahfal-primary)] hover:bg-[var(--mahfal-primary-dark)]"
             >
               <CreditCard className="w-4 h-4 ml-2" />
               {createSubscription.isPending ? "جاري المعالجة..." : "متابعة للدفع"}

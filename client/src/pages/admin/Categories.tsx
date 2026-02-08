@@ -104,7 +104,7 @@ export default function CategoriesAdmin() {
     <div className="container mx-auto py-8">
       <div className="flex justify-between items-center mb-8">
         <div>
-          <h1 className="text-3xl font-bold" style={{ color: '#7F011A' }}>إدارة التصنيفات</h1>
+          <h1 className="text-3xl font-bold" style={{ color: 'var(--mahfal-primary-dark)' }}>إدارة التصنيفات</h1>
           <p className="text-muted-foreground mt-2">
             إدارة تصنيفات الخدمات (تنسيق، قاعات، مكياج، جلسات، إلخ)
           </p>
@@ -112,7 +112,7 @@ export default function CategoriesAdmin() {
         
         <Dialog open={isCreateOpen} onOpenChange={setIsCreateOpen}>
           <DialogTrigger asChild>
-            <Button style={{ backgroundColor: '#7F011A' }} className="text-white hover:opacity-90">
+            <Button style={{ backgroundColor: 'var(--mahfal-primary-dark)' }} className="text-white hover:opacity-90">
               <Plus className="ml-2 h-4 w-4" />
               إضافة تصنيف جديد
             </Button>
@@ -172,7 +172,7 @@ export default function CategoriesAdmin() {
                 <Button type="button" variant="outline" onClick={() => setIsCreateOpen(false)}>
                   إلغاء
                 </Button>
-                <Button type="submit" style={{ backgroundColor: '#7F011A' }} className="text-white">
+                <Button type="submit" style={{ backgroundColor: 'var(--mahfal-primary-dark)' }} className="text-white">
                   إنشاء التصنيف
                 </Button>
               </div>
@@ -320,7 +320,7 @@ export default function CategoriesAdmin() {
                 <Button type="button" variant="outline" onClick={() => setEditingCategory(null)}>
                   إلغاء
                 </Button>
-                <Button type="submit" style={{ backgroundColor: '#7F011A' }} className="text-white">
+                <Button type="submit" style={{ backgroundColor: 'var(--mahfal-primary-dark)' }} className="text-white">
                   حفظ التغييرات
                 </Button>
               </div>

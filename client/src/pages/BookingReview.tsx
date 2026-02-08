@@ -324,7 +324,7 @@ export default function BookingReview() {
         <div className="max-w-4xl mx-auto space-y-6">
           {/* معلومات الخدمة */}
           <Card className="border-0 shadow-lg overflow-hidden">
-            <div className="bg-gradient-to-r from-[var(--mahfal-primary)] to-[#6B1028] p-6 text-white">
+            <div className="bg-gradient-to-r from-[var(--mahfal-primary)] to-[var(--mahfal-primary-hover)] p-6 text-white">
               <div className="flex items-start gap-4">
                 {service.images && service.images[0] && (
                   <img
@@ -492,7 +492,7 @@ export default function BookingReview() {
 
           {/* ملخص التكلفة */}
           <Card className="border-0 shadow-xl">
-            <CardHeader className="bg-gradient-to-r from-[var(--mahfal-primary)] to-[#6B1028] text-white rounded-t-xl">
+            <CardHeader className="bg-gradient-to-r from-[var(--mahfal-primary)] to-[var(--mahfal-primary-hover)] text-white rounded-t-xl">
               <CardTitle className="text-white flex items-center gap-2">
                 <CreditCard className="w-5 h-5" />
                 ملخص التكلفة
@@ -603,7 +603,7 @@ export default function BookingReview() {
               <Button
                 onClick={handleSubmit}
                 disabled={isSubmitting}
-                className="h-12 px-8 bg-[var(--mahfal-primary)] hover:bg-[#6B1028] text-lg"
+                className="h-12 px-8 bg-[var(--mahfal-primary)] hover:bg-[var(--mahfal-primary-hover)] text-lg"
               >
                 {isSubmitting ? (
                   <>

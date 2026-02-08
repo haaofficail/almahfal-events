@@ -1,7 +1,7 @@
 /**
  * Mahfal Theme - ثيم محفل
  * للعميل والسوق (Client & Marketplace)
- * اللون الأساسي: عنابي #8B1538
+ * اللون الأساسي: عنابي var(--mahfal-primary)
  */
 
 import { ThemeConfig } from './types';
@@ -18,22 +18,22 @@ export const mahfalTheme: ThemeConfig = {
     
     // Secondary - ذهبي فاتح
     secondary: '#F5E6D3',
-    secondaryForeground: '#1A1A1A',
+    secondaryForeground: 'var(--color-bg-dark)',
     
     // Accent - عنابي فاتح
-    accent: '#A91D42',
+    accent: 'var(--mahfal-primary)',
     accentForeground: "var(--white)",
     
     // Background
     background: "var(--white)",
-    foreground: '#1A1A1A',
+    foreground: 'var(--color-bg-dark)',
     
     // Card
     card: "var(--white)",
-    cardForeground: '#1A1A1A',
+    cardForeground: 'var(--color-bg-dark)',
     
     // Muted
-    muted: '#F5F5F5',
+    muted: 'var(--color-bg-light)',
     mutedForeground: "var(--gray-500)",
     
     // Border & Input
@@ -47,13 +47,13 @@ export const mahfalTheme: ThemeConfig = {
     
     // Brand Colors
     brand: "var(--mahfal-primary)",
-    brandLight: '#A91D42',
+    brandLight: 'var(--mahfal-primary)',
     brandDark: '#6B0F28',
   },
   
   logo: '/mahfal-logo.svg',
   logoWhite: '/mahfal-logo-white.svg',
-  gradient: 'linear-gradient(135deg, #8B1538 0%, #A91D42 100%)',
+  gradient: 'linear-gradient(135deg, var(--mahfal-primary) 0%, var(--mahfal-primary) 100%)',
   radius: '0.75rem',
 };
 

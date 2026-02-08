@@ -41,6 +41,30 @@ export const nasaqTheme: ThemeTokens = {
     // Links
     link: '#5B9BD5',
     linkHover: '#4A8AC4',
+
+    // Payment methods (standard brand colors)
+    paymentVisa: '#1A1F71',        // Visa blue
+    paymentMastercard: '#EB001B',  // Mastercard red
+    paymentMada: '#00A651',        // Mada green
+    paymentApplePay: '#000000',    // Apple Pay black
+    paymentStc: '#4B0082',         // STC purple
+    paymentTabby: '#3EBDB6',       // Tabby teal
+    paymentTamara: '#00D09C',      // Tamara green
+
+    // Charts (data visualization - نسق palette)
+    chartPrimary: '#5B9BD5',       // Primary blue
+    chartSecondary: '#7BAEE0',     // Light blue
+    chartTertiary: '#4A8AC4',      // Dark blue
+    chartQuaternary: '#9CC5E8',    // Very light blue
+    chartQuinary: '#3A7AB3',       // Deeper blue
+
+    // Status indicators (semantic)
+    statusPending: '#F59E0B',      // Amber/warning
+    statusConfirmed: '#10B981',    // Green/success
+    statusInProgress: '#3B82F6',   // Blue/info
+    statusCompleted: '#10B981',    // Green/success
+    statusCancelled: '#6B7280',    // Gray/muted
+    statusRefunded: '#EF4444',     // Red/danger
   },
 
   // ═══════════════════════════════════════════════════════════

@@ -40,6 +40,30 @@ export const souqTheme: ThemeTokens = {
     // Links
     link: '#9333EA',
     linkHover: '#7E22CE',
+
+    // Payment methods (standard brand colors)
+    paymentVisa: '#1A1F71',
+    paymentMastercard: '#EB001B',
+    paymentMada: '#00A651',
+    paymentApplePay: '#000000',
+    paymentStc: '#4B0082',
+    paymentTabby: '#3EBDB6',
+    paymentTamara: '#00D09C',
+
+    // Charts (data visualization - سوق palette)
+    chartPrimary: '#9333EA',
+    chartSecondary: '#A855F7',
+    chartTertiary: '#7E22CE',
+    chartQuaternary: '#C084FC',
+    chartQuinary: '#6B21A8',
+
+    // Status indicators (semantic)
+    statusPending: '#F59E0B',
+    statusConfirmed: '#10B981',
+    statusInProgress: '#3B82F6',
+    statusCompleted: '#10B981',
+    statusCancelled: '#6B7280',
+    statusRefunded: '#EF4444',
   },
 
   // ═══════════════════════════════════════════════════════════

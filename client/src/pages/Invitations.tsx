@@ -86,7 +86,7 @@ export function Invitations() {
       <main className="flex-1 container py-8">
         {/* Page Header */}
         <div className="mb-8">
-          <h1 className="text-4xl font-bold text-[#8B0000] mb-2">
+          <h1 className="text-4xl font-bold text-[var(--mahfal-primary-dark)] mb-2">
             إدارة الدعوات
           </h1>
           <p className="text-gray-600">
@@ -96,13 +96,13 @@ export function Invitations() {
 
         {/* Stats Cards */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-          <Card className="p-6 border-l-4 border-[#8B0000]">
+          <Card className="p-6 border-l-4 border-[var(--mahfal-primary-dark)]">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-gray-600 mb-1">إجمالي الدعوات</p>
-                <p className="text-3xl font-bold text-[#8B0000]">330</p>
+                <p className="text-3xl font-bold text-[var(--mahfal-primary-dark)]">330</p>
               </div>
-              <Send className="w-12 h-12 text-[#8B0000] opacity-20" />
+              <Send className="w-12 h-12 text-[var(--mahfal-primary-dark)] opacity-20" />
             </div>
           </Card>
 
@@ -175,14 +175,14 @@ export function Invitations() {
 
           <Dialog>
             <DialogTrigger asChild>
-              <Button className="bg-[#8B0000] hover:bg-[#6B0000] text-white">
+              <Button className="bg-[var(--mahfal-primary-dark)] hover:bg-[#6B0000] text-white">
                 <Plus className="w-5 h-5 ml-2" />
                 إرسال دعوة جديدة
               </Button>
             </DialogTrigger>
             <DialogContent className="max-w-2xl">
               <DialogHeader>
-                <DialogTitle className="text-2xl text-[#8B0000]">
+                <DialogTitle className="text-2xl text-[var(--mahfal-primary-dark)]">
                   إرسال دعوة جديدة
                 </DialogTitle>
                 <DialogDescription>
@@ -262,7 +262,7 @@ export function Invitations() {
               <DialogFooter>
                 <Button
                   type="submit"
-                  className="bg-[#8B0000] hover:bg-[#6B0000]"
+                  className="bg-[var(--mahfal-primary-dark)] hover:bg-[#6B0000]"
                 >
                   <Send className="w-4 h-4 ml-2" />
                   إرسال الدعوات
@@ -281,10 +281,10 @@ export function Invitations() {
                 <div className="flex-1">
                   <div className="flex items-start justify-between mb-4">
                     <div>
-                      <h3 className="text-xl font-bold text-[#8B0000] mb-2">
+                      <h3 className="text-xl font-bold text-[var(--mahfal-primary-dark)] mb-2">
                         {invitation.eventName}
                       </h3>
-                      <Badge className="bg-[#8B0000]/10 text-[#8B0000] hover:bg-[#8B0000]/20">
+                      <Badge className="bg-[var(--mahfal-primary-dark)]/10 text-[var(--mahfal-primary-dark)] hover:bg-[var(--mahfal-primary-dark)]/20">
                         {invitation.eventType}
                       </Badge>
                     </div>
@@ -298,19 +298,19 @@ export function Invitations() {
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                     <div className="flex items-center text-gray-600">
-                      <Calendar className="w-5 h-5 ml-2 text-[#8B0000]" />
+                      <Calendar className="w-5 h-5 ml-2 text-[var(--mahfal-primary-dark)]" />
                       <span>{invitation.eventDate}</span>
                     </div>
                     <div className="flex items-center text-gray-600">
-                      <Clock className="w-5 h-5 ml-2 text-[#8B0000]" />
+                      <Clock className="w-5 h-5 ml-2 text-[var(--mahfal-primary-dark)]" />
                       <span>{invitation.eventTime}</span>
                     </div>
                     <div className="flex items-center text-gray-600">
-                      <MapPin className="w-5 h-5 ml-2 text-[#8B0000]" />
+                      <MapPin className="w-5 h-5 ml-2 text-[var(--mahfal-primary-dark)]" />
                       <span>{invitation.location}</span>
                     </div>
                     <div className="flex items-center text-gray-600">
-                      <Users className="w-5 h-5 ml-2 text-[#8B0000]" />
+                      <Users className="w-5 h-5 ml-2 text-[var(--mahfal-primary-dark)]" />
                       <span>{invitation.totalSent} مدعو</span>
                     </div>
                   </div>
@@ -342,7 +342,7 @@ export function Invitations() {
                 <div className="flex lg:flex-col gap-2">
                   <Button
                     variant="outline"
-                    className="flex-1 border-[#8B0000] text-[#8B0000] hover:bg-[#8B0000] hover:text-white"
+                    className="flex-1 border-[var(--mahfal-primary-dark)] text-[var(--mahfal-primary-dark)] hover:bg-[var(--mahfal-primary-dark)] hover:text-white"
                   >
                     <Eye className="w-4 h-4 ml-2" />
                     عرض التفاصيل
@@ -377,7 +377,7 @@ export function Invitations() {
             <p className="text-gray-500 mb-6">
               ابدأ بإرسال دعواتك الأولى لمناسباتك
             </p>
-            <Button className="bg-[#8B0000] hover:bg-[#6B0000]">
+            <Button className="bg-[var(--mahfal-primary-dark)] hover:bg-[#6B0000]">
               <Plus className="w-5 h-5 ml-2" />
               إرسال دعوة جديدة
             </Button>

@@ -788,7 +788,7 @@ export default function PlanTemplateDetails() {
           {/* معلومات القالب */}
           <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 mb-8">
             <div className="flex items-start gap-4">
-              <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-[var(--mahfal-primary)] to-[#6B1028] flex items-center justify-center">
+              <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-[var(--mahfal-primary)] to-[var(--mahfal-primary-hover)] flex items-center justify-center">
                 <Sparkles className="w-8 h-8 text-white" />
               </div>
               <div className="flex-1">
@@ -880,7 +880,7 @@ export default function PlanTemplateDetails() {
             {/* أحط ميزانيتي - النظام يقترح */}
             <button
               onClick={() => setPlanningMode("smart-budget")}
-              className="bg-gradient-to-br from-[var(--mahfal-primary)] to-[#6B1028] rounded-2xl p-6 shadow-lg border-2 border-[var(--mahfal-primary)] transition-all text-right group relative overflow-hidden"
+              className="bg-gradient-to-br from-[var(--mahfal-primary)] to-[var(--mahfal-primary-hover)] rounded-2xl p-6 shadow-lg border-2 border-[var(--mahfal-primary)] transition-all text-right group relative overflow-hidden"
             >
               <div className="absolute top-2 left-2">
                 <Badge className="bg-amber-400 text-amber-900 text-[10px] font-bold border-0">
@@ -1129,7 +1129,7 @@ export default function PlanTemplateDetails() {
                 setSmartBudgetStep("services");
               }}
               disabled={smartBudgetAmount < 10000}
-              className="w-full h-14 rounded-xl bg-[var(--mahfal-primary)] hover:bg-[#6B1028] text-white text-lg font-bold"
+              className="w-full h-14 rounded-xl bg-[var(--mahfal-primary)] hover:bg-[var(--mahfal-primary-hover)] text-white text-lg font-bold"
             >
               <ArrowRight className="w-5 h-5 ml-2 rotate-180" />
               التالي: اختر الخدمات
@@ -1169,7 +1169,7 @@ export default function PlanTemplateDetails() {
 
         <div className="container pt-6 px-5 pb-40">
           {/* ملخص الميزانية */}
-          <div className="bg-gradient-to-br from-[var(--mahfal-primary)] to-[#6B1028] rounded-2xl p-5 text-white mb-4">
+          <div className="bg-gradient-to-br from-[var(--mahfal-primary)] to-[var(--mahfal-primary-hover)] rounded-2xl p-5 text-white mb-4">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-white/70 text-sm">ميزانيتك</p>
@@ -1385,7 +1385,7 @@ export default function PlanTemplateDetails() {
                 setSmartBudgetStep("suggestions");
               }}
               disabled={selectedServices.size === 0}
-              className="w-full h-12 rounded-xl bg-[var(--mahfal-primary)] hover:bg-[#6B1028] text-white font-bold"
+              className="w-full h-12 rounded-xl bg-[var(--mahfal-primary)] hover:bg-[var(--mahfal-primary-hover)] text-white font-bold"
             >
               <Sparkles className="w-5 h-5 ml-2" />
               اعرض التوزيع المقترح ({selectedServices.size} خدمة)
@@ -1412,7 +1412,7 @@ export default function PlanTemplateDetails() {
 
         <div className="container pt-6 px-5 pb-32">
           {/* ملخص الميزانية */}
-          <div className="bg-gradient-to-br from-[var(--mahfal-primary)] to-[#6B1028] rounded-2xl p-5 text-white mb-6">
+          <div className="bg-gradient-to-br from-[var(--mahfal-primary)] to-[var(--mahfal-primary-hover)] rounded-2xl p-5 text-white mb-6">
             <div className="flex items-center justify-between mb-4">
               <div>
                 <p className="text-white/70 text-sm">ميزانيتك</p>
@@ -1509,7 +1509,7 @@ export default function PlanTemplateDetails() {
                   setSmartBudgetStep("customize");
                   setPlanningMode("with-budget");
                 }}
-                className="flex-[2] h-12 rounded-xl bg-[var(--mahfal-primary)] hover:bg-[#6B1028]"
+                className="flex-[2] h-12 rounded-xl bg-[var(--mahfal-primary)] hover:bg-[var(--mahfal-primary-hover)]"
               >
                 <Check className="w-5 h-5 ml-2" />
                 موافق، ابدأ التخصيص
@@ -2019,7 +2019,7 @@ export default function PlanTemplateDetails() {
                     </div>
                     <button
                       onClick={() => handleRestoreTask(task.id)}
-                      className="px-3 py-1.5 text-xs bg-[var(--mahfal-primary)] text-white rounded-lg hover:bg-[#6B1028] transition-colors"
+                      className="px-3 py-1.5 text-xs bg-[var(--mahfal-primary)] text-white rounded-lg hover:bg-[var(--mahfal-primary-hover)] transition-colors"
                     >
                       استعادة
                     </button>
@@ -2088,7 +2088,7 @@ export default function PlanTemplateDetails() {
           <Button
             onClick={handleCreateProject}
             disabled={isSaving || (selectedTasks.size - archivedTasks.size) === 0}
-            className="w-full h-12 bg-[var(--mahfal-primary)] hover:bg-[#6B1028] text-white rounded-xl text-base font-medium"
+            className="w-full h-12 bg-[var(--mahfal-primary)] hover:bg-[var(--mahfal-primary-hover)] text-white rounded-xl text-base font-medium"
           >
             {isSaving ? (
               <span className="flex items-center gap-2">
@@ -2116,7 +2116,7 @@ export default function PlanTemplateDetails() {
               إلغاء
             </Button>
             <a href={getLoginUrl()}>
-              <Button className="bg-[var(--mahfal-primary)] hover:bg-[#6B1028]">
+              <Button className="bg-[var(--mahfal-primary)] hover:bg-[var(--mahfal-primary-hover)]">
                 تسجيل الدخول
               </Button>
             </a>
@@ -2182,7 +2182,7 @@ export default function PlanTemplateDetails() {
             <Button 
               onClick={handleAddCustomTask}
               disabled={!newTaskName.trim()}
-              className="bg-[var(--mahfal-primary)] hover:bg-[#6B1028]"
+              className="bg-[var(--mahfal-primary)] hover:bg-[var(--mahfal-primary-hover)]"
             >
               إضافة
             </Button>
@@ -2236,7 +2236,7 @@ export default function PlanTemplateDetails() {
             </Button>
             <Button 
               onClick={handleSaveEditTask}
-              className="bg-[var(--mahfal-primary)] hover:bg-[#6B1028]"
+              className="bg-[var(--mahfal-primary)] hover:bg-[var(--mahfal-primary-hover)]"
             >
               حفظ
             </Button>

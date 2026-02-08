@@ -57,7 +57,7 @@ export default function FacilityProfile() {
           <h1 className="text-sm font-bold mb-1">المنشأة غير موجودة</h1>
           <p className="text-[10px] text-gray-500 mb-3">عذراً، لم نتمكن من العثور على هذه المنشأة</p>
           <Link href="/souq">
-            <Button size="sm" className="bg-[var(--mahfal-primary)] hover:bg-[#6d1029] h-8 text-xs">
+            <Button size="sm" className="bg-[var(--mahfal-primary)] hover:bg-[var(--mahfal-primary-hover)] h-8 text-xs">
               <ArrowRight className="w-3 h-3 ml-1" />
               العودة للسوق
             </Button>
@@ -86,10 +86,10 @@ export default function FacilityProfile() {
           </Link>
           <h1 className="text-xs font-semibold text-foreground truncate max-w-[200px]">{facility.name}</h1>
           <div className="flex items-center gap-1">
-            <button className="w-8 h-8 rounded-full bg-[#F5F5F5] flex items-center justify-center">
+            <button className="w-8 h-8 rounded-full bg-[var(--color-bg-light)] flex items-center justify-center">
               <Heart className="w-4 h-4 text-[#666]" />
             </button>
-            <button className="w-8 h-8 rounded-full bg-[#F5F5F5] flex items-center justify-center">
+            <button className="w-8 h-8 rounded-full bg-[var(--color-bg-light)] flex items-center justify-center">
               <Share2 className="w-4 h-4 text-[#666]" />
             </button>
           </div>

@@ -5,7 +5,7 @@ export function MahfalFooter() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-gradient-to-br from-[var(--mahfal-primary)] via-[#6B1028] to-[var(--mahfal-primary)] text-white">
+    <footer className="bg-gradient-to-br from-[var(--mahfal-primary)] via-[var(--mahfal-primary-hover)] to-[var(--mahfal-primary)] text-white">
       {/* Main Footer Content */}
       <div className="container mx-auto px-4 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">

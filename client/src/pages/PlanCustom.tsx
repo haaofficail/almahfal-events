@@ -143,7 +143,7 @@ export default function PlanCustom() {
       <div className="container pt-6 pb-32 px-5">
         {/* العنوان */}
         <div className="text-center mb-8">
-          <div className="w-14 h-14 mx-auto mb-3 rounded-xl bg-gradient-to-br from-[var(--mahfal-primary)] to-[#6B102B] flex items-center justify-center shadow-lg shadow-[var(--mahfal-primary)]/20">
+          <div className="w-14 h-14 mx-auto mb-3 rounded-xl bg-gradient-to-br from-[var(--mahfal-primary)] to-[var(--mahfal-primary-hover)] flex items-center justify-center shadow-lg shadow-[var(--mahfal-primary)]/20">
             <Sparkles className="w-7 h-7 text-white" />
           </div>
           <h1 className="text-xl font-bold text-gray-900">صمم مناسبتك</h1>
@@ -325,7 +325,7 @@ export default function PlanCustom() {
           <Button
             onClick={handleCreateEvent}
             disabled={!eventName || tasks.length === 0}
-            className="w-full h-12 rounded-xl bg-gradient-to-r from-[var(--mahfal-primary)] to-[#6B102B] hover:from-[var(--mahfal-primary-dark)] hover:to-[#5A0E25] text-white font-bold"
+            className="w-full h-12 rounded-xl bg-gradient-to-r from-[var(--mahfal-primary)] to-[var(--mahfal-primary-hover)] hover:from-[var(--mahfal-primary-dark)] hover:to-[#5A0E25] text-white font-bold"
           >
             متابعة التخطيط
           </Button>

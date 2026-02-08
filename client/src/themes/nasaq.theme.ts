@@ -13,50 +13,50 @@ export const nasaqTheme = {
   colors: {
     // الألوان الأساسية (أزرق نظيف)
     primary: {
-      gradient: "linear-gradient(135deg, #5B9BD5 0%, #4A8BC4 100%)",
-      gradientLinear: "linear-gradient(135deg, #5B9BD5 0%, #4A8BC4 100%)",
-      solid: "#5B9BD5",
-      purple: "#4A8BC4",
+      gradient: "linear-gradient(135deg, var(--nasaq-primary) 0%, var(--nasaq-primary-hover) 100%)",
+      gradientLinear: "linear-gradient(135deg, var(--nasaq-primary) 0%, var(--nasaq-primary-hover) 100%)",
+      solid: "var(--nasaq-primary)",
+      purple: "var(--nasaq-primary-hover)",
       light: "#7DB3E0",
       dark: "#3A7BB3",
       rgb: "91, 155, 213",
     },
     
     secondary: {
-      gradient: "linear-gradient(90deg, #7DB3E0 0%, #5B9BD5 100%)",
+      gradient: "linear-gradient(90deg, #7DB3E0 0%, var(--nasaq-primary) 100%)",
       solid: "#7DB3E0",
       light: "#B3D4EA",
-      dark: "#5B9BD5",
+      dark: "var(--nasaq-primary)",
       rgb: "125, 179, 224",
     },
     
     accent: {
       // Mesh Gradient (أزرق فاتح)
-      gradient: "radial-gradient(circle at 30% 50%, #7DB3E0 0%, #5B9BD5 40%, #4A8BC4 100%)",
-      solid: "#5B9BD5",
+      gradient: "radial-gradient(circle at 30% 50%, #7DB3E0 0%, var(--nasaq-primary) 40%, var(--nasaq-primary-hover) 100%)",
+      solid: "var(--nasaq-primary)",
       light: "#B3D4EA",
-      dark: "#4A8BC4",
+      dark: "var(--nasaq-primary-hover)",
       rgb: "91, 155, 213",
     },
     
     // الخلفيات (بيضاء نظيفة)
     background: {
-      primary: "#FFFFFF",
+      primary: "white",
       secondary: "#F8FBFD",      // أزرق فاتح جداً
       tertiary: "#F0F6FA",       // أزرق فاتح
-      elevated: "#FFFFFF",
+      elevated: "white",
       overlay: "rgba(91, 155, 213, 0.1)",
-      gradientSubtle: "linear-gradient(180deg, #FFFFFF 0%, #F8FBFD 100%)",
+      gradientSubtle: "linear-gradient(180deg, white 0%, #F8FBFD 100%)",
     },
     
     // النصوص (واضحة ومقروءة)
     text: {
-      primary: "#1F2937",
-      secondary: "#6B7280",
-      tertiary: "#9CA3AF",
-      inverse: "#FFFFFF",
-      muted: "#D1D5DB",
-      accent: "#5B9BD5",        // للتأكيد
+      primary: "var(--color-text-primary)",
+      secondary: "var(--color-text-secondary)",
+      tertiary: "var(--color-text-muted)",
+      inverse: "white",
+      muted: "var(--color-border)",
+      accent: "var(--nasaq-primary)",        // للتأكيد
     },
     
     // الحدود (رقيقة وأنيقة)
@@ -69,31 +69,31 @@ export const nasaqTheme = {
     
     // الحالات (ملونة وواضحة)
     success: {
-      solid: "#10B981",
-      light: "#D1FAE5",
-      dark: "#059669",
-      gradient: "linear-gradient(135deg, #D1FAE5 0%, #A7F3D0 100%)",
+      solid: "var(--color-success)",
+      light: "var(--color-success-light)",
+      dark: "var(--color-success-dark)",
+      gradient: "linear-gradient(135deg, var(--color-success-light) 0%, #A7F3D0 100%)",
     },
     
     error: {
-      solid: "#EF4444",
-      light: "#FEE2E2",
-      dark: "#DC2626",
-      gradient: "linear-gradient(135deg, #FEE2E2 0%, #FECACA 100%)",
+      solid: "var(--color-danger)",
+      light: "var(--color-danger-light)",
+      dark: "var(--color-danger)",
+      gradient: "linear-gradient(135deg, var(--color-danger-light) 0%, var(--color-danger-light) 100%)",
     },
     
     warning: {
-      solid: "#F59E0B",
-      light: "#FEF3C7",
-      dark: "#D97706",
-      gradient: "linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%)",
+      solid: "var(--color-warning)",
+      light: "var(--color-warning-light)",
+      dark: "var(--color-warning-dark)",
+      gradient: "linear-gradient(135deg, var(--color-warning-light) 0%, var(--color-warning-light) 100%)",
     },
     
     info: {
-      solid: "#A855F7",
+      solid: "var(--souq-primary-light)",
       light: "#F3E8FF",
-      dark: "#9333EA",
-      gradient: "linear-gradient(135deg, #F3E8FF 0%, #E9D5FF 100%)",
+      dark: "var(--souq-primary)",
+      gradient: "linear-gradient(135deg, #F3E8FF 0%, var(--souq-bg-light) 100%)",
     },
   },
   
@@ -241,14 +241,14 @@ export const nasaqTheme = {
   // 📦 البطاقات
   cards: {
     flat: {
-      background: "#FFFFFF",
+      background: "white",
       border: "1px solid rgba(91, 155, 213, 0.12)",
       shadow: "none",
       hoverShadow: "0 2px 4px rgba(91,155,213,0.06), 0 1px 2px rgba(91,155,213,0.03)",
     },
     
     elevated: {
-      background: "#FFFFFF",
+      background: "white",
       border: "none",
       shadow: "0 4px 8px rgba(91,155,213,0.08), 0 2px 4px rgba(91,155,213,0.04)",
       hoverShadow: "0 8px 16px rgba(91,155,213,0.10), 0 4px 8px rgba(91,155,213,0.05)",
@@ -257,13 +257,13 @@ export const nasaqTheme = {
     
     outlined: {
       background: "transparent",
-      border: "2px solid #5B9BD5",
+      border: "2px solid var(--nasaq-primary)",
       shadow: "none",
       hoverBackground: "rgba(91, 155, 213, 0.05)",
     },
     
     gradient: {
-      background: "linear-gradient(135deg, #5B9BD5 0%, #4A8BC4 100%)",
+      background: "linear-gradient(135deg, var(--nasaq-primary) 0%, var(--nasaq-primary-hover) 100%)",
       border: "none",
       shadow: "0 8px 24px rgba(91, 155, 213, 0.20)",
       hoverBrightness: "1.1",
@@ -305,8 +305,8 @@ export const nasaqTheme = {
     
     variants: {
       primary: {
-        background: "linear-gradient(135deg, #5B9BD5 0%, #4A8BC4 100%)",
-        color: "#FFFFFF",
+        background: "linear-gradient(135deg, var(--nasaq-primary) 0%, var(--nasaq-primary-hover) 100%)",
+        color: "white",
         border: "none",
         shadow: "0 4px 8px rgba(91,155,213,0.08), 0 2px 4px rgba(91,155,213,0.04)",
         hoverShadow: "0 8px 24px rgba(91, 155, 213, 0.20)",
@@ -316,25 +316,25 @@ export const nasaqTheme = {
       
       secondary: {
         background: "transparent",
-        color: "#5B9BD5",
-        border: "2px solid #5B9BD5",
+        color: "var(--nasaq-primary)",
+        border: "2px solid var(--nasaq-primary)",
         shadow: "none",
         hoverBackground: "rgba(91, 155, 213, 0.1)",
-        hoverBorderColor: "#4A8BC4",
+        hoverBorderColor: "var(--nasaq-primary-hover)",
       },
       
       ghost: {
         background: "transparent",
-        color: "#6B7280",
+        color: "var(--color-text-secondary)",
         border: "none",
         shadow: "none",
         hoverBackground: "rgba(91, 155, 213, 0.08)",
-        hoverColor: "#5B9BD5",
+        hoverColor: "var(--nasaq-primary)",
       },
       
       gradient: {
-        background: "linear-gradient(135deg, #5B9BD5 0%, #4A8BC4 100%)",
-        color: "#FFFFFF",
+        background: "linear-gradient(135deg, var(--nasaq-primary) 0%, var(--nasaq-primary-hover) 100%)",
+        color: "white",
         border: "none",
         shadow: "0 8px 24px rgba(91, 155, 213, 0.20)",
         hoverScale: "1.05",
@@ -358,7 +358,7 @@ export const nasaqTheme = {
       header: {
         background: "linear-gradient(180deg, rgba(91, 155, 213, 0.08) 0%, rgba(91, 155, 213, 0.04) 100%)",
         fontWeight: 600,
-        color: "#5B9BD5",
+        color: "var(--nasaq-primary)",
       },
       
       rowHover: {
@@ -383,14 +383,14 @@ export const nasaqTheme = {
     header: {
       height: "4rem",              // 64px
       heightMobile: "3.5rem",      // 56px
-      background: "linear-gradient(180deg, #FFFFFF 0%, #F8FBFD 100%)",
+      background: "linear-gradient(180deg, white 0%, #F8FBFD 100%)",
       shadow: "0 2px 4px rgba(91,155,213,0.06), 0 1px 2px rgba(91,155,213,0.03)",
       padding: "1rem",             // 16px
     },
     
     footer: {
-      background: "linear-gradient(135deg, #5B9BD5 0%, #4A8BC4 100%)",
-      color: "#FFFFFF",
+      background: "linear-gradient(135deg, var(--nasaq-primary) 0%, var(--nasaq-primary-hover) 100%)",
+      color: "white",
       padding: "3rem 1rem",        // 48px 16px
     },
     

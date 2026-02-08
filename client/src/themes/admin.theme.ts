@@ -13,47 +13,47 @@ export const adminTheme = {
   colors: {
     // الألوان الأساسية (Gradients احترافية)
     primary: {
-      gradient: "linear-gradient(135deg, #3B82F6 0%, #60A5FA 100%)",
-      solid: "#3B82F6",
+      gradient: "linear-gradient(135deg, var(--color-primary) 0%, #60A5FA 100%)",
+      solid: "var(--color-primary)",
       light: "#60A5FA",
       dark: "#2563EB",
       rgb: "59, 130, 246",
     },
     
     secondary: {
-      gradient: "linear-gradient(90deg, #6B7280 0%, #9CA3AF 100%)",
-      solid: "#6B7280",
-      light: "#9CA3AF",
+      gradient: "linear-gradient(90deg, var(--color-text-secondary) 0%, var(--color-text-muted) 100%)",
+      solid: "var(--color-text-secondary)",
+      light: "var(--color-text-muted)",
       dark: "#4B5563",
       rgb: "107, 114, 128",
     },
     
     accent: {
-      gradient: "linear-gradient(135deg, #10B981 0%, #34D399 100%)",
-      solid: "#10B981",
+      gradient: "linear-gradient(135deg, var(--color-success) 0%, #34D399 100%)",
+      solid: "var(--color-success)",
       light: "#34D399",
-      dark: "#059669",
+      dark: "var(--color-success-dark)",
       rgb: "16, 185, 129",
     },
     
     // الخلفيات (نظيفة ومريحة)
     background: {
-      primary: "#FFFFFF",
+      primary: "white",
       secondary: "#F9FAFB",
-      tertiary: "#F3F4F6",
-      elevated: "#FFFFFF",
+      tertiary: "var(--color-bg-subtle-2)",
+      elevated: "white",
       overlay: "rgba(0, 0, 0, 0.5)",
-      gradientSubtle: "linear-gradient(180deg, #FFFFFF 0%, #F9FAFB 100%)",
+      gradientSubtle: "linear-gradient(180deg, white 0%, #F9FAFB 100%)",
     },
     
     // النصوص (واضحة ومقروءة)
     text: {
-      primary: "#111827",
-      secondary: "#6B7280",
-      tertiary: "#9CA3AF",
-      inverse: "#FFFFFF",
-      muted: "#D1D5DB",
-      accent: "#3B82F6",
+      primary: "var(--color-text-primary)",
+      secondary: "var(--color-text-secondary)",
+      tertiary: "var(--color-text-muted)",
+      inverse: "white",
+      muted: "var(--color-border)",
+      accent: "var(--color-primary)",
     },
     
     // الحدود (رقيقة وأنيقة)
@@ -66,31 +66,31 @@ export const adminTheme = {
     
     // الحالات (ملونة وواضحة)
     success: {
-      solid: "#10B981",
-      light: "#D1FAE5",
-      dark: "#059669",
-      gradient: "linear-gradient(135deg, #D1FAE5 0%, #A7F3D0 100%)",
+      solid: "var(--color-success)",
+      light: "var(--color-success-light)",
+      dark: "var(--color-success-dark)",
+      gradient: "linear-gradient(135deg, var(--color-success-light) 0%, #A7F3D0 100%)",
     },
     
     error: {
-      solid: "#EF4444",
-      light: "#FEE2E2",
-      dark: "#DC2626",
-      gradient: "linear-gradient(135deg, #FEE2E2 0%, #FECACA 100%)",
+      solid: "var(--color-danger)",
+      light: "var(--color-danger-light)",
+      dark: "var(--color-danger)",
+      gradient: "linear-gradient(135deg, var(--color-danger-light) 0%, var(--color-danger-light) 100%)",
     },
     
     warning: {
-      solid: "#F59E0B",
-      light: "#FEF3C7",
-      dark: "#D97706",
-      gradient: "linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%)",
+      solid: "var(--color-warning)",
+      light: "var(--color-warning-light)",
+      dark: "var(--color-warning-dark)",
+      gradient: "linear-gradient(135deg, var(--color-warning-light) 0%, var(--color-warning-light) 100%)",
     },
     
     info: {
-      solid: "#3B82F6",
-      light: "#DBEAFE",
+      solid: "var(--color-primary)",
+      light: "var(--color-info-light)",
       dark: "#2563EB",
-      gradient: "linear-gradient(135deg, #DBEAFE 0%, #BFDBFE 100%)",
+      gradient: "linear-gradient(135deg, var(--color-info-light) 0%, #BFDBFE 100%)",
     },
   },
   
@@ -237,14 +237,14 @@ export const adminTheme = {
   // 📦 البطاقات
   cards: {
     flat: {
-      background: "#FFFFFF",
+      background: "white",
       border: "1px solid rgba(0, 0, 0, 0.10)",
       shadow: "none",
       hoverShadow: "0 1px 2px rgba(0,0,0,0.04), 0 1px 1px rgba(0,0,0,0.02)",
     },
     
     elevated: {
-      background: "#FFFFFF",
+      background: "white",
       border: "none",
       shadow: "0 2px 4px rgba(0,0,0,0.06), 0 2px 2px rgba(0,0,0,0.03)",
       hoverShadow: "0 4px 8px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04)",
@@ -253,13 +253,13 @@ export const adminTheme = {
     
     outlined: {
       background: "transparent",
-      border: "2px solid #3B82F6",
+      border: "2px solid var(--color-primary)",
       shadow: "none",
       hoverBackground: "rgba(59, 130, 246, 0.05)",
     },
     
     gradient: {
-      background: "linear-gradient(135deg, #3B82F6 0%, #60A5FA 100%)",
+      background: "linear-gradient(135deg, var(--color-primary) 0%, #60A5FA 100%)",
       border: "none",
       shadow: "0 4px 12px rgba(59, 130, 246, 0.15)",
       hoverBrightness: "1.05",
@@ -300,8 +300,8 @@ export const adminTheme = {
     
     variants: {
       primary: {
-        background: "linear-gradient(135deg, #3B82F6 0%, #60A5FA 100%)",
-        color: "#FFFFFF",
+        background: "linear-gradient(135deg, var(--color-primary) 0%, #60A5FA 100%)",
+        color: "white",
         border: "none",
         shadow: "0 2px 4px rgba(0,0,0,0.06), 0 2px 2px rgba(0,0,0,0.03)",
         hoverShadow: "0 4px 8px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04)",
@@ -311,8 +311,8 @@ export const adminTheme = {
       
       secondary: {
         background: "transparent",
-        color: "#3B82F6",
-        border: "1.5px solid #3B82F6",
+        color: "var(--color-primary)",
+        border: "1.5px solid var(--color-primary)",
         shadow: "none",
         hoverBackground: "rgba(59, 130, 246, 0.08)",
         hoverBorderColor: "#2563EB",
@@ -320,16 +320,16 @@ export const adminTheme = {
       
       ghost: {
         background: "transparent",
-        color: "#6B7280",
+        color: "var(--color-text-secondary)",
         border: "none",
         shadow: "none",
         hoverBackground: "rgba(0, 0, 0, 0.05)",
-        hoverColor: "#111827",
+        hoverColor: "var(--color-text-primary)",
       },
       
       danger: {
-        background: "linear-gradient(135deg, #EF4444 0%, #F87171 100%)",
-        color: "#FFFFFF",
+        background: "linear-gradient(135deg, var(--color-danger) 0%, var(--color-danger-alt) 100%)",
+        color: "white",
         border: "none",
         shadow: "0 4px 12px rgba(239, 68, 68, 0.15)",
         hoverBrightness: "1.05",
@@ -352,7 +352,7 @@ export const adminTheme = {
       header: {
         background: "rgba(59, 130, 246, 0.05)",
         fontWeight: 600,
-        color: "#3B82F6",
+        color: "var(--color-primary)",
       },
       
       rowHover: {
@@ -377,14 +377,14 @@ export const adminTheme = {
     sidebar: {
       width: "16rem",             // 256px
       widthCollapsed: "4rem",     // 64px
-      background: "#FFFFFF",
+      background: "white",
       shadow: "0 2px 4px rgba(0,0,0,0.06), 0 2px 2px rgba(0,0,0,0.03)",
       padding: "1rem",            // 16px
     },
     
     topbar: {
       height: "4rem",             // 64px
-      background: "#FFFFFF",
+      background: "white",
       shadow: "0 1px 2px rgba(0,0,0,0.04), 0 1px 1px rgba(0,0,0,0.02)",
       padding: "1rem",            // 16px
     },

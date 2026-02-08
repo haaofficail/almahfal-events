@@ -6,8 +6,8 @@
 // ألوان الأدمن الموحدة
 export const adminColors = {
   // اللون الرئيسي
-  primary: "#7c1d47",
-  primaryHover: "#5c1535",
+  primary: "var(--mahfal-primary)",
+  primaryHover: "var(--mahfal-primary-dark)",
   primaryLight: "#f8e8ef",
   
   // ألوان الحالات
@@ -20,17 +20,17 @@ export const adminColors = {
   background: "#f8f9fa",
   card: "var(--white)",
   border: "var(--gray-200)",
-  text: "#111827",
+  text: "var(--color-text-primary)",
   textMuted: "var(--gray-500)",
 };
 
 // أنماط الأزرار الموحدة
 export const adminButtonStyles = {
   // الزر الرئيسي
-  primary: "bg-[#7c1d47] hover:bg-[#5c1535] text-white",
+  primary: "bg-[var(--mahfal-primary)] hover:bg-[var(--mahfal-primary-dark)] text-white",
   
   // الزر الثانوي
-  secondary: "bg-white border border-[#7c1d47] text-[#7c1d47] hover:bg-[#f8e8ef]",
+  secondary: "bg-white border border-[var(--mahfal-primary)] text-[var(--mahfal-primary)] hover:bg-[#f8e8ef]",
   
   // الزر الشبحي
   ghost: "hover:bg-gray-100 text-gray-700",
@@ -65,7 +65,7 @@ export const adminIconStyles = {
   stat: "w-10 h-10 rounded-xl flex items-center justify-center",
   
   // ألوان الأيقونات الموحدة (كلها عنابي أو رمادي)
-  primary: "bg-[#f8e8ef] text-[#7c1d47]",
+  primary: "bg-[#f8e8ef] text-[var(--mahfal-primary)]",
   muted: "bg-gray-100 text-gray-600",
   
   // أحجام الأيقونات
@@ -89,7 +89,7 @@ export const adminBadgeStyles = {
   error: "bg-red-100 text-red-700 border-0",
   info: "bg-blue-100 text-blue-700 border-0",
   default: "bg-gray-100 text-gray-700 border-0",
-  primary: "bg-[#f8e8ef] text-[#7c1d47] border-0",
+  primary: "bg-[#f8e8ef] text-[var(--mahfal-primary)] border-0",
 };
 
 // أنماط العناوين الموحدة

@@ -1,8 +1,8 @@
 /**
  * Nasaq Theme - نسق (أزرق فاتح)
  * مرجعية: PortalHeader.tsx (PORTAL_CONFIG) - الدستور الأعلى
- * Primary: #5B9BD5 (أزرق فاتح)
- * Hover: #4A8AC5 (أغمق)
+ * Primary: var(--nasaq-primary) (أزرق فاتح)
+ * Hover: var(--nasaq-primary-hover) (أغمق)
  */
 
 import { colorTokens } from '../tokens/colors';
@@ -57,10 +57,10 @@ export const nasaqTheme = {
   
   // Gradients (مبتكرة حسب DESIGN_SYSTEM.md)
   gradients: {
-    primary: 'conic-gradient(from 45deg, #5B9BD5, #4A8AC5, #5B9BD5)',
-    secondary: 'linear-gradient(90deg, #5B9BD5, #4A8AC5)',
-    accent: 'linear-gradient(135deg, #5B9BD5, #4A8AC5)',
-    hero: 'linear-gradient(135deg, #5B9BD5 0%, #4A8AC5 50%, #5B9BD5 100%)',
+    primary: 'conic-gradient(from 45deg, var(--nasaq-primary), var(--nasaq-primary-hover), var(--nasaq-primary))',
+    secondary: 'linear-gradient(90deg, var(--nasaq-primary), var(--nasaq-primary-hover))',
+    accent: 'linear-gradient(135deg, var(--nasaq-primary), var(--nasaq-primary-hover))',
+    hero: 'linear-gradient(135deg, var(--nasaq-primary) 0%, var(--nasaq-primary-hover) 50%, var(--nasaq-primary) 100%)',
   },
   
   // CSS Variables mapping

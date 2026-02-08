@@ -22,7 +22,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 
 const DAYS_AR = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
-const COLORS = ["var(--nasaq-primary)", '#EC4899', "var(--yellow-500)", "var(--green-500)", "var(--nasaq-primary)", "var(--red-500)", "var(--nasaq-primary-dark)", '#14B8A6'];
+const COLORS = ["var(--nasaq-primary)", 'var(--color-danger)', "var(--yellow-500)", "var(--green-500)", "var(--nasaq-primary)", "var(--red-500)", "var(--nasaq-primary-dark)", 'var(--color-success-alt)'];
 
 interface Schedule {
   dayOfWeek: number;

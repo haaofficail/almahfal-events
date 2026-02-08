@@ -34,7 +34,7 @@ export default function VendorDashboardEnterprise() {
       value: showRevenue ? `${(stats?.totalRevenue || 0).toLocaleString()} ر.س` : "••••",
       sub: "هذا الشهر",
       icon: CreditCard,
-      color: "#10b981",
+      color: "var(--color-success)",
       action: () => setShowRevenue(!showRevenue),
       actionIcon: showRevenue ? EyeOff : Eye,
     },
@@ -43,7 +43,7 @@ export default function VendorDashboardEnterprise() {
       value: (stats?.averageRating || 0).toFixed(1),
       sub: "من ٥",
       icon: Star,
-      color: "#f59e0b",
+      color: "var(--color-warning)",
     },
     {
       label: "العملاء",
@@ -162,9 +162,9 @@ export default function VendorDashboardEnterprise() {
             <div className="space-y-2">
               {recentBookings.slice(0, 4).map((booking: any) => {
                 const statusConfig: Record<string, { color: string; icon: any; label: string }> = {
-                  confirmed: { color: "#10b981", icon: CheckCircle, label: "مؤكد" },
-                  pending: { color: "#f59e0b", icon: Clock, label: "معلق" },
-                  cancelled: { color: "#ef4444", icon: AlertCircle, label: "ملغي" },
+                  confirmed: { color: "var(--color-success)", icon: CheckCircle, label: "مؤكد" },
+                  pending: { color: "var(--color-warning)", icon: Clock, label: "معلق" },
+                  cancelled: { color: "var(--color-danger)", icon: AlertCircle, label: "ملغي" },
                 };
                 const st = statusConfig[booking.status] || statusConfig.pending;
                 const StIcon = st.icon;

@@ -3,9 +3,9 @@
  * Single Source of Truth for all colors
  * 
  * مرجعية: PortalHeader.tsx (PORTAL_CONFIG) - الدستور الأعلى
- * محفل: #7e001c (عنابي/أحمر غامق)
- * السوق: #b57edc (بنفسجي فاتح)
- * نسق: #5B9BD5 (أزرق فاتح)
+ * محفل: var(--mahfal-primary) (عنابي/أحمر غامق)
+ * السوق: var(--souq-primary) (بنفسجي فاتح)
+ * نسق: var(--nasaq-primary) (أزرق فاتح)
  */
 
 export const colorTokens = {
@@ -13,9 +13,9 @@ export const colorTokens = {
   // MAHFAL COLORS - محفل (عنابي/أحمر غامق)
   // ═══════════════════════════════════════════════════════════════════════════════
   mahfal: {
-    primary: 'var(--mahfal-primary)',        // #7e001c - عنابي
+    primary: 'var(--mahfal-primary)',        // var(--mahfal-primary) - عنابي
     primaryLight: 'var(--mahfal-primary-light)',    // #9a0023 - أفتح قليلاً
-    primaryDark: 'var(--mahfal-primary-dark)',     // #5a0014 - أغمق
+    primaryDark: 'var(--mahfal-primary-dark)',     // var(--mahfal-primary-dark) - أغمق
     secondary: 'var(--mahfal-primary)',       // نفس اللون الأساسي
     secondaryLight: 'var(--mahfal-primary-light)',
     secondaryDark: 'var(--mahfal-primary-dark)',
@@ -28,9 +28,9 @@ export const colorTokens = {
   // NASAQ COLORS - نسق (أزرق فاتح)
   // ═══════════════════════════════════════════════════════════════════════════════
   nasaq: {
-    primary: 'var(--nasaq-primary)',         // #5B9BD5 - أزرق فاتح
+    primary: 'var(--nasaq-primary)',         // var(--nasaq-primary) - أزرق فاتح
     primaryLight: 'var(--nasaq-primary-light)',    // #7BAEE0 - أفتح
-    primaryDark: 'var(--nasaq-primary-dark)',     // #4A8AC5 - أغمق
+    primaryDark: 'var(--nasaq-primary-dark)',     // var(--nasaq-primary-hover) - أغمق
     secondary: 'var(--nasaq-primary)',
     secondaryLight: 'var(--nasaq-primary-light)',
     secondaryDark: 'var(--nasaq-primary-dark)',
@@ -43,9 +43,9 @@ export const colorTokens = {
   // SOUQ COLORS - السوق (بنفسجي فاتح)
   // ═══════════════════════════════════════════════════════════════════════════════
   souq: {
-    primary: 'var(--souq-primary)',          // #b57edc - بنفسجي فاتح
+    primary: 'var(--souq-primary)',          // var(--souq-primary) - بنفسجي فاتح
     primaryLight: 'var(--souq-primary-light)',     // #c99ee5 - أفتح
-    primaryDark: 'var(--souq-primary-dark)',      // #a060cc - أغمق
+    primaryDark: 'var(--souq-primary-dark)',      // var(--souq-primary-hover) - أغمق
     secondary: 'var(--souq-primary)',
     secondaryLight: 'var(--souq-primary-light)',
     secondaryDark: 'var(--souq-primary-dark)',

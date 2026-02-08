@@ -299,7 +299,7 @@ export default function BudgetComparison({
                   variant={isSelected ? "default" : "outline"}
                   className={cn(
                     "w-full",
-                    isSelected && `bg-[var(--mahfal-primary)] hover:bg-[#6d102c]`
+                    isSelected && `bg-[var(--mahfal-primary)] hover:bg-[var(--mahfal-primary-hover)]`
                   )}
                 >
                   {isSelected ? (

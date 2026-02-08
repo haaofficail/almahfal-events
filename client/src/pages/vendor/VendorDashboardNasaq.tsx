@@ -289,7 +289,7 @@ export default function VendorDashboardNasaq() {
             {/* الرسم البياني بتدرجات متنوعة */}
             <div 
               className="rounded-xl p-5 shadow-sm border border-white/50"
-              style={{ background: 'linear-gradient(135deg, #ffffff 0%, #f8fafc 100%)' }}
+              style={{ background: 'linear-gradient(135deg, white 0%, #f8fafc 100%)' }}
             >
               <div className="flex items-center justify-between mb-4">
                 <h3 className="font-bold text-gray-800 flex items-center gap-2">
@@ -374,9 +374,9 @@ export default function VendorDashboardNasaq() {
                           className="w-10 h-10 rounded-xl flex items-center justify-center shadow-sm"
                           style={{ 
                             background: booking.status === 'confirmed' 
-                              ? 'linear-gradient(135deg, #10b981 0%, #059669 100%)' 
+                              ? 'linear-gradient(135deg, var(--color-success) 0%, var(--color-success-dark) 100%)' 
                               : booking.status === 'pending' 
-                              ? 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)' 
+                              ? 'linear-gradient(135deg, var(--color-warning) 0%, #d97706 100%)' 
                               : 'linear-gradient(135deg, #94a3b8 0%, #64748b 100%)'
                           }}
                         >
@@ -412,7 +412,7 @@ export default function VendorDashboardNasaq() {
         {activeTab === "bookings" && (
           <div 
             className="rounded-xl p-6 shadow-sm border border-white/50"
-            style={{ background: 'linear-gradient(135deg, #ffffff 0%, #f8fafc 100%)' }}
+            style={{ background: 'linear-gradient(135deg, white 0%, #f8fafc 100%)' }}
           >
             <div className="text-center">
               <div 

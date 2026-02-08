@@ -4,7 +4,7 @@ export default function PrivacyPolicy() {
   return (
     <div className="min-h-screen bg-white">
       {/* Header */}
-      <header className="bg-gradient-to-l from-[#7F011A] to-[#5A0112] text-white py-16">
+      <header className="bg-gradient-to-l from-[var(--mahfal-primary-dark)] to-[#5A0112] text-white py-16">
         <div className="container">
           <Link href="/" className="text-white/80 hover:text-white mb-4 inline-flex items-center gap-2 transition-colors">
               ← العودة للرئيسية

@@ -41,9 +41,9 @@ export function PaymentMethodIcons({
         <div className={`${iconHeight} flex items-center justify-center rounded bg-white px-3 py-1.5 shadow-sm border border-gray-200`}>
           <svg viewBox="0 0 120 40" className="h-full w-auto" fill="none">
             <rect width="120" height="40" rx="4" fill="white"/>
-            <path d="M20 12h10l-5 16h-10l5-16z" fill="#9333EA"/>
+            <path d="M20 12h10l-5 16h-10l5-16z" fill="var(--souq-primary)"/>
             <path d="M35 12h10l-5 16h-10l5-16z" fill="#7C3AED"/>
-            <text x="60" y="25" fontFamily="Arial, sans-serif" fontSize="14" fontWeight="bold" fill="#9333EA">مدى</text>
+            <text x="60" y="25" fontFamily="Arial, sans-serif" fontSize="14" fontWeight="bold" fill="var(--souq-primary)">مدى</text>
           </svg>
         </div>
       )}
@@ -64,7 +64,7 @@ export function PaymentMethodIcons({
         <div className={`${iconHeight} flex items-center justify-center rounded bg-white px-3 py-1.5 shadow-sm border border-gray-200`}>
           <svg viewBox="0 0 120 40" className="h-full w-auto" fill="none">
             <rect width="120" height="40" rx="4" fill="white"/>
-            <circle cx="30" cy="20" r="10" fill="#EB001B"/>
+            <circle cx="30" cy="20" r="10" fill="var(--payment-mastercard)"/>
             <circle cx="42" cy="20" r="10" fill="#F79E1B"/>
             <path d="M36 12c-2.5 2-4 5-4 8s1.5 6 4 8c2.5-2 4-5 4-8s-1.5-6-4-8z" fill="#FF5F00"/>
             <text x="55" y="25" fontFamily="Arial, sans-serif" fontSize="11" fontWeight="bold" fill="#000">Mastercard</text>
