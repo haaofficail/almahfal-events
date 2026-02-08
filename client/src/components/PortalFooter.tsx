@@ -19,8 +19,8 @@ const FOOTER_CONFIG = {
     ],
   },
   souq: {
-    logo: "https://files.manuscdn.com/user_upload_by_module/session_file/116034946/sHJZIjtMdQuvcvPS.png",
-    name: "السوق",
+    logo: "https://files.manuscdn.com/user_upload_by_module/session_file/116034946/gLUiqmJbNYxnmNun.png",
+    name: "سوق | منصة الحفلات والمناسبات",
     desc: "سوق متكامل لخدمات المناسبات — قاعات، تصوير، ضيافة، ديكور وأكثر.",
     accentClass: "text-[var(--souq-primary)]",
     links: [

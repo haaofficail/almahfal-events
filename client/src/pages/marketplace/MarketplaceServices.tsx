@@ -36,9 +36,9 @@ export default function MarketplaceServices() {
   const hasActiveFilters = searchQuery || selectedCity || selectedCategory;
 
   return (
-    <div className="min-h-screen bg-gray-50" dir="rtl">
+    <div className="min-h-screen bg-background" dir="rtl">
       {/* Header */}
-      <header className="bg-white border-b border-gray-200 sticky top-0 z-40">
+      <header className="bg-card border-b border-border sticky top-0 z-40">
         <div className="container mx-auto px-6 py-4">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-4">
@@ -48,8 +48,8 @@ export default function MarketplaceServices() {
                 </Button>
               </Link>
               <div>
-                <h1 className="text-2xl font-bold text-gray-900">تصفح الخدمات</h1>
-                <p className="text-sm text-gray-600">
+                <h1 className="text-2xl font-bold text-foreground">تصفح الخدمات</h1>
+                <p className="text-sm text-muted-foreground">
                   {servicesData?.total || 0} خدمة متاحة
                 </p>
               </div>
@@ -67,7 +67,7 @@ export default function MarketplaceServices() {
 
           {/* Search Bar */}
           <div className="relative">
-            <Search className="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+            <Search className="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
             <Input
               type="text"
               placeholder="ابحث عن خدمة أو منشأة..."
@@ -81,11 +81,11 @@ export default function MarketplaceServices() {
 
       {/* Filters Panel */}
       {showFilters && (
-        <div className="bg-white border-b border-gray-200">
+        <div className="bg-card border-b border-border">
           <div className="container mx-auto px-6 py-4">
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">الفئة</label>
+                <label className="block text-sm font-medium text-foreground mb-2">الفئة</label>
                 <Select value={selectedCategory?.toString()} onValueChange={(v) => setSelectedCategory(v === "all" ? undefined : Number(v))}>
                   <SelectTrigger>
                     <SelectValue placeholder="جميع الفئات" />
@@ -100,7 +100,7 @@ export default function MarketplaceServices() {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">المدينة</label>
+                <label className="block text-sm font-medium text-foreground mb-2">المدينة</label>
                 <Select value={selectedCity} onValueChange={setSelectedCity}>
                   <SelectTrigger>
                     <SelectValue placeholder="جميع المدن" />
@@ -115,7 +115,7 @@ export default function MarketplaceServices() {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">الترتيب</label>
+                <label className="block text-sm font-medium text-foreground mb-2">الترتيب</label>
                 <Select value={sortBy} onValueChange={setSortBy}>
                   <SelectTrigger>
                     <SelectValue />
@@ -167,7 +167,7 @@ export default function MarketplaceServices() {
 function ServiceCard({ service }: { service: any }) {
   return (
     <Link href={`/souq/services/${service.id}`}>
-      <div className="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all border border-gray-200">
+      <div className="group bg-card rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all border border-border">
         <div className="relative h-56 overflow-hidden">
           <img
             src={service.images?.[0] || "/placeholder.png"}
@@ -177,21 +177,21 @@ function ServiceCard({ service }: { service: any }) {
         </div>
         
         <div className="p-5">
-          <h3 className="text-xl font-bold text-gray-900 mb-2 group-hover:text-[var(--souq-primary)] transition-colors">
+          <h3 className="text-xl font-bold text-foreground mb-2 group-hover:text-[var(--souq-primary)] transition-colors">
             {service.title}
           </h3>
-          <p className="text-gray-600 text-sm mb-3">{service.supplierName}</p>
-          <p className="text-gray-600 text-sm mb-4 line-clamp-2">{service.description}</p>
+          <p className="text-muted-foreground text-sm mb-3">{service.supplierName}</p>
+          <p className="text-muted-foreground text-sm mb-4 line-clamp-2">{service.description}</p>
           
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-1.5">
-              <MapPin className="w-4 h-4 text-gray-400" />
-              <span className="text-sm text-gray-600">{service.city}</span>
+              <MapPin className="w-4 h-4 text-muted-foreground" />
+              <span className="text-sm text-muted-foreground">{service.city}</span>
             </div>
             <div className="flex items-center gap-1">
               <Star className="w-4 h-4 fill-amber-400 text-amber-400" />
-              <span className="font-semibold text-gray-900">{service.rating || "0.0"}</span>
-              <span className="text-sm text-gray-500">({service.totalReviews || 0})</span>
+              <span className="font-semibold text-foreground">{service.rating || "0.0"}</span>
+              <span className="text-sm text-muted-foreground">({service.totalReviews || 0})</span>
             </div>
           </div>
 
@@ -206,16 +206,16 @@ function ServiceCard({ service }: { service: any }) {
 
 function ServiceCardSkeleton() {
   return (
-    <div className="bg-white rounded-xl overflow-hidden shadow-sm border border-gray-200 animate-pulse">
-      <div className="h-56 bg-gray-200"></div>
+    <div className="bg-card rounded-xl overflow-hidden shadow-sm border border-border animate-pulse">
+      <div className="h-56 bg-muted"></div>
       <div className="p-5">
-        <div className="h-6 bg-gray-200 rounded mb-2"></div>
-        <div className="h-4 bg-gray-200 rounded mb-4 w-3/4"></div>
+        <div className="h-6 bg-muted rounded mb-2"></div>
+        <div className="h-4 bg-muted rounded mb-4 w-3/4"></div>
         <div className="flex items-center justify-between mb-4">
-          <div className="h-4 bg-gray-200 rounded w-20"></div>
-          <div className="h-4 bg-gray-200 rounded w-16"></div>
+          <div className="h-4 bg-muted rounded w-20"></div>
+          <div className="h-4 bg-muted rounded w-16"></div>
         </div>
-        <div className="h-10 bg-gray-200 rounded"></div>
+        <div className="h-10 bg-muted rounded"></div>
       </div>
     </div>
   );
@@ -224,11 +224,11 @@ function ServiceCardSkeleton() {
 function EmptyState() {
   return (
     <div className="text-center py-16">
-      <div className="w-24 h-24 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-6">
-        <Search className="w-12 h-12 text-gray-400" />
+      <div className="w-24 h-24 bg-muted rounded-full flex items-center justify-center mx-auto mb-6">
+        <Search className="w-12 h-12 text-muted-foreground" />
       </div>
-      <h3 className="text-2xl font-bold text-gray-900 mb-2">لا توجد نتائج</h3>
-      <p className="text-gray-600 mb-6">جرب تغيير الفلاتر أو البحث بكلمات مختلفة</p>
+      <h3 className="text-2xl font-bold text-foreground mb-2">لا توجد نتائج</h3>
+      <p className="text-muted-foreground mb-6">جرب تغيير الفلاتر أو البحث بكلمات مختلفة</p>
       <Link href="/souq">
         <Button variant="outline">
           العودة للرئيسية

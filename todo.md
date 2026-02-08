@@ -336,4 +336,14 @@
 - [x] حفظ في client/public/souq-favicon.ico ✅
 - [x] souq.ts يستخدم faviconSrc: '/souq-favicon.ico' ✅
 - [x] اختبار على /souq/stores - favicon يظهر بشكل صحيح ✅
+- [x] حفظ checkpoint (e56a8df0) ✅
+
+
+## 🔴 إصلاح جذري: الفوتر وصفحة الخدمات (CRITICAL) ✅
+- [x] فحص جميع مكونات الفوتر - وجدت PortalFooter يستخدم شعار ونص قديم ✅
+- [x] إصلاح PortalFooter - الشعار الجديد + "سوق | منصة الحفلات والمناسبات" ✅
+- [x] فحص MarketplaceServices.tsx - 28 لون ثابت (gray-*) ✅
+- [x] تطبيق هوية السوق - استبدال جميع الألوان بـ theme variables ✅
+- [x] اختبار على /souq/stores - الفوتر يظهر بشكل صحيح ✅
+- [x] اختبار /souq/services - الهوية مطبقة 100% ✅
 - [ ] حفظ checkpoint
