@@ -1,0 +1,40 @@
+{
+  "query": "SELECT id, name, email, role FROM users WHERE role = 'admin' ORDER BY id LIMIT 5;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute SELECT id, name, email, role FROM users WHERE role = 'admin' ORDER BY id LIMIT 5;",
+  "rows": [
+    {
+      "id": "1",
+      "name": "هاء",
+      "email": "haa.officail@gmail.com",
+      "role": "admin"
+    },
+    {
+      "id": "540246",
+      "name": "مدير النظام",
+      "email": "admin@mahfal.sa",
+      "role": "admin"
+    },
+    {
+      "id": "570159",
+      "name": "مدير النظام",
+      "email": "NULL",
+      "role": "admin"
+    },
+    {
+      "id": "1140046",
+      "name": "Test Admin",
+      "email": "admin-1769615216937npfbjb@example.com",
+      "role": "admin"
+    },
+    {
+      "id": "1140051",
+      "name": "Test Admin",
+      "email": "admin-1769615233456xljjfu@example.com",
+      "role": "admin"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\tname\temail\trole\n1\tهاء\thaa.officail@gmail.com\tadmin\n540246\tمدير النظام\tadmin@mahfal.sa\tadmin\n570159\tمدير النظام\tNULL\tadmin\n1140046\tTest Admin\tadmin-1769615216937npfbjb@example.com\tadmin\n1140051\tTest Admin\tadmin-1769615233456xljjfu@example.com\tadmin\n",
+  "stderr": "",
+  "execution_time_ms": 1541
+}

@@ -13,6 +13,7 @@ import { handleIcalExport } from "../routers-ical";
 import { startIcalSyncCron } from "../cron-ical-sync";
 import seedDefaultAdminRouter from "../routes/seed-default-admin";
 
+
 function isPortAvailable(port: number): Promise<boolean> {
   return new Promise(resolve => {
     const server = net.createServer();
@@ -45,8 +46,12 @@ async function startServer() {
     res.json({ ok: true, timestamp: new Date().toISOString() });
   });
 
+
+
   // Seed default admin endpoint (for production setup)
   app.use("/api", seedDefaultAdminRouter);
+
+
 
   // iCal Export endpoint
   app.get("/api/ical/export/:token", async (req, res) => {

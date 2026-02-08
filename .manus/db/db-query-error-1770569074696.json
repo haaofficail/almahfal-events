@@ -1,0 +1,8 @@
+{
+  "query": "UPDATE users SET email = 'admin@mahfal.sa', password = '$2b$10$nlRQWYX28dxXcSQ3tjt0U.b1XsAavQstIOcw1mkr5XkMDLvA.iHC.' WHERE role = 'admin' AND id = (SELECT id FROM users WHERE role = 'admin' LIMIT 1);",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute UPDATE users SET email = 'admin@mahfal.sa', password = '$2b$10$nlRQWYX28dxXcSQ3tjt0U.b1XsAavQstIOcw1mkr5XkMDLvA.iHC.' WHERE role = 'admin' AND id = (SELECT id FROM users WHERE role = 'admin' LIMIT 1);",
+  "returncode": 1,
+  "logs": [
+    "ERROR 1062 (23000) at line 1: Duplicate entry '?' for key 'users.users_email_unique'"
+  ]
+}

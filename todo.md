@@ -394,3 +394,87 @@
 - [x] القوائم تحتوي: لوحة التحكم، إدارة المحتوى، إدارة المستخدمين، المالية، التسويق، النظام ✅
 - [x] يحتاج تسجيل دخول كأدمن للوصول (يوجد 5 مستخدمين أدمن) ✅
 - [ ] حفظ checkpoint
+
+
+## 🎯 تكامل الأدمن وربط النظام E2E (CRITICAL)
+
+### Gate Check ✅
+- [x] Build ناجح 100% ✅
+- [x] TypeScript نظيف 100% ✅
+- [x] لا حلول مؤقتة ✅
+
+### تسجيل دخول الأدمن
+- [x] إصلاح AdminLogin.tsx - استخدام OTP ثابت (0555555555 + 123456) عبر customAuth.sendLoginOTP/verifyLoginOTP
+- [ ] الحصول على بيانات دخول أدمن
+- [ ] تسجيل دخول ناجح
+- [ ] فحص الثيم المطبق (admin theme)
+- [ ] فحص Sidebar والقوائم
+
+### اختبار E2E للكيانات الأساسية
+- [ ] المستخدمين (Users): List + View + Create + Edit + Delete
+- [ ] مقدمي الخدمات (Providers): List + View + Create + Edit + Delete
+- [ ] المنشآت (Facilities): List + View + Create + Edit + Delete
+- [ ] الخدمات (Services): List + View + Create + Edit + Delete
+- [ ] الحجوزات (Bookings): List + View + Create + Edit + Delete
+- [ ] الفئات (Categories): List + View + Create + Edit + Delete
+- [ ] الاشتراكات (Subscriptions): List + View + Create + Edit + Delete
+- [ ] الكوبونات (Coupons): List + View + Create + Edit + Delete
+- [ ] طلبات السحب (Withdrawals): List + View + Create + Edit + Delete
+- [ ] التقييمات (Reviews): List + View + Create + Edit + Delete
+
+### فحص العلاقات والبيانات
+- [ ] Foreign Keys صحيحة
+- [ ] لا Records يتيمة
+- [ ] العلاقات بين الجداول تعمل
+
+### اختبار التوجيه والثيم
+- [ ] /admin/* → AdminLayout + ثيم الأدمن
+- [ ] /souq/* → ثيم السوق
+- [ ] /nasaq/* → ثيم نسق
+- [ ] /mahfal/* → ثيم محفل
+
+### اختبار الصلاحيات RBAC
+- [ ] Admin: كامل الصلاحيات
+- [ ] Provider: صلاحيات محددة
+- [ ] User: صلاحيات محددة
+- [ ] حماية صفحات الأدمن
+
+### تجربة المستخدم
+- [ ] رسائل خطأ واضحة
+- [ ] Loading states
+- [ ] Empty states
+- [ ] Toast/Confirmations
+- [ ] لا Crash أو صفحة بيضاء
+
+### سجل التسليم
+- [ ] قائمة الكيانات المربوطة
+- [ ] المسارات المختبرة
+- [ ] Bugs المصلحة
+- [ ] المتبقي
+
+
+## 🔴 تعديل تسجيل دخول الأدمن - إيميل + كلمة مرور (CRITICAL)
+- [ ] تعديل AdminLogin.tsx لاستخدام email بدلاً من phone
+- [ ] إنشاء procedure جديد: customAuth.loginWithEmailPassword
+- [ ] اختبار تسجيل الدخول
+- [ ] حفظ checkpoint
+
+
+## 🔴 إصلاح تسجيل دخول الأدمن - Set-Cookie (CRITICAL - الآن)
+- [ ] 1️⃣ إثبات المشكلة - Screenshot من Network قبل الإصلاح
+- [ ] 2️⃣ إصلاح Set-Cookie في Server Response
+- [ ] 3️⃣ التحقق بعد الإصلاح - Screenshots وإعدادات الكوكي
+- [ ] 4️⃣ اختبار E2E - Refresh + /admin + طلب محمي
+- [ ] 5️⃣ التسليم النهائي - الأدلة + الكود + التأكيد
+
+
+## 🔴 إلغاء Custom Login واعتماد Manus OAuth (CRITICAL)
+- [ ] حذف `/server/routes/admin-login.ts`
+- [ ] حذف `/debug/cookie` endpoint
+- [ ] إزالة تسجيل admin-login route من `server/_core/index.ts`
+- [ ] تعديل `AdminLogin.tsx` لاستخدام Manus OAuth
+- [ ] حماية `/admin/*` routes بـ OAuth session في `AdminLayout.tsx`
+- [ ] التحقق من role = admin بعد OAuth login
+- [ ] اختبار OAuth login والوصول للأدمن
+- [ ] التحقق من role-based access
+- [ ] حفظ checkpoint

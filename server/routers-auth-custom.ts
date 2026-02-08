@@ -443,4 +443,56 @@ export const customAuthRouter = router({
 
       return { success: true, user: user[0] };
     }),
+
+  // تسجيل الدخول بالإيميل وكلمة المرور (للأدمن)
+  loginWithEmailPassword: publicProcedure
+    .input(z.object({
+      email: z.string().email(),
+      password: z.string().min(6),
+    }))
+    .mutation(async ({ input, ctx }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: 'Database not available' });
+
+      // جلب المستخدم بالإيميل
+      const user = await db.select().from(users).where(eq(users.email, input.email.toLowerCase())).limit(1);
+      if (user.length === 0) {
+        throw new TRPCError({ code: 'NOT_FOUND', message: 'البريد الإلكتروني غير مسجل' });
+      }
+
+      if (!user[0].password) {
+        throw new TRPCError({ code: 'BAD_REQUEST', message: 'لم يتم تعيين كلمة مرور' });
+      }
+
+      // التحقق من كلمة المرور
+      const isValid = await bcrypt.compare(input.password, user[0].password);
+      if (!isValid) {
+        throw new TRPCError({ code: 'UNAUTHORIZED', message: 'كلمة المرور غير صحيحة' });
+      }
+
+      // تحديث آخر تسجيل دخول
+      await db.update(users)
+        .set({ lastSignedIn: new Date() })
+        .where(eq(users.id, user[0].id));
+
+      // إنشاء JWT token
+      const token = jwt.sign(
+        { userId: user[0].id, email: input.email },
+        ENV.cookieSecret,
+        { expiresIn: '30d' }
+      );
+
+      // تعيين الكوكي مباشرة في Response Headers
+      const cookieValue = `${COOKIE_NAME}=${token}; Max-Age=${30 * 24 * 60 * 60}; Path=/; HttpOnly; SameSite=Lax${process.env.NODE_ENV === 'production' ? '; Secure' : ''}`;
+      console.log('[loginWithEmailPassword] Setting cookie:', COOKIE_NAME);
+      console.log('[loginWithEmailPassword] Token:', token.substring(0, 20) + '...');
+      console.log('[loginWithEmailPassword] Cookie value:', cookieValue);
+      
+      // استخدام setHeader مباشرة لضمان إرسال الكوكي
+      ctx.res.setHeader('Set-Cookie', cookieValue);
+      console.log('[loginWithEmailPassword] Cookie set successfully');
+      console.log('[loginWithEmailPassword] Response headers:', ctx.res.getHeaders());
+
+      return { success: true, user: user[0] };
+    }),
 });
