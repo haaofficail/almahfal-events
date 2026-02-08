@@ -3,6 +3,7 @@ import { trpc } from "@/lib/trpc";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Users, Building, Package } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { useEffect } from "react";
 
 const StatCard = ({ title, value, icon: Icon, isLoading }: { title: string; value: string | number; icon: any; isLoading: boolean }) => (
   <Card>
@@ -27,13 +28,15 @@ export default function SystemStats() {
   const { data: vendorsData, isLoading: vendorsLoading, error: vendorsError } = trpc.adminVendors.list.useQuery({ page: 1, limit: 1 });
   const { data: plansData, isLoading: plansLoading, error: plansError } = trpc.adminSubscriptions.listPlans.useQuery({});
 
-  if (usersError || vendorsError || plansError) {
-    toast({
-      title: "خطأ",
-      description: "حدث خطأ أثناء جلب الإحصائيات.",
-      variant: "destructive",
-    });
-  }
+  useEffect(() => {
+    if (usersError || vendorsError || plansError) {
+      toast({
+        title: "خطأ",
+        description: "حدث خطأ أثناء جلب الإحصائيات.",
+        variant: "destructive",
+      });
+    }
+  }, [usersError, vendorsError, plansError, toast]);
 
   return (
     <div className="container mx-auto p-4">

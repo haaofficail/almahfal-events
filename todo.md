@@ -482,3 +482,12 @@
 - [ ] اختبار OAuth login والوصول للأدمن
 - [ ] التحقق من role-based access
 - [ ] حفظ checkpoint
+
+
+## ✅ إصلاح خطأ "An unexpected error occurred" في الموقع المنشور (CRITICAL) ✅
+- [x] فحص browser console logs في getnasaq.com ✅
+- [x] فحص server logs (.manus-logs/) ✅
+- [x] تحديد السبب الجذري: infinite loop في SystemStats.tsx - toast() في render phase ✅
+- [x] إصلاح المشكلة: نقل toast() إلى useEffect ✅
+- [x] اختبار الحل على الموقع المحلي (200 OK) ✅
+- [ ] حفظ checkpoint ونشر الموقع
