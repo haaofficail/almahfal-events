@@ -1,4 +1,4 @@
-import { ShoppingBag, Sparkles, Shield, Clock, TrendingUp, Users, Award, CheckCircle2, Store, Package, Heart, Star, ArrowRight, Search, MapPin, BadgeCheck, Zap, Gift } from "lucide-react";
+import { ShoppingBag, Sparkles, Shield, Clock, TrendingUp, Users, Award, CheckCircle2, Store, Package, Heart, Star, ArrowRight, ArrowLeft, Search, MapPin, BadgeCheck, Zap, Gift } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Link } from "wouter";
@@ -305,11 +305,11 @@ export default function SouqLanding() {
           <div className="text-center">
             <div className="inline-flex items-center gap-4 px-8 py-4 rounded-2xl bg-white shadow-lg border-2" style={{ borderColor: 'var(--souq-primary-lighter)' }}>
               <span className="text-lg font-semibold text-gray-700">العميل يبحث</span>
-              <ArrowRight className="h-6 w-6" style={{ color: 'var(--souq-primary)' }} />
+              <ArrowLeft className="h-6 w-6" style={{ color: 'var(--souq-primary)' }} />
               <span className="text-lg font-bold" style={{ color: 'var(--souq-primary)' }}>سوق يربط</span>
-              <ArrowRight className="h-6 w-6" style={{ color: 'var(--souq-primary)' }} />
+              <ArrowLeft className="h-6 w-6" style={{ color: 'var(--souq-primary)' }} />
               <span className="text-lg font-semibold text-gray-700">المورد يقدم</span>
-              <ArrowRight className="h-6 w-6" style={{ color: 'var(--souq-primary)' }} />
+              <ArrowLeft className="h-6 w-6" style={{ color: 'var(--souq-primary)' }} />
               <span className="text-lg font-bold" style={{ color: 'var(--color-achievement)' }}>الجميع يربح ✨</span>
             </div>
           </div>

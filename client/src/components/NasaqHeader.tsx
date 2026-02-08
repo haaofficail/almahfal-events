@@ -11,15 +11,14 @@ export function NasaqHeader() {
   return (
     <header className="bg-gradient-to-r from-[var(--nasaq-primary)] to-[var(--nasaq-primary-dark)] sticky top-0 z-50 shadow-lg">
       <div className="container mx-auto px-4">
-        <div className="flex items-center justify-between h-16">
+        <div className="flex items-center justify-between h-20 md:h-24">
           {/* Logo */}
           <Link href="/nasaq" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
               <img 
-                src="https://files.manuscdn.com/user_upload_by_module/session_file/116034946/hHLDikuLyAztVMhv.png" 
+                src="https://files.manuscdn.com/user_upload_by_module/session_file/116034946/MxnlGctfIDJTcaHl.png" 
                 alt="نسق" 
-                className="h-10 w-auto"
+                className="h-16 md:h-20 w-auto"
               />
-              <span className="text-2xl font-bold text-white">نسق</span>
             </Link>
 
           {/* Desktop Navigation */}
