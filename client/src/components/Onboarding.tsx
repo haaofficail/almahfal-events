@@ -54,7 +54,7 @@ const mahfalSteps: OnboardingStep[] = [
     title: 'تنبيهات فورية',
     description: 'احصل على إشعارات بحالة حجوزاتك وعروض حصرية.',
     icon: <Bell className="w-8 h-8" />,
-    color: '#6366F1',
+    color: '#7e001c',
   },
 ];
 
@@ -72,7 +72,7 @@ const nasaqSteps: OnboardingStep[] = [
     title: 'إدارة الحجوزات',
     description: 'استقبل وأدر حجوزاتك بكفاءة مع منع التضارب التلقائي.',
     icon: <Calendar className="w-8 h-8" />,
-    color: '#6366F1',
+    color: '#7e001c',
   },
   {
     id: 'wallet',
@@ -97,7 +97,7 @@ export default function Onboarding({ variant, onComplete, storageKey }: Onboardi
   const steps = variant === 'nasaq' ? nasaqSteps : mahfalSteps;
   const primaryColor = variant === 'nasaq' ? "var(--souq-primary-light)" : "var(--mahfal-primary)";
   const gradient = variant === 'nasaq' 
-    ? 'linear-gradient(to left, #8B5CF6, #6366F1)'
+    ? 'linear-gradient(to left, #5B9BD5, #4A8AC5)'
     : 'linear-gradient(135deg, var(--mahfal-primary) 0%, #722F37 100%)';
 
   useEffect(() => {

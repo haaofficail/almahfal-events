@@ -14,10 +14,10 @@ const MAHFAL_COLORS = {
   gradient: "linear-gradient(135deg, var(--mahfal-primary) 0%, #722F37 100%)",
 };
 
-// ألوان نسق
+// ألوان نسق - من PortalHeader (PORTAL_CONFIG)
 const NASAQ_COLORS = {
-  violet: "var(--souq-primary-light)",
-  gradient: "linear-gradient(to left, #8B5CF6, #6366F1)",
+  violet: "#5B9BD5",
+  gradient: "linear-gradient(to left, #5B9BD5, #4A8AC5)",
 };
 
 interface LoadingScreenProps {

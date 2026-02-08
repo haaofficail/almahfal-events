@@ -1,9 +1,8 @@
 /**
- * Mahfal Theme - محفل (بنفسجي فاخر + وردي + ذهبي)
- * مرجعية: DESIGN_SYSTEM.md
- * Primary: #8B5CF6 → #A78BFA (بنفسجي)
- * Secondary: #EC4899 → #F472B6 (وردي)
- * Accent: #F59E0B → #FBBF24 (ذهبي)
+ * Mahfal Theme - محفل (عنابي/أحمر غامق)
+ * مرجعية: PortalHeader.tsx (PORTAL_CONFIG) - الدستور الأعلى
+ * Primary: #7e001c (عنابي/أحمر غامق)
+ * Hover: #5a0014 (أغمق)
  */
 
 import { colorTokens } from '../tokens/colors';
@@ -58,10 +57,10 @@ export const mahfalTheme = {
   
   // Gradients (مبتكرة حسب DESIGN_SYSTEM.md)
   gradients: {
-    primary: 'linear-gradient(135deg, #8B5CF6, #A78BFA)',
-    secondary: 'linear-gradient(135deg, #EC4899, #F472B6)',
-    accent: 'radial-gradient(circle, #F59E0B, #FBBF24)',
-    hero: 'linear-gradient(135deg, #8B5CF6 0%, #A78BFA 50%, #EC4899 100%)',
+    primary: 'linear-gradient(135deg, #7e001c, #5a0014)',
+    secondary: 'linear-gradient(135deg, #7e001c, #5a0014)',
+    accent: 'radial-gradient(circle, #7e001c, #5a0014)',
+    hero: 'linear-gradient(135deg, #7e001c 0%, #5a0014 50%, #7e001c 100%)',
   },
   
   // CSS Variables mapping

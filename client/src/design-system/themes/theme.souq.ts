@@ -1,9 +1,8 @@
 /**
- * Souq Theme - السوق (برتقالي نابض)
- * مرجعية: DESIGN_SYSTEM.md
- * Primary: #F59E0B → #FBBF24 (برتقالي)
- * Secondary: #EF4444 → #F87171 (أحمر)
- * Accent: #8B5CF6 → #A78BFA (بنفسجي)
+ * Souq Theme - السوق (بنفسجي فاتح)
+ * مرجعية: PortalHeader.tsx (PORTAL_CONFIG) - الدستور الأعلى
+ * Primary: #b57edc (بنفسجي فاتح)
+ * Hover: #a060cc (أغمق)
  */
 
 import { colorTokens } from '../tokens/colors';
@@ -58,10 +57,10 @@ export const souqTheme = {
   
   // Gradients (مبتكرة حسب DESIGN_SYSTEM.md)
   gradients: {
-    primary: 'linear-gradient(135deg, #F59E0B, #FBBF24)',
-    secondary: 'linear-gradient(90deg, #EF4444, #F87171)',
-    accent: 'radial-gradient(circle, #8B5CF6, #A78BFA)',
-    hero: 'linear-gradient(135deg, #F59E0B 0%, #EF4444 50%, #8B5CF6 100%)',
+    primary: 'linear-gradient(135deg, #b57edc, #a060cc)',
+    secondary: 'linear-gradient(90deg, #b57edc, #a060cc)',
+    accent: 'radial-gradient(circle, #b57edc, #a060cc)',
+    hero: 'linear-gradient(135deg, #b57edc 0%, #a060cc 50%, #b57edc 100%)',
   },
   
   // CSS Variables mapping
