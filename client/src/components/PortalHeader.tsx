@@ -107,9 +107,11 @@ export function PortalHeader({ portal }: PortalHeaderProps) {
             alt={config.name} 
             className="h-20 md:h-32 w-auto object-contain transition-all duration-300 ease-out group-hover:scale-110 group-hover:brightness-110 cursor-pointer" 
           />
-          <span className={`text-base font-bold ${config.accentClass} transition-all duration-300 group-hover:scale-105`}>
-            {config.name}
-          </span>
+          {portal !== "souq" && (
+            <span className={`text-base font-bold ${config.accentClass} transition-all duration-300 group-hover:scale-105`}>
+              {config.name}
+            </span>
+          )}
         </Link>
 
         {/* Desktop Nav */}
