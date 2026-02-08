@@ -1,14 +1,14 @@
 import { useState } from "react";
 import { trpc } from "@/lib/trpc";
-import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
-import { Search, Loader2, Frown, ChevronLeft, ChevronRight } from "lucide-react";
-import { useNasaqTheme } from "@/hooks/useNasaqTheme";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Search, Loader2, Frown, ChevronLeft, ChevronRight, Calendar, User, DollarSign, Package } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
 
 const BOOKING_STATUSES = [
   { value: "all", label: "الكل" },
@@ -24,16 +24,68 @@ const VendorBookingsEnterprise = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [page, setPage] = useState(1);
   const [status, setStatus] = useState<string>("all");
+  const [selectedBookingId, setSelectedBookingId] = useState<number | null>(null);
+  const { toast } = useToast();
 
-  const { data, isLoading, isError } = trpc.vendorBooking.listMyBookings.useQuery({
+  const { data, isLoading, isError, refetch } = trpc.vendorBooking.listMyBookings.useQuery({
     page,
     limit: 20,
     status: status as "all" | "pending" | "confirmed" | "cancelled" | "completed",
   });
 
+  const { data: bookingDetails, isLoading: isLoadingDetails } = trpc.vendorBooking.getBookingDetails.useQuery(
+    { bookingId: selectedBookingId! },
+    { enabled: !!selectedBookingId }
+  );
+
+  const confirmMutation = trpc.vendorBooking.confirmBooking.useMutation({
+    onSuccess: () => {
+      toast({ title: "تم تأكيد الحجز بنجاح" });
+      refetch();
+      setSelectedBookingId(null);
+    },
+    onError: (error) => {
+      toast({ title: "خطأ", description: error.message, variant: "destructive" });
+    },
+  });
+
+  const completeMutation = trpc.vendorBooking.completeBooking.useMutation({
+    onSuccess: () => {
+      toast({ title: "تم إكمال الحجز بنجاح" });
+      refetch();
+      setSelectedBookingId(null);
+    },
+    onError: (error) => {
+      toast({ title: "خطأ", description: error.message, variant: "destructive" });
+    },
+  });
+
+  const rejectMutation = trpc.vendorBooking.rejectBooking.useMutation({
+    onSuccess: () => {
+      toast({ title: "تم إلغاء الحجز" });
+      refetch();
+      setSelectedBookingId(null);
+    },
+    onError: (error) => {
+      toast({ title: "خطأ", description: error.message, variant: "destructive" });
+    },
+  });
+
   const handleStatusChange = (newStatus: string) => {
     setStatus(newStatus);
     setPage(1);
+  };
+
+  const handleConfirm = (bookingId: number) => {
+    confirmMutation.mutate({ bookingId });
+  };
+
+  const handleComplete = (bookingId: number) => {
+    completeMutation.mutate({ bookingId });
+  };
+
+  const handleReject = (bookingId: number) => {
+    rejectMutation.mutate({ bookingId, reason: "تم الإلغاء من قبل المورد" });
   };
 
   const bookingsList = data?.bookings || [];
@@ -46,8 +98,77 @@ const VendorBookingsEnterprise = () => {
       )
     : bookingsList;
 
+  // Calculate stats
+  const stats = {
+    total: bookingsList.length,
+    pending: bookingsList.filter((b) => b.status === "pending").length,
+    confirmed: bookingsList.filter((b) => b.status === "confirmed").length,
+    completed: bookingsList.filter((b) => b.status === "completed").length,
+    cancelled: bookingsList.filter((b) => b.status === "cancelled").length,
+  };
+
+  const getStatusBadgeClass = (status: string) => {
+    switch (status) {
+      case "confirmed":
+        return "bg-green-500 text-white";
+      case "completed":
+        return "bg-blue-500 text-white";
+      case "pending":
+        return "bg-yellow-500 text-white";
+      case "cancelled":
+        return "bg-red-500 text-white";
+      default:
+        return "";
+    }
+  };
+
   return (
-    <div className="space-y-4 rtl">
+    <div className="space-y-6 rtl">
+      {/* Stats Cards */}
+      <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
+        <Card>
+          <CardHeader className="pb-2">
+            <CardTitle className="text-sm font-medium text-gray-600">إجمالي الحجوزات</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold">{stats.total}</div>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader className="pb-2">
+            <CardTitle className="text-sm font-medium text-yellow-600">قيد الانتظار</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-yellow-600">{stats.pending}</div>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader className="pb-2">
+            <CardTitle className="text-sm font-medium text-green-600">مؤكد</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-green-600">{stats.confirmed}</div>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader className="pb-2">
+            <CardTitle className="text-sm font-medium text-blue-600">مكتمل</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-blue-600">{stats.completed}</div>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader className="pb-2">
+            <CardTitle className="text-sm font-medium text-red-600">ملغي</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-red-600">{stats.cancelled}</div>
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* Bookings Table */}
       <Card>
         <CardHeader>
           <CardTitle>إدارة الحجوزات</CardTitle>
@@ -110,21 +231,52 @@ const VendorBookingsEnterprise = () => {
                       <TableCell>{new Date(booking.startDate).toLocaleDateString("ar-SA")}</TableCell>
                       <TableCell>{parseFloat(booking.totalPrice).toLocaleString('ar-SA')} ر.س</TableCell>
                       <TableCell>
-                        <Badge
-                          variant={booking.status === 'confirmed' ? 'default' : booking.status === 'pending' ? 'secondary' : 'destructive'}
-                          className={
-                            booking.status === 'confirmed' ? 'bg-green-500 text-white' :
-                            booking.status === 'completed' ? 'bg-[color:var(--nasaq-primary)] text-white' :
-                            booking.status === 'pending' ? 'bg-yellow-500 text-white' : ''
-                          }
-                        >
+                        <Badge className={getStatusBadgeClass(booking.status)}>
                           {BOOKING_STATUSES.find(s => s.value === booking.status)?.label || booking.status}
                         </Badge>
                       </TableCell>
                       <TableCell>
-                        <Link href={`/vendor/bookings/${booking.id}`}>
-                          <Button variant="outline" size="sm">التفاصيل</Button>
-                        </Link>
+                        <div className="flex gap-2">
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => setSelectedBookingId(booking.id)}
+                          >
+                            التفاصيل
+                          </Button>
+                          {booking.status === "pending" && (
+                            <>
+                              <Button
+                                variant="default"
+                                size="sm"
+                                onClick={() => handleConfirm(booking.id)}
+                                disabled={confirmMutation.isPending}
+                                className="bg-green-600 hover:bg-green-700"
+                              >
+                                تأكيد
+                              </Button>
+                              <Button
+                                variant="destructive"
+                                size="sm"
+                                onClick={() => handleReject(booking.id)}
+                                disabled={rejectMutation.isPending}
+                              >
+                                إلغاء
+                              </Button>
+                            </>
+                          )}
+                          {booking.status === "confirmed" && (
+                            <Button
+                              variant="default"
+                              size="sm"
+                              onClick={() => handleComplete(booking.id)}
+                              disabled={completeMutation.isPending}
+                              className="bg-blue-600 hover:bg-blue-700"
+                            >
+                              إكمال
+                            </Button>
+                          )}
+                        </div>
                       </TableCell>
                     </TableRow>
                   ))}
@@ -146,6 +298,122 @@ const VendorBookingsEnterprise = () => {
           )}
         </CardContent>
       </Card>
+
+      {/* Booking Details Dialog */}
+      <Dialog open={!!selectedBookingId} onOpenChange={(open) => !open && setSelectedBookingId(null)}>
+        <DialogContent className="max-w-2xl rtl">
+          <DialogHeader>
+            <DialogTitle>تفاصيل الحجز #{selectedBookingId}</DialogTitle>
+          </DialogHeader>
+          {isLoadingDetails ? (
+            <div className="flex justify-center items-center h-64">
+              <Loader2 className="h-12 w-12 animate-spin text-purple-600" />
+            </div>
+          ) : bookingDetails ? (
+            <div className="space-y-6">
+              {/* Customer Info */}
+              <div className="space-y-2">
+                <h3 className="text-lg font-semibold flex items-center gap-2">
+                  <User className="h-5 w-5" />
+                  معلومات العميل
+                </h3>
+                <div className="grid grid-cols-2 gap-4 bg-gray-50 p-4 rounded-lg">
+                  <div>
+                    <p className="text-sm text-gray-600">الاسم</p>
+                    <p className="font-medium">{bookingDetails.customer.name}</p>
+                  </div>
+                  <div>
+                    <p className="text-sm text-gray-600">البريد الإلكتروني</p>
+                    <p className="font-medium">{bookingDetails.customer.email}</p>
+                  </div>
+                  <div>
+                    <p className="text-sm text-gray-600">الهاتف</p>
+                    <p className="font-medium">{bookingDetails.customer.phone || "غير متوفر"}</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Service Info */}
+              <div className="space-y-2">
+                <h3 className="text-lg font-semibold flex items-center gap-2">
+                  <Package className="h-5 w-5" />
+                  معلومات الخدمة
+                </h3>
+                <div className="bg-gray-50 p-4 rounded-lg">
+                  <p className="text-sm text-gray-600">الخدمة</p>
+                  <p className="font-medium">{bookingDetails.service.title}</p>
+                </div>
+              </div>
+
+              {/* Booking Info */}
+              <div className="space-y-2">
+                <h3 className="text-lg font-semibold flex items-center gap-2">
+                  <Calendar className="h-5 w-5" />
+                  معلومات الحجز
+                </h3>
+                <div className="grid grid-cols-2 gap-4 bg-gray-50 p-4 rounded-lg">
+                  <div>
+                    <p className="text-sm text-gray-600">تاريخ البداية</p>
+                    <p className="font-medium">{new Date(bookingDetails.booking.startDate).toLocaleDateString("ar-SA")}</p>
+                  </div>
+                  <div>
+                    <p className="text-sm text-gray-600">تاريخ النهاية</p>
+                    <p className="font-medium">{new Date(bookingDetails.booking.endDate).toLocaleDateString("ar-SA")}</p>
+                  </div>
+                  <div>
+                    <p className="text-sm text-gray-600">الحالة</p>
+                    <Badge className={getStatusBadgeClass(bookingDetails.booking.status)}>
+                      {BOOKING_STATUSES.find(s => s.value === bookingDetails.booking.status)?.label || bookingDetails.booking.status}
+                    </Badge>
+                  </div>
+                  <div>
+                    <p className="text-sm text-gray-600">المبلغ الإجمالي</p>
+                    <p className="font-medium text-lg">{parseFloat(bookingDetails.booking.totalPrice).toLocaleString('ar-SA')} ر.س</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Actions */}
+              <div className="flex gap-2 justify-end pt-4 border-t">
+                {bookingDetails.booking.status === "pending" && (
+                  <>
+                    <Button
+                      onClick={() => handleConfirm(bookingDetails.booking.id)}
+                      disabled={confirmMutation.isPending}
+                      className="bg-green-600 hover:bg-green-700"
+                    >
+                      {confirmMutation.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : "تأكيد الحجز"}
+                    </Button>
+                    <Button
+                      variant="destructive"
+                      onClick={() => handleReject(bookingDetails.booking.id)}
+                      disabled={rejectMutation.isPending}
+                    >
+                      {rejectMutation.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : "إلغاء الحجز"}
+                    </Button>
+                  </>
+                )}
+                {bookingDetails.booking.status === "confirmed" && (
+                  <Button
+                    onClick={() => handleComplete(bookingDetails.booking.id)}
+                    disabled={completeMutation.isPending}
+                    className="bg-blue-600 hover:bg-blue-700"
+                  >
+                    {completeMutation.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : "إكمال الحجز"}
+                  </Button>
+                )}
+                <Button variant="outline" onClick={() => setSelectedBookingId(null)}>
+                  إغلاق
+                </Button>
+              </div>
+            </div>
+          ) : (
+            <div className="text-center py-8 text-gray-500">
+              لم يتم العثور على تفاصيل الحجز
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 };

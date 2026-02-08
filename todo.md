@@ -728,10 +728,13 @@
 - [x] فحص API الموجود (vendor bookings procedures)
 - [x] إضافة listMyBookings procedure
 - [x] إنشاء Vendor Bookings Page (UI)
-- [x] List + Filters (Status) + Search
-- [x] View Booking Details (Link to details page)
-- [x] Update Status (Confirm/Complete/Cancel) - موجود في details page
+- [x] Stats Cards (Total, Pending, Confirmed, Completed, Cancelled)
+- [x] List + Filters (Status) + Search + Pagination
+- [x] View Booking Details Dialog (مربوط بـ getBookingDetails)
+- [x] Update Status Actions (Confirm/Complete/Cancel)
+- [x] Disable buttons حسب الحالة
 - [x] Loading/Empty/Error States
+- [x] Toast Notifications
 - [x] ربط UI بـ vendor.listMyBookings API
 
 ### تسليم المرحلة 2
