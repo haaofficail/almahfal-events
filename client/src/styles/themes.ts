@@ -1,37 +1,67 @@
 /**
+ * ═══════════════════════════════════════════════════════════════════════════════
  * نظام Theme المركزي الموحد
+ * ═══════════════════════════════════════════════════════════════════════════════
  * 
  * هذا الملف هو المصدر الوحيد لجميع الألوان والأنماط في النظام.
- * يتم استيراد الألوان من AutoAppShell لضمان التطابق التام.
+ * يستورد الألوان مباشرة من AutoAppShell (الدستور المرجعي) لضمان التطابق 100%.
+ * 
+ * القاعدة الذهبية:
+ * - AutoAppShell = الدستور المرجعي
+ * - themes.ts = النظام المركزي الذي يطبق الدستور
+ * - جميع الصفحات تستخدم themes.ts فقط (بدون تكرار)
+ * 
+ * ═══════════════════════════════════════════════════════════════════════════════
  */
 
+/**
+ * الألوان المرجعية من AutoAppShell (الدستور)
+ */
+export const PORTAL_COLORS = {
+  mahfal: {
+    primary: '#7e001c',      // عنابي (من AutoAppShell)
+    primaryHover: '#5a0014', // عنابي داكن
+  },
+  souq: {
+    primary: '#b57edc',      // بنفسجي (من AutoAppShell)
+    primaryHover: '#a060cc', // بنفسجي داكن
+  },
+  nasaq: {
+    primary: '#5B9BD5',      // أزرق (من AutoAppShell)
+    primaryHover: '#4A8AC5', // أزرق داكن
+  },
+} as const;
+
+/**
+ * Theme كامل لكل بوابة
+ */
 export const PORTAL_THEMES = {
   mahfal: {
     name: 'محفل',
-    primary: '#7e001c',      // عنابي
-    primaryDark: '#5a0014',  // عنابي داكن
-    primaryLight: '#a31a35', // عنابي فاتح
-    border: '#f0e6e9',       // حدود فاتحة
-    bgLight: '#faf8f9',      // خلفية فاتحة جداً
-    gradient: 'linear-gradient(135deg, #7e001c, #5a0014)',
+    primary: PORTAL_COLORS.mahfal.primary,
+    primaryDark: PORTAL_COLORS.mahfal.primaryHover,
+    primaryLight: '#a31a35',
+    border: '#f0e6e9',
+    bgLight: '#faf8f9',
+    gradient: `linear-gradient(135deg, ${PORTAL_COLORS.mahfal.primary}, ${PORTAL_COLORS.mahfal.primaryHover})`,
   },
   souq: {
     name: 'سوق',
-    primary: '#b57edc',      // بنفسجي
-    primaryDark: '#9a5fc4',  // بنفسجي داكن
-    primaryLight: '#c99de6', // بنفسجي فاتح
-    border: '#f3ebf8',       // حدود فاتحة
-    bgLight: '#faf7fc',      // خلفية فاتحة جداً
-    gradient: 'linear-gradient(135deg, #b57edc, #9a5fc4)',
+    primary: PORTAL_COLORS.souq.primary,
+    primaryDark: PORTAL_COLORS.souq.primaryHover,
+    primaryLight: '#c99de6',
+    border: '#f3ebf8',
+    bgLight: '#faf7fc',
+    gradient: `linear-gradient(135deg, ${PORTAL_COLORS.souq.primary}, ${PORTAL_COLORS.souq.primaryHover})`,
   },
   nasaq: {
     name: 'نسق',
-    primary: '#5B9BD5',      // أزرق
-    primaryDark: '#4A8AC5',  // أزرق داكن
-    primaryLight: '#7AAFE1', // أزرق فاتح
-    border: '#e8f2f9',       // حدود فاتحة
-    bgLight: '#f7fafد',      // خلفية فاتحة جداً
-    gradient: 'linear-gradient(135deg, #5B9BD5, #4A8AC5)',
+    primary: PORTAL_COLORS.nasaq.primary,
+    primaryDark: PORTAL_COLORS.nasaq.primaryHover,
+    primaryLight: '#7AAFE1',
+    border: '#e8f2f9',
+    bgLight: '#f7fafd',
+    gradient: `linear-gradient(135deg, ${PORTAL_COLORS.nasaq.primary}, ${PORTAL_COLORS.nasaq.primaryHover})`,
   },
 } as const;
 
@@ -46,11 +76,13 @@ export function getPortalTheme(portal: PortalType) {
 
 /**
  * تطبيق theme على CSS variables
+ * يتم استدعاؤها تلقائياً عند mount أي صفحة نسق
  */
 export function applyThemeVariables(portal: PortalType) {
   const theme = getPortalTheme(portal);
   const root = document.documentElement;
   
+  // CSS Variables للاستخدام في Tailwind
   root.style.setProperty('--portal-primary', theme.primary);
   root.style.setProperty('--portal-primary-dark', theme.primaryDark);
   root.style.setProperty('--portal-primary-light', theme.primaryLight);
@@ -63,11 +95,19 @@ export function applyThemeVariables(portal: PortalType) {
  * تحديد نوع البوابة من المسار الحالي
  */
 export function detectPortalFromPath(pathname: string): PortalType {
-  if (pathname.startsWith('/nasaq') || pathname.startsWith('/vendor')) {
+  if (pathname.startsWith('/nasaq') || pathname.startsWith('/vendor') || pathname.startsWith('/facility')) {
     return 'nasaq';
   } else if (pathname.startsWith('/souq') || pathname.startsWith('/marketplace')) {
     return 'souq';
   } else {
     return 'mahfal';
   }
+}
+
+/**
+ * Hook للحصول على theme الحالي
+ */
+export function usePortalTheme() {
+  const portal = detectPortalFromPath(window.location.pathname);
+  return getPortalTheme(portal);
 }
