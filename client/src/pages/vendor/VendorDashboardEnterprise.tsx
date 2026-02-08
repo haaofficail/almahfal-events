@@ -1,4 +1,4 @@
-import { Package, Calendar, Users, CreditCard, Clock, Star, BarChart3, Eye, EyeOff, Loader2, CheckCircle, AlertCircle } from "lucide-react";
+import { Package, Calendar, Users, CreditCard, Clock, Star, BarChart3, Eye, EyeOff, Loader2, CheckCircle, AlertCircle, Upload } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { trpc } from "@/lib/trpc";
 import { useLocation, Link } from "wouter";
@@ -193,9 +193,9 @@ export default function VendorDashboardEnterprise() {
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         {[
           { href: "/vendor/add/service", icon: Package, label: "إضافة خدمة" },
+          { href: "/nasaq/bulk-upload", icon: Upload, label: "رفع بيانات جماعي" },
           { href: "/vendor/customers", icon: Users, label: "العملاء" },
           { href: "/vendor/invoices", icon: CreditCard, label: "الفواتير" },
-          { href: "/vendor/reports", icon: BarChart3, label: "التقارير" },
         ].map((action) => (
           <Link key={action.href} href={action.href}>
             <div className="bg-card rounded-xl border border-border p-3 flex items-center gap-2.5 hover:shadow-sm hover:border-[var(--nasaq-primary)]/30 transition-all cursor-pointer">

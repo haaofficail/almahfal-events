@@ -28,6 +28,7 @@ import { suggestionsRouter } from "./routers-suggestions";
 import { pricingRouter } from "./routers-pricing";
 import { customAuthRouter } from "./routers-auth-custom";
 import { vendorRouter } from "./routers-vendor";
+import { bulkUploadRouter } from "./routers-bulk-upload";
 import { vendorMarketplaceStatusRouter } from "./routers-vendor-marketplace-status";
 import { vendorNotificationsRouter } from "./routers-vendor-notifications";
 import { mahfalAuthRouter } from "./routers-mahfal-auth";
@@ -1033,6 +1034,7 @@ export const appRouter = router({
   vendor: vendorRouter,
   vendorNotifications: vendorNotificationsRouter,
   vendorMarketplaceStatus: vendorMarketplaceStatusRouter,
+  bulkUpload: bulkUploadRouter,
   
   // Inquiries router (الاستفسارات - للعملاء)
   inquiries: inquiriesRouter,

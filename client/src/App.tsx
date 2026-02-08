@@ -133,6 +133,7 @@ import VendorHelpCenter from "./pages/vendor/settings/HelpCenter";
 import VendorCreateFacility from "./pages/vendor/CreateFacility";
 import VendorAddons from "./pages/vendor/VendorAddons";
 import VendorCustomFields from "./pages/vendor/VendorCustomFields";
+import BulkUpload from "./pages/BulkUpload";
 
 import BookingReview from "./pages/BookingReview";
 
@@ -377,6 +378,11 @@ function Router() {
       <Route path="/vendor/help" component={VendorHelpCenter} />
       <Route path="/vendor/addons" component={VendorAddons} />
       <Route path="/vendor/custom-fields" component={VendorCustomFields} />
+      <Route path="/nasaq/bulk-upload" component={() => (
+        <NasaqEnterpriseLayout>
+          <BulkUpload />
+        </NasaqEnterpriseLayout>
+      )} />
 
       {/* Auth Routes */}
       <Route path="/vendor/login" component={VendorLogin} />
