@@ -242,37 +242,7 @@ export default function MainLanding() {
 
   return (
     <div className="min-h-screen bg-white">
-      {/* ═══ Animations CSS ═══ */}
-      <style>{`
-        @keyframes fadeInUp {
-          from {
-            opacity: 0;
-            transform: translateY(20px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-        
-        @keyframes float {
-          0%, 100% { transform: translateY(0px); }
-          50% { transform: translateY(-10px); }
-        }
-        
-        @keyframes pulse-glow {
-          0%, 100% { opacity: 0.5; }
-          50% { opacity: 0.8; }
-        }
-        
-        .animate-float {
-          animation: float 3s ease-in-out infinite;
-        }
-        
-        .animate-float-delayed {
-          animation: float 3s ease-in-out 1.5s infinite;
-        }
-      `}</style>
+      {/* Animations are defined in index.css */}
 
       {/* ═══ Header ═══ */}
       <header
@@ -377,7 +347,7 @@ export default function MainLanding() {
         {/* Animated Decorative Elements */}
         <div className="absolute top-20 right-10 w-96 h-96 rounded-full opacity-20 blur-3xl bg-[var(--mahfal-primary)] animate-float" />
         <div className="absolute bottom-20 left-10 w-96 h-96 rounded-full opacity-20 blur-3xl bg-[var(--souq-primary)] animate-float-delayed" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full opacity-10 blur-3xl bg-[var(--color-primary)]" style={{ animation: 'pulse-glow 4s ease-in-out infinite' }} />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full opacity-10 blur-3xl bg-[var(--color-primary)] animate-pulse-glow" />
         
         <div className="max-w-7xl mx-auto relative z-10">
           <div className="text-center max-w-4xl mx-auto mb-16">
@@ -393,7 +363,7 @@ export default function MainLanding() {
               </span>
             </div>
             
-            <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-8" style={{ animation: 'fadeInUp 0.8s ease-out' }}>
+            <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-8 animate-reveal">
               <span className="block text-gray-900">كل ما تحتاجه</span>
               <span 
                 className="block bg-clip-text text-transparent"
@@ -407,13 +377,13 @@ export default function MainLanding() {
               </span>
             </h1>
             
-            <p className="text-xl md:text-2xl text-gray-700 leading-relaxed mb-12 max-w-3xl mx-auto" style={{ animation: 'fadeInUp 0.8s ease-out 0.4s both' }}>
+            <p className="text-xl md:text-2xl text-gray-700 leading-relaxed mb-12 max-w-3xl mx-auto animate-reveal stagger-2">
               ثلاثة أنظمة متكاملة في منصة واحدة: <strong className="text-[var(--mahfal-primary)]">محفل</strong> للتخطيط، 
               <strong className="text-[var(--souq-primary)]"> سوق</strong> للتسوق، و
               <strong className="text-[var(--color-primary)]">نسق</strong> لإدارة الأعمال
             </p>
             
-            <div className="flex flex-wrap justify-center gap-4" style={{ animation: 'fadeInUp 0.8s ease-out 0.6s both' }}>
+            <div className="flex flex-wrap justify-center gap-4 animate-reveal stagger-3">
               <Link href="/mahfal">
                 <button 
                   className="
@@ -584,7 +554,7 @@ export default function MainLanding() {
           
           <div className="grid lg:grid-cols-3 gap-8">
             {PORTALS.map((portal, index) => (
-              <div key={portal.id} style={{ animation: `fadeInUp 0.6s ease-out ${index * 0.2}s both` }}>
+              <div key={portal.id} className={`animate-reveal stagger-${index + 1}`}>
                 <PortalCard portal={portal} />
               </div>
             ))}
@@ -722,7 +692,7 @@ export default function MainLanding() {
                   transform hover:scale-105
                   shadow-xl hover:shadow-2xl
                 "
-                style={{ animation: `fadeInUp 0.5s ease-out ${index * 0.1}s both` }}
+                className={`animate-reveal stagger-${index + 1}`}
               >
                 <AnimatedCounter target={stat.value} suffix={stat.suffix} />
                 <div className="text-lg font-medium mt-3 opacity-90">

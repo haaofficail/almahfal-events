@@ -468,6 +468,7 @@
   .animate-slide-right { animation: slideRight 450ms var(--ease-luxury) forwards; }
   .animate-scale-in { animation: scaleIn var(--transition-slow) var(--ease-elastic) forwards; }
   .animate-float { animation: float 6s ease-in-out infinite; }
+  .animate-float-delayed { animation: float 6s ease-in-out infinite 1s; }
   .animate-pulse-glow { animation: pulseGlow 3s ease-in-out infinite; }
   .animate-reveal { animation: reveal 600ms var(--ease-luxury) forwards; }
   .animate-blur-in { animation: blurIn 500ms var(--ease-luxury) forwards; }
@@ -498,6 +499,7 @@
    ═══════════════════════════════════════════════════════════ */
 
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes slideUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes slideDown { from { opacity: 0; transform: translateY(-24px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes slideRight { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: translateX(0); } }
