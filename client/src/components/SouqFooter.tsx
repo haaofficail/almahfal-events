@@ -116,7 +116,7 @@ export function SouqFooter() {
         <div className="container mx-auto px-4 py-6">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-white/70">
             <p>
-              © {currentYear} السوق. جميع الحقوق محفوظة.
+              © {currentYear} سوق. جميع الحقوق محفوظة.
             </p>
             <p className="flex items-center gap-2">
               <span>مدعوم بنظام</span>
