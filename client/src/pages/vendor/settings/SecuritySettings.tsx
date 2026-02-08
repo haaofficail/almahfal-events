@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
 import { Shield, Mail, LogIn, Smartphone, LogOut } from "lucide-react";
+import { useNasaqTheme } from "@/hooks/useNasaqTheme";
 
 export default function SecuritySettings() {
   const { toast } = useToast();

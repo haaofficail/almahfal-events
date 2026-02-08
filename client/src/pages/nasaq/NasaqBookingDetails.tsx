@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
 import { ArrowRight, Calendar, User, Phone, Mail, MapPin, DollarSign, Clock, CheckCircle, XCircle, AlertCircle, Package } from "lucide-react";
+import { useNasaqTheme } from "@/hooks/useNasaqTheme";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 export default function NasaqBookingDetails() {

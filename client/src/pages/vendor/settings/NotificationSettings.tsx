@@ -5,6 +5,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Switch } from "@/components/ui/switch";
 import { useToast } from "@/hooks/use-toast";
 import { Bell, Loader2 } from "lucide-react";
+import { useNasaqTheme } from "@/hooks/useNasaqTheme";
 import { useEffect, useState } from "react";
 
 // Define the shape of the notification settings state

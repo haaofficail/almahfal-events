@@ -18,6 +18,7 @@ import { trpc } from "@/lib/trpc";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Banknote, Loader2 } from "lucide-react";
+import { useNasaqTheme } from "@/hooks/useNasaqTheme";
 
 const paymentMethodsFormSchema = z.object({
   bankName: z.string().min(2, "يجب أن يكون اسم البنك حرفين على الأقل."),

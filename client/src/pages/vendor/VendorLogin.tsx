@@ -18,6 +18,7 @@ import { Label } from "@/components/ui/label";
 import { trpc } from "@/lib/trpc";
 import { Link } from "wouter";
 import { Phone, Lock, ArrowLeft, Loader2, KeyRound } from "lucide-react";
+import { useNasaqTheme } from "@/hooks/useNasaqTheme";
 import { useToast } from "@/contexts/ToastContext";
 
 export default function VendorLogin() {

@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
 import { Link } from "wouter";
 import { AlertCircle, CheckCircle, Loader2, Star } from "lucide-react";
+import { useNasaqTheme } from "@/hooks/useNasaqTheme";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 const VendorSubscription = () => {

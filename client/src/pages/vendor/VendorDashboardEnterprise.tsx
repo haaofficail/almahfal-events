@@ -1,4 +1,5 @@
 import { Package, Calendar, Users, CreditCard, Clock, Star, BarChart3, Eye, EyeOff, Loader2, CheckCircle, AlertCircle, Upload } from "lucide-react";
+import { useNasaqTheme } from "@/hooks/useNasaqTheme";
 import { Button } from "@/components/ui/button";
 import { trpc } from "@/lib/trpc";
 import { useLocation, Link } from "wouter";

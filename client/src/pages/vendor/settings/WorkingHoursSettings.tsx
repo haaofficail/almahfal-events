@@ -7,6 +7,7 @@ import { Switch } from '@/components/ui/switch';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
 import { Loader2 } from 'lucide-react';
+import { useNasaqTheme } from "@/hooks/useNasaqTheme";
 
 // Define the structure for a single day's working hours
 interface DayWorkingHours {

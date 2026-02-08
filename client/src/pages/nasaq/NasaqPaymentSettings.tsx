@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { useToast } from "@/hooks/use-toast";
 import { Loader2, CreditCard, CheckCircle2 } from "lucide-react";
+import { useNasaqTheme } from "@/hooks/useNasaqTheme";
 
 /**
  * صفحة إعدادات طرق الدفع في نسق

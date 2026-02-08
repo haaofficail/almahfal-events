@@ -4,6 +4,7 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Loader2, FolderKanban, AlertCircle, Calendar, User, DollarSign } from "lucide-react";
+import { useNasaqTheme } from "@/hooks/useNasaqTheme";
 
 export default function VendorProjects() {
   const [statusFilter, setStatusFilter] = useState("all");

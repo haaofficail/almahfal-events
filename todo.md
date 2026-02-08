@@ -5045,3 +5045,42 @@
 - [ ] اختبار Delete: حذف منشأة
 - [ ] تسجيل فيديو توضيحي للعملية الكاملة
 - [ ] إعداد تقرير QA نهائي
+
+
+## 🚀 **الحل الجذري النهائي الشامل** (08 فبراير 2026 - المرحلة النهائية)
+
+### المرحلة 1: تطبيق useNasaqTheme على جميع الصفحات المتبقية
+- [ ] تطبيق على 9 صفحات في /nasaq/
+- [ ] تطبيق على 44 صفحة في /vendor/
+- [ ] التأكد من عدم وجود ألوان مكررة
+- [ ] اختبار جميع الصفحات
+
+### المرحلة 2: إصلاح أخطاء TypeScript جذرياً
+- [ ] إصلاح Property 'facilities' does not exist (3 أخطاء)
+- [ ] إصلاح Type 'Set<number>' iteration error
+- [ ] التأكد من عدم وجود أخطاء TypeScript
+
+### المرحلة 3: مهمة إصلاح نهائية شاملة - مشكلة التحويل لتسجيل الدخول
+
+#### 1. تشخيص السبب
+- [ ] تفعيل logging واضح قبل redirect (path, authStatus, userRole, سبب التحويل)
+- [ ] إنشاء تقرير قصير: هل المشكلة Route Guard أو Session/Cookie أو Role mismatch
+
+#### 2. فصل Public/Private
+- [ ] صفحة عرض المورد Public على /vendor/:slug بدون AuthGuard
+- [ ] لوحة تحكم المورد Private على /vendor/app/* مع تسجيل
+
+#### 3. إصلاح AuthGuard
+- [ ] منع redirect أثناء loading
+- [ ] حالات واضحة: loading → skeleton, unauthenticated → redirect, authenticated → render
+
+#### 4. إصلاح Session
+- [ ] التأكد من قراءة cookie/token على العميل والسيرفر
+- [ ] مراجعة إعدادات cookies (domain/path/samesite/secure)
+- [ ] إضافة endpoint /api/auth/me للفحص
+
+#### 5. اختبارات قبول (إجباري)
+- [ ] غير مسجّل + صفحة عامة = لا تحويل
+- [ ] غير مسجّل + لوحة خاصة = تحويل مع next
+- [ ] مسجّل + لوحة خاصة = دخول مباشر بدون loop
+- [ ] توثيق روابط الاختبار ونتائجها

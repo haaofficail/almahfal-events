@@ -8,6 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { Search, Loader2, Frown, ChevronLeft, ChevronRight } from "lucide-react";
+import { useNasaqTheme } from "@/hooks/useNasaqTheme";
 
 const BOOKING_STATUSES = [
   { value: "all", label: "الكل" },

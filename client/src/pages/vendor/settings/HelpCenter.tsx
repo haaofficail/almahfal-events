@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "wouter";
 import { ArrowRight, HelpCircle, MessageCircle, Phone, Mail, FileText, ChevronDown, ChevronUp, Search, ExternalLink, BookOpen, Video, Headphones } from "lucide-react";
+import { useNasaqTheme } from "@/hooks/useNasaqTheme";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";

@@ -57,6 +57,16 @@ export function RouteGuard({ children, portal, requireAuth = true }: RouteGuardP
   const { user, loading } = useAuth();
   const [location] = useLocation();
 
+  // Logging للتشخيص
+  console.log('[RouteGuard]', {
+    path: location,
+    portal,
+    requireAuth,
+    authenticated: !!user,
+    userRole: user?.role,
+    loading
+  });
+
   // حالة التحميل
   if (loading) {
     return (
@@ -76,7 +86,9 @@ export function RouteGuard({ children, portal, requireAuth = true }: RouteGuardP
 
   // إذا كانت البوابة تتطلب تسجيل دخول والمستخدم غير مسجل
   if (requireAuth && !user) {
-    return <Redirect to={LOGIN_PAGES[portal]} />;
+    const loginUrl = `${LOGIN_PAGES[portal]}?next=${encodeURIComponent(location)}`;
+    console.log('[RouteGuard] Redirecting to login:', loginUrl);
+    return <Redirect to={loginUrl} />;
   }
 
   // التحقق من الدور
@@ -85,6 +97,7 @@ export function RouteGuard({ children, portal, requireAuth = true }: RouteGuardP
 
   // إذا كان المستخدم مسجل ولكن دوره غير مسموح في هذه البوابة
   if (user && allowedRoles.length > 0 && !allowedRoles.includes(userRole)) {
+    console.log('[RouteGuard] Unauthorized access:', { userRole, attemptedPortal: portal });
     return <UnauthorizedAccess userRole={userRole} attemptedPortal={portal} />;
   }
 

@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Textarea } from "@/components/ui/textarea";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { Star, MessageSquare, CheckCircle, Clock, XCircle, Reply, AlertCircle } from "lucide-react";
+import { useNasaqTheme } from "@/hooks/useNasaqTheme";
 import { toast } from "sonner";
 
 export default function VendorReviews() {

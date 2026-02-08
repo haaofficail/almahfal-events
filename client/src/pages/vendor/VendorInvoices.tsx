@@ -10,6 +10,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { useToast } from "@/hooks/use-toast";
 import { Link } from "wouter";
 import { Search, FileText, Loader2 } from "lucide-react";
+import { useNasaqTheme } from "@/hooks/useNasaqTheme";
 
 // Define invoice status type for clarity
 type InvoiceStatus = 'paid' | 'pending' | 'cancelled';

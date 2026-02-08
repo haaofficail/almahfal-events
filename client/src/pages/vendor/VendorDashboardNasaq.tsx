@@ -72,7 +72,7 @@ export default function VendorDashboardNasaq() {
     return (
       <div 
         className="min-h-screen flex items-center justify-center"
-        style={{ background: `linear-gradient(120deg, ${NASAQ_PRIMARY} 0%, ${NASAQ_PRIMARY_DARK} 100%)` }}
+        style={theme.styles.loadingGradient}
       >
         <div className="text-center">
           <div 
@@ -368,7 +368,7 @@ export default function VendorDashboardNasaq() {
                     <Link key={booking.id} href={`/vendor/bookings/${booking.id}`}>
                       <div 
                         className="flex items-center gap-2.5 p-3 rounded-xl transition-all hover:shadow-md"
-                        style={{ background: CARD_GRADIENTS[index % 4].bg }}
+                        style={{ background: theme.styles.cardGradients[index % 4].bg }}
                       >
                         <div 
                           className="w-10 h-10 rounded-xl flex items-center justify-center shadow-sm"

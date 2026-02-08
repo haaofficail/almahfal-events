@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Link } from "wouter";
 import { BarChart, Calendar, CheckSquare, DollarSign, Loader2, Users } from "lucide-react";
+import { useNasaqTheme } from "@/hooks/useNasaqTheme";
 
 const VendorDailyOps = () => {
   const { data: stats, isLoading: isLoadingStats } = trpc.vendor.getStats.useQuery({ period: 'today' });

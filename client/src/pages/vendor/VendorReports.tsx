@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { DollarSign, Users, Calendar, Star, TrendingUp, TrendingDown } from 'lucide-react';
+import { useNasaqTheme } from "@/hooks/useNasaqTheme";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 
 const StatCard = ({ title, value, icon: Icon, change, changeType }: { title: string; value: string | number; icon: React.ElementType; change?: string; changeType?: string }) => (

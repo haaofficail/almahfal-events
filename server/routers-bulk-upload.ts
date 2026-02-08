@@ -211,9 +211,7 @@ export const bulkUploadRouter = router({
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "قاعدة البيانات غير متاحة" });
       
       // التحقق من أن المستخدم مورد
-      const facility = await db.query.facilities.findFirst({
-        where: eq(facilities.ownerId, ctx.user.id)
-      });
+      const [facility] = await db.select().from(facilities).where(eq(facilities.ownerId, ctx.user.id)).limit(1);
       
       if (!facility) {
         throw new TRPCError({
@@ -244,9 +242,7 @@ export const bulkUploadRouter = router({
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "قاعدة البيانات غير متاحة" });
       
       // التحقق من ملكية المنشأة
-      const facility = await db.query.facilities.findFirst({
-        where: eq(facilities.id, input.facilityId)
-      });
+      const [facility] = await db.select().from(facilities).where(eq(facilities.id, input.facilityId)).limit(1);
       
       if (!facility || facility.ownerId !== ctx.user.id) {
         throw new TRPCError({
@@ -274,7 +270,7 @@ export const bulkUploadRouter = router({
         totalRows: rows.length,
         validRows: validationResult.validRows.length,
         errorRows: validationResult.errors.length > 0 
-          ? [...new Set(validationResult.errors.map(e => e.row))]
+          ? Array.from(new Set(validationResult.errors.map(e => e.row)))
           : []
       };
     }),
@@ -292,9 +288,7 @@ export const bulkUploadRouter = router({
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "قاعدة البيانات غير متاحة" });
       
       // التحقق من ملكية المنشأة
-      const facility = await db.query.facilities.findFirst({
-        where: eq(facilities.id, input.facilityId)
-      });
+      const [facility] = await db.select().from(facilities).where(eq(facilities.id, input.facilityId)).limit(1);
       
       if (!facility || facility.ownerId !== ctx.user.id) {
         throw new TRPCError({

@@ -8,6 +8,7 @@ import { useToast } from "@/hooks/use-toast";
 import { trpc } from "@/lib/trpc";
 import { useLocation } from "wouter";
 import { Building2, Mail, Lock, Eye, EyeOff } from "lucide-react";
+import { useNasaqTheme } from "@/hooks/useNasaqTheme";
 
 export default function NasaqLogin() {
   const [activeTab, setActiveTab] = useState<"login" | "register">("login");

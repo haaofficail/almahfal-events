@@ -9,6 +9,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { trpc } from "@/lib/trpc";
 import { useToast } from "@/hooks/use-toast";
 import { Loader2, Settings } from "lucide-react";
+import { useNasaqTheme } from "@/hooks/useNasaqTheme";
 
 export default function BookingSettings() {
   const { toast } = useToast();

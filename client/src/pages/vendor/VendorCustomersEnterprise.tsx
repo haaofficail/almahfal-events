@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Eye, Mail, Phone, Users } from "lucide-react";
+import { useNasaqTheme } from "@/hooks/useNasaqTheme";
 import { Badge } from "@/components/ui/badge";
 import { PageHeader, ActionBar, DataTable, AdvancedFilters, FilterValue, KPIGrid } from "@/components/nasaq";
 import type { Column, Action } from "@/components/nasaq";

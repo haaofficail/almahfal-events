@@ -3,6 +3,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { Loader2, AlertCircle } from "lucide-react";
+import { useNasaqTheme } from "@/hooks/useNasaqTheme";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 const CommissionsSettings = () => {
