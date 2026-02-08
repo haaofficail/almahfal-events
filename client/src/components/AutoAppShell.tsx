@@ -19,8 +19,9 @@ import { NasaqLoadingScreen } from "./NasaqLoadingScreen";
 import { SouqLoadingScreen } from "./SouqLoadingScreen";
 import { MahfalLoadingScreen } from "./MahfalLoadingScreen";
 import { useAuth } from "@/_core/hooks/useAuth";
+import NasaqEnterpriseLayout from "@/layouts/NasaqEnterpriseLayout";
 
-export type ShellType = "mahfal" | "souq" | "nasaq" | "none";
+export type ShellType = "mahfal" | "souq" | "nasaq" | "nasaq-enterprise" | "none";
 
 export function getShellType(path: string): ShellType {
   // صفحات بدون shell
@@ -37,8 +38,8 @@ export function getShellType(path: string): ShellType {
   if (path.startsWith("/nasaq/auth/")) return "none";
   if (path.startsWith("/souq/auth/")) return "none";
 
-  // نسق Enterprise (sidebar layout) — لا shell
-  if (path.startsWith("/nasaq/dashboard") || path.startsWith("/vendor/")) return "none";
+  // نسق Enterprise (sidebar layout) — تطبيق NasaqEnterpriseLayout
+  if (path.startsWith("/nasaq/dashboard") || path.startsWith("/vendor/")) return "nasaq-enterprise";
 
   // بوابات محددة
   if (path.startsWith("/mahfal")) return "mahfal";
@@ -74,6 +75,10 @@ export default function AutoAppShell({ children }: AutoAppShellProps) {
 
   if (shellType === "none") {
     return <>{children}</>;
+  }
+
+  if (shellType === "nasaq-enterprise") {
+    return <NasaqEnterpriseLayout>{children}</NasaqEnterpriseLayout>;
   }
 
   return (

@@ -1,0 +1,31 @@
+{
+  "query": "SELECT id, email, role, name, password FROM users WHERE role = 'provider' LIMIT 3;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute SELECT id, email, role, name, password FROM users WHERE role = 'provider' LIMIT 3;",
+  "rows": [
+    {
+      "id": "540247",
+      "email": "royal@mahfal.sa",
+      "role": "provider",
+      "name": "قصر الأفراح الملكي",
+      "password": "NULL"
+    },
+    {
+      "id": "540248",
+      "email": "studio@mahfal.sa",
+      "role": "provider",
+      "name": "استوديو الذكريات",
+      "password": "NULL"
+    },
+    {
+      "id": "540249",
+      "email": "catering@mahfal.sa",
+      "role": "provider",
+      "name": "مطابخ الضيافة",
+      "password": "NULL"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\temail\trole\tname\tpassword\n540247\troyal@mahfal.sa\tprovider\tقصر الأفراح الملكي\tNULL\n540248\tstudio@mahfal.sa\tprovider\tاستوديو الذكريات\tNULL\n540249\tcatering@mahfal.sa\tprovider\tمطابخ الضيافة\tNULL\n",
+  "stderr": "",
+  "execution_time_ms": 1641
+}

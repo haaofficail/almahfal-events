@@ -2,14 +2,48 @@ import { router, publicProcedure } from "./_core/trpc";
 import { z } from "zod";
 import { TRPCError } from "@trpc/server";
 import * as bcrypt from "bcryptjs";
+import jwt from "jsonwebtoken";
 import { getDb } from "./db";
 import { users } from "../drizzle/schema";
 import { eq } from "drizzle-orm";
+import { COOKIE_NAME } from "@shared/const";
+import { ENV } from "./_core/env";
 
 /**
- * Nasaq Auth Router - نظام تسجيل دخول مستقل لنسق بدون تحقق
+ * Nasaq Auth Router - نظام تسجيل دخول مستقل لنسق
  * يستخدم جدول users الموجود مع role = "provider"
+ * يُنشئ JWT session + cookie بنفس نمط routers-auth-custom.ts
  */
+
+// إعدادات الكوكي الموحدة
+const COOKIE_OPTIONS = {
+  httpOnly: true,
+  secure: process.env.NODE_ENV === 'production',
+  sameSite: 'lax' as const,
+  maxAge: 30 * 24 * 60 * 60 * 1000, // 30 يوم
+  path: '/',
+};
+
+/**
+ * إنشاء JWT token وتعيين الكوكي
+ */
+function createSessionAndSetCookie(
+  res: any,
+  userId: number,
+  email: string,
+  role: string
+) {
+  const token = jwt.sign(
+    { userId, phone: email, role },
+    ENV.cookieSecret,
+    { expiresIn: '30d' }
+  );
+
+  res.cookie(COOKIE_NAME, token, COOKIE_OPTIONS);
+
+  return token;
+}
+
 export const nasaqAuthRouter = router({
   /**
    * تسجيل حساب جديد لمورد نسق
@@ -23,7 +57,7 @@ export const nasaqAuthRouter = router({
         phone: z.string().min(10, "رقم الجوال غير صحيح"),
       })
     )
-    .mutation(async ({ input }) => {
+    .mutation(async ({ input, ctx }) => {
       const db = await getDb();
       if (!db) {
         throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "خطأ في الاتصال بقاعدة البيانات" });
@@ -61,22 +95,35 @@ export const nasaqAuthRouter = router({
       const hashedPassword = await bcrypt.hash(input.password, 10);
 
       // إنشاء المستخدم الجديد
-      const [newUser] = await db.insert(users).values({
+      await db.insert(users).values({
         name: input.businessName,
         email: input.email,
         phone: input.phone,
         password: hashedPassword,
-        role: "provider", // مورد نسق
+        role: "provider",
         isActive: true,
-        isVerified: true, // بدون تحقق - مباشرة موثق
-        isPhoneVerified: true, // بدون تحقق - مباشرة موثق
+        isVerified: true,
+        isPhoneVerified: true,
         loginMethod: "email",
       });
+
+      // جلب المستخدم الجديد
+      const [newUser] = await db
+        .select()
+        .from(users)
+        .where(eq(users.email, input.email))
+        .limit(1);
+
+      // إنشاء الجلسة وتعيين الكوكي
+      createSessionAndSetCookie(ctx.res, newUser.id, input.email, "provider");
+
+      console.log("[NasaqAuth] Register success:", input.email, "userId:", newUser.id);
 
       return {
         success: true,
         businessName: input.businessName,
         email: input.email,
+        userId: newUser.id,
       };
     }),
 
@@ -149,8 +196,11 @@ export const nasaqAuthRouter = router({
         .set({ lastSignedIn: new Date() })
         .where(eq(users.id, user.id));
 
-      // TODO: إنشاء session وإرجاع token
-      // حالياً سنرجع معلومات المستخدم فقط
+      // إنشاء الجلسة وتعيين الكوكي
+      createSessionAndSetCookie(ctx.res, user.id, user.email || "", "provider");
+
+      console.log("[NasaqAuth] Login success:", user.email, "userId:", user.id);
+
       return {
         success: true,
         businessName: user.name || "",

@@ -13,7 +13,7 @@ import {
   Calendar, Package
 } from "lucide-react";
 import { toArabicNumber } from "@/lib/arabicNumbers";
-import { NasaqLayout } from "@/components/nasaq";
+
 
 // مكون عنصر القائمة بهوية نسق
 function MenuItem({ 
@@ -77,7 +77,7 @@ export default function VendorMore() {
   );
 
   return (
-    <NasaqLayout hideHeader customHeader={customHeader}>
+    <div className="min-h-screen bg-white" dir="rtl">
       <div className="px-4 py-4 space-y-4" dir="rtl">
         {/* بطاقة الاشتراك */}
         <section className="rounded-xl p-4 text-white" style={{ background: `linear-gradient(135deg, ${"var(--nasaq-primary)"} 0%, ${"var(--nasaq-primary-dark)"} 100%)` }}>
@@ -273,6 +273,6 @@ export default function VendorMore() {
           <p>الإصدار ٢.٠.٠</p>
         </div>
       </div>
-    </NasaqLayout>
+    </div>
   );
 }

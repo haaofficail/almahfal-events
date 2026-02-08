@@ -17,7 +17,7 @@ import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { useToast } from "@/hooks/use-toast";
 import { toArabicNumber } from "@/lib/arabicNumbers";
-import { NasaqLayout } from "@/components/nasaq";
+
 import { NasaqCard } from "@/components/nasaq";
 
 // مكون بطاقة الخدمة بهوية نسق
@@ -198,7 +198,7 @@ export default function VendorServices() {
   );
 
   return (
-    <NasaqLayout hideHeader customHeader={customHeader}>
+    <div className="min-h-screen bg-white" dir="rtl">
       <div className="px-4 py-4" dir="rtl">
         {/* البحث */}
         <div className="relative mb-4">
@@ -291,6 +291,6 @@ export default function VendorServices() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
-    </NasaqLayout>
+    </div>
   );
 }

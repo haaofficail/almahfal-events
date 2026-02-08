@@ -64,7 +64,7 @@ const PORTAL_CONFIG = {
 };
 
 interface PortalHeaderProps {
-  portal: Exclude<ShellType, "none">;
+  portal: Exclude<ShellType, "none" | "nasaq-enterprise">;
 }
 
 export function PortalHeader({ portal }: PortalHeaderProps) {

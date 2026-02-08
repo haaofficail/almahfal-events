@@ -7,6 +7,7 @@
 
 import { ComponentType } from "react";
 import { AdminGuard, VendorGuard, ClientGuard } from "./RouteGuard";
+import NasaqEnterpriseLayout from "@/layouts/NasaqEnterpriseLayout";
 
 /**
  * HOC لحماية صفحات الأدمن
@@ -23,12 +24,15 @@ export function withAdminGuard<P extends object>(Component: ComponentType<P>) {
 
 /**
  * HOC لحماية صفحات المورد (نسق)
+ * يطبق NasaqEnterpriseLayout تلقائياً على جميع صفحات المورد
  */
 export function withVendorGuard<P extends object>(Component: ComponentType<P>) {
   return function VendorGuardedComponent(props: P) {
     return (
       <VendorGuard>
-        <Component {...props} />
+        <NasaqEnterpriseLayout>
+          <Component {...props} />
+        </NasaqEnterpriseLayout>
       </VendorGuard>
     );
   };

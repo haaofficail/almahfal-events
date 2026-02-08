@@ -57,7 +57,7 @@ const PORTAL_LINKS = [
 ];
 
 interface PortalFooterProps {
-  portal: Exclude<ShellType, "none">;
+  portal: Exclude<ShellType, "none" | "nasaq-enterprise">;
 }
 
 export function PortalFooter({ portal }: PortalFooterProps) {

@@ -1,0 +1,40 @@
+{
+  "query": "SELECT id, email, role, name FROM users WHERE role = 'provider' LIMIT 5;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute SELECT id, email, role, name FROM users WHERE role = 'provider' LIMIT 5;",
+  "rows": [
+    {
+      "id": "540247",
+      "email": "royal@mahfal.sa",
+      "role": "provider",
+      "name": "قصر الأفراح الملكي"
+    },
+    {
+      "id": "540248",
+      "email": "studio@mahfal.sa",
+      "role": "provider",
+      "name": "استوديو الذكريات"
+    },
+    {
+      "id": "540249",
+      "email": "catering@mahfal.sa",
+      "role": "provider",
+      "name": "مطابخ الضيافة"
+    },
+    {
+      "id": "570199",
+      "email": "NULL",
+      "role": "provider",
+      "name": "مورد ديمو"
+    },
+    {
+      "id": "1260046",
+      "email": "saoud@example.com",
+      "role": "provider",
+      "name": "سعود العتيبي"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\temail\trole\tname\n540247\troyal@mahfal.sa\tprovider\tقصر الأفراح الملكي\n540248\tstudio@mahfal.sa\tprovider\tاستوديو الذكريات\n540249\tcatering@mahfal.sa\tprovider\tمطابخ الضيافة\n570199\tNULL\tprovider\tمورد ديمو\n1260046\tsaoud@example.com\tprovider\tسعود العتيبي\n",
+  "stderr": "",
+  "execution_time_ms": 1612
+}
