@@ -25,15 +25,10 @@ import {
 import { getLoginUrl } from "@/const";
 import { getPortalByRole, getHomePathByRole } from "@/lib/portal-utils";
 import { useIsMobile } from "@/hooks/useMobile";
+import { getNavigationGroups } from "@/shared/feature-registry";
 import {
-  LayoutDashboard,
   LogOut,
   PanelLeft,
-  Users,
-  Tag,
-  FileText,
-  FolderTree,
-  Settings,
 } from "lucide-react";
 import { CSSProperties, useEffect, useRef, useState } from "react";
 import { useLocation } from "wouter";
@@ -41,53 +36,9 @@ import { DashboardLayoutSkeleton } from './DashboardLayoutSkeleton';
 import { Button } from "./ui/button";
 import type { LucideIcon } from "lucide-react";
 
-// Types for navigation structure
-type NavigationItem = {
-  icon: LucideIcon;
-  label: string;
-  path: string;
-};
-
-type NavigationGroup = {
-  label: string;
-  items: NavigationItem[];
-};
-
-// Single source of truth for Admin navigation
-// ⚠️ أي رابط يُضاف هنا يجب أن يكون له Route فعلي في App.tsx
-const navigationGroups: NavigationGroup[] = [
-  {
-    label: "الرئيسية",
-    items: [
-      { icon: LayoutDashboard, label: "لوحة التحكم", path: "/admin/dashboard" },
-    ],
-  },
-  {
-    label: "إدارة المحتوى",
-    items: [
-      { icon: FolderTree, label: "الفئات", path: "/admin/categories" },
-    ],
-  },
-  {
-    label: "إدارة المستخدمين",
-    items: [
-      { icon: Users, label: "المستخدمين", path: "/admin/users" },
-    ],
-  },
-  {
-    label: "المالية والتقارير",
-    items: [
-      { icon: Tag, label: "الكوبونات", path: "/admin/coupons" },
-      { icon: FileText, label: "التقارير", path: "/admin/reports" },
-    ],
-  },
-  {
-    label: "النظام",
-    items: [
-      { icon: Settings, label: "إعدادات الثيم", path: "/admin/theme" },
-    ],
-  },
-];
+// Navigation is now built from Feature Registry
+// All navigation items come from shared/feature-registry.ts
+// Only features with status="ready" will appear here
 
 const SIDEBAR_WIDTH_KEY = "sidebar-width";
 const DEFAULT_WIDTH = 280;
@@ -279,16 +230,17 @@ function DashboardLayoutContent({
           </SidebarHeader>
 
           <SidebarContent className="gap-0 py-2">
-            {navigationGroups.map((group, groupIndex) => (
-              <SidebarGroup key={groupIndex} className="px-2 py-1">
+            {Object.entries(getNavigationGroups("admin")).map(([groupLabel, features]) => (
+              <SidebarGroup key={groupLabel} className="px-2 py-1">
                 {!isCollapsed && (
                   <SidebarGroupLabel className="text-xs font-semibold text-muted-foreground px-2 py-2">
-                    {group.label}
+                    {groupLabel}
                   </SidebarGroupLabel>
                 )}
                 <SidebarGroupContent>
                   <SidebarMenu>
-                    {group.items.map(item => {
+                    {features.map(feature => {
+                      const item = { icon: feature.icon, label: feature.label, path: feature.route };
                       const isActive = location === item.path;
                       return (
                         <SidebarMenuItem key={item.path}>

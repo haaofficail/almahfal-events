@@ -641,4 +641,39 @@
 - [x] console.error إذا تم النقر على رابط غير معرف ✅
 - [x] validRoutes array يحتوي على 6 routes فقط ✅
 - [x] 0 أخطاء TypeScript ✅
+- [x] حفظ checkpoint (801c5358) ✅
+
+
+## 📋 Feature Inventory Script
+- [ ] حفظ الـ script في المشروع
+- [ ] تشغيل الـ script
+- [ ] تحليل النتائج
+- [ ] إعداد تقرير شامل
+
+
+## 🎯 Feature Registry System - تنظيم نهائي بدون حذف
+- [ ] إنشاء shared/feature-registry.ts (Single Source of Truth)
+- [ ] تسجيل جميع Admin Features بحالاتها (Ready/Draft)
+- [ ] تسجيل جميع Vendor Features بحالاتها (Ready/Draft)
+- [ ] تفعيل 4 features فقط كـ Ready (users, vendors, services, bookings)
+- [ ] ربط DashboardLayout بـ Feature Registry
+- [ ] ربط NasaqEnterpriseLayout بـ Feature Registry (إن وجد)
+- [ ] ربط App.tsx Routes بـ Feature Registry
+- [ ] إضافة Guards لحماية Draft routes
+- [ ] إضافة Dev/Build Guard
+- [ ] اختبار شامل (0 أخطاء 404، 0 روابط وهمية)
+- [ ] طباعة جدول Features النهائي
 - [ ] حفظ checkpoint
+
+
+## 🎯 Feature Registry System (Single Source of Truth)
+- [x] إنشاء Feature Registry (shared/feature-registry.ts)
+- [x] تسجيل 50 feature (18 admin + 32 vendor)
+- [x] تطبيق حالات Ready/Draft (12 ready, 38 draft)
+- [x] ربط Navigation بـ Feature Registry (DashboardLayout)
+- [x] إنشاء Feature Guards (feature-guard.tsx)
+- [x] إنشاء print-features.cjs tool
+- [x] إنشاء FEATURE_REGISTRY_REPORT.md
+- [ ] ربط Routing بـ Feature Registry (App.tsx)
+- [ ] اختبار شامل (Navigation + Guards + Routing)
+- [ ] حفظ checkpoint نهائي
