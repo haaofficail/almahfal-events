@@ -259,3 +259,11 @@
 - [x] اختبار التغيير على /souq/services ✅
 - [x] اختبار التغيير على /marketplace/services ✅
 - [ ] حفظ checkpoint
+
+
+## 🔴 إصلاح عدم تطبيق تصغير الشعار على الموقع المنشور
+- [ ] فحص getnasaq.com/souq/services لتحديد المشكلة
+- [ ] التحقق من أي Header مخصص يتجاوز PortalHeader
+- [ ] إصلاح المشكلة
+- [ ] اختبار الحل على الموقع المنشور
+- [ ] حفظ checkpoint
