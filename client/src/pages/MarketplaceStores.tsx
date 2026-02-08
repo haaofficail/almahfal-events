@@ -23,6 +23,7 @@ import {
   Navigation,
   AlertCircle,
   MessageCircle,
+  ShoppingBag,
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { FacilityBadges } from "@/components/FacilityBadges";
@@ -32,7 +33,7 @@ import { PaymentMethodIcons } from "@/components/PaymentMethodIcons";
 export default function MarketplaceStores() {
   const { toast } = useToast();
   const { data: authData } = trpc.auth.me.useQuery();
-  const user = authData?.user;
+  const user = authData;
   const [search, setSearch] = useState("");
   const [categoryId, setCategoryId] = useState<number | undefined>();
   const [city, setCity] = useState<string | undefined>();
@@ -188,8 +189,8 @@ export default function MarketplaceStores() {
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">الكل</SelectItem>
-                {cities?.map((cityName) => (
-                  <SelectItem key={cityName} value={cityName}>
+                {cities?.filter(Boolean).map((cityName) => (
+                  <SelectItem key={cityName} value={cityName as string}>
                     {cityName}
                   </SelectItem>
                 ))}
@@ -300,7 +301,7 @@ export default function MarketplaceStores() {
                       </div>
 
                       {/* مغلق مؤقتاً */}
-                      {facility.isTemporarilyClosed && (
+                      {facility?.isTemporarilyClosed && (
                         <div className="absolute inset-0 bg-black/60 flex items-center justify-center">
                           <div className="text-center text-white px-4">
                             <AlertCircle className="w-8 h-8 mx-auto mb-2" />
@@ -351,13 +352,15 @@ export default function MarketplaceStores() {
                     {/* Payment Icons - صغيرة */}
                     <div className="mb-3">
                       <PaymentMethodIcons
-                        supportsMada={facility.supportsMada ?? true}
-                        supportsVisa={facility.supportsVisa ?? true}
-                        supportsMastercard={facility.supportsMastercard ?? true}
-                        supportsApplePay={facility.supportsApplePay ?? true}
-                        supportsTabby={facility.supportsTabby ?? false}
-                        supportsTamara={facility.supportsTamara ?? false}
-                        size="xs"
+                        supportedMethods={{
+                          mada: facility?.supportsMada ?? true,
+                          visa: facility?.supportsVisa ?? true,
+                          mastercard: facility?.supportsMastercard ?? true,
+                          applePay: facility?.supportsApplePay ?? true,
+                          tabby: facility?.supportsTabby ?? false,
+                          tamara: facility?.supportsTamara ?? false,
+                        }}
+                        size="sm"
                       />
                     </div>
 
@@ -367,7 +370,7 @@ export default function MarketplaceStores() {
                         <Button 
                           size="sm" 
                           className="w-full"
-                          disabled={facility.isTemporarilyClosed}
+                          disabled={!!facility?.isTemporarilyClosed}
                         >
                           عرض التفاصيل
                         </Button>
@@ -377,7 +380,7 @@ export default function MarketplaceStores() {
                         size="sm"
                         variant="outline"
                         onClick={(e) => handleInquiryClick(facility.id, e)}
-                        disabled={facility.isTemporarilyClosed}
+                        disabled={!!facility?.isTemporarilyClosed}
                         className="gap-1"
                       >
                         <MessageCircle className="w-4 h-4" />

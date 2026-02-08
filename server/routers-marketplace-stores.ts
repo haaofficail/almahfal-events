@@ -85,6 +85,13 @@ export const marketplaceStoresRouter = router({
           categoryId: facilities.categoryId,
           categoryName: categories.name,
           ownerName: users.name,
+          isTemporarilyClosed: facilities.isTemporarilyClosed,
+          supportsMada: facilities.supportsMada,
+          supportsVisa: facilities.supportsVisa,
+          supportsMastercard: facilities.supportsMastercard,
+          supportsApplePay: facilities.supportsApplePay,
+          supportsTabby: facilities.supportsTabby,
+          supportsTamara: facilities.supportsTamara,
         })
         .from(facilities)
         .leftJoin(categories, eq(facilities.categoryId, categories.id))

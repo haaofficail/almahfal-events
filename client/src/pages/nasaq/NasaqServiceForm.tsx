@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useParams, useRouter } from "wouter";
+import { useParams, useLocation } from "wouter";
 import { trpc } from "@/lib/trpc";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -15,7 +15,7 @@ import { Separator } from "@/components/ui/separator";
 
 export default function NasaqServiceForm() {
   const params = useParams();
-  const [, setLocation] = useRouter();
+  const [, setLocation] = useLocation();
   const { toast } = useToast();
   const isEdit = !!params.id;
   

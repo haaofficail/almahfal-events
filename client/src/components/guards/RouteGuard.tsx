@@ -1,14 +1,20 @@
 /**
  * ═══════════════════════════════════════════════════════════════════════════════
- * نظام حماية البوابات الجذري
- * Route Guard System - Prevents unauthorized access to portals
+ * نظام حماية البوابات المستقلة - Route Guard System
  * ═══════════════════════════════════════════════════════════════════════════════
  * 
- * هذا المكون يمنع أي مستخدم من الدخول لبوابة ليست له:
- * - بوابة الأدمن: فقط للمستخدمين بدور admin
- * - بوابة المورد (نسق): فقط للمستخدمين بدور provider
- * - بوابة العميل (محفل): للمستخدمين بدور user أو غير مسجلين
+ * كل بوابة مستقلة تماماً:
+ * - نسق (nasaq): /nasaq/* + /vendor/* → login: /nasaq/auth/login
+ * - سوق (souq): /souq/* + /marketplace/* → login: /souq/auth/login
+ * - محفل (mahfal): /mahfal/* + /* → login: /mahfal/auth/login
+ * - الإدارة (admin): /admin/* → login: /admin/login
  * 
+ * القواعد:
+ * 1. ممنوع redirect أثناء loading
+ * 2. صفحات Public → لا تحتاج تسجيل دخول أبداً
+ * 3. صفحات Private → تحتاج تسجيل دخول مع ?next=
+ * 4. كل بوابة تحول لصفحة login الخاصة بها فقط
+ * 5. logging إلزامي قبل أي redirect
  * ═══════════════════════════════════════════════════════════════════════════════
  */
 
@@ -16,88 +22,114 @@ import { ReactNode } from "react";
 import { Redirect, useLocation } from "wouter";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { Loader2, ShieldAlert, AlertTriangle } from "lucide-react";
+import { detectPortal, getPortalConfig, isPublicRoute } from "../../../../shared/portal-config";
+import type { PortalId } from "../../../../shared/portal-config";
 
-// أنواع البوابات
-type PortalType = "admin" | "vendor" | "client" | "public";
+// أنواع البوابات المدعومة في Guard
+type GuardPortal = "admin" | "vendor" | "client" | "public";
 
-// خريطة الأدوار المسموح بها لكل بوابة
-const PORTAL_ROLES: Record<PortalType, string[]> = {
+// ربط Guard Portal بـ Portal Config
+const GUARD_TO_PORTAL: Record<GuardPortal, PortalId> = {
+  admin: 'admin',
+  vendor: 'nasaq',
+  client: 'mahfal',
+  public: 'mahfal',
+};
+
+// الأدوار المسموح بها لكل بوابة
+const PORTAL_ROLES: Record<GuardPortal, string[]> = {
   admin: ["admin"],
   vendor: ["provider"],
-  client: ["user", "provider", "admin"], // العميل يمكنه أن يكون أي دور مسجل
-  public: [], // عام للجميع
+  client: ["user", "provider", "admin"],
+  public: [],
 };
 
-// صفحات تسجيل الدخول لكل بوابة
-const LOGIN_PAGES: Record<PortalType, string> = {
-  admin: "/admin/login",
-  vendor: "/vendor/login",
-  client: "/auth/login",
-  public: "/auth/login",
-};
-
-// الصفحات الرئيسية لكل دور
+// الصفحات الرئيسية لكل دور (عند وصول غير مصرح)
 const ROLE_HOME_PAGES: Record<string, string> = {
   admin: "/admin/dashboard",
-  provider: "/vendor",
-  user: "/dashboard",
+  provider: "/nasaq/dashboard",
+  user: "/mahfal/dashboard",
 };
 
 interface RouteGuardProps {
   children: ReactNode;
-  portal: PortalType;
+  portal: GuardPortal;
   requireAuth?: boolean;
 }
 
 /**
- * مكون حماية المسارات
- * يتحقق من صلاحية المستخدم للوصول للبوابة المطلوبة
+ * مكون حماية المسارات - يستخدم portal-config المركزي
  */
 export function RouteGuard({ children, portal, requireAuth = true }: RouteGuardProps) {
   const { user, loading } = useAuth();
   const [location] = useLocation();
 
-  // Logging للتشخيص
-  console.log('[RouteGuard]', {
-    path: location,
-    portal,
-    requireAuth,
-    authenticated: !!user,
-    userRole: user?.role,
-    loading
-  });
+  // الحصول على config البوابة من النظام المركزي
+  const portalId = GUARD_TO_PORTAL[portal];
+  const portalConfig = getPortalConfig(portalId);
 
-  // حالة التحميل
+  // === القاعدة 1: ممنوع redirect أثناء loading ===
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 to-slate-100">
         <div className="text-center">
-          <Loader2 className="h-12 w-12 animate-spin mx-auto mb-4 text-[var(--nasaq-primary)]" />
+          <Loader2 className="h-12 w-12 animate-spin mx-auto mb-4 text-primary" />
           <p className="text-slate-600 font-medium">جاري التحقق من الصلاحيات...</p>
         </div>
       </div>
     );
   }
 
-  // البوابات العامة لا تحتاج تحقق
-  if (portal === "public") {
+  // === القاعدة 2: صفحات Public → لا تحتاج تسجيل دخول أبداً ===
+  if (portal === "public" || !requireAuth) {
     return <>{children}</>;
   }
 
-  // إذا كانت البوابة تتطلب تسجيل دخول والمستخدم غير مسجل
-  if (requireAuth && !user) {
-    const loginUrl = `${LOGIN_PAGES[portal]}?next=${encodeURIComponent(location)}`;
-    console.log('[RouteGuard] Redirecting to login:', loginUrl);
+  // تحقق إضافي: إذا كان المسار عام حسب portal-config → لا تحويل
+  if (isPublicRoute(location)) {
+    console.log('[RouteGuard] Public route detected, no redirect:', location);
+    return <>{children}</>;
+  }
+
+  // === القاعدة 3: صفحات Private → تحتاج تسجيل دخول ===
+  if (!user) {
+    // القاعدة 4: كل بوابة تحول لصفحة login الخاصة بها فقط
+    const loginUrl = `${portalConfig.loginRoute}?next=${encodeURIComponent(location)}`;
+    
+    // القاعدة 5: logging إلزامي قبل أي redirect
+    console.log('[RouteGuard] REDIRECT', JSON.stringify({
+      portal: portalConfig.nameAr,
+      portalId,
+      currentPath: location,
+      authStatus: 'unauthenticated',
+      redirectReason: 'User not authenticated, private route requires login',
+      redirectTarget: loginUrl,
+      timestamp: new Date().toISOString(),
+    }));
+    
+    // منع redirect loop
+    if (location === portalConfig.loginRoute || location.startsWith(portalConfig.loginRoute)) {
+      console.error('[RouteGuard] LOOP PREVENTED: Already on login page');
+      return <>{children}</>;
+    }
+    
     return <Redirect to={loginUrl} />;
   }
 
-  // التحقق من الدور
+  // === التحقق من الدور ===
   const allowedRoles = PORTAL_ROLES[portal];
   const userRole = user?.role || "user";
 
-  // إذا كان المستخدم مسجل ولكن دوره غير مسموح في هذه البوابة
-  if (user && allowedRoles.length > 0 && !allowedRoles.includes(userRole)) {
-    console.log('[RouteGuard] Unauthorized access:', { userRole, attemptedPortal: portal });
+  if (allowedRoles.length > 0 && !allowedRoles.includes(userRole)) {
+    console.log('[RouteGuard] UNAUTHORIZED', JSON.stringify({
+      portal: portalConfig.nameAr,
+      portalId,
+      currentPath: location,
+      userRole,
+      allowedRoles,
+      redirectReason: 'User role not allowed in this portal',
+      timestamp: new Date().toISOString(),
+    }));
     return <UnauthorizedAccess userRole={userRole} attemptedPortal={portal} />;
   }
 
@@ -106,21 +138,14 @@ export function RouteGuard({ children, portal, requireAuth = true }: RouteGuardP
 
 /**
  * صفحة الوصول غير المصرح به
- * تظهر عندما يحاول مستخدم الدخول لبوابة ليست له
  */
-function UnauthorizedAccess({ 
-  userRole, 
-  attemptedPortal 
-}: { 
-  userRole: string; 
-  attemptedPortal: PortalType;
-}) {
+function UnauthorizedAccess({ userRole, attemptedPortal }: { userRole: string; attemptedPortal: GuardPortal }) {
   const homePage = ROLE_HOME_PAGES[userRole] || "/";
   
-  const portalNames: Record<PortalType, string> = {
+  const portalNames: Record<GuardPortal, string> = {
     admin: "لوحة الإدارة",
     vendor: "لوحة المورد (نسق)",
-    client: "لوحة العميل",
+    client: "لوحة العميل (محفل)",
     public: "الصفحة العامة",
   };
 
@@ -136,11 +161,7 @@ function UnauthorizedAccess({
         <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-red-100 flex items-center justify-center">
           <ShieldAlert className="w-10 h-10 text-red-600" />
         </div>
-        
-        <h1 className="text-2xl font-bold text-slate-800 mb-3">
-          وصول غير مصرح به
-        </h1>
-        
+        <h1 className="text-2xl font-bold text-slate-800 mb-3">وصول غير مصرح به</h1>
         <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 mb-6">
           <div className="flex items-center justify-center gap-2 text-amber-700 mb-2">
             <AlertTriangle className="w-5 h-5" />
@@ -150,24 +171,12 @@ function UnauthorizedAccess({
             أنت مسجل كـ <strong>{roleNames[userRole] || userRole}</strong> ولا يمكنك الوصول إلى <strong>{portalNames[attemptedPortal]}</strong>
           </p>
         </div>
-        
-        <p className="text-slate-600 mb-6">
-          كل بوابة مخصصة لنوع معين من المستخدمين. يرجى التوجه للبوابة الصحيحة.
-        </p>
-        
         <div className="space-y-3">
-          <a 
-            href={homePage}
-            className="block w-full py-3 px-6 bg-gradient-to-l from-violet-600 to-indigo-600 text-white rounded-xl font-medium hover:shadow-lg transition-all"
-          >
-            الذهاب للصفحة الرئيسية
+          <a href={homePage} className="block w-full py-3 px-6 bg-gradient-to-l from-violet-600 to-indigo-600 text-white rounded-xl font-medium hover:shadow-lg transition-all">
+            الذهاب لصفحتي الرئيسية
           </a>
-          
-          <a 
-            href="/"
-            className="block w-full py-3 px-6 bg-slate-100 text-slate-700 rounded-xl font-medium hover:bg-slate-200 transition-all"
-          >
-            العودة للرئيسية
+          <a href="/portal" className="block w-full py-3 px-6 bg-slate-100 text-slate-700 rounded-xl font-medium hover:bg-slate-200 transition-all">
+            اختيار بوابة أخرى
           </a>
         </div>
       </div>
@@ -175,30 +184,18 @@ function UnauthorizedAccess({
   );
 }
 
-/**
- * مكون حماية بوابة الأدمن
- */
 export function AdminGuard({ children }: { children: ReactNode }) {
   return <RouteGuard portal="admin">{children}</RouteGuard>;
 }
 
-/**
- * مكون حماية بوابة المورد (نسق)
- */
 export function VendorGuard({ children }: { children: ReactNode }) {
   return <RouteGuard portal="vendor">{children}</RouteGuard>;
 }
 
-/**
- * مكون حماية بوابة العميل
- */
 export function ClientGuard({ children }: { children: ReactNode }) {
   return <RouteGuard portal="client">{children}</RouteGuard>;
 }
 
-/**
- * مكون للصفحات العامة (لا تحتاج تسجيل دخول)
- */
 export function PublicGuard({ children }: { children: ReactNode }) {
   return <RouteGuard portal="public" requireAuth={false}>{children}</RouteGuard>;
 }

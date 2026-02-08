@@ -1,4 +1,4 @@
-import { useParams, useRouter } from "wouter";
+import { useParams, useLocation } from "wouter";
 import { trpc } from "@/lib/trpc";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -10,8 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 
 export default function NasaqBookingDetails() {
   const params = useParams();
-  const routerResult = useRouter();
-  const setLocation = routerResult[1];
+  const [, setLocation] = useLocation();
   const { toast } = useToast();
   const bookingId = parseInt(params.id!);
 
@@ -65,7 +64,7 @@ export default function NasaqBookingDetails() {
 
   const handleStatusChange = (newStatus: string) => {
     if (newStatus === booking.status) return;
-    updateStatusMutation.mutate({ id: bookingId, status: newStatus as any });
+    updateStatusMutation.mutate({ bookingId: bookingId, status: newStatus as any });
   };
 
   const startDate = new Date(Number(booking.startDate));
@@ -92,11 +91,11 @@ export default function NasaqBookingDetails() {
             <Card>
               <CardHeader><CardTitle>معلومات الخدمة</CardTitle></CardHeader>
               <CardContent>
-                <h3 className="text-xl font-bold mb-2">{booking.service.title}</h3>
+                <h3 className="text-xl font-bold mb-2">{booking.service?.title}</h3>
                 <p className="text-gray-600 mb-2">{booking.service?.description ?? ''}</p>
                 <div className="flex items-center gap-2 text-gray-600">
                   <MapPin className="h-4 w-4" />
-                  {booking.service.city} - {booking.service.location}
+                  {booking.service?.city} - {booking.service?.location}
                 </div>
               </CardContent>
             </Card>
