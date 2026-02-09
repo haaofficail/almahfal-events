@@ -1,22 +1,50 @@
 /**
  * Theme Provider - مزود الثيمات المركزي
  * يدير الثيمات المختلفة للبوابات الأربع
+ * 
+ * ملاحظة: بوابة الأدمن تعتمد بالكامل على [data-portal="admin"] في index.css
+ * لا تطبيق يدوي للـ CSS variables لتجنب التعارض
  */
 
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { ThemeConfig, ThemeContextValue, PortalType } from './types';
 import { mahfalTheme, marketplaceTheme } from './mahfal-theme';
 import { nasaqTheme } from './nasaq-theme';
-import { adminThemeConfig } from './admin-theme-config';
 import { neutralTheme } from './neutral-theme';
 
 const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
+
+// Admin theme: يعتمد بالكامل على index.css [data-portal="admin"]
+const adminTheme: ThemeConfig = {
+  name: 'admin',
+  colors: {
+    // هذه القيم للتوافق فقط - القيم الفعلية من index.css
+    primary: 'oklch(0.63 0.12 165)',
+    primaryForeground: 'oklch(0.98 0.005 0)',
+    secondary: 'oklch(0.96 0.008 60)',
+    secondaryForeground: 'oklch(0.30 0.06 350)',
+    accent: 'oklch(0.72 0.10 80)',
+    accentForeground: 'oklch(0.20 0.06 80)',
+    background: 'oklch(1 0 0)',
+    foreground: 'oklch(0.15 0.02 280)',
+    card: 'oklch(1 0 0)',
+    cardForeground: 'oklch(0.15 0.02 280)',
+    muted: 'oklch(0.96 0.004 60)',
+    mutedForeground: 'oklch(0.50 0.01 280)',
+    border: 'oklch(0.91 0.006 60)',
+    input: 'oklch(0.91 0.006 60)',
+    ring: 'oklch(0.63 0.12 165)',
+    destructive: 'oklch(0.55 0.22 27)',
+    destructiveForeground: 'oklch(0.98 0 0)',
+  },
+  radius: '10px',
+};
 
 const themes: Record<PortalType, ThemeConfig> = {
   client: mahfalTheme,
   marketplace: marketplaceTheme,
   nasaq: nasaqTheme,
-  admin: adminThemeConfig,
+  admin: adminTheme,
   neutral: neutralTheme,
 };
 
@@ -32,6 +60,20 @@ export function PortalThemeProvider({ children, defaultPortal = 'neutral' }: The
   // Apply theme colors to CSS variables
   useEffect(() => {
     const root = document.documentElement;
+    
+    // Add data-portal attribute to <html> for CSS selector [data-portal="..."]
+    root.setAttribute('data-portal', currentPortal);
+    
+    // Add portal class to body
+    document.body.className = `portal-${currentPortal}`;
+
+    // للأدمن: نعتمد بالكامل على [data-portal="admin"] في index.css
+    // لا نطبق CSS variables يدوياً لتجنب التعارض
+    if (currentPortal === 'admin') {
+      return;
+    }
+
+    // للبوابات الأخرى: نطبق الثيم يدوياً
     const colors = theme.colors;
 
     // Apply all theme colors as CSS variables
@@ -63,12 +105,6 @@ export function PortalThemeProvider({ children, defaultPortal = 'neutral' }: The
 
     // Radius
     if (theme.radius) root.style.setProperty('--radius', theme.radius);
-
-    // Add portal class to body
-    document.body.className = `portal-${currentPortal}`;
-    
-    // Add data-portal attribute to <html> for CSS selector [data-portal="..."]
-    root.setAttribute('data-portal', currentPortal);
   }, [theme, currentPortal]);
 
   const value: ThemeContextValue = {

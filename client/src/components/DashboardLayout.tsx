@@ -1,9 +1,9 @@
 /**
  * ═══════════════════════════════════════════════════════════════════════════════
- * DashboardLayout — السايدبار المؤسسي لبوابة الأدمن
+ * DashboardLayout — السايدبار المؤسسي الحديث لبوابة الأدمن
  * 
- * يقرأ من feature-registry.ts (المصدر الوحيد للحقيقة)
- * يعرض جميع الأقسام مع badges حالة (جاهز / قريباً / تحت الإعداد)
+ * التصميم: Glassmorphism + Modern Animations + AdminMint Theme
+ * المرجعية: index.css [data-portal="admin"] فقط
  * ═══════════════════════════════════════════════════════════════════════════════
  */
 
@@ -32,7 +32,7 @@ import {
   SidebarGroupContent,
 } from "@/components/ui/sidebar";
 import { getLoginUrl } from "@/const";
-import { getPortalByRole, getHomePathByRole } from "@/lib/portal-utils";
+import { getHomePathByRole } from "@/lib/portal-utils";
 import { useIsMobile } from "@/hooks/useMobile";
 import {
   getSortedNavigationGroups,
@@ -50,14 +50,13 @@ import { DashboardLayoutSkeleton } from './DashboardLayoutSkeleton';
 import { Button } from "./ui/button";
 import { PageStatusBanner } from "@/components/PageStatusBanner";
 import { useToast } from "@/hooks/use-toast";
-import type { LucideIcon } from "lucide-react";
 
 const SIDEBAR_WIDTH_KEY = "sidebar-width";
 const DEFAULT_WIDTH = 280;
 const MIN_WIDTH = 200;
 const MAX_WIDTH = 480;
 
-// ═══ Status Badge for Admin Sidebar ═══
+// ═══ Status Badge with Modern Styling ═══
 function AdminStatusBadge({ status }: { status: FeatureStatus }) {
   if (status === "ready") return null;
   
@@ -66,11 +65,14 @@ function AdminStatusBadge({ status }: { status: FeatureStatus }) {
   
   return (
     <span
-      className={`inline-flex items-center px-1.5 py-0.5 rounded-full text-[9px] font-medium leading-none whitespace-nowrap shrink-0 ${
+      className={`inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-medium leading-none whitespace-nowrap shrink-0 transition-all ${
         isStub
-          ? "bg-slate-100 text-slate-400"
-          : "bg-amber-50 text-amber-500"
+          ? "bg-slate-100/80 text-slate-500 border border-slate-200/50"
+          : "bg-amber-50/80 text-amber-600 border border-amber-200/50"
       }`}
+      style={{
+        boxShadow: isStub ? 'none' : '0 1px 2px oklch(0.70 0.14 70 / 0.1)'
+      }}
     >
       {label}
     </span>
@@ -87,12 +89,15 @@ export default function DashboardLayout({
     return saved ? parseInt(saved, 10) : DEFAULT_WIDTH;
   });
   const { loading, user } = useAuth();
+  
   useEffect(() => {
     localStorage.setItem(SIDEBAR_WIDTH_KEY, sidebarWidth.toString());
   }, [sidebarWidth]);
+  
   if (loading) {
     return <DashboardLayoutSkeleton />
   }
+  
   // تحويل المستخدم للبوابة الصحيحة حسب role
   if (user && user.role) {
     const correctPath = getHomePathByRole(user.role as 'user' | 'provider' | 'admin');
@@ -120,7 +125,7 @@ export default function DashboardLayout({
       return (
         <div className="flex items-center justify-center min-h-screen">
           <div className="flex flex-col items-center gap-4">
-            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2" style={{ borderColor: 'var(--color-primary)' }}></div>
             <p className="text-sm text-muted-foreground">جاري التوجيه لصفحة تسجيل الدخول...</p>
           </div>
         </div>
@@ -151,7 +156,7 @@ export default function DashboardLayout({
               window.location.href = getLoginUrl(loginPortal);
             }}
             size="lg"
-            className="w-full shadow-lg hover:shadow-xl transition-all"
+            className="w-full admin-btn-primary"
           >
             تسجيل الدخول
           </Button>
@@ -257,19 +262,28 @@ function DashboardLayoutContent({
           collapsible="icon"
           disableTransition={isResizing}
           side="right"
+          className="admin-sidebar-glass border-l-0"
         >
-          <SidebarHeader className="h-16 justify-center border-b">
-            <div className="flex items-center gap-3 px-2 transition-all w-full">
+          {/* Modern Header with Gradient */}
+          <SidebarHeader 
+            className="h-16 justify-center border-b-0 relative overflow-hidden"
+            style={{
+              background: 'linear-gradient(135deg, var(--admin-primary) 0%, var(--admin-primary-dark) 100%)',
+              boxShadow: 'var(--admin-shadow-sm)'
+            }}
+          >
+            <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent"></div>
+            <div className="flex items-center gap-3 px-2 transition-all w-full relative z-10">
               <button
                 onClick={toggleSidebar}
-                className="h-8 w-8 flex items-center justify-center hover:bg-accent rounded-lg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ring shrink-0"
+                className="h-8 w-8 flex items-center justify-center hover:bg-white/20 rounded-lg transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50 shrink-0"
                 aria-label="Toggle navigation"
               >
-                <PanelLeft className="h-4 w-4 text-muted-foreground" />
+                <PanelLeft className="h-4 w-4 text-white" />
               </button>
               {!isCollapsed ? (
                 <div className="flex items-center gap-2 min-w-0">
-                  <span className="font-bold text-lg tracking-tight truncate" style={{ color: 'var(--color-primary)' }}>
+                  <span className="font-bold text-lg tracking-tight truncate text-white drop-shadow-sm">
                     لوحة التحكم
                   </span>
                 </div>
@@ -277,11 +291,11 @@ function DashboardLayoutContent({
             </div>
           </SidebarHeader>
 
-          <SidebarContent className="gap-0 py-2">
+          <SidebarContent className="gap-0 py-3">
             {navigationGroups.map(([groupLabel, features]) => (
               <SidebarGroup key={groupLabel} className="px-2 py-1">
                 {!isCollapsed && (
-                  <SidebarGroupLabel className="text-xs font-semibold text-muted-foreground px-2 py-2">
+                  <SidebarGroupLabel className="text-xs font-semibold px-3 py-2" style={{ color: 'var(--admin-primary-dark)' }}>
                     {groupLabel}
                   </SidebarGroupLabel>
                 )}
@@ -295,12 +309,19 @@ function DashboardLayoutContent({
                             isActive={isActive}
                             onClick={() => handleNavClick(feature)}
                             tooltip={feature.label}
-                            className={`${isMobile ? 'h-11' : 'h-9'} transition-all font-normal ${
+                            className={`admin-nav-item ${isMobile ? 'h-11' : 'h-9'} transition-all font-normal rounded-lg mx-1 ${
                               feature.status === "stub" ? "opacity-50" : ""
                             }`}
+                            data-active={isActive}
+                            style={{
+                              backgroundColor: isActive ? 'oklch(0.63 0.12 165 / 0.12)' : undefined,
+                              color: isActive ? 'var(--admin-primary-dark)' : undefined,
+                              fontWeight: isActive ? 500 : 400,
+                            }}
                           >
                             <feature.icon
-                              className={`h-4 w-4 shrink-0 ${isActive ? "text-primary" : ""}`}
+                              className={`h-4 w-4 shrink-0 transition-colors ${isActive ? "" : ""}`}
+                              style={{ color: isActive ? 'var(--admin-primary)' : undefined }}
                             />
                             <span className="flex-1 truncate min-w-0">{feature.label}</span>
                             <AdminStatusBadge status={feature.status} />
@@ -314,12 +335,20 @@ function DashboardLayoutContent({
             ))}
           </SidebarContent>
 
-          <SidebarFooter className="p-3 border-t">
+          {/* Modern Footer with Glassmorphism */}
+          <SidebarFooter className="p-3 border-t-0 relative" style={{ 
+            borderTop: '1px solid oklch(0.63 0.12 165 / 0.15)',
+            background: 'linear-gradient(180deg, transparent 0%, oklch(0.99 0.005 165 / 0.5) 100%)'
+          }}>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <button className="flex items-center gap-3 rounded-lg px-1 py-1 hover:bg-accent/50 transition-colors w-full text-left group-data-[collapsible=icon]:justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-                  <Avatar className="h-9 w-9 border shrink-0">
-                    <AvatarFallback className="text-xs font-medium bg-gradient-to-br from-purple-500 to-pink-500 text-white">
+                <button className="flex items-center gap-3 rounded-xl px-2 py-2 hover:bg-white/60 transition-all w-full text-right group-data-[collapsible=icon]:justify-center focus:outline-none admin-focus-ring backdrop-blur-sm" style={{
+                  boxShadow: '0 1px 3px oklch(0.63 0.12 165 / 0.08)'
+                }}>
+                  <Avatar className="h-9 w-9 border-2 shrink-0 ring-2 ring-white/50" style={{ borderColor: 'var(--admin-primary-light)' }}>
+                    <AvatarFallback className="text-xs font-medium text-white" style={{
+                      background: 'linear-gradient(135deg, var(--admin-primary), var(--admin-primary-dark))'
+                    }}>
                       {user?.name?.charAt(0).toUpperCase()}
                     </AvatarFallback>
                   </Avatar>
@@ -345,13 +374,28 @@ function DashboardLayoutContent({
             </DropdownMenu>
           </SidebarFooter>
         </Sidebar>
+        
+        {/* Resize Handle with Glow Effect */}
         <div
-          className={`absolute top-0 right-0 w-1 h-full cursor-col-resize hover:bg-primary/20 transition-colors ${isCollapsed ? "hidden" : ""}`}
+          className={`absolute top-0 right-0 w-1 h-full cursor-col-resize transition-all ${isCollapsed ? "hidden" : ""}`}
           onMouseDown={() => {
             if (isCollapsed) return;
             setIsResizing(true);
           }}
-          style={{ zIndex: 50 }}
+          style={{ 
+            zIndex: 50,
+            background: 'transparent',
+          }}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.background = 'var(--admin-primary-light)';
+            e.currentTarget.style.boxShadow = '0 0 8px var(--admin-primary)';
+          }}
+          onMouseLeave={(e) => {
+            if (!isResizing) {
+              e.currentTarget.style.background = 'transparent';
+              e.currentTarget.style.boxShadow = 'none';
+            }
+          }}
         />
       </div>
 
@@ -366,7 +410,7 @@ function DashboardLayoutContent({
             </div>
           </div>
         )}
-        <main className="flex-1 overflow-auto bg-white">
+        <main className="flex-1 overflow-auto" style={{ background: 'var(--portal-bg-warm)' }}>
           <PageStatusBanner enableAutoScan={true} />
           <div className="p-6">
             {children}
