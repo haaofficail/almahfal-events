@@ -1580,3 +1580,60 @@
 - [ ] اختبار على شاشات مختلفة الأحجام (mobile, tablet, desktop)
 - [ ] التأكد من عدم تأثير الإصلاح على باقي البوابات (سوق، محفل، أدمن)
 - [ ] حفظ checkpoint
+
+
+---
+
+## 🔍 مراجعة AdminLayout و DashboardLayout - فحص مشكلة scroll
+
+**التاريخ:** 2026-02-09
+**الأولوية:** متوسطة
+**السبب:** التأكد من عدم وجود نفس مشكلة السايدبار في باقي Layouts
+
+### المطلوب:
+- [x] فحص AdminLayout.tsx - البحث عن السايدبار وفحص overflow ✅
+- [x] فحص DashboardLayout.tsx - البحث عن السايدبار وفحص overflow ✅
+- [x] إصلاح أي مشاكل scroll مكتشفة ✅ (لا توجد مشاكل)
+- [x] حفظ checkpoint إذا تم العثور على مشاكل ✅ (غير مطلوب)
+
+### النتيجة:
+✅ **AdminLayout** - آمن (يستخدم DashboardLayout)
+✅ **DashboardLayout** - آمن (يستخدم shadcn/ui Sidebar مع overflow-auto مدمج)
+✅ **جميع Layouts الآن تدعم scroll بشكل صحيح!**
+
+
+---
+
+## 🐛 Bug Report - رسائل التنبيه (Toast) لا تظهر للعناصر "قريباً"
+
+**التاريخ:** 2026-02-09
+**الأولوية:** متوسطة
+**المشكلة:** عند النقر على عناصر القائمة المصنفة كـ "قريباً" أو "تحت الإعداد"، لا تظهر رسالة تنبيه للمستخدم
+
+### المطلوب:
+- [ ] فحص NasaqEnterpriseLayout - التحقق من handleClick و toast
+- [ ] فحص DashboardLayout - التحقق من handleNavClick و toast
+- [ ] تحديد السبب الجذري لعدم ظهور Toast
+- [ ] إصلاح المشكلة في جميع Layouts
+- [ ] اختبار Toast على عناصر "قريباً" و "تحت الإعداد"
+- [ ] حفظ checkpoint
+
+
+---
+
+## 🎯 إنشاء شريط تنبيه ذكي (PageStatusBanner)
+
+**التاريخ:** 2026-02-09
+**الأولوية:** عالية جداً
+**الهدف:** إنشاء شريط تنبيه يظهر في أعلى كل صفحة ويوضح النقص والعيوب تلقائياً
+
+### المطلوب:
+- [x] إنشاء PageStatusBanner component ✅
+- [x] إنشاء Page Diagnostics System (نظام تشخيص تلقائي) ✅
+- [x] ربط PageStatusBanner بـ feature-registry.ts ✅
+- [x] إضافة PageStatusBanner لجميع صفحات Vendor ✅
+- [x] إضافة PageStatusBanner لجميع صفحات Admin ✅
+- [ ] إضافة PageStatusBanner لجميع صفحات Souq
+- [ ] إضافة PageStatusBanner لجميع صفحات Mahfal
+- [ ] اختبار على جميع الصفحات
+- [ ] حفظ checkpoint

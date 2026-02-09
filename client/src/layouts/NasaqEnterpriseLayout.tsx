@@ -30,6 +30,7 @@ import {
   type FeatureStatus,
 } from "@/shared/feature-registry";
 import { useToast } from "@/hooks/use-toast";
+import { PageStatusBanner } from "@/components/PageStatusBanner";
 
 interface NasaqEnterpriseLayoutProps {
   children: ReactNode;
@@ -309,6 +310,7 @@ export default function NasaqEnterpriseLayout({ children }: NasaqEnterpriseLayou
 
         {/* Page Content */}
         <main className="pt-16 min-h-screen bg-white">
+          <PageStatusBanner enableAutoScan={true} />
           {children}
         </main>
       </div>

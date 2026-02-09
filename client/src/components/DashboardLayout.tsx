@@ -48,6 +48,7 @@ import { CSSProperties, useEffect, useRef, useState } from "react";
 import { useLocation } from "wouter";
 import { DashboardLayoutSkeleton } from './DashboardLayoutSkeleton';
 import { Button } from "./ui/button";
+import { PageStatusBanner } from "@/components/PageStatusBanner";
 import { useToast } from "@/hooks/use-toast";
 import type { LucideIcon } from "lucide-react";
 
@@ -359,6 +360,7 @@ function DashboardLayoutContent({
           </div>
         )}
         <main className="flex-1 overflow-auto">
+          <PageStatusBanner enableAutoScan={true} />
           {children}
         </main>
       </SidebarInset>
