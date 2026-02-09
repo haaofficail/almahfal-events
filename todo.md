@@ -1951,3 +1951,55 @@
 - ✅ لا ألوان ثابتة خارج CSS Variables
 - ✅ جميع الصفحات تستخدم هوية نسق الزرقاء
 - ✅ تصميم موحد ومتناسق مع نسق المركزية
+
+
+## 🔗 ربط وإكمال جميع APIs بشكل مؤسسي كامل متكامل نموذجي عالمي
+
+### الهدف:
+إعادة كتابة وإكمال جميع APIs بمعايير عالمية - بدون نواقص أو TODO
+
+### المعايير المطلوبة:
+- [ ] Error Handling شامل (try/catch + TRPCError مع رسائل واضحة)
+- [ ] Input Validation كامل (zod schemas صارمة)
+- [ ] Authorization Checks (admin/vendor/user roles)
+- [ ] Database Transactions حيث مطلوب
+- [ ] Logging للعمليات الحساسة
+- [ ] Performance Optimization (indexes, eager loading)
+- [ ] TypeScript Types صارمة (لا any)
+- [ ] Documentation (JSDoc comments)
+
+### APIs المستهدفة:
+
+#### Admin APIs (12 APIs):
+- [ ] admin.getAllServices - مع pagination + filters
+- [ ] admin.getServicesStats - إحصائيات واقعية
+- [ ] admin.toggleServicePin - مع pinnedAt/pinnedBy
+- [ ] admin.quarantineService - مع reason + quarantinedAt
+- [ ] admin.unquarantineService - رفع الحجر
+- [ ] admin.deleteService - soft delete
+- [ ] admin.getAllNotifications - مع pagination + filters
+- [ ] admin.getNotificationsStats - إحصائيات واقعية
+- [ ] admin.sendNotification - إرسال لمستخدمين متعددين
+- [ ] admin.deleteNotification - soft delete
+- [ ] admin.getActivityLog - مع pagination + filters
+- [ ] admin.getActivityStats - إحصائيات واقعية
+
+#### Project APIs (6 APIs):
+- [ ] project.getVendorProjects - مع pagination + filters
+- [ ] project.getProjectsStats - إحصائيات واقعية
+- [ ] project.createProject - validation كامل
+- [ ] project.updateProject - validation كامل
+- [ ] project.deleteProject - soft delete
+- [ ] project.updateProjectStatus - مع status transitions
+
+#### Support APIs (4 APIs):
+- [ ] vendor.getHelpStats - إحصائيات واقعية
+- [ ] vendor.getSupportTickets - مع pagination + filters
+- [ ] vendor.createSupportTicket - validation كامل
+- [ ] categories.getAll - موجود مسبقاً ✅
+
+### الاختبار:
+- [ ] Unit Tests لكل API
+- [ ] Integration Tests للـ workflows
+- [ ] Manual Testing في المتصفح (CRUD كامل)
+- [ ] Video Documentation للـ QA

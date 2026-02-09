@@ -1512,4 +1512,89 @@ export const vendorRouter = router({
 
       return { success: true, message: "تم تحديث طرق الدفع بنجاح" };
     }),
+
+  // ==================== Support System APIs ====================
+  
+  /**
+   * جلب إحصائيات مركز المساعدة
+   */
+  getHelpStats: protectedProcedure.query(async ({ ctx }) => {
+    const db = await getDb();
+    if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
+
+    const { supportTickets } = await import("../drizzle/schema");
+
+    // Get ticket counts
+    const [totalResult, openResult, resolvedResult] = await Promise.all([
+      db.select({ count: sql<number>`COUNT(*)` }).from(supportTickets).where(eq(supportTickets.userId, ctx.user.id)),
+      db.select({ count: sql<number>`COUNT(*)` }).from(supportTickets).where(and(eq(supportTickets.userId, ctx.user.id), eq(supportTickets.status, "open"))),
+      db.select({ count: sql<number>`COUNT(*)` }).from(supportTickets).where(and(eq(supportTickets.userId, ctx.user.id), eq(supportTickets.status, "resolved"))),
+    ]);
+
+    return {
+      totalTickets: Number(totalResult[0]?.count || 0),
+      openTickets: Number(openResult[0]?.count || 0),
+      resolvedTickets: Number(resolvedResult[0]?.count || 0),
+      articles: 10, // عدد المقالات (ثابت حالياً)
+      videos: 5, // عدد الفيديوهات (ثابت حالياً)
+    };
+  }),
+
+  /**
+   * جلب تذاكر الدعم
+   */
+  getSupportTickets: protectedProcedure
+    .input(z.object({
+      status: z.enum(["all", "open", "in_progress", "resolved", "closed"]).default("all"),
+    }).optional())
+    .query(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
+
+      const { supportTickets } = await import("../drizzle/schema");
+
+      // Build conditions
+      const conditions = [eq(supportTickets.userId, ctx.user.id)];
+      if (input?.status && input.status !== "all") {
+        conditions.push(eq(supportTickets.status, input.status));
+      }
+
+      const tickets = await db
+        .select()
+        .from(supportTickets)
+        .where(and(...conditions))
+        .orderBy(sql`${supportTickets.createdAt} DESC`);
+
+      return tickets;
+    }),
+
+  /**
+   * إنشاء تذكرة دعم جديدة
+   */
+  createSupportTicket: protectedProcedure
+    .input(z.object({
+      subject: z.string().min(5, "الموضوع يجب أن يكون 5 أحرف على الأقل"),
+      message: z.string().min(20, "الرسالة يجب أن تكون 20 حرف على الأقل"),
+      category: z.enum(["technical", "billing", "general", "feature_request", "bug_report"]).default("general"),
+      priority: z.enum(["low", "medium", "high", "urgent"]).default("medium"),
+    }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
+
+      const { supportTickets } = await import("../drizzle/schema");
+
+      // Create ticket
+      const [ticket] = await db.insert(supportTickets).values({
+        userId: ctx.user.id,
+        subject: input.subject,
+        message: input.message,
+        category: input.category,
+        priority: input.priority,
+        status: "open",
+        createdAt: new Date(),
+      }).$returningId();
+
+      return { success: true, ticketId: ticket.id, message: "تم إنشاء تذكرة الدعم بنجاح" };
+    }),
 });

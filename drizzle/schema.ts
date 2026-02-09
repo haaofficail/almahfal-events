@@ -6391,3 +6391,34 @@ export const vendorCustomers = mysqlTable("vendor_customers", {
 });
 export type VendorCustomer = typeof vendorCustomers.$inferSelect;
 export type InsertVendorCustomer = typeof vendorCustomers.$inferInsert;
+
+
+/**
+ * support_tickets — تذاكر الدعم الفني
+ * طلبات الدعم من الموردين والعملاء
+ */
+export const supportTickets = mysqlTable("support_tickets", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("user_id").notNull(), // مقدم الطلب
+  
+  // معلومات التذكرة
+  subject: varchar("subject", { length: 255 }).notNull(), // الموضوع
+  message: text("message").notNull(), // الرسالة
+  category: mysqlEnum("category", ["technical", "billing", "general", "feature_request", "bug_report"]).default("general").notNull(),
+  priority: mysqlEnum("priority", { length: 255 }).default("medium").notNull(), // low, medium, high, urgent
+  status: mysqlEnum("status", ["open", "in_progress", "resolved", "closed"]).default("open").notNull(),
+  
+  // الرد من الدعم
+  response: text("response"),
+  respondedBy: int("responded_by"), // admin userId
+  respondedAt: timestamp("responded_at"),
+  
+  // المرفقات
+  attachments: json("attachments"), // [{url, name, size}]
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+  closedAt: timestamp("closed_at"),
+});
+export type SupportTicket = typeof supportTickets.$inferSelect;
+export type InsertSupportTicket = typeof supportTickets.$inferInsert;

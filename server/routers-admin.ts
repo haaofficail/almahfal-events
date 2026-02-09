@@ -315,19 +315,31 @@ export const adminRouter = router({
     const db = await getDb();
     if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
 
-    const [totalUsersResult, totalAdminsResult, recentUsersResult] = await Promise.all([
+    const { users, bookings, services, payments } = await import("../drizzle/schema");
+
+    const [
+      totalUsersResult,
+      totalAdminsResult,
+      recentUsersResult,
+      totalBookingsResult,
+      totalServicesResult,
+      totalRevenueResult,
+    ] = await Promise.all([
       db.select({ count: sql<number>`COUNT(*)` }).from(users),
       db.select({ count: sql<number>`COUNT(*)` }).from(users).where(eq(users.role, "admin")),
       db.select({ count: sql<number>`COUNT(*)` }).from(users).where(sql`${users.createdAt} >= DATE_SUB(NOW(), INTERVAL 7 DAY)`),
+      db.select({ count: sql<number>`COUNT(*)` }).from(bookings),
+      db.select({ count: sql<number>`COUNT(*)` }).from(services),
+      db.select({ total: sql<number>`COALESCE(SUM(${payments.amount}), 0)` }).from(payments).where(eq(payments.status, "completed")),
     ]);
 
     return {
       totalUsers: Number(totalUsersResult[0]?.count || 0),
       totalAdmins: Number(totalAdminsResult[0]?.count || 0),
       recentUsers: Number(recentUsersResult[0]?.count || 0),
-      totalRevenue: 0, // TODO: ربطها بجدول المدفوعات
-      totalBookings: 0, // TODO: ربطها بجدول الحجوزات
-      totalServices: 0, // TODO: ربطها بجدول الخدمات
+      totalRevenue: Number(totalRevenueResult[0]?.total || 0),
+      totalBookings: Number(totalBookingsResult[0]?.count || 0),
+      totalServices: Number(totalServicesResult[0]?.count || 0),
     };
   }),
 
@@ -337,16 +349,63 @@ export const adminRouter = router({
       page: z.number().min(1).default(1),
       limit: z.number().min(1).max(100).default(20),
       status: z.enum(["pending", "confirmed", "cancelled", "completed"]).optional(),
+      search: z.string().optional(),
     }))
     .query(async ({ input }) => {
-      // TODO: ربطها بجدول الحجوزات الحقيقي
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
+      
+      const { bookings, users, services } = await import("../drizzle/schema");
+      
+      // Build where conditions
+      const conditions = [];
+      if (input.status) {
+        conditions.push(eq(bookings.status, input.status));
+      }
+      if (input.search) {
+        conditions.push(sql`(${users.name} LIKE ${`%${input.search}%`} OR ${services.name} LIKE ${`%${input.search}%`})`);
+      }
+      
+      const whereClause = conditions.length > 0 ? sql`${conditions.reduce((acc, cond) => sql`${acc} AND ${cond}`)}` : undefined;
+      
+      // Get total count
+      const [totalResult] = await db
+        .select({ count: sql<number>`COUNT(*)` })
+        .from(bookings)
+        .leftJoin(users, eq(bookings.customerId, users.id))
+        .leftJoin(services, eq(bookings.serviceId, services.id))
+        .where(whereClause);
+      const total = Number(totalResult?.count || 0);
+      
+      // Get paginated bookings with customer and service info
+      const bookingsList = await db
+        .select({
+          id: bookings.id,
+          customerId: bookings.customerId,
+          customerName: users.name,
+          customerEmail: users.email,
+          serviceId: bookings.serviceId,
+          serviceName: services.name,
+          eventDate: bookings.eventDate,
+          status: bookings.status,
+          totalAmount: bookings.totalAmount,
+          createdAt: bookings.createdAt,
+        })
+        .from(bookings)
+        .leftJoin(users, eq(bookings.customerId, users.id))
+        .leftJoin(services, eq(bookings.serviceId, services.id))
+        .where(whereClause)
+        .orderBy(sql`${bookings.createdAt} DESC`)
+        .limit(input.limit)
+        .offset((input.page - 1) * input.limit);
+      
       return {
-        bookings: [],
+        bookings: bookingsList,
         pagination: {
           page: input.page,
           limit: input.limit,
-          total: 0,
-          totalPages: 0,
+          total,
+          totalPages: Math.ceil(total / input.limit),
         },
       };
     }),
@@ -358,22 +417,100 @@ export const adminRouter = router({
       status: z.enum(["pending", "confirmed", "cancelled", "completed"]),
     }))
     .mutation(async ({ input }) => {
-      // TODO: ربطها بجدول الحجوزات الحقيقي
-      return { success: true };
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
+      
+      const { bookings } = await import("../drizzle/schema");
+      
+      // Check if booking exists
+      const [booking] = await db.select().from(bookings).where(eq(bookings.id, input.bookingId));
+      if (!booking) {
+        throw new TRPCError({ code: "NOT_FOUND", message: "الحجز غير موجود" });
+      }
+      
+      // Update status
+      await db
+        .update(bookings)
+        .set({ status: input.status, updatedAt: new Date() })
+        .where(eq(bookings.id, input.bookingId));
+      
+      return { success: true, message: "تم تحديث حالة الحجز بنجاح" };
     }),
 
   // ==================== Services Management APIs ====================
   
   // Get all services with stats
-  getAllServices: adminProcedure.query(async () => {
-    const db = await getDb();
-    if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
-    
-    const { services } = await import("../drizzle/schema");
-    const servicesList = await db.select().from(services).orderBy(sql`${services.createdAt} DESC`);
-    
-    return servicesList;
-  }),
+  getAllServices: adminProcedure
+    .input(z.object({
+      page: z.number().min(1).default(1),
+      limit: z.number().min(1).max(100).default(20),
+      search: z.string().optional(),
+      status: z.enum(["all", "available", "unavailable", "quarantined", "pinned"]).default("all"),
+    }))
+    .query(async ({ input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
+      
+      const { services, users } = await import("../drizzle/schema");
+      
+      // Build where conditions
+      const conditions = [];
+      if (input.search) {
+        conditions.push(sql`(${services.name} LIKE ${`%${input.search}%`} OR ${services.description} LIKE ${`%${input.search}%`})`);
+      }
+      if (input.status === "available") {
+        conditions.push(eq(services.isAvailable, true));
+      } else if (input.status === "unavailable") {
+        conditions.push(eq(services.isAvailable, false));
+      } else if (input.status === "quarantined") {
+        conditions.push(eq(services.isQuarantined, true));
+      } else if (input.status === "pinned") {
+        conditions.push(eq(services.isPinned, true));
+      }
+      
+      const whereClause = conditions.length > 0 ? sql`${conditions.reduce((acc, cond) => sql`${acc} AND ${cond}`)}` : undefined;
+      
+      // Get total count
+      const [totalResult] = await db
+        .select({ count: sql<number>`COUNT(*)` })
+        .from(services)
+        .where(whereClause);
+      const total = Number(totalResult?.count || 0);
+      
+      // Get paginated services with supplier info
+      const servicesList = await db
+        .select({
+          id: services.id,
+          name: services.name,
+          description: services.description,
+          categoryId: services.categoryId,
+          supplierId: services.supplierId,
+          supplierName: users.name,
+          supplierEmail: users.email,
+          basePrice: services.basePrice,
+          isAvailable: services.isAvailable,
+          isPinned: services.isPinned,
+          isQuarantined: services.isQuarantined,
+          quarantineReason: services.quarantineReason,
+          createdAt: services.createdAt,
+        })
+        .from(services)
+        .leftJoin(users, eq(services.supplierId, users.id))
+        .where(whereClause)
+        .orderBy(sql`${services.createdAt} DESC`)
+        .limit(input.limit)
+        .offset((input.page - 1) * input.limit);
+      
+      return {
+        services: servicesList,
+        pagination: {
+          page: input.page,
+          limit: input.limit,
+          total,
+          totalPages: Math.ceil(total / input.limit),
+        },
+      };
+    }),
 
   // Get services stats
   getServicesStats: adminProcedure.query(async () => {
