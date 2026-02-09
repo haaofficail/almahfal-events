@@ -50,7 +50,7 @@ export default function VendorDashboardEnterprise() {
       value: stats?.totalCustomers || 0,
       sub: "إجمالي",
       icon: Users,
-      color: "#8b5cf6",
+      color: "var(--nasaq-primary)",
     },
   ];
 

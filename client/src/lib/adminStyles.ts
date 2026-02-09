@@ -1,36 +1,38 @@
 /**
  * ثوابت التصميم الموحدة لصفحات الأدمن
  * يجب استخدام هذه الثوابت في جميع صفحات الأدمن للحفاظ على التناسق
+ * 
+ * ⚠️ CRITICAL: Admin Portal يستخدم ثيم نسق (أزرق #5B9BD5)
  */
 
-// ألوان الأدمن الموحدة
+// ألوان الأدمن الموحدة - ثيم نسق
 export const adminColors = {
-  // اللون الرئيسي
-  primary: "var(--mahfal-primary)",
-  primaryHover: "var(--mahfal-primary-dark)",
-  primaryLight: "#f8e8ef",
+  // اللون الرئيسي - نسق أزرق
+  primary: "var(--nasaq-primary)",
+  primaryHover: "var(--nasaq-primary-dark)",
+  primaryLight: "var(--nasaq-primary-lighter)",
   
   // ألوان الحالات
-  success: "var(--green-500)",
-  warning: "var(--yellow-500)",
-  error: "var(--red-500)",
+  success: "var(--status-success)",
+  warning: "var(--status-warning)",
+  error: "var(--status-error)",
   info: "var(--nasaq-primary)",
   
   // ألوان محايدة
-  background: "#f8f9fa",
+  background: "var(--nasaq-bg)",
   card: "var(--white)",
   border: "var(--gray-200)",
   text: "var(--color-text-primary)",
   textMuted: "var(--gray-500)",
 };
 
-// أنماط الأزرار الموحدة
+// أنماط الأزرار الموحدة - ثيم نسق
 export const adminButtonStyles = {
   // الزر الرئيسي
-  primary: "bg-[var(--mahfal-primary)] hover:bg-[var(--mahfal-primary-dark)] text-white",
+  primary: "bg-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary-dark)] text-white",
   
   // الزر الثانوي
-  secondary: "bg-white border border-[var(--mahfal-primary)] text-[var(--mahfal-primary)] hover:bg-[#f8e8ef]",
+  secondary: "bg-white border border-[var(--nasaq-primary)] text-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary-lighter)]",
   
   // الزر الشبحي
   ghost: "hover:bg-gray-100 text-gray-700",
@@ -59,13 +61,13 @@ export const adminCardStyles = {
   action: "bg-white rounded-xl border border-gray-100 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 cursor-pointer",
 };
 
-// أنماط الأيقونات الموحدة
+// أنماط الأيقونات الموحدة - ثيم نسق
 export const adminIconStyles = {
   // أيقونة في بطاقة الإحصائيات
   stat: "w-10 h-10 rounded-xl flex items-center justify-center",
   
-  // ألوان الأيقونات الموحدة (كلها عنابي أو رمادي)
-  primary: "bg-[#f8e8ef] text-[var(--mahfal-primary)]",
+  // ألوان الأيقونات الموحدة - نسق أزرق
+  primary: "bg-[var(--nasaq-primary-lighter)] text-[var(--nasaq-primary)]",
   muted: "bg-gray-100 text-gray-600",
   
   // أحجام الأيقونات
@@ -82,14 +84,14 @@ export const adminTableStyles = {
   cell: "py-3 px-4 text-sm text-gray-900",
 };
 
-// أنماط الشارات الموحدة
+// أنماط الشارات الموحدة - ثيم نسق
 export const adminBadgeStyles = {
   success: "bg-green-100 text-green-700 border-0",
   warning: "bg-yellow-100 text-yellow-700 border-0",
   error: "bg-red-100 text-red-700 border-0",
   info: "bg-blue-100 text-blue-700 border-0",
   default: "bg-gray-100 text-gray-700 border-0",
-  primary: "bg-[#f8e8ef] text-[var(--mahfal-primary)] border-0",
+  primary: "bg-[var(--nasaq-primary-lighter)] text-[var(--nasaq-primary)] border-0",
 };
 
 // أنماط العناوين الموحدة

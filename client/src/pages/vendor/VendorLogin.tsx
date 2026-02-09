@@ -229,7 +229,7 @@ export default function VendorLogin() {
                 <Button
                   type="button"
                   variant="ghost"
-                  className="w-full text-muted-foreground hover:text-[var(--nasaq-primary)] hover:bg-[#FAF5FF]"
+                  className="w-full text-muted-foreground hover:text-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary-lighter)]"
                   onClick={() => setUsePassword(!usePassword)}
                 >
                   <KeyRound className="h-4 w-4 ml-2" />
@@ -277,7 +277,7 @@ export default function VendorLogin() {
                     type="button"
                     variant="ghost"
                     size="sm"
-                    className="text-muted-foreground hover:text-[var(--nasaq-primary)] hover:bg-[#FAF5FF]"
+                    className="text-muted-foreground hover:text-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary-lighter)]"
                     onClick={() => setStep('phone')}
                   >
                     <ArrowLeft className="h-4 w-4 ml-1" />
@@ -287,7 +287,7 @@ export default function VendorLogin() {
                     type="button"
                     variant="ghost"
                     size="sm"
-                    className="text-muted-foreground hover:text-[var(--nasaq-primary)] hover:bg-[#FAF5FF]"
+                    className="text-muted-foreground hover:text-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary-lighter)]"
                     onClick={() => sendOTPMutation.mutate({ phone })}
                     disabled={sendOTPMutation.isPending}
                   >

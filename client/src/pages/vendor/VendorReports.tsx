@@ -126,9 +126,9 @@ const VendorReports = () => {
                 <CartesianGrid strokeDasharray="3 3" />
                 <XAxis dataKey="name" reversed={true} />
                 <YAxis tickFormatter={(v: number) => formatCurrency(v)} />
-                <Tooltip contentStyle={{ backgroundColor: '#1f2937', border: 'none', borderRadius: '0.5rem' }} labelStyle={{ color: '#f9fafb' }} formatter={(value: number) => [formatCurrency(value), 'الإيرادات']} />
+                <Tooltip contentStyle={{ backgroundColor: 'var(--gray-800)', border: 'none', borderRadius: '0.5rem' }} labelStyle={{ color: 'var(--gray-50)' }} formatter={(value: number) => [formatCurrency(value), 'الإيرادات']} />
                 <Legend formatter={() => 'الإيرادات'} />
-                <Bar dataKey="revenue" fill="#8b5cf6" name="الإيرادات" />
+                <Bar dataKey="revenue" fill="var(--nasaq-primary)" name="الإيرادات" />
               </BarChart>
             </ResponsiveContainer>
           ) : (

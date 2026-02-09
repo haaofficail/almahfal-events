@@ -65,20 +65,20 @@ export default function VendorFlowerDashboard() {
   });
 
   const statCards = [
-    { label: "المخزون", value: stats?.inventoryCount || 0, icon: Flower2, color: "#E91E63", path: "/vendor/flowers/inventory" },
-    { label: "الباقات", value: stats?.bouquetCount || 0, icon: Package, color: "#9C27B0", path: "/vendor/flowers/bouquets" },
-    { label: "الطلبات", value: stats?.orderCount || 0, icon: ShoppingBag, color: "#2196F3", path: "/vendor/flowers/orders" },
-    { label: "التنبيهات", value: stats?.alertCount || 0, icon: Bell, color: "#FF9800", path: "/vendor/flowers/alerts" },
+    { label: "المخزون", value: stats?.inventoryCount || 0, icon: Flower2, color: "var(--mahfal-primary)", path: "/vendor/flowers/inventory" },
+    { label: "الباقات", value: stats?.bouquetCount || 0, icon: Package, color: "var(--nasaq-primary)", path: "/vendor/flowers/bouquets" },
+    { label: "الطلبات", value: stats?.orderCount || 0, icon: ShoppingBag, color: "var(--nasaq-primary)", path: "/vendor/flowers/orders" },
+    { label: "التنبيهات", value: stats?.alertCount || 0, icon: Bell, color: "var(--status-warning)", path: "/vendor/flowers/alerts" },
   ];
 
   const menuSections = [
     {
       title: "إدارة المنتجات",
       items: [
-        { label: "مخزون الورد", icon: Flower2, path: "/vendor/flowers/inventory", color: "#E91E63", desc: "إضافة وتعديل أنواع الورد" },
-        { label: "الباقات", icon: Package, path: "/vendor/flowers/bouquets", color: "#9C27B0", desc: "إنشاء وتعديل الباقات" },
-        { label: "الفازات", icon: Box, path: "/vendor/flowers/vases", color: "#607D8B", desc: "إدارة الفازات المتاحة" },
-        { label: "الهدايا", icon: Gift, path: "/vendor/flowers/gifts", color: "#FF5722", desc: "إضافات وهدايا مع الباقة" },
+        { label: "مخزون الورد", icon: Flower2, path: "/vendor/flowers/inventory", color: "var(--mahfal-primary)", desc: "إضافة وتعديل أنواع الورد" },
+        { label: "الباقات", icon: Package, path: "/vendor/flowers/bouquets", color: "var(--nasaq-primary)", desc: "إنشاء وتعديل الباقات" },
+        { label: "الفازات", icon: Box, path: "/vendor/flowers/vases", color: "var(--gray-500)", desc: "إدارة الفازات المتاحة" },
+        { label: "الهدايا", icon: Gift, path: "/vendor/flowers/gifts", color: "var(--status-error)", desc: "إضافات وهدايا مع الباقة" },
       ]
     },
     {
@@ -86,8 +86,8 @@ export default function VendorFlowerDashboard() {
       items: [
         { label: "عرض اليوم", icon: Zap, path: "/vendor/flowers/daily-offer", color: "#F44336", desc: "عروض يومية تلقائية" },
         { label: "الباقات الموسمية", icon: Calendar, path: "/vendor/flowers/seasonal", color: "#4CAF50", desc: "بكجات المواسم والمناسبات" },
-        { label: "كروت الإهداء", icon: Tag, path: "/vendor/flowers/gift-cards", color: "#E91E63", desc: "كروت مع رسائل وصور" },
-        { label: "التوصيل", icon: Truck, path: "/vendor/flowers/delivery", color: "#2196F3", desc: "مناطق وأسعار التوصيل" },
+        { label: "كروت الإهداء", icon: Tag, path: "/vendor/flowers/gift-cards", color: "var(--mahfal-primary)", desc: "كروت مع رسائل وصور" },
+        { label: "التوصيل", icon: Truck, path: "/vendor/flowers/delivery", color: "var(--nasaq-primary)", desc: "مناطق وأسعار التوصيل" },
       ]
     },
     {
@@ -95,7 +95,7 @@ export default function VendorFlowerDashboard() {
       items: [
         { label: "أوقات الدوام", icon: Clock, path: "/vendor/flowers/hours", color: "#795548", desc: "جدول العمل الأسبوعي" },
         { label: "قواعد المحل", icon: Settings, path: "/vendor/flowers/rules", color: "#455A64", desc: "وضع الزحمة والتخصيص" },
-        { label: "التنبيهات", icon: Bell, path: "/vendor/flowers/alerts", color: "#FF9800", desc: "تنبيهات عمر الورد" },
+        { label: "التنبيهات", icon: Bell, path: "/vendor/flowers/alerts", color: "var(--status-warning)", desc: "تنبيهات عمر الورد" },
         { label: "الطلبات", icon: ShoppingBag, path: "/vendor/flowers/orders", color: "#3F51B5", desc: "إدارة طلبات العملاء" },
       ]
     },
@@ -163,7 +163,7 @@ export default function VendorFlowerDashboard() {
         <div className="flex gap-3">
           <Button
             className="flex-1 h-12 rounded-xl text-white"
-            style={{ backgroundColor: "#E91E63" }}
+            style={{ backgroundColor: "var(--mahfal-primary)" }}
             onClick={() => facilityId && generateOffer.mutate({ facilityId })}
             disabled={generateOffer.isPending || !facilityId}
           >

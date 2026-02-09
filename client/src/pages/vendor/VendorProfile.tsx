@@ -41,16 +41,16 @@ const BUSINESS_TYPES = [
 ];
 
 const SAUDI_BANKS = [
-  { code: "RJHI", name: "مصرف الراجحي", nameEn: "Al Rajhi Bank", color: "#004B87" },
-  { code: "ALBI", name: "البنك الأهلي", nameEn: "SNB", color: "#006B3F" },
-  { code: "SABB", name: "البنك السعودي البريطاني", nameEn: "SABB", color: "#00A3E0" },
-  { code: "RIBL", name: "بنك الرياض", nameEn: "Riyad Bank", color: "#003366" },
-  { code: "ARNB", name: "البنك العربي الوطني", nameEn: "ANB", color: "#C8102E" },
-  { code: "BSFR", name: "بنك البلاد", nameEn: "Bank Albilad", color: "#00843D" },
-  { code: "ALIN", name: "بنك الإنماء", nameEn: "Alinma Bank", color: "#6B2C91" },
-  { code: "BJAZ", name: "بنك الجزيرة", nameEn: "Bank AlJazira", color: "#003087" },
-  { code: "SIBC", name: "البنك السعودي للاستثمار", nameEn: "SAIB", color: "#00529B" },
-  { code: "FRAB", name: "البنك الفرنسي", nameEn: "Banque Saudi Fransi", color: "#E4002B" },
+  { code: "RJHI", name: "مصرف الراجحي", nameEn: "Al Rajhi Bank", color: "var(--nasaq-primary)" },
+  { code: "ALBI", name: "البنك الأهلي", nameEn: "SNB", color: "var(--nasaq-primary)" },
+  { code: "SABB", name: "البنك السعودي البريطاني", nameEn: "SABB", color: "var(--nasaq-primary)" },
+  { code: "RIBL", name: "بنك الرياض", nameEn: "Riyad Bank", color: "var(--nasaq-primary)" },
+  { code: "ARNB", name: "البنك العربي الوطني", nameEn: "ANB", color: "var(--nasaq-primary)" },
+  { code: "BSFR", name: "بنك البلاد", nameEn: "Bank Albilad", color: "var(--nasaq-primary)" },
+  { code: "ALIN", name: "بنك الإنماء", nameEn: "Alinma Bank", color: "var(--nasaq-primary)" },
+  { code: "BJAZ", name: "بنك الجزيرة", nameEn: "Bank AlJazira", color: "var(--nasaq-primary)" },
+  { code: "SIBC", name: "البنك السعودي للاستثمار", nameEn: "SAIB", color: "var(--nasaq-primary)" },
+  { code: "FRAB", name: "البنك الفرنسي", nameEn: "Banque Saudi Fransi", color: "var(--nasaq-primary)" },
 ];
 
 const DOCUMENT_TYPES = [
@@ -255,7 +255,7 @@ export default function VendorProfile() {
             </div>
             
             {/* شريط الاكتمال */}
-            <div className="mt-4 p-4 rounded-xl bg-[#FAF5FF] border border-[var(--souq-bg-light)]/50">
+            <div className="mt-4 p-4 rounded-xl bg-[var(--nasaq-primary-lighter)] border border-[var(--souq-bg-light)]/50">
               <div className="flex items-center justify-between mb-2">
                 <span className="text-sm font-medium text-foreground">اكتمال البروفايل</span>
                 <span className="text-sm font-bold text-[var(--nasaq-primary)]">{toArabicNumber(completionPercentage)}٪</span>
@@ -1139,12 +1139,12 @@ function DocumentsSection({ documents, isEditing, onRefetch }: { documents: any[
       </div>
       
       {/* ملاحظة */}
-      <div className="mt-4 p-4 rounded-xl bg-[var(--color-warning-light)] border border-[#FCD34D]/30">
+      <div className="mt-4 p-4 rounded-xl bg-[var(--color-warning-light)] border border-[var(--status-warning)]/30">
         <div className="flex gap-3">
           <AlertTriangle className="w-5 h-5 text-[var(--yellow-500)] flex-shrink-0 mt-0.5" />
           <div>
-            <p className="font-medium text-[#92400E]">ملاحظة مهمة</p>
-            <p className="text-sm text-[#A16207] mt-1">
+            <p className="font-medium text-[var(--gray-700)]">ملاحظة مهمة</p>
+            <p className="text-sm text-[var(--gray-600)] mt-1">
               رفع الوثائق المطلوبة يساعد في تفعيل حسابك بشكل كامل وزيادة ثقة العملاء في منشأتك.
             </p>
           </div>

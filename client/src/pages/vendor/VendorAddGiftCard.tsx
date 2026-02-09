@@ -51,7 +51,7 @@ export default function VendorAddGiftCard() {
     { value: 'classic', label: 'كلاسيكي', color: "var(--nasaq-primary)" },
     { value: 'modern', label: 'عصري', color: "var(--nasaq-primary)" },
     { value: 'elegant', label: 'أنيق', color: "var(--mahfal-gold)" },
-    { value: 'festive', label: 'احتفالي', color: '#22C55E' },
+    { value: 'festive', label: 'احتفالي', color: 'var(--status-success)' },
   ];
 
   const addAmount = () => {

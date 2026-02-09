@@ -9,8 +9,8 @@ set -e
 
 echo "🎨 Nasaq Design System Guardrails - فحص المخالفات..."
 
-# البحث عن hex colors في ملفات Admin (باستثناء tokens/theme)
-HEX_VIOLATIONS=$(grep -rn '#[0-9A-Fa-f]\{3,6\}' client/src/pages/admin client/src/layouts/AdminLayout.tsx 2>/dev/null | grep -v 'tokens' | grep -v 'theme.css' | grep -v 'nasaq-theme' || true)
+# البحث عن hex colors في ملفات Admin (باستثناء tokens/theme/diagnostics)
+HEX_VIOLATIONS=$(grep -rn '#[0-9A-Fa-f]\{3,6\}' client/src/pages/admin client/src/layouts/AdminLayout.tsx 2>/dev/null | grep -v 'tokens' | grep -v 'theme.css' | grep -v 'nasaq-theme' | grep -v 'ThemeDiagnostics' || true)
 
 if [ -n "$HEX_VIOLATIONS" ]; then
   echo ""

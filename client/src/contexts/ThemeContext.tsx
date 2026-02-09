@@ -187,18 +187,38 @@ function applyThemeToDOM(theme: Theme, portalName: string) {
 
 /**
  * تحديد Theme حسب المسار الحالي
+ * 
+ * CRITICAL RULE: Admin و Vendor يستخدمون ثيم نسق (أزرق #5B9BD5)
  */
 function getThemeByPath(pathname: string): { theme: Theme; portalName: string } {
+  // Admin Portal → Nasaq Theme (أزرق)
   if (pathname.startsWith('/admin')) {
-    return { theme: adminTheme, portalName: 'admin' };
-  } else if (pathname.startsWith('/nasaq')) {
     return { theme: nasaqTheme, portalName: 'nasaq' };
-  } else if (pathname.startsWith('/souq') || pathname.startsWith('/marketplace')) {
+  }
+  // Vendor/Nasaq Portal → Nasaq Theme (أزرق)
+  else if (pathname.startsWith('/vendor') || pathname.startsWith('/nasaq')) {
+    return { theme: nasaqTheme, portalName: 'nasaq' };
+  }
+  // Marketplace/Souq Portal → Marketplace Theme (بنفسجي)
+  else if (pathname.startsWith('/souq') || pathname.startsWith('/marketplace')) {
     return { theme: marketplaceTheme, portalName: 'marketplace' };
-  } else {
-    // Default: Mahfal
+  }
+  // Default: Mahfal Theme (عنابي)
+  else {
     return { theme: mahfalTheme, portalName: 'mahfal' };
   }
+}
+
+/**
+ * Unified Portal Theme Resolver
+ * Single source of truth for theme resolution
+ */
+export function resolvePortalTheme(pathname: string): { theme: Theme; portalName: string; themeKey: string } {
+  const result = getThemeByPath(pathname);
+  return {
+    ...result,
+    themeKey: result.portalName === 'marketplace' ? 'souq' : result.portalName
+  };
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {

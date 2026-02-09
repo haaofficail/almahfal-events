@@ -17,7 +17,7 @@ const toArabicNumber = (num: number): string => {
 
 const ZONE_TYPES = [
   { id: "near", label: "قريب", color: "#4CAF50", desc: "داخل المدينة" },
-  { id: "medium", label: "متوسط", color: "#FF9800", desc: "أطراف المدينة" },
+  { id: "medium", label: "متوسط", color: "var(--status-warning)", desc: "أطراف المدينة" },
   { id: "far", label: "بعيد", color: "#F44336", desc: "خارج المدينة" },
 ];
 
@@ -130,7 +130,7 @@ export default function VendorFlowerDelivery() {
               return (
                 <div key={item.id} className={`bg-white rounded-2xl p-4 shadow-sm border ${!item.isActive ? 'opacity-60' : ''} border-gray-100`}>
                   <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 rounded-xl flex items-center justify-center" style={{ backgroundColor: `${zone?.color || '#2196F3'}15` }}>
+                    <div className="w-12 h-12 rounded-xl flex items-center justify-center" style={{ backgroundColor: `${zone?.color || 'var(--nasaq-primary)'}15` }}>
                       <MapPin className="w-6 h-6" style={{ color: zone?.color }} />
                     </div>
                     <div className="flex-1">

@@ -23,7 +23,7 @@ const addMenuItems = [
     description: 'مثال: تدريب عن بُعد، حجز استشارة.',
     icon: Video,
     path: '/vendor/add/online-session',
-    color: '#4F46E5'
+    color: 'var(--nasaq-primary)'
   },
   {
     id: 'subscription',
@@ -63,7 +63,7 @@ const addMenuItems = [
     description: 'نظام متكامل لإدارة محل الورد: مخزون، باقات، فازات، هدايا، توصيل.',
     icon: Flower2,
     path: '/vendor/flowers',
-    color: '#E91E63'
+    color: 'var(--mahfal-primary)'
   }
 ];
 

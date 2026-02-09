@@ -201,7 +201,7 @@ export default function CalendarSync() {
               <Button 
                 onClick={() => getExportToken.mutate({})}
                 disabled={getExportToken.isPending}
-                className="bg-[var(--mahfal-gradient-end)] hover:bg-[#5a252c]"
+                className="bg-[var(--mahfal-gradient-end)] hover:bg-[var(--nasaq-primary-dark)]"
               >
                 <Plus className="h-4 w-4 ml-2" />
                 إنشاء رابط
@@ -276,7 +276,7 @@ export default function CalendarSync() {
             </div>
             <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
               <DialogTrigger asChild>
-                <Button className="bg-[var(--mahfal-gradient-end)] hover:bg-[#5a252c]">
+                <Button className="bg-[var(--mahfal-gradient-end)] hover:bg-[var(--nasaq-primary-dark)]">
                   <Plus className="h-4 w-4 ml-2" />
                   إضافة تقويم
                 </Button>
@@ -332,7 +332,7 @@ export default function CalendarSync() {
                       feedUrl: newFeedUrl,
                     })}
                     disabled={!newFeedUrl || !newFeedName || addFeed.isPending}
-                    className="bg-[var(--mahfal-gradient-end)] hover:bg-[#5a252c]"
+                    className="bg-[var(--mahfal-gradient-end)] hover:bg-[var(--nasaq-primary-dark)]"
                   >
                     {addFeed.isPending ? "جاري الإضافة..." : "إضافة"}
                   </Button>

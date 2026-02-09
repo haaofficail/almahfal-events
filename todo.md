@@ -2019,3 +2019,31 @@
 - [ ] نقل الملفات المحلية إلى /home/ubuntu/webdev-static-assets/
 - [ ] حفظ checkpoint
 - [ ] محاولة النشر مرة أخرى
+
+
+## 🎨 Theme System Cleanup - تنظيف شامل للألوان الثابتة (2026-02-09)
+
+### المرحلة 1: فحص وتحليل المخالفات
+- [ ] تشغيل lint:theme للحصول على قائمة المخالفات
+- [ ] تصنيف المخالفات حسب النوع (Hex, RGB, HSL, Tailwind colors)
+- [ ] تحديد الأولويات (ملفات رئيسية أولاً)
+
+### المرحلة 2: استبدال الألوان الثابتة
+- [ ] إصلاح ملفات Admin Portal (26 ملف)
+- [ ] إصلاح ملفات Vendor Portal (21 ملف)
+- [ ] إصلاح ملفات Marketplace (13 ملف)
+- [ ] إصلاح Components المشتركة
+- [ ] إصلاح Layouts
+
+### المرحلة 3: إنشاء Lint Rules
+- [ ] تحديث scripts/lint-design-system.sh
+- [ ] إضافة فحص Hex colors في جميع الملفات
+- [ ] إضافة فحص RGB/HSL colors
+- [ ] إضافة فحص Tailwind color classes
+- [ ] اختبار lint script
+
+### المرحلة 4: التحقق والتوثيق
+- [ ] تشغيل lint:theme - يجب أن يكون 0 مخالفات
+- [ ] اختبار جميع البوابات (Admin, Vendor, Marketplace)
+- [ ] إنشاء THEME_CLEANUP_REPORT.md
+- [ ] حفظ checkpoint نهائي

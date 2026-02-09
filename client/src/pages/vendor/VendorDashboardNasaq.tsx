@@ -112,7 +112,7 @@ export default function VendorDashboardNasaq() {
   return (
     <div 
       className="min-h-screen pb-24" 
-      style={{ background: 'linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%)' }} 
+      style={{ background: 'linear-gradient(180deg, var(--nasaq-bg-warm) 0%, var(--gray-100) 100%)' }} 
       dir="rtl"
     >
       {/* Header بتدرج أنيق */}
@@ -289,7 +289,7 @@ export default function VendorDashboardNasaq() {
             {/* الرسم البياني بتدرجات متنوعة */}
             <div 
               className="rounded-xl p-5 shadow-sm border border-white/50"
-              style={{ background: 'linear-gradient(135deg, white 0%, #f8fafc 100%)' }}
+              style={{ background: 'linear-gradient(135deg, white 0%, var(--nasaq-bg-warm) 100%)' }}
             >
               <div className="flex items-center justify-between mb-4">
                 <h3 className="font-bold text-gray-800 flex items-center gap-2">
@@ -376,8 +376,8 @@ export default function VendorDashboardNasaq() {
                             background: booking.status === 'confirmed' 
                               ? 'linear-gradient(135deg, var(--color-success) 0%, var(--color-success-dark) 100%)' 
                               : booking.status === 'pending' 
-                              ? 'linear-gradient(135deg, var(--color-warning) 0%, #d97706 100%)' 
-                              : 'linear-gradient(135deg, #94a3b8 0%, #64748b 100%)'
+                              ? 'linear-gradient(135deg, var(--color-warning) 0%, var(--status-warning) 100%)' 
+                              : 'linear-gradient(135deg, var(--gray-400) 0%, var(--gray-500) 100%)'
                           }}
                         >
                           {booking.status === 'confirmed' ? (
@@ -412,7 +412,7 @@ export default function VendorDashboardNasaq() {
         {activeTab === "bookings" && (
           <div 
             className="rounded-xl p-6 shadow-sm border border-white/50"
-            style={{ background: 'linear-gradient(135deg, white 0%, #f8fafc 100%)' }}
+            style={{ background: 'linear-gradient(135deg, white 0%, var(--nasaq-bg-warm) 100%)' }}
           >
             <div className="text-center">
               <div 

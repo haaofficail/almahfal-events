@@ -226,8 +226,8 @@ export default function VendorFlowerInventory() {
                 <div key={item.id} className={`bg-white rounded-2xl p-4 shadow-sm border ${!item.isActive ? 'opacity-60 border-gray-200' : 'border-gray-100'}`}>
                   <div className="flex items-start gap-3">
                     {/* Color dot */}
-                    <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ backgroundColor: colorInfo?.hex || '#E91E63', opacity: 0.15 }}>
-                      <Flower2 className="w-5 h-5" style={{ color: colorInfo?.hex || '#E91E63' }} />
+                    <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ backgroundColor: colorInfo?.hex || 'var(--mahfal-primary)', opacity: 0.15 }}>
+                      <Flower2 className="w-5 h-5" style={{ color: colorInfo?.hex || 'var(--mahfal-primary)' }} />
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 mb-1">
