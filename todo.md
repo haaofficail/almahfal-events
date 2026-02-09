@@ -2183,3 +2183,41 @@
 - [x] اختبار على Laptop (1366px) - Sidebar قابل للتعديل
 - [x] اختبار على Tablet/Mobile - إغلاق تلقائي + touch targets
 - [x] التحقق من 0 أخطاء TypeScript
+
+
+## 🎨 تتبع وإصلاح مصدر الألوان في بوابة الأدمن
+
+**التاريخ:** 2026-02-09
+**المشكلة:** الألوان في الموقع المنشور زرقاء (Nasaq) بدلاً من خضراء (AdminMint)
+
+### المرحلة 1: تحليل الصورة
+- [x] تحليل الصورة المرفقة - ألوان زرقاء (#5B9BD5) بدلاً من خضراء (#6BC7A1)
+- [ ] تحديد الصفحة المعروضة (getnasaq.com/admin/...)
+
+### المرحلة 2: فحص المسار
+- [ ] فحص AdminLayout.tsx - يطبق setPortal('nasaq') بدلاً من setPortal('admin')
+- [ ] فحص portalResolver.ts - تحديد portal للمسار /admin
+- [ ] فحص applyTheme.ts - تحميل admin-theme.css
+
+### المرحلة 3: الإصلاح
+- [ ] تحديث AdminLayout ليطبق setPortal('admin')
+- [ ] التأكد من portalResolver يعيد 'admin' للمسار /admin/*
+- [ ] التأكد من applyTheme يحمل admin-mint-theme.ts
+
+### المرحلة 4: الاختبار
+- [ ] اختبار محلياً - التحقق من الألوان الخضراء
+- [ ] حفظ checkpoint
+- [ ] اختبار على getnasaq.com بعد النشر
+
+### المرحلة 5: Checkpoint
+- [ ] حفظ checkpoint نهائي
+- [x] تحليل الصورة - ألوان زرقاء بدلاً من خضراء
+- [x] فحص portalResolver.ts - يتعرف على /admin بشكل صحيح
+- [x] فحص AdminLayout.tsx - كان يطبق setPortal('nasaq') ❌
+- [x] فحص ThemeProvider.tsx - كان يستورد admin-theme.ts القديم ❌
+- [x] حذف admin-theme.ts القديم (أزرق)
+- [x] تحديث portals/admin.ts ليستخدم ألوان AdminMint (#6BC7A1)
+- [x] تحديث ThemeProvider.tsx ليستورد من portals/admin
+- [x] تحديث AdminLayout ليطبق setPortal('admin')
+- [x] اختبار - 0 أخطاء TypeScript ✅
+- [x] HMR update - الثيم الجديد تم تحميله ✅
