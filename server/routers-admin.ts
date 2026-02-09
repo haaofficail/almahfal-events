@@ -757,4 +757,225 @@ export const adminRouter = router({
       activeAdmins: Number(activeAdmins[0]?.count || 0),
     };
   }),
+
+  // ==================== Facilities Management ====================
+  
+  // Get all facilities (admin view)
+  getAllFacilities: adminProcedure
+    .input(z.object({
+      page: z.number().min(1).default(1),
+      limit: z.number().min(1).max(100).default(20),
+      search: z.string().optional(),
+      status: z.enum(["active", "inactive", "pending", "all"]).default("all"),
+    }))
+    .query(async ({ input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
+      
+      const { facilities } = await import("../drizzle/schema");
+      const { page, limit, search, status } = input;
+      const offset = (page - 1) * limit;
+      
+      let conditions = [];
+      if (search) {
+        conditions.push(
+          or(
+            like(facilities.name, `%${search}%`),
+            like(facilities.email, `%${search}%`),
+            like(facilities.city, `%${search}%`)
+          )
+        );
+      }
+      if (status !== "all") {
+        if (status === "active") {
+          conditions.push(eq(facilities.isActive, true));
+        } else if (status === "inactive") {
+          conditions.push(eq(facilities.isActive, false));
+        } else if (status === "pending") {
+          conditions.push(eq(facilities.legalVerificationStatus, "pending"));
+        }
+      }
+      
+      const whereClause = conditions.length > 0 ? sql`${sql.join(conditions, sql` AND `)}` : undefined;
+      
+      const [facilitiesList, countResult] = await Promise.all([
+        db
+          .select()
+          .from(facilities)
+          .where(whereClause)
+          .limit(limit)
+          .offset(offset)
+          .orderBy(sql`${facilities.createdAt} DESC`),
+        db
+          .select({ count: sql<number>`COUNT(*)` })
+          .from(facilities)
+          .where(whereClause),
+      ]);
+      
+      const total = Number(countResult[0]?.count || 0);
+      const totalPages = Math.ceil(total / limit);
+      
+      return {
+        facilities: facilitiesList,
+        pagination: {
+          page,
+          limit,
+          total,
+          totalPages,
+        },
+      };
+    }),
+  
+  // Get facility by ID (admin view)
+  getFacilityById: adminProcedure
+    .input(z.object({ id: z.number() }))
+    .query(async ({ input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
+      
+      const { facilities, users } = await import("../drizzle/schema");
+      
+      const [facility] = await db
+        .select({
+          facility: facilities,
+          owner: users,
+        })
+        .from(facilities)
+        .leftJoin(users, eq(facilities.ownerId, users.id))
+        .where(eq(facilities.id, input.id));
+      
+      if (!facility) {
+        throw new TRPCError({ code: "NOT_FOUND", message: "المنشأة غير موجودة" });
+      }
+      
+      return {
+        ...facility.facility,
+        owner: facility.owner,
+      };
+    }),
+  
+  // Update facility status
+  updateFacilityStatus: adminProcedure
+    .input(z.object({
+      id: z.number(),
+      isActive: z.boolean(),
+      reason: z.string().optional(),
+    }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
+      
+      const { facilities } = await import("../drizzle/schema");
+      
+      await db
+        .update(facilities)
+        .set({ 
+          isActive: input.isActive,
+          updatedAt: new Date(),
+        })
+        .where(eq(facilities.id, input.id));
+      
+
+      return { success: true, message: `تم ${input.isActive ? "تفعيل" : "تعطيل"} المنشأة بنجاح` };
+    }),
+  
+  // Verify facility
+  verifyFacility: adminProcedure
+    .input(z.object({
+      id: z.number(),
+      status: z.enum(["verified", "rejected"]),
+      reason: z.string().optional(),
+    }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
+      
+      const { facilities } = await import("../drizzle/schema");
+      
+      await db
+        .update(facilities)
+        .set({
+          legalVerificationStatus: input.status,
+          verifiedAt: input.status === "verified" ? new Date() : null,
+          verifiedBy: input.status === "verified" ? ctx.user.id : null,
+          rejectionReason: input.status === "rejected" ? input.reason : null,
+          updatedAt: new Date(),
+        })
+        .where(eq(facilities.id, input.id));
+      
+
+      return { success: true, message: `تم ${input.status === "verified" ? "توثيق" : "رفض"} المنشأة بنجاح` };
+    }),
+  
+  // Toggle marketplace visibility
+  toggleMarketplace: adminProcedure
+    .input(z.object({
+      id: z.number(),
+      enabled: z.boolean(),
+    }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
+      
+      const { facilities } = await import("../drizzle/schema");
+      
+      await db
+        .update(facilities)
+        .set({
+          marketplaceEnabled: input.enabled,
+          marketplaceEnabledAt: input.enabled ? new Date() : null,
+          marketplaceEnabledBy: input.enabled ? ctx.user.id : null,
+          updatedAt: new Date(),
+        })
+        .where(eq(facilities.id, input.id));
+      
+
+      return { success: true, message: `تم ${input.enabled ? "تفعيل" : "إيقاف"} العرض في السوق بنجاح` };
+    }),
+  
+  // Delete facility
+  deleteFacility: adminProcedure
+    .input(z.object({ id: z.number() }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
+      
+      const { facilities } = await import("../drizzle/schema");
+      
+      // Soft delete by setting isActive to false
+      await db
+        .update(facilities)
+        .set({ 
+          isActive: false,
+          updatedAt: new Date(),
+        })
+        .where(eq(facilities.id, input.id));
+      
+
+      return { success: true, message: "تم حذف المنشأة بنجاح" };
+    }),
+  
+  // Get facilities stats
+  getFacilitiesStats: adminProcedure.query(async () => {
+    const db = await getDb();
+    if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
+    
+    const { facilities } = await import("../drizzle/schema");
+    
+    const [total, active, pending, verified, marketplace] = await Promise.all([
+      db.select({ count: sql<number>`COUNT(*)` }).from(facilities),
+      db.select({ count: sql<number>`COUNT(*)` }).from(facilities).where(eq(facilities.isActive, true)),
+      db.select({ count: sql<number>`COUNT(*)` }).from(facilities).where(eq(facilities.legalVerificationStatus, "pending")),
+      db.select({ count: sql<number>`COUNT(*)` }).from(facilities).where(eq(facilities.isVerified, true)),
+      db.select({ count: sql<number>`COUNT(*)` }).from(facilities).where(eq(facilities.marketplaceEnabled, true)),
+    ]);
+    
+    return {
+      total: Number(total[0]?.count || 0),
+      active: Number(active[0]?.count || 0),
+      pending: Number(pending[0]?.count || 0),
+      verified: Number(verified[0]?.count || 0),
+      marketplace: Number(marketplace[0]?.count || 0),
+    };
+  }),
 });

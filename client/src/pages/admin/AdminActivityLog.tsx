@@ -26,12 +26,12 @@ import {
 } from "@/components/ui/dialog";
 
 const ACTIVITY_CATEGORIES = [
-  { value: "user_management", label: "إدارة المستخدمين", icon: User, color: "bg-[var(--nasaq-primary)]" },
-  { value: "service_management", label: "إدارة الخدمات", icon: FileText, color: "bg-[var(--nasaq-primary)]" },
-  { value: "booking_management", label: "إدارة الحجوزات", icon: Calendar, color: "bg-[var(--nasaq-primary)]" },
-  { value: "financial", label: "مالية", icon: Shield, color: "bg-[var(--nasaq-primary)]" },
-  { value: "system", label: "نظام", icon: Globe, color: "bg-[var(--nasaq-primary)]" },
-  { value: "security", label: "أمان", icon: Shield, color: "bg-[var(--nasaq-primary)]" },
+  { value: "user_management", label: "إدارة المستخدمين", icon: User, color: "bg-[var(--admin-primary)]" },
+  { value: "service_management", label: "إدارة الخدمات", icon: FileText, color: "bg-[var(--admin-primary)]" },
+  { value: "booking_management", label: "إدارة الحجوزات", icon: Calendar, color: "bg-[var(--admin-primary)]" },
+  { value: "financial", label: "مالية", icon: Shield, color: "bg-[var(--admin-primary)]" },
+  { value: "system", label: "نظام", icon: Globe, color: "bg-[var(--admin-primary)]" },
+  { value: "security", label: "أمان", icon: Shield, color: "bg-[var(--admin-primary)]" },
 ];
 
 const ACTIVITY_TYPES_LABELS: Record<string, string> = {
@@ -154,9 +154,9 @@ export default function AdminActivityLog() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-muted-foreground">اليوم</p>
-                <p className="text-2xl font-bold mt-1 text-[var(--nasaq-primary)]">{toArabicNumber(stats.today)}</p>
+                <p className="text-2xl font-bold mt-1 text-[var(--admin-primary)]">{toArabicNumber(stats.today)}</p>
               </div>
-              <Calendar className="w-10 h-10 text-[var(--nasaq-primary)] opacity-20" />
+              <Calendar className="w-10 h-10 text-[var(--admin-primary)] opacity-20" />
             </div>
           </div>
 
@@ -164,9 +164,9 @@ export default function AdminActivityLog() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-muted-foreground">هذا الأسبوع</p>
-                <p className="text-2xl font-bold mt-1 text-[var(--nasaq-primary)]">{toArabicNumber(stats.week)}</p>
+                <p className="text-2xl font-bold mt-1 text-[var(--admin-primary)]">{toArabicNumber(stats.week)}</p>
               </div>
-              <CheckCircle className="w-10 h-10 text-[var(--nasaq-primary)] opacity-20" />
+              <CheckCircle className="w-10 h-10 text-[var(--admin-primary)] opacity-20" />
             </div>
           </div>
 
@@ -174,9 +174,9 @@ export default function AdminActivityLog() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-muted-foreground">مدراء نشطون</p>
-                <p className="text-2xl font-bold mt-1 text-[var(--nasaq-primary)]">{toArabicNumber(stats.activeAdmins)}</p>
+                <p className="text-2xl font-bold mt-1 text-[var(--admin-primary)]">{toArabicNumber(stats.activeAdmins)}</p>
               </div>
-              <User className="w-10 h-10 text-[var(--nasaq-primary)] opacity-20" />
+              <User className="w-10 h-10 text-[var(--admin-primary)] opacity-20" />
             </div>
           </div>
         </div>
@@ -247,7 +247,7 @@ export default function AdminActivityLog() {
               <div key={activity.id} className="bg-card rounded-lg border p-4 hover:shadow-md transition-shadow">
                 <div className="flex items-start gap-4">
                   {/* Icon */}
-                  <div className={`w-10 h-10 rounded-full ${categoryInfo?.color || 'bg-[var(--nasaq-primary)]'} flex items-center justify-center shrink-0`}>
+                  <div className={`w-10 h-10 rounded-full ${categoryInfo?.color || 'bg-[var(--admin-primary)]'} flex items-center justify-center shrink-0`}>
                     <Icon className="w-5 h-5 text-white" />
                   </div>
 
@@ -362,10 +362,10 @@ export default function AdminActivityLog() {
               {detailsDialog.activity.oldData && (
                 <div>
                   <h4 className="font-semibold mb-2 flex items-center gap-2">
-                    <AlertCircle className="w-4 h-4 text-[var(--nasaq-primary)]" />
+                    <AlertCircle className="w-4 h-4 text-[var(--admin-primary)]" />
                     البيانات القديمة
                   </h4>
-                  <pre className="p-4 bg-[var(--nasaq-primary)] dark:bg-[var(--nasaq-primary)]/20 rounded-lg text-sm overflow-x-auto">
+                  <pre className="p-4 bg-[var(--admin-primary)] dark:bg-[var(--admin-primary)]/20 rounded-lg text-sm overflow-x-auto">
                     {JSON.stringify(detailsDialog.activity.oldData, null, 2)}
                   </pre>
                 </div>
@@ -375,10 +375,10 @@ export default function AdminActivityLog() {
               {detailsDialog.activity.newData && (
                 <div>
                   <h4 className="font-semibold mb-2 flex items-center gap-2">
-                    <CheckCircle className="w-4 h-4 text-[var(--nasaq-primary)]" />
+                    <CheckCircle className="w-4 h-4 text-[var(--admin-primary)]" />
                     البيانات الجديدة
                   </h4>
-                  <pre className="p-4 bg-[var(--nasaq-primary)] dark:bg-[var(--nasaq-primary)]/20 rounded-lg text-sm overflow-x-auto">
+                  <pre className="p-4 bg-[var(--admin-primary)] dark:bg-[var(--admin-primary)]/20 rounded-lg text-sm overflow-x-auto">
                     {JSON.stringify(detailsDialog.activity.newData, null, 2)}
                   </pre>
                 </div>

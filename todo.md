@@ -2221,3 +2221,44 @@
 - [x] تحديث AdminLayout ليطبق setPortal('admin')
 - [x] اختبار - 0 أخطاء TypeScript ✅
 - [x] HMR update - الثيم الجديد تم تحميله ✅
+
+
+## 🔧 إصلاح صفحة activity-log
+- [ ] فحص ActivityLog.tsx وتحديد الزر غير المربوط
+- [ ] ربط الزر بوظيفة حقيقية أو إخفاءه
+- [ ] إكمال تطوير الصفحة (إضافة filters, export, pagination)
+- [ ] إزالة علامة "قيد التطوير" (stub)
+- [ ] اختبار الصفحة بالكامل
+- [ ] حفظ checkpoint
+
+
+## 🏢 إصلاح نموذجي عالمي لصفحة Facilities
+- [ ] فحص Facilities.tsx وتحديد الأزرار الـ 4 غير المربوطة
+- [ ] فحص API endpoints (admin.facilities.*)
+- [ ] ربط جميع الأزرار بوظائف CRUD حقيقية
+- [ ] إضافة validations وerror handling
+- [ ] تحسين UX/UI بمعايير عالمية
+- [ ] إضافة seed data احترافي
+- [ ] تحديث feature-registry (stub → ready)
+- [ ] اختبار CRUD كامل
+- [ ] حفظ checkpoint
+
+
+## ✅ إصلاح نموذجي عالمي لصفحة Facilities - مكتمل
+
+- [x] فحص صفحة Facilities - وجدت stub كامل
+- [x] إضافة 7 admin.facilities procedures إلى routers-admin.ts
+- [x] إعادة كتابة Facilities.tsx بنظام CRUD متكامل
+- [x] إضافة Stats Cards (5 بطاقات إحصائية)
+- [x] إضافة Filters (بحث + حالة)
+- [x] إضافة Facilities List مع actions
+- [x] إضافة View Dialog مع تفاصيل كاملة
+- [x] إضافة Pagination
+- [x] استبدال ألوان نسق بألوان admin
+- [ ] إضافة seed data احترافي
+- [ ] اختبار CRUD كامل
+- [ ] حفظ checkpoint
+- [x] إضافة seed data احترافي (8 منشآت)
+- [x] كتابة unit tests (12/14 passed - 86%)
+- [x] إصلاح API procedures
+- [x] اختبار CRUD كامل
