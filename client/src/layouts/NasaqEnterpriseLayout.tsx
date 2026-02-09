@@ -197,7 +197,7 @@ export default function NasaqEnterpriseLayout({ children }: NasaqEnterpriseLayou
       )}
 
       {/* ═══ Desktop Sidebar ═══ */}
-      <aside className={`${sidebarWidth} bg-white border-l border-slate-100 flex-col fixed right-0 top-0 h-screen z-50 transition-all duration-300 ease-in-out hidden md:flex shadow-sm`}>
+      <aside className={`${sidebarWidth} bg-white border-l border-slate-100 flex-col fixed right-0 top-0 h-screen z-50 transition-all duration-300 ease-in-out hidden md:flex shadow-sm overflow-y-auto`}>
         {/* Logo */}
         <div className="h-16 flex items-center justify-between border-b border-slate-100 px-4">
           <Link href="/nasaq/dashboard">
@@ -236,7 +236,7 @@ export default function NasaqEnterpriseLayout({ children }: NasaqEnterpriseLayou
       </aside>
 
       {/* ═══ Mobile Sidebar ═══ */}
-      <aside className={`fixed right-0 top-0 h-screen w-72 bg-white border-l border-slate-100 z-50 transition-transform duration-300 md:hidden shadow-lg ${mobileOpen ? "translate-x-0" : "translate-x-full"}`}>
+      <aside className={`fixed right-0 top-0 h-screen w-72 bg-white border-l border-slate-100 z-50 transition-transform duration-300 md:hidden shadow-lg overflow-y-auto ${mobileOpen ? "translate-x-0" : "translate-x-full"}`}>
         <div className="h-16 flex items-center justify-between border-b border-slate-100 px-4">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl flex items-center justify-center text-white text-base font-bold shadow-sm" style={{ background: 'var(--nasaq-gradient)' }}>
