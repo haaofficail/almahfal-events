@@ -162,6 +162,7 @@ export default function DashboardLayout({
 
   return (
     <SidebarProvider
+      side="right"
       style={
         {
           "--sidebar-width": `${sidebarWidth}px`,

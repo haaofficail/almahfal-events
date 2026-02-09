@@ -11,10 +11,10 @@ export const adminTheme: ThemeTokens = {
   // COLORS
   // ═══════════════════════════════════════════════════════════
   colors: {
-    // Primary: أزرق محايد احترافي (Admin)
-    primary: '#2563EB',
-    primaryHover: '#1D4ED8',
-    accent: '#3B82F6',
+    // Primary: الأزرق الأساسي من نسق
+    primary: '#5B9BD5',
+    primaryHover: '#4A8AC4',
+    accent: '#7BAEE0',
 
     // Backgrounds
     bg: '#FFFFFF',
@@ -30,7 +30,7 @@ export const adminTheme: ThemeTokens = {
     borderMuted: '#F3F4F6',
 
     // Ring
-    ring: '#2563EB',
+    ring: '#5B9BD5',
 
     // States
     success: '#10B981',
@@ -38,8 +38,8 @@ export const adminTheme: ThemeTokens = {
     danger: '#EF4444',
 
     // Links
-    link: '#2563EB',
-    linkHover: '#1D4ED8',
+    link: '#5B9BD5',
+    linkHover: '#4A8AC4',
 
     // Payment methods (standard brand colors)
     paymentVisa: '#1A1F71',
@@ -50,12 +50,12 @@ export const adminTheme: ThemeTokens = {
     paymentTabby: '#3EBDB6',
     paymentTamara: '#00D09C',
 
-    // Charts (data visualization - Admin palette)
-    chartPrimary: '#2563EB',
-    chartSecondary: '#3B82F6',
-    chartTertiary: '#1D4ED8',
-    chartQuaternary: '#93C5FD',
-    chartQuinary: '#1E40AF',
+    // Charts (data visualization - نسق palette)
+    chartPrimary: '#5B9BD5',
+    chartSecondary: '#7BAEE0',
+    chartTertiary: '#4A8AC4',
+    chartQuaternary: '#9CC5E8',
+    chartQuinary: '#3A7AB3',
 
     // Status indicators (semantic)
     statusPending: '#F59E0B',
@@ -73,7 +73,7 @@ export const adminTheme: ThemeTokens = {
     borderDefault: '1px solid #E5E7EB',
     borderSubtle: '1px solid #F3F4F6',
     borderStrong: '2px solid #D1D5DB',
-    borderFocus: '2px solid #2563EB',
+    borderFocus: '2px solid #5B9BD5',
     borderDanger: '1px solid #EF4444',
     borderWarning: '1px solid #F59E0B',
     borderSuccess: '1px solid #10B981',
@@ -131,6 +131,6 @@ export const adminTheme: ThemeTokens = {
     brandTitleTemplate: 'لوحة التحكم | {page}',
     logoSrc: '/admin-logo.svg',
     faviconSrc: '/admin-favicon.ico',
-    themeColorMeta: '#2563EB',
+    themeColorMeta: '#5B9BD5',
   },
 };
