@@ -1,0 +1,22 @@
+{
+  "query": "SHOW TABLES LIKE '%facility%'",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute SHOW TABLES LIKE '%facility%'",
+  "rows": [
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH (%facility%)": "facilityAvailability"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH (%facility%)": "facilityEmployees"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH (%facility%)": "facilityRoles"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH (%facility%)": "facilityServices"
+    }
+  ],
+  "messages": [],
+  "stdout": "Tables_in_RJ75q8zpdyiixTqpSiryPH (%facility%)\nfacilityAvailability\nfacilityEmployees\nfacilityRoles\nfacilityServices\n",
+  "stderr": "",
+  "execution_time_ms": 1520
+}

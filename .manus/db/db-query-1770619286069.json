@@ -1,0 +1,14 @@
+{
+  "query": "SELECT 'orphan_services' as chk, COUNT(*) as cnt FROM services s LEFT JOIN facilities f ON s.facilityId = f.id WHERE s.facilityId IS NOT NULL AND f.id IS NULL",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute SELECT 'orphan_services' as chk, COUNT(*) as cnt FROM services s LEFT JOIN facilities f ON s.facilityId = f.id WHERE s.facilityId IS NOT NULL AND f.id IS NULL",
+  "rows": [
+    {
+      "chk": "orphan_services",
+      "cnt": "1"
+    }
+  ],
+  "messages": [],
+  "stdout": "chk\tcnt\norphan_services\t1\n",
+  "stderr": "",
+  "execution_time_ms": 1541
+}

@@ -1,0 +1,160 @@
+{
+  "query": "SELECT TABLE_NAME, INDEX_NAME, COLUMN_NAME, NON_UNIQUE FROM INFORMATION_SCHEMA.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME IN ('users','facilities','services','bookings','products','subscription_products','invoices','vendor_profiles','flower_inventory','bouquet_templates','vase_templates','flower_gift_addons','flower_orders','flower_alerts','vendor_balances','vendor_transactions','payments','reviews') ORDER BY TABLE_NAME, INDEX_NAME;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute SELECT TABLE_NAME, INDEX_NAME, COLUMN_NAME, NON_UNIQUE FROM INFORMATION_SCHEMA.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME IN ('users','facilities','services','bookings','products','subscription_products','invoices','vendor_profiles','flower_inventory','bouquet_templates','vase_templates','flower_gift_addons','flower_orders','flower_alerts','vendor_balances','vendor_transactions','payments','reviews') ORDER BY TABLE_NAME, INDEX_NAME;",
+  "rows": [
+    {
+      "TABLE_NAME": "bookings",
+      "INDEX_NAME": "PRIMARY",
+      "COLUMN_NAME": "id",
+      "NON_UNIQUE": "0"
+    },
+    {
+      "TABLE_NAME": "bouquet_templates",
+      "INDEX_NAME": "PRIMARY",
+      "COLUMN_NAME": "id",
+      "NON_UNIQUE": "0"
+    },
+    {
+      "TABLE_NAME": "facilities",
+      "INDEX_NAME": "PRIMARY",
+      "COLUMN_NAME": "id",
+      "NON_UNIQUE": "0"
+    },
+    {
+      "TABLE_NAME": "flower_alerts",
+      "INDEX_NAME": "PRIMARY",
+      "COLUMN_NAME": "id",
+      "NON_UNIQUE": "0"
+    },
+    {
+      "TABLE_NAME": "flower_gift_addons",
+      "INDEX_NAME": "PRIMARY",
+      "COLUMN_NAME": "id",
+      "NON_UNIQUE": "0"
+    },
+    {
+      "TABLE_NAME": "flower_inventory",
+      "INDEX_NAME": "PRIMARY",
+      "COLUMN_NAME": "id",
+      "NON_UNIQUE": "0"
+    },
+    {
+      "TABLE_NAME": "flower_orders",
+      "INDEX_NAME": "PRIMARY",
+      "COLUMN_NAME": "id",
+      "NON_UNIQUE": "0"
+    },
+    {
+      "TABLE_NAME": "invoices",
+      "INDEX_NAME": "PRIMARY",
+      "COLUMN_NAME": "id",
+      "NON_UNIQUE": "0"
+    },
+    {
+      "TABLE_NAME": "payments",
+      "INDEX_NAME": "PRIMARY",
+      "COLUMN_NAME": "id",
+      "NON_UNIQUE": "0"
+    },
+    {
+      "TABLE_NAME": "reviews",
+      "INDEX_NAME": "PRIMARY",
+      "COLUMN_NAME": "id",
+      "NON_UNIQUE": "0"
+    },
+    {
+      "TABLE_NAME": "services",
+      "INDEX_NAME": "PRIMARY",
+      "COLUMN_NAME": "id",
+      "NON_UNIQUE": "0"
+    },
+    {
+      "TABLE_NAME": "subscription_products",
+      "INDEX_NAME": "PRIMARY",
+      "COLUMN_NAME": "id",
+      "NON_UNIQUE": "0"
+    },
+    {
+      "TABLE_NAME": "users",
+      "INDEX_NAME": "",
+      "COLUMN_NAME": "phone",
+      "NON_UNIQUE": "1"
+    },
+    {
+      "TABLE_NAME": "users",
+      "INDEX_NAME": "PRIMARY",
+      "COLUMN_NAME": "id",
+      "NON_UNIQUE": "0"
+    },
+    {
+      "TABLE_NAME": "users",
+      "INDEX_NAME": "idx_users_phone",
+      "COLUMN_NAME": "phone",
+      "NON_UNIQUE": "1"
+    },
+    {
+      "TABLE_NAME": "users",
+      "INDEX_NAME": "idx_users_role",
+      "COLUMN_NAME": "role",
+      "NON_UNIQUE": "1"
+    },
+    {
+      "TABLE_NAME": "users",
+      "INDEX_NAME": "users_email_unique",
+      "COLUMN_NAME": "email",
+      "NON_UNIQUE": "0"
+    },
+    {
+      "TABLE_NAME": "users",
+      "INDEX_NAME": "users_openId_unique",
+      "COLUMN_NAME": "openId",
+      "NON_UNIQUE": "0"
+    },
+    {
+      "TABLE_NAME": "users",
+      "INDEX_NAME": "users_referralCode_unique",
+      "COLUMN_NAME": "referralCode",
+      "NON_UNIQUE": "0"
+    },
+    {
+      "TABLE_NAME": "vase_templates",
+      "INDEX_NAME": "PRIMARY",
+      "COLUMN_NAME": "id",
+      "NON_UNIQUE": "0"
+    },
+    {
+      "TABLE_NAME": "vendor_balances",
+      "INDEX_NAME": "PRIMARY",
+      "COLUMN_NAME": "id",
+      "NON_UNIQUE": "0"
+    },
+    {
+      "TABLE_NAME": "vendor_balances",
+      "INDEX_NAME": "vendor_id",
+      "COLUMN_NAME": "vendor_id",
+      "NON_UNIQUE": "0"
+    },
+    {
+      "TABLE_NAME": "vendor_profiles",
+      "INDEX_NAME": "PRIMARY",
+      "COLUMN_NAME": "id",
+      "NON_UNIQUE": "0"
+    },
+    {
+      "TABLE_NAME": "vendor_profiles",
+      "INDEX_NAME": "vendor_profiles_user_id_unique",
+      "COLUMN_NAME": "user_id",
+      "NON_UNIQUE": "0"
+    },
+    {
+      "TABLE_NAME": "vendor_transactions",
+      "INDEX_NAME": "PRIMARY",
+      "COLUMN_NAME": "id",
+      "NON_UNIQUE": "0"
+    }
+  ],
+  "messages": [],
+  "stdout": "TABLE_NAME\tINDEX_NAME\tCOLUMN_NAME\tNON_UNIQUE\nbookings\tPRIMARY\tid\t0\nbouquet_templates\tPRIMARY\tid\t0\nfacilities\tPRIMARY\tid\t0\nflower_alerts\tPRIMARY\tid\t0\nflower_gift_addons\tPRIMARY\tid\t0\nflower_inventory\tPRIMARY\tid\t0\nflower_orders\tPRIMARY\tid\t0\ninvoices\tPRIMARY\tid\t0\npayments\tPRIMARY\tid\t0\nreviews\tPRIMARY\tid\t0\nservices\tPRIMARY\tid\t0\nsubscription_products\tPRIMARY\tid\t0\nusers\t\tphone\t1\nusers\tPRIMARY\tid\t0\nusers\tidx_users_phone\tphone\t1\nusers\tidx_users_role\trole\t1\nusers\tusers_email_unique\temail\t0\nusers\tusers_openId_unique\topenId\t0\nusers\tusers_referralCode_unique\treferralCode\t0\nvase_templates\tPRIMARY\tid\t0\nvendor_balances\tPRIMARY\tid\t0\nvendor_balances\tvendor_id\tvendor_id\t0\nvendor_profiles\tPRIMARY\tid\t0\nvendor_profiles\tvendor_profiles_user_id_unique\tuser_id\t0\nvendor_transactions\tPRIMARY\tid\t0\n",
+  "stderr": "",
+  "execution_time_ms": 1592
+}

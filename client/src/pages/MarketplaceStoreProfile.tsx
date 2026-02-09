@@ -326,7 +326,7 @@ export default function MarketplaceStoreProfile() {
             {facility.services && facility.services.length > 0 ? (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {facility.services.map((service: any) => (
-                  <Link key={service.id} href={`/souq/service/${service.id}`}>
+                  <Link key={service.id} href={`/souq/services/${service.id}`}>
                     <Card className="group hover:shadow-xl transition-all duration-300 overflow-hidden cursor-pointer">
                       <div className="p-4">
                         <h3 className="font-bold text-lg text-gray-900 mb-2 group-hover:text-[var(--souq-primary)] transition-colors">

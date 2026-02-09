@@ -399,6 +399,7 @@ function Router() {
       <Route path="/mahfal/plan/:templateId" component={PlanEvent} />
       <Route path="/souq/directory" component={Directory} />
       <Route path="/souq/services/:id" component={ServiceDetails} />
+      <Route path="/souq/service/:id" component={({}) => { const id = window.location.pathname.split('/').pop(); window.location.replace(`/souq/services/${id}`); return null; }} />
       <Route path="/souq/services" component={MarketplaceServices} />
       <Route path="/souq/flower-shop/:id" component={FlowerShopPage} />
       <Route path="/souq/facilities/compare" component={CompareFacilities} />

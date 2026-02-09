@@ -1,0 +1,8 @@
+{
+  "query": "CREATE INDEX IF NOT EXISTS idx_vendor_profiles_userId ON vendor_profiles(userId);\nCREATE INDEX IF NOT EXISTS idx_invoices_userId ON invoices(userId);\nCREATE INDEX IF NOT EXISTS idx_flower_inventory_facilityId ON flower_inventory(facility_id);\nCREATE INDEX IF NOT EXISTS idx_bouquet_templates_facilityId ON bouquet_templates(facility_id);\nCREATE INDEX IF NOT EXISTS idx_flower_orders_facilityId ON flower_orders(facility_id)",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute CREATE INDEX IF NOT EXISTS idx_vendor_profiles_userId ON vendor_profiles(userId);\nCREATE INDEX IF NOT EXISTS idx_invoices_userId ON invoices(userId);\nCREATE INDEX IF NOT EXISTS idx_flower_inventory_facilityId ON flower_inventory(facility_id);\nCREATE INDEX IF NOT EXISTS idx_bouquet_templates_facilityId ON bouquet_templates(facility_id);\nCREATE INDEX IF NOT EXISTS idx_flower_orders_facilityId ON flower_orders(facility_id)",
+  "returncode": 1,
+  "logs": [
+    "ERROR 1072 (42000) at line 1: column does not exist: userId"
+  ]
+}

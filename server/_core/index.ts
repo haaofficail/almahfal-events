@@ -80,6 +80,33 @@ async function startServer() {
       createContext,
     })
   );
+  // Global error handler - منع تسريب أخطاء SQL/DB للمستخدم
+  app.use((err: any, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
+    const referenceId = `ref_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+    console.error(`[Global Error Handler] [${referenceId}]`, err.message || err);
+    
+    // تحويل أخطاء DB إلى رسائل آمنة
+    const isDbError = err.message?.includes('ER_') ||
+      err.message?.includes('ECONNREFUSED') ||
+      err.message?.includes('no available peers') ||
+      err.message?.includes('PROTOCOL_') ||
+      err.message?.includes('ETIMEDOUT');
+    
+    if (isDbError) {
+      return res.status(503).json({
+        error: 'SERVICE_TEMPORARILY_UNAVAILABLE',
+        message: 'حدث خطأ مؤقت في النظام. يرجى المحاولة لاحقاً.',
+        referenceId,
+      });
+    }
+    
+    res.status(err.status || 500).json({
+      error: 'INTERNAL_SERVER_ERROR',
+      message: 'حدث خطأ غير متوقع.',
+      referenceId,
+    });
+  });
+
   // development mode uses Vite, production mode uses static files
   if (process.env.NODE_ENV === "development") {
     await setupVite(app, server);

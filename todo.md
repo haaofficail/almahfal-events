@@ -1034,3 +1034,16 @@
 - [x] اختبارات Archive Logic Fields
 - [x] اختبارات التنبيهات الذكية
 - [x] اختبارات Template-Driven Checkbox Controls
+
+
+## إصلاح أخطاء
+- [x] خطأ 404 في /souq/service/:id - إضافة redirect من مفرد إلى جمع + إصلاح الرابط في MarketplaceStoreProfile
+
+## فحص وتصحيح DB-first لنظام نسق
+- [x] A) جمع خريطة العلاقات (Schema Map) - 30+ جدول مع علاقات الربط
+- [x] B) فحص سلامة البيانات - 34 orphan booking, 1 orphan service, 88 null facility, 102 null userId
+- [ ] C) إصلاحات آمنة (Data Repair) - مؤجل لموافقة المستخدم
+- [x] D) قيود وفهارس - 18 index جديد على أعمدة الربط
+- [x] E) تأمين API - dbErrorHandler middleware + Express global error handler + onError
+- [ ] اختبارات vitest
+- [x] تقرير تشخيص (db-integrity-results.md + db-integrity-report.md)
