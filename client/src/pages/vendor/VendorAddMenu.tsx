@@ -3,7 +3,7 @@ import { Link, useLocation } from "wouter";
 import { 
   Home, Users, Plus, Calendar, MoreHorizontal, 
   ArrowLeft, X, CalendarCheck, Video, RefreshCw,
-  Package, Gift, Layers, PlusCircle
+  Package, Gift, Layers, PlusCircle, Flower2
 } from "lucide-react";
 
 // مكون التنقل السفلي
@@ -56,6 +56,14 @@ const addMenuItems = [
     icon: Layers,
     path: '/vendor/add/package',
     color: "var(--souq-primary)"
+  },
+  {
+    id: 'flowers',
+    title: 'محل ورد',
+    description: 'نظام متكامل لإدارة محل الورد: مخزون، باقات، فازات، هدايا، توصيل.',
+    icon: Flower2,
+    path: '/vendor/flowers',
+    color: '#E91E63'
   }
 ];
 

@@ -84,6 +84,7 @@ import { paymentAgreementsRouter } from "./routers-payment-agreements";
 import { serviceOffersRouter } from "./routers-service-offers";
 import { marketplaceFacilitiesRouter } from "./routers-marketplace-facilities";
 import { themeRouter } from "./routers-theme";
+import { flowersRouter } from "./routers-flowers";
 import { nasaqAuthRouter } from "./routers-nasaq-auth";
 import { souqAuthRouter } from "./routers-souq-auth";
 import { inquiriesRouter } from "./routers-inquiries";
@@ -1097,6 +1098,9 @@ export const appRouter = router({
 
   // نظام الثيم المركزي
   theme: themeRouter,
+
+  // نظام محلات الورد (Template-Driven)
+  flowers: flowersRouter,
 });
 
 export type AppRouter = typeof appRouter;

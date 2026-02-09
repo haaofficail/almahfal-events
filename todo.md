@@ -969,3 +969,68 @@
 - [x] حجم كبير يعطي هيبة (h-32 → h-44 → h-52)
 - [x] متوافق مع الجوال والديسكتوب
 - [x] حلقات زخرفية دائرية (ring-rotate + ring-pulse)
+
+
+## نظام محلات الورد (Template-Driven) - نوع خدمة جديد في نسق
+
+### المرحلة 1: قاعدة البيانات (Schema)
+- [x] جداول المخزون (flower_inventory) - نوع، مصدر، كمية، سعر شراء، عمر، حالة
+- [x] جداول الباقات (bouquet_templates) - اسم، حجم، طابع، مكونات، بدائل، حالات
+- [x] جداول الفازات (vase_templates) - سعة، مصدر، سعر، حالة
+- [x] جداول الهدايا (flower_gift_addons) - اسم، نوع، سعر، كمية، حالة
+- [x] جداول المواسم (seasonal_packages) - اسم، مكونات، فترة، حالة
+- [x] جداول التوصيل (flower_delivery_zones) - فئة، سعر، وقت، قيود
+- [x] جداول كروت الإهداء (flower_gift_cards) - نص، خلفية، نوع
+- [x] جداول أوقات الدوام (flower_business_hours) - يوم، فتح/إغلاق، حالة
+- [x] جداول القواعد (flower_shop_rules) - زحمة، إخفاء، تقييد
+- [x] جدول الطلبات (flower_orders) + التنبيهات (flower_alerts)
+- [x] تنفيذ SQL مباشر لإنشاء الجداول
+
+### المرحلة 2: Server-side (tRPC procedures)
+- [x] CRUD مخزون الورد (db-flowers.ts + routers-flowers.ts)
+- [x] CRUD الباقات (مع Recipe builder)
+- [x] CRUD الفازات
+- [x] CRUD الهدايا
+- [x] CRUD المواسم
+- [x] CRUD التوصيل
+- [x] CRUD كروت الإهداء
+- [x] CRUD أوقات الدوام
+- [x] نظام عرض اليوم (تلقائي + يدوي)
+- [x] نظام التنبيهات الذكية (عمر الورد)
+- [x] نظام الباقة المخصصة (Recipe builder تلقائي)
+- [x] نظام Archive (أرشفة بدل حذف)
+- [x] إحصائيات المحل (getFlowerShopStats)
+
+### المرحلة 3: واجهة المورد - المخزون والباقات
+- [x] صفحة لوحة تحكم محل الورد (VendorFlowerDashboard)
+- [x] صفحة إدارة المخزون (VendorFlowerInventory - جدول + إضافة/تعديل/أرشفة)
+- [x] صفحة إدارة الباقات (VendorFlowerBouquets - بطاقات + تشيك بوكس + Recipe)
+
+### المرحلة 4: واجهة المورد - الفازات والهدايا والمواسم والتوصيل
+- [x] صفحة إدارة الفازات (VendorFlowerVases)
+- [x] صفحة إدارة الهدايا (VendorFlowerGifts)
+- [x] صفحة إدارة المواسم (VendorFlowerSeasonal - بكج رمضان وغيره)
+- [x] صفحة إدارة التوصيل (VendorFlowerDelivery - 3 فئات)
+
+### المرحلة 5: واجهة المورد - عرض اليوم والتنبيهات والدوام والكروت
+- [x] صفحة عرض اليوم + التنبيهات الذكية (VendorFlowerDailyOffer)
+- [x] صفحة أوقات الدوام (VendorFlowerSchedule)
+- [x] صفحة كروت الإهداء (VendorFlowerGiftCards)
+
+### المرحلة 6: واجهة العميل (Customer Journey)
+- [x] صفحة متجر الورد في السوق (FlowerShopPage)
+- [x] عرض الباقات الجاهزة + عرض اليوم
+- [x] عرض الفازات والهدايا
+- [x] اختيار التوصيل
+- [x] Route مسجل في App.tsx (/souq/flower-shop/:id)
+
+### المرحلة 7: الأمان والاختبارات
+- [x] نظام Archive كامل (لا حذف لما انباع - totalSold check)
+- [x] حقول status/isActive في كل الجداول
+- [x] اختبارات vitest (44 اختبار - 100% نجاح)
+- [x] اختبارات Schema Validation
+- [x] اختبارات Database Tables Exist
+- [x] اختبارات CRUD Read Operations
+- [x] اختبارات Archive Logic Fields
+- [x] اختبارات التنبيهات الذكية
+- [x] اختبارات Template-Driven Checkbox Controls

@@ -5877,3 +5877,368 @@ export const refunds = mysqlTable("refunds", {
 
 export type Refund = typeof refunds.$inferSelect;
 export type InsertRefund = typeof refunds.$inferInsert;
+
+
+// ═══════════════════════════════════════════════════════════════════
+// نظام محلات الورد (Flower Shop System) — Template-Driven
+// ═══════════════════════════════════════════════════════════════════
+
+/**
+ * مخزون الورد — كل نوع ورد مع مصدره وكميته وعمره
+ * الحالات: active / low_stock / expired / archived
+ */
+export const flowerInventory = mysqlTable("flower_inventory", {
+  id: int("id").autoincrement().primaryKey(),
+  facilityId: int("facility_id").notNull(),
+  
+  // بيانات الوردة
+  name: varchar("name", { length: 100 }).notNull(), // مثل: جوري، توليب، أقحوان
+  nameEn: varchar("name_en", { length: 100 }),
+  source: varchar("source", { length: 100 }).notNull(), // كيني، هولندي، محلي، إكوادوري
+  color: varchar("color", { length: 50 }), // أحمر، أبيض، وردي، مشكّل
+  
+  // الكمية والتسعير
+  quantity: int("quantity").default(0).notNull(),
+  unitCost: decimal("unit_cost", { precision: 10, scale: 2 }).notNull(), // سعر الشراء للوحدة
+  unitPrice: decimal("unit_price", { precision: 10, scale: 2 }), // سعر البيع المقترح
+  
+  // عمر الورد — مهم جداً للتنبيهات
+  receivedAt: bigint("received_at", { mode: "number" }).notNull(), // تاريخ الاستلام (Unix ms)
+  shelfLifeHours: int("shelf_life_hours").default(72), // العمر الافتراضي بالساعات
+  
+  // الحالة
+  status: mysqlEnum("flower_inv_status", ["active", "low_stock", "expired", "archived"]).default("active").notNull(),
+  showToCustomer: boolean("show_to_customer").default(false), // إظهار تفاصيل الورد للعميل
+  
+  // صورة اختيارية
+  image: text("image"),
+  notes: text("notes"),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+export type FlowerInventory = typeof flowerInventory.$inferSelect;
+export type InsertFlowerInventory = typeof flowerInventory.$inferInsert;
+
+/**
+ * قوالب الباقات (Bouquet Templates) — الوصفات الجاهزة
+ * كل باقة = Recipe من أنواع ورد + حجم + طابع
+ * الحالات: draft / published / archived
+ */
+export const bouquetTemplates = mysqlTable("bouquet_templates", {
+  id: int("id").autoincrement().primaryKey(),
+  facilityId: int("facility_id").notNull(),
+  
+  name: varchar("name", { length: 150 }).notNull(),
+  description: text("description"),
+  image: text("image"),
+  
+  // التصنيف
+  size: mysqlEnum("bouquet_size", ["small", "medium", "large", "xlarge"]).default("medium").notNull(),
+  mood: varchar("mood", { length: 100 }), // رومانسي، كلاسيكي، عصري، فخم
+  occasion: varchar("occasion", { length: 100 }), // زواج، تخرج، عيد ميلاد، تهنئة، عام
+  
+  // المكونات (Recipe) — JSON array: [{flowerId, flowerName, quantity, isSubstitutable, alternativeFlowerId}]
+  recipe: json("recipe"),
+  
+  // التسعير
+  basePrice: decimal("base_price", { precision: 10, scale: 2 }).notNull(),
+  costPrice: decimal("cost_price", { precision: 10, scale: 2 }), // تكلفة المكونات
+  
+  // تشيك بوكسات التحكم
+  isActive: boolean("is_active").default(true).notNull(),
+  showInServices: boolean("show_in_services").default(true).notNull(), // تظهر في الخدمات
+  allowCustomization: boolean("allow_customization").default(false), // تقبل تخصيص
+  allowVase: boolean("allow_vase").default(true), // تقبل فازة
+  suitableForRush: boolean("suitable_for_rush").default(false), // مناسبة للزحمة
+  isDailyOffer: boolean("is_daily_offer").default(false), // عرض اليوم
+  
+  // الحالة
+  status: mysqlEnum("bouquet_status", ["draft", "published", "archived"]).default("draft").notNull(),
+  totalSold: int("total_sold").default(0).notNull(), // عدد المبيعات (يمنع الحذف إذا > 0)
+  
+  // ترتيب العرض
+  displayOrder: int("display_order").default(0),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+export type BouquetTemplate = typeof bouquetTemplates.$inferSelect;
+export type InsertBouquetTemplate = typeof bouquetTemplates.$inferInsert;
+
+/**
+ * قوالب الفازات — الفازة = خدمة إضافية
+ * لا أسماء ولا صور، فقط سعة ومصدر وسعر
+ */
+export const vaseTemplates = mysqlTable("vase_templates", {
+  id: int("id").autoincrement().primaryKey(),
+  facilityId: int("facility_id").notNull(),
+  
+  capacity: mysqlEnum("vase_capacity", ["small", "medium", "large"]).default("medium").notNull(),
+  sourceType: mysqlEnum("vase_source", ["shop", "supplier"]).default("shop").notNull(), // محل أو مندوب
+  
+  price: decimal("vase_price", { precision: 10, scale: 2 }).notNull(),
+  quantity: int("vase_quantity").default(0).notNull(),
+  
+  // التحكم
+  isAvailableToday: boolean("is_available_today").default(true).notNull(),
+  isActive: boolean("is_active").default(true).notNull(),
+  status: mysqlEnum("vase_status", ["draft", "published", "archived"]).default("published").notNull(),
+  totalSold: int("vase_total_sold").default(0).notNull(),
+  
+  // سياسة البدائل
+  substitutePolicy: mysqlEnum("substitute_policy", ["refund", "upgrade", "none"]).default("upgrade"),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+export type VaseTemplate = typeof vaseTemplates.$inferSelect;
+export type InsertVaseTemplate = typeof vaseTemplates.$inferInsert;
+
+/**
+ * الهدايا (Addons) — شوكولاتة، تمر، بخور، عطر
+ */
+export const flowerGiftAddons = mysqlTable("flower_gift_addons", {
+  id: int("id").autoincrement().primaryKey(),
+  facilityId: int("facility_id").notNull(),
+  
+  name: varchar("gift_name", { length: 150 }).notNull(),
+  description: text("gift_description"),
+  image: text("gift_image"),
+  
+  price: decimal("gift_price", { precision: 10, scale: 2 }).notNull(),
+  quantity: int("gift_quantity"), // null = غير محدود
+  
+  // التحكم
+  isAvailableToday: boolean("gift_available_today").default(true).notNull(),
+  isActive: boolean("gift_active").default(true).notNull(),
+  hideWhenOutOfStock: boolean("hide_when_out_of_stock").default(true), // تختفي تلقائياً إذا خلصت
+  status: mysqlEnum("gift_status", ["draft", "published", "archived"]).default("published").notNull(),
+  totalSold: int("gift_total_sold").default(0).notNull(),
+  
+  displayOrder: int("gift_display_order").default(0),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+export type FlowerGiftAddon = typeof flowerGiftAddons.$inferSelect;
+export type InsertFlowerGiftAddon = typeof flowerGiftAddons.$inferInsert;
+
+/**
+ * الباقات الموسمية (رمضان، عيد، يوم الأم، إلخ)
+ */
+export const seasonalPackages = mysqlTable("seasonal_packages", {
+  id: int("id").autoincrement().primaryKey(),
+  facilityId: int("facility_id").notNull(),
+  
+  name: varchar("season_name", { length: 150 }).notNull(),
+  description: text("season_description"),
+  image: text("season_image"),
+  
+  // المكونات — JSON: {bouquetTemplateId, giftAddonIds[], giftCardIncluded, customMessage}
+  components: json("season_components"),
+  
+  price: decimal("season_price", { precision: 10, scale: 2 }).notNull(),
+  
+  // فترة التفعيل
+  startDate: bigint("season_start", { mode: "number" }), // Unix ms
+  endDate: bigint("season_end", { mode: "number" }), // Unix ms
+  
+  // التحكم
+  isActive: boolean("season_active").default(false).notNull(),
+  status: mysqlEnum("season_status", ["draft", "published", "archived"]).default("draft").notNull(),
+  totalSold: int("season_total_sold").default(0).notNull(),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+export type SeasonalPackage = typeof seasonalPackages.$inferSelect;
+export type InsertSeasonalPackage = typeof seasonalPackages.$inferInsert;
+
+/**
+ * مناطق التوصيل — 3 فئات: قريب، متوسط، بعيد
+ */
+export const flowerDeliveryZones = mysqlTable("flower_delivery_zones", {
+  id: int("id").autoincrement().primaryKey(),
+  facilityId: int("facility_id").notNull(),
+  
+  zoneName: varchar("zone_name", { length: 100 }).notNull(), // قريب، متوسط، بعيد
+  zoneType: mysqlEnum("zone_type", ["near", "medium", "far"]).default("near").notNull(),
+  
+  price: decimal("zone_price", { precision: 10, scale: 2 }).notNull(),
+  estimatedMinutes: int("estimated_minutes").default(30), // الوقت المتوقع بالدقائق
+  
+  // القيود
+  allowVase: boolean("zone_allow_vase").default(true), // السماح بالفازة
+  allowCustomization: boolean("zone_allow_custom").default(true), // السماح بالتخصيص
+  maxWeight: decimal("zone_max_weight", { precision: 5, scale: 2 }), // الحد الأقصى للوزن (كجم)
+  
+  isActive: boolean("zone_active").default(true).notNull(),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+export type FlowerDeliveryZone = typeof flowerDeliveryZones.$inferSelect;
+export type InsertFlowerDeliveryZone = typeof flowerDeliveryZones.$inferInsert;
+
+/**
+ * كروت الإهداء — نص + خلفية
+ */
+export const flowerGiftCards = mysqlTable("flower_gift_cards", {
+  id: int("id").autoincrement().primaryKey(),
+  facilityId: int("facility_id").notNull(),
+  
+  // نوع الكرت
+  cardType: mysqlEnum("card_type", ["general", "custom_image", "text_only"]).default("general").notNull(),
+  
+  // المحتوى
+  templateName: varchar("card_template_name", { length: 100 }), // اسم القالب
+  defaultMessage: text("card_default_message"), // رسالة افتراضية
+  backgroundImage: text("card_bg_image"), // صورة الخلفية
+  
+  // التحكم
+  allowCustomImage: boolean("allow_custom_image").default(false), // السماح برفع صورة
+  allowCustomMessage: boolean("allow_custom_message").default(true),
+  isPrintReady: boolean("is_print_ready").default(false), // ملف طباعة جاهز
+  
+  isActive: boolean("card_active").default(true).notNull(),
+  status: mysqlEnum("card_status", ["draft", "published", "archived"]).default("published").notNull(),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+export type FlowerGiftCard = typeof flowerGiftCards.$inferSelect;
+export type InsertFlowerGiftCard = typeof flowerGiftCards.$inferInsert;
+
+/**
+ * أوقات الدوام — جدول أيام الأسبوع
+ */
+export const flowerBusinessHours = mysqlTable("flower_business_hours", {
+  id: int("id").autoincrement().primaryKey(),
+  facilityId: int("facility_id").notNull(),
+  
+  dayOfWeek: int("day_of_week").notNull(), // 0=أحد, 1=اثنين, ... 6=سبت
+  
+  isOpen: boolean("is_open").default(true).notNull(),
+  openTime: varchar("open_time", { length: 5 }), // "09:00"
+  closeTime: varchar("close_time", { length: 5 }), // "22:00"
+  
+  acceptFutureOrders: boolean("accept_future_orders").default(true), // استقبال طلبات مستقبلية
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+export type FlowerBusinessHours = typeof flowerBusinessHours.$inferSelect;
+export type InsertFlowerBusinessHours = typeof flowerBusinessHours.$inferInsert;
+
+/**
+ * قواعد المحل — زحمة، إخفاء، تقييد
+ */
+export const flowerShopRules = mysqlTable("flower_shop_rules", {
+  id: int("id").autoincrement().primaryKey(),
+  facilityId: int("facility_id").notNull().unique(), // قاعدة واحدة لكل منشأة
+  
+  // وضع الزحمة
+  rushModeEnabled: boolean("rush_mode").default(false).notNull(),
+  rushHideGifts: boolean("rush_hide_gifts").default(true), // إيقاف الهدايا وقت الزحمة
+  rushHideCustomization: boolean("rush_hide_custom").default(true), // إيقاف التخصيص
+  rushOnlyQuickBouquets: boolean("rush_only_quick").default(true), // فقط الباقات السريعة
+  
+  // عرض اليوم
+  dailyOfferEnabled: boolean("daily_offer_enabled").default(false),
+  dailyOfferAutoGenerate: boolean("daily_offer_auto").default(false), // توليد تلقائي
+  dailyOfferMaxQuantity: int("daily_offer_max_qty").default(10),
+  dailyOfferDiscountPercent: int("daily_offer_discount").default(20), // نسبة الخصم
+  
+  // إعدادات عامة
+  showFlowerDetails: boolean("show_flower_details").default(false), // إظهار تفاصيل الورد للعميل
+  allowCustomBouquet: boolean("allow_custom_bouquet").default(true), // السماح بباقة مخصصة
+  maxCustomOptions: int("max_custom_options").default(3), // الحد الأقصى لخيارات التخصيص
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+export type FlowerShopRules = typeof flowerShopRules.$inferSelect;
+export type InsertFlowerShopRules = typeof flowerShopRules.$inferInsert;
+
+/**
+ * طلبات الورد — مع Snapshot كامل
+ */
+export const flowerOrders = mysqlTable("flower_orders", {
+  id: int("id").autoincrement().primaryKey(),
+  facilityId: int("facility_id").notNull(),
+  customerId: int("customer_id").notNull(),
+  
+  // نوع الطلب
+  orderType: mysqlEnum("order_type", ["bouquet", "custom", "daily_offer", "seasonal"]).default("bouquet").notNull(),
+  
+  // المكونات المختارة
+  bouquetTemplateId: int("bouquet_template_id"),
+  vaseTemplateId: int("vase_template_id"),
+  seasonalPackageId: int("seasonal_package_id"),
+  giftCardId: int("gift_card_id"),
+  
+  // الهدايا المختارة — JSON array: [{addonId, name, price, quantity}]
+  selectedAddons: json("selected_addons"),
+  
+  // بيانات الباقة المخصصة — JSON: {size, mood, preferredFlower, generatedRecipe}
+  customBouquetData: json("custom_bouquet_data"),
+  
+  // كرت الإهداء
+  giftMessage: text("gift_message"),
+  giftCardImage: text("gift_card_image"), // صورة مرفوعة من العميل
+  
+  // التوصيل
+  deliveryZoneId: int("delivery_zone_id"),
+  deliveryAddress: text("delivery_address"),
+  deliveryPhone: varchar("delivery_phone", { length: 20 }),
+  deliveryNotes: text("delivery_notes"),
+  preferredDeliveryTime: bigint("preferred_delivery_time", { mode: "number" }), // Unix ms
+  
+  // التسعير
+  bouquetPrice: decimal("bouquet_price", { precision: 10, scale: 2 }).default("0"),
+  vasePrice: decimal("vase_price", { precision: 10, scale: 2 }).default("0"),
+  addonsPrice: decimal("addons_price", { precision: 10, scale: 2 }).default("0"),
+  deliveryPrice: decimal("delivery_price", { precision: 10, scale: 2 }).default("0"),
+  discountAmount: decimal("flower_discount", { precision: 10, scale: 2 }).default("0"),
+  totalPrice: decimal("flower_total", { precision: 10, scale: 2 }).notNull(),
+  
+  // الحالة
+  status: mysqlEnum("flower_order_status", [
+    "pending", "confirmed", "preparing", "ready", "out_for_delivery", "delivered", "cancelled"
+  ]).default("pending").notNull(),
+  
+  paymentStatus: mysqlEnum("flower_payment_status", ["pending", "paid", "refunded"]).default("pending").notNull(),
+  
+  // Snapshot — نسخة كاملة من كل البيانات وقت الطلب (JSON)
+  orderSnapshot: json("order_snapshot"),
+  
+  cancelledAt: timestamp("cancelled_at"),
+  cancelReason: text("cancel_reason"),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+export type FlowerOrder = typeof flowerOrders.$inferSelect;
+export type InsertFlowerOrder = typeof flowerOrders.$inferInsert;
+
+/**
+ * تنبيهات عمر الورد — تتولد تلقائياً
+ */
+export const flowerAlerts = mysqlTable("flower_alerts", {
+  id: int("id").autoincrement().primaryKey(),
+  facilityId: int("facility_id").notNull(),
+  inventoryId: int("inventory_id").notNull(),
+  
+  alertType: mysqlEnum("alert_type", ["warning_24h", "critical_48h", "expired"]).notNull(),
+  message: text("alert_message"),
+  
+  // الإجراء المتخذ
+  actionTaken: mysqlEnum("action_taken", ["none", "daily_offer", "discount", "hidden"]).default("none"),
+  isRead: boolean("is_read").default(false).notNull(),
+  isDismissed: boolean("is_dismissed").default(false).notNull(),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+export type FlowerAlert = typeof flowerAlerts.$inferSelect;
+export type InsertFlowerAlert = typeof flowerAlerts.$inferInsert;

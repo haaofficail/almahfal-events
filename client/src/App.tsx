@@ -76,6 +76,7 @@ import EventMembers from "./pages/EventMembers";
 import EventRsvp from "./pages/EventRsvp";
 import MyAssignedTasks from "./pages/MyAssignedTasks";
 import CompareFacilities from "./pages/marketplace/CompareFacilities";
+import FlowerShopPage from "./pages/marketplace/FlowerShopPage";
 import FacilityRedirect from "./pages/FacilityRedirect";
 
 // لوحة المورد الجديدة
@@ -134,6 +135,16 @@ import VendorHelpCenter from "./pages/vendor/settings/HelpCenter";
 import VendorCreateFacility from "./pages/vendor/CreateFacility";
 import VendorAddons from "./pages/vendor/VendorAddons";
 import VendorCustomFields from "./pages/vendor/VendorCustomFields";
+import VendorFlowerDashboard from "./pages/vendor/VendorFlowerDashboard";
+import VendorFlowerInventory from "./pages/vendor/VendorFlowerInventory";
+import VendorFlowerBouquets from "./pages/vendor/VendorFlowerBouquets";
+import VendorFlowerVases from "./pages/vendor/VendorFlowerVases";
+import VendorFlowerGifts from "./pages/vendor/VendorFlowerGifts";
+import VendorFlowerDelivery from "./pages/vendor/VendorFlowerDelivery";
+import VendorFlowerSeasonal from "./pages/vendor/VendorFlowerSeasonal";
+import VendorFlowerDailyOffer from "./pages/vendor/VendorFlowerDailyOffer";
+import VendorFlowerSchedule from "./pages/vendor/VendorFlowerSchedule";
+import VendorFlowerGiftCards from "./pages/vendor/VendorFlowerGiftCards";
 import BulkUpload from "./pages/BulkUpload";
 
 import BookingReview from "./pages/BookingReview";
@@ -344,6 +355,17 @@ function Router() {
       <Route path="/vendor/help" component={withVendorGuard(VendorHelpCenter)} />
       <Route path="/vendor/addons" component={withVendorGuard(VendorAddons)} />
       <Route path="/vendor/custom-fields" component={withVendorGuard(VendorCustomFields)} />
+      {/* نظام محلات الورد */}
+      <Route path="/vendor/flowers" component={withVendorGuard(VendorFlowerDashboard)} />
+      <Route path="/vendor/flowers/inventory" component={withVendorGuard(VendorFlowerInventory)} />
+      <Route path="/vendor/flowers/bouquets" component={withVendorGuard(VendorFlowerBouquets)} />
+      <Route path="/vendor/flowers/vases" component={withVendorGuard(VendorFlowerVases)} />
+      <Route path="/vendor/flowers/gifts" component={withVendorGuard(VendorFlowerGifts)} />
+      <Route path="/vendor/flowers/delivery" component={withVendorGuard(VendorFlowerDelivery)} />
+      <Route path="/vendor/flowers/seasonal" component={withVendorGuard(VendorFlowerSeasonal)} />
+      <Route path="/vendor/flowers/daily-offer" component={withVendorGuard(VendorFlowerDailyOffer)} />
+      <Route path="/vendor/flowers/schedule" component={withVendorGuard(VendorFlowerSchedule)} />
+      <Route path="/vendor/flowers/gift-cards" component={withVendorGuard(VendorFlowerGiftCards)} />
       <Route path="/nasaq/bulk-upload" component={() => (
         <NasaqEnterpriseLayout>
           <BulkUpload />
@@ -378,6 +400,7 @@ function Router() {
       <Route path="/souq/directory" component={Directory} />
       <Route path="/souq/services/:id" component={ServiceDetails} />
       <Route path="/souq/services" component={MarketplaceServices} />
+      <Route path="/souq/flower-shop/:id" component={FlowerShopPage} />
       <Route path="/souq/facilities/compare" component={CompareFacilities} />
       <Route path="/souq/facilities/:id" component={FacilityDetails} />
       <Route path="/mahfal/events" component={ClientDashboard} />
