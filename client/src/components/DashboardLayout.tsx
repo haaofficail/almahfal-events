@@ -66,7 +66,7 @@ function AdminStatusBadge({ status }: { status: FeatureStatus }) {
   
   return (
     <span
-      className={`inline-flex items-center px-1.5 py-0.5 rounded-full text-[9px] font-medium leading-none whitespace-nowrap mr-auto ${
+      className={`inline-flex items-center px-1.5 py-0.5 rounded-full text-[9px] font-medium leading-none whitespace-nowrap shrink-0 ${
         isStub
           ? "bg-slate-100 text-slate-400"
           : "bg-amber-50 text-amber-500"
@@ -242,6 +242,11 @@ function DashboardLayoutContent({
       return;
     }
     setLocation(feature.route);
+    
+    // إغلاق Sidebar تلقائياً في الجوال
+    if (isMobile && state === "expanded") {
+      toggleSidebar();
+    }
   };
 
   return (
@@ -290,14 +295,14 @@ function DashboardLayoutContent({
                             isActive={isActive}
                             onClick={() => handleNavClick(feature)}
                             tooltip={feature.label}
-                            className={`h-9 transition-all font-normal ${
+                            className={`${isMobile ? 'h-11' : 'h-9'} transition-all font-normal ${
                               feature.status === "stub" ? "opacity-50" : ""
                             }`}
                           >
                             <feature.icon
-                              className={`h-4 w-4 ${isActive ? "text-primary" : ""}`}
+                              className={`h-4 w-4 shrink-0 ${isActive ? "text-primary" : ""}`}
                             />
-                            <span className="flex-1">{feature.label}</span>
+                            <span className="flex-1 truncate min-w-0">{feature.label}</span>
                             <AdminStatusBadge status={feature.status} />
                           </SidebarMenuButton>
                         </SidebarMenuItem>

@@ -2146,3 +2146,40 @@
 - [x] التحقق من عدم تأثر بوابات أخرى (نسق، سوق، محفل)
 - [x] اختبار جميع صفحات الأدمن للتأكد من تطبيق الثيم
 - [x] التحقق من استقلالية admin-theme.css
+
+
+## 🔧 إصلاح تداخل النصوص في Sidebar
+
+**التاريخ:** 2026-02-09
+**المشكلة:** تداخل النصوص في لوحة السايد بار (Sidebar) لبوابة الأدمن
+
+### المرحلة 1: فحص وتحديد المشكلة
+- [ ] فحص AdminLayout/DashboardLayout
+- [ ] فحص عرض Sidebar وطول النصوص
+- [ ] تحديد مصدر التداخل (overflow, width, padding)
+
+### المرحلة 2: إصلاح التداخل
+- [ ] تطبيق text truncate أو word wrap
+- [ ] ضبط عرض Sidebar
+- [ ] تحسين spacing و padding
+- [ ] تطبيق AdminMintTheme على Sidebar
+
+### المرحلة 3: اختبار
+- [ ] اختبار على Desktop (1920px)
+- [ ] اختبار على Laptop (1366px)
+- [ ] اختبار على Tablet (768px)
+
+### المرحلة 4: Checkpoint
+- [ ] حفظ checkpoint نهائي
+- [x] فحص AdminLayout/DashboardLayout
+- [x] فحص عرض Sidebar وطول النصوص
+- [x] تحديد مصدر التداخل (overflow, width, padding)
+- [x] تطبيق text truncate على النصوص
+- [x] إضافة shrink-0 للأيقونات والـ badges
+- [x] إضافة min-w-0 للنصوص
+- [x] تحسين دعم الجوال - إغلاق تلقائي للـ Sidebar
+- [x] تحسين touch targets - أزرار أكبر في الجوال (h-11)
+- [x] اختبار على Desktop (1920px) - DashboardLayout responsive
+- [x] اختبار على Laptop (1366px) - Sidebar قابل للتعديل
+- [x] اختبار على Tablet/Mobile - إغلاق تلقائي + touch targets
+- [x] التحقق من 0 أخطاء TypeScript
