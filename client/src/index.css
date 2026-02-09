@@ -126,18 +126,22 @@
   --nasaq-bg: oklch(1 0 0); /* أبيض نقي */
   --nasaq-bg-warm: oklch(0.98 0.002 250); /* رمادي فاتح جداً */
 
-  /* ═══ Brand Identity — الإدارة (AdminMint #6BC7A1) ═══ */
-  --admin-primary: oklch(0.63 0.12 165); /* #6BC7A1 */
-  --admin-primary-dark: oklch(0.55 0.12 165);
-  --admin-primary-light: oklch(0.70 0.12 165);
-  --admin-primary-lighter: oklch(0.80 0.10 165);
-  --admin-secondary: oklch(0.50 0.04 165);
-  --admin-accent: oklch(0.55 0.14 155);
-  --admin-bg-glass: oklch(0.98 0.01 165 / 0.7);
-  --admin-shadow-sm: 0 2px 4px oklch(0.63 0.12 165 / 0.08);
-  --admin-shadow-md: 0 4px 12px oklch(0.63 0.12 165 / 0.12);
-  --admin-shadow-lg: 0 8px 24px oklch(0.63 0.12 165 / 0.16);
-  --admin-shadow-xl: 0 12px 40px oklch(0.63 0.12 165 / 0.20);
+  /* ═══ Brand Identity — الإدارة (AdminBlue #4C7DB2) ═══ */
+  --admin-primary: #4C7DB2; /* oklch(0.53 0.14 250) */
+  --admin-primary-hover: #4371A3;
+  --admin-primary-dark: oklch(0.45 0.14 250);
+  --admin-primary-light: oklch(0.60 0.12 250);
+  --admin-primary-lighter: oklch(0.70 0.10 250);
+  --admin-secondary: #5B9BD5;
+  --admin-accent: oklch(0.55 0.14 255);
+  --admin-bg-glass: oklch(0.98 0.01 250 / 0.7);
+  --admin-accent-tint: rgba(76, 125, 178, 0.10);
+  --admin-accent-tint2: rgba(76, 125, 178, 0.06);
+  --admin-shadow-sm: 0 1px 2px rgba(0,0,0,0.04), 0 8px 24px rgba(0,0,0,0.06);
+  --admin-shadow-md: 0 2px 6px rgba(0,0,0,0.06), 0 16px 40px rgba(0,0,0,0.08);
+  --admin-shadow-lg: 0 8px 24px rgba(76,125,178,0.16);
+  --admin-shadow-xl: 0 12px 40px rgba(76,125,178,0.20);
+  --admin-shadow-focus: 0 0 0 4px rgba(76,125,178,0.18);
 
   /* ═══ Status Colors ═══ */
   --status-success: oklch(0.55 0.18 155);

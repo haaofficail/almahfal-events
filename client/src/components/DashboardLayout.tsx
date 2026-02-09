@@ -126,7 +126,7 @@ export default function DashboardLayout({
         <div className="flex items-center justify-center min-h-screen">
           <div className="flex flex-col items-center gap-4">
             <div className="animate-spin rounded-full h-8 w-8 border-b-2" style={{ borderColor: 'var(--color-primary)' }}></div>
-            <p className="text-sm text-muted-foreground">جاري التوجيه لصفحة تسجيل الدخول...</p>
+            <p className="text-xs text-muted-foreground">جاري التوجيه لصفحة تسجيل الدخول...</p>
           </div>
         </div>
       );
@@ -147,7 +147,7 @@ export default function DashboardLayout({
             <h1 className="text-2xl font-semibold tracking-tight text-center">
               تسجيل الدخول مطلوب
             </h1>
-            <p className="text-sm text-muted-foreground text-center max-w-sm">
+            <p className="text-xs text-muted-foreground text-center max-w-sm">
               الوصول إلى لوحة التحكم يتطلب المصادقة. انقر للمتابعة إلى صفحة تسجيل الدخول.
             </p>
           </div>
@@ -353,7 +353,7 @@ function DashboardLayoutContent({
                     </AvatarFallback>
                   </Avatar>
                   <div className="flex-1 min-w-0 group-data-[collapsible=icon]:hidden">
-                    <p className="text-sm font-medium truncate leading-none">
+                    <p className="text-xs font-medium truncate leading-none">
                       {user?.name || "-"}
                     </p>
                     <p className="text-xs text-muted-foreground truncate mt-1.5">
