@@ -48,6 +48,7 @@ import { marketplaceRouter, marketplaceSearchRouter } from "./routers-marketplac
 import { marketplaceStoresRouter } from "./routers-marketplace-stores";
 import { vendorFinanceRouter, adminFinanceRouter } from "./routers-vendor-finance";
 import { icalRouter } from "./routers-ical";
+import { diagnosticsRouter } from "./routers-diagnostics";
 import { vendorProfileRouter, customerProfileRouter } from "./routers-profiles";
 import { micrositeRouter, externalBookingsRouter, distancePricingRouter, publicBookingRouter } from "./routers-microsite";
 import { depositSettingsRouter, installmentsRouter, depositCalculatorRouter } from "./routers-deposit";
@@ -102,6 +103,7 @@ const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
 
 export const appRouter = router({
   system: systemRouter,
+  diagnostics: diagnosticsRouter,
   
   auth: router({
     me: publicProcedure.query(opts => opts.ctx.user),
