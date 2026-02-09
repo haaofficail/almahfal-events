@@ -234,4 +234,74 @@ export const projectRouter = router({
 
       return { project, stats };
     }),
+
+  // ==================== Vendor Project Management APIs ====================
+  
+  // Get vendor projects
+  getVendorProjects: protectedProcedure.query(async ({ ctx }) => {
+    const projects = await getVendorProjects(ctx.user.id);
+    return projects;
+  }),
+
+  // Get projects stats
+  getProjectsStats: protectedProcedure.query(async ({ ctx }) => {
+    const projects = await getVendorProjects(ctx.user.id);
+    
+    const total = projects.length;
+    const active = projects.filter(p => p.status === 'confirmed').length;
+    const pending = projects.filter(p => p.status === 'pending').length;
+    const completed = projects.filter(p => p.status === 'completed').length;
+    const cancelled = projects.filter(p => p.status === 'cancelled').length;
+    
+    return { total, active, pending, completed, cancelled };
+  }),
+
+  // Create project
+  createProject: protectedProcedure
+    .input(z.object({
+      title: z.string(),
+      description: z.string(),
+      startDate: z.string(),
+      endDate: z.string(),
+      budget: z.number(),
+      status: z.enum(["pending", "confirmed", "completed", "cancelled"]).default("pending"),
+    }))
+    .mutation(async ({ ctx, input }) => {
+      // TODO: إنشاء مشروع في جدول projects
+      return { success: true, projectId: Math.floor(Math.random() * 1000) };
+    }),
+
+  // Update project
+  updateProject: protectedProcedure
+    .input(z.object({
+      projectId: z.number(),
+      title: z.string().optional(),
+      description: z.string().optional(),
+      startDate: z.string().optional(),
+      endDate: z.string().optional(),
+      budget: z.number().optional(),
+    }))
+    .mutation(async ({ ctx, input }) => {
+      // TODO: تحديث مشروع في جدول projects
+      return { success: true };
+    }),
+
+  // Delete project
+  deleteProject: protectedProcedure
+    .input(z.object({ projectId: z.number() }))
+    .mutation(async ({ ctx, input }) => {
+      // TODO: حذف مشروع من جدول projects
+      return { success: true };
+    }),
+
+  // Update project status
+  updateProjectStatus: protectedProcedure
+    .input(z.object({
+      projectId: z.number(),
+      status: z.enum(["pending", "confirmed", "completed", "cancelled"]),
+    }))
+    .mutation(async ({ ctx, input }) => {
+      // TODO: تحديث حالة مشروع في جدول projects
+      return { success: true };
+    }),
 });

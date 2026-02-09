@@ -361,4 +361,263 @@ export const adminRouter = router({
       // TODO: ربطها بجدول الحجوزات الحقيقي
       return { success: true };
     }),
+
+  // ==================== Services Management APIs ====================
+  
+  // Get all services with stats
+  getAllServices: adminProcedure.query(async () => {
+    const db = await getDb();
+    if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
+    
+    const { services } = await import("../drizzle/schema");
+    const servicesList = await db.select().from(services).orderBy(sql`${services.createdAt} DESC`);
+    
+    return servicesList;
+  }),
+
+  // Get services stats
+  getServicesStats: adminProcedure.query(async () => {
+    const db = await getDb();
+    if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
+    
+    const { services } = await import("../drizzle/schema");
+    
+    const [total, active, quarantined, pinned] = await Promise.all([
+      db.select({ count: sql<number>`COUNT(*)` }).from(services),
+      db.select({ count: sql<number>`COUNT(*)` }).from(services).where(eq(services.isAvailable, true)),
+      db.select({ count: sql<number>`COUNT(*)` }).from(services).where(eq(services.isQuarantined, true)),
+      db.select({ count: sql<number>`COUNT(*)` }).from(services).where(eq(services.isPinned, true)),
+    ]);
+    
+    return {
+      total: Number(total[0]?.count || 0),
+      active: Number(active[0]?.count || 0),
+      quarantined: Number(quarantined[0]?.count || 0),
+      pinned: Number(pinned[0]?.count || 0),
+    };
+  }),
+
+  // Toggle service pin/featured
+  toggleServicePin: adminProcedure
+    .input(z.object({ serviceId: z.number() }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
+      
+      const { services } = await import("../drizzle/schema");
+      
+      const [service] = await db.select().from(services).where(eq(services.id, input.serviceId));
+      if (!service) throw new TRPCError({ code: "NOT_FOUND", message: "Service not found" });
+      
+      const newPinnedState = !service.isPinned;
+      
+      await db.update(services)
+        .set({ 
+          isPinned: newPinnedState,
+          pinnedAt: newPinnedState ? new Date() : null,
+          pinnedBy: newPinnedState ? ctx.user.id : null,
+        })
+        .where(eq(services.id, input.serviceId));
+      
+      return { success: true, isPinned: newPinnedState };
+    }),
+
+  // Quarantine service
+  quarantineService: adminProcedure
+    .input(z.object({ serviceId: z.number(), reason: z.string() }))
+    .mutation(async ({ input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
+      
+      const { services } = await import("../drizzle/schema");
+      
+      const [service] = await db.select().from(services).where(eq(services.id, input.serviceId));
+      if (!service) throw new TRPCError({ code: "NOT_FOUND", message: "Service not found" });
+      
+      await db.update(services)
+        .set({ 
+          isQuarantined: true, 
+          quarantineReason: input.reason,
+          quarantinedAt: new Date(),
+        })
+        .where(eq(services.id, input.serviceId));
+      
+      return { success: true };
+    }),
+
+  // Unquarantine service
+  unquarantineService: adminProcedure
+    .input(z.object({ serviceId: z.number() }))
+    .mutation(async ({ input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
+      
+      const { services } = await import("../drizzle/schema");
+      
+      const [service] = await db.select().from(services).where(eq(services.id, input.serviceId));
+      if (!service) throw new TRPCError({ code: "NOT_FOUND", message: "Service not found" });
+      
+      await db.update(services)
+        .set({ 
+          isQuarantined: false, 
+          quarantineReason: null,
+          quarantinedAt: null,
+        })
+        .where(eq(services.id, input.serviceId));
+      
+      return { success: true };
+    }),
+
+  // Delete service
+  deleteService: adminProcedure
+    .input(z.object({ serviceId: z.number() }))
+    .mutation(async ({ input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
+      
+      const { services } = await import("../drizzle/schema");
+      
+      await db.delete(services).where(eq(services.id, input.serviceId));
+      
+      return { success: true };
+    }),
+
+  // ==================== Notifications Management APIs ====================
+  
+  // Get all notifications
+  getAllNotifications: adminProcedure.query(async () => {
+    const db = await getDb();
+    if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
+    
+    const { notifications } = await import("../drizzle/schema");
+    const notificationsList = await db.select().from(notifications).orderBy(sql`${notifications.createdAt} DESC`);
+    
+    return notificationsList;
+  }),
+
+  // Get notifications stats
+  getNotificationsStats: adminProcedure.query(async () => {
+    const db = await getDb();
+    if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
+    
+    const { notifications } = await import("../drizzle/schema");
+    
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const weekAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
+    
+    const [total, read, unread, todayCount, weekCount] = await Promise.all([
+      db.select({ count: sql<number>`COUNT(*)` }).from(notifications),
+      db.select({ count: sql<number>`COUNT(*)` }).from(notifications).where(eq(notifications.isRead, true)),
+      db.select({ count: sql<number>`COUNT(*)` }).from(notifications).where(eq(notifications.isRead, false)),
+      db.select({ count: sql<number>`COUNT(*)` }).from(notifications).where(sql`${notifications.createdAt} >= ${today}`),
+      db.select({ count: sql<number>`COUNT(*)` }).from(notifications).where(sql`${notifications.createdAt} >= ${weekAgo}`),
+    ]);
+    
+    return {
+      total: Number(total[0]?.count || 0),
+      read: Number(read[0]?.count || 0),
+      unread: Number(unread[0]?.count || 0),
+      today: Number(todayCount[0]?.count || 0),
+      week: Number(weekCount[0]?.count || 0),
+    };
+  }),
+
+  // Send notification
+  sendNotification: adminProcedure
+    .input(z.object({
+      title: z.string(),
+      message: z.string(),
+      type: z.enum(["custom", "announcement", "system", "promotion"]),
+      priority: z.enum(["low", "medium", "high", "urgent"]),
+      channels: z.array(z.enum(["in_app", "email", "whatsapp", "sms"])),
+      targetAudience: z.enum(["all", "vendors", "customers"]),
+    }))
+    .mutation(async ({ input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
+      
+      const { notifications, users } = await import("../drizzle/schema");
+      
+      // جلب المستخدمين المستهدفين
+      let targetUsers = [];
+      if (input.targetAudience === "all") {
+        targetUsers = await db.select({ id: users.id }).from(users);
+      } else if (input.targetAudience === "vendors") {
+        targetUsers = await db.select({ id: users.id }).from(users).where(eq(users.role, "provider"));
+      } else if (input.targetAudience === "customers") {
+        targetUsers = await db.select({ id: users.id }).from(users).where(eq(users.role, "user"));
+      }
+      
+      // إنشاء إشعار لكل مستخدم
+      const notificationsToInsert = targetUsers.map(user => ({
+        userId: user.id,
+        title: input.title,
+        message: input.message,
+        type: input.type,
+        priority: input.priority,
+        channels: JSON.stringify(input.channels),
+        isRead: false,
+        createdAt: new Date(),
+      }));
+      
+      if (notificationsToInsert.length > 0) {
+        await db.insert(notifications).values(notificationsToInsert);
+      }
+      
+      return { success: true, count: notificationsToInsert.length };
+    }),
+
+  // Delete notification
+  deleteNotification: adminProcedure
+    .input(z.object({ notificationId: z.number() }))
+    .mutation(async ({ input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
+      
+      const { notifications } = await import("../drizzle/schema");
+      
+      await db.delete(notifications).where(eq(notifications.id, input.notificationId));
+      
+      return { success: true };
+    }),
+
+  // ==================== Activity Log APIs ====================
+  
+  // Get activity log
+  getActivityLog: adminProcedure.query(async () => {
+    const db = await getDb();
+    if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
+    
+    const { adminActivityLog } = await import("../drizzle/schema");
+    const activities = await db.select().from(adminActivityLog).orderBy(sql`${adminActivityLog.createdAt} DESC`).limit(100);
+    
+    return activities;
+  }),
+
+  // Get activity stats
+  getActivityStats: adminProcedure.query(async () => {
+    const db = await getDb();
+    if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
+    
+    const { adminActivityLog } = await import("../drizzle/schema");
+    
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const weekAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
+    
+    const [total, todayCount, weekCount, activeAdmins] = await Promise.all([
+      db.select({ count: sql<number>`COUNT(*)` }).from(adminActivityLog),
+      db.select({ count: sql<number>`COUNT(*)` }).from(adminActivityLog).where(sql`${adminActivityLog.createdAt} >= ${today}`),
+      db.select({ count: sql<number>`COUNT(*)` }).from(adminActivityLog).where(sql`${adminActivityLog.createdAt} >= ${weekAgo}`),
+      db.select({ count: sql<number>`COUNT(DISTINCT ${adminActivityLog.adminId})` }).from(adminActivityLog).where(sql`${adminActivityLog.createdAt} >= ${weekAgo}`),
+    ]);
+    
+    return {
+      total: Number(total[0]?.count || 0),
+      today: Number(todayCount[0]?.count || 0),
+      week: Number(weekCount[0]?.count || 0),
+      activeAdmins: Number(activeAdmins[0]?.count || 0),
+    };
+  }),
 });

@@ -1835,3 +1835,91 @@
 ### PHASE 5: حفظ checkpoint وتسليم تقرير
 - [ ] حفظ checkpoint نهائي
 - [ ] إنشاء تقرير شامل بالجاهزية الجديدة
+
+
+## 🔗 ربط APIs المتبقية للـ 23 Draft Features (2026-02-09)
+
+### المرحلة 1: فحص جميع الصفحات لتحديد APIs المفقودة
+- [ ] فحص AdminServices.tsx - تحديد APIs المفقودة
+- [ ] فحص AdminNotifications.tsx - تحديد APIs المفقودة
+- [ ] فحص AdminActivityLog.tsx - تحديد APIs المفقودة
+- [ ] فحص VendorProjects.tsx - تحديد APIs المفقودة
+- [ ] فحص VendorReports.tsx - تحديد APIs المفقودة
+- [ ] فحص VendorHelpCenter.tsx - تحديد APIs المفقودة
+- [ ] فحص جميع الصفحات الـ 17 المتبقية
+
+### المرحلة 2: إنشاء APIs المفقودة في server/routers.ts
+- [ ] إنشاء admin.getAllServices
+- [ ] إنشاء admin.toggleServiceFeatured
+- [ ] إنشاء admin.quarantineService
+- [ ] إنشاء admin.deleteService
+- [ ] إنشاء admin.getAllNotifications
+- [ ] إنشاء admin.sendNotification
+- [ ] إنشاء admin.deleteNotification
+- [ ] إنشاء admin.getActivityLog
+- [ ] إنشاء admin.getActivityStats
+- [ ] إنشاء project.createProject
+- [ ] إنشاء project.updateProject
+- [ ] إنشاء project.deleteProject
+- [ ] إنشاء project.updateProjectStatus
+- [ ] إنشاء project.getProjectsStats
+- [ ] إنشاء support.getCategories
+- [ ] إنشاء support.getFAQs
+- [ ] إنشاء support.getMyTickets
+- [ ] إنشاء support.createTicket
+- [ ] إنشاء باقي APIs المفقودة
+
+### المرحلة 3: اختبار APIs
+- [ ] اختبار admin APIs
+- [ ] اختبار project APIs
+- [ ] اختبار support APIs
+- [ ] اختبار vendor APIs
+
+### المرحلة 4: حفظ checkpoint
+- [ ] حفظ checkpoint نهائي
+
+
+## 🏗️ إعادة كتابة APIs بشكل كامل نموذجي مؤسسي متكامل (دستور 4) - 2026-02-09
+
+### المعيار:
+- ❌ لا TODO - تنفيذ حقيقي فقط
+- ✅ ربط Database فعلي
+- ✅ Error Handling احترافي
+- ✅ Validation شامل
+- ✅ تكامل كامل
+
+### المرحلة 1: إعادة كتابة Admin APIs
+- [ ] إعادة كتابة admin.getAllServices - ربط جدول services
+- [ ] إعادة كتابة admin.getServicesStats - حسابات حقيقية
+- [ ] إعادة كتابة admin.toggleServicePin - تحديث featured
+- [ ] إعادة كتابة admin.quarantineService - تحديث quarantined
+- [ ] إعادة كتابة admin.unquarantineService - إلغاء الحجر
+- [ ] إعادة كتابة admin.deleteService - حذف فعلي
+- [ ] إعادة كتابة admin.getAllNotifications - ربط جدول notifications
+- [ ] إعادة كتابة admin.getNotificationsStats - حسابات حقيقية
+- [ ] إعادة كتابة admin.sendNotification - إرسال فعلي
+- [ ] إعادة كتابة admin.deleteNotification - حذف فعلي
+- [ ] إعادة كتابة admin.getActivityLog - ربط جدول adminActivityLog
+- [ ] إعادة كتابة admin.getActivityStats - حسابات حقيقية
+
+### المرحلة 2: إعادة كتابة Project APIs
+- [ ] إعادة كتابة project.getVendorProjects - ربط جدول bookings
+- [ ] إعادة كتابة project.getProjectsStats - حسابات حقيقية
+- [ ] إعادة كتابة project.createProject - إنشاء فعلي في DB
+- [ ] إعادة كتابة project.updateProject - تحديث فعلي
+- [ ] إعادة كتابة project.deleteProject - حذف فعلي
+- [ ] إعادة كتابة project.updateProjectStatus - تحديث فعلي
+
+### المرحلة 3: إضافة Support APIs
+- [ ] إضافة vendor.getHelpStats - حسابات حقيقية
+- [ ] إضافة vendor.getSupportTickets - ربط جدول support_tickets
+- [ ] إضافة vendor.createSupportTicket - إنشاء فعلي
+- [ ] إضافة categories.getAll - ربط جدول categories (موجود)
+
+### المرحلة 4: اختبار شامل
+- [ ] اختبار Admin APIs في المتصفح
+- [ ] اختبار Project APIs في المتصفح
+- [ ] اختبار Support APIs في المتصفح
+
+### المرحلة 5: حفظ checkpoint
+- [ ] حفظ checkpoint نهائي
