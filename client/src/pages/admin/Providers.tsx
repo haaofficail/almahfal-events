@@ -147,7 +147,7 @@ export default function AdminProviders() {
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-bold text-[var(--nasaq-primary)]">{stats.active}</div>
+            <div className="text-3xl font-bold text-[var(--color-primary)]">{stats.active}</div>
           </CardContent>
         </Card>
 
@@ -158,7 +158,7 @@ export default function AdminProviders() {
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-bold text-[var(--nasaq-primary)]">{stats.verified}</div>
+            <div className="text-3xl font-bold text-[var(--color-primary)]">{stats.verified}</div>
           </CardContent>
         </Card>
       </div>
@@ -245,7 +245,7 @@ export default function AdminProviders() {
                       </TableCell>
                       <TableCell>
                         {provider.isActive ? (
-                          <Badge className="bg-[var(--nasaq-primary)]">نشط</Badge>
+                          <Badge className="bg-[var(--color-primary)]">نشط</Badge>
                         ) : (
                           <Badge variant="secondary">غير نشط</Badge>
                         )}
@@ -263,7 +263,7 @@ export default function AdminProviders() {
                             variant="ghost"
                             size="sm"
                             onClick={() => handleDelete(provider.id, provider.name)}
-                            className="text-[var(--nasaq-primary)] hover:text-[var(--nasaq-primary)]"
+                            className="text-[var(--color-primary)] hover:text-[var(--color-primary)]"
                           >
                             <Trash2 className="w-4 h-4" />
                           </Button>
@@ -357,7 +357,7 @@ export default function AdminProviders() {
                 <h3 className="font-semibold mb-2">الحالة</h3>
                 <div className="flex gap-2">
                   {selectedProvider.isActive ? (
-                    <Badge className="bg-[var(--nasaq-primary)]">
+                    <Badge className="bg-[var(--color-primary)]">
                       <CheckCircle2 className="w-3 h-3 ml-1" />
                       نشط
                     </Badge>

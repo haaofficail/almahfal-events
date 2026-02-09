@@ -2276,3 +2276,37 @@
 - [ ] فحص Facilities.tsx الجديد
 - [ ] التأكد من وجود admin procedures
 - [ ] إصلاح وإعادة النشر إذا لزم الأمر
+
+
+## 🔴 إصلاح حرج: السايدبار + ثيم AdminMint + ربط صفحات الأدمن (2026-02-10)
+
+### المشاكل المكتشفة:
+1. ThemeContext.tsx يُرجع nasaqTheme لمسار /admin بدلاً من adminTheme
+2. portals/admin.ts يستخدم ThemeTokens بينما ThemeProvider يتوقع ThemeConfig
+3. App.tsx: 8 صفحات أدمن مربوطة بـ ComingSoonPage بدلاً من المكونات الفعلية
+4. DashboardLayout يستخدم var(--nasaq-primary) بدلاً من var(--primary)
+
+### الإصلاحات:
+- [x] إنشاء adminTheme متوافق مع ThemeConfig (نوع صحيح) ✅
+- [x] إصلاح ThemeContext.tsx ليستخدم adminTheme لمسار /admin ✅
+- [x] إصلاح ThemeProvider.tsx ليستورد adminTheme الصحيح ✅
+- [x] إصلاح DashboardLayout - استبدال var(--nasaq-primary) بـ var(--color-primary) ✅
+- [x] ربط Facilities بالراوتر بدلاً من ComingSoonPage ✅
+- [x] ربط Bookings بالراوتر بدلاً من ComingSoonPage ✅
+- [x] ربط Providers بالراوتر بدلاً من ComingSoonPage ✅
+- [x] ربط Reviews بالراوتر بدلاً من ComingSoonPage ✅
+- [x] ربط Subscriptions بالراوتر بدلاً من ComingSoonPage ✅
+- [x] ربط Withdrawals بالراوتر بدلاً من ComingSoonPage ✅
+- [x] ربط Loyalty بالراوتر بدلاً من ComingSoonPage ✅
+- [x] ربط Referrals بالراوتر بدلاً من ComingSoonPage ✅
+- [ ] كتابة اختبارات vitest للتحقق
+- [ ] حفظ checkpoint ونشر
+
+
+## 🧹 تنظيف شامل: ثيم الأدمن الأخضر فقط
+- [x] إصلاح ThemeContext.tsx: admin يستخدم adminMintTheme الأخضر بدل nasaqTheme ✅
+- [x] حذف admin.theme.ts الأزرق القديم المتضارب ✅
+- [x] استبدال كل nasaq-primary في صفحات الأدمن بـ color-primary (#6BC7A1) ✅
+- [x] إصلاح DashboardLayout السايدبار لاستخدام ألوان الأدمن الأخضر ✅
+- [x] ربط صفحات الأدمن الفعلية في App.tsx بدل ComingSoonPage ✅
+- [x] تحقق من البناء بدون أخطاء ✅

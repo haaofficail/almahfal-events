@@ -205,9 +205,9 @@ export default function AdminServices() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-muted-foreground">خدمات متاحة</p>
-                <p className="text-2xl font-bold mt-1 text-[var(--nasaq-primary)]">{toArabicNumber(stats.available)}</p>
+                <p className="text-2xl font-bold mt-1 text-[var(--color-primary)]">{toArabicNumber(stats.available)}</p>
               </div>
-              <CheckCircle className="w-10 h-10 text-[var(--nasaq-primary)] opacity-20" />
+              <CheckCircle className="w-10 h-10 text-[var(--color-primary)] opacity-20" />
             </div>
           </div>
 
@@ -215,9 +215,9 @@ export default function AdminServices() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-muted-foreground">خدمات مثبتة</p>
-                <p className="text-2xl font-bold mt-1 text-[var(--nasaq-primary)]">{toArabicNumber(stats.pinned)}</p>
+                <p className="text-2xl font-bold mt-1 text-[var(--color-primary)]">{toArabicNumber(stats.pinned)}</p>
               </div>
-              <Pin className="w-10 h-10 text-[var(--nasaq-primary)] opacity-20" />
+              <Pin className="w-10 h-10 text-[var(--color-primary)] opacity-20" />
             </div>
           </div>
 
@@ -225,9 +225,9 @@ export default function AdminServices() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-muted-foreground">خدمات محجورة</p>
-                <p className="text-2xl font-bold mt-1 text-[var(--nasaq-primary)]">{toArabicNumber(stats.quarantined)}</p>
+                <p className="text-2xl font-bold mt-1 text-[var(--color-primary)]">{toArabicNumber(stats.quarantined)}</p>
               </div>
-              <Ban className="w-10 h-10 text-[var(--nasaq-primary)] opacity-20" />
+              <Ban className="w-10 h-10 text-[var(--color-primary)] opacity-20" />
             </div>
           </div>
         </div>
@@ -329,7 +329,7 @@ export default function AdminServices() {
                       <span>{toArabicNumber(service.pricePerDay)} ر.س/يوم</span>
                     </div>
                     <div className="flex items-center gap-2 text-muted-foreground">
-                      <Star className="w-4 h-4 fill-yellow-400 text-[var(--nasaq-primary)]" />
+                      <Star className="w-4 h-4 fill-yellow-400 text-[var(--color-primary)]" />
                       <span>{toArabicNumber(service.rating)} ({toArabicNumber(service.totalReviews)})</span>
                     </div>
                   </div>

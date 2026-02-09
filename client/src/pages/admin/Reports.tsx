@@ -36,7 +36,7 @@ import {
   Download,
 } from "lucide-react";
 
-const COLORS = ["var(--green-500)", "var(--nasaq-primary)", "var(--yellow-500)", "var(--red-500)", "var(--nasaq-primary-light)"];
+const COLORS = ["var(--green-500)", "var(--color-primary)", "var(--yellow-500)", "var(--red-500)", "var(--color-primary-light)"];
 
 export default function ReportsPage() {
   const [dateRange, setDateRange] = useState<"week" | "month" | "year" | "custom">("month");
@@ -177,15 +177,15 @@ export default function ReportsPage() {
               <div className="flex items-center gap-1 text-sm mt-1">
                 {trends.revenueGrowth >= 0 ? (
                   <>
-                    <TrendingUp className="h-4 w-4 text-[var(--nasaq-primary)]" />
-                    <span className="text-[var(--nasaq-primary)]">
+                    <TrendingUp className="h-4 w-4 text-[var(--color-primary)]" />
+                    <span className="text-[var(--color-primary)]">
                       +{trends.revenueGrowth.toFixed(1)}%
                     </span>
                   </>
                 ) : (
                   <>
-                    <TrendingDown className="h-4 w-4 text-[var(--nasaq-primary)]" />
-                    <span className="text-[var(--nasaq-primary)]">
+                    <TrendingDown className="h-4 w-4 text-[var(--color-primary)]" />
+                    <span className="text-[var(--color-primary)]">
                       {trends.revenueGrowth.toFixed(1)}%
                     </span>
                   </>
@@ -209,15 +209,15 @@ export default function ReportsPage() {
               <div className="flex items-center gap-1 text-sm mt-1">
                 {trends.bookingGrowth >= 0 ? (
                   <>
-                    <TrendingUp className="h-4 w-4 text-[var(--nasaq-primary)]" />
-                    <span className="text-[var(--nasaq-primary)]">
+                    <TrendingUp className="h-4 w-4 text-[var(--color-primary)]" />
+                    <span className="text-[var(--color-primary)]">
                       +{trends.bookingGrowth.toFixed(1)}%
                     </span>
                   </>
                 ) : (
                   <>
-                    <TrendingDown className="h-4 w-4 text-[var(--nasaq-primary)]" />
-                    <span className="text-[var(--nasaq-primary)]">
+                    <TrendingDown className="h-4 w-4 text-[var(--color-primary)]" />
+                    <span className="text-[var(--color-primary)]">
                       {trends.bookingGrowth.toFixed(1)}%
                     </span>
                   </>

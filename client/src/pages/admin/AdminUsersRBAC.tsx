@@ -168,7 +168,7 @@ export default function AdminUsersRBAC() {
         <div className="flex items-center justify-between">
           <div>
             <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
-              <Users className="w-7 h-7 text-[var(--nasaq-primary)]" />
+              <Users className="w-7 h-7 text-[var(--color-primary)]" />
               إدارة المستخدمين
             </h1>
             <p className="text-sm text-gray-600 mt-1">
@@ -177,7 +177,7 @@ export default function AdminUsersRBAC() {
           </div>
           <Button
             onClick={() => setIsCreateDialogOpen(true)}
-            className="bg-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary)]"
+            className="bg-[var(--color-primary)] hover:bg-[var(--color-primary)]"
           >
             <UserPlus className="w-4 h-4 ml-2" />
             إضافة مستخدم
@@ -206,7 +206,7 @@ export default function AdminUsersRBAC() {
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="text-3xl font-bold text-[var(--nasaq-primary)]">
+                <div className="text-3xl font-bold text-[var(--color-primary)]">
                   {stats.totalAdmins}
                 </div>
               </CardContent>
@@ -218,7 +218,7 @@ export default function AdminUsersRBAC() {
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="text-3xl font-bold text-[var(--nasaq-primary)]">
+                <div className="text-3xl font-bold text-[var(--color-primary)]">
                   {stats.recentUsers}
                 </div>
               </CardContent>
@@ -295,8 +295,8 @@ export default function AdminUsersRBAC() {
                             }
                             className={
                               user.role === "admin"
-                                ? "bg-[var(--nasaq-primary)]"
-                                : "bg-[var(--nasaq-primary)]"
+                                ? "bg-[var(--color-primary)]"
+                                : "bg-[var(--color-primary)]"
                             }
                           >
                             {user.role === "admin" ? (
@@ -326,7 +326,7 @@ export default function AdminUsersRBAC() {
                               size="sm"
                               variant="ghost"
                               onClick={() => handleDeleteUser(user.id)}
-                              className="text-[var(--nasaq-primary)] hover:text-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary)]"
+                              className="text-[var(--color-primary)] hover:text-[var(--color-primary)] hover:bg-[var(--color-primary)]"
                             >
                               <Trash2 className="w-4 h-4" />
                             </Button>

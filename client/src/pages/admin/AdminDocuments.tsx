@@ -123,21 +123,21 @@ export default function AdminDocuments() {
     switch (status) {
       case "approved":
         return (
-          <span className="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium bg-[var(--nasaq-primary)] text-[var(--nasaq-primary)] rounded-md">
+          <span className="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium bg-[var(--color-primary)] text-[var(--color-primary)] rounded-md">
             <CheckCircle2 className="w-3 h-3" />
             موثق
           </span>
         );
       case "pending":
         return (
-          <span className="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium bg-[var(--nasaq-primary)] text-[var(--nasaq-primary)] rounded-md">
+          <span className="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium bg-[var(--color-primary)] text-[var(--color-primary)] rounded-md">
             <Clock className="w-3 h-3" />
             معلق
           </span>
         );
       case "rejected":
         return (
-          <span className="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium bg-[var(--nasaq-primary)] text-[var(--nasaq-primary)] rounded-md">
+          <span className="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium bg-[var(--color-primary)] text-[var(--color-primary)] rounded-md">
             <XCircle className="w-3 h-3" />
             مرفوض
           </span>
@@ -163,7 +163,7 @@ export default function AdminDocuments() {
       {/* Header */}
       <div>
         <h1 className="text-3xl font-bold text-gray-900 flex items-center gap-3">
-          <FileText className="w-8 h-8 text-[var(--nasaq-primary)]" />
+          <FileText className="w-8 h-8 text-[var(--color-primary)]" />
           مراجعة الوثائق
         </h1>
         <p className="text-gray-600 mt-2">
@@ -178,19 +178,19 @@ export default function AdminDocuments() {
             <div className="text-sm text-gray-600">الإجمالي</div>
             <div className="text-2xl font-bold text-gray-900">{stats.total}</div>
           </Card>
-          <Card className="p-4 bg-[var(--nasaq-primary)] border-yellow-200">
-            <div className="text-sm text-[var(--nasaq-primary)]">معلقة</div>
-            <div className="text-2xl font-bold text-[var(--nasaq-primary)]">{stats.pending}</div>
+          <Card className="p-4 bg-[var(--color-primary)] border-yellow-200">
+            <div className="text-sm text-[var(--color-primary)]">معلقة</div>
+            <div className="text-2xl font-bold text-[var(--color-primary)]">{stats.pending}</div>
           </Card>
-          <Card className="p-4 bg-[var(--nasaq-primary)] border-green-200">
-            <div className="text-sm text-[var(--nasaq-primary)]">موثقة</div>
-            <div className="text-2xl font-bold text-[var(--nasaq-primary)]">{stats.approved}</div>
+          <Card className="p-4 bg-[var(--color-primary)] border-green-200">
+            <div className="text-sm text-[var(--color-primary)]">موثقة</div>
+            <div className="text-2xl font-bold text-[var(--color-primary)]">{stats.approved}</div>
           </Card>
-          <Card className="p-4 bg-[var(--nasaq-primary)] border-red-200">
-            <div className="text-sm text-[var(--nasaq-primary)]">مرفوضة</div>
-            <div className="text-2xl font-bold text-[var(--nasaq-primary)]">{stats.rejected}</div>
+          <Card className="p-4 bg-[var(--color-primary)] border-red-200">
+            <div className="text-sm text-[var(--color-primary)]">مرفوضة</div>
+            <div className="text-2xl font-bold text-[var(--color-primary)]">{stats.rejected}</div>
           </Card>
-          <Card className="p-4 bg-[var(--nasaq-primary)] border-gray-200">
+          <Card className="p-4 bg-[var(--color-primary)] border-gray-200">
             <div className="text-sm text-gray-700">منتهية</div>
             <div className="text-2xl font-bold text-gray-900">{stats.expired}</div>
           </Card>
@@ -304,7 +304,7 @@ export default function AdminDocuments() {
                           size="sm"
                           onClick={() => approveMutation.mutate({ documentId: doc.id })}
                           disabled={approveMutation.isPending}
-                          className="text-[var(--nasaq-primary)] border-green-300 hover:bg-[var(--nasaq-primary)]"
+                          className="text-[var(--color-primary)] border-green-300 hover:bg-[var(--color-primary)]"
                         >
                           <CheckCircle2 className="w-4 h-4" />
                         </Button>
@@ -316,7 +316,7 @@ export default function AdminDocuments() {
                             setRejectDialogOpen(true);
                           }}
                           disabled={rejectMutation.isPending}
-                          className="text-[var(--nasaq-primary)] border-red-300 hover:bg-[var(--nasaq-primary)]"
+                          className="text-[var(--color-primary)] border-red-300 hover:bg-[var(--color-primary)]"
                         >
                           <XCircle className="w-4 h-4" />
                         </Button>
@@ -409,7 +409,7 @@ export default function AdminDocuments() {
                   href={documentDetails.document.fileUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2 bg-[var(--nasaq-primary)] text-white rounded-md hover:bg-[var(--nasaq-primary)]"
+                  className="inline-flex items-center gap-2 px-4 py-2 bg-[var(--color-primary)] text-white rounded-md hover:bg-[var(--color-primary)]"
                 >
                   <Download className="w-4 h-4" />
                   عرض الملف
@@ -430,14 +430,14 @@ export default function AdminDocuments() {
                     onClick={() => {
                       setRejectDialogOpen(true);
                     }}
-                    className="text-[var(--nasaq-primary)] border-red-300 hover:bg-[var(--nasaq-primary)]"
+                    className="text-[var(--color-primary)] border-red-300 hover:bg-[var(--color-primary)]"
                   >
                     رفض
                   </Button>
                   <Button
                     onClick={() => approveMutation.mutate({ documentId: selectedDocument! })}
                     disabled={approveMutation.isPending}
-                    className="bg-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary)]"
+                    className="bg-[var(--color-primary)] hover:bg-[var(--color-primary)]"
                   >
                     قبول
                   </Button>
@@ -478,7 +478,7 @@ export default function AdminDocuments() {
             <Button
               onClick={handleReject}
               disabled={rejectMutation.isPending || rejectionReason.length < 10}
-              className="bg-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary)]"
+              className="bg-[var(--color-primary)] hover:bg-[var(--color-primary)]"
             >
               تأكيد الرفض
             </Button>

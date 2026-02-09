@@ -177,6 +177,14 @@ import ThemeDiagnostics from "./pages/admin/ThemeDiagnostics";
 import Categories from "./pages/admin/Categories";
 import Coupons from "./pages/admin/Coupons";
 import Reports from "./pages/admin/Reports";
+import Facilities from "./pages/admin/Facilities";
+import Bookings from "./pages/admin/Bookings";
+import Providers from "./pages/admin/Providers";
+import Reviews from "./pages/admin/Reviews";
+import AdminSubscriptions from "./pages/admin/Subscriptions";
+import Withdrawals from "./pages/admin/Withdrawals";
+import AdminLoyalty from "./pages/admin/Loyalty";
+import ReferralsAdmin from "./pages/admin/ReferralsAdmin";
 import ClientLogin from "./pages/auth/ClientLogin";
 import VendorLogin from "./pages/auth/VendorLogin";
 // Moved to new structure
@@ -296,16 +304,16 @@ function Router() {
       <Route path="/admin/theme" component={() => <AdminLayout><AdminThemeSettings /></AdminLayout>} />
       <Route path="/admin/documents" component={() => <AdminLayout><AdminDocuments /></AdminLayout>} />
       <Route path="/admin/dashboard" component={() => <AdminLayout><SystemStats /></AdminLayout>} />
-      {/* Admin ComingSoon Routes — أقسام الأدمن غير المكتملة */}
-      <Route path="/admin/facilities" component={() => <AdminLayout><ComingSoonPage /></AdminLayout>} />
+      {/* صفحات الأدمن الفعلية */}
+      <Route path="/admin/facilities" component={() => <AdminLayout><Facilities /></AdminLayout>} />
       <Route path="/admin/services" component={() => <AdminLayout><AdminServices /></AdminLayout>} />
-      <Route path="/admin/bookings" component={() => <AdminLayout><ComingSoonPage /></AdminLayout>} />
-      <Route path="/admin/providers" component={() => <AdminLayout><ComingSoonPage /></AdminLayout>} />
-      <Route path="/admin/reviews" component={() => <AdminLayout><ComingSoonPage /></AdminLayout>} />
-      <Route path="/admin/subscriptions" component={() => <AdminLayout><ComingSoonPage /></AdminLayout>} />
-      <Route path="/admin/withdrawals" component={() => <AdminLayout><ComingSoonPage /></AdminLayout>} />
-      <Route path="/admin/loyalty" component={() => <AdminLayout><ComingSoonPage /></AdminLayout>} />
-      <Route path="/admin/referrals" component={() => <AdminLayout><ComingSoonPage /></AdminLayout>} />
+      <Route path="/admin/bookings" component={() => <AdminLayout><Bookings /></AdminLayout>} />
+      <Route path="/admin/providers" component={() => <AdminLayout><Providers /></AdminLayout>} />
+      <Route path="/admin/reviews" component={() => <AdminLayout><Reviews /></AdminLayout>} />
+      <Route path="/admin/subscriptions" component={() => <AdminLayout><AdminSubscriptions /></AdminLayout>} />
+      <Route path="/admin/withdrawals" component={() => <AdminLayout><Withdrawals /></AdminLayout>} />
+      <Route path="/admin/loyalty" component={() => <AdminLayout><AdminLoyalty /></AdminLayout>} />
+      <Route path="/admin/referrals" component={() => <AdminLayout><ReferralsAdmin /></AdminLayout>} />
       <Route path="/admin/notifications" component={() => <AdminLayout><AdminNotifications /></AdminLayout>} />
       <Route path="/admin/activity-log" component={() => <AdminLayout><AdminActivityLog /></AdminLayout>} />
       <Route path="/admin/errors" component={() => <AdminLayout><ErrorHelpCenter /></AdminLayout>} />

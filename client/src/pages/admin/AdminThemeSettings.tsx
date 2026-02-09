@@ -37,7 +37,7 @@ interface ThemeSetting {
 const PORTAL_META: Record<Portal, { name: string; nameEn: string; icon: any; desc: string; color: string }> = {
   mahfal: { name: "محفل", nameEn: "Mahfal", icon: CalendarDays, desc: "بوابة العملاء والمناسبات", color: "var(--mahfal-primary)" },
   souq: { name: "السوق", nameEn: "Souq", icon: Store, desc: "بوابة التصفح والحجز", color: "var(--souq-primary)" },
-  nasaq: { name: "نسق", nameEn: "Nasaq", icon: Shield, desc: "بوابة الموردين", color: "var(--nasaq-primary)" },
+  nasaq: { name: "نسق", nameEn: "Nasaq", icon: Shield, desc: "بوابة الموردين", color: "var(--color-primary)" },
 };
 
 const CATEGORY_META: Record<string, { name: string; icon: any; desc: string }> = {

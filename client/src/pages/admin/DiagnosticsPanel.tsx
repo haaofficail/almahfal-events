@@ -41,7 +41,7 @@ const FEATURES = FEATURE_REGISTRY;
 
 // ═══ Status Config ═══
 const STATUS_CONFIG: Record<FeatureStatus, { icon: typeof CheckCircle2; color: string; bgColor: string }> = {
-  ready: { icon: CheckCircle2, color: "text-[var(--nasaq-primary)]", bgColor: "bg-[var(--nasaq-primary)]/10" },
+  ready: { icon: CheckCircle2, color: "text-[var(--color-primary)]", bgColor: "bg-[var(--color-primary)]/10" },
   draft: { icon: Clock, color: "text-amber-600", bgColor: "bg-amber-500/10" },
   stub: { icon: Construction, color: "text-slate-400", bgColor: "bg-slate-500/10" },
 };
@@ -133,13 +133,13 @@ function PortalReadinessCard({ portal, stats }: {
         {/* Progress bar */}
         <div className="h-2 bg-muted rounded-full overflow-hidden mb-3">
           <div
-            className="h-full bg-[var(--nasaq-primary)] rounded-full transition-all"
+            className="h-full bg-[var(--color-primary)] rounded-full transition-all"
             style={{ width: `${percent}%` }}
           />
         </div>
         <div className="grid grid-cols-3 gap-2 text-center">
           <div>
-            <p className="text-lg font-bold text-[var(--nasaq-primary)]">{stats.ready}</p>
+            <p className="text-lg font-bold text-[var(--color-primary)]">{stats.ready}</p>
             <p className="text-[10px] text-muted-foreground">جاهز</p>
           </div>
           <div>
@@ -243,7 +243,7 @@ export default function DiagnosticsPanel() {
                   stroke="currentColor"
                   strokeWidth="3"
                   strokeDasharray={`${stats.readinessPercent}, 100`}
-                  className="text-[var(--nasaq-primary)]"
+                  className="text-[var(--color-primary)]"
                 />
               </svg>
               <div className="absolute inset-0 flex items-center justify-center">
@@ -254,7 +254,7 @@ export default function DiagnosticsPanel() {
               <h2 className="text-lg font-semibold mb-2">نسبة الجاهزية الإجمالية</h2>
               <div className="grid grid-cols-3 gap-4">
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-[var(--nasaq-primary)]" />
+                  <CheckCircle2 className="h-4 w-4 text-[var(--color-primary)]" />
                   <div>
                     <p className="text-lg font-bold">{stats.totalReady}</p>
                     <p className="text-xs text-muted-foreground">جاهز للإطلاق</p>
@@ -299,14 +299,14 @@ export default function DiagnosticsPanel() {
         <Card className="border-emerald-500/20">
           <CardHeader className="pb-2">
             <CardTitle className="text-sm flex items-center gap-2">
-              <Rocket className="h-4 w-4 text-[var(--nasaq-primary)]" />
+              <Rocket className="h-4 w-4 text-[var(--color-primary)]" />
               قابل للإطلاق ({launchable.length})
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-1.5 max-h-64 overflow-y-auto">
             {launchable.map((f) => (
               <div key={f.key} className="flex items-center gap-2 text-xs">
-                <CheckCircle2 className="h-3 w-3 text-[var(--nasaq-primary)] shrink-0" />
+                <CheckCircle2 className="h-3 w-3 text-[var(--color-primary)] shrink-0" />
                 <span className="truncate">{f.label}</span>
               </div>
             ))}

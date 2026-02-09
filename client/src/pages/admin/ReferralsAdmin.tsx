@@ -48,7 +48,7 @@ export default function ReferralsAdmin() {
           </CardHeader>
           <CardContent>
             <div className="flex items-center gap-2">
-              <Check className="w-8 h-8 text-[var(--nasaq-primary)]" />
+              <Check className="w-8 h-8 text-[var(--color-primary)]" />
               <span className="text-3xl font-bold">{stats?.completedReferrals || 0}</span>
             </div>
           </CardContent>
@@ -76,7 +76,7 @@ export default function ReferralsAdmin() {
           </CardHeader>
           <CardContent>
             <div className="flex items-center gap-2">
-              <Gift className="w-8 h-8 text-[var(--nasaq-primary)]" />
+              <Gift className="w-8 h-8 text-[var(--color-primary)]" />
               <span className="text-3xl font-bold">{stats?.rewardedReferrals || 0}</span>
             </div>
           </CardContent>
@@ -129,12 +129,12 @@ export default function ReferralsAdmin() {
                       </td>
                       <td className="p-3">
                         {referral.status === "rewarded" ? (
-                          <span className="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-[var(--nasaq-primary)] text-[var(--nasaq-primary)] text-sm">
+                          <span className="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-[var(--color-primary)] text-[var(--color-primary)] text-sm">
                             <Check className="w-3 h-3" />
                             مكتملة
                           </span>
                         ) : referral.status === "completed" ? (
-                          <span className="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-[var(--nasaq-primary)] text-[var(--nasaq-primary)] text-sm">
+                          <span className="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-[var(--color-primary)] text-[var(--color-primary)] text-sm">
                             <Check className="w-3 h-3" />
                             مكتملة
                           </span>
@@ -147,7 +147,7 @@ export default function ReferralsAdmin() {
                       </td>
                       <td className="p-3">
                         {referral.rewardGiven ? (
-                          <span className="inline-flex items-center gap-1 text-sm font-medium text-[var(--nasaq-primary)]">
+                          <span className="inline-flex items-center gap-1 text-sm font-medium text-[var(--color-primary)]">
                             <Gift className="w-4 h-4" />
                             تم المنح
                           </span>

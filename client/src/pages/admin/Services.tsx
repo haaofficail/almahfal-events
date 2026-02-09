@@ -141,7 +141,7 @@ export default function AdminServices() {
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-bold text-[var(--nasaq-primary)]">{stats.available}</div>
+            <div className="text-3xl font-bold text-[var(--color-primary)]">{stats.available}</div>
           </CardContent>
         </Card>
 
@@ -152,7 +152,7 @@ export default function AdminServices() {
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-bold text-[var(--nasaq-primary)]">{stats.unavailable}</div>
+            <div className="text-3xl font-bold text-[var(--color-primary)]">{stats.unavailable}</div>
           </CardContent>
         </Card>
       </div>
@@ -259,13 +259,13 @@ export default function AdminServices() {
                     </TableCell>
                     <TableCell>
                       <div className="flex items-center gap-1">
-                        <Star className="w-3 h-3 fill-yellow-400 text-[var(--nasaq-primary)]" />
+                        <Star className="w-3 h-3 fill-yellow-400 text-[var(--color-primary)]" />
                         {service.rating || "—"}
                       </div>
                     </TableCell>
                     <TableCell>
                       {service.isAvailable ? (
-                        <Badge className="bg-[var(--nasaq-primary)]">متاحة</Badge>
+                        <Badge className="bg-[var(--color-primary)]">متاحة</Badge>
                       ) : (
                         <Badge variant="secondary">غير متاحة</Badge>
                       )}
@@ -290,7 +290,7 @@ export default function AdminServices() {
                           variant="ghost"
                           size="sm"
                           onClick={() => handleDelete(service.id, service.title)}
-                          className="text-[var(--nasaq-primary)] hover:text-[var(--nasaq-primary)]"
+                          className="text-[var(--color-primary)] hover:text-[var(--color-primary)]"
                         >
                           <Trash2 className="w-4 h-4" />
                         </Button>
@@ -325,7 +325,7 @@ export default function AdminServices() {
                   <div>
                     <span className="text-muted-foreground">الحالة:</span>{" "}
                     {selectedService.isAvailable ? (
-                      <Badge className="bg-[var(--nasaq-primary)]">متاحة</Badge>
+                      <Badge className="bg-[var(--color-primary)]">متاحة</Badge>
                     ) : (
                       <Badge variant="secondary">غير متاحة</Badge>
                     )}

@@ -90,7 +90,7 @@ export default function CouponsPage() {
     if (coupon.usageLimit && coupon.usageCount >= coupon.usageLimit) {
       return <Badge variant="destructive">مستنفد</Badge>;
     }
-    return <Badge className="bg-[var(--nasaq-primary)]">نشط</Badge>;
+    return <Badge className="bg-[var(--color-primary)]">نشط</Badge>;
   };
 
   if (isLoading) {
@@ -194,9 +194,9 @@ export default function CouponsPage() {
                             title={coupon.isActive ? "إيقاف" : "تفعيل"}
                           >
                             {coupon.isActive ? (
-                              <PowerOff className="h-4 w-4 text-[var(--nasaq-primary)]" />
+                              <PowerOff className="h-4 w-4 text-[var(--color-primary)]" />
                             ) : (
-                              <Power className="h-4 w-4 text-[var(--nasaq-primary)]" />
+                              <Power className="h-4 w-4 text-[var(--color-primary)]" />
                             )}
                           </Button>
                           <Button

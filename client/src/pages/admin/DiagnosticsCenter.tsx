@@ -26,17 +26,17 @@ import {
 } from "@/lib/diagnostics/diagnosticsEngine";
 
 const SEVERITY_CONFIG = {
-  critical: { icon: AlertCircle, color: "text-[var(--nasaq-primary)]", bgColor: "bg-[var(--nasaq-primary)]", label: "حرج" },
-  error: { icon: AlertCircle, color: "text-[var(--nasaq-primary)]", bgColor: "bg-[var(--nasaq-primary)]", label: "خطأ" },
+  critical: { icon: AlertCircle, color: "text-[var(--color-primary)]", bgColor: "bg-[var(--color-primary)]", label: "حرج" },
+  error: { icon: AlertCircle, color: "text-[var(--color-primary)]", bgColor: "bg-[var(--color-primary)]", label: "خطأ" },
   warn: { icon: AlertTriangle, color: "text-amber-600", bgColor: "bg-amber-50", label: "تحذير" },
-  info: { icon: Info, color: "text-[var(--nasaq-primary)]", bgColor: "bg-[var(--nasaq-primary)]", label: "معلومة" },
+  info: { icon: Info, color: "text-[var(--color-primary)]", bgColor: "bg-[var(--color-primary)]", label: "معلومة" },
 };
 
 const STATUS_CONFIG = {
-  ready: { icon: CheckCircle, color: "text-[var(--nasaq-primary)]", label: "جاهز" },
-  incomplete: { icon: AlertCircle, color: "text-[var(--nasaq-primary)]", label: "غير مكتمل" },
+  ready: { icon: CheckCircle, color: "text-[var(--color-primary)]", label: "جاهز" },
+  incomplete: { icon: AlertCircle, color: "text-[var(--color-primary)]", label: "غير مكتمل" },
   coming_soon: { icon: AlertTriangle, color: "text-amber-600", label: "قريباً" },
-  blocked: { icon: AlertCircle, color: "text-[var(--nasaq-primary)]", label: "محظور" },
+  blocked: { icon: AlertCircle, color: "text-[var(--color-primary)]", label: "محظور" },
 };
 
 export default function DiagnosticsCenter() {
@@ -121,7 +121,7 @@ export default function DiagnosticsCenter() {
               <div className="text-sm text-muted-foreground">نسبة الجاهزية</div>
             </div>
             <div>
-              <div className="text-3xl font-bold text-[var(--nasaq-primary)]">{summary.readyFeatures}</div>
+              <div className="text-3xl font-bold text-[var(--color-primary)]">{summary.readyFeatures}</div>
               <div className="text-sm text-muted-foreground">Features جاهزة</div>
             </div>
             <div>
@@ -145,7 +145,7 @@ export default function DiagnosticsCenter() {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <AlertCircle className="w-5 h-5 text-[var(--nasaq-primary)]" />
+              <AlertCircle className="w-5 h-5 text-[var(--color-primary)]" />
               Top 10 Blockers
             </CardTitle>
           </CardHeader>
@@ -201,7 +201,7 @@ function ListCard({
               <Badge variant="destructive">{list.criticalCount} حرج</Badge>
             )}
             {list.errorCount > 0 && (
-              <Badge variant="outline" className="text-[var(--nasaq-primary)] border-orange-600">
+              <Badge variant="outline" className="text-[var(--color-primary)] border-orange-600">
                 {list.errorCount} خطأ
               </Badge>
             )}
@@ -220,7 +220,7 @@ function ListCard({
         <CardContent>
           {totalIssues === 0 ? (
             <div className="text-center py-8 text-muted-foreground">
-              <CheckCircle className="w-12 h-12 mx-auto mb-2 text-[var(--nasaq-primary)]" />
+              <CheckCircle className="w-12 h-12 mx-auto mb-2 text-[var(--color-primary)]" />
               <p>لا توجد مشاكل في هذا القسم</p>
             </div>
           ) : (

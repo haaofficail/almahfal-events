@@ -11,7 +11,7 @@ export default function Loyalty() {
     <div className="container mx-auto py-8">
       <div className="flex justify-between items-center mb-8">
         <div>
-          <h1 className="text-3xl font-bold" style={{ color: 'var(--nasaq-primary)' }}>
+          <h1 className="text-3xl font-bold" style={{ color: 'var(--color-primary)' }}>
             برنامج الولاء
           </h1>
           <p className="text-muted-foreground mt-2">
@@ -19,7 +19,7 @@ export default function Loyalty() {
           </p>
         </div>
         
-        <Button style={{ backgroundColor: 'var(--nasaq-primary)' }} className="text-white hover:opacity-90">
+        <Button style={{ backgroundColor: 'var(--color-primary)' }} className="text-white hover:opacity-90">
           <Plus className="ml-2 h-4 w-4" />
           إضافة مكافأة جديدة
         </Button>

@@ -7,7 +7,7 @@ import React, { createContext, useContext, useEffect, useState } from 'react';
 import { ThemeConfig, ThemeContextValue, PortalType } from './types';
 import { mahfalTheme, marketplaceTheme } from './mahfal-theme';
 import { nasaqTheme } from './nasaq-theme';
-import { adminTheme } from './portals/admin';
+import { adminThemeConfig } from './admin-theme-config';
 import { neutralTheme } from './neutral-theme';
 
 const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
@@ -16,7 +16,7 @@ const themes: Record<PortalType, ThemeConfig> = {
   client: mahfalTheme,
   marketplace: marketplaceTheme,
   nasaq: nasaqTheme,
-  admin: adminTheme,
+  admin: adminThemeConfig,
   neutral: neutralTheme,
 };
 

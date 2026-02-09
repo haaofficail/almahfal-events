@@ -84,17 +84,17 @@ const PORTAL_LABELS: Record<ErrorPortal, string> = {
 };
 
 const PORTAL_COLORS: Record<ErrorPortal, string> = {
-  NSQ: "bg-[var(--nasaq-primary)]/10 text-[var(--nasaq-primary)] border-emerald-500/20",
-  SOQ: "bg-[var(--nasaq-primary)]/10 text-[var(--nasaq-primary)] border-blue-500/20",
-  MHF: "bg-[var(--nasaq-primary)]/10 text-[var(--nasaq-primary)] border-purple-500/20",
+  NSQ: "bg-[var(--color-primary)]/10 text-[var(--color-primary)] border-emerald-500/20",
+  SOQ: "bg-[var(--color-primary)]/10 text-[var(--color-primary)] border-blue-500/20",
+  MHF: "bg-[var(--color-primary)]/10 text-[var(--color-primary)] border-purple-500/20",
   SYS: "bg-slate-500/10 text-slate-600 border-slate-500/20",
 };
 
 const SEVERITY_CONFIG: Record<ErrorSeverity, { label: string; color: string; icon: typeof AlertTriangle }> = {
-  P0: { label: "حرج", color: "bg-[var(--nasaq-primary)]/10 text-[var(--nasaq-primary)] border-red-500/20", icon: XCircle },
-  P1: { label: "عالي", color: "bg-[var(--nasaq-primary)]/10 text-[var(--nasaq-primary)] border-orange-500/20", icon: AlertTriangle },
-  P2: { label: "متوسط", color: "bg-[var(--nasaq-primary)]/10 text-[var(--nasaq-primary)] border-yellow-500/20", icon: AlertCircle },
-  P3: { label: "منخفض", color: "bg-[var(--nasaq-primary)]/10 text-[var(--nasaq-primary)] border-blue-500/20", icon: Info },
+  P0: { label: "حرج", color: "bg-[var(--color-primary)]/10 text-[var(--color-primary)] border-red-500/20", icon: XCircle },
+  P1: { label: "عالي", color: "bg-[var(--color-primary)]/10 text-[var(--color-primary)] border-orange-500/20", icon: AlertTriangle },
+  P2: { label: "متوسط", color: "bg-[var(--color-primary)]/10 text-[var(--color-primary)] border-yellow-500/20", icon: AlertCircle },
+  P3: { label: "منخفض", color: "bg-[var(--color-primary)]/10 text-[var(--color-primary)] border-blue-500/20", icon: Info },
 };
 
 // ═══ Error Row Component ═══
@@ -261,12 +261,12 @@ export default function ErrorHelpCenter() {
         </div>
         <div className="flex items-center gap-2">
           {validation.valid ? (
-            <Badge variant="outline" className="bg-[var(--nasaq-primary)]/10 text-[var(--nasaq-primary)] border-emerald-500/20 gap-1">
+            <Badge variant="outline" className="bg-[var(--color-primary)]/10 text-[var(--color-primary)] border-emerald-500/20 gap-1">
               <CheckCircle2 className="h-3 w-3" />
               الكتالوج سليم
             </Badge>
           ) : (
-            <Badge variant="outline" className="bg-[var(--nasaq-primary)]/10 text-[var(--nasaq-primary)] border-red-500/20 gap-1">
+            <Badge variant="outline" className="bg-[var(--color-primary)]/10 text-[var(--color-primary)] border-red-500/20 gap-1">
               <XCircle className="h-3 w-3" />
               {validation.issues.length} مشكلة
             </Badge>

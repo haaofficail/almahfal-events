@@ -20,7 +20,7 @@ const StatCard = ({ title, value, icon: Icon, isLoading }: { title: string; valu
       {isLoading ? (
         <div className="h-8 w-1/2 animate-pulse rounded-md" style={{ backgroundColor: 'var(--nasaq-surface)' }}></div>
       ) : (
-        <div className="text-2xl font-bold" style={{ color: 'var(--nasaq-primary)' }}>{value}</div>
+        <div className="text-2xl font-bold" style={{ color: 'var(--color-primary)' }}>{value}</div>
       )}
     </CardContent>
   </Card>
@@ -46,7 +46,7 @@ export default function SystemStats() {
   return (
     <div className="container mx-auto p-6">
       <div className="mb-6">
-        <h1 className="text-3xl font-bold" style={{ color: 'var(--nasaq-primary)' }}>
+        <h1 className="text-3xl font-bold" style={{ color: 'var(--color-primary)' }}>
           إحصائيات النظام
         </h1>
         <p className="mt-2 text-sm" style={{ color: 'var(--nasaq-text-secondary)' }}>

@@ -3,9 +3,8 @@ import { useLocation } from 'wouter';
 import { mahfalTheme } from '@/themes/mahfal.theme';
 import { nasaqTheme } from '@/themes/nasaq.theme';
 import { marketplaceTheme } from '@/themes/marketplace.theme';
-import { adminTheme } from '@/themes/admin.theme';
 
-type Theme = typeof mahfalTheme | typeof nasaqTheme | typeof marketplaceTheme | typeof adminTheme;
+type Theme = typeof mahfalTheme | typeof nasaqTheme | typeof marketplaceTheme;
 
 interface ThemeContextType {
   theme: Theme;
@@ -188,12 +187,15 @@ function applyThemeToDOM(theme: Theme, portalName: string) {
 /**
  * تحديد Theme حسب المسار الحالي
  * 
- * CRITICAL RULE: Admin و Vendor يستخدمون ثيم نسق (أزرق #5B9BD5)
+ * Admin → portalName 'admin' (يُعالج بواسطة applyTheme/AdminLayout)
+ * Vendor/Nasaq → nasaqTheme
+ * Souq → marketplaceTheme
+ * Default → mahfalTheme
  */
 function getThemeByPath(pathname: string): { theme: Theme; portalName: string } {
-  // Admin Portal → Nasaq Theme (أزرق)
+  // Admin Portal → لا نطبق theme قديم، نترك applyTheme يتولى الأمر
   if (pathname.startsWith('/admin')) {
-    return { theme: nasaqTheme, portalName: 'nasaq' };
+    return { theme: nasaqTheme, portalName: 'admin' };
   }
   // Vendor/Nasaq Portal → Nasaq Theme (أزرق)
   else if (pathname.startsWith('/vendor') || pathname.startsWith('/nasaq')) {
@@ -226,6 +228,11 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   const { theme, portalName } = getThemeByPath(location);
   
   useEffect(() => {
+    // Admin portal: لا نطبق ThemeContext DOM - نترك applyTheme.ts و PortalThemeProvider يتولون الأمر
+    if (portalName === 'admin') {
+      document.documentElement.setAttribute('data-portal', 'admin');
+      return;
+    }
     applyThemeToDOM(theme, portalName);
   }, [theme, portalName]);
   
