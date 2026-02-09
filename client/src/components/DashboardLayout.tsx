@@ -248,9 +248,10 @@ function DashboardLayoutContent({
     <>
       <div className="relative" ref={sidebarRef}>
         <Sidebar
+          data-slot="sidebar"
           collapsible="icon"
-          className="border-r-0"
           disableTransition={isResizing}
+          side="right"
         >
           <SidebarHeader className="h-16 justify-center border-b">
             <div className="flex items-center gap-3 px-2 transition-all w-full">
