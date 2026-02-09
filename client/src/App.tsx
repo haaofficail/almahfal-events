@@ -172,6 +172,7 @@ import AdminDocuments from "./pages/admin/AdminDocuments";
 import AdminServices from "./pages/admin/AdminServices";
 import AdminNotifications from "./pages/admin/AdminNotifications";
 import AdminActivityLog from "./pages/admin/AdminActivityLog";
+import AdminDiagnostics from "./pages/admin/AdminDiagnostics";
 import Categories from "./pages/admin/Categories";
 import Coupons from "./pages/admin/Coupons";
 import Reports from "./pages/admin/Reports";
@@ -303,7 +304,7 @@ function Router() {
       <Route path="/admin/notifications" component={() => <AdminLayout><AdminNotifications /></AdminLayout>} />
       <Route path="/admin/activity-log" component={() => <AdminLayout><AdminActivityLog /></AdminLayout>} />
       <Route path="/admin/errors" component={() => <AdminLayout><ErrorHelpCenter /></AdminLayout>} />
-      <Route path="/admin/diagnostics" component={() => <AdminLayout><DiagnosticsCenter /></AdminLayout>} />
+      <Route path="/admin/diagnostics" component={withAdminGuard(() => <AdminLayout><AdminDiagnostics /></AdminLayout>)} />
       <Route path="/admin" component={() => <AdminLayout><SystemStats /></AdminLayout>} />
       <Route path="/subscriptions" component={Subscriptions} />
 
