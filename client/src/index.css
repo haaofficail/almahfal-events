@@ -237,13 +237,6 @@
   --shadow-primary: 0 8px 32px oklch(0.45 0.22 260 / 0.10), 0 2px 8px oklch(0.45 0.22 260 / 0.05);
 }
 
-.theme-admin {
-  --brand-primary: oklch(0.40 0.08 260); --brand-primary-light: oklch(0.50 0.06 260); --brand-primary-dark: oklch(0.32 0.08 260);
-  --brand-secondary: oklch(0.50 0.04 260); --brand-accent: oklch(0.55 0.14 155);
-  --primary: oklch(0.40 0.08 260); --primary-foreground: oklch(0.98 0 0); --accent: oklch(0.55 0.14 155); --ring: oklch(0.40 0.08 260);
-  --sidebar-primary: oklch(0.40 0.08 260); --sidebar-ring: oklch(0.40 0.08 260);
-  --shadow-primary: 0 8px 32px oklch(0.40 0.08 260 / 0.12), 0 2px 8px oklch(0.40 0.08 260 / 0.06);
-}
 
 /* ═══ Dark Mode ═══ */
 .dark {
@@ -263,38 +256,6 @@
 }
 .dark.theme-nasaq { --primary: oklch(0.62 0.18 260); --ring: oklch(0.62 0.18 260); --sidebar-primary: oklch(0.62 0.18 260); }
 .dark.theme-souq { --primary: oklch(0.60 0.22 295); --ring: oklch(0.60 0.22 295); --sidebar-primary: oklch(0.60 0.22 295); }
-.dark.theme-admin { --primary: oklch(0.55 0.08 260); --ring: oklch(0.55 0.08 260); --sidebar-primary: oklch(0.55 0.08 260); }
-
-/* ═══════════════════════════════════════════════════════════
-   Base Layer
-   ═══════════════════════════════════════════════════════════ */
-
-@layer base {
-  * { @apply border-border outline-ring/50; }
-  img { max-width: 100%; height: auto; }
-  body {
-    @apply bg-background text-foreground antialiased;
-    direction: rtl;
-    font-family: var(--font-family-primary);
-    letter-spacing: -0.01em;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    text-rendering: optimizeLegibility;
-  }
-  h1, h2, h3, h4, h5, h6 { font-family: var(--font-family-primary); font-weight: 700; letter-spacing: -0.025em; line-height: 1.2; }
-  h1 { font-size: var(--font-size-4xl); } h2 { font-size: var(--font-size-3xl); } h3 { font-size: var(--font-size-2xl); }
-  h4 { font-size: var(--font-size-xl); } h5 { font-size: var(--font-size-lg); }
-  a, button { transition: all var(--transition-base) var(--ease-luxury); }
-  button:not(:disabled), [role="button"]:not([aria-disabled="true"]), a[href], select:not(:disabled),
-  input[type="checkbox"]:not(:disabled), input[type="radio"]:not(:disabled) { @apply cursor-pointer; }
-  :focus-visible { @apply outline-none ring-2 ring-primary/60 ring-offset-2 ring-offset-background; }
-  ::selection { background: oklch(0.35 0.14 350 / 0.12); color: oklch(0.22 0.14 350); }
-  ::-webkit-scrollbar { width: 5px; height: 5px; }
-  ::-webkit-scrollbar-track { background: transparent; }
-  ::-webkit-scrollbar-thumb { background: oklch(0.35 0.14 350 / 0.12); border-radius: var(--radius-full); }
-  ::-webkit-scrollbar-thumb:hover { background: oklch(0.35 0.14 350 / 0.25); }
-}
 
 /* ═══════════════════════════════════════════════════════════
    Components Layer

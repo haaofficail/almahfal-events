@@ -1,16 +1,28 @@
 #!/bin/bash
 #
-# Nasaq Design System Guardrails
-# يفحص ملفات Admin للتأكد من عدم استخدام hex colors أو inline styles
+# Admin Enterprise Theme Guardrails
+# 
+# Gate مؤسسي: يمنع hardcoded colors داخل admin (hex/rgb/oklch) إلا في ملفات الثيم فقط
 # 
 # ⚠️ CRITICAL: هذا Script إجباري - يفشل البناء إذا وجد مخالفات
-
+#
 set -e
 
-echo "🎨 Nasaq Design System Guardrails - فحص المخالفات..."
+echo "🎨 Admin Enterprise Theme Guardrails - فحص المخالفات..."
 
-# البحث عن hex colors في ملفات Admin (باستثناء tokens/theme/diagnostics)
-HEX_VIOLATIONS=$(grep -rn '#[0-9A-Fa-f]\{3,6\}' client/src/pages/admin client/src/layouts/AdminLayout.tsx 2>/dev/null | grep -v 'tokens' | grep -v 'theme.css' | grep -v 'nasaq-theme' | grep -v 'ThemeDiagnostics' || true)
+# ═══════════════════════════════════════════════════════════
+# 1. فحص Hex Colors في ملفات Admin
+# ═══════════════════════════════════════════════════════════
+
+# البحث عن hex colors في ملفات Admin (باستثناء theme files و diagnostics)
+HEX_VIOLATIONS=$(grep -rn '#[0-9A-Fa-f]\{3,6\}' \
+  client/src/pages/admin \
+  client/src/layouts/AdminLayout.tsx \
+  2>/dev/null | \
+  grep -v 'tokens' | \
+  grep -v 'theme' | \
+  grep -v 'ThemeDiagnostics' | \
+  grep -v 'admin-enterprise.ts' || true)
 
 if [ -n "$HEX_VIOLATIONS" ]; then
   echo ""
@@ -18,34 +30,77 @@ if [ -n "$HEX_VIOLATIONS" ]; then
   echo ""
   echo "$HEX_VIOLATIONS"
   echo ""
-  echo "⚠️  يجب استخدام CSS variables من Nasaq Design Tokens فقط:"
-  echo "   - --primary, --primary-hover, --primary-light"
-  echo "   - --background, --surface, --muted"
-  echo "   - --foreground, --text-muted"
-  echo "   - --border, --border-muted"
-  echo "   - --success, --warning, --danger, --info"
+  echo "⚠️  يجب استخدام CSS variables من admin-enterprise.ts فقط:"
+  echo "   - var(--color-primary)"
+  echo "   - var(--color-bg)"
+  echo "   - var(--color-text)"
+  echo "   - var(--color-border)"
+  echo "   - var(--color-success/warning/danger)"
   echo ""
   echo "مثال صحيح:"
-  echo "  ❌ className=\"text-[#5B9BD5]\""
-  echo "  ✅ className=\"text-[var(--primary)]\""
+  echo "  ❌ style={{ backgroundColor: '#5B9BD5' }}"
+  echo "  ✅ style={{ backgroundColor: 'var(--color-primary)' }}"
   echo ""
   exit 1
 fi
 
-# البحث عن inline color styles مع hex colors (باستثناء CSS Variables)
-# السماح بـ var(--nasaq-*) و var(--mahfal-*) و var(--souq-*)
-INLINE_VIOLATIONS=$(grep -rn 'style={{.*color.*:' client/src/pages/admin client/src/layouts/AdminLayout.tsx 2>/dev/null | grep -v 'AdminThemeSettings' | grep -v "var(--" || true)
+# ═══════════════════════════════════════════════════════════
+# 2. فحص RGB Colors في ملفات Admin
+# ═══════════════════════════════════════════════════════════
 
-if [ -n "$INLINE_VIOLATIONS" ]; then
+RGB_VIOLATIONS=$(grep -rn 'rgb(' \
+  client/src/pages/admin \
+  client/src/layouts/AdminLayout.tsx \
+  2>/dev/null | \
+  grep -v 'tokens' | \
+  grep -v 'theme' | \
+  grep -v 'ThemeDiagnostics' | \
+  grep -v 'admin-enterprise.ts' || true)
+
+if [ -n "$RGB_VIOLATIONS" ]; then
   echo ""
-  echo "❌ خطأ: تم العثور على inline color styles مع hex colors في ملفات Admin:"
+  echo "❌ خطأ: تم العثور على rgb() مباشرة في ملفات Admin:"
   echo ""
-  echo "$INLINE_VIOLATIONS"
+  echo "$RGB_VIOLATIONS"
   echo ""
-  echo "⚠️  يجب استخدام CSS variables فقط (var(--nasaq-primary), var(--nasaq-text-secondary), إلخ)"
+  echo "⚠️  يجب استخدام CSS variables من admin-enterprise.ts فقط"
   echo ""
   exit 1
 fi
 
-echo "✅ لا توجد مخالفات - جميع الألوان تستخدم Design Tokens"
+# ═══════════════════════════════════════════════════════════
+# 3. فحص OKLCH Colors في ملفات Admin
+# ═══════════════════════════════════════════════════════════
+
+OKLCH_VIOLATIONS=$(grep -rn 'oklch(' \
+  client/src/pages/admin \
+  client/src/layouts/AdminLayout.tsx \
+  2>/dev/null | \
+  grep -v 'tokens' | \
+  grep -v 'theme' | \
+  grep -v 'ThemeDiagnostics' | \
+  grep -v 'admin-enterprise.ts' || true)
+
+if [ -n "$OKLCH_VIOLATIONS" ]; then
+  echo ""
+  echo "❌ خطأ: تم العثور على oklch() مباشرة في ملفات Admin:"
+  echo ""
+  echo "$OKLCH_VIOLATIONS"
+  echo ""
+  echo "⚠️  يجب استخدام CSS variables من admin-enterprise.ts فقط"
+  echo ""
+  exit 1
+fi
+
+# ═══════════════════════════════════════════════════════════
+# ✅ النجاح
+# ═══════════════════════════════════════════════════════════
+
+echo "✅ No hardcoded colors found in Admin files. All good!"
+echo ""
+echo "📁 Checked files:"
+echo "   - client/src/pages/admin/**"
+echo "   - client/src/layouts/AdminLayout.tsx"
+echo ""
+echo "🎨 Theme source: client/src/themes/portals/admin-enterprise.ts"
 echo ""

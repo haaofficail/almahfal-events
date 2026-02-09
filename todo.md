@@ -2075,3 +2075,29 @@
 - [ ] إضافة moderator role للـ DB schema
 - [ ] تعريف الصلاحيات
 - [ ] تحديث RBAC logic
+
+
+## 🔐 Nasaq Auth - إصلاح مؤسسي كامل متكامل نموذجي
+- [ ] Backend: إضافة Phone Login API (تسجيل دخول بالجوال بدون OTP)
+- [ ] Backend: إضافة Forgot Password API (إرسال magic link)
+- [ ] Backend: إضافة Reset Password API (تغيير كلمة المرور)
+- [ ] Backend: إضافة Remember Me functionality
+- [ ] Frontend: إعادة بناء NasaqLogin بـ UI/UX احترافي
+- [ ] Frontend: إضافة خيار Phone Login
+- [ ] Frontend: إضافة Remember Me checkbox
+- [ ] Frontend: إضافة Forgot Password link
+- [ ] Frontend: إضافة Social Login buttons (Google, Apple)
+- [ ] Frontend: إنشاء صفحة Forgot Password
+- [ ] Frontend: إنشاء صفحة Reset Password
+- [ ] Testing: اختبار Email Login
+- [ ] Testing: اختبار Phone Login
+- [ ] Testing: اختبار Register
+- [ ] Testing: اختبار Forgot Password flow
+- [ ] Testing: اختبار Remember Me
+- [ ] Testing: اختبار Social Login
+
+## 🎨 ADMIN ENTERPRISE THEME - المرحلة الحالية (PRIORITY 1)
+- [ ] تشخيص سبب عدم تغيّر ثيم الأدمن
+- [ ] تنفيذ AdminEnterpriseTheme فعلياً
+- [ ] إثبات التفعيل عبر /admin/diagnostics/theme
+- [ ] حفظ checkpoint نهائي

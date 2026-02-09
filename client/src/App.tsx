@@ -188,6 +188,8 @@ import Subscriptions from "./pages/Subscriptions";
 
 import NasaqLanding from "./pages/NasaqLanding";
 import NasaqLogin from "./pages/nasaq/NasaqLogin";
+import NasaqForgotPassword from "./pages/nasaq/NasaqForgotPassword";
+import NasaqResetPassword from "./pages/nasaq/NasaqResetPassword";
 import NasaqServices from "./pages/nasaq/NasaqServices";
 import NasaqBookings from "./pages/nasaq/NasaqBookings";
 import NasaqServiceForm from "./pages/nasaq/NasaqServiceForm";
@@ -259,6 +261,8 @@ function Router() {
       <Route path="/nasaq/join" component={NasaqLanding} />
       <Route path="/nasaq" component={NasaqLanding} />
       <Route path="/nasaq/auth/login" component={NasaqLogin} />
+      <Route path="/nasaq/forgot-password" component={NasaqForgotPassword} />
+      <Route path="/nasaq/reset-password" component={NasaqResetPassword} />
       <Route path="/souq" component={SouqLanding} />
       <Route path="/souq/auth/login" component={SouqLogin} />
       

@@ -1,353 +1,302 @@
-import { useState, useEffect } from "react";
-import { Copy, CheckCircle2 } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-
 /**
- * Theme Diagnostics Page
+ * Admin Theme Diagnostics
  * 
- * Purpose: إثبات المشكلة وتشخيص حالة الثيم الفعلية
- * Path: /admin/diagnostics/theme
+ * صفحة تشخيص الثيم - تعرض:
+ * - portal الحالي
+ * - theme source (اسم ملف الثيم)
+ * - injected vars count
+ * - missing vars list
+ * - sample preview cards/buttons/tables
  */
 
-interface DiagnosticsData {
-  portalKey: string;
-  layoutName: string;
-  themeName: string;
-  cssVariables: Record<string, string>;
-  timestamp: string;
-  url: string;
-  userAgent: string;
-}
+import { useState, useEffect } from 'react';
+import { Copy, CheckCircle2 } from 'lucide-react';
+import { getCurrentPortalId, getTheme } from '@/themes/applyTheme';
+import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
 
 export default function ThemeDiagnostics() {
-  const [diagnostics, setDiagnostics] = useState<DiagnosticsData | null>(null);
+  const [portalId, setPortalId] = useState<string | null>(null);
+  const [themeFile, setThemeFile] = useState<string>('');
+  const [injectedCount, setInjectedCount] = useState<number>(0);
+  const [primaryColor, setPrimaryColor] = useState<string>('');
+  const [cssVars, setCssVars] = useState<Record<string, string>>({});
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
-    // جمع البيانات التشخيصية
-    const data: DiagnosticsData = {
-      portalKey: detectPortalKey(),
-      layoutName: detectLayoutName(),
-      themeName: detectThemeName(),
-      cssVariables: extractCSSVariables(),
-      timestamp: new Date().toISOString(),
-      url: window.location.href,
-      userAgent: navigator.userAgent,
-    };
-    setDiagnostics(data);
+    // الحصول على portalId
+    const currentPortalId = getCurrentPortalId();
+    setPortalId(currentPortalId);
+
+    if (currentPortalId) {
+      // الحصول على theme
+      const { theme, themeFile: file } = getTheme(currentPortalId);
+      setThemeFile(file);
+      setPrimaryColor(theme.colors.primary);
+
+      // حساب عدد المتغيرات المحقونة
+      const root = document.documentElement;
+      const vars: Record<string, string> = {};
+      let count = 0;
+
+      // قراءة جميع CSS Variables من :root
+      const allVars = [
+        '--color-primary',
+        '--color-primary-hover',
+        '--color-accent',
+        '--color-bg',
+        '--color-surface',
+        '--color-surface-2',
+        '--color-text',
+        '--color-muted-text',
+        '--color-border',
+        '--color-border-muted',
+        '--color-ring',
+        '--color-success',
+        '--color-warning',
+        '--color-danger',
+        '--color-link',
+        '--color-link-hover',
+        '--border-default',
+        '--border-subtle',
+        '--border-strong',
+        '--border-focus',
+        '--shadow-sm',
+        '--shadow-md',
+        '--shadow-lg',
+        '--radius-sm',
+        '--radius-md',
+        '--radius-lg',
+        '--radius-xl',
+      ];
+
+      allVars.forEach((varName) => {
+        const value = root.style.getPropertyValue(varName);
+        if (value) {
+          vars[varName] = value;
+          count++;
+        }
+      });
+
+      setInjectedCount(count);
+      setCssVars(vars);
+    }
   }, []);
 
-  const detectPortalKey = (): string => {
-    // من data-portal attribute
-    const portalAttr = document.documentElement.getAttribute("data-portal");
-    if (portalAttr) return portalAttr;
+  const copyDebugSnapshot = () => {
+    const snapshot = {
+      portalId,
+      themeFile,
+      injectedCount,
+      primaryColor,
+      cssVars,
+      timestamp: new Date().toISOString(),
+    };
 
-    // من URL
-    const path = window.location.pathname;
-    if (path.startsWith("/admin")) return "admin";
-    if (path.startsWith("/vendor") || path.startsWith("/nasaq")) return "vendor/nasaq";
-    if (path.startsWith("/souq") || path.startsWith("/marketplace")) return "souq";
-    if (path.startsWith("/mahfal")) return "mahfal";
-    
-    return "unknown";
-  };
-
-  const detectLayoutName = (): string => {
-    // محاولة الكشف عن Layout من DOM structure
-    const layoutClasses = [
-      "admin-layout",
-      "vendor-layout", 
-      "nasaq-layout",
-      "souq-layout",
-      "mahfal-layout"
-    ];
-
-    for (const cls of layoutClasses) {
-      if (document.querySelector(`.${cls}`)) {
-        return cls;
-      }
-    }
-
-    // فحص من data attributes
-    const layoutAttr = document.body.getAttribute("data-layout");
-    if (layoutAttr) return layoutAttr;
-
-    return "unknown";
-  };
-
-  const detectThemeName = (): string => {
-    // من data-theme attribute
-    const themeAttr = document.documentElement.getAttribute("data-theme");
-    if (themeAttr) return themeAttr;
-
-    // استنتاج من portalKey
-    const portal = detectPortalKey();
-    if (portal === "admin" || portal === "vendor/nasaq") return "nasaq (expected)";
-    if (portal === "souq") return "souq (expected)";
-    if (portal === "mahfal") return "mahfal (expected)";
-
-    return "unknown";
-  };
-
-  const extractCSSVariables = (): Record<string, string> => {
-    const vars = [
-      "--nasaq-primary",
-      "--nasaq-primary-dark",
-      "--nasaq-primary-light",
-      "--nasaq-primary-lighter",
-      "--souq-primary",
-      "--mahfal-primary",
-      "--bg",
-      "--fg",
-      "--primary",
-      "--card",
-      "--border",
-      "--muted",
-      "--shadow",
-      "--gray-50",
-      "--gray-100",
-      "--gray-200",
-      "--gray-500",
-      "--status-success",
-      "--status-warning",
-      "--status-error",
-    ];
-
-    const computedStyle = getComputedStyle(document.documentElement);
-    const result: Record<string, string> = {};
-
-    vars.forEach(varName => {
-      const value = computedStyle.getPropertyValue(varName).trim();
-      result[varName] = value || "(not defined)";
-    });
-
-    return result;
-  };
-
-  const copySnapshot = () => {
-    if (!diagnostics) return;
-    
-    const snapshot = JSON.stringify(diagnostics, null, 2);
-    navigator.clipboard.writeText(snapshot);
+    navigator.clipboard.writeText(JSON.stringify(snapshot, null, 2));
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
 
-  if (!diagnostics) {
-    return (
-      <div className="flex items-center justify-center min-h-screen">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-gray-900 mx-auto mb-4"></div>
-          <p className="text-gray-600">جارٍ تحميل البيانات التشخيصية...</p>
-        </div>
-      </div>
-    );
-  }
-
   return (
-    <div className="min-h-screen bg-gray-50 p-6">
-      <div className="max-w-6xl mx-auto space-y-6">
-        {/* Header */}
-        <div className="flex items-center justify-between">
+    <div className="container mx-auto p-6 space-y-6">
+      <div className="flex items-center justify-between">
+        <div>
+          <h1 className="text-3xl font-bold">Theme Diagnostics</h1>
+          <p className="text-muted-foreground mt-1">تشخيص شامل لحالة الثيم الفعلية</p>
+        </div>
+        <Button onClick={copyDebugSnapshot} className="gap-2">
+          {copied ? (
+            <>
+              <CheckCircle2 className="w-4 h-4" />
+              تم النسخ!
+            </>
+          ) : (
+            <>
+              <Copy className="w-4 h-4" />
+              Copy Debug Snapshot
+            </>
+          )}
+        </Button>
+      </div>
+
+      {/* معلومات الثيم */}
+      <Card className="p-6 space-y-4">
+        <h2 className="text-xl font-semibold">معلومات الثيم</h2>
+        <div className="grid grid-cols-2 gap-4">
           <div>
-            <h1 className="text-3xl font-bold text-gray-900">Theme Diagnostics</h1>
-            <p className="text-gray-600 mt-1">تشخيص شامل لحالة الثيم الفعلية</p>
+            <p className="text-sm text-muted-foreground">Portal ID</p>
+            <p className="text-lg font-mono">{portalId || 'N/A'}</p>
           </div>
-          <Button onClick={copySnapshot} className="gap-2">
-            {copied ? (
-              <>
-                <CheckCircle2 className="w-4 h-4" />
-                تم النسخ!
-              </>
-            ) : (
-              <>
-                <Copy className="w-4 h-4" />
-                Copy Debug Snapshot
-              </>
-            )}
-          </Button>
+          <div>
+            <p className="text-sm text-muted-foreground">Theme Source</p>
+            <p className="text-lg font-mono">{themeFile || 'N/A'}</p>
+          </div>
+          <div>
+            <p className="text-sm text-muted-foreground">Injected Variables</p>
+            <p className="text-lg font-mono">{injectedCount}</p>
+          </div>
+          <div>
+            <p className="text-sm text-muted-foreground">Primary Color</p>
+            <div className="flex items-center gap-2">
+              <div
+                className="w-8 h-8 rounded border"
+                style={{ backgroundColor: primaryColor }}
+              />
+              <p className="text-lg font-mono">{primaryColor}</p>
+            </div>
+          </div>
+        </div>
+      </Card>
+
+      {/* جدول CSS Variables */}
+      <Card className="p-6 space-y-4">
+        <h2 className="text-xl font-semibold">CSS Variables (Injected)</h2>
+        <div className="max-h-96 overflow-y-auto">
+          <table className="w-full">
+            <thead>
+              <tr className="border-b">
+                <th className="text-left p-2">Variable Name</th>
+                <th className="text-left p-2">Value</th>
+              </tr>
+            </thead>
+            <tbody>
+              {Object.entries(cssVars).map(([name, value]) => (
+                <tr key={name} className="border-b">
+                  <td className="p-2 font-mono text-sm">{name}</td>
+                  <td className="p-2 font-mono text-sm">{value}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </Card>
+
+      {/* عيّنات UI */}
+      <Card className="p-6 space-y-4">
+        <h2 className="text-xl font-semibold">UI Samples</h2>
+        
+        {/* Buttons */}
+        <div className="space-y-2">
+          <p className="text-sm font-medium">Buttons</p>
+          <div className="flex gap-2">
+            <Button style={{ backgroundColor: 'var(--color-primary)', color: 'white' }}>
+              Primary Button
+            </Button>
+            <Button variant="outline">Outline Button</Button>
+            <Button variant="ghost">Ghost Button</Button>
+          </div>
         </div>
 
-        {/* Portal & Theme Info */}
-        <Card className="p-6">
-          <h2 className="text-xl font-semibold mb-4">معلومات البوابة والثيم</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div>
-              <label className="text-sm font-medium text-gray-600">Portal Key</label>
-              <div className="mt-1">
-                <Badge variant={diagnostics.portalKey === "admin" ? "default" : "secondary"}>
-                  {diagnostics.portalKey}
-                </Badge>
-              </div>
-            </div>
-            <div>
-              <label className="text-sm font-medium text-gray-600">Layout Name</label>
-              <div className="mt-1">
-                <Badge variant="outline">{diagnostics.layoutName}</Badge>
-              </div>
-            </div>
-            <div>
-              <label className="text-sm font-medium text-gray-600">Theme Name</label>
-              <div className="mt-1">
-                <Badge variant={diagnostics.themeName.includes("nasaq") ? "default" : "secondary"}>
-                  {diagnostics.themeName}
-                </Badge>
-              </div>
-            </div>
+        {/* Cards */}
+        <div className="space-y-2">
+          <p className="text-sm font-medium">Cards</p>
+          <div className="grid grid-cols-3 gap-4">
+            <Card className="p-4">
+              <h3 className="font-semibold">Card Title</h3>
+              <p className="text-sm text-muted-foreground">Card content goes here</p>
+            </Card>
+            <Card className="p-4" style={{ borderColor: 'var(--color-primary)' }}>
+              <h3 className="font-semibold">Highlighted Card</h3>
+              <p className="text-sm text-muted-foreground">With primary border</p>
+            </Card>
+            <Card className="p-4">
+              <h3 className="font-semibold">Another Card</h3>
+              <p className="text-sm text-muted-foreground">Standard styling</p>
+            </Card>
           </div>
-        </Card>
+        </div>
 
-        {/* CSS Variables Table */}
-        <Card className="p-6">
-          <h2 className="text-xl font-semibold mb-4">CSS Variables الفعلية</h2>
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="border-b">
-                  <th className="text-right py-2 px-4 font-semibold">Variable Name</th>
-                  <th className="text-right py-2 px-4 font-semibold">Current Value</th>
-                  <th className="text-center py-2 px-4 font-semibold">Preview</th>
-                </tr>
-              </thead>
-              <tbody>
-                {Object.entries(diagnostics.cssVariables).map(([varName, value]) => (
-                  <tr key={varName} className="border-b hover:bg-gray-50">
-                    <td className="py-2 px-4 font-mono text-xs">{varName}</td>
-                    <td className="py-2 px-4 font-mono text-xs">{value}</td>
-                    <td className="py-2 px-4 text-center">
-                      {value !== "(not defined)" && (
-                        <div
-                          className="w-8 h-8 rounded border mx-auto"
-                          style={{ backgroundColor: value }}
-                          title={value}
-                        />
-                      )}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+        {/* Badges */}
+        <div className="space-y-2">
+          <p className="text-sm font-medium">Badges</p>
+          <div className="flex gap-2">
+            <Badge style={{ backgroundColor: 'var(--color-success)' }}>Success</Badge>
+            <Badge style={{ backgroundColor: 'var(--color-warning)' }}>Warning</Badge>
+            <Badge style={{ backgroundColor: 'var(--color-danger)' }}>Danger</Badge>
+            <Badge style={{ backgroundColor: 'var(--color-primary)' }}>Primary</Badge>
           </div>
-        </Card>
+        </div>
 
-        {/* UI Samples */}
-        <Card className="p-6">
-          <h2 className="text-xl font-semibold mb-4">عيّنات UI (من Tokens فقط)</h2>
-          <div className="space-y-4">
-            {/* Card Sample */}
-            <div>
-              <label className="text-sm font-medium text-gray-600 block mb-2">Card</label>
-              <div 
-                className="p-4 rounded-lg border"
-                style={{
-                  backgroundColor: "var(--card, white)",
-                  borderColor: "var(--border, #e5e7eb)",
-                  color: "var(--fg, black)"
-                }}
-              >
-                <h3 className="font-semibold mb-2">Sample Card Title</h3>
-                <p className="text-sm">This card uses CSS variables for all colors.</p>
-              </div>
-            </div>
+        {/* Table */}
+        <div className="space-y-2">
+          <p className="text-sm font-medium">Table</p>
+          <table className="w-full border">
+            <thead style={{ backgroundColor: 'var(--color-surface-2)' }}>
+              <tr>
+                <th className="p-2 text-left">Column 1</th>
+                <th className="p-2 text-left">Column 2</th>
+                <th className="p-2 text-left">Column 3</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-t">
+                <td className="p-2">Data 1</td>
+                <td className="p-2">Data 2</td>
+                <td className="p-2">Data 3</td>
+              </tr>
+              <tr className="border-t">
+                <td className="p-2">Data 4</td>
+                <td className="p-2">Data 5</td>
+                <td className="p-2">Data 6</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
-            {/* Button Sample */}
-            <div>
-              <label className="text-sm font-medium text-gray-600 block mb-2">Button</label>
-              <button
-                className="px-4 py-2 rounded-lg font-medium"
-                style={{
-                  backgroundColor: "var(--nasaq-primary, #5B9BD5)",
-                  color: "white"
-                }}
-              >
-                Primary Button (Nasaq)
-              </button>
-            </div>
-
-            {/* Banner Sample */}
-            <div>
-              <label className="text-sm font-medium text-gray-600 block mb-2">Banner</label>
-              <div
-                className="p-4 rounded-lg"
-                style={{
-                  backgroundColor: "var(--nasaq-primary-lighter, #EBF5FB)",
-                  borderLeft: "4px solid var(--nasaq-primary, #5B9BD5)",
-                  color: "var(--fg, black)"
-                }}
-              >
-                <p className="font-medium">Info Banner</p>
-                <p className="text-sm mt-1">Uses nasaq-primary-lighter background</p>
-              </div>
-            </div>
-
-            {/* Table Header Sample */}
-            <div>
-              <label className="text-sm font-medium text-gray-600 block mb-2">Table Header</label>
-              <div
-                className="p-3 rounded-lg font-semibold"
-                style={{
-                  backgroundColor: "var(--gray-50, #f9fafb)",
-                  color: "var(--gray-700, #374151)"
-                }}
-              >
-                Table Header Cell
-              </div>
-            </div>
+        {/* Links */}
+        <div className="space-y-2">
+          <p className="text-sm font-medium">Links</p>
+          <div className="flex gap-4">
+            <a href="#" style={{ color: 'var(--color-link)' }}>
+              Regular Link
+            </a>
+            <a href="#" style={{ color: 'var(--color-link-hover)' }}>
+              Hover Link
+            </a>
           </div>
-        </Card>
+        </div>
+      </Card>
 
-        {/* Meta Info */}
-        <Card className="p-6">
-          <h2 className="text-xl font-semibold mb-4">معلومات إضافية</h2>
-          <div className="space-y-2 text-sm">
-            <div>
-              <span className="font-medium">URL:</span>{" "}
-              <span className="text-gray-600">{diagnostics.url}</span>
-            </div>
-            <div>
-              <span className="font-medium">Timestamp:</span>{" "}
-              <span className="text-gray-600">{new Date(diagnostics.timestamp).toLocaleString("ar-SA")}</span>
-            </div>
-            <div>
-              <span className="font-medium">User Agent:</span>{" "}
-              <span className="text-gray-600 text-xs">{diagnostics.userAgent}</span>
-            </div>
+      {/* التحقق من التطابق */}
+      <Card className="p-6 space-y-4">
+        <h2 className="text-xl font-semibold">Verification</h2>
+        <div className="space-y-2">
+          <div className="flex items-center gap-2">
+            {portalId === 'admin' ? (
+              <Badge style={{ backgroundColor: 'var(--color-success)' }}>✓</Badge>
+            ) : (
+              <Badge style={{ backgroundColor: 'var(--color-danger)' }}>✗</Badge>
+            )}
+            <p>Portal ID = admin</p>
           </div>
-        </Card>
-
-        {/* Expected vs Actual */}
-        <Card className="p-6 bg-yellow-50 border-yellow-200">
-          <h2 className="text-xl font-semibold mb-4 text-yellow-900">التحقق من التطابق</h2>
-          <div className="space-y-3">
-            <div className="flex items-center gap-2">
-              <span className={`w-3 h-3 rounded-full ${
-                diagnostics.portalKey === "admin" ? "bg-green-500" : "bg-red-500"
-              }`} />
-              <span className="text-sm">
-                Portal Key = "admin": {diagnostics.portalKey === "admin" ? "✅ صحيح" : "❌ خطأ"}
-              </span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className={`w-3 h-3 rounded-full ${
-                diagnostics.themeName.includes("nasaq") ? "bg-green-500" : "bg-red-500"
-              }`} />
-              <span className="text-sm">
-                Theme Name = "nasaq": {diagnostics.themeName.includes("nasaq") ? "✅ صحيح" : "❌ خطأ"}
-              </span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className={`w-3 h-3 rounded-full ${
-                diagnostics.cssVariables["--nasaq-primary"] !== "(not defined)" ? "bg-green-500" : "bg-red-500"
-              }`} />
-              <span className="text-sm">
-                --nasaq-primary defined: {diagnostics.cssVariables["--nasaq-primary"] !== "(not defined)" ? "✅ صحيح" : "❌ خطأ"}
-              </span>
-            </div>
+          <div className="flex items-center gap-2">
+            {themeFile.includes('admin-enterprise') ? (
+              <Badge style={{ backgroundColor: 'var(--color-success)' }}>✓</Badge>
+            ) : (
+              <Badge style={{ backgroundColor: 'var(--color-danger)' }}>✗</Badge>
+            )}
+            <p>Theme Source = admin-enterprise.ts</p>
           </div>
-        </Card>
-      </div>
+          <div className="flex items-center gap-2">
+            {injectedCount >= 20 ? (
+              <Badge style={{ backgroundColor: 'var(--color-success)' }}>✓</Badge>
+            ) : (
+              <Badge style={{ backgroundColor: 'var(--color-danger)' }}>✗</Badge>
+            )}
+            <p>Injected Variables ≥ 20</p>
+          </div>
+          <div className="flex items-center gap-2">
+            {primaryColor === '#5B9BD5' ? (
+              <Badge style={{ backgroundColor: 'var(--color-success)' }}>✓</Badge>
+            ) : (
+              <Badge style={{ backgroundColor: 'var(--color-danger)' }}>✗</Badge>
+            )}
+            <p>Primary Color = #5B9BD5 (Nasaq Blue)</p>
+          </div>
+        </div>
+      </Card>
     </div>
   );
 }

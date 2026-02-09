@@ -1,30 +1,31 @@
 /**
  * Theme Engine - Apply Theme
  * 
- * تطبيق الثيم على DOM (CSS Variables + Brand Identity)
+ * المصدر الوحيد لتطبيق الثيم على DOM
+ * أي تغيير في theme files يظهر فوراً هنا
  */
 
 import { ThemeTokens, PortalId, CSS_VAR_NAMES } from './tokens';
 import { nasaqTheme } from './portals/nasaq';
 import { souqTheme } from './portals/souq';
 import { mahfalTheme } from './portals/mahfal';
-import { adminTheme } from './portals/admin';
+import { adminEnterpriseTheme } from './portals/admin-enterprise';
 
 /**
  * الحصول على theme حسب portalId
  */
-export function getTheme(portalId: PortalId): ThemeTokens {
+export function getTheme(portalId: PortalId): { theme: ThemeTokens; themeFile: string } {
   switch (portalId) {
     case 'nasaq':
-      return nasaqTheme;
+      return { theme: nasaqTheme, themeFile: 'portals/nasaq.ts' };
     case 'souq':
-      return souqTheme;
+      return { theme: souqTheme, themeFile: 'portals/souq.ts' };
     case 'mahfal':
-      return mahfalTheme;
+      return { theme: mahfalTheme, themeFile: 'portals/mahfal.ts' };
     case 'admin':
-      return adminTheme;
+      return { theme: adminEnterpriseTheme, themeFile: 'portals/admin-enterprise.ts' };
     default:
-      return mahfalTheme;
+      return { theme: mahfalTheme, themeFile: 'portals/mahfal.ts (fallback)' };
   }
 }
 
@@ -35,9 +36,10 @@ export function getTheme(portalId: PortalId): ThemeTokens {
  * 1. تعيين data-portal على root
  * 2. حقن جميع tokens كـ CSS Variables على :root
  * 3. تحديث title/favicon/meta theme-color
+ * 4. طباعة تقرير في console (dev mode)
  */
 export function applyTheme(portalId: PortalId, pageName?: string) {
-  const theme = getTheme(portalId);
+  const { theme, themeFile } = getTheme(portalId);
   const root = document.documentElement;
 
   // ═══════════════════════════════════════════════════════════
@@ -55,60 +57,129 @@ export function applyTheme(portalId: PortalId, pageName?: string) {
   // 2. حقن CSS Variables
   // ═══════════════════════════════════════════════════════════
   
+  let injectedCount = 0;
+  const missingVars: string[] = [];
+
   // Colors
-  root.style.setProperty(CSS_VAR_NAMES.colorPrimary, theme.colors.primary);
-  root.style.setProperty(CSS_VAR_NAMES.colorPrimaryHover, theme.colors.primaryHover);
-  root.style.setProperty(CSS_VAR_NAMES.colorAccent, theme.colors.accent);
-  root.style.setProperty(CSS_VAR_NAMES.colorBg, theme.colors.bg);
-  root.style.setProperty(CSS_VAR_NAMES.colorSurface, theme.colors.surface);
-  root.style.setProperty(CSS_VAR_NAMES.colorSurface2, theme.colors.surface2);
-  root.style.setProperty(CSS_VAR_NAMES.colorText, theme.colors.text);
-  root.style.setProperty(CSS_VAR_NAMES.colorMutedText, theme.colors.mutedText);
-  root.style.setProperty(CSS_VAR_NAMES.colorBorder, theme.colors.border);
-  root.style.setProperty(CSS_VAR_NAMES.colorBorderMuted, theme.colors.borderMuted);
-  root.style.setProperty(CSS_VAR_NAMES.colorRing, theme.colors.ring);
-  root.style.setProperty(CSS_VAR_NAMES.colorSuccess, theme.colors.success);
-  root.style.setProperty(CSS_VAR_NAMES.colorWarning, theme.colors.warning);
-  root.style.setProperty(CSS_VAR_NAMES.colorDanger, theme.colors.danger);
-  root.style.setProperty(CSS_VAR_NAMES.colorLink, theme.colors.link);
-  root.style.setProperty(CSS_VAR_NAMES.colorLinkHover, theme.colors.linkHover);
+  const colorVars = [
+    { name: CSS_VAR_NAMES.colorPrimary, value: theme.colors.primary },
+    { name: CSS_VAR_NAMES.colorPrimaryHover, value: theme.colors.primaryHover },
+    { name: CSS_VAR_NAMES.colorAccent, value: theme.colors.accent },
+    { name: CSS_VAR_NAMES.colorBg, value: theme.colors.bg },
+    { name: CSS_VAR_NAMES.colorSurface, value: theme.colors.surface },
+    { name: CSS_VAR_NAMES.colorSurface2, value: theme.colors.surface2 },
+    { name: CSS_VAR_NAMES.colorText, value: theme.colors.text },
+    { name: CSS_VAR_NAMES.colorMutedText, value: theme.colors.mutedText },
+    { name: CSS_VAR_NAMES.colorBorder, value: theme.colors.border },
+    { name: CSS_VAR_NAMES.colorBorderMuted, value: theme.colors.borderMuted },
+    { name: CSS_VAR_NAMES.colorRing, value: theme.colors.ring },
+    { name: CSS_VAR_NAMES.colorSuccess, value: theme.colors.success },
+    { name: CSS_VAR_NAMES.colorWarning, value: theme.colors.warning },
+    { name: CSS_VAR_NAMES.colorDanger, value: theme.colors.danger },
+    { name: CSS_VAR_NAMES.colorLink, value: theme.colors.link },
+    { name: CSS_VAR_NAMES.colorLinkHover, value: theme.colors.linkHover },
+  ];
+
+  colorVars.forEach(({ name, value }) => {
+    if (value) {
+      root.style.setProperty(name, value);
+      injectedCount++;
+    } else {
+      missingVars.push(name);
+    }
+  });
 
   // Borders
-  root.style.setProperty(CSS_VAR_NAMES.borderDefault, theme.borders.borderDefault);
-  root.style.setProperty(CSS_VAR_NAMES.borderSubtle, theme.borders.borderSubtle);
-  root.style.setProperty(CSS_VAR_NAMES.borderStrong, theme.borders.borderStrong);
-  root.style.setProperty(CSS_VAR_NAMES.borderFocus, theme.borders.borderFocus);
-  root.style.setProperty(CSS_VAR_NAMES.borderDanger, theme.borders.borderDanger);
-  root.style.setProperty(CSS_VAR_NAMES.borderWarning, theme.borders.borderWarning);
-  root.style.setProperty(CSS_VAR_NAMES.borderSuccess, theme.borders.borderSuccess);
+  const borderVars = [
+    { name: CSS_VAR_NAMES.borderDefault, value: theme.borders.borderDefault },
+    { name: CSS_VAR_NAMES.borderSubtle, value: theme.borders.borderSubtle },
+    { name: CSS_VAR_NAMES.borderStrong, value: theme.borders.borderStrong },
+    { name: CSS_VAR_NAMES.borderFocus, value: theme.borders.borderFocus },
+    { name: CSS_VAR_NAMES.borderDanger, value: theme.borders.borderDanger },
+    { name: CSS_VAR_NAMES.borderWarning, value: theme.borders.borderWarning },
+    { name: CSS_VAR_NAMES.borderSuccess, value: theme.borders.borderSuccess },
+  ];
+
+  borderVars.forEach(({ name, value }) => {
+    if (value) {
+      root.style.setProperty(name, value);
+      injectedCount++;
+    } else {
+      missingVars.push(name);
+    }
+  });
 
   // Shadows
-  root.style.setProperty(CSS_VAR_NAMES.shadowSm, theme.shadows.shadowSm);
-  root.style.setProperty(CSS_VAR_NAMES.shadowMd, theme.shadows.shadowMd);
-  root.style.setProperty(CSS_VAR_NAMES.shadowLg, theme.shadows.shadowLg);
+  const shadowVars = [
+    { name: CSS_VAR_NAMES.shadowSm, value: theme.shadows.shadowSm },
+    { name: CSS_VAR_NAMES.shadowMd, value: theme.shadows.shadowMd },
+    { name: CSS_VAR_NAMES.shadowLg, value: theme.shadows.shadowLg },
+  ];
+
+  shadowVars.forEach(({ name, value }) => {
+    if (value) {
+      root.style.setProperty(name, value);
+      injectedCount++;
+    } else {
+      missingVars.push(name);
+    }
+  });
 
   // Radius
-  root.style.setProperty(CSS_VAR_NAMES.radiusSm, theme.radius.radiusSm);
-  root.style.setProperty(CSS_VAR_NAMES.radiusMd, theme.radius.radiusMd);
-  root.style.setProperty(CSS_VAR_NAMES.radiusLg, theme.radius.radiusLg);
-  root.style.setProperty(CSS_VAR_NAMES.radiusXl, theme.radius.radiusXl);
+  const radiusVars = [
+    { name: CSS_VAR_NAMES.radiusSm, value: theme.radius.radiusSm },
+    { name: CSS_VAR_NAMES.radiusMd, value: theme.radius.radiusMd },
+    { name: CSS_VAR_NAMES.radiusLg, value: theme.radius.radiusLg },
+    { name: CSS_VAR_NAMES.radiusXl, value: theme.radius.radiusXl },
+  ];
+
+  radiusVars.forEach(({ name, value }) => {
+    if (value) {
+      root.style.setProperty(name, value);
+      injectedCount++;
+    } else {
+      missingVars.push(name);
+    }
+  });
 
   // Typography
-  root.style.setProperty(CSS_VAR_NAMES.fontFamilyBase, theme.typography.fontFamilyBase);
-  root.style.setProperty(CSS_VAR_NAMES.fontFamilyHeading, theme.typography.fontFamilyHeading);
-  root.style.setProperty(CSS_VAR_NAMES.fontSizeBase, theme.typography.fontSizeBase);
-  root.style.setProperty(CSS_VAR_NAMES.fontWeightRegular, theme.typography.fontWeightRegular.toString());
-  root.style.setProperty(CSS_VAR_NAMES.fontWeightMedium, theme.typography.fontWeightMedium.toString());
-  root.style.setProperty(CSS_VAR_NAMES.fontWeightBold, theme.typography.fontWeightBold.toString());
+  const typographyVars = [
+    { name: CSS_VAR_NAMES.fontFamilyBase, value: theme.typography.fontFamilyBase },
+    { name: CSS_VAR_NAMES.fontFamilyHeading, value: theme.typography.fontFamilyHeading },
+    { name: CSS_VAR_NAMES.fontSizeBase, value: theme.typography.fontSizeBase },
+    { name: CSS_VAR_NAMES.fontWeightRegular, value: theme.typography.fontWeightRegular.toString() },
+    { name: CSS_VAR_NAMES.fontWeightMedium, value: theme.typography.fontWeightMedium.toString() },
+    { name: CSS_VAR_NAMES.fontWeightBold, value: theme.typography.fontWeightBold.toString() },
+  ];
+
+  typographyVars.forEach(({ name, value }) => {
+    if (value) {
+      root.style.setProperty(name, value);
+      injectedCount++;
+    } else {
+      missingVars.push(name);
+    }
+  });
 
   // Spacing
-  root.style.setProperty(CSS_VAR_NAMES.space2, theme.spacing.space2);
-  root.style.setProperty(CSS_VAR_NAMES.space3, theme.spacing.space3);
-  root.style.setProperty(CSS_VAR_NAMES.space4, theme.spacing.space4);
-  root.style.setProperty(CSS_VAR_NAMES.space6, theme.spacing.space6);
-  root.style.setProperty(CSS_VAR_NAMES.space8, theme.spacing.space8);
-  root.style.setProperty(CSS_VAR_NAMES.space12, theme.spacing.space12);
-  root.style.setProperty(CSS_VAR_NAMES.space16, theme.spacing.space16);
+  const spacingVars = [
+    { name: CSS_VAR_NAMES.space2, value: theme.spacing.space2 },
+    { name: CSS_VAR_NAMES.space3, value: theme.spacing.space3 },
+    { name: CSS_VAR_NAMES.space4, value: theme.spacing.space4 },
+    { name: CSS_VAR_NAMES.space6, value: theme.spacing.space6 },
+    { name: CSS_VAR_NAMES.space8, value: theme.spacing.space8 },
+    { name: CSS_VAR_NAMES.space12, value: theme.spacing.space12 },
+    { name: CSS_VAR_NAMES.space16, value: theme.spacing.space16 },
+  ];
+
+  spacingVars.forEach(({ name, value }) => {
+    if (value) {
+      root.style.setProperty(name, value);
+      injectedCount++;
+    } else {
+      missingVars.push(name);
+    }
+  });
 
   // ═══════════════════════════════════════════════════════════
   // 3. تحديث Brand Identity
@@ -125,6 +196,22 @@ export function applyTheme(portalId: PortalId, pageName?: string) {
 
   // Meta theme-color
   updateThemeColor(theme.brand.themeColorMeta);
+
+  // ═══════════════════════════════════════════════════════════
+  // 4. تقرير Console (dev mode)
+  // ═══════════════════════════════════════════════════════════
+  if (import.meta.env.DEV) {
+    console.group(`🎨 Theme Applied: ${portalId}`);
+    console.log(`📁 Theme File: ${themeFile}`);
+    console.log(`✅ Injected Variables: ${injectedCount}`);
+    console.log(`⚠️ Missing Variables: ${missingVars.length}`);
+    if (missingVars.length > 0) {
+      console.warn('Missing vars:', missingVars);
+    }
+    console.log(`🎨 Primary Color: ${theme.colors.primary}`);
+    console.log(`📄 Page Title: ${title}`);
+    console.groupEnd();
+  }
 }
 
 /**
