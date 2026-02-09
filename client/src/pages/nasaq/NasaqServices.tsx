@@ -80,7 +80,7 @@ export default function NasaqServices() {
           { label: "إجمالي الخدمات", value: filteredServices.length, icon: Package, color: NASAQ_BLUE },
           { label: "الخدمات النشطة", value: filteredServices.filter((s: any) => s.isActive).length, icon: TrendingUp, color: "var(--color-success)" },
           { label: "الحجوزات هذا الشهر", value: "24", icon: Calendar, color: "var(--color-warning)" },
-          { label: "متوسط السعر", value: "1,500 ر.س", icon: DollarSign, color: "#8b5cf6" },
+          { label: "متوسط السعر", value: "1,500 ر.س", icon: DollarSign, color: "var(--nasaq-primary)" },
         ].map((stat, i) => (
           <div key={i} className="bg-card rounded-lg border border-border p-4">
             <div className="flex items-center justify-between mb-2">

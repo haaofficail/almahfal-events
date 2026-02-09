@@ -120,7 +120,7 @@ export default function NasaqLogin() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-[var(--nasaq-primary)] via-[var(--nasaq-primary-hover)] to-[#3B7AB0]" dir="rtl">
+    <div className="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-[var(--nasaq-primary)] via-[var(--nasaq-primary-hover)] to-[var(--nasaq-primary-dark)]" dir="rtl">
       {/* خلفية ديناميكية */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.1),transparent_50%)]"></div>
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_80%,rgba(255,255,255,0.08),transparent_50%)]"></div>

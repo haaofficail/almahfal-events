@@ -96,7 +96,7 @@ export default function MahfalRegister() {
     <div 
       className="min-h-screen flex items-center justify-center p-4 relative overflow-hidden"
       style={{
-        background: 'radial-gradient(ellipse at top, #1a0a0f 0%, #0a0506 50%, black 100%)'
+        background: 'radial-gradient(ellipse at top, var(--mahfal-bg-dark) 0%, var(--mahfal-bg-darker) 50%, black 100%)'
       }}
       dir="rtl"
     >
@@ -256,7 +256,7 @@ export default function MahfalRegister() {
             <Button
               onClick={handleRegister}
               disabled={registerMutation.isPending}
-              className="w-full bg-gradient-to-r from-[var(--mahfal-primary-hover)] to-[var(--mahfal-primary-hover)] hover:from-[var(--mahfal-primary-hover)] hover:to-[#5a1a1a] text-white h-12 font-medium shadow-lg hover:shadow-xl transition-all"
+              className="w-full bg-gradient-to-r from-[var(--mahfal-primary-hover)] to-[var(--mahfal-primary-hover)] hover:from-[var(--mahfal-primary-hover)] hover:to-[var(--mahfal-primary)] text-white h-12 font-medium shadow-lg hover:shadow-xl transition-all"
             >
               {registerMutation.isPending ? (
                 <Loader2 className="h-5 w-5 animate-spin" />

@@ -45,7 +45,7 @@ const STATUS_CONFIG = {
   },
   completed: {
     label: "مكتمل",
-    color: "#3b82f6",
+    color: "var(--nasaq-primary)",
     icon: CheckCircle,
     variant: "default" as const,
   },
@@ -103,7 +103,7 @@ export default function NasaqBookings() {
           { label: "إجمالي الحجوزات", value: stats.total, icon: Calendar, color: NASAQ_BLUE },
           { label: "معلقة", value: stats.pending, icon: Clock, color: "var(--color-warning)" },
           { label: "مؤكدة", value: stats.confirmed, icon: CheckCircle, color: "var(--color-success)" },
-          { label: "مكتملة", value: stats.completed, icon: CheckCircle, color: "#3b82f6" },
+          { label: "مكتملة", value: stats.completed, icon: CheckCircle, color: "var(--nasaq-primary)" },
         ].map((stat, i) => (
           <div key={i} className="bg-card rounded-lg border border-border p-4">
             <div className="flex items-center justify-between mb-2">

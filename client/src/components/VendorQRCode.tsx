@@ -32,7 +32,7 @@ export default function VendorQRCode({ slug, vendorName, size = 200 }: VendorQRC
         width: size,
         margin: 2,
         color: {
-          dark: "#92400e", // amber-800
+          dark: "var(--nasaq-primary-dark)", // amber-800
           light: "var(--white)"
         },
         errorCorrectionLevel: "H"
@@ -59,12 +59,12 @@ export default function VendorQRCode({ slug, vendorName, size = 200 }: VendorQRC
     ctx.fillRect(0, 0, size, size);
 
     // رسم إطار
-    ctx.strokeStyle = "#92400e";
+    ctx.strokeStyle = "var(--nasaq-primary-dark)";
     ctx.lineWidth = 4;
     ctx.strokeRect(10, 10, size - 20, size - 20);
 
     // رسم أيقونة QR
-    ctx.fillStyle = "#92400e";
+    ctx.fillStyle = "var(--nasaq-primary-dark)";
     ctx.font = "bold 14px Arial";
     ctx.textAlign = "center";
     ctx.fillText("QR Code", size / 2, size / 2 - 10);

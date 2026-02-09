@@ -128,7 +128,7 @@ export default function MahfalLogin() {
   return (
     <div className="min-h-screen bg-gray-50" dir="rtl">
 
-      <div className="min-h-[calc(100vh-200px)] bg-gradient-to-br from-[#5a1a1a] via-[#4a1515] to-[#3a1010] flex items-center justify-center p-4">
+      <div className="min-h-[calc(100vh-200px)] bg-gradient-to-br from-[var(--mahfal-primary)] via-[var(--mahfal-primary-dark)] to-[var(--mahfal-primary-darker)] flex items-center justify-center p-4">
       {/* خلفية زخرفية */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-0 left-0 w-96 h-96 bg-[var(--mahfal-primary-hover)]/20 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2" />
@@ -139,11 +139,11 @@ export default function MahfalLogin() {
         <CardHeader className="text-center pb-2">
           {/* شعار محفل */}
           <div className="flex justify-center mb-4">
-            <div className="w-20 h-20 bg-gradient-to-br from-[var(--mahfal-primary-hover)] to-[#5a1a1a] rounded-2xl flex items-center justify-center shadow-lg">
+            <div className="w-20 h-20 bg-gradient-to-br from-[var(--mahfal-primary-hover)] to-[var(--mahfal-primary)] rounded-2xl flex items-center justify-center shadow-lg">
               <span className="text-3xl font-bold text-[var(--mahfal-gold)]">م</span>
             </div>
           </div>
-          <CardTitle className="text-2xl font-bold text-[#5a1a1a]">مرحباً بك في محفل</CardTitle>
+          <CardTitle className="text-2xl font-bold text-[var(--mahfal-primary)]">مرحباً بك في محفل</CardTitle>
           <CardDescription className="text-gray-600">
             منصة حجوزات الفعاليات والمناسبات
           </CardDescription>
@@ -196,7 +196,7 @@ export default function MahfalLogin() {
                     <p className="text-sm text-gray-600">
                       تم إرسال رمز التحقق إلى
                     </p>
-                    <p className="font-semibold text-[#5a1a1a]" dir="ltr">{phone}</p>
+                    <p className="font-semibold text-[var(--mahfal-primary)]" dir="ltr">{phone}</p>
                   </div>
                   <div className="space-y-2">
                     <label className="text-sm font-medium text-gray-700">رمز التحقق</label>

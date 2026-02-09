@@ -327,15 +327,15 @@ function Router() {
       {/* لوحة المورد (نسق) - محمية بنظام VendorGuard */}
       <Route path="/nasaq/login" component={VendorLogin} />
       <Route path="/nasaq/register" component={VendorRegister} />
-      <Route path="/nasaq/dashboard" component={VendorDashboardEnterprise} />
-      <Route path="/nasaq/services" component={NasaqServices} />
-      <Route path="/nasaq/bookings" component={NasaqBookings} />
-      <Route path="/nasaq/bookings/:id" component={NasaqBookingDetails} />
-      <Route path="/nasaq/services/new" component={NasaqServiceForm} />
-      <Route path="/nasaq/services/:id/edit" component={NasaqServiceForm} />
-      <Route path="/nasaq/calendar" component={NasaqCalendar} />
-      <Route path="/nasaq/legal-documents" component={NasaqLegalDocuments} />
-      <Route path="/nasaq/inquiries" component={NasaqInquiries} />
+      <Route path="/nasaq/dashboard" component={() => <NasaqEnterpriseLayout><VendorDashboardEnterprise /></NasaqEnterpriseLayout>} />
+      <Route path="/nasaq/services" component={() => <NasaqEnterpriseLayout><NasaqServices /></NasaqEnterpriseLayout>} />
+      <Route path="/nasaq/bookings" component={() => <NasaqEnterpriseLayout><NasaqBookings /></NasaqEnterpriseLayout>} />
+      <Route path="/nasaq/bookings/:id" component={() => <NasaqEnterpriseLayout><NasaqBookingDetails /></NasaqEnterpriseLayout>} />
+      <Route path="/nasaq/services/new" component={() => <NasaqEnterpriseLayout><NasaqServiceForm /></NasaqEnterpriseLayout>} />
+      <Route path="/nasaq/services/:id/edit" component={() => <NasaqEnterpriseLayout><NasaqServiceForm /></NasaqEnterpriseLayout>} />
+      <Route path="/nasaq/calendar" component={() => <NasaqEnterpriseLayout><NasaqCalendar /></NasaqEnterpriseLayout>} />
+      <Route path="/nasaq/legal-documents" component={() => <NasaqEnterpriseLayout><NasaqLegalDocuments /></NasaqEnterpriseLayout>} />
+      <Route path="/nasaq/inquiries" component={() => <NasaqEnterpriseLayout><NasaqInquiries /></NasaqEnterpriseLayout>} />
       {/* Removed duplicate /nasaq/dashboard */}
 
       <Route path="/vendor/customers" component={withVendorGuard(VendorCustomersEnterprise)} />

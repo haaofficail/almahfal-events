@@ -70,7 +70,7 @@ export default function EventWebsite() {
     subtitle: "",
     description: "",
     theme: "elegant",
-    primaryColor: "#7A1B3E",
+    primaryColor: "var(--mahfal-primary)",
     coverImage: "",
     welcomeMessage: "",
     showGuestList: false,
@@ -82,7 +82,7 @@ export default function EventWebsite() {
 
   const [shareData, setShareData] = useState({
     customMessage: "",
-    themeColor: "#7A1B3E",
+    themeColor: "var(--mahfal-primary)",
     showCountdown: true,
     showLocation: true,
   });
@@ -94,7 +94,7 @@ export default function EventWebsite() {
         subtitle: websiteData.subtitle || "",
         description: websiteData.description || "",
         theme: websiteData.theme || "elegant",
-        primaryColor: websiteData.primaryColor || "#7A1B3E",
+        primaryColor: websiteData.primaryColor || "var(--mahfal-primary)",
         coverImage: websiteData.coverImage || "",
         welcomeMessage: websiteData.welcomeMessage || "",
         showGuestList: websiteData.showGuestList ?? false,
@@ -110,7 +110,7 @@ export default function EventWebsite() {
     if (shareSettings) {
       setShareData({
         customMessage: shareSettings.customMessage || "",
-        themeColor: shareSettings.themeColor || "#7A1B3E",
+        themeColor: shareSettings.themeColor || "var(--mahfal-primary)",
         showCountdown: shareSettings.showCountdown ?? true,
         showLocation: shareSettings.showLocation ?? true,
       });
@@ -297,7 +297,7 @@ export default function EventWebsite() {
                   <Label htmlFor="primaryColor">اللون الأساسي</Label>
                   <div className="flex gap-2">
                     <Input id="primaryColor" type="color" value={website.primaryColor} onChange={(e) => setWebsite({ ...website, primaryColor: e.target.value })} className="w-20 h-10" />
-                    <Input value={website.primaryColor} onChange={(e) => setWebsite({ ...website, primaryColor: e.target.value })} placeholder="#7A1B3E" />
+                    <Input value={website.primaryColor} onChange={(e) => setWebsite({ ...website, primaryColor: e.target.value })} placeholder="var(--mahfal-primary)" />
                   </div>
                 </div>
               </div>

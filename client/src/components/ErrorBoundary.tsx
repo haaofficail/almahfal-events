@@ -96,7 +96,7 @@ export class ErrorBoundary extends Component<Props, State> {
         <Card className="max-w-2xl w-full p-8 space-y-6">
           {/* Header */}
           <div className="flex items-start gap-4">
-            <div className="p-3 rounded-full" style={{ backgroundColor: "var(--destructive-light, #fee)", color: "var(--destructive, #dc2626)" }}>
+            <div className="p-3 rounded-full" style={{ backgroundColor: "var(--destructive-light, var(--status-error-light))", color: "var(--destructive, var(--status-error))" }}>
               <AlertCircle className="w-8 h-8" />
             </div>
             <div className="flex-1">
@@ -116,7 +116,7 @@ export class ErrorBoundary extends Component<Props, State> {
                 <span className="text-sm font-medium" style={{ color: "var(--foreground)" }}>
                   حالة الميزة:
                 </span>
-                <span className="text-sm px-2 py-1 rounded" style={{ backgroundColor: "var(--warning-light, #fef3c7)", color: "var(--warning, #f59e0b)" }}>
+                <span className="text-sm px-2 py-1 rounded" style={{ backgroundColor: "var(--warning-light, var(--status-warning-light))", color: "var(--warning, var(--status-warning))" }}>
                   {STATUS_LABELS[feature.status]}
                 </span>
               </div>
@@ -221,7 +221,7 @@ export class ErrorBoundary extends Component<Props, State> {
  */
 export function ErrorFallback({ error, resetError }: { error: AppError; resetError: () => void }) {
   return (
-    <div className="p-4 rounded-lg" style={{ backgroundColor: "var(--destructive-light, #fee)", border: "1px solid var(--destructive, #dc2626)" }}>
+    <div className="p-4 rounded-lg" style={{ backgroundColor: "var(--destructive-light, var(--status-error-light))", border: "1px solid var(--destructive, var(--status-error))" }}>
       <div className="flex items-start gap-3">
         <AlertCircle className="w-5 h-5 flex-shrink-0" style={{ color: "var(--destructive)" }} />
         <div className="flex-1">

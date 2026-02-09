@@ -26,10 +26,10 @@ const PORTALS = [
     desc: "نظام متكامل لتخطيط وإدارة المناسبات — من الفكرة إلى التنفيذ. ميزانية ذكية، مهام، دعوات إلكترونية، وموقع خاص بمناسبتك.",
     href: "/mahfal",
     logo: "https://files.manuscdn.com/user_upload_by_module/session_file/116034946/CYdhyISqtMSpqjkS.png",
-    gradient: "linear-gradient(135deg, #7A1B3E, #9B2D5A)",
-    lightBg: "linear-gradient(135deg, #7A1B3E12, #9B2D5A08, #ffffff)",
-    color: "#7A1B3E",
-    colorLight: "#9B2D5A",
+    gradient: "linear-gradient(135deg, var(--mahfal-primary), var(--mahfal-primary-light))",
+    lightBg: "linear-gradient(135deg, var(--mahfal-primary)12, var(--mahfal-primary-light)08, var(--white))",
+    color: "var(--mahfal-primary)",
+    colorLight: "var(--mahfal-primary-light)",
     shadowColor: "rgba(122, 27, 62, 0.25)",
     features: [
       { icon: Calendar, label: "تخطيط ذكي بالذكاء الاصطناعي" },
@@ -47,10 +47,10 @@ const PORTALS = [
     desc: "سوق متكامل لخدمات المناسبات — قاعات، تصوير، ضيافة، ديكور وأكثر. قارن الأسعار، اقرأ التقييمات، واحجز فوراً.",
     href: "/souq",
     logo: "https://files.manuscdn.com/user_upload_by_module/session_file/116034946/AfOXEwNPPoYvuJcM.png",
-    gradient: "linear-gradient(135deg, #7C3AED, #A855F7)",
-    lightBg: "linear-gradient(135deg, #7C3AED12, #A855F708, #ffffff)",
-    color: "#7C3AED",
-    colorLight: "#A855F7",
+    gradient: "linear-gradient(135deg, var(--souq-primary), var(--souq-primary-light))",
+    lightBg: "linear-gradient(135deg, var(--souq-primary)12, var(--souq-primary-light)08, var(--white))",
+    color: "var(--souq-primary)",
+    colorLight: "var(--souq-primary-light)",
     shadowColor: "rgba(124, 58, 237, 0.25)",
     features: [
       { icon: ShoppingBag, label: "آلاف الموردين المعتمدين" },
@@ -68,10 +68,10 @@ const PORTALS = [
     desc: "لوحة تحكم متكاملة للموردين — حجوزات، فواتير، تقارير مالية، إدارة فريق العمل، وتسويق ذكي. كل شيء في مكان واحد.",
     href: "/nasaq",
     logo: "https://files.manuscdn.com/user_upload_by_module/session_file/116034946/hHLDikuLyAztVMhv.png",
-    gradient: "linear-gradient(135deg, #2563EB, #3B82F6)",
-    lightBg: "linear-gradient(135deg, #2563EB12, #3B82F608, #ffffff)",
-    color: "#2563EB",
-    colorLight: "#3B82F6",
+    gradient: "linear-gradient(135deg, var(--nasaq-primary), var(--nasaq-primary-light))",
+    lightBg: "linear-gradient(135deg, var(--nasaq-primary)12, var(--nasaq-primary-light)08, var(--white))",
+    color: "var(--nasaq-primary)",
+    colorLight: "var(--nasaq-primary-light)",
     shadowColor: "rgba(37, 99, 235, 0.25)",
     features: [
       { icon: Layers, label: "لوحة تحكم متكاملة" },
@@ -96,43 +96,43 @@ const FEATURES = [
     icon: Zap,
     title: "تكامل تلقائي",
     description: "عند الحجز من سوق، يُربط تلقائياً بمناسبتك في محفل",
-    color: "#7A1B3E",
-    bgColor: "#7A1B3E10",
+    color: "var(--mahfal-primary)",
+    bgColor: "var(--mahfal-primary)10",
   },
   {
     icon: Shield,
     title: "موردون موثوقون",
     description: "جميع الموردين معتمدون ومراجعون بتقييمات حقيقية",
-    color: "#7C3AED",
-    bgColor: "#7C3AED10",
+    color: "var(--souq-primary)",
+    bgColor: "var(--souq-primary)10",
   },
   {
     icon: Target,
     title: "تخطيط ذكي",
     description: "الذكاء الاصطناعي يساعدك في التخطيط واقتراح الموردين",
-    color: "#2563EB",
-    bgColor: "#2563EB10",
+    color: "var(--nasaq-primary)",
+    bgColor: "var(--nasaq-primary)10",
   },
   {
     icon: DollarSign,
     title: "شفافية الأسعار",
     description: "قارن الأسعار بسهولة، لا رسوم خفية",
-    color: "#059669",
-    bgColor: "#05966910",
+    color: "var(--status-success)",
+    bgColor: "var(--status-success)10",
   },
   {
     icon: Clock,
     title: "توفير الوقت",
     description: "كل شيء في مكان واحد بدون تنقل بين منصات",
-    color: "#D97706",
-    bgColor: "#D9770610",
+    color: "var(--status-warning)",
+    bgColor: "var(--status-warning)10",
   },
   {
     icon: Headphones,
     title: "دعم متواصل",
     description: "فريق دعم متاح على مدار الساعة لمساعدتك",
-    color: "#DC2626",
-    bgColor: "#DC262610",
+    color: "var(--status-error)",
+    bgColor: "var(--status-error)10",
   },
 ];
 
@@ -142,28 +142,28 @@ const STEPS = [
     icon: Calendar,
     title: "خطط في محفل",
     description: "ابدأ بإنشاء مناسبتك، حدد التاريخ، الميزانية، والمهام",
-    color: "#7A1B3E",
+    color: "var(--mahfal-primary)",
   },
   {
     step: "02",
     icon: ShoppingBag,
     title: "تسوق من سوق",
     description: "تصفح آلاف الموردين، قارن الأسعار، واحجز الخدمات",
-    color: "#7C3AED",
+    color: "var(--souq-primary)",
   },
   {
     step: "03",
     icon: CheckCircle,
     title: "ربط تلقائي",
     description: "كل حجز يُضاف تلقائياً لمناسبتك مع تتبع الميزانية",
-    color: "#2563EB",
+    color: "var(--nasaq-primary)",
   },
   {
     step: "04",
     icon: Heart,
     title: "استمتع بمناسبتك",
     description: "كل شيء منظم ومجهز، استمتع بمناسبتك دون قلق",
-    color: "#059669",
+    color: "var(--status-success)",
   },
 ];
 
@@ -250,13 +250,13 @@ function SectionHeader({ badge, badgeIcon: BadgeIcon, title, titleHighlight, sub
   return (
     <div ref={ref} className={`text-center mb-14 transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
       <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-gray-200 shadow-sm mb-5 bg-white">
-        <BadgeIcon className="h-4 w-4" style={{ color: highlightColor || '#7A1B3E' }} />
+        <BadgeIcon className="h-4 w-4" style={{ color: highlightColor || 'var(--mahfal-primary)' }} />
         <span className="text-xs font-bold text-gray-700 tracking-wide">{badge}</span>
       </div>
       <h2 className="text-3xl md:text-4xl lg:text-5xl font-black text-gray-900 mb-4 leading-tight">
         {title}{' '}
         {titleHighlight && (
-          <span style={{ color: highlightColor || '#7A1B3E' }}>{titleHighlight}</span>
+          <span style={{ color: highlightColor || 'var(--mahfal-primary)' }}>{titleHighlight}</span>
         )}
       </h2>
       <p className="text-base md:text-lg text-gray-500 max-w-2xl mx-auto leading-relaxed">
@@ -493,7 +493,7 @@ export default function MainLanding() {
               <Link 
                 href="/mahfal/events" 
                 className="hidden md:inline-flex items-center gap-2 px-5 py-2 text-sm font-bold text-white rounded-lg transition-all duration-300 shadow-md hover:shadow-lg hover:scale-105"
-                style={{ background: 'linear-gradient(135deg, #7A1B3E, #9B2D5A)' }}
+                style={{ background: 'linear-gradient(135deg, var(--mahfal-primary), var(--mahfal-primary-light))' }}
               >
                 لوحة التحكم
               </Link>
@@ -508,7 +508,7 @@ export default function MainLanding() {
                 <a 
                   href={getLoginUrl()} 
                   className="hidden md:inline-flex items-center gap-2 px-5 py-2 text-sm font-bold text-white rounded-lg transition-all duration-300 shadow-md hover:shadow-lg hover:scale-105"
-                  style={{ background: 'linear-gradient(135deg, #7A1B3E, #9B2D5A)' }}
+                  style={{ background: 'linear-gradient(135deg, var(--mahfal-primary), var(--mahfal-primary-light))' }}
                 >
                   ابدأ مجاناً
                 </a>
@@ -536,11 +536,11 @@ export default function MainLanding() {
               ))}
               <div className="pt-2 border-t border-gray-100 mt-2">
                 {user ? (
-                  <Link href="/mahfal/events" onClick={() => setMobileMenu(false)} className="block w-full text-center px-4 py-3 text-sm font-bold text-white rounded-lg shadow-md" style={{ background: 'linear-gradient(135deg, #7A1B3E, #9B2D5A)' }}>
+                  <Link href="/mahfal/events" onClick={() => setMobileMenu(false)} className="block w-full text-center px-4 py-3 text-sm font-bold text-white rounded-lg shadow-md" style={{ background: 'linear-gradient(135deg, var(--mahfal-primary), var(--mahfal-primary-light))' }}>
                     لوحة التحكم
                   </Link>
                 ) : (
-                  <a href={getLoginUrl()} onClick={() => setMobileMenu(false)} className="block w-full text-center px-4 py-3 text-sm font-bold text-white rounded-lg shadow-md" style={{ background: 'linear-gradient(135deg, #7A1B3E, #9B2D5A)' }}>
+                  <a href={getLoginUrl()} onClick={() => setMobileMenu(false)} className="block w-full text-center px-4 py-3 text-sm font-bold text-white rounded-lg shadow-md" style={{ background: 'linear-gradient(135deg, var(--mahfal-primary), var(--mahfal-primary-light))' }}>
                     ابدأ مجاناً
                   </a>
                 )}
@@ -554,9 +554,9 @@ export default function MainLanding() {
       <section className="relative pt-28 pb-16 md:pt-32 md:pb-20 px-4 overflow-hidden">
         {/* Background decorations */}
         <div className="absolute inset-0 bg-gradient-to-b from-gray-50/80 to-white pointer-events-none" />
-        <div className="absolute top-20 right-10 w-72 h-72 rounded-full opacity-[0.07] blur-3xl pointer-events-none" style={{ backgroundColor: '#7A1B3E' }} />
-        <div className="absolute bottom-10 left-10 w-72 h-72 rounded-full opacity-[0.07] blur-3xl pointer-events-none" style={{ backgroundColor: '#7C3AED' }} />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full opacity-[0.04] blur-3xl pointer-events-none" style={{ backgroundColor: '#2563EB' }} />
+        <div className="absolute top-20 right-10 w-72 h-72 rounded-full opacity-[0.07] blur-3xl pointer-events-none" style={{ backgroundColor: 'var(--mahfal-primary)' }} />
+        <div className="absolute bottom-10 left-10 w-72 h-72 rounded-full opacity-[0.07] blur-3xl pointer-events-none" style={{ backgroundColor: 'var(--souq-primary)' }} />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full opacity-[0.04] blur-3xl pointer-events-none" style={{ backgroundColor: 'var(--nasaq-primary)' }} />
         
         <div className="max-w-5xl mx-auto relative z-10 text-center">
           {/* Hero Logo — شعار محفل الكبير */}
@@ -587,7 +587,7 @@ export default function MainLanding() {
             كل ما تحتاجه{' '}
             <span 
               className="bg-clip-text text-transparent"
-              style={{ backgroundImage: 'linear-gradient(135deg, #7A1B3E, #7C3AED, #2563EB)' }}
+              style={{ backgroundImage: 'linear-gradient(135deg, var(--mahfal-primary), var(--souq-primary), var(--nasaq-primary))' }}
             >
               لمناسبة مثالية
             </span>
@@ -596,9 +596,9 @@ export default function MainLanding() {
           {/* Subtitle */}
           <p className="text-base md:text-lg text-gray-500 leading-relaxed mb-10 max-w-2xl mx-auto">
             ثلاثة أنظمة متكاملة في منصة واحدة:{' '}
-            <strong style={{ color: '#7A1B3E' }}>محفل</strong> للتخطيط،{' '}
-            <strong style={{ color: '#7C3AED' }}>سوق</strong> للتسوق،{' '}
-            <strong style={{ color: '#2563EB' }}>نسق</strong> لإدارة الأعمال
+            <strong style={{ color: 'var(--mahfal-primary)' }}>محفل</strong> للتخطيط،{' '}
+            <strong style={{ color: 'var(--souq-primary)' }}>سوق</strong> للتسوق،{' '}
+            <strong style={{ color: 'var(--nasaq-primary)' }}>نسق</strong> لإدارة الأعمال
           </p>
           
           {/* CTA Buttons */}
@@ -607,7 +607,7 @@ export default function MainLanding() {
               <button 
                 className="relative overflow-hidden group px-7 py-3 text-sm font-bold text-white rounded-xl transition-all duration-300 hover:shadow-xl hover:scale-105 flex items-center gap-2"
                 style={{ 
-                  background: 'linear-gradient(135deg, #7A1B3E, #9B2D5A)',
+                  background: 'linear-gradient(135deg, var(--mahfal-primary), var(--mahfal-primary-light))',
                   boxShadow: '0 8px 24px rgba(122, 27, 62, 0.3)'
                 }}
               >
@@ -620,7 +620,7 @@ export default function MainLanding() {
               <button 
                 className="relative overflow-hidden group px-7 py-3 text-sm font-bold text-white rounded-xl transition-all duration-300 hover:shadow-xl hover:scale-105 flex items-center gap-2"
                 style={{ 
-                  background: 'linear-gradient(135deg, #7C3AED, #A855F7)',
+                  background: 'linear-gradient(135deg, var(--souq-primary), var(--souq-primary-light))',
                   boxShadow: '0 8px 24px rgba(124, 58, 237, 0.3)'
                 }}
               >
@@ -667,7 +667,7 @@ export default function MainLanding() {
             title="لماذا"
             titleHighlight="محفل؟"
             subtitle="منصة متكاملة تجمع بين التخطيط الذكي، السوق الشامل، وإدارة الأعمال الاحترافية"
-            highlightColor="#7A1B3E"
+            highlightColor="var(--mahfal-primary)"
           />
           
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -687,7 +687,7 @@ export default function MainLanding() {
             title="اختر النظام"
             titleHighlight="المناسب لك"
             subtitle="ثلاثة أنظمة متكاملة، كل واحد مصمم لتلبية احتياجاتك الخاصة"
-            highlightColor="#7C3AED"
+            highlightColor="var(--souq-primary)"
           />
           
           <div className="grid lg:grid-cols-3 gap-6">
@@ -707,7 +707,7 @@ export default function MainLanding() {
             title="من الفكرة إلى"
             titleHighlight="الاحتفال"
             subtitle="رحلة سلسة ومتكاملة لتنظيم مناسبتك المثالية"
-            highlightColor="#2563EB"
+            highlightColor="var(--nasaq-primary)"
           />
           
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -721,7 +721,7 @@ export default function MainLanding() {
       {/* ═══════════════ STATS ═══════════════ */}
       <section 
         className="relative py-16 px-4 overflow-hidden"
-        style={{ background: 'linear-gradient(135deg, #7A1B3E, #5A1230, #3D0B20)' }}
+        style={{ background: 'linear-gradient(135deg, var(--mahfal-primary), var(--mahfal-primary-dark), var(--mahfal-primary-darker))' }}
       >
         {/* Decorative blurs */}
         <div className="absolute top-0 right-0 w-64 h-64 rounded-full opacity-20 blur-3xl bg-white pointer-events-none" />
@@ -747,14 +747,14 @@ export default function MainLanding() {
           {/* Animated icon */}
           <div 
             className="inline-flex h-16 w-16 items-center justify-center rounded-2xl mb-7 shadow-lg"
-            style={{ background: 'linear-gradient(135deg, #7A1B3E, #7C3AED, #2563EB)' }}
+            style={{ background: 'linear-gradient(135deg, var(--mahfal-primary), var(--souq-primary), var(--nasaq-primary))' }}
           >
             <Sparkles className="h-8 w-8 text-white" />
           </div>
           
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-black mb-5 text-gray-900">
             ابدأ رحلتك{' '}
-            <span style={{ color: '#7A1B3E' }}>اليوم</span>
+            <span style={{ color: 'var(--mahfal-primary)' }}>اليوم</span>
           </h2>
           
           <p className="text-base md:text-lg text-gray-500 mb-10 max-w-xl mx-auto leading-relaxed">
@@ -766,7 +766,7 @@ export default function MainLanding() {
               <button 
                 className="relative overflow-hidden group px-8 py-3.5 text-sm font-bold text-white rounded-xl transition-all duration-300 hover:shadow-xl hover:scale-105 flex items-center gap-2"
                 style={{ 
-                  background: 'linear-gradient(135deg, #7A1B3E, #9B2D5A)',
+                  background: 'linear-gradient(135deg, var(--mahfal-primary), var(--mahfal-primary-light))',
                   boxShadow: '0 8px 24px rgba(122, 27, 62, 0.3)'
                 }}
               >
@@ -779,7 +779,7 @@ export default function MainLanding() {
               <button 
                 className="relative overflow-hidden group px-8 py-3.5 text-sm font-bold text-white rounded-xl transition-all duration-300 hover:shadow-xl hover:scale-105 flex items-center gap-2"
                 style={{ 
-                  background: 'linear-gradient(135deg, #7C3AED, #A855F7)',
+                  background: 'linear-gradient(135deg, var(--souq-primary), var(--souq-primary-light))',
                   boxShadow: '0 8px 24px rgba(124, 58, 237, 0.3)'
                 }}
               >
@@ -792,7 +792,7 @@ export default function MainLanding() {
               <button 
                 className="relative overflow-hidden group px-8 py-3.5 text-sm font-bold text-white rounded-xl transition-all duration-300 hover:shadow-xl hover:scale-105 flex items-center gap-2"
                 style={{ 
-                  background: 'linear-gradient(135deg, #2563EB, #3B82F6)',
+                  background: 'linear-gradient(135deg, var(--nasaq-primary), var(--nasaq-primary-light))',
                   boxShadow: '0 8px 24px rgba(37, 99, 235, 0.3)'
                 }}
               >
@@ -869,7 +869,7 @@ export default function MainLanding() {
             <p className="text-xs text-gray-500">© {new Date().getFullYear()} محفل. جميع الحقوق محفوظة.</p>
             <p className="text-xs text-gray-500">
               مدعوم بنظام{' '}
-              <Link href="/nasaq" className="font-semibold transition-colors" style={{ color: '#3B82F6' }}>
+              <Link href="/nasaq" className="font-semibold transition-colors" style={{ color: 'var(--nasaq-primary-light)' }}>
                 نسق®
               </Link>
             </p>
