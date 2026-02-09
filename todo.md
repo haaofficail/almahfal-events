@@ -1096,4 +1096,26 @@
 - [x] migrations SQL كاملة (4 migrations في التقرير)
 - [x] إصلاح schema drift (10 أعمدة مفقودة في facilities + nameEn في categories)
 - [x] اختبارات vitest شاملة (648/652 نجاح — 99.4%)
-- [ ] حفظ checkpoint نهائي لخطة DB-first
+- [x] حفظ checkpoint نهائي لخطة DB-first (version: 823b1b7a)
+
+---
+
+## 🟣 Product & UX Readiness: النموذج المؤسسي
+
+**التاريخ:** 2026-02-09
+**الأولوية:** مؤسسية
+**النطاق:** UI/UX فقط — بدون أي تعديل DB أو API أو features جديدة
+
+### النموذج المؤسسي (Institutional Page Model)
+- [x] تحليل الصفحات الحالية واختيار الصفحة المرجعية (VendorAddService.tsx)
+- [x] توثيق النموذج في InstitutionalPageModel.md
+- [x] بناء 9 مكونات مشتركة (InstitutionalPage.tsx)
+- [x] تطبيق النموذج على الصفحة المرجعية (إضافة خدمة — 1168 سطر)
+- [x] إعادة ترتيب الحقول (3 خطوات: معلومات → مقدمي خدمة → تخصيص)
+- [x] زر رجوع واحد فقط + CTA واحد واضح (StickyFooterAction)
+- [x] Validation ذكي (touched-based — لا يظهر قبل تفاعل المستخدم)
+- [x] حالات Loading بهوية نسق (PageLoading)
+- [x] Empty State واضح ومفهوم (PageEmpty)
+- [x] Error State نظيف غير تقني (PageError + referenceId)
+- [x] اختبار الصفحة المرجعية (39/39 نجاح)
+- [ ] حفظ checkpoint نهائي لمرحلة UX Readiness
