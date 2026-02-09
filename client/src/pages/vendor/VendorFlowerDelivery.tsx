@@ -103,7 +103,7 @@ export default function VendorFlowerDelivery() {
               <p className="text-xs text-gray-500">قريب • متوسط • بعيد</p>
             </div>
           </div>
-          <Button size="sm" onClick={() => setShowAddForm(true)} className="bg-blue-500 hover:bg-blue-600 text-white">
+          <Button size="sm" onClick={() => setShowAddForm(true)} className="bg-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary)] text-white">
             <Plus className="w-4 h-4 ml-1" />
             منطقة جديدة
           </Button>
@@ -112,13 +112,13 @@ export default function VendorFlowerDelivery() {
 
       <main className="px-5 py-4 space-y-4 pb-24">
         {isLoading ? (
-          <div className="flex items-center justify-center py-12"><Loader2 className="w-8 h-8 animate-spin text-blue-400" /></div>
+          <div className="flex items-center justify-center py-12"><Loader2 className="w-8 h-8 animate-spin text-[var(--nasaq-primary)]" /></div>
         ) : !zones || zones.length === 0 ? (
           <div className="bg-white rounded-2xl p-8 text-center shadow-sm">
             <Truck className="w-12 h-12 text-gray-300 mx-auto mb-3" />
             <h3 className="font-bold text-foreground mb-1">لا توجد مناطق توصيل</h3>
             <p className="text-sm text-gray-500 mb-4">حدد مناطق التوصيل وأسعارها</p>
-            <Button onClick={() => setShowAddForm(true)} className="bg-blue-500 hover:bg-blue-600 text-white">
+            <Button onClick={() => setShowAddForm(true)} className="bg-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary)] text-white">
               <Plus className="w-4 h-4 ml-1" />
               إضافة منطقة
             </Button>
@@ -142,13 +142,13 @@ export default function VendorFlowerDelivery() {
                         )}
                       </div>
                       <div className="flex gap-1 mt-1">
-                        {item.noVase && <span className="px-2 py-0.5 bg-red-50 text-red-600 text-xs rounded-full">بدون فازة</span>}
-                        {item.noCustomization && <span className="px-2 py-0.5 bg-red-50 text-red-600 text-xs rounded-full">بدون تخصيص</span>}
+                        {item.noVase && <span className="px-2 py-0.5 bg-[var(--nasaq-primary)] text-[var(--nasaq-primary)] text-xs rounded-full">بدون فازة</span>}
+                        {item.noCustomization && <span className="px-2 py-0.5 bg-[var(--nasaq-primary)] text-[var(--nasaq-primary)] text-xs rounded-full">بدون تخصيص</span>}
                       </div>
                     </div>
                     <div className="flex items-center gap-1">
                       <button onClick={() => startEdit(item)} className="p-2 hover:bg-gray-100 rounded-lg"><Edit className="w-4 h-4 text-gray-500" /></button>
-                      <button onClick={() => { if (confirm("حذف المنطقة؟")) deleteMutation.mutate({ id: item.id }); }} className="p-2 hover:bg-red-50 rounded-lg"><Trash2 className="w-4 h-4 text-red-400" /></button>
+                      <button onClick={() => { if (confirm("حذف المنطقة؟")) deleteMutation.mutate({ id: item.id }); }} className="p-2 hover:bg-[var(--nasaq-primary)] rounded-lg"><Trash2 className="w-4 h-4 text-[var(--nasaq-primary)]" /></button>
                     </div>
                   </div>
                 </div>
@@ -203,7 +203,7 @@ export default function VendorFlowerDelivery() {
                   <Switch checked={formData.isActive} onCheckedChange={(v) => setFormData({ ...formData, isActive: v })} />
                 </div>
               </div>
-              <Button className="w-full h-12 rounded-xl bg-blue-500 hover:bg-blue-600 text-white text-base font-bold" onClick={handleSubmit}
+              <Button className="w-full h-12 rounded-xl bg-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary)] text-white text-base font-bold" onClick={handleSubmit}
                 disabled={addMutation.isPending || updateMutation.isPending}>
                 {(addMutation.isPending || updateMutation.isPending) ? <Loader2 className="w-5 h-5 animate-spin" /> : editingItem ? "حفظ" : "إضافة"}
               </Button>

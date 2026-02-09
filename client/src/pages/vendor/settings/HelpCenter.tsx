@@ -63,7 +63,7 @@ export default function HelpCenter() {
       title: "الاتصال الهاتفي",
       description: "920000000",
       action: "اتصل الآن",
-      color: "bg-green-100 text-green-600",
+      color: "bg-[var(--nasaq-primary)] text-[var(--nasaq-primary)]",
       available: true,
     },
     {
@@ -71,7 +71,7 @@ export default function HelpCenter() {
       title: "البريد الإلكتروني",
       description: "support@nasaq.sa",
       action: "أرسل رسالة",
-      color: "bg-blue-100 text-[color:var(--nasaq-primary)]",
+      color: "bg-[var(--nasaq-primary)] text-[color:var(--nasaq-primary)]",
       available: true,
     },
   ];
@@ -81,13 +81,13 @@ export default function HelpCenter() {
       icon: <BookOpen className="w-5 h-5" />,
       title: "دليل المستخدم",
       description: "دليل شامل لاستخدام المنصة",
-      color: "bg-orange-100 text-orange-600",
+      color: "bg-[var(--nasaq-primary)] text-[var(--nasaq-primary)]",
     },
     {
       icon: <Video className="w-5 h-5" />,
       title: "فيديوهات تعليمية",
       description: "شروحات مرئية خطوة بخطوة",
-      color: "bg-red-100 text-red-600",
+      color: "bg-[var(--nasaq-primary)] text-[var(--nasaq-primary)]",
     },
     {
       icon: <FileText className="w-5 h-5" />,
@@ -100,11 +100,11 @@ export default function HelpCenter() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-purple-50/30 to-slate-50" dir="rtl">
       {/* Header */}
-      <div className="bg-white/80 backdrop-blur-sm border-b border-purple-100 sticky top-0 z-10">
+      <div className="bg-white/80 backdrop-blur-sm border-b border-[var(--nasaq-primary)] sticky top-0 z-10">
         <div className="max-w-4xl mx-auto px-4 py-4">
           <div className="flex items-center gap-3">
             <Link href="/nasaq/dashboard">
-              <button className="p-2 hover:bg-purple-50 rounded-xl transition-colors">
+              <button className="p-2 hover:bg-[var(--nasaq-primary)] rounded-xl transition-colors">
                 <ArrowRight className="w-5 h-5 text-[var(--nasaq-primary)]" />
               </button>
             </Link>
@@ -118,7 +118,7 @@ export default function HelpCenter() {
 
       <div className="max-w-4xl mx-auto px-4 py-4 space-y-4">
         {/* Search */}
-        <Card className="border-purple-200 bg-gradient-to-r from-purple-50 to-violet-50">
+        <Card className="border-[var(--nasaq-primary)] bg-gradient-to-r from-purple-50 to-violet-50">
           <CardContent className="p-5">
             <div className="text-center mb-4">
               <h2 className="text-xl font-bold text-gray-900 mb-2">كيف يمكننا مساعدتك؟</h2>
@@ -139,7 +139,7 @@ export default function HelpCenter() {
         {/* Support Channels */}
         <div className="grid md:grid-cols-3 gap-4">
           {supportChannels.map((channel, index) => (
-            <Card key={index} className="border-gray-200 hover:border-purple-300 transition-colors cursor-pointer">
+            <Card key={index} className="border-gray-200 hover:border-[var(--nasaq-primary)] transition-colors cursor-pointer">
               <CardContent className="p-4">
                 <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-3 ${channel.color}`}>
                   {channel.icon}
@@ -209,7 +209,7 @@ export default function HelpCenter() {
               {resources.map((resource, index) => (
                 <button
                   key={index}
-                  className="flex items-center gap-3 p-4 rounded-xl border border-gray-100 hover:border-purple-200 hover:bg-purple-50/50 transition-colors text-right"
+                  className="flex items-center gap-3 p-4 rounded-xl border border-gray-100 hover:border-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary)]/50 transition-colors text-right"
                 >
                   <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${resource.color}`}>
                     {resource.icon}
@@ -225,12 +225,12 @@ export default function HelpCenter() {
         </Card>
 
         {/* Contact Support */}
-        <Card className="border-purple-200 bg-gradient-to-r from-purple-600 to-violet-600 text-white">
+        <Card className="border-[var(--nasaq-primary)] bg-gradient-to-r from-purple-600 to-violet-600 text-white">
           <CardContent className="p-5 text-center">
             <Headphones className="w-12 h-12 mx-auto mb-4 opacity-90" />
             <h3 className="text-xl font-bold mb-2">لم تجد إجابة لسؤالك؟</h3>
-            <p className="text-purple-100 mb-4">فريق الدعم متاح على مدار الساعة لمساعدتك</p>
-            <Button className="bg-white text-[var(--nasaq-primary)] hover:bg-purple-50">
+            <p className="text-[var(--nasaq-primary)] mb-4">فريق الدعم متاح على مدار الساعة لمساعدتك</p>
+            <Button className="bg-white text-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary)]">
               تواصل مع الدعم
             </Button>
           </CardContent>

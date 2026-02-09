@@ -39,35 +39,35 @@ const HELP_CATEGORIES = [
     id: "getting_started", 
     title: "البدء", 
     icon: CheckCircle,
-    color: "text-green-600",
+    color: "text-[var(--nasaq-primary)]",
     description: "كيفية البدء في استخدام المنصة"
   },
   { 
     id: "services", 
     title: "إدارة الخدمات", 
     icon: FileText,
-    color: "text-blue-600",
+    color: "text-[var(--nasaq-primary)]",
     description: "إضافة وإدارة خدماتك"
   },
   { 
     id: "bookings", 
     title: "الحجوزات", 
     icon: Clock,
-    color: "text-purple-600",
+    color: "text-[var(--nasaq-primary)]",
     description: "إدارة الحجوزات والتقويم"
   },
   { 
     id: "payments", 
     title: "المدفوعات", 
     icon: Star,
-    color: "text-yellow-600",
+    color: "text-[var(--nasaq-primary)]",
     description: "المحفظة والسحوبات"
   },
   { 
     id: "account", 
     title: "الحساب", 
     icon: AlertCircle,
-    color: "text-red-600",
+    color: "text-[var(--nasaq-primary)]",
     description: "إعدادات الحساب والأمان"
   },
 ];
@@ -206,17 +206,17 @@ export default function VendorHelpCenter() {
       {stats && (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-4xl mx-auto">
           <div className="bg-card rounded-lg border p-4 text-center">
-            <Book className="w-8 h-8 mx-auto mb-2 text-blue-600" />
+            <Book className="w-8 h-8 mx-auto mb-2 text-[var(--nasaq-primary)]" />
             <p className="text-2xl font-bold">{toArabicNumber(stats.totalArticles)}</p>
             <p className="text-sm text-muted-foreground">مقالة مساعدة</p>
           </div>
           <div className="bg-card rounded-lg border p-4 text-center">
-            <Video className="w-8 h-8 mx-auto mb-2 text-purple-600" />
+            <Video className="w-8 h-8 mx-auto mb-2 text-[var(--nasaq-primary)]" />
             <p className="text-2xl font-bold">{toArabicNumber(stats.totalVideos)}</p>
             <p className="text-sm text-muted-foreground">فيديو تعليمي</p>
           </div>
           <div className="bg-card rounded-lg border p-4 text-center">
-            <MessageSquare className="w-8 h-8 mx-auto mb-2 text-green-600" />
+            <MessageSquare className="w-8 h-8 mx-auto mb-2 text-[var(--nasaq-primary)]" />
             <p className="text-2xl font-bold">{toArabicNumber(stats.openTickets)}</p>
             <p className="text-sm text-muted-foreground">طلب دعم مفتوح</p>
           </div>

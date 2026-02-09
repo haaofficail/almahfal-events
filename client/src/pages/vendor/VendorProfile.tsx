@@ -958,7 +958,7 @@ function BankSection({ accounts, isEditing, onRefetch }: { accounts: any[]; isEd
                     <Button 
                       variant="ghost" 
                       size="icon"
-                      className="text-red-500 hover:text-red-600 hover:bg-red-50"
+                      className="text-[var(--nasaq-primary)] hover:text-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary)]"
                       onClick={() => deleteBankAccount.mutate({ id: account.id })}
                     >
                       <Trash2 className="w-4 h-4" />

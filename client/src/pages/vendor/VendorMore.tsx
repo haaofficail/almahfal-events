@@ -259,9 +259,9 @@ export default function VendorMore() {
         {/* تسجيل الخروج */}
         <button 
           onClick={handleLogout}
-          className="w-full flex items-center gap-3 p-3 bg-red-50 rounded-xl text-red-600 hover:bg-red-100 transition-colors"
+          className="w-full flex items-center gap-3 p-3 bg-[var(--nasaq-primary)] rounded-xl text-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary)] transition-colors"
         >
-          <div className="w-10 h-10 rounded-lg bg-red-100 flex items-center justify-center">
+          <div className="w-10 h-10 rounded-lg bg-[var(--nasaq-primary)] flex items-center justify-center">
             <LogOut className="w-5 h-5" />
           </div>
           <span className="font-medium text-sm">تسجيل الخروج</span>

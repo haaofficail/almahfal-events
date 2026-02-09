@@ -156,7 +156,7 @@ export default function BankSettings() {
             <p className="text-sm text-white/80">إعدادات التحويلات المالية</p>
           </div>
           {isVerified ? (
-            <Badge className="bg-green-500 text-white">
+            <Badge className="bg-[var(--nasaq-primary)] text-white">
               <CheckCircle2 className="w-3 h-3 ml-1" />
               موثق
             </Badge>
@@ -203,7 +203,7 @@ export default function BankSettings() {
                 value={bankData.bankName}
                 onValueChange={handleBankChange}
               >
-                <SelectTrigger className="border-gray-200 focus:border-purple-500 h-12">
+                <SelectTrigger className="border-gray-200 focus:border-[var(--nasaq-primary)] h-12">
                   <SelectValue placeholder="اختر البنك" />
                 </SelectTrigger>
                 <SelectContent>
@@ -242,7 +242,7 @@ export default function BankSettings() {
                 value={bankData.iban}
                 onChange={(e) => setBankData({ ...bankData, iban: formatIBAN(e.target.value) })}
                 placeholder="SA0000000000000000000000"
-                className="border-gray-200 focus:border-purple-500 h-12 font-mono text-lg tracking-wider"
+                className="border-gray-200 focus:border-[var(--nasaq-primary)] h-12 font-mono text-lg tracking-wider"
                 dir="ltr"
                 maxLength={24}
               />
@@ -257,7 +257,7 @@ export default function BankSettings() {
                 value={bankData.accountNumber}
                 onChange={(e) => setBankData({ ...bankData, accountNumber: e.target.value })}
                 placeholder="رقم الحساب"
-                className="border-gray-200 focus:border-purple-500 h-12 font-mono"
+                className="border-gray-200 focus:border-[var(--nasaq-primary)] h-12 font-mono"
                 dir="ltr"
               />
             </div>
@@ -280,7 +280,7 @@ export default function BankSettings() {
                 value={bankData.accountHolderName}
                 onChange={(e) => setBankData({ ...bankData, accountHolderName: e.target.value })}
                 placeholder="الاسم كما هو مسجل في البنك"
-                className="border-gray-200 focus:border-purple-500 h-12"
+                className="border-gray-200 focus:border-[var(--nasaq-primary)] h-12"
               />
               <p className="text-xs text-gray-500">
                 يجب أن يتطابق الاسم مع المسجل في الحساب البنكي لضمان نجاح التحويلات

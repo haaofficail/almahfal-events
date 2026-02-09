@@ -86,15 +86,15 @@ export default function VendorWallet() {
   const getTransactionIcon = (type: string) => {
     switch (type) {
       case "booking_earning":
-        return <ArrowDownCircle className="w-5 h-5 text-green-500" />;
+        return <ArrowDownCircle className="w-5 h-5 text-[var(--nasaq-primary)]" />;
       case "commission_deducted":
-        return <ArrowUpCircle className="w-5 h-5 text-orange-500" />;
+        return <ArrowUpCircle className="w-5 h-5 text-[var(--nasaq-primary)]" />;
       case "withdrawal":
         return <Banknote className="w-5 h-5 text-[color:var(--nasaq-primary)]" />;
       case "refund":
-        return <ArrowUpCircle className="w-5 h-5 text-red-500" />;
+        return <ArrowUpCircle className="w-5 h-5 text-[var(--nasaq-primary)]" />;
       case "bonus":
-        return <TrendingUp className="w-5 h-5 text-purple-500" />;
+        return <TrendingUp className="w-5 h-5 text-[var(--nasaq-primary)]" />;
       default:
         return <DollarSign className="w-5 h-5 text-gray-500" />;
     }
@@ -122,11 +122,11 @@ export default function VendorWallet() {
   const getStatusBadge = (status: string) => {
     switch (status) {
       case "completed":
-        return <Badge className="bg-green-100 text-green-700">مكتمل</Badge>;
+        return <Badge className="bg-[var(--nasaq-primary)] text-[var(--nasaq-primary)]">مكتمل</Badge>;
       case "pending":
-        return <Badge className="bg-yellow-100 text-yellow-700">قيد المعالجة</Badge>;
+        return <Badge className="bg-[var(--nasaq-primary)] text-[var(--nasaq-primary)]">قيد المعالجة</Badge>;
       case "rejected":
-        return <Badge className="bg-red-100 text-red-700">مرفوض</Badge>;
+        return <Badge className="bg-[var(--nasaq-primary)] text-[var(--nasaq-primary)]">مرفوض</Badge>;
       default:
         return <Badge variant="outline">{status}</Badge>;
     }
@@ -243,9 +243,9 @@ export default function VendorWallet() {
                     الحد الأدنى للسحب: ١٠٠ ر.س | المتاح: {formatPrice(balance?.availableBalance)} ر.س
                   </p>
                 </div>
-                <div className="flex items-center gap-2 p-3 bg-yellow-50 rounded-lg">
-                  <AlertCircle className="w-5 h-5 text-yellow-600" />
-                  <p className="text-sm text-yellow-700">
+                <div className="flex items-center gap-2 p-3 bg-[var(--nasaq-primary)] rounded-lg">
+                  <AlertCircle className="w-5 h-5 text-[var(--nasaq-primary)]" />
+                  <p className="text-sm text-[var(--nasaq-primary)]">
                     سيتم تحويل المبلغ خلال ٣-٥ أيام عمل
                   </p>
                 </div>
@@ -353,8 +353,8 @@ export default function VendorWallet() {
                         <p className="font-medium text-gray-900">{getTransactionLabel(transaction.type)}</p>
                         <p className={`font-bold ${
                           transaction.type === "booking_earning" || transaction.type === "bonus" 
-                            ? "text-green-600" 
-                            : "text-red-600"
+                            ? "text-[var(--nasaq-primary)]" 
+                            : "text-[var(--nasaq-primary)]"
                         }`}>
                           {transaction.type === "booking_earning" || transaction.type === "bonus" ? "+" : "-"}
                           {formatPrice(transaction.amount)} ر.س

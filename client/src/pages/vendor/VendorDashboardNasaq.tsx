@@ -359,7 +359,7 @@ export default function VendorDashboardNasaq() {
                   className="text-center py-5 rounded-xl"
                   style={{ background: 'linear-gradient(135deg, var(--nasaq-primary) / 0.05 0%, var(--nasaq-primary-dark) / 0.05 100%)' }}
                 >
-                  <Calendar className="w-11 h-11 mx-auto mb-3 text-blue-300" />
+                  <Calendar className="w-11 h-11 mx-auto mb-3 text-[var(--nasaq-primary)]" />
                   <p className="text-gray-500">لا توجد حجوزات</p>
                 </div>
               ) : (
@@ -500,7 +500,7 @@ export default function VendorDashboardNasaq() {
             return (
               <Link key={item.path} href={item.path}>
                 <div 
-                  className={`flex flex-col items-center py-2 px-4 rounded-xl transition-all ${item.isActive ? 'bg-blue-50' : ''}`}
+                  className={`flex flex-col items-center py-2 px-4 rounded-xl transition-all ${item.isActive ? 'bg-[var(--nasaq-primary)]' : ''}`}
                 >
                   <Icon className={`w-5 h-5 ${item.isActive ? 'text-[color:var(--nasaq-primary)]' : 'text-gray-400'}`} />
                   <span className={`text-xs mt-1 ${item.isActive ? 'font-bold text-[color:var(--nasaq-primary)]' : 'text-gray-400'}`}>

@@ -20,7 +20,7 @@ const CommissionsSettings = () => {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center h-full">
-        <Loader2 className="h-8 w-8 animate-spin text-purple-600" />
+        <Loader2 className="h-8 w-8 animate-spin text-[var(--nasaq-primary)]" />
       </div>
     );
   }
@@ -55,15 +55,15 @@ const CommissionsSettings = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
             <div className="p-4 bg-gray-50 rounded-lg">
               <p className="text-sm font-medium text-gray-500">نسبة العمولة</p>
-              <p className="text-2xl font-bold text-purple-700">{balanceData?.commissionRate ?? 0}%</p>
+              <p className="text-2xl font-bold text-[var(--nasaq-primary)]">{balanceData?.commissionRate ?? 0}%</p>
             </div>
             <div className="p-4 bg-gray-50 rounded-lg">
               <p className="text-sm font-medium text-gray-500">إجمالي العمولات</p>
-              <p className="text-2xl font-bold text-purple-700">{formatCurrency(balanceData?.totalCommission ?? 0)}</p>
+              <p className="text-2xl font-bold text-[var(--nasaq-primary)]">{formatCurrency(balanceData?.totalCommission ?? 0)}</p>
             </div>
             <div className="p-4 bg-gray-50 rounded-lg">
               <p className="text-sm font-medium text-gray-500">الرصيد المتاح</p>
-              <p className="text-2xl font-bold text-green-600">{formatCurrency(balanceData?.availableBalance ?? 0)}</p>
+              <p className="text-2xl font-bold text-[var(--nasaq-primary)]">{formatCurrency(balanceData?.availableBalance ?? 0)}</p>
             </div>
           </div>
         </CardContent>

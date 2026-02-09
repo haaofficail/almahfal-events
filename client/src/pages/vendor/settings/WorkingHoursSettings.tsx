@@ -99,8 +99,8 @@ const WorkingHoursSettings = () => {
 
   if (isError) {
     return (
-        <div className="flex flex-col items-center justify-center h-64 bg-red-50/50 border border-red-200 rounded-lg p-4">
-            <p className="text-red-600 font-semibold">حدث خطأ</p>
+        <div className="flex flex-col items-center justify-center h-64 bg-[var(--nasaq-primary)]/50 border border-[var(--nasaq-primary)] rounded-lg p-4">
+            <p className="text-[var(--nasaq-primary)] font-semibold">حدث خطأ</p>
             <p className="text-gray-600 mt-2">لم نتمكن من تحميل بيانات ساعات العمل. يرجى تحديث الصفحة والمحاولة مرة أخرى.</p>
         </div>
     );

@@ -33,10 +33,10 @@ const alertIcons: Record<string, any> = {
 
 // ألوان الأولوية
 const priorityColors: Record<string, { bg: string; text: string; border: string }> = {
-  urgent: { bg: 'bg-red-50', text: 'text-red-700', border: 'border-red-200' },
-  high: { bg: 'bg-orange-50', text: 'text-orange-700', border: 'border-orange-200' },
-  medium: { bg: 'bg-blue-50', text: 'text-[color:var(--nasaq-primary-dark)]', border: 'border-blue-200' },
-  low: { bg: 'bg-green-50', text: 'text-green-700', border: 'border-green-200' },
+  urgent: { bg: 'bg-[var(--nasaq-primary)]', text: 'text-[var(--nasaq-primary)]', border: 'border-[var(--nasaq-primary)]' },
+  high: { bg: 'bg-[var(--nasaq-primary)]', text: 'text-[var(--nasaq-primary)]', border: 'border-[var(--nasaq-primary)]' },
+  medium: { bg: 'bg-[var(--nasaq-primary)]', text: 'text-[color:var(--nasaq-primary-dark)]', border: 'border-[var(--nasaq-primary)]' },
+  low: { bg: 'bg-[var(--nasaq-primary)]', text: 'text-[var(--nasaq-primary)]', border: 'border-[var(--nasaq-primary)]' },
 };
 
 const priorityLabels: Record<string, string> = {
@@ -130,7 +130,7 @@ function QuickStats() {
       value: todayStats?.todayBookings || 0, 
       icon: Calendar,
       color: 'text-[color:var(--nasaq-primary)]',
-      bg: 'bg-blue-50'
+      bg: 'bg-[var(--nasaq-primary)]'
     },
     { 
       label: 'بانتظار التأكيد', 
@@ -143,15 +143,15 @@ function QuickStats() {
       label: 'إيرادات اليوم', 
       value: `${toArabicNumber(todayStats?.todayRevenue || 0)} ر.س`, 
       icon: DollarSign,
-      color: 'text-green-600',
-      bg: 'bg-green-50'
+      color: 'text-[var(--nasaq-primary)]',
+      bg: 'bg-[var(--nasaq-primary)]'
     },
     { 
       label: 'مناسبات اليوم', 
       value: todayStats?.upcomingToday || 0, 
       icon: Zap,
       color: 'text-[var(--nasaq-primary)]',
-      bg: 'bg-purple-50'
+      bg: 'bg-[var(--nasaq-primary)]'
     },
   ];
   
@@ -225,7 +225,7 @@ function PatternsAnalysis() {
             <h4 className="text-sm font-medium text-gray-700 mb-2">أشهر الذروة</h4>
             <div className="flex flex-wrap gap-2">
               {patterns.peakMonths.map((month, index) => (
-                <Badge key={index} variant="secondary" className="bg-blue-50 text-[color:var(--nasaq-primary-dark)]">
+                <Badge key={index} variant="secondary" className="bg-[var(--nasaq-primary)] text-[color:var(--nasaq-primary-dark)]">
                   {month}
                 </Badge>
               ))}
@@ -245,7 +245,7 @@ function PatternsAnalysis() {
         {patterns.conversionRate > 0 && (
           <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
             <span className="text-sm text-gray-600">معدل التحويل</span>
-            <span className="font-bold text-green-600">
+            <span className="font-bold text-[var(--nasaq-primary)]">
               {toArabicNumber(Math.round(patterns.conversionRate))}%
             </span>
           </div>
@@ -316,7 +316,7 @@ export default function VendorAlerts() {
             {urgentAlerts.length > 0 && (
               <section>
                 <h2 className="text-lg font-bold text-foreground mb-3 flex items-center gap-2">
-                  <AlertTriangle className="w-5 h-5 text-red-500" />
+                  <AlertTriangle className="w-5 h-5 text-[var(--nasaq-primary)]" />
                   تنبيهات عاجلة
                 </h2>
                 <div className="space-y-3">
@@ -331,7 +331,7 @@ export default function VendorAlerts() {
             {highAlerts.length > 0 && (
               <section>
                 <h2 className="text-lg font-bold text-foreground mb-3 flex items-center gap-2">
-                  <Bell className="w-5 h-5 text-orange-500" />
+                  <Bell className="w-5 h-5 text-[var(--nasaq-primary)]" />
                   تنبيهات مهمة
                 </h2>
                 <div className="space-y-3">
@@ -360,8 +360,8 @@ export default function VendorAlerts() {
         ) : (
           <Card className="border-0 shadow-sm">
             <CardContent className="py-12 text-center">
-              <div className="w-16 h-14 rounded-full bg-green-50 flex items-center justify-center mx-auto mb-4">
-                <CheckCircle2 className="w-8 h-8 text-green-500" />
+              <div className="w-16 h-14 rounded-full bg-[var(--nasaq-primary)] flex items-center justify-center mx-auto mb-4">
+                <CheckCircle2 className="w-8 h-8 text-[var(--nasaq-primary)]" />
               </div>
               <h3 className="font-bold text-lg text-foreground mb-2">كل شيء على ما يرام!</h3>
               <p className="text-gray-500">لا توجد تنبيهات تحتاج انتباهك حالياً</p>

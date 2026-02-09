@@ -37,9 +37,9 @@ const COLORS = [
 
 function getAgeStatus(arrivedAt: string | number) {
   const hours = (Date.now() - new Date(arrivedAt).getTime()) / (1000 * 60 * 60);
-  if (hours >= 48) return { label: "منتهي", color: "bg-red-100 text-red-700", dot: "bg-red-500" };
-  if (hours >= 24) return { label: "تحذير", color: "bg-orange-100 text-orange-700", dot: "bg-orange-500" };
-  return { label: "طازج", color: "bg-green-100 text-green-700", dot: "bg-green-500" };
+  if (hours >= 48) return { label: "منتهي", color: "bg-[var(--nasaq-primary)] text-[var(--nasaq-primary)]", dot: "bg-[var(--nasaq-primary)]" };
+  if (hours >= 24) return { label: "تحذير", color: "bg-[var(--nasaq-primary)] text-[var(--nasaq-primary)]", dot: "bg-[var(--nasaq-primary)]" };
+  return { label: "طازج", color: "bg-[var(--nasaq-primary)] text-[var(--nasaq-primary)]", dot: "bg-[var(--nasaq-primary)]" };
 }
 
 export default function VendorFlowerInventory() {
@@ -171,7 +171,7 @@ export default function VendorFlowerInventory() {
               <p className="text-xs text-gray-500">{inventory ? `${toArabicNumber(inventory.length)} نوع` : "جاري التحميل..."}</p>
             </div>
           </div>
-          <Button size="sm" onClick={() => setShowAddForm(true)} className="bg-pink-500 hover:bg-pink-600 text-white">
+          <Button size="sm" onClick={() => setShowAddForm(true)} className="bg-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary)] text-white">
             <Plus className="w-4 h-4 ml-1" />
             إضافة
           </Button>
@@ -205,14 +205,14 @@ export default function VendorFlowerInventory() {
         {/* القائمة */}
         {isLoading ? (
           <div className="flex items-center justify-center py-12">
-            <Loader2 className="w-8 h-8 animate-spin text-pink-400" />
+            <Loader2 className="w-8 h-8 animate-spin text-[var(--nasaq-primary)]" />
           </div>
         ) : filtered.length === 0 ? (
           <div className="bg-white rounded-2xl p-8 text-center shadow-sm">
             <Flower2 className="w-12 h-12 text-gray-300 mx-auto mb-3" />
             <h3 className="font-bold text-foreground mb-1">لا يوجد ورد في المخزون</h3>
             <p className="text-sm text-gray-500 mb-4">ابدأ بإضافة أنواع الورد المتوفرة لديك</p>
-            <Button onClick={() => setShowAddForm(true)} className="bg-pink-500 hover:bg-pink-600 text-white">
+            <Button onClick={() => setShowAddForm(true)} className="bg-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary)] text-white">
               <Plus className="w-4 h-4 ml-1" />
               إضافة ورد
             </Button>
@@ -250,7 +250,7 @@ export default function VendorFlowerInventory() {
                     </div>
                     <div className="flex items-center gap-1">
                       <button onClick={() => toggleMutation.mutate({ id: item.id, isActive: !item.isActive })} className="p-2 hover:bg-gray-100 rounded-lg">
-                        {item.isActive ? <Eye className="w-4 h-4 text-green-500" /> : <EyeOff className="w-4 h-4 text-gray-400" />}
+                        {item.isActive ? <Eye className="w-4 h-4 text-[var(--nasaq-primary)]" /> : <EyeOff className="w-4 h-4 text-gray-400" />}
                       </button>
                       <button onClick={() => startEdit(item)} className="p-2 hover:bg-gray-100 rounded-lg">
                         <Edit className="w-4 h-4 text-gray-500" />
@@ -261,9 +261,9 @@ export default function VendorFlowerInventory() {
                             deleteMutation.mutate({ id: item.id });
                           }
                         }}
-                        className="p-2 hover:bg-red-50 rounded-lg"
+                        className="p-2 hover:bg-[var(--nasaq-primary)] rounded-lg"
                       >
-                        <Trash2 className="w-4 h-4 text-red-400" />
+                        <Trash2 className="w-4 h-4 text-[var(--nasaq-primary)]" />
                       </button>
                     </div>
                   </div>
@@ -309,7 +309,7 @@ export default function VendorFlowerInventory() {
                       onClick={() => setFormData({ ...formData, source: s.id })}
                       className={`px-4 py-2 rounded-xl text-sm font-medium transition-all ${
                         formData.source === s.id
-                          ? 'bg-pink-500 text-white shadow-md'
+                          ? 'bg-[var(--nasaq-primary)] text-white shadow-md'
                           : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
                       }`}
                     >
@@ -413,7 +413,7 @@ export default function VendorFlowerInventory() {
 
               {/* زر الحفظ */}
               <Button
-                className="w-full h-12 rounded-xl bg-pink-500 hover:bg-pink-600 text-white text-base font-bold"
+                className="w-full h-12 rounded-xl bg-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary)] text-white text-base font-bold"
                 onClick={handleSubmit}
                 disabled={addMutation.isPending || updateMutation.isPending}
               >

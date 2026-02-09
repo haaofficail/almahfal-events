@@ -384,7 +384,7 @@ export default function VendorProviders() {
                           جدول العمل
                         </DropdownMenuItem>
                         <DropdownMenuItem 
-                          className="text-red-600"
+                          className="text-[var(--nasaq-primary)]"
                           onClick={() => handleDelete(provider.id)}
                         >
                           <Trash2 className="h-4 w-4 ml-2" />
@@ -535,7 +535,7 @@ export default function VendorProviders() {
                 <div 
                   key={index}
                   className={`flex items-center gap-4 p-3 rounded-lg border ${
-                    schedule.isWorking ? 'bg-green-50 border-green-200' : 'bg-gray-50 border-gray-200'
+                    schedule.isWorking ? 'bg-[var(--nasaq-primary)] border-[var(--nasaq-primary)]' : 'bg-gray-50 border-gray-200'
                   }`}
                 >
                   <div className="w-24">

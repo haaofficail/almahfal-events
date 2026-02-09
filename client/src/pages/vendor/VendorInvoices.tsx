@@ -63,7 +63,7 @@ export default function VendorInvoices() {
     <div dir="rtl" className="space-y-4 p-4 md:p-6">
       <Card className="bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <CardHeader>
-          <CardTitle className="text-purple-700">فواتيري</CardTitle>
+          <CardTitle className="text-[var(--nasaq-primary)]">فواتيري</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="flex flex-col md:flex-row gap-4 mb-6">
@@ -91,7 +91,7 @@ export default function VendorInvoices() {
 
           {isLoading ? (
             <div className="flex justify-center items-center h-64">
-              <Loader2 className="h-8 w-8 animate-spin text-purple-700" />
+              <Loader2 className="h-8 w-8 animate-spin text-[var(--nasaq-primary)]" />
             </div>
           ) : filteredInvoices && filteredInvoices.length > 0 ? (
             <Table>

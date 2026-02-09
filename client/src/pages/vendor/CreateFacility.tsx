@@ -127,7 +127,7 @@ export default function CreateFacility() {
 
       <div className="container max-w-4xl mx-auto py-5 px-4">
         {/* بطاقة الحدود والاستخدام */}
-        <Card className="mb-6 border-purple-200 bg-purple-50/50">
+        <Card className="mb-6 border-[var(--nasaq-primary)] bg-[var(--nasaq-primary)]/50">
           <CardHeader className="pb-3">
             <CardTitle className="text-lg flex items-center gap-2">
               <Crown className="h-5 w-5 text-[var(--nasaq-primary)]" />
@@ -145,7 +145,7 @@ export default function CreateFacility() {
                     {limitsData?.limits?.maxFacilities !== null ? (
                       <span className="text-gray-400">/{limitsData?.limits?.maxFacilities}</span>
                     ) : (
-                      <Infinity className="inline h-4 w-4 mr-1 text-green-500" />
+                      <Infinity className="inline h-4 w-4 mr-1 text-[var(--nasaq-primary)]" />
                     )}
                   </span>
                 </div>
@@ -167,7 +167,7 @@ export default function CreateFacility() {
                     {limitsData?.limits?.maxServices !== null ? (
                       <span className="text-gray-400">/{limitsData?.limits?.maxServices}</span>
                     ) : (
-                      <Infinity className="inline h-4 w-4 mr-1 text-green-500" />
+                      <Infinity className="inline h-4 w-4 mr-1 text-[var(--nasaq-primary)]" />
                     )}
                   </span>
                 </div>
@@ -189,7 +189,7 @@ export default function CreateFacility() {
                     {limitsData?.limits?.maxEmployees !== null ? (
                       <span className="text-gray-400">/{limitsData?.limits?.maxEmployees}</span>
                     ) : (
-                      <Infinity className="inline h-4 w-4 mr-1 text-green-500" />
+                      <Infinity className="inline h-4 w-4 mr-1 text-[var(--nasaq-primary)]" />
                     )}
                   </span>
                 </div>
@@ -211,7 +211,7 @@ export default function CreateFacility() {
                     {limitsData?.limits?.maxOffersPerMonth !== null ? (
                       <span className="text-gray-400">/{limitsData?.limits?.maxOffersPerMonth}</span>
                     ) : (
-                      <Infinity className="inline h-4 w-4 mr-1 text-green-500" />
+                      <Infinity className="inline h-4 w-4 mr-1 text-[var(--nasaq-primary)]" />
                     )}
                   </span>
                 </div>

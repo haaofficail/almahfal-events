@@ -184,7 +184,7 @@ export default function MicrositeSettings() {
           {settings && (
             <Badge 
               variant={settings.status === "published" ? "default" : "secondary"}
-              className={settings.status === "published" ? "bg-green-500" : ""}
+              className={settings.status === "published" ? "bg-[var(--nasaq-primary)]" : ""}
             >
               {settings.status === "published" ? "منشور" : settings.status === "paused" ? "متوقف" : "مسودة"}
             </Badge>

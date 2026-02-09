@@ -42,7 +42,7 @@ function ServiceCard({ service, onEdit, onDelete, onToggle }: {
           </div>
         )}
         <Badge 
-          className={`absolute top-2 right-2 text-[10px] ${service.isAvailable ? 'bg-emerald-500' : 'bg-slate-500'}`}
+          className={`absolute top-2 right-2 text-[10px] ${service.isAvailable ? 'bg-[var(--nasaq-primary)]' : 'bg-slate-500'}`}
         >
           {service.isAvailable ? 'متاح' : 'غير متاح'}
         </Badge>
@@ -83,7 +83,7 @@ function ServiceCard({ service, onEdit, onDelete, onToggle }: {
             variant="outline" 
             size="sm"
             onClick={onToggle}
-            className={`h-7 w-7 p-0 rounded-lg ${service.isAvailable ? 'text-amber-600 border-amber-200' : 'text-emerald-600 border-emerald-200'}`}
+            className={`h-7 w-7 p-0 rounded-lg ${service.isAvailable ? 'text-amber-600 border-amber-200' : 'text-[var(--nasaq-primary)] border-[var(--nasaq-primary)]'}`}
           >
             {service.isAvailable ? <ToggleRight className="w-3 h-3" /> : <ToggleLeft className="w-3 h-3" />}
           </Button>
@@ -91,7 +91,7 @@ function ServiceCard({ service, onEdit, onDelete, onToggle }: {
             variant="outline" 
             size="sm"
             onClick={onDelete}
-            className="h-7 w-7 p-0 rounded-lg text-red-600 border-red-200 hover:bg-red-50"
+            className="h-7 w-7 p-0 rounded-lg text-[var(--nasaq-primary)] border-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary)]"
           >
             <Trash2 className="w-3 h-3" />
           </Button>
@@ -305,7 +305,7 @@ export default function VendorServices() {
           <p className="text-xs" style={{ color: "var(--muted-foreground)" }}>
             هل أنت متأكد من حذف الخدمة "{selectedService?.title}"؟
             <br />
-            <span className="text-red-600">هذا الإجراء لا يمكن التراجع عنه.</span>
+            <span className="text-[var(--nasaq-primary)]">هذا الإجراء لا يمكن التراجع عنه.</span>
           </p>
           <DialogFooter className="gap-2">
             <Button variant="outline" size="sm" onClick={() => setDeleteDialogOpen(false)} className="rounded-lg text-xs">
@@ -314,7 +314,7 @@ export default function VendorServices() {
             <Button 
               size="sm"
               onClick={confirmDelete}
-              className="bg-red-600 hover:bg-red-700 rounded-lg text-xs"
+              className="bg-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary)] rounded-lg text-xs"
             >
               حذف
             </Button>

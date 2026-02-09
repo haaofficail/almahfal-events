@@ -40,11 +40,11 @@ export default function VendorReviews() {
   const getStatusBadge = (status: string) => {
     switch (status) {
       case "approved":
-        return <Badge className="bg-green-100 text-green-800"><CheckCircle className="w-3 h-3 ml-1" />معتمد</Badge>;
+        return <Badge className="bg-[var(--nasaq-primary)] text-[var(--nasaq-primary)]"><CheckCircle className="w-3 h-3 ml-1" />معتمد</Badge>;
       case "pending":
-        return <Badge className="bg-yellow-100 text-yellow-800"><Clock className="w-3 h-3 ml-1" />قيد المراجعة</Badge>;
+        return <Badge className="bg-[var(--nasaq-primary)] text-[var(--nasaq-primary)]"><Clock className="w-3 h-3 ml-1" />قيد المراجعة</Badge>;
       case "rejected":
-        return <Badge className="bg-red-100 text-red-800"><XCircle className="w-3 h-3 ml-1" />مرفوض</Badge>;
+        return <Badge className="bg-[var(--nasaq-primary)] text-[var(--nasaq-primary)]"><XCircle className="w-3 h-3 ml-1" />مرفوض</Badge>;
       default:
         return <Badge variant="outline">{status}</Badge>;
     }
@@ -56,7 +56,7 @@ export default function VendorReviews() {
         {[1, 2, 3, 4, 5].map((star) => (
           <Star
             key={star}
-            className={`w-4 h-4 ${star <= rating ? "fill-yellow-400 text-yellow-400" : "text-gray-300"}`}
+            className={`w-4 h-4 ${star <= rating ? "fill-yellow-400 text-[var(--nasaq-primary)]" : "text-gray-300"}`}
           />
         ))}
       </div>
@@ -95,7 +95,7 @@ export default function VendorReviews() {
           <Card>
             <CardContent className="pt-4">
               <div className="text-center">
-                <div className="text-2xl font-bold text-yellow-600">{stats.pending}</div>
+                <div className="text-2xl font-bold text-[var(--nasaq-primary)]">{stats.pending}</div>
                 <div className="text-sm text-muted-foreground">قيد المراجعة</div>
               </div>
             </CardContent>
@@ -103,7 +103,7 @@ export default function VendorReviews() {
           <Card>
             <CardContent className="pt-4">
               <div className="text-center">
-                <div className="text-2xl font-bold text-green-600">{stats.approved}</div>
+                <div className="text-2xl font-bold text-[var(--nasaq-primary)]">{stats.approved}</div>
                 <div className="text-sm text-muted-foreground">معتمدة</div>
               </div>
             </CardContent>
@@ -111,7 +111,7 @@ export default function VendorReviews() {
           <Card>
             <CardContent className="pt-4">
               <div className="text-center">
-                <div className="text-2xl font-bold text-red-600">{stats.rejected}</div>
+                <div className="text-2xl font-bold text-[var(--nasaq-primary)]">{stats.rejected}</div>
                 <div className="text-sm text-muted-foreground">مرفوضة</div>
               </div>
             </CardContent>
@@ -121,7 +121,7 @@ export default function VendorReviews() {
               <div className="text-center">
                 <div className="flex items-center justify-center gap-1">
                   <span className="text-2xl font-bold">{stats.averageRating?.toFixed(1) || "0.0"}</span>
-                  <Star className="w-5 h-5 fill-yellow-400 text-yellow-400" />
+                  <Star className="w-5 h-5 fill-yellow-400 text-[var(--nasaq-primary)]" />
                 </div>
                 <div className="text-sm text-muted-foreground">متوسط التقييم</div>
               </div>
@@ -208,12 +208,12 @@ export default function VendorReviews() {
                     ) : null}
 
                     {review.status === "rejected" && review.rejectionReason && (
-                      <div className="bg-red-50 border border-red-200 rounded-lg p-3 mt-2">
-                        <div className="flex items-center gap-2 text-sm font-medium text-red-800 mb-1">
+                      <div className="bg-[var(--nasaq-primary)] border border-[var(--nasaq-primary)] rounded-lg p-3 mt-2">
+                        <div className="flex items-center gap-2 text-sm font-medium text-[var(--nasaq-primary)] mb-1">
                           <AlertCircle className="w-4 h-4" />
                           سبب الرفض
                         </div>
-                        <p className="text-sm text-red-700">{review.rejectionReason}</p>
+                        <p className="text-sm text-[var(--nasaq-primary)]">{review.rejectionReason}</p>
                       </div>
                     )}
                   </div>

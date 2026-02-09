@@ -110,10 +110,10 @@ export default function VendorFlowerDailyOffer() {
 
       <main className="px-5 py-4 space-y-5 pb-24">
         {/* تحكم عرض اليوم */}
-        <div className="bg-gradient-to-br from-yellow-50 to-orange-50 rounded-2xl p-4 border border-yellow-200">
+        <div className="bg-gradient-to-br from-yellow-50 to-orange-50 rounded-2xl p-4 border border-[var(--nasaq-primary)]">
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-2">
-              <Tag className="w-5 h-5 text-yellow-600" />
+              <Tag className="w-5 h-5 text-[var(--nasaq-primary)]" />
               <h3 className="font-bold text-foreground">عرض اليوم</h3>
             </div>
             <Switch
@@ -125,14 +125,14 @@ export default function VendorFlowerDailyOffer() {
 
           {dailyOfferItems.length > 0 ? (
             <div className="space-y-2">
-              <p className="text-xs font-bold text-yellow-700">في عرض اليوم ({toArabicNumber(dailyOfferItems.length)} صنف):</p>
+              <p className="text-xs font-bold text-[var(--nasaq-primary)]">في عرض اليوم ({toArabicNumber(dailyOfferItems.length)} صنف):</p>
               {dailyOfferItems.map((item: any) => (
                 <div key={item.id} className="bg-white rounded-xl p-3 flex items-center justify-between">
                   <div>
                     <p className="text-sm font-medium text-foreground">{item.name}</p>
                     <p className="text-xs text-gray-500">الكمية: {toArabicNumber(item.quantity)}</p>
                   </div>
-                  <button onClick={() => handleRemoveFromDailyOffer(item.id)} className="text-xs text-red-500 hover:text-red-700 font-medium">
+                  <button onClick={() => handleRemoveFromDailyOffer(item.id)} className="text-xs text-[var(--nasaq-primary)] hover:text-[var(--nasaq-primary)] font-medium">
                     إزالة
                   </button>
                 </div>
@@ -143,8 +143,8 @@ export default function VendorFlowerDailyOffer() {
           )}
 
           {dailyOfferCandidates.length > 0 && (
-            <div className="mt-3 pt-3 border-t border-yellow-200">
-              <p className="text-xs font-bold text-yellow-700 mb-2">مرشحات لعرض اليوم:</p>
+            <div className="mt-3 pt-3 border-t border-[var(--nasaq-primary)]">
+              <p className="text-xs font-bold text-[var(--nasaq-primary)] mb-2">مرشحات لعرض اليوم:</p>
               {dailyOfferCandidates.filter((c: any) => !c.isInDailyOffer).slice(0, 5).map((item: any) => (
                 <div key={item.id} className="bg-white/80 rounded-lg p-2 flex items-center justify-between mb-1">
                   <div className="flex items-center gap-2">
@@ -152,7 +152,7 @@ export default function VendorFlowerDailyOffer() {
                     <span className="text-sm text-foreground">{item.name}</span>
                     <span className="text-xs text-gray-500">({toArabicNumber(item.quantity)} حبة)</span>
                   </div>
-                  <button onClick={() => handleAddToDailyOffer(item.id)} className="text-xs text-yellow-600 hover:text-yellow-800 font-bold">
+                  <button onClick={() => handleAddToDailyOffer(item.id)} className="text-xs text-[var(--nasaq-primary)] hover:text-[var(--nasaq-primary)] font-bold">
                     + أضف
                   </button>
                 </div>
@@ -162,10 +162,10 @@ export default function VendorFlowerDailyOffer() {
         </div>
 
         {/* وضع الزحمة */}
-        <div className="bg-gradient-to-br from-red-50 to-pink-50 rounded-2xl p-4 border border-red-200">
+        <div className="bg-gradient-to-br from-red-50 to-pink-50 rounded-2xl p-4 border border-[var(--nasaq-primary)]">
           <div className="flex items-center justify-between mb-2">
             <div className="flex items-center gap-2">
-              <Zap className="w-5 h-5 text-red-500" />
+              <Zap className="w-5 h-5 text-[var(--nasaq-primary)]" />
               <h3 className="font-bold text-foreground">وضع الزحمة</h3>
             </div>
             <Switch
@@ -180,9 +180,9 @@ export default function VendorFlowerDailyOffer() {
         <div className="bg-white rounded-2xl shadow-sm border border-gray-100">
           <div className="p-4 border-b border-gray-100">
             <div className="flex items-center gap-2">
-              <Bell className="w-5 h-5 text-orange-500" />
+              <Bell className="w-5 h-5 text-[var(--nasaq-primary)]" />
               <h3 className="font-bold text-foreground">تنبيهات عمر الورد</h3>
-              <span className="px-2 py-0.5 bg-orange-100 text-orange-700 text-xs rounded-full font-bold">
+              <span className="px-2 py-0.5 bg-[var(--nasaq-primary)] text-[var(--nasaq-primary)] text-xs rounded-full font-bold">
                 {toArabicNumber(alertFlowers.length)}
               </span>
             </div>
@@ -192,7 +192,7 @@ export default function VendorFlowerDailyOffer() {
             <div className="p-8 text-center"><Loader2 className="w-6 h-6 animate-spin text-gray-400 mx-auto" /></div>
           ) : alertFlowers.length === 0 ? (
             <div className="p-8 text-center">
-              <Flower2 className="w-10 h-10 text-green-300 mx-auto mb-2" />
+              <Flower2 className="w-10 h-10 text-[var(--nasaq-primary)] mx-auto mb-2" />
               <p className="text-sm text-gray-500">كل الورد طازج — لا توجد تنبيهات</p>
             </div>
           ) : (
@@ -203,20 +203,20 @@ export default function VendorFlowerDailyOffer() {
                 return (
                   <div key={item.id} className="p-4">
                     <div className="flex items-start gap-3">
-                      <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${status.color === 'red' ? 'bg-red-100' : 'bg-orange-100'}`}>
-                        <AlertTriangle className={`w-5 h-5 ${status.color === 'red' ? 'text-red-500' : 'text-orange-500'}`} />
+                      <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${status.color === 'red' ? 'bg-[var(--nasaq-primary)]' : 'bg-[var(--nasaq-primary)]'}`}>
+                        <AlertTriangle className={`w-5 h-5 ${status.color === 'red' ? 'text-[var(--nasaq-primary)]' : 'text-[var(--nasaq-primary)]'}`} />
                       </div>
                       <div className="flex-1">
                         <div className="flex items-center gap-2 mb-1">
                           <h4 className="font-bold text-foreground text-sm">{item.name}</h4>
-                          <span className={`px-2 py-0.5 text-xs rounded-full font-bold ${status.color === 'red' ? 'bg-red-100 text-red-700' : 'bg-orange-100 text-orange-700'}`}>
+                          <span className={`px-2 py-0.5 text-xs rounded-full font-bold ${status.color === 'red' ? 'bg-[var(--nasaq-primary)] text-[var(--nasaq-primary)]' : 'bg-[var(--nasaq-primary)] text-[var(--nasaq-primary)]'}`}>
                             {status.icon} {toArabicNumber(age)} ساعة
                           </span>
                         </div>
                         <p className="text-xs text-gray-500 mb-2">الكمية: {toArabicNumber(item.quantity)} حبة</p>
                         <div className="flex gap-2">
                           {!item.isInDailyOffer && (
-                            <button onClick={() => handleAddToDailyOffer(item.id)} className="px-3 py-1.5 bg-yellow-100 text-yellow-700 text-xs rounded-lg font-medium hover:bg-yellow-200">
+                            <button onClick={() => handleAddToDailyOffer(item.id)} className="px-3 py-1.5 bg-[var(--nasaq-primary)] text-[var(--nasaq-primary)] text-xs rounded-lg font-medium hover:bg-[var(--nasaq-primary)]">
                               إدخاله في عرض اليوم
                             </button>
                           )}

@@ -46,8 +46,8 @@ function OfferCard({ offer, onToggle, onDelete, onEdit }: {
       <div className="p-4">
         <div className="flex items-start justify-between mb-3">
           <div className="flex items-center gap-3">
-            <div className={`w-12 h-12 rounded-xl ${offer.isActive && !isExpired ? 'bg-green-100' : 'bg-gray-100'} flex items-center justify-center`}>
-              <Percent className={`w-6 h-6 ${offer.isActive && !isExpired ? 'text-green-600' : 'text-gray-400'}`} />
+            <div className={`w-12 h-12 rounded-xl ${offer.isActive && !isExpired ? 'bg-[var(--nasaq-primary)]' : 'bg-gray-100'} flex items-center justify-center`}>
+              <Percent className={`w-6 h-6 ${offer.isActive && !isExpired ? 'text-[var(--nasaq-primary)]' : 'text-gray-400'}`} />
             </div>
             <div>
               <h4 className="font-bold text-foreground">{offer.title}</h4>
@@ -76,7 +76,7 @@ function OfferCard({ offer, onToggle, onDelete, onEdit }: {
           </div>
           <div className="bg-gray-50 rounded-lg p-2 text-center">
             <span className="text-xs text-gray-500">{isExpired ? 'انتهى' : 'متبقي'}</span>
-            <p className={`font-bold ${isExpired ? 'text-red-600' : 'text-foreground'}`}>
+            <p className={`font-bold ${isExpired ? 'text-[var(--nasaq-primary)]' : 'text-foreground'}`}>
               {isExpired ? 'منتهي' : `${toArabicNumber(daysLeft)} يوم`}
             </p>
           </div>
@@ -91,7 +91,7 @@ function OfferCard({ offer, onToggle, onDelete, onEdit }: {
             variant="outline" 
             size="sm" 
             onClick={onDelete} 
-            className="text-red-600 border-red-200 hover:bg-red-50 rounded-lg"
+            className="text-[var(--nasaq-primary)] border-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary)] rounded-lg"
           >
             <Trash2 className="w-4 h-4" />
           </Button>
@@ -131,7 +131,7 @@ function CouponCard({ coupon, onCopy, onToggle, onDelete }: {
           </div>
           <div className="flex flex-col items-end gap-2">
             <span className={`px-2 py-1 rounded-full text-xs font-medium ${
-              coupon.isActive && !isExpired ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500'
+              coupon.isActive && !isExpired ? 'bg-[var(--nasaq-primary)] text-[var(--nasaq-primary)]' : 'bg-gray-100 text-gray-500'
             }`}>
               {isExpired ? 'منتهي' : coupon.isActive ? 'نشط' : 'غير نشط'}
             </span>
@@ -171,7 +171,7 @@ function CouponCard({ coupon, onCopy, onToggle, onDelete }: {
             variant="outline" 
             size="sm" 
             onClick={onDelete} 
-            className="text-red-600 border-red-200 hover:bg-red-50 rounded-lg w-full"
+            className="text-[var(--nasaq-primary)] border-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary)] rounded-lg w-full"
           >
             <Trash2 className="w-4 h-4 ml-1" />
             حذف
@@ -397,8 +397,8 @@ export default function VendorOffers() {
             </Button>
             
             {/* رسالة توضيحية */}
-            <div className="bg-blue-50 border border-blue-200 rounded-xl p-4">
-              <p className="text-sm text-blue-800">
+            <div className="bg-[var(--nasaq-primary)] border border-[var(--nasaq-primary)] rounded-xl p-4">
+              <p className="text-sm text-[var(--nasaq-primary)]">
                 <strong>ملاحظة:</strong> إدارة الكوبونات متاحة حالياً من لوحة تحكم المدير فقط. 
                 تواصل مع الإدارة لإنشاء كوبونات خصم لمنشأتك.
               </p>

@@ -321,7 +321,7 @@ export default function VendorAddons() {
                     {addon.image ? (
                       <img src={addon.image} alt={addon.name} className="w-full h-full object-cover rounded-xl" />
                     ) : (
-                      <Package className="w-8 h-8 text-purple-500" />
+                      <Package className="w-8 h-8 text-[var(--nasaq-primary)]" />
                     )}
                   </div>
 
@@ -347,7 +347,7 @@ export default function VendorAddons() {
                           variant="ghost"
                           size="icon"
                           onClick={() => handleDelete(addon.id)}
-                          className="h-9 w-9 rounded-lg text-red-500 hover:text-red-600 hover:bg-red-50"
+                          className="h-9 w-9 rounded-lg text-[var(--nasaq-primary)] hover:text-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary)]"
                         >
                           <Trash2 className="w-4 h-4" />
                         </Button>
@@ -357,7 +357,7 @@ export default function VendorAddons() {
                     {/* Meta */}
                     <div className="flex flex-wrap items-center gap-3 mt-3">
                       <div className="flex items-center gap-1.5 text-sm">
-                        <DollarSign className="w-4 h-4 text-green-500" />
+                        <DollarSign className="w-4 h-4 text-[var(--nasaq-primary)]" />
                         <span className="font-medium text-gray-900">{addon.price} ر.س</span>
                         <span className="text-gray-400">({getPricingTypeLabel(addon.pricingType)})</span>
                       </div>
@@ -371,14 +371,14 @@ export default function VendorAddons() {
                       <span className={cn(
                         "px-2 py-0.5 text-xs rounded-full",
                         addon.isAvailable 
-                          ? "bg-green-100 text-green-700" 
+                          ? "bg-[var(--nasaq-primary)] text-[var(--nasaq-primary)]" 
                           : "bg-gray-100 text-gray-500"
                       )}>
                         {addon.isAvailable ? 'متاح' : 'غير متاح'}
                       </span>
 
                       {addon.serviceId && (
-                        <span className="px-2 py-0.5 bg-[var(--nasaq-bg-light)] text-purple-700 text-xs rounded-full">
+                        <span className="px-2 py-0.5 bg-[var(--nasaq-bg-light)] text-[var(--nasaq-primary)] text-xs rounded-full">
                           خدمة محددة
                         </span>
                       )}

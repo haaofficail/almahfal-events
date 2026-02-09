@@ -322,7 +322,7 @@ export default function VendorAddPackage() {
                           size="sm"
                           onClick={() => removeService(service.serviceId)}
                         >
-                          <Trash2 className="w-4 h-4 text-red-500" />
+                          <Trash2 className="w-4 h-4 text-[var(--nasaq-primary)]" />
                         </Button>
                       </div>
                     </div>
@@ -332,7 +332,7 @@ export default function VendorAddPackage() {
 
               {/* Summary */}
               {formData.services.length > 0 && formData.price && (
-                <div className="bg-green-50 border border-green-200 rounded-xl p-4">
+                <div className="bg-[var(--nasaq-primary)] border border-[var(--nasaq-primary)] rounded-xl p-4">
                   <div className="flex justify-between mb-2">
                     <span>السعر الأصلي للخدمات</span>
                     <span className="line-through text-muted-foreground">{calculateOriginalTotal()} ر.س</span>
@@ -342,7 +342,7 @@ export default function VendorAddPackage() {
                     <span className="font-bold text-[var(--nasaq-primary)]">{formData.price} ر.س</span>
                   </div>
                   {calculateSavings() > 0 && (
-                    <div className="flex justify-between text-green-700 font-bold">
+                    <div className="flex justify-between text-[var(--nasaq-primary)] font-bold">
                       <span>التوفير</span>
                       <span>{calculateSavings()} ر.س</span>
                     </div>

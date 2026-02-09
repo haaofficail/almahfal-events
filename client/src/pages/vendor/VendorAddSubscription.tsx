@@ -254,7 +254,7 @@ export default function VendorAddSubscription() {
                           size="sm"
                           onClick={() => removeFeature(index)}
                         >
-                          <Trash2 className="w-4 h-4 text-red-500" />
+                          <Trash2 className="w-4 h-4 text-[var(--nasaq-primary)]" />
                         </Button>
                       </div>
                     ))}
@@ -339,7 +339,7 @@ export default function VendorAddSubscription() {
                     <ul className="mt-2 space-y-1">
                       {formData.features.map((f, i) => (
                         <li key={i} className="flex items-center gap-2">
-                          <CheckCircle className="w-4 h-4 text-green-500" />
+                          <CheckCircle className="w-4 h-4 text-[var(--nasaq-primary)]" />
                           {f}
                         </li>
                       ))}

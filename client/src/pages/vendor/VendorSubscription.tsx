@@ -57,7 +57,7 @@ const VendorSubscription = () => {
           <CardContent className="space-y-4">
             <div className="flex items-center justify-between">
               <span className="font-semibold">الخطة:</span>
-              <Badge variant="default" className="bg-purple-100 text-purple-800">{planName}</Badge>
+              <Badge variant="default" className="bg-[var(--nasaq-primary)] text-[var(--nasaq-primary)]">{planName}</Badge>
             </div>
             <div className="flex items-center justify-between">
               <span className="font-semibold">الحالة:</span>
@@ -79,7 +79,7 @@ const VendorSubscription = () => {
                 <ul className="space-y-2 text-sm text-muted-foreground">
                   {features.map((feature: string, index: number) => (
                     <li key={index} className="flex items-center">
-                      <CheckCircle className="h-4 w-4 ml-2 text-green-500" />
+                      <CheckCircle className="h-4 w-4 ml-2 text-[var(--nasaq-primary)]" />
                       <span>{feature}</span>
                     </li>
                   ))}
@@ -120,7 +120,7 @@ const VendorSubscription = () => {
                   <ul className="space-y-2 text-sm">
                     {JSON.parse(plan.features).map((feature: string, index: number) => (
                       <li key={index} className="flex items-center">
-                        <CheckCircle className="h-4 w-4 ml-2 text-green-500" />
+                        <CheckCircle className="h-4 w-4 ml-2 text-[var(--nasaq-primary)]" />
                         <span>{feature}</span>
                       </li>
                     ))}
@@ -129,7 +129,7 @@ const VendorSubscription = () => {
               </CardContent>
               <CardFooter>
                 <Button
-                  className="w-full bg-purple-600 hover:bg-purple-700 text-white"
+                  className="w-full bg-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary)] text-white"
                   onClick={() => handleUpgrade(plan.id)}
                 >
                   اختر الخطة

@@ -36,12 +36,12 @@ function StatusBadge({ status }: { status: string }) {
     },
     approved: { 
       label: "موافق عليه", 
-      className: "bg-green-100 text-green-700 border-green-200",
+      className: "bg-[var(--nasaq-primary)] text-[var(--nasaq-primary)] border-[var(--nasaq-primary)]",
       icon: CheckCircle
     },
     rejected: { 
       label: "مرفوض", 
-      className: "bg-red-100 text-red-700 border-red-200",
+      className: "bg-[var(--nasaq-primary)] text-[var(--nasaq-primary)] border-[var(--nasaq-primary)]",
       icon: XCircle
     },
   };
@@ -135,7 +135,7 @@ function OfferCard({ offer, onDelete, onEdit }: {
             <Timer className="w-4 h-4 text-gray-400 mx-auto mb-1" />
             <span className="text-xs text-gray-500">{isExpired ? 'انتهى' : 'متبقي'}</span>
             <p className={`font-bold text-sm ${
-              isExpired ? 'text-red-600' : isExpiringSoon ? 'text-amber-600' : 'text-foreground'
+              isExpired ? 'text-[var(--nasaq-primary)]' : isExpiringSoon ? 'text-amber-600' : 'text-foreground'
             }`}>
               {isExpired ? 'منتهي' : `${toArabicNumber(daysLeft)} يوم`}
             </p>
@@ -144,9 +144,9 @@ function OfferCard({ offer, onDelete, onEdit }: {
         
         {/* رسالة الرفض */}
         {offer.status === 'rejected' && offer.rejectionReason && (
-          <div className="bg-red-50 border border-red-200 rounded-lg p-3 mb-3">
-            <p className="text-xs text-red-600 font-medium mb-1">سبب الرفض:</p>
-            <p className="text-sm text-red-700">{offer.rejectionReason}</p>
+          <div className="bg-[var(--nasaq-primary)] border border-[var(--nasaq-primary)] rounded-lg p-3 mb-3">
+            <p className="text-xs text-[var(--nasaq-primary)] font-medium mb-1">سبب الرفض:</p>
+            <p className="text-sm text-[var(--nasaq-primary)]">{offer.rejectionReason}</p>
           </div>
         )}
         
@@ -160,7 +160,7 @@ function OfferCard({ offer, onDelete, onEdit }: {
             variant="outline" 
             size="sm" 
             onClick={onDelete} 
-            className="text-red-600 border-red-200 hover:bg-red-50 rounded-lg"
+            className="text-[var(--nasaq-primary)] border-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary)] rounded-lg"
           >
             <Trash2 className="w-4 h-4" />
           </Button>
@@ -175,7 +175,7 @@ function StatsCards({ stats }: { stats: any }) {
   return (
     <div className="grid grid-cols-4 gap-2 mb-6">
       <div className="bg-white rounded-xl p-3 text-center shadow-sm">
-        <div className="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center mx-auto mb-2">
+        <div className="w-8 h-8 rounded-full bg-[var(--nasaq-primary)] flex items-center justify-center mx-auto mb-2">
           <Package className="w-4 h-4 text-[color:var(--nasaq-primary)]" />
         </div>
         <p className="text-lg font-bold text-foreground">{toArabicNumber(stats?.total || 0)}</p>
@@ -189,17 +189,17 @@ function StatsCards({ stats }: { stats: any }) {
         <span className="text-xs text-gray-500">معلقة</span>
       </div>
       <div className="bg-white rounded-xl p-3 text-center shadow-sm">
-        <div className="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-2">
-          <CheckCircle className="w-4 h-4 text-green-600" />
+        <div className="w-8 h-8 rounded-full bg-[var(--nasaq-primary)] flex items-center justify-center mx-auto mb-2">
+          <CheckCircle className="w-4 h-4 text-[var(--nasaq-primary)]" />
         </div>
-        <p className="text-lg font-bold text-green-600">{toArabicNumber(stats?.approved || 0)}</p>
+        <p className="text-lg font-bold text-[var(--nasaq-primary)]">{toArabicNumber(stats?.approved || 0)}</p>
         <span className="text-xs text-gray-500">موافق</span>
       </div>
       <div className="bg-white rounded-xl p-3 text-center shadow-sm">
-        <div className="w-8 h-8 rounded-full bg-red-100 flex items-center justify-center mx-auto mb-2">
-          <XCircle className="w-4 h-4 text-red-600" />
+        <div className="w-8 h-8 rounded-full bg-[var(--nasaq-primary)] flex items-center justify-center mx-auto mb-2">
+          <XCircle className="w-4 h-4 text-[var(--nasaq-primary)]" />
         </div>
-        <p className="text-lg font-bold text-red-600">{toArabicNumber(stats?.rejected || 0)}</p>
+        <p className="text-lg font-bold text-[var(--nasaq-primary)]">{toArabicNumber(stats?.rejected || 0)}</p>
         <span className="text-xs text-gray-500">مرفوض</span>
       </div>
     </div>

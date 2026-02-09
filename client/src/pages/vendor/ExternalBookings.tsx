@@ -107,13 +107,13 @@ export default function ExternalBookings() {
   const getStatusBadge = (status: string) => {
     switch (status) {
       case "pending":
-        return <Badge variant="outline" className="bg-yellow-50 text-yellow-700 border-yellow-200">قيد الانتظار</Badge>;
+        return <Badge variant="outline" className="bg-[var(--nasaq-primary)] text-[var(--nasaq-primary)] border-[var(--nasaq-primary)]">قيد الانتظار</Badge>;
       case "confirmed":
-        return <Badge variant="outline" className="bg-green-50 text-green-700 border-green-200">مؤكد</Badge>;
+        return <Badge variant="outline" className="bg-[var(--nasaq-primary)] text-[var(--nasaq-primary)] border-[var(--nasaq-primary)]">مؤكد</Badge>;
       case "completed":
-        return <Badge variant="outline" className="bg-blue-50 text-[color:var(--nasaq-primary-dark)] border-blue-200">مكتمل</Badge>;
+        return <Badge variant="outline" className="bg-[var(--nasaq-primary)] text-[color:var(--nasaq-primary-dark)] border-[var(--nasaq-primary)]">مكتمل</Badge>;
       case "cancelled":
-        return <Badge variant="outline" className="bg-red-50 text-red-700 border-red-200">ملغي</Badge>;
+        return <Badge variant="outline" className="bg-[var(--nasaq-primary)] text-[var(--nasaq-primary)] border-[var(--nasaq-primary)]">ملغي</Badge>;
       default:
         return <Badge variant="outline">{status}</Badge>;
     }
@@ -384,7 +384,7 @@ export default function ExternalBookings() {
           </Card>
           <Card>
             <CardContent className="pt-4 text-center">
-              <p className="text-2xl font-bold text-green-600">
+              <p className="text-2xl font-bold text-[var(--nasaq-primary)]">
                 {toArabicNumber(bookings?.bookings?.filter((b: any) => b.status === "confirmed").length || 0)}
               </p>
               <p className="text-xs text-muted-foreground">مؤكد</p>
@@ -466,7 +466,7 @@ export default function ExternalBookings() {
                       <Button 
                         size="sm" 
                         variant="outline"
-                        className="flex-1 text-red-600 border-red-200 hover:bg-red-50"
+                        className="flex-1 text-[var(--nasaq-primary)] border-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary)]"
                         onClick={() => updateStatus.mutate({ id: booking.id, status: "cancelled" })}
                       >
                         <XCircle className="h-4 w-4 ml-1" />

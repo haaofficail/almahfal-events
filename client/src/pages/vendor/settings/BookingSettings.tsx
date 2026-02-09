@@ -50,14 +50,14 @@ export default function BookingSettings() {
   }
 
   if (isError) {
-    return <div className="flex items-center justify-center h-full"><p className="text-red-600">حدث خطأ أثناء جلب بيانات الملف الشخصي.</p></div>;
+    return <div className="flex items-center justify-center h-full"><p className="text-[var(--nasaq-primary)]">حدث خطأ أثناء جلب بيانات الملف الشخصي.</p></div>;
   }
 
   return (
     <Card>
       <CardHeader>
         <div className="flex items-center gap-2">
-          <Settings className="w-5 h-5 text-purple-600" />
+          <Settings className="w-5 h-5 text-[var(--nasaq-primary)]" />
           <CardTitle>إعدادات الحجز</CardTitle>
         </div>
         <CardDescription>تحكم في سياسات الحجز والإلغاء والعربون.</CardDescription>
@@ -91,7 +91,7 @@ export default function BookingSettings() {
             <p className="text-sm text-muted-foreground">الوقت اللازم للتحضير قبل بدء الحجز.</p>
           </div>
 
-          <Button type="submit" disabled={updateProfileMutation.isPending} className="bg-purple-600 hover:bg-purple-700">
+          <Button type="submit" disabled={updateProfileMutation.isPending} className="bg-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary)]">
             {updateProfileMutation.isPending && <Loader2 className="ml-2 h-4 w-4 animate-spin" />}
             حفظ الإعدادات
           </Button>

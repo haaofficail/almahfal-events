@@ -425,7 +425,7 @@ export default function VendorCustomFields() {
                             variant="ghost"
                             size="icon"
                             onClick={() => handleDelete(field.id)}
-                            className="h-9 w-9 rounded-lg text-red-500 hover:text-red-600 hover:bg-red-50"
+                            className="h-9 w-9 rounded-lg text-[var(--nasaq-primary)] hover:text-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary)]"
                           >
                             <Trash2 className="w-4 h-4" />
                           </Button>
@@ -438,18 +438,18 @@ export default function VendorCustomFields() {
                           {getFieldTypeLabel(field.fieldType)}
                         </span>
                         
-                        <span className="px-2 py-0.5 bg-blue-100 text-[color:var(--nasaq-primary-dark)] text-xs rounded-full">
+                        <span className="px-2 py-0.5 bg-[var(--nasaq-primary)] text-[color:var(--nasaq-primary-dark)] text-xs rounded-full">
                           {getScopeLabel(field.scope)}
                         </span>
                         
                         {field.isRequired && (
-                          <span className="px-2 py-0.5 bg-red-100 text-red-700 text-xs rounded-full">
+                          <span className="px-2 py-0.5 bg-[var(--nasaq-primary)] text-[var(--nasaq-primary)] text-xs rounded-full">
                             إلزامي
                           </span>
                         )}
                         
                         {field.isPriced && (
-                          <span className="px-2 py-0.5 bg-green-100 text-green-700 text-xs rounded-full flex items-center gap-1">
+                          <span className="px-2 py-0.5 bg-[var(--nasaq-primary)] text-[var(--nasaq-primary)] text-xs rounded-full flex items-center gap-1">
                             <DollarSign className="w-3 h-3" />
                             {field.price} ر.س
                           </span>
@@ -458,7 +458,7 @@ export default function VendorCustomFields() {
                         <span className={cn(
                           "px-2 py-0.5 text-xs rounded-full",
                           field.isEnabled 
-                            ? "bg-green-100 text-green-700" 
+                            ? "bg-[var(--nasaq-primary)] text-[var(--nasaq-primary)]" 
                             : "bg-gray-100 text-gray-500"
                         )}>
                           {field.isEnabled ? 'مفعّل' : 'معطّل'}
@@ -579,7 +579,7 @@ export default function VendorCustomFields() {
                           <button
                             type="button"
                             onClick={() => removeOption(index)}
-                            className="text-gray-400 hover:text-red-500"
+                            className="text-gray-400 hover:text-[var(--nasaq-primary)]"
                           >
                             ×
                           </button>

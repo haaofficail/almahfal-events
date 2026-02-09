@@ -89,7 +89,7 @@ const VendorActivityLogPage = () => {
       case 'PENDING':
         return <Badge variant="secondary">{arabicStatus}</Badge>;
       case 'CONFIRMED':
-        return <Badge className="bg-green-500 text-white">{arabicStatus}</Badge>;
+        return <Badge className="bg-[var(--nasaq-primary)] text-white">{arabicStatus}</Badge>;
       case 'CANCELLED':
         return <Badge variant="destructive">{arabicStatus}</Badge>;
       case 'COMPLETED':
@@ -136,7 +136,7 @@ const VendorActivityLogPage = () => {
 
         {(isLoadingBookings || isLoadingStats) ? (
           <div className="flex justify-center items-center h-64">
-            <Loader2 className="h-8 w-8 animate-spin text-purple-600" />
+            <Loader2 className="h-8 w-8 animate-spin text-[var(--nasaq-primary)]" />
             <p className="mr-4">جاري تحميل الأنشطة...</p>
           </div>
         ) : filteredActivityLog.length === 0 ? (

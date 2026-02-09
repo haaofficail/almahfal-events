@@ -126,7 +126,7 @@ export default function VendorFlowerVases() {
 
       <main className="px-5 py-4 space-y-4 pb-24">
         {/* ملاحظة */}
-        <div className="bg-blue-50 border border-blue-200 rounded-xl p-3 text-sm text-blue-700">
+        <div className="bg-[var(--nasaq-primary)] border border-[var(--nasaq-primary)] rounded-xl p-3 text-sm text-[var(--nasaq-primary)]">
           <strong>النظام يختار الفازة المتاحة اليوم تلقائياً.</strong> لا حاجة لأسماء أو صور — فقط حدد السعة والمصدر والسعر.
         </div>
 
@@ -155,7 +155,7 @@ export default function VendorFlowerVases() {
                       <h4 className="font-bold text-foreground">
                         فازة {CAPACITIES.find(c => c.id === item.capacity)?.label}
                       </h4>
-                      <span className={`px-2 py-0.5 text-xs rounded-full ${item.isAvailableToday ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500'}`}>
+                      <span className={`px-2 py-0.5 text-xs rounded-full ${item.isAvailableToday ? 'bg-[var(--nasaq-primary)] text-[var(--nasaq-primary)]' : 'bg-gray-100 text-gray-500'}`}>
                         {item.isAvailableToday ? "متاحة اليوم" : "غير متاحة"}
                       </span>
                     </div>
@@ -167,13 +167,13 @@ export default function VendorFlowerVases() {
                   </div>
                   <div className="flex items-center gap-1">
                     <button onClick={() => toggleAvailability.mutate({ id: item.id, isAvailableToday: !item.isAvailableToday })} className="p-2 hover:bg-gray-100 rounded-lg">
-                      {item.isAvailableToday ? <Eye className="w-4 h-4 text-green-500" /> : <EyeOff className="w-4 h-4 text-gray-400" />}
+                      {item.isAvailableToday ? <Eye className="w-4 h-4 text-[var(--nasaq-primary)]" /> : <EyeOff className="w-4 h-4 text-gray-400" />}
                     </button>
                     <button onClick={() => startEdit(item)} className="p-2 hover:bg-gray-100 rounded-lg">
                       <Edit className="w-4 h-4 text-gray-500" />
                     </button>
-                    <button onClick={() => { if (confirm("حذف الفازة؟")) deleteMutation.mutate({ id: item.id }); }} className="p-2 hover:bg-red-50 rounded-lg">
-                      <Trash2 className="w-4 h-4 text-red-400" />
+                    <button onClick={() => { if (confirm("حذف الفازة؟")) deleteMutation.mutate({ id: item.id }); }} className="p-2 hover:bg-[var(--nasaq-primary)] rounded-lg">
+                      <Trash2 className="w-4 h-4 text-[var(--nasaq-primary)]" />
                     </button>
                   </div>
                 </div>

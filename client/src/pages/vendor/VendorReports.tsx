@@ -20,7 +20,7 @@ const StatCard = ({ title, value, icon: Icon, change, changeType }: { title: str
       <div className="text-2xl font-bold">{value}</div>
       {change && (
         <p className="text-xs text-muted-foreground flex items-center">
-          {changeType === 'increase' ? <TrendingUp className="h-4 w-4 mr-1 text-green-500" /> : <TrendingDown className="h-4 w-4 mr-1 text-red-500" />}
+          {changeType === 'increase' ? <TrendingUp className="h-4 w-4 mr-1 text-[var(--nasaq-primary)]" /> : <TrendingDown className="h-4 w-4 mr-1 text-[var(--nasaq-primary)]" />}
           {change}
         </p>
       )}
@@ -74,7 +74,7 @@ const VendorReports = () => {
   }
 
   if (statsError || chartError || bookingsError) {
-    return <div className="flex items-center justify-center h-full text-red-500">حدث خطأ أثناء تحميل البيانات.</div>;
+    return <div className="flex items-center justify-center h-full text-[var(--nasaq-primary)]">حدث خطأ أثناء تحميل البيانات.</div>;
   }
 
   const bookingsList = bookingsData?.bookings || [];
@@ -84,7 +84,7 @@ const VendorReports = () => {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold flex items-center gap-2">
-            <FileText className="w-6 h-6 text-blue-600" />
+            <FileText className="w-6 h-6 text-[var(--nasaq-primary)]" />
             التقارير والإحصائيات
           </h1>
           <p className="text-sm text-muted-foreground mt-1">تحليل شامل لأداء خدماتك</p>

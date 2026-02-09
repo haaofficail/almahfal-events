@@ -109,7 +109,7 @@ export default function VendorFlowerGiftCards() {
               <p className="text-xs text-gray-500">نص + خلفية + طباعة</p>
             </div>
           </div>
-          <Button size="sm" onClick={() => setShowAddForm(true)} className="bg-pink-500 hover:bg-pink-600 text-white">
+          <Button size="sm" onClick={() => setShowAddForm(true)} className="bg-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary)] text-white">
             <Plus className="w-4 h-4 ml-1" />
             كرت جديد
           </Button>
@@ -132,13 +132,13 @@ export default function VendorFlowerGiftCards() {
         </div>
 
         {isLoading ? (
-          <div className="flex items-center justify-center py-12"><Loader2 className="w-8 h-8 animate-spin text-pink-400" /></div>
+          <div className="flex items-center justify-center py-12"><Loader2 className="w-8 h-8 animate-spin text-[var(--nasaq-primary)]" /></div>
         ) : !cards || cards.length === 0 ? (
           <div className="bg-white rounded-2xl p-8 text-center shadow-sm">
             <CreditCard className="w-12 h-12 text-gray-300 mx-auto mb-3" />
             <h3 className="font-bold text-foreground mb-1">لا توجد كروت</h3>
             <p className="text-sm text-gray-500 mb-4">أنشئ كروت إهداء لعملائك</p>
-            <Button onClick={() => setShowAddForm(true)} className="bg-pink-500 hover:bg-pink-600 text-white">
+            <Button onClick={() => setShowAddForm(true)} className="bg-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary)] text-white">
               <Plus className="w-4 h-4 ml-1" />
               إنشاء كرت
             </Button>
@@ -148,23 +148,23 @@ export default function VendorFlowerGiftCards() {
             {cards.map((item: any) => (
               <div key={item.id} className={`bg-white rounded-2xl p-4 shadow-sm border ${!item.isActive ? 'opacity-60' : ''} border-gray-100`}>
                 <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-xl bg-pink-50 flex items-center justify-center">
-                    <CreditCard className="w-6 h-6 text-pink-500" />
+                  <div className="w-12 h-12 rounded-xl bg-[var(--nasaq-primary)] flex items-center justify-center">
+                    <CreditCard className="w-6 h-6 text-[var(--nasaq-primary)]" />
                   </div>
                   <div className="flex-1">
                     <h4 className="font-bold text-foreground">{item.name}</h4>
                     <div className="flex items-center gap-2 text-xs text-gray-500">
                       <span>{CARD_TYPES.find(t => t.id === item.cardType)?.label}</span>
-                      {item.price > 0 && <><span>•</span><span className="font-bold text-pink-600">{item.price} ر.س</span></>}
-                      {item.price === 0 && <><span>•</span><span className="text-green-600 font-bold">مجاني</span></>}
+                      {item.price > 0 && <><span>•</span><span className="font-bold text-[var(--nasaq-primary)]">{item.price} ر.س</span></>}
+                      {item.price === 0 && <><span>•</span><span className="text-[var(--nasaq-primary)] font-bold">مجاني</span></>}
                     </div>
                   </div>
                   <div className="flex items-center gap-1">
                     <button onClick={() => toggleMutation.mutate({ id: item.id, isActive: !item.isActive })} className="p-2 hover:bg-gray-100 rounded-lg">
-                      {item.isActive ? <Eye className="w-4 h-4 text-green-500" /> : <EyeOff className="w-4 h-4 text-gray-400" />}
+                      {item.isActive ? <Eye className="w-4 h-4 text-[var(--nasaq-primary)]" /> : <EyeOff className="w-4 h-4 text-gray-400" />}
                     </button>
                     <button onClick={() => startEdit(item)} className="p-2 hover:bg-gray-100 rounded-lg"><Edit className="w-4 h-4 text-gray-500" /></button>
-                    <button onClick={() => { if (confirm("حذف الكرت؟")) deleteMutation.mutate({ id: item.id }); }} className="p-2 hover:bg-red-50 rounded-lg"><Trash2 className="w-4 h-4 text-red-400" /></button>
+                    <button onClick={() => { if (confirm("حذف الكرت؟")) deleteMutation.mutate({ id: item.id }); }} className="p-2 hover:bg-[var(--nasaq-primary)] rounded-lg"><Trash2 className="w-4 h-4 text-[var(--nasaq-primary)]" /></button>
                   </div>
                 </div>
               </div>
@@ -190,7 +190,7 @@ export default function VendorFlowerGiftCards() {
                 <div className="flex gap-2">
                   {CARD_TYPES.map((t) => (
                     <button key={t.id} onClick={() => setFormData({ ...formData, cardType: t.id })}
-                      className={`flex-1 py-3 rounded-xl text-sm font-medium transition-all ${formData.cardType === t.id ? 'bg-pink-500 text-white shadow-md' : 'bg-gray-100 text-gray-600'}`}>
+                      className={`flex-1 py-3 rounded-xl text-sm font-medium transition-all ${formData.cardType === t.id ? 'bg-[var(--nasaq-primary)] text-white shadow-md' : 'bg-gray-100 text-gray-600'}`}>
                       {t.label}
                     </button>
                   ))}
@@ -210,7 +210,7 @@ export default function VendorFlowerGiftCards() {
                   <Switch checked={formData.allowCustomImage} onCheckedChange={(v) => setFormData({ ...formData, allowCustomImage: v })} />
                 </div>
               </div>
-              <Button className="w-full h-12 rounded-xl bg-pink-500 hover:bg-pink-600 text-white text-base font-bold" onClick={handleSubmit}
+              <Button className="w-full h-12 rounded-xl bg-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary)] text-white text-base font-bold" onClick={handleSubmit}
                 disabled={addMutation.isPending || updateMutation.isPending}>
                 {(addMutation.isPending || updateMutation.isPending) ? <Loader2 className="w-5 h-5 animate-spin" /> : editingItem ? "حفظ" : "إنشاء"}
               </Button>

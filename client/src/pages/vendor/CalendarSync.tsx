@@ -234,16 +234,16 @@ export default function CalendarSync() {
                   onClick={() => copyToClipboard(getExportUrl())}
                 >
                   {copiedUrl === getExportUrl() ? (
-                    <Check className="h-4 w-4 text-green-600" />
+                    <Check className="h-4 w-4 text-[var(--nasaq-primary)]" />
                   ) : (
                     <Copy className="h-4 w-4" />
                   )}
                 </Button>
               </div>
               
-              <div className="mt-4 p-4 bg-blue-50 rounded-lg text-right">
+              <div className="mt-4 p-4 bg-[var(--nasaq-primary)] rounded-lg text-right">
                 <h4 className="font-medium text-[color:var(--nasaq-primary-dark)] mb-2">كيفية الاستخدام:</h4>
-                <ol className="text-sm text-blue-800 space-y-1 list-decimal list-inside">
+                <ol className="text-sm text-[var(--nasaq-primary)] space-y-1 list-decimal list-inside">
                   <li>انسخ الرابط أعلاه</li>
                   <li>اذهب إلى إعدادات التقويم في Airbnb أو قذرن</li>
                   <li>ابحث عن خيار "استيراد تقويم" أو "Import Calendar"</li>
@@ -307,18 +307,18 @@ export default function CalendarSync() {
                     />
                   </div>
                   
-                  <div className="p-3 bg-orange-50 rounded-lg text-sm text-right">
-                    <p className="font-medium text-orange-900 mb-1">كيفية الحصول على الرابط من Airbnb:</p>
-                    <ol className="text-orange-800 space-y-1 list-decimal list-inside">
+                  <div className="p-3 bg-[var(--nasaq-primary)] rounded-lg text-sm text-right">
+                    <p className="font-medium text-[var(--nasaq-primary)] mb-1">كيفية الحصول على الرابط من Airbnb:</p>
+                    <ol className="text-[var(--nasaq-primary)] space-y-1 list-decimal list-inside">
                       <li>اذهب إلى Calendar في لوحة التحكم</li>
                       <li>اضغط على Availability settings</li>
                       <li>انسخ رابط Export calendar</li>
                     </ol>
                   </div>
                   
-                  <div className="p-3 bg-green-50 rounded-lg text-sm text-right">
-                    <p className="font-medium text-green-900 mb-1">كيفية الحصول على الرابط من قذرن:</p>
-                    <ol className="text-green-800 space-y-1 list-decimal list-inside">
+                  <div className="p-3 bg-[var(--nasaq-primary)] rounded-lg text-sm text-right">
+                    <p className="font-medium text-[var(--nasaq-primary)] mb-1">كيفية الحصول على الرابط من قذرن:</p>
+                    <ol className="text-[var(--nasaq-primary)] space-y-1 list-decimal list-inside">
                       <li>اذهب إلى إعدادات العقار</li>
                       <li>ابحث عن قسم التقويم</li>
                       <li>انسخ رابط iCal</li>
@@ -354,7 +354,7 @@ export default function CalendarSync() {
                         variant="ghost"
                         size="sm"
                         onClick={() => deleteFeed.mutate({ feedId: feed.id })}
-                        className="text-red-600 hover:text-red-700 hover:bg-red-50"
+                        className="text-[var(--nasaq-primary)] hover:text-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary)]"
                       >
                         <Trash2 className="h-4 w-4" />
                       </Button>
@@ -384,7 +384,7 @@ export default function CalendarSync() {
                           آخر مزامنة: {formatDate(feed.lastSyncAt)}
                         </span>
                         {feed.lastSyncStatus === "failed" && (
-                          <span className="flex items-center gap-1 text-red-600">
+                          <span className="flex items-center gap-1 text-[var(--nasaq-primary)]">
                             <AlertCircle className="h-3 w-3" />
                             خطأ في المزامنة
                           </span>

@@ -30,7 +30,7 @@ export default function SecuritySettings() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Shield className="h-6 w-6 text-purple-600" />
+            <Shield className="h-6 w-6 text-[var(--nasaq-primary)]" />
             <span>إعدادات الأمان</span>
           </CardTitle>
           <CardDescription>إدارة إعدادات الأمان وتسجيل الدخول لحسابك.</CardDescription>
@@ -58,7 +58,7 @@ export default function SecuritySettings() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Smartphone className="h-6 w-6 text-purple-600" />
+            <Smartphone className="h-6 w-6 text-[var(--nasaq-primary)]" />
             <span>الأجهزة المتصلة</span>
           </CardTitle>
           <CardDescription>إدارة الأجهزة التي سجلت الدخول منها إلى حسابك.</CardDescription>

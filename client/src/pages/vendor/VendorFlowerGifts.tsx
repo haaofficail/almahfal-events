@@ -105,7 +105,7 @@ export default function VendorFlowerGifts() {
               <p className="text-xs text-gray-500">Addons مع الباقة</p>
             </div>
           </div>
-          <Button size="sm" onClick={() => setShowAddForm(true)} className="bg-orange-500 hover:bg-orange-600 text-white">
+          <Button size="sm" onClick={() => setShowAddForm(true)} className="bg-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary)] text-white">
             <Plus className="w-4 h-4 ml-1" />
             هدية جديدة
           </Button>
@@ -115,20 +115,20 @@ export default function VendorFlowerGifts() {
       <main className="px-5 py-4 space-y-4 pb-24">
         {/* تحذير وضع الزحمة */}
         {rules?.rushModeEnabled && (
-          <div className="bg-red-50 border border-red-200 rounded-xl p-3 flex items-center gap-2 text-sm text-red-700">
-            <AlertCircle className="w-5 h-5 text-red-500 shrink-0" />
+          <div className="bg-[var(--nasaq-primary)] border border-[var(--nasaq-primary)] rounded-xl p-3 flex items-center gap-2 text-sm text-[var(--nasaq-primary)]">
+            <AlertCircle className="w-5 h-5 text-[var(--nasaq-primary)] shrink-0" />
             <span><strong>وضع الزحمة مفعّل</strong> — إضافة الهدايا معطلة للعملاء حالياً</span>
           </div>
         )}
 
         {isLoading ? (
-          <div className="flex items-center justify-center py-12"><Loader2 className="w-8 h-8 animate-spin text-orange-400" /></div>
+          <div className="flex items-center justify-center py-12"><Loader2 className="w-8 h-8 animate-spin text-[var(--nasaq-primary)]" /></div>
         ) : !gifts || gifts.length === 0 ? (
           <div className="bg-white rounded-2xl p-8 text-center shadow-sm">
             <Gift className="w-12 h-12 text-gray-300 mx-auto mb-3" />
             <h3 className="font-bold text-foreground mb-1">لا توجد هدايا</h3>
             <p className="text-sm text-gray-500 mb-4">أضف الهدايا المتوفرة لديك (شوكولاتة، تمر، بخور...)</p>
-            <Button onClick={() => setShowAddForm(true)} className="bg-orange-500 hover:bg-orange-600 text-white">
+            <Button onClick={() => setShowAddForm(true)} className="bg-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary)] text-white">
               <Plus className="w-4 h-4 ml-1" />
               إضافة هدية
             </Button>
@@ -138,36 +138,36 @@ export default function VendorFlowerGifts() {
             {gifts.map((item: any) => (
               <div key={item.id} className={`bg-white rounded-2xl p-4 shadow-sm border ${!item.isActive ? 'opacity-60 border-gray-200' : 'border-gray-100'}`}>
                 <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-xl bg-orange-50 flex items-center justify-center">
-                    <Gift className="w-6 h-6 text-orange-500" />
+                  <div className="w-12 h-12 rounded-xl bg-[var(--nasaq-primary)] flex items-center justify-center">
+                    <Gift className="w-6 h-6 text-[var(--nasaq-primary)]" />
                   </div>
                   <div className="flex-1">
                     <div className="flex items-center gap-2 mb-1">
                       <h4 className="font-bold text-foreground">{item.name}</h4>
-                      <span className={`px-2 py-0.5 text-xs rounded-full ${item.isAvailableToday ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500'}`}>
+                      <span className={`px-2 py-0.5 text-xs rounded-full ${item.isAvailableToday ? 'bg-[var(--nasaq-primary)] text-[var(--nasaq-primary)]' : 'bg-gray-100 text-gray-500'}`}>
                         {item.isAvailableToday ? "متوفرة اليوم" : "غير متوفرة"}
                       </span>
                     </div>
                     <div className="flex items-center gap-3 text-xs text-gray-500">
-                      <span className="font-bold text-orange-600">{toArabicNumber(item.price)} ر.س</span>
+                      <span className="font-bold text-[var(--nasaq-primary)]">{toArabicNumber(item.price)} ر.س</span>
                       {item.quantity != null && (
                         <>
                           <span>•</span>
                           <span>الكمية: {toArabicNumber(item.quantity)}</span>
-                          {item.quantity === 0 && <span className="text-red-500 font-bold">نفذت!</span>}
+                          {item.quantity === 0 && <span className="text-[var(--nasaq-primary)] font-bold">نفذت!</span>}
                         </>
                       )}
                     </div>
                   </div>
                   <div className="flex items-center gap-1">
                     <button onClick={() => toggleAvailability.mutate({ id: item.id, isAvailableToday: !item.isAvailableToday })} className="p-2 hover:bg-gray-100 rounded-lg">
-                      {item.isAvailableToday ? <Eye className="w-4 h-4 text-green-500" /> : <EyeOff className="w-4 h-4 text-gray-400" />}
+                      {item.isAvailableToday ? <Eye className="w-4 h-4 text-[var(--nasaq-primary)]" /> : <EyeOff className="w-4 h-4 text-gray-400" />}
                     </button>
                     <button onClick={() => startEdit(item)} className="p-2 hover:bg-gray-100 rounded-lg">
                       <Edit className="w-4 h-4 text-gray-500" />
                     </button>
-                    <button onClick={() => { if (confirm("حذف الهدية؟")) deleteMutation.mutate({ id: item.id }); }} className="p-2 hover:bg-red-50 rounded-lg">
-                      <Trash2 className="w-4 h-4 text-red-400" />
+                    <button onClick={() => { if (confirm("حذف الهدية؟")) deleteMutation.mutate({ id: item.id }); }} className="p-2 hover:bg-[var(--nasaq-primary)] rounded-lg">
+                      <Trash2 className="w-4 h-4 text-[var(--nasaq-primary)]" />
                     </button>
                   </div>
                 </div>
@@ -210,7 +210,7 @@ export default function VendorFlowerGifts() {
                   <Switch checked={formData.isActive} onCheckedChange={(v) => setFormData({ ...formData, isActive: v })} />
                 </div>
               </div>
-              <Button className="w-full h-12 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-base font-bold" onClick={handleSubmit}
+              <Button className="w-full h-12 rounded-xl bg-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary)] text-white text-base font-bold" onClick={handleSubmit}
                 disabled={addMutation.isPending || updateMutation.isPending}>
                 {(addMutation.isPending || updateMutation.isPending) ? <Loader2 className="w-5 h-5 animate-spin" /> : editingItem ? "حفظ" : "إضافة"}
               </Button>

@@ -36,10 +36,10 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 
 const PROJECT_STATUS = {
-  pending: { label: "جديد", color: "bg-blue-500", textColor: "text-blue-600" },
-  in_progress: { label: "قيد التنفيذ", color: "bg-yellow-500", textColor: "text-yellow-600" },
-  completed: { label: "مكتمل", color: "bg-green-500", textColor: "text-green-600" },
-  cancelled: { label: "ملغي", color: "bg-red-500", textColor: "text-red-600" },
+  pending: { label: "جديد", color: "bg-[var(--nasaq-primary)]", textColor: "text-[var(--nasaq-primary)]" },
+  in_progress: { label: "قيد التنفيذ", color: "bg-[var(--nasaq-primary)]", textColor: "text-[var(--nasaq-primary)]" },
+  completed: { label: "مكتمل", color: "bg-[var(--nasaq-primary)]", textColor: "text-[var(--nasaq-primary)]" },
+  cancelled: { label: "ملغي", color: "bg-[var(--nasaq-primary)]", textColor: "text-[var(--nasaq-primary)]" },
   on_hold: { label: "معلق", color: "bg-gray-500", textColor: "text-gray-600" },
 };
 
@@ -229,7 +229,7 @@ export default function VendorProjects() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-3xl font-bold flex items-center gap-2">
-            <FolderKanban className="w-8 h-8 text-purple-600" />
+            <FolderKanban className="w-8 h-8 text-[var(--nasaq-primary)]" />
             المشاريع
           </h1>
           <p className="text-muted-foreground mt-2">
@@ -259,9 +259,9 @@ export default function VendorProjects() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-muted-foreground">قيد التنفيذ</p>
-                <p className="text-2xl font-bold mt-1 text-yellow-600">{toArabicNumber(stats.inProgress)}</p>
+                <p className="text-2xl font-bold mt-1 text-[var(--nasaq-primary)]">{toArabicNumber(stats.inProgress)}</p>
               </div>
-              <Clock className="w-10 h-10 text-yellow-600 opacity-20" />
+              <Clock className="w-10 h-10 text-[var(--nasaq-primary)] opacity-20" />
             </div>
           </div>
 
@@ -269,9 +269,9 @@ export default function VendorProjects() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-muted-foreground">مكتملة</p>
-                <p className="text-2xl font-bold mt-1 text-green-600">{toArabicNumber(stats.completed)}</p>
+                <p className="text-2xl font-bold mt-1 text-[var(--nasaq-primary)]">{toArabicNumber(stats.completed)}</p>
               </div>
-              <CheckCircle className="w-10 h-10 text-green-600 opacity-20" />
+              <CheckCircle className="w-10 h-10 text-[var(--nasaq-primary)] opacity-20" />
             </div>
           </div>
 
@@ -279,9 +279,9 @@ export default function VendorProjects() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-muted-foreground">ملغية</p>
-                <p className="text-2xl font-bold mt-1 text-red-600">{toArabicNumber(stats.cancelled)}</p>
+                <p className="text-2xl font-bold mt-1 text-[var(--nasaq-primary)]">{toArabicNumber(stats.cancelled)}</p>
               </div>
-              <XCircle className="w-10 h-10 text-red-600 opacity-20" />
+              <XCircle className="w-10 h-10 text-[var(--nasaq-primary)] opacity-20" />
             </div>
           </div>
 
@@ -636,7 +636,7 @@ export default function VendorProjects() {
                     </div>
                     <div className="p-3 bg-muted rounded-lg">
                       <p className="text-sm text-muted-foreground">المهام المكتملة</p>
-                      <p className="text-2xl font-bold text-green-600">{toArabicNumber(detailsDialog.project.stats.completedTasks || 0)}</p>
+                      <p className="text-2xl font-bold text-[var(--nasaq-primary)]">{toArabicNumber(detailsDialog.project.stats.completedTasks || 0)}</p>
                     </div>
                   </div>
                 </div>

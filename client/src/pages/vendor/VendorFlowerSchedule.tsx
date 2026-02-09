@@ -84,7 +84,7 @@ export default function VendorFlowerSchedule() {
               <p className="text-xs text-gray-500">جدول الأيام والأوقات</p>
             </div>
           </div>
-          <Button size="sm" onClick={handleSave} disabled={saveMutation.isPending} className="bg-green-600 hover:bg-green-700 text-white">
+          <Button size="sm" onClick={handleSave} disabled={saveMutation.isPending} className="bg-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary)] text-white">
             {saveMutation.isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4 ml-1" />}
             حفظ
           </Button>
@@ -92,7 +92,7 @@ export default function VendorFlowerSchedule() {
       </header>
 
       <main className="px-5 py-4 space-y-3 pb-24">
-        <div className="bg-blue-50 border border-blue-200 rounded-xl p-3 text-sm text-blue-700">
+        <div className="bg-[var(--nasaq-primary)] border border-[var(--nasaq-primary)] rounded-xl p-3 text-sm text-[var(--nasaq-primary)]">
           يتغير الجدول حسب الموسم — عدّله من الآيباد في أي وقت.
         </div>
 
@@ -103,11 +103,11 @@ export default function VendorFlowerSchedule() {
             {schedule.map((day) => {
               const dayInfo = DAYS.find(d => d.id === day.dayOfWeek);
               return (
-                <div key={day.dayOfWeek} className={`bg-white rounded-2xl p-4 shadow-sm border transition-all ${day.isOpen ? 'border-green-200' : 'border-gray-200 opacity-60'}`}>
+                <div key={day.dayOfWeek} className={`bg-white rounded-2xl p-4 shadow-sm border transition-all ${day.isOpen ? 'border-[var(--nasaq-primary)]' : 'border-gray-200 opacity-60'}`}>
                   <div className="flex items-center justify-between mb-3">
                     <div className="flex items-center gap-3">
-                      <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${day.isOpen ? 'bg-green-100' : 'bg-gray-100'}`}>
-                        <Clock className={`w-5 h-5 ${day.isOpen ? 'text-green-600' : 'text-gray-400'}`} />
+                      <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${day.isOpen ? 'bg-[var(--nasaq-primary)]' : 'bg-gray-100'}`}>
+                        <Clock className={`w-5 h-5 ${day.isOpen ? 'text-[var(--nasaq-primary)]' : 'text-gray-400'}`} />
                       </div>
                       <div>
                         <h4 className="font-bold text-foreground">{dayInfo?.name}</h4>

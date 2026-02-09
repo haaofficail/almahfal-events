@@ -110,13 +110,13 @@ const VendorBookingsEnterprise = () => {
   const getStatusBadgeClass = (status: string) => {
     switch (status) {
       case "confirmed":
-        return "bg-green-500 text-white";
+        return "bg-[var(--nasaq-primary)] text-white";
       case "completed":
-        return "bg-blue-500 text-white";
+        return "bg-[var(--nasaq-primary)] text-white";
       case "pending":
-        return "bg-yellow-500 text-white";
+        return "bg-[var(--nasaq-primary)] text-white";
       case "cancelled":
-        return "bg-red-500 text-white";
+        return "bg-[var(--nasaq-primary)] text-white";
       default:
         return "";
     }
@@ -136,34 +136,34 @@ const VendorBookingsEnterprise = () => {
         </Card>
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-yellow-600">قيد الانتظار</CardTitle>
+            <CardTitle className="text-sm font-medium text-[var(--nasaq-primary)]">قيد الانتظار</CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-yellow-600">{stats.pending}</div>
+            <div className="text-2xl font-bold text-[var(--nasaq-primary)]">{stats.pending}</div>
           </CardContent>
         </Card>
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-green-600">مؤكد</CardTitle>
+            <CardTitle className="text-sm font-medium text-[var(--nasaq-primary)]">مؤكد</CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-green-600">{stats.confirmed}</div>
+            <div className="text-2xl font-bold text-[var(--nasaq-primary)]">{stats.confirmed}</div>
           </CardContent>
         </Card>
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-blue-600">مكتمل</CardTitle>
+            <CardTitle className="text-sm font-medium text-[var(--nasaq-primary)]">مكتمل</CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-blue-600">{stats.completed}</div>
+            <div className="text-2xl font-bold text-[var(--nasaq-primary)]">{stats.completed}</div>
           </CardContent>
         </Card>
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-red-600">ملغي</CardTitle>
+            <CardTitle className="text-sm font-medium text-[var(--nasaq-primary)]">ملغي</CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-red-600">{stats.cancelled}</div>
+            <div className="text-2xl font-bold text-[var(--nasaq-primary)]">{stats.cancelled}</div>
           </CardContent>
         </Card>
       </div>
@@ -200,7 +200,7 @@ const VendorBookingsEnterprise = () => {
 
           {isLoading ? (
             <div className="flex justify-center items-center h-64">
-              <Loader2 className="h-12 w-12 animate-spin text-purple-600" />
+              <Loader2 className="h-12 w-12 animate-spin text-[var(--nasaq-primary)]" />
             </div>
           ) : isError || filteredBookings.length === 0 ? (
             <div className="flex flex-col justify-center items-center h-64 text-center">
@@ -251,7 +251,7 @@ const VendorBookingsEnterprise = () => {
                                 size="sm"
                                 onClick={() => handleConfirm(booking.id)}
                                 disabled={confirmMutation.isPending}
-                                className="bg-green-600 hover:bg-green-700"
+                                className="bg-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary)]"
                               >
                                 تأكيد
                               </Button>
@@ -271,7 +271,7 @@ const VendorBookingsEnterprise = () => {
                               size="sm"
                               onClick={() => handleComplete(booking.id)}
                               disabled={completeMutation.isPending}
-                              className="bg-blue-600 hover:bg-blue-700"
+                              className="bg-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary)]"
                             >
                               إكمال
                             </Button>
@@ -307,7 +307,7 @@ const VendorBookingsEnterprise = () => {
           </DialogHeader>
           {isLoadingDetails ? (
             <div className="flex justify-center items-center h-64">
-              <Loader2 className="h-12 w-12 animate-spin text-purple-600" />
+              <Loader2 className="h-12 w-12 animate-spin text-[var(--nasaq-primary)]" />
             </div>
           ) : bookingDetails ? (
             <div className="space-y-6">
@@ -380,7 +380,7 @@ const VendorBookingsEnterprise = () => {
                     <Button
                       onClick={() => handleConfirm(bookingDetails.booking.id)}
                       disabled={confirmMutation.isPending}
-                      className="bg-green-600 hover:bg-green-700"
+                      className="bg-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary)]"
                     >
                       {confirmMutation.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : "تأكيد الحجز"}
                     </Button>
@@ -397,7 +397,7 @@ const VendorBookingsEnterprise = () => {
                   <Button
                     onClick={() => handleComplete(bookingDetails.booking.id)}
                     disabled={completeMutation.isPending}
-                    className="bg-blue-600 hover:bg-blue-700"
+                    className="bg-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary)]"
                   >
                     {completeMutation.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : "إكمال الحجز"}
                   </Button>

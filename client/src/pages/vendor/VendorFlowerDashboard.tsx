@@ -112,7 +112,7 @@ export default function VendorFlowerDashboard() {
             </button>
             <div>
               <h1 className="text-lg font-bold text-foreground flex items-center gap-2">
-                <Flower2 className="w-5 h-5 text-pink-500" />
+                <Flower2 className="w-5 h-5 text-[var(--nasaq-primary)]" />
                 إدارة محل الورد
               </h1>
               <p className="text-xs text-gray-500">لوحة التحكم الرئيسية</p>
@@ -146,7 +146,7 @@ export default function VendorFlowerDashboard() {
                       <Icon className="w-5 h-5" style={{ color: card.color }} />
                     </div>
                     {card.label === "التنبيهات" && (stats?.alertCount || 0) > 0 && (
-                      <span className="px-2 py-0.5 bg-orange-100 text-orange-600 text-xs font-bold rounded-full">
+                      <span className="px-2 py-0.5 bg-[var(--nasaq-primary)] text-[var(--nasaq-primary)] text-xs font-bold rounded-full">
                         {toArabicNumber(stats?.alertCount || 0)}
                       </span>
                     )}
@@ -182,13 +182,13 @@ export default function VendorFlowerDashboard() {
 
         {/* وضع الزحمة */}
         {rules?.rushModeEnabled && (
-          <div className="bg-red-50 border border-red-200 rounded-2xl p-4 flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center">
-              <AlertCircle className="w-5 h-5 text-red-500" />
+          <div className="bg-[var(--nasaq-primary)] border border-[var(--nasaq-primary)] rounded-2xl p-4 flex items-center gap-3">
+            <div className="w-10 h-10 rounded-full bg-[var(--nasaq-primary)] flex items-center justify-center">
+              <AlertCircle className="w-5 h-5 text-[var(--nasaq-primary)]" />
             </div>
             <div className="flex-1">
-              <p className="font-bold text-red-700 text-sm">وضع الزحمة مفعّل</p>
-              <p className="text-xs text-red-600">الهدايا والتخصيص معطلة — باقات سريعة فقط</p>
+              <p className="font-bold text-[var(--nasaq-primary)] text-sm">وضع الزحمة مفعّل</p>
+              <p className="text-xs text-[var(--nasaq-primary)]">الهدايا والتخصيص معطلة — باقات سريعة فقط</p>
             </div>
           </div>
         )}
@@ -197,19 +197,19 @@ export default function VendorFlowerDashboard() {
         {alerts && alerts.length > 0 && (
           <div className="space-y-2">
             <h3 className="text-sm font-bold text-gray-700 flex items-center gap-2">
-              <Bell className="w-4 h-4 text-orange-500" />
+              <Bell className="w-4 h-4 text-[var(--nasaq-primary)]" />
               تنبيهات حديثة
             </h3>
             {alerts.slice(0, 3).map((alert: any) => (
               <div key={alert.id} className={`rounded-xl p-3 flex items-center gap-3 ${
-                alert.alertType === 'expired' ? 'bg-red-50 border border-red-200' :
-                alert.alertType === 'critical_48h' ? 'bg-orange-50 border border-orange-200' :
-                'bg-yellow-50 border border-yellow-200'
+                alert.alertType === 'expired' ? 'bg-[var(--nasaq-primary)] border border-[var(--nasaq-primary)]' :
+                alert.alertType === 'critical_48h' ? 'bg-[var(--nasaq-primary)] border border-[var(--nasaq-primary)]' :
+                'bg-[var(--nasaq-primary)] border border-[var(--nasaq-primary)]'
               }`}>
                 <div className={`w-2 h-2 rounded-full ${
-                  alert.alertType === 'expired' ? 'bg-red-500' :
-                  alert.alertType === 'critical_48h' ? 'bg-orange-500' :
-                  'bg-yellow-500'
+                  alert.alertType === 'expired' ? 'bg-[var(--nasaq-primary)]' :
+                  alert.alertType === 'critical_48h' ? 'bg-[var(--nasaq-primary)]' :
+                  'bg-[var(--nasaq-primary)]'
                 }`} />
                 <p className="text-sm text-gray-700 flex-1">{alert.message}</p>
               </div>

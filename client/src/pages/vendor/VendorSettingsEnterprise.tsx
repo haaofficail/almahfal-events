@@ -168,7 +168,7 @@ export default function VendorSettingsEnterprise() {
           <Button type="button" variant="outline">
             إلغاء
           </Button>
-          <Button type="submit" disabled={updateProfile.isPending} className="bg-[var(--nasaq-primary)] hover:bg-purple-700">
+          <Button type="submit" disabled={updateProfile.isPending} className="bg-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary)]">
             <Save className="w-4 h-4 ml-2" />
             {updateProfile.isPending ? "جاري الحفظ..." : "حفظ التغييرات"}
           </Button>

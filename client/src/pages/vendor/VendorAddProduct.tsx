@@ -334,7 +334,7 @@ export default function VendorAddProduct() {
                             size="sm"
                             onClick={() => removeVariant(index)}
                           >
-                            <Trash2 className="w-4 h-4 text-red-500" />
+                            <Trash2 className="w-4 h-4 text-[var(--nasaq-primary)]" />
                           </Button>
                         </div>
                         <div className="grid grid-cols-2 gap-3">
@@ -405,7 +405,7 @@ export default function VendorAddProduct() {
                 {formData.compareAtPrice && (
                   <div className="flex justify-between">
                     <span className="text-muted-foreground">السعر قبل الخصم</span>
-                    <span className="font-medium line-through text-red-500">{formData.compareAtPrice} ر.س</span>
+                    <span className="font-medium line-through text-[var(--nasaq-primary)]">{formData.compareAtPrice} ر.س</span>
                   </div>
                 )}
                 <div className="flex justify-between">
