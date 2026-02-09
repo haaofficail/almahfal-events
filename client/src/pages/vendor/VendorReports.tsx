@@ -6,7 +6,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
-import { DollarSign, Users, Calendar, Star, TrendingUp, TrendingDown } from 'lucide-react';
+import { DollarSign, Users, Calendar, Star, TrendingUp, TrendingDown, Download, FileText } from 'lucide-react';
 import { useNasaqTheme } from "@/hooks/useNasaqTheme";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 
@@ -41,6 +41,34 @@ const VendorReports = () => {
     return new Intl.NumberFormat('ar-SA', { style: 'currency', currency: 'SAR' }).format(amount);
   };
 
+  const handleExportCSV = () => {
+    if (!stats || !bookingsList) return;
+    
+    const csv = [
+      ["المقياس", "القيمة"].join(","),
+      ["إجمالي الإيرادات", stats.totalRevenue].join(","),
+      ["عدد الحجوزات", stats.totalBookings].join(","),
+      ["عدد العملاء", stats.totalCustomers].join(","),
+      ["متوسط التقييم", stats.averageRating].join(","),
+      "",
+      ["رقم الحجز", "العميل", "الخدمة", "التاريخ", "الحالة", "المبلغ"].join(","),
+      ...bookingsList.map((b: any) => [
+        b.id,
+        `\"${b.customerName}\"`,
+        `\"${b.serviceName}\"`,
+        new Date(b.startDate).toLocaleDateString('ar-SA'),
+        b.status,
+        b.totalPrice
+      ].join(","))
+    ].join("\n");
+
+    const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = `report_${period}_${new Date().toISOString().split('T')[0]}.csv`;
+    link.click();
+  };
+
   if (isLoadingStats || isLoadingChart || isLoadingBookings) {
     return <div className="flex items-center justify-center h-full">جاري تحميل التقارير...</div>;
   }
@@ -54,18 +82,30 @@ const VendorReports = () => {
   return (
     <div className="space-y-4 p-4 md:p-5">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold">التقارير</h1>
-        <Select value={period} onValueChange={(v) => setPeriod(v as PeriodType)}>
-          <SelectTrigger className="w-[180px]">
-            <SelectValue placeholder="اختر الفترة" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="today">آخر 24 ساعة</SelectItem>
-            <SelectItem value="week">آخر 7 أيام</SelectItem>
-            <SelectItem value="month">آخر 30 يومًا</SelectItem>
-            <SelectItem value="year">آخر 12 شهرًا</SelectItem>
-          </SelectContent>
-        </Select>
+        <div>
+          <h1 className="text-2xl font-bold flex items-center gap-2">
+            <FileText className="w-6 h-6 text-blue-600" />
+            التقارير والإحصائيات
+          </h1>
+          <p className="text-sm text-muted-foreground mt-1">تحليل شامل لأداء خدماتك</p>
+        </div>
+        <div className="flex items-center gap-2">
+          <Select value={period} onValueChange={(v) => setPeriod(v as PeriodType)}>
+            <SelectTrigger className="w-[180px]">
+              <SelectValue placeholder="اختر الفترة" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="today">آخر 24 ساعة</SelectItem>
+              <SelectItem value="week">آخر 7 أيام</SelectItem>
+              <SelectItem value="month">آخر 30 يومًا</SelectItem>
+              <SelectItem value="year">آخر 12 شهرًا</SelectItem>
+            </SelectContent>
+          </Select>
+          <Button onClick={handleExportCSV} variant="outline" size="sm">
+            <Download className="w-4 h-4 ml-2" />
+            تصدير CSV
+          </Button>
+        </div>
       </div>
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">

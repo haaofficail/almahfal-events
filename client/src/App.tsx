@@ -131,7 +131,7 @@ import VendorPaymentMethodsSettings from "./pages/vendor/settings/PaymentMethods
 import VendorWorkingHoursSettings from "./pages/vendor/settings/WorkingHoursSettings";
 import VendorBookingSettings from "./pages/vendor/settings/BookingSettings";
 import VendorSecuritySettings from "./pages/vendor/settings/SecuritySettings";
-import VendorHelpCenter from "./pages/vendor/settings/HelpCenter";
+import VendorHelpCenter from "./pages/vendor/VendorHelpCenter";
 import VendorCreateFacility from "./pages/vendor/CreateFacility";
 import VendorAddons from "./pages/vendor/VendorAddons";
 import VendorCustomFields from "./pages/vendor/VendorCustomFields";
@@ -169,6 +169,9 @@ import SystemStats from "./pages/admin/SystemStats";
 import AdminThemeSettings from "./pages/admin/AdminThemeSettings";
 import AdminUsersRBAC from "./pages/admin/AdminUsersRBAC";
 import AdminDocuments from "./pages/admin/AdminDocuments";
+import AdminServices from "./pages/admin/AdminServices";
+import AdminNotifications from "./pages/admin/AdminNotifications";
+import AdminActivityLog from "./pages/admin/AdminActivityLog";
 import Categories from "./pages/admin/Categories";
 import Coupons from "./pages/admin/Coupons";
 import Reports from "./pages/admin/Reports";
@@ -289,7 +292,7 @@ function Router() {
       <Route path="/admin/dashboard" component={() => <AdminLayout><SystemStats /></AdminLayout>} />
       {/* Admin ComingSoon Routes — أقسام الأدمن غير المكتملة */}
       <Route path="/admin/facilities" component={() => <AdminLayout><ComingSoonPage /></AdminLayout>} />
-      <Route path="/admin/services" component={() => <AdminLayout><ComingSoonPage /></AdminLayout>} />
+      <Route path="/admin/services" component={() => <AdminLayout><AdminServices /></AdminLayout>} />
       <Route path="/admin/bookings" component={() => <AdminLayout><ComingSoonPage /></AdminLayout>} />
       <Route path="/admin/providers" component={() => <AdminLayout><ComingSoonPage /></AdminLayout>} />
       <Route path="/admin/reviews" component={() => <AdminLayout><ComingSoonPage /></AdminLayout>} />
@@ -297,8 +300,8 @@ function Router() {
       <Route path="/admin/withdrawals" component={() => <AdminLayout><ComingSoonPage /></AdminLayout>} />
       <Route path="/admin/loyalty" component={() => <AdminLayout><ComingSoonPage /></AdminLayout>} />
       <Route path="/admin/referrals" component={() => <AdminLayout><ComingSoonPage /></AdminLayout>} />
-      <Route path="/admin/notifications" component={() => <AdminLayout><ComingSoonPage /></AdminLayout>} />
-      <Route path="/admin/activity-log" component={() => <AdminLayout><ComingSoonPage /></AdminLayout>} />
+      <Route path="/admin/notifications" component={() => <AdminLayout><AdminNotifications /></AdminLayout>} />
+      <Route path="/admin/activity-log" component={() => <AdminLayout><AdminActivityLog /></AdminLayout>} />
       <Route path="/admin/errors" component={() => <AdminLayout><ErrorHelpCenter /></AdminLayout>} />
       <Route path="/admin/diagnostics" component={() => <AdminLayout><DiagnosticsCenter /></AdminLayout>} />
       <Route path="/admin" component={() => <AdminLayout><SystemStats /></AdminLayout>} />
