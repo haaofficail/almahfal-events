@@ -481,13 +481,13 @@ export const adminRouter = router({
       const servicesList = await db
         .select({
           id: services.id,
-          name: services.name,
+          name: services.title,
           description: services.description,
           categoryId: services.categoryId,
-          supplierId: services.supplierId,
+          supplierId: services.userId,
           supplierName: users.name,
           supplierEmail: users.email,
-          basePrice: services.basePrice,
+          basePrice: services.pricePerDay,
           isAvailable: services.isAvailable,
           isPinned: services.isPinned,
           isQuarantined: services.isQuarantined,
@@ -495,7 +495,7 @@ export const adminRouter = router({
           createdAt: services.createdAt,
         })
         .from(services)
-        .leftJoin(users, eq(services.supplierId, users.id))
+        .leftJoin(users, eq(services.userId, users.id))
         .where(whereClause)
         .orderBy(sql`${services.createdAt} DESC`)
         .limit(input.limit)
@@ -677,7 +677,7 @@ export const adminRouter = router({
       const { notifications, users } = await import("../drizzle/schema");
       
       // جلب المستخدمين المستهدفين
-      let targetUsers = [];
+      let targetUsers: { id: number }[] = [];
       if (input.targetAudience === "all") {
         targetUsers = await db.select({ id: users.id }).from(users);
       } else if (input.targetAudience === "vendors") {

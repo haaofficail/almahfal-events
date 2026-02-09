@@ -302,15 +302,13 @@ export const projectRouter = router({
 
       // Create booking (project)
       const [booking] = await db.insert(bookings).values({
-        customerId: ctx.user.id,
+        userId: ctx.user.id,
         serviceId: input.serviceId,
-        eventDate: new Date(input.eventDate),
-        eventType: input.eventType,
-        guestCount: input.guestCount,
+        startDate: new Date(input.eventDate).getTime(),
+        endDate: new Date(input.eventDate).getTime() + 86400000, // +1 day
+        totalPrice: service.pricePerDay || "0",
         status: "pending",
-        totalAmount: service.basePrice || 0,
         notes: input.notes,
-        createdAt: new Date(),
       }).$returningId();
 
       return { success: true, projectId: booking.id };
@@ -337,7 +335,7 @@ export const projectRouter = router({
         throw new TRPCError({ code: "NOT_FOUND", message: "المشروع غير موجود" });
       }
 
-      if (booking.customerId !== ctx.user.id && ctx.user.role !== "admin") {
+      if (booking.userId !== ctx.user.id && ctx.user.role !== "admin") {
         throw new TRPCError({ code: "FORBIDDEN", message: "غير مصرح لك بتعديل هذا المشروع" });
       }
 
@@ -368,7 +366,7 @@ export const projectRouter = router({
         throw new TRPCError({ code: "NOT_FOUND", message: "المشروع غير موجود" });
       }
 
-      if (booking.customerId !== ctx.user.id && ctx.user.role !== "admin") {
+      if (booking.userId !== ctx.user.id && ctx.user.role !== "admin") {
         throw new TRPCError({ code: "FORBIDDEN", message: "غير مصرح لك بحذف هذا المشروع" });
       }
 

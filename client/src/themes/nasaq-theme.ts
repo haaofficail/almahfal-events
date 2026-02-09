@@ -1,8 +1,8 @@
 /**
  * Nasaq Theme - ثيم نسق
  * لمقدمي الخدمات (Vendors/Suppliers)
- * اللون الأساسي: بنفسجي var(--color-accent)
- * المرجع: https://getnasaq.com/nasaq?locale=ar
+ * اللون الأساسي: أزرق #5B9BD5
+ * المرجع: https://getnasaq.com
  */
 
 import { ThemeConfig } from './types';
@@ -13,20 +13,20 @@ export const nasaqTheme: ThemeConfig = {
   nameAr: 'نسق',
   
   colors: {
-    // Primary - بنفسجي نسق (gradient من وردي إلى بنفسجي)
-    primary: "var(--souq-primary-light)", // violet-500
+    // Primary - أزرق نسق #5B9BD5
+    primary: "var(--nasaq-primary)", // #5B9BD5
     primaryForeground: "var(--white)",
     
-    // Secondary - وردي فاتح
-    secondary: '#F3E8FF', // violet-100
+    // Secondary - أزرق فاتح
+    secondary: "var(--nasaq-primary-lighter)",
     secondaryForeground: 'var(--color-bg-dark)',
     
-    // Accent - بنفسجي فاتح
-    accent: "var(--souq-accent)", // violet-400
+    // Accent - أزرق متوسط
+    accent: "var(--nasaq-accent)",
     accentForeground: "var(--white)",
     
     // Background
-    background: "var(--white)",
+    background: "var(--nasaq-bg)",
     foreground: 'var(--color-bg-dark)',
     
     // Card
@@ -40,22 +40,22 @@ export const nasaqTheme: ThemeConfig = {
     // Border & Input
     border: "var(--gray-200)",
     input: "var(--gray-200)",
-    ring: "var(--souq-primary-light)",
+    ring: "var(--nasaq-primary)",
     
     // Destructive
     destructive: "var(--red-500)",
     destructiveForeground: "var(--white)",
     
-    // Brand Colors - بنفسجي أنيق مريح للعين
-    brand: "var(--souq-primary-light)", // violet-500
-    brandLight: '#C4B5FD', // violet-300
-    brandDark: "var(--souq-primary-dark)", // violet-700
+    // Brand Colors - أزرق نسق #5B9BD5
+    brand: "var(--nasaq-primary)",
+    brandLight: "var(--nasaq-primary-light)",
+    brandDark: "var(--nasaq-primary-dark)",
   },
   
   logo: 'https://cdn.manus.space/kBCvBLwrmgRxGkYCpoLDrE/nasaq-logo-official-8e4e9c1e.png',
   logoWhite: 'https://cdn.manus.space/kBCvBLwrmgRxGkYCpoLDrE/nasaq-logo-official-8e4e9c1e.png',
   
-  // Gradient مريح للعين - بنفسجي أنيق
-  gradient: 'linear-gradient(135deg, var(--souq-accent-light) 0%, var(--color-accent) 50%, #6D28D9 100%)',
+  // Gradient أزرق نسق
+  gradient: 'linear-gradient(135deg, var(--nasaq-primary-light) 0%, var(--nasaq-primary) 50%, var(--nasaq-primary-dark) 100%)',
   radius: '0.75rem',
 };

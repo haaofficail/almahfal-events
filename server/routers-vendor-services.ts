@@ -95,7 +95,7 @@ export const vendorServicesRouter = router({
           deposit: services.deposit,
           isAvailable: services.isAvailable,
           rating: services.rating,
-          reviewCount: services.reviewCount,
+          reviewCount: services.totalReviews,
           city: services.city,
           location: services.location,
           features: services.features,
