@@ -206,6 +206,7 @@ import VendorsInfo from "./pages/VendorsInfo";
 
 // الصفحة الخارجية للمورد
 import VendorPublicPage from "./pages/public/VendorPage";
+import ComingSoonPage from "./components/institutional/ComingSoonPage";
 // Removed old AppShell imports - using AutoAppShell instead
 
 function Router() {
@@ -283,6 +284,18 @@ function Router() {
       <Route path="/admin/theme" component={() => <AdminLayout><AdminThemeSettings /></AdminLayout>} />
       <Route path="/admin/documents" component={() => <AdminLayout><AdminDocuments /></AdminLayout>} />
       <Route path="/admin/dashboard" component={() => <AdminLayout><SystemStats /></AdminLayout>} />
+      {/* Admin ComingSoon Routes — أقسام الأدمن غير المكتملة */}
+      <Route path="/admin/facilities" component={() => <AdminLayout><ComingSoonPage /></AdminLayout>} />
+      <Route path="/admin/services" component={() => <AdminLayout><ComingSoonPage /></AdminLayout>} />
+      <Route path="/admin/bookings" component={() => <AdminLayout><ComingSoonPage /></AdminLayout>} />
+      <Route path="/admin/providers" component={() => <AdminLayout><ComingSoonPage /></AdminLayout>} />
+      <Route path="/admin/reviews" component={() => <AdminLayout><ComingSoonPage /></AdminLayout>} />
+      <Route path="/admin/subscriptions" component={() => <AdminLayout><ComingSoonPage /></AdminLayout>} />
+      <Route path="/admin/withdrawals" component={() => <AdminLayout><ComingSoonPage /></AdminLayout>} />
+      <Route path="/admin/loyalty" component={() => <AdminLayout><ComingSoonPage /></AdminLayout>} />
+      <Route path="/admin/referrals" component={() => <AdminLayout><ComingSoonPage /></AdminLayout>} />
+      <Route path="/admin/notifications" component={() => <AdminLayout><ComingSoonPage /></AdminLayout>} />
+      <Route path="/admin/activity-log" component={() => <AdminLayout><ComingSoonPage /></AdminLayout>} />
       <Route path="/admin" component={() => <AdminLayout><SystemStats /></AdminLayout>} />
       <Route path="/subscriptions" component={Subscriptions} />
 

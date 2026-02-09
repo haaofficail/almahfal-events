@@ -1,0 +1,2036 @@
+
+═══ 1. ROUTES INVENTORY ═══
+Total Routes: 187
+  public: 7 routes
+    /
+    /notifications/settings
+    /settings
+    /auth/magic-login
+    /auth/magic
+    /auth/complete-profile
+    /auth/otp
+  vendor: 57 routes
+    /vendor
+    /vendors
+    /vendors-info
+    /vendor/customers
+    /vendor/add
+    /vendor/add/service
+    /vendor/add/subscription
+    /vendor/add/product
+    /vendor/add/gift-card
+    /vendor/add/package
+    /vendor/bookings
+    /vendor/more
+    /vendor/offers
+    /vendor/invoices
+    /vendor/reports
+    /vendor/subscription
+    /vendor/activity-log
+    /vendor/settings
+    /vendor/alerts
+    /vendor/daily
+    /vendor/projects
+    /vendor/finance
+    /vendor/calendar-sync
+    /vendor/profile
+    /vendor/microsite
+    /vendor/external-bookings
+    /vendor/deposit-settings
+    /vendor/reviews
+    /vendor/wallet
+    /vendor/services
+    /vendor/providers
+    /vendor/messages
+    /vendor/facilities/create
+    /vendor/settings/facility
+    /vendor/settings/bank
+    /vendor/settings/notifications
+    /vendor/settings/commissions
+    /vendor/settings/payment-methods
+    /vendor/settings/working-hours
+    /vendor/settings/booking
+    /vendor/settings/security
+    /vendor/help
+    /vendor/addons
+    /vendor/custom-fields
+    /vendor/flowers
+    /vendor/flowers/inventory
+    /vendor/flowers/bouquets
+    /vendor/flowers/vases
+    /vendor/flowers/gifts
+    /vendor/flowers/delivery
+    /vendor/flowers/seasonal
+    /vendor/flowers/daily-offer
+    /vendor/flowers/schedule
+    /vendor/flowers/gift-cards
+    /vendor/login
+    /vendor/register
+    /vendor/dashboard
+  admin: 10 routes
+    /admin/login
+    /admin/stats
+    /admin/users
+    /admin/categories
+    /admin/coupons
+    /admin/reports
+    /admin/theme
+    /admin/documents
+    /admin/dashboard
+    /admin
+  souq: 23 routes
+    /souq
+    /souq/auth/login
+    /souq/offers
+    /souq/offer/:id
+    /souq/marketplace
+    /souq/stores
+    /souq/store/:id
+    /souq/directory
+    /souq/services/:id
+    /souq/service/:id
+    /souq/services
+    /souq/flower-shop/:id
+    /souq/facilities/compare
+    /souq/facilities/:id
+    /souq/facilities/dashboard
+    /souq/facilities/:id/employees
+    /souq/facilities/:id/roles
+    /souq/facilities/:id/services
+    /souq/facilities/:id/availability
+    /souq/facilities/:id/bookings
+    /souq/facilities/:id/invoices
+    /souq/facilities/:id/messages
+    /souq/facilities/:id/pricing
+  mahfal: 32 routes
+    /mahfal/dashboard
+    /mahfal
+    /mahfal/auth/login
+    /mahfal/favorites
+    /mahfal/calendar
+    /mahfal/messages
+    /mahfal/bookings
+    /mahfal/projects
+    /mahfal/notifications
+    /mahfal/notification-center
+    /mahfal/subscription
+    /mahfal/plan
+    /mahfal/plan/templates
+    /mahfal/plan/custom
+    /mahfal/plan/details
+    /mahfal/plan/drafts
+    /mahfal/plan/:templateId
+    /mahfal/events
+    /mahfal/events/new
+    /mahfal/events/:eventId/website
+    /mahfal/events/:eventId/guests
+    /mahfal/events/:eventId/budget
+    /mahfal/events/:eventId/timeline
+    /mahfal/events/:eventId/vendors
+    /mahfal/events/:eventId/tasks
+    /mahfal/events/:eventId/members
+    /mahfal/events/:eventId/rsvp
+    /mahfal/my-tasks
+    /mahfal/events/:id
+    /mahfal
+    /mahfal/invitations
+    /mahfal/features
+  nasaq: 17 routes
+    /nasaq/join
+    /nasaq
+    /nasaq/auth/login
+    /nasaq/offers
+    /nasaq/login
+    /nasaq/login
+    /nasaq/register
+    /nasaq/dashboard
+    /nasaq/services
+    /nasaq/bookings
+    /nasaq/bookings/:id
+    /nasaq/services/new
+    /nasaq/services/:id/edit
+    /nasaq/calendar
+    /nasaq/legal-documents
+    /nasaq/inquiries
+    /nasaq/bulk-upload
+  other: 41 routes
+    /portal
+    /home
+    /my-events
+    /my-bookings
+    /my-projects
+    /my-subscription
+    /client
+    /dashboard
+    /join
+    /partner
+    /marketplace/services
+    /marketplace/:rest*
+    /marketplace
+    /market
+    /offers
+    /b/:slug
+    /invoice/:id
+    /subscription-status
+    /client/login
+    /subscriptions
+    /offer/:id
+    /marketplace-info
+    /planning-info
+    /facility/:id
+    /facility
+    /about
+    /terms
+    /links
+    /booking-review/:id
+    /customer/profile
+    /loyalty
+    /referrals
+    /booking-details/:id
+    /privacy
+    /faq
+    /events/new
+    /events/:id
+    /business
+    /task/:id
+    /e/:slug
+    /register
+
+═══ 2. PAGES INVENTORY ═══
+  admin/ (19 pages)
+    admin/ActivityLog.tsx (58 lines)
+    admin/AdminDocuments.tsx (491 lines)
+    admin/AdminLogin.tsx (228 lines)
+    admin/AdminThemeSettings.tsx (452 lines)
+    admin/AdminUsersRBAC.tsx (502 lines)
+    admin/Bookings.tsx (467 lines)
+    admin/Categories.tsx (334 lines)
+    admin/Coupons.tsx (260 lines)
+    admin/Facilities.tsx (58 lines)
+    admin/Loyalty.tsx (58 lines)
+    admin/Notifications.tsx (58 lines)
+    admin/Providers.tsx (406 lines)
+    admin/ReferralsAdmin.tsx (173 lines)
+    admin/Reports.tsx (392 lines)
+    admin/Reviews.tsx (58 lines)
+    admin/Services.tsx (420 lines)
+    admin/Subscriptions.tsx (58 lines)
+    admin/SystemStats.tsx (79 lines)
+    admin/Withdrawals.tsx (58 lines)
+  auth/ (7 pages)
+    auth/ClientLogin.tsx (98 lines)
+    auth/CompleteProfile.tsx (201 lines)
+    auth/MagicLinkLogin.tsx (207 lines)
+    auth/MagicLinkVerify.tsx (170 lines)
+    auth/MahfalLogin.tsx (314 lines)
+    auth/MahfalRegister.tsx (286 lines)
+    auth/VendorLogin.tsx (98 lines)
+  business/ (1 pages)
+    business/BusinessDashboard.tsx (556 lines)
+  client/ (3 pages)
+    client/ClientPortal.tsx (399 lines)
+    client/MyPayments.tsx (240 lines)
+    client/PaymentAgreementDetails.tsx (379 lines)
+  customer/ (1 pages)
+    customer/CustomerProfile.tsx (904 lines)
+  mahfal/ (1 pages)
+    mahfal/MahfalLogin.tsx (202 lines)
+  marketplace/ (5 pages)
+    marketplace/CompareFacilities.tsx (434 lines)
+    marketplace/FlowerShopPage.tsx (518 lines)
+    marketplace/MarketplaceHome.tsx (346 lines)
+    marketplace/MarketplaceServices.tsx (240 lines)
+    marketplace/ServiceDetails.tsx (208 lines)
+  nasaq/ (9 pages)
+    nasaq/NasaqBookingDetails.tsx (167 lines)
+    nasaq/NasaqBookings.tsx (299 lines)
+    nasaq/NasaqCalendar.tsx (163 lines)
+    nasaq/NasaqInquiries.tsx (355 lines)
+    nasaq/NasaqLegalDocuments.tsx (421 lines)
+    nasaq/NasaqLogin.tsx (330 lines)
+    nasaq/NasaqPaymentSettings.tsx (250 lines)
+    nasaq/NasaqServiceForm.tsx (575 lines)
+    nasaq/NasaqServices.tsx (270 lines)
+  portal/ (1 pages)
+    portal/PortalSelector.tsx (774 lines)
+  public/ (1 pages)
+    public/VendorPage.tsx (972 lines)
+  root/ (70 pages)
+    AboutUs.tsx (290 lines)
+    AdminNotifications.tsx (455 lines)
+    AdminWithdrawals.tsx (307 lines)
+    BookingDetails.tsx (238 lines)
+    BookingReview.tsx (627 lines)
+    BudgetDrafts.tsx (344 lines)
+    BulkUpload.tsx (456 lines)
+    Calendar.tsx (398 lines)
+    ClientDashboard.tsx (380 lines)
+    CreateEvent.tsx (336 lines)
+    Directory.tsx (313 lines)
+    EventBudget.tsx (222 lines)
+    EventDetail.tsx (944 lines)
+    EventGuests.tsx (354 lines)
+    EventMembers.tsx (425 lines)
+    EventRsvp.tsx (335 lines)
+    EventTasks.tsx (479 lines)
+    EventTimeline.tsx (202 lines)
+    EventVendors.tsx (233 lines)
+    EventWebsite.tsx (481 lines)
+    FacilityDetails.tsx (566 lines)
+    FacilityNew.tsx (230 lines)
+    FacilityProfile.tsx (530 lines)
+    FacilityRedirect.tsx (26 lines)
+    FAQ.tsx (244 lines)
+    Favorites.tsx (203 lines)
+    Features.tsx (197 lines)
+    Home.tsx (743 lines)
+    ImportantLinks.tsx (234 lines)
+    Invitations.tsx (392 lines)
+    InvoiceView.tsx (336 lines)
+    Loyalty.tsx (344 lines)
+    MahfalLanding.tsx (489 lines)
+    MainLanding.tsx (882 lines)
+    ManageOffers.tsx (628 lines)
+    MarketplaceInfo.tsx (302 lines)
+    MarketplaceOffers.tsx (359 lines)
+    MarketplaceStoreProfile.tsx (459 lines)
+    MarketplaceStores.tsx (475 lines)
+    Messages.tsx (373 lines)
+    MyAssignedTasks.tsx (408 lines)
+    MyBookings.tsx (359 lines)
+    MyProjects.tsx (266 lines)
+    MySubscription.tsx (464 lines)
+    NasaqLanding.tsx (1490 lines)
+    NotFound.tsx (146 lines)
+    NotificationCenter.tsx (370 lines)
+    Notifications.tsx (214 lines)
+    NotificationSettings.tsx (315 lines)
+    OfferDetail.tsx (372 lines)
+    OfferDetails.tsx (437 lines)
+    OtpLogin.tsx (378 lines)
+    PlanChoice.tsx (105 lines)
+    PlanCustom.tsx (337 lines)
+    PlanEvent.tsx (662 lines)
+    PlanningInfo.tsx (314 lines)
+    PlanTemplateDetails.tsx (2277 lines)
+    PlanTemplates.tsx (368 lines)
+    PrivacyPolicy.tsx (161 lines)
+    PublicEventPage.tsx (364 lines)
+    Referrals.tsx (245 lines)
+    Register.tsx (269 lines)
+    Settings.tsx (355 lines)
+    SouqLanding.tsx (655 lines)
+    Subscriptions.tsx (413 lines)
+    SubscriptionStatus.tsx (262 lines)
+    TaskDetail.tsx (713 lines)
+    TermsAndConditions.tsx (299 lines)
+    VendorFinance.tsx (415 lines)
+    VendorsInfo.tsx (416 lines)
+  souq/ (1 pages)
+    souq/SouqLogin.tsx (335 lines)
+  vendor/ (55 pages)
+    vendor/CalendarSync.tsx (438 lines)
+    vendor/CreateFacility.tsx (442 lines)
+    vendor/DepositSettings.tsx (424 lines)
+    vendor/ExternalBookings.tsx (513 lines)
+    vendor/MicrositeSettings.tsx (593 lines)
+    vendor/settings/BankSettings.tsx (337 lines)
+    vendor/settings/BookingSettings.tsx (103 lines)
+    vendor/settings/CommissionsSettings.tsx (115 lines)
+    vendor/settings/FacilitySettings.tsx (473 lines)
+    vendor/settings/HelpCenter.tsx (242 lines)
+    vendor/settings/NotificationSettings.tsx (180 lines)
+    vendor/settings/PaymentMethodsSettings.tsx (190 lines)
+    vendor/settings/SecuritySettings.tsx (91 lines)
+    vendor/settings/WorkingHoursSettings.tsx (167 lines)
+    vendor/VendorActivityLog.tsx (186 lines)
+    vendor/VendorAddGiftCard.tsx (377 lines)
+    vendor/VendorAddMenu.tsx (208 lines)
+    vendor/VendorAddons.tsx (580 lines)
+    vendor/VendorAddPackage.tsx (443 lines)
+    vendor/VendorAddProduct.tsx (460 lines)
+    vendor/VendorAddService.tsx (1168 lines)
+    vendor/VendorAddSubscription.tsx (378 lines)
+    vendor/VendorAlerts.tsx (375 lines)
+    vendor/VendorBookingsEnterprise.tsx (422 lines)
+    vendor/VendorCustomersEnterprise.tsx (122 lines)
+    vendor/VendorCustomFields.tsx (761 lines)
+    vendor/VendorDailyOps.tsx (113 lines)
+    vendor/VendorDashboardEnterprise.tsx (214 lines)
+    vendor/VendorDashboardNasaq.tsx (518 lines)
+    vendor/VendorFlowerBouquets.tsx (338 lines)
+    vendor/VendorFlowerDailyOffer.tsx (253 lines)
+    vendor/VendorFlowerDashboard.tsx (253 lines)
+    vendor/VendorFlowerDelivery.tsx (221 lines)
+    vendor/VendorFlowerGiftCards.tsx (228 lines)
+    vendor/VendorFlowerGifts.tsx (228 lines)
+    vendor/VendorFlowerInventory.tsx (439 lines)
+    vendor/VendorFlowerSchedule.tsx (147 lines)
+    vendor/VendorFlowerSeasonal.tsx (230 lines)
+    vendor/VendorFlowerVases.tsx (255 lines)
+    vendor/VendorInvoices.tsx (140 lines)
+    vendor/VendorLogin.tsx (333 lines)
+    vendor/VendorMessages.tsx (375 lines)
+    vendor/VendorMore.tsx (279 lines)
+    vendor/VendorOffers.tsx (640 lines)
+    vendor/VendorOffersNew.tsx (471 lines)
+    vendor/VendorProfile.tsx (1375 lines)
+    vendor/VendorProjects.tsx (122 lines)
+    vendor/VendorProviders.tsx (590 lines)
+    vendor/VendorRegister.tsx (238 lines)
+    vendor/VendorReports.tsx (152 lines)
+    vendor/VendorReviews.tsx (265 lines)
+    vendor/VendorServices.tsx (327 lines)
+    vendor/VendorSettingsEnterprise.tsx (180 lines)
+    vendor/VendorSubscription.tsx (147 lines)
+    vendor/VendorWallet.tsx (385 lines)
+Total Pages: 174
+
+═══ 3. COMPONENTS INVENTORY ═══
+  admin/ (3 components)
+    admin/CouponStatsDialog.tsx (180 lines)
+    admin/CreateCouponDialog.tsx (288 lines)
+    admin/EditCouponDialog.tsx (299 lines)
+  guards/ (2 components)
+    guards/RouteGuard.tsx (204 lines)
+    guards/withGuard.tsx (55 lines)
+  institutional/ (1 components)
+    institutional/InstitutionalPage.tsx (362 lines)
+  nasaq/ (7 components)
+    nasaq/ActionBar.tsx (49 lines)
+    nasaq/AdvancedFilters.tsx (177 lines)
+    nasaq/DataTable.tsx (127 lines)
+    nasaq/KPICard.tsx (103 lines)
+    nasaq/NasaqCard.tsx (380 lines)
+    nasaq/NasaqLayout.tsx (203 lines)
+    nasaq/PageHeader.tsx (30 lines)
+  responsive/ (3 components)
+    responsive/ResponsiveCard.tsx (113 lines)
+    responsive/ResponsiveGrid.tsx (81 lines)
+    responsive/ResponsiveImage.tsx (84 lines)
+  root/ (55 components)
+    AdvancedFilters.tsx (439 lines)
+    AIChatBox.tsx (336 lines)
+    AutoAppShell.tsx (113 lines)
+    BookingDialog.tsx (295 lines)
+    BudgetComparison.tsx (366 lines)
+    CancelBookingDialog.tsx (161 lines)
+    ContactVendorButton.tsx (256 lines)
+    CountdownTimer.tsx (161 lines)
+    DashboardLayout.tsx (344 lines)
+    DashboardLayoutSkeleton.tsx (47 lines)
+    ErrorBoundary.tsx (63 lines)
+    FacilityBadges.tsx (66 lines)
+    ImageLightbox.tsx (133 lines)
+    LazyImage.tsx (200 lines)
+    LiveChat.tsx (346 lines)
+    LoadingFallback.tsx (14 lines)
+    LoadingScreen.tsx (191 lines)
+    MahfalFooter.tsx (133 lines)
+    MahfalHeader.tsx (366 lines)
+    MahfalLoadingScreen.tsx (71 lines)
+    ManusDialog.tsx (90 lines)
+    Map.tsx (156 lines)
+    ModifyBookingDialog.tsx (200 lines)
+    NasaqFooter.tsx (130 lines)
+    NasaqHeader.tsx (141 lines)
+    NasaqLoadingScreen.tsx (71 lines)
+    NasaqSupportBanner.tsx (110 lines)
+    NotificationBell.tsx (145 lines)
+    NotificationDropdown.tsx (196 lines)
+    NotificationPrompt.tsx (112 lines)
+    Onboarding.tsx (256 lines)
+    PaymentMethodIcons.tsx (92 lines)
+    PaymentMethodsIcons.tsx (162 lines)
+    PortalFooter.tsx (139 lines)
+    PortalHeader.tsx (259 lines)
+    ReviewSection.tsx (396 lines)
+    SEOHead.tsx (251 lines)
+    ServiceComparison.tsx (362 lines)
+    SimilarServices.tsx (90 lines)
+    SmartBookingWidget.tsx (365 lines)
+    SmartBudgetPanel.tsx (387 lines)
+    SmartTips.tsx (408 lines)
+    SouqFooter.tsx (133 lines)
+    SouqHeader.tsx (135 lines)
+    SouqLoadingScreen.tsx (71 lines)
+    TaskCard.tsx (270 lines)
+    TaskListUnified.tsx (333 lines)
+    TaskOffersSheet.tsx (255 lines)
+    TaskSuggestions.tsx (82 lines)
+    TimeRemaining.tsx (320 lines)
+    ToastNotification.tsx (142 lines)
+    UnifiedFooter.tsx (181 lines)
+    UrgencyElements.tsx (376 lines)
+    VendorQRCode.tsx (184 lines)
+    VerifiedBadge.tsx (89 lines)
+  ui/ (54 components)
+    ui/accordion.tsx (65 lines)
+    ui/alert-dialog.tsx (156 lines)
+    ui/alert.tsx (67 lines)
+    ui/arabic-number-input.tsx (132 lines)
+    ui/aspect-ratio.tsx (10 lines)
+    ui/avatar.tsx (52 lines)
+    ui/badge.tsx (47 lines)
+    ui/breadcrumb.tsx (110 lines)
+    ui/button-group.tsx (84 lines)
+    ui/button.tsx (61 lines)
+    ui/calendar.tsx (212 lines)
+    ui/card.tsx (93 lines)
+    ui/carousel.tsx (240 lines)
+    ui/chart.tsx (356 lines)
+    ui/checkbox.tsx (31 lines)
+    ui/collapsible.tsx (32 lines)
+    ui/command.tsx (185 lines)
+    ui/context-menu.tsx (251 lines)
+    ui/dialog.tsx (210 lines)
+    ui/drawer.tsx (134 lines)
+    ui/dropdown-menu.tsx (256 lines)
+    ui/empty.tsx (105 lines)
+    ui/field.tsx (243 lines)
+    ui/form.tsx (169 lines)
+    ui/hover-card.tsx (43 lines)
+    ui/input-group.tsx (169 lines)
+    ui/input-otp.tsx (76 lines)
+    ui/input.tsx (71 lines)
+    ui/item.tsx (194 lines)
+    ui/kbd.tsx (29 lines)
+    ui/label.tsx (23 lines)
+    ui/menubar.tsx (275 lines)
+    ui/navigation-menu.tsx (169 lines)
+    ui/pagination.tsx (128 lines)
+    ui/popover.tsx (47 lines)
+    ui/progress.tsx (30 lines)
+    ui/radio-group.tsx (44 lines)
+    ui/resizable.tsx (55 lines)
+    ui/scroll-area.tsx (57 lines)
+    ui/select.tsx (186 lines)
+    ui/separator.tsx (27 lines)
+    ui/sheet.tsx (140 lines)
+    ui/sidebar.tsx (735 lines)
+    ui/skeleton.tsx (14 lines)
+    ui/slider.tsx (62 lines)
+    ui/sonner.tsx (24 lines)
+    ui/spinner.tsx (17 lines)
+    ui/switch.tsx (30 lines)
+    ui/table.tsx (115 lines)
+    ui/tabs.tsx (65 lines)
+    ui/textarea.tsx (68 lines)
+    ui/toggle-group.tsx (74 lines)
+    ui/toggle.tsx (46 lines)
+    ui/tooltip.tsx (60 lines)
+  vendor/ (1 components)
+    vendor/MarketplaceStatusCard.tsx (96 lines)
+Total Components: 126
+
+═══ 4. MODALS / DIALOGS ═══
+  pages/EventDetail.tsx: 4x [Dialog]
+  pages/PlanEvent.tsx: 3x [Dialog]
+  pages/PlanTemplateDetails.tsx: 3x [Dialog]
+  pages/vendor/VendorOffers.tsx: 3x [Dialog]
+  pages/vendor/VendorProviders.tsx: 3x [Dialog]
+  components/admin/CouponStatsDialog.tsx: 2x [Dialog]
+  components/admin/EditCouponDialog.tsx: 2x [Dialog]
+  pages/BudgetDrafts.tsx: 2x [AlertDialog]
+  pages/EventMembers.tsx: 2x [Dialog]
+  pages/EventTasks.tsx: 2x [Dialog]
+  pages/TaskDetail.tsx: 2x [Dialog]
+  pages/VendorFinance.tsx: 2x [Dialog]
+  pages/admin/AdminDocuments.tsx: 2x [Dialog]
+  pages/admin/AdminUsersRBAC.tsx: 2x [Dialog]
+  pages/admin/Categories.tsx: 2x [Dialog]
+  pages/vendor/VendorWallet.tsx: 2x [Dialog]
+  components/AdvancedFilters.tsx: 1x [Sheet]
+  components/BookingDialog.tsx: 1x [Dialog]
+  components/CancelBookingDialog.tsx: 1x [Dialog]
+  components/ContactVendorButton.tsx: 1x [Dialog]
+  components/ManusDialog.tsx: 1x [Dialog]
+  components/ModifyBookingDialog.tsx: 1x [Dialog]
+  components/ServiceComparison.tsx: 1x [Dialog]
+  components/TaskOffersSheet.tsx: 1x [Sheet]
+  components/admin/CreateCouponDialog.tsx: 1x [Dialog]
+  components/ui/command.tsx: 1x [Dialog]
+  components/ui/sidebar.tsx: 1x [Sheet]
+  pages/AdminWithdrawals.tsx: 1x [Dialog]
+  pages/Calendar.tsx: 1x [Dialog]
+  pages/ClientDashboard.tsx: 1x [Dialog]
+  pages/EventGuests.tsx: 1x [Dialog]
+  pages/EventTimeline.tsx: 1x [Dialog]
+  pages/Invitations.tsx: 1x [Dialog]
+  pages/ManageOffers.tsx: 1x [Dialog]
+  pages/MyAssignedTasks.tsx: 1x [Dialog]
+  pages/Subscriptions.tsx: 1x [Dialog]
+  pages/admin/Bookings.tsx: 1x [Dialog]
+  pages/admin/Providers.tsx: 1x [Dialog]
+  pages/admin/Services.tsx: 1x [Dialog]
+  pages/marketplace/MarketplaceHome.tsx: 1x [Sheet]
+  pages/public/VendorPage.tsx: 1x [Dialog]
+  pages/vendor/CalendarSync.tsx: 1x [Dialog]
+  pages/vendor/ExternalBookings.tsx: 1x [Dialog]
+  pages/vendor/VendorAddons.tsx: 1x [Dialog]
+  pages/vendor/VendorBookingsEnterprise.tsx: 1x [Dialog]
+  pages/vendor/VendorCustomFields.tsx: 1x [Dialog]
+  pages/vendor/VendorOffersNew.tsx: 1x [Dialog]
+  pages/vendor/VendorReviews.tsx: 1x [Dialog]
+  pages/vendor/VendorServices.tsx: 1x [Dialog]
+Total files with modals: 49, Total modal instances: 71
+
+═══ 5. API ENDPOINTS ═══
+  routers-addons.ts (5 procedures)
+    getByService [publicProcedure]
+    getByBooking [protectedProcedure]
+    calculateTotal [publicProcedure]
+    validateQuantity [publicProcedure]
+    getPricingBreakdown [publicProcedure]
+  routers-admin-activity.ts (17 procedures)
+    getAdminActivityLog [adminProcedure]
+    getActivityById [adminProcedure]
+    getActivityTypes [adminProcedure]
+    getActivityStats [adminProcedure]
+    getLoginHistory [adminProcedure]
+    getFailedLogins [adminProcedure]
+    listRoles [adminProcedure]
+    createRole [adminProcedure]
+    updateRole [adminProcedure]
+    listPermissions [adminProcedure]
+    listAdmins [adminProcedure]
+    promoteToAdmin [adminProcedure]
+    demoteAdmin [adminProcedure]
+    blockIp [adminProcedure]
+    unblockIp [adminProcedure]
+    listBlockedIps [adminProcedure]
+    getSecurityStats [adminProcedure]
+  routers-admin-documents.ts (8 procedures)
+    getPendingDocuments [adminProcedure]
+    getDocumentDetails [adminProcedure]
+    approveDocument [adminProcedure]
+    rejectDocument [adminProcedure]
+    getPendingFacilities [adminProcedure]
+    approveFacility [adminProcedure]
+    rejectFacility [adminProcedure]
+    getDocumentsStats [adminProcedure]
+  routers-admin-finance.ts (11 procedures)
+    getDashboard [adminProcedure]
+    listWithdrawals [adminProcedure]
+    getWithdrawalById [adminProcedure]
+    approveWithdrawal [adminProcedure]
+    rejectWithdrawal [adminProcedure]
+    processWithdrawal [adminProcedure]
+    listPayments [adminProcedure]
+    refundPayment [adminProcedure]
+    updateGlobalCommission [adminProcedure]
+    listVendorBalances [adminProcedure]
+    adjustVendorBalance [adminProcedure]
+  routers-admin-notifications.ts (13 procedures)
+    listTemplates [adminProcedure]
+    createTemplate [adminProcedure]
+    updateTemplate [adminProcedure]
+    deleteTemplate [adminProcedure]
+    sendBulkNotification [adminProcedure]
+    listBulkNotifications [adminProcedure]
+    cancelScheduledNotification [adminProcedure]
+    sendToUser [adminProcedure]
+    getUserNotifications [adminProcedure]
+    sendInternalMessage [adminProcedure]
+    getInternalMessages [adminProcedure]
+    markMessageAsRead [adminProcedure]
+    getStats [adminProcedure]
+  routers-admin-permissions.ts (11 procedures)
+    getAllPlans [adminProcedure]
+    getPlan [adminProcedure]
+    createPlan [adminProcedure]
+    updatePlan [adminProcedure]
+    deletePlan [adminProcedure]
+    createVendor [adminProcedure]
+    getVendorPermissions [adminProcedure]
+    updateVendorPermissions [adminProcedure]
+    resetVendorPermissions [adminProcedure]
+    createUser [adminProcedure]
+    getSubscriptionStats [adminProcedure]
+  routers-admin-reports.ts (9 procedures)
+    getDashboardStats [adminProcedure]
+    getRevenueReport [adminProcedure]
+    getBookingsReport [adminProcedure]
+    getUsersReport [adminProcedure]
+    getReviewsReport [adminProcedure]
+    getSubscriptionsReport [adminProcedure]
+    getGeographicReport [adminProcedure]
+    exportReport [adminProcedure]
+    comparePeriods [adminProcedure]
+  routers-admin-reviews.ts (20 procedures)
+    listReviews [adminProcedure]
+    getReviewById [adminProcedure]
+    approveReview [adminProcedure]
+    rejectReview [adminProcedure]
+    deleteReview [adminProcedure]
+    flagReview [adminProcedure]
+    getStats [adminProcedure]
+    listComplaints [adminProcedure]
+    getComplaintById [adminProcedure]
+    updateComplaintStatus [adminProcedure]
+    assignComplaint [adminProcedure]
+    respondToComplaint [adminProcedure]
+    updateComplaintPriority [adminProcedure]
+    getComplaintStats [adminProcedure]
+    listDisputes [adminProcedure]
+    getDisputeById [adminProcedure]
+    resolveDispute [adminProcedure]
+    escalateDispute [adminProcedure]
+    addDisputeMessage [adminProcedure]
+    getDisputeStats [adminProcedure]
+  routers-admin-settings.ts (15 procedures)
+    getAll [adminProcedure]
+    get [adminProcedure]
+    update [adminProcedure]
+    updateBatch [adminProcedure]
+    getPlatformSettings [adminProcedure]
+    updatePlatformSettings [adminProcedure]
+    getBookingSettings [adminProcedure]
+    updateBookingSettings [adminProcedure]
+    getNotificationSettings [adminProcedure]
+    updateNotificationSettings [adminProcedure]
+    toggleMaintenanceMode [adminProcedure]
+    getSeoSettings [adminProcedure]
+    updateSeoSettings [adminProcedure]
+    getSecuritySettings [adminProcedure]
+    updateSecuritySettings [adminProcedure]
+  routers-admin-subscriptions.ts (12 procedures)
+    listPlans [adminProcedure]
+    createPlan [adminProcedure]
+    updatePlan [adminProcedure]
+    deletePlan [adminProcedure]
+    listSubscriptions [adminProcedure]
+    getSubscriptionById [adminProcedure]
+    activateSubscription [adminProcedure]
+    cancelSubscription [adminProcedure]
+    extendSubscription [adminProcedure]
+    changePlan [adminProcedure]
+    getStats [adminProcedure]
+    getExpiringSoon [adminProcedure]
+  routers-admin-vendors.ts (15 procedures)
+    list [adminProcedure]
+    getById [adminProcedure]
+    toggleStatus [adminProcedure]
+    verify [adminProcedure]
+    suspend [adminProcedure]
+    updateCommission [adminProcedure]
+    getStats [adminProcedure]
+    getWarnings [adminProcedure]
+    acknowledgeWarning [adminProcedure]
+    getPendingApprovals [adminProcedure]
+    processApproval [adminProcedure]
+    export [adminProcedure]
+    getAllFacilitiesForReview [adminProcedure]
+    approveLegalDocuments [adminProcedure]
+    rejectLegalDocuments [adminProcedure]
+  routers-admin.ts (9 procedures)
+    listUsers [adminProcedure]
+    getUserById [adminProcedure]
+    createUser [adminProcedure]
+    updateUser [adminProcedure]
+    deleteUser [adminProcedure]
+    changeUserRole [adminProcedure]
+    getStats [adminProcedure]
+    getAllBookings [adminProcedure]
+    updateBookingStatus [adminProcedure]
+  routers-ai.ts (5 procedures)
+    getCustomerRecommendations [protectedProcedure]
+    generateSummary [protectedProcedure]
+    analyzeReview [protectedProcedure]
+    getEventTips [protectedProcedure]
+    suggestServices [protectedProcedure]
+  routers-auth-custom.ts (7 procedures)
+    sendRegisterOTP [publicProcedure]
+    verifyRegisterOTP [publicProcedure]
+    registerDirect [publicProcedure]
+    sendLoginOTP [publicProcedure]
+    verifyLoginOTP [publicProcedure]
+    loginWithPassword [publicProcedure]
+    loginWithEmailPassword [publicProcedure]
+  routers-auth-simple.ts (5 procedures)
+    register [publicProcedure]
+    login [publicProcedure]
+    changePassword [protectedProcedure]
+    forgotPassword [publicProcedure]
+    resetPassword [publicProcedure]
+  routers-availability.ts (6 procedures)
+    getRules [protectedProcedure]
+    checkAvailability [publicProcedure]
+    getAvailableSlots [publicProcedure]
+    getMonthCalendar [publicProcedure]
+    reserveSlot [protectedProcedure]
+    getStats [protectedProcedure]
+  routers-booking.ts (10 procedures)
+    checkAvailability [publicProcedure]
+    getBookedDates [publicProcedure]
+    create [protectedProcedure]
+    updateStatus [protectedProcedure]
+    getById [protectedProcedure]
+    myBookings [protectedProcedure]
+    getUpcoming [protectedProcedure]
+    getStats [protectedProcedure]
+    delete [protectedProcedure]
+    adminListAll [protectedProcedure]
+  routers-budget-drafts.ts (7 procedures)
+    create [protectedProcedure]
+    update [protectedProcedure]
+    getMyDrafts [protectedProcedure]
+    getById [protectedProcedure]
+    delete [protectedProcedure]
+    archive [protectedProcedure]
+    convertToEvent [protectedProcedure]
+  routers-bulk-upload.ts (3 procedures)
+    downloadServicesTemplate [protectedProcedure]
+    validateServicesUpload [protectedProcedure]
+    importServices [protectedProcedure]
+  routers-catalog.ts (8 procedures)
+    getMyItems [protectedProcedure]
+    getItem [publicProcedure]
+    create [protectedProcedure]
+    update [protectedProcedure]
+    delete [protectedProcedure]
+    toggleActive [protectedProcedure]
+    search [publicProcedure]
+    getStats [protectedProcedure]
+  routers-categories.ts (10 procedures)
+    getAll [publicProcedure]
+    getById [publicProcedure]
+    getBySlug [publicProcedure]
+    create [protectedProcedure]
+    update [protectedProcedure]
+    delete [protectedProcedure]
+    getServiceCategories [publicProcedure]
+    setServiceCategories [protectedProcedure]
+    getServicesByCategory [publicProcedure]
+    getStats [publicProcedure]
+  routers-coupons.ts (10 procedures)
+    getAll [protectedProcedure]
+    getById [protectedProcedure]
+    create [protectedProcedure]
+    update [protectedProcedure]
+    delete [protectedProcedure]
+    toggleStatus [protectedProcedure]
+    validate [protectedProcedure]
+    getUsageHistory [protectedProcedure]
+    getStats [protectedProcedure]
+    getAllStats [protectedProcedure]
+  routers-custom-fields.ts (7 procedures)
+    getByService [publicProcedure]
+    getByScope [publicProcedure]
+    getById [publicProcedure]
+    getBookingAnswers [protectedProcedure]
+    saveBookingAnswers [protectedProcedure]
+    calculateTotal [publicProcedure]
+    validateRequired [publicProcedure]
+  routers-customer.ts (5 procedures)
+    getProfile [adminProcedure]
+    getTimeline [adminProcedure]
+    getInsights [adminProcedure]
+    getMyProfile [protectedProcedure]
+    getMyTimeline [protectedProcedure]
+  routers-deposit.ts (10 procedures)
+    get [protectedProcedure]
+    update [protectedProcedure]
+    getByBooking [protectedProcedure]
+    create [protectedProcedure]
+    confirmPayment [protectedProcedure]
+    refund [protectedProcedure]
+    getPendingForVendor [protectedProcedure]
+    getOverdue [protectedProcedure]
+    calculate [publicProcedure]
+    getPaymentOptions [publicProcedure]
+  routers-events.ts (40 procedures)
+    getMyEvents [protectedProcedure]
+    getById [protectedProcedure]
+    create [protectedProcedure]
+    update [protectedProcedure]
+    delete [protectedProcedure]
+    updateStatus [protectedProcedure]
+    getUpcoming [protectedProcedure]
+    getStats [protectedProcedure]
+    search [protectedProcedure]
+    getEventTasks [protectedProcedure]
+    createEventTask [protectedProcedure]
+    updateEventTaskStatus [protectedProcedure]
+    deleteEventTask [protectedProcedure]
+    getEventTimeline [protectedProcedure]
+    createTimelineActivity [protectedProcedure]
+    getEventVendors [protectedProcedure]
+    removeEventVendor [protectedProcedure]
+    getEventGuests [protectedProcedure]
+    addGuest [protectedProcedure]
+    updateGuestStatus [protectedProcedure]
+    deleteGuest [protectedProcedure]
+    getEventWebsite [protectedProcedure]
+    saveEventWebsite [protectedProcedure]
+    getEventBudget [protectedProcedure]
+    duplicate [protectedProcedure]
+    getEventMembers [protectedProcedure]
+    addMember [protectedProcedure]
+    updateMemberRole [protectedProcedure]
+    removeMember [protectedProcedure]
+    assignTaskToMember [protectedProcedure]
+    unassignTask [protectedProcedure]
+    acceptAssignment [protectedProcedure]
+    declineAssignment [protectedProcedure]
+    updateAssignmentStatus [protectedProcedure]
+    getMyAssignedTasks [protectedProcedure]
+    getMyAssignedTasksCount [protectedProcedure]
+    getEventTasksWithAssignees [protectedProcedure]
+    getEventRsvps [protectedProcedure]
+    submitRsvp [publicProcedure]
+    getPublicEventPage [publicProcedure]
+  routers-facilities.ts (25 procedures)
+    create [protectedProcedure]
+    getMyFacilities [protectedProcedure]
+    getById [protectedProcedure]
+    update [protectedProcedure]
+    getAllPermissions [protectedProcedure]
+    createRole [protectedProcedure]
+    getRoles [protectedProcedure]
+    updateRole [protectedProcedure]
+    deleteRole [protectedProcedure]
+    addEmployee [protectedProcedure]
+    getEmployees [protectedProcedure]
+    updateEmployee [protectedProcedure]
+    removeEmployee [protectedProcedure]
+    getServices [protectedProcedure]
+    addService [protectedProcedure]
+    removeService [protectedProcedure]
+    updateServiceStatus [protectedProcedure]
+    getAvailability [protectedProcedure]
+    setAvailability [protectedProcedure]
+    deleteAvailability [protectedProcedure]
+    getAll [publicProcedure]
+    getPublicProfile [publicProcedure]
+    getCities [publicProcedure]
+    getFeatured [publicProcedure]
+    getMyLimits [protectedProcedure]
+  routers-favorites.ts (10 procedures)
+    add [protectedProcedure]
+    remove [protectedProcedure]
+    toggle [protectedProcedure]
+    check [protectedProcedure]
+    list [protectedProcedure]
+    addEvent [protectedProcedure]
+    updateEvent [protectedProcedure]
+    deleteEvent [protectedProcedure]
+    getMonthEvents [protectedProcedure]
+    getUpcoming [protectedProcedure]
+  routers-flowers.ts (68 procedures)
+    list [protectedProcedure]
+    getById [protectedProcedure]
+    add [protectedProcedure]
+    update [protectedProcedure]
+    toggleActive [protectedProcedure]
+    archive [protectedProcedure]
+    delete [protectedProcedure]
+    list [protectedProcedure]
+    getById [protectedProcedure]
+    published [publicProcedure]
+    dailyOffers [publicProcedure]
+    add [protectedProcedure]
+    update [protectedProcedure]
+    toggleActive [protectedProcedure]
+    delete [protectedProcedure]
+    archive [protectedProcedure]
+    list [protectedProcedure]
+    available [publicProcedure]
+    add [protectedProcedure]
+    update [protectedProcedure]
+    toggleAvailability [protectedProcedure]
+    delete [protectedProcedure]
+    archive [protectedProcedure]
+    list [protectedProcedure]
+    available [publicProcedure]
+    add [protectedProcedure]
+    update [protectedProcedure]
+    toggleAvailability [protectedProcedure]
+    delete [protectedProcedure]
+    archive [protectedProcedure]
+    list [protectedProcedure]
+    available [publicProcedure]
+    list [protectedProcedure]
+    active [publicProcedure]
+    add [protectedProcedure]
+    update [protectedProcedure]
+    toggleActive [protectedProcedure]
+    delete [protectedProcedure]
+    archive [protectedProcedure]
+    list [protectedProcedure]
+    active [publicProcedure]
+    add [protectedProcedure]
+    update [protectedProcedure]
+    delete [protectedProcedure]
+    list [protectedProcedure]
+    add [protectedProcedure]
+    update [protectedProcedure]
+    toggleActive [protectedProcedure]
+    delete [protectedProcedure]
+    archive [protectedProcedure]
+    get [protectedProcedure]
+    save [protectedProcedure]
+    list [protectedProcedure]
+    save [protectedProcedure]
+    get [protectedProcedure]
+    save [protectedProcedure]
+    update [protectedProcedure]
+    list [protectedProcedure]
+    getById [protectedProcedure]
+    myOrders [protectedProcedure]
+    create [protectedProcedure]
+    updateStatus [protectedProcedure]
+    list [protectedProcedure]
+    check [protectedProcedure]
+    takeAction [protectedProcedure]
+    dismiss [protectedProcedure]
+    generate [protectedProcedure]
+    get [protectedProcedure]
+  routers-guidance.ts (5 procedures)
+    getFieldGuidance [publicProcedure]
+    getMultipleGuidance [publicProcedure]
+    getByCategory [publicProcedure]
+    getAll [publicProcedure]
+    search [publicProcedure]
+  routers-hyperpay.ts (3 procedures)
+    createCheckout [protectedProcedure]
+    verifyPayment [protectedProcedure]
+    processRefund [protectedProcedure]
+  routers-ical.ts (8 procedures)
+    getExportToken [protectedProcedure]
+    regenerateExportToken [protectedProcedure]
+    addFeed [protectedProcedure]
+    listFeeds [protectedProcedure]
+    deleteFeed [protectedProcedure]
+    syncFeed [protectedProcedure]
+    getBlockedDates [protectedProcedure]
+    checkAvailability [publicProcedure]
+  routers-inquiries.ts (3 procedures)
+    createInquiry [publicProcedure]
+    getServiceInquiries [publicProcedure]
+    getMyInquiries [protectedProcedure]
+  routers-invoice-pdf.ts (4 procedures)
+    getInvoiceHTML [protectedProcedure]
+    getInvoiceData [protectedProcedure]
+    getBookingInvoice [protectedProcedure]
+    getMyInvoices [protectedProcedure]
+  routers-locations.ts (12 procedures)
+    getRegions [publicProcedure]
+    getCitiesByRegion [publicProcedure]
+    getAllCities [publicProcedure]
+    searchCities [publicProcedure]
+    getSettings [protectedProcedure]
+    upsertSettings [protectedProcedure]
+    getPublicEvent [publicProcedure]
+    togglePublic [protectedProcedure]
+    submitRsvp [publicProcedure]
+    getRsvpStats [protectedProcedure]
+    getRsvpList [protectedProcedure]
+    exportRsvpExcel [protectedProcedure]
+  routers-loyalty.ts (13 procedures)
+    getMyPoints [protectedProcedure]
+    getMyTransactions [protectedProcedure]
+    getActiveRewards [publicProcedure]
+    getMyRewards [protectedProcedure]
+    redeemReward [protectedProcedure]
+    useReward [protectedProcedure]
+    getAllRewards [adminProcedure]
+    createReward [adminProcedure]
+    updateReward [adminProcedure]
+    deleteReward [adminProcedure]
+    getStatistics [adminProcedure]
+    getAllUsersWithPoints [adminProcedure]
+    addPointsToUser [adminProcedure]
+  routers-magic-link.ts (13 procedures)
+    sendMagicLink [publicProcedure]
+    verifyMagicLink [publicProcedure]
+    savePhone [protectedProcedure]
+    checkPhoneStatus [protectedProcedure]
+    logout [protectedProcedure]
+    logoutAll [protectedProcedure]
+    getActiveSessions [protectedProcedure]
+    revokeSession [protectedProcedure]
+    checkEmailServiceStatus [publicProcedure]
+    sendTestEmail [protectedProcedure]
+    getMagicLinkStats [protectedProcedure]
+    getRecentAttempts [protectedProcedure]
+    checkEmailRateLimit [protectedProcedure]
+  routers-mahfal-auth.ts (10 procedures)
+    sendOTP [publicProcedure]
+    verifyOTP [publicProcedure]
+    register [publicProcedure]
+    loginWithPassword [publicProcedure]
+    loginWithOTP [publicProcedure]
+    resetPassword [publicProcedure]
+    me [protectedProcedure]
+    logout [protectedProcedure]
+    getAllUsers [protectedProcedure]
+    updateUserRole [protectedProcedure]
+  routers-marketplace-admin.ts (5 procedures)
+    getFacilitiesWithMarketplaceStatus [adminProcedure]
+    toggleMarketplaceVisibility [adminProcedure]
+    updatePlanMarketplaceAccess [adminProcedure]
+    getMarketplaceStats [adminProcedure]
+    getPlansWithMarketplaceStatus [adminProcedure]
+  routers-marketplace-facilities.ts (5 procedures)
+    list [publicProcedure]
+    getById [publicProcedure]
+    getBySlug [publicProcedure]
+    featured [publicProcedure]
+    reviews [publicProcedure]
+  routers-marketplace-stores.ts (3 procedures)
+    getStores [publicProcedure]
+    getCities [publicProcedure]
+    getCategories [publicProcedure]
+  routers-marketplace.ts (14 procedures)
+    getOffers [publicProcedure]
+    getFeaturedOffers [publicProcedure]
+    createOffer [protectedProcedure]
+    getMyOffers [protectedProcedure]
+    checkMarketplaceSubscription [protectedProcedure]
+    subscribeToMarketplace [protectedProcedure]
+    getOffersForTaskCategory [publicProcedure]
+    toggleOffer [protectedProcedure]
+    deleteOffer [protectedProcedure]
+    updateOffer [protectedProcedure]
+    search [publicProcedure]
+    getServices [publicProcedure]
+    getServiceById [publicProcedure]
+    createBooking [protectedProcedure]
+  routers-messages.ts (9 procedures)
+    getOrCreateConversation [protectedProcedure]
+    getCustomerConversations [protectedProcedure]
+    getVendorConversations [protectedProcedure]
+    getMessages [protectedProcedure]
+    sendMessage [protectedProcedure]
+    markAsRead [protectedProcedure]
+    getUnreadCount [protectedProcedure]
+    deleteMessage [protectedProcedure]
+    getConversationInfo [protectedProcedure]
+  routers-microsite.ts (16 procedures)
+    getSettings [protectedProcedure]
+    upsertSettings [protectedProcedure]
+    updateStatus [protectedProcedure]
+    getPublicPage [publicProcedure]
+    updateServiceVisibility [protectedProcedure]
+    create [protectedProcedure]
+    list [protectedProcedure]
+    updateStatus [protectedProcedure]
+    update [protectedProcedure]
+    delete [protectedProcedure]
+    getSourceStats [protectedProcedure]
+    getSettings [protectedProcedure]
+    updateSettings [protectedProcedure]
+    calculateFee [publicProcedure]
+    checkAvailability [publicProcedure]
+    createBooking [publicProcedure]
+  routers-nasaq-auth.ts (2 procedures)
+    register [publicProcedure]
+    login [publicProcedure]
+  routers-notifications.ts (14 procedures)
+    getMyNotifications [protectedProcedure]
+    getUnreadCount [protectedProcedure]
+    markAsRead [protectedProcedure]
+    markAllAsRead [protectedProcedure]
+    deleteNotification [protectedProcedure]
+    getMyPreferences [protectedProcedure]
+    updateMyPreferences [protectedProcedure]
+    getAllTemplates [adminProcedure]
+    createTemplate [adminProcedure]
+    updateTemplate [adminProcedure]
+    deleteTemplate [adminProcedure]
+    sendCustomNotification [adminProcedure]
+    getNotificationLogs [adminProcedure]
+    getStatistics [adminProcedure]
+  routers-offers.ts (11 procedures)
+    create [protectedProcedure]
+    update [protectedProcedure]
+    delete [protectedProcedure]
+    getMyOffers [protectedProcedure]
+    adminList [protectedProcedure]
+    approve [protectedProcedure]
+    reject [protectedProcedure]
+    getPublicOffers [publicProcedure]
+    getSmartOffers [publicProcedure]
+    getOffersPage [publicProcedure]
+    getById [publicProcedure]
+  routers-otp.ts (3 procedures)
+    send [publicProcedure]
+    verify [publicProcedure]
+    status [publicProcedure]
+  routers-payment-agreements.ts (11 procedures)
+    createAgreement [protectedProcedure]
+    getMyAgreements [protectedProcedure]
+    getVendorAgreements [protectedProcedure]
+    getAgreementDetails [protectedProcedure]
+    uploadProof [protectedProcedure]
+    confirmPayment [protectedProcedure]
+    addInstallment [protectedProcedure]
+    verifyProof [protectedProcedure]
+    rejectProof [protectedProcedure]
+    getPendingProofs [protectedProcedure]
+    generateContract [protectedProcedure]
+  routers-plans.ts (7 procedures)
+    getAllPlans [adminProcedure]
+    getPlanById [adminProcedure]
+    createPlan [adminProcedure]
+    updatePlan [adminProcedure]
+    togglePlanStatus [adminProcedure]
+    deletePlan [adminProcedure]
+    getPlansStats [adminProcedure]
+  routers-portals.ts (10 procedures)
+    getMyBusiness [protectedProcedure]
+    getStats [protectedProcedure]
+    getRecentBookings [protectedProcedure]
+    getSubscriptionFeatures [protectedProcedure]
+    getMyEvents [protectedProcedure]
+    getUpcomingEvents [protectedProcedure]
+    getMyBookings [protectedProcedure]
+    createEvent [protectedProcedure]
+    getEventTemplates [publicProcedure]
+    getFieldGuidance [publicProcedure]
+  routers-pricing.ts (10 procedures)
+    getSeasonalPricing [publicProcedure]
+    createSeasonalPricing [protectedProcedure]
+    updateSeasonalPricing [protectedProcedure]
+    deleteSeasonalPricing [protectedProcedure]
+    getWeekdayPricing [publicProcedure]
+    updateWeekdayPricing [protectedProcedure]
+    getPeakPricing [publicProcedure]
+    createPeakPricing [protectedProcedure]
+    deletePeakPricing [protectedProcedure]
+    calculatePrice [publicProcedure]
+  routers-profiles.ts (23 procedures)
+    getProfile [protectedProcedure]
+    upsertProfile [protectedProcedure]
+    getTaxSettings [protectedProcedure]
+    updateTaxSettings [protectedProcedure]
+    getBankAccounts [protectedProcedure]
+    addBankAccount [protectedProcedure]
+    deleteBankAccount [protectedProcedure]
+    getDocuments [protectedProcedure]
+    uploadDocument [protectedProcedure]
+    deleteDocument [protectedProcedure]
+    getIntegrations [protectedProcedure]
+    upsertIntegration [protectedProcedure]
+    deleteIntegration [protectedProcedure]
+    getProfile [protectedProcedure]
+    updateProfile [protectedProcedure]
+    getAddresses [protectedProcedure]
+    addAddress [protectedProcedure]
+    updateAddress [protectedProcedure]
+    deleteAddress [protectedProcedure]
+    getPreferences [protectedProcedure]
+    updatePreferences [protectedProcedure]
+    getStats [protectedProcedure]
+    getPaymentMethods [protectedProcedure]
+  routers-project.ts (6 procedures)
+    getById [protectedProcedure]
+    getMyProjects [protectedProcedure]
+    getTimeline [protectedProcedure]
+    getTasks [protectedProcedure]
+    getVendorProjects [protectedProcedure]
+    getVendorProjectById [protectedProcedure]
+  routers-providers.ts (10 procedures)
+    list [protectedProcedure]
+    getById [protectedProcedure]
+    create [protectedProcedure]
+    update [protectedProcedure]
+    delete [protectedProcedure]
+    updateSchedule [protectedProcedure]
+    assignToService [protectedProcedure]
+    getByService [publicProcedure]
+    checkAvailability [publicProcedure]
+    getAvailableForDate [publicProcedure]
+  routers-push-notifications.ts (9 procedures)
+    registerPushToken [protectedProcedure]
+    unregisterPushToken [protectedProcedure]
+    getMyNotificationStatus [protectedProcedure]
+    sendToUser [protectedProcedure]
+    sendBroadcast [protectedProcedure]
+    sendPromo [protectedProcedure]
+    getNotificationsLog [protectedProcedure]
+    getNotificationsStats [protectedProcedure]
+    getRegisteredDevices [protectedProcedure]
+  routers-referrals.ts (6 procedures)
+    getMyReferralCode [protectedProcedure]
+    getMyReferrals [protectedProcedure]
+    getMyReferralStats [protectedProcedure]
+    validateReferralCode [protectedProcedure]
+    getAllReferrals [adminProcedure]
+    getAdminStats [adminProcedure]
+  routers-reminders.ts (11 procedures)
+    runAll [adminProcedure]
+    getStats [adminProcedure]
+    processUpcoming [adminProcedure]
+    processOverdue [adminProcedure]
+    processPending [adminProcedure]
+    processReviews [adminProcedure]
+    getUpcomingWithCountdown [protectedProcedure]
+    getMyNotifications [protectedProcedure]
+    markAsRead [protectedProcedure]
+    markAllAsRead [protectedProcedure]
+    delete [protectedProcedure]
+  routers-reports.ts (7 procedures)
+    getFinancialReport [adminProcedure]
+    getDailyRevenue [adminProcedure]
+    getMonthlyRevenue [adminProcedure]
+    getRevenueStats [adminProcedure]
+    getTopServices [adminProcedure]
+    getTopCustomers [adminProcedure]
+    getBookingTrends [adminProcedure]
+  routers-reviews.ts (7 procedures)
+    getByServiceId [publicProcedure]
+    create [protectedProcedure]
+    addResponse [protectedProcedure]
+    delete [protectedProcedure]
+    report [protectedProcedure]
+    getMyReviews [protectedProcedure]
+    respond [protectedProcedure]
+  routers-service-advanced.ts (30 procedures)
+    getQuestions [publicProcedure]
+    addQuestion [protectedProcedure]
+    updateQuestion [protectedProcedure]
+    deleteQuestion [protectedProcedure]
+    saveAnswers [protectedProcedure]
+    getAnswers [protectedProcedure]
+    getDiscounts [publicProcedure]
+    addDiscount [protectedProcedure]
+    updateDiscount [protectedProcedure]
+    deleteDiscount [protectedProcedure]
+    getDepositSettings [publicProcedure]
+    saveDepositSettings [protectedProcedure]
+    getVisibilitySettings [publicProcedure]
+    saveVisibilitySettings [protectedProcedure]
+    getGallery [publicProcedure]
+    addGalleryImage [protectedProcedure]
+    deleteGalleryImage [protectedProcedure]
+    updateGalleryOrder [protectedProcedure]
+    getMetadata [publicProcedure]
+    saveMetadata [protectedProcedure]
+    getAddons [publicProcedure]
+    addAddon [protectedProcedure]
+    updateAddon [protectedProcedure]
+    deleteAddon [protectedProcedure]
+    saveAllAdvancedSettings [protectedProcedure]
+    getAllAdvancedSettings [publicProcedure]
+    createSubscription [protectedProcedure]
+    createGiftCard [protectedProcedure]
+    createPackage [protectedProcedure]
+    createProduct [protectedProcedure]
+  routers-service-offers.ts (7 procedures)
+    getOffers [publicProcedure]
+    getOfferById [publicProcedure]
+    matchOffersForTask [protectedProcedure]
+    createOffer [protectedProcedure]
+    updateOffer [protectedProcedure]
+    deleteOffer [protectedProcedure]
+    getFacilityOffers [publicProcedure]
+  routers-sms.ts (7 procedures)
+    getStatus [protectedProcedure]
+    sendSMS [adminProcedure]
+    sendWhatsApp [adminProcedure]
+    sendReminder [protectedProcedure]
+    sendBookingNotification [protectedProcedure]
+    sendInvoiceNotification [protectedProcedure]
+    formatPhone [protectedProcedure]
+  routers-souq-auth.ts (2 procedures)
+    register [publicProcedure]
+    login [publicProcedure]
+  routers-subscriptions.ts (11 procedures)
+    getPlans [publicProcedure]
+    getMySubscription [protectedProcedure]
+    createSubscription [protectedProcedure]
+    activateSubscription [publicProcedure]
+    cancelSubscription [protectedProcedure]
+    checkSubscriptionStatus [protectedProcedure]
+    getMarketplaceSubscription [protectedProcedure]
+    createMarketplaceSubscription [protectedProcedure]
+    getAllSubscriptions [protectedProcedure]
+    updateSubscriptionStatus [protectedProcedure]
+    updateMarketplaceSubscriptionStatus [protectedProcedure]
+  routers-suggestions.ts (4 procedures)
+    getSuggestionsByTaskCategory [publicProcedure]
+    getNearbySuppliers [publicProcedure]
+    getRelatedCategories [publicProcedure]
+    smartSearch [publicProcedure]
+  routers-task-offers.ts (5 procedures)
+    linkOfferToTask [protectedProcedure]
+    unlinkOfferFromTask [protectedProcedure]
+    getLinkedOffers [protectedProcedure]
+    bookLinkedOffer [protectedProcedure]
+    getEventOffersSummary [protectedProcedure]
+  routers-task.ts (2 procedures)
+    getById [protectedProcedure]
+    getHistory [protectedProcedure]
+  routers-tasks.ts (22 procedures)
+    getTemplates [publicProcedure]
+    getTemplateTasks [publicProcedure]
+    createEvent [protectedProcedure]
+    createTask [protectedProcedure]
+    updateTask [protectedProcedure]
+    completeTask [protectedProcedure]
+    deleteTask [protectedProcedure]
+    getDashboard [protectedProcedure]
+    getCategories [protectedProcedure]
+    inviteMember [protectedProcedure]
+    getEventMembers [protectedProcedure]
+    updateMemberRole [protectedProcedure]
+    removeMember [protectedProcedure]
+    assignTask [protectedProcedure]
+    unassignTask [protectedProcedure]
+    getTaskAssignments [protectedProcedure]
+    addTaskAttachment [protectedProcedure]
+    removeTaskAttachment [protectedProcedure]
+    getTaskAttachments [protectedProcedure]
+    reorderTasks [protectedProcedure]
+    getTaskById [protectedProcedure]
+    getTaskDetails [protectedProcedure]
+  routers-templates.ts (11 procedures)
+    getPublic [publicProcedure]
+    getMyTemplates [protectedProcedure]
+    getById [publicProcedure]
+    create [protectedProcedure]
+    update [protectedProcedure]
+    delete [protectedProcedure]
+    useTemplate [protectedProcedure]
+    search [publicProcedure]
+    getPopular [publicProcedure]
+    getSuggested [publicProcedure]
+    duplicate [protectedProcedure]
+  routers-theme.ts (10 procedures)
+    getPortalTheme [publicProcedure]
+    getAllThemes [adminProcedure]
+    updateSetting [adminProcedure]
+    updateBatch [adminProcedure]
+    resetPortal [adminProcedure]
+    resetCategory [adminProcedure]
+    uploadImage [adminProcedure]
+    getThemeCSS [publicProcedure]
+    getPublicTheme [publicProcedure]
+    getStats [adminProcedure]
+  routers-upload.ts (1 procedures)
+    uploadFile [protectedProcedure]
+  routers-vendor-finance.ts (9 procedures)
+    getBalance [protectedProcedure]
+    getTransactions [protectedProcedure]
+    updateBankInfo [protectedProcedure]
+    requestWithdrawal [protectedProcedure]
+    getWithdrawalRequests [protectedProcedure]
+    getFinancialStats [protectedProcedure]
+    getAllWithdrawalRequests [protectedProcedure]
+    processWithdrawal [protectedProcedure]
+    getOverallFinancialStats [protectedProcedure]
+  routers-vendor-marketplace-status.ts (1 procedures)
+    getMarketplaceStatus [protectedProcedure]
+  routers-vendor-notifications.ts (6 procedures)
+    getNotifications [protectedProcedure]
+    getUnreadCount [protectedProcedure]
+    markAsRead [protectedProcedure]
+    markAllAsRead [protectedProcedure]
+    deleteNotification [protectedProcedure]
+    createNotification [protectedProcedure]
+  routers-vendor-registration.ts (6 procedures)
+    register [publicProcedure]
+    list [protectedProcedure]
+    getById [protectedProcedure]
+    approve [protectedProcedure]
+    reject [protectedProcedure]
+    stats [protectedProcedure]
+  routers-vendor-services.ts (7 procedures)
+    listMyServices [protectedProcedure]
+    getCategories [publicProcedure]
+    createService [protectedProcedure]
+    updateService [protectedProcedure]
+    deleteService [protectedProcedure]
+    uploadServiceImage [protectedProcedure]
+    deleteServiceImage [protectedProcedure]
+  routers-vendor.ts (34 procedures)
+    getStats [protectedProcedure]
+    getBookings [protectedProcedure]
+    updateBookingStatus [protectedProcedure]
+    getCustomers [protectedProcedure]
+    getServices [protectedProcedure]
+    getNotifications [protectedProcedure]
+    markNotificationRead [protectedProcedure]
+    markAllNotificationsRead [protectedProcedure]
+    getRevenueChart [protectedProcedure]
+    getProfile [protectedProcedure]
+    updateProfile [protectedProcedure]
+    createService [protectedProcedure]
+    updateService [protectedProcedure]
+    deleteService [protectedProcedure]
+    toggleServiceStatus [protectedProcedure]
+    getBookingDetails [protectedProcedure]
+    updateBookingSettings [protectedProcedure]
+    addBookingExample [protectedProcedure]
+    deleteBookingExample [protectedProcedure]
+    getBookingSettings [protectedProcedure]
+    getInquiries [protectedProcedure]
+    replyToInquiry [protectedProcedure]
+    getInquiryTemplates [protectedProcedure]
+    createInquiryTemplate [protectedProcedure]
+    deleteInquiryTemplate [protectedProcedure]
+    uploadLegalDocuments [protectedProcedure]
+    getLegalVerificationStatus [protectedProcedure]
+    requestReVerification [protectedProcedure]
+    getDocumentExpiryStatus [protectedProcedure]
+    updateDocumentExpiry [protectedProcedure]
+    requestReactivation [protectedProcedure]
+    getBookingsForCalendar [protectedProcedure]
+    getFacility [protectedProcedure]
+    updatePaymentMethods [protectedProcedure]
+  routers.ts (32 procedures)
+    me [publicProcedure]
+    logout [publicProcedure]
+    list [publicProcedure]
+    getAll [publicProcedure]
+    getById [publicProcedure]
+    create [adminProcedure]
+    update [adminProcedure]
+    delete [adminProcedure]
+    addImage [adminProcedure]
+    deleteImage [adminProcedure]
+    myBookings [protectedProcedure]
+    getById [publicProcedure]
+    checkAvailability [publicProcedure]
+    createOfferBooking [protectedProcedure]
+    create [protectedProcedure]
+    cancel [protectedProcedure]
+    modify [protectedProcedure]
+    updateStatus [adminProcedure]
+    listAll [adminProcedure]
+    getCompletedForReview [protectedProcedure]
+    myPayments [protectedProcedure]
+    getById [protectedProcedure]
+    create [protectedProcedure]
+    getAllUsers [adminProcedure]
+    updateUserRole [adminProcedure]
+    getStats [adminProcedure]
+    updateUserStatus [adminProcedure]
+    createUser [adminProcedure]
+    updateBookingStatus [adminProcedure]
+    getAllBookings [adminProcedure]
+    activateTrial [adminProcedure]
+    getUserSubscription [adminProcedure]
+Total Procedures: 858
+  public: 147
+  protected: 502
+  admin: 209
+
+═══ 6. FEATURE FLAGS ═══
+  feature-registry.ts NOT FOUND
+
+═══ 7. RBAC / PERMISSIONS ═══
+  Guard file: components/guards/RouteGuard.tsx (204 lines)
+  Guard file: components/guards/withGuard.tsx (55 lines)
+  Guard file: shared/feature-guard.tsx (184 lines)
+  Portals defined: nasaq, souq, mahfal, admin
+  Admin-only procedures: 209
+  Protected procedures: 502
+  Public procedures: 147
+
+═══ 8. SETTINGS ═══
+  NotificationSettings.tsx (315 lines)
+  Settings.tsx (355 lines)
+  admin/AdminThemeSettings.tsx (452 lines)
+  nasaq/NasaqPaymentSettings.tsx (250 lines)
+  vendor/DepositSettings.tsx (424 lines)
+  vendor/MicrositeSettings.tsx (593 lines)
+  vendor/VendorSettingsEnterprise.tsx (180 lines)
+  vendor/settings/BankSettings.tsx (337 lines)
+  vendor/settings/BookingSettings.tsx (103 lines)
+  vendor/settings/CommissionsSettings.tsx (115 lines)
+  vendor/settings/FacilitySettings.tsx (473 lines)
+  vendor/settings/HelpCenter.tsx (242 lines)
+  vendor/settings/NotificationSettings.tsx (180 lines)
+  vendor/settings/PaymentMethodsSettings.tsx (190 lines)
+  vendor/settings/SecuritySettings.tsx (91 lines)
+  vendor/settings/WorkingHoursSettings.tsx (167 lines)
+  Route: /notifications/settings
+  Route: /settings
+  Route: /vendor/settings
+  Route: /vendor/deposit-settings
+  Route: /vendor/settings/facility
+  Route: /vendor/settings/bank
+  Route: /vendor/settings/notifications
+  Route: /vendor/settings/commissions
+  Route: /vendor/settings/payment-methods
+  Route: /vendor/settings/working-hours
+  Route: /vendor/settings/booking
+  Route: /vendor/settings/security
+
+═══ 9. DB TABLES ═══
+  users → "users"
+  otpCodes → "otp_codes"
+  userSessions → "user_sessions"
+  revokedTokens → "revoked_tokens"
+  categories → "categories"
+  services → "services"
+  serviceImages → "serviceImages"
+  bookings → "bookings"
+  reviews → "reviews"
+  reviewImages → "reviewImages"
+  payments → "payments"
+  notifications → "notifications"
+  notificationTemplates → "notificationTemplates"
+  notificationPreferences → "notificationPreferences"
+  notificationLogs → "notificationLogs"
+  pushSubscriptions → "pushSubscriptions"
+  coupons → "coupons"
+  couponUsage → "couponUsage"
+  serviceAddons → "serviceAddons"
+  bookingAddons → "bookingAddons"
+  loyaltyPoints → "loyaltyPoints"
+  loyaltyTransactions → "loyaltyTransactions"
+  rewards → "rewards"
+  userRewards → "userRewards"
+  referrals → "referrals"
+  serviceTags → "serviceTags"
+  conversations → "conversations"
+  messages → "messages"
+  userOnlineStatus → "userOnlineStatus"
+  facilities → "facilities"
+  facilityRoles → "facilityRoles"
+  permissions → "permissions"
+  rolePermissions → "rolePermissions"
+  facilityEmployees → "facilityEmployees"
+  facilityServices → "facilityServices"
+  facilityAvailability → "facilityAvailability"
+  quotes → "quotes"
+  quoteItems → "quoteItems"
+  invoices → "invoices"
+  invoiceItems → "invoiceItems"
+  messageTemplates → "messageTemplates"
+  eventTemplates → "event_templates"
+  templateTasks → "template_tasks"
+  clientEvents → "client_events"
+  clientTasks → "client_tasks"
+  taskInvoices → "task_invoices"
+  taskReminders → "task_reminders"
+  taskCategories → "task_categories"
+  eventMembers → "event_members"
+  taskAssignments → "task_assignments"
+  taskAttachments → "task_attachments"
+  regions → "regions"
+  cities → "cities"
+  seasonalPricing → "seasonal_pricing"
+  weekdayPricing → "weekday_pricing"
+  peakPricing → "peak_pricing"
+  eventShareSettings → "event_share_settings"
+  taskCategoryMappings → "task_category_mappings"
+  bookingHistory → "booking_history"
+  taskHistory → "task_history"
+  webhookEndpoints → "webhook_endpoints"
+  webhookLogs → "webhook_logs"
+  apiKeys → "api_keys"
+  idempotencyKeys → "idempotency_keys"
+  auditLogs → "audit_logs"
+  rateLimitLogs → "rate_limit_logs"
+  subscriptionPlans → "subscription_plans"
+  userSubscriptions → "user_subscriptions"
+  subscriptionPayments → "subscription_payments"
+  marketplaceSubscriptions → "marketplace_subscriptions"
+  marketplaceOffers → "marketplace_offers"
+  taskOfferLinks → "task_offer_links"
+  budgetDrafts → "budget_drafts"
+  vendorBalances → "vendor_balances"
+  vendorTransactions → "vendor_transactions"
+  withdrawalRequests → "withdrawal_requests"
+  icalFeeds → "ical_feeds"
+  icalBlockedDates → "ical_blocked_dates"
+  icalExportTokens → "ical_export_tokens"
+  vendorProfiles → "vendor_profiles"
+  vendorTaxSettings → "vendor_tax_settings"
+  vendorBankAccounts → "vendor_bank_accounts"
+  vendorDocuments → "vendor_documents"
+  vendorIntegrations → "vendor_integrations"
+  customerProfiles → "customer_profiles"
+  customerAddresses → "customer_addresses"
+  customerPreferences → "customer_preferences"
+  taxInvoices → "tax_invoices"
+  vendorMicrosites → "vendor_microsites"
+  micrositeServices → "microsite_services"
+  externalBookings → "external_bookings"
+  distancePricingSettings → "distance_pricing_settings"
+  messageLogs → "message_logs"
+  bookingSourceStats → "booking_source_stats"
+  vendorDepositSettings → "vendor_deposit_settings"
+  paymentInstallments → "payment_installments"
+  paymentReminders → "payment_reminders"
+  adminRoles → "admin_roles"
+  adminUsers → "admin_users"
+  vendorApprovalRequests → "vendor_approval_requests"
+  serviceApprovalQueue → "service_approval_queue"
+  complaints → "complaints"
+  complaintMessages → "complaint_messages"
+  systemSettings → "system_settings"
+  broadcastMessages → "broadcast_messages"
+  adminActivityLog → "admin_activity_log"
+  commissionSettings → "commission_settings"
+  platformStatistics → "platform_statistics"
+  vendorWarnings → "vendor_warnings"
+  reviewModeration → "review_moderation"
+  contentPages → "content_pages"
+  banners → "banners"
+  vendorTiers → "vendor_tiers"
+  vendorTierHistory → "vendor_tier_history"
+  featureFlags → "feature_flags"
+  adminNotificationTemplates → "admin_notification_templates"
+  tenants → "tenants"
+  tenantFeatures → "tenant_features"
+  tenantMarketplaceSettings → "tenant_marketplace_settings"
+  catalogItems → "catalog_items"
+  availabilityRules → "availability_rules"
+  bookedSlots → "booked_slots"
+  clientEventsAdvanced → "client_events_advanced"
+  eventItems → "event_items"
+  eventTimeline → "event_timeline"
+  eventGuests → "event_guests"
+  eventTemplatesAdvanced → "event_templates_advanced"
+  customTemplates → "custom_templates"
+  fieldGuidance → "field_guidance"
+  auditLog → "audit_log"
+  serviceQuestions → "service_questions"
+  bookingAnswers → "booking_answers"
+  serviceDiscounts → "service_discounts"
+  serviceDepositSettings → "service_deposit_settings"
+  serviceVisibilitySettings → "service_visibility_settings"
+  serviceGallery → "service_gallery"
+  serviceMetadata → "service_metadata"
+  subscriptionProducts → "subscription_products"
+  products → "products"
+  giftCards → "gift_cards"
+  servicePackages → "service_packages"
+  packageServices → "package_services"
+  vendorRegistrations → "vendor_registrations"
+  favorites → "favorites"
+  userCalendarEvents → "userCalendarEvents"
+  customFields → "custom_fields"
+  customFieldAnswers → "custom_field_answers"
+  magicLinks → "magic_links"
+  pushTokens → "push_tokens"
+  pushNotificationsLog → "push_notifications_log"
+  paymentAgreements → "payment_agreements"
+  agreementInstallments → "agreement_installments"
+  paymentProofs → "payment_proofs"
+  paymentTimeline → "payment_timeline"
+  eventRsvp → "event_rsvp"
+  serviceOffers → "service_offers"
+  eventWebsites → "event_websites"
+  themeSettings → "theme_settings"
+  inquiries → "inquiries"
+  inquiryReplies → "inquiry_replies"
+  inquiryTemplates → "inquiry_templates"
+  paymentTransactions → "payment_transactions"
+  zatcaInvoices → "zatca_invoices"
+  refunds → "refunds"
+  flowerInventory → "flower_inventory"
+  bouquetTemplates → "bouquet_templates"
+  vaseTemplates → "vase_templates"
+  flowerGiftAddons → "flower_gift_addons"
+  seasonalPackages → "seasonal_packages"
+  flowerDeliveryZones → "flower_delivery_zones"
+  flowerGiftCards → "flower_gift_cards"
+  flowerBusinessHours → "flower_business_hours"
+  flowerShopRules → "flower_shop_rules"
+  flowerOrders → "flower_orders"
+  flowerAlerts → "flower_alerts"
+  quarantineRecords → "quarantine_records"
+Total Tables: 176
+
+═══ 10. TESTS ═══
+  server/acceptance-tests.test.ts (360 lines, 24 tests)
+  server/addons-custom-fields.test.ts (452 lines, 25 tests)
+  server/admin-advanced.test.ts (397 lines, 21 tests)
+  server/auth.logout.test.ts (63 lines, 1 tests)
+  server/booking-logic.test.ts (288 lines, 23 tests)
+  server/bookings.cancel-modify.test.ts (229 lines, 4 tests)
+  server/bookings.createOfferBooking.test.ts (152 lines, 3 tests)
+  server/coupons.test.ts (371 lines, 19 tests)
+  server/db-integrity.test.ts (292 lines, 14 tests)
+  server/e2e-tests.test.ts (473 lines, 29 tests)
+  server/event-pages.test.ts (208 lines, 14 tests)
+  server/events-routes.test.ts (156 lines, 5 tests)
+  server/events-subpages.test.ts (179 lines, 7 tests)
+  server/events-system.test.ts (173 lines, 11 tests)
+  server/facilities.test.ts (75 lines, 10 tests)
+  server/flowers.test.ts (294 lines, 44 tests)
+  server/form-validation.test.ts (169 lines, 20 tests)
+  server/ical.test.ts (220 lines, 14 tests)
+  server/institutional-model.test.ts (230 lines, 39 tests)
+  server/invoice-pdf.test.ts (177 lines, 19 tests)
+  server/magic-link.test.ts (271 lines, 17 tests)
+  server/mainlanding.test.ts (83 lines, 13 tests)
+  server/marketplace-admin.test.ts (198 lines, 11 tests)
+  server/marketplace.test.ts (242 lines, 18 tests)
+  server/offers-reviews.test.ts (238 lines, 22 tests)
+  server/operational-systems.test.ts (269 lines, 17 tests)
+  server/otp-system.test.ts (158 lines, 18 tests)
+  server/permissions-system.test.ts (198 lines, 14 tests)
+  server/pricing.test.ts (228 lines, 7 tests)
+  server/production-features.test.ts (160 lines, 16 tests)
+  server/push-notifications.test.ts (253 lines, 9 tests)
+  server/reviews.test.ts (189 lines, 6 tests)
+  server/routers-budget-drafts.test.ts (154 lines, 10 tests)
+  server/routers-messages.test.ts (169 lines, 10 tests)
+  server/rsvp-export.test.ts (432 lines, 20 tests)
+  server/saas-systems.test.ts (334 lines, 29 tests)
+  server/security-features.test.ts (194 lines, 18 tests)
+  server/service-update-confirmation.test.ts (179 lines, 10 tests)
+  server/smarttips.test.ts (129 lines, 12 tests)
+  server/subscription-middleware.test.ts (292 lines, 14 tests)
+  server/task-assignments.test.ts (433 lines, 28 tests)
+  server/task-offers.test.ts (272 lines, 9 tests)
+  server/tasks.test.ts (75 lines, 10 tests)
+  server/theme.test.ts (180 lines, 12 tests)
+  server/vendor-finance.test.ts (158 lines, 11 tests)
+Total Test Files: 45
+
+═══ 11. CROSS-REFERENCE MAP ═══
+  /home → Home | APIs: NONE
+  /client → ClientDashboard | APIs: NONE
+  /mahfal/dashboard → ClientDashboard | APIs: getDashboard, getDashboardStats, getDashboard
+  /nasaq/join → NasaqLanding | APIs: NONE
+  /nasaq → NasaqLanding | APIs: NONE
+  /nasaq/auth/login → NasaqLogin | APIs: getLoginHistory, getFailedLogins, sendLoginOTP, verifyLoginOTP, loginWithPassword, loginWithEmailPassword, login, loginWithPassword, loginWithOTP, login, login
+  /souq → SouqLanding | APIs: NONE
+  /souq/auth/login → SouqLogin | APIs: getLoginHistory, getFailedLogins, sendLoginOTP, verifyLoginOTP, loginWithPassword, loginWithEmailPassword, login, loginWithPassword, loginWithOTP, login, login
+  /mahfal → MahfalLanding | APIs: NONE
+  /mahfal/auth/login → MahfalLoginNew | APIs: getLoginHistory, getFailedLogins, sendLoginOTP, verifyLoginOTP, loginWithPassword, loginWithEmailPassword, login, loginWithPassword, loginWithOTP, login, login
+  /nasaq/offers → ManageOffers | APIs: dailyOffers, getOffers, getFeaturedOffers, getMyOffers, getOffersForTaskCategory, getMyOffers, getPublicOffers, getSmartOffers, getOffersPage, getOffers, matchOffersForTask, getFacilityOffers, getLinkedOffers, getEventOffersSummary
+  /b/:slug → VendorPublicPage | APIs: getByService, getByBooking, getPricingBreakdown, getActivityById, blockIp, unblockIp, listBlockedIps, getDashboard, getWithdrawalById, updateGlobalCommission, listVendorBalances, adjustVendorBalance, sendBulkNotification, listBulkNotifications, getSubscriptionStats, getDashboardStats, getBookingsReport, getSubscriptionsReport, getReviewById, getComplaintById, getDisputeById, updateBatch, getBookingSettings, updateBookingSettings, listSubscriptions, getSubscriptionById, activateSubscription, cancelSubscription, extendSubscription, getById, getUserById, getAllBookings, updateBookingStatus, checkAvailability, getAvailableSlots, checkAvailability, getBookedDates, getById, myBookings, getById, getById, getBySlug, getServicesByCategory, getById, getByService, getByScope, getById, getBookingAnswers, saveBookingAnswers, getByBooking, getById, getEventWebsite, saveEventWebsite, getEventBudget, getEventMembers, addMember, updateMemberRole, removeMember, assignTaskToMember, submitRsvp, getPublicEventPage, getById, getAvailability, setAvailability, deleteAvailability, getPublicProfile, getById, getById, published, available, toggleAvailability, available, toggleAvailability, available, getById, getByCategory, getBlockedDates, checkAvailability, getBookingInvoice, getCitiesByRegion, getPublicEvent, togglePublic, submitRsvp, toggleMarketplaceVisibility, getById, getBySlug, checkMarketplaceSubscription, subscribeToMarketplace, getServiceById, createBooking, getPublicPage, updateServiceVisibility, checkAvailability, createBooking, getPublicOffers, getById, getPlanById, getMyBusiness, getRecentBookings, getSubscriptionFeatures, getMyBookings, getBankAccounts, addBankAccount, deleteBankAccount, getById, getVendorProjectById, getById, getByService, checkAvailability, getAvailableForDate, sendBroadcast, getBookingTrends, getByServiceId, getVisibilitySettings, saveVisibilitySettings, createSubscription, getOfferById, sendBookingNotification, getMySubscription, createSubscription, activateSubscription, cancelSubscription, checkSubscriptionStatus, getMarketplaceSubscription, createMarketplaceSubscription, getAllSubscriptions, updateSubscriptionStatus, updateMarketplaceSubscriptionStatus, getSuggestionsByTaskCategory, getNearbySuppliers, bookLinkedOffer, getById, getDashboard, inviteMember, getEventMembers, updateMemberRole, removeMember, getTaskById, getPublic, getById, updateBatch, getPublicTheme, getBalance, updateBankInfo, getById, getBookings, updateBookingStatus, getBookingDetails, updateBookingSettings, addBookingExample, deleteBookingExample, getBookingSettings, getBookingsForCalendar, getById, myBookings, getById, checkAvailability, createOfferBooking, getById, updateBookingStatus, getAllBookings, getUserSubscription
+  /mahfal/favorites → Favorites | APIs: NONE
+  /mahfal/calendar → Calendar | APIs: getMonthCalendar, getBookingsForCalendar
+  /mahfal/messages → Messages | APIs: getInternalMessages, getMessages
+  /mahfal/bookings → MyBookings | APIs: getBookingsReport, getBookingSettings, updateBookingSettings, getAllBookings, updateBookingStatus, myBookings, getRecentBookings, getMyBookings, getBookings, updateBookingStatus, updateBookingSettings, getBookingSettings, getBookingsForCalendar, myBookings, updateBookingStatus, getAllBookings
+  /mahfal/projects → MyProjects | APIs: getMyProjects, getVendorProjects
+  /mahfal/notifications → Notifications | APIs: listBulkNotifications, getUserNotifications, getNotificationSettings, updateNotificationSettings, getMyNotifications, getMyNotificationStatus, getNotificationsLog, getNotificationsStats, getMyNotifications, getNotifications, getNotifications, markAllNotificationsRead
+  /mahfal/notification-center → NotificationCenter | APIs: NONE
+  /invoice/:id → InvoiceView | APIs: validateQuantity, getActivityById, getWithdrawalById, getReviewById, getComplaintById, getDisputeById, getSubscriptionById, getById, getUserById, getById, getById, validateServicesUpload, getById, getById, validate, getById, validateRequired, getById, getById, getById, getById, getById, getFieldGuidance, getMultipleGuidance, getInvoiceHTML, getInvoiceData, getBookingInvoice, getMyInvoices, getById, getServiceById, getById, getPlanById, getFieldGuidance, getById, getVendorProjectById, getById, validateReferralCode, getByServiceId, getOfferById, sendInvoiceNotification, getById, getTaskById, getById, getById, getById, getById, getById
+  /notifications/settings → NotificationSettings | APIs: listBulkNotifications, getUserNotifications, getPlatformSettings, updatePlatformSettings, getBookingSettings, updateBookingSettings, getNotificationSettings, updateNotificationSettings, getSeoSettings, updateSeoSettings, getSecuritySettings, updateSecuritySettings, getSettings, upsertSettings, getSettings, upsertSettings, getSettings, updateSettings, getMyNotifications, getTaxSettings, updateTaxSettings, getMyNotificationStatus, getNotificationsLog, getNotificationsStats, getMyNotifications, getDepositSettings, saveDepositSettings, getVisibilitySettings, saveVisibilitySettings, saveAllAdvancedSettings, getAllAdvancedSettings, getNotifications, getNotifications, markAllNotificationsRead, updateBookingSettings, getBookingSettings
+  /subscription-status → SubscriptionStatus | APIs: checkSubscriptionStatus, updateSubscriptionStatus, updateMarketplaceSubscriptionStatus
+  /admin/login → AdminLogin | APIs: getAdminActivityLog, getLoginHistory, getFailedLogins, listAdmins, promoteToAdmin, demoteAdmin, sendLoginOTP, verifyLoginOTP, loginWithPassword, loginWithEmailPassword, login, adminListAll, loginWithPassword, loginWithOTP, login, adminList, getAdminStats, login
+  /client/login → ClientLogin | APIs: getLoginHistory, getFailedLogins, sendLoginOTP, verifyLoginOTP, loginWithPassword, loginWithEmailPassword, login, loginWithPassword, loginWithOTP, login, login
+  /nasaq/login → VendorLogin | APIs: getLoginHistory, getFailedLogins, sendLoginOTP, verifyLoginOTP, loginWithPassword, loginWithEmailPassword, login, loginWithPassword, loginWithOTP, login, login
+  /subscriptions → Subscriptions | APIs: getSubscriptionStats, getSubscriptionsReport, listSubscriptions, checkSubscriptionStatus, getAllSubscriptions, updateSubscriptionStatus, updateMarketplaceSubscriptionStatus
+  /souq/offers → MarketplaceOffers | APIs: dailyOffers, getOffers, getFeaturedOffers, getMyOffers, getOffersForTaskCategory, getMyOffers, getPublicOffers, getSmartOffers, getOffersPage, getOffers, matchOffersForTask, getFacilityOffers, getLinkedOffers, getEventOffersSummary
+  /souq/offer/:id → OfferDetails | APIs: validateQuantity, getActivityById, getWithdrawalById, getReviewById, getComplaintById, getDisputeById, getSubscriptionById, getById, getUserById, getById, getById, validateServicesUpload, getById, getById, validate, getById, validateRequired, getById, getById, getById, getById, dailyOffers, getById, getFieldGuidance, getMultipleGuidance, getById, getOffers, getFeaturedOffers, createOffer, getMyOffers, getOffersForTaskCategory, toggleOffer, deleteOffer, updateOffer, getServiceById, getMyOffers, getPublicOffers, getSmartOffers, getOffersPage, getById, getPlanById, getFieldGuidance, getById, getVendorProjectById, getById, validateReferralCode, getByServiceId, getOffers, getOfferById, matchOffersForTask, createOffer, updateOffer, deleteOffer, getFacilityOffers, linkOfferToTask, unlinkOfferFromTask, getLinkedOffers, bookLinkedOffer, getEventOffersSummary, getById, getTaskById, getById, getById, getById, getById, createOfferBooking, getById
+  /offer/:id → OfferDetail | APIs: validateQuantity, getActivityById, getWithdrawalById, getReviewById, getComplaintById, getDisputeById, getSubscriptionById, getById, getUserById, getById, getById, validateServicesUpload, getById, getById, validate, getById, validateRequired, getById, getById, getById, getById, dailyOffers, getById, getFieldGuidance, getMultipleGuidance, getById, getOffers, getFeaturedOffers, createOffer, getMyOffers, getOffersForTaskCategory, toggleOffer, deleteOffer, updateOffer, getServiceById, getMyOffers, getPublicOffers, getSmartOffers, getOffersPage, getById, getPlanById, getFieldGuidance, getById, getVendorProjectById, getById, validateReferralCode, getByServiceId, getOffers, getOfferById, matchOffersForTask, createOffer, updateOffer, deleteOffer, getFacilityOffers, linkOfferToTask, unlinkOfferFromTask, getLinkedOffers, bookLinkedOffer, getEventOffersSummary, getById, getTaskById, getById, getById, getById, getById, createOfferBooking, getById
+  /souq/stores → MarketplaceStores | APIs: getStores
+
+═══ 12. LAYOUTS ═══
+  AdminLayout.tsx (25 lines)
+  ClientLayout.tsx (26 lines)
+  MarketplaceLayout.tsx (26 lines)
+  NasaqEnterpriseLayout.tsx (194 lines)
+  NasaqLayout.tsx (26 lines)
+  NeutralLayout.tsx (26 lines)
+  SouqLayout.tsx (32 lines)
+  DashboardLayout.tsx (344 lines)
+  DashboardLayoutSkeleton.tsx (47 lines)
+  nasaq/NasaqLayout.tsx (203 lines)
+
+═══ 13. THEME / DESIGN SYSTEM ═══
+  contexts/ThemeContext.tsx (226 lines)
+  design-system/nasaq-tokens.ts (142 lines)
+  design-system/themes/theme.mahfal.ts (96 lines)
+  design-system/themes/theme.nasaq.ts (96 lines)
+  design-system/themes/theme.souq.ts (96 lines)
+  hooks/useNasaqTheme.ts (130 lines)
+  lib/nasaq-theme.ts (158 lines)
+  pages/admin/AdminThemeSettings.tsx (452 lines)
+  shared/nasaq-tokens.ts (92 lines)
+  themes/DynamicThemeProvider.tsx (96 lines)
+  themes/ThemeProvider.tsx (94 lines)
+  themes/admin-theme.ts (59 lines)
+  themes/admin.theme.ts (420 lines)
+  themes/applyTheme.ts (172 lines)
+  themes/mahfal-theme.ts (67 lines)
+  themes/mahfal.theme.ts (415 lines)
+  themes/marketplace.theme.ts (419 lines)
+  themes/nasaq-theme.ts (62 lines)
+  themes/nasaq.theme.ts (423 lines)
+  themes/neutral-theme.ts (57 lines)
+  themes/tokens.ts (226 lines)
+  CSS Variables defined: 260
+  Portal-scoped CSS: nasaq, souq, mahfal, admin
+
+═══ 14. HARDCODED COLORS (violations) ═══
+  pages/OfferDetail.tsx: 34 violations (hex:17 inline:0 tw:17)
+  components/PaymentMethodIcons.tsx: 13 violations (hex:4 inline:0 tw:9)
+  pages/FacilityProfile.tsx: 12 violations (hex:6 inline:0 tw:6)
+  pages/Notifications.tsx: 12 violations (hex:6 inline:0 tw:6)
+  components/ManusDialog.tsx: 9 violations (hex:4 inline:0 tw:5)
+  pages/vendor/VendorProfile.tsx: 8 violations (hex:4 inline:0 tw:4)
+  pages/PlanningInfo.tsx: 7 violations (hex:4 inline:0 tw:3)
+  pages/Invitations.tsx: 6 violations (hex:3 inline:0 tw:3)
+  pages/auth/MahfalLogin.tsx: 6 violations (hex:4 inline:0 tw:2)
+  pages/vendor/CalendarSync.tsx: 6 violations (hex:3 inline:0 tw:3)
+  pages/vendor/VendorLogin.tsx: 6 violations (hex:3 inline:0 tw:3)
+  pages/MainLanding.tsx: 5 violations (hex:0 inline:5 tw:0)
+  pages/FAQ.tsx: 4 violations (hex:3 inline:0 tw:1)
+  pages/Favorites.tsx: 4 violations (hex:2 inline:0 tw:2)
+  pages/NotFound.tsx: 4 violations (hex:2 inline:0 tw:2)
+  pages/PublicEventPage.tsx: 3 violations (hex:1 inline:0 tw:2)
+  pages/public/VendorPage.tsx: 3 violations (hex:3 inline:0 tw:0)
+  pages/AboutUs.tsx: 2 violations (hex:1 inline:0 tw:1)
+  pages/Calendar.tsx: 2 violations (hex:1 inline:0 tw:1)
+  pages/FacilityNew.tsx: 2 violations (hex:1 inline:0 tw:1)
+Total files with hardcoded colors: 32
+
+═══ 15. STATE HANDLING AUDIT ═══
+Pages with API calls: 142
+Pages with complete states (L+E+Err): 3
+Pages MISSING states:
+  AdminNotifications.tsx: missing [Loading, Empty]
+  AdminWithdrawals.tsx: missing [Empty]
+  BookingDetails.tsx: missing [Empty]
+  BookingReview.tsx: missing [Empty]
+  BudgetDrafts.tsx: missing [Empty]
+  BulkUpload.tsx: missing [Empty]
+  Calendar.tsx: missing [Empty]
+  ClientDashboard.tsx: missing [Empty]
+  CreateEvent.tsx: missing [Empty]
+  Directory.tsx: missing [Error]
+  EventBudget.tsx: missing [Empty, Error]
+  EventDetail.tsx: missing [Empty]
+  EventGuests.tsx: missing [Empty, Error]
+  EventMembers.tsx: missing [Empty, Error]
+  EventRsvp.tsx: missing [Error]
+  EventTasks.tsx: missing [Empty]
+  EventTimeline.tsx: missing [Empty]
+  EventVendors.tsx: missing [Empty, Error]
+  EventWebsite.tsx: missing [Empty, Error]
+  FacilityDetails.tsx: missing [Empty, Error]
+  FacilityNew.tsx: missing [Loading, Empty]
+  FacilityProfile.tsx: missing [Empty]
+  Favorites.tsx: missing [Empty]
+  InvoiceView.tsx: missing [Empty]
+  Loyalty.tsx: missing [Empty]
+  ManageOffers.tsx: missing [Loading, Empty]
+  MarketplaceOffers.tsx: missing [Empty, Error]
+  MarketplaceStoreProfile.tsx: missing [Empty, Error]
+  MarketplaceStores.tsx: missing [Empty]
+  Messages.tsx: missing [Empty]
+  MyBookings.tsx: missing [Error]
+  MyProjects.tsx: missing [Empty, Error]
+  MySubscription.tsx: missing [Empty, Error]
+  NasaqLanding.tsx: missing [Loading, Empty]
+  NotificationCenter.tsx: missing [Error]
+  NotificationSettings.tsx: missing [Empty]
+  Notifications.tsx: missing [Empty, Error]
+  OfferDetail.tsx: missing [Empty]
+  OfferDetails.tsx: missing [Empty]
+  OtpLogin.tsx: missing [Loading, Empty]
+  PlanEvent.tsx: missing [Loading, Empty]
+  PlanTemplateDetails.tsx: missing [Loading, Empty]
+  PublicEventPage.tsx: missing [Empty]
+  Referrals.tsx: missing [Empty]
+  Register.tsx: missing [Loading, Empty]
+  Settings.tsx: missing [Empty]
+  SubscriptionStatus.tsx: missing [Empty, Error]
+  Subscriptions.tsx: missing [Empty]
+  TaskDetail.tsx: missing [Empty]
+  VendorFinance.tsx: missing [Empty]
+  admin/AdminDocuments.tsx: missing [Empty]
+  admin/AdminLogin.tsx: missing [Empty]
+  admin/AdminThemeSettings.tsx: missing [Empty]
+  admin/Bookings.tsx: missing [Empty]
+  admin/Categories.tsx: missing [Empty]
+  admin/Coupons.tsx: missing [Empty]
+  admin/Providers.tsx: missing [Empty]
+  admin/ReferralsAdmin.tsx: missing [Empty, Error]
+  admin/Reports.tsx: missing [Empty, Error]
+  admin/Services.tsx: missing [Empty]
+  admin/SystemStats.tsx: missing [Empty]
+  auth/CompleteProfile.tsx: missing [Empty]
+  auth/MagicLinkLogin.tsx: missing [Loading, Empty]
+  auth/MagicLinkVerify.tsx: missing [Empty]
+  auth/MahfalLogin.tsx: missing [Loading, Empty]
+  auth/MahfalRegister.tsx: missing [Loading, Empty]
+  business/BusinessDashboard.tsx: missing [Loading, Empty, Error]
+  client/ClientPortal.tsx: missing [Loading, Error]
+  client/MyPayments.tsx: missing [Empty, Error]
+  client/PaymentAgreementDetails.tsx: missing [Empty]
+  customer/CustomerProfile.tsx: missing [Empty]
+  mahfal/MahfalLogin.tsx: missing [Loading, Empty]
+  marketplace/CompareFacilities.tsx: missing [Empty, Error]
+  marketplace/FlowerShopPage.tsx: missing [Empty, Error]
+  marketplace/MarketplaceHome.tsx: missing [Loading, Error]
+  marketplace/MarketplaceServices.tsx: missing [Error]
+  marketplace/ServiceDetails.tsx: missing [Empty]
+  nasaq/NasaqBookingDetails.tsx: missing [Empty]
+  nasaq/NasaqBookings.tsx: missing [Empty, Error]
+  nasaq/NasaqCalendar.tsx: missing [Empty, Error]
+  nasaq/NasaqInquiries.tsx: missing [Empty]
+  nasaq/NasaqLegalDocuments.tsx: missing [Empty]
+  nasaq/NasaqLogin.tsx: missing [Loading, Empty]
+  nasaq/NasaqPaymentSettings.tsx: missing [Empty]
+  nasaq/NasaqServiceForm.tsx: missing [Loading, Empty]
+  nasaq/NasaqServices.tsx: missing [Empty, Error]
+  public/VendorPage.tsx: missing [Empty]
+  souq/SouqLogin.tsx: missing [Loading, Empty]
+  vendor/CalendarSync.tsx: missing [Empty]
+  vendor/CreateFacility.tsx: missing [Empty]
+  vendor/DepositSettings.tsx: missing [Empty]
+  vendor/ExternalBookings.tsx: missing [Empty]
+  vendor/MicrositeSettings.tsx: missing [Empty]
+  vendor/VendorActivityLog.tsx: missing [Empty]
+  vendor/VendorAddGiftCard.tsx: missing [Loading, Empty]
+  vendor/VendorAddPackage.tsx: missing [Loading, Empty]
+  vendor/VendorAddProduct.tsx: missing [Loading, Empty]
+  vendor/VendorAddSubscription.tsx: missing [Loading, Empty]
+  vendor/VendorAddons.tsx: missing [Empty]
+  vendor/VendorAlerts.tsx: missing [Empty, Error]
+  vendor/VendorBookingsEnterprise.tsx: missing [Empty]
+  vendor/VendorCustomFields.tsx: missing [Empty]
+  vendor/VendorCustomersEnterprise.tsx: missing [Loading, Error]
+  vendor/VendorDailyOps.tsx: missing [Empty, Error]
+  vendor/VendorDashboardEnterprise.tsx: missing [Empty, Error]
+  vendor/VendorDashboardNasaq.tsx: missing [Empty, Error]
+  vendor/VendorFlowerBouquets.tsx: missing [Empty]
+  vendor/VendorFlowerDailyOffer.tsx: missing [Empty]
+  vendor/VendorFlowerDashboard.tsx: missing [Empty, Error]
+  vendor/VendorFlowerDelivery.tsx: missing [Empty]
+  vendor/VendorFlowerGiftCards.tsx: missing [Empty]
+  vendor/VendorFlowerGifts.tsx: missing [Empty]
+  vendor/VendorFlowerInventory.tsx: missing [Empty]
+  vendor/VendorFlowerSchedule.tsx: missing [Empty]
+  vendor/VendorFlowerSeasonal.tsx: missing [Empty]
+  vendor/VendorFlowerVases.tsx: missing [Empty]
+  vendor/VendorInvoices.tsx: missing [Empty]
+  vendor/VendorLogin.tsx: missing [Loading, Empty]
+  vendor/VendorMessages.tsx: missing [Empty]
+  vendor/VendorOffers.tsx: missing [Empty]
+  vendor/VendorOffersNew.tsx: missing [Empty]
+  vendor/VendorProfile.tsx: missing [Empty]
+  vendor/VendorProjects.tsx: missing [Empty]
+  vendor/VendorProviders.tsx: missing [Empty]
+  vendor/VendorRegister.tsx: missing [Loading, Empty]
+  vendor/VendorReports.tsx: missing [Empty]
+  vendor/VendorReviews.tsx: missing [Empty]
+  vendor/VendorServices.tsx: missing [Empty]
+  vendor/VendorSettingsEnterprise.tsx: missing [Loading, Empty]
+  vendor/VendorSubscription.tsx: missing [Empty]
+  vendor/VendorWallet.tsx: missing [Empty]
+  vendor/settings/BankSettings.tsx: missing [Empty]
+  vendor/settings/BookingSettings.tsx: missing [Empty]
+  vendor/settings/CommissionsSettings.tsx: missing [Empty]
+  vendor/settings/FacilitySettings.tsx: missing [Empty]
+  vendor/settings/NotificationSettings.tsx: missing [Empty]
+  vendor/settings/PaymentMethodsSettings.tsx: missing [Empty]
+  vendor/settings/SecuritySettings.tsx: missing [Empty, Error]
+  vendor/settings/WorkingHoursSettings.tsx: missing [Empty]
+
+═══ SUMMARY ═══
+Routes: 187
+Pages: 174
+Components: 126
+Modals: 71 in 49 files
+API Procedures: 858
+DB Tables: 176
+Test Files: 45
+CSS Variables: 260
+Color Violations: 32 files
+Pages missing states: 139/142

@@ -1118,4 +1118,104 @@
 - [x] Empty State واضح ومفهوم (PageEmpty)
 - [x] Error State نظيف غير تقني (PageError + referenceId)
 - [x] اختبار الصفحة المرجعية (39/39 نجاح)
-- [ ] حفظ checkpoint نهائي لمرحلة UX Readiness
+- [x] حفظ checkpoint نهائي لمرحلة UX Readiness (version: 13d7105c)
+
+---
+
+## 🔵 Enterprise Audit + Inventory + Fix Plan — Vendor Portal
+
+**التاريخ:** 2026-02-09
+**النطاق:** فحص شامل + توثيق + تطبيق نموذج مؤسسي + ثيم مركزي + سايدبار
+
+### PHASE 0 — Output Contract (ملفات التسليم)
+- [ ] VENDOR_PAGES_MAP.md — جدول شامل لكل Route/صفحة/Modal
+- [ ] VENDOR_BUGS_WITH_LINKS.md — كل خطأ مع رابط + سبب + حل
+- [ ] ENTERPRISE_PAGE_MODEL.md — النموذج المؤسسي القياسي
+- [ ] THEME_SYSTEM_SPEC.md — توكنز الثيم المركزي
+- [ ] SIDEBAR_SPEC.md — معيار السايدبار المؤسسي
+- [ ] IMPLEMENTATION_PLAN.md — خطة تنفيذ بالأولوية
+
+### PHASE 1 — Full Inventory
+- [ ] Router Inventory (كل المسارات)
+- [ ] Navigation Inventory (سايدبار + قوائم)
+- [ ] RBAC/Permissions Inventory
+- [ ] Feature Flags Inventory
+- [ ] UI Entry Points (Modals/Flows/CTAs)
+
+### PHASE 2 — Bug Triaging
+- [ ] فحص /vendor/reports
+- [ ] فحص /vendor/invoices
+- [ ] فحص مخزون الورد/flowers
+- [ ] فحص السايدبار (ترتيب/تفرعات/نواقص)
+- [ ] فحص كل صفحة لـ loading/empty/error states
+
+### PHASE 3-4 — النموذج المؤسسي + الثيم
+- [ ] ENTERPRISE_PAGE_MODEL.md (Layout + States + Data UX + Telemetry)
+- [ ] THEME_SYSTEM_SPEC.md (Semantic + Component + Motion + Loader + Shadow tokens)
+- [ ] SIDEBAR_SPEC.md (Hierarchy + Badges + Gating + NAV_REGISTRY)
+
+### PHASE 5-6 — بناء Theme System + Sidebar + Components
+- [ ] بناء theme tokens في CSS variables
+- [ ] بناء NAV_REGISTRY + Sidebar component
+- [ ] بناء shared institutional components
+
+### PHASE 7 — تطبيق النموذج + إصلاح الأخطاء
+- [ ] تطبيق النموذج على كل صفحات Vendor
+- [ ] إصلاح الأخطاء المكتشفة
+- [ ] ComingSoon placeholder للصفحات الناقصة
+
+### PHASE 8 — Verification
+- [ ] اختبارات Vitest
+- [ ] health check API responses
+- [ ] تقرير BEFORE/AFTER نهائي
+- [ ] حفظ checkpoint نهائي
+
+
+## 🏛️ إعادة البناء المؤسسي الشامل (Enterprise Rebuild)
+
+### PHASE 1: Full Inventory + Feature Registry
+- [x] تحديث feature-registry.ts ليكون المصدر الوحيد للحقيقة (50+ feature)
+- [x] إضافة جميع features الناقصة (admin + vendor)
+- [x] تصنيف كل feature بحالة: ready / draft / stub
+- [x] إضافة groupOrder و sortOrder لكل feature
+- [x] إضافة STATUS_LABELS و STATUS_COLORS
+- [x] إضافة getNavigationGroups و getSortedNavigationGroups
+
+### PHASE 2: Enterprise Sidebar — Vendor (NasaqEnterpriseLayout)
+- [x] إعادة كتابة NasaqEnterpriseLayout بسايدبار ديناميكي
+- [x] السايدبار يقرأ من feature-registry (لا عناصر ثابتة)
+- [x] عرض badges حالة لكل عنصر (قريباً / تحت الإعداد)
+- [x] تجميع العناصر حسب المجموعات
+- [x] دعم collapsed mode + tooltips
+
+### PHASE 3: Enterprise Sidebar — Admin (DashboardLayout)
+- [x] إعادة كتابة DashboardLayout بسايدبار ديناميكي
+- [x] السايدبار يقرأ من feature-registry (لا عناصر ثابتة)
+- [x] عرض badges حالة لكل عنصر
+- [x] تجميع العناصر حسب المجموعات
+
+### PHASE 4: Safe Exposure + ComingSoon
+- [x] إنشاء ComingSoonPage مؤسسي (auto-detect من feature-registry)
+- [x] إضافة routes الناقصة في App.tsx مع ComingSoon
+- [x] كل الأقسام تظهر في السايدبار حتى غير المكتملة
+
+### PHASE 5: Theme Governance
+- [x] إزالة ألوان hex مباشرة من ComingSoonPage
+- [x] استخدام CSS Variables فقط (var(--portal-*))
+- [x] التأكد من عدم وجود ألوان مباشرة في المكونات الأساسية
+- [x] كتابة GOVERNANCE_RULES.md
+
+### PHASE 6: Documentation
+- [x] كتابة INVENTORY.md الشامل
+- [x] تحديث SIDEBAR_MODEL.md
+- [x] تحديث FEATURE_REGISTRY.md
+- [x] كتابة GOVERNANCE_RULES.md
+
+### PHASE 7: Testing
+- [x] كتابة 29 اختبار Vitest (enterprise-system.test.ts)
+- [x] اختبار بنية feature-registry
+- [x] اختبار Route Coverage (Safe Exposure)
+- [x] اختبار Theme Governance (لا ألوان مباشرة)
+- [x] اختبار وجود ملفات التوثيق
+- [x] اختبار Sidebar Model (dynamic navigation)
+- [x] جميع الاختبارات ناجحة (29/29) ✅

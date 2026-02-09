@@ -1,0 +1,46 @@
+{
+  "query": "SELECT TABLE_NAME, COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE COLUMN_NAME LIKE '%quarantin%' ORDER BY TABLE_NAME",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute SELECT TABLE_NAME, COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE COLUMN_NAME LIKE '%quarantin%' ORDER BY TABLE_NAME",
+  "rows": [
+    {
+      "TABLE_NAME": "bookings",
+      "COLUMN_NAME": "isQuarantined"
+    },
+    {
+      "TABLE_NAME": "bookings",
+      "COLUMN_NAME": "quarantineReason"
+    },
+    {
+      "TABLE_NAME": "bookings",
+      "COLUMN_NAME": "quarantinedAt"
+    },
+    {
+      "TABLE_NAME": "quarantine_records",
+      "COLUMN_NAME": "quarantine_reason"
+    },
+    {
+      "TABLE_NAME": "quarantine_records",
+      "COLUMN_NAME": "quarantined_by"
+    },
+    {
+      "TABLE_NAME": "quarantine_records",
+      "COLUMN_NAME": "quarantine_status"
+    },
+    {
+      "TABLE_NAME": "services",
+      "COLUMN_NAME": "isQuarantined"
+    },
+    {
+      "TABLE_NAME": "services",
+      "COLUMN_NAME": "quarantineReason"
+    },
+    {
+      "TABLE_NAME": "services",
+      "COLUMN_NAME": "quarantinedAt"
+    }
+  ],
+  "messages": [],
+  "stdout": "TABLE_NAME\tCOLUMN_NAME\nbookings\tisQuarantined\nbookings\tquarantineReason\nbookings\tquarantinedAt\nquarantine_records\tquarantine_reason\nquarantine_records\tquarantined_by\nquarantine_records\tquarantine_status\nservices\tisQuarantined\nservices\tquarantineReason\nservices\tquarantinedAt\n",
+  "stderr": "",
+  "execution_time_ms": 1550
+}

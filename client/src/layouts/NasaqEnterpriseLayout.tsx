@@ -1,37 +1,144 @@
-import { ReactNode, useState } from "react";
+/**
+ * ═══════════════════════════════════════════════════════════════════════════════
+ * NasaqEnterpriseLayout — السايدبار المؤسسي لبوابة المورد (نسق)
+ * 
+ * يقرأ من feature-registry.ts (المصدر الوحيد للحقيقة)
+ * يعرض جميع الأقسام مع badges حالة (جاهز / قريباً / تحت الإعداد)
+ * ═══════════════════════════════════════════════════════════════════════════════
+ */
+
+import { ReactNode, useState, useCallback } from "react";
 import { Link, useLocation } from "wouter";
 import {
-  LayoutDashboard, Package, Calendar, Users, Settings, FileText,
-  BarChart3, User, LogOut, ChevronLeft, ChevronRight, Menu, X,
-  CreditCard, Bell, Store, Briefcase, MessageSquare, Wallet,
+  ChevronLeft, ChevronRight, Menu, X, User, LogOut, Settings,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem,
   DropdownMenuSeparator, DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import {
+  Tooltip, TooltipContent, TooltipProvider, TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { trpc } from "@/lib/trpc";
 import NotificationDropdown from "@/components/NotificationDropdown";
+import {
+  getSortedNavigationGroups,
+  STATUS_LABELS,
+  type Feature,
+  type FeatureStatus,
+} from "@/shared/feature-registry";
+import { useToast } from "@/hooks/use-toast";
 
 interface NasaqEnterpriseLayoutProps {
   children: ReactNode;
 }
 
-// ✅ الألوان تُدار مركزياً عبر CSS Variables في index.css → [data-portal="nasaq"]
+// ═══ Status Badge Component ═══
+function StatusBadge({ status }: { status: FeatureStatus }) {
+  if (status === "ready") return null;
+  
+  const label = STATUS_LABELS[status];
+  const isStub = status === "stub";
+  
+  return (
+    <span
+      className={`inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-medium leading-none whitespace-nowrap ${
+        isStub
+          ? "bg-slate-100 text-slate-500"
+          : "bg-amber-50 text-amber-600"
+      }`}
+    >
+      {label}
+    </span>
+  );
+}
 
-const navigationItems = [
-  { icon: LayoutDashboard, label: "لوحة التحكم", href: "/nasaq/dashboard" },
-  { icon: Package, label: "الخدمات", href: "/vendor/services" },
-  { icon: Calendar, label: "الحجوزات", href: "/vendor/bookings" },
-  { icon: Users, label: "العملاء", href: "/vendor/customers" },
-  { icon: CreditCard, label: "الفواتير", href: "/vendor/invoices" },
-  { icon: Wallet, label: "المحفظة", href: "/vendor/wallet" },
-  { icon: BarChart3, label: "التقارير", href: "/vendor/reports" },
-  { icon: MessageSquare, label: "الرسائل", href: "/vendor/messages" },
-  { icon: Settings, label: "الإعدادات", href: "/vendor/settings" },
-];
+// ═══ Sidebar Item Component ═══
+function SidebarItem({
+  feature,
+  isActive,
+  collapsed,
+  onNavigate,
+}: {
+  feature: Feature;
+  isActive: boolean;
+  collapsed: boolean;
+  onNavigate?: () => void;
+}) {
+  const { toast } = useToast();
+  const Icon = feature.icon;
+  
+  const handleClick = useCallback(() => {
+    if (feature.status === "stub") {
+      toast({
+        title: "تحت الإعداد",
+        description: `قسم "${feature.label}" سيتوفر قريباً`,
+      });
+      return;
+    }
+    onNavigate?.();
+  }, [feature, toast, onNavigate]);
+  
+  const content = (
+    <div
+      onClick={handleClick}
+      className={`flex items-center gap-3 px-3 py-2.5 mb-0.5 rounded-xl text-sm font-medium transition-all duration-200 cursor-pointer ${
+        isActive
+          ? "bg-gradient-to-l from-[var(--nasaq-primary-lighter)]/20 to-transparent text-[var(--nasaq-primary)] shadow-sm border-r-2 border-[var(--nasaq-primary)]"
+          : feature.status === "stub"
+            ? "text-slate-400 hover:bg-slate-50"
+            : "text-slate-600 hover:bg-slate-50 hover:text-[var(--nasaq-primary)]"
+      } ${collapsed ? "justify-center px-2" : ""}`}
+    >
+      <Icon className={`w-[18px] h-[18px] shrink-0 ${feature.status === "stub" ? "opacity-50" : ""}`} />
+      {!collapsed && (
+        <>
+          <span className="flex-1 truncate">{feature.label}</span>
+          <StatusBadge status={feature.status} />
+        </>
+      )}
+    </div>
+  );
+  
+  // If stub, don't wrap in Link
+  if (feature.status === "stub") {
+    return collapsed ? (
+      <TooltipProvider delayDuration={0}>
+        <Tooltip>
+          <TooltipTrigger asChild>{content}</TooltipTrigger>
+          <TooltipContent side="left" className="text-xs">
+            <span>{feature.label}</span>
+            <span className="text-slate-400 mr-1">— تحت الإعداد</span>
+          </TooltipContent>
+        </Tooltip>
+      </TooltipProvider>
+    ) : content;
+  }
+  
+  const linked = <Link href={feature.route}>{content}</Link>;
+  
+  if (collapsed) {
+    return (
+      <TooltipProvider delayDuration={0}>
+        <Tooltip>
+          <TooltipTrigger asChild>{linked}</TooltipTrigger>
+          <TooltipContent side="left" className="text-xs">
+            <span>{feature.label}</span>
+            {feature.status !== "ready" && (
+              <span className="text-amber-500 mr-1">— {STATUS_LABELS[feature.status]}</span>
+            )}
+          </TooltipContent>
+        </Tooltip>
+      </TooltipProvider>
+    );
+  }
+  
+  return linked;
+}
 
+// ═══ Main Layout ═══
 export default function NasaqEnterpriseLayout({ children }: NasaqEnterpriseLayoutProps) {
   const [location] = useLocation();
   const { user } = useAuth();
@@ -45,6 +152,42 @@ export default function NasaqEnterpriseLayout({ children }: NasaqEnterpriseLayou
   };
 
   const sidebarWidth = sidebarCollapsed ? "w-16" : "w-64";
+  const navigationGroups = getSortedNavigationGroups("vendor");
+
+  const isActiveRoute = (route: string) => {
+    if (route === "/nasaq/dashboard") return location === route;
+    return location === route || location.startsWith(route + "/");
+  };
+
+  // ═══ Sidebar Content (shared between desktop & mobile) ═══
+  const renderNavigation = (collapsed: boolean, onItemClick?: () => void) => (
+    <nav className="flex-1 overflow-y-auto py-3 px-2">
+      {navigationGroups.map(([groupLabel, features]) => (
+        <div key={groupLabel} className="mb-3">
+          {/* Group Title */}
+          {!collapsed && (
+            <div className="px-3 py-1.5 mb-1">
+              <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
+                {groupLabel}
+              </span>
+            </div>
+          )}
+          {collapsed && <div className="border-t border-slate-100 my-2 mx-2" />}
+          
+          {/* Group Items */}
+          {features.map((feature) => (
+            <SidebarItem
+              key={feature.key}
+              feature={feature}
+              isActive={isActiveRoute(feature.route)}
+              collapsed={collapsed}
+              onNavigate={onItemClick}
+            />
+          ))}
+        </div>
+      ))}
+    </nav>
+  );
 
   return (
     <div className="min-h-screen bg-white flex" dir="rtl" data-portal="nasaq">
@@ -53,9 +196,9 @@ export default function NasaqEnterpriseLayout({ children }: NasaqEnterpriseLayou
         <div className="fixed inset-0 bg-black/30 z-40 md:hidden" onClick={() => setMobileOpen(false)} />
       )}
 
-      {/* Sidebar - محسّن بهوية getnasaq.com */}
+      {/* ═══ Desktop Sidebar ═══ */}
       <aside className={`${sidebarWidth} bg-white border-l border-slate-100 flex-col fixed right-0 top-0 h-screen z-50 transition-all duration-300 ease-in-out hidden md:flex shadow-sm`}>
-        {/* Logo - مساحة أكبر */}
+        {/* Logo */}
         <div className="h-16 flex items-center justify-between border-b border-slate-100 px-4">
           <Link href="/nasaq/dashboard">
             <div className="flex items-center gap-3">
@@ -73,27 +216,10 @@ export default function NasaqEnterpriseLayout({ children }: NasaqEnterpriseLayou
           </button>
         </div>
 
-        {/* Navigation - spacing أكبر وتأثيرات أنعم */}
-        <nav className="flex-1 overflow-y-auto py-4 px-3">
-          {navigationItems.map((item) => {
-            const Icon = item.icon;
-            const isActive = location === item.href || (item.href !== "/nasaq/dashboard" && location.startsWith(item.href + "/"));
-            return (
-              <Link key={item.href} href={item.href}>
-                <div className={`flex items-center gap-3 px-4 py-3 mb-1 rounded-xl text-sm font-medium transition-all duration-200 cursor-pointer ${
-                  isActive
-                    ? "bg-gradient-to-l from-blue-50 to-transparent text-[var(--nasaq-primary)] shadow-sm border-r-2 border-[var(--nasaq-primary)]"
-                    : "text-slate-600 hover:bg-slate-50 hover:text-[var(--nasaq-primary)]"
-                }`}>
-                  <Icon className="w-5 h-5 shrink-0" />
-                  {!sidebarCollapsed && <span>{item.label}</span>}
-                </div>
-              </Link>
-            );
-          })}
-        </nav>
+        {/* Navigation */}
+        {renderNavigation(sidebarCollapsed)}
 
-        {/* User Info - محسّن */}
+        {/* User Info */}
         {!sidebarCollapsed && (
           <div className="border-t border-slate-100 p-4">
             <div className="flex items-center gap-3 text-sm">
@@ -109,8 +235,8 @@ export default function NasaqEnterpriseLayout({ children }: NasaqEnterpriseLayou
         )}
       </aside>
 
-      {/* Mobile Sidebar */}
-      <aside className={`fixed right-0 top-0 h-screen w-64 bg-white border-l border-slate-100 z-50 transition-transform duration-300 md:hidden shadow-lg ${mobileOpen ? "translate-x-0" : "translate-x-full"}`}>
+      {/* ═══ Mobile Sidebar ═══ */}
+      <aside className={`fixed right-0 top-0 h-screen w-72 bg-white border-l border-slate-100 z-50 transition-transform duration-300 md:hidden shadow-lg ${mobileOpen ? "translate-x-0" : "translate-x-full"}`}>
         <div className="h-16 flex items-center justify-between border-b border-slate-100 px-4">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl flex items-center justify-center text-white text-base font-bold shadow-sm" style={{ background: 'var(--nasaq-gradient)' }}>
@@ -122,27 +248,25 @@ export default function NasaqEnterpriseLayout({ children }: NasaqEnterpriseLayou
             <X className="w-5 h-5 text-slate-400" />
           </button>
         </div>
-        <nav className="flex-1 overflow-y-auto py-4 px-3">
-          {navigationItems.map((item) => {
-            const Icon = item.icon;
-            const isActive = location === item.href || (item.href !== "/nasaq/dashboard" && location.startsWith(item.href + "/"));
-            return (
-              <Link key={item.href} href={item.href}>
-                <div onClick={() => setMobileOpen(false)} className={`flex items-center gap-3 px-4 py-3 mb-1 rounded-xl text-sm font-medium transition-all duration-200 cursor-pointer ${
-                  isActive ? "bg-gradient-to-l from-blue-50 to-transparent text-[var(--nasaq-primary)] shadow-sm border-r-2 border-[var(--nasaq-primary)]" : "text-slate-600 hover:bg-slate-50 hover:text-[var(--nasaq-primary)]"
-                }`}>
-                  <Icon className="w-5 h-5 shrink-0" />
-                  <span>{item.label}</span>
-                </div>
-              </Link>
-            );
-          })}
-        </nav>
+        {renderNavigation(false, () => setMobileOpen(false))}
+        
+        {/* Mobile User Info */}
+        <div className="border-t border-slate-100 p-4">
+          <div className="flex items-center gap-3 text-sm">
+            <div className="w-10 h-10 rounded-full flex items-center justify-center text-white shadow-sm" style={{ background: 'var(--nasaq-gradient)' }}>
+              <User className="w-5 h-5" />
+            </div>
+            <div className="flex-1 min-w-0">
+              <p className="font-medium text-slate-900 truncate">{user?.name || "مورد"}</p>
+              <p className="text-xs text-slate-500 truncate">{user?.email}</p>
+            </div>
+          </div>
+        </div>
       </aside>
 
-      {/* Main Content */}
+      {/* ═══ Main Content ═══ */}
       <div className={`flex-1 transition-all duration-300 ${sidebarCollapsed ? "md:mr-16" : "md:mr-64"}`}>
-        {/* Top Bar - محسّن */}
+        {/* Top Bar */}
         <header className={`h-16 bg-white/95 backdrop-blur-md border-b border-slate-100 fixed top-0 left-0 z-30 transition-all duration-300 shadow-sm ${sidebarCollapsed ? "md:right-16" : "md:right-64"} right-0`}>
           <div className="h-full px-6 flex items-center justify-between">
             <div className="flex items-center gap-3">
@@ -183,7 +307,7 @@ export default function NasaqEnterpriseLayout({ children }: NasaqEnterpriseLayou
           </div>
         </header>
 
-        {/* Page Content - خلفية بيضاء نقية */}
+        {/* Page Content */}
         <main className="pt-16 min-h-screen bg-white">
           {children}
         </main>

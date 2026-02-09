@@ -1,3 +1,12 @@
+/**
+ * ═══════════════════════════════════════════════════════════════════════════════
+ * DashboardLayout — السايدبار المؤسسي لبوابة الأدمن
+ * 
+ * يقرأ من feature-registry.ts (المصدر الوحيد للحقيقة)
+ * يعرض جميع الأقسام مع badges حالة (جاهز / قريباً / تحت الإعداد)
+ * ═══════════════════════════════════════════════════════════════════════════════
+ */
+
 import { useAuth } from "@/_core/hooks/useAuth";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import {
@@ -25,7 +34,12 @@ import {
 import { getLoginUrl } from "@/const";
 import { getPortalByRole, getHomePathByRole } from "@/lib/portal-utils";
 import { useIsMobile } from "@/hooks/useMobile";
-import { getNavigationGroups } from "@/shared/feature-registry";
+import {
+  getSortedNavigationGroups,
+  STATUS_LABELS,
+  type Feature,
+  type FeatureStatus,
+} from "@/shared/feature-registry";
 import {
   LogOut,
   PanelLeft,
@@ -34,16 +48,33 @@ import { CSSProperties, useEffect, useRef, useState } from "react";
 import { useLocation } from "wouter";
 import { DashboardLayoutSkeleton } from './DashboardLayoutSkeleton';
 import { Button } from "./ui/button";
+import { useToast } from "@/hooks/use-toast";
 import type { LucideIcon } from "lucide-react";
-
-// Navigation is now built from Feature Registry
-// All navigation items come from shared/feature-registry.ts
-// Only features with status="ready" will appear here
 
 const SIDEBAR_WIDTH_KEY = "sidebar-width";
 const DEFAULT_WIDTH = 280;
 const MIN_WIDTH = 200;
 const MAX_WIDTH = 480;
+
+// ═══ Status Badge for Admin Sidebar ═══
+function AdminStatusBadge({ status }: { status: FeatureStatus }) {
+  if (status === "ready") return null;
+  
+  const label = STATUS_LABELS[status];
+  const isStub = status === "stub";
+  
+  return (
+    <span
+      className={`inline-flex items-center px-1.5 py-0.5 rounded-full text-[9px] font-medium leading-none whitespace-nowrap mr-auto ${
+        isStub
+          ? "bg-slate-100 text-slate-400"
+          : "bg-amber-50 text-amber-500"
+      }`}
+    >
+      {label}
+    </span>
+  );
+}
 
 export default function DashboardLayout({
   children,
@@ -55,21 +86,17 @@ export default function DashboardLayout({
     return saved ? parseInt(saved, 10) : DEFAULT_WIDTH;
   });
   const { loading, user } = useAuth();
-
   useEffect(() => {
     localStorage.setItem(SIDEBAR_WIDTH_KEY, sidebarWidth.toString());
   }, [sidebarWidth]);
-
   if (loading) {
     return <DashboardLayoutSkeleton />
   }
-
   // تحويل المستخدم للبوابة الصحيحة حسب role
   if (user && user.role) {
     const correctPath = getHomePathByRole(user.role as 'user' | 'provider' | 'admin');
     const currentPath = window.location.pathname;
     
-    // إذا كان المستخدم في بوابة خاطئة، حوّله للبوابة الصحيحة
     if (user.role === 'provider' && !currentPath.startsWith('/nasaq')) {
       window.location.href = correctPath;
       return <DashboardLayoutSkeleton />;
@@ -85,10 +112,8 @@ export default function DashboardLayout({
   }
 
   if (!user) {
-    // تحديد البوابة من المسار الحالي
     const currentPath = window.location.pathname;
     
-    // الأدمن يوجه إلى /admin/login مباشرة
     if (currentPath.startsWith('/admin')) {
       window.location.href = '/admin/login';
       return (
@@ -165,6 +190,7 @@ function DashboardLayoutContent({
   const [isResizing, setIsResizing] = useState(false);
   const sidebarRef = useRef<HTMLDivElement>(null);
   const isMobile = useIsMobile();
+  const { toast } = useToast();
 
   useEffect(() => {
     if (isCollapsed) {
@@ -202,6 +228,20 @@ function DashboardLayoutContent({
     };
   }, [isResizing, setSidebarWidth]);
 
+  // Navigation groups from feature-registry
+  const navigationGroups = getSortedNavigationGroups("admin");
+
+  const handleNavClick = (feature: Feature) => {
+    if (feature.status === "stub") {
+      toast({
+        title: "تحت الإعداد",
+        description: `قسم "${feature.label}" سيتوفر قريباً`,
+      });
+      return;
+    }
+    setLocation(feature.route);
+  };
+
   return (
     <>
       <div className="relative" ref={sidebarRef}>
@@ -230,7 +270,7 @@ function DashboardLayoutContent({
           </SidebarHeader>
 
           <SidebarContent className="gap-0 py-2">
-            {Object.entries(getNavigationGroups("admin")).map(([groupLabel, features]) => (
+            {navigationGroups.map(([groupLabel, features]) => (
               <SidebarGroup key={groupLabel} className="px-2 py-1">
                 {!isCollapsed && (
                   <SidebarGroupLabel className="text-xs font-semibold text-muted-foreground px-2 py-2">
@@ -240,38 +280,22 @@ function DashboardLayoutContent({
                 <SidebarGroupContent>
                   <SidebarMenu>
                     {features.map(feature => {
-                      const item = { icon: feature.icon, label: feature.label, path: feature.route };
-                      const isActive = location === item.path;
+                      const isActive = location === feature.route;
                       return (
-                        <SidebarMenuItem key={item.path}>
+                        <SidebarMenuItem key={feature.key}>
                           <SidebarMenuButton
                             isActive={isActive}
-                            onClick={() => {
-                              // Guard: تحذير في dev mode إذا كان الرابط غير معرف
-                              if (import.meta.env.DEV) {
-                                const validRoutes = [
-                                  '/admin/dashboard',
-                                  '/admin/categories',
-                                  '/admin/users',
-                                  '/admin/coupons',
-                                  '/admin/reports',
-                                  '/admin/theme',
-                                ];
-                                if (!validRoutes.includes(item.path)) {
-                                  console.error(
-                                    `⚠️ [Navigation Guard] الرابط "${item.path}" غير معرف في App.tsx Routes!`
-                                  );
-                                }
-                              }
-                              setLocation(item.path);
-                            }}
-                            tooltip={item.label}
-                            className={`h-9 transition-all font-normal`}
+                            onClick={() => handleNavClick(feature)}
+                            tooltip={feature.label}
+                            className={`h-9 transition-all font-normal ${
+                              feature.status === "stub" ? "opacity-50" : ""
+                            }`}
                           >
-                            <item.icon
+                            <feature.icon
                               className={`h-4 w-4 ${isActive ? "text-primary" : ""}`}
                             />
-                            <span>{item.label}</span>
+                            <span className="flex-1">{feature.label}</span>
+                            <AdminStatusBadge status={feature.status} />
                           </SidebarMenuButton>
                         </SidebarMenuItem>
                       );
@@ -328,8 +352,8 @@ function DashboardLayoutContent({
           <div className="flex border-b h-14 items-center justify-between bg-background/95 px-2 backdrop-blur supports-[backdrop-filter]:backdrop-blur sticky top-0 z-40">
             <div className="flex items-center gap-2">
               <SidebarTrigger className="h-9 w-9 rounded-lg bg-background" />
-              <span className="font-bold text-lg bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
-                منصة محفل
+              <span className="font-bold text-lg" style={{ color: 'var(--nasaq-primary)' }}>
+                لوحة التحكم
               </span>
             </div>
           </div>

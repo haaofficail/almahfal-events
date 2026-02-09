@@ -735,3 +735,52 @@
   
   --radius: var(--nasaq-radius-md);
 }
+
+/* ═══════════════════════════════════════════════════════════
+   🏛️ Portal-Agnostic Variables — المتغيرات المحايدة
+   كل مكون يستخدم --portal-* بدلاً من --nasaq-* مباشرة
+   ═══════════════════════════════════════════════════════════ */
+
+[data-portal="nasaq"] {
+  --portal-primary: var(--nasaq-primary);
+  --portal-primary-dark: var(--nasaq-primary-dark);
+  --portal-primary-light: var(--nasaq-primary-light);
+  --portal-primary-lighter: var(--nasaq-primary-lighter);
+  --portal-gradient: var(--nasaq-gradient);
+  --portal-gradient-subtle: var(--nasaq-gradient-subtle);
+  --portal-bg: var(--nasaq-bg);
+  --portal-bg-warm: var(--nasaq-bg-warm, oklch(0.98 0.002 250));
+}
+
+[data-portal="souq"] {
+  --portal-primary: var(--souq-primary);
+  --portal-primary-dark: var(--souq-primary-dark);
+  --portal-primary-light: var(--souq-primary-light);
+  --portal-primary-lighter: var(--souq-primary-lighter);
+  --portal-gradient: var(--gradient-souq);
+  --portal-gradient-subtle: var(--gradient-souq-subtle);
+  --portal-bg: oklch(1 0 0);
+  --portal-bg-warm: oklch(0.98 0.005 300);
+}
+
+[data-portal="mahfal"] {
+  --portal-primary: var(--mahfal-primary);
+  --portal-primary-dark: var(--mahfal-primary-dark);
+  --portal-primary-light: var(--mahfal-primary-light);
+  --portal-primary-lighter: var(--mahfal-primary-lighter, oklch(0.55 0.08 350));
+  --portal-gradient: var(--gradient-mahfal);
+  --portal-gradient-subtle: var(--gradient-mahfal-subtle);
+  --portal-bg: oklch(1 0 0);
+  --portal-bg-warm: oklch(0.98 0.005 350);
+}
+
+[data-portal="admin"] {
+  --portal-primary: var(--admin-primary);
+  --portal-primary-dark: oklch(0.30 0.10 260);
+  --portal-primary-light: oklch(0.50 0.06 260);
+  --portal-primary-lighter: oklch(0.60 0.04 260);
+  --portal-gradient: linear-gradient(135deg, oklch(0.40 0.08 260), oklch(0.35 0.10 260));
+  --portal-gradient-subtle: linear-gradient(135deg, oklch(0.98 0.003 260), oklch(0.97 0.005 260));
+  --portal-bg: oklch(1 0 0);
+  --portal-bg-warm: oklch(0.98 0.003 260);
+}

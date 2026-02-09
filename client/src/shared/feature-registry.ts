@@ -6,10 +6,11 @@
  * 
  * القواعد:
  * 1. كل Feature يجب أن يكون مسجل هنا
- * 2. فقط Features حالتها "ready" تظهر في Navigation
- * 3. Features حالتها "draft" موجودة لكن مخفية
- * 4. ممنوع حذف أي Feature حالته "draft"
- * 5. ممنوع أي رابط يدوي خارج هذا الملف
+ * 2. Features حالتها "ready" تظهر في Navigation بدون وسم
+ * 3. Features حالتها "draft" تظهر مع وسم "قريباً"
+ * 4. Features حالتها "stub" تظهر مع وسم "تحت الإعداد"
+ * 5. ممنوع حذف أي Feature
+ * 6. ممنوع أي رابط يدوي خارج هذا الملف
  */
 
 import type { LucideIcon } from "lucide-react";
@@ -44,13 +45,18 @@ import {
   Ticket,
   LogIn,
   UserCircle,
+  Plus,
+  Flower2,
+  Globe,
+  ExternalLink,
+  Palette,
 } from "lucide-react";
 
 // ============================================================================
 // Types
 // ============================================================================
 
-export type FeatureStatus = "ready" | "draft";
+export type FeatureStatus = "ready" | "draft" | "stub";
 export type FeatureOwner = "admin" | "vendor";
 
 export interface Feature {
@@ -60,10 +66,10 @@ export interface Feature {
   /** Owner of the feature (admin or vendor) */
   owner: FeatureOwner;
   
-  /** Current status (ready = visible, draft = hidden) */
+  /** Current status */
   status: FeatureStatus;
   
-  /** Route path (e.g., "/admin/users" or "/vendor/services") */
+  /** Route path */
   route: string;
   
   /** Display label in Arabic */
@@ -72,18 +78,43 @@ export interface Feature {
   /** Icon component */
   icon: LucideIcon;
   
-  /** Optional: Group label for navigation */
+  /** Group label for navigation */
   group?: string;
   
-  /** Optional: Description */
+  /** Group sort order (lower = higher) */
+  groupOrder?: number;
+  
+  /** Sort order within group */
+  sortOrder?: number;
+  
+  /** Description */
   description?: string;
   
-  /** Optional: Requires authentication */
+  /** Requires authentication */
   requiresAuth?: boolean;
   
-  /** Optional: Requires specific role */
+  /** Requires specific role */
   requiresRole?: "admin" | "vendor" | "superadmin";
+  
+  /** Show in sidebar navigation */
+  showInNav?: boolean;
 }
+
+// ============================================================================
+// Status Labels & Badges
+// ============================================================================
+
+export const STATUS_LABELS: Record<FeatureStatus, string> = {
+  ready: "",
+  draft: "قريباً",
+  stub: "تحت الإعداد",
+};
+
+export const STATUS_COLORS: Record<FeatureStatus, { bg: string; text: string }> = {
+  ready: { bg: "", text: "" },
+  draft: { bg: "bg-amber-50 dark:bg-amber-950/30", text: "text-amber-600 dark:text-amber-400" },
+  stub: { bg: "bg-slate-100 dark:bg-slate-800", text: "text-slate-500 dark:text-slate-400" },
+};
 
 // ============================================================================
 // Admin Features
@@ -99,6 +130,9 @@ const adminFeatures: Feature[] = [
     label: "لوحة التحكم",
     icon: LayoutDashboard,
     group: "الرئيسية",
+    groupOrder: 1,
+    sortOrder: 1,
+    showInNav: true,
     requiresAuth: true,
     requiresRole: "admin",
   },
@@ -112,6 +146,9 @@ const adminFeatures: Feature[] = [
     label: "الفئات",
     icon: FolderTree,
     group: "إدارة المحتوى",
+    groupOrder: 2,
+    sortOrder: 1,
+    showInNav: true,
     requiresAuth: true,
     requiresRole: "admin",
   },
@@ -123,6 +160,9 @@ const adminFeatures: Feature[] = [
     label: "المنشآت",
     icon: Building2,
     group: "إدارة المحتوى",
+    groupOrder: 2,
+    sortOrder: 2,
+    showInNav: true,
     requiresAuth: true,
     requiresRole: "admin",
   },
@@ -134,6 +174,9 @@ const adminFeatures: Feature[] = [
     label: "الخدمات",
     icon: Package,
     group: "إدارة المحتوى",
+    groupOrder: 2,
+    sortOrder: 3,
+    showInNav: true,
     requiresAuth: true,
     requiresRole: "admin",
   },
@@ -145,6 +188,23 @@ const adminFeatures: Feature[] = [
     label: "الحجوزات",
     icon: Calendar,
     group: "إدارة المحتوى",
+    groupOrder: 2,
+    sortOrder: 4,
+    showInNav: true,
+    requiresAuth: true,
+    requiresRole: "admin",
+  },
+  {
+    key: "admin_documents",
+    owner: "admin",
+    status: "ready",
+    route: "/admin/documents",
+    label: "الوثائق",
+    icon: FileCheck,
+    group: "إدارة المحتوى",
+    groupOrder: 2,
+    sortOrder: 5,
+    showInNav: true,
     requiresAuth: true,
     requiresRole: "admin",
   },
@@ -158,6 +218,9 @@ const adminFeatures: Feature[] = [
     label: "المستخدمين",
     icon: Users,
     group: "إدارة المستخدمين",
+    groupOrder: 3,
+    sortOrder: 1,
+    showInNav: true,
     requiresAuth: true,
     requiresRole: "admin",
   },
@@ -169,6 +232,9 @@ const adminFeatures: Feature[] = [
     label: "مقدمي الخدمات",
     icon: UserPlus,
     group: "إدارة المستخدمين",
+    groupOrder: 3,
+    sortOrder: 2,
+    showInNav: true,
     requiresAuth: true,
     requiresRole: "admin",
   },
@@ -180,11 +246,14 @@ const adminFeatures: Feature[] = [
     label: "التقييمات",
     icon: Star,
     group: "إدارة المستخدمين",
+    groupOrder: 3,
+    sortOrder: 3,
+    showInNav: true,
     requiresAuth: true,
     requiresRole: "admin",
   },
   
-  // ========== المالية ==========
+  // ========== المالية والتقارير ==========
   {
     key: "admin_coupons",
     owner: "admin",
@@ -193,6 +262,9 @@ const adminFeatures: Feature[] = [
     label: "الكوبونات",
     icon: Tag,
     group: "المالية والتقارير",
+    groupOrder: 4,
+    sortOrder: 1,
+    showInNav: true,
     requiresAuth: true,
     requiresRole: "admin",
   },
@@ -204,6 +276,9 @@ const adminFeatures: Feature[] = [
     label: "الاشتراكات",
     icon: CreditCard,
     group: "المالية والتقارير",
+    groupOrder: 4,
+    sortOrder: 2,
+    showInNav: true,
     requiresAuth: true,
     requiresRole: "admin",
   },
@@ -215,6 +290,9 @@ const adminFeatures: Feature[] = [
     label: "طلبات السحب",
     icon: DollarSign,
     group: "المالية والتقارير",
+    groupOrder: 4,
+    sortOrder: 3,
+    showInNav: true,
     requiresAuth: true,
     requiresRole: "admin",
   },
@@ -226,6 +304,9 @@ const adminFeatures: Feature[] = [
     label: "التقارير",
     icon: FileText,
     group: "المالية والتقارير",
+    groupOrder: 4,
+    sortOrder: 4,
+    showInNav: true,
     requiresAuth: true,
     requiresRole: "admin",
   },
@@ -234,22 +315,28 @@ const adminFeatures: Feature[] = [
   {
     key: "admin_loyalty",
     owner: "admin",
-    status: "draft",
+    status: "stub",
     route: "/admin/loyalty",
     label: "برنامج الولاء",
     icon: Heart,
     group: "التسويق",
+    groupOrder: 5,
+    sortOrder: 1,
+    showInNav: true,
     requiresAuth: true,
     requiresRole: "admin",
   },
   {
     key: "admin_referrals",
     owner: "admin",
-    status: "draft",
+    status: "stub",
     route: "/admin/referrals",
     label: "الإحالات",
     icon: TrendingUp,
     group: "التسويق",
+    groupOrder: 5,
+    sortOrder: 2,
+    showInNav: true,
     requiresAuth: true,
     requiresRole: "admin",
   },
@@ -263,6 +350,9 @@ const adminFeatures: Feature[] = [
     label: "الإشعارات",
     icon: Bell,
     group: "النظام",
+    groupOrder: 6,
+    sortOrder: 1,
+    showInNav: true,
     requiresAuth: true,
     requiresRole: "admin",
   },
@@ -274,6 +364,9 @@ const adminFeatures: Feature[] = [
     label: "سجل النشاط",
     icon: Activity,
     group: "النظام",
+    groupOrder: 6,
+    sortOrder: 2,
+    showInNav: true,
     requiresAuth: true,
     requiresRole: "admin",
   },
@@ -283,13 +376,16 @@ const adminFeatures: Feature[] = [
     status: "ready",
     route: "/admin/theme",
     label: "إعدادات الثيم",
-    icon: Settings,
+    icon: Palette,
     group: "النظام",
+    groupOrder: 6,
+    sortOrder: 3,
+    showInNav: true,
     requiresAuth: true,
     requiresRole: "admin",
   },
   
-  // ========== Auth ==========
+  // ========== Auth (لا تظهر في السايدبار) ==========
   {
     key: "admin_login",
     owner: "admin",
@@ -297,6 +393,7 @@ const adminFeatures: Feature[] = [
     route: "/admin/login",
     label: "تسجيل الدخول",
     icon: LogIn,
+    showInNav: false,
     requiresAuth: false,
   },
 ];
@@ -306,7 +403,7 @@ const adminFeatures: Feature[] = [
 // ============================================================================
 
 const vendorFeatures: Feature[] = [
-  // ========== Auth ==========
+  // ========== Auth (لا تظهر في السايدبار) ==========
   {
     key: "vendor_login",
     owner: "vendor",
@@ -314,6 +411,7 @@ const vendorFeatures: Feature[] = [
     route: "/vendor/login",
     label: "تسجيل الدخول",
     icon: LogIn,
+    showInNav: false,
     requiresAuth: false,
   },
   {
@@ -323,6 +421,7 @@ const vendorFeatures: Feature[] = [
     route: "/vendor/register",
     label: "تسجيل جديد",
     icon: UserCircle,
+    showInNav: false,
     requiresAuth: false,
   },
   
@@ -335,6 +434,9 @@ const vendorFeatures: Feature[] = [
     label: "لوحة التحكم",
     icon: LayoutDashboard,
     group: "الرئيسية",
+    groupOrder: 1,
+    sortOrder: 1,
+    showInNav: true,
     requiresAuth: true,
     requiresRole: "vendor",
   },
@@ -348,6 +450,9 @@ const vendorFeatures: Feature[] = [
     label: "الخدمات",
     icon: Package,
     group: "إدارة المحتوى",
+    groupOrder: 2,
+    sortOrder: 1,
+    showInNav: true,
     requiresAuth: true,
     requiresRole: "vendor",
   },
@@ -359,6 +464,9 @@ const vendorFeatures: Feature[] = [
     label: "الحجوزات",
     icon: Calendar,
     group: "إدارة المحتوى",
+    groupOrder: 2,
+    sortOrder: 2,
+    showInNav: true,
     requiresAuth: true,
     requiresRole: "vendor",
   },
@@ -370,6 +478,9 @@ const vendorFeatures: Feature[] = [
     label: "العملاء",
     icon: Users,
     group: "إدارة المحتوى",
+    groupOrder: 2,
+    sortOrder: 3,
+    showInNav: true,
     requiresAuth: true,
     requiresRole: "vendor",
   },
@@ -381,6 +492,9 @@ const vendorFeatures: Feature[] = [
     label: "العروض",
     icon: Ticket,
     group: "إدارة المحتوى",
+    groupOrder: 2,
+    sortOrder: 4,
+    showInNav: true,
     requiresAuth: true,
     requiresRole: "vendor",
   },
@@ -392,6 +506,9 @@ const vendorFeatures: Feature[] = [
     label: "المشاريع",
     icon: Briefcase,
     group: "إدارة المحتوى",
+    groupOrder: 2,
+    sortOrder: 5,
+    showInNav: true,
     requiresAuth: true,
     requiresRole: "vendor",
   },
@@ -403,6 +520,23 @@ const vendorFeatures: Feature[] = [
     label: "مقدمي الخدمات",
     icon: UserPlus,
     group: "إدارة المحتوى",
+    groupOrder: 2,
+    sortOrder: 6,
+    showInNav: true,
+    requiresAuth: true,
+    requiresRole: "vendor",
+  },
+  {
+    key: "vendor_flowers",
+    owner: "vendor",
+    status: "ready",
+    route: "/vendor/flowers",
+    label: "محل الورد",
+    icon: Flower2,
+    group: "إدارة المحتوى",
+    groupOrder: 2,
+    sortOrder: 7,
+    showInNav: true,
     requiresAuth: true,
     requiresRole: "vendor",
   },
@@ -416,6 +550,9 @@ const vendorFeatures: Feature[] = [
     label: "الفواتير",
     icon: FileCheck,
     group: "المالية",
+    groupOrder: 3,
+    sortOrder: 1,
+    showInNav: true,
     requiresAuth: true,
     requiresRole: "vendor",
   },
@@ -427,17 +564,9 @@ const vendorFeatures: Feature[] = [
     label: "المحفظة",
     icon: Wallet,
     group: "المالية",
-    requiresAuth: true,
-    requiresRole: "vendor",
-  },
-  {
-    key: "vendor_finance",
-    owner: "vendor",
-    status: "draft",
-    route: "/vendor/finance",
-    label: "المالية",
-    icon: DollarSign,
-    group: "المالية",
+    groupOrder: 3,
+    sortOrder: 2,
+    showInNav: true,
     requiresAuth: true,
     requiresRole: "vendor",
   },
@@ -449,6 +578,9 @@ const vendorFeatures: Feature[] = [
     label: "التقارير",
     icon: BarChart3,
     group: "المالية",
+    groupOrder: 3,
+    sortOrder: 3,
+    showInNav: true,
     requiresAuth: true,
     requiresRole: "vendor",
   },
@@ -460,6 +592,9 @@ const vendorFeatures: Feature[] = [
     label: "الاشتراك",
     icon: CreditCard,
     group: "المالية",
+    groupOrder: 3,
+    sortOrder: 4,
+    showInNav: true,
     requiresAuth: true,
     requiresRole: "vendor",
   },
@@ -473,6 +608,9 @@ const vendorFeatures: Feature[] = [
     label: "الرسائل",
     icon: MessageSquare,
     group: "التواصل",
+    groupOrder: 4,
+    sortOrder: 1,
+    showInNav: true,
     requiresAuth: true,
     requiresRole: "vendor",
   },
@@ -484,6 +622,95 @@ const vendorFeatures: Feature[] = [
     label: "التقييمات",
     icon: Star,
     group: "التواصل",
+    groupOrder: 4,
+    sortOrder: 2,
+    showInNav: true,
+    requiresAuth: true,
+    requiresRole: "vendor",
+  },
+  {
+    key: "vendor_alerts",
+    owner: "vendor",
+    status: "draft",
+    route: "/vendor/alerts",
+    label: "التنبيهات",
+    icon: Bell,
+    group: "التواصل",
+    groupOrder: 4,
+    sortOrder: 3,
+    showInNav: true,
+    requiresAuth: true,
+    requiresRole: "vendor",
+  },
+  
+  // ========== أدوات ==========
+  {
+    key: "vendor_calendar_sync",
+    owner: "vendor",
+    status: "stub",
+    route: "/vendor/calendar-sync",
+    label: "مزامنة التقويم",
+    icon: Calendar,
+    group: "أدوات",
+    groupOrder: 5,
+    sortOrder: 1,
+    showInNav: true,
+    requiresAuth: true,
+    requiresRole: "vendor",
+  },
+  {
+    key: "vendor_activity_log",
+    owner: "vendor",
+    status: "draft",
+    route: "/vendor/activity-log",
+    label: "سجل النشاط",
+    icon: Activity,
+    group: "أدوات",
+    groupOrder: 5,
+    sortOrder: 2,
+    showInNav: true,
+    requiresAuth: true,
+    requiresRole: "vendor",
+  },
+  {
+    key: "vendor_daily",
+    owner: "vendor",
+    status: "draft",
+    route: "/vendor/daily",
+    label: "العمليات اليومية",
+    icon: Clock,
+    group: "أدوات",
+    groupOrder: 5,
+    sortOrder: 3,
+    showInNav: true,
+    requiresAuth: true,
+    requiresRole: "vendor",
+  },
+  {
+    key: "vendor_addons",
+    owner: "vendor",
+    status: "draft",
+    route: "/vendor/addons",
+    label: "الإضافات",
+    icon: Plus,
+    group: "أدوات",
+    groupOrder: 5,
+    sortOrder: 4,
+    showInNav: true,
+    requiresAuth: true,
+    requiresRole: "vendor",
+  },
+  {
+    key: "vendor_custom_fields",
+    owner: "vendor",
+    status: "draft",
+    route: "/vendor/custom-fields",
+    label: "الحقول المخصصة",
+    icon: FileText,
+    group: "أدوات",
+    groupOrder: 5,
+    sortOrder: 5,
+    showInNav: true,
     requiresAuth: true,
     requiresRole: "vendor",
   },
@@ -497,6 +724,9 @@ const vendorFeatures: Feature[] = [
     label: "الإعدادات",
     icon: Settings,
     group: "الإعدادات",
+    groupOrder: 6,
+    sortOrder: 1,
+    showInNav: true,
     requiresAuth: true,
     requiresRole: "vendor",
   },
@@ -508,52 +738,37 @@ const vendorFeatures: Feature[] = [
     label: "الملف الشخصي",
     icon: UserCircle,
     group: "الإعدادات",
-    requiresAuth: true,
-    requiresRole: "vendor",
-  },
-  
-  // ========== أدوات ==========
-  {
-    key: "vendor_calendar_sync",
-    owner: "vendor",
-    status: "draft",
-    route: "/vendor/calendar-sync",
-    label: "مزامنة التقويم",
-    icon: Calendar,
-    group: "أدوات",
+    groupOrder: 6,
+    sortOrder: 2,
+    showInNav: true,
     requiresAuth: true,
     requiresRole: "vendor",
   },
   {
-    key: "vendor_activity_log",
+    key: "vendor_legal_documents",
     owner: "vendor",
-    status: "draft",
-    route: "/vendor/activity-log",
-    label: "سجل النشاط",
-    icon: Activity,
-    group: "أدوات",
+    status: "ready",
+    route: "/nasaq/legal-documents",
+    label: "الوثائق القانونية",
+    icon: Shield,
+    group: "الإعدادات",
+    groupOrder: 6,
+    sortOrder: 3,
+    showInNav: true,
     requiresAuth: true,
     requiresRole: "vendor",
   },
   {
-    key: "vendor_alerts",
+    key: "vendor_help",
     owner: "vendor",
     status: "draft",
-    route: "/vendor/alerts",
-    label: "التنبيهات",
-    icon: Bell,
-    group: "أدوات",
-    requiresAuth: true,
-    requiresRole: "vendor",
-  },
-  {
-    key: "vendor_daily",
-    owner: "vendor",
-    status: "draft",
-    route: "/vendor/daily",
-    label: "العمليات اليومية",
-    icon: Clock,
-    group: "أدوات",
+    route: "/vendor/help",
+    label: "مركز المساعدة",
+    icon: HelpCircle,
+    group: "الإعدادات",
+    groupOrder: 6,
+    sortOrder: 4,
+    showInNav: true,
     requiresAuth: true,
     requiresRole: "vendor",
   },
@@ -562,114 +777,42 @@ const vendorFeatures: Feature[] = [
   {
     key: "vendor_microsite",
     owner: "vendor",
-    status: "draft",
+    status: "stub",
     route: "/vendor/microsite",
     label: "الموقع المصغر",
-    icon: Store,
+    icon: Globe,
     group: "متقدم",
+    groupOrder: 7,
+    sortOrder: 1,
+    showInNav: true,
     requiresAuth: true,
     requiresRole: "vendor",
   },
   {
     key: "vendor_external_bookings",
     owner: "vendor",
-    status: "draft",
+    status: "stub",
     route: "/vendor/external-bookings",
     label: "الحجوزات الخارجية",
-    icon: Calendar,
+    icon: ExternalLink,
     group: "متقدم",
+    groupOrder: 7,
+    sortOrder: 2,
+    showInNav: true,
     requiresAuth: true,
     requiresRole: "vendor",
   },
   {
     key: "vendor_deposit_settings",
     owner: "vendor",
-    status: "draft",
+    status: "stub",
     route: "/vendor/deposit-settings",
     label: "إعدادات الودائع",
     icon: DollarSign,
     group: "متقدم",
-    requiresAuth: true,
-    requiresRole: "vendor",
-  },
-  
-  // ========== إضافة محتوى ==========
-  {
-    key: "vendor_add_menu",
-    owner: "vendor",
-    status: "draft",
-    route: "/vendor/add",
-    label: "قائمة الإضافة",
-    icon: Package,
-    group: "إضافة",
-    requiresAuth: true,
-    requiresRole: "vendor",
-  },
-  {
-    key: "vendor_add_service",
-    owner: "vendor",
-    status: "draft",
-    route: "/vendor/add/service",
-    label: "إضافة خدمة",
-    icon: Package,
-    group: "إضافة",
-    requiresAuth: true,
-    requiresRole: "vendor",
-  },
-  {
-    key: "vendor_add_subscription",
-    owner: "vendor",
-    status: "draft",
-    route: "/vendor/add/subscription",
-    label: "إضافة اشتراك",
-    icon: CreditCard,
-    group: "إضافة",
-    requiresAuth: true,
-    requiresRole: "vendor",
-  },
-  {
-    key: "vendor_add_product",
-    owner: "vendor",
-    status: "draft",
-    route: "/vendor/add/product",
-    label: "إضافة منتج",
-    icon: Package,
-    group: "إضافة",
-    requiresAuth: true,
-    requiresRole: "vendor",
-  },
-  {
-    key: "vendor_add_gift_card",
-    owner: "vendor",
-    status: "draft",
-    route: "/vendor/add/gift-card",
-    label: "إضافة بطاقة هدايا",
-    icon: Gift,
-    group: "إضافة",
-    requiresAuth: true,
-    requiresRole: "vendor",
-  },
-  {
-    key: "vendor_add_package",
-    owner: "vendor",
-    status: "draft",
-    route: "/vendor/add/package",
-    label: "إضافة باقة",
-    icon: Package,
-    group: "إضافة",
-    requiresAuth: true,
-    requiresRole: "vendor",
-  },
-  
-  // ========== المزيد ==========
-  {
-    key: "vendor_more",
-    owner: "vendor",
-    status: "draft",
-    route: "/vendor/more",
-    label: "المزيد",
-    icon: Settings,
-    group: "المزيد",
+    groupOrder: 7,
+    sortOrder: 3,
+    showInNav: true,
     requiresAuth: true,
     requiresRole: "vendor",
   },
@@ -688,70 +831,64 @@ export const FEATURE_REGISTRY: Feature[] = [
 // Helper Functions
 // ============================================================================
 
-/**
- * Get all features
- */
+/** Get all features */
 export function getAllFeatures(): Feature[] {
   return FEATURE_REGISTRY;
 }
 
-/**
- * Get features by owner
- */
+/** Get features by owner */
 export function getFeaturesByOwner(owner: FeatureOwner): Feature[] {
   return FEATURE_REGISTRY.filter((f) => f.owner === owner);
 }
 
-/**
- * Get features by status
- */
+/** Get features by status */
 export function getFeaturesByStatus(status: FeatureStatus): Feature[] {
   return FEATURE_REGISTRY.filter((f) => f.status === status);
 }
 
-/**
- * Get ready features (visible in navigation)
- */
+/** Get ready features (fully functional) */
 export function getReadyFeatures(owner?: FeatureOwner): Feature[] {
   return FEATURE_REGISTRY.filter(
     (f) => f.status === "ready" && (!owner || f.owner === owner)
   );
 }
 
-/**
- * Get draft features (hidden from navigation)
- */
+/** Get draft features (partially functional) */
 export function getDraftFeatures(owner?: FeatureOwner): Feature[] {
   return FEATURE_REGISTRY.filter(
     (f) => f.status === "draft" && (!owner || f.owner === owner)
   );
 }
 
-/**
- * Get feature by key
- */
+/** Get feature by key */
 export function getFeatureByKey(key: string): Feature | undefined {
   return FEATURE_REGISTRY.find((f) => f.key === key);
 }
 
-/**
- * Get feature by route
- */
+/** Get feature by route */
 export function getFeatureByRoute(route: string): Feature | undefined {
   return FEATURE_REGISTRY.find((f) => f.route === route);
 }
 
 /**
  * Get navigation groups for owner
- * Returns features grouped by their group label
+ * Returns ALL features with showInNav=true, grouped and sorted
+ * Includes draft and stub features with their status labels
  */
 export function getNavigationGroups(owner: FeatureOwner): Record<string, Feature[]> {
-  const readyFeatures = getReadyFeatures(owner).filter((f) => f.group);
+  const navFeatures = FEATURE_REGISTRY
+    .filter((f) => f.owner === owner && f.showInNav && f.group)
+    .sort((a, b) => {
+      // Sort by groupOrder first, then sortOrder within group
+      const groupDiff = (a.groupOrder ?? 99) - (b.groupOrder ?? 99);
+      if (groupDiff !== 0) return groupDiff;
+      return (a.sortOrder ?? 99) - (b.sortOrder ?? 99);
+    });
   
   const groups: Record<string, Feature[]> = {};
   
-  readyFeatures.forEach((feature) => {
-    const groupName = feature.group || "أخرى";
+  navFeatures.forEach((feature) => {
+    const groupName = feature.group!;
     if (!groups[groupName]) {
       groups[groupName] = [];
     }
@@ -762,27 +899,36 @@ export function getNavigationGroups(owner: FeatureOwner): Record<string, Feature
 }
 
 /**
- * Check if a route is valid (has a feature)
+ * Get navigation groups sorted as ordered entries
+ * Returns [groupLabel, features][] sorted by groupOrder
  */
+export function getSortedNavigationGroups(owner: FeatureOwner): [string, Feature[]][] {
+  const groups = getNavigationGroups(owner);
+  
+  return Object.entries(groups).sort(([, aFeatures], [, bFeatures]) => {
+    const aOrder = aFeatures[0]?.groupOrder ?? 99;
+    const bOrder = bFeatures[0]?.groupOrder ?? 99;
+    return aOrder - bOrder;
+  });
+}
+
+/** Check if a route is valid */
 export function isValidRoute(route: string): boolean {
   return FEATURE_REGISTRY.some((f) => f.route === route);
 }
 
-/**
- * Check if a route is ready (visible)
- */
+/** Check if a route is ready */
 export function isReadyRoute(route: string): boolean {
   const feature = getFeatureByRoute(route);
   return feature?.status === "ready";
 }
 
-/**
- * Get statistics
- */
+/** Get statistics */
 export function getFeatureStats() {
   const total = FEATURE_REGISTRY.length;
   const ready = getReadyFeatures().length;
   const draft = getDraftFeatures().length;
+  const stub = getFeaturesByStatus("stub").length;
   const admin = getFeaturesByOwner("admin").length;
   const vendor = getFeaturesByOwner("vendor").length;
   
@@ -790,6 +936,7 @@ export function getFeatureStats() {
     total,
     ready,
     draft,
+    stub,
     admin,
     vendor,
     readyAdmin: getReadyFeatures("admin").length,
