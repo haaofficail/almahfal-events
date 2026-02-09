@@ -1,8 +1,9 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import { trpc } from "@/lib/trpc";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Users, Building, Package } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import SystemHealthWidget from "@/components/institutional/SystemHealthWidget";
 
 const StatCard = ({ title, value, icon: Icon, isLoading }: { title: string; value: string | number; icon: any; isLoading: boolean }) => (
   <Card style={{ 
@@ -53,7 +54,9 @@ export default function SystemStats() {
         </p>
       </div>
       
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+        {/* System Health Widget */}
+        <SystemHealthWidget />
         <StatCard
           title="عدد المستخدمين"
           value={usersData?.pagination?.total ?? 0}

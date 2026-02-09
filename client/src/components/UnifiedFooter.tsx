@@ -20,7 +20,7 @@ export function UnifiedFooter() {
           {/* القسم الأول: الشعار والوصف */}
           <div className="space-y-4">
             <div className="flex items-center gap-3">
-              <img src="/mahfal-logo.png" alt="محفل®" className="h-20 w-auto" />
+              <img src="https://files.manuscdn.com/user_upload_by_module/session_file/116034946/YwNoUhRIFnhYiWEU.png" alt="محفل®" className="h-20 w-auto" />
               <div>
                 <h3 className="text-xl font-bold text-[var(--primary)]">محفل®</h3>
                 <p className="text-xs text-gray-400">منصة تخطيط المناسبات</p>

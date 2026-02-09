@@ -1,145 +1,233 @@
 /**
  * ═══════════════════════════════════════════════════════════════════════════════
- * صفحة 404 - الصفحة غير موجودة
- * Not Found Page - يدعم كلا البوابتين (محفل ونسق)
+ * Smart 404 Page — صفحة ذكية تستخدم Route Resolver
+ *
+ * بدلاً من عرض "الصفحة غير موجودة" عشوائياً، تحلل المسار وتعرض:
+ * - FEATURE_SOON → صفحة "قريباً" مع تفاصيل الميزة
+ * - WRONG_PORTAL → توجيه للبوابة الصحيحة
+ * - NO_PERMISSION → رسالة صلاحيات مع تسجيل دخول
+ * - REAL_NOT_FOUND → صفحة 404 حقيقية
  * ═══════════════════════════════════════════════════════════════════════════════
  */
 
 import { Button } from "@/components/ui/button";
-import { Home, AlertCircle, ArrowRight } from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
+import {
+  Home,
+  AlertCircle,
+  ArrowRight,
+  Clock,
+  Construction,
+  Shield,
+  ArrowLeftRight,
+  LogIn,
+  Search,
+  Settings,
+} from "lucide-react";
 import { useLocation, Link } from "wouter";
+import { resolveRoute, type RouteResolution, type RouteContext } from "../../../shared/errors/routeResolver";
+import { getFeatureByRoute, FEATURE_REGISTRY } from "@/shared/feature-registry";
+import { useAuth } from "@/_core/hooks/useAuth";
 
-// ألوان محفل
-const MAHFAL_COLORS = {
-  maroon: "var(--mahfal-primary)",
-  maroonDark: "var(--mahfal-gradient-end)",
-  gradient: "linear-gradient(135deg, var(--mahfal-primary) 0%, var(--mahfal-gradient-end) 100%)",
+// ═══ Portal Detection ═══
+function detectPortal(path: string): { id: string; name: string; homeUrl: string; gradient: string } {
+  if (path.startsWith("/vendor") || path.startsWith("/nasaq")) {
+    return {
+      id: "nasaq",
+      name: "نَسق",
+      homeUrl: "/nasaq",
+      gradient: "linear-gradient(to left, var(--color-accent, #8B5CF6), #6366F1)",
+    };
+  }
+  if (path.startsWith("/admin")) {
+    return {
+      id: "admin",
+      name: "لوحة التحكم",
+      homeUrl: "/admin/dashboard",
+      gradient: "linear-gradient(135deg, #1E293B 0%, #334155 100%)",
+    };
+  }
+  if (path.startsWith("/souq")) {
+    return {
+      id: "souq",
+      name: "سوق",
+      homeUrl: "/souq",
+      gradient: "linear-gradient(135deg, var(--souq-primary, #8B5CF6) 0%, var(--souq-primary-light, #A78BFA) 100%)",
+    };
+  }
+  return {
+    id: "mahfal",
+    name: "محفل",
+    homeUrl: "/",
+    gradient: "linear-gradient(135deg, var(--mahfal-primary, #800020) 0%, var(--mahfal-gradient-end, #5C0018) 100%)",
+  };
+}
+
+// ═══ Feature lookup adapter ═══
+function featureLookup(path: string) {
+  const feature = getFeatureByRoute(path);
+  if (!feature) return undefined;
+  return {
+    key: feature.key,
+    route: feature.route,
+    portal: feature.portal as string,
+    status: feature.status,
+    label: feature.label,
+    requiresAuth: feature.requiresAuth ?? false,
+    requiresRole: feature.requiresRole as string | undefined,
+    featureFlag: undefined as string | undefined,
+    featureFlagEnabled: true,
+    setupDependencies: [] as string[],
+  };
+}
+
+// ═══ Decision Icon Map ═══
+const DECISION_ICONS: Record<string, typeof Clock> = {
+  FEATURE_SOON: Clock,
+  FEATURE_DISABLED: Construction,
+  WRONG_PORTAL: ArrowLeftRight,
+  NO_PERMISSION: Shield,
+  LOGIN_REQUIRED: LogIn,
+  SETUP_REQUIRED: Settings,
+  REAL_NOT_FOUND: AlertCircle,
+  MAINTENANCE: Construction,
+  OK: Home,
 };
 
-// ألوان نسق
-const NASAQ_COLORS = {
-  violet: "var(--souq-primary-light)",
-  indigo: "#6366F1",
-  gradient: "linear-gradient(to left, var(--color-accent), #6366F1)",
-};
-
+// ═══ Main Component ═══
 export default function NotFound() {
   const [location, setLocation] = useLocation();
-  
-  // تحديد إذا كان المستخدم في قسم نسق
-  const isNasaqSection = location.startsWith('/vendor') || location.startsWith('/nasaq');
-  
-  const primaryColor = isNasaqSection ? NASAQ_COLORS.violet : MAHFAL_COLORS.maroon;
-  const darkColor = isNasaqSection ? NASAQ_COLORS.indigo : MAHFAL_COLORS.maroonDark;
-  const gradient = isNasaqSection ? NASAQ_COLORS.gradient : MAHFAL_COLORS.gradient;
-  const brandName = isNasaqSection ? 'نَسق' : 'محفل';
-  const homeUrl = isNasaqSection ? '/nasaq' : '/';
+  const portal = detectPortal(location);
+  const { user } = useAuth();
 
-  const handleGoHome = () => {
-    setLocation(homeUrl);
+  // Build route context
+  const routeContext: RouteContext = {
+    path: location,
+    isAuthenticated: !!user,
+    userRole: user?.role || undefined,
+    currentPortal: portal.id,
   };
 
+  // Smart route resolution
+  const resolution: RouteResolution = resolveRoute(routeContext, featureLookup);
+  const DecisionIcon = DECISION_ICONS[resolution.decision] || AlertCircle;
+
+  // Is it a real 404 or something smarter?
+  const isReal404 = resolution.decision === "REAL_NOT_FOUND";
+  const isFeatureRelated = ["FEATURE_SOON", "FEATURE_DISABLED", "SETUP_REQUIRED"].includes(resolution.decision);
+
   return (
-    <div 
-      className="min-h-screen w-full flex flex-col items-center justify-center px-4" 
+    <div
+      className="min-h-screen w-full flex flex-col items-center justify-center px-4"
       dir="rtl"
-      style={{
-        background: isNasaqSection 
-          ? 'var(--nasaq-gradient-soft)'
-          : "var(--background)"
-      }}
+      style={{ background: "var(--background)" }}
     >
-      {/* الشعار */}
-      <Link href={homeUrl}>
+      {/* Brand Logo */}
+      <Link href={portal.homeUrl}>
         <div className="mb-8">
-          <span 
-            className="text-3xl font-bold tracking-tight"
-            style={{
-              background: gradient,
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent'
-            }}
+          <span
+            className="text-3xl font-bold tracking-tight bg-clip-text text-transparent"
+            style={{ backgroundImage: portal.gradient }}
           >
-            {brandName}
+            {portal.name}
           </span>
         </div>
       </Link>
 
-      {/* أيقونة الخطأ */}
-      <div 
-        className="w-20 h-20 rounded-full flex items-center justify-center mb-6"
-        style={{ backgroundColor: `${primaryColor}15` }}
+      {/* Icon */}
+      <div
+        className="mx-auto w-20 h-20 rounded-2xl flex items-center justify-center mb-6 shadow-lg"
+        style={{ background: isReal404 ? "var(--muted)" : portal.gradient }}
       >
-        <AlertCircle className="w-10 h-10" style={{ color: primaryColor }} />
+        <DecisionIcon className={`w-10 h-10 ${isReal404 ? "text-muted-foreground" : "text-white"}`} />
       </div>
 
-      {/* رقم الخطأ */}
-      <h1 
-        className="text-6xl font-bold mb-2"
-        style={{ color: primaryColor }}
-      >
-        ٤٠٤
-      </h1>
+      {/* 404 number for real not found */}
+      {isReal404 && (
+        <h1
+          className="text-6xl font-bold mb-2 bg-clip-text text-transparent"
+          style={{ backgroundImage: portal.gradient }}
+        >
+          ٤٠٤
+        </h1>
+      )}
 
-      {/* العنوان */}
+      {/* Status Badge for feature-related decisions */}
+      {isFeatureRelated && (
+        <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full mb-4 text-sm font-medium bg-accent text-accent-foreground">
+          <DecisionIcon className="w-3.5 h-3.5" />
+          {resolution.decision === "FEATURE_SOON" ? "قريباً" : resolution.decision === "FEATURE_DISABLED" ? "موقوف" : "يحتاج إعداد"}
+        </div>
+      )}
+
+      {/* Title */}
       <h2 className="text-xl font-semibold text-foreground mb-4">
-        الصفحة غير موجودة
+        {resolution.title}
       </h2>
 
-      {/* الوصف */}
-      <p className="text-[#666] text-center mb-8 max-w-md leading-relaxed">
-        عذراً، الصفحة التي تبحث عنها غير موجودة.
-        <br />
-        قد تكون قد نُقلت أو حُذفت.
+      {/* Description */}
+      <p className="text-muted-foreground text-center mb-6 max-w-md mx-auto leading-relaxed text-sm">
+        {resolution.description}
       </p>
 
-      {/* الأزرار */}
+      {/* Suggested Action */}
+      {resolution.suggestedAction && (
+        <Card className="border-border/50 mb-6 max-w-sm mx-auto">
+          <CardContent className="p-4 text-right">
+            <p className="text-xs font-medium text-muted-foreground mb-2">الإجراء المقترح:</p>
+            <p className="text-sm text-foreground flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
+              {resolution.suggestedAction}
+            </p>
+          </CardContent>
+        </Card>
+      )}
+
+      {/* Action Buttons */}
       <div className="flex flex-col sm:flex-row gap-3">
         <Button
-          onClick={handleGoHome}
+          onClick={() => setLocation(resolution.redirectTo || portal.homeUrl)}
           className="text-white px-8 py-3 rounded-full transition-all duration-200 shadow-lg flex items-center gap-2"
-          style={{ 
-            background: gradient,
-            boxShadow: `0 4px 14px ${primaryColor}30`
+          style={{
+            background: portal.gradient,
+            boxShadow: "0 4px 14px rgba(0,0,0,0.15)",
           }}
         >
           <Home className="w-5 h-5" />
-          الرئيسية
+          {resolution.redirectTo && !isReal404 ? "الانتقال" : "الرئيسية"}
         </Button>
-        
+
         <Button
           onClick={() => window.history.back()}
           variant="outline"
           className="px-8 py-3 rounded-full transition-all duration-200 flex items-center gap-2"
-          style={{ 
-            borderColor: `${primaryColor}30`,
-            color: primaryColor
-          }}
         >
           <ArrowRight className="w-5 h-5" />
           رجوع
         </Button>
       </div>
 
-      {/* روابط مفيدة */}
+      {/* Helpful Links */}
       <div className="mt-12 text-center">
-        <p className="text-sm text-[#999] mb-3">روابط مفيدة</p>
+        <p className="text-sm text-muted-foreground mb-3">روابط مفيدة</p>
         <div className="flex gap-4 text-sm">
-          {isNasaqSection ? (
-            <>
-              <Link href="/nasaq" className="hover:underline" style={{ color: primaryColor }}>الرئيسية</Link>
-              <Link href="/vendor/login" className="hover:underline" style={{ color: primaryColor }}>تسجيل الدخول</Link>
-              <Link href="/vendor/register" className="hover:underline" style={{ color: primaryColor }}>إنشاء حساب</Link>
-            </>
-          ) : (
-            <>
-              <Link href="/" className="hover:underline" style={{ color: primaryColor }}>الرئيسية</Link>
-              <Link href="/souq" className="hover:underline" style={{ color: primaryColor }}>السوق</Link>
-              <Link href="/mahfal/events" className="hover:underline" style={{ color: primaryColor }}>مناسباتي</Link>
-            </>
-          )}
+          <Link href="/" className="text-primary hover:underline">الرئيسية</Link>
+          <Link href="/souq" className="text-primary hover:underline">السوق</Link>
+          <Link href="/nasaq" className="text-primary hover:underline">نسق</Link>
+          <Link href="/mahfal/events" className="text-primary hover:underline">مناسباتي</Link>
         </div>
       </div>
+
+      {/* Debug info (dev only) */}
+      {import.meta.env.DEV && (
+        <div className="mt-8 p-3 bg-muted/50 rounded-lg text-xs text-muted-foreground max-w-md w-full font-mono">
+          <p>Path: {location}</p>
+          <p>Decision: {resolution.decision}</p>
+          <p>ErrorCode: {resolution.errorCode}</p>
+          {resolution.featureKey && <p>Feature: {resolution.featureKey}</p>}
+          {resolution.redirectTo && <p>Redirect: {resolution.redirectTo}</p>}
+        </div>
+      )}
     </div>
   );
 }

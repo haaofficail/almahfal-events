@@ -12,6 +12,7 @@ import { useLocation } from "wouter";
 import { Clock, ArrowRight, Construction } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { getFeatureByRoute, type FeatureStatus } from "@/shared/feature-registry";
+import { AutoFeatureBanner } from "@/components/institutional/FeatureInlineBanner";
 import type { LucideIcon } from "lucide-react";
 
 interface ComingSoonPageProps {
@@ -54,6 +55,8 @@ export default function ComingSoonPage({
   return (
     <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center p-6" dir="rtl">
       <div className="max-w-md w-full text-center">
+        {/* Inline diagnostic banner */}
+        <AutoFeatureBanner featureKey={feature?.key || ''} status={status} label={title} />
         {/* Icon — uses portal gradient from CSS variables */}
         <div
           className="mx-auto w-20 h-20 rounded-2xl flex items-center justify-center mb-6 shadow-sm"

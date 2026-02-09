@@ -12,7 +12,7 @@ export function MahfalLoadingScreen() {
         {/* Logo with elegant animation */}
         <div className="animate-pulse-slow">
           <img 
-            src="/mahfal-logo.png" 
+            src="https://files.manuscdn.com/user_upload_by_module/session_file/116034946/YwNoUhRIFnhYiWEU.png" 
             alt="محفل" 
             className="h-32 w-auto animate-scale-fade"
           />

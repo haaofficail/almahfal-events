@@ -1256,4 +1256,53 @@
 ### PHASE 10: Testing + Delivery ✅
 - [x] اختبارات Vitest: 33 اختبار ناجح (error-system.test.ts)
 - [x] اختبار كل ErrorCode معرف + كل Route له قرار
+- [x] حفظ checkpoint (version: 183c92d7) ✅
+
+
+## 🧠 نظام تشخيص ذاتي شامل V2 (Self-Diagnosing System V2)
+
+### PHASE 1: Feature Registry هرمي شامل ✅
+- [x] إعادة بناء feature-registry بـ featureKey هرمي (139 feature)
+- [x] إضافة portal (nasaq|souq|mahfal|admin|shared) لكل feature
+- [x] إضافة parentFeatureKey للصفحات الفرعية
+- [x] إضافة expectedPageType (list|add|edit|wizard|settings|modal)
+- [x] إضافة permissions[] و featureFlags[]
+- [x] إضافة uiMeta (icon, order, badges)
+
+### PHASE 2: Inventory & Discovery ✅
+- [x] جرد آلي برمجي: Routes, Pages, Subpages, Components
+- [x] جرد: Buttons/CTAs, API procedures, DB schema
+- [x] جرد: Tests, Navigation, Theme tokens usage
+- [x] إنشاء INVENTORY_V2.md
+
+### PHASE 3: Error + Reason + Action Catalogs ✅
+- [x] تحديث errorCatalog.ts (249 كود)
+- [x] إنشاء diagnosticsEngine.ts (يجمع الأسباب + الإجراءات + التشخيص)
+
+### PHASE 4-5: Button/Action Detection + Subpages ✅
+- [x] parentFeatureKey لكل subpage يربطها بالأب
+- [x] expectedPageType يحدد نوع الصفحة المتوقع
+
+### PHASE 6: Diagnostics Engine ✅
+- [x] بناء diagnosticsEngine.ts (diagnoseFeature, diagnosePortal, generateReadinessReport)
+- [x] Rules: Orphan Route, UX Missing, Coming Soon, Broken Action
+- [x] Output: SystemDiagnostic, ReadinessReport, BacklogItem, SidebarBadge, InlineBanner
+
+### PHASE 7: Display في 4 أماكن ✅
+- [x] Diagnostics Center (/admin/diagnostics) — DiagnosticsPanel.tsx
+- [x] Sidebar Badges — NasaqEnterpriseLayout + DashboardLayout
+- [x] Inline Page Banner — FeatureInlineBanner.tsx في ComingSoonPage
+- [x] Dashboard Widget — SystemHealthWidget.tsx في SystemStats
+
+### PHASE 8: Smart Routing ✅
+- [x] NotFound.tsx يستخدم resolveRoute لتحديد نوع 404
+- [x] 9 قرارات: OK|FEATURE_SOON|FEATURE_DISABLED|NO_PERMISSION|SETUP_REQUIRED|LOGIN_REQUIRED|WRONG_PORTAL|MAINTENANCE|REAL_NOT_FOUND
+
+### PHASE 9: Governance Guards ✅
+- [x] governance-check.mjs (lint:nav, lint:theme, audit:inventory, audit:errors, audit:docs, audit:tests)
+- [x] إضافة سكربت governance-check إلى package.json
+
+### PHASE 10: Testing + Delivery ✅
+- [x] اختبارات Vitest (56 اختبار ناجح) — diagnostics-v2.test.ts
+- [x] تقارير: INVENTORY_V2.md, ERROR_CATALOG.md, RUNBOOK.md, BACKLOG.md
 - [ ] حفظ checkpoint

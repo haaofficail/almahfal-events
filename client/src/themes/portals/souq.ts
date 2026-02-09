@@ -130,7 +130,7 @@ export const souqTheme: ThemeTokens = {
     brandName: 'سوق | منصة الحفلات والمناسبات',
     brandTitleTemplate: 'سوق | {page}',
     logoSrc: 'https://files.manuscdn.com/user_upload_by_module/session_file/116034946/gLUiqmJbNYxnmNun.png',
-    faviconSrc: '/souq-favicon.ico',
+    faviconSrc: 'https://files.manuscdn.com/user_upload_by_module/session_file/116034946/GDcySRnKBDEIpAhh.ico',
     themeColorMeta: '#9333EA',
   },
 };
