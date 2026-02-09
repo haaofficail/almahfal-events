@@ -2393,3 +2393,40 @@
 - [x] إضافة animations + micro-interactions
 - [x] اختبار شامل
 - [x] حفظ checkpoint نهائي
+
+
+## 🏗️ إعادة بناء DashboardLayout بالكامل - تصميم مؤسسي راقي (2026-02-10)
+
+**المشاكل الجذرية:**
+- تداخل النصوص: عناوين المجموعات تتداخل مع العناصر
+- لا فصل بصري بين المجموعات
+- لا collapsible sections
+- تصميم بدائي بدون ظلال أو تدرجات
+- لا يناسب مستوى محفل ونسق وسوق
+
+**الحل الجذري:**
+- إعادة بناء DashboardLayout من الصفر
+- Collapsible sections مع animations
+- Proper spacing وpadding بين المجموعات
+- Enterprise-grade design مع glassmorphism
+- Mobile-first responsive design
+- تبسيط القوائم وإزالة التداخل نهائياً
+
+### المهام:
+- [ ] قراءة DashboardLayout الحالي وتحديد كل المشاكل
+- [ ] إعادة بناء DashboardLayout بالكامل من الصفر
+- [ ] تطبيق collapsible sections مع smooth animations
+- [ ] تطبيق proper spacing بين المجموعات والعناصر
+- [ ] تطبيق glassmorphism + gradient effects
+- [ ] تبسيط feature-registry - نصوص قصيرة واضحة
+- [ ] اختبار شامل عبر screenshot
+- [ ] حفظ checkpoint نهائي
+
+
+### 🎨 إعادة بناء شاملة لبوابة الأدمن + لون راقي جديد (2026-02-10)
+- [x] اختيار لوحة ألوان راقية مؤسسية جديدة (Slate Navy #1E293B + Gold Accent #C8A97E)
+- [x] تطبيق اللون الجديد على index.css
+- [x] إعادة بناء DashboardLayout بتصميم مؤسسي راقي
+- [x] إنشاء نظام تصميم مركزي وتحديث صفحات الأدمن
+- [x] اختبار شامل وفحص البناء (Build ناجح + TypeScript نظيف)
+- [ ] حفظ checkpoint نهائي
