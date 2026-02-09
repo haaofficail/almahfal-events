@@ -2047,3 +2047,31 @@
 - [ ] اختبار جميع البوابات (Admin, Vendor, Marketplace)
 - [ ] إنشاء THEME_CLEANUP_REPORT.md
 - [ ] حفظ checkpoint نهائي
+
+
+## 🔴 إصلاح 5 مشاكل حرجة ومتوسطة (CRITICAL BUGS)
+
+### 1. VendorProjects.tsx - TypeError crash (critical)
+- [ ] إضافة null checks لـ projects array
+- [ ] إضافة Loading state
+- [ ] إضافة Error boundary
+
+### 2. AdminServices - Missing Empty State (high)
+- [ ] إضافة EmptyState component
+- [ ] عرضه عندما services.length === 0
+- [ ] إضافة CTA "إضافة أول خدمة"
+
+### 3. VendorSettings - Unwired Button (medium)
+- [ ] إنشاء saveSettings mutation
+- [ ] إضافة loading state
+- [ ] إضافة success toast
+
+### 4. vendor.reports - Missing APIs (high)
+- [ ] إنشاء vendor.getRevenueChart procedure
+- [ ] إضافة database query
+- [ ] ربطه بالـ frontend
+
+### 5. moderator role - Missing in DB (medium)
+- [ ] إضافة moderator role للـ DB schema
+- [ ] تعريف الصلاحيات
+- [ ] تحديث RBAC logic

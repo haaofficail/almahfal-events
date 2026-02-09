@@ -116,7 +116,7 @@ export default function VendorProjects() {
 
   const projectsList = Array.isArray(projects) 
     ? projects 
-    : (projects as any)?.all?.map((item: any) => ({ ...item.project, stats: item.stats })) || [];
+    : (projects as any)?.all?.map?.((item: any) => ({ ...item.project, stats: item.stats })) || [];
 
   const filteredProjects = projectsList.filter((project: any) => {
     const matchesSearch = project.name?.toLowerCase().includes(searchQuery.toLowerCase()) ||

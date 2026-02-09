@@ -15,7 +15,7 @@ export const users = mysqlTable("users", {
   isActive: boolean("isActive").default(true).notNull(), // هل الحساب نشط
   isVerified: boolean("isVerified").default(false).notNull(), // هل الحساب موثق
   loginMethod: varchar("loginMethod", { length: 64 }).default("phone"),
-  role: mysqlEnum("role", ["user", "provider", "admin"]).default("user").notNull(), // user = عميل, provider = مقدم خدمة, admin = مدير
+  role: mysqlEnum("role", ["user", "provider", "admin", "moderator"]).default("user").notNull(), // user = عميل, provider = مقدم خدمة, admin = مدير, moderator = مشرف
   referralCode: varchar("referralCode", { length: 20 }).unique(),
   referredBy: int("referredBy"),
   // تخصيص الأدمن - يتجاوز حدود الباقة

@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { toArabicNumber } from "@/lib/arabicNumbers";
 import { toast } from "sonner";
+import { EmptyState } from "@/components/EmptyState";
 import {
   Select,
   SelectContent,
@@ -393,15 +394,15 @@ export default function AdminServices() {
           ))}
         </div>
       ) : (
-        <div className="text-center py-12 bg-card rounded-lg border">
-          <Package className="w-16 h-16 mx-auto mb-4 text-muted-foreground opacity-20" />
-          <h3 className="text-lg font-semibold mb-2">لا توجد خدمات</h3>
-          <p className="text-muted-foreground">
-            {searchQuery || statusFilter !== "all" || categoryFilter !== "all"
-              ? "لم يتم العثور على نتائج مطابقة للفلاتر المحددة"
-              : "لا توجد خدمات مسجلة في النظام حالياً"}
-          </p>
-        </div>
+        <EmptyState
+          icon={Package}
+          title="لا توجد خدمات"
+          description={
+            searchQuery || statusFilter !== "all" || categoryFilter !== "all"
+              ? "لا توجد خدمات تطابق معايير البحث. جرب تغيير الفلاتر أو البحث."
+              : "لا توجد خدمات مضافة بعد. ستظهر الخدمات المضافة من الموردين هنا."
+          }
+        />
       )}
 
       {/* Quarantine Dialog */}
