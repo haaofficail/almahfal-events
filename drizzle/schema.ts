@@ -6302,3 +6302,92 @@ export const quarantineRecords = mysqlTable("quarantine_records", {
 });
 export type QuarantineRecord = typeof quarantineRecords.$inferSelect;
 export type InsertQuarantineRecord = typeof quarantineRecords.$inferInsert;
+
+
+// ============================================
+// نظام المحفظة والمعاملات المالية (Wallet & Transactions)
+// ============================================
+
+/**
+ * wallet_transactions — معاملات المحفظة للموردين
+ * تتبع كل عملية مالية (حجز، سحب، عمولة، استرجاع)
+ */
+export const walletTransactions = mysqlTable("wallet_transactions", {
+  id: int("id").autoincrement().primaryKey(),
+  vendorId: int("vendor_id").notNull(), // المورد (userId)
+  
+  // نوع المعاملة
+  type: mysqlEnum("transaction_type", [
+    "booking_payment",    // دفع من حجز
+    "withdrawal",         // سحب أموال
+    "commission",         // عمولة المنصة
+    "refund",             // استرجاع
+    "adjustment",         // تعديل يدوي من الأدمن
+  ]).notNull(),
+  
+  // المبلغ (موجب = إضافة، سالب = خصم)
+  amount: decimal("amount", { precision: 10, scale: 2 }).notNull(),
+  
+  // الرصيد بعد المعاملة
+  balanceAfter: decimal("balance_after", { precision: 10, scale: 2 }).notNull(),
+  
+  // الحالة
+  status: mysqlEnum("transaction_status", [
+    "pending",      // معلق
+    "completed",    // مكتمل
+    "failed",       // فشل
+    "cancelled",    // ملغي
+  ]).default("pending").notNull(),
+  
+  // ربط بالمصدر (حجز، فاتورة، إلخ)
+  sourceType: varchar("source_type", { length: 50 }), // booking, invoice, withdrawal_request
+  sourceId: int("source_id"), // ID المصدر
+  
+  // معلومات السحب (إذا كان نوع المعاملة withdrawal)
+  withdrawalMethod: varchar("withdrawal_method", { length: 50 }), // bank_transfer, paypal, etc.
+  withdrawalDetails: json("withdrawal_details"), // بيانات الحساب البنكي، إلخ
+  
+  // ملاحظات
+  notes: text("notes"),
+  adminNotes: text("admin_notes"), // ملاحظات الأدمن (للتعديلات اليدوية)
+  
+  // من أنشأ المعاملة
+  createdBy: varchar("created_by", { length: 100 }).default("system").notNull(), // system أو admin:{userId}
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+  completedAt: timestamp("completed_at"),
+});
+export type WalletTransaction = typeof walletTransactions.$inferSelect;
+export type InsertWalletTransaction = typeof walletTransactions.$inferInsert;
+
+/**
+ * vendor_customers — عملاء المورد
+ * قائمة العملاء الذين حجزوا من المورد
+ */
+export const vendorCustomers = mysqlTable("vendor_customers", {
+  id: int("id").autoincrement().primaryKey(),
+  vendorId: int("vendor_id").notNull(), // المورد (userId)
+  customerId: int("customer_id").notNull(), // العميل (userId)
+  
+  // إحصائيات
+  totalBookings: int("total_bookings").default(0).notNull(), // عدد الحجوزات
+  totalSpent: decimal("total_spent", { precision: 10, scale: 2 }).default("0").notNull(), // إجمالي المبالغ
+  lastBookingDate: timestamp("last_booking_date"),
+  
+  // ملاحظات المورد على العميل
+  notes: text("notes"),
+  
+  // تصنيف العميل (اختياري)
+  customerType: mysqlEnum("customer_type", ["regular", "vip", "blocked"]).default("regular").notNull(),
+  
+  // هل محظور من المورد
+  isBlocked: boolean("is_blocked").default(false).notNull(),
+  blockedReason: text("blocked_reason"),
+  blockedAt: timestamp("blocked_at"),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+export type VendorCustomer = typeof vendorCustomers.$inferSelect;
+export type InsertVendorCustomer = typeof vendorCustomers.$inferInsert;
