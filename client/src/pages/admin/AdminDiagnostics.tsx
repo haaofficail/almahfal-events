@@ -122,10 +122,10 @@ export default function AdminDiagnostics() {
 
   const getSeverityIcon = (severity: Severity) => {
     switch (severity) {
-      case "critical": return <XCircle className="h-5 w-5 text-red-500" />;
-      case "high": return <AlertTriangle className="h-5 w-5 text-orange-500" />;
-      case "medium": return <AlertTriangle className="h-5 w-5 text-yellow-500" />;
-      case "low": return <CheckCircle2 className="h-5 w-5 text-blue-500" />;
+      case "critical": return <XCircle className="h-5 w-5 text-[var(--nasaq-primary)]" />;
+      case "high": return <AlertTriangle className="h-5 w-5 text-[var(--nasaq-primary)]" />;
+      case "medium": return <AlertTriangle className="h-5 w-5 text-[var(--nasaq-primary)]" />;
+      case "low": return <CheckCircle2 className="h-5 w-5 text-[var(--nasaq-primary)]" />;
     }
   };
 
@@ -281,7 +281,7 @@ ${issue.actionSteps.map((step, i) => `${i + 1}. ${step}`).join('\n')}
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-bold text-red-500">{stats.critical}</div>
+            <div className="text-3xl font-bold text-[var(--nasaq-primary)]">{stats.critical}</div>
           </CardContent>
         </Card>
         <Card>
@@ -291,7 +291,7 @@ ${issue.actionSteps.map((step, i) => `${i + 1}. ${step}`).join('\n')}
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-bold text-orange-500">{stats.high}</div>
+            <div className="text-3xl font-bold text-[var(--nasaq-primary)]">{stats.high}</div>
           </CardContent>
         </Card>
         <Card>
@@ -301,7 +301,7 @@ ${issue.actionSteps.map((step, i) => `${i + 1}. ${step}`).join('\n')}
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-bold text-yellow-500">{stats.medium}</div>
+            <div className="text-3xl font-bold text-[var(--nasaq-primary)]">{stats.medium}</div>
           </CardContent>
         </Card>
         <Card>
@@ -311,7 +311,7 @@ ${issue.actionSteps.map((step, i) => `${i + 1}. ${step}`).join('\n')}
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-bold text-blue-500">{stats.low}</div>
+            <div className="text-3xl font-bold text-[var(--nasaq-primary)]">{stats.low}</div>
           </CardContent>
         </Card>
       </div>
@@ -384,7 +384,7 @@ ${issue.actionSteps.map((step, i) => `${i + 1}. ${step}`).join('\n')}
             {issues.length === 0 ? (
               <Card>
                 <CardContent className="py-8 text-center">
-                  <CheckCircle2 className="h-12 w-12 text-green-500 mx-auto mb-2" />
+                  <CheckCircle2 className="h-12 w-12 text-[var(--nasaq-primary)] mx-auto mb-2" />
                   <p className="text-lg font-medium">No issues found in this category</p>
                   <p className="text-sm text-muted-foreground mt-1">
                     All {getCategoryLabel(category as DiagnosticIssue["category"])} checks passed

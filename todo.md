@@ -1923,3 +1923,31 @@
 
 ### المرحلة 5: حفظ checkpoint
 - [ ] حفظ checkpoint نهائي
+
+
+## 🎨 تطبيق هوية نسق الزرقاء على جميع صفحات الأدمن (إلزامي)
+
+### الهدف:
+تطبيق هوية نسق الزرقاء (#5B9BD5) وتصميم نسق المركزية على جميع صفحات الأدمن بدون استثناء
+
+### الصفحات المستهدفة:
+- [x] AdminDiagnostics.tsx
+- [x] AdminServices.tsx
+- [x] AdminNotifications.tsx
+- [x] AdminActivityLog.tsx
+- [x] جميع صفحات الأدمن الأخرى في /pages/admin/ (26 صفحة)
+
+### التعديلات المطلوبة:
+- [ ] استبدال جميع الألوان الثابتة (red, orange, yellow, blue) بـ `--nasaq-primary`
+- [ ] استخدام CSS Variables فقط (لا Hex/RGB/HSL)
+- [ ] تطبيق spacing نسق (p-6, gap-4, rounded-lg)
+- [ ] تطبيق shadows نسق (shadow-sm)
+- [ ] تطبيق borders نسق (border-[var(--nasaq-primary)])
+- [ ] توحيد Badges بلون نسق الأزرق
+- [ ] توحيد Buttons بلون نسق الأزرق
+- [ ] توحيد Icons بلون نسق الأزرق
+
+### المعيار:
+- ✅ لا ألوان ثابتة خارج CSS Variables
+- ✅ جميع الصفحات تستخدم هوية نسق الزرقاء
+- ✅ تصميم موحد ومتناسق مع نسق المركزية

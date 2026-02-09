@@ -177,15 +177,15 @@ export default function ReportsPage() {
               <div className="flex items-center gap-1 text-sm mt-1">
                 {trends.revenueGrowth >= 0 ? (
                   <>
-                    <TrendingUp className="h-4 w-4 text-green-600" />
-                    <span className="text-green-600">
+                    <TrendingUp className="h-4 w-4 text-[var(--nasaq-primary)]" />
+                    <span className="text-[var(--nasaq-primary)]">
                       +{trends.revenueGrowth.toFixed(1)}%
                     </span>
                   </>
                 ) : (
                   <>
-                    <TrendingDown className="h-4 w-4 text-red-600" />
-                    <span className="text-red-600">
+                    <TrendingDown className="h-4 w-4 text-[var(--nasaq-primary)]" />
+                    <span className="text-[var(--nasaq-primary)]">
                       {trends.revenueGrowth.toFixed(1)}%
                     </span>
                   </>
@@ -209,15 +209,15 @@ export default function ReportsPage() {
               <div className="flex items-center gap-1 text-sm mt-1">
                 {trends.bookingGrowth >= 0 ? (
                   <>
-                    <TrendingUp className="h-4 w-4 text-green-600" />
-                    <span className="text-green-600">
+                    <TrendingUp className="h-4 w-4 text-[var(--nasaq-primary)]" />
+                    <span className="text-[var(--nasaq-primary)]">
                       +{trends.bookingGrowth.toFixed(1)}%
                     </span>
                   </>
                 ) : (
                   <>
-                    <TrendingDown className="h-4 w-4 text-red-600" />
-                    <span className="text-red-600">
+                    <TrendingDown className="h-4 w-4 text-[var(--nasaq-primary)]" />
+                    <span className="text-[var(--nasaq-primary)]">
                       {trends.bookingGrowth.toFixed(1)}%
                     </span>
                   </>

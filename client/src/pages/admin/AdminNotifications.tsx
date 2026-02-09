@@ -30,22 +30,22 @@ import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 
 const NOTIFICATION_TYPES = [
-  { value: "booking_created", label: "حجز جديد", color: "bg-blue-500" },
-  { value: "booking_confirmed", label: "تأكيد حجز", color: "bg-green-500" },
-  { value: "booking_cancelled", label: "إلغاء حجز", color: "bg-red-500" },
-  { value: "payment_success", label: "دفع ناجح", color: "bg-emerald-500" },
-  { value: "payment_failed", label: "فشل دفع", color: "bg-orange-500" },
-  { value: "promotion", label: "عرض ترويجي", color: "bg-purple-500" },
-  { value: "announcement", label: "إعلان", color: "bg-indigo-500" },
-  { value: "system", label: "نظام", color: "bg-gray-500" },
-  { value: "custom", label: "مخصص", color: "bg-pink-500" },
+  { value: "booking_created", label: "حجز جديد", color: "bg-[var(--nasaq-primary)]" },
+  { value: "booking_confirmed", label: "تأكيد حجز", color: "bg-[var(--nasaq-primary)]" },
+  { value: "booking_cancelled", label: "إلغاء حجز", color: "bg-[var(--nasaq-primary)]" },
+  { value: "payment_success", label: "دفع ناجح", color: "bg-[var(--nasaq-primary)]" },
+  { value: "payment_failed", label: "فشل دفع", color: "bg-[var(--nasaq-primary)]" },
+  { value: "promotion", label: "عرض ترويجي", color: "bg-[var(--nasaq-primary)]" },
+  { value: "announcement", label: "إعلان", color: "bg-[var(--nasaq-primary)]" },
+  { value: "system", label: "نظام", color: "bg-[var(--nasaq-primary)]" },
+  { value: "custom", label: "مخصص", color: "bg-[var(--nasaq-primary)]" },
 ];
 
 const PRIORITY_LABELS = {
   low: { label: "منخفضة", color: "text-gray-600" },
-  medium: { label: "متوسطة", color: "text-blue-600" },
-  high: { label: "عالية", color: "text-orange-600" },
-  urgent: { label: "عاجلة", color: "text-red-600" },
+  medium: { label: "متوسطة", color: "text-[var(--nasaq-primary)]" },
+  high: { label: "عالية", color: "text-[var(--nasaq-primary)]" },
+  urgent: { label: "عاجلة", color: "text-[var(--nasaq-primary)]" },
 };
 
 export default function AdminNotifications() {
@@ -208,9 +208,9 @@ export default function AdminNotifications() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-muted-foreground">تم قراءتها</p>
-                <p className="text-2xl font-bold mt-1 text-green-600">{toArabicNumber(stats.read)}</p>
+                <p className="text-2xl font-bold mt-1 text-[var(--nasaq-primary)]">{toArabicNumber(stats.read)}</p>
               </div>
-              <CheckCircle className="w-10 h-10 text-green-600 opacity-20" />
+              <CheckCircle className="w-10 h-10 text-[var(--nasaq-primary)] opacity-20" />
             </div>
           </div>
 
@@ -218,9 +218,9 @@ export default function AdminNotifications() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-muted-foreground">غير مقروءة</p>
-                <p className="text-2xl font-bold mt-1 text-orange-600">{toArabicNumber(stats.unread)}</p>
+                <p className="text-2xl font-bold mt-1 text-[var(--nasaq-primary)]">{toArabicNumber(stats.unread)}</p>
               </div>
-              <AlertCircle className="w-10 h-10 text-orange-600 opacity-20" />
+              <AlertCircle className="w-10 h-10 text-[var(--nasaq-primary)] opacity-20" />
             </div>
           </div>
 
@@ -228,9 +228,9 @@ export default function AdminNotifications() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-muted-foreground">اليوم</p>
-                <p className="text-2xl font-bold mt-1 text-blue-600">{toArabicNumber(stats.today)}</p>
+                <p className="text-2xl font-bold mt-1 text-[var(--nasaq-primary)]">{toArabicNumber(stats.today)}</p>
               </div>
-              <TrendingUp className="w-10 h-10 text-blue-600 opacity-20" />
+              <TrendingUp className="w-10 h-10 text-[var(--nasaq-primary)] opacity-20" />
             </div>
           </div>
         </div>

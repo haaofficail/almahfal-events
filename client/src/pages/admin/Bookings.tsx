@@ -181,7 +181,7 @@ export default function AdminBookings() {
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-bold text-yellow-600">{stats.pending}</div>
+            <div className="text-3xl font-bold text-[var(--nasaq-primary)]">{stats.pending}</div>
           </CardContent>
         </Card>
 
@@ -192,7 +192,7 @@ export default function AdminBookings() {
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-bold text-blue-600">{stats.confirmed}</div>
+            <div className="text-3xl font-bold text-[var(--nasaq-primary)]">{stats.confirmed}</div>
           </CardContent>
         </Card>
 
@@ -203,7 +203,7 @@ export default function AdminBookings() {
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-bold text-green-600">{stats.completed}</div>
+            <div className="text-3xl font-bold text-[var(--nasaq-primary)]">{stats.completed}</div>
           </CardContent>
         </Card>
       </div>
@@ -306,7 +306,7 @@ export default function AdminBookings() {
                             variant="ghost"
                             size="sm"
                             onClick={() => handleDelete(booking.id)}
-                            className="text-red-600 hover:text-red-700"
+                            className="text-[var(--nasaq-primary)] hover:text-[var(--nasaq-primary)]"
                           >
                             <Trash2 className="w-4 h-4" />
                           </Button>

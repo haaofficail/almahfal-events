@@ -99,11 +99,11 @@ export default function AdminLogin() {
         <Card className="w-full max-w-md shadow-2xl">
           <CardHeader className="text-center space-y-4">
             <div className="flex justify-center">
-              <div className="w-20 h-20 bg-red-100 rounded-full flex items-center justify-center">
-                <Shield className="w-10 h-10 text-red-600" />
+              <div className="w-20 h-20 bg-[var(--nasaq-primary)] rounded-full flex items-center justify-center">
+                <Shield className="w-10 h-10 text-[var(--nasaq-primary)]" />
               </div>
             </div>
-            <CardTitle className="text-2xl font-bold text-red-600">وصول غير مصرح</CardTitle>
+            <CardTitle className="text-2xl font-bold text-[var(--nasaq-primary)]">وصول غير مصرح</CardTitle>
             <CardDescription>حسابك ليس لديه صلاحيات الأدمن</CardDescription>
           </CardHeader>
           <CardContent>

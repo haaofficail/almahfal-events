@@ -222,7 +222,7 @@ export default function CategoriesAdmin() {
                     size="icon"
                     onClick={() => handleDelete(category.id)}
                   >
-                    <Trash2 className="h-4 w-4 text-red-500" />
+                    <Trash2 className="h-4 w-4 text-[var(--nasaq-primary)]" />
                   </Button>
                 </div>
               </div>
