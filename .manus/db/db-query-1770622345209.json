@@ -1,0 +1,530 @@
+{
+  "query": "\nSELECT TABLE_NAME, INDEX_NAME, COLUMN_NAME FROM information_schema.STATISTICS \nWHERE TABLE_SCHEMA = DATABASE() AND INDEX_NAME LIKE 'idx_%' \nORDER BY TABLE_NAME, INDEX_NAME;\n",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute \nSELECT TABLE_NAME, INDEX_NAME, COLUMN_NAME FROM information_schema.STATISTICS \nWHERE TABLE_SCHEMA = DATABASE() AND INDEX_NAME LIKE 'idx_%' \nORDER BY TABLE_NAME, INDEX_NAME;\n",
+  "rows": [
+    {
+      "TABLE_NAME": "audit_logs",
+      "INDEX_NAME": "idx_audit_logs_action",
+      "COLUMN_NAME": "action"
+    },
+    {
+      "TABLE_NAME": "audit_logs",
+      "INDEX_NAME": "idx_audit_logs_resource",
+      "COLUMN_NAME": "resource"
+    },
+    {
+      "TABLE_NAME": "auto_messages",
+      "INDEX_NAME": "idx_auto_messages_vendor",
+      "COLUMN_NAME": "vendor_id"
+    },
+    {
+      "TABLE_NAME": "blocked_dates",
+      "INDEX_NAME": "idx_blocked_dates_date",
+      "COLUMN_NAME": "blocked_date"
+    },
+    {
+      "TABLE_NAME": "blocked_dates",
+      "INDEX_NAME": "idx_blocked_dates_vendor",
+      "COLUMN_NAME": "vendor_id"
+    },
+    {
+      "TABLE_NAME": "booking_checklist_items",
+      "INDEX_NAME": "idx_booking_checklist_booking",
+      "COLUMN_NAME": "booking_id"
+    },
+    {
+      "TABLE_NAME": "booking_source_stats",
+      "INDEX_NAME": "idx_vendor_period",
+      "COLUMN_NAME": "period_type"
+    },
+    {
+      "TABLE_NAME": "booking_source_stats",
+      "INDEX_NAME": "idx_vendor_period",
+      "COLUMN_NAME": "vendor_id"
+    },
+    {
+      "TABLE_NAME": "booking_source_stats",
+      "INDEX_NAME": "idx_vendor_period",
+      "COLUMN_NAME": "period_start"
+    },
+    {
+      "TABLE_NAME": "bookings",
+      "INDEX_NAME": "idx_bookings_createdAt",
+      "COLUMN_NAME": "createdAt"
+    },
+    {
+      "TABLE_NAME": "bookings",
+      "INDEX_NAME": "idx_bookings_isQuarantined",
+      "COLUMN_NAME": "isQuarantined"
+    },
+    {
+      "TABLE_NAME": "bookings",
+      "INDEX_NAME": "idx_bookings_providerId",
+      "COLUMN_NAME": "providerId"
+    },
+    {
+      "TABLE_NAME": "bookings",
+      "INDEX_NAME": "idx_bookings_serviceId",
+      "COLUMN_NAME": "serviceId"
+    },
+    {
+      "TABLE_NAME": "bookings",
+      "INDEX_NAME": "idx_bookings_startDate",
+      "COLUMN_NAME": "startDate"
+    },
+    {
+      "TABLE_NAME": "bookings",
+      "INDEX_NAME": "idx_bookings_status",
+      "COLUMN_NAME": "status"
+    },
+    {
+      "TABLE_NAME": "bookings",
+      "INDEX_NAME": "idx_bookings_userId",
+      "COLUMN_NAME": "userId"
+    },
+    {
+      "TABLE_NAME": "bouquet_templates",
+      "INDEX_NAME": "idx_bouquet_templates_facilityId",
+      "COLUMN_NAME": "facility_id"
+    },
+    {
+      "TABLE_NAME": "contracts",
+      "INDEX_NAME": "idx_contracts_booking",
+      "COLUMN_NAME": "booking_id"
+    },
+    {
+      "TABLE_NAME": "contracts",
+      "INDEX_NAME": "idx_contracts_status",
+      "COLUMN_NAME": "status"
+    },
+    {
+      "TABLE_NAME": "contracts",
+      "INDEX_NAME": "idx_contracts_vendor",
+      "COLUMN_NAME": "vendor_id"
+    },
+    {
+      "TABLE_NAME": "dynamic_pricing",
+      "INDEX_NAME": "idx_dynamic_pricing_active",
+      "COLUMN_NAME": "is_active"
+    },
+    {
+      "TABLE_NAME": "dynamic_pricing",
+      "INDEX_NAME": "idx_dynamic_pricing_service",
+      "COLUMN_NAME": "service_id"
+    },
+    {
+      "TABLE_NAME": "external_bookings",
+      "INDEX_NAME": "idx_source",
+      "COLUMN_NAME": "source"
+    },
+    {
+      "TABLE_NAME": "external_bookings",
+      "INDEX_NAME": "idx_status",
+      "COLUMN_NAME": "status"
+    },
+    {
+      "TABLE_NAME": "external_bookings",
+      "INDEX_NAME": "idx_vendor_date",
+      "COLUMN_NAME": "vendor_id"
+    },
+    {
+      "TABLE_NAME": "external_bookings",
+      "INDEX_NAME": "idx_vendor_date",
+      "COLUMN_NAME": "booking_date"
+    },
+    {
+      "TABLE_NAME": "facilities",
+      "INDEX_NAME": "idx_facilities_isVerified",
+      "COLUMN_NAME": "isVerified"
+    },
+    {
+      "TABLE_NAME": "facilities",
+      "INDEX_NAME": "idx_facilities_ownerId",
+      "COLUMN_NAME": "ownerId"
+    },
+    {
+      "TABLE_NAME": "flower_alerts",
+      "INDEX_NAME": "idx_flower_alerts_inventoryId",
+      "COLUMN_NAME": "inventory_id"
+    },
+    {
+      "TABLE_NAME": "flower_inventory",
+      "INDEX_NAME": "idx_flower_inventory_facilityId",
+      "COLUMN_NAME": "facility_id"
+    },
+    {
+      "TABLE_NAME": "flower_orders",
+      "INDEX_NAME": "idx_flower_orders_customerId",
+      "COLUMN_NAME": "customer_id"
+    },
+    {
+      "TABLE_NAME": "flower_orders",
+      "INDEX_NAME": "idx_flower_orders_facilityId",
+      "COLUMN_NAME": "facility_id"
+    },
+    {
+      "TABLE_NAME": "idempotency_keys",
+      "INDEX_NAME": "idx_idempotency_expires",
+      "COLUMN_NAME": "expires_at"
+    },
+    {
+      "TABLE_NAME": "idempotency_keys",
+      "INDEX_NAME": "idx_idempotency_key",
+      "COLUMN_NAME": "key"
+    },
+    {
+      "TABLE_NAME": "idempotency_keys",
+      "INDEX_NAME": "idx_idempotency_keys_expires",
+      "COLUMN_NAME": "expires_at"
+    },
+    {
+      "TABLE_NAME": "idempotency_keys",
+      "INDEX_NAME": "idx_idempotency_keys_key",
+      "COLUMN_NAME": "key"
+    },
+    {
+      "TABLE_NAME": "inventory_items",
+      "INDEX_NAME": "idx_inventory_vendor",
+      "COLUMN_NAME": "vendor_id"
+    },
+    {
+      "TABLE_NAME": "inventory_transactions",
+      "INDEX_NAME": "idx_inv_trans_item",
+      "COLUMN_NAME": "item_id"
+    },
+    {
+      "TABLE_NAME": "invoice_payments",
+      "INDEX_NAME": "idx_invoice_payments_invoice",
+      "COLUMN_NAME": "invoice_id"
+    },
+    {
+      "TABLE_NAME": "invoices",
+      "INDEX_NAME": "idx_invoices_customerId",
+      "COLUMN_NAME": "customerId"
+    },
+    {
+      "TABLE_NAME": "invoices",
+      "INDEX_NAME": "idx_invoices_facilityId",
+      "COLUMN_NAME": "facilityId"
+    },
+    {
+      "TABLE_NAME": "loyalty_points",
+      "INDEX_NAME": "idx_loyalty_points_program",
+      "COLUMN_NAME": "program_id"
+    },
+    {
+      "TABLE_NAME": "loyalty_points",
+      "INDEX_NAME": "idx_loyalty_points_user",
+      "COLUMN_NAME": "user_id"
+    },
+    {
+      "TABLE_NAME": "loyalty_programs",
+      "INDEX_NAME": "idx_loyalty_vendor",
+      "COLUMN_NAME": "vendor_id"
+    },
+    {
+      "TABLE_NAME": "magic_links",
+      "INDEX_NAME": "idx_magic_links_email",
+      "COLUMN_NAME": "email"
+    },
+    {
+      "TABLE_NAME": "magic_links",
+      "INDEX_NAME": "idx_magic_links_expires",
+      "COLUMN_NAME": "expires_at"
+    },
+    {
+      "TABLE_NAME": "magic_links",
+      "INDEX_NAME": "idx_magic_links_token",
+      "COLUMN_NAME": "token"
+    },
+    {
+      "TABLE_NAME": "message_logs",
+      "INDEX_NAME": "idx_status",
+      "COLUMN_NAME": "status"
+    },
+    {
+      "TABLE_NAME": "message_logs",
+      "INDEX_NAME": "idx_type_channel",
+      "COLUMN_NAME": "message_type"
+    },
+    {
+      "TABLE_NAME": "message_logs",
+      "INDEX_NAME": "idx_type_channel",
+      "COLUMN_NAME": "channel"
+    },
+    {
+      "TABLE_NAME": "message_logs",
+      "INDEX_NAME": "idx_vendor",
+      "COLUMN_NAME": "vendor_id"
+    },
+    {
+      "TABLE_NAME": "message_templates",
+      "INDEX_NAME": "idx_templates_vendor",
+      "COLUMN_NAME": "vendor_id"
+    },
+    {
+      "TABLE_NAME": "otp_codes",
+      "INDEX_NAME": "idx_otp_codes_expires",
+      "COLUMN_NAME": "expiresAt"
+    },
+    {
+      "TABLE_NAME": "otp_codes",
+      "INDEX_NAME": "idx_otp_codes_phone",
+      "COLUMN_NAME": "phone"
+    },
+    {
+      "TABLE_NAME": "otp_codes",
+      "INDEX_NAME": "idx_otp_phone_expires",
+      "COLUMN_NAME": "phone"
+    },
+    {
+      "TABLE_NAME": "otp_codes",
+      "INDEX_NAME": "idx_otp_phone_expires",
+      "COLUMN_NAME": "expiresAt"
+    },
+    {
+      "TABLE_NAME": "page_views",
+      "INDEX_NAME": "idx_pageviews_date",
+      "COLUMN_NAME": "created_at"
+    },
+    {
+      "TABLE_NAME": "page_views",
+      "INDEX_NAME": "idx_pageviews_vendor",
+      "COLUMN_NAME": "vendor_id"
+    },
+    {
+      "TABLE_NAME": "provider_schedules",
+      "INDEX_NAME": "idx_day",
+      "COLUMN_NAME": "day_of_week"
+    },
+    {
+      "TABLE_NAME": "provider_schedules",
+      "INDEX_NAME": "idx_provider",
+      "COLUMN_NAME": "provider_id"
+    },
+    {
+      "TABLE_NAME": "quarantine_records",
+      "INDEX_NAME": "idx_quarantine_sourceTable",
+      "COLUMN_NAME": "source_table"
+    },
+    {
+      "TABLE_NAME": "quarantine_records",
+      "INDEX_NAME": "idx_quarantine_sourceTable",
+      "COLUMN_NAME": "source_id"
+    },
+    {
+      "TABLE_NAME": "quarantine_records",
+      "INDEX_NAME": "idx_quarantine_status",
+      "COLUMN_NAME": "quarantine_status"
+    },
+    {
+      "TABLE_NAME": "referral_programs",
+      "INDEX_NAME": "idx_referral_vendor",
+      "COLUMN_NAME": "vendor_id"
+    },
+    {
+      "TABLE_NAME": "review_reports",
+      "INDEX_NAME": "idx_review_reports_review",
+      "COLUMN_NAME": "review_id"
+    },
+    {
+      "TABLE_NAME": "review_reports",
+      "INDEX_NAME": "idx_review_reports_status",
+      "COLUMN_NAME": "status"
+    },
+    {
+      "TABLE_NAME": "review_responses",
+      "INDEX_NAME": "idx_review_responses_review",
+      "COLUMN_NAME": "review_id"
+    },
+    {
+      "TABLE_NAME": "reviews",
+      "INDEX_NAME": "idx_reviews_serviceId",
+      "COLUMN_NAME": "serviceId"
+    },
+    {
+      "TABLE_NAME": "reviews",
+      "INDEX_NAME": "idx_reviews_userId",
+      "COLUMN_NAME": "userId"
+    },
+    {
+      "TABLE_NAME": "service_addons",
+      "INDEX_NAME": "idx_service_addons_service",
+      "COLUMN_NAME": "service_id"
+    },
+    {
+      "TABLE_NAME": "service_availability",
+      "INDEX_NAME": "idx_availability_service",
+      "COLUMN_NAME": "service_id"
+    },
+    {
+      "TABLE_NAME": "service_checklists",
+      "INDEX_NAME": "idx_checklists_service",
+      "COLUMN_NAME": "service_id"
+    },
+    {
+      "TABLE_NAME": "service_offers",
+      "INDEX_NAME": "idx_active",
+      "COLUMN_NAME": "is_active"
+    },
+    {
+      "TABLE_NAME": "service_offers",
+      "INDEX_NAME": "idx_facility",
+      "COLUMN_NAME": "facility_id"
+    },
+    {
+      "TABLE_NAME": "service_offers",
+      "INDEX_NAME": "idx_featured",
+      "COLUMN_NAME": "is_featured"
+    },
+    {
+      "TABLE_NAME": "service_offers",
+      "INDEX_NAME": "idx_service",
+      "COLUMN_NAME": "service_id"
+    },
+    {
+      "TABLE_NAME": "service_offers",
+      "INDEX_NAME": "idx_valid",
+      "COLUMN_NAME": "valid_from"
+    },
+    {
+      "TABLE_NAME": "service_offers",
+      "INDEX_NAME": "idx_valid",
+      "COLUMN_NAME": "valid_until"
+    },
+    {
+      "TABLE_NAME": "service_packages",
+      "INDEX_NAME": "idx_service_packages_active",
+      "COLUMN_NAME": "is_active"
+    },
+    {
+      "TABLE_NAME": "service_packages",
+      "INDEX_NAME": "idx_service_packages_service",
+      "COLUMN_NAME": "service_id"
+    },
+    {
+      "TABLE_NAME": "service_provider_assignments",
+      "INDEX_NAME": "idx_provider",
+      "COLUMN_NAME": "provider_id"
+    },
+    {
+      "TABLE_NAME": "service_provider_assignments",
+      "INDEX_NAME": "idx_service",
+      "COLUMN_NAME": "service_id"
+    },
+    {
+      "TABLE_NAME": "service_providers",
+      "INDEX_NAME": "idx_active",
+      "COLUMN_NAME": "is_active"
+    },
+    {
+      "TABLE_NAME": "service_providers",
+      "INDEX_NAME": "idx_vendor",
+      "COLUMN_NAME": "vendor_id"
+    },
+    {
+      "TABLE_NAME": "services",
+      "INDEX_NAME": "idx_services_categoryId",
+      "COLUMN_NAME": "categoryId"
+    },
+    {
+      "TABLE_NAME": "services",
+      "INDEX_NAME": "idx_services_city",
+      "COLUMN_NAME": "city"
+    },
+    {
+      "TABLE_NAME": "services",
+      "INDEX_NAME": "idx_services_createdAt",
+      "COLUMN_NAME": "createdAt"
+    },
+    {
+      "TABLE_NAME": "services",
+      "INDEX_NAME": "idx_services_facilityId",
+      "COLUMN_NAME": "facilityId"
+    },
+    {
+      "TABLE_NAME": "services",
+      "INDEX_NAME": "idx_services_isAvailable",
+      "COLUMN_NAME": "isAvailable"
+    },
+    {
+      "TABLE_NAME": "services",
+      "INDEX_NAME": "idx_services_isQuarantined",
+      "COLUMN_NAME": "isQuarantined"
+    },
+    {
+      "TABLE_NAME": "services",
+      "INDEX_NAME": "idx_services_userId",
+      "COLUMN_NAME": "userId"
+    },
+    {
+      "TABLE_NAME": "staff_schedules",
+      "INDEX_NAME": "idx_schedules_date",
+      "COLUMN_NAME": "schedule_date"
+    },
+    {
+      "TABLE_NAME": "staff_schedules",
+      "INDEX_NAME": "idx_schedules_staff",
+      "COLUMN_NAME": "staff_id"
+    },
+    {
+      "TABLE_NAME": "user_subscriptions",
+      "INDEX_NAME": "idx_subscriptions_end_date",
+      "COLUMN_NAME": "end_date"
+    },
+    {
+      "TABLE_NAME": "user_subscriptions",
+      "INDEX_NAME": "idx_subscriptions_status",
+      "COLUMN_NAME": "status"
+    },
+    {
+      "TABLE_NAME": "user_subscriptions",
+      "INDEX_NAME": "idx_subscriptions_user_id",
+      "COLUMN_NAME": "user_id"
+    },
+    {
+      "TABLE_NAME": "user_subscriptions",
+      "INDEX_NAME": "idx_user_subscriptions_status",
+      "COLUMN_NAME": "status"
+    },
+    {
+      "TABLE_NAME": "user_subscriptions",
+      "INDEX_NAME": "idx_user_subscriptions_user",
+      "COLUMN_NAME": "user_id"
+    },
+    {
+      "TABLE_NAME": "users",
+      "INDEX_NAME": "idx_users_phone",
+      "COLUMN_NAME": "phone"
+    },
+    {
+      "TABLE_NAME": "users",
+      "INDEX_NAME": "idx_users_role",
+      "COLUMN_NAME": "role"
+    },
+    {
+      "TABLE_NAME": "vendor_profiles",
+      "INDEX_NAME": "idx_vendor_profiles_userId",
+      "COLUMN_NAME": "user_id"
+    },
+    {
+      "TABLE_NAME": "vendor_staff",
+      "INDEX_NAME": "idx_staff_vendor",
+      "COLUMN_NAME": "vendor_id"
+    },
+    {
+      "TABLE_NAME": "waitlist",
+      "INDEX_NAME": "idx_waitlist_date",
+      "COLUMN_NAME": "preferred_date"
+    },
+    {
+      "TABLE_NAME": "waitlist",
+      "INDEX_NAME": "idx_waitlist_service",
+      "COLUMN_NAME": "service_id"
+    }
+  ],
+  "messages": [],
+  "stdout": "TABLE_NAME\tINDEX_NAME\tCOLUMN_NAME\naudit_logs\tidx_audit_logs_action\taction\naudit_logs\tidx_audit_logs_resource\tresource\nauto_messages\tidx_auto_messages_vendor\tvendor_id\nblocked_dates\tidx_blocked_dates_date\tblocked_date\nblocked_dates\tidx_blocked_dates_vendor\tvendor_id\nbooking_checklist_items\tidx_booking_checklist_booking\tbooking_id\nbooking_source_stats\tidx_vendor_period\tperiod_type\nbooking_source_stats\tidx_vendor_period\tvendor_id\nbooking_source_stats\tidx_vendor_period\tperiod_start\nbookings\tidx_bookings_createdAt\tcreatedAt\nbookings\tidx_bookings_isQuarantined\tisQuarantined\nbookings\tidx_bookings_providerId\tproviderId\nbookings\tidx_bookings_serviceId\tserviceId\nbookings\tidx_bookings_startDate\tstartDate\nbookings\tidx_bookings_status\tstatus\nbookings\tidx_bookings_userId\tuserId\nbouquet_templates\tidx_bouquet_templates_facilityId\tfacility_id\ncontracts\tidx_contracts_booking\tbooking_id\ncontracts\tidx_contracts_status\tstatus\ncontracts\tidx_contracts_vendor\tvendor_id\ndynamic_pricing\tidx_dynamic_pricing_active\tis_active\ndynamic_pricing\tidx_dynamic_pricing_service\tservice_id\nexternal_bookings\tidx_source\tsource\nexternal_bookings\tidx_status\tstatus\nexternal_bookings\tidx_vendor_date\tvendor_id\nexternal_bookings\tidx_vendor_date\tbooking_date\nfacilities\tidx_facilities_isVerified\tisVerified\nfacilities\tidx_facilities_ownerId\townerId\nflower_alerts\tidx_flower_alerts_inventoryId\tinventory_id\nflower_inventory\tidx_flower_inventory_facilityId\tfacility_id\nflower_orders\tidx_flower_orders_customerId\tcustomer_id\nflower_orders\tidx_flower_orders_facilityId\tfacility_id\nidempotency_keys\tidx_idempotency_expires\texpires_at\nidempotency_keys\tidx_idempotency_key\tkey\nidempotency_keys\tidx_idempotency_keys_expires\texpires_at\nidempotency_keys\tidx_idempotency_keys_key\tkey\ninventory_items\tidx_inventory_vendor\tvendor_id\ninventory_transactions\tidx_inv_trans_item\titem_id\ninvoice_payments\tidx_invoice_payments_invoice\tinvoice_id\ninvoices\tidx_invoices_customerId\tcustomerId\ninvoices\tidx_invoices_facilityId\tfacilityId\nloyalty_points\tidx_loyalty_points_program\tprogram_id\nloyalty_points\tidx_loyalty_points_user\tuser_id\nloyalty_programs\tidx_loyalty_vendor\tvendor_id\nmagic_links\tidx_magic_links_email\temail\nmagic_links\tidx_magic_links_expires\texpires_at\nmagic_links\tidx_magic_links_token\ttoken\nmessage_logs\tidx_status\tstatus\nmessage_logs\tidx_type_channel\tmessage_type\nmessage_logs\tidx_type_channel\tchannel\nmessage_logs\tidx_vendor\tvendor_id\nmessage_templates\tidx_templates_vendor\tvendor_id\notp_codes\tidx_otp_codes_expires\texpiresAt\notp_codes\tidx_otp_codes_phone\tphone\notp_codes\tidx_otp_phone_expires\tphone\notp_codes\tidx_otp_phone_expires\texpiresAt\npage_views\tidx_pageviews_date\tcreated_at\npage_views\tidx_pageviews_vendor\tvendor_id\nprovider_schedules\tidx_day\tday_of_week\nprovider_schedules\tidx_provider\tprovider_id\nquarantine_records\tidx_quarantine_sourceTable\tsource_table\nquarantine_records\tidx_quarantine_sourceTable\tsource_id\nquarantine_records\tidx_quarantine_status\tquarantine_status\nreferral_programs\tidx_referral_vendor\tvendor_id\nreview_reports\tidx_review_reports_review\treview_id\nreview_reports\tidx_review_reports_status\tstatus\nreview_responses\tidx_review_responses_review\treview_id\nreviews\tidx_reviews_serviceId\tserviceId\nreviews\tidx_reviews_userId\tuserId\nservice_addons\tidx_service_addons_service\tservice_id\nservice_availability\tidx_availability_service\tservice_id\nservice_checklists\tidx_checklists_service\tservice_id\nservice_offers\tidx_active\tis_active\nservice_offers\tidx_facility\tfacility_id\nservice_offers\tidx_featured\tis_featured\nservice_offers\tidx_service\tservice_id\nservice_offers\tidx_valid\tvalid_from\nservice_offers\tidx_valid\tvalid_until\nservice_packages\tidx_service_packages_active\tis_active\nservice_packages\tidx_service_packages_service\tservice_id\nservice_provider_assignments\tidx_provider\tprovider_id\nservice_provider_assignments\tidx_service\tservice_id\nservice_providers\tidx_active\tis_active\nservice_providers\tidx_vendor\tvendor_id\nservices\tidx_services_categoryId\tcategoryId\nservices\tidx_services_city\tcity\nservices\tidx_services_createdAt\tcreatedAt\nservices\tidx_services_facilityId\tfacilityId\nservices\tidx_services_isAvailable\tisAvailable\nservices\tidx_services_isQuarantined\tisQuarantined\nservices\tidx_services_userId\tuserId\nstaff_schedules\tidx_schedules_date\tschedule_date\nstaff_schedules\tidx_schedules_staff\tstaff_id\nuser_subscriptions\tidx_subscriptions_end_date\tend_date\nuser_subscriptions\tidx_subscriptions_status\tstatus\nuser_subscriptions\tidx_subscriptions_user_id\tuser_id\nuser_subscriptions\tidx_user_subscriptions_status\tstatus\nuser_subscriptions\tidx_user_subscriptions_user\tuser_id\nusers\tidx_users_phone\tphone\nusers\tidx_users_role\trole\nvendor_profiles\tidx_vendor_profiles_userId\tuser_id\nvendor_staff\tidx_staff_vendor\tvendor_id\nwaitlist\tidx_waitlist_date\tpreferred_date\nwaitlist\tidx_waitlist_service\tservice_id\n",
+  "stderr": "",
+  "execution_time_ms": 1682
+}

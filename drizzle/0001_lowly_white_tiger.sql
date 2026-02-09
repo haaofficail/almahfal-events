@@ -1,2 +1,0 @@
-ALTER TABLE `services` MODIFY COLUMN `sale_type` varchar(50) NOT NULL DEFAULT 'outside_mahfal';--> statement-breakpoint
-ALTER TABLE `service_offers` ADD `sale_type` varchar(50) DEFAULT 'outside_mahfal' NOT NULL;

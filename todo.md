@@ -1047,3 +1047,53 @@
 - [x] E) تأمين API - dbErrorHandler middleware + Express global error handler + onError
 - [ ] اختبارات vitest
 - [x] تقرير تشخيص (db-integrity-results.md + db-integrity-report.md)
+
+
+---
+
+## 🔴 DB-first Plan: إصلاح جذري لقاعدة البيانات (P0 + P1)
+
+**التاريخ:** 2026-02-09
+**الأولوية:** P0 (حرج) + P1 (مهم)
+**النطاق:** بدون أي تعديل UI
+
+### P0: Backup + Migration Plan
+- [ ] أخذ backup قبل أي تغيير
+- [ ] تجهيز migrations منفصلة (quarantine + placeholder facilities + indexes + FK)
+
+### P0: Quarantine System
+- [ ] إنشاء جدول quarantine_records لعزل السجلات المعطوبة
+- [ ] عزل 34 orphan bookings (بدل الحذف)
+- [ ] عزل 102 records with NULL userId
+- [ ] إضافة أعمدة is_quarantined / quarantine_reason / quarantined_at
+- [ ] التأكد أن السجلات المعزولة لا تظهر للمورد/السوق
+- [ ] التأكد أن السجلات المعزولة تظهر فقط للأدمن
+
+### P0: Fix vendor/facility integrity
+- [ ] إصلاح 88 vendor بدون facility
+- [ ] إنشاء facility افتراضية لكل vendor ناقص (system_placeholder, hidden)
+- [ ] ربط أي سجلات تعتمد facility_id بقيم صحيحة
+
+### P0: dbErrorHandler Enhancement
+- [ ] منع تسريب "Failed query" للمستخدم النهائي
+- [ ] رجّع errorCode + referenceId فقط
+- [ ] سجل التفاصيل في logs/admin
+- [ ] اختبار vitest لـ dbErrorHandler
+
+### P1: Indexes
+- [ ] تفعيل 18 indexes المقترحة على الأعمدة الساخنة
+- [ ] تشغيل pnpm db:push
+
+### P1: Foreign Keys (تدريجي بعد التنظيف)
+- [ ] FK على bookings (userId, serviceId)
+- [ ] FK على subscription_products (subscriptionId)
+- [ ] FK على products (vendorId, categoryId)
+- [ ] FK على flowers_inventory (vendorId)
+- [ ] استخدام RESTRICT للكيانات الأساسية
+
+### Deliverables
+- [x] تقرير قبل/بعد بالأرقام (DB_MIGRATION_REPORT.md)
+- [x] migrations SQL كاملة (4 migrations في التقرير)
+- [x] إصلاح schema drift (10 أعمدة مفقودة في facilities + nameEn في categories)
+- [x] اختبارات vitest شاملة (648/652 نجاح — 99.4%)
+- [ ] حفظ checkpoint نهائي لخطة DB-first

@@ -1,0 +1,26 @@
+{
+  "query": "\nSELECT 'quarantined_bookings' as metric, COUNT(*) as cnt FROM bookings WHERE isQuarantined = 1\nUNION ALL SELECT 'quarantined_services', COUNT(*) FROM services WHERE isQuarantined = 1\nUNION ALL SELECT 'quarantine_records_total', COUNT(*) FROM quarantine_records\nUNION ALL SELECT 'remaining_orphan_bookings', COUNT(*) FROM bookings b LEFT JOIN services s ON b.serviceId = s.id WHERE s.id IS NULL AND b.isQuarantined = 0;\n",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute \nSELECT 'quarantined_bookings' as metric, COUNT(*) as cnt FROM bookings WHERE isQuarantined = 1\nUNION ALL SELECT 'quarantined_services', COUNT(*) FROM services WHERE isQuarantined = 1\nUNION ALL SELECT 'quarantine_records_total', COUNT(*) FROM quarantine_records\nUNION ALL SELECT 'remaining_orphan_bookings', COUNT(*) FROM bookings b LEFT JOIN services s ON b.serviceId = s.id WHERE s.id IS NULL AND b.isQuarantined = 0;\n",
+  "rows": [
+    {
+      "metric": "quarantined_bookings",
+      "cnt": "34"
+    },
+    {
+      "metric": "quarantine_records_total",
+      "cnt": "136"
+    },
+    {
+      "metric": "quarantined_services",
+      "cnt": "102"
+    },
+    {
+      "metric": "remaining_orphan_bookings",
+      "cnt": "0"
+    }
+  ],
+  "messages": [],
+  "stdout": "metric\tcnt\nquarantined_bookings\t34\nquarantine_records_total\t136\nquarantined_services\t102\nremaining_orphan_bookings\t0\n",
+  "stderr": "",
+  "execution_time_ms": 1668
+}

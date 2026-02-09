@@ -1,0 +1,13 @@
+{
+  "query": "\nSELECT COUNT(*) as orphan_category FROM services s LEFT JOIN categories c ON s.categoryId = c.id WHERE c.id IS NULL AND s.isQuarantined = 0;\n",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute \nSELECT COUNT(*) as orphan_category FROM services s LEFT JOIN categories c ON s.categoryId = c.id WHERE c.id IS NULL AND s.isQuarantined = 0;\n",
+  "rows": [
+    {
+      "orphan_category": "300"
+    }
+  ],
+  "messages": [],
+  "stdout": "orphan_category\n300\n",
+  "stderr": "",
+  "execution_time_ms": 1553
+}

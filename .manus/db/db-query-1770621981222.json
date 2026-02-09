@@ -1,0 +1,9 @@
+{
+  "query": "\nINSERT INTO quarantine_records (source_table, source_id, quarantine_reason, reason_details, quarantined_by)\nSELECT 'bookings', b.id, 'orphan_no_service', CONCAT('serviceId=', b.serviceId, ' does not exist in services table'), 'system'\nFROM bookings b LEFT JOIN services s ON b.serviceId = s.id WHERE s.id IS NULL AND b.isQuarantined = 0;\n\nUPDATE bookings b LEFT JOIN services s ON b.serviceId = s.id\nSET b.isQuarantined = 1, b.quarantineReason = 'orphan_no_service', b.quarantinedAt = NOW()\nWHERE s.id IS NULL AND b.isQuarantined = 0;\n",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute \nINSERT INTO quarantine_records (source_table, source_id, quarantine_reason, reason_details, quarantined_by)\nSELECT 'bookings', b.id, 'orphan_no_service', CONCAT('serviceId=', b.serviceId, ' does not exist in services table'), 'system'\nFROM bookings b LEFT JOIN services s ON b.serviceId = s.id WHERE s.id IS NULL AND b.isQuarantined = 0;\n\nUPDATE bookings b LEFT JOIN services s ON b.serviceId = s.id\nSET b.isQuarantined = 1, b.quarantineReason = 'orphan_no_service', b.quarantinedAt = NOW()\nWHERE s.id IS NULL AND b.isQuarantined = 0;\n",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 1821
+}

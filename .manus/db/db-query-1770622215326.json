@@ -1,0 +1,9 @@
+{
+  "query": "\nINSERT INTO services (userId, facilityId, categoryId, title, description, supplierName, supplierPhone, pricePerDay, location, city, isAvailable, isQuarantined, quarantineReason, quarantinedAt, createdAt, updatedAt)\nSELECT 1, 1, (SELECT id FROM categories LIMIT 1), '[خدمة محذوفة - placeholder]', 'خدمة تم إنشاؤها تلقائياً لربط الحجوزات اليتيمة', 'النظام', '0000000000', '0.00', 'غير محدد', 'غير محدد', 0, 1, 'system_placeholder_for_orphan_bookings', NOW(), NOW(), NOW();\n",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute \nINSERT INTO services (userId, facilityId, categoryId, title, description, supplierName, supplierPhone, pricePerDay, location, city, isAvailable, isQuarantined, quarantineReason, quarantinedAt, createdAt, updatedAt)\nSELECT 1, 1, (SELECT id FROM categories LIMIT 1), '[خدمة محذوفة - placeholder]', 'خدمة تم إنشاؤها تلقائياً لربط الحجوزات اليتيمة', 'النظام', '0000000000', '0.00', 'غير محدد', 'غير محدد', 0, 1, 'system_placeholder_for_orphan_bookings', NOW(), NOW(), NOW();\n",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 1521
+}

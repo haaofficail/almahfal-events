@@ -1,0 +1,13 @@
+{
+  "query": "\nSELECT COUNT(*) as orphan_reviews FROM reviews r LEFT JOIN services s ON r.serviceId = s.id WHERE s.id IS NULL;\n",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute \nSELECT COUNT(*) as orphan_reviews FROM reviews r LEFT JOIN services s ON r.serviceId = s.id WHERE s.id IS NULL;\n",
+  "rows": [
+    {
+      "orphan_reviews": "23"
+    }
+  ],
+  "messages": [],
+  "stdout": "orphan_reviews\n23\n",
+  "stderr": "",
+  "execution_time_ms": 1615
+}

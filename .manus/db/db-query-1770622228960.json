@@ -1,0 +1,13 @@
+{
+  "query": "\nSELECT COUNT(*) as remaining_orphans FROM bookings b LEFT JOIN services s ON b.serviceId = s.id WHERE s.id IS NULL;\n",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute \nSELECT COUNT(*) as remaining_orphans FROM bookings b LEFT JOIN services s ON b.serviceId = s.id WHERE s.id IS NULL;\n",
+  "rows": [
+    {
+      "remaining_orphans": "0"
+    }
+  ],
+  "messages": [],
+  "stdout": "remaining_orphans\n0\n",
+  "stderr": "",
+  "execution_time_ms": 1522
+}

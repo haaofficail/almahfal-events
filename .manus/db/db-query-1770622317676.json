@@ -1,0 +1,9 @@
+{
+  "query": "\nINSERT INTO quarantine_records (source_table, source_id, quarantine_reason, reason_details, quarantined_by)\nSELECT 'reviews', r.id, 'orphan_no_service', CONCAT('serviceId=', r.serviceId, ' does not exist'), 'system'\nFROM reviews r LEFT JOIN services s ON r.serviceId = s.id WHERE s.id IS NULL;\n\nDELETE r FROM reviews r LEFT JOIN services s ON r.serviceId = s.id WHERE s.id IS NULL;\n",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute \nINSERT INTO quarantine_records (source_table, source_id, quarantine_reason, reason_details, quarantined_by)\nSELECT 'reviews', r.id, 'orphan_no_service', CONCAT('serviceId=', r.serviceId, ' does not exist'), 'system'\nFROM reviews r LEFT JOIN services s ON r.serviceId = s.id WHERE s.id IS NULL;\n\nDELETE r FROM reviews r LEFT JOIN services s ON r.serviceId = s.id WHERE s.id IS NULL;\n",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 1862
+}

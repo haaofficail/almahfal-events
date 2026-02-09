@@ -1,0 +1,9 @@
+{
+  "query": "\nALTER TABLE facilities ADD COLUMN IF NOT EXISTS activityLicense VARCHAR(200) DEFAULT NULL;\nALTER TABLE facilities ADD COLUMN IF NOT EXISTS legalVerificationStatus VARCHAR(50) DEFAULT 'pending';\nALTER TABLE facilities ADD COLUMN IF NOT EXISTS verifiedAt TIMESTAMP NULL DEFAULT NULL;\nALTER TABLE facilities ADD COLUMN IF NOT EXISTS verifiedBy INT DEFAULT NULL;\nALTER TABLE facilities ADD COLUMN IF NOT EXISTS rejectionReason TEXT DEFAULT NULL;\n",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute \nALTER TABLE facilities ADD COLUMN IF NOT EXISTS activityLicense VARCHAR(200) DEFAULT NULL;\nALTER TABLE facilities ADD COLUMN IF NOT EXISTS legalVerificationStatus VARCHAR(50) DEFAULT 'pending';\nALTER TABLE facilities ADD COLUMN IF NOT EXISTS verifiedAt TIMESTAMP NULL DEFAULT NULL;\nALTER TABLE facilities ADD COLUMN IF NOT EXISTS verifiedBy INT DEFAULT NULL;\nALTER TABLE facilities ADD COLUMN IF NOT EXISTS rejectionReason TEXT DEFAULT NULL;\n",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 4236
+}

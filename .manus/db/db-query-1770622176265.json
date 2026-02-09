@@ -1,0 +1,9 @@
+{
+  "query": "\nCREATE INDEX IF NOT EXISTS idx_facilities_ownerId ON facilities(ownerId);\nCREATE INDEX IF NOT EXISTS idx_facilities_isVerified ON facilities(isVerified);\nCREATE INDEX IF NOT EXISTS idx_reviews_serviceId ON reviews(serviceId);\nCREATE INDEX IF NOT EXISTS idx_reviews_userId ON reviews(userId);\nCREATE INDEX IF NOT EXISTS idx_quarantine_sourceTable ON quarantine_records(source_table, source_id);\nCREATE INDEX IF NOT EXISTS idx_quarantine_status ON quarantine_records(quarantine_status);\n",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute \nCREATE INDEX IF NOT EXISTS idx_facilities_ownerId ON facilities(ownerId);\nCREATE INDEX IF NOT EXISTS idx_facilities_isVerified ON facilities(isVerified);\nCREATE INDEX IF NOT EXISTS idx_reviews_serviceId ON reviews(serviceId);\nCREATE INDEX IF NOT EXISTS idx_reviews_userId ON reviews(userId);\nCREATE INDEX IF NOT EXISTS idx_quarantine_sourceTable ON quarantine_records(source_table, source_id);\nCREATE INDEX IF NOT EXISTS idx_quarantine_status ON quarantine_records(quarantine_status);\n",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 4515
+}

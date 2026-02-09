@@ -153,6 +153,10 @@ export const services = mysqlTable("services", {
   allowMultipleDays: boolean("allowMultipleDays").default(true).notNull(), // السماح بالحجز لعدة أيام
   minHours: int("minHours").default(2), // الحد الأدنى للساعات (إذا كان hourly مفعل)
   bookingExamples: text("bookingExamples"), // أمثلة جاهزة مخصصة (JSON)
+  // نظام الحجر
+  isQuarantined: boolean("isQuarantined").default(false).notNull(),
+  quarantineReason: varchar("quarantineReason", { length: 255 }),
+  quarantinedAt: timestamp("quarantinedAt"),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
 });
@@ -213,6 +217,10 @@ export const bookings = mysqlTable("bookings", {
   modificationHistory: text("modificationHistory"), // JSON string of changes
   couponId: int("couponId"), // Applied coupon ID
   discountAmount: decimal("discountAmount", { precision: 10, scale: 2 }), // Discount from coupon
+  // نظام الحجر
+  isQuarantined: boolean("isQuarantined").default(false).notNull(),
+  quarantineReason: varchar("quarantineReason", { length: 255 }),
+  quarantinedAt: timestamp("quarantinedAt"),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
 });
@@ -6242,3 +6250,55 @@ export const flowerAlerts = mysqlTable("flower_alerts", {
 });
 export type FlowerAlert = typeof flowerAlerts.$inferSelect;
 export type InsertFlowerAlert = typeof flowerAlerts.$inferInsert;
+
+
+// ============================================
+// نظام الحجر (Quarantine) — عزل السجلات المعطوبة
+// ============================================
+
+/**
+ * quarantine_records — سجل مركزي لكل عملية عزل
+ * يحتفظ بنسخة من البيانات الأصلية + سبب العزل + من عزلها
+ */
+export const quarantineRecords = mysqlTable("quarantine_records", {
+  id: int("id").autoincrement().primaryKey(),
+  
+  // ما الجدول والسجل المعزول
+  sourceTable: varchar("source_table", { length: 100 }).notNull(), // bookings, services, etc.
+  sourceId: int("source_id").notNull(), // ID في الجدول الأصلي
+  
+  // سبب العزل
+  reason: mysqlEnum("quarantine_reason", [
+    "orphan_no_service",      // حجز بدون خدمة
+    "orphan_no_user",         // سجل بدون مستخدم
+    "orphan_no_facility",     // سجل بدون منشأة
+    "null_critical_field",    // حقل حرج فارغ
+    "duplicate_record",       // سجل مكرر
+    "data_integrity_error",   // خطأ سلامة بيانات
+    "manual_quarantine",      // عزل يدوي من الأدمن
+  ]).notNull(),
+  
+  reasonDetails: text("reason_details"), // تفاصيل إضافية
+  
+  // نسخة من البيانات الأصلية (JSON snapshot)
+  originalData: json("original_data"),
+  
+  // من عزلها
+  quarantinedBy: varchar("quarantined_by", { length: 100 }).default("system").notNull(), // system أو admin:{userId}
+  
+  // حالة العزل
+  status: mysqlEnum("quarantine_status", [
+    "quarantined",  // معزول
+    "restored",     // تم استعادته
+    "deleted",      // تم حذفه نهائياً
+    "resolved",     // تم حل المشكلة
+  ]).default("quarantined").notNull(),
+  
+  resolvedBy: varchar("resolved_by", { length: 100 }),
+  resolvedAt: timestamp("resolved_at"),
+  resolutionNotes: text("resolution_notes"),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+export type QuarantineRecord = typeof quarantineRecords.$inferSelect;
+export type InsertQuarantineRecord = typeof quarantineRecords.$inferInsert;

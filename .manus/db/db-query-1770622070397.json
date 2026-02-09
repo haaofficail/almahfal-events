@@ -1,0 +1,26 @@
+{
+  "query": "\nSELECT 'vendors_no_facility_after' as metric, COUNT(*) as cnt FROM users u LEFT JOIN facilities f ON u.id = f.ownerId WHERE u.role = 'provider' AND f.id IS NULL\nUNION ALL SELECT 'services_null_facilityId_active', COUNT(*) FROM services WHERE facilityId IS NULL AND isQuarantined = 0\nUNION ALL SELECT 'total_facilities_after', COUNT(*) FROM facilities\nUNION ALL SELECT 'placeholder_facilities', COUNT(*) FROM facilities WHERE nameEn = 'System Placeholder';\n",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute \nSELECT 'vendors_no_facility_after' as metric, COUNT(*) as cnt FROM users u LEFT JOIN facilities f ON u.id = f.ownerId WHERE u.role = 'provider' AND f.id IS NULL\nUNION ALL SELECT 'services_null_facilityId_active', COUNT(*) FROM services WHERE facilityId IS NULL AND isQuarantined = 0\nUNION ALL SELECT 'total_facilities_after', COUNT(*) FROM facilities\nUNION ALL SELECT 'placeholder_facilities', COUNT(*) FROM facilities WHERE nameEn = 'System Placeholder';\n",
+  "rows": [
+    {
+      "metric": "total_facilities_after",
+      "cnt": "253"
+    },
+    {
+      "metric": "placeholder_facilities",
+      "cnt": "11"
+    },
+    {
+      "metric": "services_null_facilityId_active",
+      "cnt": "0"
+    },
+    {
+      "metric": "vendors_no_facility_after",
+      "cnt": "0"
+    }
+  ],
+  "messages": [],
+  "stdout": "metric\tcnt\ntotal_facilities_after\t253\nplaceholder_facilities\t11\nservices_null_facilityId_active\t0\nvendors_no_facility_after\t0\n",
+  "stderr": "",
+  "execution_time_ms": 1616
+}

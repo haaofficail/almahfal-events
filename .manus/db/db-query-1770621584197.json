@@ -1,0 +1,26 @@
+{
+  "query": "SELECT 'bookings' as tbl, COUNT(*) as cnt FROM bookings UNION ALL SELECT 'services', COUNT(*) FROM services UNION ALL SELECT 'users', COUNT(*) FROM users UNION ALL SELECT 'facilities', COUNT(*) FROM facilities;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute SELECT 'bookings' as tbl, COUNT(*) as cnt FROM bookings UNION ALL SELECT 'services', COUNT(*) FROM services UNION ALL SELECT 'users', COUNT(*) FROM users UNION ALL SELECT 'facilities', COUNT(*) FROM facilities;",
+  "rows": [
+    {
+      "tbl": "bookings",
+      "cnt": "147"
+    },
+    {
+      "tbl": "users",
+      "cnt": "208"
+    },
+    {
+      "tbl": "facilities",
+      "cnt": "242"
+    },
+    {
+      "tbl": "services",
+      "cnt": "713"
+    }
+  ],
+  "messages": [],
+  "stdout": "tbl\tcnt\nbookings\t147\nusers\t208\nfacilities\t242\nservices\t713\n",
+  "stderr": "",
+  "execution_time_ms": 3386
+}
