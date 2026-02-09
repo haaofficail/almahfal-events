@@ -361,9 +361,11 @@ function DashboardLayoutContent({
             </div>
           </div>
         )}
-        <main className="flex-1 overflow-auto">
+        <main className="flex-1 overflow-auto bg-white">
           <PageStatusBanner enableAutoScan={true} />
-          {children}
+          <div className="p-6">
+            {children}
+          </div>
         </main>
       </SidebarInset>
     </>
