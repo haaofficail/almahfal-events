@@ -162,6 +162,8 @@ import CompleteProfile from "./pages/auth/CompleteProfile";
 import OtpLogin from "./pages/OtpLogin";
 
 import AdminLogin from "./pages/admin/AdminLogin";
+import ErrorHelpCenter from "./pages/admin/ErrorHelpCenter";
+import DiagnosticsPanel from "./pages/admin/DiagnosticsPanel";
 import SystemStats from "./pages/admin/SystemStats";
 import AdminThemeSettings from "./pages/admin/AdminThemeSettings";
 import AdminUsersRBAC from "./pages/admin/AdminUsersRBAC";
@@ -296,6 +298,8 @@ function Router() {
       <Route path="/admin/referrals" component={() => <AdminLayout><ComingSoonPage /></AdminLayout>} />
       <Route path="/admin/notifications" component={() => <AdminLayout><ComingSoonPage /></AdminLayout>} />
       <Route path="/admin/activity-log" component={() => <AdminLayout><ComingSoonPage /></AdminLayout>} />
+      <Route path="/admin/errors" component={() => <AdminLayout><ErrorHelpCenter /></AdminLayout>} />
+      <Route path="/admin/diagnostics" component={() => <AdminLayout><DiagnosticsPanel /></AdminLayout>} />
       <Route path="/admin" component={() => <AdminLayout><SystemStats /></AdminLayout>} />
       <Route path="/subscriptions" component={Subscriptions} />
 
