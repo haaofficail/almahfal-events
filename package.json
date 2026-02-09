@@ -11,7 +11,8 @@
     "format": "prettier --write .",
     "test": "vitest run",
     "db:push": "drizzle-kit generate && drizzle-kit migrate",
-    "lint:theme": "bash scripts/lint-theme.sh",
+    "audit:diagnostics": "tsx scripts/audit-diagnostics.ts",
+    "lint:theme": "tsx scripts/lint-theme.ts",
     "lint:design-system": "bash scripts/lint-design-system.sh",
     "governance": "node scripts/governance-check.mjs",
     "prebuild": "npm run lint:design-system"

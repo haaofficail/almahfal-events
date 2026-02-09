@@ -12,9 +12,17 @@ import "./design-system/nasaq-theme.css";
 import { ToastProvider } from "@/contexts/ToastContext";
 import { PortalThemeProvider } from "@/themes";
 import DynamicThemeProvider from "@/themes/DynamicThemeProvider";
+import { initErrorInterceptor } from "@/lib/errors/errorInterceptor";
+import { AppError } from "@/lib/errors/AppError";
 
 // Initialize Sentry for error tracking
 initSentry();
+
+// Initialize Global Error Interceptor
+initErrorInterceptor((error: AppError) => {
+  console.error("[Global Error]", error.toJSON());
+  captureError(error, { type: "global", errorCode: error.errorCode });
+});
 
 const queryClient = new QueryClient();
 
