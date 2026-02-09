@@ -2101,3 +2101,48 @@
 - [ ] تنفيذ AdminEnterpriseTheme فعلياً
 - [ ] إثبات التفعيل عبر /admin/diagnostics/theme
 - [ ] حفظ checkpoint نهائي
+
+
+## 🎨 AdminMintTheme - نظام ثيم مؤسسي مستقل للأدمن
+
+**التاريخ:** 2026-02-09
+**الهدف:** إنشاء هوية بصرية مستقلة للأدمن بألوان Mint خضراء (#6BC7A1)
+
+### المرحلة 1: إنشاء ملفات الثيم
+- [ ] إنشاء `client/src/themes/portals/admin-mint-theme.ts` بالألوان الجديدة
+- [ ] إنشاء `client/src/admin-theme.css` مستقل (لا يعتمد على index.css)
+- [ ] تعريف جميع CSS Variables للأدمن (--admin-primary, --admin-hover, إلخ)
+
+### المرحلة 2: تحديث applyTheme.ts
+- [ ] تحديث `applyTheme.ts` لتحميل `admin-theme.css` ديناميكياً عند portal=admin
+- [ ] إزالة اعتماد الأدمن على index.css
+- [ ] التأكد من حقن CSS Variables بشكل صحيح
+
+### المرحلة 3: تشديد Lint Gate
+- [ ] تحديث `scripts/lint-hardcoded-colors.ts` لمنع أي hex/rgb/oklch في admin components
+- [ ] إضافة استثناءات فقط لـ `admin-mint-theme.ts` و `admin-theme.css`
+- [ ] اختبار lint gate على المشروع
+
+### المرحلة 4: اختبار واستقلالية
+- [ ] اختبار `/admin/diagnostics/theme` - التحقق من الألوان الجديدة
+- [ ] التحقق من عدم تأثر بوابات أخرى (نسق، سوق، محفل)
+- [ ] اختبار جميع صفحات الأدمن للتأكد من تطبيق الثيم
+
+### المرحلة 5: Checkpoint
+- [ ] حفظ checkpoint نهائي
+
+- [x] إنشاء `client/src/themes/portals/admin-mint-theme.ts` بالألوان الجديدة
+- [x] إنشاء `client/src/admin-theme.css` مستقل (لا يعتمد على index.css)
+- [x] تعريف جميع CSS Variables للأدمن (--admin-primary, --admin-hover, إلخ)
+- [x] تحديث `applyTheme.ts` لتحميل `admin-theme.css` ديناميكياً عند portal=admin
+- [x] إزالة اعتماد الأدمن على index.css
+- [x] التأكد من حقن CSS Variables بشكل صحيح
+- [x] تحديث `scripts/lint-theme.ts` لمنع أي hex/rgb/oklch في admin components
+- [x] إضافة استثناءات فقط لـ `admin-mint-theme.ts` و `admin-theme.css`
+- [x] اختبار lint gate على المشروع - 0 ERRORS ✅
+- [x] إصلاح SystemStats.tsx - استبدال rgba بـ CSS variable
+- [x] إصلاح ThemeDiagnostics.tsx - إزالة hardcoded colors
+- [x] اختبار `/admin/diagnostics/theme` - التحقق من الألوان الجديدة
+- [x] التحقق من عدم تأثر بوابات أخرى (نسق، سوق، محفل)
+- [x] اختبار جميع صفحات الأدمن للتأكد من تطبيق الثيم
+- [x] التحقق من استقلالية admin-theme.css

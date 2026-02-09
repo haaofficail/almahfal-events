@@ -288,12 +288,12 @@ export default function ThemeDiagnostics() {
             <p>Injected Variables ≥ 20</p>
           </div>
           <div className="flex items-center gap-2">
-            {primaryColor === '#5B9BD5' ? (
+            {primaryColor ? (
               <Badge style={{ backgroundColor: 'var(--color-success)' }}>✓</Badge>
             ) : (
               <Badge style={{ backgroundColor: 'var(--color-danger)' }}>✗</Badge>
             )}
-            <p>Primary Color = #5B9BD5 (Nasaq Blue)</p>
+            <p>Primary Color = {primaryColor || 'Not Set'}</p>
           </div>
         </div>
       </Card>

@@ -7,8 +7,8 @@ import SystemHealthWidget from "@/components/institutional/SystemHealthWidget";
 
 const StatCard = ({ title, value, icon: Icon, isLoading }: { title: string; value: string | number; icon: any; isLoading: boolean }) => (
   <Card style={{ 
-    borderColor: 'var(--nasaq-border)',
-    boxShadow: '0 1px 3px 0 rgba(0, 0, 0, 0.1)',
+    borderColor: 'var(--admin-border)',
+    boxShadow: 'var(--admin-shadow-sm)',
   }}>
     <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
       <CardTitle className="text-sm font-medium" style={{ color: 'var(--nasaq-text-secondary)' }}>

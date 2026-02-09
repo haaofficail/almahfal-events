@@ -9,7 +9,7 @@ import { ThemeTokens, PortalId, CSS_VAR_NAMES } from './tokens';
 import { nasaqTheme } from './portals/nasaq';
 import { souqTheme } from './portals/souq';
 import { mahfalTheme } from './portals/mahfal';
-import { adminEnterpriseTheme } from './portals/admin-enterprise';
+import { adminMintTheme } from './portals/admin-mint-theme';
 
 /**
  * الحصول على theme حسب portalId
@@ -23,7 +23,7 @@ export function getTheme(portalId: PortalId): { theme: ThemeTokens; themeFile: s
     case 'mahfal':
       return { theme: mahfalTheme, themeFile: 'portals/mahfal.ts' };
     case 'admin':
-      return { theme: adminEnterpriseTheme, themeFile: 'portals/admin-enterprise.ts' };
+      return { theme: adminMintTheme, themeFile: 'portals/admin-mint-theme.ts' };
     default:
       return { theme: mahfalTheme, themeFile: 'portals/mahfal.ts (fallback)' };
   }
@@ -52,6 +52,15 @@ export function applyTheme(portalId: PortalId, pageName?: string) {
   
   // تطبيق theme class الجديد
   root.classList.add(`theme-${portalId}`);
+
+  // ═══════════════════════════════════════════════════════════
+  // 1.5. تحميل admin-theme.css ديناميكياً (للأدمن فقط)
+  // ═══════════════════════════════════════════════════════════
+  if (portalId === 'admin') {
+    loadAdminThemeCSS();
+  } else {
+    unloadAdminThemeCSS();
+  }
 
   // ═══════════════════════════════════════════════════════════
   // 2. حقن CSS Variables
@@ -244,6 +253,39 @@ function updateThemeColor(color: string) {
   }
 
   meta.content = color;
+}
+
+/**
+ * تحميل admin-theme.css ديناميكياً
+ */
+function loadAdminThemeCSS() {
+  // التحقق من عدم وجود الملف محملاً مسبقاً
+  const existingLink = document.querySelector('link[data-admin-theme]');
+  if (existingLink) return;
+
+  // إنشاء link element
+  const link = document.createElement('link');
+  link.rel = 'stylesheet';
+  link.href = '/src/admin-theme.css';
+  link.dataset.adminTheme = 'true';
+  document.head.appendChild(link);
+
+  if (import.meta.env.DEV) {
+    console.log('✅ Admin theme CSS loaded');
+  }
+}
+
+/**
+ * إزالة admin-theme.css
+ */
+function unloadAdminThemeCSS() {
+  const existingLink = document.querySelector('link[data-admin-theme]');
+  if (existingLink) {
+    existingLink.remove();
+    if (import.meta.env.DEV) {
+      console.log('🗑️ Admin theme CSS unloaded');
+    }
+  }
 }
 
 /**
