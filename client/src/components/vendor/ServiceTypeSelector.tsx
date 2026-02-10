@@ -35,7 +35,7 @@ export function ServiceTypeSelector({ selectedTypeId, onSelect }: ServiceTypeSel
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-      {types.map((type) => {
+      {types.map((type: any) => {
         const isSelected = selectedTypeId === type.id;
         return (
           <Card

@@ -401,7 +401,7 @@ export default function Facilities() {
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <p className="text-sm text-[var(--admin-text-muted)]">اسم المنشأة</p>
-                  <p className="font-semibold">{facilityDetails.facility.name}</p>
+                  <p className="font-semibold">{facilityDetails.name}</p>
                 </div>
                 {facilityDetails.owner && (
                   <div>
@@ -411,24 +411,24 @@ export default function Facilities() {
                 )}
                 <div>
                   <p className="text-sm text-[var(--admin-text-muted)]">الحالة</p>
-                  <Badge variant={facilityDetails.facility.isActive ? "default" : "secondary"}>
-                    {facilityDetails.facility.isActive ? "نشطة" : "غير نشطة"}
+                  <Badge variant={facilityDetails.isActive ? "default" : "secondary"}>
+                    {facilityDetails.isActive ? "نشطة" : "غير نشطة"}
                   </Badge>
                 </div>
                 <div>
                   <p className="text-sm text-[var(--admin-text-muted)]">حالة التوثيق</p>
                   <Badge
                     variant={
-                      facilityDetails.facility.legalVerificationStatus === "verified"
+                      facilityDetails.legalVerificationStatus === "verified"
                         ? "default"
-                        : facilityDetails.facility.legalVerificationStatus === "rejected"
+                        : facilityDetails.legalVerificationStatus === "rejected"
                         ? "destructive"
                         : "secondary"
                     }
                   >
-                    {facilityDetails.facility.legalVerificationStatus === "verified"
+                    {facilityDetails.legalVerificationStatus === "verified"
                       ? "موثقة"
-                      : facilityDetails.facility.legalVerificationStatus === "rejected"
+                      : facilityDetails.legalVerificationStatus === "rejected"
                       ? "مرفوضة"
                       : "قيد المراجعة"}
                   </Badge>
@@ -436,54 +436,54 @@ export default function Facilities() {
               </div>
 
               {/* Description */}
-              {facilityDetails.facility.description && (
+              {facilityDetails.description && (
                 <div>
                   <p className="text-sm text-[var(--admin-text-muted)] mb-2">الوصف</p>
-                  <p className="text-sm">{facilityDetails.facility.description}</p>
+                  <p className="text-sm">{facilityDetails.description}</p>
                 </div>
               )}
 
               {/* Contact Info */}
               <div className="grid grid-cols-2 gap-4">
-                {facilityDetails.facility.phone && (
+                {facilityDetails.phone && (
                   <div>
                     <p className="text-sm text-[var(--admin-text-muted)]">الهاتف</p>
-                    <p className="font-semibold" dir="ltr">{facilityDetails.facility.phone}</p>
+                    <p className="font-semibold" dir="ltr">{facilityDetails.phone}</p>
                   </div>
                 )}
-                {facilityDetails.facility.email && (
+                {facilityDetails.email && (
                   <div>
                     <p className="text-sm text-[var(--admin-text-muted)]">البريد الإلكتروني</p>
-                    <p className="font-semibold">{facilityDetails.facility.email}</p>
+                    <p className="font-semibold">{facilityDetails.email}</p>
                   </div>
                 )}
-                {facilityDetails.facility.website && (
+                {facilityDetails.website && (
                   <div>
                     <p className="text-sm text-[var(--admin-text-muted)]">الموقع الإلكتروني</p>
                     <a
-                      href={facilityDetails.facility.website}
+                      href={facilityDetails.website}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-[var(--admin-primary)] hover:underline"
                     >
-                      {facilityDetails.facility.website}
+                      {facilityDetails.website}
                     </a>
                   </div>
                 )}
-                {facilityDetails.facility.address && (
+                {facilityDetails.address && (
                   <div>
                     <p className="text-sm text-[var(--admin-text-muted)]">العنوان</p>
-                    <p className="font-semibold">{facilityDetails.facility.address}</p>
+                    <p className="font-semibold">{facilityDetails.address}</p>
                   </div>
                 )}
               </div>
 
               {/* Actions */}
               <div className="flex items-center gap-2 pt-4 border-t">
-                {facilityDetails.facility.legalVerificationStatus === "pending" && (
+                {facilityDetails.legalVerificationStatus === "pending" && (
                   <>
                     <Button
-                      onClick={() => handleVerify(facilityDetails.facility.id, "verified")}
+                      onClick={() => handleVerify(facilityDetails.id, "verified")}
                       disabled={verifyFacility.isPending}
                     >
                       <CheckCircle className="w-4 h-4 ml-2" />
@@ -493,7 +493,7 @@ export default function Facilities() {
                       variant="destructive"
                       onClick={() => {
                         const reason = prompt("سبب الرفض:");
-                        if (reason) handleVerify(facilityDetails.facility.id, "rejected", reason);
+                        if (reason) handleVerify(facilityDetails.id, "rejected", reason);
                       }}
                       disabled={verifyFacility.isPending}
                     >
@@ -506,18 +506,19 @@ export default function Facilities() {
                   variant="outline"
                   onClick={() =>
                     handleToggleMarketplace(
-                      facilityDetails.facility.id,
-                      facilityDetails.facility.marketplaceEnabled
+                      facilityDetails.id,
+                      // @ts-expect-error auto-fix
+                      facilityDetails.marketplaceEnabled
                     )
                   }
                   disabled={toggleMarketplace.isPending}
                 >
                   <ShoppingBag className="w-4 h-4 ml-2" />
-                  {facilityDetails.facility.marketplaceEnabled ? "إيقاف العرض في السوق" : "عرض في السوق"}
+                  {facilityDetails.marketplaceEnabled ? "إيقاف العرض في السوق" : "عرض في السوق"}
                 </Button>
                 <Button
                   variant="destructive"
-                  onClick={() => handleDelete(facilityDetails.facility.id)}
+                  onClick={() => handleDelete(facilityDetails.id)}
                   disabled={deleteFacility.isPending}
                 >
                   <Trash2 className="w-4 h-4 ml-2" />

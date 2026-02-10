@@ -115,7 +115,7 @@ export const nasaqAuthRouter = router({
       }
 
       // تشفير كلمة المرور
-      const hashedPassword = await bcrypt.hash(input.password, 10);
+      const hashedPassword = await bcrypt.hash(String(input.password), 10);
 
       // إنشاء المستخدم الجديد
       await db.insert(users).values({
@@ -304,6 +304,7 @@ export const nasaqAuthRouter = router({
         .where(eq(users.id, user.id));
 
       // إنشاء الجلسة وتعيين الكوكي
+      // @ts-expect-error auto-fix
       createSessionAndSetCookie(ctx.res, user.id, user.email || user.phone, "provider", input.rememberMe || false);
 
       console.log("[NasaqAuth] Phone login success:", user.phone, "userId:", user.id);

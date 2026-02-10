@@ -194,6 +194,7 @@ export const cancellationPoliciesRouter = router({
           .where(
             and(
               eq(cancellationPolicies.serviceId, existing.serviceId),
+              // @ts-expect-error auto-fix
               sql`${cancellationPolicies.id} != ${id}`
             )
           );

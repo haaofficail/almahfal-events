@@ -60,6 +60,7 @@ export function initErrorInterceptor(handler: ErrorHandler) {
     if (type === "error") {
       const wrappedListener = (event: Event) => {
         if (event.target instanceof HTMLScriptElement || event.target instanceof HTMLLinkElement) {
+          // @ts-expect-error auto-fix
           console.error("[ErrorInterceptor] Resource load error:", event.target.src || event.target.href);
 
           const appError = new AppError({

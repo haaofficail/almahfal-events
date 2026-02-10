@@ -363,7 +363,7 @@ export const adminRouter = router({
         conditions.push(eq(bookings.status, input.status));
       }
       if (input.search) {
-        conditions.push(sql`(${users.name} LIKE ${`%${input.search}%`} OR ${services.name} LIKE ${`%${input.search}%`})`);
+        conditions.push(sql`(${users.name} LIKE ${`%${input.search}%`} OR ${services.title} LIKE ${`%${input.search}%`})`);
       }
       
       const whereClause = conditions.length > 0 ? sql`${conditions.reduce((acc, cond) => sql`${acc} AND ${cond}`)}` : undefined;
@@ -372,7 +372,7 @@ export const adminRouter = router({
       const [totalResult] = await db
         .select({ count: sql<number>`COUNT(*)` })
         .from(bookings)
-        .leftJoin(users, eq(bookings.customerId, users.id))
+        .leftJoin(users, eq(bookings.userId, users.id))
         .leftJoin(services, eq(bookings.serviceId, services.id))
         .where(whereClause);
       const total = Number(totalResult?.count || 0);
@@ -381,18 +381,18 @@ export const adminRouter = router({
       const bookingsList = await db
         .select({
           id: bookings.id,
-          customerId: bookings.customerId,
+          customerId: bookings.userId,
           customerName: users.name,
           customerEmail: users.email,
           serviceId: bookings.serviceId,
-          serviceName: services.name,
-          eventDate: bookings.eventDate,
+          serviceName: services.title,
+          eventDate: bookings.startDate,
           status: bookings.status,
-          totalAmount: bookings.totalAmount,
+          totalAmount: bookings.totalPrice,
           createdAt: bookings.createdAt,
         })
         .from(bookings)
-        .leftJoin(users, eq(bookings.customerId, users.id))
+        .leftJoin(users, eq(bookings.userId, users.id))
         .leftJoin(services, eq(bookings.serviceId, services.id))
         .where(whereClause)
         .orderBy(sql`${bookings.createdAt} DESC`)
@@ -456,7 +456,7 @@ export const adminRouter = router({
       // Build where conditions
       const conditions = [];
       if (input.search) {
-        conditions.push(sql`(${services.name} LIKE ${`%${input.search}%`} OR ${services.description} LIKE ${`%${input.search}%`})`);
+        conditions.push(sql`(${services.title} LIKE ${`%${input.search}%`} OR ${services.description} LIKE ${`%${input.search}%`})`);
       }
       if (input.status === "available") {
         conditions.push(eq(services.isAvailable, true));

@@ -16,12 +16,12 @@ describe("MainLanding Page", () => {
 
   it("contains hero section with correct heading", () => {
     expect(content).toContain("كل ما تحتاجه");
-    expect(content).toContain("لمناسبتك في ");
+    expect(content).toContain("لمناسبة مثالية");
   });
 
   it("contains the three system cards (محفل, السوق, نسق)", () => {
     expect(content).toContain("محفل");
-    expect(content).toContain("السوق");
+    expect(content).toContain("سوق");
     expect(content).toContain("نسق");
   });
 
@@ -32,7 +32,8 @@ describe("MainLanding Page", () => {
   });
 
   it("contains CTA section", () => {
-    expect(content).toContain("جاهز لتنظيم مناسبتك القادمة");
+    expect(content).toContain("ابدأ رحلتك");
+    expect(content).toContain("اليوم");
   });
 
   it("contains footer with copyright", () => {
@@ -41,10 +42,10 @@ describe("MainLanding Page", () => {
   });
 
   it("contains how it works section", () => {
-    expect(content).toContain("كيف تعمل المنصة");
-    expect(content).toContain("أنشئ مناسبتك");
-    expect(content).toContain("اختر الخدمات");
-    expect(content).toContain("تابع وأدر");
+    expect(content).toContain("كيف تعمل المنظومة");
+    expect(content).toContain("خطط في محفل");
+    expect(content).toContain("تسوق من سوق");
+    expect(content).toContain("استمتع بمناسبتك");
   });
 
   it("uses correct auth imports", () => {

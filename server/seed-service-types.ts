@@ -292,6 +292,8 @@ const SERVICE_TYPES_DATA = [
 async function seedServiceTypes() {
   console.log("🌱 Starting seed: Service Types & Packages...\n");
   const db = await getDb();
+  if (!db) throw new Error('Database not available');
+  if (!db) throw new Error('Database not available');
 
   try {
     // Insert service types
