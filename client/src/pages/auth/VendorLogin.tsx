@@ -24,24 +24,24 @@ export default function VendorLogin() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[var(--souq-accent)] via-[var(--souq-primary-light)] to-[var(--souq-primary-dark)]">
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[var(--nasaq-accent)] via-[var(--nasaq-primary-light)] to-[var(--nasaq-primary-dark)]">
         <div className="text-white text-xl">جاري التحميل...</div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[var(--souq-accent)] via-[var(--souq-primary-light)] to-[var(--souq-primary-dark)] p-4">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[var(--nasaq-accent)] via-[var(--nasaq-primary-light)] to-[var(--nasaq-primary-dark)] p-4">
       <Card className="w-full max-w-md shadow-2xl">
         <CardHeader className="text-center space-y-4">
           {/* Logo */}
           <div className="flex justify-center">
-            <div className="w-24 h-24 bg-gradient-to-br from-[var(--souq-accent)] to-[var(--souq-primary-light)] rounded-full flex items-center justify-center shadow-lg">
+            <div className="w-24 h-24 bg-gradient-to-br from-[var(--nasaq-accent)] to-[var(--nasaq-primary-light)] rounded-full flex items-center justify-center shadow-lg">
               <Store className="w-12 h-12 text-white" />
             </div>
           </div>
           
-          <CardTitle className="text-3xl font-bold bg-gradient-to-r from-[var(--souq-primary-light)] to-[var(--souq-primary-dark)] bg-clip-text text-transparent">
+          <CardTitle className="text-3xl font-bold bg-gradient-to-r from-[var(--nasaq-primary-light)] to-[var(--nasaq-primary-dark)] bg-clip-text text-transparent">
             بوابة نسق
           </CardTitle>
           <CardDescription className="text-lg">
@@ -53,15 +53,15 @@ export default function VendorLogin() {
           {/* Features */}
           <div className="space-y-3 text-sm text-gray-600">
             <div className="flex items-center gap-3">
-              <Store className="w-5 h-5 text-[var(--souq-primary-light)]" />
+              <Store className="w-5 h-5 text-[var(--nasaq-primary-light)]" />
               <span>إدارة الخدمات والمنتجات</span>
             </div>
             <div className="flex items-center gap-3">
-              <BarChart3 className="w-5 h-5 text-[var(--souq-primary-light)]" />
+              <BarChart3 className="w-5 h-5 text-[var(--nasaq-primary-light)]" />
               <span>تقارير وإحصائيات متقدمة</span>
             </div>
             <div className="flex items-center gap-3">
-              <Users className="w-5 h-5 text-[var(--souq-primary-light)]" />
+              <Users className="w-5 h-5 text-[var(--nasaq-primary-light)]" />
               <span>إدارة العملاء والحجوزات</span>
             </div>
           </div>
@@ -71,7 +71,7 @@ export default function VendorLogin() {
             onClick={() => {
               window.location.href = getLoginUrl();
             }}
-            className="w-full h-12 text-lg bg-gradient-to-r from-[var(--souq-accent)] via-[var(--souq-primary-light)] to-[var(--souq-primary-dark)] hover:opacity-90 shadow-lg"
+            className="w-full h-12 text-lg bg-gradient-to-r from-[var(--nasaq-accent)] via-[var(--nasaq-primary-light)] to-[var(--nasaq-primary-dark)] hover:opacity-90 shadow-lg"
           >
             تسجيل الدخول
           </Button>
@@ -80,7 +80,7 @@ export default function VendorLogin() {
           <div className="text-center text-sm text-gray-500 space-y-2">
             <div>
               <span>عميل؟ </span>
-              <a href="/client/login" className="text-[var(--mahfal-primary)] hover:underline font-medium">
+              <a href="/client/login" className="text-[var(--nasaq-primary)] hover:underline font-medium">
                 دخول محفل
               </a>
             </div>

@@ -5,6 +5,7 @@ import { publicProcedure, router, protectedProcedure } from "./_core/trpc";
 import * as notificationService from "./notifications";
 import * as db from "./db";
 import { sendAllBookingConfirmations } from "./bookingMessages";
+import { onBookingCreated, onBookingConfirmed, onBookingCancelled, onBookingCompleted } from "./booking-whatsapp-integration";
 import { ENV } from "./_core/env";
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
@@ -475,6 +476,18 @@ export const appRouter = router({
           relatedId: bookingId,
         });
         
+        // إرسال إشعار واتساب تلقائي
+        try {
+          await onBookingCreated({
+            bookingId,
+            userId: ctx.user.id,
+            serviceId: 0, // offer booking
+            totalPrice: input.totalPrice.toString(),
+            startDate: input.eventDate,
+            endDate: input.eventDate,
+          });
+        } catch (e) { console.error('[WhatsApp] offer booking notification failed:', e); }
+        
         return { success: true, bookingId };
       }),
     
@@ -548,6 +561,18 @@ export const appRouter = router({
           console.error('[Booking] Failed to send confirmation messages:', error);
           // لا نفشل الحجز إذا فشل إرسال الرسائل
         }
+        
+        // إرسال إشعار واتساب تلقائي (نظام الإشعارات المتقدم)
+        try {
+          await onBookingCreated({
+            bookingId,
+            userId: ctx.user.id,
+            serviceId: input.serviceId,
+            totalPrice: input.totalPrice,
+            startDate: input.startDate,
+            endDate: input.endDate,
+          });
+        } catch (e) { console.error('[WhatsApp] booking notification failed:', e); }
         
         // Award loyalty points for booking
         try {
@@ -656,7 +681,17 @@ export const appRouter = router({
           relatedId: input.id,
         });
         
-        // TODO: إرسال رسالة بريد إلكتروني وواتساب بتأكيد الإلغاء
+        // إرسال إشعار واتساب بتأكيد الإلغاء
+        try {
+          await onBookingCancelled({
+            bookingId: input.id,
+            userId: booking.userId,
+            serviceId: booking.serviceId,
+            reason: input.reason,
+            refundAmount,
+            refundPercentage: refundCalculation.refundPercentage,
+          });
+        } catch (e) { console.error('[WhatsApp] cancellation notification failed:', e); }
         
         return { 
           success: true, 
@@ -795,6 +830,32 @@ export const appRouter = router({
           type: 'booking_confirmed',
           relatedId: input.id,
         });
+        
+        // إرسال إشعار واتساب حسب الحالة الجديدة
+        try {
+          if (input.status === 'confirmed') {
+            await onBookingConfirmed({
+              bookingId: input.id,
+              userId: booking.userId,
+              serviceId: booking.serviceId,
+              totalPrice: booking.totalPrice?.toString() || '0',
+              startDate: Number(booking.startDate),
+              endDate: Number(booking.endDate),
+            });
+          } else if (input.status === 'cancelled') {
+            await onBookingCancelled({
+              bookingId: input.id,
+              userId: booking.userId,
+              serviceId: booking.serviceId,
+            });
+          } else if (input.status === 'completed') {
+            await onBookingCompleted({
+              bookingId: input.id,
+              userId: booking.userId,
+              serviceId: booking.serviceId,
+            });
+          }
+        } catch (e) { console.error('[WhatsApp] status update notification failed:', e); }
         
         return { success: true };
       }),

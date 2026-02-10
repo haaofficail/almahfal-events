@@ -145,6 +145,10 @@ import VendorFlowerSeasonal from "./pages/vendor/VendorFlowerSeasonal";
 import VendorFlowerDailyOffer from "./pages/vendor/VendorFlowerDailyOffer";
 import VendorFlowerSchedule from "./pages/vendor/VendorFlowerSchedule";
 import VendorFlowerGiftCards from "./pages/vendor/VendorFlowerGiftCards";
+import VendorWhatsApp from "./pages/vendor/VendorWhatsApp";
+import VendorWhatsAppTemplates from "./pages/vendor/VendorWhatsAppTemplates";
+import VendorWhatsAppNotifications from "./pages/vendor/VendorWhatsAppNotifications";
+import VendorWhatsAppCampaign from "./pages/vendor/VendorWhatsAppCampaign";
 import BulkUpload from "./pages/BulkUpload";
 
 import BookingReview from "./pages/BookingReview";
@@ -273,11 +277,11 @@ function Router() {
       <Route path="/offers" component={() => { window.location.href = "/souq/offers"; return null; }} />
       
       {/* صفحة الهبوط للموردين */}
-      <Route path="/nasaq/join" component={NasaqLanding} />
-      <Route path="/nasaq" component={NasaqLanding} />
       <Route path="/nasaq/auth/login" component={NasaqLogin} />
       <Route path="/nasaq/forgot-password" component={NasaqForgotPassword} />
       <Route path="/nasaq/reset-password" component={NasaqResetPassword} />
+      <Route path="/nasaq/join" component={NasaqLanding} />
+      <Route path="/nasaq" component={NasaqLanding} />
       <Route path="/souq" component={SouqLanding} />
       <Route path="/souq/auth/login" component={SouqLogin} />
       
@@ -417,6 +421,11 @@ function Router() {
       <Route path="/vendor/flowers/daily-offer" component={withVendorGuard(VendorFlowerDailyOffer)} />
       <Route path="/vendor/flowers/schedule" component={withVendorGuard(VendorFlowerSchedule)} />
       <Route path="/vendor/flowers/gift-cards" component={withVendorGuard(VendorFlowerGiftCards)} />
+      {/* نظام واتساب المورد */}
+      <Route path="/vendor/whatsapp" component={withVendorGuard(VendorWhatsApp)} />
+      <Route path="/vendor/whatsapp/templates" component={withVendorGuard(VendorWhatsAppTemplates)} />
+      <Route path="/vendor/whatsapp/notifications" component={withVendorGuard(VendorWhatsAppNotifications)} />
+      <Route path="/vendor/whatsapp/campaign" component={withVendorGuard(VendorWhatsAppCampaign)} />
       <Route path="/nasaq/bulk-upload" component={() => (
         <NasaqEnterpriseLayout>
           <BulkUpload />

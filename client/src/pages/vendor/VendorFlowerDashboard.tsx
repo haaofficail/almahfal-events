@@ -65,7 +65,7 @@ export default function VendorFlowerDashboard() {
   });
 
   const statCards = [
-    { label: "المخزون", value: stats?.inventoryCount || 0, icon: Flower2, color: "var(--mahfal-primary)", path: "/vendor/flowers/inventory" },
+    { label: "المخزون", value: stats?.inventoryCount || 0, icon: Flower2, color: "var(--nasaq-primary)", path: "/vendor/flowers/inventory" },
     { label: "الباقات", value: stats?.bouquetCount || 0, icon: Package, color: "var(--nasaq-primary)", path: "/vendor/flowers/bouquets" },
     { label: "الطلبات", value: stats?.orderCount || 0, icon: ShoppingBag, color: "var(--nasaq-primary)", path: "/vendor/flowers/orders" },
     { label: "التنبيهات", value: stats?.alertCount || 0, icon: Bell, color: "var(--status-warning)", path: "/vendor/flowers/alerts" },
@@ -75,7 +75,7 @@ export default function VendorFlowerDashboard() {
     {
       title: "إدارة المنتجات",
       items: [
-        { label: "مخزون الورد", icon: Flower2, path: "/vendor/flowers/inventory", color: "var(--mahfal-primary)", desc: "إضافة وتعديل أنواع الورد" },
+        { label: "مخزون الورد", icon: Flower2, path: "/vendor/flowers/inventory", color: "var(--nasaq-primary)", desc: "إضافة وتعديل أنواع الورد" },
         { label: "الباقات", icon: Package, path: "/vendor/flowers/bouquets", color: "var(--nasaq-primary)", desc: "إنشاء وتعديل الباقات" },
         { label: "الفازات", icon: Box, path: "/vendor/flowers/vases", color: "var(--gray-500)", desc: "إدارة الفازات المتاحة" },
         { label: "الهدايا", icon: Gift, path: "/vendor/flowers/gifts", color: "var(--status-error)", desc: "إضافات وهدايا مع الباقة" },
@@ -86,7 +86,7 @@ export default function VendorFlowerDashboard() {
       items: [
         { label: "عرض اليوم", icon: Zap, path: "/vendor/flowers/daily-offer", color: "#F44336", desc: "عروض يومية تلقائية" },
         { label: "الباقات الموسمية", icon: Calendar, path: "/vendor/flowers/seasonal", color: "#4CAF50", desc: "بكجات المواسم والمناسبات" },
-        { label: "كروت الإهداء", icon: Tag, path: "/vendor/flowers/gift-cards", color: "var(--mahfal-primary)", desc: "كروت مع رسائل وصور" },
+        { label: "كروت الإهداء", icon: Tag, path: "/vendor/flowers/gift-cards", color: "var(--nasaq-primary)", desc: "كروت مع رسائل وصور" },
         { label: "التوصيل", icon: Truck, path: "/vendor/flowers/delivery", color: "var(--nasaq-primary)", desc: "مناطق وأسعار التوصيل" },
       ]
     },
@@ -163,7 +163,7 @@ export default function VendorFlowerDashboard() {
         <div className="flex gap-3">
           <Button
             className="flex-1 h-12 rounded-xl text-white"
-            style={{ backgroundColor: "var(--mahfal-primary)" }}
+            style={{ backgroundColor: "var(--nasaq-primary)" }}
             onClick={() => facilityId && generateOffer.mutate({ facilityId })}
             disabled={generateOffer.isPending || !facilityId}
           >

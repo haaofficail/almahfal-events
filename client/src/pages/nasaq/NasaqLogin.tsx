@@ -42,7 +42,7 @@ export default function NasaqLogin() {
   const [showRegisterPassword, setShowRegisterPassword] = useState(false);
 
   // Login Mutations
-  const loginMutation = trpc.nasaqAuth.login.useMutation({
+  const loginMutation = trpc.nasaq.auth.login.useMutation({
     onSuccess: () => {
       toast({
         title: "مرحباً بك!",
@@ -59,7 +59,7 @@ export default function NasaqLogin() {
     },
   });
 
-  const loginWithPhoneMutation = trpc.nasaqAuth.loginWithPhone.useMutation({
+  const loginWithPhoneMutation = trpc.nasaq.auth.loginWithPhone.useMutation({
     onSuccess: () => {
       toast({
         title: "مرحباً بك!",
@@ -77,7 +77,7 @@ export default function NasaqLogin() {
   });
 
   // Register Mutation
-  const registerMutation = trpc.nasaqAuth.register.useMutation({
+  const registerMutation = trpc.nasaq.auth.register.useMutation({
     onSuccess: () => {
       toast({
         title: "تم إنشاء الحساب بنجاح!",

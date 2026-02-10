@@ -255,12 +255,12 @@ export default function VendorProfile() {
             </div>
             
             {/* شريط الاكتمال */}
-            <div className="mt-4 p-4 rounded-xl bg-[var(--nasaq-primary-lighter)] border border-[var(--souq-bg-light)]/50">
+            <div className="mt-4 p-4 rounded-xl bg-[var(--nasaq-primary-lighter)] border border-[var(--nasaq-bg-light)]/50">
               <div className="flex items-center justify-between mb-2">
                 <span className="text-sm font-medium text-foreground">اكتمال البروفايل</span>
                 <span className="text-sm font-bold text-[var(--nasaq-primary)]">{toArabicNumber(completionPercentage)}٪</span>
               </div>
-              <div className="h-2 bg-[var(--souq-bg-light)]/50 rounded-full overflow-hidden">
+              <div className="h-2 bg-[var(--nasaq-bg-light)]/50 rounded-full overflow-hidden">
                 <div 
                   className="h-full rounded-full transition-all duration-500"
                   style={{ 
@@ -296,7 +296,7 @@ export default function VendorProfile() {
                 onClick={() => setActiveSection(section.id)}
                 className={`flex items-center gap-2 px-4 py-2.5 rounded-xl whitespace-nowrap transition-all ${
                   isActive 
-                    ? 'bg-white shadow-md border border-[var(--souq-bg-light)]' 
+                    ? 'bg-white shadow-md border border-[var(--nasaq-bg-light)]' 
                     : 'bg-white/50 border border-transparent hover:bg-white hover:border-[var(--color-bg-subtle)]'
                 }`}
               >

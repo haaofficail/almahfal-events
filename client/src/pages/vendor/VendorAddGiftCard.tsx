@@ -50,7 +50,7 @@ export default function VendorAddGiftCard() {
   const designs = [
     { value: 'classic', label: 'كلاسيكي', color: "var(--nasaq-primary)" },
     { value: 'modern', label: 'عصري', color: "var(--nasaq-primary)" },
-    { value: 'elegant', label: 'أنيق', color: "var(--mahfal-gold)" },
+    { value: 'elegant', label: 'أنيق', color: "var(--nasaq-primary)" },
     { value: 'festive', label: 'احتفالي', color: 'var(--status-success)' },
   ];
 

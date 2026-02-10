@@ -55,7 +55,7 @@ const addMenuItems = [
     description: 'مثال: باقة ٤ جلسات، باقة علاجية.',
     icon: Layers,
     path: '/vendor/add/package',
-    color: "var(--souq-primary)"
+    color: "var(--nasaq-primary)"
   },
   {
     id: 'flowers',
@@ -63,7 +63,7 @@ const addMenuItems = [
     description: 'نظام متكامل لإدارة محل الورد: مخزون، باقات، فازات، هدايا، توصيل.',
     icon: Flower2,
     path: '/vendor/flowers',
-    color: 'var(--mahfal-primary)'
+    color: 'var(--nasaq-primary)'
   }
 ];
 

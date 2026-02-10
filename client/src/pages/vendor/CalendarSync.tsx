@@ -191,7 +191,7 @@ export default function CalendarSync() {
             <div className="text-right">
               <CardTitle className="flex items-center gap-2 justify-end">
                 <span>تصدير التقويم</span>
-                <Link2 className="h-5 w-5 text-[var(--mahfal-gradient-end)]" />
+                <Link2 className="h-5 w-5 text-[var(--nasaq-primary)]" />
               </CardTitle>
               <CardDescription>
                 شارك رابط iCal الخاص بك مع منصات أخرى لعرض حجوزاتك
@@ -201,7 +201,7 @@ export default function CalendarSync() {
               <Button 
                 onClick={() => getExportToken.mutate({})}
                 disabled={getExportToken.isPending}
-                className="bg-[var(--mahfal-gradient-end)] hover:bg-[var(--nasaq-primary-dark)]"
+                className="bg-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary-dark)]"
               >
                 <Plus className="h-4 w-4 ml-2" />
                 إنشاء رابط
@@ -268,7 +268,7 @@ export default function CalendarSync() {
             <div className="text-right">
               <CardTitle className="flex items-center gap-2 justify-end">
                 <span>استيراد التقويمات</span>
-                <RefreshCw className="h-5 w-5 text-[var(--mahfal-gradient-end)]" />
+                <RefreshCw className="h-5 w-5 text-[var(--nasaq-primary)]" />
               </CardTitle>
               <CardDescription>
                 أضف روابط iCal من Airbnb وقذرن لمزامنة الحجوزات تلقائياً
@@ -276,7 +276,7 @@ export default function CalendarSync() {
             </div>
             <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
               <DialogTrigger asChild>
-                <Button className="bg-[var(--mahfal-gradient-end)] hover:bg-[var(--nasaq-primary-dark)]">
+                <Button className="bg-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary-dark)]">
                   <Plus className="h-4 w-4 ml-2" />
                   إضافة تقويم
                 </Button>
@@ -332,7 +332,7 @@ export default function CalendarSync() {
                       feedUrl: newFeedUrl,
                     })}
                     disabled={!newFeedUrl || !newFeedName || addFeed.isPending}
-                    className="bg-[var(--mahfal-gradient-end)] hover:bg-[var(--nasaq-primary-dark)]"
+                    className="bg-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary-dark)]"
                   >
                     {addFeed.isPending ? "جاري الإضافة..." : "إضافة"}
                   </Button>
@@ -406,10 +406,10 @@ export default function CalendarSync() {
       </Card>
 
       {/* Info Section */}
-      <Card className="bg-gradient-to-br from-[var(--mahfal-gradient-end)]/5 to-[var(--mahfal-gradient-end)]/10 border-[var(--mahfal-gradient-end)]/20">
+      <Card className="bg-gradient-to-br from-[var(--nasaq-primary)]/5 to-[var(--nasaq-primary)]/10 border-[var(--nasaq-primary)]/20">
         <CardContent className="pt-6">
           <div className="text-right space-y-3">
-            <h3 className="font-semibold text-[var(--mahfal-gradient-end)]">ما هي مزامنة iCal؟</h3>
+            <h3 className="font-semibold text-[var(--nasaq-primary)]">ما هي مزامنة iCal؟</h3>
             <p className="text-sm text-gray-700">
               مزامنة iCal تتيح لك ربط تقويمات الحجز من منصات مختلفة (مثل Airbnb وقذرن) 
               لتجنب الحجوزات المتضاربة. عند حجز عقارك في منصة واحدة، ستظهر هذه الفترة 

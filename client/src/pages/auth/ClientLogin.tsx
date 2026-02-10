@@ -80,7 +80,7 @@ export default function ClientLogin() {
           <div className="text-center text-sm text-gray-500 space-y-2">
             <div>
               <span>مقدم خدمة؟ </span>
-              <a href="/vendor/login" className="text-[var(--souq-primary-light)] hover:underline font-medium">
+              <a href="/vendor/login" className="text-[var(--nasaq-primary-light)] hover:underline font-medium">
                 دخول نسق
               </a>
             </div>

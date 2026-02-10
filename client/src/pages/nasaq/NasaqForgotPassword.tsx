@@ -24,7 +24,7 @@ export default function NasaqForgotPassword() {
   const [email, setEmail] = useState("");
   const [isSuccess, setIsSuccess] = useState(false);
 
-  const forgotPasswordMutation = trpc.nasaqAuth.forgotPassword.useMutation({
+  const forgotPasswordMutation = trpc.nasaq.auth.forgotPassword.useMutation({
     onSuccess: () => {
       setIsSuccess(true);
       toast({

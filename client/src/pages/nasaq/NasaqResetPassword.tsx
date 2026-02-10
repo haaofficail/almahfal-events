@@ -33,7 +33,7 @@ export default function NasaqResetPassword() {
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
 
-  const resetPasswordMutation = trpc.nasaqAuth.resetPassword.useMutation({
+  const resetPasswordMutation = trpc.nasaq.auth.resetPassword.useMutation({
     onSuccess: () => {
       setIsSuccess(true);
       toast({
