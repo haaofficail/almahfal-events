@@ -86,7 +86,7 @@ import VendorDashboardNasaq from "./pages/vendor/VendorDashboardNasaq";
 import VendorDashboardEnterprise from "./pages/vendor/VendorDashboardEnterprise";
 import NasaqEnterpriseLayout from "./layouts/NasaqEnterpriseLayout";
 
-import VendorAddService from "./pages/vendor/VendorAddService";
+import VendorAddServiceWizard from "./pages/vendor/VendorAddServiceWizard";
 import VendorAddMenu from "./pages/vendor/VendorAddMenu";
 import VendorAddSubscription from "./pages/vendor/VendorAddSubscription";
 import VendorAddProduct from "./pages/vendor/VendorAddProduct";
@@ -357,7 +357,7 @@ function Router() {
       <Route path="/nasaq/services" component={() => <NasaqEnterpriseLayout><NasaqServices /></NasaqEnterpriseLayout>} />
       <Route path="/nasaq/bookings" component={() => <NasaqEnterpriseLayout><NasaqBookings /></NasaqEnterpriseLayout>} />
       <Route path="/nasaq/bookings/:id" component={() => <NasaqEnterpriseLayout><NasaqBookingDetails /></NasaqEnterpriseLayout>} />
-      <Route path="/nasaq/services/new" component={withVendorGuard(VendorAddService)} />
+      <Route path="/nasaq/services/new" component={withVendorGuard(VendorAddServiceWizard)} />
       <Route path="/nasaq/services/:id/edit" component={() => <NasaqEnterpriseLayout><NasaqServiceForm /></NasaqEnterpriseLayout>} />
       <Route path="/nasaq/calendar" component={() => <NasaqEnterpriseLayout><NasaqCalendar /></NasaqEnterpriseLayout>} />
       <Route path="/nasaq/legal-documents" component={() => <NasaqEnterpriseLayout><NasaqLegalDocuments /></NasaqEnterpriseLayout>} />
@@ -366,7 +366,7 @@ function Router() {
 
       <Route path="/vendor/customers" component={withVendorGuard(VendorCustomersEnterprise)} />
       <Route path="/vendor/add" component={withVendorGuard(VendorAddMenu)} />
-      <Route path="/vendor/add/service" component={withVendorGuard(VendorAddService)} />
+      <Route path="/vendor/add/service" component={withVendorGuard(VendorAddServiceWizard)} />
       <Route path="/vendor/add/subscription" component={withVendorGuard(VendorAddSubscription)} />
       <Route path="/vendor/add/product" component={withVendorGuard(VendorAddProduct)} />
       <Route path="/vendor/add/gift-card" component={withVendorGuard(VendorAddGiftCard)} />

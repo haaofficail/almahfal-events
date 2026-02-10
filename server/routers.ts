@@ -48,6 +48,7 @@ import { plansRouter } from "./routers-plans";
 import { marketplaceRouter, marketplaceSearchRouter } from "./routers-marketplace";
 import { marketplaceStoresRouter } from "./routers-marketplace-stores";
 import { vendorFinanceRouter, adminFinanceRouter } from "./routers-vendor-finance";
+import { serviceWizardRouter } from "./routers-service-wizard";
 import { icalRouter } from "./routers-ical";
 import { diagnosticsRouter } from "./routers-diagnostics";
 import { vendorProfileRouter, customerProfileRouter } from "./routers-profiles";
@@ -154,6 +155,7 @@ export const appRouter = router({
   catalog: catalogRouter,
   
   // نظام أنواع الخدمات والباقات (Service Types & Packages)
+  serviceWizard: serviceWizardRouter,
   serviceTypes: serviceTypesRouter,
   servicePricingPackages: servicePricingPackagesRouter,
   serviceAvailability: serviceAvailabilityRouter,

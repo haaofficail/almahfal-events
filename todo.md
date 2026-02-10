@@ -2708,4 +2708,32 @@
 - [x] تحديث Dashboard الرئيسي + Services بالثيم الفاخر
 - [x] إضافة خط Readex Pro الفاخر للعناوين
 - [x] إضافة Nasaq Premium Utility Classes مركزية
-- [ ] بناء صفحة إضافة الخدمة الجديدة بالثيم الفاخر
+- [x] بناء صفحة إضافة الخدمة الجديدة بالثيم الفاخر
+
+
+## 🏗️ بناء صفحة إضافة الخدمة المؤسسية (5-Step Wizard) بثيم نسق الفاخر
+
+### المرحلة 1: تحليل وتصميم Data Model
+- [x] تحليل schema.ts الحالي وrouters الحالية
+- [x] تصميم Data Model متكامل (services + packages + availability + cancellation + media)
+
+### المرحلة 2: تحديث قاعدة البيانات و tRPC
+- [x] إنشاء routers-service-wizard.ts (procedure شامل)
+- [x] إنشاء getWizardData procedure (categories + serviceTypes + facility)
+- [x] إنشاء create procedure (حفظ كامل: service + images + packages + addons + availability + cancellation)
+- [x] تسجيل serviceWizardRouter في routers.ts
+
+### المرحلة 3: بناء Wizard UI (5 خطوات)
+- [x] Step 1: تعريف الخدمة (الاسم، النوع، الوصف، التصنيف، الصور)
+- [x] Step 2: التسعير والباقات (سعر يومي/ساعي، عربون، باقات، إضافات)
+- [x] Step 3: التوفر والجدولة (نوع التوفر، أيام، أوقات، إعدادات الحجز)
+- [x] Step 4: سياسات وشروط (إلغاء + استرداد + عربون + شروط)
+- [x] Step 5: المراجعة والنشر (ملخص شامل + نشر)
+
+### المرحلة 4: اختبار وربط
+- [x] ربط المسارات في App.tsx (nasaq/services/new + vendor/add/service)
+- [x] اختبار vitest (5/5 passed)
+- [x] 0 أخطاء TypeScript
+
+### المرحلة 5: تسليم
+- [x] حفظ checkpoint
