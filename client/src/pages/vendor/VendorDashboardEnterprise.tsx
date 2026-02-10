@@ -33,8 +33,7 @@ export default function VendorDashboardEnterprise() {
       value: stats?.totalBookings || 0,
       sub: `${stats?.pendingBookings || 0} معلق`,
       icon: Calendar,
-      // @ts-expect-error auto-fix
-      color: NASAQ.blue,
+      color: N.p,
     },
     {
       label: "الإيرادات",

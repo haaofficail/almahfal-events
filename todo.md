@@ -2787,3 +2787,31 @@
 - [x] إضافة seed data مناسب في بيئة الاختبار
 - [x] التأكد من 867/867 اختبار ناجح
 - [x] حفظ checkpoint
+
+
+## إصلاح نظام مصادقة نسق (2026-02-10)
+- [ ] تحليل مسار /nasaq/auth/login والـ API endpoints
+- [ ] إصلاح مشاكل تسجيل الدخول والتوجيه
+- [ ] التحقق من عمل تسجيل الدخول بشكل كامل
+- [ ] حفظ checkpoint
+
+
+## 🔴 Cross-Portal Isolation + إصلاح تسجيل دخول نسق (2026-02-10)
+- [ ] 1) resolveAppScope + ثوابت الهوية (app/scope)
+- [ ] 2) فصل الكوكيز لكل بوابة
+- [ ] 3) token claims إلزامية (app/scope/userId)
+- [ ] 4) server middleware guards
+- [ ] 5) frontend guards + AppShell isolation
+- [ ] 6) إصلاح ERR_UNKNOWN في /nasaq/dashboard
+- [ ] 7) E2E Smoke Tests
+- [ ] 8) حفظ checkpoint
+
+
+## ✅ إصلاح ERR_UNKNOWN في /nasaq/dashboard (CRITICAL BUG FIX)
+- [x] تشخيص الخطأ: "NASAQ is not defined" في VendorDashboardEnterprise.tsx السطر 37
+- [x] السبب الجذري: NASAQ.blue - متغير غير معرف (تم إضافته بالخطأ عبر @ts-expect-error)
+- [x] الإصلاح: استبدال NASAQ.blue بـ N.p (المتغير المحلي المعرف)
+- [x] اختبار تسجيل الدخول كمورد → نجح
+- [x] اختبار /nasaq/dashboard → يعمل بشكل كامل
+- [x] 867/867 اختبار ناجح (100%)
+- [x] حفظ checkpoint
