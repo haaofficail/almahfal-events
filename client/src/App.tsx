@@ -281,12 +281,7 @@ function Router() {
       <Route path="/nasaq/forgot-password" component={NasaqForgotPassword} />
       <Route path="/nasaq/reset-password" component={NasaqResetPassword} />
       <Route path="/nasaq/join" component={NasaqLanding} />
-      <Route path="/nasaq" component={NasaqLanding} />
-      <Route path="/souq" component={SouqLanding} />
       <Route path="/souq/auth/login" component={SouqLogin} />
-      
-      {/* صفحة الهبوط للعملاء */}
-      <Route path="/mahfal" component={MahfalLanding} />
       <Route path="/mahfal/auth/login" component={MahfalLoginNew} />
       <Route path="/nasaq/offers" component={ManageOffers} />
       <Route path="/b/:slug" component={VendorPublicPage} />
@@ -479,7 +474,6 @@ function Router() {
       <Route path="/events/new" component={CreateEvent} />
       <Route path="/events/:id" component={EventDetail} />
       <Route path="/business" component={BusinessDashboard} />
-      <Route path="/mahfal" component={ClientPortal} />
       <Route path="/mahfal/invitations" component={Invitations} />
       <Route path="/mahfal/features" component={Features} />
       {/* مسارات facility القديمة - توجيه إلى بوابة المورد */}
@@ -504,6 +498,10 @@ function Router() {
       
       {/* نظام OTP الفعلي */}
       <Route path="/auth/otp" component={OtpLogin} />
+      {/* Landing pages - يجب أن تكون بعد جميع المسارات الفرعية لتجنب التطابق المبكر */}
+      <Route path="/nasaq" component={NasaqLanding} />
+      <Route path="/souq" component={SouqLanding} />
+      <Route path="/mahfal" component={MahfalLanding} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />

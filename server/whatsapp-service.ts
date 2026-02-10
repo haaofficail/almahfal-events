@@ -308,13 +308,58 @@ async function sendViaGreenApi(config: ProviderConfig, params: SendMessageParams
     return { success: false, error: "بيانات Green API غير مكتملة", errorCode: "MISSING_CREDENTIALS" };
   }
   
+  const chatId = `${params.recipientPhone.replace(/\+/g, "")}@c.us`;
+  
   try {
+    // إرسال ملف/صورة/فيديو/مستند عبر URL
+    if (params.mediaUrl && params.messageType && ["image", "video", "document", "audio"].includes(params.messageType)) {
+      const url = `${baseUrl}/waInstance${instanceId}/sendFileByUrl/${apiToken}`;
+      const ext = params.mediaUrl.split(".").pop()?.split("?")[0] || "file";
+      const response = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          chatId,
+          urlFile: params.mediaUrl,
+          fileName: `file.${ext}`,
+          caption: params.messageBody || "",
+        }),
+      });
+      const data = await response.json();
+      if (data.idMessage) {
+        return { success: true, externalMessageId: data.idMessage };
+      }
+      return { success: false, error: data.message || "فشل إرسال الملف", errorCode: "SEND_FAILED" };
+    }
+    
+    // إرسال موقع
+    if (params.messageType === "location" && params.mediaUrl) {
+      const [lat, lng] = params.mediaUrl.split(",");
+      const url = `${baseUrl}/waInstance${instanceId}/sendLocation/${apiToken}`;
+      const response = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          chatId,
+          latitude: parseFloat(lat),
+          longitude: parseFloat(lng),
+          nameLocation: params.recipientName || "",
+        }),
+      });
+      const data = await response.json();
+      if (data.idMessage) {
+        return { success: true, externalMessageId: data.idMessage };
+      }
+      return { success: false, error: data.message || "فشل إرسال الموقع", errorCode: "SEND_FAILED" };
+    }
+    
+    // إرسال رسالة نصية
     const url = `${baseUrl}/waInstance${instanceId}/sendMessage/${apiToken}`;
     const response = await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        chatId: `${params.recipientPhone.replace(/\+/g, "")}@c.us`,
+        chatId,
         message: params.messageBody,
       }),
     });
@@ -647,4 +692,199 @@ export async function resetDailyCounters(): Promise<void> {
   const db = (await getDb())!;
   await db.update(whatsappAccounts)
     .set({ messagesSentToday: 0 });
+}
+
+// ============================================================================
+// Green API — دوال إدارة الحساب (فحص الحالة، QR Code، إعادة تشغيل، تسجيل خروج)
+// ============================================================================
+
+export interface GreenApiAccountState {
+  stateInstance: "authorized" | "notAuthorized" | "blocked" | "sleepMode" | "starting" | "yellowCard";
+}
+
+export interface GreenApiQRResponse {
+  type: "qrCode" | "error" | "alreadyLogged";
+  message: string;
+}
+
+export interface GreenApiWaSettings {
+  avatar?: string;
+  phone?: string;
+  stateInstance?: string;
+  deviceModel?: string;
+}
+
+/**
+ * فحص حالة حساب Green API
+ */
+export async function getGreenApiAccountState(accountId: number): Promise<{ success: boolean; state?: GreenApiAccountState; waSettings?: GreenApiWaSettings; error?: string }> {
+  const db = (await getDb())!;
+  const [account] = await db.select().from(whatsappAccounts).where(eq(whatsappAccounts.id, accountId));
+  
+  if (!account) return { success: false, error: "الحساب غير موجود" };
+  if (account.provider !== "green_api") return { success: false, error: "هذا الحساب ليس Green API" };
+  
+  const baseUrl = account.apiBaseUrl || "https://api.green-api.com";
+  const instanceId = account.instanceId;
+  const apiToken = account.apiKey;
+  
+  if (!instanceId || !apiToken) return { success: false, error: "بيانات الحساب غير مكتملة" };
+  
+  try {
+    // فحص حالة الاتصال
+    const stateRes = await fetch(`${baseUrl}/waInstance${instanceId}/getStateInstance/${apiToken}`);
+    const stateData = await stateRes.json() as GreenApiAccountState;
+    
+    // جلب معلومات الواتساب إذا كان الحساب مربوط
+    let waSettings: GreenApiWaSettings | undefined;
+    if (stateData.stateInstance === "authorized") {
+      try {
+        const waRes = await fetch(`${baseUrl}/waInstance${instanceId}/getWaSettings/${apiToken}`);
+        waSettings = await waRes.json() as GreenApiWaSettings;
+      } catch { /* ignore */ }
+    }
+    
+    // تحديث حالة الحساب في قاعدة البيانات
+    const newStatus = stateData.stateInstance === "authorized" ? "active" as const
+      : stateData.stateInstance === "notAuthorized" ? "pending" as const
+      : stateData.stateInstance === "blocked" ? "suspended" as const
+      : "pending" as const;
+    
+    await db.update(whatsappAccounts)
+      .set({
+        status: newStatus,
+        phoneNumber: waSettings?.phone || account.phoneNumber,
+      })
+      .where(eq(whatsappAccounts.id, accountId));
+    
+    return { success: true, state: stateData, waSettings };
+  } catch (error: any) {
+    return { success: false, error: error.message };
+  }
+}
+
+/**
+ * جلب رمز QR لربط حساب Green API
+ */
+export async function getGreenApiQRCode(accountId: number): Promise<{ success: boolean; qr?: GreenApiQRResponse; qrImageUrl?: string; error?: string }> {
+  const db = (await getDb())!;
+  const [account] = await db.select().from(whatsappAccounts).where(eq(whatsappAccounts.id, accountId));
+  
+  if (!account) return { success: false, error: "الحساب غير موجود" };
+  if (account.provider !== "green_api") return { success: false, error: "هذا الحساب ليس Green API" };
+  
+  const baseUrl = account.apiBaseUrl || "https://api.green-api.com";
+  const instanceId = account.instanceId;
+  const apiToken = account.apiKey;
+  
+  if (!instanceId || !apiToken) return { success: false, error: "بيانات الحساب غير مكتملة" };
+  
+  try {
+    const res = await fetch(`${baseUrl}/waInstance${instanceId}/qr/${apiToken}`);
+    const data = await res.json() as GreenApiQRResponse;
+    
+    let qrImageUrl: string | undefined;
+    if (data.type === "qrCode") {
+      qrImageUrl = `data:image/png;base64,${data.message}`;
+    }
+    
+    // رابط المتصفح المباشر للـ QR
+    const browserQrUrl = `https://qr.green-api.com/waInstance${instanceId}/${apiToken}`;
+    
+    return { success: true, qr: data, qrImageUrl: qrImageUrl || browserQrUrl };
+  } catch (error: any) {
+    return { success: false, error: error.message };
+  }
+}
+
+/**
+ * إعادة تشغيل حساب Green API
+ */
+export async function rebootGreenApiInstance(accountId: number): Promise<{ success: boolean; error?: string }> {
+  const db = (await getDb())!;
+  const [account] = await db.select().from(whatsappAccounts).where(eq(whatsappAccounts.id, accountId));
+  
+  if (!account) return { success: false, error: "الحساب غير موجود" };
+  if (account.provider !== "green_api") return { success: false, error: "هذا الحساب ليس Green API" };
+  
+  const baseUrl = account.apiBaseUrl || "https://api.green-api.com";
+  const instanceId = account.instanceId;
+  const apiToken = account.apiKey;
+  
+  if (!instanceId || !apiToken) return { success: false, error: "بيانات الحساب غير مكتملة" };
+  
+  try {
+    const res = await fetch(`${baseUrl}/waInstance${instanceId}/reboot/${apiToken}`);
+    const data = await res.json();
+    return { success: data.isReboot === true || data.stateInstance !== undefined };
+  } catch (error: any) {
+    return { success: false, error: error.message };
+  }
+}
+
+/**
+ * تسجيل خروج حساب Green API (لإعادة ربط حساب جديد)
+ */
+export async function logoutGreenApiInstance(accountId: number): Promise<{ success: boolean; error?: string }> {
+  const db = (await getDb())!;
+  const [account] = await db.select().from(whatsappAccounts).where(eq(whatsappAccounts.id, accountId));
+  
+  if (!account) return { success: false, error: "الحساب غير موجود" };
+  if (account.provider !== "green_api") return { success: false, error: "هذا الحساب ليس Green API" };
+  
+  const baseUrl = account.apiBaseUrl || "https://api.green-api.com";
+  const instanceId = account.instanceId;
+  const apiToken = account.apiKey;
+  
+  if (!instanceId || !apiToken) return { success: false, error: "بيانات الحساب غير مكتملة" };
+  
+  try {
+    const res = await fetch(`${baseUrl}/waInstance${instanceId}/logout/${apiToken}`);
+    const data = await res.json();
+    
+    // تحديث حالة الحساب في قاعدة البيانات
+    await db.update(whatsappAccounts)
+      .set({ status: "pending" })
+      .where(eq(whatsappAccounts.id, accountId));
+    
+    return { success: data.isLogout === true || data.stateInstance !== undefined };
+  } catch (error: any) {
+    return { success: false, error: error.message };
+  }
+}
+
+/**
+ * إرسال رسالة اختبار للتحقق من عمل الحساب
+ */
+export async function sendTestMessage(accountId: number, phone: string): Promise<SendResult> {
+  return sendWhatsappMessage({
+    accountId,
+    recipientPhone: phone,
+    recipientName: "رسالة اختبار",
+    messageBody: `✅ رسالة اختبار من منصة محفل\nالتاريخ: ${new Date().toLocaleString("ar-SA")}\nالحساب: #${accountId}\n\nإذا وصلتك هذه الرسالة، فإن حساب واتساب مربوط بنجاح.`,
+    messageType: "text",
+    context: "system",
+  });
+}
+
+/**
+ * فحص صلاحية بيانات Green API قبل حفظ الحساب
+ */
+export async function validateGreenApiCredentials(instanceId: string, apiToken: string, apiBaseUrl?: string): Promise<{ valid: boolean; state?: string; error?: string }> {
+  const baseUrl = apiBaseUrl || "https://api.green-api.com";
+  
+  try {
+    const res = await fetch(`${baseUrl}/waInstance${instanceId}/getStateInstance/${apiToken}`, {
+      signal: AbortSignal.timeout(10000),
+    });
+    
+    if (!res.ok) {
+      return { valid: false, error: `HTTP ${res.status}: ${res.statusText}` };
+    }
+    
+    const data = await res.json() as GreenApiAccountState;
+    return { valid: true, state: data.stateInstance };
+  } catch (error: any) {
+    return { valid: false, error: error.message };
+  }
 }

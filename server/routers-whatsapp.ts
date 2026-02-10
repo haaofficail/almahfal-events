@@ -17,6 +17,9 @@ import { eq, and, desc, asc, sql, count } from "drizzle-orm";
 import {
   sendWhatsappMessage, renderTemplate,
   TEMPLATE_VARIABLES, SYSTEM_TEMPLATES,
+  getGreenApiAccountState, getGreenApiQRCode,
+  rebootGreenApiInstance, logoutGreenApiInstance,
+  sendTestMessage, validateGreenApiCredentials,
 } from "./whatsapp-service";
 
 // Admin-only middleware
@@ -147,20 +150,55 @@ export const whatsappRouter = router({
         return { success: true };
       }),
 
+    // فحص حالة حساب Green API (مربوط/غير مربوط/محظور)
+    getState: adminProcedure
+      .input(z.object({ id: z.number() }))
+      .query(async ({ input }) => {
+        return getGreenApiAccountState(input.id);
+      }),
+    // جلب رمز QR لربط الحساب
+    getQRCode: adminProcedure
+      .input(z.object({ id: z.number() }))
+      .query(async ({ input }) => {
+        return getGreenApiQRCode(input.id);
+      }),
+    // إرسال رسالة اختبار
+    sendTestMessage: adminProcedure
+      .input(z.object({ id: z.number(), phone: z.string().min(10) }))
+      .mutation(async ({ input }) => {
+        return sendTestMessage(input.id, input.phone);
+      }),
+    // إعادة تشغيل الحساب
+    reboot: adminProcedure
+      .input(z.object({ id: z.number() }))
+      .mutation(async ({ input }) => {
+        return rebootGreenApiInstance(input.id);
+      }),
+    // تسجيل خروج (لإعادة ربط حساب جديد)
+    logout: adminProcedure
+      .input(z.object({ id: z.number() }))
+      .mutation(async ({ input }) => {
+        return logoutGreenApiInstance(input.id);
+      }),
+    // فحص صلاحية بيانات Green API قبل الحفظ
+    validateCredentials: adminProcedure
+      .input(z.object({
+        instanceId: z.string().min(1),
+        apiToken: z.string().min(1),
+        apiBaseUrl: z.string().optional(),
+      }))
+      .mutation(async ({ input }) => {
+        return validateGreenApiCredentials(input.instanceId, input.apiToken, input.apiBaseUrl);
+      }),
+    // فحص اتصال عام (للتوافق مع الواجهة الحالية)
     testConnection: adminProcedure
       .input(z.object({ id: z.number() }))
       .mutation(async ({ input }) => {
-        const db = (await getDb())!;
-        const [account] = await db.select().from(whatsappAccounts).where(eq(whatsappAccounts.id, input.id));
-        if (!account) throw new TRPCError({ code: "NOT_FOUND" });
-        try {
-          await db.update(whatsappAccounts)
-            .set({ status: "active", lastSyncAt: new Date() })
-            .where(eq(whatsappAccounts.id, input.id));
-          return { success: true, message: "تم الاتصال بنجاح" };
-        } catch (error: any) {
-          return { success: false, message: error.message };
+        const result = await getGreenApiAccountState(input.id);
+        if (result.success && result.state?.stateInstance === "authorized") {
+          return { success: true, message: "تم الاتصال بنجاح - الحساب مربوط" };
         }
+        return { success: false, message: result.error || `الحالة: ${result.state?.stateInstance || "غير معروفة"}` };
       }),
   }),
 
@@ -761,6 +799,47 @@ export const whatsappRouter = router({
           .set({ lastSyncAt: new Date() })
           .where(eq(whatsappAccounts.id, input.id));
         return { success: true };
+      }),
+
+    // فحص حالة حساب Green API للمنشأة
+    getState: protectedProcedure
+      .input(z.object({ id: z.number() }))
+      .query(async ({ input }) => {
+        return getGreenApiAccountState(input.id);
+      }),
+    // جلب رمز QR لربط حساب المنشأة
+    getQRCode: protectedProcedure
+      .input(z.object({ id: z.number() }))
+      .query(async ({ input }) => {
+        return getGreenApiQRCode(input.id);
+      }),
+    // إرسال رسالة اختبار للمنشأة
+    sendTestMessage: protectedProcedure
+      .input(z.object({ id: z.number(), phone: z.string().min(10) }))
+      .mutation(async ({ input }) => {
+        return sendTestMessage(input.id, input.phone);
+      }),
+    // إعادة تشغيل حساب المنشأة
+    reboot: protectedProcedure
+      .input(z.object({ id: z.number() }))
+      .mutation(async ({ input }) => {
+        return rebootGreenApiInstance(input.id);
+      }),
+    // تسجيل خروج حساب المنشأة
+    logout: protectedProcedure
+      .input(z.object({ id: z.number() }))
+      .mutation(async ({ input }) => {
+        return logoutGreenApiInstance(input.id);
+      }),
+    // فحص صلاحية بيانات Green API للمنشأة
+    validateCredentials: protectedProcedure
+      .input(z.object({
+        instanceId: z.string().min(1),
+        apiToken: z.string().min(1),
+        apiBaseUrl: z.string().optional(),
+      }))
+      .mutation(async ({ input }) => {
+        return validateGreenApiCredentials(input.instanceId, input.apiToken, input.apiBaseUrl);
       }),
   }),
 });
