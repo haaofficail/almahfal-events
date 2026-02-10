@@ -1,0 +1,13 @@
+{
+  "query": "SELECT TABLE_NAME FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME IN ('service_types', 'service_pricing_packages', 'service_availability', 'cancellation_policies');",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute SELECT TABLE_NAME FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME IN ('service_types', 'service_pricing_packages', 'service_availability', 'cancellation_policies');",
+  "rows": [
+    {
+      "TABLE_NAME": "service_availability"
+    }
+  ],
+  "messages": [],
+  "stdout": "TABLE_NAME\nservice_availability\n",
+  "stderr": "",
+  "execution_time_ms": 2534
+}

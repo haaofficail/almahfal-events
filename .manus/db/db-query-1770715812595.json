@@ -1,0 +1,64 @@
+{
+  "query": "SHOW TABLES LIKE 'service_%';",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute SHOW TABLES LIKE 'service_%';",
+  "rows": [
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH (service_%)": "serviceAddons"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH (service_%)": "serviceImages"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH (service_%)": "serviceTags"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH (service_%)": "service_addons"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH (service_%)": "service_approval_queue"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH (service_%)": "service_availability"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH (service_%)": "service_checklists"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH (service_%)": "service_deposit_settings"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH (service_%)": "service_discounts"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH (service_%)": "service_gallery"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH (service_%)": "service_metadata"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH (service_%)": "service_offers"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH (service_%)": "service_packages"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH (service_%)": "service_provider_assignments"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH (service_%)": "service_providers"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH (service_%)": "service_questions"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH (service_%)": "service_visibility_settings"
+    },
+    {
+      "Tables_in_RJ75q8zpdyiixTqpSiryPH (service_%)": "services"
+    }
+  ],
+  "messages": [],
+  "stdout": "Tables_in_RJ75q8zpdyiixTqpSiryPH (service_%)\nserviceAddons\nserviceImages\nserviceTags\nservice_addons\nservice_approval_queue\nservice_availability\nservice_checklists\nservice_deposit_settings\nservice_discounts\nservice_gallery\nservice_metadata\nservice_offers\nservice_packages\nservice_provider_assignments\nservice_providers\nservice_questions\nservice_visibility_settings\nservices\n",
+  "stderr": "",
+  "execution_time_ms": 1662
+}

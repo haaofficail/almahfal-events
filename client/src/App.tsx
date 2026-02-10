@@ -357,7 +357,7 @@ function Router() {
       <Route path="/nasaq/services" component={() => <NasaqEnterpriseLayout><NasaqServices /></NasaqEnterpriseLayout>} />
       <Route path="/nasaq/bookings" component={() => <NasaqEnterpriseLayout><NasaqBookings /></NasaqEnterpriseLayout>} />
       <Route path="/nasaq/bookings/:id" component={() => <NasaqEnterpriseLayout><NasaqBookingDetails /></NasaqEnterpriseLayout>} />
-      <Route path="/nasaq/services/new" component={() => <NasaqEnterpriseLayout><NasaqServiceForm /></NasaqEnterpriseLayout>} />
+      <Route path="/nasaq/services/new" component={withVendorGuard(VendorAddService)} />
       <Route path="/nasaq/services/:id/edit" component={() => <NasaqEnterpriseLayout><NasaqServiceForm /></NasaqEnterpriseLayout>} />
       <Route path="/nasaq/calendar" component={() => <NasaqEnterpriseLayout><NasaqCalendar /></NasaqEnterpriseLayout>} />
       <Route path="/nasaq/legal-documents" component={() => <NasaqEnterpriseLayout><NasaqLegalDocuments /></NasaqEnterpriseLayout>} />

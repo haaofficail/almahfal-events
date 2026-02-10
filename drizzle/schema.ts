@@ -1,4 +1,4 @@
-import { int, mysqlEnum, mysqlTable, text, timestamp, varchar, decimal, boolean, bigint, json, date } from "drizzle-orm/mysql-core";
+import { int, mysqlEnum, mysqlTable, text, timestamp, varchar, decimal, boolean, bigint, json, date, time } from "drizzle-orm/mysql-core";
 
 /**
  * Core user table backing auth flow.
@@ -6704,3 +6704,143 @@ export const whatsappContacts = mysqlTable("whatsapp_contacts", {
 });
 export type WhatsappContact = typeof whatsappContacts.$inferSelect;
 export type InsertWhatsappContact = typeof whatsappContacts.$inferInsert;
+
+
+
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// أنواع الخدمات وباقات التسعير (Service Types & Pricing Packages)
+// ═══════════════════════════════════════════════════════════════════════════════
+
+/**
+ * service_types — أنواع الخدمات
+ * قاعات، تصوير، ضيافة، تنسيق، كوشات، موسيقى، سيارات، مكياج
+ */
+export const serviceTypes = mysqlTable("service_types", {
+  id: int("id").autoincrement().primaryKey(),
+  
+  // المعلومات الأساسية
+  nameAr: varchar("name_ar", { length: 100 }).notNull(),
+  nameEn: varchar("name_en", { length: 100 }),
+  slug: varchar("slug", { length: 100 }).notNull().unique(),
+  description: text("description"),
+  icon: varchar("icon", { length: 50 }), // lucide icon name
+  color: varchar("color", { length: 20 }).default("#6366F1"),
+  
+  // الحقول الديناميكية (JSON Schema)
+  // مثال: [{ name: "capacity", label: "السعة", type: "number", required: true }]
+  dynamicFields: json("dynamic_fields"),
+  
+  // الترتيب والحالة
+  displayOrder: int("display_order").default(0),
+  isActive: boolean("is_active").default(true).notNull(),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+export type ServiceType = typeof serviceTypes.$inferSelect;
+export type InsertServiceType = typeof serviceTypes.$inferInsert;
+
+/**
+ * service_pricing_packages — باقات تسعير الخدمات
+ * باقة أساسية، متوسطة، VIP لكل خدمة
+ */
+export const servicePricingPackages = mysqlTable("service_pricing_packages", {
+  id: int("id").autoincrement().primaryKey(),
+  serviceId: int("service_id").notNull(),
+  
+  // المعلومات الأساسية
+  name: varchar("name", { length: 100 }).notNull(),
+  description: text("description"),
+  
+  // السعر
+  price: decimal("price", { precision: 10, scale: 2 }).notNull(),
+  originalPrice: decimal("original_price", { precision: 10, scale: 2 }), // السعر الأصلي قبل الخصم
+  
+  // المميزات (JSON array)
+  // مثال: ["تصوير 4 ساعات", "ألبوم 50 صورة", "فيديو قصير"]
+  features: json("features"),
+  
+  // الإضافات المضمنة
+  includedAddons: json("included_addons"), // [addonId1, addonId2]
+  
+  // الحالة
+  isPopular: boolean("is_popular").default(false), // شارة "الأكثر طلباً"
+  isActive: boolean("is_active").default(true).notNull(),
+  displayOrder: int("display_order").default(0),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+export type ServicePricingPackage = typeof servicePricingPackages.$inferSelect;
+export type InsertServicePricingPackage = typeof servicePricingPackages.$inferInsert;
+
+/**
+ * service_availability — جدول توفر الخدمات
+ * لتحديد الأيام والأوقات المتاحة
+ */
+export const serviceAvailability = mysqlTable("service_availability", {
+  id: int("id").autoincrement().primaryKey(),
+  serviceId: int("service_id").notNull(),
+  
+  // نوع التوفر
+  availabilityType: mysqlEnum("availability_type", ["always", "specific_days", "date_range", "custom"]).default("always").notNull(),
+  
+  // أيام الأسبوع (للنوع specific_days)
+  // [0, 1, 2, 3, 4, 5, 6] حيث 0 = الأحد
+  weekDays: json("week_days"),
+  
+  // نطاق التاريخ (للنوع date_range)
+  startDate: date("start_date"),
+  endDate: date("end_date"),
+  
+  // الأوقات
+  startTime: time("start_time"), // مثال: "09:00:00"
+  endTime: time("end_time"), // مثال: "23:00:00"
+  
+  // الحد الأدنى للحجز المسبق (بالأيام)
+  minAdvanceBooking: int("min_advance_booking").default(1),
+  
+  // الحد الأقصى للحجز المسبق (بالأيام)
+  maxAdvanceBooking: int("max_advance_booking").default(365),
+  
+  // أسعار الذروة (اختياري)
+  isPeakTime: boolean("is_peak_time").default(false),
+  peakPriceMultiplier: decimal("peak_price_multiplier", { precision: 3, scale: 2 }).default("1.00"), // 1.5 = زيادة 50%
+  
+  isActive: boolean("is_active").default(true).notNull(),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+export type ServiceAvailability = typeof serviceAvailability.$inferSelect;
+export type InsertServiceAvailability = typeof serviceAvailability.$inferInsert;
+
+/**
+ * cancellation_policies — سياسات الإلغاء
+ * لتحديد شروط الإلغاء والاسترجاع
+ */
+export const cancellationPolicies = mysqlTable("cancellation_policies", {
+  id: int("id").autoincrement().primaryKey(),
+  serviceId: int("service_id").notNull(),
+  
+  // المعلومات الأساسية
+  name: varchar("name", { length: 100 }).notNull(),
+  description: text("description"),
+  
+  // القواعد (JSON array)
+  // مثال: [
+  //   { daysBeforeEvent: 30, refundPercentage: 100 },
+  //   { daysBeforeEvent: 14, refundPercentage: 50 },
+  //   { daysBeforeEvent: 7, refundPercentage: 0 }
+  // ]
+  rules: json("rules").notNull(),
+  
+  // الافتراضي
+  isDefault: boolean("is_default").default(false),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+export type CancellationPolicy = typeof cancellationPolicies.$inferSelect;
+export type InsertCancellationPolicy = typeof cancellationPolicies.$inferInsert;
