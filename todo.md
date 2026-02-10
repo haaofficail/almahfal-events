@@ -2602,3 +2602,51 @@
 - [ ] 7.2. اختبار الانعكاس على سوق ومحفل
 - [ ] 7.3. اختبار لوحة الأدمن
 - [ ] 7.4. توثيق وحفظ checkpoint
+
+
+## 🚀 المرحلة الحالية: تنفيذ نظام أنواع الخدمات والباقات (مؤسسي عالمي)
+
+### Phase 1: tRPC Procedures (Backend)
+- [x] 1.1. إنشاء routers-service-types.ts - CRUD كامل لأنواع الخدمات
+- [x] 1.2. إنشاء routers-service-pricing-packages.ts - CRUD كامل للباقات
+- [ ] 1.3. إنشاء routers-service-availability.ts - إدارة التوفر
+- [ ] 1.4. إنشاء routers-cancellation-policies.ts - إدارة سياسات الإلغاء
+- [ ] 1.5. تحديث catalog router لدعم الأنواع والباقات
+- [ ] 1.6. إضافة validation متقدم (Zod schemas)
+- [ ] 1.7. إضافة error handling احترافي
+- [ ] 1.8. كتابة unit tests لجميع procedures
+
+### Phase 2: بيانات تجريبية
+- [x] 2.1. إضافة 8 أنواع خدمات (قاعات، تصوير، ضيافة، تنسيق، كوشات، موسيقى، سيارات، مكياج)
+- [x] 2.2. إضافة 24 باقة (3 باقات لكل نوع: أساسية، متوسطة، VIP)
+- [x] 2.3. إضافة حقول ديناميكية لكل نوع (2-3 حقول لكل نوع)
+- [x] 2.4. بيانات تجريبية جاهزة للاختبار
+
+### Phase 3: صفحة إضافة الخدمة (Frontend)
+- [ ] 3.1. تحديث VendorAddService.tsx - تصميم مؤسسي
+- [ ] 3.2. إضافة اختيار نوع الخدمة (dropdown مع أيقونات)
+- [ ] 3.3. إضافة الحقول الديناميكية حسب النوع
+- [ ] 3.4. إضافة نظام الباقات (wizard step)
+- [ ] 3.5. إضافة نظام التوفر (calendar + time picker)
+- [ ] 3.6. إضافة سياسة الإلغاء (dropdown + preview)
+- [ ] 3.7. تحسين validation و error handling
+- [ ] 3.8. تحسين UX/UI (loading states, success messages)
+
+### Phase 4: الحقول الديناميكية
+- [ ] 4.1. إنشاء DynamicFieldRenderer component
+- [ ] 4.2. دعم أنواع الحقول (text, number, select, checkbox, etc.)
+- [ ] 4.3. Validation ديناميكي حسب نوع الحقل
+- [ ] 4.4. تخزين البيانات في dynamicFieldsData (JSON)
+
+### Phase 5: ربط الباقات والتوفر
+- [ ] 5.1. ربط PackageBuilder component
+- [ ] 5.2. ربط AvailabilityCalendar component
+- [ ] 5.3. ربط CancellationPolicySelector component
+- [ ] 5.4. حفظ جميع البيانات في قاعدة البيانات
+
+### Phase 6: اختبار وتوثيق
+- [ ] 6.1. اختبار CRUD كامل من نسق
+- [ ] 6.2. اختبار الانعكاس على سوق
+- [ ] 6.3. اختبار الانعكاس على محفل
+- [ ] 6.4. اختبار لوحة الأدمن
+- [ ] 6.5. توثيق وحفظ checkpoint

@@ -93,6 +93,10 @@ import { souqAuthRouter } from "./routers-souq-auth";
 import { inquiriesRouter } from "./routers-inquiries";
 import { uploadRouter } from "./routers-upload";
 import { adminDocumentsRouter } from "./routers-admin-documents";
+import { serviceTypesRouter } from "./routers-service-types";
+import { servicePricingPackagesRouter } from "./routers-service-pricing-packages";
+import { serviceAvailabilityRouter } from "./routers-service-availability";
+import { cancellationPoliciesRouter } from "./routers-cancellation-policies";
 // import { financialRouter } from "./routers-financial"; // Temporarily disabled
 
 // Admin procedure - يتحقق من أن المستخدم مسؤول
@@ -148,6 +152,12 @@ export const appRouter = router({
   
   // نظام الكتالوج الموحد
   catalog: catalogRouter,
+  
+  // نظام أنواع الخدمات والباقات (Service Types & Packages)
+  serviceTypes: serviceTypesRouter,
+  servicePricingPackages: servicePricingPackagesRouter,
+  serviceAvailability: serviceAvailabilityRouter,
+  cancellationPolicies: cancellationPoliciesRouter,
   
   // نظام التوفر ومنع التعارض
   availability: availabilityRouter,
