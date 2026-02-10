@@ -11,10 +11,10 @@ export default function Withdrawals() {
     <div className="container mx-auto py-8">
       <div className="flex justify-between items-center mb-8">
         <div>
-          <h1 className="text-3xl font-bold" style={{ color: 'var(--color-primary)' }}>
+          <h1 className="text-3xl font-bold text-[var(--admin-primary)]">
             إدارة طلبات السحب
           </h1>
-          <p className="text-muted-foreground mt-2">
+          <p className="text-[var(--admin-text-muted)] mt-2">
             إدارة ومعالجة طلبات سحب الأرباح
           </p>
         </div>
@@ -35,7 +35,7 @@ export default function Withdrawals() {
         <CardContent>
           <div className="mb-4">
             <div className="relative">
-              <Search className="absolute right-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+              <Search className="absolute right-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-[var(--admin-text-muted)]" />
               <Input
                 placeholder="البحث عن طلب..."
                 value={searchTerm}
@@ -45,7 +45,7 @@ export default function Withdrawals() {
             </div>
           </div>
 
-          <div className="text-center py-12 text-muted-foreground">
+          <div className="text-center py-12 text-[var(--admin-text-muted)]">
             <DollarSign className="h-12 w-12 mx-auto mb-4 opacity-50" />
             <p>لا توجد طلبات سحب حالياً</p>
             <p className="text-sm mt-2">ستظهر الطلبات هنا عند تقديمها</p>

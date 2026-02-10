@@ -86,6 +86,7 @@ import { serviceOffersRouter } from "./routers-service-offers";
 import { marketplaceFacilitiesRouter } from "./routers-marketplace-facilities";
 import { themeRouter } from "./routers-theme";
 import { flowersRouter } from "./routers-flowers";
+import { whatsappRouter } from "./routers-whatsapp";
 import { nasaqAuthRouter } from "./routers-nasaq-auth";
 import { souqAuthRouter } from "./routers-souq-auth";
 import { inquiriesRouter } from "./routers-inquiries";
@@ -1103,6 +1104,9 @@ export const appRouter = router({
 
   // نظام محلات الورد (Template-Driven)
   flowers: flowersRouter,
+
+  // نظام واتساب المؤسسي
+  whatsapp: whatsappRouter,
 });
 
 export type AppRouter = typeof appRouter;

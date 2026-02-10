@@ -104,7 +104,7 @@ export default function ThemeDiagnostics() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-3xl font-bold">Theme Diagnostics</h1>
-          <p className="text-muted-foreground mt-1">تشخيص شامل لحالة الثيم الفعلية</p>
+          <p className="text-[var(--admin-text-muted)] mt-1">تشخيص شامل لحالة الثيم الفعلية</p>
         </div>
         <Button onClick={copyDebugSnapshot} className="gap-2">
           {copied ? (
@@ -126,19 +126,19 @@ export default function ThemeDiagnostics() {
         <h2 className="text-xl font-semibold">معلومات الثيم</h2>
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <p className="text-sm text-muted-foreground">Portal ID</p>
+            <p className="text-sm text-[var(--admin-text-muted)]">Portal ID</p>
             <p className="text-lg font-mono">{portalId || 'N/A'}</p>
           </div>
           <div>
-            <p className="text-sm text-muted-foreground">Theme Source</p>
+            <p className="text-sm text-[var(--admin-text-muted)]">Theme Source</p>
             <p className="text-lg font-mono">{themeFile || 'N/A'}</p>
           </div>
           <div>
-            <p className="text-sm text-muted-foreground">Injected Variables</p>
+            <p className="text-sm text-[var(--admin-text-muted)]">Injected Variables</p>
             <p className="text-lg font-mono">{injectedCount}</p>
           </div>
           <div>
-            <p className="text-sm text-muted-foreground">Primary Color</p>
+            <p className="text-sm text-[var(--admin-text-muted)]">Primary Color</p>
             <div className="flex items-center gap-2">
               <div
                 className="w-8 h-8 rounded border"
@@ -181,7 +181,7 @@ export default function ThemeDiagnostics() {
         <div className="space-y-2">
           <p className="text-sm font-medium">Buttons</p>
           <div className="flex gap-2">
-            <Button style={{ backgroundColor: 'var(--color-primary)', color: 'white' }}>
+            <Button style={{ backgroundColor: 'var(--admin-primary)', color: 'white' }}>
               Primary Button
             </Button>
             <Button variant="outline">Outline Button</Button>
@@ -195,15 +195,15 @@ export default function ThemeDiagnostics() {
           <div className="grid grid-cols-3 gap-4">
             <Card className="p-4">
               <h3 className="font-semibold">Card Title</h3>
-              <p className="text-sm text-muted-foreground">Card content goes here</p>
+              <p className="text-sm text-[var(--admin-text-muted)]">Card content goes here</p>
             </Card>
-            <Card className="p-4" style={{ borderColor: 'var(--color-primary)' }}>
+            <Card className="p-4" style={{ borderColor: 'var(--admin-primary)' }}>
               <h3 className="font-semibold">Highlighted Card</h3>
-              <p className="text-sm text-muted-foreground">With primary border</p>
+              <p className="text-sm text-[var(--admin-text-muted)]">With primary border</p>
             </Card>
             <Card className="p-4">
               <h3 className="font-semibold">Another Card</h3>
-              <p className="text-sm text-muted-foreground">Standard styling</p>
+              <p className="text-sm text-[var(--admin-text-muted)]">Standard styling</p>
             </Card>
           </div>
         </div>
@@ -215,7 +215,7 @@ export default function ThemeDiagnostics() {
             <Badge style={{ backgroundColor: 'var(--color-success)' }}>Success</Badge>
             <Badge style={{ backgroundColor: 'var(--color-warning)' }}>Warning</Badge>
             <Badge style={{ backgroundColor: 'var(--color-danger)' }}>Danger</Badge>
-            <Badge style={{ backgroundColor: 'var(--color-primary)' }}>Primary</Badge>
+            <Badge className="bg-[var(--admin-primary)]">Primary</Badge>
           </div>
         </div>
 

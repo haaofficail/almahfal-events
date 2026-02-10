@@ -98,8 +98,8 @@ export default function AdminServices() {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
-          <p className="text-muted-foreground">جاري التحميل...</p>
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[var(--admin-accent)] mx-auto mb-4"></div>
+          <p className="text-[var(--admin-text-muted)]">جاري التحميل...</p>
         </div>
       </div>
     );
@@ -110,12 +110,12 @@ export default function AdminServices() {
       {/* Header */}
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900">إدارة الخدمات</h1>
-          <p className="text-muted-foreground mt-2">
+          <h1 className="text-3xl font-bold text-[var(--admin-text)]">إدارة الخدمات</h1>
+          <p className="text-[var(--admin-text-muted)] mt-2">
             إدارة الخدمات المتاحة في النظام
           </p>
         </div>
-        <Button className="bg-primary text-white hover:opacity-90">
+        <Button className="bg-[var(--admin-primary)] text-white hover:opacity-90">
           <Plus className="ml-2 h-4 w-4" />
           إضافة خدمة جديدة
         </Button>
@@ -125,34 +125,34 @@ export default function AdminServices() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <Card>
           <CardHeader className="pb-3">
-            <CardTitle className="text-sm font-medium text-gray-600">
+            <CardTitle className="text-sm font-medium text-[var(--admin-text-secondary)]">
               إجمالي الخدمات
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-bold text-gray-900">{stats.total}</div>
+            <div className="text-3xl font-bold text-[var(--admin-text)]">{stats.total}</div>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader className="pb-3">
-            <CardTitle className="text-sm font-medium text-gray-600">
+            <CardTitle className="text-sm font-medium text-[var(--admin-text-secondary)]">
               متاحة
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-bold text-[var(--color-primary)]">{stats.available}</div>
+            <div className="text-3xl font-bold text-[var(--admin-primary)]">{stats.available}</div>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader className="pb-3">
-            <CardTitle className="text-sm font-medium text-gray-600">
+            <CardTitle className="text-sm font-medium text-[var(--admin-text-secondary)]">
               غير متاحة
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-bold text-[var(--color-primary)]">{stats.unavailable}</div>
+            <div className="text-3xl font-bold text-[var(--admin-primary)]">{stats.unavailable}</div>
           </CardContent>
         </Card>
       </div>
@@ -168,7 +168,7 @@ export default function AdminServices() {
         <CardContent>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="relative">
-              <Search className="absolute right-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+              <Search className="absolute right-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-[var(--admin-text-muted)]" />
               <Input
                 placeholder="البحث عن خدمة..."
                 value={search}
@@ -210,7 +210,7 @@ export default function AdminServices() {
         </CardHeader>
         <CardContent>
           {!filteredServices || filteredServices.length === 0 ? (
-            <div className="text-center py-12 text-muted-foreground">
+            <div className="text-center py-12 text-[var(--admin-text-muted)]">
               <Package className="h-12 w-12 mx-auto mb-4 opacity-50" />
               <p>لا توجد خدمات</p>
               <p className="text-sm mt-2">ابدأ بإضافة خدمة جديدة</p>
@@ -235,13 +235,13 @@ export default function AdminServices() {
                     <TableCell className="font-medium">#{service.id}</TableCell>
                     <TableCell>
                       <div className="font-medium">{service.title}</div>
-                      <div className="text-sm text-muted-foreground line-clamp-1">
+                      <div className="text-sm text-[var(--admin-text-muted)] line-clamp-1">
                         {service.description}
                       </div>
                     </TableCell>
                     <TableCell>
                       <div>{service.supplierName}</div>
-                      <div className="text-sm text-muted-foreground">
+                      <div className="text-sm text-[var(--admin-text-muted)]">
                         {service.supplierPhone}
                       </div>
                     </TableCell>
@@ -259,13 +259,13 @@ export default function AdminServices() {
                     </TableCell>
                     <TableCell>
                       <div className="flex items-center gap-1">
-                        <Star className="w-3 h-3 fill-yellow-400 text-[var(--color-primary)]" />
+                        <Star className="w-3 h-3 fill-yellow-400 text-[var(--admin-primary)]" />
                         {service.rating || "—"}
                       </div>
                     </TableCell>
                     <TableCell>
                       {service.isAvailable ? (
-                        <Badge className="bg-[var(--color-primary)]">متاحة</Badge>
+                        <Badge className="bg-[var(--admin-primary)]">متاحة</Badge>
                       ) : (
                         <Badge variant="secondary">غير متاحة</Badge>
                       )}
@@ -290,7 +290,7 @@ export default function AdminServices() {
                           variant="ghost"
                           size="sm"
                           onClick={() => handleDelete(service.id, service.title)}
-                          className="text-[var(--color-primary)] hover:text-[var(--color-primary)]"
+                          className="text-[var(--admin-primary)] hover:text-[var(--admin-primary)]"
                         >
                           <Trash2 className="w-4 h-4" />
                         </Button>
@@ -319,19 +319,19 @@ export default function AdminServices() {
                 <h3 className="font-semibold mb-2">المعلومات الأساسية</h3>
                 <div className="grid grid-cols-2 gap-2 text-sm">
                   <div>
-                    <span className="text-muted-foreground">رقم الخدمة:</span> #
+                    <span className="text-[var(--admin-text-muted)]">رقم الخدمة:</span> #
                     {selectedService.id}
                   </div>
                   <div>
-                    <span className="text-muted-foreground">الحالة:</span>{" "}
+                    <span className="text-[var(--admin-text-muted)]">الحالة:</span>{" "}
                     {selectedService.isAvailable ? (
-                      <Badge className="bg-[var(--color-primary)]">متاحة</Badge>
+                      <Badge className="bg-[var(--admin-primary)]">متاحة</Badge>
                     ) : (
                       <Badge variant="secondary">غير متاحة</Badge>
                     )}
                   </div>
                   <div className="col-span-2">
-                    <span className="text-muted-foreground">الوصف:</span>{" "}
+                    <span className="text-[var(--admin-text-muted)]">الوصف:</span>{" "}
                     {selectedService.description}
                   </div>
                 </div>
@@ -342,15 +342,15 @@ export default function AdminServices() {
                 <h3 className="font-semibold mb-2">معلومات المورد</h3>
                 <div className="grid grid-cols-2 gap-2 text-sm">
                   <div>
-                    <span className="text-muted-foreground">الاسم:</span>{" "}
+                    <span className="text-[var(--admin-text-muted)]">الاسم:</span>{" "}
                     {selectedService.supplierName}
                   </div>
                   <div>
-                    <span className="text-muted-foreground">الهاتف:</span>{" "}
+                    <span className="text-[var(--admin-text-muted)]">الهاتف:</span>{" "}
                     {selectedService.supplierPhone}
                   </div>
                   <div className="col-span-2">
-                    <span className="text-muted-foreground">البريد:</span>{" "}
+                    <span className="text-[var(--admin-text-muted)]">البريد:</span>{" "}
                     {selectedService.supplierEmail || "—"}
                   </div>
                 </div>
@@ -361,15 +361,15 @@ export default function AdminServices() {
                 <h3 className="font-semibold mb-2">الأسعار</h3>
                 <div className="grid grid-cols-2 gap-2 text-sm">
                   <div>
-                    <span className="text-muted-foreground">السعر/يوم:</span>{" "}
+                    <span className="text-[var(--admin-text-muted)]">السعر/يوم:</span>{" "}
                     {selectedService.pricePerDay} ريال
                   </div>
                   <div>
-                    <span className="text-muted-foreground">السعر/ساعة:</span>{" "}
+                    <span className="text-[var(--admin-text-muted)]">السعر/ساعة:</span>{" "}
                     {selectedService.pricePerHour || "—"} ريال
                   </div>
                   <div>
-                    <span className="text-muted-foreground">العربون:</span>{" "}
+                    <span className="text-[var(--admin-text-muted)]">العربون:</span>{" "}
                     {selectedService.deposit || "—"} ريال
                   </div>
                 </div>
@@ -380,11 +380,11 @@ export default function AdminServices() {
                 <h3 className="font-semibold mb-2">الموقع</h3>
                 <div className="grid grid-cols-2 gap-2 text-sm">
                   <div>
-                    <span className="text-muted-foreground">المدينة:</span>{" "}
+                    <span className="text-[var(--admin-text-muted)]">المدينة:</span>{" "}
                     {selectedService.city}
                   </div>
                   <div className="col-span-2">
-                    <span className="text-muted-foreground">العنوان:</span>{" "}
+                    <span className="text-[var(--admin-text-muted)]">العنوان:</span>{" "}
                     {selectedService.location}
                   </div>
                 </div>
@@ -397,13 +397,13 @@ export default function AdminServices() {
                   <div className="grid grid-cols-2 gap-2 text-sm">
                     {selectedService.capacity && (
                       <div>
-                        <span className="text-muted-foreground">السعة:</span>{" "}
+                        <span className="text-[var(--admin-text-muted)]">السعة:</span>{" "}
                         {selectedService.capacity} شخص
                       </div>
                     )}
                     {selectedService.features && (
                       <div className="col-span-2">
-                        <span className="text-muted-foreground">المميزات:</span>{" "}
+                        <span className="text-[var(--admin-text-muted)]">المميزات:</span>{" "}
                         {selectedService.features}
                       </div>
                     )}

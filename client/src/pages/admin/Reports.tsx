@@ -36,7 +36,7 @@ import {
   Download,
 } from "lucide-react";
 
-const COLORS = ["var(--green-500)", "var(--color-primary)", "var(--yellow-500)", "var(--red-500)", "var(--color-primary-light)"];
+const COLORS = ["var(--green-500)", "var(--admin-primary)", "var(--yellow-500)", "var(--red-500)", "var(--color-primary-light)"];
 
 export default function ReportsPage() {
   const [dateRange, setDateRange] = useState<"week" | "month" | "year" | "custom">("month");
@@ -85,8 +85,8 @@ export default function ReportsPage() {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
-          <p className="text-muted-foreground">جاري تحميل التقارير...</p>
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[var(--admin-accent)] mx-auto mb-4"></div>
+          <p className="text-[var(--admin-text-muted)]">جاري تحميل التقارير...</p>
         </div>
       </div>
     );
@@ -101,7 +101,7 @@ export default function ReportsPage() {
       <div className="flex justify-between items-center">
         <div>
           <h1 className="text-3xl font-bold">التقارير المالية</h1>
-          <p className="text-muted-foreground mt-1">
+          <p className="text-[var(--admin-text-muted)] mt-1">
             تحليل شامل للإيرادات والأداء
           </p>
         </div>
@@ -164,7 +164,7 @@ export default function ReportsPage() {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
+            <CardTitle className="text-sm font-medium text-[var(--admin-text-muted)] flex items-center gap-2">
               <DollarSign className="h-4 w-4" />
               إجمالي الإيرادات
             </CardTitle>
@@ -177,20 +177,20 @@ export default function ReportsPage() {
               <div className="flex items-center gap-1 text-sm mt-1">
                 {trends.revenueGrowth >= 0 ? (
                   <>
-                    <TrendingUp className="h-4 w-4 text-[var(--color-primary)]" />
-                    <span className="text-[var(--color-primary)]">
+                    <TrendingUp className="h-4 w-4 text-[var(--admin-primary)]" />
+                    <span className="text-[var(--admin-primary)]">
                       +{trends.revenueGrowth.toFixed(1)}%
                     </span>
                   </>
                 ) : (
                   <>
-                    <TrendingDown className="h-4 w-4 text-[var(--color-primary)]" />
-                    <span className="text-[var(--color-primary)]">
+                    <TrendingDown className="h-4 w-4 text-[var(--admin-primary)]" />
+                    <span className="text-[var(--admin-primary)]">
                       {trends.revenueGrowth.toFixed(1)}%
                     </span>
                   </>
                 )}
-                <span className="text-muted-foreground">عن الفترة السابقة</span>
+                <span className="text-[var(--admin-text-muted)]">عن الفترة السابقة</span>
               </div>
             )}
           </CardContent>
@@ -198,7 +198,7 @@ export default function ReportsPage() {
 
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
+            <CardTitle className="text-sm font-medium text-[var(--admin-text-muted)] flex items-center gap-2">
               <Calendar className="h-4 w-4" />
               عدد الحجوزات
             </CardTitle>
@@ -209,20 +209,20 @@ export default function ReportsPage() {
               <div className="flex items-center gap-1 text-sm mt-1">
                 {trends.bookingGrowth >= 0 ? (
                   <>
-                    <TrendingUp className="h-4 w-4 text-[var(--color-primary)]" />
-                    <span className="text-[var(--color-primary)]">
+                    <TrendingUp className="h-4 w-4 text-[var(--admin-primary)]" />
+                    <span className="text-[var(--admin-primary)]">
                       +{trends.bookingGrowth.toFixed(1)}%
                     </span>
                   </>
                 ) : (
                   <>
-                    <TrendingDown className="h-4 w-4 text-[var(--color-primary)]" />
-                    <span className="text-[var(--color-primary)]">
+                    <TrendingDown className="h-4 w-4 text-[var(--admin-primary)]" />
+                    <span className="text-[var(--admin-primary)]">
                       {trends.bookingGrowth.toFixed(1)}%
                     </span>
                   </>
                 )}
-                <span className="text-muted-foreground">عن الفترة السابقة</span>
+                <span className="text-[var(--admin-text-muted)]">عن الفترة السابقة</span>
               </div>
             )}
           </CardContent>
@@ -230,7 +230,7 @@ export default function ReportsPage() {
 
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
+            <CardTitle className="text-sm font-medium text-[var(--admin-text-muted)] flex items-center gap-2">
               <DollarSign className="h-4 w-4" />
               متوسط قيمة الحجز
             </CardTitle>
@@ -244,7 +244,7 @@ export default function ReportsPage() {
 
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
+            <CardTitle className="text-sm font-medium text-[var(--admin-text-muted)] flex items-center gap-2">
               <Package className="h-4 w-4" />
               إجمالي الخصومات
             </CardTitle>
@@ -307,12 +307,12 @@ export default function ReportsPage() {
             <div className="space-y-4">
               {report?.topServices?.map((service, index) => (
                 <div key={service.serviceId} className="flex items-center gap-4">
-                  <div className="flex-shrink-0 w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center font-bold text-primary">
+                  <div className="flex-shrink-0 w-8 h-8 rounded-full bg-[var(--admin-primary)]/10 flex items-center justify-center font-bold text-[var(--admin-primary)]">
                     {index + 1}
                   </div>
                   <div className="flex-1 min-w-0">
                     <p className="font-medium truncate">{service.serviceName}</p>
-                    <p className="text-sm text-muted-foreground">
+                    <p className="text-sm text-[var(--admin-text-muted)]">
                       {service.bookings} حجز
                     </p>
                   </div>
@@ -335,12 +335,12 @@ export default function ReportsPage() {
             <div className="space-y-4">
               {report?.topCustomers?.map((customer, index) => (
                 <div key={customer.userId} className="flex items-center gap-4">
-                  <div className="flex-shrink-0 w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center font-bold text-primary">
+                  <div className="flex-shrink-0 w-8 h-8 rounded-full bg-[var(--admin-primary)]/10 flex items-center justify-center font-bold text-[var(--admin-primary)]">
                     {index + 1}
                   </div>
                   <div className="flex-1 min-w-0">
                     <p className="font-medium truncate">{customer.userName}</p>
-                    <p className="text-sm text-muted-foreground">
+                    <p className="text-sm text-[var(--admin-text-muted)]">
                       {customer.bookings} حجز
                     </p>
                   </div>
@@ -370,7 +370,7 @@ export default function ReportsPage() {
                 >
                   <div>
                     <p className="font-mono font-bold">{coupon.couponCode}</p>
-                    <p className="text-sm text-muted-foreground">
+                    <p className="text-sm text-[var(--admin-text-muted)]">
                       {coupon.usageCount} استخدام
                     </p>
                   </div>
@@ -378,7 +378,7 @@ export default function ReportsPage() {
                     <p className="font-bold">
                       {Number(coupon.totalDiscount).toFixed(2)} ريال
                     </p>
-                    <p className="text-xs text-muted-foreground">إجمالي الخصم</p>
+                    <p className="text-xs text-[var(--admin-text-muted)]">إجمالي الخصم</p>
                   </div>
                 </div>
               ))}

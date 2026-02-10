@@ -26,17 +26,17 @@ import {
 } from "@/lib/diagnostics/diagnosticsEngine";
 
 const SEVERITY_CONFIG = {
-  critical: { icon: AlertCircle, color: "text-[var(--color-primary)]", bgColor: "bg-[var(--color-primary)]", label: "حرج" },
-  error: { icon: AlertCircle, color: "text-[var(--color-primary)]", bgColor: "bg-[var(--color-primary)]", label: "خطأ" },
+  critical: { icon: AlertCircle, color: "text-[var(--admin-primary)]", bgColor: "bg-[var(--admin-primary)]", label: "حرج" },
+  error: { icon: AlertCircle, color: "text-[var(--admin-primary)]", bgColor: "bg-[var(--admin-primary)]", label: "خطأ" },
   warn: { icon: AlertTriangle, color: "text-amber-600", bgColor: "bg-amber-50", label: "تحذير" },
-  info: { icon: Info, color: "text-[var(--color-primary)]", bgColor: "bg-[var(--color-primary)]", label: "معلومة" },
+  info: { icon: Info, color: "text-[var(--admin-primary)]", bgColor: "bg-[var(--admin-primary)]", label: "معلومة" },
 };
 
 const STATUS_CONFIG = {
-  ready: { icon: CheckCircle, color: "text-[var(--color-primary)]", label: "جاهز" },
-  incomplete: { icon: AlertCircle, color: "text-[var(--color-primary)]", label: "غير مكتمل" },
+  ready: { icon: CheckCircle, color: "text-[var(--admin-primary)]", label: "جاهز" },
+  incomplete: { icon: AlertCircle, color: "text-[var(--admin-primary)]", label: "غير مكتمل" },
   coming_soon: { icon: AlertTriangle, color: "text-amber-600", label: "قريباً" },
-  blocked: { icon: AlertCircle, color: "text-[var(--color-primary)]", label: "محظور" },
+  blocked: { icon: AlertCircle, color: "text-[var(--admin-primary)]", label: "محظور" },
 };
 
 export default function DiagnosticsCenter() {
@@ -93,7 +93,7 @@ export default function DiagnosticsCenter() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-3xl font-bold">مركز التشخيص</h1>
-          <p className="text-muted-foreground mt-1">
+          <p className="text-[var(--admin-text-muted)] mt-1">
             تقرير شامل لجاهزية النظام والمشاكل المكتشفة
           </p>
         </div>
@@ -118,23 +118,23 @@ export default function DiagnosticsCenter() {
           <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
             <div>
               <div className="text-3xl font-bold">{summary.readinessPercentage}%</div>
-              <div className="text-sm text-muted-foreground">نسبة الجاهزية</div>
+              <div className="text-sm text-[var(--admin-text-muted)]">نسبة الجاهزية</div>
             </div>
             <div>
-              <div className="text-3xl font-bold text-[var(--color-primary)]">{summary.readyFeatures}</div>
-              <div className="text-sm text-muted-foreground">Features جاهزة</div>
+              <div className="text-3xl font-bold text-[var(--admin-primary)]">{summary.readyFeatures}</div>
+              <div className="text-sm text-[var(--admin-text-muted)]">Features جاهزة</div>
             </div>
             <div>
               <div className="text-3xl font-bold text-amber-600">{summary.draftFeatures}</div>
-              <div className="text-sm text-muted-foreground">Features قريباً</div>
+              <div className="text-sm text-[var(--admin-text-muted)]">Features قريباً</div>
             </div>
             <div>
-              <div className="text-3xl font-bold text-slate-400">{summary.stubFeatures}</div>
-              <div className="text-sm text-muted-foreground">Features تحت الإعداد</div>
+              <div className="text-3xl font-bold text-[var(--admin-text-muted)]">{summary.stubFeatures}</div>
+              <div className="text-sm text-[var(--admin-text-muted)]">Features تحت الإعداد</div>
             </div>
             <div>
               <div className="text-3xl font-bold">{summary.totalFeatures}</div>
-              <div className="text-sm text-muted-foreground">إجمالي Features</div>
+              <div className="text-sm text-[var(--admin-text-muted)]">إجمالي Features</div>
             </div>
           </div>
         </CardContent>
@@ -145,7 +145,7 @@ export default function DiagnosticsCenter() {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <AlertCircle className="w-5 h-5 text-[var(--color-primary)]" />
+              <AlertCircle className="w-5 h-5 text-[var(--admin-primary)]" />
               Top 10 Blockers
             </CardTitle>
           </CardHeader>
@@ -194,14 +194,14 @@ function ListCard({
               {list.name}
               <Badge variant="outline">{totalIssues} مشكلة</Badge>
             </CardTitle>
-            <p className="text-sm text-muted-foreground mt-1">{list.description}</p>
+            <p className="text-sm text-[var(--admin-text-muted)] mt-1">{list.description}</p>
           </div>
           <div className="flex items-center gap-4">
             {list.criticalCount > 0 && (
               <Badge variant="destructive">{list.criticalCount} حرج</Badge>
             )}
             {list.errorCount > 0 && (
-              <Badge variant="outline" className="text-[var(--color-primary)] border-orange-600">
+              <Badge variant="outline" className="text-[var(--admin-primary)] border-orange-600">
                 {list.errorCount} خطأ
               </Badge>
             )}
@@ -219,8 +219,8 @@ function ListCard({
       {expanded && (
         <CardContent>
           {totalIssues === 0 ? (
-            <div className="text-center py-8 text-muted-foreground">
-              <CheckCircle className="w-12 h-12 mx-auto mb-2 text-[var(--color-primary)]" />
+            <div className="text-center py-8 text-[var(--admin-text-muted)]">
+              <CheckCircle className="w-12 h-12 mx-auto mb-2 text-[var(--admin-primary)]" />
               <p>لا توجد مشاكل في هذا القسم</p>
             </div>
           ) : (
@@ -255,7 +255,7 @@ function IssueCard({ issue, index }: { issue: DiagnosticIssue; index?: number })
             </Badge>
             <Badge variant="outline">{severityConfig.label}</Badge>
           </div>
-          <p className="text-sm text-muted-foreground mb-2">{issue.description}</p>
+          <p className="text-sm text-[var(--admin-text-muted)] mb-2">{issue.description}</p>
           {issue.evidence.length > 0 && (
             <div className="text-sm mb-2">
               <span className="font-medium">الدليل:</span>{" "}

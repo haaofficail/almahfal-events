@@ -120,8 +120,8 @@ export default function AdminActivityLog() {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
         <div className="text-center">
-          <Clock className="w-12 h-12 animate-spin mx-auto mb-4 text-primary" />
-          <p className="text-muted-foreground">جارٍ تحميل سجل النشاط...</p>
+          <Clock className="w-12 h-12 animate-spin mx-auto mb-4 text-[var(--admin-primary)]" />
+          <p className="text-[var(--admin-text-muted)]">جارٍ تحميل سجل النشاط...</p>
         </div>
       </div>
     );
@@ -132,7 +132,7 @@ export default function AdminActivityLog() {
       {/* Header */}
       <div>
         <h1 className="text-3xl font-bold">سجل نشاط الأدمن</h1>
-        <p className="text-muted-foreground mt-2">
+        <p className="text-[var(--admin-text-muted)] mt-2">
           تتبع جميع العمليات والتغييرات التي قام بها المدراء
         </p>
       </div>
@@ -143,17 +143,17 @@ export default function AdminActivityLog() {
           <div className="bg-card rounded-lg border p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-muted-foreground">إجمالي العمليات</p>
+                <p className="text-sm text-[var(--admin-text-muted)]">إجمالي العمليات</p>
                 <p className="text-2xl font-bold mt-1">{toArabicNumber(stats.total)}</p>
               </div>
-              <Activity className="w-10 h-10 text-primary opacity-20" />
+              <Activity className="w-10 h-10 text-[var(--admin-primary)] opacity-20" />
             </div>
           </div>
 
           <div className="bg-card rounded-lg border p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-muted-foreground">اليوم</p>
+                <p className="text-sm text-[var(--admin-text-muted)]">اليوم</p>
                 <p className="text-2xl font-bold mt-1 text-[var(--admin-primary)]">{toArabicNumber(stats.today)}</p>
               </div>
               <Calendar className="w-10 h-10 text-[var(--admin-primary)] opacity-20" />
@@ -163,7 +163,7 @@ export default function AdminActivityLog() {
           <div className="bg-card rounded-lg border p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-muted-foreground">هذا الأسبوع</p>
+                <p className="text-sm text-[var(--admin-text-muted)]">هذا الأسبوع</p>
                 <p className="text-2xl font-bold mt-1 text-[var(--admin-primary)]">{toArabicNumber(stats.week)}</p>
               </div>
               <CheckCircle className="w-10 h-10 text-[var(--admin-primary)] opacity-20" />
@@ -173,7 +173,7 @@ export default function AdminActivityLog() {
           <div className="bg-card rounded-lg border p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-muted-foreground">مدراء نشطون</p>
+                <p className="text-sm text-[var(--admin-text-muted)]">مدراء نشطون</p>
                 <p className="text-2xl font-bold mt-1 text-[var(--admin-primary)]">{toArabicNumber(stats.activeAdmins)}</p>
               </div>
               <User className="w-10 h-10 text-[var(--admin-primary)] opacity-20" />
@@ -187,7 +187,7 @@ export default function AdminActivityLog() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div>
             <div className="relative">
-              <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+              <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--admin-text-muted)]" />
               <Input
                 placeholder="بحث في السجل..."
                 value={searchQuery}
@@ -225,7 +225,7 @@ export default function AdminActivityLog() {
         </div>
 
         <div className="flex items-center justify-between mt-4 pt-4 border-t">
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm text-[var(--admin-text-muted)]">
             عرض {toArabicNumber(filteredActivities?.length || 0)} من {toArabicNumber(activities?.length || 0)} عملية
           </p>
           <Button onClick={handleExport} variant="outline" size="sm">
@@ -261,7 +261,7 @@ export default function AdminActivityLog() {
                       <Badge variant="secondary">{activityTypeLabel}</Badge>
                     </div>
 
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm text-muted-foreground mt-2">
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm text-[var(--admin-text-muted)] mt-2">
                       <div className="flex items-center gap-2">
                         <User className="w-4 h-4" />
                         <span>أدمن #{toArabicNumber(activity.adminId)}</span>
@@ -314,9 +314,9 @@ export default function AdminActivityLog() {
         </div>
       ) : (
         <div className="text-center py-12 bg-card rounded-lg border">
-          <Activity className="w-16 h-16 mx-auto mb-4 text-muted-foreground opacity-20" />
+          <Activity className="w-16 h-16 mx-auto mb-4 text-[var(--admin-text-muted)] opacity-20" />
           <h3 className="text-lg font-semibold mb-2">لا توجد عمليات</h3>
-          <p className="text-muted-foreground">
+          <p className="text-[var(--admin-text-muted)]">
             {searchQuery || categoryFilter !== "all" || dateFilter !== "all"
               ? "لم يتم العثور على نتائج مطابقة للفلاتر المحددة"
               : "لا توجد عمليات مسجلة في السجل حالياً"}
@@ -339,21 +339,21 @@ export default function AdminActivityLog() {
               {/* Basic Info */}
               <div className="grid grid-cols-2 gap-4 p-4 bg-muted rounded-lg">
                 <div>
-                  <p className="text-sm text-muted-foreground">نوع العملية</p>
+                  <p className="text-sm text-[var(--admin-text-muted)]">نوع العملية</p>
                   <p className="font-semibold">{ACTIVITY_TYPES_LABELS[detailsDialog.activity.activityType] || detailsDialog.activity.activityType}</p>
                 </div>
                 <div>
-                  <p className="text-sm text-muted-foreground">الفئة</p>
+                  <p className="text-sm text-[var(--admin-text-muted)]">الفئة</p>
                   <p className="font-semibold">
                     {ACTIVITY_CATEGORIES.find(c => c.value === detailsDialog.activity.activityCategory)?.label || detailsDialog.activity.activityCategory}
                   </p>
                 </div>
                 <div>
-                  <p className="text-sm text-muted-foreground">الأدمن</p>
+                  <p className="text-sm text-[var(--admin-text-muted)]">الأدمن</p>
                   <p className="font-semibold">#{toArabicNumber(detailsDialog.activity.adminId)}</p>
                 </div>
                 <div>
-                  <p className="text-sm text-muted-foreground">التاريخ</p>
+                  <p className="text-sm text-[var(--admin-text-muted)]">التاريخ</p>
                   <p className="font-semibold">{new Date(detailsDialog.activity.createdAt).toLocaleString('ar-SA')}</p>
                 </div>
               </div>
@@ -388,7 +388,7 @@ export default function AdminActivityLog() {
               {detailsDialog.activity.userAgent && (
                 <div>
                   <h4 className="font-semibold mb-2">معلومات المتصفح</h4>
-                  <p className="text-sm text-muted-foreground p-3 bg-muted rounded-lg">
+                  <p className="text-sm text-[var(--admin-text-muted)] p-3 bg-muted rounded-lg">
                     {detailsDialog.activity.userAgent}
                   </p>
                 </div>

@@ -30,22 +30,22 @@ import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 
 const NOTIFICATION_TYPES = [
-  { value: "booking_created", label: "حجز جديد", color: "bg-[var(--color-primary)]" },
-  { value: "booking_confirmed", label: "تأكيد حجز", color: "bg-[var(--color-primary)]" },
-  { value: "booking_cancelled", label: "إلغاء حجز", color: "bg-[var(--color-primary)]" },
-  { value: "payment_success", label: "دفع ناجح", color: "bg-[var(--color-primary)]" },
-  { value: "payment_failed", label: "فشل دفع", color: "bg-[var(--color-primary)]" },
-  { value: "promotion", label: "عرض ترويجي", color: "bg-[var(--color-primary)]" },
-  { value: "announcement", label: "إعلان", color: "bg-[var(--color-primary)]" },
-  { value: "system", label: "نظام", color: "bg-[var(--color-primary)]" },
-  { value: "custom", label: "مخصص", color: "bg-[var(--color-primary)]" },
+  { value: "booking_created", label: "حجز جديد", color: "bg-[var(--admin-primary)]" },
+  { value: "booking_confirmed", label: "تأكيد حجز", color: "bg-[var(--admin-primary)]" },
+  { value: "booking_cancelled", label: "إلغاء حجز", color: "bg-[var(--admin-primary)]" },
+  { value: "payment_success", label: "دفع ناجح", color: "bg-[var(--admin-primary)]" },
+  { value: "payment_failed", label: "فشل دفع", color: "bg-[var(--admin-primary)]" },
+  { value: "promotion", label: "عرض ترويجي", color: "bg-[var(--admin-primary)]" },
+  { value: "announcement", label: "إعلان", color: "bg-[var(--admin-primary)]" },
+  { value: "system", label: "نظام", color: "bg-[var(--admin-primary)]" },
+  { value: "custom", label: "مخصص", color: "bg-[var(--admin-primary)]" },
 ];
 
 const PRIORITY_LABELS = {
-  low: { label: "منخفضة", color: "text-gray-600" },
-  medium: { label: "متوسطة", color: "text-[var(--color-primary)]" },
-  high: { label: "عالية", color: "text-[var(--color-primary)]" },
-  urgent: { label: "عاجلة", color: "text-[var(--color-primary)]" },
+  low: { label: "منخفضة", color: "text-[var(--admin-text-secondary)]" },
+  medium: { label: "متوسطة", color: "text-[var(--admin-primary)]" },
+  high: { label: "عالية", color: "text-[var(--admin-primary)]" },
+  urgent: { label: "عاجلة", color: "text-[var(--admin-primary)]" },
 };
 
 export default function AdminNotifications() {
@@ -60,8 +60,8 @@ export default function AdminNotifications() {
     message: "",
     type: "custom" as const,
     priority: "medium" as const,
-    channels: [] as string[],
-    targetUsers: "all" as "all" | "vendors" | "customers",
+    channels: [] as ("email" | "whatsapp" | "sms" | "in_app")[],
+    targetAudience: "all" as "all" | "customers" | "vendors",
   });
 
   // Queries
@@ -79,7 +79,7 @@ export default function AdminNotifications() {
         type: "custom",
         priority: "medium",
         channels: [],
-        targetUsers: "all",
+        targetAudience: "all",
       });
       refetch();
     },
@@ -155,11 +155,11 @@ export default function AdminNotifications() {
     toast.success("تم تصدير البيانات بنجاح");
   };
 
-  const toggleChannel = (channel: string) => {
+  const toggleChannel = (channel: "email" | "whatsapp" | "sms" | "in_app") => {
     setNotificationForm(prev => ({
       ...prev,
       channels: prev.channels.includes(channel)
-        ? prev.channels.filter(c => c !== channel)
+        ? prev.channels.filter((c): c is typeof channel => c !== channel)
         : [...prev.channels, channel]
     }));
   };
@@ -168,8 +168,8 @@ export default function AdminNotifications() {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
         <div className="text-center">
-          <Clock className="w-12 h-12 animate-spin mx-auto mb-4 text-primary" />
-          <p className="text-muted-foreground">جارٍ تحميل الإشعارات...</p>
+          <Clock className="w-12 h-12 animate-spin mx-auto mb-4 text-[var(--admin-primary)]" />
+          <p className="text-[var(--admin-text-muted)]">جارٍ تحميل الإشعارات...</p>
         </div>
       </div>
     );
@@ -181,7 +181,7 @@ export default function AdminNotifications() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-3xl font-bold">إدارة الإشعارات</h1>
-          <p className="text-muted-foreground mt-2">
+          <p className="text-[var(--admin-text-muted)] mt-2">
             عرض وإرسال الإشعارات للمستخدمين
           </p>
         </div>
@@ -197,40 +197,40 @@ export default function AdminNotifications() {
           <div className="bg-card rounded-lg border p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-muted-foreground">إجمالي الإشعارات</p>
+                <p className="text-sm text-[var(--admin-text-muted)]">إجمالي الإشعارات</p>
                 <p className="text-2xl font-bold mt-1">{toArabicNumber(stats.total)}</p>
               </div>
-              <Bell className="w-10 h-10 text-primary opacity-20" />
+              <Bell className="w-10 h-10 text-[var(--admin-primary)] opacity-20" />
             </div>
           </div>
 
           <div className="bg-card rounded-lg border p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-muted-foreground">تم قراءتها</p>
-                <p className="text-2xl font-bold mt-1 text-[var(--color-primary)]">{toArabicNumber(stats.read)}</p>
+                <p className="text-sm text-[var(--admin-text-muted)]">تم قراءتها</p>
+                <p className="text-2xl font-bold mt-1 text-[var(--admin-primary)]">{toArabicNumber(stats.read)}</p>
               </div>
-              <CheckCircle className="w-10 h-10 text-[var(--color-primary)] opacity-20" />
+              <CheckCircle className="w-10 h-10 text-[var(--admin-primary)] opacity-20" />
             </div>
           </div>
 
           <div className="bg-card rounded-lg border p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-muted-foreground">غير مقروءة</p>
-                <p className="text-2xl font-bold mt-1 text-[var(--color-primary)]">{toArabicNumber(stats.unread)}</p>
+                <p className="text-sm text-[var(--admin-text-muted)]">غير مقروءة</p>
+                <p className="text-2xl font-bold mt-1 text-[var(--admin-primary)]">{toArabicNumber(stats.unread)}</p>
               </div>
-              <AlertCircle className="w-10 h-10 text-[var(--color-primary)] opacity-20" />
+              <AlertCircle className="w-10 h-10 text-[var(--admin-primary)] opacity-20" />
             </div>
           </div>
 
           <div className="bg-card rounded-lg border p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-muted-foreground">اليوم</p>
-                <p className="text-2xl font-bold mt-1 text-[var(--color-primary)]">{toArabicNumber(stats.today)}</p>
+                <p className="text-sm text-[var(--admin-text-muted)]">اليوم</p>
+                <p className="text-2xl font-bold mt-1 text-[var(--admin-primary)]">{toArabicNumber(stats.today)}</p>
               </div>
-              <TrendingUp className="w-10 h-10 text-[var(--color-primary)] opacity-20" />
+              <TrendingUp className="w-10 h-10 text-[var(--admin-primary)] opacity-20" />
             </div>
           </div>
         </div>
@@ -241,7 +241,7 @@ export default function AdminNotifications() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div className="md:col-span-1">
             <div className="relative">
-              <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+              <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--admin-text-muted)]" />
               <Input
                 placeholder="بحث في الإشعارات..."
                 value={searchQuery}
@@ -280,7 +280,7 @@ export default function AdminNotifications() {
         </div>
 
         <div className="flex items-center justify-between mt-4 pt-4 border-t">
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm text-[var(--admin-text-muted)]">
             عرض {toArabicNumber(filteredNotifications?.length || 0)} من {toArabicNumber(notifications?.length || 0)} إشعار
           </p>
           <Button onClick={handleExport} variant="outline" size="sm">
@@ -319,9 +319,9 @@ export default function AdminNotifications() {
                       )}
                     </div>
 
-                    <p className="text-muted-foreground mb-3">{notification.message}</p>
+                    <p className="text-[var(--admin-text-muted)] mb-3">{notification.message}</p>
 
-                    <div className="flex items-center gap-4 text-sm text-muted-foreground">
+                    <div className="flex items-center gap-4 text-sm text-[var(--admin-text-muted)]">
                       <span className="flex items-center gap-1">
                         <Users className="w-4 h-4" />
                         مستخدم #{toArabicNumber(notification.userId)}
@@ -360,9 +360,9 @@ export default function AdminNotifications() {
         </div>
       ) : (
         <div className="text-center py-12 bg-card rounded-lg border">
-          <Bell className="w-16 h-16 mx-auto mb-4 text-muted-foreground opacity-20" />
+          <Bell className="w-16 h-16 mx-auto mb-4 text-[var(--admin-text-muted)] opacity-20" />
           <h3 className="text-lg font-semibold mb-2">لا توجد إشعارات</h3>
-          <p className="text-muted-foreground">
+          <p className="text-[var(--admin-text-muted)]">
             {searchQuery || typeFilter !== "all" || priorityFilter !== "all"
               ? "لم يتم العثور على نتائج مطابقة للفلاتر المحددة"
               : "لا توجد إشعارات مسجلة في النظام حالياً"}
@@ -453,8 +453,8 @@ export default function AdminNotifications() {
                   <div key={channel.value} className="flex items-center space-x-2 space-x-reverse">
                     <Checkbox
                       id={channel.value}
-                      checked={notificationForm.channels.includes(channel.value)}
-                      onCheckedChange={() => toggleChannel(channel.value)}
+                      checked={notificationForm.channels.includes(channel.value as any)}
+                      onCheckedChange={() => toggleChannel(channel.value as "email" | "whatsapp" | "sms" | "in_app")}
                     />
                     <label
                       htmlFor={channel.value}
@@ -471,8 +471,8 @@ export default function AdminNotifications() {
             <div className="space-y-2">
               <Label htmlFor="target">المستهدفون</Label>
               <Select 
-                value={notificationForm.targetUsers} 
-                onValueChange={(value: any) => setNotificationForm({ ...notificationForm, targetUsers: value })}
+                value={notificationForm.targetAudience} 
+                onValueChange={(value: any) => setNotificationForm({ ...notificationForm, targetAudience: value })}
               >
                 <SelectTrigger>
                   <SelectValue />

@@ -144,8 +144,8 @@ export default function AdminBookings() {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
-          <p className="text-muted-foreground">جاري التحميل...</p>
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[var(--admin-accent)] mx-auto mb-4"></div>
+          <p className="text-[var(--admin-text-muted)]">جاري التحميل...</p>
         </div>
       </div>
     );
@@ -155,8 +155,8 @@ export default function AdminBookings() {
     <div className="container mx-auto py-8 space-y-6">
       {/* Header */}
       <div>
-        <h1 className="text-3xl font-bold text-gray-900">إدارة الحجوزات</h1>
-        <p className="text-muted-foreground mt-2">
+        <h1 className="text-3xl font-bold text-[var(--admin-text)]">إدارة الحجوزات</h1>
+        <p className="text-[var(--admin-text-muted)] mt-2">
           إدارة ومتابعة جميع الحجوزات في النظام
         </p>
       </div>
@@ -165,45 +165,45 @@ export default function AdminBookings() {
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         <Card>
           <CardHeader className="pb-3">
-            <CardTitle className="text-sm font-medium text-gray-600">
+            <CardTitle className="text-sm font-medium text-[var(--admin-text-secondary)]">
               إجمالي الحجوزات
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-bold text-gray-900">{stats.total}</div>
+            <div className="text-3xl font-bold text-[var(--admin-text)]">{stats.total}</div>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader className="pb-3">
-            <CardTitle className="text-sm font-medium text-gray-600">
+            <CardTitle className="text-sm font-medium text-[var(--admin-text-secondary)]">
               قيد الانتظار
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-bold text-[var(--color-primary)]">{stats.pending}</div>
+            <div className="text-3xl font-bold text-[var(--admin-primary)]">{stats.pending}</div>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader className="pb-3">
-            <CardTitle className="text-sm font-medium text-gray-600">
+            <CardTitle className="text-sm font-medium text-[var(--admin-text-secondary)]">
               مؤكدة
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-bold text-[var(--color-primary)]">{stats.confirmed}</div>
+            <div className="text-3xl font-bold text-[var(--admin-primary)]">{stats.confirmed}</div>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader className="pb-3">
-            <CardTitle className="text-sm font-medium text-gray-600">
+            <CardTitle className="text-sm font-medium text-[var(--admin-text-secondary)]">
               مكتملة
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-bold text-[var(--color-primary)]">{stats.completed}</div>
+            <div className="text-3xl font-bold text-[var(--admin-primary)]">{stats.completed}</div>
           </CardContent>
         </Card>
       </div>
@@ -219,7 +219,7 @@ export default function AdminBookings() {
         <CardContent>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="relative">
-              <Search className="absolute right-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+              <Search className="absolute right-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-[var(--admin-text-muted)]" />
               <Input
                 placeholder="البحث برقم الحجز أو اسم العميل..."
                 value={search}
@@ -257,7 +257,7 @@ export default function AdminBookings() {
         </CardHeader>
         <CardContent>
           {data?.bookings.length === 0 ? (
-            <div className="text-center py-12 text-muted-foreground">
+            <div className="text-center py-12 text-[var(--admin-text-muted)]">
               <Calendar className="h-12 w-12 mx-auto mb-4 opacity-50" />
               <p>لا توجد حجوزات</p>
             </div>
@@ -282,7 +282,7 @@ export default function AdminBookings() {
                       <TableCell>
                         <div>
                           <div className="font-medium">{booking.customer?.name}</div>
-                          <div className="text-sm text-muted-foreground">
+                          <div className="text-sm text-[var(--admin-text-muted)]">
                             {booking.customer?.phone}
                           </div>
                         </div>
@@ -306,7 +306,7 @@ export default function AdminBookings() {
                             variant="ghost"
                             size="sm"
                             onClick={() => handleDelete(booking.id)}
-                            className="text-[var(--color-primary)] hover:text-[var(--color-primary)]"
+                            className="text-[var(--admin-primary)] hover:text-[var(--admin-primary)]"
                           >
                             <Trash2 className="w-4 h-4" />
                           </Button>
@@ -320,7 +320,7 @@ export default function AdminBookings() {
               {/* Pagination */}
               {data && data.pagination.totalPages > 1 && (
                 <div className="flex items-center justify-between mt-4">
-                  <div className="text-sm text-muted-foreground">
+                  <div className="text-sm text-[var(--admin-text-muted)]">
                     صفحة {data.pagination.page} من {data.pagination.totalPages}
                   </div>
                   <div className="flex items-center gap-2">
@@ -367,15 +367,15 @@ export default function AdminBookings() {
                 <h3 className="font-semibold mb-2">معلومات العميل</h3>
                 <div className="grid grid-cols-2 gap-2 text-sm">
                   <div>
-                    <span className="text-muted-foreground">الاسم:</span>{" "}
+                    <span className="text-[var(--admin-text-muted)]">الاسم:</span>{" "}
                     {selectedBooking.customer?.name}
                   </div>
                   <div>
-                    <span className="text-muted-foreground">الهاتف:</span>{" "}
+                    <span className="text-[var(--admin-text-muted)]">الهاتف:</span>{" "}
                     {selectedBooking.customer?.phone}
                   </div>
                   <div>
-                    <span className="text-muted-foreground">البريد:</span>{" "}
+                    <span className="text-[var(--admin-text-muted)]">البريد:</span>{" "}
                     {selectedBooking.customer?.email || "—"}
                   </div>
                 </div>
@@ -386,23 +386,23 @@ export default function AdminBookings() {
                 <h3 className="font-semibold mb-2">معلومات الحجز</h3>
                 <div className="grid grid-cols-2 gap-2 text-sm">
                   <div>
-                    <span className="text-muted-foreground">الخدمة:</span>{" "}
+                    <span className="text-[var(--admin-text-muted)]">الخدمة:</span>{" "}
                     {selectedBooking.serviceName}
                   </div>
                   <div>
-                    <span className="text-muted-foreground">تاريخ البداية:</span>{" "}
+                    <span className="text-[var(--admin-text-muted)]">تاريخ البداية:</span>{" "}
                     {formatDate(selectedBooking.startDate)}
                   </div>
                   <div>
-                    <span className="text-muted-foreground">تاريخ النهاية:</span>{" "}
+                    <span className="text-[var(--admin-text-muted)]">تاريخ النهاية:</span>{" "}
                     {formatDate(selectedBooking.endDate)}
                   </div>
                   <div>
-                    <span className="text-muted-foreground">السعر:</span>{" "}
+                    <span className="text-[var(--admin-text-muted)]">السعر:</span>{" "}
                     {selectedBooking.totalPrice} ريال
                   </div>
                   <div className="col-span-2">
-                    <span className="text-muted-foreground">الحالة:</span>{" "}
+                    <span className="text-[var(--admin-text-muted)]">الحالة:</span>{" "}
                     {getStatusBadge(selectedBooking.status)}
                   </div>
                 </div>
@@ -412,7 +412,7 @@ export default function AdminBookings() {
               {selectedBooking.notes && (
                 <div>
                   <h3 className="font-semibold mb-2">ملاحظات</h3>
-                  <p className="text-sm text-muted-foreground">
+                  <p className="text-sm text-[var(--admin-text-muted)]">
                     {selectedBooking.notes}
                   </p>
                 </div>

@@ -123,21 +123,21 @@ export default function AdminDocuments() {
     switch (status) {
       case "approved":
         return (
-          <span className="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium bg-[var(--color-primary)] text-[var(--color-primary)] rounded-md">
+          <span className="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium bg-[var(--admin-primary)] text-[var(--admin-primary)] rounded-md">
             <CheckCircle2 className="w-3 h-3" />
             موثق
           </span>
         );
       case "pending":
         return (
-          <span className="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium bg-[var(--color-primary)] text-[var(--color-primary)] rounded-md">
+          <span className="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium bg-[var(--admin-primary)] text-[var(--admin-primary)] rounded-md">
             <Clock className="w-3 h-3" />
             معلق
           </span>
         );
       case "rejected":
         return (
-          <span className="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium bg-[var(--color-primary)] text-[var(--color-primary)] rounded-md">
+          <span className="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium bg-[var(--admin-primary)] text-[var(--admin-primary)] rounded-md">
             <XCircle className="w-3 h-3" />
             مرفوض
           </span>
@@ -152,7 +152,7 @@ export default function AdminDocuments() {
       <div className="flex items-center justify-center h-96">
         <div className="text-center">
           <div className="w-16 h-16 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
-          <p className="text-gray-600">جاري التحميل...</p>
+          <p className="text-[var(--admin-text-secondary)]">جاري التحميل...</p>
         </div>
       </div>
     );
@@ -162,11 +162,11 @@ export default function AdminDocuments() {
     <div className="p-6 space-y-6">
       {/* Header */}
       <div>
-        <h1 className="text-3xl font-bold text-gray-900 flex items-center gap-3">
-          <FileText className="w-8 h-8 text-[var(--color-primary)]" />
+        <h1 className="text-3xl font-bold text-[var(--admin-text)] flex items-center gap-3">
+          <FileText className="w-8 h-8 text-[var(--admin-primary)]" />
           مراجعة الوثائق
         </h1>
-        <p className="text-gray-600 mt-2">
+        <p className="text-[var(--admin-text-secondary)] mt-2">
           مراجعة وثائق الموردين وقبولها أو رفضها
         </p>
       </div>
@@ -175,24 +175,24 @@ export default function AdminDocuments() {
       {stats && (
         <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
           <Card className="p-4">
-            <div className="text-sm text-gray-600">الإجمالي</div>
-            <div className="text-2xl font-bold text-gray-900">{stats.total}</div>
+            <div className="text-sm text-[var(--admin-text-secondary)]">الإجمالي</div>
+            <div className="text-2xl font-bold text-[var(--admin-text)]">{stats.total}</div>
           </Card>
-          <Card className="p-4 bg-[var(--color-primary)] border-yellow-200">
-            <div className="text-sm text-[var(--color-primary)]">معلقة</div>
-            <div className="text-2xl font-bold text-[var(--color-primary)]">{stats.pending}</div>
+          <Card className="p-4 bg-[var(--admin-primary)] border-yellow-200">
+            <div className="text-sm text-[var(--admin-primary)]">معلقة</div>
+            <div className="text-2xl font-bold text-[var(--admin-primary)]">{stats.pending}</div>
           </Card>
-          <Card className="p-4 bg-[var(--color-primary)] border-green-200">
-            <div className="text-sm text-[var(--color-primary)]">موثقة</div>
-            <div className="text-2xl font-bold text-[var(--color-primary)]">{stats.approved}</div>
+          <Card className="p-4 bg-[var(--admin-primary)] border-green-200">
+            <div className="text-sm text-[var(--admin-primary)]">موثقة</div>
+            <div className="text-2xl font-bold text-[var(--admin-primary)]">{stats.approved}</div>
           </Card>
-          <Card className="p-4 bg-[var(--color-primary)] border-red-200">
-            <div className="text-sm text-[var(--color-primary)]">مرفوضة</div>
-            <div className="text-2xl font-bold text-[var(--color-primary)]">{stats.rejected}</div>
+          <Card className="p-4 bg-[var(--admin-primary)] border-red-200">
+            <div className="text-sm text-[var(--admin-primary)]">مرفوضة</div>
+            <div className="text-2xl font-bold text-[var(--admin-primary)]">{stats.rejected}</div>
           </Card>
-          <Card className="p-4 bg-[var(--color-primary)] border-gray-200">
-            <div className="text-sm text-gray-700">منتهية</div>
-            <div className="text-2xl font-bold text-gray-900">{stats.expired}</div>
+          <Card className="p-4 bg-[var(--admin-primary)] border-[var(--admin-border)]">
+            <div className="text-sm text-[var(--admin-text-secondary)]">منتهية</div>
+            <div className="text-2xl font-bold text-[var(--admin-text)]">{stats.expired}</div>
           </Card>
         </div>
       )}
@@ -249,7 +249,7 @@ export default function AdminDocuments() {
           <div className="space-y-2">
             <Label>بحث</Label>
             <div className="relative">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-[var(--admin-text-muted)]" />
               <Input
                 placeholder="بحث..."
                 value={filters.search}
@@ -281,8 +281,8 @@ export default function AdminDocuments() {
                   {DOCUMENT_TYPES.find((t) => t.value === doc.documentType)?.label || doc.documentType}
                 </TableCell>
                 <TableCell>{doc.vendorName || "غير محدد"}</TableCell>
-                <TableCell className="text-gray-600">{doc.documentNumber || "-"}</TableCell>
-                <TableCell className="text-gray-600">
+                <TableCell className="text-[var(--admin-text-secondary)]">{doc.documentNumber || "-"}</TableCell>
+                <TableCell className="text-[var(--admin-text-secondary)]">
                   {new Date(doc.createdAt).toLocaleDateString("ar-SA")}
                 </TableCell>
                 <TableCell>
@@ -304,7 +304,7 @@ export default function AdminDocuments() {
                           size="sm"
                           onClick={() => approveMutation.mutate({ documentId: doc.id })}
                           disabled={approveMutation.isPending}
-                          className="text-[var(--color-primary)] border-green-300 hover:bg-[var(--color-primary)]"
+                          className="text-[var(--admin-primary)] border-green-300 hover:bg-[var(--admin-primary)]"
                         >
                           <CheckCircle2 className="w-4 h-4" />
                         </Button>
@@ -316,7 +316,7 @@ export default function AdminDocuments() {
                             setRejectDialogOpen(true);
                           }}
                           disabled={rejectMutation.isPending}
-                          className="text-[var(--color-primary)] border-red-300 hover:bg-[var(--color-primary)]"
+                          className="text-[var(--admin-primary)] border-red-300 hover:bg-[var(--admin-primary)]"
                         >
                           <XCircle className="w-4 h-4" />
                         </Button>
@@ -332,7 +332,7 @@ export default function AdminDocuments() {
         {/* Pagination */}
         {data && data.totalPages > 1 && (
           <div className="flex items-center justify-between p-4 border-t">
-            <div className="text-sm text-gray-600">
+            <div className="text-sm text-[var(--admin-text-secondary)]">
               صفحة {data.page} من {data.totalPages}
             </div>
             <div className="flex gap-2">
@@ -360,11 +360,11 @@ export default function AdminDocuments() {
       {/* Empty State */}
       {data && data.documents.length === 0 && (
         <Card className="p-12 text-center">
-          <FileText className="w-16 h-16 text-gray-400 mx-auto mb-4" />
-          <h3 className="text-lg font-semibold text-gray-900 mb-2">
+          <FileText className="w-16 h-16 text-[var(--admin-text-muted)] mx-auto mb-4" />
+          <h3 className="text-lg font-semibold text-[var(--admin-text)] mb-2">
             لا توجد وثائق
           </h3>
-          <p className="text-gray-600">
+          <p className="text-[var(--admin-text-secondary)]">
             لا توجد وثائق تطابق الفلاتر المحددة
           </p>
         </Card>
@@ -381,35 +381,35 @@ export default function AdminDocuments() {
               {/* Document Info */}
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <Label className="text-gray-600">نوع الوثيقة</Label>
+                  <Label className="text-[var(--admin-text-secondary)]">نوع الوثيقة</Label>
                   <p className="font-medium">
                     {DOCUMENT_TYPES.find((t) => t.value === documentDetails.document.documentType)?.label}
                   </p>
                 </div>
                 <div>
-                  <Label className="text-gray-600">الحالة</Label>
+                  <Label className="text-[var(--admin-text-secondary)]">الحالة</Label>
                   <div className="mt-1">
                     <StatusBadge status={documentDetails.document.status} />
                   </div>
                 </div>
                 <div>
-                  <Label className="text-gray-600">اسم المورد</Label>
+                  <Label className="text-[var(--admin-text-secondary)]">اسم المورد</Label>
                   <p className="font-medium">{documentDetails.document.vendorName}</p>
                 </div>
                 <div>
-                  <Label className="text-gray-600">رقم الوثيقة</Label>
+                  <Label className="text-[var(--admin-text-secondary)]">رقم الوثيقة</Label>
                   <p className="font-medium">{documentDetails.document.documentNumber || "-"}</p>
                 </div>
               </div>
 
               {/* File Preview */}
               <div>
-                <Label className="text-gray-600 mb-2 block">الملف</Label>
+                <Label className="text-[var(--admin-text-secondary)] mb-2 block">الملف</Label>
                 <a
                   href={documentDetails.document.fileUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2 bg-[var(--color-primary)] text-white rounded-md hover:bg-[var(--color-primary)]"
+                  className="inline-flex items-center gap-2 px-4 py-2 bg-[var(--admin-primary)] text-white rounded-md hover:bg-[var(--admin-primary)]"
                 >
                   <Download className="w-4 h-4" />
                   عرض الملف
@@ -430,14 +430,14 @@ export default function AdminDocuments() {
                     onClick={() => {
                       setRejectDialogOpen(true);
                     }}
-                    className="text-[var(--color-primary)] border-red-300 hover:bg-[var(--color-primary)]"
+                    className="text-[var(--admin-primary)] border-red-300 hover:bg-[var(--admin-primary)]"
                   >
                     رفض
                   </Button>
                   <Button
                     onClick={() => approveMutation.mutate({ documentId: selectedDocument! })}
                     disabled={approveMutation.isPending}
-                    className="bg-[var(--color-primary)] hover:bg-[var(--color-primary)]"
+                    className="bg-[var(--admin-primary)] hover:bg-[var(--admin-primary)]"
                   >
                     قبول
                   </Button>
@@ -478,7 +478,7 @@ export default function AdminDocuments() {
             <Button
               onClick={handleReject}
               disabled={rejectMutation.isPending || rejectionReason.length < 10}
-              className="bg-[var(--color-primary)] hover:bg-[var(--color-primary)]"
+              className="bg-[var(--admin-primary)] hover:bg-[var(--admin-primary)]"
             >
               تأكيد الرفض
             </Button>

@@ -41,9 +41,9 @@ const FEATURES = FEATURE_REGISTRY;
 
 // ═══ Status Config ═══
 const STATUS_CONFIG: Record<FeatureStatus, { icon: typeof CheckCircle2; color: string; bgColor: string }> = {
-  ready: { icon: CheckCircle2, color: "text-[var(--color-primary)]", bgColor: "bg-[var(--color-primary)]/10" },
+  ready: { icon: CheckCircle2, color: "text-[var(--admin-primary)]", bgColor: "bg-[var(--admin-primary)]/10" },
   draft: { icon: Clock, color: "text-amber-600", bgColor: "bg-amber-500/10" },
-  stub: { icon: Construction, color: "text-slate-400", bgColor: "bg-slate-500/10" },
+  stub: { icon: Construction, color: "text-[var(--admin-text-muted)]", bgColor: "bg-[var(--admin-accent-tint)]" },
 };
 
 const PORTAL_NAMES: Record<string, string> = {
@@ -107,7 +107,7 @@ function FeatureCard({ feature }: { feature: Feature }) {
               {STATUS_LABELS[feature.status]}
             </Badge>
           </div>
-          <code className="text-[10px] text-muted-foreground font-mono block mt-0.5">
+          <code className="text-[10px] text-[var(--admin-text-muted)] font-mono block mt-0.5">
             {feature.route}
           </code>
         </div>
@@ -133,22 +133,22 @@ function PortalReadinessCard({ portal, stats }: {
         {/* Progress bar */}
         <div className="h-2 bg-muted rounded-full overflow-hidden mb-3">
           <div
-            className="h-full bg-[var(--color-primary)] rounded-full transition-all"
+            className="h-full bg-[var(--admin-primary)] rounded-full transition-all"
             style={{ width: `${percent}%` }}
           />
         </div>
         <div className="grid grid-cols-3 gap-2 text-center">
           <div>
-            <p className="text-lg font-bold text-[var(--color-primary)]">{stats.ready}</p>
-            <p className="text-[10px] text-muted-foreground">جاهز</p>
+            <p className="text-lg font-bold text-[var(--admin-primary)]">{stats.ready}</p>
+            <p className="text-[10px] text-[var(--admin-text-muted)]">جاهز</p>
           </div>
           <div>
             <p className="text-lg font-bold text-amber-600">{stats.draft}</p>
-            <p className="text-[10px] text-muted-foreground">قريباً</p>
+            <p className="text-[10px] text-[var(--admin-text-muted)]">قريباً</p>
           </div>
           <div>
-            <p className="text-lg font-bold text-slate-400">{stats.stub}</p>
-            <p className="text-[10px] text-muted-foreground">تحت الإعداد</p>
+            <p className="text-lg font-bold text-[var(--admin-text-muted)]">{stats.stub}</p>
+            <p className="text-[10px] text-[var(--admin-text-muted)]">تحت الإعداد</p>
           </div>
         </div>
       </CardContent>
@@ -216,10 +216,10 @@ export default function DiagnosticsPanel() {
       {/* Header */}
       <div>
         <h1 className="text-2xl font-bold flex items-center gap-2">
-          <Layers className="h-6 w-6 text-primary" />
+          <Layers className="h-6 w-6 text-[var(--admin-primary)]" />
           لوحة التشخيص وخريطة الجاهزية
         </h1>
-        <p className="text-sm text-muted-foreground mt-1">
+        <p className="text-sm text-[var(--admin-text-muted)] mt-1">
           نظرة شاملة على حالة جميع الأقسام والميزات في النظام
         </p>
       </div>
@@ -243,7 +243,7 @@ export default function DiagnosticsPanel() {
                   stroke="currentColor"
                   strokeWidth="3"
                   strokeDasharray={`${stats.readinessPercent}, 100`}
-                  className="text-[var(--color-primary)]"
+                  className="text-[var(--admin-primary)]"
                 />
               </svg>
               <div className="absolute inset-0 flex items-center justify-center">
@@ -254,24 +254,24 @@ export default function DiagnosticsPanel() {
               <h2 className="text-lg font-semibold mb-2">نسبة الجاهزية الإجمالية</h2>
               <div className="grid grid-cols-3 gap-4">
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-[var(--color-primary)]" />
+                  <CheckCircle2 className="h-4 w-4 text-[var(--admin-primary)]" />
                   <div>
                     <p className="text-lg font-bold">{stats.totalReady}</p>
-                    <p className="text-xs text-muted-foreground">جاهز للإطلاق</p>
+                    <p className="text-xs text-[var(--admin-text-muted)]">جاهز للإطلاق</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
                   <Clock className="h-4 w-4 text-amber-500" />
                   <div>
                     <p className="text-lg font-bold">{stats.totalDraft}</p>
-                    <p className="text-xs text-muted-foreground">قريباً</p>
+                    <p className="text-xs text-[var(--admin-text-muted)]">قريباً</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Construction className="h-4 w-4 text-slate-400" />
+                  <Construction className="h-4 w-4 text-[var(--admin-text-muted)]" />
                   <div>
                     <p className="text-lg font-bold">{stats.totalStub}</p>
-                    <p className="text-xs text-muted-foreground">تحت الإعداد</p>
+                    <p className="text-xs text-[var(--admin-text-muted)]">تحت الإعداد</p>
                   </div>
                 </div>
               </div>
@@ -283,7 +283,7 @@ export default function DiagnosticsPanel() {
       {/* Portal Readiness */}
       <div>
         <h2 className="text-lg font-semibold mb-3 flex items-center gap-2">
-          <BarChart3 className="h-5 w-5 text-primary" />
+          <BarChart3 className="h-5 w-5 text-[var(--admin-primary)]" />
           جاهزية البوابات
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -299,14 +299,14 @@ export default function DiagnosticsPanel() {
         <Card className="border-emerald-500/20">
           <CardHeader className="pb-2">
             <CardTitle className="text-sm flex items-center gap-2">
-              <Rocket className="h-4 w-4 text-[var(--color-primary)]" />
+              <Rocket className="h-4 w-4 text-[var(--admin-primary)]" />
               قابل للإطلاق ({launchable.length})
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-1.5 max-h-64 overflow-y-auto">
             {launchable.map((f) => (
               <div key={f.key} className="flex items-center gap-2 text-xs">
-                <CheckCircle2 className="h-3 w-3 text-[var(--color-primary)] shrink-0" />
+                <CheckCircle2 className="h-3 w-3 text-[var(--admin-primary)] shrink-0" />
                 <span className="truncate">{f.label}</span>
               </div>
             ))}
@@ -332,17 +332,17 @@ export default function DiagnosticsPanel() {
         </Card>
 
         {/* Hidden/stub */}
-        <Card className="border-slate-500/20">
+        <Card className="border-[var(--admin-border)]">
           <CardHeader className="pb-2">
             <CardTitle className="text-sm flex items-center gap-2">
-              <EyeOff className="h-4 w-4 text-slate-400" />
+              <EyeOff className="h-4 w-4 text-[var(--admin-text-muted)]" />
               مخفي / تحت الإعداد ({hidden.length})
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-1.5 max-h-64 overflow-y-auto">
             {hidden.map((f) => (
               <div key={f.key} className="flex items-center gap-2 text-xs">
-                <Construction className="h-3 w-3 text-slate-400 shrink-0" />
+                <Construction className="h-3 w-3 text-[var(--admin-text-muted)] shrink-0" />
                 <span className="truncate">{f.label}</span>
               </div>
             ))}
@@ -354,7 +354,7 @@ export default function DiagnosticsPanel() {
       <Card className="border-border/50">
         <CardContent className="p-4 space-y-3">
           <div className="relative">
-            <Search className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+            <Search className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[var(--admin-text-muted)]" />
             <Input
               placeholder="ابحث عن ميزة بالاسم أو المسار..."
               value={searchQuery}
@@ -431,16 +431,16 @@ export default function DiagnosticsPanel() {
               className="w-full flex items-center justify-between p-4 hover:bg-muted/30 transition-colors"
             >
               <div className="flex items-center gap-2">
-                <Shield className="h-4 w-4 text-primary" />
+                <Shield className="h-4 w-4 text-[var(--admin-primary)]" />
                 <span className="font-semibold">{PORTAL_NAMES[portal] || portal}</span>
                 <Badge variant="outline" className="text-[10px]">
                   {features.length} ميزة
                 </Badge>
               </div>
               {expandedGroups.has(portal) ? (
-                <ChevronUp className="h-4 w-4 text-muted-foreground" />
+                <ChevronUp className="h-4 w-4 text-[var(--admin-text-muted)]" />
               ) : (
-                <ChevronDown className="h-4 w-4 text-muted-foreground" />
+                <ChevronDown className="h-4 w-4 text-[var(--admin-text-muted)]" />
               )}
             </button>
             {expandedGroups.has(portal) && (
@@ -457,7 +457,7 @@ export default function DiagnosticsPanel() {
       </div>
 
       {/* Results count */}
-      <p className="text-xs text-muted-foreground text-center">
+      <p className="text-xs text-[var(--admin-text-muted)] text-center">
         عرض {filteredFeatures.length} من {FEATURES.length} ميزة مسجلة في النظام
       </p>
     </div>

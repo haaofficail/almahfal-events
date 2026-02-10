@@ -11,16 +11,16 @@ const StatCard = ({ title, value, icon: Icon, isLoading }: { title: string; valu
     boxShadow: 'var(--admin-shadow-sm)',
   }}>
     <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-      <CardTitle className="text-sm font-medium" style={{ color: 'var(--nasaq-text-secondary)' }}>
+      <CardTitle className="text-sm font-medium" style={{ color: 'var(--admin-text-secondary)' }}>
         {title}
       </CardTitle>
-      <Icon className="h-4 w-4" style={{ color: 'var(--nasaq-text-secondary)' }} />
+      <Icon className="h-4 w-4" style={{ color: 'var(--admin-text-secondary)' }} />
     </CardHeader>
     <CardContent>
       {isLoading ? (
-        <div className="h-8 w-1/2 animate-pulse rounded-md" style={{ backgroundColor: 'var(--nasaq-surface)' }}></div>
+        <div className="h-8 w-1/2 animate-pulse rounded-md" style={{ backgroundColor: 'var(--admin-surface)' }}></div>
       ) : (
-        <div className="text-2xl font-bold" style={{ color: 'var(--color-primary)' }}>{value}</div>
+        <div className="text-2xl font-bold text-[var(--admin-primary)]">{value}</div>
       )}
     </CardContent>
   </Card>
@@ -46,10 +46,10 @@ export default function SystemStats() {
   return (
     <div className="container mx-auto p-6">
       <div className="mb-6">
-        <h1 className="text-3xl font-bold" style={{ color: 'var(--color-primary)' }}>
+        <h1 className="text-3xl font-bold text-[var(--admin-primary)]">
           إحصائيات النظام
         </h1>
-        <p className="mt-2 text-sm" style={{ color: 'var(--nasaq-text-secondary)' }}>
+        <p className="mt-2 text-sm" style={{ color: 'var(--admin-text-secondary)' }}>
           نظرة عامة على إحصائيات المنصة
         </p>
       </div>

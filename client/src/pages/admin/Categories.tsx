@@ -104,15 +104,15 @@ export default function CategoriesAdmin() {
     <div className="container mx-auto py-8">
       <div className="flex justify-between items-center mb-8">
         <div>
-          <h1 className="text-3xl font-bold" style={{ color: 'var(--color-primary)' }}>إدارة التصنيفات</h1>
-          <p className="text-muted-foreground mt-2">
+          <h1 className="text-3xl font-bold text-[var(--admin-primary)]">إدارة التصنيفات</h1>
+          <p className="text-[var(--admin-text-muted)] mt-2">
             إدارة تصنيفات الخدمات (تنسيق، قاعات، مكياج، جلسات، إلخ)
           </p>
         </div>
         
         <Dialog open={isCreateOpen} onOpenChange={setIsCreateOpen}>
           <DialogTrigger asChild>
-            <Button style={{ backgroundColor: 'var(--color-primary)' }} className="text-white hover:opacity-90">
+            <Button className="bg-[var(--admin-primary)] text-white hover:opacity-90">
               <Plus className="ml-2 h-4 w-4" />
               إضافة تصنيف جديد
             </Button>
@@ -139,7 +139,7 @@ export default function CategoriesAdmin() {
               <div>
                 <Label htmlFor="slug">الرابط (Slug) *</Label>
                 <Input id="slug" name="slug" required placeholder="event-planning" />
-                <p className="text-sm text-muted-foreground mt-1">
+                <p className="text-sm text-[var(--admin-text-muted)] mt-1">
                   يُستخدم في الرابط: /services/category/event-planning
                 </p>
               </div>
@@ -153,7 +153,7 @@ export default function CategoriesAdmin() {
                 <div>
                   <Label htmlFor="icon">الأيقونة</Label>
                   <Input id="icon" name="icon" placeholder="lucide-icon-name" />
-                  <p className="text-sm text-muted-foreground mt-1">
+                  <p className="text-sm text-[var(--admin-text-muted)] mt-1">
                     اسم أيقونة من Lucide Icons
                   </p>
                 </div>
@@ -172,7 +172,7 @@ export default function CategoriesAdmin() {
                 <Button type="button" variant="outline" onClick={() => setIsCreateOpen(false)}>
                   إلغاء
                 </Button>
-                <Button type="submit" style={{ backgroundColor: 'var(--color-primary)' }} className="text-white">
+                <Button type="submit" className="bg-[var(--admin-primary)] text-white">
                   إنشاء التصنيف
                 </Button>
               </div>
@@ -190,12 +190,12 @@ export default function CategoriesAdmin() {
                   <CardTitle className="flex items-center gap-2">
                     {category.nameAr}
                     {!category.isActive && (
-                      <span className="text-sm font-normal text-muted-foreground">(مخفي)</span>
+                      <span className="text-sm font-normal text-[var(--admin-text-muted)]">(مخفي)</span>
                     )}
                   </CardTitle>
                   <CardDescription>{category.name}</CardDescription>
                   {category.description && (
-                    <p className="text-sm text-muted-foreground mt-2">{category.description}</p>
+                    <p className="text-sm text-[var(--admin-text-muted)] mt-2">{category.description}</p>
                   )}
                 </div>
                 
@@ -222,13 +222,13 @@ export default function CategoriesAdmin() {
                     size="icon"
                     onClick={() => handleDelete(category.id)}
                   >
-                    <Trash2 className="h-4 w-4 text-[var(--color-primary)]" />
+                    <Trash2 className="h-4 w-4 text-[var(--admin-primary)]" />
                   </Button>
                 </div>
               </div>
             </CardHeader>
             <CardContent>
-              <div className="flex gap-4 text-sm text-muted-foreground">
+              <div className="flex gap-4 text-sm text-[var(--admin-text-muted)]">
                 <span>الترتيب: {category.displayOrder}</span>
                 <span>الرابط: /services/category/{category.slug}</span>
                 {category.icon && <span>الأيقونة: {category.icon}</span>}
@@ -320,7 +320,7 @@ export default function CategoriesAdmin() {
                 <Button type="button" variant="outline" onClick={() => setEditingCategory(null)}>
                   إلغاء
                 </Button>
-                <Button type="submit" style={{ backgroundColor: 'var(--color-primary)' }} className="text-white">
+                <Button type="submit" className="bg-[var(--admin-primary)] text-white">
                   حفظ التغييرات
                 </Button>
               </div>

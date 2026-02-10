@@ -110,8 +110,8 @@ export default function AdminProviders() {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
-          <p className="text-muted-foreground">جاري التحميل...</p>
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[var(--admin-accent)] mx-auto mb-4"></div>
+          <p className="text-[var(--admin-text-muted)]">جاري التحميل...</p>
         </div>
       </div>
     );
@@ -121,8 +121,8 @@ export default function AdminProviders() {
     <div className="container mx-auto py-8 space-y-6">
       {/* Header */}
       <div>
-        <h1 className="text-3xl font-bold text-gray-900">إدارة مقدمي الخدمات</h1>
-        <p className="text-muted-foreground mt-2">
+        <h1 className="text-3xl font-bold text-[var(--admin-text)]">إدارة مقدمي الخدمات</h1>
+        <p className="text-[var(--admin-text-muted)] mt-2">
           إدارة ومتابعة مقدمي الخدمات المسجلين في النظام
         </p>
       </div>
@@ -131,34 +131,34 @@ export default function AdminProviders() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <Card>
           <CardHeader className="pb-3">
-            <CardTitle className="text-sm font-medium text-gray-600">
+            <CardTitle className="text-sm font-medium text-[var(--admin-text-secondary)]">
               إجمالي مقدمي الخدمات
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-bold text-gray-900">{stats.total}</div>
+            <div className="text-3xl font-bold text-[var(--admin-text)]">{stats.total}</div>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader className="pb-3">
-            <CardTitle className="text-sm font-medium text-gray-600">
+            <CardTitle className="text-sm font-medium text-[var(--admin-text-secondary)]">
               نشط
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-bold text-[var(--color-primary)]">{stats.active}</div>
+            <div className="text-3xl font-bold text-[var(--admin-primary)]">{stats.active}</div>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader className="pb-3">
-            <CardTitle className="text-sm font-medium text-gray-600">
+            <CardTitle className="text-sm font-medium text-[var(--admin-text-secondary)]">
               موثق
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-bold text-[var(--color-primary)]">{stats.verified}</div>
+            <div className="text-3xl font-bold text-[var(--admin-primary)]">{stats.verified}</div>
           </CardContent>
         </Card>
       </div>
@@ -173,7 +173,7 @@ export default function AdminProviders() {
         </CardHeader>
         <CardContent>
           <div className="relative">
-            <Search className="absolute right-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+            <Search className="absolute right-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-[var(--admin-text-muted)]" />
             <Input
               placeholder="البحث بالاسم أو البريد أو الهاتف..."
               value={search}
@@ -197,7 +197,7 @@ export default function AdminProviders() {
         </CardHeader>
         <CardContent>
           {data?.users.length === 0 ? (
-            <div className="text-center py-12 text-muted-foreground">
+            <div className="text-center py-12 text-[var(--admin-text-muted)]">
               <Building2 className="h-12 w-12 mx-auto mb-4 opacity-50" />
               <p>لا يوجد مقدمو خدمات</p>
             </div>
@@ -245,7 +245,7 @@ export default function AdminProviders() {
                       </TableCell>
                       <TableCell>
                         {provider.isActive ? (
-                          <Badge className="bg-[var(--color-primary)]">نشط</Badge>
+                          <Badge className="bg-[var(--admin-primary)]">نشط</Badge>
                         ) : (
                           <Badge variant="secondary">غير نشط</Badge>
                         )}
@@ -263,7 +263,7 @@ export default function AdminProviders() {
                             variant="ghost"
                             size="sm"
                             onClick={() => handleDelete(provider.id, provider.name)}
-                            className="text-[var(--color-primary)] hover:text-[var(--color-primary)]"
+                            className="text-[var(--admin-primary)] hover:text-[var(--admin-primary)]"
                           >
                             <Trash2 className="w-4 h-4" />
                           </Button>
@@ -277,7 +277,7 @@ export default function AdminProviders() {
               {/* Pagination */}
               {data && data.pagination.totalPages > 1 && (
                 <div className="flex items-center justify-between mt-4">
-                  <div className="text-sm text-muted-foreground">
+                  <div className="text-sm text-[var(--admin-text-muted)]">
                     صفحة {data.pagination.page} من {data.pagination.totalPages}
                   </div>
                   <div className="flex items-center gap-2">
@@ -324,27 +324,27 @@ export default function AdminProviders() {
                 <h3 className="font-semibold mb-2">المعلومات الأساسية</h3>
                 <div className="grid grid-cols-2 gap-2 text-sm">
                   <div>
-                    <span className="text-muted-foreground">رقم المستخدم:</span> #
+                    <span className="text-[var(--admin-text-muted)]">رقم المستخدم:</span> #
                     {selectedProvider.id}
                   </div>
                   <div>
-                    <span className="text-muted-foreground">الاسم:</span>{" "}
+                    <span className="text-[var(--admin-text-muted)]">الاسم:</span>{" "}
                     {selectedProvider.name}
                   </div>
                   <div>
-                    <span className="text-muted-foreground">البريد:</span>{" "}
+                    <span className="text-[var(--admin-text-muted)]">البريد:</span>{" "}
                     {selectedProvider.email || "—"}
                   </div>
                   <div>
-                    <span className="text-muted-foreground">الهاتف:</span>{" "}
+                    <span className="text-[var(--admin-text-muted)]">الهاتف:</span>{" "}
                     {selectedProvider.phone}
                   </div>
                   <div>
-                    <span className="text-muted-foreground">تاريخ التسجيل:</span>{" "}
+                    <span className="text-[var(--admin-text-muted)]">تاريخ التسجيل:</span>{" "}
                     {formatDate(selectedProvider.createdAt)}
                   </div>
                   <div>
-                    <span className="text-muted-foreground">آخر تسجيل دخول:</span>{" "}
+                    <span className="text-[var(--admin-text-muted)]">آخر تسجيل دخول:</span>{" "}
                     {selectedProvider.lastLogin
                       ? formatDate(selectedProvider.lastLogin)
                       : "—"}
@@ -357,7 +357,7 @@ export default function AdminProviders() {
                 <h3 className="font-semibold mb-2">الحالة</h3>
                 <div className="flex gap-2">
                   {selectedProvider.isActive ? (
-                    <Badge className="bg-[var(--color-primary)]">
+                    <Badge className="bg-[var(--admin-primary)]">
                       <CheckCircle2 className="w-3 h-3 ml-1" />
                       نشط
                     </Badge>

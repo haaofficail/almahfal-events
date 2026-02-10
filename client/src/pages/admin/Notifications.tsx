@@ -11,15 +11,15 @@ export default function Notifications() {
     <div className="container mx-auto py-8">
       <div className="flex justify-between items-center mb-8">
         <div>
-          <h1 className="text-3xl font-bold" style={{ color: 'var(--color-primary)' }}>
+          <h1 className="text-3xl font-bold text-[var(--admin-primary)]">
             إدارة الإشعارات
           </h1>
-          <p className="text-muted-foreground mt-2">
+          <p className="text-[var(--admin-text-muted)] mt-2">
             إرسال وإدارة الإشعارات للمستخدمين
           </p>
         </div>
         
-        <Button style={{ backgroundColor: 'var(--color-primary)' }} className="text-white hover:opacity-90">
+        <Button className="bg-[var(--admin-primary)] text-white hover:opacity-90">
           <Plus className="ml-2 h-4 w-4" />
           إرسال إشعار جديد
         </Button>
@@ -35,7 +35,7 @@ export default function Notifications() {
         <CardContent>
           <div className="mb-4">
             <div className="relative">
-              <Search className="absolute right-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+              <Search className="absolute right-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-[var(--admin-text-muted)]" />
               <Input
                 placeholder="البحث في الإشعارات..."
                 value={searchTerm}
@@ -45,7 +45,7 @@ export default function Notifications() {
             </div>
           </div>
 
-          <div className="text-center py-12 text-muted-foreground">
+          <div className="text-center py-12 text-[var(--admin-text-muted)]">
             <Bell className="h-12 w-12 mx-auto mb-4 opacity-50" />
             <p>لا توجد إشعارات مرسلة حالياً</p>
             <p className="text-sm mt-2">ابدأ بإرسال إشعار للمستخدمين</p>

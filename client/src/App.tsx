@@ -185,6 +185,13 @@ import AdminSubscriptions from "./pages/admin/Subscriptions";
 import Withdrawals from "./pages/admin/Withdrawals";
 import AdminLoyalty from "./pages/admin/Loyalty";
 import ReferralsAdmin from "./pages/admin/ReferralsAdmin";
+import AdminWhatsApp from "./pages/admin/AdminWhatsApp";
+import AdminWhatsAppAccounts from "./pages/admin/AdminWhatsAppAccounts";
+import AdminWhatsAppTemplates from "./pages/admin/AdminWhatsAppTemplates";
+import AdminWhatsAppCampaigns from "./pages/admin/AdminWhatsAppCampaigns";
+import AdminWhatsAppContacts from "./pages/admin/AdminWhatsAppContacts";
+import AdminWhatsAppNotifications from "./pages/admin/AdminWhatsAppNotifications";
+import AdminWhatsAppLog from "./pages/admin/AdminWhatsAppLog";
 import ClientLogin from "./pages/auth/ClientLogin";
 import VendorLogin from "./pages/auth/VendorLogin";
 // Moved to new structure
@@ -317,6 +324,14 @@ function Router() {
       <Route path="/admin/notifications" component={() => <AdminLayout><AdminNotifications /></AdminLayout>} />
       <Route path="/admin/activity-log" component={() => <AdminLayout><AdminActivityLog /></AdminLayout>} />
       <Route path="/admin/errors" component={() => <AdminLayout><ErrorHelpCenter /></AdminLayout>} />
+      {/* ═══ واتساب الأدمن ═══ */}
+      <Route path="/admin/whatsapp/accounts" component={() => <AdminLayout><AdminWhatsAppAccounts /></AdminLayout>} />
+      <Route path="/admin/whatsapp/templates" component={() => <AdminLayout><AdminWhatsAppTemplates /></AdminLayout>} />
+      <Route path="/admin/whatsapp/campaigns" component={() => <AdminLayout><AdminWhatsAppCampaigns /></AdminLayout>} />
+      <Route path="/admin/whatsapp/contacts" component={() => <AdminLayout><AdminWhatsAppContacts /></AdminLayout>} />
+      <Route path="/admin/whatsapp/notification-settings" component={() => <AdminLayout><AdminWhatsAppNotifications /></AdminLayout>} />
+      <Route path="/admin/whatsapp/log" component={() => <AdminLayout><AdminWhatsAppLog /></AdminLayout>} />
+      <Route path="/admin/whatsapp" component={() => <AdminLayout><AdminWhatsApp /></AdminLayout>} />
       <Route path="/admin/diagnostics" component={withAdminGuard(() => <AdminLayout><AdminDiagnostics /></AdminLayout>)} />
       <Route path="/admin/diagnostics/theme" component={withAdminGuard(() => <AdminLayout><ThemeDiagnostics /></AdminLayout>)} />
       <Route path="/admin" component={() => <AdminLayout><SystemStats /></AdminLayout>} />

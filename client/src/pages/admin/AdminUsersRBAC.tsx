@@ -167,17 +167,17 @@ export default function AdminUsersRBAC() {
         {/* Header */}
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
-              <Users className="w-7 h-7 text-[var(--color-primary)]" />
+            <h1 className="text-2xl font-bold text-[var(--admin-text)] flex items-center gap-2">
+              <Users className="w-7 h-7 text-[var(--admin-primary)]" />
               إدارة المستخدمين
             </h1>
-            <p className="text-sm text-gray-600 mt-1">
+            <p className="text-sm text-[var(--admin-text-secondary)] mt-1">
               إدارة كاملة لجميع مستخدمي النظام
             </p>
           </div>
           <Button
             onClick={() => setIsCreateDialogOpen(true)}
-            className="bg-[var(--color-primary)] hover:bg-[var(--color-primary)]"
+            className="bg-[var(--admin-primary)] hover:bg-[var(--admin-primary)]"
           >
             <UserPlus className="w-4 h-4 ml-2" />
             إضافة مستخدم
@@ -189,36 +189,36 @@ export default function AdminUsersRBAC() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <Card>
               <CardHeader className="pb-3">
-                <CardTitle className="text-sm font-medium text-gray-600">
+                <CardTitle className="text-sm font-medium text-[var(--admin-text-secondary)]">
                   إجمالي المستخدمين
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="text-3xl font-bold text-gray-900">
+                <div className="text-3xl font-bold text-[var(--admin-text)]">
                   {stats.totalUsers}
                 </div>
               </CardContent>
             </Card>
             <Card>
               <CardHeader className="pb-3">
-                <CardTitle className="text-sm font-medium text-gray-600">
+                <CardTitle className="text-sm font-medium text-[var(--admin-text-secondary)]">
                   المسؤولون
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="text-3xl font-bold text-[var(--color-primary)]">
+                <div className="text-3xl font-bold text-[var(--admin-primary)]">
                   {stats.totalAdmins}
                 </div>
               </CardContent>
             </Card>
             <Card>
               <CardHeader className="pb-3">
-                <CardTitle className="text-sm font-medium text-gray-600">
+                <CardTitle className="text-sm font-medium text-[var(--admin-text-secondary)]">
                   مستخدمون جدد (7 أيام)
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="text-3xl font-bold text-[var(--color-primary)]">
+                <div className="text-3xl font-bold text-[var(--admin-primary)]">
                   {stats.recentUsers}
                 </div>
               </CardContent>
@@ -231,7 +231,7 @@ export default function AdminUsersRBAC() {
           <CardHeader className="pb-3">
             <div className="flex flex-col md:flex-row gap-3">
               <div className="flex-1 relative">
-                <Search className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+                <Search className="absolute right-3 top-1/2 transform -translate-y-1/2 text-[var(--admin-text-muted)] w-4 h-4" />
                 <Input
                   placeholder="البحث بالاسم أو البريد الإلكتروني..."
                   value={search}
@@ -262,9 +262,9 @@ export default function AdminUsersRBAC() {
         <Card>
           <CardContent className="p-0">
             {isLoading ? (
-              <div className="p-8 text-center text-gray-500">جاري التحميل...</div>
+              <div className="p-8 text-center text-[var(--admin-text-muted)]">جاري التحميل...</div>
             ) : !usersData || usersData.users.length === 0 ? (
-              <div className="p-8 text-center text-gray-500">
+              <div className="p-8 text-center text-[var(--admin-text-muted)]">
                 لا توجد نتائج
               </div>
             ) : (
@@ -285,7 +285,7 @@ export default function AdminUsersRBAC() {
                         <TableCell className="font-medium">
                           {user.name}
                         </TableCell>
-                        <TableCell className="text-gray-600">
+                        <TableCell className="text-[var(--admin-text-secondary)]">
                           {user.email}
                         </TableCell>
                         <TableCell>
@@ -295,8 +295,8 @@ export default function AdminUsersRBAC() {
                             }
                             className={
                               user.role === "admin"
-                                ? "bg-[var(--color-primary)]"
-                                : "bg-[var(--color-primary)]"
+                                ? "bg-[var(--admin-primary)]"
+                                : "bg-[var(--admin-primary)]"
                             }
                           >
                             {user.role === "admin" ? (
@@ -307,7 +307,7 @@ export default function AdminUsersRBAC() {
                             {user.role === "admin" ? "مسؤول" : "مستخدم"}
                           </Badge>
                         </TableCell>
-                        <TableCell className="text-gray-600">
+                        <TableCell className="text-[var(--admin-text-secondary)]">
                           {new Date(user.createdAt!).toLocaleDateString("ar-SA")}
                         </TableCell>
                         <TableCell className="text-left">
@@ -326,7 +326,7 @@ export default function AdminUsersRBAC() {
                               size="sm"
                               variant="ghost"
                               onClick={() => handleDeleteUser(user.id)}
-                              className="text-[var(--color-primary)] hover:text-[var(--color-primary)] hover:bg-[var(--color-primary)]"
+                              className="text-[var(--admin-primary)] hover:text-[var(--admin-primary)] hover:bg-[var(--admin-primary)]"
                             >
                               <Trash2 className="w-4 h-4" />
                             </Button>
@@ -354,7 +354,7 @@ export default function AdminUsersRBAC() {
                 {/* Pagination */}
                 {usersData.pagination.totalPages > 1 && (
                   <div className="flex items-center justify-between p-4 border-t">
-                    <div className="text-sm text-gray-600">
+                    <div className="text-sm text-[var(--admin-text-secondary)]">
                       صفحة {usersData.pagination.page} من{" "}
                       {usersData.pagination.totalPages}
                     </div>

@@ -90,15 +90,15 @@ export default function CouponsPage() {
     if (coupon.usageLimit && coupon.usageCount >= coupon.usageLimit) {
       return <Badge variant="destructive">مستنفد</Badge>;
     }
-    return <Badge className="bg-[var(--color-primary)]">نشط</Badge>;
+    return <Badge className="bg-[var(--admin-primary)]">نشط</Badge>;
   };
 
   if (isLoading) {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
-          <p className="text-muted-foreground">جاري التحميل...</p>
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[var(--admin-accent)] mx-auto mb-4"></div>
+          <p className="text-[var(--admin-text-muted)]">جاري التحميل...</p>
         </div>
       </div>
     );
@@ -109,7 +109,7 @@ export default function CouponsPage() {
       <div className="flex justify-between items-center mb-6">
         <div>
           <h1 className="text-3xl font-bold">إدارة الكوبونات</h1>
-          <p className="text-muted-foreground mt-1">
+          <p className="text-[var(--admin-text-muted)] mt-1">
             إنشاء وإدارة كوبونات الخصم
           </p>
         </div>
@@ -129,7 +129,7 @@ export default function CouponsPage() {
         <CardContent>
           {!coupons || coupons.length === 0 ? (
             <div className="text-center py-12">
-              <p className="text-muted-foreground mb-4">
+              <p className="text-[var(--admin-text-muted)] mb-4">
                 لا توجد كوبونات حالياً
               </p>
               <Button onClick={() => setCreateDialogOpen(true)}>
@@ -167,7 +167,7 @@ export default function CouponsPage() {
                       </TableCell>
                       <TableCell className="text-sm">
                         <div>{formatDate(coupon.validFrom)}</div>
-                        <div className="text-muted-foreground">
+                        <div className="text-[var(--admin-text-muted)]">
                           {formatDate(coupon.validUntil)}
                         </div>
                       </TableCell>
@@ -194,9 +194,9 @@ export default function CouponsPage() {
                             title={coupon.isActive ? "إيقاف" : "تفعيل"}
                           >
                             {coupon.isActive ? (
-                              <PowerOff className="h-4 w-4 text-[var(--color-primary)]" />
+                              <PowerOff className="h-4 w-4 text-[var(--admin-primary)]" />
                             ) : (
-                              <Power className="h-4 w-4 text-[var(--color-primary)]" />
+                              <Power className="h-4 w-4 text-[var(--admin-primary)]" />
                             )}
                           </Button>
                           <Button

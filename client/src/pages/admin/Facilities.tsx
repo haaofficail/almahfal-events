@@ -121,7 +121,7 @@ export default function Facilities() {
       <div className="flex items-center justify-center min-h-[400px]">
         <div className="text-center">
           <Clock className="w-12 h-12 animate-spin mx-auto mb-4 text-[var(--admin-primary)]" />
-          <p className="text-muted-foreground">جارٍ تحميل المنشآت...</p>
+          <p className="text-[var(--admin-text-muted)]">جارٍ تحميل المنشآت...</p>
         </div>
       </div>
     );
@@ -132,7 +132,7 @@ export default function Facilities() {
       {/* Header */}
       <div>
         <h1 className="text-3xl font-bold">إدارة المنشآت</h1>
-        <p className="text-muted-foreground mt-2">
+        <p className="text-[var(--admin-text-muted)] mt-2">
           إدارة المنشآت والقاعات المسجلة في النظام
         </p>
       </div>
@@ -144,7 +144,7 @@ export default function Facilities() {
             <CardContent className="pt-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm text-muted-foreground">إجمالي المنشآت</p>
+                  <p className="text-sm text-[var(--admin-text-muted)]">إجمالي المنشآت</p>
                   <p className="text-2xl font-bold mt-1">{toArabicNumber(stats.total)}</p>
                 </div>
                 <Building2 className="w-10 h-10 text-[var(--admin-primary)] opacity-20" />
@@ -156,7 +156,7 @@ export default function Facilities() {
             <CardContent className="pt-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm text-muted-foreground">نشطة</p>
+                  <p className="text-sm text-[var(--admin-text-muted)]">نشطة</p>
                   <p className="text-2xl font-bold mt-1 text-green-600">{toArabicNumber(stats.active)}</p>
                 </div>
                 <CheckCircle className="w-10 h-10 text-green-600 opacity-20" />
@@ -168,7 +168,7 @@ export default function Facilities() {
             <CardContent className="pt-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm text-muted-foreground">قيد المراجعة</p>
+                  <p className="text-sm text-[var(--admin-text-muted)]">قيد المراجعة</p>
                   <p className="text-2xl font-bold mt-1 text-amber-600">{toArabicNumber(stats.pending)}</p>
                 </div>
                 <Clock className="w-10 h-10 text-amber-600 opacity-20" />
@@ -180,7 +180,7 @@ export default function Facilities() {
             <CardContent className="pt-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm text-muted-foreground">موثقة</p>
+                  <p className="text-sm text-[var(--admin-text-muted)]">موثقة</p>
                   <p className="text-2xl font-bold mt-1 text-[var(--admin-primary)]">{toArabicNumber(stats.verified)}</p>
                 </div>
                 <Shield className="w-10 h-10 text-[var(--admin-primary)] opacity-20" />
@@ -192,7 +192,7 @@ export default function Facilities() {
             <CardContent className="pt-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm text-muted-foreground">في السوق</p>
+                  <p className="text-sm text-[var(--admin-text-muted)]">في السوق</p>
                   <p className="text-2xl font-bold mt-1 text-[var(--admin-primary)]">{toArabicNumber(stats.marketplace)}</p>
                 </div>
                 <ShoppingBag className="w-10 h-10 text-[var(--admin-primary)] opacity-20" />
@@ -207,7 +207,7 @@ export default function Facilities() {
         <CardContent className="pt-6">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="relative">
-              <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+              <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--admin-text-muted)]" />
               <Input
                 placeholder="البحث عن منشأة..."
                 value={searchTerm}
@@ -229,7 +229,7 @@ export default function Facilities() {
             </Select>
 
             <div className="flex items-center justify-between">
-              <p className="text-sm text-muted-foreground">
+              <p className="text-sm text-[var(--admin-text-muted)]">
                 عرض {toArabicNumber(data?.facilities.length || 0)} من {toArabicNumber(data?.pagination.total || 0)} منشأة
               </p>
             </div>
@@ -249,7 +249,7 @@ export default function Facilities() {
                     {facility.logo ? (
                       <img src={facility.logo} alt={facility.name} className="w-full h-full object-cover" />
                     ) : (
-                      <Building2 className="w-8 h-8 text-muted-foreground" />
+                      <Building2 className="w-8 h-8 text-[var(--admin-text-muted)]" />
                     )}
                   </div>
 
@@ -278,12 +278,12 @@ export default function Facilities() {
                     </div>
 
                     {facility.shortDescription && (
-                      <p className="text-sm text-muted-foreground mb-3 line-clamp-2">
+                      <p className="text-sm text-[var(--admin-text-muted)] mb-3 line-clamp-2">
                         {facility.shortDescription}
                       </p>
                     )}
 
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-sm text-muted-foreground">
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-sm text-[var(--admin-text-muted)]">
                       {facility.city && (
                         <div className="flex items-center gap-2">
                           <MapPin className="w-4 h-4 shrink-0" />
@@ -348,9 +348,9 @@ export default function Facilities() {
         <Card>
           <CardContent className="py-12">
             <div className="text-center">
-              <Building2 className="w-16 h-16 mx-auto mb-4 text-muted-foreground opacity-20" />
+              <Building2 className="w-16 h-16 mx-auto mb-4 text-[var(--admin-text-muted)] opacity-20" />
               <h3 className="text-lg font-semibold mb-2">لا توجد منشآت</h3>
-              <p className="text-muted-foreground">
+              <p className="text-[var(--admin-text-muted)]">
                 {searchTerm || statusFilter !== "all"
                   ? "لم يتم العثور على نتائج مطابقة للفلاتر المحددة"
                   : "لا توجد منشآت مسجلة في النظام حالياً"}
@@ -371,7 +371,7 @@ export default function Facilities() {
           >
             السابق
           </Button>
-          <span className="text-sm text-muted-foreground">
+          <span className="text-sm text-[var(--admin-text-muted)]">
             صفحة {toArabicNumber(page)} من {toArabicNumber(data.pagination.totalPages)}
           </span>
           <Button
@@ -400,23 +400,23 @@ export default function Facilities() {
               {/* Basic Info */}
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <p className="text-sm text-muted-foreground">اسم المنشأة</p>
+                  <p className="text-sm text-[var(--admin-text-muted)]">اسم المنشأة</p>
                   <p className="font-semibold">{facilityDetails.facility.name}</p>
                 </div>
                 {facilityDetails.owner && (
                   <div>
-                    <p className="text-sm text-muted-foreground">المالك</p>
+                    <p className="text-sm text-[var(--admin-text-muted)]">المالك</p>
                     <p className="font-semibold">{facilityDetails.owner.name}</p>
                   </div>
                 )}
                 <div>
-                  <p className="text-sm text-muted-foreground">الحالة</p>
+                  <p className="text-sm text-[var(--admin-text-muted)]">الحالة</p>
                   <Badge variant={facilityDetails.facility.isActive ? "default" : "secondary"}>
                     {facilityDetails.facility.isActive ? "نشطة" : "غير نشطة"}
                   </Badge>
                 </div>
                 <div>
-                  <p className="text-sm text-muted-foreground">حالة التوثيق</p>
+                  <p className="text-sm text-[var(--admin-text-muted)]">حالة التوثيق</p>
                   <Badge
                     variant={
                       facilityDetails.facility.legalVerificationStatus === "verified"
@@ -438,7 +438,7 @@ export default function Facilities() {
               {/* Description */}
               {facilityDetails.facility.description && (
                 <div>
-                  <p className="text-sm text-muted-foreground mb-2">الوصف</p>
+                  <p className="text-sm text-[var(--admin-text-muted)] mb-2">الوصف</p>
                   <p className="text-sm">{facilityDetails.facility.description}</p>
                 </div>
               )}
@@ -447,19 +447,19 @@ export default function Facilities() {
               <div className="grid grid-cols-2 gap-4">
                 {facilityDetails.facility.phone && (
                   <div>
-                    <p className="text-sm text-muted-foreground">الهاتف</p>
+                    <p className="text-sm text-[var(--admin-text-muted)]">الهاتف</p>
                     <p className="font-semibold" dir="ltr">{facilityDetails.facility.phone}</p>
                   </div>
                 )}
                 {facilityDetails.facility.email && (
                   <div>
-                    <p className="text-sm text-muted-foreground">البريد الإلكتروني</p>
+                    <p className="text-sm text-[var(--admin-text-muted)]">البريد الإلكتروني</p>
                     <p className="font-semibold">{facilityDetails.facility.email}</p>
                   </div>
                 )}
                 {facilityDetails.facility.website && (
                   <div>
-                    <p className="text-sm text-muted-foreground">الموقع الإلكتروني</p>
+                    <p className="text-sm text-[var(--admin-text-muted)]">الموقع الإلكتروني</p>
                     <a
                       href={facilityDetails.facility.website}
                       target="_blank"
@@ -472,7 +472,7 @@ export default function Facilities() {
                 )}
                 {facilityDetails.facility.address && (
                   <div>
-                    <p className="text-sm text-muted-foreground">العنوان</p>
+                    <p className="text-sm text-[var(--admin-text-muted)]">العنوان</p>
                     <p className="font-semibold">{facilityDetails.facility.address}</p>
                   </div>
                 )}

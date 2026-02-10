@@ -171,8 +171,8 @@ export default function AdminServices() {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
         <div className="text-center">
-          <Clock className="w-12 h-12 animate-spin mx-auto mb-4 text-primary" />
-          <p className="text-muted-foreground">جارٍ تحميل الخدمات...</p>
+          <Clock className="w-12 h-12 animate-spin mx-auto mb-4 text-[var(--admin-primary)]" />
+          <p className="text-[var(--admin-text-muted)]">جارٍ تحميل الخدمات...</p>
         </div>
       </div>
     );
@@ -183,7 +183,7 @@ export default function AdminServices() {
       {/* Header */}
       <div>
         <h1 className="text-3xl font-bold">إدارة الخدمات</h1>
-        <p className="text-muted-foreground mt-2">
+        <p className="text-[var(--admin-text-muted)] mt-2">
           عرض وإدارة جميع الخدمات في المنصة
         </p>
       </div>
@@ -194,40 +194,40 @@ export default function AdminServices() {
           <div className="bg-card rounded-lg border p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-muted-foreground">إجمالي الخدمات</p>
+                <p className="text-sm text-[var(--admin-text-muted)]">إجمالي الخدمات</p>
                 <p className="text-2xl font-bold mt-1">{toArabicNumber(stats.total)}</p>
               </div>
-              <Package className="w-10 h-10 text-primary opacity-20" />
+              <Package className="w-10 h-10 text-[var(--admin-primary)] opacity-20" />
             </div>
           </div>
 
           <div className="bg-card rounded-lg border p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-muted-foreground">خدمات متاحة</p>
-                <p className="text-2xl font-bold mt-1 text-[var(--color-primary)]">{toArabicNumber(stats.available)}</p>
+                <p className="text-sm text-[var(--admin-text-muted)]">خدمات متاحة</p>
+                <p className="text-2xl font-bold mt-1 text-[var(--admin-primary)]">{toArabicNumber(stats.available)}</p>
               </div>
-              <CheckCircle className="w-10 h-10 text-[var(--color-primary)] opacity-20" />
+              <CheckCircle className="w-10 h-10 text-[var(--admin-primary)] opacity-20" />
             </div>
           </div>
 
           <div className="bg-card rounded-lg border p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-muted-foreground">خدمات مثبتة</p>
-                <p className="text-2xl font-bold mt-1 text-[var(--color-primary)]">{toArabicNumber(stats.pinned)}</p>
+                <p className="text-sm text-[var(--admin-text-muted)]">خدمات مثبتة</p>
+                <p className="text-2xl font-bold mt-1 text-[var(--admin-primary)]">{toArabicNumber(stats.pinned)}</p>
               </div>
-              <Pin className="w-10 h-10 text-[var(--color-primary)] opacity-20" />
+              <Pin className="w-10 h-10 text-[var(--admin-primary)] opacity-20" />
             </div>
           </div>
 
           <div className="bg-card rounded-lg border p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-muted-foreground">خدمات محجورة</p>
-                <p className="text-2xl font-bold mt-1 text-[var(--color-primary)]">{toArabicNumber(stats.quarantined)}</p>
+                <p className="text-sm text-[var(--admin-text-muted)]">خدمات محجورة</p>
+                <p className="text-2xl font-bold mt-1 text-[var(--admin-primary)]">{toArabicNumber(stats.quarantined)}</p>
               </div>
-              <Ban className="w-10 h-10 text-[var(--color-primary)] opacity-20" />
+              <Ban className="w-10 h-10 text-[var(--admin-primary)] opacity-20" />
             </div>
           </div>
         </div>
@@ -238,7 +238,7 @@ export default function AdminServices() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
           <div className="md:col-span-2">
             <div className="relative">
-              <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+              <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--admin-text-muted)]" />
               <Input
                 placeholder="بحث بالعنوان أو اسم المورد..."
                 value={searchQuery}
@@ -277,7 +277,7 @@ export default function AdminServices() {
         </div>
 
         <div className="flex items-center justify-between mt-4 pt-4 border-t">
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm text-[var(--admin-text-muted)]">
             عرض {toArabicNumber(filteredServices?.length || 0)} من {toArabicNumber(services?.length || 0)} خدمة
           </p>
           <Button onClick={handleExport} variant="outline" size="sm">
@@ -316,25 +316,25 @@ export default function AdminServices() {
                   </div>
 
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
-                    <div className="flex items-center gap-2 text-muted-foreground">
+                    <div className="flex items-center gap-2 text-[var(--admin-text-muted)]">
                       <Users className="w-4 h-4" />
                       <span>{service.supplierName}</span>
                     </div>
-                    <div className="flex items-center gap-2 text-muted-foreground">
+                    <div className="flex items-center gap-2 text-[var(--admin-text-muted)]">
                       <MapPin className="w-4 h-4" />
                       <span>{service.city}</span>
                     </div>
-                    <div className="flex items-center gap-2 text-muted-foreground">
+                    <div className="flex items-center gap-2 text-[var(--admin-text-muted)]">
                       <DollarSign className="w-4 h-4" />
                       <span>{toArabicNumber(service.pricePerDay)} ر.س/يوم</span>
                     </div>
-                    <div className="flex items-center gap-2 text-muted-foreground">
-                      <Star className="w-4 h-4 fill-yellow-400 text-[var(--color-primary)]" />
+                    <div className="flex items-center gap-2 text-[var(--admin-text-muted)]">
+                      <Star className="w-4 h-4 fill-yellow-400 text-[var(--admin-primary)]" />
                       <span>{toArabicNumber(service.rating)} ({toArabicNumber(service.totalReviews)})</span>
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-4 mt-2 text-sm text-muted-foreground">
+                  <div className="flex items-center gap-4 mt-2 text-sm text-[var(--admin-text-muted)]">
                     <span>الحجوزات: {toArabicNumber(service.totalBookings)}</span>
                     <span>•</span>
                     <span>ID: {toArabicNumber(service.id)}</span>

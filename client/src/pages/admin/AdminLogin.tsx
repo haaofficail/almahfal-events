@@ -99,11 +99,11 @@ export default function AdminLogin() {
         <Card className="w-full max-w-md shadow-2xl">
           <CardHeader className="text-center space-y-4">
             <div className="flex justify-center">
-              <div className="w-20 h-20 bg-[var(--color-primary)] rounded-full flex items-center justify-center">
-                <Shield className="w-10 h-10 text-[var(--color-primary)]" />
+              <div className="w-20 h-20 bg-[var(--admin-primary)] rounded-full flex items-center justify-center">
+                <Shield className="w-10 h-10 text-[var(--admin-primary)]" />
               </div>
             </div>
-            <CardTitle className="text-2xl font-bold text-[var(--color-primary)]">وصول غير مصرح</CardTitle>
+            <CardTitle className="text-2xl font-bold text-[var(--admin-primary)]">وصول غير مصرح</CardTitle>
             <CardDescription>حسابك ليس لديه صلاحيات الأدمن</CardDescription>
           </CardHeader>
           <CardContent>
@@ -140,9 +140,9 @@ export default function AdminLogin() {
           {step === "phone" ? (
             <form onSubmit={handleSendOTP} className="space-y-4">
               <div className="space-y-2">
-                <label className="text-sm font-medium text-gray-700">رقم الجوال</label>
+                <label className="text-sm font-medium text-[var(--admin-text-secondary)]">رقم الجوال</label>
                 <div className="relative">
-                  <Phone className="absolute right-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
+                  <Phone className="absolute right-3 top-1/2 -translate-y-1/2 h-5 w-5 text-[var(--admin-text-muted)]" />
                   <Input
                     type="tel"
                     placeholder="05xxxxxxxx"
@@ -170,13 +170,13 @@ export default function AdminLogin() {
             </form>
           ) : (
             <form onSubmit={handleVerifyOTP} className="space-y-4">
-              <div className="text-center text-sm text-gray-600 mb-2">
+              <div className="text-center text-sm text-[var(--admin-text-secondary)] mb-2">
                 تم إرسال رمز التحقق إلى <span className="font-bold" dir="ltr">{phone}</span>
               </div>
               <div className="space-y-2">
-                <label className="text-sm font-medium text-gray-700">رمز التحقق</label>
+                <label className="text-sm font-medium text-[var(--admin-text-secondary)]">رمز التحقق</label>
                 <div className="relative">
-                  <KeyRound className="absolute right-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
+                  <KeyRound className="absolute right-3 top-1/2 -translate-y-1/2 h-5 w-5 text-[var(--admin-text-muted)]" />
                   <Input
                     ref={otpRef}
                     type="text"
@@ -207,15 +207,15 @@ export default function AdminLogin() {
                 type="button"
                 variant="ghost"
                 onClick={() => { setStep("phone"); setOtp(""); }}
-                className="w-full text-gray-500"
+                className="w-full text-[var(--admin-text-muted)]"
               >
                 تغيير الرقم
               </Button>
             </form>
           )}
 
-          <div className="text-center text-sm text-gray-500 pt-4 border-t">
-            <a href="/" className="text-gray-600 hover:underline flex items-center justify-center gap-2">
+          <div className="text-center text-sm text-[var(--admin-text-muted)] pt-4 border-t">
+            <a href="/" className="text-[var(--admin-text-secondary)] hover:underline flex items-center justify-center gap-2">
               <ArrowLeft className="w-4 h-4" />
               العودة للصفحة الرئيسية
             </a>

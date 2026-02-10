@@ -37,7 +37,7 @@ interface ThemeSetting {
 const PORTAL_META: Record<Portal, { name: string; nameEn: string; icon: any; desc: string; color: string }> = {
   mahfal: { name: "محفل", nameEn: "Mahfal", icon: CalendarDays, desc: "بوابة العملاء والمناسبات", color: "var(--mahfal-primary)" },
   souq: { name: "السوق", nameEn: "Souq", icon: Store, desc: "بوابة التصفح والحجز", color: "var(--souq-primary)" },
-  nasaq: { name: "نسق", nameEn: "Nasaq", icon: Shield, desc: "بوابة الموردين", color: "var(--color-primary)" },
+  nasaq: { name: "نسق", nameEn: "Nasaq", icon: Shield, desc: "بوابة الموردين", color: "var(--admin-primary)" },
 };
 
 const CATEGORY_META: Record<string, { name: string; icon: any; desc: string }> = {
@@ -232,7 +232,7 @@ function CategorySection({ category, settings, changes, onChangeValue, onResetCa
             </div>
             <div>
               <CardTitle className="text-sm">{meta.name}</CardTitle>
-              <p className="text-[10px] text-muted-foreground">{meta.desc}</p>
+              <p className="text-[10px] text-[var(--admin-text-muted)]">{meta.desc}</p>
             </div>
           </div>
           <div className="flex items-center gap-1">
@@ -240,7 +240,7 @@ function CategorySection({ category, settings, changes, onChangeValue, onResetCa
             <Button variant="ghost" size="sm" className="h-6 w-6 p-0" onClick={(e) => { e.stopPropagation(); onResetCategory(); }}>
               <RotateCcw className="w-3 h-3" />
             </Button>
-            {expanded ? <ChevronUp className="w-4 h-4 text-muted-foreground" /> : <ChevronDown className="w-4 h-4 text-muted-foreground" />}
+            {expanded ? <ChevronUp className="w-4 h-4 text-[var(--admin-text-muted)]" /> : <ChevronDown className="w-4 h-4 text-[var(--admin-text-muted)]" />}
           </div>
         </div>
       </CardHeader>
@@ -330,7 +330,7 @@ function PortalPanel({ portal }: { portal: Portal }) {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center py-16">
-        <Loader2 className="w-6 h-6 animate-spin text-muted-foreground" />
+        <Loader2 className="w-6 h-6 animate-spin text-[var(--admin-text-muted)]" />
       </div>
     );
   }
@@ -347,7 +347,7 @@ function PortalPanel({ portal }: { portal: Portal }) {
           </div>
           <div>
             <h3 className="text-base font-bold">{meta.name}</h3>
-            <p className="text-xs text-muted-foreground">{meta.desc}</p>
+            <p className="text-xs text-[var(--admin-text-muted)]">{meta.desc}</p>
           </div>
         </div>
         <div className="flex items-center gap-2">
@@ -381,7 +381,7 @@ function PortalPanel({ portal }: { portal: Portal }) {
       {/* Floating save bar */}
       {changeCount > 0 && (
         <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 bg-card border border-border rounded-xl shadow-lg px-4 py-2.5 flex items-center gap-3">
-          <span className="text-xs text-muted-foreground">{changeCount} تغيير غير محفوظ</span>
+          <span className="text-xs text-[var(--admin-text-muted)]">{changeCount} تغيير غير محفوظ</span>
           <Button variant="outline" size="sm" className="text-xs h-7" onClick={() => setChanges({})}>
             <X className="w-3 h-3 ml-1" />
             تجاهل
@@ -406,12 +406,12 @@ export default function AdminThemeSettings() {
       <div className="border-b border-border bg-card/80 backdrop-blur-sm sticky top-0 z-40">
         <div className="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <Link href="/admin" className="text-muted-foreground hover:text-foreground transition-colors">
+            <Link href="/admin" className="text-[var(--admin-text-muted)] hover:text-foreground transition-colors">
               <Settings2 className="w-5 h-5" />
             </Link>
             <div>
               <h1 className="text-base font-bold">إدارة الثيم</h1>
-              <p className="text-[10px] text-muted-foreground">تحكم شامل في مظهر الأنظمة الثلاثة</p>
+              <p className="text-[10px] text-[var(--admin-text-muted)]">تحكم شامل في مظهر الأنظمة الثلاثة</p>
             </div>
           </div>
           <div className="flex items-center gap-2">

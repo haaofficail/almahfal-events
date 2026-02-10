@@ -122,10 +122,10 @@ export default function AdminDiagnostics() {
 
   const getSeverityIcon = (severity: Severity) => {
     switch (severity) {
-      case "critical": return <XCircle className="h-5 w-5 text-[var(--color-primary)]" />;
-      case "high": return <AlertTriangle className="h-5 w-5 text-[var(--color-primary)]" />;
-      case "medium": return <AlertTriangle className="h-5 w-5 text-[var(--color-primary)]" />;
-      case "low": return <CheckCircle2 className="h-5 w-5 text-[var(--color-primary)]" />;
+      case "critical": return <XCircle className="h-5 w-5 text-[var(--admin-primary)]" />;
+      case "high": return <AlertTriangle className="h-5 w-5 text-[var(--admin-primary)]" />;
+      case "medium": return <AlertTriangle className="h-5 w-5 text-[var(--admin-primary)]" />;
+      case "low": return <CheckCircle2 className="h-5 w-5 text-[var(--admin-primary)]" />;
     }
   };
 
@@ -238,7 +238,7 @@ ${issue.actionSteps.map((step, i) => `${i + 1}. ${step}`).join('\n')}
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-3xl font-bold">Diagnostics Center</h1>
-          <p className="text-muted-foreground mt-1">
+          <p className="text-[var(--admin-text-muted)] mt-1">
             مركز التشخيص الذاتي - Self-Audit System
           </p>
         </div>
@@ -266,7 +266,7 @@ ${issue.actionSteps.map((step, i) => `${i + 1}. ${step}`).join('\n')}
       <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">
+            <CardTitle className="text-sm font-medium text-[var(--admin-text-muted)]">
               Total Issues
             </CardTitle>
           </CardHeader>
@@ -276,42 +276,42 @@ ${issue.actionSteps.map((step, i) => `${i + 1}. ${step}`).join('\n')}
         </Card>
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">
+            <CardTitle className="text-sm font-medium text-[var(--admin-text-muted)]">
               Critical
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-bold text-[var(--color-primary)]">{stats.critical}</div>
+            <div className="text-3xl font-bold text-[var(--admin-primary)]">{stats.critical}</div>
           </CardContent>
         </Card>
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">
+            <CardTitle className="text-sm font-medium text-[var(--admin-text-muted)]">
               High
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-bold text-[var(--color-primary)]">{stats.high}</div>
+            <div className="text-3xl font-bold text-[var(--admin-primary)]">{stats.high}</div>
           </CardContent>
         </Card>
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">
+            <CardTitle className="text-sm font-medium text-[var(--admin-text-muted)]">
               Medium
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-bold text-[var(--color-primary)]">{stats.medium}</div>
+            <div className="text-3xl font-bold text-[var(--admin-primary)]">{stats.medium}</div>
           </CardContent>
         </Card>
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">
+            <CardTitle className="text-sm font-medium text-[var(--admin-text-muted)]">
               Low
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-bold text-[var(--color-primary)]">{stats.low}</div>
+            <div className="text-3xl font-bold text-[var(--admin-primary)]">{stats.low}</div>
           </CardContent>
         </Card>
       </div>
@@ -368,7 +368,7 @@ ${issue.actionSteps.map((step, i) => `${i + 1}. ${step}`).join('\n')}
                 )}
                 <div>
                   <p className="text-sm font-medium mb-2">Action Steps:</p>
-                  <ol className="list-decimal list-inside space-y-1 text-sm text-muted-foreground">
+                  <ol className="list-decimal list-inside space-y-1 text-sm text-[var(--admin-text-muted)]">
                     {issue.actionSteps.map((step, i) => (
                       <li key={i}>{step}</li>
                     ))}
@@ -384,9 +384,9 @@ ${issue.actionSteps.map((step, i) => `${i + 1}. ${step}`).join('\n')}
             {issues.length === 0 ? (
               <Card>
                 <CardContent className="py-8 text-center">
-                  <CheckCircle2 className="h-12 w-12 text-[var(--color-primary)] mx-auto mb-2" />
+                  <CheckCircle2 className="h-12 w-12 text-[var(--admin-primary)] mx-auto mb-2" />
                   <p className="text-lg font-medium">No issues found in this category</p>
-                  <p className="text-sm text-muted-foreground mt-1">
+                  <p className="text-sm text-[var(--admin-text-muted)] mt-1">
                     All {getCategoryLabel(category as DiagnosticIssue["category"])} checks passed
                   </p>
                 </CardContent>
@@ -429,7 +429,7 @@ ${issue.actionSteps.map((step, i) => `${i + 1}. ${step}`).join('\n')}
                     )}
                     <div>
                       <p className="text-sm font-medium mb-2">Action Steps:</p>
-                      <ol className="list-decimal list-inside space-y-1 text-sm text-muted-foreground">
+                      <ol className="list-decimal list-inside space-y-1 text-sm text-[var(--admin-text-muted)]">
                         {issue.actionSteps.map((step, i) => (
                           <li key={i}>{step}</li>
                         ))}

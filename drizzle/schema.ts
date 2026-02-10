@@ -6422,3 +6422,285 @@ export const supportTickets = mysqlTable("support_tickets", {
 });
 export type SupportTicket = typeof supportTickets.$inferSelect;
 export type InsertSupportTicket = typeof supportTickets.$inferInsert;
+
+
+// ============================================================
+// 📱 نظام واتساب المؤسسي (WhatsApp Business Integration)
+// ============================================================
+
+/**
+ * whatsapp_accounts — حسابات واتساب المربوطة
+ * كل حساب يمثل رقم واتساب مربوط بمقدم خدمة (API provider)
+ */
+export const whatsappAccounts = mysqlTable("whatsapp_accounts", {
+  id: int("id").autoincrement().primaryKey(),
+  
+  // المالك (يمكن أن يكون أدمن أو مورد)
+  userId: int("user_id").notNull(),
+  facilityId: int("facility_id"), // ربط بالمنشأة (اختياري)
+  
+  // معلومات الحساب
+  accountName: varchar("account_name", { length: 200 }).notNull(), // اسم الحساب (مثل: خدمة حجوزات محفل)
+  phoneNumber: varchar("phone_number", { length: 20 }).notNull(), // رقم الواتساب
+  countryCode: varchar("country_code", { length: 5 }).default("+966"),
+  
+  // مقدم الخدمة (API Provider)
+  provider: mysqlEnum("provider", ["whatsapp_cloud", "360dialog", "twilio", "wati", "ultramsg", "green_api", "custom"]).default("whatsapp_cloud").notNull(),
+  
+  // بيانات الربط (مشفرة)
+  apiKey: text("api_key"), // مفتاح API
+  apiSecret: text("api_secret"), // سر API
+  accessToken: text("access_token"), // توكن الوصول
+  webhookSecret: text("webhook_secret"), // سر webhook
+  businessAccountId: varchar("business_account_id", { length: 100 }), // WhatsApp Business Account ID
+  phoneNumberId: varchar("phone_number_id", { length: 100 }), // Phone Number ID (Cloud API)
+  instanceId: varchar("instance_id", { length: 100 }), // Instance ID (لبعض المزودين)
+  apiBaseUrl: text("api_base_url"), // رابط API المخصص
+  
+  // الحالة
+  status: mysqlEnum("status", ["active", "inactive", "pending", "error", "suspended"]).default("pending").notNull(),
+  statusMessage: text("status_message"), // رسالة الحالة (مثل: خطأ في الاتصال)
+  lastSyncAt: timestamp("last_sync_at"), // آخر مزامنة
+  lastMessageAt: timestamp("last_message_at"), // آخر رسالة مرسلة
+  
+  // الإعدادات
+  isDefault: boolean("is_default").default(false), // الحساب الافتراضي
+  dailyLimit: int("daily_limit").default(1000), // حد الرسائل اليومي
+  messagesSentToday: int("messages_sent_today").default(0),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+export type WhatsappAccount = typeof whatsappAccounts.$inferSelect;
+export type InsertWhatsappAccount = typeof whatsappAccounts.$inferInsert;
+
+/**
+ * whatsapp_templates — قوالب رسائل واتساب
+ * قوالب مع متغيرات ديناميكية (placeholders) قابلة للتخصيص
+ */
+export const whatsappTemplates = mysqlTable("whatsapp_templates", {
+  id: int("id").autoincrement().primaryKey(),
+  
+  // المالك
+  userId: int("user_id").notNull(), // منشئ القالب
+  facilityId: int("facility_id"), // ربط بالمنشأة (اختياري)
+  
+  // معلومات القالب
+  name: varchar("name", { length: 200 }).notNull(), // اسم القالب (مثل: تأكيد حجز)
+  slug: varchar("slug", { length: 100 }).notNull(), // معرف فريد (مثل: booking_confirmation)
+  category: mysqlEnum("category", [
+    "booking_created", "booking_confirmed", "booking_cancelled", "booking_completed",
+    "booking_reminder", "payment_received", "payment_reminder",
+    "welcome", "promotion", "custom", "follow_up", "review_request"
+  ]).default("custom").notNull(),
+  
+  // محتوى القالب
+  bodyTemplate: text("body_template").notNull(), // نص الرسالة مع {{متغيرات}}
+  headerTemplate: text("header_template"), // عنوان اختياري
+  footerTemplate: text("footer_template"), // تذييل اختياري
+  
+  // المتغيرات المتاحة (JSON)
+  availableVariables: json("available_variables"), // [{key: "customer_name", label: "اسم العميل", type: "text"}]
+  
+  // إعدادات
+  isActive: boolean("is_active").default(true).notNull(),
+  isSystem: boolean("is_system").default(false).notNull(), // قالب نظام (لا يمكن حذفه)
+  language: varchar("language", { length: 10 }).default("ar"),
+  
+  // معاينة
+  previewText: text("preview_text"), // نص المعاينة مع بيانات وهمية
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+export type WhatsappTemplate = typeof whatsappTemplates.$inferSelect;
+export type InsertWhatsappTemplate = typeof whatsappTemplates.$inferInsert;
+
+/**
+ * whatsapp_notification_settings — إعدادات الإشعارات التلقائية
+ * تحكم في أي أحداث ترسل رسائل واتساب تلقائياً
+ */
+export const whatsappNotificationSettings = mysqlTable("whatsapp_notification_settings", {
+  id: int("id").autoincrement().primaryKey(),
+  
+  // المالك
+  userId: int("user_id").notNull(),
+  facilityId: int("facility_id"), // ربط بالمنشأة (اختياري - إذا null فهو إعداد عام)
+  accountId: int("account_id"), // حساب الواتساب المستخدم
+  
+  // نوع الحدث
+  eventType: mysqlEnum("event_type", [
+    // إشعارات العملاء
+    "client_booking_created", "client_booking_confirmed", "client_booking_cancelled",
+    "client_booking_completed", "client_booking_reminder", "client_cancellation_rejected",
+    "client_multi_booking_confirmed",
+    // إشعارات مقدمي الخدمة
+    "provider_booking_created", "provider_booking_confirmed", "provider_booking_completed",
+    "provider_booking_cancelled", "provider_booking_reminder",
+    // إشعارات مدير النظام
+    "admin_booking_created", "admin_booking_confirmed", "admin_booking_completed",
+    "admin_booking_cancelled", "admin_cancellation_request"
+  ]).notNull(),
+  
+  // الإعدادات
+  isEnabled: boolean("is_enabled").default(false).notNull(),
+  templateId: int("template_id"), // القالب المستخدم
+  
+  // إعدادات التذكير
+  reminderHours: int("reminder_hours").default(24), // قبل كم ساعة يرسل التذكير
+  
+  // المستهدف
+  targetRole: mysqlEnum("target_role", ["client", "provider", "admin"]).notNull(),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+export type WhatsappNotificationSetting = typeof whatsappNotificationSettings.$inferSelect;
+export type InsertWhatsappNotificationSetting = typeof whatsappNotificationSettings.$inferInsert;
+
+/**
+ * whatsapp_campaigns — حملات واتساب
+ * إرسال رسائل جماعية مجدولة
+ */
+export const whatsappCampaigns = mysqlTable("whatsapp_campaigns", {
+  id: int("id").autoincrement().primaryKey(),
+  
+  // المالك
+  userId: int("user_id").notNull(),
+  facilityId: int("facility_id"),
+  accountId: int("account_id"), // حساب الواتساب المستخدم
+  
+  // معلومات الحملة
+  name: varchar("name", { length: 200 }).notNull(),
+  templateId: int("template_id"), // القالب المستخدم
+  messageBody: text("message_body").notNull(), // نص الرسالة النهائي
+  
+  // الفئة المستهدفة
+  targetAudience: mysqlEnum("target_audience", ["all", "customers", "vendors", "custom", "group"]).default("all").notNull(),
+  targetGroupId: int("target_group_id"), // مجموعة مخصصة
+  targetFilters: json("target_filters"), // فلاتر إضافية {city, category, lastBooking, etc}
+  
+  // الجدولة
+  scheduledAt: timestamp("scheduled_at"), // موعد الإرسال (null = فوري)
+  
+  // المرفقات
+  attachmentUrl: text("attachment_url"), // رابط المرفق (صورة/فيديو/PDF)
+  attachmentType: mysqlEnum("attachment_type", ["image", "video", "document", "audio"]),
+  
+  // الحالة والإحصائيات
+  status: mysqlEnum("status", ["draft", "scheduled", "sending", "sent", "failed", "cancelled"]).default("draft").notNull(),
+  totalRecipients: int("total_recipients").default(0),
+  sentCount: int("sent_count").default(0),
+  deliveredCount: int("delivered_count").default(0),
+  readCount: int("read_count").default(0),
+  failedCount: int("failed_count").default(0),
+  
+  sentAt: timestamp("sent_at"),
+  completedAt: timestamp("completed_at"),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+export type WhatsappCampaign = typeof whatsappCampaigns.$inferSelect;
+export type InsertWhatsappCampaign = typeof whatsappCampaigns.$inferInsert;
+
+/**
+ * whatsapp_messages — سجل رسائل واتساب
+ * تتبع كل رسالة مرسلة مع حالتها
+ */
+export const whatsappMessages = mysqlTable("whatsapp_messages", {
+  id: int("id").autoincrement().primaryKey(),
+  
+  // الربط
+  accountId: int("account_id").notNull(), // حساب الواتساب المرسل
+  campaignId: int("campaign_id"), // الحملة (اختياري)
+  templateId: int("template_id"), // القالب المستخدم (اختياري)
+  bookingId: int("booking_id"), // الحجز المرتبط (اختياري)
+  
+  // المرسل والمستقبل
+  senderUserId: int("sender_user_id"), // المرسل (user)
+  recipientPhone: varchar("recipient_phone", { length: 20 }).notNull(),
+  recipientName: varchar("recipient_name", { length: 200 }),
+  recipientUserId: int("recipient_user_id"), // المستقبل (user - اختياري)
+  
+  // المحتوى
+  messageType: mysqlEnum("message_type", ["text", "template", "image", "video", "document", "audio", "location"]).default("text").notNull(),
+  messageBody: text("message_body").notNull(),
+  mediaUrl: text("media_url"), // رابط الوسائط
+  
+  // الحالة
+  status: mysqlEnum("status", ["queued", "sent", "delivered", "read", "failed", "rejected"]).default("queued").notNull(),
+  externalMessageId: varchar("external_message_id", { length: 200 }), // معرف الرسالة من المزود
+  errorMessage: text("error_message"), // رسالة الخطأ
+  errorCode: varchar("error_code", { length: 50 }),
+  
+  // التوقيت
+  sentAt: timestamp("sent_at"),
+  deliveredAt: timestamp("delivered_at"),
+  readAt: timestamp("read_at"),
+  
+  // السياق
+  context: mysqlEnum("context", ["manual", "auto_notification", "campaign", "reminder", "system"]).default("manual").notNull(),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+export type WhatsappMessage = typeof whatsappMessages.$inferSelect;
+export type InsertWhatsappMessage = typeof whatsappMessages.$inferInsert;
+
+/**
+ * whatsapp_contact_groups — مجموعات جهات الاتصال
+ * لتنظيم جهات الاتصال في فئات مستهدفة
+ */
+export const whatsappContactGroups = mysqlTable("whatsapp_contact_groups", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("user_id").notNull(),
+  facilityId: int("facility_id"),
+  
+  name: varchar("name", { length: 200 }).notNull(),
+  description: text("description"),
+  color: varchar("color", { length: 20 }).default("#6B7280"),
+  
+  // عدد جهات الاتصال (cached)
+  contactCount: int("contact_count").default(0),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+export type WhatsappContactGroup = typeof whatsappContactGroups.$inferSelect;
+export type InsertWhatsappContactGroup = typeof whatsappContactGroups.$inferInsert;
+
+/**
+ * whatsapp_contacts — جهات اتصال واتساب
+ */
+export const whatsappContacts = mysqlTable("whatsapp_contacts", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("user_id").notNull(), // المالك
+  facilityId: int("facility_id"),
+  groupId: int("group_id"), // المجموعة
+  
+  // معلومات جهة الاتصال
+  firstName: varchar("first_name", { length: 100 }),
+  lastName: varchar("last_name", { length: 100 }),
+  phone: varchar("phone", { length: 20 }).notNull(),
+  whatsappName: varchar("whatsapp_name", { length: 200 }), // الاسم في واتساب
+  
+  // ربط بالنظام
+  linkedUserId: int("linked_user_id"), // ربط بمستخدم في النظام
+  
+  // الحالة
+  isOptedIn: boolean("is_opted_in").default(true).notNull(), // موافق على الاستقبال
+  isBlocked: boolean("is_blocked").default(false).notNull(),
+  
+  // إحصائيات
+  totalMessagesSent: int("total_messages_sent").default(0),
+  lastMessageAt: timestamp("last_message_at"),
+  
+  // بيانات إضافية
+  tags: json("tags"), // ["vip", "new_customer"]
+  notes: text("notes"),
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+export type WhatsappContact = typeof whatsappContacts.$inferSelect;
+export type InsertWhatsappContact = typeof whatsappContacts.$inferInsert;

@@ -2429,4 +2429,97 @@
 - [x] إعادة بناء DashboardLayout بتصميم مؤسسي راقي
 - [x] إنشاء نظام تصميم مركزي وتحديث صفحات الأدمن
 - [x] اختبار شامل وفحص البناء (Build ناجح + TypeScript نظيف)
+- [x] حفظ checkpoint نهائي (f0d19a0d)
+
+## 🔧 إصلاح تطبيق الثيم المركزي على جميع صفحات الأدمن الداخلية (2026-02-10)
+- [ ] تحليل جميع صفحات الأدمن وتحديد الألوان الثابتة المخالفة
+- [ ] إصلاح صفحات الأدمن الرئيسية (Dashboard, Facilities, Services, Users)
+- [ ] إصلاح باقي صفحات الأدمن (Bookings, Categories, Settings, etc.)
+- [ ] اختبار شامل وفحص البناء
 - [ ] حفظ checkpoint نهائي
+
+## 📱 تكامل بوابة واتساب API مؤسسي كامل (2026-02-10)
+- [ ] تصميم قاعدة بيانات واتساب (إعدادات، قوالب، سجل رسائل)
+- [ ] بناء خدمة واتساب الخلفية (إرسال رسائل، قوالب، webhooks)
+- [ ] إجراءات tRPC للواتساب (إعدادات، ربط، قوالب، إرسال)
+- [ ] صفحة ربط واتساب في الأدمن (إعدادات API، اختبار الاتصال)
+- [ ] صفحة قوالب الرسائل (إنشاء، تعديل، حذف)
+- [ ] صفحة سجل الرسائل (تتبع، فلترة، إحصائيات)
+- [ ] ربط واتساب مع إشعارات الحجوزات والتأكيدات والتذكيرات
+- [ ] اختبار شامل وفحص البناء
+- [ ] حفظ checkpoint نهائي
+
+## 📱 نظام واتساب مؤسسي متكامل - بناء شامل (2026-02-10)
+### قاعدة البيانات:
+- [ ] جدول whatsapp_accounts (حسابات واتساب المربوطة + فروع)
+- [ ] جدول whatsapp_templates (قوالب الرسائل مع علامات ديناميكية)
+- [ ] جدول whatsapp_campaigns (حملات واتساب مجدولة)
+- [ ] جدول whatsapp_messages (سجل الرسائل المرسلة)
+- [ ] جدول whatsapp_notification_settings (إعدادات الإشعارات التلقائية لكل حدث)
+- [ ] جدول whatsapp_contacts (جهات الاتصال والفئات المستهدفة)
+### الخدمة الخلفية:
+- [ ] خدمة WhatsApp Service (إرسال رسائل، قوالب، حملات)
+- [ ] إجراءات tRPC للواتساب (CRUD كامل)
+- [ ] webhook endpoint لاستقبال الردود
+### صفحات الأدمن:
+- [ ] صفحة ربط حسابات واتساب (ربط/فروع/مزامنة/خروج)
+- [x] صفحة إعدادات الإشعارات التلقائية (عملاء/مقدمي خدمة/مدير) مع تخصيص لكل حدث
+- [x] صفحة قوالب الرسائل مع علامات ديناميكية ومعاينة واتساب
+- [x] صفحة حملات واتساب (فئات مستهدفة/جدولة/مرفقات)
+- [x] صفحة سجل الرسائل والمحادثات
+### بوابة نسق (المنشأة):
+- [ ] صفحة واتساب في المنشأة (ربط/إعدادات/إشعارات)
+### التكامل:
+- [ ] ربط واتساب مع نظام الحجوزات والإشعارات التلقائية
+
+
+## 📱 نظام واتساب مؤسسي متكامل (2026-02-10)
+### قاعدة البيانات والخدمة الخلفية
+- [x] إنشاء 7 جداول واتساب (accounts, templates, template_variables, campaigns, campaign_recipients, notification_settings, message_logs)
+- [x] إنشاء whatsapp-service.ts (خدمة واتساب الخلفية)
+- [x] إنشاء routers-whatsapp.ts (إجراءات tRPC كاملة)
+- [x] تسجيل عناصر واتساب في feature-registry
+
+### صفحات الأدمن
+- [x] AdminWhatsApp.tsx (لوحة تحكم واتساب الرئيسية)
+- [x] AdminWhatsAppAccounts.tsx (إدارة حسابات واتساب)
+- [x] AdminWhatsAppTemplates.tsx (قوالب الرسائل مع متغيرات ديناميكية)
+- [x] AdminWhatsAppCampaigns.tsx (حملات واتساب مع جدولة)
+- [x] AdminWhatsAppNotifications.tsx (إشعارات تلقائية للحجوزات)
+- [x] AdminWhatsAppLogs.tsx (سجل الرسائل)
+
+### بوابة نسق (المنشأة/المورد)
+- [ ] NasaqWhatsApp.tsx (صفحة واتساب في نسق - ربط QR + إعدادات)
+- [ ] NasaqWhatsAppNotifications.tsx (إشعارات تلقائية خاصة بالمنشأة)
+
+### الربط مع النظام
+- [ ] ربط واتساب مع إشعارات الحجوزات
+- [ ] ربط واتساب مع التذكيرات التلقائية
+- [x] تسجيل المسارات في App.tsx
+
+## 🐛 إصلاح مشكلة صفحة تسجيل دخول نسق (2026-02-10)
+- [ ] فحص صفحة /nasaq/auth/login وتحديد المشكلة
+- [ ] إصلاح المشكلة
+
+## ✅ اختبارات واتساب (2026-02-10)
+- [x] اختبارات Dashboard (admin access + unauthenticated rejection)
+- [x] اختبارات Accounts (list + create + validation)
+- [x] اختبارات Templates (list + create + schema validation)
+- [x] اختبارات Notification Settings (list + upsert + persistence)
+- [x] اختبارات Contact Groups (list + create)
+- [x] اختبارات Contacts (list + create + search + bulk create)
+- [x] اختبارات Campaigns (list + auth check)
+- [x] اختبارات Messages Log (list + stats)
+- [x] اختبارات Vendor Accounts (list with facilityId)
+- [x] AdminWhatsAppContacts.tsx (جهات الاتصال مع مجموعات وإضافة جماعية)
+- [x] جميع 26 اختبار ناجحة ✅
+
+## 🎨 إصلاح ثيم الأدمن في صفحات واتساب (2026-02-10)
+- [x] إصلاح ألوان hex المباشرة في AdminWhatsAppTemplates.tsx
+- [x] إصلاح ألوان hex المباشرة في AdminWhatsAppCampaigns.tsx
+- [x] إصلاح ألوان hex المباشرة في AdminWhatsAppContacts.tsx
+- [x] إصلاح ألوان hex المباشرة في AdminWhatsAppLog.tsx
+- [x] تطبيق ثيم الأدمن بشكل كامل على AdminWhatsAppNotifications.tsx (لا يحتوي hex)
+- [x] تطبيق admin-card classes بشكل موحد
+- [x] فحص البناء (pnpm build) بنجاح ✅
+- [x] تشغيل اختبارات واتساب بنجاح (26/26) ✅

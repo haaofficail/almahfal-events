@@ -26,6 +26,7 @@ import {
   Truck, Sparkles, CalendarDays, UserCheck, Banknote, CircleDollarSign,
   BookMarked, Inbox, AlertCircle, CheckCircle, BarChart, PieChart,
   Gauge, Cog, Database, FileSearch, Workflow, Target, Award,
+  Smartphone, Send, BookTemplate, Users2, QrCode, PhoneCall,
 } from "lucide-react";
 
 // ============================================================================
@@ -133,6 +134,14 @@ const adminFeatures: Feature[] = [
   { key: "admin.referrals", portal: "admin", owner: "admin", status: "stub", route: "/admin/referrals", label: "إحالات", icon: TrendingUp, group: "التسويق", groupOrder: 5, sortOrder: 2, showInNav: true, requiresAuth: true, requiresRole: "admin", expectedPageType: "list", permissions: ["referrals.manage"] },
 
   // ═══ النظام ═══
+  // ═══ واتساب المؤسسي ═══
+  { key: "admin.whatsapp", portal: "admin", owner: "admin", status: "ready", route: "/admin/whatsapp", label: "واتساب", icon: Smartphone, group: "واتساب", groupOrder: 5.5, sortOrder: 1, showInNav: true, requiresAuth: true, requiresRole: "admin", expectedPageType: "dashboard", permissions: ["whatsapp.manage"] },
+  { key: "admin.whatsapp.templates", portal: "admin", owner: "admin", status: "ready", route: "/admin/whatsapp/templates", label: "قوالب الرسائل", icon: BookTemplate, group: "واتساب", groupOrder: 5.5, sortOrder: 2, showInNav: true, requiresAuth: true, requiresRole: "admin", expectedPageType: "list", permissions: ["whatsapp.templates"], parentFeatureKey: "admin.whatsapp" },
+  { key: "admin.whatsapp.campaigns", portal: "admin", owner: "admin", status: "ready", route: "/admin/whatsapp/campaigns", label: "الحملات", icon: Send, group: "واتساب", groupOrder: 5.5, sortOrder: 3, showInNav: true, requiresAuth: true, requiresRole: "admin", expectedPageType: "list", permissions: ["whatsapp.campaigns"], parentFeatureKey: "admin.whatsapp" },
+  { key: "admin.whatsapp.contacts", portal: "admin", owner: "admin", status: "ready", route: "/admin/whatsapp/contacts", label: "جهات الاتصال", icon: Users2, group: "واتساب", groupOrder: 5.5, sortOrder: 4, showInNav: true, requiresAuth: true, requiresRole: "admin", expectedPageType: "list", permissions: ["whatsapp.contacts"], parentFeatureKey: "admin.whatsapp" },
+  { key: "admin.whatsapp.notifications_settings", portal: "admin", owner: "admin", status: "ready", route: "/admin/whatsapp/notification-settings", label: "إعدادات الإشعارات", icon: Bell, group: "واتساب", groupOrder: 5.5, sortOrder: 5, showInNav: true, requiresAuth: true, requiresRole: "admin", expectedPageType: "settings", permissions: ["whatsapp.notifications"], parentFeatureKey: "admin.whatsapp" },
+  { key: "admin.whatsapp.log", portal: "admin", owner: "admin", status: "ready", route: "/admin/whatsapp/log", label: "سجل الرسائل", icon: FileSearch, group: "واتساب", groupOrder: 5.5, sortOrder: 6, showInNav: true, requiresAuth: true, requiresRole: "admin", expectedPageType: "list", permissions: ["whatsapp.log"], parentFeatureKey: "admin.whatsapp" },
+
   { key: "admin.notifications", portal: "admin", owner: "admin", status: "draft", route: "/admin/notifications", label: "إشعارات", icon: Bell, group: "النظام", groupOrder: 6, sortOrder: 1, showInNav: true, requiresAuth: true, requiresRole: "admin", expectedPageType: "list", permissions: ["notifications.manage"] },
   { key: "admin.activity_log", portal: "admin", owner: "admin", status: "draft", route: "/admin/activity-log", label: "النشاط", icon: Activity, group: "النظام", groupOrder: 6, sortOrder: 2, showInNav: true, requiresAuth: true, requiresRole: "admin", expectedPageType: "list", permissions: ["activity.view"] },
   { key: "admin.theme", portal: "admin", owner: "admin", status: "ready", route: "/admin/theme", label: "إعدادات الثيم", icon: Palette, group: "النظام", groupOrder: 6, sortOrder: 3, showInNav: true, requiresAuth: true, requiresRole: "admin", expectedPageType: "settings", permissions: ["theme.manage"] },
@@ -198,6 +207,9 @@ const vendorFeatures: Feature[] = [
   { key: "vendor.messages", portal: "nasaq", owner: "vendor", status: "ready", route: "/vendor/messages", label: "الرسائل", icon: MessageSquare, group: "التواصل", groupOrder: 4, sortOrder: 1, showInNav: true, requiresAuth: true, requiresRole: "vendor", expectedPageType: "chat", permissions: ["messages.manage"] },
   { key: "vendor.reviews", portal: "nasaq", owner: "vendor", status: "draft", route: "/vendor/reviews", label: "تقييمات", icon: Star, group: "التواصل", groupOrder: 4, sortOrder: 2, showInNav: true, requiresAuth: true, requiresRole: "vendor", expectedPageType: "list", permissions: ["reviews.view"] },
   { key: "vendor.alerts", portal: "nasaq", owner: "vendor", status: "draft", route: "/vendor/alerts", label: "التنبيهات", icon: Bell, group: "التواصل", groupOrder: 4, sortOrder: 3, showInNav: true, requiresAuth: true, requiresRole: "vendor", expectedPageType: "list", permissions: ["alerts.view"] },
+  { key: "vendor.whatsapp", portal: "nasaq", owner: "vendor", status: "ready", route: "/vendor/whatsapp", label: "واتساب", icon: Smartphone, group: "التواصل", groupOrder: 4, sortOrder: 4, showInNav: true, requiresAuth: true, requiresRole: "vendor", expectedPageType: "dashboard", permissions: ["whatsapp.manage"] },
+  { key: "vendor.whatsapp.templates", portal: "nasaq", owner: "vendor", status: "ready", route: "/vendor/whatsapp/templates", label: "قوالب الرسائل", icon: BookTemplate, showInNav: false, requiresAuth: true, requiresRole: "vendor", parentFeatureKey: "vendor.whatsapp", expectedPageType: "list" },
+  { key: "vendor.whatsapp.campaign", portal: "nasaq", owner: "vendor", status: "ready", route: "/vendor/whatsapp/campaign", label: "حملة جديدة", icon: Send, showInNav: false, requiresAuth: true, requiresRole: "vendor", parentFeatureKey: "vendor.whatsapp", expectedPageType: "form" },
   { key: "nasaq.inquiries", portal: "nasaq", owner: "vendor", status: "ready", route: "/nasaq/inquiries", label: "الاستفسارات", icon: Inbox, showInNav: false, requiresAuth: true, requiresRole: "vendor", expectedPageType: "list" },
 
   // ═══ أدوات ═══
