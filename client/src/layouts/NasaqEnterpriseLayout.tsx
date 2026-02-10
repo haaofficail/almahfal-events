@@ -24,6 +24,7 @@ import {
 } from "@/components/ui/tooltip";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { trpc } from "@/lib/trpc";
+import { getBrandAssets } from "@/lib/brand-assets";
 import NotificationDropdown from "@/components/NotificationDropdown";
 import {
   getSortedNavigationGroups,
@@ -206,18 +207,33 @@ export default function NasaqEnterpriseLayout({ children }: NasaqEnterpriseLayou
     </nav>
   );
 
-  // ═══ Logo Component ═══
+  // ═══ Logo Component (مربوط بـ getBrandAssets) ═══
+  const nasaqBrand = getBrandAssets('nasaq');
   const renderLogo = (showText: boolean) => (
     <Link href="/nasaq/dashboard">
       <div className="flex items-center gap-3">
+        <img
+          src={nasaqBrand.logoUrl}
+          alt={nasaqBrand.brandName}
+          className="w-10 h-10 rounded-xl object-contain"
+          style={{ boxShadow: 'var(--nasaq-shadow-md)' }}
+          onError={(e) => {
+            // fallback: عرض الحرف البديل إذا فشل تحميل الشعار
+            const img = e.target as HTMLImageElement;
+            img.style.display = 'none';
+            const fallback = img.nextElementSibling as HTMLElement;
+            if (fallback) fallback.style.display = 'flex';
+          }}
+        />
         <div
-          className="w-10 h-10 rounded-xl flex items-center justify-center text-white text-base font-bold nasaq-gradient-animate"
+          className="w-10 h-10 rounded-xl items-center justify-center text-white text-base font-bold nasaq-gradient-animate"
           style={{
             background: 'var(--nasaq-gradient)',
             boxShadow: 'var(--nasaq-shadow-md)',
+            display: 'none',
           }}
         >
-          ن
+          {nasaqBrand.logoFallbackChar}
         </div>
         {showText && (
           <div className="flex flex-col">
@@ -225,7 +241,7 @@ export default function NasaqEnterpriseLayout({ children }: NasaqEnterpriseLayou
               className="text-lg font-bold tracking-tight text-[var(--nasaq-primary-dark)]"
               style={{ fontFamily: 'var(--nasaq-font-family-heading)', lineHeight: 1.2 }}
             >
-              نَسق
+              {nasaqBrand.brandName}
             </span>
             <span className="text-[9px] font-medium text-[var(--nasaq-muted-text)] tracking-[0.08em] uppercase">
               Enterprise

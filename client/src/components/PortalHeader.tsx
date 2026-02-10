@@ -21,6 +21,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { ShellType } from "./AutoAppShell";
 import { trpc } from "@/lib/trpc";
+import { getBrandAssets } from "@/lib/brand-assets";
 
 /* ═══ Portal Config ═══ */
 const PORTAL_CONFIG = {
@@ -69,6 +70,7 @@ interface PortalHeaderProps {
 
 export function PortalHeader({ portal }: PortalHeaderProps) {
   const config = PORTAL_CONFIG[portal];
+  const brand = getBrandAssets(portal);
   const { user, loading } = useAuth();
   const [location] = useLocation();
   const [scrolled, setScrolled] = useState(false);
@@ -103,13 +105,17 @@ export function PortalHeader({ portal }: PortalHeaderProps) {
         {/* Logo + Portal Name */}
         <Link href={config.navItems[0]?.href || "/"} className="flex items-center gap-2.5 shrink-0 group">
           <img 
-            src={config.logo} 
-            alt={config.name} 
-            className="h-10 md:h-12 w-auto object-contain transition-all duration-300 ease-out group-hover:scale-110 group-hover:brightness-110 cursor-pointer" 
+            src={brand.logoUrl} 
+            alt={brand.brandName} 
+            className="h-10 md:h-12 w-auto object-contain transition-all duration-300 ease-out group-hover:scale-110 group-hover:brightness-110 cursor-pointer"
+            onError={(e) => {
+              // إخفاء الصورة عند فشل التحميل — الحرف البديل يظهر
+              (e.target as HTMLImageElement).style.display = 'none';
+            }}
           />
           {portal !== "souq" && (
             <span className={`text-base font-bold ${config.accentClass} transition-all duration-300 group-hover:scale-105`}>
-              {config.name}
+              {brand.brandName}
             </span>
           )}
         </Link>

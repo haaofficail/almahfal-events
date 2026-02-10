@@ -98,6 +98,7 @@ import { serviceTypesRouter } from "./routers-service-types";
 import { servicePricingPackagesRouter } from "./routers-service-pricing-packages";
 import { serviceAvailabilityRouter } from "./routers-service-availability";
 import { cancellationPoliciesRouter } from "./routers-cancellation-policies";
+import { finalizeExportRouter } from "./routers-finalize-export";
 // import { financialRouter } from "./routers-financial"; // Temporarily disabled
 
 // Admin procedure - يتحقق من أن المستخدم مسؤول
@@ -1180,6 +1181,9 @@ export const appRouter = router({
 
   // نظام واتساب المؤسسي
   whatsapp: whatsappRouter,
+
+  // نظام إكمال الحجز + تصدير الخدمة (Add-on)
+  finalizeExport: finalizeExportRouter,
 });
 
 export type AppRouter = typeof appRouter;

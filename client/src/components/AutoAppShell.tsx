@@ -39,7 +39,7 @@ export function getShellType(path: string): ShellType {
   if (path.startsWith("/nasaq/auth/")) return "none";
   if (path.startsWith("/souq/auth/")) return "none";
 
-  // صفحات نسق بدون sidebar (wizard)
+  // صفحات نسق بدون sidebar (wizard فقط)
   if (path === "/nasaq/services/new" || path === "/vendor/add/service") return "none";
 
   // نسق Enterprise (sidebar layout) — تطبيق NasaqEnterpriseLayout

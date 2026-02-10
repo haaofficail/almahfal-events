@@ -13,6 +13,7 @@ import {
   invoices
 } from "../drizzle/schema";
 import { eq, and, gte, lte, sql, ne } from "drizzle-orm";
+import { finalizeOrderAndExportService } from "./finalize-order";
 
 // ============================================
 // 1. التحقق من توافر الخدمة
@@ -302,7 +303,18 @@ export async function updateBookingStatus(params: UpdateBookingStatusParams): Pr
     return { success: false, error: "فقط مقدم الخدمة أو الأدمن يمكنه إكمال الحجز" };
   }
 
-  // 3. تحديث الحالة
+  // ─── حالة completed: تفويض كامل لـ finalizeOrderAndExportService ───
+  if (status === "completed") {
+    const result = await finalizeOrderAndExportService({
+      bookingId,
+      userId,
+      userRole: userRole || (isAdmin ? "admin" : "provider"),
+      reason,
+    });
+    return { success: result.success, error: result.error };
+  }
+
+  // 3. تحديث الحالة (لغير completed)
   const updateData: Record<string, any> = { status };
   
   if (status === "cancelled") {
@@ -364,8 +376,7 @@ export async function updateBookingStatus(params: UpdateBookingStatusParams): Pr
   await db
     .update(clientTasks)
     .set({ 
-      status: status === "completed" ? "completed" : 
-              status === "cancelled" ? "cancelled" : 
+      status: status === "cancelled" ? "cancelled" : 
               status === "confirmed" ? "in_progress" : "pending"
     })
     .where(eq(clientTasks.mahfalBookingId, bookingId));

@@ -1,207 +1,173 @@
-import { useState } from "react";
-import { Link, useLocation } from "wouter";
-import { 
-  Home, Users, Plus, Calendar, MoreHorizontal, 
-  ArrowLeft, X, CalendarCheck, Video, RefreshCw,
-  Package, Gift, Layers, PlusCircle, Flower2
+/**
+ * ═══════════════════════════════════════════════════════════════════════════════
+ * VendorAddMenu — صفحة إضافة خدمة جديدة (تصميم مؤسسي فاخر)
+ * Enterprise-grade service creation menu with compact card grid
+ * ═══════════════════════════════════════════════════════════════════════════════
+ */
+import { Link } from "wouter";
+import {
+  CalendarCheck, Video, RefreshCw, Package, Gift,
+  Layers, Flower2, PlusCircle, ArrowRight, Sparkles,
 } from "lucide-react";
 
-// مكون التنقل السفلي
-// أنواع العناصر التي يمكن إضافتها
-const addMenuItems = [
+const N = {
+  p: "var(--nasaq-primary)",
+  pd: "var(--nasaq-primary-dark)",
+  g: "var(--nasaq-gradient)",
+  s: "var(--nasaq-surface)",
+  b: "var(--nasaq-border-light)",
+  t: "var(--nasaq-text)",
+  ts: "var(--nasaq-text-secondary)",
+  tm: "var(--nasaq-muted-text)",
+  p50: "var(--nasaq-primary-50)",
+  sc: "var(--nasaq-shadow-card)",
+};
+
+const serviceTypes = [
   {
-    id: 'booking',
-    title: 'خدمة حجز',
-    description: 'مثال: قص شعر، استشارة، .',
+    id: "booking",
+    title: "خدمة حجز",
+    desc: "قص شعر، استشارة، جلسة تصوير",
     icon: CalendarCheck,
-    path: '/vendor/add/service',
-    color: "var(--nasaq-primary)"
+    path: "/vendor/add/service",
+    accent: "var(--nasaq-primary)",
   },
   {
-    id: 'online',
-    title: 'جلسة عبر الإنترنت',
-    description: 'مثال: تدريب عن بُعد، حجز استشارة.',
+    id: "online",
+    title: "جلسة أونلاين",
+    desc: "تدريب عن بُعد، استشارة افتراضية",
     icon: Video,
-    path: '/vendor/add/online-session',
-    color: 'var(--nasaq-primary)'
+    path: "/vendor/add/online-session",
+    accent: "#6366f1",
   },
   {
-    id: 'subscription',
-    title: 'اشتراك',
-    description: 'مثال: اشتراك شهري.',
+    id: "subscription",
+    title: "اشتراك",
+    desc: "اشتراك شهري أو سنوي",
     icon: RefreshCw,
-    path: '/vendor/add/subscription',
-    color: 'var(--color-success-dark)'
+    path: "/vendor/add/subscription",
+    accent: "#10b981",
   },
   {
-    id: 'product',
-    title: 'منتج',
-    description: 'مثال: تيشيرت، مجموعة منتجات.',
+    id: "product",
+    title: "منتج",
+    desc: "تيشيرت، مجموعة منتجات",
     icon: Package,
-    path: '/vendor/add/product',
-    color: 'var(--color-warning-dark)'
+    path: "/vendor/add/product",
+    accent: "#f59e0b",
   },
   {
-    id: 'gift',
-    title: 'هدية',
-    description: 'أنشئ قسائم هدايا بمبالغ ثابتة.',
+    id: "gift",
+    title: "قسيمة هدية",
+    desc: "قسائم هدايا بمبالغ ثابتة",
     icon: Gift,
-    path: '/vendor/add/gift',
-    color: 'var(--nasaq-danger)'
+    path: "/vendor/add/gift",
+    accent: "#ef4444",
   },
   {
-    id: 'package',
-    title: 'باقة',
-    description: 'مثال: باقة ٤ جلسات، باقة علاجية.',
+    id: "package",
+    title: "باقة",
+    desc: "باقة ٤ جلسات، باقة علاجية",
     icon: Layers,
-    path: '/vendor/add/package',
-    color: "var(--nasaq-primary)"
+    path: "/vendor/add/package",
+    accent: "#8b5cf6",
   },
   {
-    id: 'flowers',
-    title: 'محل ورد',
-    description: 'نظام متكامل لإدارة محل الورد: مخزون، باقات، فازات، هدايا، توصيل.',
+    id: "flowers",
+    title: "محل ورد",
+    desc: "مخزون، باقات، فازات، توصيل",
     icon: Flower2,
-    path: '/vendor/flowers',
-    color: 'var(--nasaq-primary)'
-  }
+    path: "/vendor/flowers",
+    accent: "#ec4899",
+  },
 ];
 
 export default function VendorAddMenu() {
-  const [, navigate] = useLocation();
-  const [showMenu, setShowMenu] = useState(true);
-
   return (
-    <div className="min-h-screen bg-background pb-24" dir="rtl">
-      {/* Header */}
-      <header className="nasaq-bg-surface sticky top-0 z-40 shadow-sm">
-        <div className="px-5 py-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <Link href="/nasaq/dashboard">
-                <div className="w-10 h-10 rounded-full nasaq-bg-light flex items-center justify-center">
-                  <ArrowLeft className="w-5 h-5 nasaq-text-sec rotate-180" />
-                </div>
-              </Link>
-              <h1 className="text-xl font-bold nasaq-text-primary">قائمة الخدمات</h1>
-            </div>
-            <Link href="/vendor/add/service">
-              <button className="flex items-center gap-2 px-4 py-2 nasaq-bg-light hover:nasaq-nasaq-bg-light rounded-xl transition-colors">
-                <Plus className="w-4 h-4" />
-                <span className="text-sm font-medium">خدمة جديدة</span>
-              </button>
-            </Link>
-          </div>
-        </div>
-      </header>
-
-      <main className="px-5 py-4">
-        {/* وصف الصفحة */}
-        <p className="nasaq-text-sec mb-6">يمكنك إنشاء خدماتك وإدارتها من هذه الصفحة</p>
-
-        {/* شريط البحث */}
-        <div className="relative mb-6">
-          <input
-            type="text"
-            placeholder="بحث عن خدمة"
-            className="w-full px-4 py-3 pr-10 nasaq-bg-surface border nasaq-border-default rounded-xl focus:outline-none focus:ring-2 focus:ring-[var(--nasaq-primary)]/20"
-          />
-          <svg className="absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 nasaq-text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-          </svg>
-        </div>
-
-        {/* قائمة الخدمات الحالية (فارغة) */}
-        <div className="nasaq-bg-surface rounded-2xl p-6 text-center shadow-sm">
-          <div className="w-16 h-14 rounded-full nasaq-bg-light flex items-center justify-center mx-auto mb-4">
-            <CalendarCheck className="w-8 h-8 nasaq-text-muted" />
-          </div>
-          <h3 className="text-lg font-bold nasaq-text-primary mb-2">لا توجد خدمات</h3>
-          <p className="nasaq-text-sec mb-4">ابدأ بإضافة خدمتك الأولى</p>
-          <button 
-            onClick={() => setShowMenu(true)}
-            className="inline-flex items-center gap-2 px-5 py-3 bg-[var(--nasaq-primary)] text-white rounded-xl hover:bg-[var(--nasaq-primary-dark)] transition-colors"
+    <div className="p-5 md:p-6 lg:p-8" dir="rtl" style={{ fontFamily: "var(--nasaq-font-family-base)" }}>
+      {/* Page Header — compact */}
+      <div className="mb-6">
+        <div className="flex items-center gap-2 mb-1">
+          <Sparkles className="w-4 h-4" style={{ color: N.p }} />
+          <h1
+            className="text-lg font-bold tracking-tight"
+            style={{ color: N.t, fontFamily: "var(--nasaq-font-family-heading)" }}
           >
-            <Plus className="w-5 h-5" />
-            <span>إضافة خدمة</span>
-          </button>
+            إضافة خدمة جديدة
+          </h1>
         </div>
-      </main>
+        <p className="text-xs" style={{ color: N.ts }}>
+          اختر نوع الخدمة التي تريد إضافتها لمنشأتك
+        </p>
+      </div>
 
-      {/* قائمة الإضافة المنبثقة */}
-      {showMenu && (
-        <div className="fixed inset-0 bg-black/50 z-50 flex items-end">
-          <div className="nasaq-bg-surface w-full rounded-t-3xl p-5 animate-slide-up max-h-[80vh] overflow-y-auto">
-            {/* Header */}
-            <div className="flex items-center justify-between mb-6">
-              <h3 className="text-lg font-bold nasaq-text-primary">خدمة جديدة</h3>
-              <button 
-                onClick={() => setShowMenu(false)}
-                className="w-8 h-8 rounded-full nasaq-bg-light flex items-center justify-center"
+      {/* Service Type Grid — compact cards */}
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 mb-5">
+        {serviceTypes.map((svc) => {
+          const Icon = svc.icon;
+          return (
+            <Link key={svc.id} href={svc.path}>
+              <div
+                className="group relative rounded-xl p-4 transition-all duration-200 cursor-pointer hover:shadow-md hover:-translate-y-0.5"
+                style={{
+                  background: N.s,
+                  border: `1px solid ${N.b}`,
+                  boxShadow: N.sc,
+                }}
               >
-                <X className="w-5 h-5 nasaq-text-sec" />
-              </button>
-            </div>
+                {/* Icon */}
+                <div
+                  className="w-9 h-9 rounded-lg flex items-center justify-center mb-3 transition-transform duration-200 group-hover:scale-110"
+                  style={{ background: `${svc.accent}12` }}
+                >
+                  <Icon className="w-4.5 h-4.5" style={{ color: svc.accent }} />
+                </div>
 
-            {/* قائمة الخيارات */}
-            <div className="space-y-3">
-              {addMenuItems.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <Link key={item.id} href={item.path}>
-                    <button 
-                      className="w-full flex items-center gap-4 p-4 nasaq-bg-page hover:nasaq-bg-light rounded-xl transition-colors text-right"
-                      onClick={() => setShowMenu(false)}
-                    >
-                      <div 
-                        className="w-12 h-12 rounded-xl flex items-center justify-center"
-                        style={{ backgroundColor: `${item.color}15` }}
-                      >
-                        <Icon className="w-6 h-6" style={{ color: item.color }} />
-                      </div>
-                      <div className="flex-1">
-                        <h4 className="font-bold nasaq-text-primary">{item.title}</h4>
-                        <p className="text-sm nasaq-text-sec">{item.description}</p>
-                      </div>
-                    </button>
-                  </Link>
-                );
-              })}
-            </div>
+                {/* Text */}
+                <h3
+                  className="text-[13px] font-semibold mb-0.5 leading-tight"
+                  style={{ color: N.t, fontFamily: "var(--nasaq-font-family-heading)" }}
+                >
+                  {svc.title}
+                </h3>
+                <p className="text-[10px] leading-relaxed" style={{ color: N.tm }}>
+                  {svc.desc}
+                </p>
 
-            {/* خط فاصل */}
-            <div className="border-t nasaq-border-default my-4"></div>
-
-            {/* إضافة خدمات حجز متعددة */}
-            <Link href="/vendor/add/bulk-services">
-              <button 
-                className="w-full flex items-center justify-center gap-2 py-3 text-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary)]/5 rounded-xl transition-colors"
-                onClick={() => setShowMenu(false)}
-              >
-                <PlusCircle className="w-5 h-5" />
-                <span className="font-medium">إضافة خدمات حجز متعددة</span>
-              </button>
+                {/* Hover arrow */}
+                <ArrowRight
+                  className="absolute top-4 left-4 w-3.5 h-3.5 opacity-0 -translate-x-1 transition-all duration-200 group-hover:opacity-60 group-hover:translate-x-0 rtl:rotate-180"
+                  style={{ color: svc.accent }}
+                />
+              </div>
             </Link>
-          </div>
-        </div>
-      )}
+          );
+        })}
+      </div>
 
-      {/* التنقل السفلي */}
-<style>{`
-        @keyframes slide-up {
-          from {
-            transform: translateY(100%);
-            opacity: 0;
-          }
-          to {
-            transform: translateY(0);
-            opacity: 1;
-          }
-        }
-        .animate-slide-up {
-          animation: slide-up 0.3s ease-out;
-        }
-      `}</style>
+      {/* Bulk action — subtle link */}
+      <div
+        className="rounded-xl p-3.5 flex items-center justify-between transition-all hover:shadow-sm cursor-pointer"
+        style={{ background: N.s, border: `1px solid ${N.b}` }}
+      >
+        <Link href="/vendor/add/bulk-services" className="flex items-center gap-3 flex-1">
+          <div
+            className="w-8 h-8 rounded-lg flex items-center justify-center"
+            style={{ background: N.p50 }}
+          >
+            <PlusCircle className="w-4 h-4" style={{ color: N.p }} />
+          </div>
+          <div>
+            <span className="text-xs font-medium" style={{ color: N.t }}>
+              إضافة خدمات حجز متعددة
+            </span>
+            <p className="text-[10px]" style={{ color: N.tm }}>
+              رفع عدة خدمات دفعة واحدة
+            </p>
+          </div>
+        </Link>
+        <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" style={{ color: N.tm }} />
+      </div>
     </div>
   );
 }

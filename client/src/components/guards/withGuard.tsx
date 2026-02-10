@@ -7,7 +7,7 @@
 
 import { ComponentType } from "react";
 import { AdminGuard, VendorGuard, ClientGuard } from "./RouteGuard";
-import NasaqEnterpriseLayout from "@/layouts/NasaqEnterpriseLayout";
+// NasaqEnterpriseLayout removed — AutoAppShell handles layout via getShellType("nasaq-enterprise")
 
 /**
  * HOC لحماية صفحات الأدمن
@@ -24,15 +24,14 @@ export function withAdminGuard<P extends object>(Component: ComponentType<P>) {
 
 /**
  * HOC لحماية صفحات المورد (نسق)
- * يطبق NasaqEnterpriseLayout تلقائياً على جميع صفحات المورد
+ * NasaqEnterpriseLayout يُطبَّق تلقائياً من AutoAppShell عبر getShellType()
+ * لذلك لا نلفه هنا لتجنب التكرار
  */
 export function withVendorGuard<P extends object>(Component: ComponentType<P>) {
   return function VendorGuardedComponent(props: P) {
     return (
       <VendorGuard>
-        <NasaqEnterpriseLayout>
-          <Component {...props} />
-        </NasaqEnterpriseLayout>
+        <Component {...props} />
       </VendorGuard>
     );
   };

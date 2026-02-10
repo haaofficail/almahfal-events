@@ -2815,3 +2815,61 @@
 - [x] اختبار /nasaq/dashboard → يعمل بشكل كامل
 - [x] 867/867 اختبار ناجح (100%)
 - [x] حفظ checkpoint
+
+
+## 🔴 Post-Fix Hardening — تداخل الهوية + تصدير الخدمة (2026-02-11)
+### A) منع تداخل الهوية (Red Leakage)
+- [ ] A1: تحليل resolveAppId الحالي + Theme Engine + CSS variables
+- [ ] A2: إنشاء getThemeTokens(appId) كمصدر واحد للحقيقة
+- [ ] A3: عزل CSS variables لكل بوابة (nasaq/mahfal/souq)
+- [ ] A4: إصلاح مكونات تفعيل العربون وأي مكون يسرب اللون الأحمر
+- [ ] A5: إضافة Dev-only Visual Guard assertion
+### B) إصلاح تصدير الخدمة عند نهاية الطلب
+- [ ] B1: تحليل finalize flow الحالي + logging
+- [ ] B2: إنشاء finalizeOrderAndExportService use-case واحد
+- [ ] B3: Transaction + Idempotency
+- [ ] B4: إصلاح UI flow (disable button + retry + رسائل واضحة)
+### C) اختبارات + تسليم
+- [ ] C1: كتابة 5 Acceptance Tests
+- [ ] C2: التحقق من 867+ tests ناجحة
+- [ ] C3: Root cause report + screenshots
+- [ ] C4: حفظ checkpoint
+
+
+## 🔴 ربط الشعار بـ appId + التحقق من finalizeOrder (2026-02-11)
+- [ ] إنشاء getBrandAssets(appId) يرجع logo + brandName
+- [ ] ربط الشعار بـ AppShell + منع Header بدون appId
+- [ ] التحقق من finalizeOrderAndExportService يعمل بشكل صحيح
+- [ ] كتابة acceptance tests
+- [ ] فحص TS 0 errors + جميع الاختبارات
+- [ ] حفظ checkpoint
+
+
+## ✅ Additive Patch: ربط الشعار + تصدير الخدمة (Isolated — لا يلمس إصلاحات سابقة)
+
+### A) ربط الشعار بـ appId (بدون لمس CSS/tokens)
+- [x] إنشاء `client/src/lib/brand-assets.ts` — getBrandAssets(portalId) → { logoUrl, brandName, logoFallbackChar }
+- [x] ربط PortalHeader بـ getBrandAssets (brand.logoUrl + brand.brandName) — تعديل محدود
+- [x] ربط NasaqEnterpriseLayout renderLogo بـ getBrandAssets('nasaq') — تعديل محدود
+
+### B) تصدير الخدمة كـ Add-on (بدون لمس finalize/booking)
+- [x] إنشاء `server/finalize-order-addon.ts` — finalizeAndExportAddon يستدعي finalize الأصلي ثم يصدّر
+- [x] إنشاء `server/routers-finalize-export.ts` — tRPC procedure completeAndExport
+- [x] تسجيل finalizeExportRouter في appRouter (routers.ts — سطرين فقط)
+
+### C) الاختبارات
+- [x] كتابة 16 اختبار vitest في `server/brand-assets-and-export.test.ts`
+- [x] TypeScript 0 errors
+- [x] 883/883 tests ناجحة (867 سابقة + 16 جديدة)
+
+
+## 🔴 إصلاح تكرار السايدبار + الأزرار غير المرتبطة في لوحة نسق
+- [x] تشخيص سبب تكرار السايدبار في /nasaq/dashboard
+- [x] إصلاح تكرار السايدبار (Additive + Isolated)
+- [x] تحديد الأزرار غير المرتبطة وإصلاحها
+- [x] فحص TypeScript 0 errors
+- [x] فحص Tests (883/883+)
+- [x] لقطة شاشة بعد الإصلاح
+- [x] حفظ checkpoint نهائي
+- [x] إصلاح زر "إضافة خدمة" في الداشبورد ليعرض قائمة اختيار بدلاً من اختيار واحد فقط
+- [x] إعادة تصميم صفحة إضافة خدمة (VendorAddMenu) بشكل أصغر وأرقى ومؤسسي

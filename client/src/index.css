@@ -876,6 +876,14 @@
   --portal-shadow-lg: var(--nasaq-shadow-lg);
   --portal-shadow-card: var(--nasaq-shadow-card);
   --portal-shadow-card-hover: var(--nasaq-shadow-card-hover);
+  /* ── Global token overrides — منع تسرب ألوان محفل ── */
+  --color-primary: var(--nasaq-primary);
+  --color-primary-foreground: oklch(1 0 0);
+  --color-ring: var(--nasaq-primary);
+  --color-sidebar-primary: var(--nasaq-primary);
+  --color-sidebar-primary-foreground: oklch(1 0 0);
+  --color-sidebar-ring: var(--nasaq-primary);
+  --color-chart-1: var(--nasaq-primary);
 }
 
 [data-portal="souq"] {
@@ -887,6 +895,14 @@
   --portal-gradient-subtle: var(--gradient-souq-subtle);
   --portal-bg: oklch(1 0 0);
   --portal-bg-warm: oklch(0.98 0.005 300);
+  /* ── Global token overrides — منع تسرب ألوان محفل ── */
+  --color-primary: var(--souq-primary);
+  --color-primary-foreground: oklch(1 0 0);
+  --color-ring: var(--souq-primary);
+  --color-sidebar-primary: var(--souq-primary);
+  --color-sidebar-primary-foreground: oklch(1 0 0);
+  --color-sidebar-ring: var(--souq-primary);
+  --color-chart-1: var(--souq-primary);
 }
 
 [data-portal="mahfal"] {
@@ -898,6 +914,14 @@
   --portal-gradient-subtle: var(--gradient-mahfal-subtle);
   --portal-bg: oklch(1 0 0);
   --portal-bg-warm: oklch(0.98 0.005 350);
+  /* ── Global token overrides — تأكيد هوية محفل ── */
+  --color-primary: var(--mahfal-primary);
+  --color-primary-foreground: oklch(0.98 0.005 0);
+  --color-ring: var(--mahfal-primary);
+  --color-sidebar-primary: var(--mahfal-primary);
+  --color-sidebar-primary-foreground: oklch(0.98 0.005 0);
+  --color-sidebar-ring: var(--mahfal-primary);
+  --color-chart-1: var(--mahfal-primary);
 }
 
 [data-portal="admin"] {

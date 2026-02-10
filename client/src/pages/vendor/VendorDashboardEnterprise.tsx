@@ -71,7 +71,7 @@ export default function VendorDashboardEnterprise() {
           <h1 className="text-xl font-bold tracking-tight" style={{ color: N.t, fontFamily: 'var(--nasaq-font-family-heading)' }}>لوحة التحكم</h1>
           <p className="text-[13px] mt-0.5" style={{ color: N.ts }}>نظرة عامة على أداء منشأتك</p>
         </div>
-        <Link href="/vendor/add/service">
+        <Link href="/vendor/add">
           <Button size="sm" className="text-xs gap-1.5 text-white rounded-lg nasaq-button" style={{ background: N.g, boxShadow: 'var(--nasaq-shadow-sm)' }}>
             <Package className="w-3.5 h-3.5" /> إضافة خدمة
           </Button>
@@ -200,7 +200,7 @@ export default function VendorDashboardEnterprise() {
       {/* Quick Actions */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         {[
-          { href: "/vendor/add/service", icon: Package, label: "إضافة خدمة" },
+          { href: "/vendor/add", icon: Package, label: "إضافة خدمة" },
           { href: "/nasaq/bulk-upload", icon: Upload, label: "رفع بيانات جماعي" },
           { href: "/vendor/customers", icon: Users, label: "العملاء" },
           { href: "/vendor/invoices", icon: CreditCard, label: "الفواتير" },
