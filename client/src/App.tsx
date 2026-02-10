@@ -353,15 +353,15 @@ function Router() {
       {/* لوحة المورد (نسق) - محمية بنظام VendorGuard */}
       <Route path="/nasaq/login" component={VendorLogin} />
       <Route path="/nasaq/register" component={VendorRegister} />
-      <Route path="/nasaq/dashboard" component={() => <NasaqEnterpriseLayout><VendorDashboardEnterprise /></NasaqEnterpriseLayout>} />
-      <Route path="/nasaq/services" component={() => <NasaqEnterpriseLayout><NasaqServices /></NasaqEnterpriseLayout>} />
-      <Route path="/nasaq/bookings" component={() => <NasaqEnterpriseLayout><NasaqBookings /></NasaqEnterpriseLayout>} />
-      <Route path="/nasaq/bookings/:id" component={() => <NasaqEnterpriseLayout><NasaqBookingDetails /></NasaqEnterpriseLayout>} />
+      <Route path="/nasaq/dashboard" component={withVendorGuard(VendorDashboardEnterprise)} />
+      <Route path="/nasaq/services" component={withVendorGuard(NasaqServices)} />
+      <Route path="/nasaq/bookings" component={withVendorGuard(NasaqBookings)} />
+      <Route path="/nasaq/bookings/:id" component={withVendorGuard(NasaqBookingDetails)} />
       <Route path="/nasaq/services/new" component={withVendorGuard(VendorAddServiceWizard)} />
-      <Route path="/nasaq/services/:id/edit" component={() => <NasaqEnterpriseLayout><NasaqServiceForm /></NasaqEnterpriseLayout>} />
-      <Route path="/nasaq/calendar" component={() => <NasaqEnterpriseLayout><NasaqCalendar /></NasaqEnterpriseLayout>} />
-      <Route path="/nasaq/legal-documents" component={() => <NasaqEnterpriseLayout><NasaqLegalDocuments /></NasaqEnterpriseLayout>} />
-      <Route path="/nasaq/inquiries" component={() => <NasaqEnterpriseLayout><NasaqInquiries /></NasaqEnterpriseLayout>} />
+      <Route path="/nasaq/services/:id/edit" component={withVendorGuard(NasaqServiceForm)} />
+      <Route path="/nasaq/calendar" component={withVendorGuard(NasaqCalendar)} />
+      <Route path="/nasaq/legal-documents" component={withVendorGuard(NasaqLegalDocuments)} />
+      <Route path="/nasaq/inquiries" component={withVendorGuard(NasaqInquiries)} />
       {/* Removed duplicate /nasaq/dashboard */}
 
       <Route path="/vendor/customers" component={withVendorGuard(VendorCustomersEnterprise)} />
@@ -421,11 +421,7 @@ function Router() {
       <Route path="/vendor/whatsapp/templates" component={withVendorGuard(VendorWhatsAppTemplates)} />
       <Route path="/vendor/whatsapp/notifications" component={withVendorGuard(VendorWhatsAppNotifications)} />
       <Route path="/vendor/whatsapp/campaign" component={withVendorGuard(VendorWhatsAppCampaign)} />
-      <Route path="/nasaq/bulk-upload" component={() => (
-        <NasaqEnterpriseLayout>
-          <BulkUpload />
-        </NasaqEnterpriseLayout>
-      )} />
+      <Route path="/nasaq/bulk-upload" component={withVendorGuard(BulkUpload)} />
 
       {/* Auth Routes */}
       <Route path="/vendor/login" component={VendorLogin} />

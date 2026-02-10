@@ -39,8 +39,11 @@ export function getShellType(path: string): ShellType {
   if (path.startsWith("/nasaq/auth/")) return "none";
   if (path.startsWith("/souq/auth/")) return "none";
 
+  // صفحات نسق بدون sidebar (wizard)
+  if (path === "/nasaq/services/new" || path === "/vendor/add/service") return "none";
+
   // نسق Enterprise (sidebar layout) — تطبيق NasaqEnterpriseLayout
-  if (path.startsWith("/nasaq/dashboard") || path.startsWith("/vendor/")) return "nasaq-enterprise";
+  if (path.startsWith("/nasaq/dashboard") || path.startsWith("/nasaq/services") || path.startsWith("/nasaq/bookings") || path.startsWith("/nasaq/calendar") || path.startsWith("/nasaq/legal") || path.startsWith("/nasaq/inquiries") || path.startsWith("/nasaq/finance") || path.startsWith("/nasaq/settings") || path.startsWith("/nasaq/whatsapp") || path.startsWith("/nasaq/employees") || path.startsWith("/nasaq/reports") || path.startsWith("/vendor/")) return "nasaq-enterprise";
 
   // بوابات محددة
   if (path.startsWith("/mahfal")) return "mahfal";

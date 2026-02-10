@@ -269,7 +269,7 @@ export default function NasaqEnterpriseLayout({ children }: NasaqEnterpriseLayou
 
   return (
     <div
-      className="min-h-screen flex"
+      className="min-h-screen flex theme-nasaq"
       dir="rtl"
       data-portal="nasaq"
       style={{

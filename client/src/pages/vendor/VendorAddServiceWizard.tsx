@@ -239,28 +239,34 @@ export default function VendorAddServiceWizard() {
   }, []);
 
   // ─── Validation ─────────────────────────────────────────────────────────
-  const validateStep = useCallback((step: number): boolean => {
-    const newErrors: Record<string, string> = {};
+  const validateStep = useCallback((step: number): Record<string, string> => {
+    const stepErrors: Record<string, string> = {};
     
     if (step === 1) {
-      if (!form.title || form.title.length < 3) newErrors.title = "اسم الخدمة مطلوب (3 أحرف على الأقل)";
-      if (!form.description || form.description.length < 10) newErrors.description = "الوصف مطلوب (10 أحرف على الأقل)";
-      if (!form.categoryId) newErrors.categoryId = "يجب اختيار تصنيف";
+      if (!form.title || form.title.trim().length < 3) stepErrors.title = "اسم الخدمة مطلوب (3 أحرف على الأقل)";
+      if (!form.description || form.description.trim().length < 10) stepErrors.description = "الوصف مطلوب (10 أحرف على الأقل)";
+      if (!form.categoryId || form.categoryId === 0) stepErrors.categoryId = "يجب اختيار تصنيف";
     }
     if (step === 2) {
-      if (form.pricePerDay <= 0) newErrors.pricePerDay = "السعر مطلوب";
+      if (form.pricePerDay <= 0 && form.pricePerHour <= 0) stepErrors.pricePerDay = "يجب تحديد سعر يومي أو سعر بالساعة على الأقل";
     }
     // Steps 3, 4, 5 have defaults - no required validation
-    
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
+    return stepErrors;
   }, [form]);
 
+  const validateAndSetErrors = useCallback((step: number): boolean => {
+    const stepErrors = validateStep(step);
+    setErrors(stepErrors);
+    return Object.keys(stepErrors).length === 0;
+  }, [validateStep]);
+
   const goNext = useCallback(() => {
-    if (validateStep(currentStep)) {
+    if (validateAndSetErrors(currentStep)) {
       setCurrentStep(prev => Math.min(prev + 1, 5));
+    } else {
+      toast({ title: "يرجى إكمال الحقول المطلوبة", description: "هناك حقول إلزامية غير مكتملة في هذه الخطوة", variant: "destructive" });
     }
-  }, [currentStep, validateStep]);
+  }, [currentStep, validateAndSetErrors, toast]);
 
   const goPrev = useCallback(() => {
     setCurrentStep(prev => Math.max(prev - 1, 1));
@@ -366,10 +372,26 @@ export default function VendorAddServiceWizard() {
 
   // ─── Submit ─────────────────────────────────────────────────────────────
   const handleSubmit = useCallback(() => {
-    if (!validateStep(1) || !validateStep(2)) {
-      toast({ title: "يرجى مراجعة البيانات", description: "هناك حقول مطلوبة غير مكتملة", variant: "destructive" });
+    // جمع كل الأخطاء من جميع الخطوات
+    const allErrors: Record<string, string> = {};
+    const step1Errors = validateStep(1);
+    const step2Errors = validateStep(2);
+    Object.assign(allErrors, step1Errors, step2Errors);
+    
+    if (Object.keys(allErrors).length > 0) {
+      setErrors(allErrors);
+      // الانتقال لأول خطوة بها أخطاء
+      if (Object.keys(step1Errors).length > 0) {
+        setCurrentStep(1);
+        toast({ title: "يرجى إكمال تعريف الخدمة", description: Object.values(step1Errors).join(" | "), variant: "destructive" });
+      } else if (Object.keys(step2Errors).length > 0) {
+        setCurrentStep(2);
+        toast({ title: "يرجى إكمال التسعير", description: Object.values(step2Errors).join(" | "), variant: "destructive" });
+      }
       return;
     }
+    
+    console.log('[ServiceWizard] Submitting service...', { title: form.title, categoryId: form.categoryId, pricePerDay: form.pricePerDay });
 
     createMutation.mutate({
       title: form.title,
@@ -419,7 +441,7 @@ export default function VendorAddServiceWizard() {
       location: form.location || undefined,
       city: form.city || undefined,
     });
-  }, [form, createMutation, validateStep, toast]);
+  }, [form, createMutation, validateStep, toast, setCurrentStep]);
 
   // ─── Loading State ──────────────────────────────────────────────────────
   if (isLoading) {
@@ -480,7 +502,7 @@ export default function VendorAddServiceWizard() {
                 <button
                   key={step.id}
                   onClick={() => {
-                    if (step.id < currentStep || (step.id === currentStep + 1 && validateStep(currentStep))) {
+                    if (step.id < currentStep || (step.id === currentStep + 1 && validateAndSetErrors(currentStep))) {
                       setCurrentStep(step.id);
                     }
                   }}

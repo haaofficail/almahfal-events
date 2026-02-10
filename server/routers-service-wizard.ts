@@ -45,7 +45,7 @@ const availabilitySchema = z.object({
   maxAdvanceBooking: z.number().min(1).default(365),
   isPeakTime: z.boolean().default(false),
   peakPriceMultiplier: z.number().default(1.0),
-});
+}).optional();
 
 const cancellationRuleSchema = z.object({
   daysBeforeEvent: z.number().min(0),
@@ -96,7 +96,7 @@ const createServiceWizardSchema = z.object({
   addons: z.array(addonSchema).default([]),
   
   // Step 3: التوفر والجدولة
-  availability: availabilitySchema.default({ availabilityType: "always" }),
+  availability: availabilitySchema,
   allowDailyBooking: z.boolean().default(true),
   allowHourlyBooking: z.boolean().default(false),
   allowMultipleDays: z.boolean().default(true),
@@ -232,20 +232,29 @@ export const serviceWizardRouter = router({
       }
 
       // ─── 4. حفظ التوفر ─────────────────────────────────────────────
-      await db.insert(serviceAvailability).values({
-        serviceId,
-        availabilityType: input.availability.availabilityType,
-        weekDays: input.availability.weekDays || null,
-        startDate: input.availability.startDate || null,
-        endDate: input.availability.endDate || null,
-        startTime: input.availability.startTime || null,
-        endTime: input.availability.endTime || null,
-        minAdvanceBooking: input.availability.minAdvanceBooking,
-        maxAdvanceBooking: input.availability.maxAdvanceBooking,
-        isPeakTime: input.availability.isPeakTime,
-        peakPriceMultiplier: String(input.availability.peakPriceMultiplier),
-        isActive: true,
-      });
+      const avail = input.availability;
+      if (avail) {
+        await db.insert(serviceAvailability).values({
+          serviceId,
+          availabilityType: avail.availabilityType ?? "always",
+          weekDays: avail.weekDays || null,
+          startDate: avail.startDate || null,
+          endDate: avail.endDate || null,
+          startTime: avail.startTime || null,
+          endTime: avail.endTime || null,
+          minAdvanceBooking: avail.minAdvanceBooking ?? 1,
+          maxAdvanceBooking: avail.maxAdvanceBooking ?? 365,
+          isPeakTime: avail.isPeakTime ?? false,
+          peakPriceMultiplier: String(avail.peakPriceMultiplier ?? 1.0),
+          isActive: true,
+        });
+      } else {
+        await db.insert(serviceAvailability).values({
+          serviceId,
+          availabilityType: "always",
+          isActive: true,
+        });
+      }
 
       // ─── 5. حفظ سياسة الإلغاء ──────────────────────────────────────
       if (input.cancellationPolicy) {

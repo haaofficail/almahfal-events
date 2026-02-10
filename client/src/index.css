@@ -117,14 +117,14 @@
   --souq-bg-warm: oklch(0.97 0.008 300);
 
   /* ═══ Brand Identity — نسق (أزرق مريح للعين - getnasaq.com) ═══ */
-  --nasaq-primary: oklch(0.63 0.12 250); /* #5B9BD5 */
-  --nasaq-primary-light: oklch(0.73 0.10 250);
-  --nasaq-primary-lighter: oklch(0.83 0.08 250);
-  --nasaq-primary-dark: oklch(0.53 0.14 250);
-  --nasaq-secondary: oklch(0.68 0.10 248);
-  --nasaq-accent: oklch(0.73 0.10 250);
+  --nasaq-primary: oklch(0.67 0.11 248); /* #5B9BD5 دقيق */
+  --nasaq-primary-light: oklch(0.77 0.08 248);
+  --nasaq-primary-lighter: oklch(0.90 0.04 248);
+  --nasaq-primary-dark: oklch(0.55 0.13 248);
+  --nasaq-secondary: oklch(0.72 0.09 248);
+  --nasaq-accent: oklch(0.77 0.08 248);
   --nasaq-bg: oklch(1 0 0); /* أبيض نقي */
-  --nasaq-bg-warm: oklch(0.98 0.002 250); /* رمادي فاتح جداً */
+  --nasaq-bg-warm: oklch(0.98 0.002 248); /* رمادي فاتح جداً */
 
   /* ═══ Brand Identity — الإدارة (Slate Navy #1E293B) ═══ */
   --admin-primary: #1E293B;
@@ -251,12 +251,12 @@
 }
 
 .theme-nasaq {
-  --brand-primary: oklch(0.50 0.16 250); --brand-primary-light: oklch(0.65 0.12 250); --brand-primary-dark: oklch(0.38 0.18 250);
-  --brand-secondary: oklch(0.55 0.10 260); --brand-accent: oklch(0.72 0.14 200);
-  --primary: oklch(0.50 0.16 250); --primary-foreground: oklch(1 0 0); --accent: oklch(0.72 0.14 200); --ring: oklch(0.50 0.16 250);
-  --sidebar-primary: oklch(0.50 0.16 250); --sidebar-ring: oklch(0.50 0.16 250);
-  --nasaq-bg-warm: oklch(0.975 0.005 250);
-  --shadow-primary: 0 8px 32px oklch(0.50 0.16 250 / 0.10), 0 2px 8px oklch(0.50 0.16 250 / 0.05);
+  --brand-primary: oklch(0.67 0.11 248); --brand-primary-light: oklch(0.77 0.08 248); --brand-primary-dark: oklch(0.55 0.13 248);
+  --brand-secondary: oklch(0.72 0.09 248); --brand-accent: oklch(0.77 0.08 248);
+  --primary: oklch(0.67 0.11 248); --primary-foreground: oklch(1 0 0); --accent: oklch(0.77 0.08 248); --ring: oklch(0.67 0.11 248);
+  --sidebar-primary: oklch(0.67 0.11 248); --sidebar-ring: oklch(0.67 0.11 248);
+  --nasaq-bg-warm: oklch(0.975 0.005 248);
+  --shadow-primary: 0 8px 32px oklch(0.67 0.11 248 / 0.10), 0 2px 8px oklch(0.67 0.11 248 / 0.05);
 }
 
 
@@ -276,7 +276,7 @@
   --glass-bg: oklch(0.15 0.012 280 / 0.80); --glass-bg-heavy: oklch(0.15 0.012 280 / 0.92); --glass-border: oklch(1 0 0 / 0.08);
   --shadow-inner-glow: inset 0 1px 0 oklch(1 0 0 / 0.05), inset 0 -1px 0 oklch(0 0 0 / 0.15);
 }
-.dark.theme-nasaq { --primary: oklch(0.60 0.16 250); --ring: oklch(0.60 0.16 250); --sidebar-primary: oklch(0.60 0.16 250); }
+.dark.theme-nasaq { --primary: oklch(0.72 0.10 248); --ring: oklch(0.72 0.10 248); --sidebar-primary: oklch(0.72 0.10 248); }
 .dark.theme-souq { --primary: oklch(0.60 0.22 295); --ring: oklch(0.60 0.22 295); --sidebar-primary: oklch(0.60 0.22 295); }
 
 /* ═══════════════════════════════════════════════════════════
@@ -688,17 +688,17 @@
      ═══════════════════════════════════════════════════════════ */
 
   /* ═══ CORE PALETTE — لوحة الألوان الأساسية ═══ */
-  --nasaq-primary: oklch(0.50 0.16 250);         /* أزرق مؤسسي عميق — الهوية */
-  --nasaq-primary-hover: oklch(0.45 0.17 250);   /* hover — أغمق بثقة */
-  --nasaq-primary-light: oklch(0.65 0.12 250);   /* فاتح — للأيقونات والتمييز */
-  --nasaq-primary-lighter: oklch(0.88 0.04 250); /* خلفيات خفيفة — badges, chips */
-  --nasaq-primary-dark: oklch(0.38 0.18 250);    /* داكن — عناوين رئيسية */
-  --nasaq-primary-50: oklch(0.97 0.01 250);      /* خلفية شبه شفافة */
-  --nasaq-primary-900: oklch(0.25 0.12 250);     /* نص على خلفية فاتحة */
+  --nasaq-primary: oklch(0.67 0.11 248);         /* #5B9BD5 دقيق — الهوية */
+  --nasaq-primary-hover: oklch(0.60 0.12 248);   /* hover — أغمق بثقة */
+  --nasaq-primary-light: oklch(0.77 0.08 248);   /* فاتح — للأيقونات والتمييز */
+  --nasaq-primary-lighter: oklch(0.90 0.04 248); /* خلفيات خفيفة — badges, chips */
+  --nasaq-primary-dark: oklch(0.55 0.13 248);    /* داكن — عناوين رئيسية */
+  --nasaq-primary-50: oklch(0.97 0.01 248);      /* خلفية شبه شفافة */
+  --nasaq-primary-900: oklch(0.35 0.12 248);     /* نص على خلفية فاتحة */
 
-  --nasaq-accent: oklch(0.72 0.14 200);          /* تركواز — لمسة فاخرة */
-  --nasaq-accent-light: oklch(0.90 0.06 200);    /* خلفية التركواز */
-  --nasaq-secondary: oklch(0.55 0.10 260);       /* بنفسجي مزرق — ثانوي */
+  --nasaq-accent: oklch(0.77 0.08 248);          /* أزرق فاتح — لمسة فاخرة */
+  --nasaq-accent-light: oklch(0.90 0.04 248);    /* خلفية الأكسنت */
+  --nasaq-secondary: oklch(0.72 0.09 248);       /* أزرق ثانوي — ثانوي */
   --nasaq-gold: oklch(0.78 0.12 85);             /* ذهبي — للتميز والنجاح */
   --nasaq-gold-light: oklch(0.94 0.04 85);       /* خلفية ذهبية */
 
@@ -721,11 +721,11 @@
   --nasaq-border: oklch(0.92 0.008 250);         /* حدود رئيسية */
   --nasaq-border-light: oklch(0.95 0.005 250);   /* حدود خفيفة */
   --nasaq-border-strong: oklch(0.85 0.015 250);  /* حدود قوية */
-  --nasaq-ring: oklch(0.50 0.16 250);            /* focus ring */
+  --nasaq-ring: oklch(0.67 0.11 248);            /* focus ring */
 
   /* ═══ LINKS — الروابط ═══ */
-  --nasaq-link: oklch(0.50 0.16 250);
-  --nasaq-link-hover: oklch(0.38 0.18 250);
+  --nasaq-link: oklch(0.67 0.11 248);
+  --nasaq-link-hover: oklch(0.55 0.13 248);
 
   /* ═══ SEMANTIC — الألوان الدلالية ═══ */
   --nasaq-success: oklch(0.55 0.18 155);
@@ -747,16 +747,16 @@
   --payment-tamara: #00D09C;
 
   /* ═══ CHARTS — المخططات ═══ */
-  --chart-primary: oklch(0.50 0.16 250);
-  --chart-secondary: oklch(0.65 0.12 250);
+  --chart-primary: oklch(0.67 0.11 248);
+  --chart-secondary: oklch(0.72 0.09 248);
   --chart-tertiary: oklch(0.72 0.14 200);
   --chart-quaternary: oklch(0.78 0.12 85);
-  --chart-quinary: oklch(0.38 0.18 250);
+  --chart-quinary: oklch(0.55 0.13 248);
 
   /* ═══ STATUS INDICATORS ═══ */
   --status-pending: oklch(0.72 0.14 70);
   --status-confirmed: oklch(0.55 0.18 155);
-  --status-inprogress: oklch(0.50 0.16 250);
+  --status-inprogress: oklch(0.67 0.11 248);
   --status-completed: oklch(0.55 0.18 155);
   --status-cancelled: oklch(0.55 0.015 250);
   --status-refunded: oklch(0.55 0.22 27);
@@ -812,12 +812,12 @@
   --nasaq-space-12: 3rem;    /* 48px */
 
   /* ═══ GRADIENTS — التدرجات الفاخرة ═══ */
-  --nasaq-gradient: linear-gradient(135deg, oklch(0.50 0.16 250), oklch(0.38 0.18 250));
-  --nasaq-gradient-soft: linear-gradient(135deg, oklch(0.55 0.14 250), oklch(0.50 0.16 250));
+  --nasaq-gradient: linear-gradient(135deg, oklch(0.67 0.11 248), oklch(0.55 0.13 248));
+  --nasaq-gradient-soft: linear-gradient(135deg, oklch(0.72 0.09 248), oklch(0.67 0.11 248));
   --nasaq-gradient-subtle: linear-gradient(135deg, oklch(0.985 0.005 250), oklch(0.975 0.008 255));
   --nasaq-gradient-surface: linear-gradient(180deg, oklch(0.985 0.002 250), oklch(0.975 0.005 250));
   --nasaq-gradient-sidebar: linear-gradient(180deg, oklch(0.99 0.003 250), oklch(0.975 0.006 250));
-  --nasaq-gradient-header: linear-gradient(135deg, oklch(0.50 0.16 250), oklch(0.42 0.17 255));
+  --nasaq-gradient-header: linear-gradient(135deg, oklch(0.67 0.11 248), oklch(0.55 0.13 248));
   --nasaq-gradient-accent: linear-gradient(135deg, oklch(0.72 0.14 200), oklch(0.60 0.14 210));
   --nasaq-gradient-gold: linear-gradient(135deg, oklch(0.78 0.12 85), oklch(0.70 0.14 75));
 
