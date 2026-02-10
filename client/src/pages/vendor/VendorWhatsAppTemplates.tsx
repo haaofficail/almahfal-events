@@ -330,8 +330,8 @@ export default function VendorWhatsAppTemplates() {
               معاينة الرسالة
             </DialogTitle>
           </DialogHeader>
-          <div className="bg-[#ECE5DD] rounded-xl p-4 min-h-[200px]">
-            <div className="bg-[#DCF8C6] rounded-lg p-3 max-w-[85%] mr-auto shadow-sm">
+          <div className="bg-[var(--color-bg)] rounded-xl p-4 min-h-[200px]">
+            <div className="bg-[var(--color-bg)] rounded-lg p-3 max-w-[85%] mr-auto shadow-sm">
               <p className="text-sm leading-relaxed whitespace-pre-wrap text-gray-800">{previewContent}</p>
               <p className="text-[10px] text-gray-500 text-left mt-1">10:30 ص</p>
             </div>

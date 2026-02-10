@@ -174,7 +174,7 @@ export default function CustomerProfile() {
   return (
     <div className="min-h-screen bg-background pb-24" dir="rtl">
       {/* Header */}
-      <header className="bg-gradient-to-br from-[var(--mahfal-primary)] to-[#6B0F2B] text-white">
+      <header className="bg-gradient-to-br from-[var(--mahfal-primary)] to-[var(--color-primary)] text-white">
         <div className="px-5 py-4">
           <div className="flex items-center justify-between">
             <h1 className="text-xl font-bold">حسابي</h1>

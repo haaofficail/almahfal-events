@@ -90,7 +90,7 @@ export default function EventVendors() {
         ) : vendors && vendors.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {vendors.map((vendor: any) => (
-              <Card key={vendor.id} className="overflow-hidden hover:shadow-xl transition-shadow border-r-4" style={{ borderRightColor: vendor.status === 'confirmed' ? '#16a34a' : '#eab308' }}>
+              <Card key={vendor.id} className="overflow-hidden hover:shadow-xl transition-shadow border-r-4" style={{ borderRightColor: vendor.status === 'confirmed' ? 'var(--color-text)' : '#eab308' }}>
                 {/* Header */}
                 <div className="p-5 pb-3">
                   <div className="flex items-start justify-between mb-3">

@@ -36,7 +36,7 @@ function detectPortal(path: string): { id: string; name: string; homeUrl: string
       id: "nasaq",
       name: "نَسق",
       homeUrl: "/nasaq",
-      gradient: "linear-gradient(to left, var(--color-accent, #8B5CF6), #6366F1)",
+      gradient: "linear-gradient(to left, var(--color-accent, var(--color-primary-hover)), var(--color-primary))",
     };
   }
   if (path.startsWith("/admin")) {
@@ -44,7 +44,7 @@ function detectPortal(path: string): { id: string; name: string; homeUrl: string
       id: "admin",
       name: "لوحة التحكم",
       homeUrl: "/admin/dashboard",
-      gradient: "linear-gradient(135deg, #1E293B 0%, #334155 100%)",
+      gradient: "linear-gradient(135deg, var(--color-text) 0%, #334155 100%)",
     };
   }
   if (path.startsWith("/souq")) {
@@ -52,14 +52,14 @@ function detectPortal(path: string): { id: string; name: string; homeUrl: string
       id: "souq",
       name: "سوق",
       homeUrl: "/souq",
-      gradient: "linear-gradient(135deg, var(--souq-primary, #8B5CF6) 0%, var(--souq-primary-light, #A78BFA) 100%)",
+      gradient: "linear-gradient(135deg, var(--souq-primary, var(--color-primary-hover)) 0%, var(--souq-primary-light, #A78BFA) 100%)",
     };
   }
   return {
     id: "mahfal",
     name: "محفل",
     homeUrl: "/",
-    gradient: "linear-gradient(135deg, var(--mahfal-primary, #800020) 0%, var(--mahfal-gradient-end, #5C0018) 100%)",
+    gradient: "linear-gradient(135deg, var(--mahfal-primary, var(--color-primary-hover)) 0%, var(--mahfal-gradient-end, #5C0018) 100%)",
   };
 }
 

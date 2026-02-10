@@ -1,7 +1,7 @@
 /**
  * Admin Components - Modern UI Components for Admin Portal
  * 
- * All components follow AdminMint design system (#6BC7A1)
+ * All components follow AdminMint design system (var(--color-primary))
  * with glassmorphism, gradients, and smooth animations
  */
 

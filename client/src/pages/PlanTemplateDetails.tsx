@@ -48,19 +48,19 @@ const categoryColors: Record<string, string> = {
   venue: "var(--mahfal-primary)",
   catering: "#D4A574",
   food: "#D4A574",
-  drinks: "#8B7355",
+  drinks: "var(--color-primary-hover)",
   decor: "#C9A86C",
   flowers: "#E8B4B8",
-  photography: "#6B8E9F",
-  documentation: "#6B8E9F",
-  entertainment: "#9B7EBD",
+  photography: "var(--color-primary)",
+  documentation: "var(--color-primary)",
+  entertainment: "var(--color-border-muted)",
   technical: "#5C6BC0",
-  transport: "#607D8B",
+  transport: "var(--color-primary)",
   attire: "#AB47BC",
   gifts: "#FF7043",
-  admin: "#78909C",
-  coordination: "#78909C",
-  other: "#9E9E9E",
+  admin: "var(--color-primary-hover)",
+  coordination: "var(--color-primary-hover)",
+  other: "var(--color-border-muted)",
 };
 
 export default function PlanTemplateDetails() {
@@ -1403,7 +1403,7 @@ export default function PlanTemplateDetails() {
       categoryName: categoryNames[category] || category,
       amount,
       percentage: Math.round((amount / smartBudgetAmount) * 100),
-      color: categoryColors[category] || "#9E9E9E",
+      color: categoryColors[category] || "var(--color-border-muted)",
     })).sort((a, b) => b.amount - a.amount);
 
     return (

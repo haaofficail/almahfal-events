@@ -87,7 +87,7 @@ export function PaymentMethodsIcons({
           className={cn(iconSize, "w-auto")}
           aria-label="STC Pay"
         >
-          <rect width="40" height="26" rx="3" fill="#4F008C"/>
+          <rect width="40" height="26" rx="3" fill="var(--color-primary)"/>
           <text x="20" y="16" textAnchor="middle" fill="white" fontSize="7" fontWeight="bold" fontFamily="Arial, sans-serif">STC Pay</text>
         </svg>
       </div>

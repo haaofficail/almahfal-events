@@ -78,7 +78,7 @@ export default function Notifications() {
           <h2 className="text-xl font-bold text-foreground mb-2">سجل دخولك</h2>
           <p className="text-[#666] mb-4">لعرض الإشعارات الخاصة بك</p>
           <Link href="/">
-            <Button className="bg-[var(--mahfal-primary)] hover:bg-[#6D1029]">
+            <Button className="bg-[var(--mahfal-primary)] hover:bg-[var(--color-primary)]">
               العودة للرئيسية
             </Button>
           </Link>

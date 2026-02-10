@@ -221,7 +221,7 @@ export default function VendorPage() {
                     className="w-28 h-28 md:w-36 md:h-36 rounded-2xl object-cover border-4 border-white shadow-lg bg-white"
                   />
                 ) : (
-                  <div className="w-28 h-28 md:w-36 md:h-36 rounded-2xl bg-gradient-to-br from-[var(--mahfal-primary)] to-[#9c2d5a] flex items-center justify-center border-4 border-white shadow-lg">
+                  <div className="w-28 h-28 md:w-36 md:h-36 rounded-2xl bg-gradient-to-br from-[var(--mahfal-primary)] to-[var(--color-border-muted)] flex items-center justify-center border-4 border-white shadow-lg">
                     <span className="text-4xl md:text-5xl font-bold text-white">
                       {(microsite.displayName || facility?.name || "م").charAt(0)}
                     </span>
@@ -759,7 +759,7 @@ export default function VendorPage() {
           {/* Right Column - Booking Widget */}
           <div className="space-y-6">
             <Card className="sticky top-4 shadow-lg border-[var(--mahfal-primary)]/20">
-              <CardHeader className="bg-gradient-to-l from-[var(--mahfal-primary)] to-[#9c2d5a] text-white rounded-t-lg">
+              <CardHeader className="bg-gradient-to-l from-[var(--mahfal-primary)] to-[var(--color-border-muted)] text-white rounded-t-lg">
                 <CardTitle className="flex items-center gap-2">
                   <CalendarIcon className="h-5 w-5" />
                   احجز الآن
@@ -947,7 +947,7 @@ export default function VendorPage() {
         <div className="container max-w-6xl mx-auto px-4 py-8">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-[var(--mahfal-primary)] to-[#9c2d5a] flex items-center justify-center">
+              <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-[var(--mahfal-primary)] to-[var(--color-border-muted)] flex items-center justify-center">
                 <span className="text-white font-bold text-lg">م</span>
               </div>
               <div>

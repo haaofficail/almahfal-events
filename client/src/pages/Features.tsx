@@ -152,7 +152,7 @@ export function Features() {
                   <Button
                     className={`w-full ${
                       plan.popular
-                        ? "bg-[var(--mahfal-primary-dark)] hover:bg-[#6B0000] text-white"
+                        ? "bg-[var(--mahfal-primary-dark)] hover:bg-[var(--color-primary)] text-white"
                         : "bg-white border-2 border-[var(--mahfal-primary-dark)] text-[var(--mahfal-primary-dark)] hover:bg-[var(--mahfal-primary-dark)] hover:text-white"
                     }`}
                   >
@@ -164,7 +164,7 @@ export function Features() {
           </div>
         </section>
 
-        <section className="text-center py-16 bg-gradient-to-r from-[var(--mahfal-primary-dark)] to-[#6B0000] rounded-2xl text-white">
+        <section className="text-center py-16 bg-gradient-to-r from-[var(--mahfal-primary-dark)] to-[var(--color-primary)] rounded-2xl text-white">
           <Crown className="w-16 h-16 mx-auto mb-6" />
           <h2 className="text-4xl font-bold mb-4">
             جاهز لتنظيم مناسبتك القادمة؟

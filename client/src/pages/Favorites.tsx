@@ -98,7 +98,7 @@ export default function Favorites() {
         {!favorites || favorites.length === 0 ? (
           <Card className="text-center py-16">
             <CardContent>
-              <HeartOff className="w-16 h-16 mx-auto mb-4 text-[#D6D3D1]" />
+              <HeartOff className="w-16 h-16 mx-auto mb-4 text-[var(--color-surface)]" />
               <h3 className="text-lg font-semibold text-foreground mb-2">
                 لا توجد خدمات محفوظة
               </h3>
@@ -135,7 +135,7 @@ export default function Favorites() {
                         />
                       ) : (
                         <div className="w-full h-full flex items-center justify-center">
-                          <ShoppingBag className="w-8 h-8 text-[#D6D3D1]" />
+                          <ShoppingBag className="w-8 h-8 text-[var(--color-surface)]" />
                         </div>
                       )}
                     </div>

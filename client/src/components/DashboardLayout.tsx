@@ -2,7 +2,7 @@
  * ═══════════════════════════════════════════════════════════════════════════════
  * DashboardLayout — Enterprise Admin Sidebar
  * 
- * Slate Navy Theme (#1E293B) + Gold Accent (#C8A97E)
+ * Slate Navy Theme (var(--color-text)) + Gold Accent (#C8A97E)
  * Collapsible groups · Proper spacing · No text overlap
  * Single source: index.css [data-portal="admin"]
  * ═══════════════════════════════════════════════════════════════════════════════

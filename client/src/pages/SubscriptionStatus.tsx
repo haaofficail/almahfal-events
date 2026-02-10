@@ -199,7 +199,7 @@ export default function SubscriptionStatus() {
                   </div>
                   <Button 
                     size="lg" 
-                    className="bg-[var(--mahfal-primary)] hover:bg-[#6B0F2B] flex-shrink-0"
+                    className="bg-[var(--mahfal-primary)] hover:bg-[var(--color-primary)] flex-shrink-0"
                     onClick={() => {
                       // TODO: Redirect to pricing/upgrade page
                       alert("سيتم إضافة صفحة الترقية قريباً");

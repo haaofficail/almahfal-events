@@ -58,26 +58,26 @@ const getTemplateIcon = (iconName: string) => {
 
 // خريطة ألوان Tailwind إلى CSS
 const colorMap: Record<string, { from: string; to: string }> = {
-  'from-rose-500 to-pink-600': { from: '#f43f5e', to: '#db2777' },
+  'from-rose-500 to-pink-600': { from: '#f43f5e', to: 'var(--color-border)' },
   'from-amber-500 to-orange-500': { from: "var(--yellow-500)", to: '#f97316' },
   'from-orange-500 to-amber-500': { from: '#f97316', to: "var(--yellow-500)" },
-  'from-indigo-500 to-purple-600': { from: '#6366f1', to: 'var(--souq-primary)' },
-  'from-sky-600 to-blue-700': { from: '#0284c7', to: '#1d4ed8' },
-  'from-blue-600 to-indigo-700': { from: "var(--nasaq-primary-dark)", to: '#4338ca' },
-  'from-pink-500 to-rose-600': { from: '#ec4899', to: '#e11d48' },
-  'from-blue-500 to-indigo-600': { from: "var(--nasaq-primary)", to: '#4f46e5' },
+  'from-indigo-500 to-purple-600': { from: 'var(--color-primary)', to: 'var(--souq-primary)' },
+  'from-sky-600 to-blue-700': { from: 'var(--color-text)', to: 'var(--color-text)' },
+  'from-blue-600 to-indigo-700': { from: "var(--nasaq-primary-dark)", to: 'var(--color-primary)' },
+  'from-pink-500 to-rose-600': { from: '#ec4899', to: 'var(--color-danger)' },
+  'from-blue-500 to-indigo-600': { from: "var(--nasaq-primary)", to: 'var(--color-primary)' },
   'from-amber-500 to-orange-600': { from: "var(--yellow-500)", to: '#ea580c' },
-  'from-green-500 to-emerald-600': { from: '#22c55e', to: 'var(--color-success-dark)' },
-  'from-emerald-500 to-teal-600': { from: "var(--green-500)", to: '#0d9488' },
-  'from-yellow-500 to-amber-600': { from: "var(--mahfal-accent)", to: '#d97706' },
+  'from-green-500 to-emerald-600': { from: 'var(--color-text)', to: 'var(--color-success-dark)' },
+  'from-emerald-500 to-teal-600': { from: "var(--green-500)", to: 'var(--color-text)' },
+  'from-yellow-500 to-amber-600': { from: "var(--mahfal-accent)", to: 'var(--color-border)' },
   'from-purple-500 to-violet-600': { from: 'var(--souq-primary-light)', to: "var(--souq-primary)" },
   'from-slate-500 to-gray-600': { from: "var(--gray-500)", to: "var(--gray-600)" },
-  'from-cyan-500 to-blue-600': { from: '#06b6d4', to: "var(--nasaq-primary-dark)" },
-  'from-indigo-500 to-blue-600': { from: '#6366f1', to: "var(--nasaq-primary-dark)" },
-  'from-red-500 to-rose-600': { from: "var(--red-500)", to: '#e11d48' },
+  'from-cyan-500 to-blue-600': { from: 'var(--color-text)', to: "var(--nasaq-primary-dark)" },
+  'from-indigo-500 to-blue-600': { from: 'var(--color-primary)', to: "var(--nasaq-primary-dark)" },
+  'from-red-500 to-rose-600': { from: "var(--red-500)", to: 'var(--color-danger)' },
   'from-violet-500 to-purple-600': { from: "var(--souq-primary-light)", to: 'var(--souq-primary)' },
-  'from-teal-700 to-cyan-800': { from: '#0f766e', to: '#155e75' },
-  'from-red-600 to-rose-700': { from: 'var(--color-danger)', to: '#be123c' },
+  'from-teal-700 to-cyan-800': { from: 'var(--color-text)', to: 'var(--color-text)' },
+  'from-red-600 to-rose-700': { from: 'var(--color-danger)', to: 'var(--color-border-muted)' },
   'from-blue-800 to-indigo-900': { from: "var(--nasaq-primary-dark)", to: '#312e81' },
 };
 
@@ -88,7 +88,7 @@ const getGradientStyle = (color: string) => {
     return { background: `linear-gradient(to bottom right, ${colors.from}, ${colors.to})` };
   }
   // لون افتراضي
-  return { background: 'linear-gradient(to bottom right, var(--mahfal-primary), #6B0F2B)' };
+  return { background: 'linear-gradient(to bottom right, var(--mahfal-primary), var(--color-primary))' };
 };
 
 export default function PlanTemplates() {
@@ -279,7 +279,7 @@ export default function PlanTemplates() {
                   <p className="text-xs text-gray-500">صمم مناسبتك بنفسك من الصفر</p>
                 </div>
                 <Link href="/mahfal/plan/custom">
-                  <button className="px-4 py-2 rounded-lg bg-[var(--mahfal-primary)] text-white text-sm font-medium hover:bg-[#6B0F2B] transition-colors">
+                  <button className="px-4 py-2 rounded-lg bg-[var(--mahfal-primary)] text-white text-sm font-medium hover:bg-[var(--color-primary)] transition-colors">
                     تصميم مخصص
                   </button>
                 </Link>

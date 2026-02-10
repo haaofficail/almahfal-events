@@ -50,7 +50,7 @@ const LINKS = [
     title: "لوحة الأدمن",
     url: "/admin",
     icon: Shield,
-    color: "#1E293B",
+    color: "var(--color-text)",
     description: "لوحة التحكم الإدارية",
     internal: true,
   },

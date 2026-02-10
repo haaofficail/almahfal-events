@@ -175,7 +175,7 @@ export function Invitations() {
 
           <Dialog>
             <DialogTrigger asChild>
-              <Button className="bg-[var(--mahfal-primary-dark)] hover:bg-[#6B0000] text-white">
+              <Button className="bg-[var(--mahfal-primary-dark)] hover:bg-[var(--color-primary)] text-white">
                 <Plus className="w-5 h-5 ml-2" />
                 إرسال دعوة جديدة
               </Button>
@@ -262,7 +262,7 @@ export function Invitations() {
               <DialogFooter>
                 <Button
                   type="submit"
-                  className="bg-[var(--mahfal-primary-dark)] hover:bg-[#6B0000]"
+                  className="bg-[var(--mahfal-primary-dark)] hover:bg-[var(--color-primary)]"
                 >
                   <Send className="w-4 h-4 ml-2" />
                   إرسال الدعوات
@@ -377,7 +377,7 @@ export function Invitations() {
             <p className="text-gray-500 mb-6">
               ابدأ بإرسال دعواتك الأولى لمناسباتك
             </p>
-            <Button className="bg-[var(--mahfal-primary-dark)] hover:bg-[#6B0000]">
+            <Button className="bg-[var(--mahfal-primary-dark)] hover:bg-[var(--color-primary)]">
               <Plus className="w-5 h-5 ml-2" />
               إرسال دعوة جديدة
             </Button>

@@ -236,7 +236,7 @@ export default function Calendar() {
                   <div>
                     <Label htmlFor="color">اللون</Label>
                     <div className="flex gap-2 mt-2">
-                      {["var(--mahfal-primary)", "var(--mahfal-gold)", "var(--green-500)", '#6366F1', "var(--yellow-500)"].map(color => (
+                      {["var(--mahfal-primary)", "var(--mahfal-gold)", "var(--green-500)", 'var(--color-primary)', "var(--yellow-500)"].map(color => (
                         <button
                           key={color}
                           className={`w-8 h-8 rounded-full border-2 ${newEvent.color === color ? 'border-gray-800' : 'border-transparent'}`}
@@ -354,7 +354,7 @@ export default function Calendar() {
                   </div>
                 ) : !upcomingEvents || upcomingEvents.length === 0 ? (
                   <div className="text-center py-8 text-muted-foreground">
-                    <CalendarIcon className="w-10 h-10 mx-auto mb-2 text-[#D6D3D1]" />
+                    <CalendarIcon className="w-10 h-10 mx-auto mb-2 text-[var(--color-surface)]" />
                     <p className="text-sm">لا توجد أحداث قادمة</p>
                   </div>
                 ) : (

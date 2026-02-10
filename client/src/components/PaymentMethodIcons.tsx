@@ -39,16 +39,16 @@ export function PaymentMethodIcons({
       {/* مدى - mada */}
       {supportedMethods.mada && (
         <span className={`${badgeBase} bg-white border border-gray-200 font-bold tracking-wide`}>
-          <span className="text-[#4C2882]">m</span>
-          <span className="text-[#009B3A]">a</span>
-          <span className="text-[#4C2882]">d</span>
-          <span className="text-[#009B3A]">a</span>
+          <span className="text-[var(--color-text)]">m</span>
+          <span className="text-[var(--color-text)]">a</span>
+          <span className="text-[var(--color-text)]">d</span>
+          <span className="text-[var(--color-text)]">a</span>
         </span>
       )}
 
       {/* VISA */}
       {supportedMethods.visa && (
-        <span className={`${badgeBase} bg-white border border-gray-200 font-bold tracking-wider text-[#1A1F71]`}>
+        <span className={`${badgeBase} bg-white border border-gray-200 font-bold tracking-wider text-[var(--color-text)]`}>
           VISA
         </span>
       )}
@@ -57,8 +57,8 @@ export function PaymentMethodIcons({
       {supportedMethods.mastercard && (
         <span className={`${badgeBase} bg-white border border-gray-200`}>
           <span className="flex items-center">
-            <span className={`${config.circle} rounded-full bg-[#EB001B] relative z-10`} style={{ marginRight: '-4px' }} />
-            <span className={`${config.circle} rounded-full bg-[#F79E1B] relative`} />
+            <span className={`${config.circle} rounded-full bg-[var(--color-primary)] relative z-10`} style={{ marginRight: '-4px' }} />
+            <span className={`${config.circle} rounded-full bg-[var(--color-surface2)] relative`} />
           </span>
         </span>
       )}
@@ -75,14 +75,14 @@ export function PaymentMethodIcons({
 
       {/* تابي - tabby */}
       {supportedMethods.tabby && (
-        <span className={`${badgeBase} bg-white border border-teal-200 font-bold text-[#3AAFA9]`}>
+        <span className={`${badgeBase} bg-white border border-teal-200 font-bold text-[var(--color-muted-text)]`}>
           tabby
         </span>
       )}
 
       {/* تمارا - tamara */}
       {supportedMethods.tamara && (
-        <span className={`${badgeBase} bg-white border border-green-200 font-bold text-[#22C55E]`}>
+        <span className={`${badgeBase} bg-white border border-green-200 font-bold text-[var(--color-muted-text)]`}>
           tamara
         </span>
       )}

@@ -202,7 +202,7 @@ export default function FacilityNew() {
               <div className="flex gap-3 pt-4">
                 <Button
                   type="submit"
-                  className="flex-1 bg-[var(--mahfal-primary)] hover:bg-[#5a0112]"
+                  className="flex-1 bg-[var(--mahfal-primary)] hover:bg-[var(--color-primary)]"
                   disabled={createFacility.isPending}
                 >
                   {createFacility.isPending ? (

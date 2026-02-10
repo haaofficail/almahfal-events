@@ -331,7 +331,7 @@ export default function PublicEventPage() {
           <div className="grid grid-cols-2 gap-3">
             <Button 
               onClick={shareOnWhatsApp}
-              className="gap-2 bg-[#25D366] hover:bg-[#20BD5A] text-white font-semibold py-5 rounded-xl"
+              className="gap-2 bg-[var(--color-surface2)] hover:bg-[var(--color-surface2)] text-white font-semibold py-5 rounded-xl"
             >
               <MessageCircle className="w-4.5 h-4.5" />
               مشاركة واتساب

@@ -160,7 +160,7 @@ export default function PlanningInfo() {
       </section>
 
       {/* How It Works */}
-      <section className="py-20 bg-[#1a0612]/50">
+      <section className="py-20 bg-[var(--color-primary)]/50">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold text-[var(--mahfal-primary)] mb-4">
@@ -274,7 +274,7 @@ function FeatureCard({
   gradient: string;
 }) {
   return (
-    <Card className="bg-[#1a0612]/50 border-amber-500/20 backdrop-blur-sm p-6 hover:border-amber-400/40 transition-all duration-300">
+    <Card className="bg-[var(--color-primary)]/50 border-amber-500/20 backdrop-blur-sm p-6 hover:border-amber-400/40 transition-all duration-300">
       <div className={`inline-flex items-center justify-center w-14 h-14 rounded-xl bg-gradient-to-br ${gradient} mb-4 shadow-lg`}>
         <Icon className="w-7 h-7 text-white" />
       </div>
@@ -304,7 +304,7 @@ function StepCard({ number, title, description, color }: { number: string; title
 // Template Card Component
 function TemplateCard({ icon, title, tasks }: { icon: string; title: string; tasks: string }) {
   return (
-    <Card className="bg-[#1a0612]/50 border-amber-500/20 backdrop-blur-sm p-6 text-center hover:border-amber-400/40 hover:scale-105 transition-all duration-300 cursor-pointer">
+    <Card className="bg-[var(--color-primary)]/50 border-amber-500/20 backdrop-blur-sm p-6 text-center hover:border-amber-400/40 hover:scale-105 transition-all duration-300 cursor-pointer">
       <div className="text-4xl mb-3">{icon}</div>
       <h3 className="text-lg font-bold text-[var(--mahfal-primary)] mb-1">{title}</h3>
       <p className="text-amber-400 text-sm">{tasks}</p>

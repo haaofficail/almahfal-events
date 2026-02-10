@@ -85,7 +85,7 @@ export default function VendorFlowerDashboard() {
       title: "العمليات",
       items: [
         { label: "عرض اليوم", icon: Zap, path: "/vendor/flowers/daily-offer", color: "#F44336", desc: "عروض يومية تلقائية" },
-        { label: "الباقات الموسمية", icon: Calendar, path: "/vendor/flowers/seasonal", color: "#4CAF50", desc: "بكجات المواسم والمناسبات" },
+        { label: "الباقات الموسمية", icon: Calendar, path: "/vendor/flowers/seasonal", color: "var(--color-primary)", desc: "بكجات المواسم والمناسبات" },
         { label: "كروت الإهداء", icon: Tag, path: "/vendor/flowers/gift-cards", color: "var(--nasaq-primary)", desc: "كروت مع رسائل وصور" },
         { label: "التوصيل", icon: Truck, path: "/vendor/flowers/delivery", color: "var(--nasaq-primary)", desc: "مناطق وأسعار التوصيل" },
       ]
@@ -93,8 +93,8 @@ export default function VendorFlowerDashboard() {
     {
       title: "الإعدادات",
       items: [
-        { label: "أوقات الدوام", icon: Clock, path: "/vendor/flowers/hours", color: "#795548", desc: "جدول العمل الأسبوعي" },
-        { label: "قواعد المحل", icon: Settings, path: "/vendor/flowers/rules", color: "#455A64", desc: "وضع الزحمة والتخصيص" },
+        { label: "أوقات الدوام", icon: Clock, path: "/vendor/flowers/hours", color: "var(--color-primary-hover)", desc: "جدول العمل الأسبوعي" },
+        { label: "قواعد المحل", icon: Settings, path: "/vendor/flowers/rules", color: "var(--color-primary)", desc: "وضع الزحمة والتخصيص" },
         { label: "التنبيهات", icon: Bell, path: "/vendor/flowers/alerts", color: "var(--status-warning)", desc: "تنبيهات عمر الورد" },
         { label: "الطلبات", icon: ShoppingBag, path: "/vendor/flowers/orders", color: "#3F51B5", desc: "إدارة طلبات العملاء" },
       ]

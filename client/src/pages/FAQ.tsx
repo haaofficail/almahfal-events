@@ -221,7 +221,7 @@ export default function FAQ() {
             <div className="flex flex-wrap gap-4">
               <a
                 href="mailto:support@almahfal.sa"
-                className="px-6 py-3 bg-[var(--mahfal-primary)] text-white rounded-lg hover:bg-[#5A0112] transition-colors font-medium"
+                className="px-6 py-3 bg-[var(--mahfal-primary)] text-white rounded-lg hover:bg-[var(--color-primary)] transition-colors font-medium"
               >
                 راسلنا عبر البريد
               </a>

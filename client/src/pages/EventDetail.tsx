@@ -907,7 +907,7 @@ function ShareEventDialog({
                 <Button
                   onClick={shareWhatsApp}
                   className="flex-1 gap-2"
-                  style={{ backgroundColor: "#25D366" }}
+                  style={{ backgroundColor: "var(--color-surface2)" }}
                 >
                   واتساب
                 </Button>

@@ -31,8 +31,8 @@ const COLORS = [
   { id: "yellow", label: "أصفر", hex: "#FDD835" },
   { id: "purple", label: "بنفسجي", hex: "#AB47BC" },
   { id: "orange", label: "برتقالي", hex: "#FF7043" },
-  { id: "blue", label: "أزرق", hex: "#42A5F5" },
-  { id: "mixed", label: "مخلوط", hex: "#78909C" },
+  { id: "blue", label: "أزرق", hex: "var(--color-primary)" },
+  { id: "mixed", label: "مخلوط", hex: "var(--color-primary-hover)" },
 ];
 
 function getAgeStatus(arrivedAt: string | number) {

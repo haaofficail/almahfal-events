@@ -16,7 +16,7 @@ const toArabicNumber = (num: number): string => {
 };
 
 const ZONE_TYPES = [
-  { id: "near", label: "قريب", color: "#4CAF50", desc: "داخل المدينة" },
+  { id: "near", label: "قريب", color: "var(--color-primary)", desc: "داخل المدينة" },
   { id: "medium", label: "متوسط", color: "var(--status-warning)", desc: "أطراف المدينة" },
   { id: "far", label: "بعيد", color: "#F44336", desc: "خارج المدينة" },
 ];

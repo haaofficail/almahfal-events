@@ -25,10 +25,10 @@ const SIZES = [
 
 const MOODS = [
   { id: "romantic", label: "رومانسي", color: "#E91E63" },
-  { id: "elegant", label: "أنيق", color: "#9C27B0" },
+  { id: "elegant", label: "أنيق", color: "var(--color-border-muted)" },
   { id: "cheerful", label: "مبهج", color: "#FF9800" },
-  { id: "calm", label: "هادئ", color: "#4CAF50" },
-  { id: "luxurious", label: "فاخر", color: "#795548" },
+  { id: "calm", label: "هادئ", color: "var(--color-primary)" },
+  { id: "luxurious", label: "فاخر", color: "var(--color-primary-hover)" },
 ];
 
 type CartItem = {

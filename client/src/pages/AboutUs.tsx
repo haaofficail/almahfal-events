@@ -150,7 +150,7 @@ export default function AboutUs() {
               </div>
               
               <Link href="/souq">
-                <Button className="w-full bg-[var(--souq-primary)] hover:bg-[#a066cc]">
+                <Button className="w-full bg-[var(--souq-primary)] hover:bg-[var(--color-surface2)]">
                   تصفح السوق
                 </Button>
               </Link>

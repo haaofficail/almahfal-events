@@ -552,7 +552,7 @@ export default function Home() {
             {/* Client Portal */}
             <Link href="/client">
               <Card className="group hover:shadow-2xl transition-all duration-300 hover:-translate-y-3 border-2 hover:border-[var(--color-info)]/30 cursor-pointer overflow-hidden">
-                <div className="h-2 bg-gradient-to-r from-[var(--color-info)] via-[var(--color-info-dark)] to-[#075985]" />
+                <div className="h-2 bg-gradient-to-r from-[var(--color-info)] via-[var(--color-info-dark)] to-[var(--color-text)]" />
                 <CardContent className="p-8 space-y-6">
                   <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-[var(--color-info)]/10 to-[var(--color-info-dark)]/10 flex items-center justify-center group-hover:scale-110 transition-transform">
                     <Calendar className="w-10 h-10 text-[var(--color-info)]" />
@@ -574,7 +574,7 @@ export default function Home() {
                       </div>
                     ))}
                   </div>
-                  <Button className="w-full bg-gradient-to-r from-[var(--color-info)] to-[var(--color-info-dark)] hover:from-[var(--color-info-dark)] hover:to-[#075985] group-hover:shadow-lg">
+                  <Button className="w-full bg-gradient-to-r from-[var(--color-info)] to-[var(--color-info-dark)] hover:from-[var(--color-info-dark)] hover:to-[var(--color-text)] group-hover:shadow-lg">
                     ابدأ الآن
                     <ArrowRight className="w-4 h-4 mr-2" />
                   </Button>

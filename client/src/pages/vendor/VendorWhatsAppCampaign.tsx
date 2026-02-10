@@ -259,9 +259,9 @@ export default function VendorWhatsAppCampaign() {
             </CardHeader>
             <CardContent>
               {/* WhatsApp Preview */}
-              <div className="bg-[#ECE5DD] rounded-xl p-3 min-h-[200px]">
+              <div className="bg-[var(--color-bg)] rounded-xl p-3 min-h-[200px]">
                 {message ? (
-                  <div className="bg-[#DCF8C6] rounded-lg p-3 max-w-[90%] mr-auto shadow-sm">
+                  <div className="bg-[var(--color-bg)] rounded-lg p-3 max-w-[90%] mr-auto shadow-sm">
                     <p className="text-sm leading-relaxed whitespace-pre-wrap text-gray-800">{message}</p>
                     <p className="text-[10px] text-gray-500 text-left mt-1">
                       {scheduleType === "scheduled" && scheduledTime ? scheduledTime : "الآن"}
