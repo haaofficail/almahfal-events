@@ -84,7 +84,7 @@ export default function PaymentMethodsSettings() {
       <div className="flex flex-col items-center justify-center h-full text-center">
         <Banknote className="h-12 w-12 text-destructive mb-4" />
         <h2 className="text-xl font-semibold">حدث خطأ</h2>
-        <p className="text-muted-foreground">لم نتمكن من تحميل معلومات الدفع الخاصة بك. يرجى المحاولة مرة أخرى لاحقًا.</p>
+        <p className="nasaq-text-sec">لم نتمكن من تحميل معلومات الدفع الخاصة بك. يرجى المحاولة مرة أخرى لاحقًا.</p>
       </div>
     );
   }

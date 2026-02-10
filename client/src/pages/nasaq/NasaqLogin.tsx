@@ -185,7 +185,7 @@ export default function NasaqLogin() {
                   <div className="space-y-2">
                     <Label htmlFor="login-email">البريد الإلكتروني</Label>
                     <div className="relative">
-                      <Mail className="absolute right-3 top-3 w-4 h-4 text-muted-foreground" />
+                      <Mail className="absolute right-3 top-3 w-4 h-4 nasaq-text-sec" />
                       <Input
                         id="login-email"
                         type="email"
@@ -205,7 +205,7 @@ export default function NasaqLogin() {
                   <div className="space-y-2">
                     <Label htmlFor="login-phone">رقم الجوال</Label>
                     <div className="relative">
-                      <Phone className="absolute right-3 top-3 w-4 h-4 text-muted-foreground" />
+                      <Phone className="absolute right-3 top-3 w-4 h-4 nasaq-text-sec" />
                       <Input
                         id="login-phone"
                         type="tel"
@@ -224,7 +224,7 @@ export default function NasaqLogin() {
                 <div className="space-y-2">
                   <Label htmlFor="login-password">كلمة المرور</Label>
                   <div className="relative">
-                    <Lock className="absolute right-3 top-3 w-4 h-4 text-muted-foreground" />
+                    <Lock className="absolute right-3 top-3 w-4 h-4 nasaq-text-sec" />
                     <Input
                       id="login-password"
                       type={showLoginPassword ? "text" : "password"}
@@ -237,7 +237,7 @@ export default function NasaqLogin() {
                     <button
                       type="button"
                       onClick={() => setShowLoginPassword(!showLoginPassword)}
-                      className="absolute left-3 top-3 text-muted-foreground hover:text-foreground"
+                      className="absolute left-3 top-3 nasaq-text-sec hover:nasaq-text-primary"
                     >
                       {showLoginPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>
@@ -309,7 +309,7 @@ export default function NasaqLogin() {
                 <div className="space-y-2">
                   <Label htmlFor="register-email">البريد الإلكتروني</Label>
                   <div className="relative">
-                    <Mail className="absolute right-3 top-3 w-4 h-4 text-muted-foreground" />
+                    <Mail className="absolute right-3 top-3 w-4 h-4 nasaq-text-sec" />
                     <Input
                       id="register-email"
                       type="email"
@@ -327,7 +327,7 @@ export default function NasaqLogin() {
                 <div className="space-y-2">
                   <Label htmlFor="register-phone">رقم الجوال</Label>
                   <div className="relative">
-                    <Phone className="absolute right-3 top-3 w-4 h-4 text-muted-foreground" />
+                    <Phone className="absolute right-3 top-3 w-4 h-4 nasaq-text-sec" />
                     <Input
                       id="register-phone"
                       type="tel"
@@ -345,7 +345,7 @@ export default function NasaqLogin() {
                 <div className="space-y-2">
                   <Label htmlFor="register-password">كلمة المرور</Label>
                   <div className="relative">
-                    <Lock className="absolute right-3 top-3 w-4 h-4 text-muted-foreground" />
+                    <Lock className="absolute right-3 top-3 w-4 h-4 nasaq-text-sec" />
                     <Input
                       id="register-password"
                       type={showRegisterPassword ? "text" : "password"}
@@ -359,12 +359,12 @@ export default function NasaqLogin() {
                     <button
                       type="button"
                       onClick={() => setShowRegisterPassword(!showRegisterPassword)}
-                      className="absolute left-3 top-3 text-muted-foreground hover:text-foreground"
+                      className="absolute left-3 top-3 nasaq-text-sec hover:nasaq-text-primary"
                     >
                       {showRegisterPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>
                   </div>
-                  <p className="text-xs text-muted-foreground">
+                  <p className="text-xs nasaq-text-sec">
                     يجب أن تكون كلمة المرور 6 أحرف على الأقل
                   </p>
                 </div>
@@ -389,7 +389,7 @@ export default function NasaqLogin() {
                 </Button>
 
                 {/* Terms */}
-                <p className="text-xs text-center text-muted-foreground">
+                <p className="text-xs text-center nasaq-text-sec">
                   بإنشاء حساب، أنت توافق على{" "}
                   <a href="/terms" className="text-[var(--nasaq-primary)] hover:underline">
                     الشروط والأحكام
@@ -405,7 +405,7 @@ export default function NasaqLogin() {
               variant="ghost"
               size="sm"
               onClick={() => navigate("/nasaq")}
-              className="text-muted-foreground"
+              className="nasaq-text-sec"
             >
               العودة إلى الصفحة الرئيسية
             </Button>

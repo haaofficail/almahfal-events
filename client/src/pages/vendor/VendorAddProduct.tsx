@@ -143,9 +143,9 @@ export default function VendorAddProduct() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 pb-32">
+    <div className="min-h-screen nasaq-bg-page pb-32">
       {/* Header */}
-      <header className="bg-white border-b sticky top-0 z-10">
+      <header className="nasaq-bg-surface border-b sticky top-0 z-10">
         <div className="container py-4">
           <div className="flex items-center justify-between">
             <Button variant="ghost" onClick={() => navigate('/vendor/add')}>
@@ -166,13 +166,13 @@ export default function VendorAddProduct() {
               <div className={`w-10 h-10 rounded-full flex items-center justify-center font-bold ${
                 currentStep >= step 
                   ? 'bg-[var(--nasaq-primary)] text-white' 
-                  : 'bg-gray-200 text-gray-500'
+                  : 'nasaq-nasaq-bg-light nasaq-text-sec'
               }`}>
                 {currentStep > step ? <CheckCircle className="w-5 h-5" /> : step}
               </div>
               {step < 3 && (
                 <div className={`w-16 h-1 mx-2 ${
-                  currentStep > step ? 'bg-[var(--nasaq-primary)]' : 'bg-gray-200'
+                  currentStep > step ? 'bg-[var(--nasaq-primary)]' : 'nasaq-nasaq-bg-light'
                 }`} />
               )}
             </div>
@@ -286,10 +286,10 @@ export default function VendorAddProduct() {
                 </div>
               </div>
 
-              <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+              <div className="flex items-center justify-between p-4 nasaq-bg-page rounded-lg">
                 <div>
                   <Label>تتبع المخزون</Label>
-                  <p className="text-sm text-muted-foreground">تتبع كمية المخزون تلقائياً</p>
+                  <p className="text-sm nasaq-text-sec">تتبع كمية المخزون تلقائياً</p>
                 </div>
                 <Switch
                   checked={formData.trackInventory}
@@ -314,7 +314,7 @@ export default function VendorAddProduct() {
                 <div className="flex items-center justify-between">
                   <div>
                     <Label>متغيرات المنتج</Label>
-                    <p className="text-sm text-muted-foreground">مثل: مقاسات، ألوان</p>
+                    <p className="text-sm nasaq-text-sec">مثل: مقاسات، ألوان</p>
                   </div>
                   <Switch
                     checked={formData.hasVariants}
@@ -393,32 +393,32 @@ export default function VendorAddProduct() {
               <CardDescription>راجع بيانات المنتج قبل الحفظ</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
-              <div className="bg-gray-50 rounded-xl p-5 space-y-4">
+              <div className="nasaq-bg-page rounded-xl p-5 space-y-4">
                 <div className="flex justify-between">
-                  <span className="text-muted-foreground">اسم المنتج</span>
+                  <span className="nasaq-text-sec">اسم المنتج</span>
                   <span className="font-medium">{formData.name || '-'}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-muted-foreground">السعر</span>
+                  <span className="nasaq-text-sec">السعر</span>
                   <span className="font-medium">{formData.price} ر.س</span>
                 </div>
                 {formData.compareAtPrice && (
                   <div className="flex justify-between">
-                    <span className="text-muted-foreground">السعر قبل الخصم</span>
+                    <span className="nasaq-text-sec">السعر قبل الخصم</span>
                     <span className="font-medium line-through text-[var(--nasaq-primary)]">{formData.compareAtPrice} ر.س</span>
                   </div>
                 )}
                 <div className="flex justify-between">
-                  <span className="text-muted-foreground">SKU</span>
+                  <span className="nasaq-text-sec">SKU</span>
                   <span className="font-medium">{formData.sku || '-'}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-muted-foreground">المخزون</span>
+                  <span className="nasaq-text-sec">المخزون</span>
                   <span className="font-medium">{formData.stock || 'غير محدد'}</span>
                 </div>
                 {formData.variants.length > 0 && (
                   <div>
-                    <span className="text-muted-foreground">المتغيرات:</span>
+                    <span className="nasaq-text-sec">المتغيرات:</span>
                     <ul className="mt-2 space-y-1">
                       {formData.variants.map((v, i) => (
                         <li key={i} className="text-sm">

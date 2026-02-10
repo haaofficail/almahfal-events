@@ -56,7 +56,7 @@ export default function VendorReviews() {
         {[1, 2, 3, 4, 5].map((star) => (
           <Star
             key={star}
-            className={`w-4 h-4 ${star <= rating ? "fill-yellow-400 text-[var(--nasaq-primary)]" : "text-gray-300"}`}
+            className={`w-4 h-4 ${star <= rating ? "fill-yellow-400 text-[var(--nasaq-primary)]" : "nasaq-text-muted"}`}
           />
         ))}
       </div>
@@ -79,7 +79,7 @@ export default function VendorReviews() {
         {/* Header */}
         <div>
           <h1 className="text-2xl font-bold">التقييمات</h1>
-          <p className="text-muted-foreground">إدارة تقييمات العملاء والرد عليها</p>
+          <p className="nasaq-text-sec">إدارة تقييمات العملاء والرد عليها</p>
         </div>
 
         {/* Stats Cards */}
@@ -88,7 +88,7 @@ export default function VendorReviews() {
             <CardContent className="pt-4">
               <div className="text-center">
                 <div className="text-2xl font-bold">{stats.total}</div>
-                <div className="text-sm text-muted-foreground">إجمالي التقييمات</div>
+                <div className="text-sm nasaq-text-sec">إجمالي التقييمات</div>
               </div>
             </CardContent>
           </Card>
@@ -96,7 +96,7 @@ export default function VendorReviews() {
             <CardContent className="pt-4">
               <div className="text-center">
                 <div className="text-2xl font-bold text-[var(--nasaq-primary)]">{stats.pending}</div>
-                <div className="text-sm text-muted-foreground">قيد المراجعة</div>
+                <div className="text-sm nasaq-text-sec">قيد المراجعة</div>
               </div>
             </CardContent>
           </Card>
@@ -104,7 +104,7 @@ export default function VendorReviews() {
             <CardContent className="pt-4">
               <div className="text-center">
                 <div className="text-2xl font-bold text-[var(--nasaq-primary)]">{stats.approved}</div>
-                <div className="text-sm text-muted-foreground">معتمدة</div>
+                <div className="text-sm nasaq-text-sec">معتمدة</div>
               </div>
             </CardContent>
           </Card>
@@ -112,7 +112,7 @@ export default function VendorReviews() {
             <CardContent className="pt-4">
               <div className="text-center">
                 <div className="text-2xl font-bold text-[var(--nasaq-primary)]">{stats.rejected}</div>
-                <div className="text-sm text-muted-foreground">مرفوضة</div>
+                <div className="text-sm nasaq-text-sec">مرفوضة</div>
               </div>
             </CardContent>
           </Card>
@@ -123,7 +123,7 @@ export default function VendorReviews() {
                   <span className="text-2xl font-bold">{stats.averageRating?.toFixed(1) || "0.0"}</span>
                   <Star className="w-5 h-5 fill-yellow-400 text-[var(--nasaq-primary)]" />
                 </div>
-                <div className="text-sm text-muted-foreground">متوسط التقييم</div>
+                <div className="text-sm nasaq-text-sec">متوسط التقييم</div>
               </div>
             </CardContent>
           </Card>
@@ -140,9 +140,9 @@ export default function VendorReviews() {
           <CardContent>
             {reviews.length === 0 ? (
               <div className="text-center py-12">
-                <MessageSquare className="w-12 h-12 mx-auto text-muted-foreground mb-4" />
+                <MessageSquare className="w-12 h-12 mx-auto nasaq-text-sec mb-4" />
                 <h3 className="text-lg font-medium">لا توجد تقييمات بعد</h3>
-                <p className="text-muted-foreground">ستظهر هنا تقييمات العملاء عند إضافتها</p>
+                <p className="nasaq-text-sec">ستظهر هنا تقييمات العملاء عند إضافتها</p>
               </div>
             ) : (
               <div className="space-y-4">
@@ -161,7 +161,7 @@ export default function VendorReviews() {
                         </div>
                         <div className="flex items-center gap-2">
                           {renderStars(review.rating)}
-                          <span className="text-sm text-muted-foreground">
+                          <span className="text-sm nasaq-text-sec">
                             {new Date(review.createdAt).toLocaleDateString("ar-SA")}
                           </span>
                         </div>
@@ -174,21 +174,21 @@ export default function VendorReviews() {
                     )}
 
                     {review.serviceName && (
-                      <div className="text-xs text-muted-foreground">
+                      <div className="text-xs nasaq-text-sec">
                         الخدمة: {review.serviceName}
                       </div>
                     )}
 
                     {/* Response Section */}
                     {review.response ? (
-                      <div className="bg-muted/50 rounded-lg p-3 mt-2">
+                      <div className="nasaq-bg-light/50 rounded-lg p-3 mt-2">
                         <div className="flex items-center gap-2 text-sm font-medium mb-1">
                           <Reply className="w-4 h-4" />
                           ردك
                         </div>
                         <p className="text-sm">{review.response}</p>
                         {review.responseAt && (
-                          <div className="text-xs text-muted-foreground mt-1">
+                          <div className="text-xs nasaq-text-sec mt-1">
                             {new Date(review.responseAt).toLocaleDateString("ar-SA")}
                           </div>
                         )}
@@ -231,7 +231,7 @@ export default function VendorReviews() {
           </DialogHeader>
           <div className="space-y-4">
             {selectedReview && (
-              <div className="bg-muted/50 rounded-lg p-3">
+              <div className="nasaq-bg-light/50 rounded-lg p-3">
                 <div className="flex items-center gap-2 mb-2">
                   <span className="font-medium">{selectedReview.customerName || "عميل"}</span>
                   {renderStars(selectedReview.rating)}

@@ -93,16 +93,16 @@ export default function VendorFlowerDailyOffer() {
   }, [inventory]);
 
   return (
-    <div className="min-h-screen bg-gray-50/80">
-      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-100">
+    <div className="min-h-screen nasaq-bg-page/80">
+      <header className="sticky top-0 z-40 nasaq-bg-surface/95 backdrop-blur-md border-b nasaq-border-subtle">
         <div className="px-5 py-3 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <button onClick={() => navigate("/vendor/flowers")} className="p-2 hover:bg-gray-100 rounded-xl">
-              <ArrowLeft className="w-5 h-5 text-gray-600" />
+            <button onClick={() => navigate("/vendor/flowers")} className="p-2 hover:nasaq-bg-light rounded-xl">
+              <ArrowLeft className="w-5 h-5 nasaq-text-sec" />
             </button>
             <div>
-              <h1 className="text-lg font-bold text-foreground">عرض اليوم والتنبيهات</h1>
-              <p className="text-xs text-gray-500">إدارة ذكية للمخزون</p>
+              <h1 className="text-lg font-bold nasaq-text-primary">عرض اليوم والتنبيهات</h1>
+              <p className="text-xs nasaq-text-sec">إدارة ذكية للمخزون</p>
             </div>
           </div>
         </div>
@@ -114,23 +114,23 @@ export default function VendorFlowerDailyOffer() {
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-2">
               <Tag className="w-5 h-5 text-[var(--nasaq-primary)]" />
-              <h3 className="font-bold text-foreground">عرض اليوم</h3>
+              <h3 className="font-bold nasaq-text-primary">عرض اليوم</h3>
             </div>
             <Switch
               checked={!!rules?.dailyOfferEnabled}
               onCheckedChange={(v) => updateRulesMutation.mutate({ facilityId: facilityId!, dailyOfferEnabled: v })}
             />
           </div>
-          <p className="text-xs text-gray-600 mb-3">يتكوّن تلقائياً من ورد مر عليه يوم أو كميات عالية — كمية محدودة وتخصيص أقل</p>
+          <p className="text-xs nasaq-text-sec mb-3">يتكوّن تلقائياً من ورد مر عليه يوم أو كميات عالية — كمية محدودة وتخصيص أقل</p>
 
           {dailyOfferItems.length > 0 ? (
             <div className="space-y-2">
               <p className="text-xs font-bold text-[var(--nasaq-primary)]">في عرض اليوم ({toArabicNumber(dailyOfferItems.length)} صنف):</p>
               {dailyOfferItems.map((item: any) => (
-                <div key={item.id} className="bg-white rounded-xl p-3 flex items-center justify-between">
+                <div key={item.id} className="nasaq-bg-surface rounded-xl p-3 flex items-center justify-between">
                   <div>
-                    <p className="text-sm font-medium text-foreground">{item.name}</p>
-                    <p className="text-xs text-gray-500">الكمية: {toArabicNumber(item.quantity)}</p>
+                    <p className="text-sm font-medium nasaq-text-primary">{item.name}</p>
+                    <p className="text-xs nasaq-text-sec">الكمية: {toArabicNumber(item.quantity)}</p>
                   </div>
                   <button onClick={() => handleRemoveFromDailyOffer(item.id)} className="text-xs text-[var(--nasaq-primary)] hover:text-[var(--nasaq-primary)] font-medium">
                     إزالة
@@ -139,18 +139,18 @@ export default function VendorFlowerDailyOffer() {
               ))}
             </div>
           ) : (
-            <p className="text-xs text-gray-500 italic">لا يوجد ورد في عرض اليوم حالياً</p>
+            <p className="text-xs nasaq-text-sec italic">لا يوجد ورد في عرض اليوم حالياً</p>
           )}
 
           {dailyOfferCandidates.length > 0 && (
             <div className="mt-3 pt-3 border-t border-[var(--nasaq-primary)]">
               <p className="text-xs font-bold text-[var(--nasaq-primary)] mb-2">مرشحات لعرض اليوم:</p>
               {dailyOfferCandidates.filter((c: any) => !c.isInDailyOffer).slice(0, 5).map((item: any) => (
-                <div key={item.id} className="bg-white/80 rounded-lg p-2 flex items-center justify-between mb-1">
+                <div key={item.id} className="nasaq-bg-surface/80 rounded-lg p-2 flex items-center justify-between mb-1">
                   <div className="flex items-center gap-2">
                     <span className="text-xs">{getAgeStatus(getFlowerAge(item.receivedAt)).icon}</span>
-                    <span className="text-sm text-foreground">{item.name}</span>
-                    <span className="text-xs text-gray-500">({toArabicNumber(item.quantity)} حبة)</span>
+                    <span className="text-sm nasaq-text-primary">{item.name}</span>
+                    <span className="text-xs nasaq-text-sec">({toArabicNumber(item.quantity)} حبة)</span>
                   </div>
                   <button onClick={() => handleAddToDailyOffer(item.id)} className="text-xs text-[var(--nasaq-primary)] hover:text-[var(--nasaq-primary)] font-bold">
                     + أضف
@@ -166,22 +166,22 @@ export default function VendorFlowerDailyOffer() {
           <div className="flex items-center justify-between mb-2">
             <div className="flex items-center gap-2">
               <Zap className="w-5 h-5 text-[var(--nasaq-primary)]" />
-              <h3 className="font-bold text-foreground">وضع الزحمة</h3>
+              <h3 className="font-bold nasaq-text-primary">وضع الزحمة</h3>
             </div>
             <Switch
               checked={!!rules?.rushModeEnabled}
               onCheckedChange={(v) => updateRulesMutation.mutate({ facilityId: facilityId!, rushModeEnabled: v })}
             />
           </div>
-          <p className="text-xs text-gray-600">عند التفعيل: تقليل الخيارات، إيقاف الهدايا، عرض الباقات المناسبة للزحمة فقط</p>
+          <p className="text-xs nasaq-text-sec">عند التفعيل: تقليل الخيارات، إيقاف الهدايا، عرض الباقات المناسبة للزحمة فقط</p>
         </div>
 
         {/* تنبيهات عمر الورد */}
-        <div className="bg-white rounded-2xl shadow-sm border border-gray-100">
-          <div className="p-4 border-b border-gray-100">
+        <div className="nasaq-bg-surface rounded-2xl shadow-sm border nasaq-border-subtle">
+          <div className="p-4 border-b nasaq-border-subtle">
             <div className="flex items-center gap-2">
               <Bell className="w-5 h-5 text-[var(--nasaq-primary)]" />
-              <h3 className="font-bold text-foreground">تنبيهات عمر الورد</h3>
+              <h3 className="font-bold nasaq-text-primary">تنبيهات عمر الورد</h3>
               <span className="px-2 py-0.5 bg-[var(--nasaq-primary)] text-[var(--nasaq-primary)] text-xs rounded-full font-bold">
                 {toArabicNumber(alertFlowers.length)}
               </span>
@@ -189,14 +189,14 @@ export default function VendorFlowerDailyOffer() {
           </div>
 
           {isLoading ? (
-            <div className="p-8 text-center"><Loader2 className="w-6 h-6 animate-spin text-gray-400 mx-auto" /></div>
+            <div className="p-8 text-center"><Loader2 className="w-6 h-6 animate-spin nasaq-text-muted mx-auto" /></div>
           ) : alertFlowers.length === 0 ? (
             <div className="p-8 text-center">
               <Flower2 className="w-10 h-10 text-[var(--nasaq-primary)] mx-auto mb-2" />
-              <p className="text-sm text-gray-500">كل الورد طازج — لا توجد تنبيهات</p>
+              <p className="text-sm nasaq-text-sec">كل الورد طازج — لا توجد تنبيهات</p>
             </div>
           ) : (
-            <div className="divide-y divide-gray-50">
+            <div className="divide-y nasaq-divide">
               {alertFlowers.map((item: any) => {
                 const age = getFlowerAge(item.receivedAt);
                 const status = getAgeStatus(age);
@@ -208,19 +208,19 @@ export default function VendorFlowerDailyOffer() {
                       </div>
                       <div className="flex-1">
                         <div className="flex items-center gap-2 mb-1">
-                          <h4 className="font-bold text-foreground text-sm">{item.name}</h4>
+                          <h4 className="font-bold nasaq-text-primary text-sm">{item.name}</h4>
                           <span className={`px-2 py-0.5 text-xs rounded-full font-bold ${status.color === 'red' ? 'bg-[var(--nasaq-primary)] text-[var(--nasaq-primary)]' : 'bg-[var(--nasaq-primary)] text-[var(--nasaq-primary)]'}`}>
                             {status.icon} {toArabicNumber(age)} ساعة
                           </span>
                         </div>
-                        <p className="text-xs text-gray-500 mb-2">الكمية: {toArabicNumber(item.quantity)} حبة</p>
+                        <p className="text-xs nasaq-text-sec mb-2">الكمية: {toArabicNumber(item.quantity)} حبة</p>
                         <div className="flex gap-2">
                           {!item.isInDailyOffer && (
                             <button onClick={() => handleAddToDailyOffer(item.id)} className="px-3 py-1.5 bg-[var(--nasaq-primary)] text-[var(--nasaq-primary)] text-xs rounded-lg font-medium hover:bg-[var(--nasaq-primary)]">
                               إدخاله في عرض اليوم
                             </button>
                           )}
-                          <button onClick={() => handleDeactivate(item.id)} className="px-3 py-1.5 bg-gray-100 text-gray-600 text-xs rounded-lg font-medium hover:bg-gray-200">
+                          <button onClick={() => handleDeactivate(item.id)} className="px-3 py-1.5 nasaq-bg-light nasaq-text-sec text-xs rounded-lg font-medium hover:nasaq-nasaq-bg-light">
                             إيقاف عرضه
                           </button>
                         </div>
@@ -234,11 +234,11 @@ export default function VendorFlowerDailyOffer() {
         </div>
 
         {/* إظهار تفاصيل الورد للعميل */}
-        <div className="bg-white rounded-2xl p-4 shadow-sm border border-gray-100">
+        <div className="nasaq-bg-surface rounded-2xl p-4 shadow-sm border nasaq-border-subtle">
           <div className="flex items-center justify-between">
             <div>
-              <h3 className="font-bold text-foreground text-sm">إظهار تفاصيل الورد للعميل</h3>
-              <p className="text-xs text-gray-500">المصدر (كيني/هولندي) — افتراضياً مخفي</p>
+              <h3 className="font-bold nasaq-text-primary text-sm">إظهار تفاصيل الورد للعميل</h3>
+              <p className="text-xs nasaq-text-sec">المصدر (كيني/هولندي) — افتراضياً مخفي</p>
             </div>
             <Switch
               checked={!!rules?.showFlowerDetailsToCustomer}

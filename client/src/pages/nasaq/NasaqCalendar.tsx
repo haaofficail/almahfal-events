@@ -67,7 +67,7 @@ export default function NasaqCalendar() {
       cancelled: "bg-red-100 text-red-800 border-red-300",
       completed: "bg-[background-color:var(--nasaq-bg-light)] text-[color:var(--nasaq-primary-dark)] border-blue-300",
     };
-    return colors[status] || "bg-gray-100 text-gray-800 border-gray-300";
+    return colors[status] || "nasaq-bg-light nasaq-text-primary nasaq-border-default";
   };
 
   const isCurrentMonth = (date: Date) => date.getMonth() === currentDate.getMonth();
@@ -77,8 +77,8 @@ export default function NasaqCalendar() {
     <div className="min-h-screen bg-gradient-to-br from-[background-color:var(--nasaq-bg-light)] via-white to-indigo-50 p-5">
       <div className="max-w-7xl mx-auto">
         <div className="mb-8">
-          <h1 className="text-3xl font-bold text-text-gray-900 mb-2">تقويم الحجوزات</h1>
-          <p className="text-gray-600">عرض شامل لجميع الحجوزات على التقويم</p>
+          <h1 className="text-3xl font-bold text-nasaq-text-primary mb-2">تقويم الحجوزات</h1>
+          <p className="nasaq-text-sec">عرض شامل لجميع الحجوزات على التقويم</p>
         </div>
         <Card className="mb-6">
           <CardContent className="pt-6">
@@ -91,12 +91,12 @@ export default function NasaqCalendar() {
                 <Button variant="outline" onClick={() => setCurrentDate(new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 1))}>
                   <ChevronLeft className="h-4 w-4" />
                 </Button>
-                <div className="text-xl font-bold text-text-gray-900 mr-4">
+                <div className="text-xl font-bold text-nasaq-text-primary mr-4">
                   {currentDate.toLocaleDateString("ar-SA", { year: "numeric", month: "long" })}
                 </div>
               </div>
               <div className="flex items-center gap-2">
-                <Filter className="h-5 w-5 text-gray-400" />
+                <Filter className="h-5 w-5 nasaq-text-muted" />
                 <Select value={selectedService} onValueChange={setSelectedService}>
                   <SelectTrigger className="w-[200px]">
                     <SelectValue placeholder="جميع الخدمات" />
@@ -117,14 +117,14 @@ export default function NasaqCalendar() {
             {isLoading ? (
               <div className="p-12 text-center">
                 <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[color:var(--nasaq-primary)] mx-auto mb-4"></div>
-                <p className="text-gray-600">جاري التحميل...</p>
+                <p className="nasaq-text-sec">جاري التحميل...</p>
               </div>
             ) : (
               <div className="overflow-x-auto">
                 <div className="min-w-[800px]">
-                  <div className="grid grid-cols-7 border-b bg-gray-50">
+                  <div className="grid grid-cols-7 border-b nasaq-bg-page">
                     {["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"].map((day) => (
-                      <div key={day} className="p-4 text-center font-semibold text-gray-700 border-l last:border-l-0">{day}</div>
+                      <div key={day} className="p-4 text-center font-semibold nasaq-text-primary border-l last:border-l-0">{day}</div>
                     ))}
                   </div>
                   <div className="grid grid-cols-7">
@@ -134,8 +134,8 @@ export default function NasaqCalendar() {
                       const isOtherMonth = !isCurrentMonth(day);
                       const isTodayDate = isToday(day);
                       return (
-                        <div key={index} className={`min-h-[120px] border-b border-l last:border-l-0 p-2 ${isOtherMonth ? "bg-gray-50" : "bg-white"} ${isTodayDate ? "ring-2 ring-blue-400 ring-inset" : ""}`}>
-                          <div className={`text-sm font-medium mb-2 ${isOtherMonth ? "text-gray-400" : isTodayDate ? "text-[color:var(--nasaq-primary)] font-bold" : "text-gray-700"}`}>
+                        <div key={index} className={`min-h-[120px] border-b border-l last:border-l-0 p-2 ${isOtherMonth ? "nasaq-bg-page" : "nasaq-bg-surface"} ${isTodayDate ? "ring-2 ring-blue-400 ring-inset" : ""}`}>
+                          <div className={`text-sm font-medium mb-2 ${isOtherMonth ? "nasaq-text-muted" : isTodayDate ? "text-[color:var(--nasaq-primary)] font-bold" : "nasaq-text-primary"}`}>
                             {day.getDate()}
                           </div>
                           <div className="space-y-1">
@@ -145,7 +145,7 @@ export default function NasaqCalendar() {
                                 <div className="truncate opacity-75">{booking.customerName}</div>
                               </button>
                             ))}
-                            {dayBookings.length > 3 && <div className="text-xs text-gray-500 text-center">+{dayBookings.length - 3} المزيد</div>}
+                            {dayBookings.length > 3 && <div className="text-xs nasaq-text-sec text-center">+{dayBookings.length - 3} المزيد</div>}
                           </div>
                         </div>
                       );

@@ -150,11 +150,11 @@ export default function VendorWhatsAppNotifications() {
             </Button>
           </Link>
           <div>
-            <h1 className="text-2xl font-bold text-foreground flex items-center gap-2">
+            <h1 className="text-2xl font-bold nasaq-text-primary flex items-center gap-2">
               <Bell className="h-6 w-6" style={{ color: NASAQ_BLUE }} />
               إشعارات واتساب التلقائية
             </h1>
-            <p className="text-sm text-muted-foreground mt-1">
+            <p className="text-sm nasaq-text-sec mt-1">
               إعداد الإشعارات التلقائية لأحداث الحجوزات والمدفوعات
             </p>
           </div>
@@ -188,7 +188,7 @@ export default function VendorWhatsAppNotifications() {
             </div>
             <div>
               <p className="text-sm font-medium">كيف تعمل الإشعارات التلقائية؟</p>
-              <p className="text-xs text-muted-foreground mt-1">
+              <p className="text-xs nasaq-text-sec mt-1">
                 عند تفعيل إشعار لحدث معين، سيتم إرسال رسالة واتساب تلقائياً للمستلم المحدد عند حدوث هذا الحدث.
                 يمكنك ربط كل إشعار بقالب رسالة مخصص من صفحة القوالب.
               </p>
@@ -212,20 +212,20 @@ export default function VendorWhatsAppNotifications() {
                 <div
                   key={evt.key}
                   className={`flex items-center justify-between px-6 py-4 border-t transition-colors ${
-                    setting.isActive ? "bg-accent/30" : ""
+                    setting.isActive ? "nasaq-bg-light/30" : ""
                   }`}
                 >
                   <div className="flex items-center gap-4 flex-1 min-w-0">
                     <div className="w-10 h-10 rounded-lg flex items-center justify-center shrink-0" style={{
                       backgroundColor: setting.isActive
                         ? `color-mix(in oklch, ${NASAQ_BLUE} 15%, transparent)`
-                        : "var(--muted)"
+                        : "var(--nasaq-bg-light)"
                     }}>
-                      <Icon className="w-5 h-5" style={{ color: setting.isActive ? NASAQ_BLUE : "var(--muted-foreground)" }} />
+                      <Icon className="w-5 h-5" style={{ color: setting.isActive ? NASAQ_BLUE : "var(--nasaq-text-secondary)" }} />
                     </div>
                     <div className="flex-1 min-w-0">
                       <p className="font-medium text-sm">{evt.label}</p>
-                      <p className="text-xs text-muted-foreground">{evt.desc}</p>
+                      <p className="text-xs nasaq-text-sec">{evt.desc}</p>
                     </div>
                   </div>
 
@@ -284,7 +284,7 @@ export default function VendorWhatsAppNotifications() {
               <MessageSquare className="w-5 h-5" style={{ color: NASAQ_BLUE }} />
               <div>
                 <p className="font-medium text-sm">تخصيص قوالب الرسائل</p>
-                <p className="text-xs text-muted-foreground">أنشئ قوالب مخصصة لكل نوع إشعار</p>
+                <p className="text-xs nasaq-text-sec">أنشئ قوالب مخصصة لكل نوع إشعار</p>
               </div>
             </div>
             <Link href="/vendor/whatsapp/templates">

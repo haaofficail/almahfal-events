@@ -68,7 +68,7 @@ export default function VendorInvoices() {
         <CardContent>
           <div className="flex flex-col md:flex-row gap-4 mb-6">
             <div className="relative flex-1">
-              <Search className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+              <Search className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 nasaq-text-sec" />
               <Input
                 placeholder="ابحث برقم الفاتورة..."
                 value={searchQuery}
@@ -127,9 +127,9 @@ export default function VendorInvoices() {
             </Table>
           ) : (
             <div className="text-center py-16">
-              <FileText className="mx-auto h-12 w-12 text-gray-400" />
-              <h3 className="mt-2 text-sm font-medium text-gray-900">لا توجد فواتير</h3>
-              <p className="mt-1 text-sm text-gray-500">لم يتم العثور على فواتير تطابق بحثك أو الفلتر الحالي.</p>
+              <FileText className="mx-auto h-12 w-12 nasaq-text-muted" />
+              <h3 className="mt-2 text-sm font-medium nasaq-text-primary">لا توجد فواتير</h3>
+              <p className="mt-1 text-sm nasaq-text-sec">لم يتم العثور على فواتير تطابق بحثك أو الفلتر الحالي.</p>
             </div>
           )}
         </CardContent>

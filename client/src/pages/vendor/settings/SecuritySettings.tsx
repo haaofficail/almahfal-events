@@ -38,17 +38,17 @@ export default function SecuritySettings() {
         <CardContent className="space-y-4">
           <div className="flex items-center justify-between rounded-md border p-4">
             <div className="flex items-center gap-3">
-              <Mail className="h-5 w-5 text-gray-500" />
+              <Mail className="h-5 w-5 nasaq-text-sec" />
               <span className="font-medium">البريد الإلكتروني</span>
             </div>
-            <span className="text-gray-700">{user.email}</span>
+            <span className="nasaq-text-primary">{user.email}</span>
           </div>
           <div className="flex items-center justify-between rounded-md border p-4">
             <div className="flex items-center gap-3">
-              <LogIn className="h-5 w-5 text-gray-500" />
+              <LogIn className="h-5 w-5 nasaq-text-sec" />
               <span className="font-medium">آخر تسجيل دخول</span>
             </div>
-            <span className="text-gray-700">
+            <span className="nasaq-text-primary">
               {(user as any).lastLogin ? new Date((user as any).lastLogin).toLocaleString('ar-SA') : 'غير متاح'}
             </span>
           </div>
@@ -65,7 +65,7 @@ export default function SecuritySettings() {
         </CardHeader>
         <CardContent>
           {/* Placeholder for connected devices list */}
-          <div className="text-center text-gray-500 py-5">
+          <div className="text-center nasaq-text-sec py-5">
             <p>لا توجد أجهزة متصلة حالياً.</p>
             <p className="text-sm">سيتم عرض قائمة الأجهزة هنا عند توفر الميزة.</p>
           </div>

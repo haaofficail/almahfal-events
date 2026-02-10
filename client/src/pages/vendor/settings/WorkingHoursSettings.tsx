@@ -101,7 +101,7 @@ const WorkingHoursSettings = () => {
     return (
         <div className="flex flex-col items-center justify-center h-64 bg-[var(--nasaq-primary)]/50 border border-[var(--nasaq-primary)] rounded-lg p-4">
             <p className="text-[var(--nasaq-primary)] font-semibold">حدث خطأ</p>
-            <p className="text-gray-600 mt-2">لم نتمكن من تحميل بيانات ساعات العمل. يرجى تحديث الصفحة والمحاولة مرة أخرى.</p>
+            <p className="nasaq-text-sec mt-2">لم نتمكن من تحميل بيانات ساعات العمل. يرجى تحديث الصفحة والمحاولة مرة أخرى.</p>
         </div>
     );
   }
@@ -138,7 +138,7 @@ const WorkingHoursSettings = () => {
                         dir="ltr"
                     />
                 </div>
-                <span className="text-gray-500">-</span>
+                <span className="nasaq-text-sec">-</span>
                 <div className='relative'>
                     <Input
                         type="time"

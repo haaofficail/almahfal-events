@@ -152,7 +152,7 @@ export default function DepositSettings() {
                     max={100}
                     step={5}
                   />
-                  <div className="flex justify-between text-sm text-muted-foreground">
+                  <div className="flex justify-between text-sm nasaq-text-sec">
                     <span>10%</span>
                     <span>50%</span>
                     <span>100%</span>
@@ -162,7 +162,7 @@ export default function DepositSettings() {
                 <div className="flex items-center justify-between pt-4 border-t">
                   <div>
                     <Label>السماح للعميل باختيار النسبة</Label>
-                    <p className="text-sm text-muted-foreground">
+                    <p className="text-sm nasaq-text-sec">
                       يمكن للعميل اختيار نسبة عربون مختلفة
                     </p>
                   </div>
@@ -250,7 +250,7 @@ export default function DepositSettings() {
               <CardContent className="space-y-4">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <CreditCard className="h-5 w-5 text-muted-foreground" />
+                    <CreditCard className="h-5 w-5 nasaq-text-sec" />
                     <Label>الدفع الإلكتروني</Label>
                   </div>
                   <Switch
@@ -261,7 +261,7 @@ export default function DepositSettings() {
                 
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <Banknote className="h-5 w-5 text-muted-foreground" />
+                    <Banknote className="h-5 w-5 nasaq-text-sec" />
                     <Label>الدفع النقدي</Label>
                   </div>
                   <Switch
@@ -272,7 +272,7 @@ export default function DepositSettings() {
                 
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <Building2 className="h-5 w-5 text-muted-foreground" />
+                    <Building2 className="h-5 w-5 nasaq-text-sec" />
                     <Label>التحويل البنكي</Label>
                   </div>
                   <Switch
@@ -322,7 +322,7 @@ export default function DepositSettings() {
                         min={0}
                         max={100}
                       />
-                      <span className="text-muted-foreground">%</span>
+                      <span className="nasaq-text-sec">%</span>
                     </div>
                   </div>
                 )}
@@ -352,7 +352,7 @@ export default function DepositSettings() {
                 <div className="flex items-center justify-between">
                   <div>
                     <Label>إرسال تذكير قبل موعد السداد</Label>
-                    <p className="text-sm text-muted-foreground">
+                    <p className="text-sm nasaq-text-sec">
                       تذكير العميل بموعد سداد المتبقي
                     </p>
                   </div>
@@ -373,7 +373,7 @@ export default function DepositSettings() {
                         min={1}
                         max={7}
                       />
-                      <span className="text-muted-foreground">أيام</span>
+                      <span className="nasaq-text-sec">أيام</span>
                     </div>
                   </div>
                 )}

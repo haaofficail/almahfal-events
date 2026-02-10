@@ -134,7 +134,7 @@ export default function VendorMessages() {
   return (
     <div className="min-h-screen bg-background" dir="rtl">
       {/* Header */}
-      <header className="bg-white border-b border-border sticky top-0 z-10">
+      <header className="nasaq-bg-surface border-b nasaq-border-default sticky top-0 z-10">
         <div className="container py-4">
           <div className="flex items-center gap-3">
             <Link href="/nasaq/dashboard">
@@ -143,8 +143,8 @@ export default function VendorMessages() {
               </Button>
             </Link>
             <div>
-              <h1 className="text-xl font-bold text-foreground">المحادثات</h1>
-              <p className="text-sm text-muted-foreground">تواصل مع عملائك</p>
+              <h1 className="text-xl font-bold nasaq-text-primary">المحادثات</h1>
+              <p className="text-sm nasaq-text-sec">تواصل مع عملائك</p>
             </div>
           </div>
         </div>
@@ -153,10 +153,10 @@ export default function VendorMessages() {
       <div className="container py-4">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 h-[calc(100vh-140px)]">
           {/* قائمة المحادثات */}
-          <Card className="lg:col-span-1 overflow-hidden border-border">
-            <div className="p-4 border-b border-border">
+          <Card className="lg:col-span-1 overflow-hidden nasaq-border-default">
+            <div className="p-4 border-b nasaq-border-default">
               <div className="relative">
-                <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+                <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 nasaq-text-muted" />
                 <Input
                   placeholder="بحث في المحادثات..."
                   value={searchQuery}
@@ -181,9 +181,9 @@ export default function VendorMessages() {
                 </div>
               ) : filteredConversations?.length === 0 ? (
                 <div className="p-6 text-center">
-                  <MessageSquare className="w-12 h-12 mx-auto text-gray-300 mb-3" />
-                  <p className="text-gray-500">لا توجد محادثات</p>
-                  <p className="text-sm text-gray-400 mt-1">
+                  <MessageSquare className="w-12 h-12 mx-auto nasaq-text-muted mb-3" />
+                  <p className="nasaq-text-sec">لا توجد محادثات</p>
+                  <p className="text-sm nasaq-text-muted mt-1">
                     ستظهر هنا محادثات العملاء
                   </p>
                 </div>
@@ -193,7 +193,7 @@ export default function VendorMessages() {
                     key={conv.id}
                     onClick={() => setSelectedConversationId(conv.id)}
                     className={cn(
-                      "p-4 border-b border-border cursor-pointer transition-colors hover:bg-[var(--nasaq-primary)]/5",
+                      "p-4 border-b nasaq-border-default cursor-pointer transition-colors hover:bg-[var(--nasaq-primary)]/5",
                       selectedConversationId === conv.id && "bg-[var(--nasaq-primary)]/10 border-r-2 border-r-[var(--nasaq-primary)]"
                     )}
                   >
@@ -206,14 +206,14 @@ export default function VendorMessages() {
                       </Avatar>
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center justify-between">
-                          <h3 className="font-semibold text-foreground truncate">
+                          <h3 className="font-semibold nasaq-text-primary truncate">
                             {conv.customer?.name || "عميل"}
                           </h3>
-                          <span className="text-xs text-gray-400">
+                          <span className="text-xs nasaq-text-muted">
                             {formatMessageTime(conv.lastMessageAt)}
                           </span>
                         </div>
-                        <p className="text-sm text-gray-500 truncate">
+                        <p className="text-sm nasaq-text-sec truncate">
                           {conv.lastMessage?.content || conv.subject || "محادثة جديدة"}
                         </p>
                       </div>
@@ -230,11 +230,11 @@ export default function VendorMessages() {
           </Card>
 
           {/* نافذة المحادثة */}
-          <Card className="lg:col-span-2 flex flex-col overflow-hidden border-border">
+          <Card className="lg:col-span-2 flex flex-col overflow-hidden nasaq-border-default">
             {selectedConversationId ? (
               <>
                 {/* رأس المحادثة */}
-                <div className="p-4 border-b border-border bg-white flex items-center justify-between">
+                <div className="p-4 border-b nasaq-border-default nasaq-bg-surface flex items-center justify-between">
                   <div className="flex items-center gap-3">
                     <Avatar className="w-10 h-10">
                       <AvatarImage src={conversationInfo?.otherUser?.avatar || ""} />
@@ -243,11 +243,11 @@ export default function VendorMessages() {
                       </AvatarFallback>
                     </Avatar>
                     <div>
-                      <h3 className="font-semibold text-foreground">
+                      <h3 className="font-semibold nasaq-text-primary">
                         {conversationInfo?.otherUser?.name || "عميل"}
                       </h3>
                       {conversationInfo?.otherUser?.phone && (
-                        <span className="text-xs text-gray-500">
+                        <span className="text-xs nasaq-text-sec">
                           {conversationInfo.otherUser.phone}
                         </span>
                       )}
@@ -274,8 +274,8 @@ export default function VendorMessages() {
                     </div>
                   ) : messages?.length === 0 ? (
                     <div className="text-center py-5">
-                      <MessageSquare className="w-12 h-12 mx-auto text-gray-300 mb-3" />
-                      <p className="text-gray-500">ابدأ المحادثة</p>
+                      <MessageSquare className="w-12 h-12 mx-auto nasaq-text-muted mb-3" />
+                      <p className="nasaq-text-sec">ابدأ المحادثة</p>
                     </div>
                   ) : (
                     messages?.map((msg) => {
@@ -293,7 +293,7 @@ export default function VendorMessages() {
                               "max-w-[70%] rounded-2xl px-4 py-2",
                               isMe
                                 ? "bg-gradient-to-l from-[var(--nasaq-primary)] to-[var(--nasaq-primary-dark)] text-white rounded-br-sm"
-                                : "bg-white text-foreground rounded-bl-sm shadow-sm"
+                                : "nasaq-bg-surface nasaq-text-primary rounded-bl-sm shadow-sm"
                             )}
                           >
                             <p className="text-sm">{msg.content}</p>
@@ -303,7 +303,7 @@ export default function VendorMessages() {
                             )}>
                               <span className={cn(
                                 "text-[10px]",
-                                isMe ? "text-white/70" : "text-gray-400"
+                                isMe ? "text-white/70" : "nasaq-text-muted"
                               )}>
                                 {formatMessageTime(msg.createdAt)}
                               </span>
@@ -324,13 +324,13 @@ export default function VendorMessages() {
                 </div>
 
                 {/* حقل الإرسال */}
-                <div className="p-4 border-t border-border bg-white">
+                <div className="p-4 border-t nasaq-border-default nasaq-bg-surface">
                   <div className="flex items-center gap-2">
                     <Button variant="ghost" size="icon">
-                      <Paperclip className="w-5 h-5 text-gray-400" />
+                      <Paperclip className="w-5 h-5 nasaq-text-muted" />
                     </Button>
                     <Button variant="ghost" size="icon">
-                      <ImageIcon className="w-5 h-5 text-gray-400" />
+                      <ImageIcon className="w-5 h-5 nasaq-text-muted" />
                     </Button>
                     <Input
                       placeholder="اكتب رسالتك..."
@@ -356,11 +356,11 @@ export default function VendorMessages() {
             ) : (
               <div className="flex-1 flex items-center justify-center bg-background">
                 <div className="text-center">
-                  <MessageSquare className="w-16 h-14 mx-auto text-gray-300 mb-4" />
-                  <h3 className="text-lg font-semibold text-gray-600 mb-2">
+                  <MessageSquare className="w-16 h-14 mx-auto nasaq-text-muted mb-4" />
+                  <h3 className="text-lg font-semibold nasaq-text-sec mb-2">
                     اختر محادثة
                   </h3>
-                  <p className="text-gray-400">
+                  <p className="nasaq-text-muted">
                     اختر محادثة من القائمة للرد على العميل
                   </p>
                 </div>

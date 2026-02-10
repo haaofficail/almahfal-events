@@ -128,7 +128,7 @@ const VendorBookingsEnterprise = () => {
       <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-gray-600">إجمالي الحجوزات</CardTitle>
+            <CardTitle className="text-sm font-medium nasaq-text-sec">إجمالي الحجوزات</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{stats.total}</div>
@@ -182,7 +182,7 @@ const VendorBookingsEnterprise = () => {
                 onChange={(e) => setSearchTerm(e.target.value)}
                 className="pr-10"
               />
-              <Search className="absolute top-1/2 right-3 -translate-y-1/2 h-4 w-4 text-gray-400" />
+              <Search className="absolute top-1/2 right-3 -translate-y-1/2 h-4 w-4 nasaq-text-muted" />
             </div>
             <Select value={status} onValueChange={handleStatusChange}>
               <SelectTrigger className="w-full md:w-[180px]">
@@ -204,9 +204,9 @@ const VendorBookingsEnterprise = () => {
             </div>
           ) : isError || filteredBookings.length === 0 ? (
             <div className="flex flex-col justify-center items-center h-64 text-center">
-              <Frown className="h-14 w-16 text-gray-400 mb-4" />
+              <Frown className="h-14 w-16 nasaq-text-muted mb-4" />
               <h3 className="text-xl font-semibold">لا توجد حجوزات</h3>
-              <p className="text-gray-500">لم يتم العثور على حجوزات تطابق معايير البحث.</p>
+              <p className="nasaq-text-sec">لم يتم العثور على حجوزات تطابق معايير البحث.</p>
             </div>
           ) : (
             <div className="overflow-x-auto">
@@ -317,17 +317,17 @@ const VendorBookingsEnterprise = () => {
                   <User className="h-5 w-5" />
                   معلومات العميل
                 </h3>
-                <div className="grid grid-cols-2 gap-4 bg-gray-50 p-4 rounded-lg">
+                <div className="grid grid-cols-2 gap-4 nasaq-bg-page p-4 rounded-lg">
                   <div>
-                    <p className="text-sm text-gray-600">الاسم</p>
+                    <p className="text-sm nasaq-text-sec">الاسم</p>
                     <p className="font-medium">{bookingDetails.customer.name}</p>
                   </div>
                   <div>
-                    <p className="text-sm text-gray-600">البريد الإلكتروني</p>
+                    <p className="text-sm nasaq-text-sec">البريد الإلكتروني</p>
                     <p className="font-medium">{bookingDetails.customer.email}</p>
                   </div>
                   <div>
-                    <p className="text-sm text-gray-600">الهاتف</p>
+                    <p className="text-sm nasaq-text-sec">الهاتف</p>
                     <p className="font-medium">{bookingDetails.customer.phone || "غير متوفر"}</p>
                   </div>
                 </div>
@@ -339,8 +339,8 @@ const VendorBookingsEnterprise = () => {
                   <Package className="h-5 w-5" />
                   معلومات الخدمة
                 </h3>
-                <div className="bg-gray-50 p-4 rounded-lg">
-                  <p className="text-sm text-gray-600">الخدمة</p>
+                <div className="nasaq-bg-page p-4 rounded-lg">
+                  <p className="text-sm nasaq-text-sec">الخدمة</p>
                   <p className="font-medium">{bookingDetails.service.title}</p>
                 </div>
               </div>
@@ -351,23 +351,23 @@ const VendorBookingsEnterprise = () => {
                   <Calendar className="h-5 w-5" />
                   معلومات الحجز
                 </h3>
-                <div className="grid grid-cols-2 gap-4 bg-gray-50 p-4 rounded-lg">
+                <div className="grid grid-cols-2 gap-4 nasaq-bg-page p-4 rounded-lg">
                   <div>
-                    <p className="text-sm text-gray-600">تاريخ البداية</p>
+                    <p className="text-sm nasaq-text-sec">تاريخ البداية</p>
                     <p className="font-medium">{new Date(bookingDetails.booking.startDate).toLocaleDateString("ar-SA")}</p>
                   </div>
                   <div>
-                    <p className="text-sm text-gray-600">تاريخ النهاية</p>
+                    <p className="text-sm nasaq-text-sec">تاريخ النهاية</p>
                     <p className="font-medium">{new Date(bookingDetails.booking.endDate).toLocaleDateString("ar-SA")}</p>
                   </div>
                   <div>
-                    <p className="text-sm text-gray-600">الحالة</p>
+                    <p className="text-sm nasaq-text-sec">الحالة</p>
                     <Badge className={getStatusBadgeClass(bookingDetails.booking.status)}>
                       {BOOKING_STATUSES.find(s => s.value === bookingDetails.booking.status)?.label || bookingDetails.booking.status}
                     </Badge>
                   </div>
                   <div>
-                    <p className="text-sm text-gray-600">المبلغ الإجمالي</p>
+                    <p className="text-sm nasaq-text-sec">المبلغ الإجمالي</p>
                     <p className="font-medium text-lg">{parseFloat(bookingDetails.booking.totalPrice).toLocaleString('ar-SA')} ر.س</p>
                   </div>
                 </div>
@@ -408,7 +408,7 @@ const VendorBookingsEnterprise = () => {
               </div>
             </div>
           ) : (
-            <div className="text-center py-8 text-gray-500">
+            <div className="text-center py-8 nasaq-text-sec">
               لم يتم العثور على تفاصيل الحجز
             </div>
           )}

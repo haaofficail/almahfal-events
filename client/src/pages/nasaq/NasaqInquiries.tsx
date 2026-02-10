@@ -67,11 +67,11 @@ export default function NasaqInquiries() {
     <div className="p-5 space-y-4">
       {/* Header */}
       <div>
-        <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-3">
+        <h1 className="text-2xl font-bold nasaq-text-primary flex items-center gap-3">
           <MessageSquare className="w-8 h-8 text-[color:var(--nasaq-primary)]" />
           إدارة الاستفسارات
         </h1>
-        <p className="text-gray-600 mt-2">
+        <p className="nasaq-text-sec mt-2">
           الرد على استفسارات العملاء حول خدماتك
         </p>
       </div>
@@ -82,7 +82,7 @@ export default function NasaqInquiries() {
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-[color:var(--nasaq-primary)] font-medium mb-1">إجمالي الاستفسارات</p>
-              <p className="text-2xl font-bold text-text-gray-900">{stats.total}</p>
+              <p className="text-2xl font-bold text-nasaq-text-primary">{stats.total}</p>
             </div>
             <MessageSquare className="w-12 h-12 text-[color:var(--nasaq-primary)] opacity-50" />
           </div>
@@ -113,7 +113,7 @@ export default function NasaqInquiries() {
       <Card className="p-5">
         <div className="flex flex-col md:flex-row gap-4">
           <div className="flex-1 relative">
-            <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+            <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 nasaq-text-muted" />
             <Input
               type="text"
               placeholder="بحث في الاستفسارات..."
@@ -154,14 +154,14 @@ export default function NasaqInquiries() {
         <div className="flex items-center justify-center h-64">
           <div className="text-center">
             <div className="w-16 h-14 border-4 border-[color:var(--nasaq-primary)] border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
-            <p className="text-gray-600">جاري التحميل...</p>
+            <p className="nasaq-text-sec">جاري التحميل...</p>
           </div>
         </div>
       ) : data?.inquiries.length === 0 ? (
         <Card className="p-12 text-center">
-          <MessageSquare className="w-16 h-14 text-gray-300 mx-auto mb-4" />
-          <h3 className="text-xl font-semibold text-gray-600 mb-2">لا توجد استفسارات</h3>
-          <p className="text-gray-500">لم يتم استلام أي استفسارات بعد</p>
+          <MessageSquare className="w-16 h-14 nasaq-text-muted mx-auto mb-4" />
+          <h3 className="text-xl font-semibold nasaq-text-sec mb-2">لا توجد استفسارات</h3>
+          <p className="nasaq-text-sec">لم يتم استلام أي استفسارات بعد</p>
         </Card>
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
@@ -180,8 +180,8 @@ export default function NasaqInquiries() {
                     <User className="w-5 h-5 text-[color:var(--nasaq-primary)]" />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-gray-900">{inquiry.customerName}</h3>
-                    <p className="text-sm text-gray-500">{inquiry.customerEmail}</p>
+                    <h3 className="font-semibold nasaq-text-primary">{inquiry.customerName}</h3>
+                    <p className="text-sm nasaq-text-sec">{inquiry.customerEmail}</p>
                   </div>
                 </div>
                 <span className={`px-3 py-1 rounded-full text-xs font-semibold ${
@@ -194,18 +194,18 @@ export default function NasaqInquiries() {
               </div>
 
               {/* الخدمة */}
-              <div className="flex items-center gap-2 mb-3 text-sm text-gray-600">
+              <div className="flex items-center gap-2 mb-3 text-sm nasaq-text-sec">
                 <Package className="w-4 h-4" />
                 <span>{inquiry.serviceName}</span>
               </div>
 
               {/* السؤال */}
               <div className="mb-4">
-                <p className="text-gray-800 leading-relaxed">{inquiry.question}</p>
+                <p className="nasaq-text-primary leading-relaxed">{inquiry.question}</p>
               </div>
 
               {/* التاريخ */}
-              <div className="flex items-center gap-2 text-xs text-gray-500">
+              <div className="flex items-center gap-2 text-xs nasaq-text-sec">
                 <Calendar className="w-4 h-4" />
                 <span>{new Date(inquiry.createdAt).toLocaleDateString("ar-SA")}</span>
               </div>
@@ -219,11 +219,11 @@ export default function NasaqInquiries() {
                       className={`p-3 rounded-lg ${
                         reply.isVendor 
                           ? "bg-[background-color:var(--nasaq-bg-light)] border border-blue-200" 
-                          : "bg-gray-50 border border-gray-200"
+                          : "nasaq-bg-page border nasaq-border-default"
                       }`}
                     >
-                      <p className="text-sm text-gray-800">{reply.message}</p>
-                      <p className="text-xs text-gray-500 mt-1">
+                      <p className="text-sm nasaq-text-primary">{reply.message}</p>
+                      <p className="text-xs nasaq-text-sec mt-1">
                         {new Date(reply.createdAt).toLocaleDateString("ar-SA")}
                       </p>
                     </div>
@@ -257,10 +257,10 @@ export default function NasaqInquiries() {
               {/* Header */}
               <div className="flex items-start justify-between">
                 <div>
-                  <h2 className="text-2xl font-bold text-gray-900 mb-2">
+                  <h2 className="text-2xl font-bold nasaq-text-primary mb-2">
                     الرد على الاستفسار
                   </h2>
-                  <p className="text-gray-600">
+                  <p className="nasaq-text-sec">
                     من: {selectedInquiry.customerName}
                   </p>
                 </div>
@@ -276,15 +276,15 @@ export default function NasaqInquiries() {
               </div>
 
               {/* السؤال */}
-              <div className="p-4 bg-gray-50 rounded-lg border">
-                <p className="text-sm text-gray-500 mb-2">السؤال:</p>
-                <p className="text-gray-900">{selectedInquiry.question}</p>
+              <div className="p-4 nasaq-bg-page rounded-lg border">
+                <p className="text-sm nasaq-text-sec mb-2">السؤال:</p>
+                <p className="nasaq-text-primary">{selectedInquiry.question}</p>
               </div>
 
               {/* قوالب الردود */}
               {templates && templates.length > 0 && (
                 <div>
-                  <p className="text-sm font-semibold text-gray-700 mb-2">
+                  <p className="text-sm font-semibold nasaq-text-primary mb-2">
                     قوالب جاهزة:
                   </p>
                   <div className="flex flex-wrap gap-2">
@@ -304,7 +304,7 @@ export default function NasaqInquiries() {
 
               {/* حقل الرد */}
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">
+                <label className="block text-sm font-semibold nasaq-text-primary mb-2">
                   الرد:
                 </label>
                 <Textarea

@@ -81,7 +81,7 @@ const NotificationSettings = () => {
     return (
       <div className="flex items-center justify-center h-64">
         <Loader2 className="h-8 w-8 animate-spin text-primary" />
-        <p className="mr-4 text-muted-foreground">جاري تحميل الإعدادات...</p>
+        <p className="mr-4 nasaq-text-sec">جاري تحميل الإعدادات...</p>
       </div>
     );
   }
@@ -91,7 +91,7 @@ const NotificationSettings = () => {
       <div className="flex flex-col items-center justify-center h-64 bg-destructive/10 rounded-lg">
         <Bell className="h-8 w-8 text-destructive" />
         <p className="mt-4 text-destructive font-semibold">حدث خطأ أثناء جلب الإعدادات</p>
-        <p className="text-muted-foreground">{error.message}</p>
+        <p className="nasaq-text-sec">{error.message}</p>
       </div>
     );
   }
@@ -109,7 +109,7 @@ const NotificationSettings = () => {
           <div className="flex items-center justify-between p-4 border rounded-lg">
             <div>
               <h4 className="font-medium">إشعارات الحجوزات الجديدة</h4>
-              <p className="text-sm text-muted-foreground">تلقي إشعار عند وصول حجز جديد.</p>
+              <p className="text-sm nasaq-text-sec">تلقي إشعار عند وصول حجز جديد.</p>
             </div>
             <Switch
               checked={settings.newBookingNotifications}
@@ -120,7 +120,7 @@ const NotificationSettings = () => {
           <div className="flex items-center justify-between p-4 border rounded-lg">
             <div>
               <h4 className="font-medium">إشعارات الإلغاء</h4>
-              <p className="text-sm text-muted-foreground">تلقي إشعار عند إلغاء العميل للحجز.</p>
+              <p className="text-sm nasaq-text-sec">تلقي إشعار عند إلغاء العميل للحجز.</p>
             </div>
             <Switch
               checked={settings.cancellationNotifications}
@@ -131,7 +131,7 @@ const NotificationSettings = () => {
           <div className="flex items-center justify-between p-4 border rounded-lg">
             <div>
               <h4 className="font-medium">إشعارات التقييمات الجديدة</h4>
-              <p className="text-sm text-muted-foreground">تلقي إشعار عند إضافة تقييم جديد من عميل.</p>
+              <p className="text-sm nasaq-text-sec">تلقي إشعار عند إضافة تقييم جديد من عميل.</p>
             </div>
             <Switch
               checked={settings.reviewNotifications}
@@ -142,7 +142,7 @@ const NotificationSettings = () => {
           <div className="flex items-center justify-between p-4 border rounded-lg">
             <div>
               <h4 className="font-medium">إشعارات الرسائل الجديدة</h4>
-              <p className="text-sm text-muted-foreground">تلقي إشعار عند وصول رسالة جديدة من عميل.</p>
+              <p className="text-sm nasaq-text-sec">تلقي إشعار عند وصول رسالة جديدة من عميل.</p>
             </div>
             <Switch
               checked={settings.messageNotifications}
@@ -153,7 +153,7 @@ const NotificationSettings = () => {
           <div className="flex items-center justify-between p-4 border rounded-lg">
             <div>
               <h4 className="font-medium">إشعارات عمليات الدفع</h4>
-              <p className="text-sm text-muted-foreground">تلقي إشعار عند إتمام عمليات الدفع واستلام الأموال.</p>
+              <p className="text-sm nasaq-text-sec">تلقي إشعار عند إتمام عمليات الدفع واستلام الأموال.</p>
             </div>
             <Switch
               checked={settings.paymentNotifications}

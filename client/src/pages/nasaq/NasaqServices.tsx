@@ -65,11 +65,11 @@ export default function NasaqServices() {
     <div className="space-y-4">
       {/* Page Header */}
       <div>
-        <h1 className="text-2xl font-bold text-foreground flex items-center gap-2">
+        <h1 className="text-2xl font-bold nasaq-text-primary flex items-center gap-2">
           <Package className="h-6 w-6" style={{ color: NASAQ_BLUE }} />
           إدارة الخدمات
         </h1>
-        <p className="text-sm text-muted-foreground mt-1">
+        <p className="text-sm nasaq-text-sec mt-1">
           إدارة جميع الخدمات والمنتجات المتاحة في منشأتك
         </p>
       </div>
@@ -78,16 +78,16 @@ export default function NasaqServices() {
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         {[
           { label: "إجمالي الخدمات", value: filteredServices.length, icon: Package, color: NASAQ_BLUE },
-          { label: "الخدمات النشطة", value: filteredServices.filter((s: any) => s.isActive).length, icon: TrendingUp, color: "var(--color-success)" },
-          { label: "الحجوزات هذا الشهر", value: "24", icon: Calendar, color: "var(--color-warning)" },
+          { label: "الخدمات النشطة", value: filteredServices.filter((s: any) => s.isActive).length, icon: TrendingUp, color: "var(--nasaq-success)" },
+          { label: "الحجوزات هذا الشهر", value: "24", icon: Calendar, color: "var(--nasaq-warning)" },
           { label: "متوسط السعر", value: "1,500 ر.س", icon: DollarSign, color: "var(--nasaq-primary)" },
         ].map((stat, i) => (
-          <div key={i} className="bg-card rounded-lg border border-border p-4">
+          <div key={i} className="nasaq-bg-surface rounded-lg border nasaq-border-default p-4">
             <div className="flex items-center justify-between mb-2">
               <stat.icon className="h-5 w-5" style={{ color: stat.color }} />
             </div>
-            <div className="text-2xl font-bold text-foreground">{stat.value}</div>
-            <div className="text-xs text-muted-foreground mt-1">{stat.label}</div>
+            <div className="text-2xl font-bold nasaq-text-primary">{stat.value}</div>
+            <div className="text-xs nasaq-text-sec mt-1">{stat.label}</div>
           </div>
         ))}
       </div>
@@ -96,7 +96,7 @@ export default function NasaqServices() {
       <div className="flex flex-col sm:flex-row gap-3 items-start sm:items-center justify-between">
         <div className="flex flex-1 gap-2 w-full sm:w-auto">
           <div className="relative flex-1 sm:flex-initial sm:w-80">
-            <Search className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+            <Search className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 nasaq-text-sec" />
             <Input
               placeholder="بحث عن خدمة..."
               value={searchQuery}
@@ -134,7 +134,7 @@ export default function NasaqServices() {
       </div>
 
       {/* Services Table */}
-      <div className="bg-card rounded-lg border border-border">
+      <div className="nasaq-bg-surface rounded-lg border nasaq-border-default">
         <Table>
           <TableHeader>
             <TableRow>
@@ -150,15 +150,15 @@ export default function NasaqServices() {
           <TableBody>
             {isLoading ? (
               <TableRow>
-                <TableCell colSpan={7} className="text-center py-5 text-muted-foreground">
+                <TableCell colSpan={7} className="text-center py-5 nasaq-text-sec">
                   جاري التحميل...
                 </TableCell>
               </TableRow>
             ) : filteredServices.length === 0 ? (
               <TableRow>
                 <TableCell colSpan={7} className="text-center py-5">
-                  <Package className="h-12 w-12 mx-auto mb-2 text-muted-foreground/30" />
-                  <p className="text-sm text-muted-foreground">لا توجد خدمات</p>
+                  <Package className="h-12 w-12 mx-auto mb-2 nasaq-text-sec/30" />
+                  <p className="text-sm nasaq-text-sec">لا توجد خدمات</p>
                   <Link href="/vendor/add/service">
                     <Button variant="link" className="mt-2" style={{ color: NASAQ_BLUE }}>
                       إضافة خدمة جديدة
@@ -171,16 +171,16 @@ export default function NasaqServices() {
                 <TableRow key={service.id}>
                   <TableCell>
                     <div className="flex items-center gap-3">
-                      <div className="h-10 w-10 rounded-lg bg-muted flex items-center justify-center overflow-hidden">
+                      <div className="h-10 w-10 rounded-lg nasaq-bg-light flex items-center justify-center overflow-hidden">
                         {service.images?.[0] ? (
                           <img src={service.images[0]} alt={service.name} className="h-full w-full object-cover" />
                         ) : (
-                          <Package className="h-5 w-5 text-muted-foreground" />
+                          <Package className="h-5 w-5 nasaq-text-sec" />
                         )}
                       </div>
                       <div>
                         <p className="font-medium text-sm">{service.title}</p>
-                        <p className="text-xs text-muted-foreground line-clamp-1">
+                        <p className="text-xs nasaq-text-sec line-clamp-1">
                           {service.description}
                         </p>
                       </div>

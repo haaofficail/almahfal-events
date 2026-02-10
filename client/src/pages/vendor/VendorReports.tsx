@@ -14,12 +14,12 @@ const StatCard = ({ title, value, icon: Icon, change, changeType }: { title: str
   <Card>
     <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
       <CardTitle className="text-sm font-medium">{title}</CardTitle>
-      <Icon className="h-4 w-4 text-muted-foreground" />
+      <Icon className="h-4 w-4 nasaq-text-sec" />
     </CardHeader>
     <CardContent>
       <div className="text-2xl font-bold">{value}</div>
       {change && (
-        <p className="text-xs text-muted-foreground flex items-center">
+        <p className="text-xs nasaq-text-sec flex items-center">
           {changeType === 'increase' ? <TrendingUp className="h-4 w-4 mr-1 text-[var(--nasaq-primary)]" /> : <TrendingDown className="h-4 w-4 mr-1 text-[var(--nasaq-primary)]" />}
           {change}
         </p>
@@ -87,7 +87,7 @@ const VendorReports = () => {
             <FileText className="w-6 h-6 text-[var(--nasaq-primary)]" />
             التقارير والإحصائيات
           </h1>
-          <p className="text-sm text-muted-foreground mt-1">تحليل شامل لأداء خدماتك</p>
+          <p className="text-sm nasaq-text-sec mt-1">تحليل شامل لأداء خدماتك</p>
         </div>
         <div className="flex items-center gap-2">
           <Select value={period} onValueChange={(v) => setPeriod(v as PeriodType)}>
@@ -126,7 +126,7 @@ const VendorReports = () => {
                 <CartesianGrid strokeDasharray="3 3" />
                 <XAxis dataKey="name" reversed={true} />
                 <YAxis tickFormatter={(v: number) => formatCurrency(v)} />
-                <Tooltip contentStyle={{ backgroundColor: 'var(--gray-800)', border: 'none', borderRadius: '0.5rem' }} labelStyle={{ color: 'var(--gray-50)' }} formatter={(value: number) => [formatCurrency(value), 'الإيرادات']} />
+                <Tooltip contentStyle={{ backgroundColor: 'var(--nasaq-text)', border: 'none', borderRadius: '0.5rem' }} labelStyle={{ color: 'var(--nasaq-surface)' }} formatter={(value: number) => [formatCurrency(value), 'الإيرادات']} />
                 <Legend formatter={() => 'الإيرادات'} />
                 <Bar dataKey="revenue" fill="var(--nasaq-primary)" name="الإيرادات" />
               </BarChart>

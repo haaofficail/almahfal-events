@@ -59,15 +59,15 @@ function CustomQuestion({
   const TypeIcon = typeInfo?.icon || AlignLeft;
 
   return (
-    <div className="bg-gray-50 rounded-xl p-4">
+    <div className="nasaq-bg-page rounded-xl p-4">
       <div className="flex items-start gap-3">
-        <div className="cursor-grab text-muted-foreground/40 mt-1">
+        <div className="cursor-grab nasaq-text-sec/40 mt-1">
           <GripVertical className="w-4 h-4" />
         </div>
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 mb-0.5">
-            <TypeIcon className="w-3.5 h-3.5 text-muted-foreground" />
-            <span className="font-medium text-sm text-foreground truncate">
+            <TypeIcon className="w-3.5 h-3.5 nasaq-text-sec" />
+            <span className="font-medium text-sm nasaq-text-primary truncate">
               {question.label || "سؤال بدون عنوان"}
             </span>
             {question.required && (
@@ -76,13 +76,13 @@ function CustomQuestion({
               </span>
             )}
           </div>
-          <p className="text-xs text-muted-foreground">{typeInfo?.label}</p>
+          <p className="text-xs nasaq-text-sec">{typeInfo?.label}</p>
         </div>
         <button
           onClick={onDelete}
-          className="p-1.5 hover:bg-gray-200 rounded-lg transition-colors shrink-0"
+          className="p-1.5 hover:nasaq-nasaq-bg-light rounded-lg transition-colors shrink-0"
         >
-          <Trash2 className="w-3.5 h-3.5 text-muted-foreground" />
+          <Trash2 className="w-3.5 h-3.5 nasaq-text-sec" />
         </button>
       </div>
     </div>
@@ -99,7 +99,7 @@ function AddonItem({
   onDelete: () => void;
 }) {
   return (
-    <div className="bg-gray-50 rounded-xl p-4">
+    <div className="nasaq-bg-page rounded-xl p-4">
       <div className="flex items-center gap-3">
         {addon.image ? (
           <img
@@ -108,21 +108,21 @@ function AddonItem({
             className="w-12 h-12 rounded-lg object-cover shrink-0"
           />
         ) : (
-          <div className="w-12 h-12 rounded-lg bg-gray-200 flex items-center justify-center shrink-0">
-            <Package className="w-5 h-5 text-muted-foreground/40" />
+          <div className="w-12 h-12 rounded-lg nasaq-nasaq-bg-light flex items-center justify-center shrink-0">
+            <Package className="w-5 h-5 nasaq-text-sec/40" />
           </div>
         )}
         <div className="flex-1 min-w-0">
-          <p className="font-medium text-sm text-foreground truncate">{addon.name}</p>
+          <p className="font-medium text-sm nasaq-text-primary truncate">{addon.name}</p>
           <p className="text-xs text-[var(--nasaq-primary)]">
             {addon.price > 0 ? `${addon.price} ر.س` : "مجاني"}
           </p>
         </div>
         <button
           onClick={onDelete}
-          className="p-1.5 hover:bg-gray-200 rounded-lg transition-colors shrink-0"
+          className="p-1.5 hover:nasaq-nasaq-bg-light rounded-lg transition-colors shrink-0"
         >
-          <Trash2 className="w-3.5 h-3.5 text-muted-foreground" />
+          <Trash2 className="w-3.5 h-3.5 nasaq-text-sec" />
         </button>
       </div>
     </div>
@@ -510,7 +510,7 @@ export default function VendorAddService() {
                             : ""
                         }`}
                       />
-                      <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground text-xs">
+                      <span className="absolute left-3 top-1/2 -translate-y-1/2 nasaq-text-sec text-xs">
                         ر.س
                       </span>
                     </div>
@@ -527,7 +527,7 @@ export default function VendorAddService() {
                       <select
                         value={formData.durationType}
                         onChange={(e) => setFormData((prev) => ({ ...prev, durationType: e.target.value }))}
-                        className="flex-1 rounded-xl border border-gray-200 px-3 text-sm bg-white"
+                        className="flex-1 rounded-xl border nasaq-border-default px-3 text-sm nasaq-bg-surface"
                       >
                         <option value="hour">ساعة</option>
                         <option value="day">يوم</option>
@@ -569,15 +569,15 @@ export default function VendorAddService() {
 
                 <div
                   onClick={() => fileInputRef.current?.click()}
-                  className="w-20 h-20 rounded-xl border-2 border-dashed border-gray-200 flex flex-col items-center justify-center flex-shrink-0 cursor-pointer hover:border-[var(--nasaq-primary)] transition-colors"
+                  className="w-20 h-20 rounded-xl border-2 border-dashed nasaq-border-default flex flex-col items-center justify-center flex-shrink-0 cursor-pointer hover:border-[var(--nasaq-primary)] transition-colors"
                 >
-                  <Upload className="w-5 h-5 text-muted-foreground/40" />
-                  <span className="text-[10px] text-muted-foreground mt-1">رفع صورة</span>
+                  <Upload className="w-5 h-5 nasaq-text-sec/40" />
+                  <span className="text-[10px] nasaq-text-sec mt-1">رفع صورة</span>
                 </div>
               </div>
 
               {formData.images.length === 0 && (
-                <p className="text-xs text-muted-foreground/70 mt-2">الصورة الأولى ستكون الصورة الرئيسية</p>
+                <p className="text-xs nasaq-text-sec/70 mt-2">الصورة الأولى ستكون الصورة الرئيسية</p>
               )}
             </SectionCard>
 
@@ -592,7 +592,7 @@ export default function VendorAddService() {
               )}
 
               {showAddonForm ? (
-                <div className="bg-gray-50 rounded-xl p-4 space-y-3">
+                <div className="nasaq-bg-page rounded-xl p-4 space-y-3">
                   <Input
                     placeholder="اسم الإضافة (مثال: منشفة إضافية)"
                     value={newAddon.name}
@@ -607,7 +607,7 @@ export default function VendorAddService() {
                       onChange={(e) => setNewAddon((prev) => ({ ...prev, price: e.target.value }))}
                       className="rounded-xl pl-12"
                     />
-                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground text-xs">ر.س</span>
+                    <span className="absolute left-3 top-1/2 -translate-y-1/2 nasaq-text-sec text-xs">ر.س</span>
                   </div>
 
                   <input
@@ -638,10 +638,10 @@ export default function VendorAddService() {
                   ) : (
                     <button
                       onClick={() => addonImageRef.current?.click()}
-                      className="w-16 h-16 rounded-lg border-2 border-dashed border-gray-200 flex flex-col items-center justify-center hover:border-[var(--nasaq-primary)] transition-colors"
+                      className="w-16 h-16 rounded-lg border-2 border-dashed nasaq-border-default flex flex-col items-center justify-center hover:border-[var(--nasaq-primary)] transition-colors"
                     >
-                      <ImageIcon className="w-4 h-4 text-muted-foreground/40" />
-                      <span className="text-[10px] text-muted-foreground mt-0.5">صورة</span>
+                      <ImageIcon className="w-4 h-4 nasaq-text-sec/40" />
+                      <span className="text-[10px] nasaq-text-sec mt-0.5">صورة</span>
                     </button>
                   )}
 
@@ -658,7 +658,7 @@ export default function VendorAddService() {
                         setShowAddonForm(false);
                         setNewAddon({ name: "", price: "", image: "", showOnWebsite: true });
                       }}
-                      className="rounded-xl text-muted-foreground"
+                      className="rounded-xl nasaq-text-sec"
                     >
                       إلغاء
                     </Button>
@@ -667,10 +667,10 @@ export default function VendorAddService() {
               ) : (
                 <button
                   onClick={() => setShowAddonForm(true)}
-                  className="w-full py-4 rounded-xl border-2 border-dashed border-gray-200 text-center hover:border-[var(--nasaq-primary)] transition-colors group"
+                  className="w-full py-4 rounded-xl border-2 border-dashed nasaq-border-default text-center hover:border-[var(--nasaq-primary)] transition-colors group"
                 >
-                  <Plus className="w-5 h-5 text-muted-foreground/40 mx-auto mb-1 group-hover:text-[var(--nasaq-primary)]" />
-                  <p className="text-sm text-muted-foreground">إضافة خيار جديد</p>
+                  <Plus className="w-5 h-5 nasaq-text-sec/40 mx-auto mb-1 group-hover:text-[var(--nasaq-primary)]" />
+                  <p className="text-sm nasaq-text-sec">إضافة خيار جديد</p>
                 </button>
               )}
             </SectionCard>
@@ -678,7 +678,7 @@ export default function VendorAddService() {
             {/* الإعدادات المتقدمة — مخفية افتراضياً */}
             <button
               onClick={() => setShowAdvanced(!showAdvanced)}
-              className="w-full flex items-center justify-center gap-2 py-3 text-sm text-muted-foreground hover:text-foreground transition-colors"
+              className="w-full flex items-center justify-center gap-2 py-3 text-sm nasaq-text-sec hover:nasaq-text-primary transition-colors"
             >
               <Settings2 className="w-4 h-4" />
               <span>{showAdvanced ? "إخفاء الإعدادات المتقدمة" : "إعدادات متقدمة"}</span>
@@ -720,7 +720,7 @@ export default function VendorAddService() {
                               },
                             }))
                           }
-                          className="rounded-xl border border-gray-200 px-3 py-2 text-sm bg-white"
+                          className="rounded-xl border nasaq-border-default px-3 py-2 text-sm nasaq-bg-surface"
                         >
                           <option value="percentage">نسبة مئوية</option>
                           <option value="fixed">مبلغ ثابت</option>
@@ -741,7 +741,7 @@ export default function VendorAddService() {
                             }
                             className="rounded-xl pl-10"
                           />
-                          <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground text-xs">
+                          <span className="absolute left-3 top-1/2 -translate-y-1/2 nasaq-text-sec text-xs">
                             {formData.advancedSettings.deposit.type === "percentage" ? "%" : "ر.س"}
                           </span>
                         </div>
@@ -781,7 +781,7 @@ export default function VendorAddService() {
 
                   {/* ظهور الخدمة */}
                   <div>
-                    <label className="block text-sm font-medium text-foreground mb-2">ظهور الخدمة</label>
+                    <label className="block text-sm font-medium nasaq-text-primary mb-2">ظهور الخدمة</label>
                     <div className="grid grid-cols-3 gap-2">
                       {[
                         { value: "private", label: "خاص", icon: EyeOff },
@@ -802,7 +802,7 @@ export default function VendorAddService() {
                             className={`flex flex-col items-center gap-1.5 py-3 rounded-xl border transition-colors ${
                               isActive
                                 ? "border-[var(--nasaq-primary)] bg-[var(--nasaq-primary)]/5 text-[var(--nasaq-primary)]"
-                                : "border-gray-200 text-muted-foreground hover:bg-gray-50"
+                                : "nasaq-border-default nasaq-text-sec hover:nasaq-bg-page"
                             }`}
                           >
                             <Icon className="w-4 h-4" />
@@ -816,8 +816,8 @@ export default function VendorAddService() {
                   {/* الخصم */}
                   <div>
                     <div className="flex items-center justify-between mb-3">
-                      <label className="text-sm font-medium text-foreground flex items-center gap-2">
-                        <Percent className="w-4 h-4 text-muted-foreground" />
+                      <label className="text-sm font-medium nasaq-text-primary flex items-center gap-2">
+                        <Percent className="w-4 h-4 nasaq-text-sec" />
                         إضافة خصم
                       </label>
                       <Switch
@@ -826,7 +826,7 @@ export default function VendorAddService() {
                       />
                     </div>
                     {showDiscount && (
-                      <div className="space-y-3 bg-gray-50 rounded-xl p-4">
+                      <div className="space-y-3 nasaq-bg-page rounded-xl p-4">
                         <FormField label="السعر بعد الخصم">
                           <div className="relative">
                             <Input
@@ -841,7 +841,7 @@ export default function VendorAddService() {
                               }
                               className="rounded-xl pl-12"
                             />
-                            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground text-xs">ر.س</span>
+                            <span className="absolute left-3 top-1/2 -translate-y-1/2 nasaq-text-sec text-xs">ر.س</span>
                           </div>
                         </FormField>
                         {formData.price && formData.discount.discountedPrice && (
@@ -905,7 +905,7 @@ export default function VendorAddService() {
                             className={`p-3 rounded-xl border-2 text-right transition-all ${
                               isSelected
                                 ? "border-[var(--nasaq-primary)] bg-[var(--nasaq-primary)]/5"
-                                : "border-gray-200 hover:border-gray-300"
+                                : "nasaq-border-default hover:nasaq-border-default"
                             }`}
                           >
                             <div className="flex items-center gap-2.5">
@@ -916,11 +916,11 @@ export default function VendorAddService() {
                                 {provider.name?.charAt(0)}
                               </div>
                               <div className="flex-1 min-w-0">
-                                <span className="font-medium text-sm text-foreground block truncate">
+                                <span className="font-medium text-sm nasaq-text-primary block truncate">
                                   {provider.name}
                                 </span>
                                 {provider.nameEn && (
-                                  <span className="text-[10px] text-muted-foreground">{provider.nameEn}</span>
+                                  <span className="text-[10px] nasaq-text-sec">{provider.nameEn}</span>
                                 )}
                               </div>
                               {isSelected && (
@@ -947,9 +947,9 @@ export default function VendorAddService() {
             <SectionCard title="إعدادات الحجز" description="تحكم في طريقة استقبال الحجوزات">
               <div className="space-y-3">
                 {/* السماح باختيار مقدم الخدمة */}
-                <div className="flex items-center justify-between p-3 bg-gray-50 rounded-xl">
+                <div className="flex items-center justify-between p-3 nasaq-bg-page rounded-xl">
                   <div>
-                    <p className="text-sm font-medium text-foreground">السماح للعميل باختيار مقدم الخدمة</p>
+                    <p className="text-sm font-medium nasaq-text-primary">السماح للعميل باختيار مقدم الخدمة</p>
                   </div>
                   <Switch
                     checked={formData.settings.allowProviderSelection}
@@ -963,11 +963,11 @@ export default function VendorAddService() {
                 </div>
 
                 {/* فترة الراحة */}
-                <div className="p-3 bg-gray-50 rounded-xl">
+                <div className="p-3 nasaq-bg-page rounded-xl">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-sm font-medium text-foreground">فترة راحة بين الحجوزات</p>
-                      <p className="text-xs text-muted-foreground mt-0.5">الوقت الفاصل بين كل حجز والذي يليه</p>
+                      <p className="text-sm font-medium nasaq-text-primary">فترة راحة بين الحجوزات</p>
+                      <p className="text-xs nasaq-text-sec mt-0.5">الوقت الفاصل بين كل حجز والذي يليه</p>
                     </div>
                     <Switch
                       checked={formData.settings.restPeriod}
@@ -998,11 +998,11 @@ export default function VendorAddService() {
                 </div>
 
                 {/* الحجوزات المتزامنة */}
-                <div className="p-3 bg-gray-50 rounded-xl">
+                <div className="p-3 nasaq-bg-page rounded-xl">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-sm font-medium text-foreground">حجوزات متزامنة</p>
-                      <p className="text-xs text-muted-foreground mt-0.5">عدد الحجوزات المسموح بها في نفس الوقت</p>
+                      <p className="text-sm font-medium nasaq-text-primary">حجوزات متزامنة</p>
+                      <p className="text-xs nasaq-text-sec mt-0.5">عدد الحجوزات المسموح بها في نفس الوقت</p>
                     </div>
                     <Switch
                       checked={formData.settings.maxConcurrentBookings}
@@ -1032,11 +1032,11 @@ export default function VendorAddService() {
                 </div>
 
                 {/* عدد الأشخاص */}
-                <div className="p-3 bg-gray-50 rounded-xl">
+                <div className="p-3 nasaq-bg-page rounded-xl">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-sm font-medium text-foreground">حد أقصى للأشخاص</p>
-                      <p className="text-xs text-muted-foreground mt-0.5">العدد الأقصى المسموح إضافته لكل حجز</p>
+                      <p className="text-sm font-medium nasaq-text-primary">حد أقصى للأشخاص</p>
+                      <p className="text-xs nasaq-text-sec mt-0.5">العدد الأقصى المسموح إضافته لكل حجز</p>
                     </div>
                     <Switch
                       checked={formData.settings.maxPersonsPerBooking}
@@ -1085,10 +1085,10 @@ export default function VendorAddService() {
 
               <button
                 onClick={() => setShowQuestionTypes(true)}
-                className="w-full py-4 rounded-xl border-2 border-dashed border-gray-200 text-center hover:border-[var(--nasaq-primary)] transition-colors group"
+                className="w-full py-4 rounded-xl border-2 border-dashed nasaq-border-default text-center hover:border-[var(--nasaq-primary)] transition-colors group"
               >
-                <Plus className="w-5 h-5 text-muted-foreground/40 mx-auto mb-1 group-hover:text-[var(--nasaq-primary)]" />
-                <p className="text-sm text-muted-foreground">إضافة سؤال مخصص</p>
+                <Plus className="w-5 h-5 nasaq-text-sec/40 mx-auto mb-1 group-hover:text-[var(--nasaq-primary)]" />
+                <p className="text-sm nasaq-text-sec">إضافة سؤال مخصص</p>
               </button>
             </SectionCard>
 
@@ -1109,8 +1109,8 @@ export default function VendorAddService() {
                   { label: "الأسئلة", value: `${toArabicNumber(formData.questions.length)} سؤال` },
                 ].map((item, i) => (
                   <div key={i} className="flex justify-between text-sm">
-                    <span className="text-muted-foreground">{item.label}</span>
-                    <span className="font-medium text-foreground">{item.value}</span>
+                    <span className="nasaq-text-sec">{item.label}</span>
+                    <span className="font-medium nasaq-text-primary">{item.value}</span>
                   </div>
                 ))}
               </div>
@@ -1133,13 +1133,13 @@ export default function VendorAddService() {
       {showQuestionTypes && (
         <div className="fixed inset-0 bg-black/30 z-50 flex items-end" onClick={() => setShowQuestionTypes(false)}>
           <div
-            className="bg-white w-full rounded-t-2xl p-5 animate-in slide-in-from-bottom duration-300"
+            className="nasaq-bg-surface w-full rounded-t-2xl p-5 animate-in slide-in-from-bottom duration-300"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between mb-5">
-              <h3 className="text-base font-semibold text-foreground">اختر نوع السؤال</h3>
+              <h3 className="text-base font-semibold nasaq-text-primary">اختر نوع السؤال</h3>
               <button onClick={() => setShowQuestionTypes(false)} className="p-1">
-                <X className="w-5 h-5 text-muted-foreground" />
+                <X className="w-5 h-5 nasaq-text-sec" />
               </button>
             </div>
             <div className="grid grid-cols-4 gap-3">
@@ -1149,12 +1149,12 @@ export default function VendorAddService() {
                   <button
                     key={type.id}
                     onClick={() => addQuestion(type.id)}
-                    className="flex flex-col items-center gap-2 py-3 rounded-xl hover:bg-gray-50 transition-colors"
+                    className="flex flex-col items-center gap-2 py-3 rounded-xl hover:nasaq-bg-page transition-colors"
                   >
-                    <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center">
-                      <TypeIcon className="w-5 h-5 text-muted-foreground" />
+                    <div className="w-10 h-10 rounded-full nasaq-bg-light flex items-center justify-center">
+                      <TypeIcon className="w-5 h-5 nasaq-text-sec" />
                     </div>
-                    <span className="text-[11px] text-foreground text-center leading-tight">{type.label}</span>
+                    <span className="text-[11px] nasaq-text-primary text-center leading-tight">{type.label}</span>
                   </button>
                 );
               })}

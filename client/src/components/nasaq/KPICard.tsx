@@ -14,22 +14,44 @@ interface KPICardProps {
 
 export function KPICard({ title, value, icon: Icon, trend, subtitle }: KPICardProps) {
   return (
-    <div className="bg-white border border-gray-200 rounded-lg p-4 hover:shadow-sm transition-shadow">
+    <div
+      className="nasaq-card-hover rounded-xl p-5 relative overflow-hidden"
+      style={{
+        background: 'var(--nasaq-surface)',
+        border: '1px solid var(--nasaq-border-light)',
+        boxShadow: 'var(--nasaq-shadow-card)',
+      }}
+    >
+      <div
+        className="absolute top-0 right-0 left-0 h-[2px]"
+        style={{ background: 'var(--nasaq-gradient)' }}
+      />
       <div className="flex items-start justify-between">
         <div className="flex-1">
-          <p className="text-sm font-medium text-gray-600">{title}</p>
-          <p className="mt-2 text-2xl font-bold text-gray-900">{value}</p>
+          <p className="text-[13px] font-medium" style={{ color: 'var(--nasaq-text-secondary)' }}>{title}</p>
+          <p className="mt-2.5 text-[26px] font-bold tracking-tight" style={{ color: 'var(--nasaq-text)', fontFamily: 'var(--nasaq-font-family-heading)', lineHeight: '1.1' }}>{value}</p>
           {trend && (
-            <p className={`mt-1 text-xs font-medium ${trend.isPositive ? "text-green-600" : "text-red-600"}`}>
-              {trend.isPositive ? "↑" : "↓"} {trend.value}
-            </p>
+            <div className="mt-2">
+              <span
+                className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold"
+                style={{
+                  background: trend.isPositive ? 'var(--nasaq-success-light)' : 'var(--nasaq-danger-light)',
+                  color: trend.isPositive ? 'var(--nasaq-success)' : 'var(--nasaq-danger)',
+                }}
+              >
+                {trend.isPositive ? "↑" : "↓"} {trend.value}
+              </span>
+            </div>
           )}
           {subtitle && (
-            <p className="mt-1 text-xs text-gray-500">{subtitle}</p>
+            <p className="mt-1.5 text-[11px]" style={{ color: 'var(--nasaq-muted-text)' }}>{subtitle}</p>
           )}
         </div>
-        <div className="w-10 h-10 rounded-lg bg-purple-50 flex items-center justify-center">
-          <Icon className="w-5 h-5 text-[var(--nasaq-primary)]" />
+        <div
+          className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0"
+          style={{ background: 'var(--nasaq-primary-50)', color: 'var(--nasaq-primary)' }}
+        >
+          <Icon className="w-5 h-5" strokeWidth={1.8} />
         </div>
       </div>
     </div>
@@ -53,49 +75,69 @@ interface KPIGridProps {
   cards?: KPICardData[];
 }
 
+const colorMap: Record<string, { bg: string; text: string }> = {
+  blue: { bg: 'var(--nasaq-info-light)', text: 'var(--nasaq-info)' },
+  green: { bg: 'var(--nasaq-success-light)', text: 'var(--nasaq-success)' },
+  yellow: { bg: 'var(--nasaq-warning-light)', text: 'var(--nasaq-warning)' },
+  purple: { bg: 'var(--nasaq-primary-50)', text: 'var(--nasaq-primary)' },
+  gold: { bg: 'var(--nasaq-gold-light)', text: 'var(--nasaq-gold)' },
+  accent: { bg: 'var(--nasaq-accent-light)', text: 'var(--nasaq-accent)' },
+};
+
 export function KPIGrid({ children, cards }: KPIGridProps) {
   if (cards) {
     return (
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        {cards.map((card, index) => (
-          <div key={index} className="bg-white border border-gray-200 rounded-lg p-4 hover:shadow-sm transition-shadow">
-            <div className="flex items-start justify-between">
-              <div className="flex-1">
-                <p className="text-sm font-medium text-gray-600">{card.title}</p>
-                <p className="mt-2 text-2xl font-bold text-gray-900">{card.value}</p>
-                {card.trend && (
-                  <p className={`mt-1 text-xs font-medium ${card.trend.isPositive ? "text-green-600" : "text-red-600"}`}>
-                    {card.trend.isPositive ? "↑" : "↓"} {card.trend.value}
-                  </p>
-                )}
-                {card.subtitle && (
-                  <p className="mt-1 text-xs text-gray-500">{card.subtitle}</p>
-                )}
-              </div>
-              <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${
-                card.color === "blue" ? "bg-blue-50" :
-                card.color === "green" ? "bg-green-50" :
-                card.color === "yellow" ? "bg-yellow-50" :
-                card.color === "purple" ? "bg-purple-50" :
-                "bg-purple-50"
-              }`}>
-                <span className={`${
-                  card.color === "blue" ? "text-blue-600" :
-                  card.color === "green" ? "text-green-600" :
-                  card.color === "yellow" ? "text-yellow-600" :
-                  card.color === "purple" ? "text-[var(--nasaq-primary)]" :
-                  "text-[var(--nasaq-primary)]"
-                }`}>{card.icon}</span>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 nasaq-stagger">
+        {cards.map((card, index) => {
+          const colors = colorMap[card.color || "purple"] || colorMap.purple;
+          return (
+            <div
+              key={index}
+              className="nasaq-card-hover rounded-xl p-5 relative overflow-hidden"
+              style={{
+                background: 'var(--nasaq-surface)',
+                border: '1px solid var(--nasaq-border-light)',
+                boxShadow: 'var(--nasaq-shadow-card)',
+              }}
+            >
+              <div className="absolute top-0 right-0 left-0 h-[2px]" style={{ background: 'var(--nasaq-gradient)' }} />
+              <div className="flex items-start justify-between">
+                <div className="flex-1">
+                  <p className="text-[13px] font-medium" style={{ color: 'var(--nasaq-text-secondary)' }}>{card.title}</p>
+                  <p className="mt-2.5 text-[26px] font-bold tracking-tight" style={{ color: 'var(--nasaq-text)', fontFamily: 'var(--nasaq-font-family-heading)', lineHeight: '1.1' }}>{card.value}</p>
+                  {card.trend && (
+                    <div className="mt-2">
+                      <span
+                        className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold"
+                        style={{
+                          background: card.trend.isPositive ? 'var(--nasaq-success-light)' : 'var(--nasaq-danger-light)',
+                          color: card.trend.isPositive ? 'var(--nasaq-success)' : 'var(--nasaq-danger)',
+                        }}
+                      >
+                        {card.trend.isPositive ? "↑" : "↓"} {card.trend.value}
+                      </span>
+                    </div>
+                  )}
+                  {card.subtitle && (
+                    <p className="mt-1.5 text-[11px]" style={{ color: 'var(--nasaq-muted-text)' }}>{card.subtitle}</p>
+                  )}
+                </div>
+                <div
+                  className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0"
+                  style={{ background: colors.bg, color: colors.text }}
+                >
+                  {card.icon}
+                </div>
               </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     );
   }
   
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 nasaq-stagger">
       {children}
     </div>
   );

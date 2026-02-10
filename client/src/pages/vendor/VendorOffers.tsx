@@ -42,16 +42,16 @@ function OfferCard({ offer, onToggle, onDelete, onEdit }: {
   const daysLeft = Math.ceil((validUntil.getTime() - Date.now()) / (1000 * 60 * 60 * 24));
   
   return (
-    <div className="bg-white rounded-xl shadow-sm overflow-hidden">
+    <div className="nasaq-bg-surface rounded-xl shadow-sm overflow-hidden">
       <div className="p-4">
         <div className="flex items-start justify-between mb-3">
           <div className="flex items-center gap-3">
-            <div className={`w-12 h-12 rounded-xl ${offer.isActive && !isExpired ? 'bg-[var(--nasaq-primary)]' : 'bg-gray-100'} flex items-center justify-center`}>
-              <Percent className={`w-6 h-6 ${offer.isActive && !isExpired ? 'text-[var(--nasaq-primary)]' : 'text-gray-400'}`} />
+            <div className={`w-12 h-12 rounded-xl ${offer.isActive && !isExpired ? 'bg-[var(--nasaq-primary)]' : 'nasaq-bg-light'} flex items-center justify-center`}>
+              <Percent className={`w-6 h-6 ${offer.isActive && !isExpired ? 'text-[var(--nasaq-primary)]' : 'nasaq-text-muted'}`} />
             </div>
             <div>
-              <h4 className="font-bold text-foreground">{offer.title}</h4>
-              <p className="text-sm text-gray-500 line-clamp-1">{offer.description || 'بدون وصف'}</p>
+              <h4 className="font-bold nasaq-text-primary">{offer.title}</h4>
+              <p className="text-sm nasaq-text-sec line-clamp-1">{offer.description || 'بدون وصف'}</p>
             </div>
           </div>
           <Switch 
@@ -62,21 +62,21 @@ function OfferCard({ offer, onToggle, onDelete, onEdit }: {
         </div>
         
         <div className="grid grid-cols-3 gap-3 mb-3">
-          <div className="bg-gray-50 rounded-lg p-2 text-center">
-            <span className="text-xs text-gray-500">نسبة الخصم</span>
+          <div className="nasaq-bg-page rounded-lg p-2 text-center">
+            <span className="text-xs nasaq-text-sec">نسبة الخصم</span>
             <p className="font-bold text-[var(--nasaq-primary)]">
               {offer.discountPercent ? `${toArabicNumber(offer.discountPercent)}٪` : '-'}
             </p>
           </div>
-          <div className="bg-gray-50 rounded-lg p-2 text-center">
-            <span className="text-xs text-gray-500">الاستخدام</span>
-            <p className="font-bold text-foreground">
+          <div className="nasaq-bg-page rounded-lg p-2 text-center">
+            <span className="text-xs nasaq-text-sec">الاستخدام</span>
+            <p className="font-bold nasaq-text-primary">
               {toArabicNumber(offer.currentRedemptions || 0)} / {offer.maxRedemptions ? toArabicNumber(offer.maxRedemptions) : '∞'}
             </p>
           </div>
-          <div className="bg-gray-50 rounded-lg p-2 text-center">
-            <span className="text-xs text-gray-500">{isExpired ? 'انتهى' : 'متبقي'}</span>
-            <p className={`font-bold ${isExpired ? 'text-[var(--nasaq-primary)]' : 'text-foreground'}`}>
+          <div className="nasaq-bg-page rounded-lg p-2 text-center">
+            <span className="text-xs nasaq-text-sec">{isExpired ? 'انتهى' : 'متبقي'}</span>
+            <p className={`font-bold ${isExpired ? 'text-[var(--nasaq-primary)]' : 'nasaq-text-primary'}`}>
               {isExpired ? 'منتهي' : `${toArabicNumber(daysLeft)} يوم`}
             </p>
           </div>
@@ -112,17 +112,17 @@ function CouponCard({ coupon, onCopy, onToggle, onDelete }: {
   const isExpired = validUntil < new Date();
   
   return (
-    <div className="bg-white rounded-xl shadow-sm overflow-hidden">
+    <div className="nasaq-bg-surface rounded-xl shadow-sm overflow-hidden">
       <div className="p-4">
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center gap-3">
-            <div className={`w-12 h-12 rounded-xl ${coupon.isActive && !isExpired ? 'bg-[var(--nasaq-bg-light)]' : 'bg-gray-100'} flex items-center justify-center`}>
-              <Tag className={`w-6 h-6 ${coupon.isActive && !isExpired ? 'text-[var(--nasaq-primary)]' : 'text-gray-400'}`} />
+            <div className={`w-12 h-12 rounded-xl ${coupon.isActive && !isExpired ? 'bg-[var(--nasaq-bg-light)]' : 'nasaq-bg-light'} flex items-center justify-center`}>
+              <Tag className={`w-6 h-6 ${coupon.isActive && !isExpired ? 'text-[var(--nasaq-primary)]' : 'nasaq-text-muted'}`} />
             </div>
             <div>
-              <h4 className="font-bold text-foreground">{coupon.description || 'كوبون خصم'}</h4>
+              <h4 className="font-bold nasaq-text-primary">{coupon.description || 'كوبون خصم'}</h4>
               <div className="flex items-center gap-2">
-                <code className="bg-gray-100 px-2 py-0.5 rounded text-sm font-mono">{coupon.code}</code>
+                <code className="nasaq-bg-light px-2 py-0.5 rounded text-sm font-mono">{coupon.code}</code>
                 <button onClick={onCopy} className="text-[var(--nasaq-primary)]">
                   <Copy className="w-4 h-4" />
                 </button>
@@ -131,7 +131,7 @@ function CouponCard({ coupon, onCopy, onToggle, onDelete }: {
           </div>
           <div className="flex flex-col items-end gap-2">
             <span className={`px-2 py-1 rounded-full text-xs font-medium ${
-              coupon.isActive && !isExpired ? 'bg-[var(--nasaq-primary)] text-[var(--nasaq-primary)]' : 'bg-gray-100 text-gray-500'
+              coupon.isActive && !isExpired ? 'bg-[var(--nasaq-primary)] text-[var(--nasaq-primary)]' : 'nasaq-bg-light nasaq-text-sec'
             }`}>
               {isExpired ? 'منتهي' : coupon.isActive ? 'نشط' : 'غير نشط'}
             </span>
@@ -144,23 +144,23 @@ function CouponCard({ coupon, onCopy, onToggle, onDelete }: {
         </div>
         
         <div className="grid grid-cols-3 gap-3">
-          <div className="bg-gray-50 rounded-lg p-2 text-center">
-            <span className="text-xs text-gray-500">الخصم</span>
+          <div className="nasaq-bg-page rounded-lg p-2 text-center">
+            <span className="text-xs nasaq-text-sec">الخصم</span>
             <p className="font-bold text-[var(--nasaq-primary)]">
               {coupon.discountType === 'percentage' 
                 ? `${toArabicNumber(Number(coupon.discountValue))}٪` 
                 : `${toArabicNumber(Number(coupon.discountValue))} ر.س`}
             </p>
           </div>
-          <div className="bg-gray-50 rounded-lg p-2 text-center">
-            <span className="text-xs text-gray-500">الاستخدام</span>
-            <p className="font-bold text-foreground">
+          <div className="nasaq-bg-page rounded-lg p-2 text-center">
+            <span className="text-xs nasaq-text-sec">الاستخدام</span>
+            <p className="font-bold nasaq-text-primary">
               {toArabicNumber(coupon.usageCount)} / {coupon.usageLimit ? toArabicNumber(coupon.usageLimit) : '∞'}
             </p>
           </div>
-          <div className="bg-gray-50 rounded-lg p-2 text-center">
-            <span className="text-xs text-gray-500">الصلاحية</span>
-            <p className="font-bold text-foreground text-xs">
+          <div className="nasaq-bg-page rounded-lg p-2 text-center">
+            <span className="text-xs nasaq-text-sec">الصلاحية</span>
+            <p className="font-bold nasaq-text-primary text-xs">
               {new Date(coupon.validUntil).toLocaleDateString('ar-SA')}
             </p>
           </div>
@@ -284,15 +284,15 @@ export default function VendorOffers() {
   return (
     <div className="min-h-screen bg-background pb-24" dir="rtl">
       {/* Header */}
-      <header className="bg-white sticky top-0 z-40 shadow-sm">
+      <header className="nasaq-bg-surface sticky top-0 z-40 shadow-sm">
         <div className="px-5 py-4">
           <div className="flex items-center gap-3 mb-4">
             <Link href="/vendor/more">
-              <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center">
-                <ArrowLeft className="w-5 h-5 text-gray-600 rotate-180" />
+              <div className="w-10 h-10 rounded-full nasaq-bg-light flex items-center justify-center">
+                <ArrowLeft className="w-5 h-5 nasaq-text-sec rotate-180" />
               </div>
             </Link>
-            <h1 className="text-xl font-bold text-foreground">العروض والخصومات</h1>
+            <h1 className="text-xl font-bold nasaq-text-primary">العروض والخصومات</h1>
           </div>
           
           {/* التبويبات */}
@@ -302,7 +302,7 @@ export default function VendorOffers() {
               className={`flex-1 py-3 rounded-xl font-medium transition-all ${
                 activeTab === 'offers' 
                   ? 'bg-[var(--nasaq-primary)] text-white' 
-                  : 'bg-gray-100 text-gray-600'
+                  : 'nasaq-bg-light nasaq-text-sec'
               }`}
             >
               العروض الموسمية
@@ -312,7 +312,7 @@ export default function VendorOffers() {
               className={`flex-1 py-3 rounded-xl font-medium transition-all ${
                 activeTab === 'coupons' 
                   ? 'bg-[var(--nasaq-primary)] text-white' 
-                  : 'bg-gray-100 text-gray-600'
+                  : 'nasaq-bg-light nasaq-text-sec'
               }`}
             >
               كوبونات الخصم
@@ -379,9 +379,9 @@ export default function VendorOffers() {
               ))
             ) : (
               <div className="text-center py-12">
-                <Percent className="w-16 h-14 text-gray-300 mx-auto mb-4" />
-                <p className="text-gray-500">لا توجد عروض حالياً</p>
-                <p className="text-sm text-gray-400 mt-1">أنشئ عرضاً جديداً لجذب المزيد من العملاء</p>
+                <Percent className="w-16 h-14 nasaq-text-muted mx-auto mb-4" />
+                <p className="nasaq-text-sec">لا توجد عروض حالياً</p>
+                <p className="text-sm nasaq-text-muted mt-1">أنشئ عرضاً جديداً لجذب المزيد من العملاء</p>
               </div>
             )}
           </div>
@@ -406,9 +406,9 @@ export default function VendorOffers() {
             
             {/* قائمة الكوبونات - فارغة حالياً */}
             <div className="text-center py-12">
-              <Tag className="w-16 h-14 text-gray-300 mx-auto mb-4" />
-              <p className="text-gray-500">لا توجد كوبونات حالياً</p>
-              <p className="text-sm text-gray-400 mt-1">تواصل مع الإدارة لإنشاء كوبونات خصم</p>
+              <Tag className="w-16 h-14 nasaq-text-muted mx-auto mb-4" />
+              <p className="nasaq-text-sec">لا توجد كوبونات حالياً</p>
+              <p className="text-sm nasaq-text-muted mt-1">تواصل مع الإدارة لإنشاء كوبونات خصم</p>
             </div>
           </div>
         )}
@@ -621,8 +621,8 @@ export default function VendorOffers() {
           </DialogHeader>
           
           <div className="py-5 text-center">
-            <Tag className="w-16 h-14 text-gray-300 mx-auto mb-4" />
-            <p className="text-gray-600">
+            <Tag className="w-16 h-14 nasaq-text-muted mx-auto mb-4" />
+            <p className="nasaq-text-sec">
               لإنشاء كوبونات خصم، يرجى التواصل مع إدارة المنصة
             </p>
           </div>

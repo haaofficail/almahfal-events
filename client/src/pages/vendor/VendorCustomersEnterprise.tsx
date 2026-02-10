@@ -32,7 +32,7 @@ export default function VendorCustomersEnterprise() {
           <div className="w-8 h-8 rounded-full bg-[var(--nasaq-bg-light)] flex items-center justify-center">
             <span className="text-xs font-semibold text-[var(--nasaq-primary)]">{row.name?.charAt(0) || "؟"}</span>
           </div>
-          <span className="font-medium text-gray-900">{row.name || "غير محدد"}</span>
+          <span className="font-medium nasaq-text-primary">{row.name || "غير محدد"}</span>
         </div>
       ),
     },
@@ -40,13 +40,13 @@ export default function VendorCustomersEnterprise() {
       key: "phone",
       label: "رقم الجوال",
       render: (row: any) => (
-        <span className="text-sm text-gray-600 font-mono">{row.phone || "غير محدد"}</span>
+        <span className="text-sm nasaq-text-sec font-mono">{row.phone || "غير محدد"}</span>
       ),
     },
     {
       key: "email",
       label: "البريد الإلكتروني",
-      render: (row: any) => <span className="text-sm text-gray-600">{row.email || "غير محدد"}</span>,
+      render: (row: any) => <span className="text-sm nasaq-text-sec">{row.email || "غير محدد"}</span>,
     },
     {
       key: "totalBookings",
@@ -56,7 +56,7 @@ export default function VendorCustomersEnterprise() {
     {
       key: "totalSpent",
       label: "إجمالي الإنفاق",
-      render: (row: any) => <span className="font-semibold text-gray-900">{row.totalSpent ? `${row.totalSpent} ر.س` : "0 ر.س"}</span>,
+      render: (row: any) => <span className="font-semibold nasaq-text-primary">{row.totalSpent ? `${row.totalSpent} ر.س` : "0 ر.س"}</span>,
     },
     {
       key: "status",

@@ -122,7 +122,7 @@ export default function VendorWhatsApp() {
 
   const statusLabels: Record<string, { label: string; color: string }> = {
     active: { label: "نشط", color: "bg-emerald-100 text-emerald-700" },
-    inactive: { label: "غير نشط", color: "bg-slate-100 text-slate-600" },
+    inactive: { label: "غير نشط", color: "nasaq-bg-light nasaq-text-sec" },
     pending: { label: "قيد الربط", color: "bg-amber-100 text-amber-700" },
     suspended: { label: "معلق", color: "bg-red-100 text-red-700" },
   };
@@ -140,11 +140,11 @@ export default function VendorWhatsApp() {
       {/* Page Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-foreground flex items-center gap-2">
+          <h1 className="text-2xl font-bold nasaq-text-primary flex items-center gap-2">
             <Smartphone className="h-6 w-6" style={{ color: NASAQ_BLUE }} />
             واتساب
           </h1>
-          <p className="text-sm text-muted-foreground mt-1">
+          <p className="text-sm nasaq-text-sec mt-1">
             إدارة حسابات واتساب وإرسال الرسائل والإشعارات التلقائية
           </p>
         </div>
@@ -246,9 +246,9 @@ export default function VendorWhatsApp() {
             <CardContent className="p-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm text-muted-foreground">{stat.label}</p>
+                  <p className="text-sm nasaq-text-sec">{stat.label}</p>
                   <p className="text-2xl font-bold mt-1">{stat.value}</p>
-                  <p className="text-xs text-muted-foreground mt-1">{stat.sub}</p>
+                  <p className="text-xs nasaq-text-sec mt-1">{stat.sub}</p>
                 </div>
                 <div className="w-12 h-12 rounded-xl flex items-center justify-center" style={{ backgroundColor: `color-mix(in oklch, ${NASAQ_BLUE} 15%, transparent)` }}>
                   <stat.icon className="w-6 h-6" style={{ color: NASAQ_BLUE }} />
@@ -284,8 +284,8 @@ export default function VendorWhatsApp() {
                         <action.icon className="w-6 h-6" style={{ color: NASAQ_BLUE }} />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <h3 className="font-semibold text-foreground group-hover:text-[var(--nasaq-primary)] transition-colors">{action.label}</h3>
-                        <p className="text-sm text-muted-foreground mt-1">{action.desc}</p>
+                        <h3 className="font-semibold nasaq-text-primary group-hover:text-[var(--nasaq-primary)] transition-colors">{action.label}</h3>
+                        <p className="text-sm nasaq-text-sec mt-1">{action.desc}</p>
                       </div>
                     </div>
                   </CardContent>
@@ -302,7 +302,7 @@ export default function VendorWhatsApp() {
                   <Smartphone className="w-8 h-8" style={{ color: NASAQ_BLUE }} />
                 </div>
                 <h3 className="text-lg font-semibold mb-2">لم يتم ربط حساب واتساب بعد</h3>
-                <p className="text-muted-foreground mb-4">
+                <p className="nasaq-text-sec mb-4">
                   قم بربط حساب واتساب لبدء إرسال الإشعارات والرسائل لعملائك
                 </p>
                 <Button onClick={() => setShowAddAccount(true)} style={{ backgroundColor: NASAQ_BLUE }} className="text-white">
@@ -319,7 +319,7 @@ export default function VendorWhatsApp() {
           {accounts?.length === 0 ? (
             <Card className="border-dashed border-2">
               <CardContent className="p-8 text-center">
-                <p className="text-muted-foreground">لا توجد حسابات واتساب مربوطة</p>
+                <p className="nasaq-text-sec">لا توجد حسابات واتساب مربوطة</p>
                 <Button onClick={() => setShowAddAccount(true)} className="mt-4" style={{ backgroundColor: NASAQ_BLUE }}>
                   <Plus className="w-4 h-4 ml-2" />
                   إضافة حساب
@@ -345,8 +345,8 @@ export default function VendorWhatsApp() {
                                 <Badge variant="outline" className="text-xs">افتراضي</Badge>
                               )}
                             </div>
-                            <p className="text-sm text-muted-foreground" dir="ltr">{account.phoneNumber}</p>
-                            <p className="text-xs text-muted-foreground mt-1">
+                            <p className="text-sm nasaq-text-sec" dir="ltr">{account.phoneNumber}</p>
+                            <p className="text-xs nasaq-text-sec mt-1">
                               {providerLabels[account.provider] || account.provider}
                             </p>
                           </div>
@@ -412,7 +412,7 @@ function QuickSendForm({ hasActiveAccount, templates, facilityId }: {
         <CardContent className="p-8 text-center">
           <AlertTriangle className="w-12 h-12 mx-auto mb-4 text-amber-500" />
           <h3 className="text-lg font-semibold mb-2">يجب ربط حساب واتساب أولاً</h3>
-          <p className="text-muted-foreground">
+          <p className="nasaq-text-sec">
             لإرسال الرسائل، يرجى ربط حساب واتساب نشط من تبويب "الحسابات"
           </p>
         </CardContent>
@@ -455,7 +455,7 @@ function QuickSendForm({ hasActiveAccount, templates, facilityId }: {
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             placeholder="اكتب رسالتك هنا..."
-            className="w-full min-h-[120px] p-3 rounded-lg border bg-background text-foreground resize-y"
+            className="w-full min-h-[120px] p-3 rounded-lg border bg-background nasaq-text-primary resize-y"
           />
         </div>
         <Button

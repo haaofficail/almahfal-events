@@ -129,7 +129,7 @@ export default function VendorLogin() {
               >
                 نَسق
               </span>
-              <p className="text-sm text-muted-foreground mt-1">نظام إدارة الأعمال</p>
+              <p className="text-sm nasaq-text-sec mt-1">نظام إدارة الأعمال</p>
             </div>
           </Link>
           <h1 
@@ -142,7 +142,7 @@ export default function VendorLogin() {
           >
             بوابة مقدمي الخدمات
           </h1>
-          <p className="text-muted-foreground mt-1">سجل دخولك لإدارة أعمالك</p>
+          <p className="nasaq-text-sec mt-1">سجل دخولك لإدارة أعمالك</p>
         </div>
 
         <Card 
@@ -152,8 +152,8 @@ export default function VendorLogin() {
           }}
         >
           <CardHeader className="text-center pb-2 pt-6">
-            <CardTitle className="text-xl text-foreground">تسجيل الدخول</CardTitle>
-            <CardDescription className="text-muted-foreground">
+            <CardTitle className="text-xl nasaq-text-primary">تسجيل الدخول</CardTitle>
+            <CardDescription className="nasaq-text-sec">
               {step === 'phone' && 'أدخل رقم هاتفك للمتابعة'}
               {step === 'otp' && 'أدخل رمز التحقق المرسل إلى هاتفك'}
               {step === 'password' && 'أدخل كلمة المرور'}
@@ -179,16 +179,16 @@ export default function VendorLogin() {
             {step === 'phone' && (
               <form onSubmit={usePassword ? handleLoginWithPassword : handleSendOTP} className="space-y-4">
                 <div className="space-y-2">
-                  <Label htmlFor="phone" className="text-foreground">رقم الهاتف</Label>
+                  <Label htmlFor="phone" className="nasaq-text-primary">رقم الهاتف</Label>
                   <div className="relative">
-                    <Phone className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                    <Phone className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 nasaq-text-sec" />
                     <Input
                       id="phone"
                       type="tel"
                       placeholder="05xxxxxxxx"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      className="pr-10 text-left h-12 rounded-xl border-border focus:border-[var(--nasaq-primary)] focus:ring-[var(--nasaq-primary)]/20"
+                      className="pr-10 text-left h-12 rounded-xl nasaq-border-default focus:border-[var(--nasaq-primary)] focus:ring-[var(--nasaq-primary)]/20"
                       dir="ltr"
                     />
                   </div>
@@ -196,16 +196,16 @@ export default function VendorLogin() {
 
                 {usePassword && (
                   <div className="space-y-2">
-                    <Label htmlFor="password" className="text-foreground">كلمة المرور</Label>
+                    <Label htmlFor="password" className="nasaq-text-primary">كلمة المرور</Label>
                     <div className="relative">
-                      <Lock className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                      <Lock className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 nasaq-text-sec" />
                       <Input
                         id="password"
                         type="password"
                         placeholder="••••••••"
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
-                        className="pr-10 h-12 rounded-xl border-border focus:border-[var(--nasaq-primary)] focus:ring-[var(--nasaq-primary)]/20"
+                        className="pr-10 h-12 rounded-xl nasaq-border-default focus:border-[var(--nasaq-primary)] focus:ring-[var(--nasaq-primary)]/20"
                       />
                     </div>
                   </div>
@@ -229,7 +229,7 @@ export default function VendorLogin() {
                 <Button
                   type="button"
                   variant="ghost"
-                  className="w-full text-muted-foreground hover:text-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary-lighter)]"
+                  className="w-full nasaq-text-sec hover:text-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary-lighter)]"
                   onClick={() => setUsePassword(!usePassword)}
                 >
                   <KeyRound className="h-4 w-4 ml-2" />
@@ -241,18 +241,18 @@ export default function VendorLogin() {
             {step === 'otp' && (
               <form onSubmit={handleVerifyOTP} className="space-y-4">
                 <div className="space-y-2">
-                  <Label htmlFor="otp" className="text-foreground">رمز التحقق</Label>
+                  <Label htmlFor="otp" className="nasaq-text-primary">رمز التحقق</Label>
                   <Input
                     id="otp"
                     type="text"
                     placeholder="000000"
                     value={otp}
                     onChange={(e) => setOtp(e.target.value.replace(/\D/g, '').slice(0, 6))}
-                    className="text-center text-2xl tracking-widest h-14 rounded-xl border-border focus:border-[var(--nasaq-primary)] focus:ring-[var(--nasaq-primary)]/20"
+                    className="text-center text-2xl tracking-widest h-14 rounded-xl nasaq-border-default focus:border-[var(--nasaq-primary)] focus:ring-[var(--nasaq-primary)]/20"
                     maxLength={6}
                     dir="ltr"
                   />
-                  <p className="text-xs text-muted-foreground text-center">
+                  <p className="text-xs nasaq-text-sec text-center">
                     تم إرسال الرمز إلى {phone}
                   </p>
                 </div>
@@ -277,7 +277,7 @@ export default function VendorLogin() {
                     type="button"
                     variant="ghost"
                     size="sm"
-                    className="text-muted-foreground hover:text-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary-lighter)]"
+                    className="nasaq-text-sec hover:text-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary-lighter)]"
                     onClick={() => setStep('phone')}
                   >
                     <ArrowLeft className="h-4 w-4 ml-1" />
@@ -287,7 +287,7 @@ export default function VendorLogin() {
                     type="button"
                     variant="ghost"
                     size="sm"
-                    className="text-muted-foreground hover:text-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary-lighter)]"
+                    className="nasaq-text-sec hover:text-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary-lighter)]"
                     onClick={() => sendOTPMutation.mutate({ phone })}
                     disabled={sendOTPMutation.isPending}
                   >
@@ -299,15 +299,15 @@ export default function VendorLogin() {
 
             <div className="relative my-6">
               <div className="absolute inset-0 flex items-center">
-                <span className="w-full border-t border-border" />
+                <span className="w-full border-t nasaq-border-default" />
               </div>
               <div className="relative flex justify-center text-xs uppercase">
-                <span className="bg-white px-2 text-muted-foreground">أو</span>
+                <span className="nasaq-bg-surface px-2 nasaq-text-sec">أو</span>
               </div>
             </div>
 
             <div className="text-center">
-              <p className="text-sm text-muted-foreground">
+              <p className="text-sm nasaq-text-sec">
                 تريد تسجيل منشأتك؟{' '}
                 <Link href="/nasaq" className="font-medium hover:underline" style={{ color: "var(--nasaq-primary)" }}>
                   سجّل كمقدم خدمة
@@ -322,7 +322,7 @@ export default function VendorLogin() {
           <Link href="/" className="text-sm hover:underline" style={{ color: "var(--nasaq-primary)" }}>
             العودة للصفحة الرئيسية
           </Link>
-          <p className="text-xs text-muted-foreground mt-2">
+          <p className="text-xs nasaq-text-sec mt-2">
             © {new Date().getFullYear()} نَسق. جميع الحقوق محفوظة.
           </p>
         </div>

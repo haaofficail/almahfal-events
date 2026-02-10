@@ -53,16 +53,16 @@ const CommissionsSettings = () => {
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
-            <div className="p-4 bg-gray-50 rounded-lg">
-              <p className="text-sm font-medium text-gray-500">نسبة العمولة</p>
+            <div className="p-4 nasaq-bg-page rounded-lg">
+              <p className="text-sm font-medium nasaq-text-sec">نسبة العمولة</p>
               <p className="text-2xl font-bold text-[var(--nasaq-primary)]">{balanceData?.commissionRate ?? 0}%</p>
             </div>
-            <div className="p-4 bg-gray-50 rounded-lg">
-              <p className="text-sm font-medium text-gray-500">إجمالي العمولات</p>
+            <div className="p-4 nasaq-bg-page rounded-lg">
+              <p className="text-sm font-medium nasaq-text-sec">إجمالي العمولات</p>
               <p className="text-2xl font-bold text-[var(--nasaq-primary)]">{formatCurrency(balanceData?.totalCommission ?? 0)}</p>
             </div>
-            <div className="p-4 bg-gray-50 rounded-lg">
-              <p className="text-sm font-medium text-gray-500">الرصيد المتاح</p>
+            <div className="p-4 nasaq-bg-page rounded-lg">
+              <p className="text-sm font-medium nasaq-text-sec">الرصيد المتاح</p>
               <p className="text-2xl font-bold text-[var(--nasaq-primary)]">{formatCurrency(balanceData?.availableBalance ?? 0)}</p>
             </div>
           </div>
@@ -102,7 +102,7 @@ const CommissionsSettings = () => {
             </Table>
           ) : (
             <div className="text-center py-12">
-              <p className="text-gray-500">لا يوجد سجل عمولات لعرضه حتى الآن.</p>
+              <p className="nasaq-text-sec">لا يوجد سجل عمولات لعرضه حتى الآن.</p>
             </div>
           )}
         </CardContent>

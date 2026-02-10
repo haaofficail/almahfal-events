@@ -96,7 +96,7 @@ export default function VendorWallet() {
       case "bonus":
         return <TrendingUp className="w-5 h-5 text-[var(--nasaq-primary)]" />;
       default:
-        return <DollarSign className="w-5 h-5 text-gray-500" />;
+        return <DollarSign className="w-5 h-5 nasaq-text-sec" />;
     }
   };
 
@@ -136,11 +136,11 @@ export default function VendorWallet() {
     return (
       <div className="min-h-screen bg-background" dir="rtl">
         {/* Header */}
-        <header className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-sm border-b border-gray-100">
+        <header className="fixed top-0 left-0 right-0 z-50 nasaq-bg-surface/80 backdrop-blur-sm border-b nasaq-border-subtle">
           <div className="container">
             <div className="flex items-center justify-between h-14">
               <Link href="/vendor/more">
-                <button className="flex items-center gap-2 text-sm text-gray-500 hover:text-gray-900 transition-colors">
+                <button className="flex items-center gap-2 text-sm nasaq-text-sec hover:nasaq-text-primary transition-colors">
                   <ArrowRight className="w-4 h-4" />
                   رجوع
                 </button>
@@ -152,9 +152,9 @@ export default function VendorWallet() {
         </header>
         <div className="container pt-20 pb-24 px-4">
           <div className="animate-pulse space-y-4">
-            <div className="h-40 bg-gray-200 rounded-2xl" />
-            <div className="h-16 bg-gray-200 rounded-xl" />
-            <div className="h-16 bg-gray-200 rounded-xl" />
+            <div className="h-40 nasaq-nasaq-bg-light rounded-2xl" />
+            <div className="h-16 nasaq-nasaq-bg-light rounded-xl" />
+            <div className="h-16 nasaq-nasaq-bg-light rounded-xl" />
           </div>
         </div>
 </div>
@@ -164,11 +164,11 @@ export default function VendorWallet() {
   return (
     <div className="min-h-screen bg-background" dir="rtl">
       {/* Header */}
-      <header className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-sm border-b border-gray-100">
+      <header className="fixed top-0 left-0 right-0 z-50 nasaq-bg-surface/80 backdrop-blur-sm border-b nasaq-border-subtle">
         <div className="container">
           <div className="flex items-center justify-between h-14">
             <Link href="/vendor/more">
-              <button className="flex items-center gap-2 text-sm text-gray-500 hover:text-gray-900 transition-colors">
+              <button className="flex items-center gap-2 text-sm nasaq-text-sec hover:nasaq-text-primary transition-colors">
                 <ArrowRight className="w-4 h-4" />
                 رجوع
               </button>
@@ -183,13 +183,13 @@ export default function VendorWallet() {
         {/* بطاقة الرصيد الرئيسية */}
         <Card className="bg-gradient-to-br from-[var(--nasaq-primary)] to-[var(--nasaq-primary-dark)] text-white border-0 overflow-hidden relative">
           <div className="absolute top-0 left-0 w-full h-full opacity-10">
-            <div className="absolute top-4 left-4 w-32 h-32 rounded-full bg-white/20" />
-            <div className="absolute bottom-4 right-4 w-24 h-24 rounded-full bg-white/20" />
+            <div className="absolute top-4 left-4 w-32 h-32 rounded-full nasaq-bg-surface/20" />
+            <div className="absolute bottom-4 right-4 w-24 h-24 rounded-full nasaq-bg-surface/20" />
           </div>
           <CardContent className="p-5 relative z-10">
             <div className="flex items-center justify-between mb-6">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center">
+                <div className="w-12 h-12 rounded-xl nasaq-bg-surface/20 flex items-center justify-center">
                   <Wallet className="w-6 h-6" />
                 </div>
                 <div>
@@ -239,7 +239,7 @@ export default function VendorWallet() {
                     onChange={(e) => setWithdrawAmount(e.target.value)}
                     className="mt-2"
                   />
-                  <p className="text-xs text-gray-500 mt-1">
+                  <p className="text-xs nasaq-text-sec mt-1">
                     الحد الأدنى للسحب: ١٠٠ ر.س | المتاح: {formatPrice(balance?.availableBalance)} ر.س
                   </p>
                 </div>
@@ -333,10 +333,10 @@ export default function VendorWallet() {
               <div className="space-y-3">
                 {[1, 2, 3].map((i) => (
                   <div key={i} className="animate-pulse flex items-center gap-3">
-                    <div className="w-10 h-10 bg-gray-200 rounded-full" />
+                    <div className="w-10 h-10 nasaq-nasaq-bg-light rounded-full" />
                     <div className="flex-1">
-                      <div className="h-4 bg-gray-200 rounded w-1/2 mb-2" />
-                      <div className="h-3 bg-gray-200 rounded w-1/3" />
+                      <div className="h-4 nasaq-nasaq-bg-light rounded w-1/2 mb-2" />
+                      <div className="h-3 nasaq-nasaq-bg-light rounded w-1/3" />
                     </div>
                   </div>
                 ))}
@@ -344,13 +344,13 @@ export default function VendorWallet() {
             ) : transactionsData?.transactions && transactionsData.transactions.length > 0 ? (
               <div className="space-y-3">
                 {transactionsData.transactions.map((transaction) => (
-                  <div key={transaction.id} className="flex items-center gap-3 p-3 bg-gray-50 rounded-xl">
-                    <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center shadow-sm">
+                  <div key={transaction.id} className="flex items-center gap-3 p-3 nasaq-bg-page rounded-xl">
+                    <div className="w-10 h-10 rounded-full nasaq-bg-surface flex items-center justify-center shadow-sm">
                       {getTransactionIcon(transaction.type)}
                     </div>
                     <div className="flex-1">
                       <div className="flex items-center justify-between">
-                        <p className="font-medium text-gray-900">{getTransactionLabel(transaction.type)}</p>
+                        <p className="font-medium nasaq-text-primary">{getTransactionLabel(transaction.type)}</p>
                         <p className={`font-bold ${
                           transaction.type === "booking_earning" || transaction.type === "bonus" 
                             ? "text-[var(--nasaq-primary)]" 
@@ -361,7 +361,7 @@ export default function VendorWallet() {
                         </p>
                       </div>
                       <div className="flex items-center justify-between mt-1">
-                        <p className="text-xs text-gray-500">
+                        <p className="text-xs nasaq-text-sec">
                           {new Date(transaction.createdAt).toLocaleDateString("ar-SA")}
                         </p>
                         {getStatusBadge(transaction.status)}
@@ -372,8 +372,8 @@ export default function VendorWallet() {
               </div>
             ) : (
               <div className="text-center py-5">
-                <Wallet className="w-12 h-12 text-gray-300 mx-auto mb-3" />
-                <p className="text-gray-500">لا توجد معاملات بعد</p>
+                <Wallet className="w-12 h-12 nasaq-text-muted mx-auto mb-3" />
+                <p className="nasaq-text-sec">لا توجد معاملات بعد</p>
               </div>
             )}
           </CardContent>

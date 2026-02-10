@@ -31,7 +31,7 @@ export default function NasaqBookingDetails() {
       <div className="min-h-screen bg-gradient-to-br from-[background-color:var(--nasaq-bg-light)] via-white to-indigo-50 p-5 flex items-center justify-center">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[color:var(--nasaq-primary)] mx-auto mb-4"></div>
-          <p className="text-gray-600">جاري التحميل...</p>
+          <p className="nasaq-text-sec">جاري التحميل...</p>
         </div>
       </div>
     );
@@ -80,7 +80,7 @@ export default function NasaqBookingDetails() {
           </Button>
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-3xl font-bold text-text-gray-900">تفاصيل الحجز #{booking.id}</h1>
+              <h1 className="text-3xl font-bold text-nasaq-text-primary">تفاصيل الحجز #{booking.id}</h1>
             </div>
             <div>{getStatusBadge(booking.status)}</div>
           </div>
@@ -92,8 +92,8 @@ export default function NasaqBookingDetails() {
               <CardHeader><CardTitle>معلومات الخدمة</CardTitle></CardHeader>
               <CardContent>
                 <h3 className="text-xl font-bold mb-2">{booking.service?.title}</h3>
-                <p className="text-gray-600 mb-2">{booking.service?.description ?? ''}</p>
-                <div className="flex items-center gap-2 text-gray-600">
+                <p className="nasaq-text-sec mb-2">{booking.service?.description ?? ''}</p>
+                <div className="flex items-center gap-2 nasaq-text-sec">
                   <MapPin className="h-4 w-4" />
                   {booking.service?.city} - {booking.service?.location}
                 </div>
@@ -104,12 +104,12 @@ export default function NasaqBookingDetails() {
               <CardHeader><CardTitle>معلومات العميل</CardTitle></CardHeader>
               <CardContent className="space-y-3">
                 <div className="flex items-center gap-3">
-                  <User className="h-5 w-5 text-gray-400" />
-                  <div><p className="text-sm text-gray-500">الاسم</p><p className="font-medium">{booking.customer?.name || "غير متوفر"}</p></div>
+                  <User className="h-5 w-5 nasaq-text-muted" />
+                  <div><p className="text-sm nasaq-text-sec">الاسم</p><p className="font-medium">{booking.customer?.name || "غير متوفر"}</p></div>
                 </div>
                 <div className="flex items-center gap-3">
-                  <Mail className="h-5 w-5 text-gray-400" />
-                  <div><p className="text-sm text-gray-500">البريد</p><p className="font-medium">{booking.customer?.email || "غير متوفر"}</p></div>
+                  <Mail className="h-5 w-5 nasaq-text-muted" />
+                  <div><p className="text-sm nasaq-text-sec">البريد</p><p className="font-medium">{booking.customer?.email || "غير متوفر"}</p></div>
                 </div>
               </CardContent>
             </Card>
@@ -118,7 +118,7 @@ export default function NasaqBookingDetails() {
               <CardHeader><CardTitle>التفاصيل المالية</CardTitle></CardHeader>
               <CardContent>
                 <div className="flex justify-between items-center">
-                  <span className="text-gray-600">المبلغ الإجمالي</span>
+                  <span className="nasaq-text-sec">المبلغ الإجمالي</span>
                   <span className="text-2xl font-bold text-[color:var(--nasaq-primary)]">{booking.totalPrice} ريال</span>
                 </div>
               </CardContent>
@@ -146,15 +146,15 @@ export default function NasaqBookingDetails() {
               <CardContent className="space-y-4">
                 <div className="flex gap-3">
                   <div className="w-8 h-8 rounded-full bg-[background-color:var(--nasaq-bg-light)] flex items-center justify-center"><Calendar className="h-4 w-4 text-[color:var(--nasaq-primary)]" /></div>
-                  <div><p className="font-medium">تم إنشاء الحجز</p><p className="text-sm text-gray-500">{new Date(booking.createdAt).toLocaleDateString("ar-SA")}</p></div>
+                  <div><p className="font-medium">تم إنشاء الحجز</p><p className="text-sm nasaq-text-sec">{new Date(booking.createdAt).toLocaleDateString("ar-SA")}</p></div>
                 </div>
                 <div className="flex gap-3">
                   <div className="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center"><CheckCircle className="h-4 w-4 text-green-600" /></div>
-                  <div><p className="font-medium">تاريخ البداية</p><p className="text-sm text-gray-500">{startDate.toLocaleDateString("ar-SA")}</p></div>
+                  <div><p className="font-medium">تاريخ البداية</p><p className="text-sm nasaq-text-sec">{startDate.toLocaleDateString("ar-SA")}</p></div>
                 </div>
                 <div className="flex gap-3">
                   <div className="w-8 h-8 rounded-full bg-purple-100 flex items-center justify-center"><CheckCircle className="h-4 w-4 text-purple-600" /></div>
-                  <div><p className="font-medium">تاريخ النهاية</p><p className="text-sm text-gray-500">{endDate.toLocaleDateString("ar-SA")}</p></div>
+                  <div><p className="font-medium">تاريخ النهاية</p><p className="text-sm nasaq-text-sec">{endDate.toLocaleDateString("ar-SA")}</p></div>
                 </div>
               </CardContent>
             </Card>

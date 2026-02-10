@@ -207,7 +207,7 @@ export default function VendorAddons() {
           <div className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg nasaq-gradient-primary">
             <Sparkles className="w-7 h-7 text-white" />
           </div>
-          <p className="text-gray-600 font-medium">جاري التحميل...</p>
+          <p className="nasaq-text-sec font-medium">جاري التحميل...</p>
         </div>
       </div>
     );
@@ -223,8 +223,8 @@ export default function VendorAddons() {
       <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="text-center">
           <AlertCircle className="w-16 h-14 text-amber-500 mx-auto mb-4" />
-          <h2 className="text-xl font-bold text-gray-800 mb-2">لا توجد منشأة</h2>
-          <p className="text-gray-600 mb-4">يجب إنشاء منشأة أولاً لإدارة الإضافات</p>
+          <h2 className="text-xl font-bold nasaq-text-primary mb-2">لا توجد منشأة</h2>
+          <p className="nasaq-text-sec mb-4">يجب إنشاء منشأة أولاً لإدارة الإضافات</p>
           <Button onClick={() => navigate('/vendor/dashboard')}>
             العودة للوحة التحكم
           </Button>
@@ -236,19 +236,19 @@ export default function VendorAddons() {
   return (
     <div className="min-h-screen bg-background pb-24">
       {/* Header */}
-      <div className="sticky top-0 z-40 bg-white/80 backdrop-blur-xl border-b border-gray-100">
+      <div className="sticky top-0 z-40 nasaq-bg-surface/80 backdrop-blur-xl border-b nasaq-border-subtle">
         <div className="max-w-4xl mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               <button
                 onClick={() => navigate('/vendor/dashboard')}
-                className="w-10 h-10 rounded-xl bg-gray-100 flex items-center justify-center hover:bg-gray-200 transition-colors"
+                className="w-10 h-10 rounded-xl nasaq-bg-light flex items-center justify-center hover:nasaq-nasaq-bg-light transition-colors"
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
               <div>
-                <h1 className="text-xl font-bold text-gray-900">الإضافات الاختيارية</h1>
-                <p className="text-sm text-gray-500">إدارة الإضافات والخدمات الإضافية</p>
+                <h1 className="text-xl font-bold nasaq-text-primary">الإضافات الاختيارية</h1>
+                <p className="text-sm nasaq-text-sec">إدارة الإضافات والخدمات الإضافية</p>
               </div>
             </div>
             <Button
@@ -265,8 +265,8 @@ export default function VendorAddons() {
       {/* Content */}
       <div className="max-w-4xl mx-auto px-4 py-4">
         {/* Filter by Service */}
-        <div className="bg-white rounded-2xl p-4 mb-6 shadow-sm border border-gray-100">
-          <Label className="text-sm text-gray-600 mb-2 block">تصفية حسب الخدمة</Label>
+        <div className="nasaq-bg-surface rounded-2xl p-4 mb-6 shadow-sm border nasaq-border-subtle">
+          <Label className="text-sm nasaq-text-sec mb-2 block">تصفية حسب الخدمة</Label>
           <Select
             value={selectedServiceId?.toString() || 'all'}
             onValueChange={(value) => setSelectedServiceId(value === 'all' ? null : parseInt(value))}
@@ -291,10 +291,10 @@ export default function VendorAddons() {
             <Loader2 className="w-8 h-8 animate-spin text-[var(--nasaq-primary)]" />
           </div>
         ) : !addons || addons.length === 0 ? (
-          <div className="bg-white rounded-2xl p-12 text-center shadow-sm border border-gray-100">
-            <Package className="w-16 h-14 text-gray-300 mx-auto mb-4" />
-            <h3 className="text-lg font-semibold text-gray-800 mb-2">لا توجد إضافات</h3>
-            <p className="text-gray-500 mb-6">أضف إضافات اختيارية لخدماتك لزيادة الإيرادات</p>
+          <div className="nasaq-bg-surface rounded-2xl p-12 text-center shadow-sm border nasaq-border-subtle">
+            <Package className="w-16 h-14 nasaq-text-muted mx-auto mb-4" />
+            <h3 className="text-lg font-semibold nasaq-text-primary mb-2">لا توجد إضافات</h3>
+            <p className="nasaq-text-sec mb-6">أضف إضافات اختيارية لخدماتك لزيادة الإيرادات</p>
             <Button onClick={handleOpenCreate} className="nasaq-gradient-primary text-white rounded-xl">
               <Plus className="w-4 h-4 ml-2" />
               إضافة أولى
@@ -306,14 +306,14 @@ export default function VendorAddons() {
               <div
                 key={addon.id}
                 className={cn(
-                  "bg-white rounded-2xl p-5 shadow-sm border border-gray-100 hover:shadow-md transition-all",
+                  "nasaq-bg-surface rounded-2xl p-5 shadow-sm border nasaq-border-subtle hover:shadow-md transition-all",
                   !addon.isAvailable && "opacity-60"
                 )}
               >
                 <div className="flex items-start gap-4">
                   {/* Drag Handle */}
                   <div className="pt-2 cursor-grab">
-                    <GripVertical className="w-5 h-5 text-gray-300" />
+                    <GripVertical className="w-5 h-5 nasaq-text-muted" />
                   </div>
 
                   {/* Image */}
@@ -329,9 +329,9 @@ export default function VendorAddons() {
                   <div className="flex-1 min-w-0">
                     <div className="flex items-start justify-between gap-4">
                       <div>
-                        <h3 className="font-semibold text-gray-900">{addon.nameAr || addon.name}</h3>
+                        <h3 className="font-semibold nasaq-text-primary">{addon.nameAr || addon.name}</h3>
                         {addon.description && (
-                          <p className="text-sm text-gray-500 mt-1 line-clamp-2">{addon.description}</p>
+                          <p className="text-sm nasaq-text-sec mt-1 line-clamp-2">{addon.description}</p>
                         )}
                       </div>
                       <div className="flex items-center gap-2 flex-shrink-0">
@@ -358,8 +358,8 @@ export default function VendorAddons() {
                     <div className="flex flex-wrap items-center gap-3 mt-3">
                       <div className="flex items-center gap-1.5 text-sm">
                         <DollarSign className="w-4 h-4 text-[var(--nasaq-primary)]" />
-                        <span className="font-medium text-gray-900">{addon.price} ر.س</span>
-                        <span className="text-gray-400">({getPricingTypeLabel(addon.pricingType)})</span>
+                        <span className="font-medium nasaq-text-primary">{addon.price} ر.س</span>
+                        <span className="nasaq-text-muted">({getPricingTypeLabel(addon.pricingType)})</span>
                       </div>
                       
                       {addon.isRequired && (
@@ -372,7 +372,7 @@ export default function VendorAddons() {
                         "px-2 py-0.5 text-xs rounded-full",
                         addon.isAvailable 
                           ? "bg-[var(--nasaq-primary)] text-[var(--nasaq-primary)]" 
-                          : "bg-gray-100 text-gray-500"
+                          : "nasaq-bg-light nasaq-text-sec"
                       )}>
                         {addon.isAvailable ? 'متاح' : 'غير متاح'}
                       </span>
@@ -525,7 +525,7 @@ export default function VendorAddons() {
                     ))}
                   </SelectContent>
                 </Select>
-                <p className="text-xs text-gray-500 mt-1">
+                <p className="text-xs nasaq-text-sec mt-1">
                   اتركه فارغاً لتطبيق الإضافة على جميع خدمات المنشأة
                 </p>
               </div>
@@ -536,7 +536,7 @@ export default function VendorAddons() {
               <div className="flex items-center justify-between">
                 <div>
                   <Label>إلزامي</Label>
-                  <p className="text-xs text-gray-500">يجب على العميل اختيار هذه الإضافة</p>
+                  <p className="text-xs nasaq-text-sec">يجب على العميل اختيار هذه الإضافة</p>
                 </div>
                 <Switch
                   checked={formData.isRequired}
@@ -547,7 +547,7 @@ export default function VendorAddons() {
               <div className="flex items-center justify-between">
                 <div>
                   <Label>متاح</Label>
-                  <p className="text-xs text-gray-500">إظهار الإضافة للعملاء</p>
+                  <p className="text-xs nasaq-text-sec">إظهار الإضافة للعملاء</p>
                 </div>
                 <Switch
                   checked={formData.isAvailable}

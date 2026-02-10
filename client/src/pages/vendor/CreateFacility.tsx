@@ -95,14 +95,14 @@ export default function CreateFacility() {
 
   if (limitsLoading) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+      <div className="min-h-screen nasaq-bg-page flex items-center justify-center">
         <Loader2 className="h-8 w-8 animate-spin text-[var(--nasaq-primary)]" />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gray-50" dir="rtl">
+    <div className="min-h-screen nasaq-bg-page" dir="rtl">
       {/* Header */}
       <div 
         className="py-5 px-4"
@@ -111,7 +111,7 @@ export default function CreateFacility() {
         <div className="container max-w-4xl mx-auto">
           <Button 
             variant="ghost" 
-            className="text-white/80 hover:text-white hover:bg-white/10 mb-4"
+            className="text-white/80 hover:text-white hover:nasaq-bg-surface/10 mb-4"
             onClick={() => navigate("/vendor/facilities")}
           >
             <ArrowRight className="ml-2 h-4 w-4" />
@@ -139,11 +139,11 @@ export default function CreateFacility() {
               {/* المنشآت */}
               <div className="space-y-2">
                 <div className="flex items-center justify-between text-sm">
-                  <span className="text-gray-600">المنشآت</span>
+                  <span className="nasaq-text-sec">المنشآت</span>
                   <span className="font-medium">
                     {limitsData?.usage?.facilitiesCount || 0}
                     {limitsData?.limits?.maxFacilities !== null ? (
-                      <span className="text-gray-400">/{limitsData?.limits?.maxFacilities}</span>
+                      <span className="nasaq-text-muted">/{limitsData?.limits?.maxFacilities}</span>
                     ) : (
                       <Infinity className="inline h-4 w-4 mr-1 text-[var(--nasaq-primary)]" />
                     )}
@@ -161,11 +161,11 @@ export default function CreateFacility() {
               {/* الخدمات */}
               <div className="space-y-2">
                 <div className="flex items-center justify-between text-sm">
-                  <span className="text-gray-600">الخدمات</span>
+                  <span className="nasaq-text-sec">الخدمات</span>
                   <span className="font-medium">
                     {limitsData?.usage?.servicesCount || 0}
                     {limitsData?.limits?.maxServices !== null ? (
-                      <span className="text-gray-400">/{limitsData?.limits?.maxServices}</span>
+                      <span className="nasaq-text-muted">/{limitsData?.limits?.maxServices}</span>
                     ) : (
                       <Infinity className="inline h-4 w-4 mr-1 text-[var(--nasaq-primary)]" />
                     )}
@@ -183,11 +183,11 @@ export default function CreateFacility() {
               {/* الموظفين */}
               <div className="space-y-2">
                 <div className="flex items-center justify-between text-sm">
-                  <span className="text-gray-600">الموظفين</span>
+                  <span className="nasaq-text-sec">الموظفين</span>
                   <span className="font-medium">
                     {limitsData?.usage?.employeesCount || 0}
                     {limitsData?.limits?.maxEmployees !== null ? (
-                      <span className="text-gray-400">/{limitsData?.limits?.maxEmployees}</span>
+                      <span className="nasaq-text-muted">/{limitsData?.limits?.maxEmployees}</span>
                     ) : (
                       <Infinity className="inline h-4 w-4 mr-1 text-[var(--nasaq-primary)]" />
                     )}
@@ -205,11 +205,11 @@ export default function CreateFacility() {
               {/* العروض */}
               <div className="space-y-2">
                 <div className="flex items-center justify-between text-sm">
-                  <span className="text-gray-600">العروض/شهر</span>
+                  <span className="nasaq-text-sec">العروض/شهر</span>
                   <span className="font-medium">
                     {limitsData?.usage?.offersThisMonth || 0}
                     {limitsData?.limits?.maxOffersPerMonth !== null ? (
-                      <span className="text-gray-400">/{limitsData?.limits?.maxOffersPerMonth}</span>
+                      <span className="nasaq-text-muted">/{limitsData?.limits?.maxOffersPerMonth}</span>
                     ) : (
                       <Infinity className="inline h-4 w-4 mr-1 text-[var(--nasaq-primary)]" />
                     )}

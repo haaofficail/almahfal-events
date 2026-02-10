@@ -150,9 +150,9 @@ export default function VendorAddPackage() {
   ) || [];
 
   return (
-    <div className="min-h-screen bg-gray-50 pb-32">
+    <div className="min-h-screen nasaq-bg-page pb-32">
       {/* Header */}
-      <header className="bg-white border-b sticky top-0 z-10">
+      <header className="nasaq-bg-surface border-b sticky top-0 z-10">
         <div className="container py-4">
           <div className="flex items-center justify-between">
             <Button variant="ghost" onClick={() => navigate('/vendor/add')}>
@@ -173,13 +173,13 @@ export default function VendorAddPackage() {
               <div className={`w-10 h-10 rounded-full flex items-center justify-center font-bold ${
                 currentStep >= step 
                   ? 'bg-[var(--nasaq-primary)] text-white' 
-                  : 'bg-gray-200 text-gray-500'
+                  : 'nasaq-nasaq-bg-light nasaq-text-sec'
               }`}>
                 {currentStep > step ? <CheckCircle className="w-5 h-5" /> : step}
               </div>
               {step < 3 && (
                 <div className={`w-16 h-1 mx-2 ${
-                  currentStep > step ? 'bg-[var(--nasaq-primary)]' : 'bg-gray-200'
+                  currentStep > step ? 'bg-[var(--nasaq-primary)]' : 'nasaq-nasaq-bg-light'
                 }`} />
               )}
             </div>
@@ -259,7 +259,7 @@ export default function VendorAddPackage() {
               <div className="space-y-2">
                 <Label>البحث عن خدمة</Label>
                 <div className="relative">
-                  <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                  <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 nasaq-text-sec" />
                   <Input
                     placeholder="ابحث عن خدمة لإضافتها..."
                     value={searchQuery}
@@ -274,10 +274,10 @@ export default function VendorAddPackage() {
                         key={service.id}
                         type="button"
                         onClick={() => addService(service)}
-                        className="w-full p-3 text-right hover:bg-gray-50 border-b last:border-b-0 flex justify-between items-center"
+                        className="w-full p-3 text-right hover:nasaq-bg-page border-b last:border-b-0 flex justify-between items-center"
                       >
                         <span>{service.title}</span>
-                        <span className="text-sm text-muted-foreground">{service.pricePerDay} ر.س</span>
+                        <span className="text-sm nasaq-text-sec">{service.pricePerDay} ر.س</span>
                       </button>
                     ))}
                   </div>
@@ -289,10 +289,10 @@ export default function VendorAddPackage() {
                 <div className="space-y-3">
                   <Label>الخدمات المضافة</Label>
                   {formData.services.map(service => (
-                    <div key={service.serviceId} className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                    <div key={service.serviceId} className="flex items-center justify-between p-4 nasaq-bg-page rounded-lg">
                       <div className="flex-1">
                         <span className="font-medium">{service.serviceName}</span>
-                        <span className="text-sm text-muted-foreground mr-2">
+                        <span className="text-sm nasaq-text-sec mr-2">
                           ({service.originalPrice} ر.س للوحدة)
                         </span>
                       </div>
@@ -335,7 +335,7 @@ export default function VendorAddPackage() {
                 <div className="bg-[var(--nasaq-primary)] border border-[var(--nasaq-primary)] rounded-xl p-4">
                   <div className="flex justify-between mb-2">
                     <span>السعر الأصلي للخدمات</span>
-                    <span className="line-through text-muted-foreground">{calculateOriginalTotal()} ر.س</span>
+                    <span className="line-through nasaq-text-sec">{calculateOriginalTotal()} ر.س</span>
                   </div>
                   <div className="flex justify-between mb-2">
                     <span>سعر الباقة</span>
@@ -350,10 +350,10 @@ export default function VendorAddPackage() {
                 </div>
               )}
 
-              <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+              <div className="flex items-center justify-between p-4 nasaq-bg-page rounded-lg">
                 <div>
                   <Label>قابلة للتحويل</Label>
-                  <p className="text-sm text-muted-foreground">السماح بتحويل الباقة لشخص آخر</p>
+                  <p className="text-sm nasaq-text-sec">السماح بتحويل الباقة لشخص آخر</p>
                 </div>
                 <Switch
                   checked={formData.transferable}
@@ -395,7 +395,7 @@ export default function VendorAddPackage() {
                 </div>
               </div>
 
-              <div className="bg-gray-50 rounded-xl p-5 space-y-4">
+              <div className="nasaq-bg-page rounded-xl p-5 space-y-4">
                 <h4 className="font-bold">محتويات الباقة:</h4>
                 {formData.services.map(s => (
                   <div key={s.serviceId} className="flex justify-between">
@@ -404,11 +404,11 @@ export default function VendorAddPackage() {
                   </div>
                 ))}
                 <div className="border-t pt-4 flex justify-between">
-                  <span className="text-muted-foreground">صلاحية الباقة</span>
+                  <span className="nasaq-text-sec">صلاحية الباقة</span>
                   <span className="font-medium">{formData.validityDays} يوم</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-muted-foreground">قابلة للتحويل</span>
+                  <span className="nasaq-text-sec">قابلة للتحويل</span>
                   <span className="font-medium">{formData.transferable ? 'نعم' : 'لا'}</span>
                 </div>
               </div>

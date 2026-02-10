@@ -16,7 +16,7 @@ const VendorDailyOps = () => {
     <div className="p-4 md:p-6 space-y-5">
       <div>
         <h1 className="text-2xl font-bold tracking-tight">العمليات اليومية</h1>
-        <p className="text-muted-foreground">نظرة سريعة على نشاطك اليوم.</p>
+        <p className="nasaq-text-sec">نظرة سريعة على نشاطك اليوم.</p>
       </div>
 
       <section>
@@ -32,31 +32,31 @@ const VendorDailyOps = () => {
             <Card>
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                 <CardTitle className="text-sm font-medium">إجمالي الإيرادات</CardTitle>
-                <DollarSign className="h-4 w-4 text-muted-foreground" />
+                <DollarSign className="h-4 w-4 nasaq-text-sec" />
               </CardHeader>
               <CardContent>
                 <div className="text-2xl font-bold">{(stats?.totalRevenue || 0).toFixed(2)} ر.س</div>
-                <p className="text-xs text-muted-foreground">إحصائيات اليوم</p>
+                <p className="text-xs nasaq-text-sec">إحصائيات اليوم</p>
               </CardContent>
             </Card>
             <Card>
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                 <CardTitle className="text-sm font-medium">الحجوزات</CardTitle>
-                <Users className="h-4 w-4 text-muted-foreground" />
+                <Users className="h-4 w-4 nasaq-text-sec" />
               </CardHeader>
               <CardContent>
                 <div className="text-2xl font-bold">{stats?.totalBookings || 0}</div>
-                <p className="text-xs text-muted-foreground">حجوزات اليوم</p>
+                <p className="text-xs nasaq-text-sec">حجوزات اليوم</p>
               </CardContent>
             </Card>
             <Card>
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                 <CardTitle className="text-sm font-medium">العملاء</CardTitle>
-                <BarChart className="h-4 w-4 text-muted-foreground" />
+                <BarChart className="h-4 w-4 nasaq-text-sec" />
               </CardHeader>
               <CardContent>
                 <div className="text-2xl font-bold">{stats?.totalCustomers || 0}</div>
-                <p className="text-xs text-muted-foreground">عملاء اليوم</p>
+                <p className="text-xs nasaq-text-sec">عملاء اليوم</p>
               </CardContent>
             </Card>
           </div>
@@ -70,7 +70,7 @@ const VendorDailyOps = () => {
             <div className="flex items-center justify-center py-5"><Loader2 className="h-8 w-8 animate-spin text-primary" /></div>
           ) : bookingsList.length === 0 ? (
             <div className="text-center py-5">
-              <Calendar className="mx-auto h-12 w-12 text-muted-foreground" />
+              <Calendar className="mx-auto h-12 w-12 nasaq-text-sec" />
               <h3 className="mt-4 text-lg font-semibold">لا توجد حجوزات لليوم</h3>
             </div>
           ) : (
@@ -80,7 +80,7 @@ const VendorDailyOps = () => {
                   <CardContent className="p-4 flex items-center justify-between">
                     <div>
                       <p className="font-semibold">{booking.customerName}</p>
-                      <p className="text-sm text-muted-foreground">{booking.serviceName} - {new Date(booking.startDate).toLocaleDateString('ar-SA')}</p>
+                      <p className="text-sm nasaq-text-sec">{booking.serviceName} - {new Date(booking.startDate).toLocaleDateString('ar-SA')}</p>
                     </div>
                     <div className="flex items-center gap-2">
                       <Badge variant={booking.status === 'confirmed' ? 'default' : 'secondary'}>
@@ -99,9 +99,9 @@ const VendorDailyOps = () => {
         <section>
           <h2 className="text-xl font-semibold mb-4">المهام المعلقة</h2>
           <div className="text-center py-5">
-            <CheckSquare className="mx-auto h-12 w-12 text-muted-foreground" />
+            <CheckSquare className="mx-auto h-12 w-12 nasaq-text-sec" />
             <h3 className="mt-4 text-lg font-semibold">لا توجد مهام معلقة</h3>
-            <p className="mt-2 text-sm text-muted-foreground">كل الأمور على ما يرام!</p>
+            <p className="mt-2 text-sm nasaq-text-sec">كل الأمور على ما يرام!</p>
           </div>
         </section>
       </div>

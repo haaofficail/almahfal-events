@@ -133,9 +133,9 @@ export default function ExternalBookings() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-gray-50 pb-20" dir="rtl">
+      <div className="min-h-screen nasaq-bg-page pb-20" dir="rtl">
         <div className="bg-gradient-to-l from-[var(--nasaq-primary)] to-[var(--nasaq-primary-dark)] text-white p-5">
-          <Skeleton className="h-8 w-48 bg-white/20" />
+          <Skeleton className="h-8 w-48 nasaq-bg-surface/20" />
         </div>
         <div className="container py-4 space-y-4">
           {[1, 2, 3].map((i) => (
@@ -147,7 +147,7 @@ export default function ExternalBookings() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 pb-20" dir="rtl">
+    <div className="min-h-screen nasaq-bg-page pb-20" dir="rtl">
       {/* Header */}
       <div className="bg-gradient-to-l from-[var(--nasaq-primary)] to-[var(--nasaq-primary-dark)] text-white p-5">
         <div className="flex items-center justify-between">
@@ -178,7 +178,7 @@ export default function ExternalBookings() {
               <div className="space-y-4 py-4">
                 {/* Customer Info */}
                 <div className="space-y-4">
-                  <h4 className="font-medium text-sm text-muted-foreground">معلومات العميل</h4>
+                  <h4 className="font-medium text-sm nasaq-text-sec">معلومات العميل</h4>
                   
                   <div className="space-y-2">
                     <Label htmlFor="customerName">اسم العميل *</Label>
@@ -219,7 +219,7 @@ export default function ExternalBookings() {
 
                 {/* Event Info */}
                 <div className="space-y-4 pt-4 border-t">
-                  <h4 className="font-medium text-sm text-muted-foreground">تفاصيل المناسبة</h4>
+                  <h4 className="font-medium text-sm nasaq-text-sec">تفاصيل المناسبة</h4>
                   
                   <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-2">
@@ -274,7 +274,7 @@ export default function ExternalBookings() {
 
                 {/* Financial Info */}
                 <div className="space-y-4 pt-4 border-t">
-                  <h4 className="font-medium text-sm text-muted-foreground">المعلومات المالية</h4>
+                  <h4 className="font-medium text-sm nasaq-text-sec">المعلومات المالية</h4>
                   
                   <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-2">
@@ -349,7 +349,7 @@ export default function ExternalBookings() {
         {/* Search & Filter */}
         <div className="flex gap-3 mb-6">
           <div className="flex-1 relative">
-            <Search className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+            <Search className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 nasaq-text-sec" />
             <Input
               placeholder="بحث بالاسم أو الجوال..."
               value={searchQuery}
@@ -379,7 +379,7 @@ export default function ExternalBookings() {
               <p className="text-2xl font-bold text-[var(--nasaq-primary)]">
                 {toArabicNumber(bookings?.bookings?.filter((b: any) => b.status === "pending").length || 0)}
               </p>
-              <p className="text-xs text-muted-foreground">قيد الانتظار</p>
+              <p className="text-xs nasaq-text-sec">قيد الانتظار</p>
             </CardContent>
           </Card>
           <Card>
@@ -387,7 +387,7 @@ export default function ExternalBookings() {
               <p className="text-2xl font-bold text-[var(--nasaq-primary)]">
                 {toArabicNumber(bookings?.bookings?.filter((b: any) => b.status === "confirmed").length || 0)}
               </p>
-              <p className="text-xs text-muted-foreground">مؤكد</p>
+              <p className="text-xs nasaq-text-sec">مؤكد</p>
             </CardContent>
           </Card>
           <Card>
@@ -395,15 +395,15 @@ export default function ExternalBookings() {
               <p className="text-2xl font-bold text-[color:var(--nasaq-primary)]">
                 {toArabicNumber(bookings?.bookings?.filter((b: any) => b.status === "completed").length || 0)}
               </p>
-              <p className="text-xs text-muted-foreground">مكتمل</p>
+              <p className="text-xs nasaq-text-sec">مكتمل</p>
             </CardContent>
           </Card>
           <Card>
             <CardContent className="pt-4 text-center">
-              <p className="text-2xl font-bold text-gray-600">
+              <p className="text-2xl font-bold nasaq-text-sec">
                 {toArabicNumber(bookings?.total || 0)}
               </p>
-              <p className="text-xs text-muted-foreground">الإجمالي</p>
+              <p className="text-xs nasaq-text-sec">الإجمالي</p>
             </CardContent>
           </Card>
         </div>
@@ -417,7 +417,7 @@ export default function ExternalBookings() {
                   <div className="flex items-start justify-between mb-3">
                     <div>
                       <h3 className="font-bold text-lg">{booking.customerName}</h3>
-                      <p className="text-sm text-muted-foreground flex items-center gap-1">
+                      <p className="text-sm nasaq-text-sec flex items-center gap-1">
                         <Phone className="h-3 w-3" />
                         {booking.customerPhone}
                       </p>
@@ -427,27 +427,27 @@ export default function ExternalBookings() {
 
                   <div className="grid grid-cols-2 gap-3 text-sm mb-3">
                     <div className="flex items-center gap-2">
-                      <Calendar className="h-4 w-4 text-muted-foreground" />
+                      <Calendar className="h-4 w-4 nasaq-text-sec" />
                       <span>{new Date(booking.eventDate).toLocaleDateString('ar-SA')}</span>
                     </div>
                     {booking.eventTime && (
                       <div className="flex items-center gap-2">
-                        <Clock className="h-4 w-4 text-muted-foreground" />
+                        <Clock className="h-4 w-4 nasaq-text-sec" />
                         <span>{booking.eventTime}</span>
                       </div>
                     )}
                     <div className="flex items-center gap-2">
-                      <DollarSign className="h-4 w-4 text-muted-foreground" />
+                      <DollarSign className="h-4 w-4 nasaq-text-sec" />
                       <span>{toArabicNumber(booking.totalAmount)} ر.س</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <ExternalLink className="h-4 w-4 text-muted-foreground" />
+                      <ExternalLink className="h-4 w-4 nasaq-text-sec" />
                       <span>{getSourceLabel(booking.source)}</span>
                     </div>
                   </div>
 
                   {booking.notes && (
-                    <p className="text-sm text-muted-foreground bg-muted p-2 rounded mb-3">
+                    <p className="text-sm nasaq-text-sec nasaq-bg-light p-2 rounded mb-3">
                       {booking.notes}
                     </p>
                   )}
@@ -493,9 +493,9 @@ export default function ExternalBookings() {
           ) : (
             <Card>
               <CardContent className="py-12 text-center">
-                <Calendar className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
+                <Calendar className="h-12 w-12 mx-auto nasaq-text-sec mb-4" />
                 <h3 className="font-medium text-lg mb-2">لا توجد حجوزات خارجية</h3>
-                <p className="text-muted-foreground mb-4">
+                <p className="nasaq-text-sec mb-4">
                   أضف حجوزات العملاء الذين تواصلوا معك خارج المنصة
                 </p>
                 <Button onClick={() => setShowAddDialog(true)}>

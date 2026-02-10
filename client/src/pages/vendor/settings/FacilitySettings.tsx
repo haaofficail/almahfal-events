@@ -142,7 +142,7 @@ export default function FacilitySettings() {
         <div className="max-w-4xl mx-auto flex items-center gap-3">
           <button 
             onClick={() => navigate("/vendor")}
-            className="p-2 hover:bg-white/20 rounded-full transition-colors"
+            className="p-2 hover:nasaq-bg-surface/20 rounded-full transition-colors"
           >
             <ArrowRight className="w-5 h-5" />
           </button>
@@ -171,7 +171,7 @@ export default function FacilitySettings() {
                   value={facilityData.name}
                   onChange={(e) => setFacilityData({ ...facilityData, name: e.target.value })}
                   placeholder="مثال: قاعة الماسة"
-                  className="border-gray-200 focus:border-[var(--nasaq-primary)]"
+                  className="nasaq-border-default focus:border-[var(--nasaq-primary)]"
                 />
               </div>
               <div className="space-y-2">
@@ -180,7 +180,7 @@ export default function FacilitySettings() {
                   value={facilityData.nameEn}
                   onChange={(e) => setFacilityData({ ...facilityData, nameEn: e.target.value })}
                   placeholder="e.g. Al Masa Hall"
-                  className="border-gray-200 focus:border-[var(--nasaq-primary)]"
+                  className="nasaq-border-default focus:border-[var(--nasaq-primary)]"
                   dir="ltr"
                 />
               </div>
@@ -193,7 +193,7 @@ export default function FacilitySettings() {
                 onChange={(e) => setFacilityData({ ...facilityData, description: e.target.value })}
                 placeholder="وصف تفصيلي عن المنشأة وخدماتها..."
                 rows={4}
-                className="border-gray-200 focus:border-[var(--nasaq-primary)]"
+                className="nasaq-border-default focus:border-[var(--nasaq-primary)]"
               />
             </div>
 
@@ -204,7 +204,7 @@ export default function FacilitySettings() {
                   value={facilityData.category}
                   onValueChange={(value) => setFacilityData({ ...facilityData, category: value })}
                 >
-                  <SelectTrigger className="border-gray-200 focus:border-[var(--nasaq-primary)]">
+                  <SelectTrigger className="nasaq-border-default focus:border-[var(--nasaq-primary)]">
                     <SelectValue placeholder="اختر التصنيف" />
                   </SelectTrigger>
                   <SelectContent>
@@ -222,7 +222,7 @@ export default function FacilitySettings() {
                   value={facilityData.subcategory}
                   onChange={(e) => setFacilityData({ ...facilityData, subcategory: e.target.value })}
                   placeholder="مثال: قاعات أفراح"
-                  className="border-gray-200 focus:border-[var(--nasaq-primary)]"
+                  className="nasaq-border-default focus:border-[var(--nasaq-primary)]"
                 />
               </div>
             </div>
@@ -246,7 +246,7 @@ export default function FacilitySettings() {
                   value={facilityData.phone}
                   onChange={(e) => setFacilityData({ ...facilityData, phone: e.target.value })}
                   placeholder="05xxxxxxxx"
-                  className="border-gray-200 focus:border-[var(--nasaq-primary)]"
+                  className="nasaq-border-default focus:border-[var(--nasaq-primary)]"
                   dir="ltr"
                 />
               </div>
@@ -257,7 +257,7 @@ export default function FacilitySettings() {
                   value={facilityData.email}
                   onChange={(e) => setFacilityData({ ...facilityData, email: e.target.value })}
                   placeholder="info@example.com"
-                  className="border-gray-200 focus:border-[var(--nasaq-primary)]"
+                  className="nasaq-border-default focus:border-[var(--nasaq-primary)]"
                   dir="ltr"
                 />
               </div>
@@ -268,7 +268,7 @@ export default function FacilitySettings() {
                 value={facilityData.website}
                 onChange={(e) => setFacilityData({ ...facilityData, website: e.target.value })}
                 placeholder="https://www.example.com"
-                className="border-gray-200 focus:border-[var(--nasaq-primary)]"
+                className="nasaq-border-default focus:border-[var(--nasaq-primary)]"
                 dir="ltr"
               />
             </div>
@@ -292,7 +292,7 @@ export default function FacilitySettings() {
                   value={facilityData.city}
                   onValueChange={(value) => setFacilityData({ ...facilityData, city: value })}
                 >
-                  <SelectTrigger className="border-gray-200 focus:border-[var(--nasaq-primary)]">
+                  <SelectTrigger className="nasaq-border-default focus:border-[var(--nasaq-primary)]">
                     <SelectValue placeholder="اختر المدينة" />
                   </SelectTrigger>
                   <SelectContent>
@@ -310,7 +310,7 @@ export default function FacilitySettings() {
                   value={facilityData.district}
                   onChange={(e) => setFacilityData({ ...facilityData, district: e.target.value })}
                   placeholder="مثال: حي النرجس"
-                  className="border-gray-200 focus:border-[var(--nasaq-primary)]"
+                  className="nasaq-border-default focus:border-[var(--nasaq-primary)]"
                 />
               </div>
             </div>
@@ -321,7 +321,7 @@ export default function FacilitySettings() {
                 onChange={(e) => setFacilityData({ ...facilityData, address: e.target.value })}
                 placeholder="العنوان الكامل..."
                 rows={2}
-                className="border-gray-200 focus:border-[var(--nasaq-primary)]"
+                className="nasaq-border-default focus:border-[var(--nasaq-primary)]"
               />
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -331,7 +331,7 @@ export default function FacilitySettings() {
                   value={facilityData.postalCode}
                   onChange={(e) => setFacilityData({ ...facilityData, postalCode: e.target.value })}
                   placeholder="12345"
-                  className="border-gray-200 focus:border-[var(--nasaq-primary)]"
+                  className="nasaq-border-default focus:border-[var(--nasaq-primary)]"
                   dir="ltr"
                 />
               </div>
@@ -341,7 +341,7 @@ export default function FacilitySettings() {
                   value={facilityData.latitude}
                   onChange={(e) => setFacilityData({ ...facilityData, latitude: e.target.value })}
                   placeholder="24.7136"
-                  className="border-gray-200 focus:border-[var(--nasaq-primary)]"
+                  className="nasaq-border-default focus:border-[var(--nasaq-primary)]"
                   dir="ltr"
                 />
               </div>
@@ -351,7 +351,7 @@ export default function FacilitySettings() {
                   value={facilityData.longitude}
                   onChange={(e) => setFacilityData({ ...facilityData, longitude: e.target.value })}
                   placeholder="46.6753"
-                  className="border-gray-200 focus:border-[var(--nasaq-primary)]"
+                  className="nasaq-border-default focus:border-[var(--nasaq-primary)]"
                   dir="ltr"
                 />
               </div>
@@ -376,7 +376,7 @@ export default function FacilitySettings() {
                   value={facilityData.logo}
                   onChange={(e) => setFacilityData({ ...facilityData, logo: e.target.value })}
                   placeholder="https://..."
-                  className="border-gray-200 focus:border-[var(--nasaq-primary)]"
+                  className="nasaq-border-default focus:border-[var(--nasaq-primary)]"
                   dir="ltr"
                 />
                 {facilityData.logo && (
@@ -393,7 +393,7 @@ export default function FacilitySettings() {
                   value={facilityData.coverImage}
                   onChange={(e) => setFacilityData({ ...facilityData, coverImage: e.target.value })}
                   placeholder="https://..."
-                  className="border-gray-200 focus:border-[var(--nasaq-primary)]"
+                  className="nasaq-border-default focus:border-[var(--nasaq-primary)]"
                   dir="ltr"
                 />
                 {facilityData.coverImage && (
@@ -425,7 +425,7 @@ export default function FacilitySettings() {
                   value={facilityData.commercialRegister}
                   onChange={(e) => setFacilityData({ ...facilityData, commercialRegister: e.target.value })}
                   placeholder="1010xxxxxx"
-                  className="border-gray-200 focus:border-[var(--nasaq-primary)]"
+                  className="nasaq-border-default focus:border-[var(--nasaq-primary)]"
                   dir="ltr"
                 />
               </div>
@@ -435,7 +435,7 @@ export default function FacilitySettings() {
                   value={facilityData.vatNumber}
                   onChange={(e) => setFacilityData({ ...facilityData, vatNumber: e.target.value })}
                   placeholder="3xxxxxxxxxxxxxxx"
-                  className="border-gray-200 focus:border-[var(--nasaq-primary)]"
+                  className="nasaq-border-default focus:border-[var(--nasaq-primary)]"
                   dir="ltr"
                 />
               </div>
@@ -445,7 +445,7 @@ export default function FacilitySettings() {
       </div>
 
       {/* زر الحفظ الثابت */}
-      <div className="fixed bottom-0 left-0 right-0 p-4 bg-white border-t shadow-lg">
+      <div className="fixed bottom-0 left-0 right-0 p-4 nasaq-bg-surface border-t shadow-lg">
         <div className="max-w-4xl mx-auto">
           <Button
             onClick={handleSave}

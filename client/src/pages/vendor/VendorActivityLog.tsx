@@ -122,7 +122,7 @@ const VendorActivityLogPage = () => {
           </div>
           <div className="flex-1">
             <div className="relative">
-                <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-500" />
+                <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 nasaq-text-sec" />
                 <Input
                     type="date"
                     value={dateFilter}
@@ -141,9 +141,9 @@ const VendorActivityLogPage = () => {
           </div>
         ) : filteredActivityLog.length === 0 ? (
           <div className="text-center py-16">
-            <List className="mx-auto h-12 w-12 text-gray-400" />
+            <List className="mx-auto h-12 w-12 nasaq-text-muted" />
             <h3 className="mt-4 text-lg font-medium">لا توجد أنشطة</h3>
-            <p className="mt-2 text-sm text-gray-500">لم يتم العثور على أنشطة تطابق الفلاتر المحددة.</p>
+            <p className="mt-2 text-sm nasaq-text-sec">لم يتم العثور على أنشطة تطابق الفلاتر المحددة.</p>
           </div>
         ) : (
           <div className="overflow-x-auto">

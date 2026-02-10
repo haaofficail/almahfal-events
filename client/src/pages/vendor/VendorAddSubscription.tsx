@@ -112,9 +112,9 @@ export default function VendorAddSubscription() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 pb-32">
+    <div className="min-h-screen nasaq-bg-page pb-32">
       {/* Header */}
-      <header className="bg-white border-b sticky top-0 z-10">
+      <header className="nasaq-bg-surface border-b sticky top-0 z-10">
         <div className="container py-4">
           <div className="flex items-center justify-between">
             <Button variant="ghost" onClick={() => navigate('/vendor/add')}>
@@ -135,13 +135,13 @@ export default function VendorAddSubscription() {
               <div className={`w-10 h-10 rounded-full flex items-center justify-center font-bold ${
                 currentStep >= step 
                   ? 'bg-[var(--nasaq-primary)] text-white' 
-                  : 'bg-gray-200 text-gray-500'
+                  : 'nasaq-nasaq-bg-light nasaq-text-sec'
               }`}>
                 {currentStep > step ? <CheckCircle className="w-5 h-5" /> : step}
               </div>
               {step < 3 && (
                 <div className={`w-16 h-1 mx-2 ${
-                  currentStep > step ? 'bg-[var(--nasaq-primary)]' : 'bg-gray-200'
+                  currentStep > step ? 'bg-[var(--nasaq-primary)]' : 'nasaq-nasaq-bg-light'
                 }`} />
               )}
             </div>
@@ -246,7 +246,7 @@ export default function VendorAddSubscription() {
                   <Label>المميزات المضافة</Label>
                   <div className="space-y-2">
                     {formData.features.map((feature, index) => (
-                      <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                      <div key={index} className="flex items-center justify-between p-3 nasaq-bg-page rounded-lg">
                         <span>{feature}</span>
                         <Button
                           type="button"
@@ -283,10 +283,10 @@ export default function VendorAddSubscription() {
                 </div>
               </div>
 
-              <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+              <div className="flex items-center justify-between p-4 nasaq-bg-page rounded-lg">
                 <div>
                   <Label>التجديد التلقائي</Label>
-                  <p className="text-sm text-muted-foreground">تجديد الاشتراك تلقائياً عند انتهائه</p>
+                  <p className="text-sm nasaq-text-sec">تجديد الاشتراك تلقائياً عند انتهائه</p>
                 </div>
                 <Switch
                   checked={formData.autoRenew}
@@ -316,26 +316,26 @@ export default function VendorAddSubscription() {
               <CardDescription>راجع بيانات الاشتراك قبل الحفظ</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
-              <div className="bg-gray-50 rounded-xl p-5 space-y-4">
+              <div className="nasaq-bg-page rounded-xl p-5 space-y-4">
                 <div className="flex justify-between">
-                  <span className="text-muted-foreground">اسم الاشتراك</span>
+                  <span className="nasaq-text-sec">اسم الاشتراك</span>
                   <span className="font-medium">{formData.name || '-'}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-muted-foreground">السعر</span>
+                  <span className="nasaq-text-sec">السعر</span>
                   <span className="font-medium">{formData.price} ر.س / {billingCycleOptions.find(o => o.value === formData.billingCycle)?.label}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-muted-foreground">فترة التجربة</span>
+                  <span className="nasaq-text-sec">فترة التجربة</span>
                   <span className="font-medium">{formData.trialDays} يوم</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-muted-foreground">التجديد التلقائي</span>
+                  <span className="nasaq-text-sec">التجديد التلقائي</span>
                   <span className="font-medium">{formData.autoRenew ? 'نعم' : 'لا'}</span>
                 </div>
                 {formData.features.length > 0 && (
                   <div>
-                    <span className="text-muted-foreground">المميزات:</span>
+                    <span className="nasaq-text-sec">المميزات:</span>
                     <ul className="mt-2 space-y-1">
                       {formData.features.map((f, i) => (
                         <li key={i} className="flex items-center gap-2">

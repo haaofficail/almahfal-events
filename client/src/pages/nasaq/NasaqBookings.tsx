@@ -33,13 +33,13 @@ const NASAQ_BLUE = "var(--nasaq-primary)";
 const STATUS_CONFIG = {
   pending: {
     label: "معلق",
-    color: "var(--color-warning)",
+    color: "var(--nasaq-warning)",
     icon: Clock,
     variant: "secondary" as const,
   },
   confirmed: {
     label: "مؤكد",
-    color: "var(--color-success)",
+    color: "var(--nasaq-success)",
     icon: CheckCircle,
     variant: "default" as const,
   },
@@ -51,7 +51,7 @@ const STATUS_CONFIG = {
   },
   cancelled: {
     label: "ملغي",
-    color: "var(--color-danger)",
+    color: "var(--nasaq-danger)",
     icon: XCircle,
     variant: "destructive" as const,
   },
@@ -88,11 +88,11 @@ export default function NasaqBookings() {
     <div className="space-y-4">
       {/* Page Header */}
       <div>
-        <h1 className="text-2xl font-bold text-foreground flex items-center gap-2">
+        <h1 className="text-2xl font-bold nasaq-text-primary flex items-center gap-2">
           <Calendar className="h-6 w-6" style={{ color: NASAQ_BLUE }} />
           إدارة الحجوزات
         </h1>
-        <p className="text-sm text-muted-foreground mt-1">
+        <p className="text-sm nasaq-text-sec mt-1">
           متابعة وإدارة جميع الحجوزات الواردة
         </p>
       </div>
@@ -101,16 +101,16 @@ export default function NasaqBookings() {
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         {[
           { label: "إجمالي الحجوزات", value: stats.total, icon: Calendar, color: NASAQ_BLUE },
-          { label: "معلقة", value: stats.pending, icon: Clock, color: "var(--color-warning)" },
-          { label: "مؤكدة", value: stats.confirmed, icon: CheckCircle, color: "var(--color-success)" },
+          { label: "معلقة", value: stats.pending, icon: Clock, color: "var(--nasaq-warning)" },
+          { label: "مؤكدة", value: stats.confirmed, icon: CheckCircle, color: "var(--nasaq-success)" },
           { label: "مكتملة", value: stats.completed, icon: CheckCircle, color: "var(--nasaq-primary)" },
         ].map((stat, i) => (
-          <div key={i} className="bg-card rounded-lg border border-border p-4">
+          <div key={i} className="nasaq-bg-surface rounded-lg border nasaq-border-default p-4">
             <div className="flex items-center justify-between mb-2">
               <stat.icon className="h-5 w-5" style={{ color: stat.color }} />
             </div>
-            <div className="text-2xl font-bold text-foreground">{stat.value}</div>
-            <div className="text-xs text-muted-foreground mt-1">{stat.label}</div>
+            <div className="text-2xl font-bold nasaq-text-primary">{stat.value}</div>
+            <div className="text-xs nasaq-text-sec mt-1">{stat.label}</div>
           </div>
         ))}
       </div>
@@ -119,7 +119,7 @@ export default function NasaqBookings() {
       <div className="flex flex-col sm:flex-row gap-3 items-start sm:items-center justify-between">
         <div className="flex flex-1 gap-2 w-full sm:w-auto">
           <div className="relative flex-1 sm:flex-initial sm:w-80">
-            <Search className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+            <Search className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 nasaq-text-sec" />
             <Input
               placeholder="بحث عن حجز..."
               value={searchQuery}
@@ -158,7 +158,7 @@ export default function NasaqBookings() {
       </div>
 
       {/* Bookings Table */}
-      <div className="bg-card rounded-lg border border-border">
+      <div className="nasaq-bg-surface rounded-lg border nasaq-border-default">
         <Table>
           <TableHeader>
             <TableRow>
@@ -174,15 +174,15 @@ export default function NasaqBookings() {
           <TableBody>
             {isLoading ? (
               <TableRow>
-                <TableCell colSpan={7} className="text-center py-5 text-muted-foreground">
+                <TableCell colSpan={7} className="text-center py-5 nasaq-text-sec">
                   جاري التحميل...
                 </TableCell>
               </TableRow>
             ) : bookings.length === 0 ? (
               <TableRow>
                 <TableCell colSpan={7} className="text-center py-5">
-                  <Calendar className="h-12 w-12 mx-auto mb-2 text-muted-foreground/30" />
-                  <p className="text-sm text-muted-foreground">لا توجد حجوزات</p>
+                  <Calendar className="h-12 w-12 mx-auto mb-2 nasaq-text-sec/30" />
+                  <p className="text-sm nasaq-text-sec">لا توجد حجوزات</p>
                 </TableCell>
               </TableRow>
             ) : (
@@ -200,7 +200,7 @@ export default function NasaqBookings() {
                     <TableCell>
                       <div>
                         <p className="font-medium text-sm">{booking.customerName}</p>
-                        <div className="flex items-center gap-2 mt-1 text-xs text-muted-foreground">
+                        <div className="flex items-center gap-2 mt-1 text-xs nasaq-text-sec">
                           {booking.customerPhone && (
                             <span className="flex items-center gap-1">
                               <Phone className="h-3 w-3" />
@@ -218,7 +218,7 @@ export default function NasaqBookings() {
                         <p className="text-sm font-medium">
                           {new Date(booking.bookingDate).toLocaleDateString("ar-SA")}
                         </p>
-                        <p className="text-xs text-muted-foreground">
+                        <p className="text-xs nasaq-text-sec">
                           {booking.bookingTime || "غير محدد"}
                         </p>
                       </div>

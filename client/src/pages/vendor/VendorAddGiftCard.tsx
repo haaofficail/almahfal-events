@@ -112,9 +112,9 @@ export default function VendorAddGiftCard() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 pb-32">
+    <div className="min-h-screen nasaq-bg-page pb-32">
       {/* Header */}
-      <header className="bg-white border-b sticky top-0 z-10">
+      <header className="nasaq-bg-surface border-b sticky top-0 z-10">
         <div className="container py-4">
           <div className="flex items-center justify-between">
             <Button variant="ghost" onClick={() => navigate('/vendor/add')}>
@@ -135,13 +135,13 @@ export default function VendorAddGiftCard() {
               <div className={`w-10 h-10 rounded-full flex items-center justify-center font-bold ${
                 currentStep >= step 
                   ? 'bg-[var(--nasaq-primary)] text-white' 
-                  : 'bg-gray-200 text-gray-500'
+                  : 'nasaq-nasaq-bg-light nasaq-text-sec'
               }`}>
                 {currentStep > step ? <CheckCircle className="w-5 h-5" /> : step}
               </div>
               {step < 3 && (
                 <div className={`w-16 h-1 mx-2 ${
-                  currentStep > step ? 'bg-[var(--nasaq-primary)]' : 'bg-gray-200'
+                  currentStep > step ? 'bg-[var(--nasaq-primary)]' : 'nasaq-nasaq-bg-light'
                 }`} />
               )}
             </div>
@@ -189,7 +189,7 @@ export default function VendorAddGiftCard() {
                       className={`p-4 rounded-xl border-2 transition-all ${
                         formData.design === design.value 
                           ? 'border-[var(--nasaq-primary)] bg-[var(--nasaq-primary)]/5' 
-                          : 'border-gray-200 hover:border-gray-300'
+                          : 'nasaq-border-default hover:nasaq-border-default'
                       }`}
                     >
                       <div 
@@ -253,10 +253,10 @@ export default function VendorAddGiftCard() {
                 </div>
               </div>
 
-              <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+              <div className="flex items-center justify-between p-4 nasaq-bg-page rounded-lg">
                 <div>
                   <Label>السماح بمبلغ مخصص</Label>
-                  <p className="text-sm text-muted-foreground">السماح للعميل بإدخال مبلغ مخصص</p>
+                  <p className="text-sm nasaq-text-sec">السماح للعميل بإدخال مبلغ مخصص</p>
                 </div>
                 <Switch
                   checked={formData.customAmount}
@@ -292,7 +292,7 @@ export default function VendorAddGiftCard() {
                   value={formData.expiryDays}
                   onChange={(e) => setFormData({ ...formData, expiryDays: e.target.value })}
                 />
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm nasaq-text-sec">
                   القسيمة صالحة لمدة {formData.expiryDays} يوم من تاريخ الشراء
                 </p>
               </div>
@@ -332,17 +332,17 @@ export default function VendorAddGiftCard() {
                 <p className="opacity-80 text-sm">{formData.description || 'وصف القسيمة'}</p>
               </div>
 
-              <div className="bg-gray-50 rounded-xl p-5 space-y-4">
+              <div className="nasaq-bg-page rounded-xl p-5 space-y-4">
                 <div className="flex justify-between">
-                  <span className="text-muted-foreground">المبالغ المتاحة</span>
+                  <span className="nasaq-text-sec">المبالغ المتاحة</span>
                   <span className="font-medium">{formData.amounts.join('، ')} ر.س</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-muted-foreground">مبلغ مخصص</span>
+                  <span className="nasaq-text-sec">مبلغ مخصص</span>
                   <span className="font-medium">{formData.customAmount ? `نعم (${formData.minAmount} - ${formData.maxAmount} ر.س)` : 'لا'}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-muted-foreground">الصلاحية</span>
+                  <span className="nasaq-text-sec">الصلاحية</span>
                   <span className="font-medium">{formData.expiryDays} يوم</span>
                 </div>
               </div>

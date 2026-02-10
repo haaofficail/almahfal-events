@@ -74,7 +74,7 @@ export default function AdvancedFilters({
         <div className="space-y-4">
           {/* Header */}
           <div className="flex items-center justify-between border-b pb-3">
-            <h3 className="font-semibold text-gray-900">تصفية متقدمة</h3>
+            <h3 className="font-semibold nasaq-text-primary">تصفية متقدمة</h3>
             {activeFiltersCount > 0 && (
               <Button
                 variant="ghost"

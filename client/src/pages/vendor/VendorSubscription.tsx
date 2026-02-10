@@ -76,7 +76,7 @@ const VendorSubscription = () => {
             {Array.isArray(features) && features.length > 0 && (
               <div>
                 <h4 className="font-semibold mb-2">المميزات المضمنة:</h4>
-                <ul className="space-y-2 text-sm text-muted-foreground">
+                <ul className="space-y-2 text-sm nasaq-text-sec">
                   {features.map((feature: string, index: number) => (
                     <li key={index} className="flex items-center">
                       <CheckCircle className="h-4 w-4 ml-2 text-[var(--nasaq-primary)]" />
@@ -113,7 +113,7 @@ const VendorSubscription = () => {
                 <CardTitle className="flex items-center justify-between">
                   <span>{plan.nameAr || plan.name}</span>
                 </CardTitle>
-                <p className="text-2xl font-bold">{plan.price} ر.س <span className="text-sm font-normal text-muted-foreground">/{plan.billingCycle === 'monthly' ? 'شهرياً' : 'سنوياً'}</span></p>
+                <p className="text-2xl font-bold">{plan.price} ر.س <span className="text-sm font-normal nasaq-text-sec">/{plan.billingCycle === 'monthly' ? 'شهرياً' : 'سنوياً'}</span></p>
               </CardHeader>
               <CardContent className="flex-grow">
                 {plan.features && (

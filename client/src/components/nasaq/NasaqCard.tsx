@@ -44,15 +44,15 @@ export function NasaqCard({
   return (
     <div 
       className={cn(
-        "rounded-2xl border transition-all",
+        "rounded-xl transition-all",
         paddingClasses[padding],
-        hover && "cursor-pointer hover:shadow-md hover:-translate-y-0.5",
+        hover && "cursor-pointer nasaq-card-hover",
         className
       )}
       style={{ 
-        backgroundColor: "var(--white)",
-        borderColor: "var(--nasaq-border)",
-        boxShadow: "var(--nasaq-shadow-sm)",
+        background: "var(--nasaq-surface)",
+        border: "1px solid var(--nasaq-border-light)",
+        boxShadow: "var(--nasaq-shadow-card)",
         ...style
       }}
       onClick={onClick}
@@ -79,28 +79,28 @@ interface NasaqStatCardProps {
 // ألوان البطاقات - مستوحاة من الشعار الرسمي
 const colorMap = {
   violet: { 
-    bg: "var(--nasaq-primary) / 0.08", 
+    bg: "var(--nasaq-primary-50)", 
     text: "var(--nasaq-primary)", 
     icon: "var(--nasaq-primary)", 
-    gradient: "linear-gradient(to left, var(--nasaq-primary), var(--nasaq-primary-dark))" 
+    gradient: "var(--nasaq-gradient)" 
   },
   indigo: { 
-    bg: "rgba(99, 102, 241, 0.08)", 
+    bg: "var(--nasaq-info-light)", 
     text: "var(--nasaq-primary-dark)", 
     icon: "var(--nasaq-primary-dark)", 
-    gradient: "linear-gradient(to left, var(--nasaq-primary-dark), var(--nasaq-primary-dark))" 
+    gradient: "var(--nasaq-gradient)" 
   },
   purple: { 
-    bg: "rgba(124, 58, 237, 0.08)", 
-    text: "var(--nasaq-primary-dark)", 
-    icon: "var(--nasaq-primary-dark)", 
-    gradient: "linear-gradient(to left, var(--nasaq-primary-dark), var(--nasaq-primary-dark))" 
+    bg: "var(--nasaq-primary-50)", 
+    text: "var(--nasaq-secondary)", 
+    icon: "var(--nasaq-secondary)", 
+    gradient: "var(--nasaq-gradient)" 
   },
   amber: { 
-    bg: "rgba(245, 158, 11, 0.08)", 
-    text: "var(--yellow-500)", 
-    icon: "var(--yellow-500)", 
-    gradient: "linear-gradient(to left, var(--nasaq-primary), var(--nasaq-primary-hover))" 
+    bg: "var(--nasaq-gold-light)", 
+    text: "var(--nasaq-gold)", 
+    icon: "var(--nasaq-gold)", 
+    gradient: "var(--nasaq-gradient-gold)" 
   },
 };
 
@@ -134,20 +134,20 @@ export function NasaqStatCard({
       <div className="flex-1 min-w-0">
         <p 
           className="text-xs font-medium truncate"
-          style={{ color: "var(--muted-foreground)" }}
+          style={{ color: "var(--nasaq-text-secondary)" }}
         >
           {label}
         </p>
         <p 
           className="text-xl font-bold mt-0.5"
-          style={{ color: "var(--foreground)" }}
+          style={{ color: "var(--nasaq-text)" }}
         >
           {value}
         </p>
         {subtitle && (
           <p 
             className="text-xs mt-0.5"
-            style={{ color: "var(--muted-foreground)" }}
+            style={{ color: "var(--nasaq-text-secondary)" }}
           >
             {subtitle}
           </p>
@@ -155,11 +155,11 @@ export function NasaqStatCard({
         {trend && trendValue && (
           <div className="flex items-center gap-1 mt-1">
             <span 
-              className={cn(
-                "text-xs font-medium",
-                trend === "up" ? "text-emerald-600" : 
-                trend === "down" ? "text-red-500" : "text-gray-500"
-              )}
+              className="text-xs font-medium"
+              style={{
+                color: trend === "up" ? "var(--nasaq-success)" : 
+                  trend === "down" ? "var(--nasaq-danger)" : "var(--nasaq-muted-text)"
+              }}
             >
               {trend === "up" ? "↑" : trend === "down" ? "↓" : "→"} {trendValue}
             </span>
@@ -196,7 +196,7 @@ export function NasaqFeatureCard({
       <div 
         className="w-12 h-12 rounded-xl flex items-center justify-center mb-3 transition-all group-hover:scale-105"
         style={{ 
-          background: "linear-gradient(135deg, var(--nasaq-primary) / 0.08, rgba(99, 102, 241, 0.03))" 
+          background: "var(--nasaq-primary-50)" 
         }}
       >
         <div style={{ color: "var(--nasaq-primary)" }}>
@@ -205,13 +205,13 @@ export function NasaqFeatureCard({
       </div>
       <h3 
         className="font-semibold mb-1"
-        style={{ color: "var(--foreground)" }}
+        style={{ color: "var(--nasaq-text)", fontFamily: "var(--nasaq-font-family-heading)" }}
       >
         {title}
       </h3>
       <p 
         className="text-sm"
-        style={{ color: "var(--muted-foreground)" }}
+        style={{ color: "var(--nasaq-text-secondary)" }}
       >
         {description}
       </p>
@@ -240,10 +240,10 @@ export function NasaqActionCard({
     return (
       <button
         onClick={onClick}
-        className="flex flex-col items-center gap-2 p-4 rounded-2xl transition-all hover:scale-105"
+        className="flex flex-col items-center gap-2 p-4 rounded-xl transition-all hover:scale-105 nasaq-card-hover"
         style={{
-          background: "linear-gradient(to left, var(--nasaq-primary), var(--nasaq-primary-dark))",
-          boxShadow: "var(--nasaq-shadow-glow)"
+          background: "var(--nasaq-gradient)",
+          boxShadow: "var(--nasaq-shadow-md)"
         }}
       >
         <div className="text-white">
@@ -259,17 +259,17 @@ export function NasaqActionCard({
   return (
     <button
       onClick={onClick}
-      className="flex flex-col items-center gap-2 p-4 rounded-2xl border transition-all hover:scale-105"
+      className="flex flex-col items-center gap-2 p-4 rounded-xl transition-all hover:scale-105 nasaq-card-hover"
       style={{
-        backgroundColor: "var(--white)",
-        borderColor: "var(--nasaq-border)",
-        boxShadow: "var(--nasaq-shadow-sm)"
+        background: "var(--nasaq-surface)",
+        border: "1px solid var(--nasaq-border-light)",
+        boxShadow: "var(--nasaq-shadow-card)"
       }}
     >
       <div 
         className="w-10 h-10 rounded-xl flex items-center justify-center"
         style={{ 
-          background: "linear-gradient(135deg, var(--nasaq-primary) / 0.08, rgba(99, 102, 241, 0.03))" 
+          background: "var(--nasaq-primary-50)" 
         }}
       >
         <div style={{ color: "var(--nasaq-primary)" }}>
@@ -278,7 +278,7 @@ export function NasaqActionCard({
       </div>
       <span 
         className="text-sm font-medium"
-        style={{ color: "var(--foreground)" }}
+        style={{ color: "var(--nasaq-text)" }}
       >
         {label}
       </span>
@@ -301,10 +301,10 @@ interface NasaqBookingCardProps {
 }
 
 const statusConfig = {
-  pending: { label: "قيد الانتظار", bg: "rgba(245, 158, 11, 0.1)", text: "var(--yellow-500)" },
-  confirmed: { label: "مؤكد", bg: "rgba(16, 185, 129, 0.1)", text: "var(--green-500)" },
-  completed: { label: "مكتمل", bg: "rgba(139, 92, 246, 0.1)", text: "var(--nasaq-primary)" },
-  cancelled: { label: "ملغي", bg: "rgba(239, 68, 68, 0.1)", text: "var(--red-500)" },
+  pending: { label: "قيد الانتظار", bg: "var(--nasaq-warning-light)", text: "var(--nasaq-warning)" },
+  confirmed: { label: "مؤكد", bg: "var(--nasaq-success-light)", text: "var(--nasaq-success)" },
+  completed: { label: "مكتمل", bg: "var(--nasaq-primary-50)", text: "var(--nasaq-primary)" },
+  cancelled: { label: "ملغي", bg: "var(--nasaq-danger-light)", text: "var(--nasaq-danger)" },
 };
 
 export function NasaqBookingCard({ 
@@ -327,27 +327,27 @@ export function NasaqBookingCard({
       <div className="flex-1 min-w-0">
         <h4 
           className="font-semibold truncate"
-          style={{ color: "var(--foreground)" }}
+          style={{ color: "var(--nasaq-text)" }}
         >
           {customerName}
         </h4>
         <p 
           className="text-sm truncate"
-          style={{ color: "var(--muted-foreground)" }}
+          style={{ color: "var(--nasaq-text-secondary)" }}
         >
           {serviceName}
         </p>
         <div className="flex items-center gap-2 mt-1">
           <span 
             className="text-xs"
-            style={{ color: "var(--muted-foreground)" }}
+            style={{ color: "var(--nasaq-muted-text)" }}
           >
             {date}
           </span>
-          <span style={{ color: "var(--border)" }}>•</span>
+          <span style={{ color: "var(--nasaq-border)" }}>•</span>
           <span 
             className="text-xs"
-            style={{ color: "var(--muted-foreground)" }}
+            style={{ color: "var(--nasaq-muted-text)" }}
           >
             {time}
           </span>

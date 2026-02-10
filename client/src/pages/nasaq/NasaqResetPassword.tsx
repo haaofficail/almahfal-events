@@ -132,7 +132,7 @@ export default function NasaqResetPassword() {
               <div className="space-y-2">
                 <Label htmlFor="password">كلمة المرور الجديدة</Label>
                 <div className="relative">
-                  <Lock className="absolute right-3 top-3 w-4 h-4 text-muted-foreground" />
+                  <Lock className="absolute right-3 top-3 w-4 h-4 nasaq-text-sec" />
                   <Input
                     id="password"
                     type={showPassword ? "text" : "password"}
@@ -146,12 +146,12 @@ export default function NasaqResetPassword() {
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute left-3 top-3 text-muted-foreground hover:text-foreground"
+                    className="absolute left-3 top-3 nasaq-text-sec hover:nasaq-text-primary"
                   >
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
                 </div>
-                <p className="text-xs text-muted-foreground">
+                <p className="text-xs nasaq-text-sec">
                   يجب أن تكون كلمة المرور 6 أحرف على الأقل
                 </p>
               </div>
@@ -160,7 +160,7 @@ export default function NasaqResetPassword() {
               <div className="space-y-2">
                 <Label htmlFor="confirm-password">تأكيد كلمة المرور</Label>
                 <div className="relative">
-                  <Lock className="absolute right-3 top-3 w-4 h-4 text-muted-foreground" />
+                  <Lock className="absolute right-3 top-3 w-4 h-4 nasaq-text-sec" />
                   <Input
                     id="confirm-password"
                     type={showConfirmPassword ? "text" : "password"}
@@ -174,7 +174,7 @@ export default function NasaqResetPassword() {
                   <button
                     type="button"
                     onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                    className="absolute left-3 top-3 text-muted-foreground hover:text-foreground"
+                    className="absolute left-3 top-3 nasaq-text-sec hover:nasaq-text-primary"
                   >
                     {showConfirmPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
@@ -212,7 +212,7 @@ export default function NasaqResetPassword() {
               {/* Success Message */}
               <div className="space-y-2">
                 <h3 className="text-lg font-semibold">تم تغيير كلمة المرور بنجاح!</h3>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm nasaq-text-sec">
                   جارٍ تحويلك لصفحة تسجيل الدخول...
                 </p>
               </div>

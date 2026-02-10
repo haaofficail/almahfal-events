@@ -75,7 +75,7 @@ export default function NasaqForgotPassword() {
               <div className="space-y-2">
                 <Label htmlFor="email">البريد الإلكتروني</Label>
                 <div className="relative">
-                  <Mail className="absolute right-3 top-3 w-4 h-4 text-muted-foreground" />
+                  <Mail className="absolute right-3 top-3 w-4 h-4 nasaq-text-sec" />
                   <Input
                     id="email"
                     type="email"
@@ -131,10 +131,10 @@ export default function NasaqForgotPassword() {
               {/* Success Message */}
               <div className="space-y-2">
                 <h3 className="text-lg font-semibold">تم إرسال الرابط بنجاح!</h3>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm nasaq-text-sec">
                   تحقق من بريدك الإلكتروني <strong>{email}</strong> واتبع التعليمات لإعادة تعيين كلمة المرور.
                 </p>
-                <p className="text-xs text-muted-foreground">
+                <p className="text-xs nasaq-text-sec">
                   إذا لم تجد الرسالة، تحقق من مجلد الرسائل غير المرغوب فيها (Spam).
                 </p>
               </div>

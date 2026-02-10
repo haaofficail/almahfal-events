@@ -147,7 +147,7 @@ export default function BankSettings() {
         <div className="max-w-4xl mx-auto flex items-center gap-3">
           <button 
             onClick={() => navigate("/vendor")}
-            className="p-2 hover:bg-white/20 rounded-full transition-colors"
+            className="p-2 hover:nasaq-bg-surface/20 rounded-full transition-colors"
           >
             <ArrowRight className="w-5 h-5" />
           </button>
@@ -178,8 +178,8 @@ export default function BankSettings() {
                 <Shield className="w-5 h-5" style={{ color: "var(--nasaq-primary)" }} />
               </div>
               <div>
-                <h3 className="font-semibold text-gray-900">معلومات آمنة</h3>
-                <p className="text-sm text-gray-600 mt-1">
+                <h3 className="font-semibold nasaq-text-primary">معلومات آمنة</h3>
+                <p className="text-sm nasaq-text-sec mt-1">
                   بياناتك البنكية مشفرة ومحمية. نستخدم هذه المعلومات فقط لتحويل مستحقاتك المالية.
                 </p>
               </div>
@@ -203,7 +203,7 @@ export default function BankSettings() {
                 value={bankData.bankName}
                 onValueChange={handleBankChange}
               >
-                <SelectTrigger className="border-gray-200 focus:border-[var(--nasaq-primary)] h-12">
+                <SelectTrigger className="nasaq-border-default focus:border-[var(--nasaq-primary)] h-12">
                   <SelectValue placeholder="اختر البنك" />
                 </SelectTrigger>
                 <SelectContent>
@@ -217,8 +217,8 @@ export default function BankSettings() {
             </div>
 
             {bankData.swiftCode && (
-              <div className="p-3 bg-gray-50 rounded-lg">
-                <p className="text-sm text-gray-600">
+              <div className="p-3 nasaq-bg-page rounded-lg">
+                <p className="text-sm nasaq-text-sec">
                   رمز SWIFT: <span className="font-mono font-semibold">{bankData.swiftCode}</span>
                 </p>
               </div>
@@ -242,11 +242,11 @@ export default function BankSettings() {
                 value={bankData.iban}
                 onChange={(e) => setBankData({ ...bankData, iban: formatIBAN(e.target.value) })}
                 placeholder="SA0000000000000000000000"
-                className="border-gray-200 focus:border-[var(--nasaq-primary)] h-12 font-mono text-lg tracking-wider"
+                className="nasaq-border-default focus:border-[var(--nasaq-primary)] h-12 font-mono text-lg tracking-wider"
                 dir="ltr"
                 maxLength={24}
               />
-              <p className="text-xs text-gray-500">
+              <p className="text-xs nasaq-text-sec">
                 الآيبان السعودي يتكون من 24 حرفاً ويبدأ بـ SA
               </p>
             </div>
@@ -257,7 +257,7 @@ export default function BankSettings() {
                 value={bankData.accountNumber}
                 onChange={(e) => setBankData({ ...bankData, accountNumber: e.target.value })}
                 placeholder="رقم الحساب"
-                className="border-gray-200 focus:border-[var(--nasaq-primary)] h-12 font-mono"
+                className="nasaq-border-default focus:border-[var(--nasaq-primary)] h-12 font-mono"
                 dir="ltr"
               />
             </div>
@@ -280,9 +280,9 @@ export default function BankSettings() {
                 value={bankData.accountHolderName}
                 onChange={(e) => setBankData({ ...bankData, accountHolderName: e.target.value })}
                 placeholder="الاسم كما هو مسجل في البنك"
-                className="border-gray-200 focus:border-[var(--nasaq-primary)] h-12"
+                className="nasaq-border-default focus:border-[var(--nasaq-primary)] h-12"
               />
-              <p className="text-xs text-gray-500">
+              <p className="text-xs nasaq-text-sec">
                 يجب أن يتطابق الاسم مع المسجل في الحساب البنكي لضمان نجاح التحويلات
               </p>
             </div>
@@ -309,7 +309,7 @@ export default function BankSettings() {
       </div>
 
       {/* زر الحفظ الثابت */}
-      <div className="fixed bottom-0 left-0 right-0 p-4 bg-white border-t shadow-lg">
+      <div className="fixed bottom-0 left-0 right-0 p-4 nasaq-bg-surface border-t shadow-lg">
         <div className="max-w-4xl mx-auto">
           <Button
             onClick={handleSave}

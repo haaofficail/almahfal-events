@@ -178,8 +178,8 @@ export default function CalendarSync() {
     <div className="p-5 max-w-4xl mx-auto space-y-4">
       {/* Header */}
       <div className="text-right">
-        <h1 className="text-2xl font-bold text-gray-900">مزامنة التقويم</h1>
-        <p className="text-gray-600 mt-1">
+        <h1 className="text-2xl font-bold nasaq-text-primary">مزامنة التقويم</h1>
+        <p className="nasaq-text-sec mt-1">
           قم بربط تقويمك مع Airbnb وقذرن لتجنب الحجوزات المتضاربة
         </p>
       </div>
@@ -221,10 +221,10 @@ export default function CalendarSync() {
         <CardContent>
           {exportToken ? (
             <div className="space-y-3">
-              <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg">
+              <div className="flex items-center gap-3 p-3 nasaq-bg-page rounded-lg">
                 <div className="flex-1 text-right">
                   <p className="text-sm font-medium">رابط iCal للتصدير</p>
-                  <p className="text-xs text-gray-500 font-mono truncate" dir="ltr">
+                  <p className="text-xs nasaq-text-sec font-mono truncate" dir="ltr">
                     {getExportUrl()}
                   </p>
                 </div>
@@ -252,8 +252,8 @@ export default function CalendarSync() {
               </div>
             </div>
           ) : (
-            <div className="text-center py-5 text-gray-500">
-              <Calendar className="h-12 w-12 mx-auto mb-3 text-gray-300" />
+            <div className="text-center py-5 nasaq-text-sec">
+              <Calendar className="h-12 w-12 mx-auto mb-3 nasaq-text-muted" />
               <p>لم يتم إنشاء رابط تصدير بعد</p>
               <p className="text-sm">أنشئ رابطاً لمشاركة حجوزاتك مع منصات أخرى</p>
             </div>
@@ -343,7 +343,7 @@ export default function CalendarSync() {
         </CardHeader>
         <CardContent>
           {loadingImport ? (
-            <div className="text-center py-4 text-gray-500">جاري التحميل...</div>
+            <div className="text-center py-4 nasaq-text-sec">جاري التحميل...</div>
           ) : importFeeds && importFeeds.length > 0 ? (
             <div className="space-y-3">
               {importFeeds.map((feed: ImportFeed) => (
@@ -375,10 +375,10 @@ export default function CalendarSync() {
                           {getSourceLabel(feed.feedUrl)}
                         </Badge>
                       </div>
-                      <p className="text-xs text-gray-500 font-mono truncate mt-1" dir="ltr">
+                      <p className="text-xs nasaq-text-sec font-mono truncate mt-1" dir="ltr">
                         {feed.feedUrl}
                       </p>
-                      <div className="flex items-center gap-4 mt-2 text-xs text-gray-500 justify-end">
+                      <div className="flex items-center gap-4 mt-2 text-xs nasaq-text-sec justify-end">
                         <span className="flex items-center gap-1">
                           <Clock className="h-3 w-3" />
                           آخر مزامنة: {formatDate(feed.lastSyncAt)}
@@ -396,8 +396,8 @@ export default function CalendarSync() {
               ))}
             </div>
           ) : (
-            <div className="text-center py-5 text-gray-500">
-              <RefreshCw className="h-12 w-12 mx-auto mb-3 text-gray-300" />
+            <div className="text-center py-5 nasaq-text-sec">
+              <RefreshCw className="h-12 w-12 mx-auto mb-3 nasaq-text-muted" />
               <p>لم يتم إضافة تقويمات خارجية بعد</p>
               <p className="text-sm">أضف روابط iCal من Airbnb أو قذرن لمزامنة الحجوزات</p>
             </div>
@@ -410,21 +410,21 @@ export default function CalendarSync() {
         <CardContent className="pt-6">
           <div className="text-right space-y-3">
             <h3 className="font-semibold text-[var(--nasaq-primary)]">ما هي مزامنة iCal؟</h3>
-            <p className="text-sm text-gray-700">
+            <p className="text-sm nasaq-text-primary">
               مزامنة iCal تتيح لك ربط تقويمات الحجز من منصات مختلفة (مثل Airbnb وقذرن) 
               لتجنب الحجوزات المتضاربة. عند حجز عقارك في منصة واحدة، ستظهر هذه الفترة 
               محجوزة تلقائياً في المنصات الأخرى.
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
-              <div className="p-3 bg-white rounded-lg">
+              <div className="p-3 nasaq-bg-surface rounded-lg">
                 <h4 className="font-medium text-sm mb-1">التصدير (Export)</h4>
-                <p className="text-xs text-gray-600">
+                <p className="text-xs nasaq-text-sec">
                   شارك حجوزاتك من هذه المنصة مع Airbnb وقذرن
                 </p>
               </div>
-              <div className="p-3 bg-white rounded-lg">
+              <div className="p-3 nasaq-bg-surface rounded-lg">
                 <h4 className="font-medium text-sm mb-1">الاستيراد (Import)</h4>
-                <p className="text-xs text-gray-600">
+                <p className="text-xs nasaq-text-sec">
                   استقبل الحجوزات من Airbnb وقذرن في هذه المنصة
                 </p>
               </div>

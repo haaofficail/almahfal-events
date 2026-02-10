@@ -81,7 +81,7 @@ export default function VendorDashboardNasaq() {
           >
             <Sparkles className="w-7 h-7 text-white" />
           </div>
-          <p className="text-gray-600 font-medium">جاري التحميل...</p>
+          <p className="nasaq-text-sec font-medium">جاري التحميل...</p>
         </div>
       </div>
     );
@@ -203,12 +203,12 @@ export default function VendorDashboardNasaq() {
                   >
                     <Calendar className="w-5 h-5 text-white" />
                   </div>
-                  <span className="text-sm text-gray-600">الحجوزات</span>
+                  <span className="text-sm nasaq-text-sec">الحجوزات</span>
                 </div>
-                <div className="text-2xl font-bold text-gray-800">
+                <div className="text-2xl font-bold nasaq-text-primary">
                   {toArabicNumber(todayBookings)}
                 </div>
-                <div className="text-xs text-gray-500 mt-1">
+                <div className="text-xs nasaq-text-sec mt-1">
                   {toArabicNumber(pendingBookings)} معلق
                 </div>
               </div>
@@ -226,23 +226,23 @@ export default function VendorDashboardNasaq() {
                     >
                       <CreditCard className="w-5 h-5 text-white" />
                     </div>
-                    <span className="text-sm text-gray-600">الإيرادات</span>
+                    <span className="text-sm nasaq-text-sec">الإيرادات</span>
                   </div>
                   <button 
                     onClick={() => setShowRevenue(!showRevenue)} 
-                    className="p-1.5 rounded-lg hover:bg-white/50 transition-colors"
+                    className="p-1.5 rounded-lg hover:nasaq-bg-surface/50 transition-colors"
                   >
                     {showRevenue ? (
-                      <Eye className="w-4 h-4 text-gray-400" />
+                      <Eye className="w-4 h-4 nasaq-text-muted" />
                     ) : (
-                      <EyeOff className="w-4 h-4 text-gray-400" />
+                      <EyeOff className="w-4 h-4 nasaq-text-muted" />
                     )}
                   </button>
                 </div>
-                <div className="text-2xl font-bold text-gray-800">
+                <div className="text-2xl font-bold nasaq-text-primary">
                   {showRevenue ? `${toArabicNumber(monthlyRevenue)} ر.س` : '••••'}
                 </div>
-                <div className="text-xs text-gray-500 mt-1">هذا الشهر</div>
+                <div className="text-xs nasaq-text-sec mt-1">هذا الشهر</div>
               </div>
 
               {/* التقييم */}
@@ -257,12 +257,12 @@ export default function VendorDashboardNasaq() {
                   >
                     <Star className="w-5 h-5 text-white" />
                   </div>
-                  <span className="text-sm text-gray-600">التقييم</span>
+                  <span className="text-sm nasaq-text-sec">التقييم</span>
                 </div>
-                <div className="text-2xl font-bold text-gray-800">
+                <div className="text-2xl font-bold nasaq-text-primary">
                   {rating.toFixed(1)}
                 </div>
-                <div className="text-xs text-gray-500 mt-1">من ٥</div>
+                <div className="text-xs nasaq-text-sec mt-1">من ٥</div>
               </div>
 
               {/* العملاء */}
@@ -277,12 +277,12 @@ export default function VendorDashboardNasaq() {
                   >
                     <Users className="w-5 h-5 text-white" />
                   </div>
-                  <span className="text-sm text-gray-600">العملاء</span>
+                  <span className="text-sm nasaq-text-sec">العملاء</span>
                 </div>
-                <div className="text-2xl font-bold text-gray-800">
+                <div className="text-2xl font-bold nasaq-text-primary">
                   {toArabicNumber(totalCustomers)}
                 </div>
-                <div className="text-xs text-gray-500 mt-1">إجمالي</div>
+                <div className="text-xs nasaq-text-sec mt-1">إجمالي</div>
               </div>
             </div>
 
@@ -292,7 +292,7 @@ export default function VendorDashboardNasaq() {
               style={{ background: 'linear-gradient(135deg, white 0%, var(--nasaq-bg-warm) 100%)' }}
             >
               <div className="flex items-center justify-between mb-4">
-                <h3 className="font-bold text-gray-800 flex items-center gap-2">
+                <h3 className="font-bold nasaq-text-primary flex items-center gap-2">
                   <BarChart3 className="w-5 h-5 text-[color:var(--nasaq-primary)]" />
                   أداء الأسبوع
                 </h3>
@@ -319,7 +319,7 @@ export default function VendorDashboardNasaq() {
                           opacity: isToday ? 1 : 0.7,
                         }}
                       />
-                      <span className={`text-xs ${isToday ? 'font-bold text-[color:var(--nasaq-primary)]' : 'text-gray-400'}`}>
+                      <span className={`text-xs ${isToday ? 'font-bold text-[color:var(--nasaq-primary)]' : 'nasaq-text-muted'}`}>
                         {chartDays[i]}
                       </span>
                     </div>
@@ -334,7 +334,7 @@ export default function VendorDashboardNasaq() {
               style={{ background: 'white' }}
             >
               <div className="flex items-center justify-between mb-4">
-                <h3 className="font-bold text-gray-800 flex items-center gap-2">
+                <h3 className="font-bold nasaq-text-primary flex items-center gap-2">
                   <span 
                     className="w-1 h-5 rounded-full"
                     style={{ background: 'linear-gradient(180deg, var(--nasaq-primary) 0%, var(--nasaq-primary-dark) 100%)' }}
@@ -360,7 +360,7 @@ export default function VendorDashboardNasaq() {
                   style={{ background: 'linear-gradient(135deg, var(--nasaq-primary) / 0.05 0%, var(--nasaq-primary-dark) / 0.05 100%)' }}
                 >
                   <Calendar className="w-11 h-11 mx-auto mb-3 text-[var(--nasaq-primary)]" />
-                  <p className="text-gray-500">لا توجد حجوزات</p>
+                  <p className="nasaq-text-sec">لا توجد حجوزات</p>
                 </div>
               ) : (
                 <div className="space-y-3">
@@ -374,10 +374,10 @@ export default function VendorDashboardNasaq() {
                           className="w-10 h-10 rounded-xl flex items-center justify-center shadow-sm"
                           style={{ 
                             background: booking.status === 'confirmed' 
-                              ? 'linear-gradient(135deg, var(--color-success) 0%, var(--color-success-dark) 100%)' 
+                              ? 'linear-gradient(135deg, var(--nasaq-success) 0%, var(--color-success-dark) 100%)' 
                               : booking.status === 'pending' 
-                              ? 'linear-gradient(135deg, var(--color-warning) 0%, var(--status-warning) 100%)' 
-                              : 'linear-gradient(135deg, var(--gray-400) 0%, var(--gray-500) 100%)'
+                              ? 'linear-gradient(135deg, var(--nasaq-warning) 0%, var(--status-warning) 100%)' 
+                              : 'linear-gradient(135deg, var(--nasaq-muted-text) 0%, var(--nasaq-text-secondary) 100%)'
                           }}
                         >
                           {booking.status === 'confirmed' ? (
@@ -389,17 +389,17 @@ export default function VendorDashboardNasaq() {
                           )}
                         </div>
                         <div className="flex-1 min-w-0">
-                          <p className="text-sm font-bold text-gray-800 truncate">
+                          <p className="text-sm font-bold nasaq-text-primary truncate">
                             {booking.serviceName || booking.customerName}
                           </p>
-                          <p className="text-xs text-gray-500">
+                          <p className="text-xs nasaq-text-sec">
                             {new Date(booking.createdAt).toLocaleDateString('ar-SA')}
                           </p>
                         </div>
                         <div className="text-sm font-bold text-[color:var(--nasaq-primary)]">
                           {toArabicNumber(parseFloat(booking.totalPrice || '0'))} ر.س
                         </div>
-                        <ChevronLeft className="w-5 h-5 text-gray-400" />
+                        <ChevronLeft className="w-5 h-5 nasaq-text-muted" />
                       </div>
                     </Link>
                   ))}
@@ -421,8 +421,8 @@ export default function VendorDashboardNasaq() {
               >
                 <Calendar className="w-8 h-8 text-white" />
               </div>
-              <h3 className="font-bold text-lg text-gray-800 mb-2">إدارة الحجوزات</h3>
-              <p className="text-gray-500 mb-6">عرض وإدارة جميع حجوزاتك</p>
+              <h3 className="font-bold text-lg nasaq-text-primary mb-2">إدارة الحجوزات</h3>
+              <p className="nasaq-text-sec mb-6">عرض وإدارة جميع حجوزاتك</p>
               <Link href="/vendor/bookings">
                 <button 
                   className="px-5 py-3 rounded-xl text-white font-bold shadow-lg hover:shadow-xl transition-all hover:scale-105"
@@ -454,7 +454,7 @@ export default function VendorDashboardNasaq() {
                   >
                     <action.icon className="w-7 h-7 text-white" />
                   </div>
-                  <span className="font-bold text-gray-800">{action.label}</span>
+                  <span className="font-bold nasaq-text-primary">{action.label}</span>
                 </div>
               </Link>
             ))}
@@ -502,8 +502,8 @@ export default function VendorDashboardNasaq() {
                 <div 
                   className={`flex flex-col items-center py-2 px-4 rounded-xl transition-all ${item.isActive ? 'bg-[var(--nasaq-primary)]' : ''}`}
                 >
-                  <Icon className={`w-5 h-5 ${item.isActive ? 'text-[color:var(--nasaq-primary)]' : 'text-gray-400'}`} />
-                  <span className={`text-xs mt-1 ${item.isActive ? 'font-bold text-[color:var(--nasaq-primary)]' : 'text-gray-400'}`}>
+                  <Icon className={`w-5 h-5 ${item.isActive ? 'text-[color:var(--nasaq-primary)]' : 'nasaq-text-muted'}`} />
+                  <span className={`text-xs mt-1 ${item.isActive ? 'font-bold text-[color:var(--nasaq-primary)]' : 'nasaq-text-muted'}`}>
                     {item.label}
                   </span>
                 </div>

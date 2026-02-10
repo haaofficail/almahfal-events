@@ -93,14 +93,14 @@ export default function HelpCenter() {
       icon: <FileText className="w-5 h-5" />,
       title: "الشروط والأحكام",
       description: "سياسات الاستخدام والخصوصية",
-      color: "bg-gray-100 text-gray-600",
+      color: "nasaq-bg-light nasaq-text-sec",
     },
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-purple-50/30 to-slate-50" dir="rtl">
+    <div className="min-h-screen bg-gradient-to-br nasaq-bg-page" dir="rtl">
       {/* Header */}
-      <div className="bg-white/80 backdrop-blur-sm border-b border-[var(--nasaq-primary)] sticky top-0 z-10">
+      <div className="nasaq-bg-surface/80 backdrop-blur-sm border-b border-[var(--nasaq-primary)] sticky top-0 z-10">
         <div className="max-w-4xl mx-auto px-4 py-4">
           <div className="flex items-center gap-3">
             <Link href="/nasaq/dashboard">
@@ -109,8 +109,8 @@ export default function HelpCenter() {
               </button>
             </Link>
             <div>
-              <h1 className="text-xl font-bold text-gray-900">مركز المساعدة</h1>
-              <p className="text-sm text-gray-500">الأسئلة الشائعة والدعم الفني</p>
+              <h1 className="text-xl font-bold nasaq-text-primary">مركز المساعدة</h1>
+              <p className="text-sm nasaq-text-sec">الأسئلة الشائعة والدعم الفني</p>
             </div>
           </div>
         </div>
@@ -121,16 +121,16 @@ export default function HelpCenter() {
         <Card className="border-[var(--nasaq-primary)] bg-gradient-to-r from-purple-50 to-violet-50">
           <CardContent className="p-5">
             <div className="text-center mb-4">
-              <h2 className="text-xl font-bold text-gray-900 mb-2">كيف يمكننا مساعدتك؟</h2>
-              <p className="text-gray-600">ابحث في الأسئلة الشائعة أو تواصل مع فريق الدعم</p>
+              <h2 className="text-xl font-bold nasaq-text-primary mb-2">كيف يمكننا مساعدتك؟</h2>
+              <p className="nasaq-text-sec">ابحث في الأسئلة الشائعة أو تواصل مع فريق الدعم</p>
             </div>
             <div className="relative max-w-xl mx-auto">
-              <Search className="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+              <Search className="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 nasaq-text-muted" />
               <Input
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="ابحث عن سؤال..."
-                className="pr-12 py-4 text-lg bg-white"
+                className="pr-12 py-4 text-lg nasaq-bg-surface"
               />
             </div>
           </CardContent>
@@ -139,13 +139,13 @@ export default function HelpCenter() {
         {/* Support Channels */}
         <div className="grid md:grid-cols-3 gap-4">
           {supportChannels.map((channel, index) => (
-            <Card key={index} className="border-gray-200 hover:border-[var(--nasaq-primary)] transition-colors cursor-pointer">
+            <Card key={index} className="nasaq-border-default hover:border-[var(--nasaq-primary)] transition-colors cursor-pointer">
               <CardContent className="p-4">
                 <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-3 ${channel.color}`}>
                   {channel.icon}
                 </div>
-                <h3 className="font-semibold text-gray-900 mb-1">{channel.title}</h3>
-                <p className="text-sm text-gray-500 mb-3">{channel.description}</p>
+                <h3 className="font-semibold nasaq-text-primary mb-1">{channel.title}</h3>
+                <p className="text-sm nasaq-text-sec mb-3">{channel.description}</p>
                 <Button variant="outline" size="sm" className="w-full">
                   {channel.action}
                   <ExternalLink className="w-4 h-4 mr-2" />
@@ -156,7 +156,7 @@ export default function HelpCenter() {
         </div>
 
         {/* FAQs */}
-        <Card className="border-gray-200">
+        <Card className="nasaq-border-default">
           <CardHeader>
             <CardTitle className="text-lg flex items-center gap-2">
               <HelpCircle className="w-5 h-5 text-[var(--nasaq-primary)]" />
@@ -168,21 +168,21 @@ export default function HelpCenter() {
             {filteredFaqs.map((faq, index) => (
               <div 
                 key={index}
-                className="border border-gray-100 rounded-xl overflow-hidden"
+                className="border nasaq-border-subtle rounded-xl overflow-hidden"
               >
                 <button
                   onClick={() => setExpandedFaq(expandedFaq === index ? null : index)}
-                  className="w-full flex items-center justify-between p-4 text-right hover:bg-gray-50 transition-colors"
+                  className="w-full flex items-center justify-between p-4 text-right hover:nasaq-bg-page transition-colors"
                 >
-                  <span className="font-medium text-gray-900">{faq.question}</span>
+                  <span className="font-medium nasaq-text-primary">{faq.question}</span>
                   {expandedFaq === index ? (
-                    <ChevronUp className="w-5 h-5 text-gray-400" />
+                    <ChevronUp className="w-5 h-5 nasaq-text-muted" />
                   ) : (
-                    <ChevronDown className="w-5 h-5 text-gray-400" />
+                    <ChevronDown className="w-5 h-5 nasaq-text-muted" />
                   )}
                 </button>
                 {expandedFaq === index && (
-                  <div className="px-4 pb-4 text-gray-600 text-sm leading-relaxed border-t border-gray-100 pt-3 bg-gray-50">
+                  <div className="px-4 pb-4 nasaq-text-sec text-sm leading-relaxed border-t nasaq-border-subtle pt-3 nasaq-bg-page">
                     {faq.answer}
                   </div>
                 )}
@@ -190,8 +190,8 @@ export default function HelpCenter() {
             ))}
 
             {filteredFaqs.length === 0 && (
-              <div className="text-center py-5 text-gray-500">
-                <HelpCircle className="w-12 h-12 mx-auto mb-3 text-gray-300" />
+              <div className="text-center py-5 nasaq-text-sec">
+                <HelpCircle className="w-12 h-12 mx-auto mb-3 nasaq-text-muted" />
                 <p>لم نجد نتائج لبحثك</p>
                 <p className="text-sm">جرب كلمات مختلفة أو تواصل مع الدعم</p>
               </div>
@@ -200,7 +200,7 @@ export default function HelpCenter() {
         </Card>
 
         {/* Resources */}
-        <Card className="border-gray-200">
+        <Card className="nasaq-border-default">
           <CardHeader>
             <CardTitle className="text-lg">موارد إضافية</CardTitle>
           </CardHeader>
@@ -209,14 +209,14 @@ export default function HelpCenter() {
               {resources.map((resource, index) => (
                 <button
                   key={index}
-                  className="flex items-center gap-3 p-4 rounded-xl border border-gray-100 hover:border-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary)]/50 transition-colors text-right"
+                  className="flex items-center gap-3 p-4 rounded-xl border nasaq-border-subtle hover:border-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary)]/50 transition-colors text-right"
                 >
                   <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${resource.color}`}>
                     {resource.icon}
                   </div>
                   <div>
-                    <h4 className="font-medium text-gray-900">{resource.title}</h4>
-                    <p className="text-xs text-gray-500">{resource.description}</p>
+                    <h4 className="font-medium nasaq-text-primary">{resource.title}</h4>
+                    <p className="text-xs nasaq-text-sec">{resource.description}</p>
                   </div>
                 </button>
               ))}
@@ -230,7 +230,7 @@ export default function HelpCenter() {
             <Headphones className="w-12 h-12 mx-auto mb-4 opacity-90" />
             <h3 className="text-xl font-bold mb-2">لم تجد إجابة لسؤالك؟</h3>
             <p className="text-[var(--nasaq-primary)] mb-4">فريق الدعم متاح على مدار الساعة لمساعدتك</p>
-            <Button className="bg-white text-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary)]">
+            <Button className="nasaq-bg-surface text-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary)]">
               تواصل مع الدعم
             </Button>
           </CardContent>

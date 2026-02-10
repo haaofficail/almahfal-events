@@ -62,24 +62,24 @@ function AlertCard({ alert }: { alert: any }) {
           
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 mb-1">
-              <h3 className="font-bold text-foreground truncate">{alert.title}</h3>
+              <h3 className="font-bold nasaq-text-primary truncate">{alert.title}</h3>
               <Badge variant="outline" className={`${colors.text} ${colors.border} text-xs`}>
                 {priorityLabels[alert.priority]}
               </Badge>
             </div>
             
-            <p className="text-sm text-gray-600 mb-3 line-clamp-2">{alert.message}</p>
+            <p className="text-sm nasaq-text-sec mb-3 line-clamp-2">{alert.message}</p>
             
             {/* الاقتراحات */}
             {alert.suggestions && alert.suggestions.length > 0 && (
-              <div className="bg-white/50 rounded-lg p-3 mb-3">
+              <div className="nasaq-bg-surface/50 rounded-lg p-3 mb-3">
                 <div className="flex items-center gap-2 mb-2">
                   <Lightbulb className="w-4 h-4 text-amber-500" />
-                  <span className="text-xs font-medium text-gray-700">اقتراحات</span>
+                  <span className="text-xs font-medium nasaq-text-primary">اقتراحات</span>
                 </div>
                 <ul className="space-y-1">
                   {alert.suggestions.slice(0, 3).map((suggestion: string, index: number) => (
-                    <li key={index} className="text-xs text-gray-600 flex items-start gap-2">
+                    <li key={index} className="text-xs nasaq-text-sec flex items-start gap-2">
                       <span className="text-[var(--nasaq-primary)]">•</span>
                       {suggestion}
                     </li>
@@ -115,9 +115,9 @@ function QuickStats() {
     return (
       <div className="grid grid-cols-2 gap-3 mb-6">
         {[1, 2, 3, 4].map(i => (
-          <div key={i} className="bg-white rounded-xl p-4 animate-pulse">
-            <div className="h-4 bg-gray-200 rounded w-1/2 mb-2" />
-            <div className="h-8 bg-gray-200 rounded w-3/4" />
+          <div key={i} className="nasaq-bg-surface rounded-xl p-4 animate-pulse">
+            <div className="h-4 nasaq-nasaq-bg-light rounded w-1/2 mb-2" />
+            <div className="h-8 nasaq-nasaq-bg-light rounded w-3/4" />
           </div>
         ))}
       </div>
@@ -160,14 +160,14 @@ function QuickStats() {
       {stats.map((stat, index) => {
         const Icon = stat.icon;
         return (
-          <div key={index} className="bg-white rounded-xl p-4 shadow-sm">
+          <div key={index} className="nasaq-bg-surface rounded-xl p-4 shadow-sm">
             <div className="flex items-center gap-2 mb-2">
               <div className={`w-8 h-8 rounded-lg ${stat.bg} flex items-center justify-center`}>
                 <Icon className={`w-4 h-4 ${stat.color}`} />
               </div>
-              <span className="text-xs text-gray-500">{stat.label}</span>
+              <span className="text-xs nasaq-text-sec">{stat.label}</span>
             </div>
-            <div className="text-xl font-bold text-foreground">
+            <div className="text-xl font-bold nasaq-text-primary">
               {typeof stat.value === 'number' ? toArabicNumber(stat.value) : stat.value}
             </div>
           </div>
@@ -186,8 +186,8 @@ function PatternsAnalysis() {
       <Card className="mb-6">
         <CardContent className="p-4">
           <div className="animate-pulse space-y-3">
-            <div className="h-4 bg-gray-200 rounded w-1/3" />
-            <div className="h-16 bg-gray-200 rounded" />
+            <div className="h-4 nasaq-nasaq-bg-light rounded w-1/3" />
+            <div className="h-16 nasaq-nasaq-bg-light rounded" />
           </div>
         </CardContent>
       </Card>
@@ -209,7 +209,7 @@ function PatternsAnalysis() {
       <CardContent className="space-y-4">
         {patterns.peakDays.length > 0 && (
           <div>
-            <h4 className="text-sm font-medium text-gray-700 mb-2">أيام الذروة</h4>
+            <h4 className="text-sm font-medium nasaq-text-primary mb-2">أيام الذروة</h4>
             <div className="flex flex-wrap gap-2">
               {patterns.peakDays.map((day, index) => (
                 <Badge key={index} variant="secondary" className="bg-[var(--nasaq-primary)]/10 text-[var(--nasaq-primary)]">
@@ -222,7 +222,7 @@ function PatternsAnalysis() {
         
         {patterns.peakMonths.length > 0 && (
           <div>
-            <h4 className="text-sm font-medium text-gray-700 mb-2">أشهر الذروة</h4>
+            <h4 className="text-sm font-medium nasaq-text-primary mb-2">أشهر الذروة</h4>
             <div className="flex flex-wrap gap-2">
               {patterns.peakMonths.map((month, index) => (
                 <Badge key={index} variant="secondary" className="bg-[var(--nasaq-primary)] text-[color:var(--nasaq-primary-dark)]">
@@ -234,8 +234,8 @@ function PatternsAnalysis() {
         )}
         
         {patterns.averageLeadTime > 0 && (
-          <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
-            <span className="text-sm text-gray-600">متوسط وقت الحجز المسبق</span>
+          <div className="flex items-center justify-between p-3 nasaq-bg-page rounded-lg">
+            <span className="text-sm nasaq-text-sec">متوسط وقت الحجز المسبق</span>
             <span className="font-bold text-[var(--nasaq-primary)]">
               {toArabicNumber(Math.round(patterns.averageLeadTime))} يوم
             </span>
@@ -243,8 +243,8 @@ function PatternsAnalysis() {
         )}
         
         {patterns.conversionRate > 0 && (
-          <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
-            <span className="text-sm text-gray-600">معدل التحويل</span>
+          <div className="flex items-center justify-between p-3 nasaq-bg-page rounded-lg">
+            <span className="text-sm nasaq-text-sec">معدل التحويل</span>
             <span className="font-bold text-[var(--nasaq-primary)]">
               {toArabicNumber(Math.round(patterns.conversionRate))}%
             </span>
@@ -274,16 +274,16 @@ export default function VendorAlerts() {
   return (
     <div className="min-h-screen bg-background pb-24" dir="rtl">
       {/* Header */}
-      <header className="bg-white sticky top-0 z-40 shadow-sm">
+      <header className="nasaq-bg-surface sticky top-0 z-40 shadow-sm">
         <div className="px-5 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               <button onClick={() => setLocation('/vendor')} className="p-2 -mr-2">
-                <ChevronLeft className="w-5 h-5 text-gray-600 rotate-180" />
+                <ChevronLeft className="w-5 h-5 nasaq-text-sec rotate-180" />
               </button>
               <div>
-                <h1 className="font-bold text-foreground">التنبيهات الذكية</h1>
-                <p className="text-xs text-gray-500">تحليلات وتوصيات لتحسين أدائك</p>
+                <h1 className="font-bold nasaq-text-primary">التنبيهات الذكية</h1>
+                <p className="text-xs nasaq-text-sec">تحليلات وتوصيات لتحسين أدائك</p>
               </div>
             </div>
             <Button 
@@ -315,7 +315,7 @@ export default function VendorAlerts() {
             {/* تنبيهات عاجلة */}
             {urgentAlerts.length > 0 && (
               <section>
-                <h2 className="text-lg font-bold text-foreground mb-3 flex items-center gap-2">
+                <h2 className="text-lg font-bold nasaq-text-primary mb-3 flex items-center gap-2">
                   <AlertTriangle className="w-5 h-5 text-[var(--nasaq-primary)]" />
                   تنبيهات عاجلة
                 </h2>
@@ -330,7 +330,7 @@ export default function VendorAlerts() {
             {/* تنبيهات مهمة */}
             {highAlerts.length > 0 && (
               <section>
-                <h2 className="text-lg font-bold text-foreground mb-3 flex items-center gap-2">
+                <h2 className="text-lg font-bold nasaq-text-primary mb-3 flex items-center gap-2">
                   <Bell className="w-5 h-5 text-[var(--nasaq-primary)]" />
                   تنبيهات مهمة
                 </h2>
@@ -345,7 +345,7 @@ export default function VendorAlerts() {
             {/* تنبيهات أخرى */}
             {otherAlerts.length > 0 && (
               <section>
-                <h2 className="text-lg font-bold text-foreground mb-3 flex items-center gap-2">
+                <h2 className="text-lg font-bold nasaq-text-primary mb-3 flex items-center gap-2">
                   <Lightbulb className="w-5 h-5 text-[color:var(--nasaq-primary)]" />
                   اقتراحات وتوصيات
                 </h2>
@@ -363,8 +363,8 @@ export default function VendorAlerts() {
               <div className="w-16 h-14 rounded-full bg-[var(--nasaq-primary)] flex items-center justify-center mx-auto mb-4">
                 <CheckCircle2 className="w-8 h-8 text-[var(--nasaq-primary)]" />
               </div>
-              <h3 className="font-bold text-lg text-foreground mb-2">كل شيء على ما يرام!</h3>
-              <p className="text-gray-500">لا توجد تنبيهات تحتاج انتباهك حالياً</p>
+              <h3 className="font-bold text-lg nasaq-text-primary mb-2">كل شيء على ما يرام!</h3>
+              <p className="nasaq-text-sec">لا توجد تنبيهات تحتاج انتباهك حالياً</p>
             </CardContent>
           </Card>
         )}

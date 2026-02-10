@@ -40,7 +40,7 @@ const PROJECT_STATUS = {
   in_progress: { label: "قيد التنفيذ", color: "bg-[var(--nasaq-primary)]", textColor: "text-[var(--nasaq-primary)]" },
   completed: { label: "مكتمل", color: "bg-[var(--nasaq-primary)]", textColor: "text-[var(--nasaq-primary)]" },
   cancelled: { label: "ملغي", color: "bg-[var(--nasaq-primary)]", textColor: "text-[var(--nasaq-primary)]" },
-  on_hold: { label: "معلق", color: "bg-gray-500", textColor: "text-gray-600" },
+  on_hold: { label: "معلق", color: "nasaq-bg-page0", textColor: "nasaq-text-sec" },
 };
 
 export default function VendorProjects() {
@@ -217,7 +217,7 @@ export default function VendorProjects() {
       <div className="flex items-center justify-center min-h-[400px]">
         <div className="text-center">
           <Loader2 className="w-12 h-12 animate-spin mx-auto mb-4 text-primary" />
-          <p className="text-muted-foreground">جارٍ تحميل المشاريع...</p>
+          <p className="nasaq-text-sec">جارٍ تحميل المشاريع...</p>
         </div>
       </div>
     );
@@ -232,7 +232,7 @@ export default function VendorProjects() {
             <FolderKanban className="w-8 h-8 text-[var(--nasaq-primary)]" />
             المشاريع
           </h1>
-          <p className="text-muted-foreground mt-2">
+          <p className="nasaq-text-sec mt-2">
             إدارة مشاريعك وتتبع حالتها
           </p>
         </div>
@@ -245,50 +245,50 @@ export default function VendorProjects() {
       {/* Stats Cards */}
       {stats && (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
-          <div className="bg-card rounded-lg border p-4">
+          <div className="nasaq-bg-surface rounded-lg border p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-muted-foreground">إجمالي المشاريع</p>
+                <p className="text-sm nasaq-text-sec">إجمالي المشاريع</p>
                 <p className="text-2xl font-bold mt-1">{toArabicNumber(stats.total)}</p>
               </div>
               <FolderKanban className="w-10 h-10 text-primary opacity-20" />
             </div>
           </div>
 
-          <div className="bg-card rounded-lg border p-4">
+          <div className="nasaq-bg-surface rounded-lg border p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-muted-foreground">قيد التنفيذ</p>
+                <p className="text-sm nasaq-text-sec">قيد التنفيذ</p>
                 <p className="text-2xl font-bold mt-1 text-[var(--nasaq-primary)]">{toArabicNumber(stats.inProgress)}</p>
               </div>
               <Clock className="w-10 h-10 text-[var(--nasaq-primary)] opacity-20" />
             </div>
           </div>
 
-          <div className="bg-card rounded-lg border p-4">
+          <div className="nasaq-bg-surface rounded-lg border p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-muted-foreground">مكتملة</p>
+                <p className="text-sm nasaq-text-sec">مكتملة</p>
                 <p className="text-2xl font-bold mt-1 text-[var(--nasaq-primary)]">{toArabicNumber(stats.completed)}</p>
               </div>
               <CheckCircle className="w-10 h-10 text-[var(--nasaq-primary)] opacity-20" />
             </div>
           </div>
 
-          <div className="bg-card rounded-lg border p-4">
+          <div className="nasaq-bg-surface rounded-lg border p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-muted-foreground">ملغية</p>
+                <p className="text-sm nasaq-text-sec">ملغية</p>
                 <p className="text-2xl font-bold mt-1 text-[var(--nasaq-primary)]">{toArabicNumber(stats.cancelled)}</p>
               </div>
               <XCircle className="w-10 h-10 text-[var(--nasaq-primary)] opacity-20" />
             </div>
           </div>
 
-          <div className="bg-card rounded-lg border p-4">
+          <div className="nasaq-bg-surface rounded-lg border p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-muted-foreground">إجمالي الميزانية</p>
+                <p className="text-sm nasaq-text-sec">إجمالي الميزانية</p>
                 <p className="text-2xl font-bold mt-1">{toArabicNumber(stats.totalBudget)} ر.س</p>
               </div>
               <DollarSign className="w-10 h-10 text-primary opacity-20" />
@@ -298,11 +298,11 @@ export default function VendorProjects() {
       )}
 
       {/* Filters */}
-      <div className="bg-card rounded-lg border p-4">
+      <div className="nasaq-bg-surface rounded-lg border p-4">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div className="md:col-span-2">
             <div className="relative">
-              <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+              <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 nasaq-text-sec" />
               <Input
                 placeholder="بحث بالاسم أو العميل..."
                 value={searchQuery}
@@ -328,7 +328,7 @@ export default function VendorProjects() {
         </div>
 
         <div className="flex items-center justify-between mt-4 pt-4 border-t">
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm nasaq-text-sec">
             عرض {toArabicNumber(filteredProjects.length)} من {toArabicNumber(projectsList.length)} مشروع
           </p>
           <Button onClick={handleExport} variant="outline" size="sm">
@@ -345,7 +345,7 @@ export default function VendorProjects() {
             const statusInfo = PROJECT_STATUS[project.status as keyof typeof PROJECT_STATUS] || PROJECT_STATUS.pending;
             
             return (
-              <div key={project.id} className="bg-card rounded-lg border p-4 hover:shadow-md transition-shadow">
+              <div key={project.id} className="nasaq-bg-surface rounded-lg border p-4 hover:shadow-md transition-shadow">
                 <div className="flex items-start justify-between mb-3">
                   <div className="flex-1 min-w-0">
                     <h3 className="font-bold text-lg truncate">{project.name}</h3>
@@ -396,28 +396,28 @@ export default function VendorProjects() {
                 </div>
 
                 {project.description && (
-                  <p className="text-sm text-muted-foreground line-clamp-2 mb-3">
+                  <p className="text-sm nasaq-text-sec line-clamp-2 mb-3">
                     {project.description}
                   </p>
                 )}
 
                 <div className="space-y-2 text-sm">
                   {project.customerName && (
-                    <div className="flex items-center gap-2 text-muted-foreground">
+                    <div className="flex items-center gap-2 nasaq-text-sec">
                       <User className="w-4 h-4" />
                       <span>{project.customerName}</span>
                     </div>
                   )}
                   
                   {project.budget && (
-                    <div className="flex items-center gap-2 text-muted-foreground">
+                    <div className="flex items-center gap-2 nasaq-text-sec">
                       <DollarSign className="w-4 h-4" />
                       <span>{toArabicNumber(project.budget)} ر.س</span>
                     </div>
                   )}
                   
                   {project.startDate && (
-                    <div className="flex items-center gap-2 text-muted-foreground">
+                    <div className="flex items-center gap-2 nasaq-text-sec">
                       <Calendar className="w-4 h-4" />
                       <span>{new Date(project.startDate).toLocaleDateString('ar-SA')}</span>
                     </div>
@@ -425,7 +425,7 @@ export default function VendorProjects() {
                 </div>
 
                 {project.stats && (
-                  <div className="mt-3 pt-3 border-t flex items-center gap-4 text-xs text-muted-foreground">
+                  <div className="mt-3 pt-3 border-t flex items-center gap-4 text-xs nasaq-text-sec">
                     <span>المهام: {toArabicNumber(project.stats.totalTasks || 0)}</span>
                     <span>المكتملة: {toArabicNumber(project.stats.completedTasks || 0)}</span>
                   </div>
@@ -435,10 +435,10 @@ export default function VendorProjects() {
           })}
         </div>
       ) : (
-        <div className="text-center py-12 bg-card rounded-lg border">
-          <FolderKanban className="w-16 h-16 mx-auto mb-4 text-muted-foreground opacity-20" />
+        <div className="text-center py-12 nasaq-bg-surface rounded-lg border">
+          <FolderKanban className="w-16 h-16 mx-auto mb-4 nasaq-text-sec opacity-20" />
           <h3 className="text-lg font-semibold mb-2">لا توجد مشاريع</h3>
-          <p className="text-muted-foreground mb-4">
+          <p className="nasaq-text-sec mb-4">
             {searchQuery || statusFilter !== "all"
               ? "لم يتم العثور على نتائج مطابقة"
               : "ابدأ بإنشاء مشروعك الأول"}
@@ -584,31 +584,31 @@ export default function VendorProjects() {
 
           {detailsDialog.project && (
             <div className="space-y-4">
-              <div className="grid grid-cols-2 gap-4 p-4 bg-muted rounded-lg">
+              <div className="grid grid-cols-2 gap-4 p-4 nasaq-bg-light rounded-lg">
                 <div>
-                  <p className="text-sm text-muted-foreground">اسم المشروع</p>
+                  <p className="text-sm nasaq-text-sec">اسم المشروع</p>
                   <p className="font-semibold">{detailsDialog.project.name}</p>
                 </div>
                 <div>
-                  <p className="text-sm text-muted-foreground">الحالة</p>
-                  <Badge className={`${PROJECT_STATUS[detailsDialog.project.status as keyof typeof PROJECT_STATUS]?.color || 'bg-gray-500'} text-white`}>
+                  <p className="text-sm nasaq-text-sec">الحالة</p>
+                  <Badge className={`${PROJECT_STATUS[detailsDialog.project.status as keyof typeof PROJECT_STATUS]?.color || 'nasaq-bg-page0'} text-white`}>
                     {PROJECT_STATUS[detailsDialog.project.status as keyof typeof PROJECT_STATUS]?.label || detailsDialog.project.status}
                   </Badge>
                 </div>
                 <div>
-                  <p className="text-sm text-muted-foreground">العميل</p>
+                  <p className="text-sm nasaq-text-sec">العميل</p>
                   <p className="font-semibold">{detailsDialog.project.customerName}</p>
                 </div>
                 <div>
-                  <p className="text-sm text-muted-foreground">الهاتف</p>
+                  <p className="text-sm nasaq-text-sec">الهاتف</p>
                   <p className="font-semibold" dir="ltr">{detailsDialog.project.customerPhone || "-"}</p>
                 </div>
                 <div>
-                  <p className="text-sm text-muted-foreground">الميزانية</p>
+                  <p className="text-sm nasaq-text-sec">الميزانية</p>
                   <p className="font-semibold">{toArabicNumber(detailsDialog.project.budget || 0)} ر.س</p>
                 </div>
                 <div>
-                  <p className="text-sm text-muted-foreground">تاريخ البدء</p>
+                  <p className="text-sm nasaq-text-sec">تاريخ البدء</p>
                   <p className="font-semibold">
                     {detailsDialog.project.startDate 
                       ? new Date(detailsDialog.project.startDate).toLocaleDateString('ar-SA') 
@@ -620,7 +620,7 @@ export default function VendorProjects() {
               {detailsDialog.project.description && (
                 <div>
                   <h4 className="font-semibold mb-2">الوصف</h4>
-                  <p className="text-muted-foreground p-3 bg-muted rounded-lg">
+                  <p className="nasaq-text-sec p-3 nasaq-bg-light rounded-lg">
                     {detailsDialog.project.description}
                   </p>
                 </div>
@@ -630,12 +630,12 @@ export default function VendorProjects() {
                 <div>
                   <h4 className="font-semibold mb-2">الإحصائيات</h4>
                   <div className="grid grid-cols-2 gap-3">
-                    <div className="p-3 bg-muted rounded-lg">
-                      <p className="text-sm text-muted-foreground">إجمالي المهام</p>
+                    <div className="p-3 nasaq-bg-light rounded-lg">
+                      <p className="text-sm nasaq-text-sec">إجمالي المهام</p>
                       <p className="text-2xl font-bold">{toArabicNumber(detailsDialog.project.stats.totalTasks || 0)}</p>
                     </div>
-                    <div className="p-3 bg-muted rounded-lg">
-                      <p className="text-sm text-muted-foreground">المهام المكتملة</p>
+                    <div className="p-3 nasaq-bg-light rounded-lg">
+                      <p className="text-sm nasaq-text-sec">المهام المكتملة</p>
                       <p className="text-2xl font-bold text-[var(--nasaq-primary)]">{toArabicNumber(detailsDialog.project.stats.completedTasks || 0)}</p>
                     </div>
                   </div>

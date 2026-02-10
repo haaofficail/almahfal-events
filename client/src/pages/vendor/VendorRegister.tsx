@@ -104,7 +104,7 @@ export default function VendorRegister() {
               >
                 نَسق
               </span>
-              <p className="text-sm text-muted-foreground mt-1">نظام إدارة الأعمال</p>
+              <p className="text-sm nasaq-text-sec mt-1">نظام إدارة الأعمال</p>
             </div>
           </Link>
           <h1 
@@ -117,7 +117,7 @@ export default function VendorRegister() {
           >
             إنشاء حساب جديد
           </h1>
-          <p className="text-muted-foreground mt-1">انضم لأكثر من 500 مقدم خدمة</p>
+          <p className="nasaq-text-sec mt-1">انضم لأكثر من 500 مقدم خدمة</p>
         </div>
 
         <Card 
@@ -127,10 +127,10 @@ export default function VendorRegister() {
           }}
         >
           <CardHeader className="text-center pb-2 pt-6">
-            <CardTitle className="text-xl text-foreground">
+            <CardTitle className="text-xl nasaq-text-primary">
               بيانات الحساب
             </CardTitle>
-            <CardDescription className="text-muted-foreground">
+            <CardDescription className="nasaq-text-sec">
               أدخل بياناتك لإنشاء حساب مقدم خدمة
             </CardDescription>
           </CardHeader>
@@ -138,61 +138,61 @@ export default function VendorRegister() {
           <CardContent className="space-y-4 pb-6">
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="name" className="text-foreground">الاسم الكامل *</Label>
+                <Label htmlFor="name" className="nasaq-text-primary">الاسم الكامل *</Label>
                 <div className="relative">
-                  <User className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                  <User className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 nasaq-text-sec" />
                   <Input
                     id="name"
                     placeholder="أدخل اسمك"
                     value={formData.name}
                     onChange={(e) => setFormData({...formData, name: e.target.value})}
-                    className="pr-10 h-12 rounded-xl border-border focus:border-[var(--nasaq-primary)] focus:ring-[var(--nasaq-primary)]/20"
+                    className="pr-10 h-12 rounded-xl nasaq-border-default focus:border-[var(--nasaq-primary)] focus:ring-[var(--nasaq-primary)]/20"
                   />
                 </div>
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="phone" className="text-foreground">رقم الجوال *</Label>
+                <Label htmlFor="phone" className="nasaq-text-primary">رقم الجوال *</Label>
                 <div className="relative">
-                  <Phone className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                  <Phone className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 nasaq-text-sec" />
                   <Input
                     id="phone"
                     type="tel"
                     placeholder="05xxxxxxxx"
                     value={formData.phone}
                     onChange={(e) => setFormData({...formData, phone: e.target.value})}
-                    className="pr-10 text-left h-12 rounded-xl border-border focus:border-[var(--nasaq-primary)] focus:ring-[var(--nasaq-primary)]/20"
+                    className="pr-10 text-left h-12 rounded-xl nasaq-border-default focus:border-[var(--nasaq-primary)] focus:ring-[var(--nasaq-primary)]/20"
                     dir="ltr"
                   />
                 </div>
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="password" className="text-foreground">كلمة المرور *</Label>
+                <Label htmlFor="password" className="nasaq-text-primary">كلمة المرور *</Label>
                 <div className="relative">
-                  <KeyRound className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                  <KeyRound className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 nasaq-text-sec" />
                   <Input
                     id="password"
                     type="password"
                     placeholder="6 أحرف على الأقل"
                     value={formData.password}
                     onChange={(e) => setFormData({...formData, password: e.target.value})}
-                    className="pr-10 h-12 rounded-xl border-border focus:border-[var(--nasaq-primary)] focus:ring-[var(--nasaq-primary)]/20"
+                    className="pr-10 h-12 rounded-xl nasaq-border-default focus:border-[var(--nasaq-primary)] focus:ring-[var(--nasaq-primary)]/20"
                   />
                 </div>
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="confirmPassword" className="text-foreground">تأكيد كلمة المرور *</Label>
+                <Label htmlFor="confirmPassword" className="nasaq-text-primary">تأكيد كلمة المرور *</Label>
                 <div className="relative">
-                  <KeyRound className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                  <KeyRound className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 nasaq-text-sec" />
                   <Input
                     id="confirmPassword"
                     type="password"
                     placeholder="أعد إدخال كلمة المرور"
                     value={formData.confirmPassword}
                     onChange={(e) => setFormData({...formData, confirmPassword: e.target.value})}
-                    className="pr-10 h-12 rounded-xl border-border focus:border-[var(--nasaq-primary)] focus:ring-[var(--nasaq-primary)]/20"
+                    className="pr-10 h-12 rounded-xl nasaq-border-default focus:border-[var(--nasaq-primary)] focus:ring-[var(--nasaq-primary)]/20"
                   />
                 </div>
               </div>
@@ -218,13 +218,13 @@ export default function VendorRegister() {
 
         {/* Footer Links */}
         <div className="text-center mt-6 space-y-3">
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm nasaq-text-sec">
             لديك حساب بالفعل؟{' '}
             <Link href="/vendor/login" className="font-medium" style={{ color: NASAQ_COLORS.violet }}>
               سجل دخولك
             </Link>
           </p>
-          <p className="text-xs text-muted-foreground">
+          <p className="text-xs nasaq-text-sec">
             هل أنت عميل؟{' '}
             <Link href="/mahfal/login" className="font-medium" style={{ color: NASAQ_COLORS.violet }}>
               بوابة محفل للعملاء

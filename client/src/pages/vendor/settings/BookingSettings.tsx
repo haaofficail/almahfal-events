@@ -76,19 +76,19 @@ export default function BookingSettings() {
                 <SelectItem value="strict">صارم - لا يمكن الإلغاء</SelectItem>
               </SelectContent>
             </Select>
-            <p className="text-sm text-muted-foreground">حدد سياسة الإلغاء المناسبة لخدماتك.</p>
+            <p className="text-sm nasaq-text-sec">حدد سياسة الإلغاء المناسبة لخدماتك.</p>
           </div>
 
           <div className="space-y-2">
             <Label>نسبة العربون (%)</Label>
             <Input type="number" min={0} max={100} value={depositPercentage} onChange={(e) => setDepositPercentage(Number(e.target.value))} />
-            <p className="text-sm text-muted-foreground">نسبة العربون المطلوبة عند الحجز.</p>
+            <p className="text-sm nasaq-text-sec">نسبة العربون المطلوبة عند الحجز.</p>
           </div>
 
           <div className="space-y-2">
             <Label>وقت التحضير (بالساعات)</Label>
             <Input type="number" min={0} value={preparationTime} onChange={(e) => setPreparationTime(Number(e.target.value))} />
-            <p className="text-sm text-muted-foreground">الوقت اللازم للتحضير قبل بدء الحجز.</p>
+            <p className="text-sm nasaq-text-sec">الوقت اللازم للتحضير قبل بدء الحجز.</p>
           </div>
 
           <Button type="submit" disabled={updateProfileMutation.isPending} className="bg-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary)]">

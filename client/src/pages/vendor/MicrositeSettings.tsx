@@ -158,9 +158,9 @@ export default function MicrositeSettings() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-gray-50 pb-20" dir="rtl">
+      <div className="min-h-screen nasaq-bg-page pb-20" dir="rtl">
         <div className="bg-gradient-to-l from-[var(--nasaq-primary)] to-[var(--nasaq-primary-dark)] text-white p-5">
-          <Skeleton className="h-8 w-48 bg-white/20" />
+          <Skeleton className="h-8 w-48 nasaq-bg-surface/20" />
         </div>
         <div className="container py-4">
           <Skeleton className="h-64 w-full" />
@@ -170,7 +170,7 @@ export default function MicrositeSettings() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 pb-20" dir="rtl">
+    <div className="min-h-screen nasaq-bg-page pb-20" dir="rtl">
       {/* Header */}
       <div className="bg-gradient-to-l from-[var(--nasaq-primary)] to-[var(--nasaq-primary-dark)] text-white p-5">
         <div className="flex items-center justify-between">
@@ -199,9 +199,9 @@ export default function MicrositeSettings() {
             <CardContent className="pt-6">
               <div className="flex flex-col sm:flex-row items-center gap-4">
                 <div className="flex-1 w-full">
-                  <Label className="text-muted-foreground text-sm">رابط صفحتك</Label>
+                  <Label className="nasaq-text-sec text-sm">رابط صفحتك</Label>
                   <div className="flex items-center gap-2 mt-1">
-                    <code className="flex-1 bg-muted px-3 py-2 rounded text-sm truncate">
+                    <code className="flex-1 nasaq-bg-light px-3 py-2 rounded text-sm truncate">
                       {window.location.origin}/b/{settings.slug}
                     </code>
                     <Button variant="outline" size="icon" onClick={copyLink}>
@@ -232,11 +232,11 @@ export default function MicrositeSettings() {
                 <div className="grid grid-cols-3 gap-4 mt-4 pt-4 border-t">
                   <div className="text-center">
                     <p className="text-2xl font-bold">{settings.totalViews || 0}</p>
-                    <p className="text-sm text-muted-foreground">مشاهدة</p>
+                    <p className="text-sm nasaq-text-sec">مشاهدة</p>
                   </div>
                   <div className="text-center">
                     <p className="text-2xl font-bold">{settings.totalBookings || 0}</p>
-                    <p className="text-sm text-muted-foreground">حجز</p>
+                    <p className="text-sm nasaq-text-sec">حجز</p>
                   </div>
                   <div className="text-center">
                     <p className="text-2xl font-bold">
@@ -244,7 +244,7 @@ export default function MicrositeSettings() {
                         ? ((settings.totalBookings / settings.totalViews) * 100).toFixed(1) 
                         : 0}%
                     </p>
-                    <p className="text-sm text-muted-foreground">تحويل</p>
+                    <p className="text-sm nasaq-text-sec">تحويل</p>
                   </div>
                 </div>
               )}
@@ -284,7 +284,7 @@ export default function MicrositeSettings() {
                 <div className="space-y-2">
                   <Label htmlFor="slug">رابط الصفحة *</Label>
                   <div className="flex items-center gap-2">
-                    <span className="text-muted-foreground text-sm">/b/</span>
+                    <span className="nasaq-text-sec text-sm">/b/</span>
                     <Input
                       id="slug"
                       value={slug}
@@ -294,7 +294,7 @@ export default function MicrositeSettings() {
                       className="text-left"
                     />
                   </div>
-                  <p className="text-xs text-muted-foreground">
+                  <p className="text-xs nasaq-text-sec">
                     أحرف إنجليزية صغيرة وأرقام وشرطات فقط
                   </p>
                 </div>
@@ -383,7 +383,7 @@ export default function MicrositeSettings() {
                 <div className="flex items-center justify-between">
                   <div>
                     <Label>قبول الحجوزات تلقائياً</Label>
-                    <p className="text-sm text-muted-foreground">
+                    <p className="text-sm nasaq-text-sec">
                       تأكيد الحجوزات فور استلامها
                     </p>
                   </div>
@@ -441,7 +441,7 @@ export default function MicrositeSettings() {
               <CardContent>
                 <div className="space-y-4">
                   {Object.entries(workingHours).map(([day, hours]) => (
-                    <div key={day} className="flex items-center gap-4 p-3 bg-muted/50 rounded-lg">
+                    <div key={day} className="flex items-center gap-4 p-3 nasaq-bg-light/50 rounded-lg">
                       <div className="w-24">
                         <span className="font-medium">{dayNames[day]}</span>
                       </div>
@@ -482,7 +482,7 @@ export default function MicrositeSettings() {
                         </>
                       )}
                       {!hours.isOpen && (
-                        <span className="text-muted-foreground">مغلق</span>
+                        <span className="nasaq-text-sec">مغلق</span>
                       )}
                     </div>
                   ))}
@@ -503,14 +503,14 @@ export default function MicrositeSettings() {
                 </CardHeader>
                 <CardContent>
                   <div className="flex items-center gap-2">
-                    <code className="flex-1 bg-muted px-3 py-2 rounded text-sm">
+                    <code className="flex-1 nasaq-bg-light px-3 py-2 rounded text-sm">
                       {window.location.origin}/b/{slug || "your-slug"}
                     </code>
                     <Button variant="outline" size="icon" onClick={copyLink} disabled={!slug}>
                       <Copy className="h-4 w-4" />
                     </Button>
                   </div>
-                  <p className="text-sm text-muted-foreground mt-2">
+                  <p className="text-sm nasaq-text-sec mt-2">
                     شارك هذا الرابط مع عملائك للحجز مباشرة
                   </p>
                 </CardContent>
@@ -531,8 +531,8 @@ export default function MicrositeSettings() {
                   </CardHeader>
                   <CardContent>
                     <div className="flex flex-col items-center gap-4">
-                      <div className="w-48 h-48 bg-muted rounded-lg flex items-center justify-center">
-                        <p className="text-muted-foreground text-center text-sm">
+                      <div className="w-48 h-48 nasaq-bg-light rounded-lg flex items-center justify-center">
+                        <p className="nasaq-text-sec text-center text-sm">
                           أدخل رابط الصفحة أولاً
                         </p>
                       </div>
@@ -549,11 +549,11 @@ export default function MicrositeSettings() {
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-sm text-muted-foreground mb-4">
+                  <p className="text-sm nasaq-text-sec mb-4">
                     أضف هذا الرابط في Bio حساباتك على وسائل التواصل الاجتماعي
                   </p>
                   <div className="flex items-center gap-2">
-                    <code className="flex-1 bg-muted px-3 py-2 rounded text-sm">
+                    <code className="flex-1 nasaq-bg-light px-3 py-2 rounded text-sm">
                       {window.location.origin}/b/{slug || "your-slug"}?source=bio
                     </code>
                     <Button 
@@ -575,7 +575,7 @@ export default function MicrositeSettings() {
         </Tabs>
 
         {/* Save Button */}
-        <div className="fixed bottom-20 left-0 right-0 p-4 bg-white border-t">
+        <div className="fixed bottom-20 left-0 right-0 p-4 nasaq-bg-surface border-t">
           <Button 
             className="w-full" 
             size="lg"

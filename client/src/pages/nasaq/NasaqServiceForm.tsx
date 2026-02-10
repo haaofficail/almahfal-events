@@ -184,7 +184,7 @@ export default function NasaqServiceForm() {
         <h1 className="text-2xl font-bold text-[color:var(--nasaq-primary)] mb-2">
           {isEdit ? "تعديل الخدمة" : "إضافة خدمة جديدة"}
         </h1>
-        <p className="text-gray-600">
+        <p className="nasaq-text-sec">
           {isEdit ? "قم بتعديل بيانات الخدمة وإعدادات الحجز" : "أضف خدمة جديدة مع إعدادات الحجز المناسبة"}
         </p>
       </div>
@@ -320,12 +320,12 @@ export default function NasaqServiceForm() {
           <CardContent className="space-y-4">
             {/* خيارات الحجز */}
             <div className="space-y-4">
-              <div className="flex items-center justify-between p-4 bg-white rounded-lg border">
+              <div className="flex items-center justify-between p-4 nasaq-bg-surface rounded-lg border">
                 <div className="flex items-center gap-3">
                   <Calendar className="w-5 h-5 text-[color:var(--nasaq-primary)]" />
                   <div>
                     <p className="font-medium">الحجز اليومي</p>
-                    <p className="text-sm text-gray-500">السماح بحجز يوم واحد فقط</p>
+                    <p className="text-sm nasaq-text-sec">السماح بحجز يوم واحد فقط</p>
                   </div>
                 </div>
                 <Switch
@@ -334,12 +334,12 @@ export default function NasaqServiceForm() {
                 />
               </div>
 
-              <div className="flex items-center justify-between p-4 bg-white rounded-lg border">
+              <div className="flex items-center justify-between p-4 nasaq-bg-surface rounded-lg border">
                 <div className="flex items-center gap-3">
                   <Clock className="w-5 h-5 text-[color:var(--nasaq-primary)]" />
                   <div>
                     <p className="font-medium">الحجز بالساعات</p>
-                    <p className="text-sm text-gray-500">السماح بحجز عدد ساعات محدد</p>
+                    <p className="text-sm nasaq-text-sec">السماح بحجز عدد ساعات محدد</p>
                   </div>
                 </div>
                 <Switch
@@ -349,7 +349,7 @@ export default function NasaqServiceForm() {
               </div>
 
               {bookingSettings.allowHourlyBooking && (
-                <div className="mr-8 p-4 bg-white rounded-lg border">
+                <div className="mr-8 p-4 nasaq-bg-surface rounded-lg border">
                   <Label htmlFor="minHours">الحد الأدنى للساعات</Label>
                   <Input
                     id="minHours"
@@ -363,12 +363,12 @@ export default function NasaqServiceForm() {
                 </div>
               )}
 
-              <div className="flex items-center justify-between p-4 bg-white rounded-lg border">
+              <div className="flex items-center justify-between p-4 nasaq-bg-surface rounded-lg border">
                 <div className="flex items-center gap-3">
                   <Calendar className="w-5 h-5 text-[color:var(--nasaq-primary)]" />
                   <div>
                     <p className="font-medium">الحجز لعدة أيام</p>
-                    <p className="text-sm text-gray-500">السماح بحجز أكثر من يوم متتالي</p>
+                    <p className="text-sm nasaq-text-sec">السماح بحجز أكثر من يوم متتالي</p>
                   </div>
                 </div>
                 <Switch
@@ -395,7 +395,7 @@ export default function NasaqServiceForm() {
             <div className="space-y-4">
               <div>
                 <h3 className="font-semibold text-lg mb-2">الأمثلة الجاهزة</h3>
-                <p className="text-sm text-gray-600 mb-4">
+                <p className="text-sm nasaq-text-sec mb-4">
                   أضف أمثلة شائعة لتسهيل الحجز على العملاء (مثال: حفل زواج، اجتماع عمل)
                 </p>
               </div>
@@ -403,10 +403,10 @@ export default function NasaqServiceForm() {
               {examples.length > 0 && (
                 <div className="space-y-2">
                   {examples.map((example) => (
-                    <div key={example.id} className="flex items-center justify-between p-3 bg-white rounded-lg border">
+                    <div key={example.id} className="flex items-center justify-between p-3 nasaq-bg-surface rounded-lg border">
                       <div>
                         <p className="font-medium">{example.title}</p>
-                        <p className="text-sm text-gray-500">
+                        <p className="text-sm nasaq-text-sec">
                           {example.duration} {example.durationType === "daily" ? "يوم" : example.durationType === "hourly" ? "ساعة" : "أيام"} - {example.price} ريال
                         </p>
                       </div>
@@ -424,7 +424,7 @@ export default function NasaqServiceForm() {
               )}
 
               {isEdit && (
-                <div className="p-4 bg-white rounded-lg border space-y-3">
+                <div className="p-4 nasaq-bg-surface rounded-lg border space-y-3">
                   <Input
                     placeholder="عنوان المثال (مثال: حفل زواج)"
                     value={newExample.title}

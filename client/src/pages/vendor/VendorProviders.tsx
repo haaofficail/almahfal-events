@@ -22,7 +22,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 
 const DAYS_AR = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
-const COLORS = ["var(--nasaq-primary)", 'var(--color-danger)', "var(--yellow-500)", "var(--green-500)", "var(--nasaq-primary)", "var(--red-500)", "var(--nasaq-primary-dark)", 'var(--color-success-alt)'];
+const COLORS = ["var(--nasaq-primary)", 'var(--nasaq-danger)', "var(--yellow-500)", "var(--green-500)", "var(--nasaq-primary)", "var(--red-500)", "var(--nasaq-primary-dark)", 'var(--color-success-alt)'];
 
 interface Schedule {
   dayOfWeek: number;
@@ -199,9 +199,9 @@ export default function VendorProviders() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50" dir="rtl">
+    <div className="min-h-screen nasaq-bg-page" dir="rtl">
       {/* Header */}
-      <div className="bg-white border-b sticky top-0 z-10">
+      <div className="nasaq-bg-surface border-b sticky top-0 z-10">
         <div className="container py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
@@ -210,7 +210,7 @@ export default function VendorProviders() {
               </Button>
               <div>
                 <h1 className="text-xl font-bold">مقدمي الخدمة</h1>
-                <p className="text-sm text-gray-500">إدارة الموظفين والموارد</p>
+                <p className="text-sm nasaq-text-sec">إدارة الموظفين والموارد</p>
               </div>
             </div>
             <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
@@ -282,7 +282,7 @@ export default function VendorProviders() {
                           key={color}
                           type="button"
                           className={`w-8 h-8 rounded-full border-2 transition-all ${
-                            formData.color === color ? 'border-gray-800 scale-110' : 'border-transparent'
+                            formData.color === color ? 'nasaq-border-dark scale-110' : 'border-transparent'
                           }`}
                           style={{ backgroundColor: color }}
                           onClick={() => setFormData(prev => ({ ...prev, color }))}
@@ -315,7 +315,7 @@ export default function VendorProviders() {
       {/* Search */}
       <div className="container py-4">
         <div className="relative">
-          <Search className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+          <Search className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 nasaq-text-muted" />
           <Input
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
@@ -330,14 +330,14 @@ export default function VendorProviders() {
         {isLoading ? (
           <div className="text-center py-12">
             <div className="animate-spin h-8 w-8 border-4 border-primary border-t-transparent rounded-full mx-auto"></div>
-            <p className="mt-4 text-gray-500">جاري التحميل...</p>
+            <p className="mt-4 nasaq-text-sec">جاري التحميل...</p>
           </div>
         ) : filteredProviders.length === 0 ? (
           <Card>
             <CardContent className="py-12 text-center">
-              <User className="h-12 w-12 mx-auto text-gray-300 mb-4" />
-              <h3 className="text-lg font-medium text-gray-900 mb-2">لا يوجد مقدمي خدمة</h3>
-              <p className="text-gray-500 mb-4">أضف مقدمي خدمة لإدارة الحجوزات بشكل أفضل</p>
+              <User className="h-12 w-12 mx-auto nasaq-text-muted mb-4" />
+              <h3 className="text-lg font-medium nasaq-text-primary mb-2">لا يوجد مقدمي خدمة</h3>
+              <p className="nasaq-text-sec mb-4">أضف مقدمي خدمة لإدارة الحجوزات بشكل أفضل</p>
               <Button onClick={() => setIsAddDialogOpen(true)}>
                 <Plus className="h-4 w-4 ml-2" />
                 إضافة مقدم خدمة
@@ -364,7 +364,7 @@ export default function VendorProviders() {
                       <div>
                         <h3 className="font-semibold">{provider.name}</h3>
                         {provider.name_en && (
-                          <p className="text-sm text-gray-500">{provider.name_en}</p>
+                          <p className="text-sm nasaq-text-sec">{provider.name_en}</p>
                         )}
                       </div>
                     </div>
@@ -396,18 +396,18 @@ export default function VendorProviders() {
 
                   <div className="mt-4 space-y-2 text-sm">
                     {provider.phone && (
-                      <div className="flex items-center gap-2 text-gray-600">
+                      <div className="flex items-center gap-2 nasaq-text-sec">
                         <Phone className="h-4 w-4" />
                         <span dir="ltr">{provider.phone}</span>
                       </div>
                     )}
                     {provider.email && (
-                      <div className="flex items-center gap-2 text-gray-600">
+                      <div className="flex items-center gap-2 nasaq-text-sec">
                         <Mail className="h-4 w-4" />
                         <span dir="ltr">{provider.email}</span>
                       </div>
                     )}
-                    <div className="flex items-center gap-2 text-gray-600">
+                    <div className="flex items-center gap-2 nasaq-text-sec">
                       <Calendar className="h-4 w-4" />
                       <span>{getWorkingDays(provider)}</span>
                     </div>
@@ -496,7 +496,7 @@ export default function VendorProviders() {
                     key={color}
                     type="button"
                     className={`w-8 h-8 rounded-full border-2 transition-all ${
-                      formData.color === color ? 'border-gray-800 scale-110' : 'border-transparent'
+                      formData.color === color ? 'nasaq-border-dark scale-110' : 'border-transparent'
                     }`}
                     style={{ backgroundColor: color }}
                     onClick={() => setFormData(prev => ({ ...prev, color }))}
@@ -535,7 +535,7 @@ export default function VendorProviders() {
                 <div 
                   key={index}
                   className={`flex items-center gap-4 p-3 rounded-lg border ${
-                    schedule.isWorking ? 'bg-[var(--nasaq-primary)] border-[var(--nasaq-primary)]' : 'bg-gray-50 border-gray-200'
+                    schedule.isWorking ? 'bg-[var(--nasaq-primary)] border-[var(--nasaq-primary)]' : 'nasaq-bg-page nasaq-border-default'
                   }`}
                 >
                   <div className="w-24">
@@ -568,7 +568,7 @@ export default function VendorProviders() {
                     </>
                   )}
                   {!schedule.isWorking && (
-                    <span className="text-gray-500 text-sm">يوم إجازة</span>
+                    <span className="nasaq-text-sec text-sm">يوم إجازة</span>
                   )}
                 </div>
               ))}

@@ -77,7 +77,7 @@ export default function VendorFlowerDashboard() {
       items: [
         { label: "مخزون الورد", icon: Flower2, path: "/vendor/flowers/inventory", color: "var(--nasaq-primary)", desc: "إضافة وتعديل أنواع الورد" },
         { label: "الباقات", icon: Package, path: "/vendor/flowers/bouquets", color: "var(--nasaq-primary)", desc: "إنشاء وتعديل الباقات" },
-        { label: "الفازات", icon: Box, path: "/vendor/flowers/vases", color: "var(--gray-500)", desc: "إدارة الفازات المتاحة" },
+        { label: "الفازات", icon: Box, path: "/vendor/flowers/vases", color: "var(--nasaq-text-secondary)", desc: "إدارة الفازات المتاحة" },
         { label: "الهدايا", icon: Gift, path: "/vendor/flowers/gifts", color: "var(--status-error)", desc: "إضافات وهدايا مع الباقة" },
       ]
     },
@@ -102,20 +102,20 @@ export default function VendorFlowerDashboard() {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50/80">
+    <div className="min-h-screen nasaq-bg-page/80">
       {/* Header */}
-      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-100">
+      <header className="sticky top-0 z-40 nasaq-bg-surface/95 backdrop-blur-md border-b nasaq-border-subtle">
         <div className="px-5 py-3 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <button onClick={() => navigate("/vendor/add")} className="p-2 hover:bg-gray-100 rounded-xl transition-colors">
-              <ArrowLeft className="w-5 h-5 text-gray-600" />
+            <button onClick={() => navigate("/vendor/add")} className="p-2 hover:nasaq-bg-light rounded-xl transition-colors">
+              <ArrowLeft className="w-5 h-5 nasaq-text-sec" />
             </button>
             <div>
-              <h1 className="text-lg font-bold text-foreground flex items-center gap-2">
+              <h1 className="text-lg font-bold nasaq-text-primary flex items-center gap-2">
                 <Flower2 className="w-5 h-5 text-[var(--nasaq-primary)]" />
                 إدارة محل الورد
               </h1>
-              <p className="text-xs text-gray-500">لوحة التحكم الرئيسية</p>
+              <p className="text-xs nasaq-text-sec">لوحة التحكم الرئيسية</p>
             </div>
           </div>
           <div className="flex items-center gap-2">
@@ -140,7 +140,7 @@ export default function VendorFlowerDashboard() {
             const Icon = card.icon;
             return (
               <Link key={card.label} href={card.path}>
-                <div className="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 hover:shadow-md transition-all cursor-pointer">
+                <div className="nasaq-bg-surface rounded-2xl p-4 shadow-sm border nasaq-border-subtle hover:shadow-md transition-all cursor-pointer">
                   <div className="flex items-center justify-between mb-3">
                     <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ backgroundColor: `${card.color}12` }}>
                       <Icon className="w-5 h-5" style={{ color: card.color }} />
@@ -151,8 +151,8 @@ export default function VendorFlowerDashboard() {
                       </span>
                     )}
                   </div>
-                  <p className="text-2xl font-bold text-foreground">{statsLoading ? "..." : toArabicNumber(card.value)}</p>
-                  <p className="text-xs text-gray-500 mt-1">{card.label}</p>
+                  <p className="text-2xl font-bold nasaq-text-primary">{statsLoading ? "..." : toArabicNumber(card.value)}</p>
+                  <p className="text-xs nasaq-text-sec mt-1">{card.label}</p>
                 </div>
               </Link>
             );
@@ -196,7 +196,7 @@ export default function VendorFlowerDashboard() {
         {/* التنبيهات الأخيرة */}
         {alerts && alerts.length > 0 && (
           <div className="space-y-2">
-            <h3 className="text-sm font-bold text-gray-700 flex items-center gap-2">
+            <h3 className="text-sm font-bold nasaq-text-primary flex items-center gap-2">
               <Bell className="w-4 h-4 text-[var(--nasaq-primary)]" />
               تنبيهات حديثة
             </h3>
@@ -211,7 +211,7 @@ export default function VendorFlowerDashboard() {
                   alert.alertType === 'critical_48h' ? 'bg-[var(--nasaq-primary)]' :
                   'bg-[var(--nasaq-primary)]'
                 }`} />
-                <p className="text-sm text-gray-700 flex-1">{alert.message}</p>
+                <p className="text-sm nasaq-text-primary flex-1">{alert.message}</p>
               </div>
             ))}
             {alerts.length > 3 && (
@@ -227,18 +227,18 @@ export default function VendorFlowerDashboard() {
         {/* أقسام القائمة */}
         {menuSections.map((section) => (
           <div key={section.title} className="space-y-2">
-            <h3 className="text-sm font-bold text-gray-700">{section.title}</h3>
+            <h3 className="text-sm font-bold nasaq-text-primary">{section.title}</h3>
             <div className="grid grid-cols-2 gap-3">
               {section.items.map((item) => {
                 const Icon = item.icon;
                 return (
                   <Link key={item.label} href={item.path}>
-                    <div className="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 hover:shadow-md transition-all cursor-pointer group">
+                    <div className="nasaq-bg-surface rounded-2xl p-4 shadow-sm border nasaq-border-subtle hover:shadow-md transition-all cursor-pointer group">
                       <div className="w-10 h-10 rounded-xl flex items-center justify-center mb-3" style={{ backgroundColor: `${item.color}12` }}>
                         <Icon className="w-5 h-5" style={{ color: item.color }} />
                       </div>
-                      <p className="font-bold text-sm text-foreground">{item.label}</p>
-                      <p className="text-xs text-gray-500 mt-1">{item.desc}</p>
+                      <p className="font-bold text-sm nasaq-text-primary">{item.label}</p>
+                      <p className="text-xs nasaq-text-sec mt-1">{item.desc}</p>
                     </div>
                   </Link>
                 );

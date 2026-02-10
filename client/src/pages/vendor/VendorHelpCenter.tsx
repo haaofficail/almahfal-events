@@ -184,7 +184,7 @@ export default function VendorHelpCenter() {
           <HelpCircle className="w-8 h-8 text-primary" />
         </div>
         <h1 className="text-3xl font-bold mb-2">مركز المساعدة</h1>
-        <p className="text-muted-foreground">
+        <p className="nasaq-text-sec">
           كيف يمكننا مساعدتك اليوم؟
         </p>
       </div>
@@ -192,7 +192,7 @@ export default function VendorHelpCenter() {
       {/* Search */}
       <div className="max-w-2xl mx-auto">
         <div className="relative">
-          <Search className="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
+          <Search className="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 nasaq-text-sec" />
           <Input
             placeholder="ابحث عن إجابة..."
             value={searchQuery}
@@ -205,20 +205,20 @@ export default function VendorHelpCenter() {
       {/* Quick Stats */}
       {stats && (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-4xl mx-auto">
-          <div className="bg-card rounded-lg border p-4 text-center">
+          <div className="nasaq-bg-surface rounded-lg border p-4 text-center">
             <Book className="w-8 h-8 mx-auto mb-2 text-[var(--nasaq-primary)]" />
             <p className="text-2xl font-bold">{toArabicNumber(stats.totalArticles)}</p>
-            <p className="text-sm text-muted-foreground">مقالة مساعدة</p>
+            <p className="text-sm nasaq-text-sec">مقالة مساعدة</p>
           </div>
-          <div className="bg-card rounded-lg border p-4 text-center">
+          <div className="nasaq-bg-surface rounded-lg border p-4 text-center">
             <Video className="w-8 h-8 mx-auto mb-2 text-[var(--nasaq-primary)]" />
             <p className="text-2xl font-bold">{toArabicNumber(stats.totalVideos)}</p>
-            <p className="text-sm text-muted-foreground">فيديو تعليمي</p>
+            <p className="text-sm nasaq-text-sec">فيديو تعليمي</p>
           </div>
-          <div className="bg-card rounded-lg border p-4 text-center">
+          <div className="nasaq-bg-surface rounded-lg border p-4 text-center">
             <MessageSquare className="w-8 h-8 mx-auto mb-2 text-[var(--nasaq-primary)]" />
             <p className="text-2xl font-bold">{toArabicNumber(stats.openTickets)}</p>
-            <p className="text-sm text-muted-foreground">طلب دعم مفتوح</p>
+            <p className="text-sm nasaq-text-sec">طلب دعم مفتوح</p>
           </div>
         </div>
       )}
@@ -234,12 +234,12 @@ export default function VendorHelpCenter() {
                 key={category.id}
                 onClick={() => setSelectedCategory(category.id)}
                 className={`p-4 rounded-lg border text-right hover:shadow-md transition-all ${
-                  selectedCategory === category.id ? 'border-primary bg-primary/5' : 'bg-card'
+                  selectedCategory === category.id ? 'border-primary bg-primary/5' : 'nasaq-bg-surface'
                 }`}
               >
                 <Icon className={`w-8 h-8 mb-2 ${category.color}`} />
                 <h3 className="font-semibold mb-1">{category.title}</h3>
-                <p className="text-sm text-muted-foreground">{category.description}</p>
+                <p className="text-sm nasaq-text-sec">{category.description}</p>
               </button>
             );
           })}
@@ -270,22 +270,22 @@ export default function VendorHelpCenter() {
               <AccordionItem 
                 key={index} 
                 value={`item-${index}`}
-                className="bg-card rounded-lg border px-4"
+                className="nasaq-bg-surface rounded-lg border px-4"
               >
                 <AccordionTrigger className="hover:no-underline">
                   <span className="text-right font-semibold">{faq.question}</span>
                 </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground">
+                <AccordionContent className="nasaq-text-sec">
                   {faq.answer}
                 </AccordionContent>
               </AccordionItem>
             ))}
           </Accordion>
         ) : (
-          <div className="text-center py-12 bg-card rounded-lg border">
-            <HelpCircle className="w-16 h-16 mx-auto mb-4 text-muted-foreground opacity-20" />
+          <div className="text-center py-12 nasaq-bg-surface rounded-lg border">
+            <HelpCircle className="w-16 h-16 mx-auto mb-4 nasaq-text-sec opacity-20" />
             <h3 className="text-lg font-semibold mb-2">لم نجد إجابة</h3>
-            <p className="text-muted-foreground mb-4">
+            <p className="nasaq-text-sec mb-4">
               جرب البحث بكلمات مختلفة أو تواصل مع الدعم
             </p>
             <Button onClick={() => setSupportDialog(true)}>
@@ -305,7 +305,7 @@ export default function VendorHelpCenter() {
             </div>
             <div className="flex-1">
               <h3 className="text-lg font-bold mb-2">لم تجد ما تبحث عنه؟</h3>
-              <p className="text-muted-foreground mb-4">
+              <p className="nasaq-text-sec mb-4">
                 فريق الدعم جاهز لمساعدتك على مدار الساعة
               </p>
               <div className="flex flex-wrap gap-3">
@@ -337,7 +337,7 @@ export default function VendorHelpCenter() {
           <h2 className="text-xl font-bold mb-4">طلبات الدعم الأخيرة</h2>
           <div className="space-y-3">
             {tickets.slice(0, 5).map((ticket) => (
-              <div key={ticket.id} className="bg-card rounded-lg border p-4">
+              <div key={ticket.id} className="nasaq-bg-surface rounded-lg border p-4">
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex-1">
                     <div className="flex items-center gap-2 mb-2">
@@ -346,7 +346,7 @@ export default function VendorHelpCenter() {
                         {ticket.status === 'open' ? 'مفتوح' : ticket.status === 'resolved' ? 'محلول' : 'مغلق'}
                       </Badge>
                     </div>
-                    <p className="text-sm text-muted-foreground">
+                    <p className="text-sm nasaq-text-sec">
                       {new Date(ticket.createdAt).toLocaleDateString('ar-SA')}
                     </p>
                   </div>

@@ -73,8 +73,8 @@ export default function NasaqPaymentSettings() {
   return (
     <div className="container max-w-4xl py-5">
       <div className="mb-8">
-        <h1 className="text-2xl font-bold text-foreground mb-2">طرق الدفع</h1>
-        <p className="text-muted-foreground">
+        <h1 className="text-2xl font-bold nasaq-text-primary mb-2">طرق الدفع</h1>
+        <p className="nasaq-text-sec">
           إدارة طرق الدفع المتاحة لعملائك في السوق
         </p>
       </div>
@@ -85,8 +85,8 @@ export default function NasaqPaymentSettings() {
             <CreditCard className="w-6 h-6 text-primary" />
           </div>
           <div>
-            <h2 className="text-xl font-bold text-foreground">طرق الدفع المدعومة</h2>
-            <p className="text-sm text-muted-foreground">
+            <h2 className="text-xl font-bold nasaq-text-primary">طرق الدفع المدعومة</h2>
+            <p className="text-sm nasaq-text-sec">
               فعّل طرق الدفع التي تريد عرضها للعملاء
             </p>
           </div>
@@ -94,20 +94,20 @@ export default function NasaqPaymentSettings() {
 
         <div className="space-y-4">
           {/* طرق الدفع الأساسية (دائماً مفعلة) */}
-          <div className="border-b border-border pb-6">
-            <h3 className="text-lg font-semibold text-foreground mb-4">
+          <div className="border-b nasaq-border-default pb-6">
+            <h3 className="text-lg font-semibold nasaq-text-primary mb-4">
               طرق الدفع الأساسية (مفعلة دائماً)
             </h3>
             <div className="space-y-4">
               {/* مدى */}
-              <div className="flex items-center justify-between p-4 bg-muted/30 rounded-lg">
+              <div className="flex items-center justify-between p-4 nasaq-bg-light/30 rounded-lg">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded bg-purple-100 flex items-center justify-center">
                     <span className="text-sm font-bold text-purple-700">مدى</span>
                   </div>
                   <div>
-                    <p className="font-semibold text-foreground">مدى</p>
-                    <p className="text-sm text-muted-foreground">بطاقات مدى السعودية</p>
+                    <p className="font-semibold nasaq-text-primary">مدى</p>
+                    <p className="text-sm nasaq-text-sec">بطاقات مدى السعودية</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
@@ -117,14 +117,14 @@ export default function NasaqPaymentSettings() {
               </div>
 
               {/* فيزا */}
-              <div className="flex items-center justify-between p-4 bg-muted/30 rounded-lg">
+              <div className="flex items-center justify-between p-4 nasaq-bg-light/30 rounded-lg">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded bg-[background-color:var(--nasaq-bg-light)] flex items-center justify-center">
                     <span className="text-xs font-bold text-[color:var(--nasaq-primary-dark)]">VISA</span>
                   </div>
                   <div>
-                    <p className="font-semibold text-foreground">فيزا</p>
-                    <p className="text-sm text-muted-foreground">بطاقات فيزا العالمية</p>
+                    <p className="font-semibold nasaq-text-primary">فيزا</p>
+                    <p className="text-sm nasaq-text-sec">بطاقات فيزا العالمية</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
@@ -134,14 +134,14 @@ export default function NasaqPaymentSettings() {
               </div>
 
               {/* ماستركارد */}
-              <div className="flex items-center justify-between p-4 bg-muted/30 rounded-lg">
+              <div className="flex items-center justify-between p-4 nasaq-bg-light/30 rounded-lg">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded bg-red-100 flex items-center justify-center">
                     <span className="text-xs font-bold text-red-600">MC</span>
                   </div>
                   <div>
-                    <p className="font-semibold text-foreground">ماستركارد</p>
-                    <p className="text-sm text-muted-foreground">بطاقات ماستركارد العالمية</p>
+                    <p className="font-semibold nasaq-text-primary">ماستركارد</p>
+                    <p className="text-sm nasaq-text-sec">بطاقات ماستركارد العالمية</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
@@ -151,14 +151,14 @@ export default function NasaqPaymentSettings() {
               </div>
 
               {/* Apple Pay */}
-              <div className="flex items-center justify-between p-4 bg-muted/30 rounded-lg">
+              <div className="flex items-center justify-between p-4 nasaq-bg-light/30 rounded-lg">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded bg-black flex items-center justify-center">
                     <span className="text-xs font-bold text-white">🍎</span>
                   </div>
                   <div>
-                    <p className="font-semibold text-foreground">Apple Pay</p>
-                    <p className="text-sm text-muted-foreground">الدفع عبر Apple Pay</p>
+                    <p className="font-semibold nasaq-text-primary">Apple Pay</p>
+                    <p className="text-sm nasaq-text-sec">الدفع عبر Apple Pay</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
@@ -171,19 +171,19 @@ export default function NasaqPaymentSettings() {
 
           {/* طرق الدفع الاختيارية */}
           <div>
-            <h3 className="text-lg font-semibold text-foreground mb-4">
+            <h3 className="text-lg font-semibold nasaq-text-primary mb-4">
               طرق الدفع الاختيارية (التقسيط)
             </h3>
             <div className="space-y-4">
               {/* تابي */}
-              <div className="flex items-center justify-between p-4 border border-border rounded-lg hover:border-primary/50 transition-colors">
+              <div className="flex items-center justify-between p-4 border nasaq-border-default rounded-lg hover:border-primary/50 transition-colors">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded bg-teal-100 flex items-center justify-center">
                     <span className="text-xs font-bold text-teal-700">تابي</span>
                   </div>
                   <div>
-                    <p className="font-semibold text-foreground">تابي</p>
-                    <p className="text-sm text-muted-foreground">التقسيط بدون فوائد - ادفع على 4 دفعات</p>
+                    <p className="font-semibold nasaq-text-primary">تابي</p>
+                    <p className="text-sm nasaq-text-sec">التقسيط بدون فوائد - ادفع على 4 دفعات</p>
                   </div>
                 </div>
                 <Switch
@@ -195,14 +195,14 @@ export default function NasaqPaymentSettings() {
               </div>
 
               {/* تمارا */}
-              <div className="flex items-center justify-between p-4 border border-border rounded-lg hover:border-primary/50 transition-colors">
+              <div className="flex items-center justify-between p-4 border nasaq-border-default rounded-lg hover:border-primary/50 transition-colors">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded bg-green-100 flex items-center justify-center">
                     <span className="text-xs font-bold text-green-700">تمارا</span>
                   </div>
                   <div>
-                    <p className="font-semibold text-foreground">تمارا</p>
-                    <p className="text-sm text-muted-foreground">التقسيط بدون فوائد - ادفع على 3 أو 4 دفعات</p>
+                    <p className="font-semibold nasaq-text-primary">تمارا</p>
+                    <p className="text-sm nasaq-text-sec">التقسيط بدون فوائد - ادفع على 3 أو 4 دفعات</p>
                   </div>
                 </div>
                 <Switch
@@ -236,7 +236,7 @@ export default function NasaqPaymentSettings() {
         <div className="flex gap-3">
           <div className="text-[color:var(--nasaq-primary)]">ℹ️</div>
           <div>
-            <p className="text-sm font-medium text-text-gray-900 mb-1">ملاحظة مهمة</p>
+            <p className="text-sm font-medium text-nasaq-text-primary mb-1">ملاحظة مهمة</p>
             <p className="text-sm text-[color:var(--nasaq-primary-dark)]">
               طرق الدفع الأساسية (مدى، فيزا، ماستركارد، Apple Pay) مفعلة دائماً لجميع المنشآت.
               يمكنك تفعيل طرق الدفع الاختيارية (تابي، تمارا) حسب رغبتك.

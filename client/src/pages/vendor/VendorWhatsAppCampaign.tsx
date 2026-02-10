@@ -100,7 +100,7 @@ export default function VendorWhatsAppCampaign() {
           <CardContent className="p-8 text-center">
             <AlertTriangle className="w-12 h-12 mx-auto mb-4 text-amber-500" />
             <h3 className="text-lg font-semibold mb-2">يجب ربط حساب واتساب أولاً</h3>
-            <p className="text-muted-foreground mb-4">لإنشاء حملة، يرجى ربط حساب واتساب نشط</p>
+            <p className="nasaq-text-sec mb-4">لإنشاء حملة، يرجى ربط حساب واتساب نشط</p>
             <Link href="/vendor/whatsapp">
               <Button style={{ backgroundColor: NASAQ_BLUE }} className="text-white">
                 العودة لإعداد الحساب
@@ -123,11 +123,11 @@ export default function VendorWhatsAppCampaign() {
             </Button>
           </Link>
           <div>
-            <h1 className="text-2xl font-bold text-foreground flex items-center gap-2">
+            <h1 className="text-2xl font-bold nasaq-text-primary flex items-center gap-2">
               <Send className="h-6 w-6" style={{ color: NASAQ_BLUE }} />
               حملة واتساب جديدة
             </h1>
-            <p className="text-sm text-muted-foreground mt-1">
+            <p className="text-sm nasaq-text-sec mt-1">
               إرسال رسائل جماعية لعملائك عبر واتساب
             </p>
           </div>
@@ -192,7 +192,7 @@ export default function VendorWhatsAppCampaign() {
                   placeholder="اكتب رسالة الحملة هنا..."
                   className="min-h-[150px]"
                 />
-                <p className="text-xs text-muted-foreground">{message.length} حرف</p>
+                <p className="text-xs nasaq-text-sec">{message.length} حرف</p>
               </div>
             </CardContent>
           </Card>
@@ -209,26 +209,26 @@ export default function VendorWhatsAppCampaign() {
                   onClick={() => setScheduleType("now")}
                   className={`flex-1 p-4 rounded-xl border-2 transition-all ${
                     scheduleType === "now"
-                      ? "border-[var(--nasaq-primary)] bg-accent/50"
-                      : "border-border hover:border-muted-foreground/30"
+                      ? "border-[var(--nasaq-primary)] nasaq-bg-light/50"
+                      : "nasaq-border-default hover:border-muted-foreground/30"
                   }`}
                 >
                   <Send className="w-6 h-6 mx-auto mb-2" style={{ color: scheduleType === "now" ? NASAQ_BLUE : undefined }} />
                   <p className="font-medium text-sm">إرسال الآن</p>
-                  <p className="text-xs text-muted-foreground mt-1">إرسال فوري</p>
+                  <p className="text-xs nasaq-text-sec mt-1">إرسال فوري</p>
                 </button>
                 <button
                   type="button"
                   onClick={() => setScheduleType("scheduled")}
                   className={`flex-1 p-4 rounded-xl border-2 transition-all ${
                     scheduleType === "scheduled"
-                      ? "border-[var(--nasaq-primary)] bg-accent/50"
-                      : "border-border hover:border-muted-foreground/30"
+                      ? "border-[var(--nasaq-primary)] nasaq-bg-light/50"
+                      : "nasaq-border-default hover:border-muted-foreground/30"
                   }`}
                 >
                   <Calendar className="w-6 h-6 mx-auto mb-2" style={{ color: scheduleType === "scheduled" ? NASAQ_BLUE : undefined }} />
                   <p className="font-medium text-sm">جدولة</p>
-                  <p className="text-xs text-muted-foreground mt-1">تحديد موعد</p>
+                  <p className="text-xs nasaq-text-sec mt-1">تحديد موعد</p>
                 </button>
               </div>
 
@@ -262,14 +262,14 @@ export default function VendorWhatsAppCampaign() {
               <div className="bg-[var(--color-bg)] rounded-xl p-3 min-h-[200px]">
                 {message ? (
                   <div className="bg-[var(--color-bg)] rounded-lg p-3 max-w-[90%] mr-auto shadow-sm">
-                    <p className="text-sm leading-relaxed whitespace-pre-wrap text-gray-800">{message}</p>
-                    <p className="text-[10px] text-gray-500 text-left mt-1">
+                    <p className="text-sm leading-relaxed whitespace-pre-wrap nasaq-text-primary">{message}</p>
+                    <p className="text-[10px] nasaq-text-sec text-left mt-1">
                       {scheduleType === "scheduled" && scheduledTime ? scheduledTime : "الآن"}
                     </p>
                   </div>
                 ) : (
                   <div className="flex items-center justify-center h-[180px]">
-                    <p className="text-sm text-gray-500">اكتب رسالة لمعاينتها</p>
+                    <p className="text-sm nasaq-text-sec">اكتب رسالة لمعاينتها</p>
                   </div>
                 )}
               </div>
@@ -277,13 +277,13 @@ export default function VendorWhatsAppCampaign() {
               {/* Summary */}
               <div className="mt-4 space-y-2 text-sm">
                 <div className="flex justify-between">
-                  <span className="text-muted-foreground">الجمهور:</span>
+                  <span className="nasaq-text-sec">الجمهور:</span>
                   <span className="font-medium">
                     {targetAudience === "customers" ? "جميع العملاء" : targetAudience === "all" ? "الكل" : "مخصص"}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-muted-foreground">الإرسال:</span>
+                  <span className="nasaq-text-sec">الإرسال:</span>
                   <span className="font-medium">
                     {scheduleType === "now" ? "فوري" : scheduledDate ? `${scheduledDate} ${scheduledTime}` : "غير محدد"}
                   </span>

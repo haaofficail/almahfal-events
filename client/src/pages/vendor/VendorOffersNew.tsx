@@ -69,7 +69,7 @@ function OfferCard({ offer, onDelete, onEdit }: {
   const isExpiringSoon = daysLeft <= 3 && daysLeft > 0;
   
   return (
-    <div className="bg-white rounded-2xl shadow-sm overflow-hidden border border-gray-100">
+    <div className="nasaq-bg-surface rounded-2xl shadow-sm overflow-hidden border nasaq-border-subtle">
       {/* صورة العرض */}
       <div className="h-32 bg-gradient-to-br from-[var(--nasaq-primary)]/10 to-[var(--nasaq-primary)]/5 relative overflow-hidden">
         {offer.imageUrl ? (
@@ -97,8 +97,8 @@ function OfferCard({ offer, onDelete, onEdit }: {
       <div className="p-4">
         <div className="flex items-start justify-between mb-3">
           <div>
-            <h4 className="font-bold text-foreground mb-1">{offer.title}</h4>
-            <p className="text-sm text-gray-500 line-clamp-1">{offer.description || 'بدون وصف'}</p>
+            <h4 className="font-bold nasaq-text-primary mb-1">{offer.title}</h4>
+            <p className="text-sm nasaq-text-sec line-clamp-1">{offer.description || 'بدون وصف'}</p>
           </div>
           
         </div>
@@ -109,7 +109,7 @@ function OfferCard({ offer, onDelete, onEdit }: {
             {toArabicNumber(parseFloat(offer.discountedPrice || 0))} ر.س
           </span>
           {offer.originalPrice && (
-            <span className="text-sm text-gray-400 line-through">
+            <span className="text-sm nasaq-text-muted line-through">
               {toArabicNumber(parseFloat(offer.originalPrice))} ر.س
             </span>
           )}
@@ -117,25 +117,25 @@ function OfferCard({ offer, onDelete, onEdit }: {
         
         {/* إحصائيات */}
         <div className="grid grid-cols-3 gap-2 mb-3">
-          <div className="bg-gray-50 rounded-lg p-2 text-center">
-            <Eye className="w-4 h-4 text-gray-400 mx-auto mb-1" />
-            <span className="text-xs text-gray-500">المشاهدات</span>
-            <p className="font-bold text-foreground text-sm">
+          <div className="nasaq-bg-page rounded-lg p-2 text-center">
+            <Eye className="w-4 h-4 nasaq-text-muted mx-auto mb-1" />
+            <span className="text-xs nasaq-text-sec">المشاهدات</span>
+            <p className="font-bold nasaq-text-primary text-sm">
               {toArabicNumber(offer.viewCount || 0)}
             </p>
           </div>
-          <div className="bg-gray-50 rounded-lg p-2 text-center">
-            <Package className="w-4 h-4 text-gray-400 mx-auto mb-1" />
-            <span className="text-xs text-gray-500">الاستخدام</span>
-            <p className="font-bold text-foreground text-sm">
+          <div className="nasaq-bg-page rounded-lg p-2 text-center">
+            <Package className="w-4 h-4 nasaq-text-muted mx-auto mb-1" />
+            <span className="text-xs nasaq-text-sec">الاستخدام</span>
+            <p className="font-bold nasaq-text-primary text-sm">
               {toArabicNumber(offer.currentRedemptions || 0)} / {offer.maxRedemptions ? toArabicNumber(offer.maxRedemptions) : '∞'}
             </p>
           </div>
-          <div className="bg-gray-50 rounded-lg p-2 text-center">
-            <Timer className="w-4 h-4 text-gray-400 mx-auto mb-1" />
-            <span className="text-xs text-gray-500">{isExpired ? 'انتهى' : 'متبقي'}</span>
+          <div className="nasaq-bg-page rounded-lg p-2 text-center">
+            <Timer className="w-4 h-4 nasaq-text-muted mx-auto mb-1" />
+            <span className="text-xs nasaq-text-sec">{isExpired ? 'انتهى' : 'متبقي'}</span>
             <p className={`font-bold text-sm ${
-              isExpired ? 'text-[var(--nasaq-primary)]' : isExpiringSoon ? 'text-amber-600' : 'text-foreground'
+              isExpired ? 'text-[var(--nasaq-primary)]' : isExpiringSoon ? 'text-amber-600' : 'nasaq-text-primary'
             }`}>
               {isExpired ? 'منتهي' : `${toArabicNumber(daysLeft)} يوم`}
             </p>
@@ -174,33 +174,33 @@ function OfferCard({ offer, onDelete, onEdit }: {
 function StatsCards({ stats }: { stats: any }) {
   return (
     <div className="grid grid-cols-4 gap-2 mb-6">
-      <div className="bg-white rounded-xl p-3 text-center shadow-sm">
+      <div className="nasaq-bg-surface rounded-xl p-3 text-center shadow-sm">
         <div className="w-8 h-8 rounded-full bg-[var(--nasaq-primary)] flex items-center justify-center mx-auto mb-2">
           <Package className="w-4 h-4 text-[color:var(--nasaq-primary)]" />
         </div>
-        <p className="text-lg font-bold text-foreground">{toArabicNumber(stats?.total || 0)}</p>
-        <span className="text-xs text-gray-500">الكل</span>
+        <p className="text-lg font-bold nasaq-text-primary">{toArabicNumber(stats?.total || 0)}</p>
+        <span className="text-xs nasaq-text-sec">الكل</span>
       </div>
-      <div className="bg-white rounded-xl p-3 text-center shadow-sm">
+      <div className="nasaq-bg-surface rounded-xl p-3 text-center shadow-sm">
         <div className="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center mx-auto mb-2">
           <Clock className="w-4 h-4 text-amber-600" />
         </div>
         <p className="text-lg font-bold text-amber-600">{toArabicNumber(stats?.pending || 0)}</p>
-        <span className="text-xs text-gray-500">معلقة</span>
+        <span className="text-xs nasaq-text-sec">معلقة</span>
       </div>
-      <div className="bg-white rounded-xl p-3 text-center shadow-sm">
+      <div className="nasaq-bg-surface rounded-xl p-3 text-center shadow-sm">
         <div className="w-8 h-8 rounded-full bg-[var(--nasaq-primary)] flex items-center justify-center mx-auto mb-2">
           <CheckCircle className="w-4 h-4 text-[var(--nasaq-primary)]" />
         </div>
         <p className="text-lg font-bold text-[var(--nasaq-primary)]">{toArabicNumber(stats?.approved || 0)}</p>
-        <span className="text-xs text-gray-500">موافق</span>
+        <span className="text-xs nasaq-text-sec">موافق</span>
       </div>
-      <div className="bg-white rounded-xl p-3 text-center shadow-sm">
+      <div className="nasaq-bg-surface rounded-xl p-3 text-center shadow-sm">
         <div className="w-8 h-8 rounded-full bg-[var(--nasaq-primary)] flex items-center justify-center mx-auto mb-2">
           <XCircle className="w-4 h-4 text-[var(--nasaq-primary)]" />
         </div>
         <p className="text-lg font-bold text-[var(--nasaq-primary)]">{toArabicNumber(stats?.rejected || 0)}</p>
-        <span className="text-xs text-gray-500">مرفوض</span>
+        <span className="text-xs nasaq-text-sec">مرفوض</span>
       </div>
     </div>
   );
@@ -287,17 +287,17 @@ export default function VendorOffersNew() {
   return (
     <div className="min-h-screen bg-background pb-24" dir="rtl">
       {/* Header */}
-      <header className="bg-white sticky top-0 z-40 shadow-sm">
+      <header className="nasaq-bg-surface sticky top-0 z-40 shadow-sm">
         <div className="px-5 py-4">
           <div className="flex items-center gap-3 mb-4">
             <Link href="/vendor/more">
-              <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center">
-                <ArrowLeft className="w-5 h-5 text-gray-600 rotate-180" />
+              <div className="w-10 h-10 rounded-full nasaq-bg-light flex items-center justify-center">
+                <ArrowLeft className="w-5 h-5 nasaq-text-sec rotate-180" />
               </div>
             </Link>
             <div>
-              <h1 className="text-xl font-bold text-foreground">إدارة العروض</h1>
-              <p className="text-xs text-gray-500">أنشئ عروضاً مميزة لجذب العملاء</p>
+              <h1 className="text-xl font-bold nasaq-text-primary">إدارة العروض</h1>
+              <p className="text-xs nasaq-text-sec">أنشئ عروضاً مميزة لجذب العملاء</p>
             </div>
           </div>
           
@@ -315,7 +315,7 @@ export default function VendorOffersNew() {
                 className={`px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all ${
                   filter === item.key 
                     ? 'bg-[var(--nasaq-primary)] text-white' 
-                    : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                    : 'nasaq-bg-light nasaq-text-sec hover:nasaq-nasaq-bg-light'
                 }`}
               >
                 {item.label}
@@ -360,10 +360,10 @@ export default function VendorOffersNew() {
             ))}
           </div>
         ) : (
-          <div className="text-center py-12 bg-white rounded-2xl">
-            <Gift className="w-16 h-14 text-gray-300 mx-auto mb-4" />
-            <p className="text-gray-500 font-medium">لا توجد عروض {filter !== 'all' ? 'في هذه الفئة' : ''}</p>
-            <p className="text-sm text-gray-400 mt-1">أنشئ عرضاً جديداً لجذب المزيد من العملاء</p>
+          <div className="text-center py-12 nasaq-bg-surface rounded-2xl">
+            <Gift className="w-16 h-14 nasaq-text-muted mx-auto mb-4" />
+            <p className="nasaq-text-sec font-medium">لا توجد عروض {filter !== 'all' ? 'في هذه الفئة' : ''}</p>
+            <p className="text-sm nasaq-text-muted mt-1">أنشئ عرضاً جديداً لجذب المزيد من العملاء</p>
           </div>
         )}
       </main>

@@ -47,7 +47,7 @@ const addMenuItems = [
     description: 'أنشئ قسائم هدايا بمبالغ ثابتة.',
     icon: Gift,
     path: '/vendor/add/gift',
-    color: 'var(--color-danger)'
+    color: 'var(--nasaq-danger)'
   },
   {
     id: 'package',
@@ -74,19 +74,19 @@ export default function VendorAddMenu() {
   return (
     <div className="min-h-screen bg-background pb-24" dir="rtl">
       {/* Header */}
-      <header className="bg-white sticky top-0 z-40 shadow-sm">
+      <header className="nasaq-bg-surface sticky top-0 z-40 shadow-sm">
         <div className="px-5 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               <Link href="/nasaq/dashboard">
-                <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center">
-                  <ArrowLeft className="w-5 h-5 text-gray-600 rotate-180" />
+                <div className="w-10 h-10 rounded-full nasaq-bg-light flex items-center justify-center">
+                  <ArrowLeft className="w-5 h-5 nasaq-text-sec rotate-180" />
                 </div>
               </Link>
-              <h1 className="text-xl font-bold text-foreground">قائمة الخدمات</h1>
+              <h1 className="text-xl font-bold nasaq-text-primary">قائمة الخدمات</h1>
             </div>
             <Link href="/vendor/add/service">
-              <button className="flex items-center gap-2 px-4 py-2 bg-gray-100 hover:bg-gray-200 rounded-xl transition-colors">
+              <button className="flex items-center gap-2 px-4 py-2 nasaq-bg-light hover:nasaq-nasaq-bg-light rounded-xl transition-colors">
                 <Plus className="w-4 h-4" />
                 <span className="text-sm font-medium">خدمة جديدة</span>
               </button>
@@ -97,27 +97,27 @@ export default function VendorAddMenu() {
 
       <main className="px-5 py-4">
         {/* وصف الصفحة */}
-        <p className="text-gray-600 mb-6">يمكنك إنشاء خدماتك وإدارتها من هذه الصفحة</p>
+        <p className="nasaq-text-sec mb-6">يمكنك إنشاء خدماتك وإدارتها من هذه الصفحة</p>
 
         {/* شريط البحث */}
         <div className="relative mb-6">
           <input
             type="text"
             placeholder="بحث عن خدمة"
-            className="w-full px-4 py-3 pr-10 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[var(--nasaq-primary)]/20"
+            className="w-full px-4 py-3 pr-10 nasaq-bg-surface border nasaq-border-default rounded-xl focus:outline-none focus:ring-2 focus:ring-[var(--nasaq-primary)]/20"
           />
-          <svg className="absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg className="absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 nasaq-text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
           </svg>
         </div>
 
         {/* قائمة الخدمات الحالية (فارغة) */}
-        <div className="bg-white rounded-2xl p-6 text-center shadow-sm">
-          <div className="w-16 h-14 rounded-full bg-gray-100 flex items-center justify-center mx-auto mb-4">
-            <CalendarCheck className="w-8 h-8 text-gray-400" />
+        <div className="nasaq-bg-surface rounded-2xl p-6 text-center shadow-sm">
+          <div className="w-16 h-14 rounded-full nasaq-bg-light flex items-center justify-center mx-auto mb-4">
+            <CalendarCheck className="w-8 h-8 nasaq-text-muted" />
           </div>
-          <h3 className="text-lg font-bold text-foreground mb-2">لا توجد خدمات</h3>
-          <p className="text-gray-500 mb-4">ابدأ بإضافة خدمتك الأولى</p>
+          <h3 className="text-lg font-bold nasaq-text-primary mb-2">لا توجد خدمات</h3>
+          <p className="nasaq-text-sec mb-4">ابدأ بإضافة خدمتك الأولى</p>
           <button 
             onClick={() => setShowMenu(true)}
             className="inline-flex items-center gap-2 px-5 py-3 bg-[var(--nasaq-primary)] text-white rounded-xl hover:bg-[var(--nasaq-primary-dark)] transition-colors"
@@ -131,15 +131,15 @@ export default function VendorAddMenu() {
       {/* قائمة الإضافة المنبثقة */}
       {showMenu && (
         <div className="fixed inset-0 bg-black/50 z-50 flex items-end">
-          <div className="bg-white w-full rounded-t-3xl p-5 animate-slide-up max-h-[80vh] overflow-y-auto">
+          <div className="nasaq-bg-surface w-full rounded-t-3xl p-5 animate-slide-up max-h-[80vh] overflow-y-auto">
             {/* Header */}
             <div className="flex items-center justify-between mb-6">
-              <h3 className="text-lg font-bold text-foreground">خدمة جديدة</h3>
+              <h3 className="text-lg font-bold nasaq-text-primary">خدمة جديدة</h3>
               <button 
                 onClick={() => setShowMenu(false)}
-                className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center"
+                className="w-8 h-8 rounded-full nasaq-bg-light flex items-center justify-center"
               >
-                <X className="w-5 h-5 text-gray-500" />
+                <X className="w-5 h-5 nasaq-text-sec" />
               </button>
             </div>
 
@@ -150,7 +150,7 @@ export default function VendorAddMenu() {
                 return (
                   <Link key={item.id} href={item.path}>
                     <button 
-                      className="w-full flex items-center gap-4 p-4 bg-gray-50 hover:bg-gray-100 rounded-xl transition-colors text-right"
+                      className="w-full flex items-center gap-4 p-4 nasaq-bg-page hover:nasaq-bg-light rounded-xl transition-colors text-right"
                       onClick={() => setShowMenu(false)}
                     >
                       <div 
@@ -160,8 +160,8 @@ export default function VendorAddMenu() {
                         <Icon className="w-6 h-6" style={{ color: item.color }} />
                       </div>
                       <div className="flex-1">
-                        <h4 className="font-bold text-foreground">{item.title}</h4>
-                        <p className="text-sm text-gray-500">{item.description}</p>
+                        <h4 className="font-bold nasaq-text-primary">{item.title}</h4>
+                        <p className="text-sm nasaq-text-sec">{item.description}</p>
                       </div>
                     </button>
                   </Link>
@@ -170,7 +170,7 @@ export default function VendorAddMenu() {
             </div>
 
             {/* خط فاصل */}
-            <div className="border-t border-gray-200 my-4"></div>
+            <div className="border-t nasaq-border-default my-4"></div>
 
             {/* إضافة خدمات حجز متعددة */}
             <Link href="/vendor/add/bulk-services">

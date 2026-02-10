@@ -157,11 +157,11 @@ export default function VendorWhatsAppTemplates() {
             </Button>
           </Link>
           <div>
-            <h1 className="text-2xl font-bold text-foreground flex items-center gap-2">
+            <h1 className="text-2xl font-bold nasaq-text-primary flex items-center gap-2">
               <FileText className="h-6 w-6" style={{ color: NASAQ_BLUE }} />
               قوالب الرسائل
             </h1>
-            <p className="text-sm text-muted-foreground mt-1">
+            <p className="text-sm nasaq-text-sec mt-1">
               إنشاء وإدارة قوالب رسائل واتساب
             </p>
           </div>
@@ -174,7 +174,7 @@ export default function VendorWhatsAppTemplates() {
 
       {/* Search */}
       <div className="relative max-w-md">
-        <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+        <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 nasaq-text-sec" />
         <Input
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
@@ -187,9 +187,9 @@ export default function VendorWhatsAppTemplates() {
       {filteredTemplates.length === 0 ? (
         <Card className="border-dashed border-2">
           <CardContent className="p-8 text-center">
-            <FileText className="w-12 h-12 mx-auto mb-4 text-muted-foreground" />
+            <FileText className="w-12 h-12 mx-auto mb-4 nasaq-text-sec" />
             <h3 className="text-lg font-semibold mb-2">لا توجد قوالب</h3>
-            <p className="text-muted-foreground mb-4">أنشئ قالب رسالة جديد لاستخدامه في الإشعارات والحملات</p>
+            <p className="nasaq-text-sec mb-4">أنشئ قالب رسالة جديد لاستخدامه في الإشعارات والحملات</p>
             <Button onClick={() => setShowForm(true)} style={{ backgroundColor: NASAQ_BLUE }} className="text-white">
               <Plus className="w-4 h-4 ml-2" />
               إنشاء قالب
@@ -207,7 +207,7 @@ export default function VendorWhatsAppTemplates() {
                     <Badge variant="outline" className="mt-1 text-xs">{categoryLabel(template.category)}</Badge>
                   </div>
                 </div>
-                <p className="text-sm text-muted-foreground line-clamp-3 mb-4 leading-relaxed">
+                <p className="text-sm nasaq-text-sec line-clamp-3 mb-4 leading-relaxed">
                   {template.content}
                 </p>
                 <div className="flex items-center gap-2 pt-3 border-t">
@@ -288,14 +288,14 @@ export default function VendorWhatsAppTemplates() {
             {/* Variables */}
             {variables && (
               <div className="space-y-2">
-                <Label className="text-xs text-muted-foreground">المتغيرات المتاحة (اضغط للإضافة)</Label>
+                <Label className="text-xs nasaq-text-sec">المتغيرات المتاحة (اضغط للإضافة)</Label>
                 <div className="flex flex-wrap gap-1.5">
                   {variables.map((v: any) => (
                     <button
                       key={v.key}
                       type="button"
                       onClick={() => insertVariable(v.key)}
-                      className="px-2 py-1 text-xs rounded-md border hover:bg-accent transition-colors"
+                      className="px-2 py-1 text-xs rounded-md border hover:nasaq-bg-light transition-colors"
                     >
                       {`{{${v.key}}}`}
                     </button>
@@ -332,8 +332,8 @@ export default function VendorWhatsAppTemplates() {
           </DialogHeader>
           <div className="bg-[var(--color-bg)] rounded-xl p-4 min-h-[200px]">
             <div className="bg-[var(--color-bg)] rounded-lg p-3 max-w-[85%] mr-auto shadow-sm">
-              <p className="text-sm leading-relaxed whitespace-pre-wrap text-gray-800">{previewContent}</p>
-              <p className="text-[10px] text-gray-500 text-left mt-1">10:30 ص</p>
+              <p className="text-sm leading-relaxed whitespace-pre-wrap nasaq-text-primary">{previewContent}</p>
+              <p className="text-[10px] nasaq-text-sec text-left mt-1">10:30 ص</p>
             </div>
           </div>
         </DialogContent>

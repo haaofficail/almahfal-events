@@ -2687,3 +2687,25 @@
 - [ ] 4.2. عرض سياسة الإلغاء
 - [ ] 4.3. حساب السعر حسب الباقة
 - [ ] 4.4. تحديث صفحة الحجز
+
+
+## 🔥🔥 الأولوية القصوى: إعادة بناء رحلة إنشاء الخدمة من الصفر
+- [ ] 1. تصميم Data Models + Types كاملة
+- [ ] 2. تحديث قاعدة البيانات + tRPC procedures
+- [ ] 3. Step 1: تعريف الخدمة (Service Identity)
+- [ ] 4. Step 2: التسعير والمدة (Pricing & Duration)
+- [ ] 5. Step 3: التخصيص الذكي (Dynamic Customization)
+- [ ] 6. Step 4: منطق الحجز (Booking Logic)
+- [ ] 7. Step 5: المراجعة والحفظ (Review & Persist)
+- [ ] 8. ربط المسارات واختبار شامل
+
+
+## 🎨🔥 ثيم نسق الفاخر العالمي المؤسسي (PREMIUM NASAQ THEME)
+- [x] تصميم ثيم نسق المركزي الفاخر (CSS variables + animations + utility classes)
+- [x] إعادة بناء NasaqEnterpriseLayout بتصميم فاخر مؤسسي عالمي
+- [x] تحديث المكونات المشتركة (KPICard, PageHeader, ActionBar, DataTable, NasaqCard)
+- [x] تحويل 450+ لون ثابت في 60+ ملف إلى متغيرات CSS نسق
+- [x] تحديث Dashboard الرئيسي + Services بالثيم الفاخر
+- [x] إضافة خط Readex Pro الفاخر للعناوين
+- [x] إضافة Nasaq Premium Utility Classes مركزية
+- [ ] بناء صفحة إضافة الخدمة الجديدة بالثيم الفاخر

@@ -62,7 +62,7 @@ export function NasaqLayout({
 
       {/* Header مع شريط التنقل */}
       <header 
-        className="sticky top-0 z-50 bg-white/95 backdrop-blur-md"
+        className="sticky top-0 z-50 nasaq-bg-surface/95 backdrop-blur-md"
         style={{ boxShadow: "var(--nasaq-shadow-sm)" }}
       >
         {/* الصف الأول: الشعار + العنوان + الإجراءات */}
@@ -103,7 +103,7 @@ export function NasaqLayout({
             )}
             {title && !hideHeader && (
               <div className="mr-2">
-                <h1 className="text-sm font-bold truncate max-w-[150px] text-foreground">
+                <h1 className="text-sm font-bold truncate max-w-[150px] nasaq-text-primary">
                   {title}
                 </h1>
               </div>
@@ -117,7 +117,7 @@ export function NasaqLayout({
                 className="w-7 h-7 rounded-lg flex items-center justify-center"
                 style={{ backgroundColor: "var(--nasaq-bg-light)" }}
               >
-                <Bell className="w-3.5 h-3.5 text-muted-foreground" />
+                <Bell className="w-3.5 h-3.5 nasaq-text-sec" />
               </button>
             </Link>
             <Link href="/vendor/settings">
@@ -125,7 +125,7 @@ export function NasaqLayout({
                 className="w-7 h-7 rounded-lg flex items-center justify-center"
                 style={{ backgroundColor: "var(--nasaq-bg-light)" }}
               >
-                <Settings className="w-3.5 h-3.5 text-muted-foreground" />
+                <Settings className="w-3.5 h-3.5 nasaq-text-sec" />
               </button>
             </Link>
           </div>
@@ -159,11 +159,11 @@ export function NasaqLayout({
                 <button className="flex flex-col items-center justify-center w-14 h-full gap-0.5 transition-colors">
                   <Icon 
                     className="w-5 h-5"
-                    style={{ color: isActive ? "var(--nasaq-primary)" : "var(--muted-foreground)" }}
+                    style={{ color: isActive ? "var(--nasaq-primary)" : "var(--nasaq-text-secondary)" }}
                   />
                   <span 
                     className="text-[9px] font-medium"
-                    style={{ color: isActive ? "var(--nasaq-primary)" : "var(--muted-foreground)" }}
+                    style={{ color: isActive ? "var(--nasaq-primary)" : "var(--nasaq-text-secondary)" }}
                   >
                     {item.label}
                   </span>
@@ -177,7 +177,7 @@ export function NasaqLayout({
         <div 
           className="text-center py-1 text-[9px] border-t"
           style={{ 
-            color: "var(--muted-foreground)",
+            color: "var(--nasaq-text-secondary)",
             borderColor: "var(--nasaq-border)",
             background: "var(--nasaq-bg-light)"
           }}

@@ -31,13 +31,13 @@ function MenuItem({
 }) {
   return (
     <Link href={href}>
-      <div className="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-100 hover:border-slate-200 transition-colors">
-        <div className="w-10 h-10 rounded-lg bg-slate-50 flex items-center justify-center">
+      <div className="flex items-center gap-3 p-3 nasaq-bg-surface rounded-xl border nasaq-border-subtle hover:nasaq-border-default transition-colors">
+        <div className="w-10 h-10 rounded-lg nasaq-bg-page flex items-center justify-center">
           <Icon className="w-5 h-5" style={{ color: "var(--nasaq-primary)" }} />
         </div>
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2">
-            <span className="font-medium text-sm" style={{ color: "var(--foreground)" }}>{label}</span>
+            <span className="font-medium text-sm" style={{ color: "var(--nasaq-text)" }}>{label}</span>
             {badge && (
               <span className="px-1.5 py-0.5 text-[10px] rounded-full text-white" style={{ backgroundColor: "var(--nasaq-primary-dark)" }}>
                 {badge}
@@ -45,10 +45,10 @@ function MenuItem({
             )}
           </div>
           {description && (
-            <p className="text-xs truncate" style={{ color: "var(--muted-foreground)" }}>{description}</p>
+            <p className="text-xs truncate" style={{ color: "var(--nasaq-text-secondary)" }}>{description}</p>
           )}
         </div>
-        <ChevronLeft className="w-4 h-4" style={{ color: "var(--muted-foreground)" }} />
+        <ChevronLeft className="w-4 h-4" style={{ color: "var(--nasaq-text-secondary)" }} />
       </div>
     </Link>
   );
@@ -64,25 +64,25 @@ export default function VendorMore() {
 
   // Header مخصص
   const customHeader = (
-    <div className="p-4 border-b border-slate-100 bg-white">
+    <div className="p-4 border-b nasaq-border-subtle nasaq-bg-surface">
       <div className="flex items-center gap-3">
         <Link href="/nasaq/dashboard">
-          <div className="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center">
-            <ArrowLeft className="w-4 h-4 rotate-180" style={{ color: "var(--foreground)" }} />
+          <div className="w-8 h-8 rounded-lg nasaq-bg-light flex items-center justify-center">
+            <ArrowLeft className="w-4 h-4 rotate-180" style={{ color: "var(--nasaq-text)" }} />
           </div>
         </Link>
-        <h1 className="text-lg font-bold" style={{ color: "var(--foreground)" }}>المزيد</h1>
+        <h1 className="text-lg font-bold" style={{ color: "var(--nasaq-text)" }}>المزيد</h1>
       </div>
     </div>
   );
 
   return (
-    <div className="min-h-screen bg-white" dir="rtl">
+    <div className="min-h-screen nasaq-bg-surface" dir="rtl">
       <div className="px-4 py-4 space-y-4" dir="rtl">
         {/* بطاقة الاشتراك */}
         <section className="rounded-xl p-4 text-white" style={{ background: `linear-gradient(135deg, ${"var(--nasaq-primary)"} 0%, ${"var(--nasaq-primary-dark)"} 100%)` }}>
           <div className="flex items-center gap-3 mb-3">
-            <div className="w-10 h-10 rounded-lg bg-white/20 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-lg nasaq-bg-surface/20 flex items-center justify-center">
               <Crown className="w-5 h-5" />
             </div>
             <div>
@@ -96,7 +96,7 @@ export default function VendorMore() {
               <p className="text-xl font-bold">{toArabicNumber(45)} / {toArabicNumber(100)}</p>
             </div>
             <Link href="/vendor/subscription">
-              <button className="px-3 py-1.5 bg-white rounded-lg font-medium text-xs" style={{ color: "var(--nasaq-primary)" }}>
+              <button className="px-3 py-1.5 nasaq-bg-surface rounded-lg font-medium text-xs" style={{ color: "var(--nasaq-primary)" }}>
                 ترقية الباقة
               </button>
             </Link>
@@ -105,7 +105,7 @@ export default function VendorMore() {
 
         {/* الخدمات والمنتجات */}
         <section>
-          <h2 className="text-sm font-bold mb-2" style={{ color: "var(--foreground)" }}>الخدمات والمنتجات</h2>
+          <h2 className="text-sm font-bold mb-2" style={{ color: "var(--nasaq-text)" }}>الخدمات والمنتجات</h2>
           <div className="space-y-2">
             <MenuItem 
               icon={Package} 
@@ -118,7 +118,7 @@ export default function VendorMore() {
 
         {/* العروض والخصومات */}
         <section>
-          <h2 className="text-sm font-bold mb-2" style={{ color: "var(--foreground)" }}>العروض والخصومات</h2>
+          <h2 className="text-sm font-bold mb-2" style={{ color: "var(--nasaq-text)" }}>العروض والخصومات</h2>
           <div className="space-y-2">
             <MenuItem 
               icon={Percent} 
@@ -138,7 +138,7 @@ export default function VendorMore() {
 
         {/* المالية */}
         <section>
-          <h2 className="text-sm font-bold mb-2" style={{ color: "var(--foreground)" }}>المالية</h2>
+          <h2 className="text-sm font-bold mb-2" style={{ color: "var(--nasaq-text)" }}>المالية</h2>
           <div className="space-y-2">
             <MenuItem 
               icon={Receipt} 
@@ -163,7 +163,7 @@ export default function VendorMore() {
 
         {/* التقارير */}
         <section>
-          <h2 className="text-sm font-bold mb-2" style={{ color: "var(--foreground)" }}>التقارير</h2>
+          <h2 className="text-sm font-bold mb-2" style={{ color: "var(--nasaq-text)" }}>التقارير</h2>
           <div className="space-y-2">
             <MenuItem 
               icon={BarChart3} 
@@ -188,7 +188,7 @@ export default function VendorMore() {
 
         {/* التواصل */}
         <section>
-          <h2 className="text-sm font-bold mb-2" style={{ color: "var(--foreground)" }}>التواصل</h2>
+          <h2 className="text-sm font-bold mb-2" style={{ color: "var(--nasaq-text)" }}>التواصل</h2>
           <div className="space-y-2">
             <MenuItem 
               icon={MessageSquare} 
@@ -208,7 +208,7 @@ export default function VendorMore() {
 
         {/* الإعدادات */}
         <section>
-          <h2 className="text-sm font-bold mb-2" style={{ color: "var(--foreground)" }}>الإعدادات</h2>
+          <h2 className="text-sm font-bold mb-2" style={{ color: "var(--nasaq-text)" }}>الإعدادات</h2>
           <div className="space-y-2">
             <MenuItem 
               icon={Building2} 
@@ -268,7 +268,7 @@ export default function VendorMore() {
         </button>
 
         {/* معلومات التطبيق */}
-        <div className="text-center text-xs pt-4" style={{ color: "var(--muted-foreground)" }}>
+        <div className="text-center text-xs pt-4" style={{ color: "var(--nasaq-text-secondary)" }}>
           <p>نسق® لإدارة الأعمال</p>
           <p>الإصدار ٢.٠.٠</p>
         </div>

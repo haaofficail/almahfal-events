@@ -276,7 +276,7 @@ export default function VendorCustomFields() {
           <div className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg nasaq-gradient-primary">
             <Sparkles className="w-7 h-7 text-white" />
           </div>
-          <p className="text-gray-600 font-medium">جاري التحميل...</p>
+          <p className="nasaq-text-sec font-medium">جاري التحميل...</p>
         </div>
       </div>
     );
@@ -292,8 +292,8 @@ export default function VendorCustomFields() {
       <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="text-center">
           <AlertCircle className="w-16 h-14 text-amber-500 mx-auto mb-4" />
-          <h2 className="text-xl font-bold text-gray-800 mb-2">لا توجد منشأة</h2>
-          <p className="text-gray-600 mb-4">يجب إنشاء منشأة أولاً لإدارة الأسئلة</p>
+          <h2 className="text-xl font-bold nasaq-text-primary mb-2">لا توجد منشأة</h2>
+          <p className="nasaq-text-sec mb-4">يجب إنشاء منشأة أولاً لإدارة الأسئلة</p>
           <Button onClick={() => navigate('/vendor/dashboard')}>
             العودة للوحة التحكم
           </Button>
@@ -305,19 +305,19 @@ export default function VendorCustomFields() {
   return (
     <div className="min-h-screen bg-background pb-24">
       {/* Header */}
-      <div className="sticky top-0 z-40 bg-white/80 backdrop-blur-xl border-b border-gray-100">
+      <div className="sticky top-0 z-40 nasaq-bg-surface/80 backdrop-blur-xl border-b nasaq-border-subtle">
         <div className="max-w-4xl mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               <button
                 onClick={() => navigate('/vendor/dashboard')}
-                className="w-10 h-10 rounded-xl bg-gray-100 flex items-center justify-center hover:bg-gray-200 transition-colors"
+                className="w-10 h-10 rounded-xl nasaq-bg-light flex items-center justify-center hover:nasaq-nasaq-bg-light transition-colors"
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
               <div>
-                <h1 className="text-xl font-bold text-gray-900">الأسئلة المخصصة</h1>
-                <p className="text-sm text-gray-500">أسئلة إضافية لجمع معلومات من العملاء</p>
+                <h1 className="text-xl font-bold nasaq-text-primary">الأسئلة المخصصة</h1>
+                <p className="text-sm nasaq-text-sec">أسئلة إضافية لجمع معلومات من العملاء</p>
               </div>
             </div>
             <Button
@@ -334,8 +334,8 @@ export default function VendorCustomFields() {
       {/* Content */}
       <div className="max-w-4xl mx-auto px-4 py-4">
         {/* Filter by Scope */}
-        <div className="bg-white rounded-2xl p-4 mb-6 shadow-sm border border-gray-100">
-          <Label className="text-sm text-gray-600 mb-2 block">تصفية حسب النطاق</Label>
+        <div className="nasaq-bg-surface rounded-2xl p-4 mb-6 shadow-sm border nasaq-border-subtle">
+          <Label className="text-sm nasaq-text-sec mb-2 block">تصفية حسب النطاق</Label>
           <div className="flex flex-wrap gap-2">
             <Button
               variant={selectedScope === 'all' ? 'default' : 'outline'}
@@ -371,10 +371,10 @@ export default function VendorCustomFields() {
             <Loader2 className="w-8 h-8 animate-spin text-[var(--nasaq-primary)]" />
           </div>
         ) : !filteredFields || filteredFields.length === 0 ? (
-          <div className="bg-white rounded-2xl p-12 text-center shadow-sm border border-gray-100">
-            <HelpCircle className="w-16 h-14 text-gray-300 mx-auto mb-4" />
-            <h3 className="text-lg font-semibold text-gray-800 mb-2">لا توجد أسئلة</h3>
-            <p className="text-gray-500 mb-6">أضف أسئلة مخصصة لجمع معلومات إضافية من العملاء</p>
+          <div className="nasaq-bg-surface rounded-2xl p-12 text-center shadow-sm border nasaq-border-subtle">
+            <HelpCircle className="w-16 h-14 nasaq-text-muted mx-auto mb-4" />
+            <h3 className="text-lg font-semibold nasaq-text-primary mb-2">لا توجد أسئلة</h3>
+            <p className="nasaq-text-sec mb-6">أضف أسئلة مخصصة لجمع معلومات إضافية من العملاء</p>
             <Button onClick={handleOpenCreate} className="nasaq-gradient-primary text-white rounded-xl">
               <Plus className="w-4 h-4 ml-2" />
               إضافة سؤال
@@ -388,14 +388,14 @@ export default function VendorCustomFields() {
                 <div
                   key={field.id}
                   className={cn(
-                    "bg-white rounded-2xl p-5 shadow-sm border border-gray-100 hover:shadow-md transition-all",
+                    "nasaq-bg-surface rounded-2xl p-5 shadow-sm border nasaq-border-subtle hover:shadow-md transition-all",
                     !field.isEnabled && "opacity-60"
                   )}
                 >
                   <div className="flex items-start gap-4">
                     {/* Drag Handle */}
                     <div className="pt-2 cursor-grab">
-                      <GripVertical className="w-5 h-5 text-gray-300" />
+                      <GripVertical className="w-5 h-5 nasaq-text-muted" />
                     </div>
 
                     {/* Icon */}
@@ -407,9 +407,9 @@ export default function VendorCustomFields() {
                     <div className="flex-1 min-w-0">
                       <div className="flex items-start justify-between gap-4">
                         <div>
-                          <h3 className="font-semibold text-gray-900">{field.label}</h3>
+                          <h3 className="font-semibold nasaq-text-primary">{field.label}</h3>
                           {field.helperText && (
-                            <p className="text-sm text-gray-500 mt-1">{field.helperText}</p>
+                            <p className="text-sm nasaq-text-sec mt-1">{field.helperText}</p>
                           )}
                         </div>
                         <div className="flex items-center gap-2 flex-shrink-0">
@@ -434,7 +434,7 @@ export default function VendorCustomFields() {
 
                       {/* Meta */}
                       <div className="flex flex-wrap items-center gap-3 mt-3">
-                        <span className="px-2 py-0.5 bg-gray-100 text-gray-600 text-xs rounded-full">
+                        <span className="px-2 py-0.5 nasaq-bg-light nasaq-text-sec text-xs rounded-full">
                           {getFieldTypeLabel(field.fieldType)}
                         </span>
                         
@@ -459,7 +459,7 @@ export default function VendorCustomFields() {
                           "px-2 py-0.5 text-xs rounded-full",
                           field.isEnabled 
                             ? "bg-[var(--nasaq-primary)] text-[var(--nasaq-primary)]" 
-                            : "bg-gray-100 text-gray-500"
+                            : "nasaq-bg-light nasaq-text-sec"
                         )}>
                           {field.isEnabled ? 'مفعّل' : 'معطّل'}
                         </span>
@@ -521,7 +521,7 @@ export default function VendorCustomFields() {
                       <div className="flex items-center gap-2">
                         <type.icon className="w-4 h-4" />
                         <span>{type.label}</span>
-                        <span className="text-xs text-gray-400">- {type.description}</span>
+                        <span className="text-xs nasaq-text-muted">- {type.description}</span>
                       </div>
                     </SelectItem>
                   ))}
@@ -544,7 +544,7 @@ export default function VendorCustomFields() {
                     <SelectItem key={scope.value} value={scope.value}>
                       <div>
                         <span>{scope.label}</span>
-                        <span className="text-xs text-gray-400 mr-2">- {scope.description}</span>
+                        <span className="text-xs nasaq-text-muted mr-2">- {scope.description}</span>
                       </div>
                     </SelectItem>
                   ))}
@@ -569,17 +569,17 @@ export default function VendorCustomFields() {
                     </Button>
                   </div>
                   {formData.options.length > 0 && (
-                    <div className="flex flex-wrap gap-2 p-3 bg-gray-50 rounded-lg">
+                    <div className="flex flex-wrap gap-2 p-3 nasaq-bg-page rounded-lg">
                       {formData.options.map((option, index) => (
                         <span
                           key={index}
-                          className="px-3 py-1 bg-white rounded-full text-sm flex items-center gap-2 border"
+                          className="px-3 py-1 nasaq-bg-surface rounded-full text-sm flex items-center gap-2 border"
                         >
                           {option}
                           <button
                             type="button"
                             onClick={() => removeOption(index)}
-                            className="text-gray-400 hover:text-[var(--nasaq-primary)]"
+                            className="nasaq-text-muted hover:text-[var(--nasaq-primary)]"
                           >
                             ×
                           </button>
@@ -670,7 +670,7 @@ export default function VendorCustomFields() {
               <div className="flex items-center justify-between">
                 <div>
                   <Label>تسعير إضافي</Label>
-                  <p className="text-xs text-gray-500">إضافة رسوم على هذا الحقل</p>
+                  <p className="text-xs nasaq-text-sec">إضافة رسوم على هذا الحقل</p>
                 </div>
                 <Switch
                   checked={formData.isPriced}
@@ -717,7 +717,7 @@ export default function VendorCustomFields() {
               <div className="flex items-center justify-between">
                 <div>
                   <Label>إلزامي</Label>
-                  <p className="text-xs text-gray-500">يجب على العميل الإجابة</p>
+                  <p className="text-xs nasaq-text-sec">يجب على العميل الإجابة</p>
                 </div>
                 <Switch
                   checked={formData.isRequired}
@@ -728,7 +728,7 @@ export default function VendorCustomFields() {
               <div className="flex items-center justify-between">
                 <div>
                   <Label>مفعّل</Label>
-                  <p className="text-xs text-gray-500">إظهار السؤال للعملاء</p>
+                  <p className="text-xs nasaq-text-sec">إظهار السؤال للعملاء</p>
                 </div>
                 <Switch
                   checked={formData.isEnabled}

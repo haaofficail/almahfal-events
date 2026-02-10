@@ -214,7 +214,7 @@ export default function NasaqLegalDocuments() {
         );
       default:
         return (
-          <span className="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium bg-gray-50 text-gray-700 rounded-md border border-gray-200">
+          <span className="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium nasaq-bg-page nasaq-text-primary rounded-md border nasaq-border-default">
             <AlertCircle className="w-3 h-3" />
             لم يتم الرفع
           </span>
@@ -227,7 +227,7 @@ export default function NasaqLegalDocuments() {
       <div className="flex items-center justify-center h-96">
         <div className="text-center">
           <div className="w-16 h-16 border-4 border-[color:var(--nasaq-primary)] border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
-          <p className="text-gray-600">جاري التحميل...</p>
+          <p className="nasaq-text-sec">جاري التحميل...</p>
         </div>
       </div>
     );
@@ -244,11 +244,11 @@ export default function NasaqLegalDocuments() {
       {/* Header */}
       <div className="flex items-start justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900 flex items-center gap-3">
+          <h1 className="text-3xl font-bold nasaq-text-primary flex items-center gap-3">
             <Shield className="w-8 h-8 text-[color:var(--nasaq-primary)]" />
             وثائق المنشأة
           </h1>
-          <p className="text-gray-600 mt-2">
+          <p className="nasaq-text-sec mt-2">
             رفع الوثائق القانونية للحصول على شارة "موثق" وزيادة ثقة العملاء
           </p>
         </div>
@@ -257,12 +257,12 @@ export default function NasaqLegalDocuments() {
       {/* Progress Card */}
       <Card className="p-6 bg-gradient-to-br from-blue-50 to-indigo-50 border-blue-200">
         <div className="flex items-start gap-4">
-          <div className="flex-shrink-0 w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-sm">
+          <div className="flex-shrink-0 w-12 h-12 nasaq-bg-surface rounded-full flex items-center justify-center shadow-sm">
             <FileText className="w-6 h-6 text-[color:var(--nasaq-primary)]" />
           </div>
           <div className="flex-1">
             <div className="flex items-center justify-between mb-2">
-              <h3 className="text-lg font-bold text-gray-900">
+              <h3 className="text-lg font-bold nasaq-text-primary">
                 التقدم في رفع الوثائق
               </h3>
               <span className="text-2xl font-bold text-[color:var(--nasaq-primary)]">
@@ -270,7 +270,7 @@ export default function NasaqLegalDocuments() {
               </span>
             </div>
             <Progress value={progress} className="h-3 mb-2" />
-            <p className="text-sm text-gray-600">
+            <p className="text-sm nasaq-text-sec">
               تم رفع {uploadedRequiredCount} من {requiredCount} وثائق إلزامية
             </p>
           </div>
@@ -279,7 +279,7 @@ export default function NasaqLegalDocuments() {
 
       {/* قائمة الوثائق */}
       <div className="space-y-4">
-        <h2 className="text-xl font-bold text-gray-900">
+        <h2 className="text-xl font-bold nasaq-text-primary">
           الوثائق المطلوبة
         </h2>
 
@@ -291,8 +291,8 @@ export default function NasaqLegalDocuments() {
             <Card key={docDef.type} className="p-5">
               <div className="flex items-start gap-4">
                 {/* Icon */}
-                <div className="flex-shrink-0 w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center">
-                  <FileText className="w-5 h-5 text-gray-600" />
+                <div className="flex-shrink-0 w-10 h-10 nasaq-bg-light rounded-lg flex items-center justify-center">
+                  <FileText className="w-5 h-5 nasaq-text-sec" />
                 </div>
 
                 {/* Content */}
@@ -300,13 +300,13 @@ export default function NasaqLegalDocuments() {
                   {/* Header */}
                   <div className="flex items-start justify-between">
                     <div>
-                      <h3 className="font-semibold text-gray-900 flex items-center gap-2">
+                      <h3 className="font-semibold nasaq-text-primary flex items-center gap-2">
                         {docDef.label}
                         {docDef.required && (
                           <span className="text-xs text-red-500">*إلزامي</span>
                         )}
                       </h3>
-                      <p className="text-sm text-gray-600 mt-1">
+                      <p className="text-sm nasaq-text-sec mt-1">
                         {docDef.description}
                       </p>
                     </div>
@@ -360,7 +360,7 @@ export default function NasaqLegalDocuments() {
                         href={doc.fileUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 px-4 py-2 bg-gray-100 text-gray-700 rounded-md hover:bg-gray-200 transition-colors"
+                        className="inline-flex items-center gap-2 px-4 py-2 nasaq-bg-light nasaq-text-primary rounded-md hover:nasaq-nasaq-bg-light transition-colors"
                       >
                         <Download className="w-4 h-4" />
                         عرض الملف
@@ -387,7 +387,7 @@ export default function NasaqLegalDocuments() {
 
                   {/* معلومات إضافية */}
                   {doc && (
-                    <div className="text-xs text-gray-500 space-y-1">
+                    <div className="text-xs nasaq-text-sec space-y-1">
                       <p>تاريخ الرفع: {new Date(doc.createdAt).toLocaleDateString("ar-SA")}</p>
                       {doc.reviewedAt && (
                         <p>تاريخ المراجعة: {new Date(doc.reviewedAt).toLocaleDateString("ar-SA")}</p>
@@ -404,13 +404,13 @@ export default function NasaqLegalDocuments() {
       {/* Empty State */}
       {documents && documents.length === 0 && (
         <Card className="p-12 text-center">
-          <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
-            <FileText className="w-8 h-8 text-gray-400" />
+          <div className="w-16 h-16 nasaq-bg-light rounded-full flex items-center justify-center mx-auto mb-4">
+            <FileText className="w-8 h-8 nasaq-text-muted" />
           </div>
-          <h3 className="text-lg font-semibold text-gray-900 mb-2">
+          <h3 className="text-lg font-semibold nasaq-text-primary mb-2">
             لم يتم رفع أي وثائق بعد
           </h3>
-          <p className="text-gray-600 mb-4">
+          <p className="nasaq-text-sec mb-4">
             ابدأ برفع الوثائق الإلزامية للحصول على شارة "موثق"
           </p>
         </Card>
