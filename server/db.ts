@@ -14,7 +14,8 @@ import {
   paymentAgreements,
   agreementInstallments,
   paymentProofs,
-  paymentTimeline
+  paymentTimeline,
+  marketplaceOffers
 } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
@@ -370,12 +371,21 @@ export async function createOfferBooking(data: {
   const db = await getDb();
   if (!db) throw new Error("Database not available");
   
-  // إنشاء حجز في جدول bookings
-  // نستخدم serviceId = offerId للتوافق مع الهيكل الحالي
+  // جلب serviceId من العرض إن وُجد، وإلا نستخدم offerId كـ fallback
   const endDate = data.eventDate + (data.duration * 24 * 60 * 60 * 1000);
   
+  let serviceId = data.offerId;
+  const [offer] = await db
+    .select({ serviceId: marketplaceOffers.serviceId })
+    .from(marketplaceOffers)
+    .where(eq(marketplaceOffers.id, data.offerId))
+    .limit(1);
+  if (offer?.serviceId) {
+    serviceId = offer.serviceId;
+  }
+  
   const booking: InsertBooking = {
-    serviceId: data.offerId, // نستخدم offerId كـ serviceId
+    serviceId,
     userId: data.userId,
     providerId: data.vendorId,
     startDate: data.eventDate,
