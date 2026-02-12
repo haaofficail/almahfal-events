@@ -1,3 +1,4 @@
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
 /**
  * نظام الإشعارات والتواصل الجماعي للأدمن
  * Notifications & Mass Communication System for Admin
@@ -5,17 +6,10 @@
 
 import { z } from "zod";
 import { TRPCError } from "@trpc/server";
-import { protectedProcedure, router } from "./_core/trpc";
+import { router } from "./_core/trpc";
+import { adminProcedure } from "./_core/procedures";
 import { getDb } from "./db";
 import { sql } from "drizzle-orm";
-
-// Admin procedure
-const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
-  if (ctx.user.role !== 'admin') {
-    throw new TRPCError({ code: 'FORBIDDEN', message: 'يجب أن تكون مسؤولاً للوصول إلى هذه الميزة' });
-  }
-  return next({ ctx });
-});
 
 // دالة تسجيل نشاط الأدمن
 async function logAdminActivity(
@@ -119,7 +113,7 @@ export const adminNotificationsRouter = router({
    */
   updateTemplate: adminProcedure
     .input(z.object({
-      id: z.number(),
+      id: zLocalizedNumber(),
       name: z.string().optional(),
       nameAr: z.string().optional(),
       subject: z.string().optional(),
@@ -173,7 +167,7 @@ export const adminNotificationsRouter = router({
    * حذف قالب إشعار
    */
   deleteTemplate: adminProcedure
-    .input(z.object({ id: z.number() }))
+    .input(z.object({ id: zLocalizedNumber() }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: 'Database not available' });
@@ -205,13 +199,13 @@ export const adminNotificationsRouter = router({
       messageAr: z.string(),
       type: z.enum(['email', 'sms', 'push', 'in_app']),
       targetAudience: z.enum(['all', 'customers', 'vendors', 'subscribers', 'custom']),
-      customUserIds: z.array(z.number()).optional(),
+      customUserIds: z.array(zLocalizedNumber()).optional(),
       filters: z.object({
         city: z.string().optional(),
         registeredAfter: z.string().optional(),
         registeredBefore: z.string().optional(),
         hasBookings: z.boolean().optional(),
-        subscriptionPlanId: z.number().optional(),
+        subscriptionPlanId: zLocalizedNumber().optional(),
       }).optional(),
       scheduledAt: z.string().optional(),
     }))
@@ -308,8 +302,8 @@ export const adminNotificationsRouter = router({
    */
   listBulkNotifications: adminProcedure
     .input(z.object({
-      page: z.number().default(1),
-      limit: z.number().default(20),
+      page: zLocalizedNumber().default(1),
+      limit: zLocalizedNumber().default(20),
       status: z.enum(['all', 'scheduled', 'sending', 'completed', 'failed', 'cancelled']).default('all'),
     }).optional())
     .query(async ({ input }) => {
@@ -352,7 +346,7 @@ export const adminNotificationsRouter = router({
    * إلغاء إشعار مجدول
    */
   cancelScheduledNotification: adminProcedure
-    .input(z.object({ id: z.number() }))
+    .input(z.object({ id: zLocalizedNumber() }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: 'Database not available' });
@@ -389,7 +383,7 @@ export const adminNotificationsRouter = router({
    */
   sendToUser: adminProcedure
     .input(z.object({
-      userId: z.number(),
+      userId: zLocalizedNumber(),
       title: z.string(),
       message: z.string(),
       type: z.enum(['info', 'warning', 'success', 'error']).default('info'),
@@ -412,9 +406,9 @@ export const adminNotificationsRouter = router({
    */
   getUserNotifications: adminProcedure
     .input(z.object({
-      userId: z.number(),
-      page: z.number().default(1),
-      limit: z.number().default(20),
+      userId: zLocalizedNumber(),
+      page: zLocalizedNumber().default(1),
+      limit: zLocalizedNumber().default(20),
     }))
     .query(async ({ input }) => {
       const db = await getDb();
@@ -451,7 +445,7 @@ export const adminNotificationsRouter = router({
    */
   sendInternalMessage: adminProcedure
     .input(z.object({
-      recipientId: z.number(),
+      recipientId: zLocalizedNumber(),
       subject: z.string(),
       message: z.string(),
       priority: z.enum(['low', 'normal', 'high']).default('normal'),
@@ -474,8 +468,8 @@ export const adminNotificationsRouter = router({
   getInternalMessages: adminProcedure
     .input(z.object({
       type: z.enum(['inbox', 'sent']).default('inbox'),
-      page: z.number().default(1),
-      limit: z.number().default(20),
+      page: zLocalizedNumber().default(1),
+      limit: zLocalizedNumber().default(20),
     }).optional())
     .query(async ({ ctx, input }) => {
       const db = await getDb();
@@ -530,7 +524,7 @@ export const adminNotificationsRouter = router({
    * تحديد رسالة كمقروءة
    */
   markMessageAsRead: adminProcedure
-    .input(z.object({ id: z.number() }))
+    .input(z.object({ id: zLocalizedNumber() }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: 'Database not available' });

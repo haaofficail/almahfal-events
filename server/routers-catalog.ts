@@ -1,10 +1,8 @@
 import { z } from "zod";
 import { publicProcedure, protectedProcedure, router } from "./_core/trpc";
 import { getDb } from "./db";
-import { 
-  services, facilities, categories, serviceImages,
-  bookings
-} from "../drizzle/schema";
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
+import { services, facilities, categories, serviceImages, bookings } from "../drizzle/schema";
 import { eq, and, desc, count, inArray } from "drizzle-orm";
 import { TRPCError } from "@trpc/server";
 
@@ -16,13 +14,13 @@ const createCatalogItemSchema = z.object({
   type: catalogItemTypeEnum,
   title: z.string().min(3),
   description: z.string().optional(),
-  categoryId: z.number(),
-  pricePerDay: z.number().min(0),
-  pricePerHour: z.number().optional(),
-  deposit: z.number().optional(),
+  categoryId: zLocalizedNumber(),
+  pricePerDay: zLocalizedNumber().min(0),
+  pricePerHour: zLocalizedNumber().optional(),
+  deposit: zLocalizedNumber().optional(),
   location: z.string(),
   city: z.string(),
-  capacity: z.number().optional(),
+  capacity: zLocalizedNumber().optional(),
   features: z.array(z.string()).optional(),
   images: z.array(z.string()).optional(),
   isAvailable: z.boolean().default(true),
@@ -37,8 +35,8 @@ export const catalogRouter = router({
     .input(z.object({
       type: catalogItemTypeEnum.optional(),
       status: z.enum(["active", "inactive", "all"]).default("all"),
-      page: z.number().default(1),
-      limit: z.number().default(20),
+      page: zLocalizedNumber().default(1),
+      limit: zLocalizedNumber().default(20),
     }))
     .query(async ({ ctx, input }) => {
       const db = await getDb();
@@ -107,7 +105,7 @@ export const catalogRouter = router({
   // جلب عنصر واحد
   getItem: publicProcedure
     .input(z.object({
-      id: z.number(),
+      id: zLocalizedNumber(),
       type: catalogItemTypeEnum.optional(),
     }))
     .query(async ({ input }) => {
@@ -195,16 +193,16 @@ export const catalogRouter = router({
   // تحديث عنصر
   update: protectedProcedure
     .input(z.object({
-      id: z.number(),
+      id: zLocalizedNumber(),
       title: z.string().optional(),
       description: z.string().optional(),
-      categoryId: z.number().optional(),
-      pricePerDay: z.number().optional(),
-      pricePerHour: z.number().optional(),
-      deposit: z.number().optional(),
+      categoryId: zLocalizedNumber().optional(),
+      pricePerDay: zLocalizedNumber().optional(),
+      pricePerHour: zLocalizedNumber().optional(),
+      deposit: zLocalizedNumber().optional(),
       location: z.string().optional(),
       city: z.string().optional(),
-      capacity: z.number().optional(),
+      capacity: zLocalizedNumber().optional(),
       features: z.array(z.string()).optional(),
       isAvailable: z.boolean().optional(),
       supplierName: z.string().optional(),
@@ -259,7 +257,7 @@ export const catalogRouter = router({
 
   // حذف عنصر
   delete: protectedProcedure
-    .input(z.object({ id: z.number() }))
+    .input(z.object({ id: zLocalizedNumber() }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
@@ -303,7 +301,7 @@ export const catalogRouter = router({
 
   // تبديل حالة النشاط
   toggleActive: protectedProcedure
-    .input(z.object({ id: z.number() }))
+    .input(z.object({ id: zLocalizedNumber() }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
@@ -338,12 +336,12 @@ export const catalogRouter = router({
     .input(z.object({
       query: z.string().optional(),
       type: catalogItemTypeEnum.optional(),
-      categoryId: z.number().optional(),
-      minPrice: z.number().optional(),
-      maxPrice: z.number().optional(),
+      categoryId: zLocalizedNumber().optional(),
+      minPrice: zLocalizedNumber().optional(),
+      maxPrice: zLocalizedNumber().optional(),
       city: z.string().optional(),
-      page: z.number().default(1),
-      limit: z.number().default(20),
+      page: zLocalizedNumber().default(1),
+      limit: zLocalizedNumber().default(20),
       sortBy: z.enum(["price_asc", "price_desc", "rating", "newest"]).default("newest"),
     }))
     .query(async ({ input }) => {

@@ -1,3 +1,4 @@
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
 /**
  * نظام إعدادات النظام والتكوين للأدمن
  * System Settings & Configuration for Admin
@@ -5,17 +6,10 @@
 
 import { z } from "zod";
 import { TRPCError } from "@trpc/server";
-import { protectedProcedure, router } from "./_core/trpc";
+import { router } from "./_core/trpc";
+import { adminProcedure } from "./_core/procedures";
 import { getDb } from "./db";
 import { sql } from "drizzle-orm";
-
-// Admin procedure
-const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
-  if (ctx.user.role !== 'admin') {
-    throw new TRPCError({ code: 'FORBIDDEN', message: 'يجب أن تكون مسؤولاً للوصول إلى هذه الميزة' });
-  }
-  return next({ ctx });
-});
 
 // دالة تسجيل نشاط الأدمن
 async function logAdminActivity(
@@ -287,13 +281,13 @@ export const adminSettingsRouter = router({
   updateBookingSettings: adminProcedure
     .input(z.object({
       bookingAutoConfirm: z.boolean().optional(),
-      bookingCancellationHours: z.number().optional(),
-      bookingModificationHours: z.number().optional(),
-      bookingReminderHours: z.number().optional(),
-      bookingMinAdvanceHours: z.number().optional(),
-      bookingMaxAdvanceDays: z.number().optional(),
+      bookingCancellationHours: zLocalizedNumber().optional(),
+      bookingModificationHours: zLocalizedNumber().optional(),
+      bookingReminderHours: zLocalizedNumber().optional(),
+      bookingMinAdvanceHours: zLocalizedNumber().optional(),
+      bookingMaxAdvanceDays: zLocalizedNumber().optional(),
       depositRequired: z.boolean().optional(),
-      depositPercentage: z.number().optional(),
+      depositPercentage: zLocalizedNumber().optional(),
       allowPartialPayment: z.boolean().optional(),
     }))
     .mutation(async ({ ctx, input }) => {
@@ -578,10 +572,10 @@ export const adminSettingsRouter = router({
   updateSecuritySettings: adminProcedure
     .input(z.object({
       twoFactorRequired: z.boolean().optional(),
-      sessionTimeoutMinutes: z.number().optional(),
-      maxLoginAttempts: z.number().optional(),
-      lockoutDurationMinutes: z.number().optional(),
-      passwordMinLength: z.number().optional(),
+      sessionTimeoutMinutes: zLocalizedNumber().optional(),
+      maxLoginAttempts: zLocalizedNumber().optional(),
+      lockoutDurationMinutes: zLocalizedNumber().optional(),
+      passwordMinLength: zLocalizedNumber().optional(),
       passwordRequireUppercase: z.boolean().optional(),
       passwordRequireNumbers: z.boolean().optional(),
       passwordRequireSpecial: z.boolean().optional(),

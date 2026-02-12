@@ -13,6 +13,9 @@ export default function MahfalLogin() {
   const { toast } = useToast();
   const [activeTab, setActiveTab] = useState("login");
 
+  const urlParams = new URLSearchParams(window.location.search);
+  const returnTo = urlParams.get("returnTo") || "";
+
   // Login state
   const [loginPhone, setLoginPhone] = useState("");
   const [loginPassword, setLoginPassword] = useState("");
@@ -28,7 +31,7 @@ export default function MahfalLogin() {
         title: "تم تسجيل الدخول بنجاح",
         description: "مرحباً بك في محفل",
       });
-      setLocation("/mahfal/events");
+      setLocation(returnTo || "/mahfal/events");
     },
     onError: (error: any) => {
       toast({
@@ -45,7 +48,7 @@ export default function MahfalLogin() {
         title: "تم إنشاء الحساب بنجاح",
         description: "مرحباً بك في محفل",
       });
-      setLocation("/mahfal/events");
+      setLocation(returnTo || "/mahfal/events");
     },
     onError: (error: any) => {
       toast({

@@ -220,6 +220,7 @@ import SouqLogin from "./pages/souq/SouqLogin";
 import SouqLanding from "./pages/SouqLanding";
 import MahfalLanding from "./pages/MahfalLanding";
 import MahfalLoginNew from "./pages/mahfal/MahfalLogin";
+import MahfalPreview from "./pages/mahfal/MahfalPreview";
 import ManageOffers from "./pages/ManageOffers";
 import OfferDetail from "./pages/OfferDetail";
 import OfferDetails from "./pages/OfferDetails";
@@ -266,23 +267,31 @@ function Router() {
       <Route path="/client" component={ClientDashboard} />
       <Route path="/dashboard" component={() => { window.location.href = "/mahfal/events"; return null; }} />
       <Route path="/mahfal/dashboard" component={ClientDashboard} />
-      <Route path="/vendor" component={() => { window.location.href = "/nasaq/dashboard"; return null; }} />
-      <Route path="/vendors" component={() => { window.location.href = "/nasaq"; return null; }} />
-      <Route path="/join" component={() => { window.location.href = "/nasaq/join"; return null; }} />
-      <Route path="/partner" component={() => { window.location.href = "/nasaq/join"; return null; }} />
+      <Route path="/vendor" component={() => { window.location.href = "/vendor/dashboard"; return null; }} />
+      <Route path="/vendors" component={() => { window.location.href = "/vendor"; return null; }} />
+      <Route path="/join" component={() => { window.location.href = "/vendor/join"; return null; }} />
+      <Route path="/partner" component={() => { window.location.href = "/vendor/join"; return null; }} />
       <Route path="/marketplace/services" component={() => { window.location.href = "/souq/services"; return null; }} />
       <Route path="/marketplace/:rest*" component={() => { window.location.href = "/souq"; return null; }} />
       <Route path="/marketplace" component={() => { window.location.href = "/souq"; return null; }} />
       <Route path="/market" component={() => { window.location.href = "/souq"; return null; }} />
       <Route path="/offers" component={() => { window.location.href = "/souq/offers"; return null; }} />
       
+      {/* Legacy /nasaq/* -> /vendor/* */}
+      <Route path="/nasaq/:rest*" component={({ rest }: any) => { window.location.href = `/vendor/${rest ?? ""}`; return null; }} />
+
       {/* صفحة الهبوط للموردين */}
       <Route path="/nasaq/auth/login" component={NasaqLogin} />
+      <Route path="/vendor/auth/login" component={NasaqLogin} />
       <Route path="/nasaq/forgot-password" component={NasaqForgotPassword} />
+      <Route path="/vendor/forgot-password" component={NasaqForgotPassword} />
       <Route path="/nasaq/reset-password" component={NasaqResetPassword} />
+      <Route path="/vendor/reset-password" component={NasaqResetPassword} />
       <Route path="/nasaq/join" component={NasaqLanding} />
+      <Route path="/vendor/join" component={NasaqLanding} />
       <Route path="/souq/auth/login" component={SouqLogin} />
       <Route path="/mahfal/auth/login" component={MahfalLoginNew} />
+      <Route path="/mahfal/preview" component={MahfalPreview} />
       <Route path="/nasaq/offers" component={ManageOffers} />
       <Route path="/b/:slug" component={VendorPublicPage} />
       <Route path="/mahfal/favorites" component={Favorites} />
@@ -296,44 +305,55 @@ function Router() {
       <Route path="/notifications/settings" component={NotificationSettings} />
       <Route path="/subscription-status" component={SubscriptionStatus} />
       
+
+      {/* Redirect legacy /admin/* -> /vendor/admin/* */}
+      <Route path="/admin/login" component={() => { window.location.href = "/vendor/admin/login"; return null; }} />
+      <Route path="/admin/:rest*" component={({ rest }: any) => { window.location.href = `/vendor/admin/${rest ?? ""}`; return null; }} />
+      <Route path="/admin" component={() => { window.location.href = "/vendor/admin"; return null; }} />
+
+      {/* Redirect legacy /admin/* -> /vendor/admin/* */}
+      <Route path="/admin/:rest*" component={({ rest }: any) => { window.location.href = `/vendor/admin/${rest ?? ""}`; return null; }} />
+      <Route path="/admin" component={() => { window.location.href = "/vendor/admin"; return null; }} />
+
       {/* لوحة الأدمن - محمية بنظام AdminGuard */}
-      <Route path="/admin/login" component={AdminLogin} />
+      <Route path="/vendor/admin/login" component={AdminLogin} />
       <Route path="/client/login" component={ClientLogin} />
       <Route path="/nasaq/login" component={VendorLogin} />
+      <Route path="/vendor/login" component={VendorLogin} />
       
       {/* جميع مسارات Admin محمية ومغلفة بـ AdminLayout */}
-      <Route path="/admin/stats" component={() => <AdminLayout><SystemStats /></AdminLayout>} />
-      <Route path="/admin/users" component={() => <AdminLayout><AdminUsersRBAC /></AdminLayout>} />
-      <Route path="/admin/categories" component={() => <AdminLayout><Categories /></AdminLayout>} />
-      <Route path="/admin/coupons" component={() => <AdminLayout><Coupons /></AdminLayout>} />
-      <Route path="/admin/reports" component={() => <AdminLayout><Reports /></AdminLayout>} />
-      <Route path="/admin/theme" component={() => <AdminLayout><AdminThemeSettings /></AdminLayout>} />
-      <Route path="/admin/documents" component={() => <AdminLayout><AdminDocuments /></AdminLayout>} />
-      <Route path="/admin/dashboard" component={() => <AdminLayout><SystemStats /></AdminLayout>} />
+      <Route path="/vendor/admin/stats" component={() => <AdminLayout><SystemStats /></AdminLayout>} />
+      <Route path="/vendor/admin/users" component={() => <AdminLayout><AdminUsersRBAC /></AdminLayout>} />
+      <Route path="/vendor/admin/categories" component={() => <AdminLayout><Categories /></AdminLayout>} />
+      <Route path="/vendor/admin/coupons" component={() => <AdminLayout><Coupons /></AdminLayout>} />
+      <Route path="/vendor/admin/reports" component={() => <AdminLayout><Reports /></AdminLayout>} />
+      <Route path="/vendor/admin/theme" component={() => <AdminLayout><AdminThemeSettings /></AdminLayout>} />
+      <Route path="/vendor/admin/documents" component={() => <AdminLayout><AdminDocuments /></AdminLayout>} />
+      <Route path="/vendor/admin/dashboard" component={() => <AdminLayout><SystemStats /></AdminLayout>} />
       {/* صفحات الأدمن الفعلية */}
-      <Route path="/admin/facilities" component={() => <AdminLayout><Facilities /></AdminLayout>} />
-      <Route path="/admin/services" component={() => <AdminLayout><AdminServices /></AdminLayout>} />
-      <Route path="/admin/bookings" component={() => <AdminLayout><Bookings /></AdminLayout>} />
-      <Route path="/admin/providers" component={() => <AdminLayout><Providers /></AdminLayout>} />
-      <Route path="/admin/reviews" component={() => <AdminLayout><Reviews /></AdminLayout>} />
-      <Route path="/admin/subscriptions" component={() => <AdminLayout><AdminSubscriptions /></AdminLayout>} />
-      <Route path="/admin/withdrawals" component={() => <AdminLayout><Withdrawals /></AdminLayout>} />
-      <Route path="/admin/loyalty" component={() => <AdminLayout><AdminLoyalty /></AdminLayout>} />
-      <Route path="/admin/referrals" component={() => <AdminLayout><ReferralsAdmin /></AdminLayout>} />
-      <Route path="/admin/notifications" component={() => <AdminLayout><AdminNotifications /></AdminLayout>} />
-      <Route path="/admin/activity-log" component={() => <AdminLayout><AdminActivityLog /></AdminLayout>} />
-      <Route path="/admin/errors" component={() => <AdminLayout><ErrorHelpCenter /></AdminLayout>} />
+      <Route path="/vendor/admin/facilities" component={() => <AdminLayout><Facilities /></AdminLayout>} />
+      <Route path="/vendor/admin/services" component={() => <AdminLayout><AdminServices /></AdminLayout>} />
+      <Route path="/vendor/admin/bookings" component={() => <AdminLayout><Bookings /></AdminLayout>} />
+      <Route path="/vendor/admin/providers" component={() => <AdminLayout><Providers /></AdminLayout>} />
+      <Route path="/vendor/admin/reviews" component={() => <AdminLayout><Reviews /></AdminLayout>} />
+      <Route path="/vendor/admin/subscriptions" component={() => <AdminLayout><AdminSubscriptions /></AdminLayout>} />
+      <Route path="/vendor/admin/withdrawals" component={() => <AdminLayout><Withdrawals /></AdminLayout>} />
+      <Route path="/vendor/admin/loyalty" component={() => <AdminLayout><AdminLoyalty /></AdminLayout>} />
+      <Route path="/vendor/admin/referrals" component={() => <AdminLayout><ReferralsAdmin /></AdminLayout>} />
+      <Route path="/vendor/admin/notifications" component={() => <AdminLayout><AdminNotifications /></AdminLayout>} />
+      <Route path="/vendor/admin/activity-log" component={() => <AdminLayout><AdminActivityLog /></AdminLayout>} />
+      <Route path="/vendor/admin/errors" component={() => <AdminLayout><ErrorHelpCenter /></AdminLayout>} />
       {/* ═══ واتساب الأدمن ═══ */}
-      <Route path="/admin/whatsapp/accounts" component={() => <AdminLayout><AdminWhatsAppAccounts /></AdminLayout>} />
-      <Route path="/admin/whatsapp/templates" component={() => <AdminLayout><AdminWhatsAppTemplates /></AdminLayout>} />
-      <Route path="/admin/whatsapp/campaigns" component={() => <AdminLayout><AdminWhatsAppCampaigns /></AdminLayout>} />
-      <Route path="/admin/whatsapp/contacts" component={() => <AdminLayout><AdminWhatsAppContacts /></AdminLayout>} />
-      <Route path="/admin/whatsapp/notification-settings" component={() => <AdminLayout><AdminWhatsAppNotifications /></AdminLayout>} />
-      <Route path="/admin/whatsapp/log" component={() => <AdminLayout><AdminWhatsAppLog /></AdminLayout>} />
-      <Route path="/admin/whatsapp" component={() => <AdminLayout><AdminWhatsApp /></AdminLayout>} />
-      <Route path="/admin/diagnostics" component={withAdminGuard(() => <AdminLayout><AdminDiagnostics /></AdminLayout>)} />
-      <Route path="/admin/diagnostics/theme" component={withAdminGuard(() => <AdminLayout><ThemeDiagnostics /></AdminLayout>)} />
-      <Route path="/admin" component={() => <AdminLayout><SystemStats /></AdminLayout>} />
+      <Route path="/vendor/admin/whatsapp/accounts" component={() => <AdminLayout><AdminWhatsAppAccounts /></AdminLayout>} />
+      <Route path="/vendor/admin/whatsapp/templates" component={() => <AdminLayout><AdminWhatsAppTemplates /></AdminLayout>} />
+      <Route path="/vendor/admin/whatsapp/campaigns" component={() => <AdminLayout><AdminWhatsAppCampaigns /></AdminLayout>} />
+      <Route path="/vendor/admin/whatsapp/contacts" component={() => <AdminLayout><AdminWhatsAppContacts /></AdminLayout>} />
+      <Route path="/vendor/admin/whatsapp/notification-settings" component={() => <AdminLayout><AdminWhatsAppNotifications /></AdminLayout>} />
+      <Route path="/vendor/admin/whatsapp/log" component={() => <AdminLayout><AdminWhatsAppLog /></AdminLayout>} />
+      <Route path="/vendor/admin/whatsapp" component={() => <AdminLayout><AdminWhatsApp /></AdminLayout>} />
+      <Route path="/vendor/admin/diagnostics" component={withAdminGuard(() => <AdminLayout><AdminDiagnostics /></AdminLayout>)} />
+      <Route path="/vendor/admin/diagnostics/theme" component={withAdminGuard(() => <AdminLayout><ThemeDiagnostics /></AdminLayout>)} />
+      <Route path="/vendor/admin" component={() => <AdminLayout><SystemStats /></AdminLayout>} />
       <Route path="/subscriptions" component={Subscriptions} />
 
       <Route path="/souq/offers" component={MarketplaceOffers} />
@@ -352,16 +372,24 @@ function Router() {
       
       {/* لوحة المورد (نسق) - محمية بنظام VendorGuard */}
       <Route path="/nasaq/login" component={VendorLogin} />
+      <Route path="/vendor/login" component={VendorLogin} />
       <Route path="/nasaq/register" component={VendorRegister} />
+      <Route path="/vendor/register" component={VendorRegister} />
       <Route path="/nasaq/dashboard" component={withVendorGuard(VendorDashboardEnterprise)} />
       <Route path="/nasaq/services" component={withVendorGuard(NasaqServices)} />
       <Route path="/nasaq/bookings" component={withVendorGuard(NasaqBookings)} />
       <Route path="/nasaq/bookings/:id" component={withVendorGuard(NasaqBookingDetails)} />
+            <Route path="/vendor/bookings/:id" component={withVendorGuard(NasaqBookingDetails)} />
       <Route path="/nasaq/services/new" component={withVendorGuard(VendorAddServiceWizard)} />
+            <Route path="/vendor/services/new" component={withVendorGuard(VendorAddServiceWizard)} />
       <Route path="/nasaq/services/:id/edit" component={withVendorGuard(NasaqServiceForm)} />
+            <Route path="/vendor/services/:id/edit" component={withVendorGuard(NasaqServiceForm)} />
       <Route path="/nasaq/calendar" component={withVendorGuard(NasaqCalendar)} />
+            <Route path="/vendor/calendar" component={withVendorGuard(NasaqCalendar)} />
       <Route path="/nasaq/legal-documents" component={withVendorGuard(NasaqLegalDocuments)} />
+            <Route path="/vendor/legal-documents" component={withVendorGuard(NasaqLegalDocuments)} />
       <Route path="/nasaq/inquiries" component={withVendorGuard(NasaqInquiries)} />
+            <Route path="/vendor/inquiries" component={withVendorGuard(NasaqInquiries)} />
       {/* Removed duplicate /nasaq/dashboard */}
 
       <Route path="/vendor/customers" component={withVendorGuard(VendorCustomersEnterprise)} />
@@ -422,9 +450,12 @@ function Router() {
       <Route path="/vendor/whatsapp/notifications" component={withVendorGuard(VendorWhatsAppNotifications)} />
       <Route path="/vendor/whatsapp/campaign" component={withVendorGuard(VendorWhatsAppCampaign)} />
       <Route path="/nasaq/bulk-upload" component={withVendorGuard(BulkUpload)} />
+            <Route path="/vendor/bulk-upload" component={withVendorGuard(BulkUpload)} />
 
       {/* Auth Routes */}
+      <Route path="/nasaq/login" component={VendorLogin} />
       <Route path="/vendor/login" component={VendorLogin} />
+      <Route path="/nasaq/register" component={VendorRegister} />
       <Route path="/vendor/register" component={VendorRegister} />
       <Route path="/vendor/dashboard" component={withVendorGuard(VendorDashboardNasaq)} />
 

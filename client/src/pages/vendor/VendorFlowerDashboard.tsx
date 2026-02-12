@@ -26,7 +26,6 @@ export default function VendorFlowerDashboard() {
   const { data: facilities } = trpc.facilities.getMyFacilities.useQuery(undefined, {
     enabled: !!user && user.role === 'provider',
   });
-  // @ts-expect-error auto-fix
   const facilityId = facilities?.[0]?.id;
 
   // جلب الإحصائيات

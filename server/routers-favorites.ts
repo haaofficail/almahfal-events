@@ -1,3 +1,4 @@
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
 /**
  * ═══════════════════════════════════════════════════════════════════════════════
  * نظام المفضلة والتقويم للعملاء
@@ -15,7 +16,7 @@ import { eq, and, desc, gte, lte } from "drizzle-orm";
 export const favoritesRouter = router({
   // إضافة خدمة للمفضلة
   add: protectedProcedure
-    .input(z.object({ serviceId: z.number() }))
+    .input(z.object({ serviceId: zLocalizedNumber() }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: 'Database not available' });
@@ -43,7 +44,7 @@ export const favoritesRouter = router({
 
   // إزالة خدمة من المفضلة
   remove: protectedProcedure
-    .input(z.object({ serviceId: z.number() }))
+    .input(z.object({ serviceId: zLocalizedNumber() }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: 'Database not available' });
@@ -58,7 +59,7 @@ export const favoritesRouter = router({
 
   // تبديل حالة المفضلة
   toggle: protectedProcedure
-    .input(z.object({ serviceId: z.number() }))
+    .input(z.object({ serviceId: zLocalizedNumber() }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: 'Database not available' });
@@ -85,7 +86,7 @@ export const favoritesRouter = router({
 
   // التحقق من حالة المفضلة
   check: protectedProcedure
-    .input(z.object({ serviceId: z.number() }))
+    .input(z.object({ serviceId: zLocalizedNumber() }))
     .query(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) return { isFavorite: false };
@@ -146,10 +147,10 @@ export const calendarRouter = router({
       eventDate: z.string(), // ISO date string
       endDate: z.string().optional(),
       eventType: z.enum(['booking', 'reminder', 'personal']).default('personal'),
-      referenceId: z.number().optional(),
+      referenceId: zLocalizedNumber().optional(),
       color: z.string().optional(),
       isAllDay: z.boolean().default(false),
-      reminderBefore: z.number().optional(), // minutes
+      reminderBefore: zLocalizedNumber().optional(), // minutes
     }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
@@ -174,14 +175,14 @@ export const calendarRouter = router({
   // تحديث حدث
   updateEvent: protectedProcedure
     .input(z.object({
-      eventId: z.number(),
+      eventId: zLocalizedNumber(),
       title: z.string().min(1).optional(),
       description: z.string().optional(),
       eventDate: z.string().optional(),
       endDate: z.string().optional(),
       color: z.string().optional(),
       isAllDay: z.boolean().optional(),
-      reminderBefore: z.number().optional(),
+      reminderBefore: zLocalizedNumber().optional(),
     }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
@@ -218,7 +219,7 @@ export const calendarRouter = router({
 
   // حذف حدث
   deleteEvent: protectedProcedure
-    .input(z.object({ eventId: z.number() }))
+    .input(z.object({ eventId: zLocalizedNumber() }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: 'Database not available' });
@@ -234,8 +235,8 @@ export const calendarRouter = router({
   // جلب أحداث شهر معين
   getMonthEvents: protectedProcedure
     .input(z.object({
-      year: z.number(),
-      month: z.number(), // 1-12
+      year: zLocalizedNumber(),
+      month: zLocalizedNumber(), // 1-12
     }))
     .query(async ({ ctx, input }) => {
       const db = await getDb();
@@ -258,7 +259,7 @@ export const calendarRouter = router({
 
   // جلب الأحداث القادمة
   getUpcoming: protectedProcedure
-    .input(z.object({ limit: z.number().default(10) }))
+    .input(z.object({ limit: zLocalizedNumber().default(10) }))
     .query(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) return [];

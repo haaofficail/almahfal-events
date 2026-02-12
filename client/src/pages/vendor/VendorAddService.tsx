@@ -207,10 +207,22 @@ export default function VendorAddService() {
   const saveAdvancedSettingsMutation = trpc.serviceAdvanced.saveAllAdvancedSettings.useMutation({
     onSuccess: () => {
       toast.success("تم حفظ الإعدادات");
-      navigate("/vendor/services");
     },
-    onError: () => navigate("/vendor/services"),
+    onError: (error) => {
+      console.error("[Advanced Settings] Failed:", error);
+      toast.error(error.message || "تعذر حفظ الإعدادات المتقدمة");
+    },
   });
+
+const createOfferMutation = trpc.serviceOffers.createOffer.useMutation({
+    onSuccess: () => toast.success("تم نشر الخدمة في السوق"),
+    onError: (error) => {
+      console.error("[Offer Export] Failed:", error);
+      toast.error(error.message || "تعذر نشر الخدمة في السوق");
+    },
+  });
+
+
 
   // ─── Validation ────────────────────────────────────────────────────────
   const getFieldError = useCallback(
@@ -417,6 +429,32 @@ export default function VendorAddService() {
         }
 
         await saveAdvancedSettingsMutation.mutateAsync(advancedSettings);
+        // ─── Export to marketplace as an Offer (Souq) ─────────────────────
+        const wantsMarketplace =
+          formData.advancedSettings.visibility === "marketplace" ||
+          formData.advancedSettings.visibility === "both";
+
+        if (wantsMarketplace) {
+          const facilityId = (result as any).facilityId as number | undefined;
+          if (facilityId) {
+            await createOfferMutation.mutateAsync({
+              serviceId: result.id,
+              facilityId,
+              title: result.name,
+              description: result.description || undefined,
+              originalPrice: String(result.pricePerDay),
+              offerPrice: String(result.pricePerDay),
+              isActive: true,
+              saleType: "inside_mahfal",
+            } as any);
+          } else {
+            console.warn("[Offer Export] Missing facilityId on created service:", result);
+            toast.error("تم إنشاء الخدمة لكن تعذر نشرها في السوق (لا توجد منشأة مرتبطة)");
+          }
+        }
+
+        navigate("/vendor/services");
+
       } else {
         navigate("/vendor/services");
       }

@@ -1,3 +1,4 @@
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
 /**
  * نظام إدارة الموردين المتقدم للأدمن
  * Advanced Vendor Management System for Admin
@@ -5,7 +6,8 @@
 
 import { z } from "zod";
 import { TRPCError } from "@trpc/server";
-import { protectedProcedure, router } from "./_core/trpc";
+import { router } from "./_core/trpc";
+import { adminProcedure } from "./_core/procedures";
 import { getDb } from "./db";
 import { 
   users, 
@@ -18,14 +20,6 @@ import {
   reviews
 } from "../drizzle/schema";
 import { eq, and, or, like, desc, asc, sql, count, sum, avg, gte, lte, isNull, isNotNull, inArray } from "drizzle-orm";
-
-// Admin procedure - يتحقق من أن المستخدم مسؤول
-const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
-  if (ctx.user.role !== 'admin') {
-    throw new TRPCError({ code: 'FORBIDDEN', message: 'يجب أن تكون مسؤولاً للوصول إلى هذه الميزة' });
-  }
-  return next({ ctx });
-});
 
 // دالة تسجيل نشاط الأدمن
 async function logAdminActivity(
@@ -58,19 +52,19 @@ export const adminVendorsRouter = router({
    */
   list: adminProcedure
     .input(z.object({
-      page: z.number().default(1),
-      limit: z.number().default(20),
+      page: zLocalizedNumber().default(1),
+      limit: zLocalizedNumber().default(20),
       search: z.string().optional(),
       status: z.enum(['all', 'active', 'inactive', 'suspended', 'pending']).default('all'),
       city: z.string().optional(),
       hasSubscription: z.boolean().optional(),
-      subscriptionPlanId: z.number().optional(),
-      minRating: z.number().optional(),
-      maxRating: z.number().optional(),
-      minBookings: z.number().optional(),
-      maxBookings: z.number().optional(),
-      minRevenue: z.number().optional(),
-      maxRevenue: z.number().optional(),
+      subscriptionPlanId: zLocalizedNumber().optional(),
+      minRating: zLocalizedNumber().optional(),
+      maxRating: zLocalizedNumber().optional(),
+      minBookings: zLocalizedNumber().optional(),
+      maxBookings: zLocalizedNumber().optional(),
+      minRevenue: zLocalizedNumber().optional(),
+      maxRevenue: zLocalizedNumber().optional(),
       isVerified: z.boolean().optional(),
       isFeatured: z.boolean().optional(),
       sortBy: z.enum(['newest', 'oldest', 'name', 'rating', 'bookings', 'revenue']).default('newest'),
@@ -252,7 +246,7 @@ export const adminVendorsRouter = router({
    * تفاصيل مورد محدد
    */
   getById: adminProcedure
-    .input(z.object({ id: z.number() }))
+    .input(z.object({ id: zLocalizedNumber() }))
     .query(async ({ input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: 'Database not available' });
@@ -371,7 +365,7 @@ export const adminVendorsRouter = router({
    */
   toggleStatus: adminProcedure
     .input(z.object({
-      id: z.number(),
+      id: zLocalizedNumber(),
       isActive: z.boolean(),
       reason: z.string().optional(),
     }))
@@ -413,7 +407,7 @@ export const adminVendorsRouter = router({
    */
   verify: adminProcedure
     .input(z.object({
-      id: z.number(),
+      id: zLocalizedNumber(),
       isVerified: z.boolean(),
       notes: z.string().optional(),
     }))
@@ -455,7 +449,7 @@ export const adminVendorsRouter = router({
    */
   suspend: adminProcedure
     .input(z.object({
-      id: z.number(),
+      id: zLocalizedNumber(),
       reason: z.string(),
       warningType: z.enum([
         'policy_violation',
@@ -474,8 +468,8 @@ export const adminVendorsRouter = router({
         'fine',
         'permanent_ban'
       ]).default('temporary_suspension'),
-      suspensionDays: z.number().optional(),
-      fineAmount: z.number().optional(),
+      suspensionDays: zLocalizedNumber().optional(),
+      fineAmount: zLocalizedNumber().optional(),
     }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
@@ -539,8 +533,8 @@ export const adminVendorsRouter = router({
    */
   updateCommission: adminProcedure
     .input(z.object({
-      id: z.number(),
-      commissionRate: z.number().min(0).max(100),
+      id: zLocalizedNumber(),
+      commissionRate: zLocalizedNumber().min(0).max(100),
     }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
@@ -663,7 +657,7 @@ export const adminVendorsRouter = router({
    * تحذيرات المورد
    */
   getWarnings: adminProcedure
-    .input(z.object({ vendorId: z.number() }))
+    .input(z.object({ vendorId: zLocalizedNumber() }))
     .query(async ({ input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: 'Database not available' });
@@ -683,7 +677,7 @@ export const adminVendorsRouter = router({
    * الاعتراف بالتحذير
    */
   acknowledgeWarning: adminProcedure
-    .input(z.object({ warningId: z.number() }))
+    .input(z.object({ warningId: zLocalizedNumber() }))
     .mutation(async ({ input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: 'Database not available' });
@@ -702,8 +696,8 @@ export const adminVendorsRouter = router({
    */
   getPendingApprovals: adminProcedure
     .input(z.object({
-      page: z.number().default(1),
-      limit: z.number().default(20),
+      page: zLocalizedNumber().default(1),
+      limit: zLocalizedNumber().default(20),
       requestType: z.enum(['all', 'new_registration', 'reactivation', 'upgrade', 'verification']).default('all'),
       priority: z.enum(['all', 'low', 'normal', 'high', 'urgent']).default('all'),
     }).optional())
@@ -760,7 +754,7 @@ export const adminVendorsRouter = router({
    */
   processApproval: adminProcedure
     .input(z.object({
-      requestId: z.number(),
+      requestId: zLocalizedNumber(),
       status: z.enum(['approved', 'rejected', 'needs_info']),
       reviewNotes: z.string().optional(),
       rejectionReason: z.string().optional(),
@@ -908,7 +902,7 @@ export const adminVendorsRouter = router({
    */
   approveLegalDocuments: adminProcedure
     .input(z.object({
-      facilityId: z.number(),
+      facilityId: zLocalizedNumber(),
     }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
@@ -941,7 +935,7 @@ export const adminVendorsRouter = router({
    */
   rejectLegalDocuments: adminProcedure
     .input(z.object({
-      facilityId: z.number(),
+      facilityId: zLocalizedNumber(),
       reason: z.string().optional(),
     }))
     .mutation(async ({ ctx, input }) => {

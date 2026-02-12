@@ -1,3 +1,4 @@
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
 /**
  * نظام إدارة الاشتراكات المتقدم للأدمن
  * Advanced Subscription Management System for Admin
@@ -5,7 +6,8 @@
 
 import { z } from "zod";
 import { TRPCError } from "@trpc/server";
-import { protectedProcedure, router } from "./_core/trpc";
+import { router } from "./_core/trpc";
+import { adminProcedure } from "./_core/procedures";
 import { getDb } from "./db";
 import { 
   users, 
@@ -13,14 +15,6 @@ import {
   userSubscriptions,
 } from "../drizzle/schema";
 import { eq, and, or, like, desc, asc, sql, count, sum, avg, gte, lte, isNull, isNotNull, inArray, between } from "drizzle-orm";
-
-// Admin procedure
-const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
-  if (ctx.user.role !== 'admin') {
-    throw new TRPCError({ code: 'FORBIDDEN', message: 'يجب أن تكون مسؤولاً للوصول إلى هذه الميزة' });
-  }
-  return next({ ctx });
-});
 
 // دالة تسجيل نشاط الأدمن
 async function logAdminActivity(
@@ -119,8 +113,8 @@ export const adminSubscriptionsRouter = router({
       limits: z.any().optional(),
       isPopular: z.boolean().default(false),
       isActive: z.boolean().default(true),
-      displayOrder: z.number().default(0),
-      trialDays: z.number().default(0),
+      displayOrder: zLocalizedNumber().default(0),
+      trialDays: zLocalizedNumber().default(0),
     }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
@@ -164,7 +158,7 @@ export const adminSubscriptionsRouter = router({
    */
   updatePlan: adminProcedure
     .input(z.object({
-      id: z.number(),
+      id: zLocalizedNumber(),
       name: z.string().optional(),
       nameAr: z.string().optional(),
       description: z.string().optional(),
@@ -175,8 +169,8 @@ export const adminSubscriptionsRouter = router({
       limits: z.any().optional(),
       isPopular: z.boolean().optional(),
       isActive: z.boolean().optional(),
-      displayOrder: z.number().optional(),
-      trialDays: z.number().optional(),
+      displayOrder: zLocalizedNumber().optional(),
+      trialDays: zLocalizedNumber().optional(),
     }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
@@ -216,7 +210,7 @@ export const adminSubscriptionsRouter = router({
    * حذف خطة اشتراك (تعطيل فقط)
    */
   deletePlan: adminProcedure
-    .input(z.object({ id: z.number() }))
+    .input(z.object({ id: zLocalizedNumber() }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: 'Database not available' });
@@ -270,10 +264,10 @@ export const adminSubscriptionsRouter = router({
    */
   listSubscriptions: adminProcedure
     .input(z.object({
-      page: z.number().default(1),
-      limit: z.number().default(20),
+      page: zLocalizedNumber().default(1),
+      limit: zLocalizedNumber().default(20),
       status: z.enum(['all', 'active', 'cancelled', 'expired', 'pending', 'trial']).default('all'),
-      planId: z.number().optional(),
+      planId: zLocalizedNumber().optional(),
       search: z.string().optional(),
       billingCycle: z.enum(['all', 'monthly', 'yearly']).default('all'),
       sortBy: z.enum(['newest', 'oldest', 'expiring_soon']).default('newest'),
@@ -372,7 +366,7 @@ export const adminSubscriptionsRouter = router({
    * تفاصيل اشتراك
    */
   getSubscriptionById: adminProcedure
-    .input(z.object({ id: z.number() }))
+    .input(z.object({ id: zLocalizedNumber() }))
     .query(async ({ input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: 'Database not available' });
@@ -404,10 +398,10 @@ export const adminSubscriptionsRouter = router({
    */
   activateSubscription: adminProcedure
     .input(z.object({
-      userId: z.number(),
-      planId: z.number(),
+      userId: zLocalizedNumber(),
+      planId: zLocalizedNumber(),
       billingCycle: z.enum(['monthly', 'yearly']).default('monthly'),
-      durationMonths: z.number().default(1),
+      durationMonths: zLocalizedNumber().default(1),
       notes: z.string().optional(),
     }))
     .mutation(async ({ ctx, input }) => {
@@ -488,7 +482,7 @@ export const adminSubscriptionsRouter = router({
    */
   cancelSubscription: adminProcedure
     .input(z.object({
-      id: z.number(),
+      id: zLocalizedNumber(),
       reason: z.string(),
       immediate: z.boolean().default(false),
     }))
@@ -545,8 +539,8 @@ export const adminSubscriptionsRouter = router({
    */
   extendSubscription: adminProcedure
     .input(z.object({
-      id: z.number(),
-      days: z.number(),
+      id: zLocalizedNumber(),
+      days: zLocalizedNumber(),
       reason: z.string().optional(),
     }))
     .mutation(async ({ ctx, input }) => {
@@ -597,8 +591,8 @@ export const adminSubscriptionsRouter = router({
    */
   changePlan: adminProcedure
     .input(z.object({
-      subscriptionId: z.number(),
-      newPlanId: z.number(),
+      subscriptionId: zLocalizedNumber(),
+      newPlanId: zLocalizedNumber(),
       reason: z.string().optional(),
     }))
     .mutation(async ({ ctx, input }) => {
@@ -715,8 +709,8 @@ export const adminSubscriptionsRouter = router({
    */
   getExpiringSoon: adminProcedure
     .input(z.object({
-      days: z.number().default(7),
-      limit: z.number().default(50),
+      days: zLocalizedNumber().default(7),
+      limit: zLocalizedNumber().default(50),
     }).optional())
     .query(async ({ input }) => {
       const db = await getDb();

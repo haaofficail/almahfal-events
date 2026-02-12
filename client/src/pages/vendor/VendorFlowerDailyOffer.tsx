@@ -22,7 +22,6 @@ export default function VendorFlowerDailyOffer() {
   const { data: facilities } = trpc.facilities.getMyFacilities.useQuery(undefined, {
     enabled: !!user && user.role === 'provider',
   });
-  // @ts-expect-error auto-fix
   const facilityId = facilities?.[0]?.id;
 
   const { data: rules, refetch: refetchRules } = trpc.flowers.rules.get.useQuery(
@@ -74,19 +73,16 @@ export default function VendorFlowerDailyOffer() {
   }, [inventory]);
 
   const handleAddToDailyOffer = (id: number) => {
-    // @ts-expect-error auto-fix
     updateInventoryMutation.mutate({ id, isInDailyOffer: true });
     toast.success("تمت إضافته لعرض اليوم");
   };
 
   const handleRemoveFromDailyOffer = (id: number) => {
-    // @ts-expect-error auto-fix
     updateInventoryMutation.mutate({ id, isInDailyOffer: false });
     toast.success("تمت إزالته من عرض اليوم");
   };
 
   const handleDeactivate = (id: number) => {
-    // @ts-expect-error auto-fix
     updateInventoryMutation.mutate({ id, isActive: false });
     toast.success("تم إيقاف العرض");
   };
@@ -245,9 +241,7 @@ export default function VendorFlowerDailyOffer() {
               <p className="text-xs nasaq-text-sec">المصدر (كيني/هولندي) — افتراضياً مخفي</p>
             </div>
             <Switch
-              // @ts-expect-error auto-fix
               checked={!!rules?.showFlowerDetailsToCustomer}
-              // @ts-expect-error auto-fix
               onCheckedChange={(v) => updateRulesMutation.mutate({ facilityId: facilityId!, showFlowerDetailsToCustomer: v })}
             />
           </div>

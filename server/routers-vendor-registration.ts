@@ -5,6 +5,7 @@ import { vendorRegistrations, users, facilities } from "../drizzle/schema";
 import { eq, desc, and, or, sql } from "drizzle-orm";
 import { TRPCError } from "@trpc/server";
 import { notifyOwner } from "./_core/notification";
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
 
 // Schema للتحقق من بيانات التسجيل
 const registrationSchema = z.object({
@@ -170,8 +171,8 @@ export const vendorRegistrationRouter = router({
   list: protectedProcedure
     .input(z.object({
       status: z.enum(["all", "pending", "approved", "rejected", "converted"]).default("all"),
-      page: z.number().min(1).default(1),
-      limit: z.number().min(1).max(100).default(20),
+      page: zLocalizedNumber().min(1).default(1),
+      limit: zLocalizedNumber().min(1).max(100).default(20),
     }))
     .query(async ({ input, ctx }) => {
       // التحقق من صلاحيات الأدمن
@@ -232,7 +233,7 @@ export const vendorRegistrationRouter = router({
 
   // الحصول على تفاصيل طلب (للأدمن فقط)
   getById: protectedProcedure
-    .input(z.object({ id: z.number() }))
+    .input(z.object({ id: zLocalizedNumber() }))
     .query(async ({ input, ctx }) => {
       if (ctx.user.role !== "admin") {
         throw new TRPCError({
@@ -273,7 +274,7 @@ export const vendorRegistrationRouter = router({
   // الموافقة على طلب (للأدمن فقط)
   approve: protectedProcedure
     .input(z.object({
-      id: z.number(),
+      id: zLocalizedNumber(),
       adminNotes: z.string().optional(),
     }))
     .mutation(async ({ input, ctx }) => {
@@ -366,7 +367,7 @@ export const vendorRegistrationRouter = router({
   // رفض طلب (للأدمن فقط)
   reject: protectedProcedure
     .input(z.object({
-      id: z.number(),
+      id: zLocalizedNumber(),
       rejectionReason: z.string().min(10, "يرجى كتابة سبب الرفض (10 أحرف على الأقل)"),
     }))
     .mutation(async ({ input, ctx }) => {

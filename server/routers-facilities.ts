@@ -1,11 +1,9 @@
 import { z } from "zod";
-import { router, protectedProcedure, publicProcedure } from "./_core/trpc";
+import { router, publicProcedure, protectedProcedure } from "./_core/trpc";
+import { vendorOrgProcedure } from "./_core/procedures";
 import { getDb } from "./db";
-import { 
-  facilities, facilityRoles, permissions, rolePermissions, 
-  facilityEmployees, facilityServices, services, facilityAvailability,
-  categories, serviceImages, reviews, users
-} from "../drizzle/schema";
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
+import { facilities, facilityRoles, permissions, rolePermissions, facilityEmployees, facilityServices, services, facilityAvailability, categories, serviceImages, reviews, users } from "../drizzle/schema";
 import { eq, and, desc, like, or, sql, inArray, isNotNull } from "drizzle-orm";
 import { getAllPermissions, PERMISSION_CATEGORIES } from "./permissions";
 
@@ -15,13 +13,13 @@ export const facilitiesRouter = router({
   // ============================================
   
   // إنشاء منشأة جديدة (محدث - شامل)
-  create: protectedProcedure
+  create: vendorOrgProcedure
     .input(z.object({
       name: z.string().min(2),
       nameEn: z.string().optional(),
       description: z.string().optional(),
       shortDescription: z.string().optional(),
-      categoryId: z.number().optional(),
+      categoryId: zLocalizedNumber().optional(),
       phone: z.string().optional(),
       whatsapp: z.string().optional(),
       email: z.string().email().optional(),
@@ -52,6 +50,7 @@ export const facilitiesRouter = router({
       }
       
       const [result] = await db.insert(facilities).values({
+        orgId: ctx.orgId,
         ownerId: ctx.user.id,
         name: input.name,
         nameEn: input.nameEn,
@@ -98,7 +97,7 @@ export const facilitiesRouter = router({
       
       const ownedFacilities = await db.select()
         .from(facilities)
-        .where(eq(facilities.ownerId, ctx.user.id))
+        .where(eq(facilities.orgId, ctx.orgId))
         .orderBy(desc(facilities.createdAt));
       
       const employeeFacilities = await db.select({
@@ -124,7 +123,7 @@ export const facilitiesRouter = router({
   
   // الحصول على تفاصيل منشأة
   getById: protectedProcedure
-    .input(z.object({ facilityId: z.number() }))
+    .input(z.object({ facilityId: zLocalizedNumber() }))
     .query(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new Error("Database connection failed");
@@ -159,7 +158,7 @@ export const facilitiesRouter = router({
   // تحديث منشأة
   update: protectedProcedure
     .input(z.object({
-      facilityId: z.number(),
+      facilityId: zLocalizedNumber(),
       name: z.string().min(2).optional(),
       nameEn: z.string().optional(),
       description: z.string().optional(),
@@ -210,7 +209,7 @@ export const facilitiesRouter = router({
   
   createRole: protectedProcedure
     .input(z.object({
-      facilityId: z.number(),
+      facilityId: zLocalizedNumber(),
       name: z.string().min(2),
       description: z.string().optional(),
       permissionCodes: z.array(z.string()),
@@ -255,7 +254,7 @@ export const facilitiesRouter = router({
     }),
   
   getRoles: protectedProcedure
-    .input(z.object({ facilityId: z.number() }))
+    .input(z.object({ facilityId: zLocalizedNumber() }))
     .query(async ({ input }) => {
       const db = await getDb();
       if (!db) throw new Error("Database connection failed");
@@ -286,7 +285,7 @@ export const facilitiesRouter = router({
   
   updateRole: protectedProcedure
     .input(z.object({
-      roleId: z.number(),
+      roleId: zLocalizedNumber(),
       name: z.string().min(2).optional(),
       description: z.string().optional(),
       permissionCodes: z.array(z.string()).optional(),
@@ -346,7 +345,7 @@ export const facilitiesRouter = router({
     }),
   
   deleteRole: protectedProcedure
-    .input(z.object({ roleId: z.number() }))
+    .input(z.object({ roleId: zLocalizedNumber() }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new Error("Database connection failed");
@@ -382,9 +381,9 @@ export const facilitiesRouter = router({
   
   addEmployee: protectedProcedure
     .input(z.object({
-      facilityId: z.number(),
-      userId: z.number(),
-      roleId: z.number().optional(),
+      facilityId: zLocalizedNumber(),
+      userId: zLocalizedNumber(),
+      roleId: zLocalizedNumber().optional(),
       jobTitle: z.string().optional(),
     }))
     .mutation(async ({ ctx, input }) => {
@@ -421,7 +420,7 @@ export const facilitiesRouter = router({
     }),
   
   getEmployees: protectedProcedure
-    .input(z.object({ facilityId: z.number() }))
+    .input(z.object({ facilityId: zLocalizedNumber() }))
     .query(async ({ input }) => {
       const db = await getDb();
       if (!db) throw new Error("Database connection failed");
@@ -443,8 +442,8 @@ export const facilitiesRouter = router({
   
   updateEmployee: protectedProcedure
     .input(z.object({
-      employeeId: z.number(),
-      roleId: z.number().optional(),
+      employeeId: zLocalizedNumber(),
+      roleId: zLocalizedNumber().optional(),
       jobTitle: z.string().optional(),
       isActive: z.boolean().optional(),
     }))
@@ -481,7 +480,7 @@ export const facilitiesRouter = router({
     }),
   
   removeEmployee: protectedProcedure
-    .input(z.object({ employeeId: z.number() }))
+    .input(z.object({ employeeId: zLocalizedNumber() }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new Error("Database connection failed");
@@ -513,7 +512,7 @@ export const facilitiesRouter = router({
   // ============================================
   
   getServices: protectedProcedure
-    .input(z.object({ facilityId: z.number() }))
+    .input(z.object({ facilityId: zLocalizedNumber() }))
     .query(async ({ input }) => {
       const db = await getDb();
       if (!db) throw new Error("Database connection failed");
@@ -534,8 +533,8 @@ export const facilitiesRouter = router({
   
   addService: protectedProcedure
     .input(z.object({
-      facilityId: z.number(),
-      serviceId: z.number(),
+      facilityId: zLocalizedNumber(),
+      serviceId: zLocalizedNumber(),
       customPrice: z.string().optional(),
     }))
     .mutation(async ({ ctx, input }) => {
@@ -578,7 +577,7 @@ export const facilitiesRouter = router({
     }),
   
   removeService: protectedProcedure
-    .input(z.object({ facilityServiceId: z.number() }))
+    .input(z.object({ facilityServiceId: zLocalizedNumber() }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new Error("Database connection failed");
@@ -607,7 +606,7 @@ export const facilitiesRouter = router({
   
   updateServiceStatus: protectedProcedure
     .input(z.object({
-      facilityServiceId: z.number(),
+      facilityServiceId: zLocalizedNumber(),
       isActive: z.boolean(),
     }))
     .mutation(async ({ ctx, input }) => {
@@ -642,7 +641,7 @@ export const facilitiesRouter = router({
   // ============================================
   
   getAvailability: protectedProcedure
-    .input(z.object({ facilityId: z.number() }))
+    .input(z.object({ facilityId: zLocalizedNumber() }))
     .query(async ({ input }) => {
       const db = await getDb();
       if (!db) throw new Error("Database connection failed");
@@ -656,14 +655,14 @@ export const facilitiesRouter = router({
   
   setAvailability: protectedProcedure
     .input(z.object({
-      facilityId: z.number(),
-      dayOfWeek: z.number().min(0).max(6).optional(),
+      facilityId: zLocalizedNumber(),
+      dayOfWeek: zLocalizedNumber().min(0).max(6).optional(),
       specificDate: z.date().optional(),
       startTime: z.string(),
       endTime: z.string(),
       isAvailable: z.boolean().default(true),
-      maxBookings: z.number().default(1),
-      serviceId: z.number().optional(),
+      maxBookings: zLocalizedNumber().default(1),
+      serviceId: zLocalizedNumber().optional(),
       notes: z.string().optional(),
     }))
     .mutation(async ({ ctx, input }) => {
@@ -694,7 +693,7 @@ export const facilitiesRouter = router({
     }),
   
   deleteAvailability: protectedProcedure
-    .input(z.object({ availabilityId: z.number() }))
+    .input(z.object({ availabilityId: zLocalizedNumber() }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new Error("Database connection failed");
@@ -728,13 +727,13 @@ export const facilitiesRouter = router({
   // عرض جميع المنشآت النشطة (عام)
   getAll: publicProcedure
     .input(z.object({
-      categoryId: z.number().optional(),
+      categoryId: zLocalizedNumber().optional(),
       city: z.string().optional(),
       search: z.string().optional(),
       featured: z.boolean().optional(),
       verified: z.boolean().optional(),
-      limit: z.number().default(20),
-      offset: z.number().default(0),
+      limit: zLocalizedNumber().default(20),
+      offset: zLocalizedNumber().default(0),
     }))
     .query(async ({ input }) => {
       const db = await getDb();
@@ -811,7 +810,7 @@ export const facilitiesRouter = router({
   // عرض تفاصيل منشأة معينة (عام)
   getPublicProfile: publicProcedure
     .input(z.object({
-      facilityId: z.number().optional(),
+      facilityId: zLocalizedNumber().optional(),
       slug: z.string().optional(),
     }))
     .query(async ({ input }) => {
@@ -932,7 +931,7 @@ export const facilitiesRouter = router({
   
   // جلب المنشآت المميزة
   getFeatured: publicProcedure
-    .input(z.object({ limit: z.number().default(6) }).optional())
+    .input(z.object({ limit: zLocalizedNumber().default(6) }).optional())
     .query(async ({ input }) => {
       const db = await getDb();
       if (!db) throw new Error("Database connection failed");

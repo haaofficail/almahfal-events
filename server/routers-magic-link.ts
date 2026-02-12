@@ -1,3 +1,4 @@
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
 /**
  * Magic Link Router
  * APIs لنظام تسجيل الدخول عبر Magic Link مع Resend
@@ -500,7 +501,7 @@ export const magicLinkRouter = router({
   getRecentAttempts: protectedProcedure
     .input(
       z.object({
-        limit: z.number().min(1).max(500).default(100),
+        limit: zLocalizedNumber().min(1).max(500).default(100),
       }).optional()
     )
     .query(async ({ input, ctx }) => {

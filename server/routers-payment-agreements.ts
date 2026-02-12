@@ -1,3 +1,4 @@
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
 /**
  * ═══════════════════════════════════════════════════════════════════════════════
  * Payment Agreements Router - نظام الدفع المرن خارج المنصة
@@ -29,20 +30,20 @@ export const paymentAgreementsRouter = router({
   createAgreement: protectedProcedure
     .input(
       z.object({
-        bookingId: z.number(),
-        facilityId: z.number(),
+        bookingId: zLocalizedNumber(),
+        facilityId: zLocalizedNumber(),
         totalAmount: z.string(), // decimal as string
         paymentMethod: z.enum(["cash", "bank_transfer", "installments", "check", "deferred", "mixed"]),
         
         // للأقساط
-        installmentsCount: z.number().optional(),
+        installmentsCount: zLocalizedNumber().optional(),
         installmentAmount: z.string().optional(),
         installmentFrequency: z.enum(["weekly", "monthly", "custom"]).optional(),
         
         // الشروط
         terms: z.string().optional(),
         notes: z.string().optional(),
-        dueDate: z.number().optional(), // Unix timestamp
+        dueDate: zLocalizedNumber().optional(), // Unix timestamp
       })
     )
     .mutation(async ({ ctx, input }) => {
@@ -124,8 +125,8 @@ export const paymentAgreementsRouter = router({
     .input(
       z.object({
         status: z.enum(["pending", "partial", "completed", "disputed", "cancelled"]).optional(),
-        limit: z.number().default(20),
-        offset: z.number().default(0),
+        limit: zLocalizedNumber().default(20),
+        offset: zLocalizedNumber().default(0),
       })
     )
     .query(async ({ ctx, input }) => {
@@ -144,10 +145,10 @@ export const paymentAgreementsRouter = router({
   getVendorAgreements: protectedProcedure
     .input(
       z.object({
-        facilityId: z.number().optional(),
+        facilityId: zLocalizedNumber().optional(),
         status: z.enum(["pending", "partial", "completed", "disputed", "cancelled"]).optional(),
-        limit: z.number().default(20),
-        offset: z.number().default(0),
+        limit: zLocalizedNumber().default(20),
+        offset: zLocalizedNumber().default(0),
       })
     )
     .query(async ({ ctx, input }) => {
@@ -165,7 +166,7 @@ export const paymentAgreementsRouter = router({
    * جلب تفاصيل اتفاقية دفع مع Timeline
    */
   getAgreementDetails: protectedProcedure
-    .input(z.object({ agreementId: z.number() }))
+    .input(z.object({ agreementId: zLocalizedNumber() }))
     .query(async ({ ctx, input }) => {
       const agreement = await db.getPaymentAgreementById(input.agreementId);
       if (!agreement) {
@@ -195,14 +196,14 @@ export const paymentAgreementsRouter = router({
   uploadProof: protectedProcedure
     .input(
       z.object({
-        agreementId: z.number(),
-        installmentId: z.number().optional(),
+        agreementId: zLocalizedNumber(),
+        installmentId: zLocalizedNumber().optional(),
         type: z.enum(["receipt", "transfer_proof", "check_image", "invoice", "other"]),
         fileData: z.string(), // base64
         fileName: z.string(),
         mimeType: z.string(),
         amount: z.string().optional(),
-        paymentDate: z.number().optional(), // Unix timestamp
+        paymentDate: zLocalizedNumber().optional(), // Unix timestamp
         notes: z.string().optional(),
       })
     )
@@ -269,7 +270,7 @@ export const paymentAgreementsRouter = router({
   confirmPayment: protectedProcedure
     .input(
       z.object({
-        proofId: z.number(),
+        proofId: zLocalizedNumber(),
         verified: z.boolean(), // true = موثق، false = مرفوض
         rejectionReason: z.string().optional(),
         vendorNotes: z.string().optional(),
@@ -354,9 +355,9 @@ export const paymentAgreementsRouter = router({
   addInstallment: protectedProcedure
     .input(
       z.object({
-        agreementId: z.number(),
+        agreementId: zLocalizedNumber(),
         amount: z.string(),
-        dueDate: z.number(), // Unix timestamp
+        dueDate: zLocalizedNumber(), // Unix timestamp
         notes: z.string().optional(),
       })
     )
@@ -394,7 +395,7 @@ export const paymentAgreementsRouter = router({
   verifyProof: protectedProcedure
     .input(
       z.object({
-        proofId: z.number(),
+        proofId: zLocalizedNumber(),
       })
     )
     .mutation(async ({ ctx, input }) => {
@@ -449,7 +450,7 @@ export const paymentAgreementsRouter = router({
   rejectProof: protectedProcedure
     .input(
       z.object({
-        proofId: z.number(),
+        proofId: zLocalizedNumber(),
         reason: z.string(),
       })
     )
@@ -515,7 +516,7 @@ export const paymentAgreementsRouter = router({
   generateContract: protectedProcedure
     .input(
       z.object({
-        agreementId: z.number(),
+        agreementId: zLocalizedNumber(),
       })
     )
     .mutation(async ({ ctx, input }) => {

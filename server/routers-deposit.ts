@@ -1,12 +1,8 @@
 import { z } from "zod";
 import { router, publicProcedure, protectedProcedure } from "./_core/trpc";
 import { getDb } from "./db";
-import { 
-  vendorDepositSettings, 
-  paymentInstallments, 
-  paymentReminders,
-  bookings 
-} from "../drizzle/schema";
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
+import { vendorDepositSettings, paymentInstallments, paymentReminders, bookings } from "../drizzle/schema";
 import { eq, and, desc, lte } from "drizzle-orm";
 
 // ============================================
@@ -31,20 +27,20 @@ export const depositSettingsRouter = router({
   update: protectedProcedure
     .input(z.object({
       isEnabled: z.boolean().optional(),
-      depositPercentage: z.number().min(10).max(100).optional(),
+      depositPercentage: zLocalizedNumber().min(10).max(100).optional(),
       allowCustomPercentage: z.boolean().optional(),
-      minPercentage: z.number().min(5).max(100).optional(),
-      maxPercentage: z.number().min(5).max(100).optional(),
+      minPercentage: zLocalizedNumber().min(5).max(100).optional(),
+      maxPercentage: zLocalizedNumber().min(5).max(100).optional(),
       remainingDueType: z.enum(["before_event", "on_arrival", "after_event", "custom"]).optional(),
-      remainingDueDays: z.number().min(0).max(30).optional(),
+      remainingDueDays: zLocalizedNumber().min(0).max(30).optional(),
       allowOnlinePayment: z.boolean().optional(),
       allowCashPayment: z.boolean().optional(),
       allowBankTransfer: z.boolean().optional(),
       refundPolicy: z.enum(["full_refund", "partial_refund", "no_refund"]).optional(),
-      refundPercentage: z.number().min(0).max(100).optional(),
-      refundDeadlineDays: z.number().min(0).max(30).optional(),
+      refundPercentage: zLocalizedNumber().min(0).max(100).optional(),
+      refundDeadlineDays: zLocalizedNumber().min(0).max(30).optional(),
       sendReminderBeforeDue: z.boolean().optional(),
-      reminderDaysBefore: z.number().min(1).max(7).optional(),
+      reminderDaysBefore: zLocalizedNumber().min(1).max(7).optional(),
       depositTerms: z.string().optional(),
     }))
     .mutation(async ({ ctx, input }) => {
@@ -86,7 +82,7 @@ export const installmentsRouter = router({
   // الحصول على دفعات حجز معين
   getByBooking: protectedProcedure
     .input(z.object({
-      bookingId: z.number(),
+      bookingId: zLocalizedNumber(),
     }))
     .query(async ({ input }) => {
       const db = await getDb();
@@ -104,10 +100,10 @@ export const installmentsRouter = router({
   // إنشاء دفعة جديدة (للحجوزات الخارجية)
   create: protectedProcedure
     .input(z.object({
-      bookingId: z.number().optional(),
-      externalBookingId: z.number().optional(),
+      bookingId: zLocalizedNumber().optional(),
+      externalBookingId: zLocalizedNumber().optional(),
       installmentType: z.enum(["deposit", "remaining", "partial", "full"]),
-      amount: z.number().positive(),
+      amount: zLocalizedNumber().positive(),
       dueDate: z.string().optional(),
       notes: z.string().optional(),
     }))
@@ -133,7 +129,7 @@ export const installmentsRouter = router({
   // تأكيد استلام دفعة (نقدي/تحويل)
   confirmPayment: protectedProcedure
     .input(z.object({
-      installmentId: z.number(),
+      installmentId: zLocalizedNumber(),
       paymentMethod: z.enum(["cash", "bank_transfer", "other"]),
       paymentReference: z.string().optional(),
       receiptUrl: z.string().optional(),
@@ -173,8 +169,8 @@ export const installmentsRouter = router({
   // استرداد دفعة
   refund: protectedProcedure
     .input(z.object({
-      installmentId: z.number(),
-      refundAmount: z.number().positive(),
+      installmentId: zLocalizedNumber(),
+      refundAmount: zLocalizedNumber().positive(),
       refundReason: z.string(),
     }))
     .mutation(async ({ input }) => {
@@ -198,8 +194,8 @@ export const installmentsRouter = router({
   // الحصول على الدفعات المعلقة للمورد
   getPendingForVendor: protectedProcedure
     .input(z.object({
-      limit: z.number().min(1).max(100).default(20),
-      offset: z.number().min(0).default(0),
+      limit: zLocalizedNumber().min(1).max(100).default(20),
+      offset: zLocalizedNumber().min(0).default(0),
     }))
     .query(async ({ input }) => {
       const db = await getDb();
@@ -245,9 +241,9 @@ export const depositCalculatorRouter = router({
   // حساب مبلغ العربون
   calculate: publicProcedure
     .input(z.object({
-      vendorId: z.number(),
-      totalAmount: z.number().positive(),
-      customPercentage: z.number().min(10).max(100).optional(),
+      vendorId: zLocalizedNumber(),
+      totalAmount: zLocalizedNumber().positive(),
+      customPercentage: zLocalizedNumber().min(10).max(100).optional(),
     }))
     .query(async ({ input }) => {
       const db = await getDb();
@@ -308,8 +304,8 @@ export const depositCalculatorRouter = router({
   // الحصول على خيارات الدفع المتاحة
   getPaymentOptions: publicProcedure
     .input(z.object({
-      vendorId: z.number(),
-      totalAmount: z.number().positive(),
+      vendorId: zLocalizedNumber(),
+      totalAmount: zLocalizedNumber().positive(),
     }))
     .query(async ({ input }) => {
       const db = await getDb();

@@ -4,6 +4,7 @@ import { getDb } from "./db";
 import { subscriptionPlans, userSubscriptions, subscriptionPayments, marketplaceSubscriptions, users } from "../drizzle/schema";
 import { eq, and, desc, gte, lte, or } from "drizzle-orm";
 import { TRPCError } from "@trpc/server";
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
 
 export const subscriptionsRouter = router({
   // الحصول على جميع خطط الاشتراك
@@ -78,7 +79,7 @@ export const subscriptionsRouter = router({
   // إنشاء اشتراك جديد (بعد الدفع)
   createSubscription: protectedProcedure
     .input(z.object({
-      planId: z.number(),
+      planId: zLocalizedNumber(),
       billingCycle: z.enum(["monthly", "yearly"]).default("monthly"),
       autoRenew: z.boolean().default(false),
       paymentId: z.string().optional(), // معرف عملية الدفع من بوابة الدفع
@@ -156,7 +157,7 @@ export const subscriptionsRouter = router({
   // تفعيل الاشتراك بعد تأكيد الدفع (Webhook)
   activateSubscription: publicProcedure
     .input(z.object({
-      paymentId: z.number(),
+      paymentId: zLocalizedNumber(),
       transactionId: z.string(),
       gatewayResponse: z.string().optional(),
     }))
@@ -299,7 +300,7 @@ export const subscriptionsRouter = router({
   // إنشاء اشتراك سوق العروض
   createMarketplaceSubscription: protectedProcedure
     .input(z.object({
-      facilityId: z.number().optional(),
+      facilityId: zLocalizedNumber().optional(),
       autoRenew: z.boolean().default(false),
       paymentId: z.string().optional(),
     }))
@@ -336,8 +337,8 @@ export const subscriptionsRouter = router({
   getAllSubscriptions: protectedProcedure
     .input(z.object({
       status: z.enum(["active", "expired", "cancelled", "pending", "trial", "all"]).optional(),
-      page: z.number().default(1),
-      limit: z.number().default(20),
+      page: zLocalizedNumber().default(1),
+      limit: zLocalizedNumber().default(20),
     }).optional())
     .query(async ({ ctx, input }) => {
       const db = await getDb();
@@ -392,7 +393,7 @@ export const subscriptionsRouter = router({
   // تحديث حالة الاشتراك (للأدمن)
   updateSubscriptionStatus: protectedProcedure
     .input(z.object({
-      subscriptionId: z.number(),
+      subscriptionId: zLocalizedNumber(),
       status: z.enum(["active", "expired", "cancelled", "pending", "trial"]),
     }))
     .mutation(async ({ ctx, input }) => {
@@ -415,7 +416,7 @@ export const subscriptionsRouter = router({
   // تحديث حالة اشتراك سوق العروض (للأدمن)
   updateMarketplaceSubscriptionStatus: protectedProcedure
     .input(z.object({
-      subscriptionId: z.number(),
+      subscriptionId: zLocalizedNumber(),
       status: z.enum(["active", "expired", "cancelled", "pending"]),
     }))
     .mutation(async ({ ctx, input }) => {

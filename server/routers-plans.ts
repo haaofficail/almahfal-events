@@ -1,9 +1,11 @@
+import { adminProcedure } from "./_core/procedures";
 import { z } from "zod";
 import { publicProcedure, protectedProcedure, router } from "./_core/trpc";
 import { getDb } from "./db";
 import { subscriptionPlans, users } from "../drizzle/schema";
 import { eq, desc } from "drizzle-orm";
 import { TRPCError } from "@trpc/server";
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
 
 // Admin procedure - يتحقق من أن المستخدم مسؤول
 const adminProcedure = protectedProcedure.use(async ({ ctx, next }) => {
@@ -48,7 +50,7 @@ export const plansRouter = router({
   // الحصول على باقة واحدة (للأدمن)
   getPlanById: adminProcedure
     .input(z.object({
-      planId: z.number(),
+      planId: zLocalizedNumber(),
     }))
     .query(async ({ input }) => {
       const db = await getDb();
@@ -80,16 +82,16 @@ export const plansRouter = router({
       price: z.string().min(1, "السعر مطلوب"),
       yearlyPrice: z.string().optional(),
       currency: z.string().default("SAR"),
-      trialDays: z.number().default(0),
+      trialDays: zLocalizedNumber().default(0),
       features: z.array(z.string()).default([]),
       limits: z.record(z.string(), z.any()).default({}),
       targetRole: z.enum(["provider", "user", "all"]).default("provider"),
       isActive: z.boolean().default(true),
-      displayOrder: z.number().default(0),
-      maxFacilities: z.number().default(1),
-      maxServices: z.number().default(10),
-      maxEmployees: z.number().default(5),
-      maxOffersPerMonth: z.number().default(3),
+      displayOrder: zLocalizedNumber().default(0),
+      maxFacilities: zLocalizedNumber().default(1),
+      maxServices: zLocalizedNumber().default(10),
+      maxEmployees: zLocalizedNumber().default(5),
+      maxOffersPerMonth: zLocalizedNumber().default(3),
       marketplaceAccess: z.boolean().default(false),
       hasAdvancedReports: z.boolean().default(false),
       hasApiAccess: z.boolean().default(false),
@@ -131,7 +133,7 @@ export const plansRouter = router({
   // تحديث باقة (للأدمن)
   updatePlan: adminProcedure
     .input(z.object({
-      planId: z.number(),
+      planId: zLocalizedNumber(),
       nameAr: z.string().min(1).optional(),
       nameEn: z.string().min(1).optional(),
       descriptionAr: z.string().optional(),
@@ -140,12 +142,12 @@ export const plansRouter = router({
       yearlyPrice: z.string().optional(),
       currency: z.string().optional(),
 
-      trialDays: z.number().optional(),
+      trialDays: zLocalizedNumber().optional(),
       features: z.array(z.string()).optional(),
       limits: z.record(z.string(), z.any()).optional(),
       targetRole: z.enum(["provider", "user", "all"]).optional(),
       isActive: z.boolean().optional(),
-      displayOrder: z.number().optional(),
+      displayOrder: zLocalizedNumber().optional(),
       badge: z.string().optional(),
     }))
     .mutation(async ({ input }) => {
@@ -192,7 +194,7 @@ export const plansRouter = router({
   // تفعيل/إلغاء تفعيل باقة (للأدمن)
   togglePlanStatus: adminProcedure
     .input(z.object({
-      planId: z.number(),
+      planId: zLocalizedNumber(),
       isActive: z.boolean(),
     }))
     .mutation(async ({ input }) => {
@@ -212,7 +214,7 @@ export const plansRouter = router({
   // حذف باقة (للأدمن) - حذف ناعم
   deletePlan: adminProcedure
     .input(z.object({
-      planId: z.number(),
+      planId: zLocalizedNumber(),
     }))
     .mutation(async ({ input }) => {
       const db = await getDb();

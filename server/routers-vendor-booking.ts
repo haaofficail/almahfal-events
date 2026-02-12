@@ -1,9 +1,12 @@
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
 /**
  * إجراءات إدارة حجوزات المورد - منصة محفل
  */
 
 import { z } from "zod";
 import { router, protectedProcedure } from "./_core/trpc";
+import { vendorOrgProcedure } from "./_core/procedures";
+import { assertBookingInOrg } from "./_core/orgGuards";
 import { getDb } from "./db";
 import { 
   bookings, services, users, facilities, notifications, invoices, clientTasks, bookingHistory, taskHistory
@@ -21,16 +24,8 @@ import {
   notifyClientAndAdmin
 } from "./vendor-logic";
 
-// التحقق من أن المستخدم مورد
-const vendorProcedure = protectedProcedure.use(async ({ ctx, next }) => {
-  if (ctx.user.role !== 'provider' && ctx.user.role !== 'admin') {
-    throw new TRPCError({ 
-      code: 'FORBIDDEN', 
-      message: 'هذه الميزة متاحة لمقدمي الخدمات فقط' 
-    });
-  }
-  return next({ ctx });
-});
+// Vendor (portal) + org scope (multi-tenant)
+const vendorProcedure = vendorOrgProcedure;
 
 export const vendorBookingRouter = router({
   /**
@@ -38,8 +33,8 @@ export const vendorBookingRouter = router({
    */
   listMyBookings: vendorProcedure
     .input(z.object({
-      page: z.number().default(1),
-      limit: z.number().default(20),
+      page: zLocalizedNumber().default(1),
+      limit: zLocalizedNumber().default(20),
       status: z.enum(["all", "pending", "confirmed", "cancelled", "completed"]).default("all"),
       search: z.string().optional(),
     }))
@@ -54,7 +49,7 @@ export const vendorBookingRouter = router({
       const [facility] = await db
         .select()
         .from(facilities)
-        .where(eq(facilities.ownerId, ctx.user.id))
+        .where(eq(facilities.orgId, ctx.orgId))
         .limit(1);
 
       if (!facility) {
@@ -90,7 +85,7 @@ export const vendorBookingRouter = router({
       }
 
       // بناء الشروط
-      const conditions = [inArray(bookings.serviceId, serviceIds)];
+      const conditions = [eq(bookings.orgId, ctx.orgId), inArray(bookings.serviceId, serviceIds)];
       if (status !== "all") {
         conditions.push(eq(bookings.status, status));
       }
@@ -146,17 +141,19 @@ export const vendorBookingRouter = router({
    */
   getBookingDetails: vendorProcedure
     .input(z.object({
-      bookingId: z.number(),
+      bookingId: zLocalizedNumber(),
     }))
     .query(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
 
-      // الحصول على منشأة المورد
+      
+      await assertBookingInOrg({ db, ctx, bookingId: input.bookingId });
+// الحصول على منشأة المورد
       const [facility] = await db
         .select()
         .from(facilities)
-        .where(eq(facilities.ownerId, ctx.user.id))
+        .where(eq(facilities.orgId, ctx.orgId))
         .limit(1);
 
       if (!facility) {
@@ -188,6 +185,7 @@ export const vendorBookingRouter = router({
         .where(
           and(
             eq(bookings.id, input.bookingId),
+            eq(bookings.orgId, ctx.orgId),
             inArray(bookings.serviceId, serviceIds)
           )
         )
@@ -231,18 +229,20 @@ export const vendorBookingRouter = router({
    */
   confirmBooking: vendorProcedure
     .input(z.object({
-      bookingId: z.number(),
+      bookingId: zLocalizedNumber(),
       notes: z.string().optional(),
     }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
 
-      // التحقق من ملكية الحجز
+      
+      await assertBookingInOrg({ db, ctx, bookingId: input.bookingId });
+// التحقق من ملكية الحجز
       const [facility] = await db
         .select()
         .from(facilities)
-        .where(eq(facilities.ownerId, ctx.user.id))
+        .where(eq(facilities.orgId, ctx.orgId))
         .limit(1);
 
       if (!facility) {
@@ -262,6 +262,7 @@ export const vendorBookingRouter = router({
         .where(
           and(
             eq(bookings.id, input.bookingId),
+            eq(bookings.orgId, ctx.orgId),
             inArray(bookings.serviceId, serviceIds),
             eq(bookings.status, "pending")
           )
@@ -294,18 +295,20 @@ export const vendorBookingRouter = router({
    */
   rejectBooking: vendorProcedure
     .input(z.object({
-      bookingId: z.number(),
+      bookingId: zLocalizedNumber(),
       reason: z.string().min(10, "يرجى توضيح سبب الرفض"),
     }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
 
-      // التحقق من ملكية الحجز
+      
+      await assertBookingInOrg({ db, ctx, bookingId: input.bookingId });
+// التحقق من ملكية الحجز
       const [facility] = await db
         .select()
         .from(facilities)
-        .where(eq(facilities.ownerId, ctx.user.id))
+        .where(eq(facilities.orgId, ctx.orgId))
         .limit(1);
 
       if (!facility) {
@@ -325,6 +328,7 @@ export const vendorBookingRouter = router({
         .where(
           and(
             eq(bookings.id, input.bookingId),
+            eq(bookings.orgId, ctx.orgId),
             inArray(bookings.serviceId, serviceIds),
             eq(bookings.status, "pending")
           )
@@ -357,18 +361,20 @@ export const vendorBookingRouter = router({
    */
   completeBooking: vendorProcedure
     .input(z.object({
-      bookingId: z.number(),
+      bookingId: zLocalizedNumber(),
       notes: z.string().optional(),
     }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
 
-      // التحقق من ملكية الحجز
+      
+      await assertBookingInOrg({ db, ctx, bookingId: input.bookingId });
+// التحقق من ملكية الحجز
       const [facility] = await db
         .select()
         .from(facilities)
-        .where(eq(facilities.ownerId, ctx.user.id))
+        .where(eq(facilities.orgId, ctx.orgId))
         .limit(1);
 
       if (!facility) {
@@ -388,6 +394,7 @@ export const vendorBookingRouter = router({
         .where(
           and(
             eq(bookings.id, input.bookingId),
+            eq(bookings.orgId, ctx.orgId),
             inArray(bookings.serviceId, serviceIds),
             eq(bookings.status, "confirmed")
           )
@@ -420,7 +427,7 @@ export const vendorBookingRouter = router({
    */
   updateTask: vendorProcedure
     .input(z.object({
-      taskId: z.number(),
+      taskId: zLocalizedNumber(),
       status: z.enum(["pending", "in_progress", "completed", "cancelled"]),
       notes: z.string().optional(),
     }))
@@ -444,7 +451,7 @@ export const vendorBookingRouter = router({
         const [facility] = await db
           .select()
           .from(facilities)
-          .where(eq(facilities.ownerId, ctx.user.id))
+          .where(eq(facilities.orgId, ctx.orgId))
           .limit(1);
 
         if (!facility) {
@@ -498,7 +505,7 @@ export const vendorBookingRouter = router({
     const [facility] = await db
       .select()
       .from(facilities)
-      .where(eq(facilities.ownerId, ctx.user.id))
+      .where(eq(facilities.orgId, ctx.orgId))
       .limit(1);
 
     if (!facility) {
@@ -595,7 +602,7 @@ export const vendorBookingRouter = router({
    */
   getUpcomingBookings: vendorProcedure
     .input(z.object({
-      limit: z.number().min(1).max(50).default(10),
+      limit: zLocalizedNumber().min(1).max(50).default(10),
     }))
     .query(async ({ ctx, input }) => {
       const db = await getDb();
@@ -604,7 +611,7 @@ export const vendorBookingRouter = router({
       const [facility] = await db
         .select()
         .from(facilities)
-        .where(eq(facilities.ownerId, ctx.user.id))
+        .where(eq(facilities.orgId, ctx.orgId))
         .limit(1);
 
       if (!facility) {
@@ -660,8 +667,8 @@ export const vendorBookingRouter = router({
    */
   getByDateRange: vendorProcedure
     .input(z.object({
-      startDate: z.number(),
-      endDate: z.number(),
+      startDate: zLocalizedNumber(),
+      endDate: zLocalizedNumber(),
     }))
     .query(async ({ ctx, input }) => {
       const db = await getDb();
@@ -671,7 +678,7 @@ export const vendorBookingRouter = router({
       const [facility] = await db
         .select()
         .from(facilities)
-        .where(eq(facilities.ownerId, ctx.user.id))
+        .where(eq(facilities.orgId, ctx.orgId))
         .limit(1);
 
       if (!facility) {
@@ -754,7 +761,7 @@ export const vendorBookingRouter = router({
    */
   updateTaskStatus: vendorProcedure
     .input(z.object({
-      taskId: z.number(),
+      taskId: zLocalizedNumber(),
       status: z.enum(["pending", "completed"]),
     }))
     .mutation(async ({ ctx, input }) => {
@@ -778,7 +785,7 @@ export const vendorBookingRouter = router({
    */
   updateDeliveryStatus: vendorProcedure
     .input(z.object({
-      bookingId: z.number(),
+      bookingId: zLocalizedNumber(),
       type: z.enum(["start", "complete"]),
     }))
     .mutation(async ({ ctx, input }) => {
@@ -788,7 +795,7 @@ export const vendorBookingRouter = router({
       const [booking] = await db
         .select()
         .from(bookings)
-        .where(eq(bookings.id, input.bookingId))
+        .where(and(eq(bookings.id, input.bookingId), eq(bookings.orgId, ctx.orgId)))
         .limit(1);
 
       if (!booking) {
@@ -815,7 +822,7 @@ export const vendorBookingRouter = router({
             status: 'completed',
             updatedAt: new Date(),
           })
-          .where(eq(bookings.id, input.bookingId));
+          .where(and(eq(bookings.id, input.bookingId), eq(bookings.orgId, ctx.orgId)));
 
         // إشعار العميل
         await db.insert(notifications).values({

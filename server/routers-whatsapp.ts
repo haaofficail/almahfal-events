@@ -1,3 +1,5 @@
+import { adminProcedure } from "./_core/procedures";
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
 /**
  * ═══════════════════════════════════════════════════════════════
  * 📱 WhatsApp Router — إجراءات واتساب المؤسسية
@@ -68,7 +70,7 @@ export const whatsappRouter = router({
     }),
 
     getById: adminProcedure
-      .input(z.object({ id: z.number() }))
+      .input(z.object({ id: zLocalizedNumber() }))
       .query(async ({ input }) => {
         const db = (await getDb())!;
         const [account] = await db.select().from(whatsappAccounts).where(eq(whatsappAccounts.id, input.id));
@@ -82,7 +84,7 @@ export const whatsappRouter = router({
         phoneNumber: z.string().min(10),
         countryCode: z.string().optional(),
         provider: z.enum(["whatsapp_cloud", "360dialog", "twilio", "wati", "ultramsg", "green_api", "custom"]),
-        facilityId: z.number().optional(),
+        facilityId: zLocalizedNumber().optional(),
         apiKey: z.string().optional(),
         apiSecret: z.string().optional(),
         accessToken: z.string().optional(),
@@ -91,7 +93,7 @@ export const whatsappRouter = router({
         instanceId: z.string().optional(),
         apiBaseUrl: z.string().optional(),
         isDefault: z.boolean().optional(),
-        dailyLimit: z.number().optional(),
+        dailyLimit: zLocalizedNumber().optional(),
       }))
       .mutation(async ({ input, ctx }) => {
         const db = (await getDb())!;
@@ -118,7 +120,7 @@ export const whatsappRouter = router({
 
     update: adminProcedure
       .input(z.object({
-        id: z.number(),
+        id: zLocalizedNumber(),
         accountName: z.string().optional(),
         phoneNumber: z.string().optional(),
         provider: z.enum(["whatsapp_cloud", "360dialog", "twilio", "wati", "ultramsg", "green_api", "custom"]).optional(),
@@ -131,7 +133,7 @@ export const whatsappRouter = router({
         instanceId: z.string().optional(),
         apiBaseUrl: z.string().optional(),
         isDefault: z.boolean().optional(),
-        dailyLimit: z.number().optional(),
+        dailyLimit: zLocalizedNumber().optional(),
       }))
       .mutation(async ({ input }) => {
         const db = (await getDb())!;
@@ -143,7 +145,7 @@ export const whatsappRouter = router({
       }),
 
     delete: adminProcedure
-      .input(z.object({ id: z.number() }))
+      .input(z.object({ id: zLocalizedNumber() }))
       .mutation(async ({ input }) => {
         const db = (await getDb())!;
         await db.delete(whatsappAccounts).where(eq(whatsappAccounts.id, input.id));
@@ -152,31 +154,31 @@ export const whatsappRouter = router({
 
     // فحص حالة حساب Green API (مربوط/غير مربوط/محظور)
     getState: adminProcedure
-      .input(z.object({ id: z.number() }))
+      .input(z.object({ id: zLocalizedNumber() }))
       .query(async ({ input }) => {
         return getGreenApiAccountState(input.id);
       }),
     // جلب رمز QR لربط الحساب
     getQRCode: adminProcedure
-      .input(z.object({ id: z.number() }))
+      .input(z.object({ id: zLocalizedNumber() }))
       .query(async ({ input }) => {
         return getGreenApiQRCode(input.id);
       }),
     // إرسال رسالة اختبار
     sendTestMessage: adminProcedure
-      .input(z.object({ id: z.number(), phone: z.string().min(10) }))
+      .input(z.object({ id: zLocalizedNumber(), phone: z.string().min(10) }))
       .mutation(async ({ input }) => {
         return sendTestMessage(input.id, input.phone);
       }),
     // إعادة تشغيل الحساب
     reboot: adminProcedure
-      .input(z.object({ id: z.number() }))
+      .input(z.object({ id: zLocalizedNumber() }))
       .mutation(async ({ input }) => {
         return rebootGreenApiInstance(input.id);
       }),
     // تسجيل خروج (لإعادة ربط حساب جديد)
     logout: adminProcedure
-      .input(z.object({ id: z.number() }))
+      .input(z.object({ id: zLocalizedNumber() }))
       .mutation(async ({ input }) => {
         return logoutGreenApiInstance(input.id);
       }),
@@ -192,7 +194,7 @@ export const whatsappRouter = router({
       }),
     // فحص اتصال عام (للتوافق مع الواجهة الحالية)
     testConnection: adminProcedure
-      .input(z.object({ id: z.number() }))
+      .input(z.object({ id: zLocalizedNumber() }))
       .mutation(async ({ input }) => {
         const result = await getGreenApiAccountState(input.id);
         if (result.success && result.state?.stateInstance === "authorized") {
@@ -208,7 +210,7 @@ export const whatsappRouter = router({
   templates: router({
     list: protectedProcedure
       .input(z.object({
-        facilityId: z.number().optional(),
+        facilityId: zLocalizedNumber().optional(),
         category: z.string().optional(),
         isSystem: z.boolean().optional(),
       }).optional())
@@ -223,7 +225,7 @@ export const whatsappRouter = router({
       }),
 
     getById: protectedProcedure
-      .input(z.object({ id: z.number() }))
+      .input(z.object({ id: zLocalizedNumber() }))
       .query(async ({ input }) => {
         const db = (await getDb())!;
         const [template] = await db.select().from(whatsappTemplates).where(eq(whatsappTemplates.id, input.id));
@@ -243,7 +245,7 @@ export const whatsappRouter = router({
         bodyTemplate: z.string().min(1),
         headerTemplate: z.string().optional(),
         footerTemplate: z.string().optional(),
-        facilityId: z.number().optional(),
+        facilityId: zLocalizedNumber().optional(),
         isSystem: z.boolean().optional(),
       }))
       .mutation(async ({ input, ctx }) => {
@@ -267,7 +269,7 @@ export const whatsappRouter = router({
 
     update: protectedProcedure
       .input(z.object({
-        id: z.number(),
+        id: zLocalizedNumber(),
         name: z.string().optional(),
         category: z.enum([
           "booking_created", "booking_confirmed", "booking_cancelled", "booking_completed",
@@ -294,7 +296,7 @@ export const whatsappRouter = router({
       }),
 
     delete: protectedProcedure
-      .input(z.object({ id: z.number() }))
+      .input(z.object({ id: zLocalizedNumber() }))
       .mutation(async ({ input }) => {
         const db = (await getDb())!;
         await db.delete(whatsappTemplates).where(eq(whatsappTemplates.id, input.id));
@@ -312,7 +314,7 @@ export const whatsappRouter = router({
       }),
 
     installDefaults: adminProcedure
-      .input(z.object({ facilityId: z.number().optional() }).optional())
+      .input(z.object({ facilityId: zLocalizedNumber().optional() }).optional())
       .mutation(async ({ input, ctx }) => {
         const db = (await getDb())!;
         let installed = 0;
@@ -343,7 +345,7 @@ export const whatsappRouter = router({
   // ══════════════════════════════════════════════════════════════
   notificationSettings: router({
     list: protectedProcedure
-      .input(z.object({ facilityId: z.number().optional() }).optional())
+      .input(z.object({ facilityId: zLocalizedNumber().optional() }).optional())
       .query(async ({ input }) => {
         const db = (await getDb())!;
         const conditions: any[] = [];
@@ -366,10 +368,10 @@ export const whatsappRouter = router({
         ]),
         targetRole: z.enum(["client", "provider", "admin"]),
         isEnabled: z.boolean(),
-        templateId: z.number().optional(),
-        accountId: z.number().optional(),
-        facilityId: z.number().optional(),
-        reminderHours: z.number().optional(),
+        templateId: zLocalizedNumber().optional(),
+        accountId: zLocalizedNumber().optional(),
+        facilityId: zLocalizedNumber().optional(),
+        reminderHours: zLocalizedNumber().optional(),
       }))
       .mutation(async ({ input, ctx }) => {
         const db = (await getDb())!;
@@ -411,7 +413,7 @@ export const whatsappRouter = router({
   // ══════════════════════════════════════════════════════════════
   campaigns: router({
     list: protectedProcedure
-      .input(z.object({ facilityId: z.number().optional() }).optional())
+      .input(z.object({ facilityId: zLocalizedNumber().optional() }).optional())
       .query(async ({ input }) => {
         const db = (await getDb())!;
         const conditions: any[] = [];
@@ -425,11 +427,11 @@ export const whatsappRouter = router({
       .input(z.object({
         name: z.string().min(1),
         messageBody: z.string().min(1),
-        templateId: z.number().optional(),
-        accountId: z.number().optional(),
-        facilityId: z.number().optional(),
+        templateId: zLocalizedNumber().optional(),
+        accountId: zLocalizedNumber().optional(),
+        facilityId: zLocalizedNumber().optional(),
         targetAudience: z.enum(["all", "customers", "vendors", "custom", "group"]).optional(),
-        targetGroupId: z.number().optional(),
+        targetGroupId: zLocalizedNumber().optional(),
         targetFilters: z.any().optional(),
         scheduledAt: z.date().optional(),
         attachmentUrl: z.string().optional(),
@@ -456,7 +458,7 @@ export const whatsappRouter = router({
       }),
 
     send: protectedProcedure
-      .input(z.object({ id: z.number() }))
+      .input(z.object({ id: zLocalizedNumber() }))
       .mutation(async ({ input, ctx }) => {
         const db = (await getDb())!;
         const [campaign] = await db.select().from(whatsappCampaigns).where(eq(whatsappCampaigns.id, input.id));
@@ -508,7 +510,7 @@ export const whatsappRouter = router({
       }),
 
     delete: protectedProcedure
-      .input(z.object({ id: z.number() }))
+      .input(z.object({ id: zLocalizedNumber() }))
       .mutation(async ({ input }) => {
         const db = (await getDb())!;
         await db.delete(whatsappCampaigns).where(eq(whatsappCampaigns.id, input.id));
@@ -522,11 +524,11 @@ export const whatsappRouter = router({
   contacts: router({
     list: protectedProcedure
       .input(z.object({
-        facilityId: z.number().optional(),
-        groupId: z.number().optional(),
+        facilityId: zLocalizedNumber().optional(),
+        groupId: zLocalizedNumber().optional(),
         search: z.string().optional(),
-        limit: z.number().optional(),
-        offset: z.number().optional(),
+        limit: zLocalizedNumber().optional(),
+        offset: zLocalizedNumber().optional(),
       }).optional())
       .query(async ({ input }) => {
         const db = (await getDb())!;
@@ -548,8 +550,8 @@ export const whatsappRouter = router({
         firstName: z.string().optional(),
         lastName: z.string().optional(),
         whatsappName: z.string().optional(),
-        facilityId: z.number().optional(),
-        groupId: z.number().optional(),
+        facilityId: zLocalizedNumber().optional(),
+        groupId: zLocalizedNumber().optional(),
       }))
       .mutation(async ({ input, ctx }) => {
         const db = (await getDb())!;
@@ -572,8 +574,8 @@ export const whatsappRouter = router({
           firstName: z.string().optional(),
           lastName: z.string().optional(),
         })),
-        facilityId: z.number().optional(),
-        groupId: z.number().optional(),
+        facilityId: zLocalizedNumber().optional(),
+        groupId: zLocalizedNumber().optional(),
       }))
       .mutation(async ({ input, ctx }) => {
         const db = (await getDb())!;
@@ -595,7 +597,7 @@ export const whatsappRouter = router({
       }),
 
     delete: protectedProcedure
-      .input(z.object({ id: z.number() }))
+      .input(z.object({ id: zLocalizedNumber() }))
       .mutation(async ({ input }) => {
         const db = (await getDb())!;
         await db.delete(whatsappContacts).where(eq(whatsappContacts.id, input.id));
@@ -608,7 +610,7 @@ export const whatsappRouter = router({
   // ══════════════════════════════════════════════════════════════
   contactGroups: router({
     list: protectedProcedure
-      .input(z.object({ facilityId: z.number().optional() }).optional())
+      .input(z.object({ facilityId: zLocalizedNumber().optional() }).optional())
       .query(async ({ input }) => {
         const db = (await getDb())!;
         const conditions: any[] = [];
@@ -623,7 +625,7 @@ export const whatsappRouter = router({
         name: z.string().min(1),
         description: z.string().optional(),
         color: z.string().optional(),
-        facilityId: z.number().optional(),
+        facilityId: zLocalizedNumber().optional(),
       }))
       .mutation(async ({ input, ctx }) => {
         const db = (await getDb())!;
@@ -638,7 +640,7 @@ export const whatsappRouter = router({
       }),
 
     delete: protectedProcedure
-      .input(z.object({ id: z.number() }))
+      .input(z.object({ id: zLocalizedNumber() }))
       .mutation(async ({ input }) => {
         const db = (await getDb())!;
         await db.delete(whatsappContactGroups).where(eq(whatsappContactGroups.id, input.id));
@@ -652,12 +654,12 @@ export const whatsappRouter = router({
   messages: router({
     list: protectedProcedure
       .input(z.object({
-        accountId: z.number().optional(),
+        accountId: zLocalizedNumber().optional(),
         status: z.enum(["queued", "sent", "delivered", "read", "failed", "rejected"]).optional(),
         context: z.enum(["manual", "auto_notification", "campaign", "reminder", "system"]).optional(),
         search: z.string().optional(),
-        limit: z.number().optional(),
-        offset: z.number().optional(),
+        limit: zLocalizedNumber().optional(),
+        offset: zLocalizedNumber().optional(),
       }).optional())
       .query(async ({ input }) => {
         const db = (await getDb())!;
@@ -675,7 +677,7 @@ export const whatsappRouter = router({
       }),
 
     stats: protectedProcedure
-      .input(z.object({ accountId: z.number().optional() }).optional())
+      .input(z.object({ accountId: zLocalizedNumber().optional() }).optional())
       .query(async ({ input }) => {
         const db = (await getDb())!;
         const conditions: any[] = [];
@@ -692,12 +694,12 @@ export const whatsappRouter = router({
   // ══════════════════════════════════════════════════════════════
   sendMessage: protectedProcedure
     .input(z.object({
-      accountId: z.number(),
+      accountId: zLocalizedNumber(),
       recipientPhone: z.string().min(10),
       recipientName: z.string().optional(),
       messageBody: z.string().min(1),
-      templateId: z.number().optional(),
-      bookingId: z.number().optional(),
+      templateId: zLocalizedNumber().optional(),
+      bookingId: zLocalizedNumber().optional(),
       mediaUrl: z.string().optional(),
     }))
     .mutation(async ({ input, ctx }) => {
@@ -713,7 +715,7 @@ export const whatsappRouter = router({
   // ══════════════════════════════════════════════════════════════
   vendorAccounts: router({
     list: protectedProcedure
-      .input(z.object({ facilityId: z.number() }))
+      .input(z.object({ facilityId: zLocalizedNumber() }))
       .query(async ({ input }) => {
         const db = (await getDb())!;
         return db.select().from(whatsappAccounts)
@@ -727,7 +729,7 @@ export const whatsappRouter = router({
         phoneNumber: z.string().min(10),
         countryCode: z.string().optional(),
         provider: z.enum(["whatsapp_cloud", "360dialog", "twilio", "wati", "ultramsg", "green_api", "custom"]),
-        facilityId: z.number(),
+        facilityId: zLocalizedNumber(),
         apiKey: z.string().optional(),
         apiSecret: z.string().optional(),
         accessToken: z.string().optional(),
@@ -762,7 +764,7 @@ export const whatsappRouter = router({
 
     update: protectedProcedure
       .input(z.object({
-        id: z.number(),
+        id: zLocalizedNumber(),
         accountName: z.string().optional(),
         status: z.enum(["active", "inactive"]).optional(),
         apiKey: z.string().optional(),
@@ -782,7 +784,7 @@ export const whatsappRouter = router({
       }),
 
     disconnect: protectedProcedure
-      .input(z.object({ id: z.number() }))
+      .input(z.object({ id: zLocalizedNumber() }))
       .mutation(async ({ input }) => {
         const db = (await getDb())!;
         await db.update(whatsappAccounts)
@@ -792,7 +794,7 @@ export const whatsappRouter = router({
       }),
 
     sync: protectedProcedure
-      .input(z.object({ id: z.number() }))
+      .input(z.object({ id: zLocalizedNumber() }))
       .mutation(async ({ input }) => {
         const db = (await getDb())!;
         await db.update(whatsappAccounts)
@@ -803,31 +805,31 @@ export const whatsappRouter = router({
 
     // فحص حالة حساب Green API للمنشأة
     getState: protectedProcedure
-      .input(z.object({ id: z.number() }))
+      .input(z.object({ id: zLocalizedNumber() }))
       .query(async ({ input }) => {
         return getGreenApiAccountState(input.id);
       }),
     // جلب رمز QR لربط حساب المنشأة
     getQRCode: protectedProcedure
-      .input(z.object({ id: z.number() }))
+      .input(z.object({ id: zLocalizedNumber() }))
       .query(async ({ input }) => {
         return getGreenApiQRCode(input.id);
       }),
     // إرسال رسالة اختبار للمنشأة
     sendTestMessage: protectedProcedure
-      .input(z.object({ id: z.number(), phone: z.string().min(10) }))
+      .input(z.object({ id: zLocalizedNumber(), phone: z.string().min(10) }))
       .mutation(async ({ input }) => {
         return sendTestMessage(input.id, input.phone);
       }),
     // إعادة تشغيل حساب المنشأة
     reboot: protectedProcedure
-      .input(z.object({ id: z.number() }))
+      .input(z.object({ id: zLocalizedNumber() }))
       .mutation(async ({ input }) => {
         return rebootGreenApiInstance(input.id);
       }),
     // تسجيل خروج حساب المنشأة
     logout: protectedProcedure
-      .input(z.object({ id: z.number() }))
+      .input(z.object({ id: zLocalizedNumber() }))
       .mutation(async ({ input }) => {
         return logoutGreenApiInstance(input.id);
       }),

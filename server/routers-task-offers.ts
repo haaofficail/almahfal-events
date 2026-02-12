@@ -1,3 +1,4 @@
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
 /**
  * Task Offers Router - نظام ربط المهام بالعروض
  * يتضمن: اختيار العرض، ربطه بالمهمة، إنشاء حجز مباشر
@@ -25,9 +26,9 @@ export const taskOffersRouter = router({
    */
   linkOfferToTask: protectedProcedure
     .input(z.object({
-      taskId: z.number(),
-      offerId: z.number(),
-      eventId: z.number(),
+      taskId: zLocalizedNumber(),
+      offerId: zLocalizedNumber(),
+      eventId: zLocalizedNumber(),
       notes: z.string().optional(),
     }))
     .mutation(async ({ ctx, input }) => {
@@ -166,8 +167,8 @@ export const taskOffersRouter = router({
    */
   unlinkOfferFromTask: protectedProcedure
     .input(z.object({
-      taskId: z.number(),
-      eventId: z.number(),
+      taskId: zLocalizedNumber(),
+      eventId: zLocalizedNumber(),
     }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
@@ -209,7 +210,7 @@ export const taskOffersRouter = router({
    */
   getLinkedOffers: protectedProcedure
     .input(z.object({
-      eventId: z.number(),
+      eventId: zLocalizedNumber(),
     }))
     .query(async ({ ctx, input }) => {
       const db = await getDb();
@@ -247,9 +248,9 @@ export const taskOffersRouter = router({
    */
   bookLinkedOffer: protectedProcedure
     .input(z.object({
-      linkId: z.number(),
-      startDate: z.number(), // Unix timestamp
-      endDate: z.number(),
+      linkId: zLocalizedNumber(),
+      startDate: zLocalizedNumber(), // Unix timestamp
+      endDate: zLocalizedNumber(),
       notes: z.string().optional(),
     }))
     .mutation(async ({ ctx, input }) => {
@@ -343,7 +344,7 @@ export const taskOffersRouter = router({
    */
   getEventOffersSummary: protectedProcedure
     .input(z.object({
-      eventId: z.number(),
+      eventId: zLocalizedNumber(),
     }))
     .query(async ({ ctx, input }) => {
       const db = await getDb();

@@ -47,3 +47,30 @@ export const providerProcedure = protectedProcedure.use(({ ctx, next }) => {
   }
   return next({ ctx });
 });
+
+/**
+ * Vendor with org context procedure
+ * Requires user.role === "provider" and valid org context
+ */
+export const vendorOrgProcedure = protectedProcedure.use(({ ctx, next }) => {
+  if (ctx.user.role !== "provider" && ctx.user.role !== "admin") {
+    throw new TRPCError({
+      code: "FORBIDDEN",
+      message: "يجب أن تكون مقدم خدمة للوصول إلى هذه الميزة",
+    });
+  }
+  return next({ ctx });
+});
+
+/**
+ * Vendor or Admin with org context procedure
+ */
+export const vendorOrAdminOrgProcedure = protectedProcedure.use(({ ctx, next }) => {
+  if (ctx.user.role !== "provider" && ctx.user.role !== "admin" && ctx.user.role !== "moderator") {
+    throw new TRPCError({
+      code: "FORBIDDEN",
+      message: "صلاحيات غير كافية",
+    });
+  }
+  return next({ ctx });
+});

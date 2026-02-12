@@ -1,3 +1,4 @@
+import { adminProcedure } from "./_core/procedures";
 import { router, protectedProcedure, publicProcedure } from "./_core/trpc";
 import { z } from "zod";
 import { TRPCError } from "@trpc/server";
@@ -5,6 +6,7 @@ import { getDb } from "./db";
 import { themeSettings } from "../drizzle/schema";
 import { eq, and, sql } from "drizzle-orm";
 import { storagePut } from "./storage";
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
 
 const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
   if (ctx.user.role !== "admin") throw new TRPCError({ code: "FORBIDDEN", message: "Admin only" });
@@ -47,7 +49,7 @@ export const themeRouter = router({
 
   // تحديث إعداد واحد
   updateSetting: adminProcedure
-    .input(z.object({ id: z.number(), value: z.string() }))
+    .input(z.object({ id: zLocalizedNumber(), value: z.string() }))
     .mutation(async ({ input, ctx }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
@@ -57,7 +59,7 @@ export const themeRouter = router({
 
   // تحديث دفعة
   updateBatch: adminProcedure
-    .input(z.object({ updates: z.array(z.object({ id: z.number(), value: z.string() })) }))
+    .input(z.object({ updates: z.array(z.object({ id: zLocalizedNumber(), value: z.string() })) }))
     .mutation(async ({ input, ctx }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
@@ -103,7 +105,7 @@ export const themeRouter = router({
 
   // رفع صورة (شعار / بنر)
   uploadImage: adminProcedure
-    .input(z.object({ portal: portalEnum, settingId: z.number(), fileName: z.string(), base64Data: z.string(), mimeType: z.string().default("image/png") }))
+    .input(z.object({ portal: portalEnum, settingId: zLocalizedNumber(), fileName: z.string(), base64Data: z.string(), mimeType: z.string().default("image/png") }))
     .mutation(async ({ input, ctx }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });

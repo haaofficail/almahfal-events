@@ -38,7 +38,6 @@ export default function VendorFlowerSchedule() {
   const { data: facilities } = trpc.facilities.getMyFacilities.useQuery(undefined, {
     enabled: !!user && user.role === 'provider',
   });
-  // @ts-expect-error auto-fix
   const facilityId = facilities?.[0]?.id;
 
   const { data: existingSchedule, isLoading } = trpc.flowers.schedule.get.useQuery(
@@ -69,7 +68,6 @@ export default function VendorFlowerSchedule() {
 
   const handleSave = () => {
     if (!facilityId) return;
-    // @ts-expect-error auto-fix
     saveMutation.mutate({ facilityId, schedule });
   };
 

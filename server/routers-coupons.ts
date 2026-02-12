@@ -1,30 +1,24 @@
 import { z } from "zod";
-import { publicProcedure, protectedProcedure, router } from "./_core/trpc";
+import { publicProcedure, router } from "./_core/trpc";
+import { adminProcedure } from "./_core/procedures";
 import { TRPCError } from "@trpc/server";
 import * as dbCoupons from "./db-coupons";
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
 
 export const couponsRouter = router({
   /**
    * Get all coupons (admin only)
    */
-  getAll: protectedProcedure.query(async ({ ctx }) => {
-    if (ctx.user.role !== "admin") {
-      throw new TRPCError({ code: "FORBIDDEN", message: "Admin access required" });
-    }
-    
+  getAll: adminProcedure.query(async ({ ctx }) => {    
     return await dbCoupons.getAllCoupons();
   }),
 
   /**
    * Get coupon by ID (admin only)
    */
-  getById: protectedProcedure
-    .input(z.object({ id: z.number() }))
-    .query(async ({ input, ctx }) => {
-      if (ctx.user.role !== "admin") {
-        throw new TRPCError({ code: "FORBIDDEN", message: "Admin access required" });
-      }
-      
+  getById: adminProcedure
+    .input(z.object({ id: zLocalizedNumber() }))
+    .query(async ({ input, ctx }) => {      
       const coupon = await dbCoupons.getCouponById(input.id);
       if (!coupon) {
         throw new TRPCError({ code: "NOT_FOUND", message: "Coupon not found" });
@@ -36,29 +30,25 @@ export const couponsRouter = router({
   /**
    * Create coupon (admin only)
    */
-  create: protectedProcedure
+  create: adminProcedure
     .input(
       z.object({
         code: z.string().min(3).max(50),
         description: z.string().optional(),
         discountType: z.enum(["percentage", "fixed"]),
-        discountValue: z.number().positive(),
-        minOrderAmount: z.number().min(0).optional(),
-        maxDiscountAmount: z.number().positive().optional(),
-        usageLimit: z.number().int().positive().optional(),
-        perUserLimit: z.number().int().positive().default(1),
+        discountValue: zLocalizedNumber().positive(),
+        minOrderAmount: zLocalizedNumber().min(0).optional(),
+        maxDiscountAmount: zLocalizedNumber().positive().optional(),
+        usageLimit: zLocalizedInt().positive().optional(),
+        perUserLimit: zLocalizedInt().positive().default(1),
         validFrom: z.date(),
         validUntil: z.date(),
         isActive: z.boolean().default(true),
-        applicableCategories: z.array(z.number()).optional(),
-        applicableServices: z.array(z.number()).optional(),
+        applicableCategories: z.array(zLocalizedNumber()).optional(),
+        applicableServices: z.array(zLocalizedNumber()).optional(),
       })
     )
-    .mutation(async ({ input, ctx }) => {
-      if (ctx.user.role !== "admin") {
-        throw new TRPCError({ code: "FORBIDDEN", message: "Admin access required" });
-      }
-      
+    .mutation(async ({ input, ctx }) => {      
       // Validate dates
       if (input.validFrom >= input.validUntil) {
         throw new TRPCError({ 
@@ -96,30 +86,26 @@ export const couponsRouter = router({
   /**
    * Update coupon (admin only)
    */
-  update: protectedProcedure
+  update: adminProcedure
     .input(
       z.object({
-        id: z.number(),
+        id: zLocalizedNumber(),
         code: z.string().min(3).max(50).optional(),
         description: z.string().optional(),
         discountType: z.enum(["percentage", "fixed"]).optional(),
-        discountValue: z.number().positive().optional(),
-        minOrderAmount: z.number().min(0).optional(),
-        maxDiscountAmount: z.number().positive().optional(),
-        usageLimit: z.number().int().positive().optional(),
-        perUserLimit: z.number().int().positive().optional(),
+        discountValue: zLocalizedNumber().positive().optional(),
+        minOrderAmount: zLocalizedNumber().min(0).optional(),
+        maxDiscountAmount: zLocalizedNumber().positive().optional(),
+        usageLimit: zLocalizedInt().positive().optional(),
+        perUserLimit: zLocalizedInt().positive().optional(),
         validFrom: z.date().optional(),
         validUntil: z.date().optional(),
         isActive: z.boolean().optional(),
-        applicableCategories: z.array(z.number()).optional(),
-        applicableServices: z.array(z.number()).optional(),
+        applicableCategories: z.array(zLocalizedNumber()).optional(),
+        applicableServices: z.array(zLocalizedNumber()).optional(),
       })
     )
-    .mutation(async ({ input, ctx }) => {
-      if (ctx.user.role !== "admin") {
-        throw new TRPCError({ code: "FORBIDDEN", message: "Admin access required" });
-      }
-      
+    .mutation(async ({ input, ctx }) => {      
       const { id, ...updateData } = input;
       
       // Check if coupon exists
@@ -174,13 +160,9 @@ export const couponsRouter = router({
   /**
    * Delete coupon (admin only)
    */
-  delete: protectedProcedure
-    .input(z.object({ id: z.number() }))
-    .mutation(async ({ input, ctx }) => {
-      if (ctx.user.role !== "admin") {
-        throw new TRPCError({ code: "FORBIDDEN", message: "Admin access required" });
-      }
-      
+  delete: adminProcedure
+    .input(z.object({ id: zLocalizedNumber() }))
+    .mutation(async ({ input, ctx }) => {      
       const coupon = await dbCoupons.getCouponById(input.id);
       if (!coupon) {
         throw new TRPCError({ code: "NOT_FOUND", message: "Coupon not found" });
@@ -193,26 +175,22 @@ export const couponsRouter = router({
   /**
    * Toggle coupon status (admin only)
    */
-  toggleStatus: protectedProcedure
-    .input(z.object({ id: z.number(), isActive: z.boolean() }))
-    .mutation(async ({ input, ctx }) => {
-      if (ctx.user.role !== "admin") {
-        throw new TRPCError({ code: "FORBIDDEN", message: "Admin access required" });
-      }
-      
+  toggleStatus: adminProcedure
+    .input(z.object({ id: zLocalizedNumber(), isActive: z.boolean() }))
+    .mutation(async ({ input, ctx }) => {      
       return await dbCoupons.toggleCouponStatus(input.id, input.isActive);
     }),
 
   /**
    * Validate coupon (public - for booking page)
    */
-  validate: protectedProcedure
+  validate: adminProcedure
     .input(
       z.object({
         code: z.string(),
-        serviceId: z.number(),
-        categoryId: z.number(),
-        orderAmount: z.number(),
+        serviceId: zLocalizedNumber(),
+        categoryId: zLocalizedNumber(),
+        orderAmount: zLocalizedNumber(),
       })
     )
     .mutation(async ({ input, ctx }) => {
@@ -244,37 +222,25 @@ export const couponsRouter = router({
   /**
    * Get coupon usage history (admin only)
    */
-  getUsageHistory: protectedProcedure
-    .input(z.object({ couponId: z.number() }))
-    .query(async ({ input, ctx }) => {
-      if (ctx.user.role !== "admin") {
-        throw new TRPCError({ code: "FORBIDDEN", message: "Admin access required" });
-      }
-      
+  getUsageHistory: adminProcedure
+    .input(z.object({ couponId: zLocalizedNumber() }))
+    .query(async ({ input, ctx }) => {      
       return await dbCoupons.getCouponUsageHistory(input.couponId);
     }),
 
   /**
    * Get coupon statistics (admin only)
    */
-  getStats: protectedProcedure
-    .input(z.object({ couponId: z.number() }))
-    .query(async ({ input, ctx }) => {
-      if (ctx.user.role !== "admin") {
-        throw new TRPCError({ code: "FORBIDDEN", message: "Admin access required" });
-      }
-      
+  getStats: adminProcedure
+    .input(z.object({ couponId: zLocalizedNumber() }))
+    .query(async ({ input, ctx }) => {      
       return await dbCoupons.getCouponStats(input.couponId);
     }),
 
   /**
    * Get all coupons statistics (admin dashboard)
    */
-  getAllStats: protectedProcedure.query(async ({ ctx }) => {
-    if (ctx.user.role !== "admin") {
-      throw new TRPCError({ code: "FORBIDDEN", message: "Admin access required" });
-    }
-    
+  getAllStats: adminProcedure.query(async ({ ctx }) => {    
     return await dbCoupons.getAllCouponsStats();
   }),
 });

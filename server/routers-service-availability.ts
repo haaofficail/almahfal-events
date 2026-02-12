@@ -1,3 +1,4 @@
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
 /**
  * Service Availability Router
  * 
@@ -8,7 +9,9 @@
 
 import { z } from "zod";
 import { TRPCError } from "@trpc/server";
-import { publicProcedure, protectedProcedure, router } from "./_core/trpc";
+import { publicProcedure, router } from "./_core/trpc";
+import { vendorOrAdminOrgProcedure } from "./_core/procedures";
+import { assertServiceInOrg } from "./_core/orgGuards";
 import { getDb } from "./db";
 import { serviceAvailability } from "../drizzle/schema";
 import { eq, and } from "drizzle-orm";
@@ -18,36 +21,28 @@ import { eq, and } from "drizzle-orm";
 // ═══════════════════════════════════════════════════════════════════════════════
 
 const createAvailabilitySchema = z.object({
-  serviceId: z.number().int().positive(),
+  serviceId: zLocalizedInt().positive(),
   availabilityType: z.enum(["always", "specific_days", "date_range", "custom"]).default("always"),
-  weekDays: z.array(z.number().int().min(0).max(6)).optional(), // 0 = Sunday
+  weekDays: z.array(zLocalizedInt().min(0).max(6)).optional(), // 0 = Sunday
   startDate: z.string().optional(), // YYYY-MM-DD
   endDate: z.string().optional(),
   startTime: z.string().regex(/^\d{2}:\d{2}:\d{2}$/).optional(), // HH:MM:SS
   endTime: z.string().regex(/^\d{2}:\d{2}:\d{2}$/).optional(),
-  minAdvanceBooking: z.number().int().min(0).default(1),
-  maxAdvanceBooking: z.number().int().min(1).default(365),
+  minAdvanceBooking: zLocalizedInt().min(0).default(1),
+  maxAdvanceBooking: zLocalizedInt().min(1).default(365),
   isPeakTime: z.boolean().default(false),
-  peakPriceMultiplier: z.number().min(1).max(10).default(1),
+  peakPriceMultiplier: zLocalizedNumber().min(1).max(10).default(1),
   isActive: z.boolean().default(true),
 });
 
 const updateAvailabilitySchema = createAvailabilitySchema.partial().extend({
-  id: z.number().int().positive(),
+  id: zLocalizedInt().positive(),
 });
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // Helper Functions
 // ═══════════════════════════════════════════════════════════════════════════════
 
-function requireProviderOrAdmin(userRole?: string) {
-  if (userRole !== "provider" && userRole !== "admin") {
-    throw new TRPCError({
-      code: "FORBIDDEN",
-      message: "يجب أن تكون مورداً أو مسؤولاً للقيام بهذا الإجراء",
-    });
-  }
-}
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // Router
@@ -59,7 +54,7 @@ export const serviceAvailabilityRouter = router({
    * Public
    */
   getByServiceId: publicProcedure
-    .input(z.object({ serviceId: z.number().int().positive() }))
+    .input(z.object({ serviceId: zLocalizedInt().positive() }))
     .query(async ({ input }) => {
 
       const db = await getDb();
@@ -82,7 +77,7 @@ export const serviceAvailabilityRouter = router({
    * Public
    */
   getById: publicProcedure
-    .input(z.object({ id: z.number().int().positive() }))
+    .input(z.object({ id: zLocalizedInt().positive() }))
     .query(async ({ input }) => {
 
       const db = await getDb();
@@ -109,7 +104,7 @@ export const serviceAvailabilityRouter = router({
    * Create availability
    * Provider or Admin
    */
-  create: protectedProcedure
+  create: vendorOrAdminOrgProcedure
     .input(createAvailabilitySchema)
     .mutation(async ({ input, ctx }) => {
 
@@ -117,11 +112,11 @@ export const serviceAvailabilityRouter = router({
 
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
 
-          requireProviderOrAdmin(ctx.user.role);
+      await assertServiceInOrg({ db, ctx, serviceId: input.serviceId });
+
 
       const [newAvailability] = await db
         .insert(serviceAvailability)
-        // @ts-expect-error auto-fix
         .values({
           ...input,
           weekDays: input.weekDays ? JSON.stringify(input.weekDays) : null,
@@ -135,7 +130,7 @@ export const serviceAvailabilityRouter = router({
    * Update availability
    * Provider or Admin
    */
-  update: protectedProcedure
+  update: vendorOrAdminOrgProcedure
     .input(updateAvailabilitySchema)
     .mutation(async ({ input, ctx }) => {
 
@@ -143,7 +138,6 @@ export const serviceAvailabilityRouter = router({
 
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
 
-          requireProviderOrAdmin(ctx.user.role);
 
       const { id, ...updateData } = input;
 
@@ -160,9 +154,10 @@ export const serviceAvailabilityRouter = router({
         });
       }
 
+      await assertServiceInOrg({ db, ctx, serviceId: existing.serviceId });
+
       await db
         .update(serviceAvailability)
-        // @ts-expect-error auto-fix
         .set({
           ...updateData,
           weekDays: updateData.weekDays ? JSON.stringify(updateData.weekDays) : undefined,
@@ -177,15 +172,26 @@ export const serviceAvailabilityRouter = router({
    * Delete availability
    * Provider or Admin
    */
-  delete: protectedProcedure
-    .input(z.object({ id: z.number().int().positive() }))
+  delete: vendorOrAdminOrgProcedure
+    .input(z.object({ id: zLocalizedInt().positive() }))
     .mutation(async ({ input, ctx }) => {
 
       const db = await getDb();
 
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
 
-          requireProviderOrAdmin(ctx.user.role);
+
+      const [existing] = await db
+        .select()
+        .from(serviceAvailability)
+        .where(eq(serviceAvailability.id, input.id))
+        .limit(1);
+
+      if (!existing) {
+        throw new TRPCError({ code: "NOT_FOUND", message: "إعدادات التوفر غير موجودة" });
+      }
+
+      await assertServiceInOrg({ db, ctx, serviceId: existing.serviceId });
 
       await db
         .delete(serviceAvailability)

@@ -4,6 +4,7 @@ import { getDb } from "./db";
 import { eventTemplates, clientEvents } from "../drizzle/schema";
 import { eq, and, desc, sql, like } from "drizzle-orm";
 import { TRPCError } from "@trpc/server";
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
 
 // أنواع القوالب
 const templateCategoryEnum = z.enum([
@@ -17,13 +18,13 @@ const createTemplateSchema = z.object({
   name: z.string().min(3, "اسم القالب مطلوب"),
   category: templateCategoryEnum,
   description: z.string().optional(),
-  defaultBudget: z.number().min(0).optional(),
-  defaultGuestCount: z.number().min(1).optional(),
-  defaultDuration: z.number().min(1).optional(), // بالأيام
+  defaultBudget: zLocalizedNumber().min(0).optional(),
+  defaultGuestCount: zLocalizedNumber().min(1).optional(),
+  defaultDuration: zLocalizedNumber().min(1).optional(), // بالأيام
   tasks: z.array(z.object({
     title: z.string(),
     description: z.string().optional(),
-    daysBeforeEvent: z.number(),
+    daysBeforeEvent: zLocalizedNumber(),
     priority: z.enum(["low", "medium", "high"]).default("medium"),
     category: z.string().optional(),
   })).optional(),
@@ -35,7 +36,7 @@ const createTemplateSchema = z.object({
   suggestedServices: z.array(z.object({
     category: z.string(),
     description: z.string().optional(),
-    estimatedBudgetPercentage: z.number().optional(),
+    estimatedBudgetPercentage: zLocalizedNumber().optional(),
   })).optional(),
   isPublic: z.boolean().default(false),
 });
@@ -45,8 +46,8 @@ export const templatesRouter = router({
   getPublic: publicProcedure
     .input(z.object({
       category: templateCategoryEnum.optional(),
-      limit: z.number().default(20),
-      offset: z.number().default(0),
+      limit: zLocalizedNumber().default(20),
+      offset: zLocalizedNumber().default(0),
     }).optional())
     .query(async ({ input }) => {
       const db = await getDb();
@@ -68,8 +69,8 @@ export const templatesRouter = router({
   // جلب قوالبي الخاصة
   getMyTemplates: protectedProcedure
     .input(z.object({
-      limit: z.number().default(20),
-      offset: z.number().default(0),
+      limit: zLocalizedNumber().default(20),
+      offset: zLocalizedNumber().default(0),
     }).optional())
     .query(async ({ ctx, input }) => {
       const db = await getDb();
@@ -89,7 +90,7 @@ export const templatesRouter = router({
 
   // جلب قالب بالتفصيل
   getById: publicProcedure
-    .input(z.object({ id: z.number() }))
+    .input(z.object({ id: zLocalizedNumber() }))
     .query(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
@@ -149,17 +150,17 @@ export const templatesRouter = router({
   // تحديث قالب
   update: protectedProcedure
     .input(z.object({
-      id: z.number(),
+      id: zLocalizedNumber(),
       name: z.string().optional(),
       category: templateCategoryEnum.optional(),
       description: z.string().optional(),
-      defaultBudget: z.number().optional(),
-      defaultGuestCount: z.number().optional(),
-      defaultDuration: z.number().optional(),
+      defaultBudget: zLocalizedNumber().optional(),
+      defaultGuestCount: zLocalizedNumber().optional(),
+      defaultDuration: zLocalizedNumber().optional(),
       tasks: z.array(z.object({
         title: z.string(),
         description: z.string().optional(),
-        daysBeforeEvent: z.number(),
+        daysBeforeEvent: zLocalizedNumber(),
         priority: z.enum(["low", "medium", "high"]).default("medium"),
         category: z.string().optional(),
       })).optional(),
@@ -171,7 +172,7 @@ export const templatesRouter = router({
       suggestedServices: z.array(z.object({
         category: z.string(),
         description: z.string().optional(),
-        estimatedBudgetPercentage: z.number().optional(),
+        estimatedBudgetPercentage: zLocalizedNumber().optional(),
       })).optional(),
       isPublic: z.boolean().optional(),
     }))
@@ -220,7 +221,7 @@ export const templatesRouter = router({
 
   // حذف قالب
   delete: protectedProcedure
-    .input(z.object({ id: z.number() }))
+    .input(z.object({ id: zLocalizedNumber() }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
@@ -250,12 +251,12 @@ export const templatesRouter = router({
   // استخدام قالب لإنشاء حدث
   useTemplate: protectedProcedure
     .input(z.object({
-      templateId: z.number(),
+      templateId: zLocalizedNumber(),
       eventName: z.string(),
-      eventDate: z.number(), // Unix timestamp
+      eventDate: zLocalizedNumber(), // Unix timestamp
       location: z.string().optional(),
-      customBudget: z.number().optional(),
-      customGuestCount: z.number().optional(),
+      customBudget: zLocalizedNumber().optional(),
+      customGuestCount: zLocalizedNumber().optional(),
     }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
@@ -336,7 +337,7 @@ export const templatesRouter = router({
 
   // القوالب الأكثر استخداماً
   getPopular: publicProcedure
-    .input(z.object({ limit: z.number().default(10) }).optional())
+    .input(z.object({ limit: zLocalizedNumber().default(10) }).optional())
     .query(async ({ input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
@@ -369,7 +370,7 @@ export const templatesRouter = router({
 
   // نسخ قالب
   duplicate: protectedProcedure
-    .input(z.object({ id: z.number() }))
+    .input(z.object({ id: zLocalizedNumber() }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });

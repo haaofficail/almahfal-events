@@ -1,29 +1,19 @@
-import { router, protectedProcedure } from "./_core/trpc";
+import { router, protectedProcedure, adminProcedure } from "./_core/trpc";
 import { z } from "zod";
 import { TRPCError } from "@trpc/server";
 import { getDb } from "./db";
 import { users } from "../drizzle/schema";
 import { eq, like, or, sql } from "drizzle-orm";
 import bcrypt from "bcryptjs";
-
-// Admin-only procedure
-const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
-  if (ctx.user.role !== "admin") {
-    throw new TRPCError({
-      code: "FORBIDDEN",
-      message: "يجب أن تكون مسؤولاً للوصول إلى هذه الميزة",
-    });
-  }
-  return next({ ctx });
-});
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
 
 export const adminRouter = router({
   // Get all users with pagination and search
   listUsers: adminProcedure
     .input(
       z.object({
-        page: z.number().min(1).default(1),
-        limit: z.number().min(1).max(100).default(20),
+        page: zLocalizedNumber().min(1).default(1),
+        limit: zLocalizedNumber().min(1).max(100).default(20),
         search: z.string().optional(),
         role: z.enum(["admin", "user", "provider"]).optional(),
       })
@@ -86,7 +76,7 @@ export const adminRouter = router({
 
   // Get user by ID
   getUserById: adminProcedure
-    .input(z.object({ id: z.number() }))
+    .input(z.object({ id: zLocalizedNumber() }))
     .query(async ({ input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
@@ -166,7 +156,7 @@ export const adminRouter = router({
   updateUser: adminProcedure
     .input(
       z.object({
-        id: z.number(),
+        id: zLocalizedNumber(),
         name: z.string().min(2).optional(),
         email: z.string().email().optional(),
         role: z.enum(["admin", "user", "provider"]).optional(),
@@ -225,7 +215,7 @@ export const adminRouter = router({
 
   // Delete user
   deleteUser: adminProcedure
-    .input(z.object({ id: z.number() }))
+    .input(z.object({ id: zLocalizedNumber() }))
     .mutation(async ({ input, ctx }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
@@ -265,7 +255,7 @@ export const adminRouter = router({
   changeUserRole: adminProcedure
     .input(
       z.object({
-        id: z.number(),
+        id: zLocalizedNumber(),
         role: z.enum(["admin", "user", "provider"]),
       })
     )
@@ -346,8 +336,8 @@ export const adminRouter = router({
   // Get all bookings (for AdminAllBookings page)
   getAllBookings: adminProcedure
     .input(z.object({
-      page: z.number().min(1).default(1),
-      limit: z.number().min(1).max(100).default(20),
+      page: zLocalizedNumber().min(1).default(1),
+      limit: zLocalizedNumber().min(1).max(100).default(20),
       status: z.enum(["pending", "confirmed", "cancelled", "completed"]).optional(),
       search: z.string().optional(),
     }))
@@ -413,7 +403,7 @@ export const adminRouter = router({
   // Update booking status
   updateBookingStatus: adminProcedure
     .input(z.object({
-      bookingId: z.number(),
+      bookingId: zLocalizedNumber(),
       status: z.enum(["pending", "confirmed", "cancelled", "completed"]),
     }))
     .mutation(async ({ input }) => {
@@ -442,8 +432,8 @@ export const adminRouter = router({
   // Get all services with stats
   getAllServices: adminProcedure
     .input(z.object({
-      page: z.number().min(1).default(1),
-      limit: z.number().min(1).max(100).default(20),
+      page: zLocalizedNumber().min(1).default(1),
+      limit: zLocalizedNumber().min(1).max(100).default(20),
       search: z.string().optional(),
       status: z.enum(["all", "available", "unavailable", "quarantined", "pinned"]).default("all"),
     }))
@@ -536,7 +526,7 @@ export const adminRouter = router({
 
   // Toggle service pin/featured
   toggleServicePin: adminProcedure
-    .input(z.object({ serviceId: z.number() }))
+    .input(z.object({ serviceId: zLocalizedNumber() }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
@@ -561,7 +551,7 @@ export const adminRouter = router({
 
   // Quarantine service
   quarantineService: adminProcedure
-    .input(z.object({ serviceId: z.number(), reason: z.string() }))
+    .input(z.object({ serviceId: zLocalizedNumber(), reason: z.string() }))
     .mutation(async ({ input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
@@ -584,7 +574,7 @@ export const adminRouter = router({
 
   // Unquarantine service
   unquarantineService: adminProcedure
-    .input(z.object({ serviceId: z.number() }))
+    .input(z.object({ serviceId: zLocalizedNumber() }))
     .mutation(async ({ input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
@@ -607,7 +597,7 @@ export const adminRouter = router({
 
   // Delete service
   deleteService: adminProcedure
-    .input(z.object({ serviceId: z.number() }))
+    .input(z.object({ serviceId: zLocalizedNumber() }))
     .mutation(async ({ input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
@@ -707,7 +697,7 @@ export const adminRouter = router({
 
   // Delete notification
   deleteNotification: adminProcedure
-    .input(z.object({ notificationId: z.number() }))
+    .input(z.object({ notificationId: zLocalizedNumber() }))
     .mutation(async ({ input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
@@ -763,8 +753,8 @@ export const adminRouter = router({
   // Get all facilities (admin view)
   getAllFacilities: adminProcedure
     .input(z.object({
-      page: z.number().min(1).default(1),
-      limit: z.number().min(1).max(100).default(20),
+      page: zLocalizedNumber().min(1).default(1),
+      limit: zLocalizedNumber().min(1).max(100).default(20),
       search: z.string().optional(),
       status: z.enum(["active", "inactive", "pending", "all"]).default("all"),
     }))
@@ -828,7 +818,7 @@ export const adminRouter = router({
   
   // Get facility by ID (admin view)
   getFacilityById: adminProcedure
-    .input(z.object({ id: z.number() }))
+    .input(z.object({ id: zLocalizedNumber() }))
     .query(async ({ input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
@@ -857,7 +847,7 @@ export const adminRouter = router({
   // Update facility status
   updateFacilityStatus: adminProcedure
     .input(z.object({
-      id: z.number(),
+      id: zLocalizedNumber(),
       isActive: z.boolean(),
       reason: z.string().optional(),
     }))
@@ -882,7 +872,7 @@ export const adminRouter = router({
   // Verify facility
   verifyFacility: adminProcedure
     .input(z.object({
-      id: z.number(),
+      id: zLocalizedNumber(),
       status: z.enum(["verified", "rejected"]),
       reason: z.string().optional(),
     }))
@@ -910,7 +900,7 @@ export const adminRouter = router({
   // Toggle marketplace visibility
   toggleMarketplace: adminProcedure
     .input(z.object({
-      id: z.number(),
+      id: zLocalizedNumber(),
       enabled: z.boolean(),
     }))
     .mutation(async ({ ctx, input }) => {
@@ -935,7 +925,7 @@ export const adminRouter = router({
   
   // Delete facility
   deleteFacility: adminProcedure
-    .input(z.object({ id: z.number() }))
+    .input(z.object({ id: zLocalizedNumber() }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });

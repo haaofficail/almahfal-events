@@ -1,10 +1,8 @@
 import { z } from "zod";
 import { publicProcedure, protectedProcedure, router } from "./_core/trpc";
 import { getDb } from "./db";
-import { 
-  bookings, services, users, reviews, facilities, 
-  notifications, payments, serviceImages 
-} from "../drizzle/schema";
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
+import { bookings, services, users, reviews, facilities, notifications, payments, serviceImages } from "../drizzle/schema";
 import { eq, and, desc, sql, gte, lte, count, sum, avg, or, like } from "drizzle-orm";
 import { TRPCError } from "@trpc/server";
 
@@ -12,7 +10,7 @@ export const vendorRouter = router({
   // إحصائيات المورد الرئيسية
   getStats: protectedProcedure
     .input(z.object({
-      facilityId: z.number().optional(),
+      facilityId: zLocalizedNumber().optional(),
       period: z.enum(["today", "week", "month", "year", "all"]).default("month"),
     }))
     .query(async ({ ctx, input }) => {
@@ -137,8 +135,8 @@ export const vendorRouter = router({
     .input(z.object({
       status: z.enum(["all", "pending", "confirmed", "completed", "cancelled"]).default("all"),
       search: z.string().optional(),
-      page: z.number().default(1),
-      limit: z.number().default(10),
+      page: zLocalizedNumber().default(1),
+      limit: zLocalizedNumber().default(10),
     }))
     .query(async ({ ctx, input }) => {
       const db = await getDb();
@@ -233,7 +231,7 @@ export const vendorRouter = router({
   // تحديث حالة الحجز (قبول/رفض)
   updateBookingStatus: protectedProcedure
     .input(z.object({
-      bookingId: z.number(),
+      bookingId: zLocalizedNumber(),
       status: z.enum(["confirmed", "cancelled", "completed"]),
       reason: z.string().optional(),
     }))
@@ -316,8 +314,8 @@ export const vendorRouter = router({
   getCustomers: protectedProcedure
     .input(z.object({
       search: z.string().optional(),
-      page: z.number().default(1),
-      limit: z.number().default(10),
+      page: zLocalizedNumber().default(1),
+      limit: zLocalizedNumber().default(10),
     }))
     .query(async ({ ctx, input }) => {
       const db = await getDb();
@@ -437,7 +435,7 @@ export const vendorRouter = router({
   getNotifications: protectedProcedure
     .input(z.object({
       unreadOnly: z.boolean().default(false),
-      limit: z.number().default(20),
+      limit: zLocalizedNumber().default(20),
     }))
     .query(async ({ ctx, input }) => {
       const db = await getDb();
@@ -471,7 +469,7 @@ export const vendorRouter = router({
   // تعليم الإشعار كمقروء
   markNotificationRead: protectedProcedure
     .input(z.object({
-      notificationId: z.number(),
+      notificationId: zLocalizedNumber(),
     }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
@@ -698,13 +696,13 @@ export const vendorRouter = router({
     .input(z.object({
       title: z.string(),
       description: z.string(),
-      categoryId: z.number(),
-      pricePerDay: z.number(),
-      pricePerHour: z.number().optional(),
-      deposit: z.number().optional(),
+      categoryId: zLocalizedNumber(),
+      pricePerDay: zLocalizedNumber(),
+      pricePerHour: zLocalizedNumber().optional(),
+      deposit: zLocalizedNumber().optional(),
       location: z.string(),
       city: z.string(),
-      capacity: z.number().optional(),
+      capacity: zLocalizedNumber().optional(),
       features: z.array(z.string()).optional(),
       images: z.array(z.string()).optional(),
     }))
@@ -744,15 +742,15 @@ export const vendorRouter = router({
 
   updateService: protectedProcedure
     .input(z.object({
-      id: z.number(),
+      id: zLocalizedNumber(),
       title: z.string().optional(),
       description: z.string().optional(),
-      pricePerDay: z.number().optional(),
-      pricePerHour: z.number().optional(),
-      deposit: z.number().optional(),
+      pricePerDay: zLocalizedNumber().optional(),
+      pricePerHour: zLocalizedNumber().optional(),
+      deposit: zLocalizedNumber().optional(),
       location: z.string().optional(),
       city: z.string().optional(),
-      capacity: z.number().optional(),
+      capacity: zLocalizedNumber().optional(),
       features: z.array(z.string()).optional(),
       images: z.array(z.string()).optional(),
     }))
@@ -783,7 +781,7 @@ export const vendorRouter = router({
     }),
 
   deleteService: protectedProcedure
-    .input(z.object({ id: z.number() }))
+    .input(z.object({ id: zLocalizedNumber() }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
@@ -801,7 +799,7 @@ export const vendorRouter = router({
     }),
 
   toggleServiceStatus: protectedProcedure
-    .input(z.object({ id: z.number(), isAvailable: z.boolean() }))
+    .input(z.object({ id: zLocalizedNumber(), isAvailable: z.boolean() }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
@@ -815,7 +813,7 @@ export const vendorRouter = router({
 
   // إدارة الحجوزات
   getBookingDetails: protectedProcedure
-    .input(z.object({ id: z.number() }))
+    .input(z.object({ id: zLocalizedNumber() }))
     .query(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
@@ -852,11 +850,11 @@ export const vendorRouter = router({
   // إعدادات الحجز الذكي
   updateBookingSettings: protectedProcedure
     .input(z.object({
-      serviceId: z.number(),
+      serviceId: zLocalizedNumber(),
       allowDailyBooking: z.boolean().optional(),
       allowHourlyBooking: z.boolean().optional(),
       allowMultipleDays: z.boolean().optional(),
-      minHours: z.number().optional(),
+      minHours: zLocalizedNumber().optional(),
     }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
@@ -880,12 +878,12 @@ export const vendorRouter = router({
 
   addBookingExample: protectedProcedure
     .input(z.object({
-      serviceId: z.number(),
+      serviceId: zLocalizedNumber(),
       title: z.string(),
       description: z.string().optional(),
       durationType: z.enum(["daily", "hourly", "multiple_days"]),
-      duration: z.number(), // عدد الأيام أو الساعات
-      price: z.number(),
+      duration: zLocalizedNumber(), // عدد الأيام أو الساعات
+      price: zLocalizedNumber(),
     }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
@@ -928,7 +926,7 @@ export const vendorRouter = router({
 
   deleteBookingExample: protectedProcedure
     .input(z.object({
-      serviceId: z.number(),
+      serviceId: zLocalizedNumber(),
       exampleId: z.string(),
     }))
     .mutation(async ({ ctx, input }) => {
@@ -963,7 +961,7 @@ export const vendorRouter = router({
     }),
 
   getBookingSettings: protectedProcedure
-    .input(z.object({ serviceId: z.number() }))
+    .input(z.object({ serviceId: zLocalizedNumber() }))
     .query(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
@@ -1005,8 +1003,8 @@ export const vendorRouter = router({
     .input(z.object({
       status: z.enum(["all", "pending", "answered"]).default("all"),
       search: z.string().optional(),
-      page: z.number().default(1),
-      limit: z.number().default(20),
+      page: zLocalizedNumber().default(1),
+      limit: zLocalizedNumber().default(20),
     }))
     .query(async ({ ctx, input }) => {
       const db = await getDb();
@@ -1099,7 +1097,7 @@ export const vendorRouter = router({
   // الرد على استفسار
   replyToInquiry: protectedProcedure
     .input(z.object({
-      inquiryId: z.number(),
+      inquiryId: zLocalizedNumber(),
       message: z.string().min(1),
     }))
     .mutation(async ({ ctx, input }) => {
@@ -1211,7 +1209,7 @@ export const vendorRouter = router({
   // حذف قالب رد
   deleteInquiryTemplate: protectedProcedure
     .input(z.object({
-      templateId: z.number(),
+      templateId: zLocalizedNumber(),
     }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
@@ -1441,9 +1439,9 @@ export const vendorRouter = router({
    */
   getBookingsForCalendar: protectedProcedure
     .input(z.object({
-      startDate: z.number(),
-      endDate: z.number(),
-      serviceId: z.number().optional(),
+      startDate: zLocalizedNumber(),
+      endDate: zLocalizedNumber(),
+      serviceId: zLocalizedNumber().optional(),
     }))
     .query(async ({ ctx, input }) => {
       const db = await getDb();

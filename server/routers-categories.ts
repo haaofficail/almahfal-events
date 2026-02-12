@@ -1,6 +1,8 @@
 import { z } from "zod";
-import { publicProcedure, protectedProcedure, router } from "./_core/trpc";
+import { publicProcedure, router } from "./_core/trpc";
+import { adminProcedure } from "./_core/procedures";
 import * as dbCategories from "./db-categories";
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
 
 export const categoriesRouter = router({
   /**
@@ -14,7 +16,7 @@ export const categoriesRouter = router({
    * Get category by ID
    */
   getById: publicProcedure
-    .input(z.object({ id: z.number() }))
+    .input(z.object({ id: zLocalizedNumber() }))
     .query(async ({ input }) => {
       return await dbCategories.getCategoryById(input.id);
     }),
@@ -31,7 +33,7 @@ export const categoriesRouter = router({
   /**
    * Create new category (Admin only)
    */
-  create: protectedProcedure
+  create: adminProcedure
     .input(
       z.object({
         name: z.string(),
@@ -40,38 +42,30 @@ export const categoriesRouter = router({
         description: z.string().optional(),
         icon: z.string().optional(),
         image: z.string().optional(),
-        displayOrder: z.number().optional(),
+        displayOrder: zLocalizedNumber().optional(),
       })
     )
-    .mutation(async ({ input, ctx }) => {
-      if (ctx.user.role !== "admin") {
-        throw new Error("Unauthorized");
-      }
-      return await dbCategories.createCategory(input);
+    .mutation(async ({ input, ctx }) => {      return await dbCategories.createCategory(input);
     }),
 
   /**
    * Update category (Admin only)
    */
-  update: protectedProcedure
+  update: adminProcedure
     .input(
       z.object({
-        id: z.number(),
+        id: zLocalizedNumber(),
         name: z.string().optional(),
         nameAr: z.string().optional(),
         slug: z.string().optional(),
         description: z.string().optional(),
         icon: z.string().optional(),
         image: z.string().optional(),
-        displayOrder: z.number().optional(),
+        displayOrder: zLocalizedNumber().optional(),
         isActive: z.boolean().optional(),
       })
     )
-    .mutation(async ({ input, ctx }) => {
-      if (ctx.user.role !== "admin") {
-        throw new Error("Unauthorized");
-      }
-      const { id, ...data } = input;
+    .mutation(async ({ input, ctx }) => {      const { id, ...data } = input;
       await dbCategories.updateCategory(id, data);
       return { success: true };
     }),
@@ -79,13 +73,9 @@ export const categoriesRouter = router({
   /**
    * Delete category (Admin only)
    */
-  delete: protectedProcedure
-    .input(z.object({ id: z.number() }))
-    .mutation(async ({ input, ctx }) => {
-      if (ctx.user.role !== "admin") {
-        throw new Error("Unauthorized");
-      }
-      await dbCategories.deleteCategory(input.id);
+  delete: adminProcedure
+    .input(z.object({ id: zLocalizedNumber() }))
+    .mutation(async ({ input, ctx }) => {      await dbCategories.deleteCategory(input.id);
       return { success: true };
     }),
 
@@ -93,7 +83,7 @@ export const categoriesRouter = router({
    * Get categories for a service
    */
   getServiceCategories: publicProcedure
-    .input(z.object({ serviceId: z.number() }))
+    .input(z.object({ serviceId: zLocalizedNumber() }))
     .query(async ({ input }) => {
       return await dbCategories.getServiceCategories(input.serviceId);
     }),
@@ -101,18 +91,14 @@ export const categoriesRouter = router({
   /**
    * Set service categories (Admin only)
    */
-  setServiceCategories: protectedProcedure
+  setServiceCategories: adminProcedure
     .input(
       z.object({
-        serviceId: z.number(),
-        categoryIds: z.array(z.number()),
+        serviceId: zLocalizedNumber(),
+        categoryIds: z.array(zLocalizedNumber()),
       })
     )
-    .mutation(async ({ input, ctx }) => {
-      if (ctx.user.role !== "admin") {
-        throw new Error("Unauthorized");
-      }
-      await dbCategories.setServiceCategories(input.serviceId, input.categoryIds);
+    .mutation(async ({ input, ctx }) => {      await dbCategories.setServiceCategories(input.serviceId, input.categoryIds);
       return { success: true };
     }),
 
@@ -120,7 +106,7 @@ export const categoriesRouter = router({
    * Get services by category
    */
   getServicesByCategory: publicProcedure
-    .input(z.object({ categoryId: z.number() }))
+    .input(z.object({ categoryId: zLocalizedNumber() }))
     .query(async ({ input }) => {
       return await dbCategories.getServicesByCategory(input.categoryId);
     }),
@@ -129,7 +115,7 @@ export const categoriesRouter = router({
    * Get category statistics
    */
   getStats: publicProcedure
-    .input(z.object({ categoryId: z.number() }))
+    .input(z.object({ categoryId: zLocalizedNumber() }))
     .query(async ({ input }) => {
       return await dbCategories.getCategoryStats(input.categoryId);
     }),

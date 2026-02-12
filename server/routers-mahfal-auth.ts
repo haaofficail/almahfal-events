@@ -7,6 +7,7 @@ import { TRPCError } from "@trpc/server";
 import * as bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import { ENV } from "./_core/env";
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
 
 // ⚠️ وضع التطوير: تعطيل OTP مؤقتاً لتجربة النظام
 const DEV_MODE = true; // تغيير إلى false لتفعيل OTP
@@ -314,7 +315,7 @@ export const mahfalAuthRouter = router({
   // تحديث دور المستخدم (للأدمن)
   updateUserRole: protectedProcedure
     .input(z.object({
-      userId: z.number(),
+      userId: zLocalizedNumber(),
       role: z.enum(["user", "provider", "admin"]),
     }))
     .mutation(async ({ ctx, input }) => {

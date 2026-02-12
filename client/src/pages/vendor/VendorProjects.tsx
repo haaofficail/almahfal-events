@@ -171,7 +171,6 @@ export default function VendorProjects() {
     if (projectDialog.project) {
       updateProject.mutate({ projectId: projectDialog.project.id, ...data });
     } else {
-      // @ts-expect-error auto-fix
       createProject.mutate(data);
     }
   };
@@ -183,7 +182,6 @@ export default function VendorProjects() {
   };
 
   const handleStatusChange = (projectId: number, status: string) => {
-    // @ts-expect-error auto-fix
     updateStatus.mutate({ projectId, status });
   };
 
@@ -261,7 +259,6 @@ export default function VendorProjects() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm nasaq-text-sec">قيد التنفيذ</p>
-                // @ts-expect-error auto-fix
                 <p className="text-2xl font-bold mt-1 text-[var(--nasaq-primary)]">{toArabicNumber(stats.active)}</p>
               </div>
               <Clock className="w-10 h-10 text-[var(--nasaq-primary)] opacity-20" />
@@ -292,7 +289,6 @@ export default function VendorProjects() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm nasaq-text-sec">إجمالي الميزانية</p>
-                // @ts-expect-error auto-fix
                 <p className="text-2xl font-bold mt-1">{toArabicNumber(stats.total)} ر.س</p>
               </div>
               <DollarSign className="w-10 h-10 text-primary opacity-20" />

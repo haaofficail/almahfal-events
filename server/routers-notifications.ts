@@ -1,32 +1,20 @@
 import { z } from "zod";
-import { publicProcedure, protectedProcedure, router } from "./_core/trpc";
+import { publicProcedure, router } from "./_core/trpc";
+import { adminProcedure } from "./_core/procedures";
 import { TRPCError } from "@trpc/server";
 import * as db from "./db";
 import { getDb } from "./db";
-import { 
-  notifications, 
-  notificationPreferences, 
-  notificationTemplates,
-  notificationLogs,
-  pushSubscriptions 
-} from "../drizzle/schema";
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
+import { notifications, notificationPreferences, notificationTemplates, notificationLogs, pushSubscriptions } from "../drizzle/schema";
 import { eq, desc, and } from "drizzle-orm";
-
-// Admin procedure
-const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
-  if (ctx.user.role !== "admin") {
-    throw new TRPCError({ code: "FORBIDDEN", message: "Admin access required" });
-  }
-  return next({ ctx });
-});
 
 export const notificationsRouter = router({
   /**
    * Get user's notifications
    */
-  getMyNotifications: protectedProcedure
+  getMyNotifications: adminProcedure
     .input(z.object({ 
-      limit: z.number().optional(),
+      limit: zLocalizedNumber().optional(),
       unreadOnly: z.boolean().optional() 
     }).optional())
     .query(async ({ ctx, input }) => {
@@ -49,7 +37,7 @@ export const notificationsRouter = router({
   /**
    * Get unread count
    */
-  getUnreadCount: protectedProcedure.query(async ({ ctx }) => {
+  getUnreadCount: adminProcedure.query(async ({ ctx }) => {
     const database = await getDb();
     if (!database) throw new Error("Database not available");
 
@@ -69,8 +57,8 @@ export const notificationsRouter = router({
   /**
    * Mark notification as read
    */
-  markAsRead: protectedProcedure
-    .input(z.object({ id: z.number() }))
+  markAsRead: adminProcedure
+    .input(z.object({ id: zLocalizedNumber() }))
     .mutation(async ({ ctx, input }) => {
       const database = await getDb();
       if (!database) throw new Error("Database not available");
@@ -91,7 +79,7 @@ export const notificationsRouter = router({
   /**
    * Mark all as read
    */
-  markAllAsRead: protectedProcedure.mutation(async ({ ctx }) => {
+  markAllAsRead: adminProcedure.mutation(async ({ ctx }) => {
     const database = await getDb();
     if (!database) throw new Error("Database not available");
 
@@ -111,8 +99,8 @@ export const notificationsRouter = router({
   /**
    * Delete notification
    */
-  deleteNotification: protectedProcedure
-    .input(z.object({ id: z.number() }))
+  deleteNotification: adminProcedure
+    .input(z.object({ id: zLocalizedNumber() }))
     .mutation(async ({ ctx, input }) => {
       const database = await getDb();
       if (!database) throw new Error("Database not available");
@@ -132,7 +120,7 @@ export const notificationsRouter = router({
   /**
    * Get user preferences
    */
-  getMyPreferences: protectedProcedure.query(async ({ ctx }) => {
+  getMyPreferences: adminProcedure.query(async ({ ctx }) => {
     const database = await getDb();
     if (!database) throw new Error("Database not available");
 
@@ -163,7 +151,7 @@ export const notificationsRouter = router({
   /**
    * Update user preferences
    */
-  updateMyPreferences: protectedProcedure
+  updateMyPreferences: adminProcedure
     .input(
       z.object({
         inAppEnabled: z.boolean().optional(),
@@ -246,7 +234,7 @@ export const notificationsRouter = router({
   updateTemplate: adminProcedure
     .input(
       z.object({
-        id: z.number(),
+        id: zLocalizedNumber(),
         name: z.string().optional(),
         type: z.string().optional(),
         titleAr: z.string().optional(),
@@ -278,7 +266,7 @@ export const notificationsRouter = router({
    * Admin: Delete template
    */
   deleteTemplate: adminProcedure
-    .input(z.object({ id: z.number() }))
+    .input(z.object({ id: zLocalizedNumber() }))
     .mutation(async ({ input }) => {
       const database = await getDb();
       if (!database) throw new Error("Database not available");
@@ -296,7 +284,7 @@ export const notificationsRouter = router({
   sendCustomNotification: adminProcedure
     .input(
       z.object({
-        userIds: z.array(z.number()).optional(), // If empty, send to all
+        userIds: z.array(zLocalizedNumber()).optional(), // If empty, send to all
         title: z.string(),
         message: z.string(),
         type: z.enum([
@@ -349,7 +337,7 @@ export const notificationsRouter = router({
    */
   getNotificationLogs: adminProcedure
     .input(z.object({ 
-      limit: z.number().optional(),
+      limit: zLocalizedNumber().optional(),
       channel: z.enum(["in_app", "email", "whatsapp", "push", "sms"]).optional()
     }).optional())
     .query(async ({ input }) => {

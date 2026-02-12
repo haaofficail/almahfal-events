@@ -4,6 +4,7 @@ import { getDb } from "./db";
 import { facilities, categories, users } from "../drizzle/schema";
 import { eq, and, desc, like, sql, or, isNull, isNotNull } from "drizzle-orm";
 import { TRPCError } from "@trpc/server";
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
 
 /**
  * Marketplace Stores Router
@@ -22,8 +23,8 @@ export const marketplaceStoresRouter = router({
       city: z.string().optional(), // المدينة (all = الكل)
       verified: z.string().optional(), // التوثيق (all = الكل, verified = موثقة فقط)
       search: z.string().optional(), // البحث بالاسم
-      page: z.number().default(1),
-      limit: z.number().default(12),
+      page: zLocalizedNumber().default(1),
+      limit: zLocalizedNumber().default(12),
     }))
     .query(async ({ input }) => {
       const db = await getDb();

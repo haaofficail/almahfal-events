@@ -2,6 +2,7 @@ import { z } from "zod";
 import { router, protectedProcedure, publicProcedure } from "./_core/trpc";
 import { TRPCError } from "@trpc/server";
 import * as flowerDb from "./db-flowers";
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
 
 // ═══════════════════════════════════════════════════════════════
 // نظام محلات الورد — tRPC Router
@@ -12,25 +13,25 @@ export const flowersRouter = router({
   // ─── مخزون الورد ────────────────────────────────────────────
   inventory: router({
     list: protectedProcedure
-      .input(z.object({ facilityId: z.number() }))
+      .input(z.object({ facilityId: zLocalizedNumber() }))
       .query(({ input }) => flowerDb.getFlowerInventory(input.facilityId)),
 
     getById: protectedProcedure
-      .input(z.object({ id: z.number() }))
+      .input(z.object({ id: zLocalizedNumber() }))
       .query(({ input }) => flowerDb.getFlowerById(input.id)),
 
     add: protectedProcedure
       .input(z.object({
-        facilityId: z.number(),
+        facilityId: zLocalizedNumber(),
         name: z.string().min(1),
         nameEn: z.string().optional(),
         source: z.string().min(1),
         color: z.string().optional(),
-        quantity: z.number().min(0),
+        quantity: zLocalizedNumber().min(0),
         unitCost: z.string(),
         unitPrice: z.string().optional(),
-        receivedAt: z.number(),
-        shelfLifeHours: z.number().optional(),
+        receivedAt: zLocalizedNumber(),
+        shelfLifeHours: zLocalizedNumber().optional(),
         showToCustomer: z.boolean().optional(),
         image: z.string().optional(),
         notes: z.string().optional(),
@@ -39,15 +40,15 @@ export const flowersRouter = router({
 
     update: protectedProcedure
       .input(z.object({
-        id: z.number(),
+        id: zLocalizedNumber(),
         name: z.string().optional(),
         nameEn: z.string().optional(),
         source: z.string().optional(),
         color: z.string().optional(),
-        quantity: z.number().optional(),
+        quantity: zLocalizedNumber().optional(),
         unitCost: z.string().optional(),
         unitPrice: z.string().optional(),
-        shelfLifeHours: z.number().optional(),
+        shelfLifeHours: zLocalizedNumber().optional(),
         showToCustomer: z.boolean().optional(),
         status: z.enum(["active", "low_stock", "expired", "archived"]).optional(),
         image: z.string().optional(),
@@ -59,39 +60,39 @@ export const flowersRouter = router({
       }),
 
     toggleActive: protectedProcedure
-      .input(z.object({ id: z.number(), status: z.enum(["active", "archived"]) }))
+      .input(z.object({ id: zLocalizedNumber(), status: z.enum(["active", "archived"]) }))
       .mutation(({ input }) => flowerDb.updateFlower(input.id, { status: input.status })),
 
     archive: protectedProcedure
-      .input(z.object({ id: z.number() }))
+      .input(z.object({ id: zLocalizedNumber() }))
       .mutation(({ input }) => flowerDb.archiveFlower(input.id)),
 
     delete: protectedProcedure
-      .input(z.object({ id: z.number() }))
+      .input(z.object({ id: zLocalizedNumber() }))
       .mutation(({ input }) => flowerDb.deleteFlowerIfUnsold(input.id)),
   }),
 
   // ─── الباقات ────────────────────────────────────────────────
   bouquets: router({
     list: protectedProcedure
-      .input(z.object({ facilityId: z.number() }))
+      .input(z.object({ facilityId: zLocalizedNumber() }))
       .query(({ input }) => flowerDb.getBouquetTemplates(input.facilityId)),
 
     getById: protectedProcedure
-      .input(z.object({ id: z.number() }))
+      .input(z.object({ id: zLocalizedNumber() }))
       .query(({ input }) => flowerDb.getBouquetById(input.id)),
 
     published: publicProcedure
-      .input(z.object({ facilityId: z.number() }))
+      .input(z.object({ facilityId: zLocalizedNumber() }))
       .query(({ input }) => flowerDb.getPublishedBouquets(input.facilityId)),
 
     dailyOffers: publicProcedure
-      .input(z.object({ facilityId: z.number() }))
+      .input(z.object({ facilityId: zLocalizedNumber() }))
       .query(({ input }) => flowerDb.getDailyOfferBouquets(input.facilityId)),
 
     add: protectedProcedure
       .input(z.object({
-        facilityId: z.number(),
+        facilityId: zLocalizedNumber(),
         name: z.string().min(1),
         description: z.string().optional(),
         image: z.string().optional(),
@@ -108,13 +109,13 @@ export const flowersRouter = router({
         suitableForRush: z.boolean().optional(),
         isDailyOffer: z.boolean().optional(),
         status: z.enum(["draft", "published"]).optional(),
-        displayOrder: z.number().optional(),
+        displayOrder: zLocalizedNumber().optional(),
       }))
       .mutation(({ input }) => flowerDb.createBouquet(input)),
 
     update: protectedProcedure
       .input(z.object({
-        id: z.number(),
+        id: zLocalizedNumber(),
         name: z.string().optional(),
         description: z.string().optional(),
         image: z.string().optional(),
@@ -131,7 +132,7 @@ export const flowersRouter = router({
         suitableForRush: z.boolean().optional(),
         isDailyOffer: z.boolean().optional(),
         status: z.enum(["draft", "published", "archived"]).optional(),
-        displayOrder: z.number().optional(),
+        displayOrder: zLocalizedNumber().optional(),
       }))
       .mutation(({ input }) => {
         const { id, ...data } = input;
@@ -139,35 +140,35 @@ export const flowersRouter = router({
       }),
 
     toggleActive: protectedProcedure
-      .input(z.object({ id: z.number(), isActive: z.boolean() }))
+      .input(z.object({ id: zLocalizedNumber(), isActive: z.boolean() }))
       .mutation(({ input }) => flowerDb.updateBouquet(input.id, { isActive: input.isActive })),
 
     delete: protectedProcedure
-      .input(z.object({ id: z.number() }))
+      .input(z.object({ id: zLocalizedNumber() }))
       .mutation(({ input }) => flowerDb.archiveBouquet(input.id)),
 
     archive: protectedProcedure
-      .input(z.object({ id: z.number() }))
+      .input(z.object({ id: zLocalizedNumber() }))
       .mutation(({ input }) => flowerDb.archiveBouquet(input.id)),
   }),
 
   // ─── الفازات ────────────────────────────────────────────────
   vases: router({
     list: protectedProcedure
-      .input(z.object({ facilityId: z.number() }))
+      .input(z.object({ facilityId: zLocalizedNumber() }))
       .query(({ input }) => flowerDb.getVaseTemplates(input.facilityId)),
 
     available: publicProcedure
-      .input(z.object({ facilityId: z.number() }))
+      .input(z.object({ facilityId: zLocalizedNumber() }))
       .query(({ input }) => flowerDb.getAvailableVases(input.facilityId)),
 
     add: protectedProcedure
       .input(z.object({
-        facilityId: z.number(),
+        facilityId: zLocalizedNumber(),
         capacity: z.enum(["small", "medium", "large"]),
         sourceType: z.enum(["shop", "supplier"]).optional(),
         price: z.string(),
-        quantity: z.number().optional(),
+        quantity: zLocalizedNumber().optional(),
         isAvailableToday: z.boolean().optional(),
         substitutePolicy: z.enum(["refund", "upgrade", "none"]).optional(),
       }))
@@ -175,11 +176,11 @@ export const flowersRouter = router({
 
     update: protectedProcedure
       .input(z.object({
-        id: z.number(),
+        id: zLocalizedNumber(),
         capacity: z.enum(["small", "medium", "large"]).optional(),
         sourceType: z.enum(["shop", "supplier"]).optional(),
         price: z.string().optional(),
-        quantity: z.number().optional(),
+        quantity: zLocalizedNumber().optional(),
         isAvailableToday: z.boolean().optional(),
         isActive: z.boolean().optional(),
         substitutePolicy: z.enum(["refund", "upgrade", "none"]).optional(),
@@ -190,54 +191,54 @@ export const flowersRouter = router({
       }),
 
     toggleAvailability: protectedProcedure
-      .input(z.object({ id: z.number(), isAvailableToday: z.boolean() }))
+      .input(z.object({ id: zLocalizedNumber(), isAvailableToday: z.boolean() }))
       .mutation(({ input }) => flowerDb.updateVase(input.id, { isAvailableToday: input.isAvailableToday })),
 
     delete: protectedProcedure
-      .input(z.object({ id: z.number() }))
+      .input(z.object({ id: zLocalizedNumber() }))
       .mutation(({ input }) => flowerDb.archiveVase(input.id)),
 
     archive: protectedProcedure
-      .input(z.object({ id: z.number() }))
+      .input(z.object({ id: zLocalizedNumber() }))
       .mutation(({ input }) => flowerDb.archiveVase(input.id)),
   }),
 
   // ─── الهدايا ────────────────────────────────────────────────
   gifts: router({
     list: protectedProcedure
-      .input(z.object({ facilityId: z.number() }))
+      .input(z.object({ facilityId: zLocalizedNumber() }))
       .query(({ input }) => flowerDb.getGiftAddons(input.facilityId)),
 
     available: publicProcedure
-      .input(z.object({ facilityId: z.number() }))
+      .input(z.object({ facilityId: zLocalizedNumber() }))
       .query(({ input }) => flowerDb.getAvailableGiftAddons(input.facilityId)),
 
     add: protectedProcedure
       .input(z.object({
-        facilityId: z.number(),
+        facilityId: zLocalizedNumber(),
         name: z.string().min(1),
         description: z.string().optional(),
         image: z.string().optional(),
         price: z.string(),
-        quantity: z.number().optional(),
+        quantity: zLocalizedNumber().optional(),
         isAvailableToday: z.boolean().optional(),
         hideWhenOutOfStock: z.boolean().optional(),
-        displayOrder: z.number().optional(),
+        displayOrder: zLocalizedNumber().optional(),
       }))
       .mutation(({ input }) => flowerDb.createGiftAddon(input)),
 
     update: protectedProcedure
       .input(z.object({
-        id: z.number(),
+        id: zLocalizedNumber(),
         name: z.string().optional(),
         description: z.string().optional(),
         image: z.string().optional(),
         price: z.string().optional(),
-        quantity: z.number().optional(),
+        quantity: zLocalizedNumber().optional(),
         isAvailableToday: z.boolean().optional(),
         isActive: z.boolean().optional(),
         hideWhenOutOfStock: z.boolean().optional(),
-        displayOrder: z.number().optional(),
+        displayOrder: zLocalizedNumber().optional(),
       }))
       .mutation(({ input }) => {
         const { id, ...data } = input;
@@ -245,49 +246,49 @@ export const flowersRouter = router({
       }),
 
     toggleAvailability: protectedProcedure
-      .input(z.object({ id: z.number(), isAvailableToday: z.boolean() }))
+      .input(z.object({ id: zLocalizedNumber(), isAvailableToday: z.boolean() }))
       .mutation(({ input }) => flowerDb.updateGiftAddon(input.id, { isAvailableToday: input.isAvailableToday })),
 
     delete: protectedProcedure
-      .input(z.object({ id: z.number() }))
+      .input(z.object({ id: zLocalizedNumber() }))
       .mutation(({ input }) => flowerDb.archiveGiftAddon(input.id)),
 
     archive: protectedProcedure
-      .input(z.object({ id: z.number() }))
+      .input(z.object({ id: zLocalizedNumber() }))
       .mutation(({ input }) => flowerDb.archiveGiftAddon(input.id)),
   }),
 
   // ─── الهدايا (alias قديم) ──────────────────────────────────
   giftAddons: router({
     list: protectedProcedure
-      .input(z.object({ facilityId: z.number() }))
+      .input(z.object({ facilityId: zLocalizedNumber() }))
       .query(({ input }) => flowerDb.getGiftAddons(input.facilityId)),
 
     available: publicProcedure
-      .input(z.object({ facilityId: z.number() }))
+      .input(z.object({ facilityId: zLocalizedNumber() }))
       .query(({ input }) => flowerDb.getAvailableGiftAddons(input.facilityId)),
   }),
 
   // ─── الباقات الموسمية ──────────────────────────────────────
   seasonal: router({
     list: protectedProcedure
-      .input(z.object({ facilityId: z.number() }))
+      .input(z.object({ facilityId: zLocalizedNumber() }))
       .query(({ input }) => flowerDb.getSeasonalPackages(input.facilityId)),
 
     active: publicProcedure
-      .input(z.object({ facilityId: z.number() }))
+      .input(z.object({ facilityId: zLocalizedNumber() }))
       .query(({ input }) => flowerDb.getActiveSeasonalPackages(input.facilityId)),
 
     add: protectedProcedure
       .input(z.object({
-        facilityId: z.number(),
+        facilityId: zLocalizedNumber(),
         name: z.string().min(1),
         description: z.string().optional(),
         image: z.string().optional(),
         components: z.any().optional(),
         price: z.string(),
-        startDate: z.number().optional(),
-        endDate: z.number().optional(),
+        startDate: zLocalizedNumber().optional(),
+        endDate: zLocalizedNumber().optional(),
         isActive: z.boolean().optional(),
         status: z.enum(["draft", "published"]).optional(),
       }))
@@ -295,14 +296,14 @@ export const flowersRouter = router({
 
     update: protectedProcedure
       .input(z.object({
-        id: z.number(),
+        id: zLocalizedNumber(),
         name: z.string().optional(),
         description: z.string().optional(),
         image: z.string().optional(),
         components: z.any().optional(),
         price: z.string().optional(),
-        startDate: z.number().optional(),
-        endDate: z.number().optional(),
+        startDate: zLocalizedNumber().optional(),
+        endDate: zLocalizedNumber().optional(),
         isActive: z.boolean().optional(),
         status: z.enum(["draft", "published", "archived"]).optional(),
       }))
@@ -312,35 +313,35 @@ export const flowersRouter = router({
       }),
 
     toggleActive: protectedProcedure
-      .input(z.object({ id: z.number(), isActive: z.boolean() }))
+      .input(z.object({ id: zLocalizedNumber(), isActive: z.boolean() }))
       .mutation(({ input }) => flowerDb.updateSeasonalPackage(input.id, { isActive: input.isActive })),
 
     delete: protectedProcedure
-      .input(z.object({ id: z.number() }))
+      .input(z.object({ id: zLocalizedNumber() }))
       .mutation(({ input }) => flowerDb.archiveSeasonalPackage(input.id)),
 
     archive: protectedProcedure
-      .input(z.object({ id: z.number() }))
+      .input(z.object({ id: zLocalizedNumber() }))
       .mutation(({ input }) => flowerDb.archiveSeasonalPackage(input.id)),
   }),
 
   // ─── مناطق التوصيل ─────────────────────────────────────────
   delivery: router({
     list: protectedProcedure
-      .input(z.object({ facilityId: z.number() }))
+      .input(z.object({ facilityId: zLocalizedNumber() }))
       .query(({ input }) => flowerDb.getDeliveryZones(input.facilityId)),
 
     active: publicProcedure
-      .input(z.object({ facilityId: z.number() }))
+      .input(z.object({ facilityId: zLocalizedNumber() }))
       .query(({ input }) => flowerDb.getActiveDeliveryZones(input.facilityId)),
 
     add: protectedProcedure
       .input(z.object({
-        facilityId: z.number(),
+        facilityId: zLocalizedNumber(),
         zoneName: z.string().min(1),
         zoneType: z.enum(["near", "medium", "far"]),
         price: z.string(),
-        estimatedMinutes: z.number().optional(),
+        estimatedMinutes: zLocalizedNumber().optional(),
         allowVase: z.boolean().optional(),
         allowCustomization: z.boolean().optional(),
         maxWeight: z.string().optional(),
@@ -349,11 +350,11 @@ export const flowersRouter = router({
 
     update: protectedProcedure
       .input(z.object({
-        id: z.number(),
+        id: zLocalizedNumber(),
         zoneName: z.string().optional(),
         zoneType: z.enum(["near", "medium", "far"]).optional(),
         price: z.string().optional(),
-        estimatedMinutes: z.number().optional(),
+        estimatedMinutes: zLocalizedNumber().optional(),
         allowVase: z.boolean().optional(),
         allowCustomization: z.boolean().optional(),
         maxWeight: z.string().optional(),
@@ -365,19 +366,19 @@ export const flowersRouter = router({
       }),
 
     delete: protectedProcedure
-      .input(z.object({ id: z.number() }))
+      .input(z.object({ id: zLocalizedNumber() }))
       .mutation(({ input }) => flowerDb.deleteDeliveryZone(input.id)),
   }),
 
   // ─── كروت الإهداء ──────────────────────────────────────────
   giftCards: router({
     list: protectedProcedure
-      .input(z.object({ facilityId: z.number() }))
+      .input(z.object({ facilityId: zLocalizedNumber() }))
       .query(({ input }) => flowerDb.getFlowerGiftCards(input.facilityId)),
 
     add: protectedProcedure
       .input(z.object({
-        facilityId: z.number(),
+        facilityId: zLocalizedNumber(),
         cardType: z.enum(["general", "custom_image", "text_only"]).optional(),
         templateName: z.string().optional(),
         defaultMessage: z.string().optional(),
@@ -390,7 +391,7 @@ export const flowersRouter = router({
 
     update: protectedProcedure
       .input(z.object({
-        id: z.number(),
+        id: zLocalizedNumber(),
         cardType: z.enum(["general", "custom_image", "text_only"]).optional(),
         templateName: z.string().optional(),
         defaultMessage: z.string().optional(),
@@ -406,30 +407,30 @@ export const flowersRouter = router({
       }),
 
     toggleActive: protectedProcedure
-      .input(z.object({ id: z.number(), isActive: z.boolean() }))
+      .input(z.object({ id: zLocalizedNumber(), isActive: z.boolean() }))
       .mutation(({ input }) => flowerDb.updateFlowerGiftCard(input.id, { isActive: input.isActive })),
 
     delete: protectedProcedure
-      .input(z.object({ id: z.number() }))
+      .input(z.object({ id: zLocalizedNumber() }))
       .mutation(({ input }) => flowerDb.archiveFlowerGiftCard(input.id)),
 
     archive: protectedProcedure
-      .input(z.object({ id: z.number() }))
+      .input(z.object({ id: zLocalizedNumber() }))
       .mutation(({ input }) => flowerDb.archiveFlowerGiftCard(input.id)),
   }),
 
   // ─── أوقات الدوام (schedule alias) ─────────────────────────
   schedule: router({
     get: protectedProcedure
-      .input(z.object({ facilityId: z.number() }))
+      .input(z.object({ facilityId: zLocalizedNumber() }))
       .query(({ input }) => flowerDb.getBusinessHours(input.facilityId)),
 
     save: protectedProcedure
       .input(z.object({
-        facilityId: z.number(),
+        facilityId: zLocalizedNumber(),
         hours: z.array(z.object({
-          facilityId: z.number(),
-          dayOfWeek: z.number().min(0).max(6),
+          facilityId: zLocalizedNumber(),
+          dayOfWeek: zLocalizedNumber().min(0).max(6),
           isOpen: z.boolean(),
           openTime: z.string().optional(),
           closeTime: z.string().optional(),
@@ -442,15 +443,15 @@ export const flowersRouter = router({
   // ─── أوقات الدوام (businessHours alias) ────────────────────
   businessHours: router({
     list: protectedProcedure
-      .input(z.object({ facilityId: z.number() }))
+      .input(z.object({ facilityId: zLocalizedNumber() }))
       .query(({ input }) => flowerDb.getBusinessHours(input.facilityId)),
 
     save: protectedProcedure
       .input(z.object({
-        facilityId: z.number(),
+        facilityId: zLocalizedNumber(),
         hours: z.array(z.object({
-          facilityId: z.number(),
-          dayOfWeek: z.number().min(0).max(6),
+          facilityId: zLocalizedNumber(),
+          dayOfWeek: zLocalizedNumber().min(0).max(6),
           isOpen: z.boolean(),
           openTime: z.string().optional(),
           closeTime: z.string().optional(),
@@ -463,23 +464,23 @@ export const flowersRouter = router({
   // ─── قواعد المحل ───────────────────────────────────────────
   rules: router({
     get: protectedProcedure
-      .input(z.object({ facilityId: z.number() }))
+      .input(z.object({ facilityId: zLocalizedNumber() }))
       .query(({ input }) => flowerDb.getShopRules(input.facilityId)),
 
     save: protectedProcedure
       .input(z.object({
-        facilityId: z.number(),
+        facilityId: zLocalizedNumber(),
         rushModeEnabled: z.boolean().optional(),
         rushHideGifts: z.boolean().optional(),
         rushHideCustomization: z.boolean().optional(),
         rushOnlyQuickBouquets: z.boolean().optional(),
         dailyOfferEnabled: z.boolean().optional(),
         dailyOfferAutoGenerate: z.boolean().optional(),
-        dailyOfferMaxQuantity: z.number().optional(),
-        dailyOfferDiscountPercent: z.number().optional(),
+        dailyOfferMaxQuantity: zLocalizedNumber().optional(),
+        dailyOfferDiscountPercent: zLocalizedNumber().optional(),
         showFlowerDetails: z.boolean().optional(),
         allowCustomBouquet: z.boolean().optional(),
-        maxCustomOptions: z.number().optional(),
+        maxCustomOptions: zLocalizedNumber().optional(),
       }))
       .mutation(({ input }) => {
         const { facilityId, ...data } = input;
@@ -488,18 +489,18 @@ export const flowersRouter = router({
 
     update: protectedProcedure
       .input(z.object({
-        facilityId: z.number(),
+        facilityId: zLocalizedNumber(),
         rushModeEnabled: z.boolean().optional(),
         rushHideGifts: z.boolean().optional(),
         rushHideCustomization: z.boolean().optional(),
         rushOnlyQuickBouquets: z.boolean().optional(),
         dailyOfferEnabled: z.boolean().optional(),
         dailyOfferAutoGenerate: z.boolean().optional(),
-        dailyOfferMaxQuantity: z.number().optional(),
-        dailyOfferDiscountPercent: z.number().optional(),
+        dailyOfferMaxQuantity: zLocalizedNumber().optional(),
+        dailyOfferDiscountPercent: zLocalizedNumber().optional(),
         showFlowerDetails: z.boolean().optional(),
         allowCustomBouquet: z.boolean().optional(),
-        maxCustomOptions: z.number().optional(),
+        maxCustomOptions: zLocalizedNumber().optional(),
       }))
       .mutation(({ input }) => {
         const { facilityId, ...data } = input;
@@ -511,13 +512,13 @@ export const flowersRouter = router({
   orders: router({
     list: protectedProcedure
       .input(z.object({
-        facilityId: z.number(),
+        facilityId: zLocalizedNumber(),
         status: z.string().optional(),
       }))
       .query(({ input }) => flowerDb.getFlowerOrders(input.facilityId, input.status)),
 
     getById: protectedProcedure
-      .input(z.object({ id: z.number() }))
+      .input(z.object({ id: zLocalizedNumber() }))
       .query(({ input }) => flowerDb.getFlowerOrderById(input.id)),
 
     myOrders: protectedProcedure
@@ -525,21 +526,21 @@ export const flowersRouter = router({
 
     create: protectedProcedure
       .input(z.object({
-        facilityId: z.number(),
+        facilityId: zLocalizedNumber(),
         orderType: z.enum(["bouquet", "custom", "daily_offer", "seasonal"]).optional(),
-        bouquetTemplateId: z.number().optional(),
-        vaseTemplateId: z.number().optional(),
-        seasonalPackageId: z.number().optional(),
-        giftCardId: z.number().optional(),
+        bouquetTemplateId: zLocalizedNumber().optional(),
+        vaseTemplateId: zLocalizedNumber().optional(),
+        seasonalPackageId: zLocalizedNumber().optional(),
+        giftCardId: zLocalizedNumber().optional(),
         selectedAddons: z.any().optional(),
         customBouquetData: z.any().optional(),
         giftMessage: z.string().optional(),
         giftCardImage: z.string().optional(),
-        deliveryZoneId: z.number().optional(),
+        deliveryZoneId: zLocalizedNumber().optional(),
         deliveryAddress: z.string().optional(),
         deliveryPhone: z.string().optional(),
         deliveryNotes: z.string().optional(),
-        preferredDeliveryTime: z.number().optional(),
+        preferredDeliveryTime: zLocalizedNumber().optional(),
         bouquetPrice: z.string().optional(),
         vasePrice: z.string().optional(),
         addonsPrice: z.string().optional(),
@@ -554,7 +555,7 @@ export const flowersRouter = router({
 
     updateStatus: protectedProcedure
       .input(z.object({
-        id: z.number(),
+        id: zLocalizedNumber(),
         status: z.enum(["pending", "confirmed", "preparing", "ready", "out_for_delivery", "delivered", "cancelled"]),
         cancelReason: z.string().optional(),
       }))
@@ -564,36 +565,36 @@ export const flowersRouter = router({
   // ─── التنبيهات الذكية ──────────────────────────────────────
   alerts: router({
     list: protectedProcedure
-      .input(z.object({ facilityId: z.number() }))
+      .input(z.object({ facilityId: zLocalizedNumber() }))
       .query(({ input }) => flowerDb.getFlowerAlerts(input.facilityId)),
 
     check: protectedProcedure
-      .input(z.object({ facilityId: z.number() }))
+      .input(z.object({ facilityId: zLocalizedNumber() }))
       .mutation(({ input }) => flowerDb.checkFlowerAges(input.facilityId)),
 
     takeAction: protectedProcedure
       .input(z.object({
-        id: z.number(),
+        id: zLocalizedNumber(),
         action: z.enum(["none", "daily_offer", "discount", "hidden"]),
       }))
       .mutation(({ input }) => flowerDb.updateAlertAction(input.id, input.action)),
 
     dismiss: protectedProcedure
-      .input(z.object({ id: z.number() }))
+      .input(z.object({ id: zLocalizedNumber() }))
       .mutation(({ input }) => flowerDb.dismissAlert(input.id)),
   }),
 
   // ─── عرض اليوم ─────────────────────────────────────────────
   dailyOffer: router({
     generate: protectedProcedure
-      .input(z.object({ facilityId: z.number() }))
+      .input(z.object({ facilityId: zLocalizedNumber() }))
       .mutation(({ input }) => flowerDb.generateDailyOffer(input.facilityId)),
   }),
 
   // ─── إحصائيات ──────────────────────────────────────────────
   stats: router({
     get: protectedProcedure
-      .input(z.object({ facilityId: z.number() }))
+      .input(z.object({ facilityId: zLocalizedNumber() }))
       .query(({ input }) => flowerDb.getFlowerShopStats(input.facilityId)),
   }),
 });

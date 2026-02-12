@@ -1,3 +1,4 @@
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
 /**
  * Push Notifications Router
  * إدارة إشعارات التطبيق للأدمن والمستخدمين
@@ -87,7 +88,7 @@ export const pushNotificationsRouter = router({
   sendToUser: protectedProcedure
     .input(
       z.object({
-        userId: z.number(),
+        userId: zLocalizedNumber(),
         title: z.string().min(1).max(255),
         body: z.string().min(1),
         type: z.enum([
@@ -192,8 +193,8 @@ export const pushNotificationsRouter = router({
   getNotificationsLog: protectedProcedure
     .input(
       z.object({
-        page: z.number().default(1),
-        limit: z.number().default(20),
+        page: zLocalizedNumber().default(1),
+        limit: zLocalizedNumber().default(20),
         type: z
           .enum([
             "booking_new",
@@ -332,8 +333,8 @@ export const pushNotificationsRouter = router({
   getRegisteredDevices: protectedProcedure
     .input(
       z.object({
-        page: z.number().default(1),
-        limit: z.number().default(50),
+        page: zLocalizedNumber().default(1),
+        limit: zLocalizedNumber().default(50),
         platform: z.enum(["ios", "android", "web"]).optional(),
         activeOnly: z.boolean().default(true),
       })

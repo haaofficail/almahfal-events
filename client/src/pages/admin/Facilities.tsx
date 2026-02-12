@@ -507,7 +507,6 @@ export default function Facilities() {
                   onClick={() =>
                     handleToggleMarketplace(
                       facilityDetails.id,
-                      // @ts-expect-error auto-fix
                       facilityDetails.marketplaceEnabled
                     )
                   }

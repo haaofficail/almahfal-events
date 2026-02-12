@@ -1,3 +1,4 @@
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
 /**
  * نظام الإدارة المالية المتقدم للأدمن
  * Advanced Financial Management System for Admin
@@ -5,7 +6,8 @@
 
 import { z } from "zod";
 import { TRPCError } from "@trpc/server";
-import { protectedProcedure, router } from "./_core/trpc";
+import { router } from "./_core/trpc";
+import { adminProcedure } from "./_core/procedures";
 import { getDb } from "./db";
 import { 
   users, 
@@ -15,14 +17,6 @@ import {
   bookings,
 } from "../drizzle/schema";
 import { eq, and, or, like, desc, asc, sql, count, sum, avg, gte, lte, between } from "drizzle-orm";
-
-// Admin procedure
-const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
-  if (ctx.user.role !== 'admin') {
-    throw new TRPCError({ code: 'FORBIDDEN', message: 'يجب أن تكون مسؤولاً للوصول إلى هذه الميزة' });
-  }
-  return next({ ctx });
-});
 
 // دالة تسجيل نشاط الأدمن
 async function logAdminActivity(
@@ -120,12 +114,12 @@ export const adminFinanceAdvancedRouter = router({
    */
   listWithdrawals: adminProcedure
     .input(z.object({
-      page: z.number().default(1),
-      limit: z.number().default(20),
+      page: zLocalizedNumber().default(1),
+      limit: zLocalizedNumber().default(20),
       status: z.enum(['all', 'pending', 'approved', 'processing', 'completed', 'rejected', 'cancelled']).default('all'),
       search: z.string().optional(),
-      minAmount: z.number().optional(),
-      maxAmount: z.number().optional(),
+      minAmount: zLocalizedNumber().optional(),
+      maxAmount: zLocalizedNumber().optional(),
       sortBy: z.enum(['newest', 'oldest', 'amount_high', 'amount_low']).default('newest'),
     }).optional())
     .query(async ({ input }) => {
@@ -194,7 +188,7 @@ export const adminFinanceAdvancedRouter = router({
    * تفاصيل طلب سحب
    */
   getWithdrawalById: adminProcedure
-    .input(z.object({ id: z.number() }))
+    .input(z.object({ id: zLocalizedNumber() }))
     .query(async ({ input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: 'Database not available' });
@@ -239,7 +233,7 @@ export const adminFinanceAdvancedRouter = router({
    */
   approveWithdrawal: adminProcedure
     .input(z.object({
-      id: z.number(),
+      id: zLocalizedNumber(),
       notes: z.string().optional(),
     }))
     .mutation(async ({ ctx, input }) => {
@@ -303,7 +297,7 @@ export const adminFinanceAdvancedRouter = router({
    */
   rejectWithdrawal: adminProcedure
     .input(z.object({
-      id: z.number(),
+      id: zLocalizedNumber(),
       reason: z.string(),
     }))
     .mutation(async ({ ctx, input }) => {
@@ -362,7 +356,7 @@ export const adminFinanceAdvancedRouter = router({
    */
   processWithdrawal: adminProcedure
     .input(z.object({
-      id: z.number(),
+      id: zLocalizedNumber(),
       transactionId: z.string().optional(),
       notes: z.string().optional(),
     }))
@@ -420,8 +414,8 @@ export const adminFinanceAdvancedRouter = router({
    */
   listPayments: adminProcedure
     .input(z.object({
-      page: z.number().default(1),
-      limit: z.number().default(20),
+      page: zLocalizedNumber().default(1),
+      limit: zLocalizedNumber().default(20),
       status: z.enum(['all', 'pending', 'completed', 'failed', 'refunded']).default('all'),
       type: z.enum(['all', 'booking', 'subscription', 'deposit']).default('all'),
       search: z.string().optional(),
@@ -487,8 +481,8 @@ export const adminFinanceAdvancedRouter = router({
    */
   refundPayment: adminProcedure
     .input(z.object({
-      paymentId: z.number(),
-      amount: z.number().optional(), // إذا لم يُحدد، يتم استرداد المبلغ كاملاً
+      paymentId: zLocalizedNumber(),
+      amount: zLocalizedNumber().optional(), // إذا لم يُحدد، يتم استرداد المبلغ كاملاً
       reason: z.string(),
     }))
     .mutation(async ({ ctx, input }) => {
@@ -542,7 +536,7 @@ export const adminFinanceAdvancedRouter = router({
    */
   updateGlobalCommission: adminProcedure
     .input(z.object({
-      rate: z.number().min(0).max(100),
+      rate: zLocalizedNumber().min(0).max(100),
     }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
@@ -574,8 +568,8 @@ export const adminFinanceAdvancedRouter = router({
    */
   listVendorBalances: adminProcedure
     .input(z.object({
-      page: z.number().default(1),
-      limit: z.number().default(20),
+      page: zLocalizedNumber().default(1),
+      limit: zLocalizedNumber().default(20),
       search: z.string().optional(),
       sortBy: z.enum(['earnings_high', 'earnings_low', 'balance_high', 'balance_low']).default('earnings_high'),
     }).optional())
@@ -636,8 +630,8 @@ export const adminFinanceAdvancedRouter = router({
    */
   adjustVendorBalance: adminProcedure
     .input(z.object({
-      vendorId: z.number(),
-      amount: z.number(),
+      vendorId: zLocalizedNumber(),
+      amount: zLocalizedNumber(),
       type: z.enum(['add', 'subtract']),
       reason: z.string(),
     }))

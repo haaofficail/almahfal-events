@@ -51,8 +51,6 @@ export default function VendorWhatsAppNotifications() {
   const { toast } = useToast();
   const [settings, setSettings] = useState<Record<string, NotifSetting>>({});
   const [hasChanges, setHasChanges] = useState(false);
-
-  // @ts-expect-error auto-fix
   const { data: facility } = trpc.vendor.getMyFacility.useQuery();
   const facilityId = facility?.id;
 
@@ -115,7 +113,6 @@ export default function VendorWhatsAppNotifications() {
     for (const [eventType, setting] of Object.entries(settings)) {
       await upsertSetting.mutateAsync({
         facilityId,
-        // @ts-expect-error auto-fix
         eventType,
         isActive: setting.isActive,
         recipientType: setting.recipientType,

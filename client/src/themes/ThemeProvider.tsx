@@ -15,7 +15,6 @@ import { neutralTheme } from './neutral-theme';
 const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 
 // Admin theme: يعتمد بالكامل على index.css [data-portal="admin"]
-// @ts-expect-error auto-fix
 const adminTheme: ThemeConfig = {
   name: 'admin',
   colors: {

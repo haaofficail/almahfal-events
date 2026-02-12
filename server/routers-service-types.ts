@@ -1,3 +1,4 @@
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
 /**
  * Service Types Router
  * 
@@ -38,13 +39,13 @@ const dynamicFieldSchema = z.object({
   placeholder: z.string().optional(),
   options: z.array(z.string()).optional(), // للنوع select
   validation: z.object({
-    min: z.number().optional(),
-    max: z.number().optional(),
+    min: zLocalizedNumber().optional(),
+    max: zLocalizedNumber().optional(),
     pattern: z.string().optional(),
   }).optional(),
-  defaultValue: z.union([z.string(), z.number(), z.boolean()]).optional(),
+  defaultValue: z.union([z.string(), zLocalizedNumber(), z.boolean()]).optional(),
   helpText: z.string().optional(),
-  displayOrder: z.number().default(0),
+  displayOrder: zLocalizedNumber().default(0),
 });
 
 /**
@@ -61,7 +62,7 @@ const createServiceTypeSchema = z.object({
   icon: z.string().optional(), // Lucide icon name
   color: z.string().regex(/^#[0-9A-Fa-f]{6}$/, "اللون يجب أن يكون بصيغة HEX (#RRGGBB)").default("#6366F1"),
   dynamicFields: z.array(dynamicFieldSchema).optional(),
-  displayOrder: z.number().int().min(0).default(0),
+  displayOrder: zLocalizedInt().min(0).default(0),
   isActive: z.boolean().default(true),
 });
 
@@ -69,15 +70,15 @@ const createServiceTypeSchema = z.object({
  * Update Service Type Schema
  */
 const updateServiceTypeSchema = createServiceTypeSchema.partial().extend({
-  id: z.number().int().positive(),
+  id: zLocalizedInt().positive(),
 });
 
 /**
  * Get Service Types Schema (with pagination & filtering)
  */
 const getServiceTypesSchema = z.object({
-  page: z.number().int().positive().default(1),
-  pageSize: z.number().int().positive().max(100).default(20),
+  page: zLocalizedInt().positive().default(1),
+  pageSize: zLocalizedInt().positive().max(100).default(20),
   search: z.string().optional(),
   isActive: z.boolean().optional(),
   sortBy: z.enum(["nameAr", "displayOrder", "createdAt"]).default("displayOrder"),
@@ -92,7 +93,6 @@ const getServiceTypesSchema = z.object({
  * Check if slug is unique
  */
 async function isSlugUnique(slug: string, excludeId?: number): Promise<boolean> {
-  // @ts-expect-error auto-fix
   const existing = await db
     .select({ id: serviceTypes.id })
     .from(serviceTypes)
@@ -186,7 +186,7 @@ export const serviceTypesRouter = router({
    * Public
    */
   getById: publicProcedure
-    .input(z.object({ id: z.number().int().positive() }))
+    .input(z.object({ id: zLocalizedInt().positive() }))
     .query(async ({ input }) => {
 
       const db = await getDb();
@@ -242,7 +242,6 @@ export const serviceTypesRouter = router({
    * Public
    */
   getActive: publicProcedure.query(async () => {
-    // @ts-expect-error auto-fix
     return await db
       .select()
       .from(serviceTypes)
@@ -350,7 +349,7 @@ export const serviceTypesRouter = router({
    * Admin only
    */
   delete: protectedProcedure
-    .input(z.object({ id: z.number().int().positive() }))
+    .input(z.object({ id: zLocalizedInt().positive() }))
     .mutation(async ({ input, ctx }) => {
 
       const db = await getDb();
@@ -391,7 +390,7 @@ export const serviceTypesRouter = router({
    * Admin only
    */
   toggleActive: protectedProcedure
-    .input(z.object({ id: z.number().int().positive() }))
+    .input(z.object({ id: zLocalizedInt().positive() }))
     .mutation(async ({ input, ctx }) => {
 
       const db = await getDb();
@@ -431,8 +430,8 @@ export const serviceTypesRouter = router({
   reorder: protectedProcedure
     .input(z.object({
       orders: z.array(z.object({
-        id: z.number().int().positive(),
-        displayOrder: z.number().int().min(0),
+        id: zLocalizedInt().positive(),
+        displayOrder: zLocalizedInt().min(0),
       })),
     }))
     .mutation(async ({ input, ctx }) => {

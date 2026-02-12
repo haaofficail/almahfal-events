@@ -1,3 +1,4 @@
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
 /**
  * ═══════════════════════════════════════════════════════════════════════════════
  * Service Creation Wizard — Procedure شامل لإنشاء خدمة كاملة متكاملة
@@ -27,29 +28,29 @@ import { storagePut } from "./storage";
 const pricingPackageSchema = z.object({
   name: z.string().min(1, "اسم الباقة مطلوب"),
   description: z.string().optional(),
-  price: z.number().min(0, "السعر يجب أن يكون 0 أو أكثر"),
-  originalPrice: z.number().optional(),
+  price: zLocalizedNumber().min(0, "السعر يجب أن يكون 0 أو أكثر"),
+  originalPrice: zLocalizedNumber().optional(),
   features: z.array(z.string()).default([]),
   isPopular: z.boolean().default(false),
-  displayOrder: z.number().default(0),
+  displayOrder: zLocalizedNumber().default(0),
 });
 
 const availabilitySchema = z.object({
   availabilityType: z.enum(["always", "specific_days", "date_range", "custom"]).default("always"),
-  weekDays: z.array(z.number().min(0).max(6)).optional(),
+  weekDays: z.array(zLocalizedNumber().min(0).max(6)).optional(),
   startDate: z.string().optional(),
   endDate: z.string().optional(),
   startTime: z.string().optional(),
   endTime: z.string().optional(),
-  minAdvanceBooking: z.number().min(0).default(1),
-  maxAdvanceBooking: z.number().min(1).default(365),
+  minAdvanceBooking: zLocalizedNumber().min(0).default(1),
+  maxAdvanceBooking: zLocalizedNumber().min(1).default(365),
   isPeakTime: z.boolean().default(false),
-  peakPriceMultiplier: z.number().default(1.0),
+  peakPriceMultiplier: zLocalizedNumber().default(1.0),
 }).optional();
 
 const cancellationRuleSchema = z.object({
-  daysBeforeEvent: z.number().min(0),
-  refundPercentage: z.number().min(0).max(100),
+  daysBeforeEvent: zLocalizedNumber().min(0),
+  refundPercentage: zLocalizedNumber().min(0).max(100),
 });
 
 const cancellationPolicySchema = z.object({
@@ -64,11 +65,11 @@ const addonSchema = z.object({
   nameAr: z.string().optional(),
   description: z.string().optional(),
   pricingType: z.enum(["flat", "per_unit", "per_day"]).default("flat"),
-  price: z.number().min(0),
-  minQty: z.number().default(0),
-  maxQty: z.number().default(100),
+  price: zLocalizedNumber().min(0),
+  minQty: zLocalizedNumber().default(0),
+  maxQty: zLocalizedNumber().default(100),
   isRequired: z.boolean().default(false),
-  displayOrder: z.number().default(0),
+  displayOrder: zLocalizedNumber().default(0),
 });
 
 const imageSchema = z.object({
@@ -83,15 +84,15 @@ const createServiceWizardSchema = z.object({
   title: z.string().min(3, "اسم الخدمة يجب أن يكون 3 أحرف على الأقل").max(200),
   titleEn: z.string().optional(),
   description: z.string().min(10, "الوصف يجب أن يكون 10 أحرف على الأقل"),
-  categoryId: z.number().min(1, "يجب اختيار تصنيف"),
-  serviceTypeId: z.number().optional(),
+  categoryId: zLocalizedNumber().min(1, "يجب اختيار تصنيف"),
+  serviceTypeId: zLocalizedNumber().optional(),
   images: z.array(imageSchema).default([]),
   
   // Step 2: التسعير والباقات
-  pricePerDay: z.number().min(0, "السعر مطلوب"),
-  pricePerHour: z.number().optional(),
-  deposit: z.number().optional(),
-  depositPercentage: z.number().min(0).max(100).optional(),
+  pricePerDay: zLocalizedNumber().min(0, "السعر مطلوب"),
+  pricePerHour: zLocalizedNumber().optional(),
+  deposit: zLocalizedNumber().optional(),
+  depositPercentage: zLocalizedNumber().min(0).max(100).optional(),
   packages: z.array(pricingPackageSchema).default([]),
   addons: z.array(addonSchema).default([]),
   
@@ -100,8 +101,8 @@ const createServiceWizardSchema = z.object({
   allowDailyBooking: z.boolean().default(true),
   allowHourlyBooking: z.boolean().default(false),
   allowMultipleDays: z.boolean().default(true),
-  minHours: z.number().default(2),
-  capacity: z.number().optional(),
+  minHours: zLocalizedNumber().default(2),
+  capacity: zLocalizedNumber().optional(),
   
   // Step 4: سياسات وشروط
   cancellationPolicy: cancellationPolicySchema.optional(),
@@ -112,8 +113,8 @@ const createServiceWizardSchema = z.object({
   // Step 5: معلومات إضافية
   location: z.string().optional(),
   city: z.string().optional(),
-  latitude: z.number().optional(),
-  longitude: z.number().optional(),
+  latitude: zLocalizedNumber().optional(),
+  longitude: zLocalizedNumber().optional(),
   saleType: z.enum(["inside_mahfal", "outside_mahfal"]).default("outside_mahfal"),
 });
 
@@ -235,7 +236,6 @@ export const serviceWizardRouter = router({
       const avail = input.availability;
       if (avail) {
         await db.insert(serviceAvailability).values({
-          // @ts-expect-error auto-fix
           serviceId,
           availabilityType: avail.availabilityType ?? "always",
           weekDays: avail.weekDays || null,

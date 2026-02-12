@@ -30,7 +30,6 @@ export default function VendorFlowerGiftCards() {
   const { data: facilities } = trpc.facilities.getMyFacilities.useQuery(undefined, {
     enabled: !!user && user.role === 'provider',
   });
-  // @ts-expect-error auto-fix
   const facilityId = facilities?.[0]?.id;
 
   const { data: cards, isLoading, refetch } = trpc.flowers.giftCards.list.useQuery(
@@ -81,9 +80,7 @@ export default function VendorFlowerGiftCards() {
       isActive: formData.isActive,
       allowCustomImage: formData.allowCustomImage,
     };
-    // @ts-expect-error auto-fix
     if (editingItem) updateMutation.mutate({ id: editingItem.id, ...payload });
-    // @ts-expect-error auto-fix
     else addMutation.mutate(payload);
   };
 
@@ -128,9 +125,7 @@ export default function VendorFlowerGiftCards() {
               <p className="text-xs nasaq-text-sec">العميل يرفع صورة كخلفية للكرت</p>
             </div>
             <Switch
-              // @ts-expect-error auto-fix
               checked={!!rules?.allowCustomGiftCardImage}
-              // @ts-expect-error auto-fix
               onCheckedChange={(v) => updateRulesMutation.mutate({ facilityId: facilityId!, allowCustomGiftCardImage: v })}
             />
           </div>

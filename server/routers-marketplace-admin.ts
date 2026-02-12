@@ -1,3 +1,4 @@
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
 /**
  * نظام إدارة عرض المنشآت في السوق (للأدمن)
  * 
@@ -9,19 +10,11 @@
  */
 
 import { z } from "zod";
-import { router, protectedProcedure } from "./_core/trpc";
+import { router, protectedProcedure, adminProcedure } from "./_core/trpc";
 import { TRPCError } from "@trpc/server";
 import { getDb } from "./db";
 import { facilities, subscriptionPlans, userSubscriptions, users } from "../drizzle/schema";
 import { eq, and, desc, sql } from "drizzle-orm";
-
-// Admin procedure - يتحقق من أن المستخدم مسؤول
-const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
-  if (ctx.user.role !== 'admin') {
-    throw new TRPCError({ code: 'FORBIDDEN', message: 'يجب أن تكون مسؤولاً للوصول إلى هذه الميزة' });
-  }
-  return next({ ctx });
-});
 
 export const marketplaceAdminRouter = router({
   /**
@@ -29,8 +22,8 @@ export const marketplaceAdminRouter = router({
    */
   getFacilitiesWithMarketplaceStatus: adminProcedure
     .input(z.object({
-      page: z.number().default(1),
-      limit: z.number().default(20),
+      page: zLocalizedNumber().default(1),
+      limit: zLocalizedNumber().default(20),
       search: z.string().optional(),
       marketplaceFilter: z.enum(['all', 'enabled', 'disabled']).default('all'),
     }))
@@ -127,7 +120,7 @@ export const marketplaceAdminRouter = router({
    */
   toggleMarketplaceVisibility: adminProcedure
     .input(z.object({
-      facilityId: z.number(),
+      facilityId: zLocalizedNumber(),
       enabled: z.boolean(),
     }))
     .mutation(async ({ ctx, input }) => {
@@ -207,7 +200,7 @@ export const marketplaceAdminRouter = router({
    */
   updatePlanMarketplaceAccess: adminProcedure
     .input(z.object({
-      planId: z.number(),
+      planId: zLocalizedNumber(),
       marketplaceAccess: z.boolean(),
     }))
     .mutation(async ({ input }) => {

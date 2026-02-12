@@ -1,3 +1,5 @@
+import { adminProcedure } from "./_core/procedures";
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
 /**
  * routers-admin-documents.ts
  * إجراءات مراجعة الوثائق للأدمن
@@ -35,8 +37,8 @@ export const adminDocumentsRouter = router({
         "other"
       ]).optional(),
       search: z.string().optional(),
-      page: z.number().default(1),
-      limit: z.number().default(20),
+      page: zLocalizedNumber().default(1),
+      limit: zLocalizedNumber().default(20),
     }))
     .query(async ({ input }) => {
       const db = await getDb();
@@ -102,7 +104,7 @@ export const adminDocumentsRouter = router({
 
   // جلب تفاصيل وثيقة واحدة
   getDocumentDetails: adminProcedure
-    .input(z.object({ documentId: z.number() }))
+    .input(z.object({ documentId: zLocalizedNumber() }))
     .query(async ({ input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
@@ -156,7 +158,7 @@ export const adminDocumentsRouter = router({
 
   // قبول وثيقة
   approveDocument: adminProcedure
-    .input(z.object({ documentId: z.number() }))
+    .input(z.object({ documentId: zLocalizedNumber() }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
@@ -177,7 +179,7 @@ export const adminDocumentsRouter = router({
   // رفض وثيقة (مع سبب إلزامي)
   rejectDocument: adminProcedure
     .input(z.object({
-      documentId: z.number(),
+      documentId: zLocalizedNumber(),
       rejectionReason: z.string().min(10, "سبب الرفض يجب أن يكون 10 أحرف على الأقل"),
     }))
     .mutation(async ({ ctx, input }) => {
@@ -203,8 +205,8 @@ export const adminDocumentsRouter = router({
       status: z.enum(["pending", "verified", "rejected"]).optional(),
       city: z.string().optional(),
       search: z.string().optional(),
-      page: z.number().default(1),
-      limit: z.number().default(20),
+      page: zLocalizedNumber().default(1),
+      limit: zLocalizedNumber().default(20),
     }))
     .query(async ({ input }) => {
       const db = await getDb();
@@ -270,7 +272,7 @@ export const adminDocumentsRouter = router({
 
   // قبول منشأة
   approveFacility: adminProcedure
-    .input(z.object({ facilityId: z.number() }))
+    .input(z.object({ facilityId: zLocalizedNumber() }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
@@ -292,7 +294,7 @@ export const adminDocumentsRouter = router({
   // رفض منشأة (مع سبب إلزامي)
   rejectFacility: adminProcedure
     .input(z.object({
-      facilityId: z.number(),
+      facilityId: zLocalizedNumber(),
       rejectionReason: z.string().min(10, "سبب الرفض يجب أن يكون 10 أحرف على الأقل"),
     }))
     .mutation(async ({ ctx, input }) => {

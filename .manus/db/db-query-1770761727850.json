@@ -1,0 +1,61 @@
+{
+  "query": "SELECT COUNT(*) as test_count FROM categories WHERE name = 'Test Category'; SELECT COUNT(*) as total_categories FROM categories; SELECT id, name, nameAr FROM categories LIMIT 20;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute SELECT COUNT(*) as test_count FROM categories WHERE name = 'Test Category'; SELECT COUNT(*) as total_categories FROM categories; SELECT id, name, nameAr FROM categories LIMIT 20;",
+  "rows": [
+    {
+      "test_count": "0"
+    },
+    {
+      "test_count": "total_categories"
+    },
+    {
+      "test_count": "13"
+    },
+    {
+      "test_count": "id\tname\tnameAr"
+    },
+    {
+      "test_count": "1\tParties & Events\tحفلات ومناسبات"
+    },
+    {
+      "test_count": "2\tTrips & Camping\tرحلات وتخييم"
+    },
+    {
+      "test_count": "3\tFurniture\tأثاث وفرش"
+    },
+    {
+      "test_count": "4\tWedding Equipment\tمعدات أفراح"
+    },
+    {
+      "test_count": "5\tAdditional Services\tخدمات إضافية"
+    },
+    {
+      "test_count": "120002\tHalls\tقاعات ومناسبات"
+    },
+    {
+      "test_count": "120003\tPhotography\tتصوير فوتوغرافي"
+    },
+    {
+      "test_count": "120004\tCatering\tضيافة وطعام"
+    },
+    {
+      "test_count": "120005\tFlowers\tزهور وتنسيقات"
+    },
+    {
+      "test_count": "120006\tDecoration\tديكور وتجهيزات"
+    },
+    {
+      "test_count": "120007\tLighting\tإضاءة وصوتيات"
+    },
+    {
+      "test_count": "120008\tMusic\tفرق موسيقية"
+    },
+    {
+      "test_count": "120009\tTransport\tنقل وسيارات"
+    }
+  ],
+  "messages": [],
+  "stdout": "test_count\n0\ntotal_categories\n13\nid\tname\tnameAr\n1\tParties & Events\tحفلات ومناسبات\n2\tTrips & Camping\tرحلات وتخييم\n3\tFurniture\tأثاث وفرش\n4\tWedding Equipment\tمعدات أفراح\n5\tAdditional Services\tخدمات إضافية\n120002\tHalls\tقاعات ومناسبات\n120003\tPhotography\tتصوير فوتوغرافي\n120004\tCatering\tضيافة وطعام\n120005\tFlowers\tزهور وتنسيقات\n120006\tDecoration\tديكور وتجهيزات\n120007\tLighting\tإضاءة وصوتيات\n120008\tMusic\tفرق موسيقية\n120009\tTransport\tنقل وسيارات\n",
+  "stderr": "",
+  "execution_time_ms": 2129
+}

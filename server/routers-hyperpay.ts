@@ -3,6 +3,7 @@ import { protectedProcedure, router } from "./_core/trpc";
 import { TRPCError } from "@trpc/server";
 import * as hyperPay from "./_core/hyperpay";
 import * as db from "./db";
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
 
 export const hyperPayRouter = router({
   /**
@@ -11,8 +12,8 @@ export const hyperPayRouter = router({
   createCheckout: protectedProcedure
     .input(
       z.object({
-        bookingId: z.number(),
-        amount: z.number(),
+        bookingId: zLocalizedNumber(),
+        amount: zLocalizedNumber(),
         description: z.string().optional(),
       })
     )
@@ -69,7 +70,7 @@ export const hyperPayRouter = router({
     .input(
       z.object({
         checkoutId: z.string(),
-        bookingId: z.number(),
+        bookingId: zLocalizedNumber(),
       })
     )
     .mutation(async ({ ctx, input }) => {
@@ -133,8 +134,8 @@ export const hyperPayRouter = router({
   processRefund: protectedProcedure
     .input(
       z.object({
-        bookingId: z.number(),
-        amount: z.number(),
+        bookingId: zLocalizedNumber(),
+        amount: zLocalizedNumber(),
         reason: z.string().optional(),
       })
     )

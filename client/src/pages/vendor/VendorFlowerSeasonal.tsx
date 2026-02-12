@@ -31,7 +31,6 @@ export default function VendorFlowerSeasonal() {
   const { data: facilities } = trpc.facilities.getMyFacilities.useQuery(undefined, {
     enabled: !!user && user.role === 'provider',
   });
-  // @ts-expect-error auto-fix
   const facilityId = facilities?.[0]?.id;
 
   const { data: packages, isLoading, refetch } = trpc.flowers.seasonal.list.useQuery(
@@ -76,9 +75,7 @@ export default function VendorFlowerSeasonal() {
       startDate: formData.startDate ? new Date(formData.startDate).getTime() : undefined,
       endDate: formData.endDate ? new Date(formData.endDate).getTime() : undefined,
     };
-    // @ts-expect-error auto-fix
     if (editingItem) updateMutation.mutate({ id: editingItem.id, ...payload });
-    // @ts-expect-error auto-fix
     else addMutation.mutate(payload);
   };
 

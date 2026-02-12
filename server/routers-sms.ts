@@ -1,3 +1,5 @@
+import { adminProcedure } from "./_core/procedures";
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
 /**
  * إجراءات tRPC لنظام SMS/WhatsApp
  */
@@ -127,7 +129,7 @@ export const smsRouter = router({
     .input(z.object({
       phone: z.string().min(9),
       invoiceNumber: z.string(),
-      amount: z.number().positive(),
+      amount: zLocalizedNumber().positive(),
       type: z.enum(["new", "reminder"]),
       channel: z.enum(["sms", "whatsapp", "both"]).default("sms"),
     }))

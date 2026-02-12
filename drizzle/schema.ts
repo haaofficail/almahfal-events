@@ -16,6 +16,8 @@ export const users = mysqlTable("users", {
   isVerified: boolean("isVerified").default(false).notNull(), // هل الحساب موثق
   loginMethod: varchar("loginMethod", { length: 64 }).default("phone"),
   role: mysqlEnum("role", ["user", "provider", "admin", "moderator"]).default("user").notNull(), // user = عميل, provider = مقدم خدمة, admin = مدير, moderator = مشرف
+  // Multi-tenant: current organization context (nullable for backward compatibility)
+  currentOrgId: int("currentOrgId"),
   referralCode: varchar("referralCode", { length: 20 }).unique(),
   referredBy: int("referredBy"),
   // تخصيص الأدمن - يتجاوز حدود الباقة
@@ -30,6 +32,55 @@ export const users = mysqlTable("users", {
 
 export type User = typeof users.$inferSelect;
 export type InsertUser = typeof users.$inferInsert;
+
+// ==========================================
+// RBAC (Permissions / Roles / Templates)
+// ==========================================
+
+export const rbacRoles = mysqlTable("rbac_roles", {
+  id: int("id").autoincrement().primaryKey(),
+  name: varchar("name", { length: 64 }).notNull().unique(),
+  description: text("description"),
+  isSystem: boolean("isSystem").default(false).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export const rbacRolePermissions = mysqlTable("rbac_role_permissions", {
+  id: int("id").autoincrement().primaryKey(),
+  roleId: int("role_id").notNull(),
+  permissionKey: varchar("permission_key", { length: 128 }).notNull(),
+});
+
+export const rbacUserRoles = mysqlTable("rbac_user_roles", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("user_id").notNull(),
+  roleId: int("role_id").notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export const rbacUserPermissionOverrides = mysqlTable("rbac_user_permission_overrides", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("user_id").notNull(),
+  permissionKey: varchar("permission_key", { length: 128 }).notNull(),
+  effect: mysqlEnum("effect", ["grant", "deny"]).notNull(),
+  reason: text("reason"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export const rbacPermissionTemplates = mysqlTable("rbac_permission_templates", {
+  id: int("id").autoincrement().primaryKey(),
+  name: varchar("name", { length: 64 }).notNull().unique(),
+  description: text("description"),
+  portal: mysqlEnum("portal", ["mahfal", "souq", "vendor", "core", "all"]).default("all").notNull(),
+  isSystem: boolean("isSystem").default(true).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export const rbacTemplatePermissions = mysqlTable("rbac_template_permissions", {
+  id: int("id").autoincrement().primaryKey(),
+  templateId: int("template_id").notNull(),
+  permissionKey: varchar("permission_key", { length: 128 }).notNull(),
+});
 
 /**
  * OTP verification codes table
@@ -92,6 +143,59 @@ export const revokedTokens = mysqlTable("revoked_tokens", {
 export type RevokedToken = typeof revokedTokens.$inferSelect;
 export type InsertRevokedToken = typeof revokedTokens.$inferInsert;
 
+// ==========================================
+// Multi-tenant Organizations (SaaS foundation)
+// ==========================================
+
+export const organizations = mysqlTable("organizations", {
+  id: int("id").autoincrement().primaryKey(),
+  name: varchar("name", { length: 255 }).notNull(),
+  slug: varchar("slug", { length: 80 }).notNull().unique(),
+  ownerUserId: int("ownerUserId").notNull(),
+  isActive: boolean("isActive").default(true).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export const organizationMembers = mysqlTable("organization_members", {
+  id: int("id").autoincrement().primaryKey(),
+  orgId: int("orgId").notNull(),
+  userId: int("userId").notNull(),
+  memberRole: mysqlEnum("memberRole", ["owner", "admin", "staff"]).default("staff").notNull(),
+  isActive: boolean("isActive").default(true).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export const organizationInvites = mysqlTable("organization_invites", {
+  id: int("id").autoincrement().primaryKey(),
+  orgId: int("orgId").notNull(),
+  email: varchar("email", { length: 320 }),
+  phone: varchar("phone", { length: 20 }),
+  memberRole: mysqlEnum("memberRole", ["admin", "staff"]).default("staff").notNull(),
+  token: varchar("token", { length: 64 }).notNull().unique(),
+  expiresAt: timestamp("expiresAt").notNull(),
+  acceptedAt: timestamp("acceptedAt"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export const organizationDomains = mysqlTable("organization_domains", {
+  id: int("id").autoincrement().primaryKey(),
+  orgId: int("orgId").notNull(),
+  domain: varchar("domain", { length: 255 }).notNull().unique(),
+  isVerified: boolean("isVerified").default(false).notNull(),
+  verifiedAt: timestamp("verifiedAt"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type Organization = typeof organizations.$inferSelect;
+export type InsertOrganization = typeof organizations.$inferInsert;
+export type OrganizationMember = typeof organizationMembers.$inferSelect;
+export type InsertOrganizationMember = typeof organizationMembers.$inferInsert;
+export type OrganizationInvite = typeof organizationInvites.$inferSelect;
+export type InsertOrganizationInvite = typeof organizationInvites.$inferInsert;
+export type OrganizationDomain = typeof organizationDomains.$inferSelect;
+export type InsertOrganizationDomain = typeof organizationDomains.$inferInsert;
+
 /**
  * Categories table for service classification
  */
@@ -120,6 +224,8 @@ export type InsertCategory = typeof categories.$inferInsert;
  */
 export const services = mysqlTable("services", {
   id: int("id").autoincrement().primaryKey(),
+  // Multi-tenant: organization scope (nullable for legacy records)
+  orgId: int("orgId"),
   userId: int("userId"), // معرف مقدم الخدمة (اختياري للتوافق مع البيانات القديمة)
   facilityId: int("facilityId"), // ربط بالمنشأة
   categoryId: int("categoryId").notNull(),
@@ -695,6 +801,8 @@ export type InsertUserOnlineStatus = typeof userOnlineStatus.$inferInsert;
  */
 export const facilities = mysqlTable("facilities", {
   id: int("id").autoincrement().primaryKey(),
+  // Multi-tenant: organization scope (nullable for legacy records)
+  orgId: int("orgId"),
   ownerId: int("ownerId").notNull(), // صاحب المنشأة (user)
   name: varchar("name", { length: 255 }).notNull(),
   nameEn: varchar("nameEn", { length: 255 }),
@@ -957,6 +1065,83 @@ export const invoiceItems = mysqlTable("invoiceItems", {
 
 export type InvoiceItem = typeof invoiceItems.$inferSelect;
 export type InsertInvoiceItem = typeof invoiceItems.$inferInsert;
+
+// ============================================
+// Accounting Ledger (Double-Entry)
+// ============================================
+
+/**
+ * Chart of Accounts — شجرة الحسابات لكل منشأة
+ */
+export const accountingAccounts = mysqlTable("accounting_accounts", {
+  id: int("id").autoincrement().primaryKey(),
+  facilityId: int("facilityId").notNull(),
+  code: varchar("code", { length: 30 }).notNull(),
+  nameAr: varchar("nameAr", { length: 255 }).notNull(),
+  nameEn: varchar("nameEn", { length: 255 }),
+  type: mysqlEnum("type", ["asset", "liability", "equity", "income", "expense"]).notNull(),
+  normalBalance: mysqlEnum("normalBalance", ["debit", "credit"]).notNull(),
+  isSystem: boolean("isSystem").default(false).notNull(),
+  isActive: boolean("isActive").default(true).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type AccountingAccount = typeof accountingAccounts.$inferSelect;
+export type InsertAccountingAccount = typeof accountingAccounts.$inferInsert;
+
+/**
+ * Accounting Settings — ربط حسابات النظام الأساسية
+ */
+export const accountingSettings = mysqlTable("accounting_settings", {
+  facilityId: int("facilityId").primaryKey(),
+  currency: varchar("currency", { length: 10 }).default("SAR").notNull(),
+  cashAccountId: int("cashAccountId").notNull(),
+  receivablesAccountId: int("receivablesAccountId").notNull(),
+  revenueAccountId: int("revenueAccountId").notNull(),
+  refundsAccountId: int("refundsAccountId").notNull(),
+  taxPayableAccountId: int("taxPayableAccountId"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type AccountingSettings = typeof accountingSettings.$inferSelect;
+export type InsertAccountingSettings = typeof accountingSettings.$inferInsert;
+
+/**
+ * Journal Entries — قيود اليومية
+ */
+export const accountingJournalEntries = mysqlTable("accounting_journal_entries", {
+  id: int("id").autoincrement().primaryKey(),
+  facilityId: int("facilityId").notNull(),
+  entryNumber: varchar("entryNumber", { length: 60 }).notNull(),
+  entryDate: timestamp("entryDate").notNull(),
+  description: varchar("description", { length: 500 }).notNull(),
+  sourceType: mysqlEnum("sourceType", ["invoice", "payment", "refund"]).notNull(),
+  sourceId: int("sourceId").notNull(),
+  sourceEvent: varchar("sourceEvent", { length: 80 }).notNull(),
+  status: mysqlEnum("status", ["posted", "void"]).default("posted").notNull(),
+  createdById: int("createdById"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type AccountingJournalEntry = typeof accountingJournalEntries.$inferSelect;
+export type InsertAccountingJournalEntry = typeof accountingJournalEntries.$inferInsert;
+
+/**
+ * Journal Lines — بنود القيد (مدين/دائن)
+ */
+export const accountingJournalLines = mysqlTable("accounting_journal_lines", {
+  id: int("id").autoincrement().primaryKey(),
+  entryId: int("entryId").notNull(),
+  accountId: int("accountId").notNull(),
+  debit: decimal("debit", { precision: 12, scale: 2 }).default("0.00").notNull(),
+  credit: decimal("credit", { precision: 12, scale: 2 }).default("0.00").notNull(),
+  memo: varchar("memo", { length: 255 }),
+});
+
+export type AccountingJournalLine = typeof accountingJournalLines.$inferSelect;
+export type InsertAccountingJournalLine = typeof accountingJournalLines.$inferInsert;
 
 /**
  * Message Templates table - قوالب الرسائل المخصصة

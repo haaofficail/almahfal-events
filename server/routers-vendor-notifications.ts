@@ -3,6 +3,7 @@ import { router, protectedProcedure } from "./_core/trpc";
 import { getDb } from "./db";
 import { notifications, bookings, services, users, facilities } from "../drizzle/schema";
 import { eq, and, desc, sql, or, isNull, gt, lte } from "drizzle-orm";
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
 
 /**
  * Vendor Notifications Router
@@ -12,8 +13,8 @@ export const vendorNotificationsRouter = router({
   // جلب إشعارات المورد
   getNotifications: protectedProcedure
     .input(z.object({
-      limit: z.number().min(1).max(50).default(20),
-      page: z.number().min(1).default(1),
+      limit: zLocalizedNumber().min(1).max(50).default(20),
+      page: zLocalizedNumber().min(1).default(1),
       unreadOnly: z.boolean().default(false),
     }))
     .query(async ({ ctx, input }) => {
@@ -84,7 +85,7 @@ export const vendorNotificationsRouter = router({
   // تحديد إشعار كمقروء
   markAsRead: protectedProcedure
     .input(z.object({
-      notificationId: z.number(),
+      notificationId: zLocalizedNumber(),
     }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
@@ -129,7 +130,7 @@ export const vendorNotificationsRouter = router({
   // حذف إشعار
   deleteNotification: protectedProcedure
     .input(z.object({
-      notificationId: z.number(),
+      notificationId: zLocalizedNumber(),
     }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
@@ -149,7 +150,7 @@ export const vendorNotificationsRouter = router({
   // إنشاء إشعار جديد (للاستخدام الداخلي)
   createNotification: protectedProcedure
     .input(z.object({
-      userId: z.number(),
+      userId: zLocalizedNumber(),
       title: z.string(),
       message: z.string(),
       type: z.enum([
@@ -159,7 +160,7 @@ export const vendorNotificationsRouter = router({
         "promotion", "announcement", "system", "custom"
       ]),
       priority: z.enum(["low", "medium", "high", "urgent"]).default("medium"),
-      relatedId: z.number().optional(),
+      relatedId: zLocalizedNumber().optional(),
       actionUrl: z.string().optional(),
     }))
     .mutation(async ({ ctx, input }) => {

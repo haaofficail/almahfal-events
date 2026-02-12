@@ -2873,3 +2873,28 @@
 - [x] حفظ checkpoint نهائي
 - [x] إصلاح زر "إضافة خدمة" في الداشبورد ليعرض قائمة اختيار بدلاً من اختيار واحد فقط
 - [x] إعادة تصميم صفحة إضافة خدمة (VendorAddMenu) بشكل أصغر وأرقى ومؤسسي
+
+
+## 🚀 Resource-Efficient Mode Deployment (v28)
+- [ ] إصلاح schema.ts syntax error (السطر المكرر)
+- [ ] تحديث migrations journal ليطابق الملف المرفوع
+- [ ] تنفيذ الترحيلات الجديدة على قاعدة البيانات
+- [ ] تطبيق إعدادات Resource-Efficient Mode (env vars)
+- [ ] تحديد DB connection pool = 3
+- [ ] تفعيل HTTP compression
+- [ ] تعطيل workers/cron/analytics/telemetry
+- [ ] تشغيل المشروع والتحقق من عمله
+- [ ] قياس Memory footprint + Active processes + DB connections
+- [ ] إعداد تقرير الأداء النهائي
+- [ ] حفظ checkpoint
+
+
+## ✅ تركيب الملف المحسّن v27 (مكتمل)
+- [x] فك ضغط الملف وتركيبه
+- [x] إصلاح schema.ts syntax error
+- [x] تنفيذ جميع migrations الجديدة (RBAC + Tenancy + Accounting + Booking orgId)
+- [x] إصلاح imports المكسورة في server routers
+- [x] إصلاح localeNumbers.ts - دعم .positive() و .min()
+- [x] إصلاح providerProcedure/adminProcedure imports
+- [x] السيرفر يعمل HTTP 200
+- [x] حفظ checkpoint

@@ -37,7 +37,6 @@ export default function AdminLogin() {
   }, [user, loading, setLocation]);
 
   // tRPC mutation
-  // @ts-expect-error auto-fix
   const loginMutation = trpc.authSimple.loginWithEmailPassword.useMutation({
     onSuccess: (data: any) => {
       if (data.user.role !== "admin") {

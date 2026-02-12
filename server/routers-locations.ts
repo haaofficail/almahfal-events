@@ -6,6 +6,7 @@ import { eventShareSettings, clientEvents, eventRsvp } from "../drizzle/schema";
 import { eq, desc } from "drizzle-orm";
 import { saudiRegions, saudiCities, getAllCities } from "../shared/saudiLocations";
 import ExcelJS from "exceljs";
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
 
 // دالة لتوليد slug عشوائي
 function generateSlug(length = 8): string {
@@ -62,7 +63,7 @@ export const locationsRouter = router({
 export const eventShareRouter = router({
   // الحصول على إعدادات المشاركة لمناسبة
   getSettings: protectedProcedure
-    .input(z.object({ eventId: z.number() }))
+    .input(z.object({ eventId: zLocalizedNumber() }))
     .query(async ({ input, ctx }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: 'Database not available' });
@@ -79,7 +80,7 @@ export const eventShareRouter = router({
   // إنشاء أو تحديث إعدادات المشاركة
   upsertSettings: protectedProcedure
     .input(z.object({
-      eventId: z.number(),
+      eventId: zLocalizedNumber(),
       coverImage: z.string().optional(),
       themeColor: z.string().optional(),
       isPublic: z.boolean().optional(),
@@ -205,7 +206,7 @@ export const eventShareRouter = router({
 
   // تفعيل/إلغاء تفعيل المشاركة
   togglePublic: protectedProcedure
-    .input(z.object({ eventId: z.number() }))
+    .input(z.object({ eventId: zLocalizedNumber() }))
     .mutation(async ({ input, ctx }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: 'Database not available' });
@@ -244,7 +245,7 @@ export const eventShareRouter = router({
       phone: z.string().optional(),
       email: z.string().email('البريد الإلكتروني غير صحيح').optional(),
       status: z.enum(['attending', 'declined', 'maybe']),
-      guestCount: z.number().min(0).default(0),
+      guestCount: zLocalizedNumber().min(0).default(0),
       notes: z.string().optional(),
     }))
     .mutation(async ({ input, ctx }) => {
@@ -280,7 +281,7 @@ export const eventShareRouter = router({
 
   // الحصول على إحصائيات RSVP
   getRsvpStats: protectedProcedure
-    .input(z.object({ eventId: z.number() }))
+    .input(z.object({ eventId: zLocalizedNumber() }))
     .query(async ({ input, ctx }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: 'Database not available' });
@@ -315,7 +316,7 @@ export const eventShareRouter = router({
 
   // الحصول على قائمة RSVP
   getRsvpList: protectedProcedure
-    .input(z.object({ eventId: z.number() }))
+    .input(z.object({ eventId: zLocalizedNumber() }))
     .query(async ({ input, ctx }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: 'Database not available' });
@@ -341,7 +342,7 @@ export const eventShareRouter = router({
 
   // تصدير قائمة RSVP كملف Excel
   exportRsvpExcel: protectedProcedure
-    .input(z.object({ eventId: z.number() }))
+    .input(z.object({ eventId: zLocalizedNumber() }))
     .mutation(async ({ input, ctx }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: 'Database not available' });

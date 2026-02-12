@@ -175,6 +175,7 @@ export async function createBooking(params: CreateBookingParams): Promise<Create
 
   // 5. إنشاء الحجز
   const [bookingResult] = await db.insert(bookings).values({
+    orgId: (service as any).orgId ?? null,
     userId,
     serviceId,
     providerId: providerId || null,

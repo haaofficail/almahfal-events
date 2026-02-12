@@ -75,11 +75,9 @@ export default function NasaqLegalDocuments() {
   const [uploading, setUploading] = useState<DocumentType | null>(null);
 
   // جلب الوثائق الحالية
-  // @ts-expect-error auto-fix
   const { data: documents, isLoading, refetch } = trpc.profiles.getDocuments.useQuery();
   
   // رفع وثيقة جديدة
-  // @ts-expect-error auto-fix
   const uploadMutation = trpc.profiles.uploadDocument.useMutation({
     onSuccess: () => {
       toast.success("تم رفع الوثيقة بنجاح");
@@ -91,7 +89,6 @@ export default function NasaqLegalDocuments() {
   });
 
   // حذف وثيقة
-  // @ts-expect-error auto-fix
   const deleteMutation = trpc.profiles.deleteDocument.useMutation({
     onSuccess: () => {
       toast.success("تم حذف الوثيقة");
@@ -134,7 +131,6 @@ export default function NasaqLegalDocuments() {
         reader.onload = async () => {
           try {
             // رفع إلى S3 عبر tRPC
-            // @ts-expect-error auto-fix
             const uploadResult = await trpc.upload.uploadFile.mutate({
               file: reader.result as string,
               filename: `${documentType}-${Date.now()}-${file.name}`,

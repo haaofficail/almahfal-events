@@ -1,22 +1,16 @@
 import { z } from "zod";
-import { protectedProcedure, router } from "./_core/trpc";
+import { router } from "./_core/trpc";
+import { adminProcedure } from "./_core/procedures";
 import { TRPCError } from "@trpc/server";
 import * as dbCustomer from "./db-customer-profile";
-
-// Admin-only procedure
-const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
-  if (ctx.user.role !== "admin") {
-    throw new TRPCError({ code: "FORBIDDEN", message: "Admin access required" });
-  }
-  return next({ ctx });
-});
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
 
 export const customerRouter = router({
   /**
    * Get customer profile (admin only)
    */
   getProfile: adminProcedure
-    .input(z.object({ userId: z.number() }))
+    .input(z.object({ userId: zLocalizedNumber() }))
     .query(async ({ input }) => {
       return await dbCustomer.getCustomerProfile(input.userId);
     }),
@@ -27,8 +21,8 @@ export const customerRouter = router({
   getTimeline: adminProcedure
     .input(
       z.object({
-        userId: z.number(),
-        limit: z.number().optional(),
+        userId: zLocalizedNumber(),
+        limit: zLocalizedNumber().optional(),
       })
     )
     .query(async ({ input }) => {
@@ -39,7 +33,7 @@ export const customerRouter = router({
    * Get customer insights (admin only)
    */
   getInsights: adminProcedure
-    .input(z.object({ userId: z.number() }))
+    .input(z.object({ userId: zLocalizedNumber() }))
     .query(async ({ input }) => {
       return await dbCustomer.getCustomerInsights(input.userId);
     }),
@@ -47,15 +41,15 @@ export const customerRouter = router({
   /**
    * Get own profile (user)
    */
-  getMyProfile: protectedProcedure.query(async ({ ctx }) => {
+  getMyProfile: adminProcedure.query(async ({ ctx }) => {
     return await dbCustomer.getCustomerProfile(ctx.user.id);
   }),
 
   /**
    * Get own timeline (user)
    */
-  getMyTimeline: protectedProcedure
-    .input(z.object({ limit: z.number().optional() }))
+  getMyTimeline: adminProcedure
+    .input(z.object({ limit: zLocalizedNumber().optional() }))
     .query(async ({ ctx, input }) => {
       return await dbCustomer.getCustomerTimeline(ctx.user.id, input.limit);
     }),

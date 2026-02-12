@@ -1,3 +1,4 @@
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
 /**
  * إجراءات tRPC للذكاء الاصطناعي - منصة محفل
  */
@@ -112,8 +113,8 @@ export const aiRouter = router({
   getEventTips: protectedProcedure
     .input(z.object({
       eventType: z.string(),
-      budget: z.number().optional(),
-      guestCount: z.number().optional(),
+      budget: zLocalizedNumber().optional(),
+      guestCount: zLocalizedNumber().optional(),
       date: z.string().optional(),
     }))
     .query(async ({ input }) => {
@@ -135,7 +136,7 @@ export const aiRouter = router({
     .input(z.object({
       eventType: z.string(),
       city: z.string().optional(),
-      budget: z.number().optional(),
+      budget: zLocalizedNumber().optional(),
     }))
     .query(async ({ ctx, input }) => {
       // هذا يمكن تطويره لاحقاً باستخدام ML

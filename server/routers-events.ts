@@ -1,11 +1,8 @@
 import { z } from "zod";
 import { publicProcedure, protectedProcedure, router } from "./_core/trpc";
 import { getDb } from "./db";
-import { 
-  clientEvents, clientTasks, facilities, services, bookings, users,
-  eventGuests, eventTimeline, eventWebsites, eventMembers, taskAssignments, eventRsvp,
-  notifications
-} from "../drizzle/schema";
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
+import { clientEvents, clientTasks, facilities, services, bookings, users, eventGuests, eventTimeline, eventWebsites, eventMembers, taskAssignments, eventRsvp, notifications } from "../drizzle/schema";
 import { eq, and, desc, gte, lte, or, inArray, sql } from "drizzle-orm";
 import { TRPCError } from "@trpc/server";
 
@@ -26,48 +23,48 @@ const createEventSchema = z.object({
   title: z.string().min(3, "عنوان الحدث مطلوب"),
   type: eventTypeEnum,
   description: z.string().optional(),
-  startDate: z.number(), // Unix timestamp
-  endDate: z.number(), // Unix timestamp
+  startDate: zLocalizedNumber(), // Unix timestamp
+  endDate: zLocalizedNumber(), // Unix timestamp
   location: z.string().optional(),
   city: z.string().optional(),
-  guestCount: z.number().min(1).optional(),
-  budget: z.number().min(0).optional(),
+  guestCount: zLocalizedNumber().min(1).optional(),
+  budget: zLocalizedNumber().min(0).optional(),
   notes: z.string().optional(),
   isPrivate: z.boolean().default(true),
 });
 
 // مخطط عنصر الحدث (خدمة/منتج مرتبط)
 const eventItemSchema = z.object({
-  eventId: z.number(),
-  serviceId: z.number().optional(),
+  eventId: zLocalizedNumber(),
+  serviceId: zLocalizedNumber().optional(),
   title: z.string(),
   category: z.string().optional(),
-  estimatedCost: z.number().optional(),
-  actualCost: z.number().optional(),
+  estimatedCost: zLocalizedNumber().optional(),
+  actualCost: zLocalizedNumber().optional(),
   status: z.enum(["pending", "booked", "confirmed", "cancelled"]).default("pending"),
   notes: z.string().optional(),
 });
 
 // مخطط عنصر الجدول الزمني
 const timelineItemSchema = z.object({
-  eventId: z.number(),
+  eventId: zLocalizedNumber(),
   title: z.string(),
   startTime: z.string(), // HH:mm
   endTime: z.string().optional(),
   description: z.string().optional(),
   assignedTo: z.string().optional(),
-  order: z.number().default(0),
+  order: zLocalizedNumber().default(0),
 });
 
 // مخطط الضيف
 const guestSchema = z.object({
-  eventId: z.number(),
+  eventId: zLocalizedNumber(),
   name: z.string(),
   phone: z.string().optional(),
   email: z.string().email().optional(),
   category: z.enum(["family", "friends", "work", "vip", "other"]).default("other"),
   status: z.enum(["invited", "confirmed", "declined", "pending"]).default("pending"),
-  plusOne: z.number().default(0),
+  plusOne: zLocalizedNumber().default(0),
   notes: z.string().optional(),
 });
 
@@ -76,8 +73,8 @@ export const eventsRouter = router({
   getMyEvents: protectedProcedure
     .input(z.object({
       status: eventStatusEnum.optional(),
-      limit: z.number().default(20),
-      offset: z.number().default(0),
+      limit: zLocalizedNumber().default(20),
+      offset: zLocalizedNumber().default(0),
     }).optional())
     .query(async ({ ctx, input }) => {
       const db = await getDb();
@@ -140,7 +137,7 @@ export const eventsRouter = router({
 
   // جلب حدث بالتفصيل
   getById: protectedProcedure
-    .input(z.object({ id: z.number() }))
+    .input(z.object({ id: zLocalizedNumber() }))
     .query(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
@@ -254,16 +251,16 @@ export const eventsRouter = router({
   // تحديث حدث
   update: protectedProcedure
     .input(z.object({
-      id: z.number(),
+      id: zLocalizedNumber(),
       title: z.string().optional(),
       type: eventTypeEnum.optional(),
       description: z.string().optional(),
-      startDate: z.number().optional(),
-      endDate: z.number().optional(),
+      startDate: zLocalizedNumber().optional(),
+      endDate: zLocalizedNumber().optional(),
       location: z.string().optional(),
       city: z.string().optional(),
-      guestCount: z.number().optional(),
-      budget: z.number().optional(),
+      guestCount: zLocalizedNumber().optional(),
+      budget: zLocalizedNumber().optional(),
       notes: z.string().optional(),
       status: eventStatusEnum.optional(),
     }))
@@ -309,7 +306,7 @@ export const eventsRouter = router({
 
   // حذف حدث
   delete: protectedProcedure
-    .input(z.object({ id: z.number() }))
+    .input(z.object({ id: zLocalizedNumber() }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
@@ -339,7 +336,7 @@ export const eventsRouter = router({
   // تغيير حالة الحدث
   updateStatus: protectedProcedure
     .input(z.object({
-      id: z.number(),
+      id: zLocalizedNumber(),
       status: eventStatusEnum,
     }))
     .mutation(async ({ ctx, input }) => {
@@ -372,7 +369,7 @@ export const eventsRouter = router({
 
   // جلب الأحداث القادمة
   getUpcoming: protectedProcedure
-    .input(z.object({ limit: z.number().default(5) }).optional())
+    .input(z.object({ limit: zLocalizedNumber().default(5) }).optional())
     .query(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
@@ -456,7 +453,7 @@ export const eventsRouter = router({
   // ====================
   
   getEventTasks: protectedProcedure
-    .input(z.object({ eventId: z.number() }))
+    .input(z.object({ eventId: zLocalizedNumber() }))
     .query(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
@@ -470,7 +467,7 @@ export const eventsRouter = router({
 
   createEventTask: protectedProcedure
     .input(z.object({
-      eventId: z.number(),
+      eventId: zLocalizedNumber(),
       title: z.string(),
       description: z.string().optional(),
       status: z.enum(["pending", "in_progress", "completed"]).default("pending"),
@@ -490,7 +487,7 @@ export const eventsRouter = router({
 
   updateEventTaskStatus: protectedProcedure
     .input(z.object({
-      taskId: z.number(),
+      taskId: zLocalizedNumber(),
       status: z.enum(["pending", "in_progress", "completed"]),
     }))
     .mutation(async ({ ctx, input }) => {
@@ -498,7 +495,7 @@ export const eventsRouter = router({
     }),
 
   deleteEventTask: protectedProcedure
-    .input(z.object({ taskId: z.number() }))
+    .input(z.object({ taskId: zLocalizedNumber() }))
     .mutation(async ({ ctx, input }) => {
       return { success: true };
     }),
@@ -508,7 +505,7 @@ export const eventsRouter = router({
   // ====================
   
   getEventTimeline: protectedProcedure
-    .input(z.object({ eventId: z.number() }))
+    .input(z.object({ eventId: zLocalizedNumber() }))
     .query(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
@@ -533,7 +530,7 @@ export const eventsRouter = router({
 
   createTimelineActivity: protectedProcedure
     .input(z.object({
-      eventId: z.number(),
+      eventId: zLocalizedNumber(),
       time: z.string(),
       title: z.string(),
       description: z.string().optional(),
@@ -571,7 +568,7 @@ export const eventsRouter = router({
   // ====================
   
   getEventVendors: protectedProcedure
-    .input(z.object({ eventId: z.number() }))
+    .input(z.object({ eventId: zLocalizedNumber() }))
     .query(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
@@ -680,7 +677,7 @@ export const eventsRouter = router({
     }),
 
   removeEventVendor: protectedProcedure
-    .input(z.object({ vendorId: z.number() }))
+    .input(z.object({ vendorId: zLocalizedNumber() }))
     .mutation(async ({ ctx, input }) => {
       return { success: true };
     }),
@@ -690,7 +687,7 @@ export const eventsRouter = router({
   // ====================
   
   getEventGuests: protectedProcedure
-    .input(z.object({ eventId: z.number() }))
+    .input(z.object({ eventId: zLocalizedNumber() }))
     .query(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
@@ -704,14 +701,14 @@ export const eventsRouter = router({
 
   addGuest: protectedProcedure
     .input(z.object({
-      eventId: z.number(),
+      eventId: zLocalizedNumber(),
       name: z.string().min(1),
       phone: z.string().optional(),
       email: z.string().optional(),
       relationship: z.string().optional(),
       side: z.enum(['groom', 'bride', 'both', 'other']).default('both'),
-      plusOnes: z.number().default(0),
-      tableNumber: z.number().optional(),
+      plusOnes: zLocalizedNumber().default(0),
+      tableNumber: zLocalizedNumber().optional(),
     }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
@@ -734,7 +731,7 @@ export const eventsRouter = router({
 
   updateGuestStatus: protectedProcedure
     .input(z.object({
-      guestId: z.number(),
+      guestId: zLocalizedNumber(),
       status: z.enum(['invited', 'confirmed', 'declined', 'pending']),
     }))
     .mutation(async ({ ctx, input }) => {
@@ -749,7 +746,7 @@ export const eventsRouter = router({
     }),
 
   deleteGuest: protectedProcedure
-    .input(z.object({ guestId: z.number() }))
+    .input(z.object({ guestId: zLocalizedNumber() }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
@@ -764,7 +761,7 @@ export const eventsRouter = router({
   // ====================
   
   getEventWebsite: protectedProcedure
-    .input(z.object({ eventId: z.number() }))
+    .input(z.object({ eventId: zLocalizedNumber() }))
     .query(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
@@ -778,7 +775,7 @@ export const eventsRouter = router({
 
   saveEventWebsite: protectedProcedure
     .input(z.object({
-      eventId: z.number(),
+      eventId: zLocalizedNumber(),
       title: z.string().optional(),
       subtitle: z.string().optional(),
       description: z.string().optional(),
@@ -840,7 +837,7 @@ export const eventsRouter = router({
   // ====================
   
   getEventBudget: protectedProcedure
-    .input(z.object({ eventId: z.number() }))
+    .input(z.object({ eventId: zLocalizedNumber() }))
     .query(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
@@ -901,7 +898,7 @@ export const eventsRouter = router({
 
   // نسخ حدث (كقالب)
   duplicate: protectedProcedure
-    .input(z.object({ id: z.number() }))
+    .input(z.object({ id: zLocalizedNumber() }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
@@ -949,7 +946,7 @@ export const eventsRouter = router({
   // ====================
 
   getEventMembers: protectedProcedure
-    .input(z.object({ eventId: z.number() }))
+    .input(z.object({ eventId: zLocalizedNumber() }))
     .query(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
@@ -983,7 +980,7 @@ export const eventsRouter = router({
 
   addMember: protectedProcedure
     .input(z.object({
-      eventId: z.number(),
+      eventId: zLocalizedNumber(),
       invitedName: z.string().min(1),
       invitedEmail: z.string().optional(),
       invitedPhone: z.string().optional(),
@@ -1010,7 +1007,7 @@ export const eventsRouter = router({
 
   updateMemberRole: protectedProcedure
     .input(z.object({
-      memberId: z.number(),
+      memberId: zLocalizedNumber(),
       role: z.enum(['admin', 'member', 'viewer']),
     }))
     .mutation(async ({ ctx, input }) => {
@@ -1025,7 +1022,7 @@ export const eventsRouter = router({
     }),
 
   removeMember: protectedProcedure
-    .input(z.object({ memberId: z.number() }))
+    .input(z.object({ memberId: zLocalizedNumber() }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
@@ -1044,13 +1041,13 @@ export const eventsRouter = router({
 
   assignTaskToMember: protectedProcedure
     .input(z.object({
-      taskId: z.number(),
-      eventId: z.number(),
-      assignedToUserId: z.number(), // الإسناد بالـ userId مباشرة
-      memberId: z.number().optional(), // عضو الفريق (اختياري)
+      taskId: zLocalizedNumber(),
+      eventId: zLocalizedNumber(),
+      assignedToUserId: zLocalizedNumber(), // الإسناد بالـ userId مباشرة
+      memberId: zLocalizedNumber().optional(), // عضو الفريق (اختياري)
       isPartial: z.boolean().default(false),
       partialDescription: z.string().optional(),
-      partialPercentage: z.number().min(1).max(100).optional(),
+      partialPercentage: zLocalizedNumber().min(1).max(100).optional(),
       notes: z.string().optional(),
     }))
     .mutation(async ({ ctx, input }) => {
@@ -1096,7 +1093,7 @@ export const eventsRouter = router({
     }),
 
   unassignTask: protectedProcedure
-    .input(z.object({ assignmentId: z.number() }))
+    .input(z.object({ assignmentId: zLocalizedNumber() }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
@@ -1123,7 +1120,7 @@ export const eventsRouter = router({
 
   // قبول المهمة المسندة
   acceptAssignment: protectedProcedure
-    .input(z.object({ assignmentId: z.number() }))
+    .input(z.object({ assignmentId: zLocalizedNumber() }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
@@ -1154,7 +1151,7 @@ export const eventsRouter = router({
   // رفض المهمة المسندة
   declineAssignment: protectedProcedure
     .input(z.object({
-      assignmentId: z.number(),
+      assignmentId: zLocalizedNumber(),
       reason: z.string().optional(),
     }))
     .mutation(async ({ ctx, input }) => {
@@ -1190,7 +1187,7 @@ export const eventsRouter = router({
   // تحديث حالة الإسناد (من العضو المسند إليه)
   updateAssignmentStatus: protectedProcedure
     .input(z.object({
-      assignmentId: z.number(),
+      assignmentId: zLocalizedNumber(),
       status: z.enum(["in_progress", "completed"]),
     }))
     .mutation(async ({ ctx, input }) => {
@@ -1292,7 +1289,7 @@ export const eventsRouter = router({
 
   // جلب مهام المناسبة مع أسماء الأعضاء المسندين
   getEventTasksWithAssignees: protectedProcedure
-    .input(z.object({ eventId: z.number() }))
+    .input(z.object({ eventId: zLocalizedNumber() }))
     .query(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
@@ -1362,7 +1359,7 @@ export const eventsRouter = router({
   // ====================
 
   getEventRsvps: protectedProcedure
-    .input(z.object({ eventId: z.number() }))
+    .input(z.object({ eventId: zLocalizedNumber() }))
     .query(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
@@ -1385,12 +1382,12 @@ export const eventsRouter = router({
   // API عام - بدون تسجيل دخول - لتقديم RSVP
   submitRsvp: publicProcedure
     .input(z.object({
-      eventId: z.number(),
+      eventId: zLocalizedNumber(),
       name: z.string().min(1),
       phone: z.string().optional(),
       email: z.string().optional(),
       status: z.enum(['attending', 'declined', 'maybe']),
-      guestCount: z.number().min(0).default(0),
+      guestCount: zLocalizedNumber().min(0).default(0),
       notes: z.string().optional(),
     }))
     .mutation(async ({ ctx, input }) => {

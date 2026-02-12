@@ -1,19 +1,8 @@
 import { z } from "zod";
 import { router, publicProcedure, protectedProcedure } from "./_core/trpc";
 import { getDb } from "./db";
-import { 
-  vendorMicrosites, 
-  micrositeServices, 
-  externalBookings,
-  distancePricingSettings,
-  messageLogs,
-  bookingSourceStats,
-  facilities,
-  services,
-  users,
-  reviews,
-  marketplaceOffers
-} from "../drizzle/schema";
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
+import { vendorMicrosites, micrositeServices, externalBookings, distancePricingSettings, messageLogs, bookingSourceStats, facilities, services, users, reviews, marketplaceOffers } from "../drizzle/schema";
 import { eq, and, desc, gte, lte, sql } from "drizzle-orm";
 import { TRPCError } from "@trpc/server";
 
@@ -51,15 +40,15 @@ export const micrositeRouter = router({
       email: z.string().email().optional(),
       coveredCities: z.array(z.string()).optional(),
       cancellationPolicy: z.string().optional(),
-      depositPercentage: z.number().min(0).max(100).optional(),
-      preparationTime: z.number().min(0).optional(),
+      depositPercentage: zLocalizedNumber().min(0).max(100).optional(),
+      preparationTime: zLocalizedNumber().min(0).optional(),
       reminderSettings: z.array(z.object({
-        value: z.number(),
+        value: zLocalizedNumber(),
         unit: z.enum(["minutes", "hours", "days"]),
         channel: z.enum(["sms", "whatsapp", "email"])
       })).optional(),
       autoAcceptBookings: z.boolean().optional(),
-      maxDailyBookings: z.number().min(1).optional(),
+      maxDailyBookings: zLocalizedNumber().min(1).optional(),
       workingHours: z.record(z.string(), z.object({
         start: z.string(),
         end: z.string(),
@@ -273,9 +262,9 @@ export const micrositeRouter = router({
   // إدارة الخدمات المعروضة
   updateServiceVisibility: protectedProcedure
     .input(z.object({
-      serviceId: z.number(),
+      serviceId: zLocalizedNumber(),
       isVisible: z.boolean(),
-      sortOrder: z.number().optional()
+      sortOrder: zLocalizedNumber().optional()
     }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
@@ -336,13 +325,13 @@ export const externalBookingsRouter = router({
       customerName: z.string().min(2).max(200),
       customerPhone: z.string().min(10).max(20),
       customerEmail: z.string().email().optional(),
-      serviceId: z.number().optional(),
+      serviceId: zLocalizedNumber().optional(),
       serviceName: z.string().max(200).optional(),
       bookingDate: z.string(), // ISO date string
       startTime: z.string().optional(),
       endTime: z.string().optional(),
-      totalPrice: z.number().min(0),
-      depositAmount: z.number().min(0).optional(),
+      totalPrice: zLocalizedNumber().min(0),
+      depositAmount: zLocalizedNumber().min(0).optional(),
       notes: z.string().optional(),
       internalNotes: z.string().optional(),
     }))
@@ -435,8 +424,8 @@ export const externalBookingsRouter = router({
       source: z.enum(["qr", "bio", "link", "manual", "whatsapp", "phone", "instagram", "previous_client", "other_platform", "all"]).optional(),
       fromDate: z.string().optional(),
       toDate: z.string().optional(),
-      page: z.number().min(1).default(1),
-      limit: z.number().min(1).max(100).default(20),
+      page: zLocalizedNumber().min(1).default(1),
+      limit: zLocalizedNumber().min(1).max(100).default(20),
     }))
     .query(async ({ ctx, input }) => {
       const db = await getDb();
@@ -487,7 +476,7 @@ export const externalBookingsRouter = router({
   // تحديث حالة الحجز
   updateStatus: protectedProcedure
     .input(z.object({
-      id: z.number(),
+      id: zLocalizedNumber(),
       status: z.enum(["pending", "confirmed", "in_progress", "completed", "cancelled", "no_show"])
     }))
     .mutation(async ({ ctx, input }) => {
@@ -518,15 +507,15 @@ export const externalBookingsRouter = router({
   // تحديث بيانات الحجز
   update: protectedProcedure
     .input(z.object({
-      id: z.number(),
+      id: zLocalizedNumber(),
       customerName: z.string().min(2).max(200).optional(),
       customerPhone: z.string().min(10).max(20).optional(),
       customerEmail: z.string().email().optional(),
       bookingDate: z.string().optional(),
       startTime: z.string().optional(),
       endTime: z.string().optional(),
-      totalPrice: z.number().min(0).optional(),
-      depositAmount: z.number().min(0).optional(),
+      totalPrice: zLocalizedNumber().min(0).optional(),
+      depositAmount: zLocalizedNumber().min(0).optional(),
       depositPaid: z.boolean().optional(),
       notes: z.string().optional(),
       internalNotes: z.string().optional(),
@@ -576,7 +565,7 @@ export const externalBookingsRouter = router({
   // حذف حجز
   delete: protectedProcedure
     .input(z.object({
-      id: z.number()
+      id: zLocalizedNumber()
     }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
@@ -660,17 +649,17 @@ export const distancePricingRouter = router({
     .input(z.object({
       isEnabled: z.boolean(),
       originAddress: z.string().optional(),
-      originLat: z.number().optional(),
-      originLng: z.number().optional(),
+      originLat: zLocalizedNumber().optional(),
+      originLng: zLocalizedNumber().optional(),
       originCity: z.string().optional(),
-      freeDistanceKm: z.number().min(0).optional(),
+      freeDistanceKm: zLocalizedNumber().min(0).optional(),
       pricingTiers: z.array(z.object({
-        fromKm: z.number(),
-        toKm: z.number(),
-        pricePerKm: z.number(),
-        fixedPrice: z.number().optional()
+        fromKm: zLocalizedNumber(),
+        toKm: zLocalizedNumber(),
+        pricePerKm: zLocalizedNumber(),
+        fixedPrice: zLocalizedNumber().optional()
       })).optional(),
-      maxDistanceKm: z.number().optional(),
+      maxDistanceKm: zLocalizedNumber().optional(),
     }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
@@ -712,9 +701,9 @@ export const distancePricingRouter = router({
   // حساب رسوم المسافة
   calculateFee: publicProcedure
     .input(z.object({
-      vendorId: z.number(),
-      destinationLat: z.number(),
-      destinationLng: z.number(),
+      vendorId: zLocalizedNumber(),
+      destinationLat: zLocalizedNumber(),
+      destinationLng: zLocalizedNumber(),
     }))
     .query(async ({ input }) => {
       const db = await getDb();
@@ -851,7 +840,7 @@ export const publicBookingRouter = router({
       customerName: z.string().min(2).max(200),
       customerPhone: z.string().min(10).max(20),
       customerEmail: z.string().email().optional(),
-      serviceId: z.number().optional(),
+      serviceId: zLocalizedNumber().optional(),
       bookingDate: z.string(),
       startTime: z.string().optional(),
       notes: z.string().optional(),

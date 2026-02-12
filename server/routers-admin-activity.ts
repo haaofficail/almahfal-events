@@ -1,3 +1,4 @@
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
 /**
  * نظام سجل النشاط والأمان والصلاحيات للأدمن
  * Activity Log, Security & Permissions System for Admin
@@ -5,17 +6,10 @@
 
 import { z } from "zod";
 import { TRPCError } from "@trpc/server";
-import { protectedProcedure, router } from "./_core/trpc";
+import { router } from "./_core/trpc";
+import { adminProcedure } from "./_core/procedures";
 import { getDb } from "./db";
 import { sql } from "drizzle-orm";
-
-// Admin procedure
-const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
-  if (ctx.user.role !== 'admin') {
-    throw new TRPCError({ code: 'FORBIDDEN', message: 'يجب أن تكون مسؤولاً للوصول إلى هذه الميزة' });
-  }
-  return next({ ctx });
-});
 
 export const adminActivityRouter = router({
   // ===================== سجل النشاط =====================
@@ -25,9 +19,9 @@ export const adminActivityRouter = router({
    */
   getAdminActivityLog: adminProcedure
     .input(z.object({
-      page: z.number().default(1),
-      limit: z.number().default(50),
-      adminId: z.number().optional(),
+      page: zLocalizedNumber().default(1),
+      limit: zLocalizedNumber().default(50),
+      adminId: zLocalizedNumber().optional(),
       activityType: z.string().optional(),
       activityCategory: z.string().optional(),
       entityType: z.string().optional(),
@@ -95,7 +89,7 @@ export const adminActivityRouter = router({
    * تفاصيل نشاط
    */
   getActivityById: adminProcedure
-    .input(z.object({ id: z.number() }))
+    .input(z.object({ id: zLocalizedNumber() }))
     .query(async ({ input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: 'Database not available' });
@@ -136,7 +130,7 @@ export const adminActivityRouter = router({
    */
   getActivityStats: adminProcedure
     .input(z.object({
-      days: z.number().default(30),
+      days: zLocalizedNumber().default(30),
     }).optional())
     .query(async ({ input }) => {
       const db = await getDb();
@@ -197,9 +191,9 @@ export const adminActivityRouter = router({
    */
   getLoginHistory: adminProcedure
     .input(z.object({
-      page: z.number().default(1),
-      limit: z.number().default(50),
-      userId: z.number().optional(),
+      page: zLocalizedNumber().default(1),
+      limit: zLocalizedNumber().default(50),
+      userId: zLocalizedNumber().optional(),
       status: z.enum(['all', 'success', 'failed']).default('all'),
       startDate: z.string().optional(),
       endDate: z.string().optional(),
@@ -254,8 +248,8 @@ export const adminActivityRouter = router({
    */
   getFailedLogins: adminProcedure
     .input(z.object({
-      hours: z.number().default(24),
-      limit: z.number().default(100),
+      hours: zLocalizedNumber().default(24),
+      limit: zLocalizedNumber().default(100),
     }).optional())
     .query(async ({ input }) => {
       const db = await getDb();
@@ -316,7 +310,7 @@ export const adminActivityRouter = router({
       nameAr: z.string(),
       description: z.string().optional(),
       permissions: z.array(z.string()),
-      level: z.number().default(1),
+      level: zLocalizedNumber().default(1),
     }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
@@ -344,11 +338,11 @@ export const adminActivityRouter = router({
    */
   updateRole: adminProcedure
     .input(z.object({
-      id: z.number(),
+      id: zLocalizedNumber(),
       nameAr: z.string().optional(),
       description: z.string().optional(),
       permissions: z.array(z.string()).optional(),
-      level: z.number().optional(),
+      level: zLocalizedNumber().optional(),
       isActive: z.boolean().optional(),
     }))
     .mutation(async ({ ctx, input }) => {
@@ -449,8 +443,8 @@ export const adminActivityRouter = router({
    */
   listAdmins: adminProcedure
     .input(z.object({
-      page: z.number().default(1),
-      limit: z.number().default(20),
+      page: zLocalizedNumber().default(1),
+      limit: zLocalizedNumber().default(20),
       search: z.string().optional(),
     }).optional())
     .query(async ({ input }) => {
@@ -493,7 +487,7 @@ export const adminActivityRouter = router({
    */
   promoteToAdmin: adminProcedure
     .input(z.object({
-      userId: z.number(),
+      userId: zLocalizedNumber(),
     }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
@@ -526,7 +520,7 @@ export const adminActivityRouter = router({
    */
   demoteAdmin: adminProcedure
     .input(z.object({
-      userId: z.number(),
+      userId: zLocalizedNumber(),
     }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();

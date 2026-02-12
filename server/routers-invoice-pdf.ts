@@ -1,3 +1,4 @@
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
 /**
  * إجراءات tRPC لتصدير الفاتورة PDF - منصة محفل
  */
@@ -16,7 +17,7 @@ export const invoicePdfRouter = router({
    */
   getInvoiceHTML: protectedProcedure
     .input(z.object({
-      invoiceId: z.number(),
+      invoiceId: zLocalizedNumber(),
     }))
     .query(async ({ ctx, input }) => {
       const db = await getDb();
@@ -62,7 +63,7 @@ export const invoicePdfRouter = router({
    */
   getInvoiceData: protectedProcedure
     .input(z.object({
-      invoiceId: z.number(),
+      invoiceId: zLocalizedNumber(),
     }))
     .query(async ({ ctx, input }) => {
       const data = await getInvoiceData(input.invoiceId);
@@ -77,7 +78,7 @@ export const invoicePdfRouter = router({
    */
   getBookingInvoice: protectedProcedure
     .input(z.object({
-      bookingId: z.number(),
+      bookingId: zLocalizedNumber(),
     }))
     .query(async ({ ctx, input }) => {
       const db = await getDb();
@@ -124,8 +125,8 @@ export const invoicePdfRouter = router({
    */
   getMyInvoices: protectedProcedure
     .input(z.object({
-      limit: z.number().min(1).max(50).default(20),
-      offset: z.number().min(0).default(0),
+      limit: zLocalizedNumber().min(1).max(50).default(20),
+      offset: zLocalizedNumber().min(0).default(0),
     }))
     .query(async ({ ctx, input }) => {
       const db = await getDb();

@@ -2,13 +2,8 @@ import { z } from "zod";
 import { TRPCError } from "@trpc/server";
 import { protectedProcedure, publicProcedure, router } from "./_core/trpc";
 import { getDb } from "./db";
-import { 
-  icalFeeds, 
-  icalBlockedDates, 
-  icalExportTokens,
-  bookings,
-  services
-} from "../drizzle/schema";
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
+import { icalFeeds, icalBlockedDates, icalExportTokens, bookings, services } from "../drizzle/schema";
 import { eq, and, sql, gte, lte, or } from "drizzle-orm";
 import crypto from "crypto";
 
@@ -164,7 +159,7 @@ export const icalRouter = router({
    */
   getExportToken: protectedProcedure
     .input(z.object({
-      serviceId: z.number().optional(),
+      serviceId: zLocalizedNumber().optional(),
     }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
@@ -205,7 +200,7 @@ export const icalRouter = router({
    */
   regenerateExportToken: protectedProcedure
     .input(z.object({
-      serviceId: z.number().optional(),
+      serviceId: zLocalizedNumber().optional(),
     }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
@@ -247,7 +242,7 @@ export const icalRouter = router({
     .input(z.object({
       name: z.string().min(1).max(100),
       feedUrl: z.string().url(),
-      serviceId: z.number().optional(),
+      serviceId: zLocalizedNumber().optional(),
     }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
@@ -312,7 +307,7 @@ export const icalRouter = router({
    */
   deleteFeed: protectedProcedure
     .input(z.object({
-      feedId: z.number(),
+      feedId: zLocalizedNumber(),
     }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
@@ -350,7 +345,7 @@ export const icalRouter = router({
    */
   syncFeed: protectedProcedure
     .input(z.object({
-      feedId: z.number(),
+      feedId: zLocalizedNumber(),
     }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
@@ -455,9 +450,9 @@ export const icalRouter = router({
    */
   getBlockedDates: protectedProcedure
     .input(z.object({
-      serviceId: z.number(),
-      startDate: z.number().optional(),
-      endDate: z.number().optional(),
+      serviceId: zLocalizedNumber(),
+      startDate: zLocalizedNumber().optional(),
+      endDate: zLocalizedNumber().optional(),
     }))
     .query(async ({ ctx, input }) => {
       const db = await getDb();
@@ -488,9 +483,9 @@ export const icalRouter = router({
    */
   checkAvailability: publicProcedure
     .input(z.object({
-      serviceId: z.number(),
-      startDate: z.number(),
-      endDate: z.number(),
+      serviceId: zLocalizedNumber(),
+      startDate: zLocalizedNumber(),
+      endDate: zLocalizedNumber(),
     }))
     .query(async ({ input }) => {
       const db = await getDb();

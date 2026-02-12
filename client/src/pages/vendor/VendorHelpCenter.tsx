@@ -172,8 +172,6 @@ export default function VendorHelpCenter() {
       toast.error("يرجى إدخال الموضوع والرسالة");
       return;
     }
-
-    // @ts-expect-error auto-fix
     createTicket.mutate(supportForm);
   };
 
@@ -213,7 +211,6 @@ export default function VendorHelpCenter() {
           </div>
           <div className="nasaq-bg-surface rounded-lg border p-4 text-center">
             <Video className="w-8 h-8 mx-auto mb-2 text-[var(--nasaq-primary)]" />
-            // @ts-expect-error auto-fix
             <p className="text-2xl font-bold">{toArabicNumber(stats.videos)}</p>
             <p className="text-sm nasaq-text-sec">فيديو تعليمي</p>
           </div>

@@ -1,3 +1,4 @@
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
 /**
  * Diagnostics Router
  * API endpoints for PageStatusBanner to update todo.md
@@ -10,7 +11,7 @@ import * as path from "path";
 
 const issueSchema = z.object({
   type: z.string(),
-  count: z.number(),
+  count: zLocalizedNumber(),
   description: z.string(),
   solution: z.string().optional(),
 });

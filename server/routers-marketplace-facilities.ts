@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { publicProcedure, router } from "./_core/trpc";
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
 import {
   getMarketplaceFacilities,
   getMarketplaceFacilityById,
@@ -16,20 +17,20 @@ export const marketplaceFacilitiesRouter = router({
   list: publicProcedure
     .input(
       z.object({
-        categoryId: z.number().optional(),
+        categoryId: zLocalizedNumber().optional(),
         city: z.string().optional(),
         region: z.string().optional(),
         search: z.string().optional(),
-        minRating: z.number().optional(),
+        minRating: zLocalizedNumber().optional(),
         isVerified: z.boolean().optional(),
         isFeatured: z.boolean().optional(),
         // معلومات الموقع الجغرافي للمستخدم
-        userLatitude: z.number().optional(),
-        userLongitude: z.number().optional(),
+        userLatitude: zLocalizedNumber().optional(),
+        userLongitude: zLocalizedNumber().optional(),
         sortByDistance: z.boolean().default(false),
-        maxDistance: z.number().optional(), // بالكيلومترات
-        limit: z.number().default(12),
-        offset: z.number().default(0),
+        maxDistance: zLocalizedNumber().optional(), // بالكيلومترات
+        limit: zLocalizedNumber().default(12),
+        offset: zLocalizedNumber().default(0),
       })
     )
     .query(async ({ input }) => {
@@ -73,7 +74,7 @@ export const marketplaceFacilitiesRouter = router({
    * Get facility by ID (public)
    */
   getById: publicProcedure
-    .input(z.object({ id: z.number() }))
+    .input(z.object({ id: zLocalizedNumber() }))
     .query(async ({ input }) => {
       const facility = await getMarketplaceFacilityById(input.id);
       if (!facility) {
@@ -99,7 +100,7 @@ export const marketplaceFacilitiesRouter = router({
    * Get featured facilities (public)
    */
   featured: publicProcedure
-    .input(z.object({ limit: z.number().default(6) }))
+    .input(z.object({ limit: zLocalizedNumber().default(6) }))
     .query(async ({ input }) => {
       return await getFeaturedFacilities(input.limit);
     }),
@@ -110,9 +111,9 @@ export const marketplaceFacilitiesRouter = router({
   reviews: publicProcedure
     .input(
       z.object({
-        facilityId: z.number(),
-        limit: z.number().default(10),
-        offset: z.number().default(0),
+        facilityId: zLocalizedNumber(),
+        limit: zLocalizedNumber().default(10),
+        offset: zLocalizedNumber().default(0),
       })
     )
     .query(async ({ input }) => {

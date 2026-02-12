@@ -29,6 +29,7 @@ import {
   marketplaceOffers,
 } from "../drizzle/schema";
 import { withIdempotency } from "./idempotency-system";
+import { postPaidInvoiceDirect } from "./accounting";
 
 // ─── Types ───────────────────────────────────────────────
 
@@ -209,6 +210,13 @@ async function executeFinalizeOrder(
           unitPrice: totalPrice,
           total: totalPrice,
         });
+
+        // ─── Posting محاسبي (فاتورة مدفوعة مباشرة) ───
+        try {
+          await postPaidInvoiceDirect(invoiceId, userId);
+        } catch (e) {
+          console.error("[Accounting] postPaidInvoiceDirect failed", e);
+        }
       }
     }
 

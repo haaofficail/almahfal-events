@@ -1,22 +1,16 @@
 import { z } from "zod";
-import { publicProcedure, protectedProcedure, router } from "./_core/trpc";
+import { publicProcedure, router } from "./_core/trpc";
+import { adminProcedure } from "./_core/procedures";
 import { TRPCError } from "@trpc/server";
 import * as dbLoyalty from "./db-loyalty";
 import * as db from "./db";
-
-// Admin-only procedure
-const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
-  if (ctx.user.role !== "admin") {
-    throw new TRPCError({ code: "FORBIDDEN", message: "Admin access required" });
-  }
-  return next({ ctx });
-});
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
 
 export const loyaltyRouter = router({
   /**
    * Get user's loyalty points and tier
    */
-  getMyPoints: protectedProcedure.query(async ({ ctx }) => {
+  getMyPoints: adminProcedure.query(async ({ ctx }) => {
     const points = await dbLoyalty.getUserLoyaltyPoints(ctx.user.id);
     
     // Determine tier based on lifetime points
@@ -34,8 +28,8 @@ export const loyaltyRouter = router({
   /**
    * Get user's loyalty transactions
    */
-  getMyTransactions: protectedProcedure
-    .input(z.object({ limit: z.number().optional() }).optional())
+  getMyTransactions: adminProcedure
+    .input(z.object({ limit: zLocalizedNumber().optional() }).optional())
     .query(async ({ ctx, input }) => {
       return await dbLoyalty.getUserLoyaltyTransactions(
         ctx.user.id,
@@ -53,15 +47,15 @@ export const loyaltyRouter = router({
   /**
    * Get user's redeemed rewards
    */
-  getMyRewards: protectedProcedure.query(async ({ ctx }) => {
+  getMyRewards: adminProcedure.query(async ({ ctx }) => {
     return await dbLoyalty.getUserRewards(ctx.user.id);
   }),
 
   /**
    * Redeem a reward
    */
-  redeemReward: protectedProcedure
-    .input(z.object({ rewardId: z.number() }))
+  redeemReward: adminProcedure
+    .input(z.object({ rewardId: zLocalizedNumber() }))
     .mutation(async ({ ctx, input }) => {
       try {
         const result = await dbLoyalty.redeemReward({
@@ -89,7 +83,7 @@ export const loyaltyRouter = router({
   /**
    * Use a reward code
    */
-  useReward: protectedProcedure
+  useReward: adminProcedure
     .input(z.object({ code: z.string() }))
     .mutation(async ({ input }) => {
       try {
@@ -122,12 +116,12 @@ export const loyaltyRouter = router({
         title: z.string(),
         titleAr: z.string(),
         description: z.string().optional(),
-        pointsCost: z.number(),
+        pointsCost: zLocalizedNumber(),
         rewardType: z.enum(["discount_percentage", "discount_fixed", "free_service", "upgrade"]),
         rewardValue: z.string(),
         minTierLevel: z.enum(["bronze", "silver", "gold", "platinum"]).optional(),
-        expiryDays: z.number().optional(),
-        usageLimit: z.number().optional(),
+        expiryDays: zLocalizedNumber().optional(),
+        usageLimit: zLocalizedNumber().optional(),
       })
     )
     .mutation(async ({ input }) => {
@@ -141,17 +135,17 @@ export const loyaltyRouter = router({
   updateReward: adminProcedure
     .input(
       z.object({
-        id: z.number(),
+        id: zLocalizedNumber(),
         title: z.string().optional(),
         titleAr: z.string().optional(),
         description: z.string().optional(),
-        pointsCost: z.number().optional(),
+        pointsCost: zLocalizedNumber().optional(),
         rewardType: z.enum(["discount_percentage", "discount_fixed", "free_service", "upgrade"]).optional(),
         rewardValue: z.string().optional(),
         minTierLevel: z.enum(["bronze", "silver", "gold", "platinum"]).optional(),
         isActive: z.boolean().optional(),
-        expiryDays: z.number().optional(),
-        usageLimit: z.number().optional(),
+        expiryDays: zLocalizedNumber().optional(),
+        usageLimit: zLocalizedNumber().optional(),
       })
     )
     .mutation(async ({ input }) => {
@@ -164,7 +158,7 @@ export const loyaltyRouter = router({
    * Admin: Delete reward
    */
   deleteReward: adminProcedure
-    .input(z.object({ id: z.number() }))
+    .input(z.object({ id: zLocalizedNumber() }))
     .mutation(async ({ input }) => {
       await dbLoyalty.deleteReward(input.id);
       return { success: true };
@@ -216,8 +210,8 @@ export const loyaltyRouter = router({
   addPointsToUser: adminProcedure
     .input(
       z.object({
-        userId: z.number(),
-        points: z.number(),
+        userId: zLocalizedNumber(),
+        points: zLocalizedNumber(),
         description: z.string(),
       })
     )

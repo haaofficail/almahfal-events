@@ -1,3 +1,4 @@
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
 /**
  * ═══════════════════════════════════════════════════════════════════════════════
  * نظام المحادثات - Messages Router
@@ -17,9 +18,9 @@ export const messagesRouter = router({
    */
   getOrCreateConversation: protectedProcedure
     .input(z.object({
-      vendorId: z.number(),
-      serviceId: z.number().optional(),
-      bookingId: z.number().optional(),
+      vendorId: zLocalizedNumber(),
+      serviceId: zLocalizedNumber().optional(),
+      bookingId: zLocalizedNumber().optional(),
       subject: z.string().optional(),
     }))
     .mutation(async ({ ctx, input }) => {
@@ -159,8 +160,8 @@ export const messagesRouter = router({
    */
   getMessages: protectedProcedure
     .input(z.object({
-      conversationId: z.number(),
-      limit: z.number().default(50),
+      conversationId: zLocalizedNumber(),
+      limit: zLocalizedNumber().default(50),
     }))
     .query(async ({ ctx, input }) => {
       const db = await getDb();
@@ -201,7 +202,7 @@ export const messagesRouter = router({
    */
   sendMessage: protectedProcedure
     .input(z.object({
-      conversationId: z.number(),
+      conversationId: zLocalizedNumber(),
       content: z.string().min(1),
       messageType: z.enum(["text", "image", "file"]).default("text"),
       fileUrl: z.string().optional(),
@@ -275,7 +276,7 @@ export const messagesRouter = router({
    */
   markAsRead: protectedProcedure
     .input(z.object({
-      conversationId: z.number(),
+      conversationId: zLocalizedNumber(),
     }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
@@ -362,7 +363,7 @@ export const messagesRouter = router({
    */
   deleteMessage: protectedProcedure
     .input(z.object({
-      messageId: z.number(),
+      messageId: zLocalizedNumber(),
     }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
@@ -396,7 +397,7 @@ export const messagesRouter = router({
    */
   getConversationInfo: protectedProcedure
     .input(z.object({
-      conversationId: z.number(),
+      conversationId: zLocalizedNumber(),
     }))
     .query(async ({ ctx, input }) => {
       const db = await getDb();

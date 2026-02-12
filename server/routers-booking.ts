@@ -4,6 +4,7 @@
  */
 
 import { z } from "zod";
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
 import { publicProcedure, protectedProcedure, router } from "./_core/trpc";
 import { TRPCError } from "@trpc/server";
 import {
@@ -23,10 +24,10 @@ export const bookingRouter = router({
    */
   checkAvailability: publicProcedure
     .input(z.object({
-      serviceId: z.number(),
-      startDate: z.number(), // Unix timestamp ms
-      endDate: z.number(),   // Unix timestamp ms
-      quantity: z.number().optional().default(1),
+      serviceId: zLocalizedInt(),
+      startDate: zLocalizedNumber(), // Unix timestamp ms
+      endDate: zLocalizedNumber(),   // Unix timestamp ms
+      quantity: zLocalizedInt().optional().default(1),
     }))
     .query(async ({ input }) => {
       const result = await checkServiceAvailability({
@@ -43,9 +44,9 @@ export const bookingRouter = router({
    */
   getBookedDates: publicProcedure
     .input(z.object({
-      serviceId: z.number(),
-      month: z.number().min(1).max(12),
-      year: z.number().min(2020).max(2100),
+      serviceId: zLocalizedInt(),
+      month: zLocalizedInt().refine((n) => n >= 1 && n <= 12, "شهر غير صحيح"),
+      year: zLocalizedInt().refine((n) => n >= 2020 && n <= 2100, "سنة غير صحيحة"),
     }))
     .query(async ({ input }) => {
       const bookedDates = await getBookedDates(input.serviceId, input.month, input.year);
@@ -57,16 +58,16 @@ export const bookingRouter = router({
    */
   create: protectedProcedure
     .input(z.object({
-      serviceId: z.number(),
-      startDate: z.number(),
-      endDate: z.number(),
-      quantity: z.number().optional().default(1),
+      serviceId: zLocalizedInt(),
+      startDate: zLocalizedNumber(),
+      endDate: zLocalizedNumber(),
+      quantity: zLocalizedInt().optional().default(1),
       notes: z.string().optional(),
       couponCode: z.string().optional(),
-      eventId: z.number().optional(),
+      eventId: zLocalizedInt().optional(),
       eventName: z.string().optional(),
       generateTasks: z.boolean().optional().default(true),
-      providerId: z.number().optional(),
+      providerId: zLocalizedInt().optional(),
     }))
     .mutation(async ({ ctx, input }) => {
       const result = await createBooking({
@@ -124,7 +125,7 @@ export const bookingRouter = router({
    */
   updateStatus: protectedProcedure
     .input(z.object({
-      bookingId: z.number(),
+      bookingId: zLocalizedNumber(),
       status: z.enum(["pending", "confirmed", "cancelled", "completed"]),
       reason: z.string().optional(),
     }))
@@ -151,7 +152,7 @@ export const bookingRouter = router({
    * جلب تفاصيل حجز معين
    */
   getById: protectedProcedure
-    .input(z.object({ id: z.number() }))
+    .input(z.object({ id: zLocalizedNumber() }))
     .query(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
@@ -214,8 +215,8 @@ export const bookingRouter = router({
   myBookings: protectedProcedure
     .input(z.object({
       status: z.enum(["all", "pending", "confirmed", "cancelled", "completed"]).optional().default("all"),
-      limit: z.number().optional().default(20),
-      offset: z.number().optional().default(0),
+      limit: zLocalizedNumber().optional().default(20),
+      offset: zLocalizedNumber().optional().default(0),
     }))
     .query(async ({ ctx, input }) => {
       const db = await getDb();
@@ -251,7 +252,7 @@ export const bookingRouter = router({
    */
   getUpcoming: protectedProcedure
     .input(z.object({
-      daysAhead: z.number().optional().default(7),
+      daysAhead: zLocalizedNumber().optional().default(7),
     }))
     .query(async ({ ctx, input }) => {
       const db = await getDb();
@@ -318,7 +319,7 @@ export const bookingRouter = router({
    * حذف حجز (للمستخدم أو الأدمن)
    */
   delete: protectedProcedure
-    .input(z.object({ id: z.number() }))
+    .input(z.object({ id: zLocalizedNumber() }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
@@ -354,8 +355,8 @@ export const bookingRouter = router({
   adminListAll: protectedProcedure
     .input(
       z.object({
-        page: z.number().min(1).default(1),
-        limit: z.number().min(1).max(100).default(20),
+        page: zLocalizedNumber().min(1).default(1),
+        limit: zLocalizedNumber().min(1).max(100).default(20),
         status: z.enum(["all", "pending", "confirmed", "cancelled", "completed"]).optional().default("all"),
         search: z.string().optional(),
       })

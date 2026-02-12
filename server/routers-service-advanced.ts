@@ -3,6 +3,7 @@ import { router, protectedProcedure, publicProcedure } from "./_core/trpc";
 import { TRPCError } from "@trpc/server";
 import { getDb } from "./db";
 import { sql, eq, and, desc } from "drizzle-orm";
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
 
 // =====================================================
 // Router للإعدادات المتقدمة للخدمات
@@ -16,7 +17,7 @@ export const serviceAdvancedRouter = router({
   
   // جلب أسئلة خدمة معينة
   getQuestions: publicProcedure
-    .input(z.object({ serviceId: z.number() }))
+    .input(z.object({ serviceId: zLocalizedNumber() }))
     .query(async ({ input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: 'Database not available' });
@@ -33,14 +34,14 @@ export const serviceAdvancedRouter = router({
   // إضافة سؤال جديد
   addQuestion: protectedProcedure
     .input(z.object({
-      serviceId: z.number(),
+      serviceId: zLocalizedNumber(),
       questionType: z.enum(['text', 'number', 'date', 'select', 'multiselect', 'location', 'image', 'file']),
       questionText: z.string().min(1),
       questionTextEn: z.string().optional(),
       isRequired: z.boolean().default(false),
       options: z.array(z.string()).optional(),
       placeholder: z.string().optional(),
-      sortOrder: z.number().default(0),
+      sortOrder: zLocalizedNumber().default(0),
     }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
@@ -62,14 +63,14 @@ export const serviceAdvancedRouter = router({
   // تحديث سؤال
   updateQuestion: protectedProcedure
     .input(z.object({
-      id: z.number(),
+      id: zLocalizedNumber(),
       questionType: z.enum(['text', 'number', 'date', 'select', 'multiselect', 'location', 'image', 'file']).optional(),
       questionText: z.string().min(1).optional(),
       questionTextEn: z.string().optional(),
       isRequired: z.boolean().optional(),
       options: z.array(z.string()).optional(),
       placeholder: z.string().optional(),
-      sortOrder: z.number().optional(),
+      sortOrder: zLocalizedNumber().optional(),
       isActive: z.boolean().optional(),
     }))
     .mutation(async ({ ctx, input }) => {
@@ -95,7 +96,7 @@ export const serviceAdvancedRouter = router({
   
   // حذف سؤال
   deleteQuestion: protectedProcedure
-    .input(z.object({ id: z.number() }))
+    .input(z.object({ id: zLocalizedNumber() }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: 'Database not available' });
@@ -107,9 +108,9 @@ export const serviceAdvancedRouter = router({
   // حفظ إجابات الأسئلة للحجز
   saveAnswers: protectedProcedure
     .input(z.object({
-      bookingId: z.number(),
+      bookingId: zLocalizedNumber(),
       answers: z.array(z.object({
-        questionId: z.number(),
+        questionId: zLocalizedNumber(),
         answerText: z.string().optional(),
         answerFile: z.string().optional(),
       })),
@@ -131,7 +132,7 @@ export const serviceAdvancedRouter = router({
   
   // جلب إجابات حجز معين
   getAnswers: protectedProcedure
-    .input(z.object({ bookingId: z.number() }))
+    .input(z.object({ bookingId: zLocalizedNumber() }))
     .query(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: 'Database not available' });
@@ -152,7 +153,7 @@ export const serviceAdvancedRouter = router({
   
   // جلب خصومات خدمة
   getDiscounts: publicProcedure
-    .input(z.object({ serviceId: z.number() }))
+    .input(z.object({ serviceId: zLocalizedNumber() }))
     .query(async ({ input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: 'Database not available' });
@@ -172,14 +173,14 @@ export const serviceAdvancedRouter = router({
   // إضافة خصم
   addDiscount: protectedProcedure
     .input(z.object({
-      serviceId: z.number(),
+      serviceId: zLocalizedNumber(),
       discountType: z.enum(['percentage', 'fixed']),
-      discountValue: z.number().positive(),
+      discountValue: zLocalizedNumber().positive(),
       discountName: z.string().optional(),
       startDate: z.string().optional(),
       endDate: z.string().optional(),
-      minBookingDays: z.number().optional(),
-      maxUsage: z.number().optional(),
+      minBookingDays: zLocalizedNumber().optional(),
+      maxUsage: zLocalizedNumber().optional(),
     }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
@@ -199,14 +200,14 @@ export const serviceAdvancedRouter = router({
   // تحديث خصم
   updateDiscount: protectedProcedure
     .input(z.object({
-      id: z.number(),
+      id: zLocalizedNumber(),
       discountType: z.enum(['percentage', 'fixed']).optional(),
-      discountValue: z.number().positive().optional(),
+      discountValue: zLocalizedNumber().positive().optional(),
       discountName: z.string().optional(),
       startDate: z.string().optional(),
       endDate: z.string().optional(),
-      minBookingDays: z.number().optional(),
-      maxUsage: z.number().optional(),
+      minBookingDays: zLocalizedNumber().optional(),
+      maxUsage: zLocalizedNumber().optional(),
       isActive: z.boolean().optional(),
     }))
     .mutation(async ({ ctx, input }) => {
@@ -232,7 +233,7 @@ export const serviceAdvancedRouter = router({
   
   // حذف خصم
   deleteDiscount: protectedProcedure
-    .input(z.object({ id: z.number() }))
+    .input(z.object({ id: zLocalizedNumber() }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: 'Database not available' });
@@ -247,7 +248,7 @@ export const serviceAdvancedRouter = router({
   
   // جلب إعدادات العربون
   getDepositSettings: publicProcedure
-    .input(z.object({ serviceId: z.number() }))
+    .input(z.object({ serviceId: zLocalizedNumber() }))
     .query(async ({ input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: 'Database not available' });
@@ -262,10 +263,10 @@ export const serviceAdvancedRouter = router({
   // حفظ إعدادات العربون
   saveDepositSettings: protectedProcedure
     .input(z.object({
-      serviceId: z.number(),
+      serviceId: zLocalizedNumber(),
       depositEnabled: z.boolean(),
       depositType: z.enum(['percentage', 'fixed']).optional(),
-      depositValue: z.number().optional(),
+      depositValue: zLocalizedNumber().optional(),
       depositDescription: z.string().optional(),
     }))
     .mutation(async ({ ctx, input }) => {
@@ -293,7 +294,7 @@ export const serviceAdvancedRouter = router({
   
   // جلب إعدادات الظهور
   getVisibilitySettings: publicProcedure
-    .input(z.object({ serviceId: z.number() }))
+    .input(z.object({ serviceId: zLocalizedNumber() }))
     .query(async ({ input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: 'Database not available' });
@@ -308,7 +309,7 @@ export const serviceAdvancedRouter = router({
   // حفظ إعدادات الظهور
   saveVisibilitySettings: protectedProcedure
     .input(z.object({
-      serviceId: z.number(),
+      serviceId: zLocalizedNumber(),
       visibility: z.enum(['private', 'marketplace', 'all']),
       showPrice: z.boolean().default(true),
       showAvailability: z.boolean().default(true),
@@ -339,7 +340,7 @@ export const serviceAdvancedRouter = router({
   
   // جلب صور الخدمة
   getGallery: publicProcedure
-    .input(z.object({ serviceId: z.number() }))
+    .input(z.object({ serviceId: zLocalizedNumber() }))
     .query(async ({ input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: 'Database not available' });
@@ -356,10 +357,10 @@ export const serviceAdvancedRouter = router({
   // إضافة صورة للمعرض
   addGalleryImage: protectedProcedure
     .input(z.object({
-      serviceId: z.number(),
+      serviceId: zLocalizedNumber(),
       imageUrl: z.string().url(),
       caption: z.string().optional(),
-      sortOrder: z.number().default(0),
+      sortOrder: zLocalizedNumber().default(0),
     }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
@@ -375,7 +376,7 @@ export const serviceAdvancedRouter = router({
   
   // حذف صورة من المعرض
   deleteGalleryImage: protectedProcedure
-    .input(z.object({ id: z.number() }))
+    .input(z.object({ id: zLocalizedNumber() }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: 'Database not available' });
@@ -388,8 +389,8 @@ export const serviceAdvancedRouter = router({
   updateGalleryOrder: protectedProcedure
     .input(z.object({
       images: z.array(z.object({
-        id: z.number(),
-        sortOrder: z.number(),
+        id: zLocalizedNumber(),
+        sortOrder: zLocalizedNumber(),
       })),
     }))
     .mutation(async ({ ctx, input }) => {
@@ -411,7 +412,7 @@ export const serviceAdvancedRouter = router({
   
   // جلب البيانات الوصفية
   getMetadata: publicProcedure
-    .input(z.object({ serviceId: z.number() }))
+    .input(z.object({ serviceId: zLocalizedNumber() }))
     .query(async ({ input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: 'Database not available' });
@@ -426,7 +427,7 @@ export const serviceAdvancedRouter = router({
   // حفظ البيانات الوصفية
   saveMetadata: protectedProcedure
     .input(z.object({
-      serviceId: z.number(),
+      serviceId: zLocalizedNumber(),
       sku: z.string().optional(),
       barcode: z.string().optional(),
       pricingTerms: z.string().optional(),
@@ -459,7 +460,7 @@ export const serviceAdvancedRouter = router({
   
   // جلب إضافات الخدمة
   getAddons: publicProcedure
-    .input(z.object({ serviceId: z.number() }))
+    .input(z.object({ serviceId: zLocalizedNumber() }))
     .query(async ({ input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: 'Database not available' });
@@ -476,12 +477,12 @@ export const serviceAdvancedRouter = router({
   // إضافة addon جديد
   addAddon: protectedProcedure
     .input(z.object({
-      serviceId: z.number(),
+      serviceId: zLocalizedNumber(),
       name: z.string().min(1),
       description: z.string().optional(),
-      price: z.number().min(0),
+      price: zLocalizedNumber().min(0),
       isFree: z.boolean().default(false),
-      sortOrder: z.number().default(0),
+      sortOrder: zLocalizedNumber().default(0),
     }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
@@ -499,12 +500,12 @@ export const serviceAdvancedRouter = router({
   // تحديث addon
   updateAddon: protectedProcedure
     .input(z.object({
-      id: z.number(),
+      id: zLocalizedNumber(),
       name: z.string().min(1).optional(),
       description: z.string().optional(),
-      price: z.number().min(0).optional(),
+      price: zLocalizedNumber().min(0).optional(),
       isFree: z.boolean().optional(),
-      sortOrder: z.number().optional(),
+      sortOrder: zLocalizedNumber().optional(),
       isActive: z.boolean().optional(),
     }))
     .mutation(async ({ ctx, input }) => {
@@ -528,7 +529,7 @@ export const serviceAdvancedRouter = router({
   
   // حذف addon
   deleteAddon: protectedProcedure
-    .input(z.object({ id: z.number() }))
+    .input(z.object({ id: zLocalizedNumber() }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: 'Database not available' });
@@ -543,12 +544,12 @@ export const serviceAdvancedRouter = router({
   
   saveAllAdvancedSettings: protectedProcedure
     .input(z.object({
-      serviceId: z.number(),
+      serviceId: zLocalizedNumber(),
       // العربون
       deposit: z.object({
         enabled: z.boolean(),
         type: z.enum(['percentage', 'fixed']).optional(),
-        value: z.number().optional(),
+        value: zLocalizedNumber().optional(),
         description: z.string().optional(),
       }).optional(),
       // الظهور
@@ -567,7 +568,7 @@ export const serviceAdvancedRouter = router({
       // الخصومات
       discounts: z.array(z.object({
         discountType: z.enum(['percentage', 'fixed']),
-        discountValue: z.number().positive(),
+        discountValue: zLocalizedNumber().positive(),
         discountName: z.string().optional(),
         startDate: z.string().optional(),
         endDate: z.string().optional(),
@@ -584,7 +585,7 @@ export const serviceAdvancedRouter = router({
       addons: z.array(z.object({
         name: z.string().min(1),
         description: z.string().optional(),
-        price: z.number().min(0),
+        price: zLocalizedNumber().min(0),
         isFree: z.boolean().default(false),
       })).optional(),
     }))
@@ -691,7 +692,7 @@ export const serviceAdvancedRouter = router({
   // =====================================================
   
   getAllAdvancedSettings: publicProcedure
-    .input(z.object({ serviceId: z.number() }))
+    .input(z.object({ serviceId: zLocalizedNumber() }))
     .query(async ({ input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: 'Database not available' });
@@ -756,10 +757,10 @@ export const serviceAdvancedRouter = router({
     .input(z.object({
       name: z.string().min(1),
       description: z.string().optional(),
-      price: z.number().positive(),
+      price: zLocalizedNumber().positive(),
       billingCycle: z.enum(['weekly', 'monthly', 'quarterly', 'yearly']),
       features: z.array(z.string()).optional(),
-      trialDays: z.number().optional(),
+      trialDays: zLocalizedNumber().optional(),
       autoRenew: z.boolean().default(true),
     }))
     .mutation(async ({ ctx, input }) => {
@@ -785,11 +786,11 @@ export const serviceAdvancedRouter = router({
     .input(z.object({
       name: z.string().min(1),
       description: z.string().optional(),
-      amounts: z.array(z.number()).min(1),
+      amounts: z.array(zLocalizedNumber()).min(1),
       customAmount: z.boolean().default(false),
-      minAmount: z.number().optional(),
-      maxAmount: z.number().optional(),
-      expiryDays: z.number().default(365),
+      minAmount: zLocalizedNumber().optional(),
+      maxAmount: zLocalizedNumber().optional(),
+      expiryDays: zLocalizedNumber().default(365),
     }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
@@ -815,11 +816,11 @@ export const serviceAdvancedRouter = router({
     .input(z.object({
       name: z.string().min(1),
       description: z.string().optional(),
-      price: z.number().positive(),
-      validityDays: z.number().default(30),
+      price: zLocalizedNumber().positive(),
+      validityDays: zLocalizedNumber().default(30),
       services: z.array(z.object({
-        serviceId: z.number(),
-        quantity: z.number().min(1),
+        serviceId: zLocalizedNumber(),
+        quantity: zLocalizedNumber().min(1),
       })).min(1),
       transferable: z.boolean().default(false),
     }))
@@ -855,11 +856,11 @@ export const serviceAdvancedRouter = router({
     .input(z.object({
       name: z.string().min(1),
       description: z.string().optional(),
-      price: z.number().positive(),
-      comparePrice: z.number().optional(),
+      price: zLocalizedNumber().positive(),
+      comparePrice: zLocalizedNumber().optional(),
       sku: z.string().optional(),
       barcode: z.string().optional(),
-      stockQuantity: z.number().optional(),
+      stockQuantity: zLocalizedNumber().optional(),
       trackStock: z.boolean().default(false),
       category: z.string().optional(),
       images: z.array(z.string()).optional(),

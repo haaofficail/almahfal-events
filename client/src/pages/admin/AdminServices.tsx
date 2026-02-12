@@ -49,7 +49,6 @@ export default function AdminServices() {
   const [quarantineReason, setQuarantineReason] = useState("");
 
   // Queries
-  // @ts-expect-error auto-fix
   const { data: services, isLoading, refetch } = trpc.admin.getAllServices.useQuery();
   const { data: categories } = trpc.categories.getAll.useQuery();
   const { data: stats } = trpc.admin.getServicesStats.useQuery();

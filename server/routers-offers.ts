@@ -1,10 +1,13 @@
 import { z } from "zod";
 import { router, publicProcedure, protectedProcedure } from "./_core/trpc";
+import { vendorOrAdminOrgProcedure } from "./_core/procedures";
+import { hasPermission } from "./_core/rbac";
 import { getDb } from "./db";
 import { marketplaceOffers, facilities, users, services } from "../drizzle/schema";
 import { eq, and, desc, gte, sql, or, like, lte } from "drizzle-orm";
 import { TRPCError } from "@trpc/server";
-import { 
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
+import {
   transformToSmartOffer, 
   categorizeOffers, 
   OFFER_CRITERIA,
@@ -12,8 +15,8 @@ import {
   getUrgencyColor,
   getCategoryTitle,
   getCategoryIcon,
-  type SmartOffer,
-  type CategorizedOffers
+  SmartOffer,
+  CategorizedOffers
 } from "./smart-offers-algorithm";
 
 // ============================================
@@ -26,32 +29,28 @@ export const offersRouter = router({
   // ============================================
 
   // إنشاء عرض جديد
-  create: protectedProcedure
+  create: vendorOrAdminOrgProcedure
     .input(z.object({
       title: z.string().min(3).max(200),
       description: z.string().optional(),
-      originalPrice: z.number().positive().optional(),
-      discountedPrice: z.number().positive(),
-      discountPercent: z.number().min(0).max(100).optional(),
+      originalPrice: zLocalizedNumber().positive().optional(),
+      discountedPrice: zLocalizedNumber().positive(),
+      discountPercent: zLocalizedNumber().min(0).max(100).optional(),
       validUntil: z.date(),
-      maxRedemptions: z.number().positive().optional(),
+      maxRedemptions: zLocalizedNumber().positive().optional(),
       terms: z.string().optional(),
       imageUrl: z.string().optional(),
-      serviceId: z.number().optional(),
+      serviceId: zLocalizedNumber().optional(),
     }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
-      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
-
-      if (ctx.user.role !== "provider" && ctx.user.role !== "admin") {
-        throw new TRPCError({ code: "FORBIDDEN", message: "صلاحيات المورد مطلوبة" });
-      }
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" }); 
 
       // الحصول على منشأة المورد
       const [facility] = await db
         .select({ id: facilities.id })
         .from(facilities)
-        .where(eq(facilities.ownerId, ctx.user.id))
+        .where(eq(facilities.orgId, ctx.orgId))
         .limit(1);
 
       if (!facility) {
@@ -87,16 +86,16 @@ export const offersRouter = router({
     }),
 
   // تحديث عرض
-  update: protectedProcedure
+  update: vendorOrAdminOrgProcedure
     .input(z.object({
-      id: z.number(),
+      id: zLocalizedNumber(),
       title: z.string().min(3).max(200).optional(),
       description: z.string().optional(),
-      originalPrice: z.number().positive().optional(),
-      discountedPrice: z.number().positive().optional(),
-      discountPercent: z.number().min(0).max(100).optional(),
+      originalPrice: zLocalizedNumber().positive().optional(),
+      discountedPrice: zLocalizedNumber().positive().optional(),
+      discountPercent: zLocalizedNumber().min(0).max(100).optional(),
       validUntil: z.date().optional(),
-      maxRedemptions: z.number().positive().optional(),
+      maxRedemptions: zLocalizedNumber().positive().optional(),
       terms: z.string().optional(),
       imageUrl: z.string().optional(),
       isActive: z.boolean().optional(),
@@ -116,7 +115,7 @@ export const offersRouter = router({
         throw new TRPCError({ code: "NOT_FOUND", message: "العرض غير موجود" });
       }
 
-      if (offer.userId !== ctx.user.id && ctx.user.role !== "admin") {
+      if (offer.userId !== ctx.user.id && !hasPermission(ctx.user, "core.admin")) {
         throw new TRPCError({ code: "FORBIDDEN", message: "لا يمكنك تعديل هذا العرض" });
       }
 
@@ -144,8 +143,8 @@ export const offersRouter = router({
     }),
 
   // حذف عرض
-  delete: protectedProcedure
-    .input(z.object({ id: z.number() }))
+  delete: vendorOrAdminOrgProcedure
+    .input(z.object({ id: zLocalizedNumber() }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
@@ -160,7 +159,7 @@ export const offersRouter = router({
         throw new TRPCError({ code: "NOT_FOUND", message: "العرض غير موجود" });
       }
 
-      if (offer.userId !== ctx.user.id && ctx.user.role !== "admin") {
+      if (offer.userId !== ctx.user.id && !hasPermission(ctx.user, "core.admin")) {
         throw new TRPCError({ code: "FORBIDDEN", message: "لا يمكنك حذف هذا العرض" });
       }
 
@@ -170,11 +169,11 @@ export const offersRouter = router({
     }),
 
   // جلب عروض المورد
-  getMyOffers: protectedProcedure
+  getMyOffers: vendorOrAdminOrgProcedure
     .input(z.object({
       status: z.enum(["all", "pending", "approved", "rejected"]).optional(),
-      limit: z.number().min(1).max(50).default(20),
-      offset: z.number().min(0).default(0),
+      limit: zLocalizedNumber().min(1).max(50).default(20),
+      offset: zLocalizedNumber().min(0).default(0),
     }).optional())
     .query(async ({ ctx, input }) => {
       const db = await getDb();
@@ -244,14 +243,14 @@ export const offersRouter = router({
     .input(z.object({
       status: z.enum(["all", "pending", "approved", "rejected"]).optional(),
       search: z.string().optional(),
-      limit: z.number().min(1).max(100).default(20),
-      offset: z.number().min(0).default(0),
+      limit: zLocalizedNumber().min(1).max(100).default(20),
+      offset: zLocalizedNumber().min(0).default(0),
     }).optional())
     .query(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
 
-      if (ctx.user.role !== "admin") {
+      if (!hasPermission(ctx.user, "core.admin")) {
         throw new TRPCError({ code: "FORBIDDEN", message: "صلاحيات الأدمن مطلوبة" });
       }
 
@@ -314,12 +313,12 @@ export const offersRouter = router({
 
   // موافقة على عرض
   approve: protectedProcedure
-    .input(z.object({ id: z.number() }))
+    .input(z.object({ id: zLocalizedNumber() }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
 
-      if (ctx.user.role !== "admin") {
+      if (!hasPermission(ctx.user, "core.admin")) {
         throw new TRPCError({ code: "FORBIDDEN", message: "صلاحيات الأدمن مطلوبة" });
       }
 
@@ -339,14 +338,14 @@ export const offersRouter = router({
   // رفض عرض
   reject: protectedProcedure
     .input(z.object({
-      id: z.number(),
+      id: zLocalizedNumber(),
       reason: z.string().min(3),
     }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
 
-      if (ctx.user.role !== "admin") {
+      if (!hasPermission(ctx.user, "core.admin")) {
         throw new TRPCError({ code: "FORBIDDEN", message: "صلاحيات الأدمن مطلوبة" });
       }
 
@@ -370,9 +369,9 @@ export const offersRouter = router({
   // جلب العروض النشطة في السوق (الطريقة القديمة)
   getPublicOffers: publicProcedure
     .input(z.object({
-      limit: z.number().min(1).max(50).default(20),
-      offset: z.number().min(0).default(0),
-      categoryId: z.number().optional(),
+      limit: zLocalizedNumber().min(1).max(50).default(20),
+      offset: zLocalizedNumber().min(0).default(0),
+      categoryId: zLocalizedNumber().optional(),
     }).optional())
     .query(async ({ input }) => {
       const db = await getDb();
@@ -514,14 +513,14 @@ export const offersRouter = router({
    */
   getOffersPage: publicProcedure
     .input(z.object({
-      page: z.number().min(1).default(1),
-      limit: z.number().min(1).max(50).default(20),
+      page: zLocalizedNumber().min(1).default(1),
+      limit: zLocalizedNumber().min(1).max(50).default(20),
       sortBy: z.enum(['newest', 'ending_soon', 'highest_discount', 'best_rated', 'most_booked']).optional().default('newest'),
-      minDiscount: z.number().min(0).max(100).optional(),
-      maxDaysUntilExpiry: z.number().min(1).optional(),
+      minDiscount: zLocalizedNumber().min(0).max(100).optional(),
+      maxDaysUntilExpiry: zLocalizedNumber().min(1).optional(),
       verifiedOnly: z.boolean().optional(),
-      minRating: z.number().min(0).max(5).optional(),
-      categoryId: z.number().optional(),
+      minRating: zLocalizedNumber().min(0).max(5).optional(),
+      categoryId: zLocalizedNumber().optional(),
     }).optional())
     .query(async ({ input }) => {
       const db = await getDb();
@@ -617,7 +616,7 @@ export const offersRouter = router({
 
   // جلب عرض واحد
   getById: publicProcedure
-    .input(z.object({ id: z.number() }))
+    .input(z.object({ id: zLocalizedNumber() }))
     .query(async ({ input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });

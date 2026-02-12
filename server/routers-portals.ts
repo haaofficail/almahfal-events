@@ -2,14 +2,8 @@ import { z } from "zod";
 import { router, publicProcedure, protectedProcedure } from "./_core/trpc";
 import { getDb } from "./db";
 import { eq, and, desc, gte, lte, sql, count, sum } from "drizzle-orm";
-import { 
-  users, 
-  facilities, 
-  services, 
-  bookings, 
-  userSubscriptions,
-  subscriptionPlans
-} from "../drizzle/schema";
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
+import { users, facilities, services, bookings, userSubscriptions, subscriptionPlans } from "../drizzle/schema";
 
 /**
  * APIs للبوابات المختلفة (Client/Business/Vendor/Admin)
@@ -139,7 +133,7 @@ export const portalsRouter = router({
 
     // جلب آخر الحجوزات
     getRecentBookings: protectedProcedure
-      .input(z.object({ limit: z.number().default(5) }))
+      .input(z.object({ limit: zLocalizedNumber().default(5) }))
       .query(async ({ ctx, input }) => {
         const db = await getDb();
         if (!db) return [];
@@ -253,7 +247,7 @@ export const portalsRouter = router({
 
     // جلب المناسبات القادمة
     getUpcomingEvents: protectedProcedure
-      .input(z.object({ limit: z.number().default(3) }))
+      .input(z.object({ limit: zLocalizedNumber().default(3) }))
       .query(async ({ ctx, input }) => {
         return [];
       }),
@@ -289,9 +283,9 @@ export const portalsRouter = router({
         eventDate: z.string(),
         location: z.string().optional(),
         city: z.string().optional(),
-        expectedGuests: z.number().optional(),
-        totalBudget: z.number().optional(),
-        templateId: z.number().optional(),
+        expectedGuests: zLocalizedNumber().optional(),
+        totalBudget: zLocalizedNumber().optional(),
+        templateId: zLocalizedNumber().optional(),
         notes: z.string().optional(),
       }))
       .mutation(async ({ ctx, input }) => {

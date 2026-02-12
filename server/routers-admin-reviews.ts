@@ -1,3 +1,4 @@
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
 /**
  * نظام إدارة التقييمات والشكاوى والنزاعات للأدمن
  * Reviews, Complaints & Disputes Management System for Admin
@@ -5,17 +6,10 @@
 
 import { z } from "zod";
 import { TRPCError } from "@trpc/server";
-import { protectedProcedure, router } from "./_core/trpc";
+import { router } from "./_core/trpc";
+import { adminProcedure } from "./_core/procedures";
 import { getDb } from "./db";
 import { sql } from "drizzle-orm";
-
-// Admin procedure
-const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
-  if (ctx.user.role !== 'admin') {
-    throw new TRPCError({ code: 'FORBIDDEN', message: 'يجب أن تكون مسؤولاً للوصول إلى هذه الميزة' });
-  }
-  return next({ ctx });
-});
 
 // دالة تسجيل نشاط الأدمن
 async function logAdminActivity(
@@ -45,11 +39,11 @@ export const adminReviewsRouter = router({
    */
   listReviews: adminProcedure
     .input(z.object({
-      page: z.number().default(1),
-      limit: z.number().default(20),
+      page: zLocalizedNumber().default(1),
+      limit: zLocalizedNumber().default(20),
       status: z.enum(['all', 'pending', 'approved', 'rejected', 'flagged']).default('all'),
-      minRating: z.number().optional(),
-      maxRating: z.number().optional(),
+      minRating: zLocalizedNumber().optional(),
+      maxRating: zLocalizedNumber().optional(),
       search: z.string().optional(),
       sortBy: z.enum(['newest', 'oldest', 'rating_high', 'rating_low']).default('newest'),
     }).optional())
@@ -122,7 +116,7 @@ export const adminReviewsRouter = router({
    * تفاصيل تقييم
    */
   getReviewById: adminProcedure
-    .input(z.object({ id: z.number() }))
+    .input(z.object({ id: zLocalizedNumber() }))
     .query(async ({ input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: 'Database not available' });
@@ -172,7 +166,7 @@ export const adminReviewsRouter = router({
    * الموافقة على تقييم
    */
   approveReview: adminProcedure
-    .input(z.object({ id: z.number() }))
+    .input(z.object({ id: zLocalizedNumber() }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: 'Database not available' });
@@ -211,7 +205,7 @@ export const adminReviewsRouter = router({
    */
   rejectReview: adminProcedure
     .input(z.object({
-      id: z.number(),
+      id: zLocalizedNumber(),
       reason: z.string(),
     }))
     .mutation(async ({ ctx, input }) => {
@@ -252,7 +246,7 @@ export const adminReviewsRouter = router({
    */
   deleteReview: adminProcedure
     .input(z.object({
-      id: z.number(),
+      id: zLocalizedNumber(),
       reason: z.string(),
     }))
     .mutation(async ({ ctx, input }) => {
@@ -301,7 +295,7 @@ export const adminReviewsRouter = router({
    */
   flagReview: adminProcedure
     .input(z.object({
-      id: z.number(),
+      id: zLocalizedNumber(),
       reason: z.string(),
     }))
     .mutation(async ({ ctx, input }) => {
@@ -372,8 +366,8 @@ export const adminReviewsRouter = router({
    */
   listComplaints: adminProcedure
     .input(z.object({
-      page: z.number().default(1),
-      limit: z.number().default(20),
+      page: zLocalizedNumber().default(1),
+      limit: zLocalizedNumber().default(20),
       status: z.enum(['all', 'open', 'in_progress', 'resolved', 'closed']).default('all'),
       priority: z.enum(['all', 'low', 'medium', 'high', 'urgent']).default('all'),
       type: z.enum(['all', 'service', 'payment', 'vendor', 'booking', 'other']).default('all'),
@@ -442,7 +436,7 @@ export const adminReviewsRouter = router({
    * تفاصيل شكوى
    */
   getComplaintById: adminProcedure
-    .input(z.object({ id: z.number() }))
+    .input(z.object({ id: zLocalizedNumber() }))
     .query(async ({ input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: 'Database not available' });
@@ -491,7 +485,7 @@ export const adminReviewsRouter = router({
    */
   updateComplaintStatus: adminProcedure
     .input(z.object({
-      id: z.number(),
+      id: zLocalizedNumber(),
       status: z.enum(['open', 'in_progress', 'resolved', 'closed']),
       resolution: z.string().optional(),
     }))
@@ -546,8 +540,8 @@ export const adminReviewsRouter = router({
    */
   assignComplaint: adminProcedure
     .input(z.object({
-      id: z.number(),
-      adminId: z.number(),
+      id: zLocalizedNumber(),
+      adminId: zLocalizedNumber(),
     }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
@@ -577,7 +571,7 @@ export const adminReviewsRouter = router({
    */
   respondToComplaint: adminProcedure
     .input(z.object({
-      complaintId: z.number(),
+      complaintId: zLocalizedNumber(),
       message: z.string(),
       isInternal: z.boolean().default(false),
     }))
@@ -604,7 +598,7 @@ export const adminReviewsRouter = router({
    */
   updateComplaintPriority: adminProcedure
     .input(z.object({
-      id: z.number(),
+      id: zLocalizedNumber(),
       priority: z.enum(['low', 'medium', 'high', 'urgent']),
     }))
     .mutation(async ({ ctx, input }) => {
@@ -660,8 +654,8 @@ export const adminReviewsRouter = router({
    */
   listDisputes: adminProcedure
     .input(z.object({
-      page: z.number().default(1),
-      limit: z.number().default(20),
+      page: zLocalizedNumber().default(1),
+      limit: zLocalizedNumber().default(20),
       status: z.enum(['all', 'open', 'under_review', 'resolved', 'escalated']).default('all'),
       type: z.enum(['all', 'refund', 'service_quality', 'cancellation', 'payment', 'other']).default('all'),
     }).optional())
@@ -719,7 +713,7 @@ export const adminReviewsRouter = router({
    * تفاصيل نزاع
    */
   getDisputeById: adminProcedure
-    .input(z.object({ id: z.number() }))
+    .input(z.object({ id: zLocalizedNumber() }))
     .query(async ({ input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: 'Database not available' });
@@ -771,9 +765,9 @@ export const adminReviewsRouter = router({
    */
   resolveDispute: adminProcedure
     .input(z.object({
-      id: z.number(),
+      id: zLocalizedNumber(),
       resolution: z.enum(['favor_customer', 'favor_vendor', 'partial_refund', 'no_action']),
-      refundAmount: z.number().optional(),
+      refundAmount: zLocalizedNumber().optional(),
       notes: z.string(),
     }))
     .mutation(async ({ ctx, input }) => {
@@ -831,7 +825,7 @@ export const adminReviewsRouter = router({
    */
   escalateDispute: adminProcedure
     .input(z.object({
-      id: z.number(),
+      id: zLocalizedNumber(),
       reason: z.string(),
     }))
     .mutation(async ({ ctx, input }) => {
@@ -863,7 +857,7 @@ export const adminReviewsRouter = router({
    */
   addDisputeMessage: adminProcedure
     .input(z.object({
-      disputeId: z.number(),
+      disputeId: zLocalizedNumber(),
       message: z.string(),
       isInternal: z.boolean().default(false),
     }))

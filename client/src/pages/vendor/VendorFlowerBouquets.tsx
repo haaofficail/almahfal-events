@@ -50,7 +50,6 @@ export default function VendorFlowerBouquets() {
   const { data: facilities } = trpc.facilities.getMyFacilities.useQuery(undefined, {
     enabled: !!user && user.role === 'provider',
   });
-  // @ts-expect-error auto-fix
   const facilityId = facilities?.[0]?.id;
 
   const { data: bouquets, isLoading, refetch } = trpc.flowers.bouquets.list.useQuery(
@@ -110,10 +109,8 @@ export default function VendorFlowerBouquets() {
     };
 
     if (editingItem) {
-      // @ts-expect-error auto-fix
       updateMutation.mutate({ id: editingItem.id, ...payload });
     } else {
-      // @ts-expect-error auto-fix
       addMutation.mutate(payload);
     }
   };

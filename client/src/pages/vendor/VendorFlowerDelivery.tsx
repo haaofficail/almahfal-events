@@ -35,7 +35,6 @@ export default function VendorFlowerDelivery() {
   const { data: facilities } = trpc.facilities.getMyFacilities.useQuery(undefined, {
     enabled: !!user && user.role === 'provider',
   });
-  // @ts-expect-error auto-fix
   const facilityId = facilities?.[0]?.id;
 
   const { data: zones, isLoading, refetch } = trpc.flowers.delivery.list.useQuery(
@@ -74,9 +73,7 @@ export default function VendorFlowerDelivery() {
       noCustomization: formData.noCustomization,
       isActive: formData.isActive,
     };
-    // @ts-expect-error auto-fix
     if (editingItem) updateMutation.mutate({ id: editingItem.id, ...payload });
-    // @ts-expect-error auto-fix
     else addMutation.mutate(payload);
   };
 

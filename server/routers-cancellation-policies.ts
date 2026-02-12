@@ -1,3 +1,4 @@
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
 /**
  * Cancellation Policies Router
  * 
@@ -8,22 +9,24 @@
 
 import { z } from "zod";
 import { TRPCError } from "@trpc/server";
-import { publicProcedure, protectedProcedure, router } from "./_core/trpc";
+import { publicProcedure, router, protectedProcedure } from "./_core/trpc";
+import { providerProcedure } from "./_core/procedures";
 import { getDb } from "./db";
 import { cancellationPolicies } from "../drizzle/schema";
 import { eq, and } from "drizzle-orm";
+import { sql } from "drizzle-orm";
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // Zod Schemas
 // ═══════════════════════════════════════════════════════════════════════════════
 
 const cancellationRuleSchema = z.object({
-  daysBeforeEvent: z.number().int().min(0),
-  refundPercentage: z.number().int().min(0).max(100),
+  daysBeforeEvent: zLocalizedInt().min(0),
+  refundPercentage: zLocalizedInt().min(0).max(100),
 });
 
 const createPolicySchema = z.object({
-  serviceId: z.number().int().positive(),
+  serviceId: zLocalizedInt().positive(),
   name: z.string().min(2).max(100),
   description: z.string().optional(),
   rules: z.array(cancellationRuleSchema).min(1, "يجب إضافة قاعدة واحدة على الأقل"),
@@ -31,7 +34,7 @@ const createPolicySchema = z.object({
 });
 
 const updatePolicySchema = createPolicySchema.partial().extend({
-  id: z.number().int().positive(),
+  id: zLocalizedInt().positive(),
 });
 
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -57,7 +60,7 @@ export const cancellationPoliciesRouter = router({
    * Public
    */
   getByServiceId: publicProcedure
-    .input(z.object({ serviceId: z.number().int().positive() }))
+    .input(z.object({ serviceId: zLocalizedInt().positive() }))
     .query(async ({ input }) => {
 
       const db = await getDb();
@@ -75,7 +78,7 @@ export const cancellationPoliciesRouter = router({
    * Public
    */
   getById: publicProcedure
-    .input(z.object({ id: z.number().int().positive() }))
+    .input(z.object({ id: zLocalizedInt().positive() }))
     .query(async ({ input }) => {
 
       const db = await getDb();
@@ -103,7 +106,7 @@ export const cancellationPoliciesRouter = router({
    * Public
    */
   getDefault: publicProcedure
-    .input(z.object({ serviceId: z.number().int().positive() }))
+    .input(z.object({ serviceId: zLocalizedInt().positive() }))
     .query(async ({ input }) => {
 
       const db = await getDb();
@@ -194,7 +197,6 @@ export const cancellationPoliciesRouter = router({
           .where(
             and(
               eq(cancellationPolicies.serviceId, existing.serviceId),
-              // @ts-expect-error auto-fix
               sql`${cancellationPolicies.id} != ${id}`
             )
           );
@@ -217,7 +219,7 @@ export const cancellationPoliciesRouter = router({
    * Provider or Admin
    */
   delete: protectedProcedure
-    .input(z.object({ id: z.number().int().positive() }))
+    .input(z.object({ id: zLocalizedInt().positive() }))
     .mutation(async ({ input, ctx }) => {
 
       const db = await getDb();

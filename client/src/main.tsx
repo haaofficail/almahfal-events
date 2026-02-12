@@ -36,9 +36,10 @@ const redirectToLoginIfUnauthorized = (error: unknown) => {
 
   // تحديد البوابة حسب المسار الحالي
   const path = window.location.pathname;
-  let portal: 'mahfal' | 'nasaq' | 'souq' = 'mahfal';
+  let portal: 'mahfal' | 'vendor' | 'nasaq' | 'souq' = 'mahfal';
   
-  if (path.startsWith('/nasaq')) portal = 'nasaq';
+  if (path.startsWith('/vendor')) portal = 'vendor';
+  else if (path.startsWith('/nasaq')) portal = 'vendor';
   else if (path.startsWith('/souq')) portal = 'souq';
   else if (path.startsWith('/mahfal')) portal = 'mahfal';
   

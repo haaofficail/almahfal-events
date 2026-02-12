@@ -93,7 +93,6 @@ const VendorBookingsEnterprise = () => {
 
   const filteredBookings = searchTerm
     ? bookingsList.filter((b: typeof bookingsList[number]) =>
-        // @ts-expect-error auto-fix
         b.customerName.toLowerCase().includes(searchTerm.toLowerCase()) ||
         b.id.toString().includes(searchTerm)
       )
@@ -355,26 +354,21 @@ const VendorBookingsEnterprise = () => {
                 <div className="grid grid-cols-2 gap-4 nasaq-bg-page p-4 rounded-lg">
                   <div>
                     <p className="text-sm nasaq-text-sec">تاريخ البداية</p>
-                    // @ts-expect-error auto-fix
                     <p className="font-medium">{new Date(bookingDetails.startDate).toLocaleDateString("ar-SA")}</p>
                   </div>
                   <div>
                     <p className="text-sm nasaq-text-sec">تاريخ النهاية</p>
-                    // @ts-expect-error auto-fix
                     <p className="font-medium">{new Date(bookingDetails.endDate).toLocaleDateString("ar-SA")}</p>
                   </div>
                   <div>
                     <p className="text-sm nasaq-text-sec">الحالة</p>
-                    // @ts-expect-error auto-fix
                     <Badge className={getStatusBadgeClass(bookingDetails.status)}>
-                      // @ts-expect-error auto-fix
                       // @ts-expect-error auto-fix
                       {BOOKING_STATUSES.find(s => s.value === bookingDetails.status)?.label || bookingDetails.status}
                     </Badge>
                   </div>
                   <div>
                     <p className="text-sm nasaq-text-sec">المبلغ الإجمالي</p>
-                    // @ts-expect-error auto-fix
                     <p className="font-medium text-lg">{parseFloat(bookingDetails.totalPrice).toLocaleString('ar-SA')} ر.س</p>
                   </div>
                 </div>

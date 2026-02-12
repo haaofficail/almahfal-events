@@ -18,8 +18,11 @@ import {
   marketplaceOffers
 } from "../drizzle/schema";
 import { ENV } from './_core/env';
+import { postPaymentCompleted } from "./accounting";
 
 let _db: ReturnType<typeof drizzle> | null = null;
+
+export { _db as db };
 
 export async function getDb() {
   if (!_db && process.env.DATABASE_URL) {
@@ -505,7 +508,20 @@ export async function createPayment(payment: InsertPayment) {
 export async function updatePayment(id: number, payment: Partial<InsertPayment>) {
   const db = await getDb();
   if (!db) throw new Error("Database not available");
+  // لالتقاط الانتقال للحالة completed (للمحاسبة)
+  const [before] = await db.select({ status: payments.status }).from(payments).where(eq(payments.id, id)).limit(1);
+
   await db.update(payments).set(payment).where(eq(payments.id, id));
+
+  const afterStatus = (payment as any)?.status as string | undefined;
+  if (before?.status !== "completed" && afterStatus === "completed") {
+    // posting محاسبي Idempotent
+    try {
+      await postPaymentCompleted(id, null);
+    } catch (e) {
+      console.error("[Accounting] postPaymentCompleted failed", e);
+    }
+  }
 }
 
 // Notifications
@@ -593,10 +609,28 @@ export async function updatePaymentByTransactionId(transactionId: string, data: 
   const db = await getDb();
   if (!db) throw new Error("Database not available");
 
-  return await db
+  const [before] = await db
+    .select({ id: payments.id, status: payments.status })
+    .from(payments)
+    .where(eq(payments.transactionId, transactionId))
+    .orderBy(desc(payments.createdAt))
+    .limit(1);
+
+  const result = await db
     .update(payments)
     .set({ ...data, updatedAt: new Date() })
     .where(eq(payments.transactionId, transactionId));
+
+  const afterStatus = (data as any)?.status as string | undefined;
+  if (before?.id && before.status !== "completed" && afterStatus === "completed") {
+    try {
+      await postPaymentCompleted(before.id, null);
+    } catch (e) {
+      console.error("[Accounting] postPaymentCompleted failed", e);
+    }
+  }
+
+  return result;
 }
 
 /**
@@ -623,10 +657,22 @@ export async function updatePaymentStatus(paymentId: number, status: "pending" |
   const db = await getDb();
   if (!db) throw new Error("Database not available");
 
-  return await db
+  const [before] = await db.select({ status: payments.status }).from(payments).where(eq(payments.id, paymentId)).limit(1);
+
+  const result = await db
     .update(payments)
     .set({ status, updatedAt: new Date() })
     .where(eq(payments.id, paymentId));
+
+  if (before?.status !== "completed" && status === "completed") {
+    try {
+      await postPaymentCompleted(paymentId, null);
+    } catch (e) {
+      console.error("[Accounting] postPaymentCompleted failed", e);
+    }
+  }
+
+  return result;
 }
 
 /**

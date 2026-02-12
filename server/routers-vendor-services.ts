@@ -1,10 +1,9 @@
 import { z } from "zod";
 import { publicProcedure, protectedProcedure, router } from "./_core/trpc";
+import { vendorOrgProcedure } from "./_core/procedures";
 import { getDb } from "./db";
-import { 
-  bookings, services, users, reviews, facilities, 
-  notifications, payments, serviceImages, categories 
-} from "../drizzle/schema";
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
+import { bookings, services, users, reviews, facilities, notifications, payments, serviceImages, categories } from "../drizzle/schema";
 import { eq, and, desc, sql, gte, lte, count, sum, avg, or, like, inArray } from "drizzle-orm";
 import { TRPCError } from "@trpc/server";
 import { storagePut } from "./storage";
@@ -23,7 +22,7 @@ const serviceAddonSchema = z.object({
   id: z.string(),
   name: z.string(),
   description: z.string().optional(),
-  price: z.number(),
+  price: zLocalizedNumber(),
   isFree: z.boolean().default(false),
 });
 
@@ -38,10 +37,10 @@ const serviceProviderSchema = z.object({
 
 export const vendorServicesRouter = router({
   // جلب خدمات المورد
-  listMyServices: protectedProcedure
+  listMyServices: vendorOrgProcedure
     .input(z.object({
-      page: z.number().default(1),
-      limit: z.number().default(20),
+      page: zLocalizedNumber().default(1),
+      limit: zLocalizedNumber().default(20),
       search: z.string().optional(),
     }))
     .query(async ({ ctx, input }) => {
@@ -56,7 +55,7 @@ export const vendorServicesRouter = router({
       const myFacilities = await db
         .select({ id: facilities.id })
         .from(facilities)
-        .where(eq(facilities.ownerId, userId));
+        .where(eq(facilities.orgId, ctx.orgId));
       
       if (myFacilities.length === 0) {
         return {
@@ -148,26 +147,26 @@ export const vendorServicesRouter = router({
       title: z.string().min(3, "اسم الخدمة مطلوب"),
       titleEn: z.string().optional(),
       description: z.string().min(10, "وصف الخدمة مطلوب"),
-      categoryId: z.number(),
-      pricePerDay: z.number().min(0),
-      pricePerHour: z.number().optional(),
-      duration: z.number().default(1), // المدة بالأيام
+      categoryId: zLocalizedNumber(),
+      pricePerDay: zLocalizedNumber().min(0),
+      pricePerHour: zLocalizedNumber().optional(),
+      duration: zLocalizedNumber().default(1), // المدة بالأيام
       durationUnit: z.enum(["hour", "day"]).default("day"),
-      deposit: z.number().optional(),
+      deposit: zLocalizedNumber().optional(),
       
       // الخصم
       discount: z.object({
         type: z.enum(["percentage", "fixed"]),
-        value: z.number(),
+        value: zLocalizedNumber(),
       }).optional(),
       
       // الخطوة 2: مقدمي الخدمة والإعدادات
       providers: z.array(serviceProviderSchema).optional(),
       settings: z.object({
         allowProviderSelection: z.boolean().default(false),
-        restPeriodMinutes: z.number().optional(),
-        maxConcurrentBookings: z.number().optional(),
-        maxPersonsPerBooking: z.number().optional(),
+        restPeriodMinutes: zLocalizedNumber().optional(),
+        maxConcurrentBookings: zLocalizedNumber().optional(),
+        maxPersonsPerBooking: zLocalizedNumber().optional(),
       }).optional(),
       
       // الإضافات الاختيارية
@@ -185,8 +184,8 @@ export const vendorServicesRouter = router({
       // معلومات الموقع
       location: z.string().optional(),
       city: z.string().optional(),
-      latitude: z.number().optional(),
-      longitude: z.number().optional(),
+      latitude: zLocalizedNumber().optional(),
+      longitude: zLocalizedNumber().optional(),
     }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
@@ -198,7 +197,7 @@ export const vendorServicesRouter = router({
       const [facility] = await db
         .select()
         .from(facilities)
-        .where(eq(facilities.ownerId, userId))
+        .where(eq(facilities.orgId, ctx.orgId))
         .limit(1);
       
       if (!facility) {
@@ -220,6 +219,7 @@ export const vendorServicesRouter = router({
       
       // إنشاء الخدمة
       const [newService] = await db.insert(services).values({
+        orgId: ctx.orgId,
         userId: userId,
         facilityId: facility.id,
         categoryId: input.categoryId,
@@ -296,24 +296,24 @@ export const vendorServicesRouter = router({
   // تحديث خدمة
   updateService: protectedProcedure
     .input(z.object({
-      serviceId: z.number(),
+      serviceId: zLocalizedNumber(),
       title: z.string().min(3).optional(),
       description: z.string().min(10).optional(),
-      categoryId: z.number().optional(),
-      pricePerDay: z.number().min(0).optional(),
-      pricePerHour: z.number().optional(),
-      deposit: z.number().optional(),
+      categoryId: zLocalizedNumber().optional(),
+      pricePerDay: zLocalizedNumber().min(0).optional(),
+      pricePerHour: zLocalizedNumber().optional(),
+      deposit: zLocalizedNumber().optional(),
       isAvailable: z.boolean().optional(),
       discount: z.object({
         type: z.enum(["percentage", "fixed"]),
-        value: z.number(),
+        value: zLocalizedNumber(),
       }).optional(),
       providers: z.array(serviceProviderSchema).optional(),
       settings: z.object({
         allowProviderSelection: z.boolean().default(false),
-        restPeriodMinutes: z.number().optional(),
-        maxConcurrentBookings: z.number().optional(),
-        maxPersonsPerBooking: z.number().optional(),
+        restPeriodMinutes: zLocalizedNumber().optional(),
+        maxConcurrentBookings: zLocalizedNumber().optional(),
+        maxPersonsPerBooking: zLocalizedNumber().optional(),
       }).optional(),
       addons: z.array(serviceAddonSchema).optional(),
       customQuestions: z.array(customQuestionSchema).optional(),
@@ -376,7 +376,7 @@ export const vendorServicesRouter = router({
   // حذف خدمة
   deleteService: protectedProcedure
     .input(z.object({
-      serviceId: z.number(),
+      serviceId: zLocalizedNumber(),
     }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
@@ -437,7 +437,7 @@ export const vendorServicesRouter = router({
   // رفع صورة للخدمة
   uploadServiceImage: protectedProcedure
     .input(z.object({
-      serviceId: z.number(),
+      serviceId: zLocalizedNumber(),
       imageData: z.string(), // base64
       isPrimary: z.boolean().default(false),
     }))
@@ -512,7 +512,7 @@ export const vendorServicesRouter = router({
   // حذف صورة من الخدمة
   deleteServiceImage: protectedProcedure
     .input(z.object({
-      imageId: z.number(),
+      imageId: zLocalizedNumber(),
     }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();

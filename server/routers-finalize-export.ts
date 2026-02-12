@@ -1,3 +1,4 @@
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
 /**
  * ═══════════════════════════════════════════════════════════
  * routers-finalize-export.ts — tRPC Router لتصدير الخدمة
@@ -24,7 +25,7 @@ export const finalizeExportRouter = router({
    */
   completeAndExport: protectedProcedure
     .input(z.object({
-      bookingId: z.number(),
+      bookingId: zLocalizedNumber(),
       reason: z.string().optional(),
       idempotencyKey: z.string().optional(),
     }))

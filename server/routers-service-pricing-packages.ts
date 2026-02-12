@@ -1,3 +1,4 @@
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
 /**
  * Service Pricing Packages Router
  * 
@@ -16,26 +17,28 @@
 
 import { z } from "zod";
 import { TRPCError } from "@trpc/server";
-import { publicProcedure, protectedProcedure, router } from "./_core/trpc";
+import { publicProcedure, router } from "./_core/trpc";
+import { vendorOrAdminOrgProcedure } from "./_core/procedures";
+import { assertServiceInOrg } from "./_core/orgGuards";
 import { getDb } from "./db";
 import { servicePricingPackages } from "../drizzle/schema";
-import { eq, and, desc, asc, sql } from "drizzle-orm";
+import { eq, and, desc, asc, sql, inArray } from "drizzle-orm";
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // Zod Schemas
 // ═══════════════════════════════════════════════════════════════════════════════
 
 const createPackageSchema = z.object({
-  serviceId: z.number().int().positive("معرف الخدمة مطلوب"),
+  serviceId: zLocalizedInt().positive("معرف الخدمة مطلوب"),
   name: z.string().min(2, "اسم الباقة يجب أن يكون حرفين على الأقل").max(100),
   description: z.string().optional(),
-  price: z.number().positive("السعر يجب أن يكون أكبر من صفر"),
-  originalPrice: z.number().positive().optional(),
+  price: zLocalizedNumber().positive("السعر يجب أن يكون أكبر من صفر"),
+  originalPrice: zLocalizedNumber().positive().optional(),
   features: z.array(z.string()).min(1, "يجب إضافة ميزة واحدة على الأقل").optional(),
-  includedAddons: z.array(z.number().int().positive()).optional(),
+  includedAddons: z.array(zLocalizedInt().positive()).optional(),
   isPopular: z.boolean().default(false),
   isActive: z.boolean().default(true),
-  displayOrder: z.number().int().min(0).default(0),
+  displayOrder: zLocalizedInt().min(0).default(0),
 }).refine(
   (data) => {
     // If originalPrice is provided, it must be greater than price
@@ -51,13 +54,13 @@ const createPackageSchema = z.object({
 );
 
 const updatePackageSchema = createPackageSchema.partial().extend({
-  id: z.number().int().positive(),
+  id: zLocalizedInt().positive(),
 });
 
 const getPackagesSchema = z.object({
-  serviceId: z.number().int().positive().optional(),
-  page: z.number().int().positive().default(1),
-  pageSize: z.number().int().positive().max(100).default(20),
+  serviceId: zLocalizedInt().positive().optional(),
+  page: zLocalizedInt().positive().default(1),
+  pageSize: zLocalizedInt().positive().max(100).default(20),
   isActive: z.boolean().optional(),
   isPopular: z.boolean().optional(),
   sortBy: z.enum(["name", "price", "displayOrder", "createdAt"]).default("displayOrder"),
@@ -68,14 +71,6 @@ const getPackagesSchema = z.object({
 // Helper Functions
 // ═══════════════════════════════════════════════════════════════════════════════
 
-function requireProviderOrAdmin(userRole?: string) {
-  if (userRole !== "provider" && userRole !== "admin") {
-    throw new TRPCError({
-      code: "FORBIDDEN",
-      message: "يجب أن تكون مورداً أو مسؤولاً للقيام بهذا الإجراء",
-    });
-  }
-}
 
 function calculateDiscountPercentage(price: number, originalPrice?: number): number {
   if (!originalPrice || originalPrice <= price) return 0;
@@ -160,7 +155,7 @@ export const servicePricingPackagesRouter = router({
    * Public - للعرض في صفحة تفاصيل الخدمة
    */
   getByServiceId: publicProcedure
-    .input(z.object({ serviceId: z.number().int().positive() }))
+    .input(z.object({ serviceId: zLocalizedInt().positive() }))
     .query(async ({ input }) => {
 
       const db = await getDb();
@@ -192,7 +187,7 @@ export const servicePricingPackagesRouter = router({
    * Public
    */
   getById: publicProcedure
-    .input(z.object({ id: z.number().int().positive() }))
+    .input(z.object({ id: zLocalizedInt().positive() }))
     .query(async ({ input }) => {
 
       const db = await getDb();
@@ -225,7 +220,7 @@ export const servicePricingPackagesRouter = router({
    * Create package
    * Provider or Admin
    */
-  create: protectedProcedure
+  create: vendorOrAdminOrgProcedure
     .input(createPackageSchema)
     .mutation(async ({ input, ctx }) => {
 
@@ -233,21 +228,10 @@ export const servicePricingPackagesRouter = router({
 
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
 
-          requireProviderOrAdmin(ctx.user.role);
-
-      // TODO: Verify that serviceId belongs to this provider (if provider)
-      // if (ctx.user.role === "provider") {
-      //   const service = await db.query.services.findFirst({
-      //     where: eq(services.id, input.serviceId)
-      //   });
-      //   if (!service || service.providerId !== ctx.user.id) {
-      //     throw new TRPCError({ code: "FORBIDDEN" });
-      //   }
-      // }
+      await assertServiceInOrg({ db, ctx, serviceId: input.serviceId });
 
       const [newPackage] = await db
         .insert(servicePricingPackages)
-        // @ts-expect-error auto-fix
         .values({
           ...input,
           features: input.features ? JSON.stringify(input.features) : null,
@@ -262,7 +246,7 @@ export const servicePricingPackagesRouter = router({
    * Update package
    * Provider or Admin
    */
-  update: protectedProcedure
+  update: vendorOrAdminOrgProcedure
     .input(updatePackageSchema)
     .mutation(async ({ input, ctx }) => {
 
@@ -270,7 +254,6 @@ export const servicePricingPackagesRouter = router({
 
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
 
-          requireProviderOrAdmin(ctx.user.role);
 
       const { id, ...updateData } = input;
 
@@ -288,12 +271,15 @@ export const servicePricingPackagesRouter = router({
         });
       }
 
-      // TODO: Verify ownership if provider
+      await assertServiceInOrg({ db, ctx, serviceId: existing.serviceId });
 
       // Update
+      await assertServiceInOrg({ db, ctx, serviceId: existing.serviceId });
+
+      await assertServiceInOrg({ db, ctx, serviceId: existing.serviceId });
+
       await db
         .update(servicePricingPackages)
-        // @ts-expect-error auto-fix
         .set({
           ...updateData,
           features: updateData.features ? JSON.stringify(updateData.features) : undefined,
@@ -309,15 +295,14 @@ export const servicePricingPackagesRouter = router({
    * Delete package
    * Provider or Admin
    */
-  delete: protectedProcedure
-    .input(z.object({ id: z.number().int().positive() }))
+  delete: vendorOrAdminOrgProcedure
+    .input(z.object({ id: zLocalizedInt().positive() }))
     .mutation(async ({ input, ctx }) => {
 
       const db = await getDb();
 
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
 
-          requireProviderOrAdmin(ctx.user.role);
 
       const [existing] = await db
         .select()
@@ -332,7 +317,8 @@ export const servicePricingPackagesRouter = router({
         });
       }
 
-      // TODO: Verify ownership if provider
+      await assertServiceInOrg({ db, ctx, serviceId: existing.serviceId });
+
       // TODO: Check if any bookings are using this package
 
       await db
@@ -346,15 +332,14 @@ export const servicePricingPackagesRouter = router({
    * Toggle active status
    * Provider or Admin
    */
-  toggleActive: protectedProcedure
-    .input(z.object({ id: z.number().int().positive() }))
+  toggleActive: vendorOrAdminOrgProcedure
+    .input(z.object({ id: zLocalizedInt().positive() }))
     .mutation(async ({ input, ctx }) => {
 
       const db = await getDb();
 
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
 
-          requireProviderOrAdmin(ctx.user.role);
 
       const [existing] = await db
         .select()
@@ -384,15 +369,14 @@ export const servicePricingPackagesRouter = router({
    * Toggle popular status
    * Provider or Admin
    */
-  togglePopular: protectedProcedure
-    .input(z.object({ id: z.number().int().positive() }))
+  togglePopular: vendorOrAdminOrgProcedure
+    .input(z.object({ id: zLocalizedInt().positive() }))
     .mutation(async ({ input, ctx }) => {
 
       const db = await getDb();
 
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
 
-          requireProviderOrAdmin(ctx.user.role);
 
       const [existing] = await db
         .select()
@@ -422,11 +406,11 @@ export const servicePricingPackagesRouter = router({
    * Reorder packages
    * Provider or Admin
    */
-  reorder: protectedProcedure
+  reorder: vendorOrAdminOrgProcedure
     .input(z.object({
       orders: z.array(z.object({
-        id: z.number().int().positive(),
-        displayOrder: z.number().int().min(0),
+        id: zLocalizedInt().positive(),
+        displayOrder: zLocalizedInt().min(0),
       })),
     }))
     .mutation(async ({ input, ctx }) => {
@@ -435,7 +419,20 @@ export const servicePricingPackagesRouter = router({
 
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
 
-          requireProviderOrAdmin(ctx.user.role);
+      const ids = input.orders.map(o => o.id);
+      const rows = await db
+        .select({ id: servicePricingPackages.id, serviceId: servicePricingPackages.serviceId })
+        .from(servicePricingPackages)
+        .where(inArray(servicePricingPackages.id, ids));
+
+      if (rows.length !== ids.length) {
+        throw new TRPCError({ code: "NOT_FOUND", message: "بعض الباقات غير موجودة" });
+      }
+
+      for (const row of rows) {
+        await assertServiceInOrg({ db, ctx, serviceId: row.serviceId });
+      }
+
 
       for (const { id, displayOrder } of input.orders) {
         await db
@@ -451,9 +448,9 @@ export const servicePricingPackagesRouter = router({
    * Bulk create packages (for initial setup)
    * Provider or Admin
    */
-  bulkCreate: protectedProcedure
+  bulkCreate: vendorOrAdminOrgProcedure
     .input(z.object({
-      serviceId: z.number().int().positive(),
+      serviceId: zLocalizedInt().positive(),
       packages: z.array(createPackageSchema.omit({ serviceId: true })),
     }))
     .mutation(async ({ input, ctx }) => {
@@ -462,7 +459,8 @@ export const servicePricingPackagesRouter = router({
 
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
 
-          requireProviderOrAdmin(ctx.user.role);
+      await assertServiceInOrg({ db, ctx, serviceId: input.serviceId });
+
 
       const { serviceId, packages } = input;
 
@@ -471,7 +469,6 @@ export const servicePricingPackagesRouter = router({
       for (const pkg of packages) {
         const [newPkg] = await db
           .insert(servicePricingPackages)
-          // @ts-expect-error auto-fix
           .values({
             ...pkg,
             serviceId,

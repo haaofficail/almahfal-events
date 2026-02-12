@@ -1,3 +1,4 @@
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
 /**
  * routers-profiles.ts
  * إجراءات البروفايلات الاحترافية للمورد والعميل
@@ -47,10 +48,10 @@ export const vendorProfileRouter = router({
       businessNameEn: z.string().optional(),
       businessType: z.enum(["individual", "establishment", "company", "nonprofit"]),
       commercialRegNumber: z.string().optional(),
-      commercialRegExpiry: z.number().optional(), // Unix timestamp
+      commercialRegExpiry: zLocalizedNumber().optional(), // Unix timestamp
       commercialRegFile: z.string().optional(),
       municipalLicenseNumber: z.string().optional(),
-      municipalLicenseExpiry: z.number().optional(),
+      municipalLicenseExpiry: zLocalizedNumber().optional(),
       municipalLicenseFile: z.string().optional(),
       businessPhone: z.string().optional(),
       businessEmail: z.string().email().optional().or(z.literal("")),
@@ -59,8 +60,8 @@ export const vendorProfileRouter = router({
       businessCity: z.string().optional(),
       businessDistrict: z.string().optional(),
       businessPostalCode: z.string().optional(),
-      latitude: z.number().optional(),
-      longitude: z.number().optional(),
+      latitude: zLocalizedNumber().optional(),
+      longitude: zLocalizedNumber().optional(),
       workingHours: z.record(z.string(), z.object({
         open: z.string(),
         close: z.string(),
@@ -181,8 +182,8 @@ export const vendorProfileRouter = router({
       isVatRegistered: z.boolean(),
       vatNumber: z.string().length(15, "الرقم الضريبي يجب أن يكون 15 رقم").optional().or(z.literal("")),
       vatCertificateFile: z.string().optional(),
-      vatCertificateExpiry: z.number().optional(),
-      vatRate: z.number().min(0).max(100).default(15),
+      vatCertificateExpiry: zLocalizedNumber().optional(),
+      vatRate: zLocalizedNumber().min(0).max(100).default(15),
       pricesIncludeVat: z.boolean().default(true),
       invoicePrefix: z.string().max(10).default("INV"),
       invoiceNotes: z.string().optional(),
@@ -277,7 +278,7 @@ export const vendorProfileRouter = router({
 
   // حذف حساب بنكي
   deleteBankAccount: protectedProcedure
-    .input(z.object({ id: z.number() }))
+    .input(z.object({ id: zLocalizedNumber() }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "قاعدة البيانات غير متاحة" });
@@ -321,12 +322,12 @@ export const vendorProfileRouter = router({
       ]),
       documentName: z.string().min(2),
       documentNumber: z.string().optional(),
-      issueDate: z.number().optional(),
-      expiryDate: z.number().optional(),
+      issueDate: zLocalizedNumber().optional(),
+      expiryDate: zLocalizedNumber().optional(),
       issuingAuthority: z.string().optional(),
       fileUrl: z.string().url(),
       fileType: z.string().optional(),
-      fileSize: z.number().optional(),
+      fileSize: zLocalizedNumber().optional(),
     }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
@@ -351,7 +352,7 @@ export const vendorProfileRouter = router({
 
   // حذف وثيقة
   deleteDocument: protectedProcedure
-    .input(z.object({ id: z.number() }))
+    .input(z.object({ id: zLocalizedNumber() }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "قاعدة البيانات غير متاحة" });
@@ -381,7 +382,7 @@ export const vendorProfileRouter = router({
   // إضافة/تحديث تكامل
   upsertIntegration: protectedProcedure
     .input(z.object({
-      id: z.number().optional(),
+      id: zLocalizedNumber().optional(),
       integrationType: z.enum([
         "accounting_qoyod",
         "accounting_daftra",
@@ -435,7 +436,7 @@ export const vendorProfileRouter = router({
 
   // حذف تكامل
   deleteIntegration: protectedProcedure
-    .input(z.object({ id: z.number() }))
+    .input(z.object({ id: zLocalizedNumber() }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "قاعدة البيانات غير متاحة" });
@@ -489,7 +490,7 @@ export const customerProfileRouter = router({
       fullNameAr: z.string().optional(),
       fullNameEn: z.string().optional(),
       gender: z.enum(["male", "female"]).optional(),
-      dateOfBirth: z.number().optional(),
+      dateOfBirth: zLocalizedNumber().optional(),
       nationalId: z.string().length(10).optional().or(z.literal("")),
       secondaryPhone: z.string().optional(),
       whatsappNumber: z.string().optional(),
@@ -569,8 +570,8 @@ export const customerProfileRouter = router({
       city: z.string().min(2, "المدينة مطلوبة"),
       district: z.string().optional(),
       postalCode: z.string().optional(),
-      latitude: z.number().optional(),
-      longitude: z.number().optional(),
+      latitude: zLocalizedNumber().optional(),
+      longitude: zLocalizedNumber().optional(),
       deliveryInstructions: z.string().optional(),
       isPrimary: z.boolean().default(false),
     }))
@@ -607,7 +608,7 @@ export const customerProfileRouter = router({
   // تحديث عنوان
   updateAddress: protectedProcedure
     .input(z.object({
-      id: z.number(),
+      id: zLocalizedNumber(),
       addressType: z.enum(["home", "work", "event", "other"]).optional(),
       addressLabel: z.string().optional(),
       addressLine1: z.string().optional(),
@@ -615,8 +616,8 @@ export const customerProfileRouter = router({
       city: z.string().optional(),
       district: z.string().optional(),
       postalCode: z.string().optional(),
-      latitude: z.number().optional(),
-      longitude: z.number().optional(),
+      latitude: zLocalizedNumber().optional(),
+      longitude: zLocalizedNumber().optional(),
       deliveryInstructions: z.string().optional(),
       isPrimary: z.boolean().optional(),
     }))
@@ -650,7 +651,7 @@ export const customerProfileRouter = router({
 
   // حذف عنوان (soft delete)
   deleteAddress: protectedProcedure
-    .input(z.object({ id: z.number() }))
+    .input(z.object({ id: zLocalizedNumber() }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "قاعدة البيانات غير متاحة" });
@@ -685,10 +686,10 @@ export const customerProfileRouter = router({
   updatePreferences: protectedProcedure
     .input(z.object({
       preferredEventTypes: z.array(z.string()).optional(),
-      preferredVendors: z.array(z.number()).optional(),
+      preferredVendors: z.array(zLocalizedNumber()).optional(),
       preferredCities: z.array(z.string()).optional(),
-      budgetRangeMin: z.number().optional(),
-      budgetRangeMax: z.number().optional(),
+      budgetRangeMin: zLocalizedNumber().optional(),
+      budgetRangeMax: zLocalizedNumber().optional(),
       stylePreferences: z.object({
         colors: z.array(z.string()).optional(),
         themes: z.array(z.string()).optional(),

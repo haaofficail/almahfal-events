@@ -3,6 +3,7 @@ import { publicProcedure, router } from "./_core/trpc";
 import { getDb } from "./db";
 import { services, categories, facilities, facilityServices, taskCategoryMappings } from "../drizzle/schema";
 import { eq, and, like, desc, sql } from "drizzle-orm";
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
 
 // ربط تصنيفات المهام بتصنيفات الخدمات
 const taskToServiceCategoryMap: Record<string, string[]> = {
@@ -26,7 +27,7 @@ export const suggestionsRouter = router({
     .input(z.object({
       taskCategory: z.string(),
       city: z.string().optional(),
-      limit: z.number().optional().default(5),
+      limit: zLocalizedNumber().optional().default(5),
     }))
     .query(async ({ input }) => {
       const db = await getDb();
@@ -106,11 +107,11 @@ export const suggestionsRouter = router({
   // اقتراح موردين قريبين من موقع معين
   getNearbySuppliers: publicProcedure
     .input(z.object({
-      latitude: z.number(),
-      longitude: z.number(),
-      radiusKm: z.number().optional().default(50),
+      latitude: zLocalizedNumber(),
+      longitude: zLocalizedNumber(),
+      radiusKm: zLocalizedNumber().optional().default(50),
       category: z.string().optional(),
-      limit: z.number().optional().default(10),
+      limit: zLocalizedNumber().optional().default(10),
     }))
     .query(async ({ input }) => {
       const db = await getDb();
@@ -183,9 +184,9 @@ export const suggestionsRouter = router({
     .input(z.object({
       query: z.string(),
       city: z.string().optional(),
-      minRating: z.number().optional(),
-      maxPrice: z.number().optional(),
-      limit: z.number().optional().default(10),
+      minRating: zLocalizedNumber().optional(),
+      maxPrice: zLocalizedNumber().optional(),
+      limit: zLocalizedNumber().optional().default(10),
     }))
     .query(async ({ input }) => {
       const db = await getDb();

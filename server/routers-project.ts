@@ -1,3 +1,4 @@
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
 /**
  * إجراءات المشاريع - منصة محفل
  * كل حجز = Project مستقل
@@ -23,7 +24,7 @@ export const projectRouter = router({
    * جلب مشروع بالمعرف (للعميل)
    */
   getById: protectedProcedure
-    .input(z.object({ bookingId: z.number() }))
+    .input(z.object({ bookingId: zLocalizedNumber() }))
     .query(async ({ ctx, input }) => {
       const project = await getProjectById(input.bookingId);
       
@@ -86,7 +87,7 @@ export const projectRouter = router({
    * جلب Timeline مشروع
    */
   getTimeline: protectedProcedure
-    .input(z.object({ bookingId: z.number() }))
+    .input(z.object({ bookingId: zLocalizedNumber() }))
     .query(async ({ ctx, input }) => {
       const project = await getProjectById(input.bookingId);
       
@@ -106,7 +107,7 @@ export const projectRouter = router({
    * جلب مهام مشروع
    */
   getTasks: protectedProcedure
-    .input(z.object({ bookingId: z.number() }))
+    .input(z.object({ bookingId: zLocalizedNumber() }))
     .query(async ({ ctx, input }) => {
       const project = await getProjectById(input.bookingId);
       
@@ -192,7 +193,7 @@ export const projectRouter = router({
    * جلب مشروع للمورد بالمعرف
    */
   getVendorProjectById: protectedProcedure
-    .input(z.object({ bookingId: z.number() }))
+    .input(z.object({ bookingId: zLocalizedNumber() }))
     .query(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
@@ -282,10 +283,10 @@ export const projectRouter = router({
   // Create project (booking)
   createProject: protectedProcedure
     .input(z.object({
-      serviceId: z.number(),
+      serviceId: zLocalizedNumber(),
       eventDate: z.string(),
       eventType: z.string(),
-      guestCount: z.number().min(1),
+      guestCount: zLocalizedNumber().min(1),
       notes: z.string().optional(),
     }))
     .mutation(async ({ ctx, input }) => {
@@ -317,10 +318,10 @@ export const projectRouter = router({
   // Update project (booking)
   updateProject: protectedProcedure
     .input(z.object({
-      projectId: z.number(),
+      projectId: zLocalizedNumber(),
       eventDate: z.string().optional(),
       eventType: z.string().optional(),
-      guestCount: z.number().min(1).optional(),
+      guestCount: zLocalizedNumber().min(1).optional(),
       notes: z.string().optional(),
     }))
     .mutation(async ({ ctx, input }) => {
@@ -353,7 +354,7 @@ export const projectRouter = router({
 
   // Delete project (booking)
   deleteProject: protectedProcedure
-    .input(z.object({ projectId: z.number() }))
+    .input(z.object({ projectId: zLocalizedNumber() }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
@@ -379,7 +380,7 @@ export const projectRouter = router({
   // Update project status
   updateProjectStatus: protectedProcedure
     .input(z.object({
-      projectId: z.number(),
+      projectId: zLocalizedNumber(),
       status: z.enum(["pending", "confirmed", "completed", "cancelled"]),
     }))
     .mutation(async ({ ctx, input }) => {

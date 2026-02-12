@@ -1,0 +1,58 @@
+{
+  "query": "SELECT s.id, s.title FROM services s WHERE s.categoryId IN (SELECT id FROM categories WHERE name = 'Test Category');",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute SELECT s.id, s.title FROM services s WHERE s.categoryId IN (SELECT id FROM categories WHERE name = 'Test Category');",
+  "rows": [
+    {
+      "id": "1200009",
+      "title": "Test Service for Booking"
+    },
+    {
+      "id": "1200010",
+      "title": "Test Service for Booking"
+    },
+    {
+      "id": "1200011",
+      "title": "Test Service for Booking"
+    },
+    {
+      "id": "1200014",
+      "title": "Test Service for Booking"
+    },
+    {
+      "id": "1200017",
+      "title": "Test Service for Booking"
+    },
+    {
+      "id": "1230001",
+      "title": "تصوير "
+    },
+    {
+      "id": "1230002",
+      "title": "تصوير "
+    },
+    {
+      "id": "1230003",
+      "title": "تصوير "
+    },
+    {
+      "id": "1230004",
+      "title": "تصوير "
+    },
+    {
+      "id": "1230008",
+      "title": "Test Service for Booking"
+    },
+    {
+      "id": "1230011",
+      "title": "Test Service for Booking"
+    },
+    {
+      "id": "1230014",
+      "title": "Test Service for Booking"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\ttitle\n1200009\tTest Service for Booking\n1200010\tTest Service for Booking\n1200011\tTest Service for Booking\n1200014\tTest Service for Booking\n1200017\tTest Service for Booking\n1230001\tتصوير \n1230002\tتصوير \n1230003\tتصوير \n1230004\tتصوير \n1230008\tTest Service for Booking\n1230011\tTest Service for Booking\n1230014\tTest Service for Booking\n",
+  "stderr": "",
+  "execution_time_ms": 1569
+}

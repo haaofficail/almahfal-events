@@ -4,6 +4,7 @@ import { getDb } from "./db";
 import { marketplaceOffers, marketplaceSubscriptions, facilities, users, services, bookings, serviceImages } from "../drizzle/schema";
 import { eq, and, desc, gte, like, sql, or } from "drizzle-orm";
 import { TRPCError } from "@trpc/server";
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
 
 export const marketplaceRouter = router({
   // الحصول على العروض
@@ -12,8 +13,8 @@ export const marketplaceRouter = router({
       category: z.string().optional(),
       search: z.string().optional(),
       sortBy: z.enum(["newest", "discount", "price_low", "price_high", "rating"]).optional(),
-      page: z.number().default(1),
-      limit: z.number().default(12),
+      page: zLocalizedNumber().default(1),
+      limit: zLocalizedNumber().default(12),
     }))
     .query(async ({ input }) => {
       const db = await getDb();
@@ -127,8 +128,8 @@ export const marketplaceRouter = router({
     .input(z.object({
       title: z.string().min(3),
       description: z.string().min(10),
-      originalPrice: z.number().positive(),
-      discountedPrice: z.number().positive(),
+      originalPrice: zLocalizedNumber().positive(),
+      discountedPrice: zLocalizedNumber().positive(),
       validUntil: z.date().optional(),
       terms: z.string().optional(),
     }))
@@ -302,7 +303,7 @@ export const marketplaceRouter = router({
   getOffersForTaskCategory: publicProcedure
     .input(z.object({
       taskCategory: z.string(),
-      limit: z.number().default(6),
+      limit: zLocalizedNumber().default(6),
     }))
     .query(async ({ input }) => {
       const db = await getDb();
@@ -441,7 +442,7 @@ export const marketplaceRouter = router({
   
   // تفعيل/تعطيل العرض
   toggleOffer: protectedProcedure
-    .input(z.object({ offerId: z.number() }))
+    .input(z.object({ offerId: zLocalizedNumber() }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "فشل الاتصال بقاعدة البيانات" });
@@ -458,7 +459,7 @@ export const marketplaceRouter = router({
   
   // حذف العرض
   deleteOffer: protectedProcedure
-    .input(z.object({ offerId: z.number() }))
+    .input(z.object({ offerId: zLocalizedNumber() }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "فشل الاتصال بقاعدة البيانات" });
@@ -475,11 +476,11 @@ export const marketplaceRouter = router({
   // تعديل العرض
   updateOffer: protectedProcedure
     .input(z.object({
-      offerId: z.number(),
+      offerId: zLocalizedNumber(),
       title: z.string().min(3).optional(),
       description: z.string().min(10).optional(),
-      originalPrice: z.number().positive().optional(),
-      discountedPrice: z.number().positive().optional(),
+      originalPrice: zLocalizedNumber().positive().optional(),
+      discountedPrice: zLocalizedNumber().positive().optional(),
       validUntil: z.date().optional(),
       terms: z.string().optional(),
     }))
@@ -514,7 +515,7 @@ export const marketplaceSearchRouter = router({
   search: publicProcedure
     .input(z.object({
       query: z.string().min(2),
-      limit: z.number().default(5),
+      limit: zLocalizedNumber().default(5),
     }))
     .query(async ({ input }) => {
       const db = await getDb();
@@ -583,12 +584,12 @@ export const marketplaceSearchRouter = router({
   // جلب جميع الخدمات المتاحة في السوق
   getServices: publicProcedure
     .input(z.object({
-      category: z.number().optional(),
+      category: zLocalizedNumber().optional(),
       search: z.string().optional(),
       city: z.string().optional(),
       sortBy: z.enum(["newest", "price_low", "price_high", "rating"]).optional().default("newest"),
-      page: z.number().default(1),
-      limit: z.number().default(12),
+      page: zLocalizedNumber().default(1),
+      limit: zLocalizedNumber().default(12),
     }))
     .query(async ({ input }) => {
       const db = await getDb();
@@ -697,7 +698,7 @@ export const marketplaceSearchRouter = router({
   // جلب تفاصيل خدمة واحدة
   getServiceById: publicProcedure
     .input(z.object({
-      id: z.number(),
+      id: zLocalizedNumber(),
     }))
     .query(async ({ input }) => {
       const db = await getDb();
@@ -737,9 +738,9 @@ export const marketplaceSearchRouter = router({
   // إنشاء حجز بسيط
   createBooking: protectedProcedure
     .input(z.object({
-      serviceId: z.number(),
-      startDate: z.number(), // Unix timestamp in milliseconds
-      endDate: z.number(), // Unix timestamp in milliseconds
+      serviceId: zLocalizedNumber(),
+      startDate: zLocalizedNumber(), // Unix timestamp in milliseconds
+      endDate: zLocalizedNumber(), // Unix timestamp in milliseconds
       notes: z.string().optional(),
     }))
     .mutation(async ({ input, ctx }) => {

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRoute, useLocation } from "wouter";
 import { ArrowLeft, MapPin, Star, Calendar, Clock, Phone, Mail, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -7,6 +7,7 @@ import { trpc } from "@/lib/trpc";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { getLoginUrl } from "@/const";
+import { souqBookingDraft } from "@/lib/preauthDraft";
 
 export default function ServiceDetails() {
   const [, params] = useRoute("/souq/services/:id");
@@ -39,7 +40,17 @@ export default function ServiceDetails() {
 
   const handleBooking = () => {
     if (!user) {
-      window.location.href = getLoginUrl();
+      // نحفظ مسودة الحجز ونرجع المستخدم بعد تسجيل الدخول لنفس الصفحة
+      const now = Date.now();
+      const tomorrow = now + 24 * 60 * 60 * 1000;
+      souqBookingDraft.set({
+        serviceId,
+        startDate: now,
+        endDate: tomorrow,
+        notes: "حجز من السوق",
+      });
+      const returnTo = `${window.location.pathname}?autobook=1`;
+      window.location.href = `${getLoginUrl('souq')}?returnTo=${encodeURIComponent(returnTo)}`;
       return;
     }
 
@@ -54,6 +65,30 @@ export default function ServiceDetails() {
       notes: "حجز من السوق",
     });
   };
+
+  // إذا رجع المستخدم بعد تسجيل الدخول، نفّذ الحجز من المسودة تلقائياً
+  useEffect(() => {
+    const urlParams = new URLSearchParams(window.location.search);
+    const autobook = urlParams.get("autobook") === "1";
+    if (!user || !autobook) return;
+    if (createBookingMutation.isPending) return;
+
+    const draft = souqBookingDraft.get();
+    if (!draft || draft.serviceId !== serviceId) return;
+
+    // تنظيف الباراميتر من العنوان بدون إعادة تحميل
+    const cleanUrl = window.location.pathname;
+    window.history.replaceState({}, "", cleanUrl);
+
+    souqBookingDraft.clear();
+    createBookingMutation.mutate({
+      serviceId: draft.serviceId,
+      startDate: draft.startDate,
+      endDate: draft.endDate,
+      notes: draft.notes || "حجز من السوق",
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user, serviceId]);
 
   if (isLoading) {
     return (

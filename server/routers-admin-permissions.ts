@@ -1,3 +1,4 @@
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
 /**
  * إدارة الباقات والصلاحيات للأدمن
  * Admin Permissions & Plans Management Router
@@ -29,7 +30,7 @@ export const adminPermissionsRouter = router({
    * جلب باقة واحدة
    */
   getPlan: adminProcedure
-    .input(z.object({ id: z.number() }))
+    .input(z.object({ id: zLocalizedNumber() }))
     .query(async ({ input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
@@ -55,13 +56,13 @@ export const adminPermissionsRouter = router({
       limits: z.string().optional(), // JSON
       isPopular: z.boolean().default(false),
       isActive: z.boolean().default(true),
-      displayOrder: z.number().default(0),
-      trialDays: z.number().default(0),
+      displayOrder: zLocalizedNumber().default(0),
+      trialDays: zLocalizedNumber().default(0),
       marketplaceAccess: z.boolean().default(false),
-      maxFacilities: z.number().nullable().default(1),
-      maxServices: z.number().nullable().default(10),
-      maxEmployees: z.number().nullable().default(5),
-      maxOffersPerMonth: z.number().nullable().default(3),
+      maxFacilities: zLocalizedNumber().nullable().default(1),
+      maxServices: zLocalizedNumber().nullable().default(10),
+      maxEmployees: zLocalizedNumber().nullable().default(5),
+      maxOffersPerMonth: zLocalizedNumber().nullable().default(3),
       hasAdvancedReports: z.boolean().default(false),
       hasApiAccess: z.boolean().default(false),
       supportLevel: z.enum(["basic", "priority", "vip", "dedicated"]).default("basic"),
@@ -103,7 +104,7 @@ export const adminPermissionsRouter = router({
    */
   updatePlan: adminProcedure
     .input(z.object({
-      id: z.number(),
+      id: zLocalizedNumber(),
       name: z.string().min(1).optional(),
       nameAr: z.string().min(1).optional(),
       description: z.string().optional(),
@@ -116,13 +117,13 @@ export const adminPermissionsRouter = router({
       limits: z.string().optional(),
       isPopular: z.boolean().optional(),
       isActive: z.boolean().optional(),
-      displayOrder: z.number().optional(),
-      trialDays: z.number().optional(),
+      displayOrder: zLocalizedNumber().optional(),
+      trialDays: zLocalizedNumber().optional(),
       marketplaceAccess: z.boolean().optional(),
-      maxFacilities: z.number().nullable().optional(),
-      maxServices: z.number().nullable().optional(),
-      maxEmployees: z.number().nullable().optional(),
-      maxOffersPerMonth: z.number().nullable().optional(),
+      maxFacilities: zLocalizedNumber().nullable().optional(),
+      maxServices: zLocalizedNumber().nullable().optional(),
+      maxEmployees: zLocalizedNumber().nullable().optional(),
+      maxOffersPerMonth: zLocalizedNumber().nullable().optional(),
       hasAdvancedReports: z.boolean().optional(),
       hasApiAccess: z.boolean().optional(),
       supportLevel: z.enum(["basic", "priority", "vip", "dedicated"]).optional(),
@@ -161,7 +162,7 @@ export const adminPermissionsRouter = router({
    * حذف باقة (تعطيل فقط)
    */
   deletePlan: adminProcedure
-    .input(z.object({ id: z.number() }))
+    .input(z.object({ id: zLocalizedNumber() }))
     .mutation(async ({ input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
@@ -186,13 +187,13 @@ export const adminPermissionsRouter = router({
       email: z.string().email().optional(),
       
       // الباقة والاشتراك
-      planId: z.number().optional(), // إذا لم يُحدد، يستخدم أعلى باقة
-      subscriptionMonths: z.number().default(12), // مدة الاشتراك بالأشهر
+      planId: zLocalizedNumber().optional(), // إذا لم يُحدد، يستخدم أعلى باقة
+      subscriptionMonths: zLocalizedNumber().default(12), // مدة الاشتراك بالأشهر
       
       // تخصيص الحدود (يتجاوز الباقة)
-      customMaxFacilities: z.number().nullable().optional(), // null = غير محدود
-      customMaxServices: z.number().nullable().optional(),
-      customMaxEmployees: z.number().nullable().optional(),
+      customMaxFacilities: zLocalizedNumber().nullable().optional(), // null = غير محدود
+      customMaxServices: zLocalizedNumber().nullable().optional(),
+      customMaxEmployees: zLocalizedNumber().nullable().optional(),
       
       // الميزات المخصصة
       marketplaceAccess: z.boolean().optional(),
@@ -287,7 +288,7 @@ export const adminPermissionsRouter = router({
    * جلب صلاحيات مورد معين
    */
   getVendorPermissions: adminProcedure
-    .input(z.object({ userId: z.number() }))
+    .input(z.object({ userId: zLocalizedNumber() }))
     .query(async ({ input }) => {
       const summary = await PermissionsService.getUserPermissionsSummary(input.userId);
       
@@ -344,19 +345,19 @@ export const adminPermissionsRouter = router({
    */
   updateVendorPermissions: adminProcedure
     .input(z.object({
-      userId: z.number(),
+      userId: zLocalizedNumber(),
       
       // تخصيص الحدود
-      customMaxFacilities: z.number().nullable().optional(),
-      customMaxServices: z.number().nullable().optional(),
-      customMaxEmployees: z.number().nullable().optional(),
+      customMaxFacilities: zLocalizedNumber().nullable().optional(),
+      customMaxServices: zLocalizedNumber().nullable().optional(),
+      customMaxEmployees: zLocalizedNumber().nullable().optional(),
       
       // ملاحظات
       adminNotes: z.string().optional(),
       
       // تغيير الباقة
-      newPlanId: z.number().optional(),
-      extendSubscriptionMonths: z.number().optional(),
+      newPlanId: zLocalizedNumber().optional(),
+      extendSubscriptionMonths: zLocalizedNumber().optional(),
     }))
     .mutation(async ({ input }) => {
       const db = await getDb();
@@ -408,7 +409,7 @@ export const adminPermissionsRouter = router({
    * إزالة التخصيص والعودة لحدود الباقة
    */
   resetVendorPermissions: adminProcedure
-    .input(z.object({ userId: z.number() }))
+    .input(z.object({ userId: zLocalizedNumber() }))
     .mutation(async ({ input }) => {
       const success = await PermissionsService.removeUserCustomLimits(input.userId);
       

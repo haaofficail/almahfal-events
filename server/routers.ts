@@ -1,7 +1,7 @@
 import { COOKIE_NAME } from "@shared/const";
 import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
-import { publicProcedure, router, protectedProcedure } from "./_core/trpc";
+import { publicProcedure, router, protectedProcedure, adminProcedure } from "./_core/trpc";
 import * as notificationService from "./notifications";
 import * as db from "./db";
 import { sendAllBookingConfirmations } from "./bookingMessages";
@@ -48,6 +48,8 @@ import { plansRouter } from "./routers-plans";
 import { marketplaceRouter, marketplaceSearchRouter } from "./routers-marketplace";
 import { marketplaceStoresRouter } from "./routers-marketplace-stores";
 import { vendorFinanceRouter, adminFinanceRouter } from "./routers-vendor-finance";
+import { rbacRouter } from "./routers-rbac";
+import { organizationsRouter } from "./routers-organizations";
 import { serviceWizardRouter } from "./routers-service-wizard";
 import { icalRouter } from "./routers-ical";
 import { diagnosticsRouter } from "./routers-diagnostics";
@@ -58,6 +60,8 @@ import { adminVendorsRouter } from "./routers-admin-vendors";
 import { adminSubscriptionsRouter } from "./routers-admin-subscriptions";
 import { adminReportsRouter } from "./routers-admin-reports";
 import { adminFinanceAdvancedRouter } from "./routers-admin-finance";
+import { adminAccountingRouter } from "./routers-admin-accounting";
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
 // Event features routers - temporarily disabled
 import { adminSettingsRouter } from "./routers-admin-settings";
 import { adminReviewsRouter } from "./routers-admin-reviews";
@@ -101,17 +105,13 @@ import { cancellationPoliciesRouter } from "./routers-cancellation-policies";
 import { finalizeExportRouter } from "./routers-finalize-export";
 // import { financialRouter } from "./routers-financial"; // Temporarily disabled
 
-// Admin procedure - يتحقق من أن المستخدم مسؤول
-const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
-  if (ctx.user.role !== 'admin') {
-    throw new TRPCError({ code: 'FORBIDDEN', message: 'يجب أن تكون مسؤولاً للوصول إلى هذه الميزة' });
-  }
-  return next({ ctx });
-});
+// adminProcedure صار RBAC-first وموجود في _core/trpc
 
 export const appRouter = router({
   system: systemRouter,
   diagnostics: diagnosticsRouter,
+  rbac: rbacRouter,
+  organizations: organizationsRouter,
   
   auth: router({
     me: publicProcedure.query(opts => opts.ctx.user),
@@ -255,16 +255,16 @@ export const appRouter = router({
   services: router({
     list: publicProcedure
       .input(z.object({
-        categoryId: z.number().optional(),
-        facilityId: z.number().optional(),
+        categoryId: zLocalizedNumber().optional(),
+        facilityId: zLocalizedNumber().optional(),
         city: z.string().optional(),
-        minPrice: z.number().optional(),
-        maxPrice: z.number().optional(),
-        minRating: z.number().optional(),
+        minPrice: zLocalizedNumber().optional(),
+        maxPrice: zLocalizedNumber().optional(),
+        minRating: zLocalizedNumber().optional(),
         search: z.string().optional(),
         sortBy: z.enum(['newest', 'rating', 'price_asc', 'price_desc']).optional(),
-        limit: z.number().optional(),
-        offset: z.number().optional(),
+        limit: zLocalizedNumber().optional(),
+        offset: zLocalizedNumber().optional(),
       }).optional())
       .query(async ({ input }) => {
         return await db.getAllServices(input);
@@ -273,16 +273,16 @@ export const appRouter = router({
     getAll: publicProcedure
       .input(z.object({
         search: z.string().optional(),
-        facilityId: z.number().optional(),
-        limit: z.number().optional(),
-        offset: z.number().optional(),
+        facilityId: zLocalizedNumber().optional(),
+        limit: zLocalizedNumber().optional(),
+        offset: zLocalizedNumber().optional(),
       }).optional())
       .query(async ({ input }) => {
         return await db.getAllServices(input);
       }),
     
     getById: publicProcedure
-      .input(z.object({ id: z.number() }))
+      .input(z.object({ id: zLocalizedNumber() }))
       .query(async ({ input }) => {
         const service = await db.getServiceById(input.id);
         if (!service) {
@@ -295,7 +295,7 @@ export const appRouter = router({
     
     create: adminProcedure
       .input(z.object({
-        categoryId: z.number(),
+        categoryId: zLocalizedNumber(),
         title: z.string(),
         description: z.string(),
         supplierName: z.string(),
@@ -308,7 +308,7 @@ export const appRouter = router({
         city: z.string(),
         latitude: z.string().optional(),
         longitude: z.string().optional(),
-        capacity: z.number().optional(),
+        capacity: zLocalizedNumber().optional(),
         features: z.string().optional(),
       }))
       .mutation(async ({ input }) => {
@@ -317,8 +317,8 @@ export const appRouter = router({
     
     update: adminProcedure
       .input(z.object({
-        id: z.number(),
-        categoryId: z.number().optional(),
+        id: zLocalizedNumber(),
+        categoryId: zLocalizedNumber().optional(),
         title: z.string().optional(),
         description: z.string().optional(),
         supplierName: z.string().optional(),
@@ -331,7 +331,7 @@ export const appRouter = router({
         city: z.string().optional(),
         latitude: z.string().optional(),
         longitude: z.string().optional(),
-        capacity: z.number().optional(),
+        capacity: zLocalizedNumber().optional(),
         features: z.string().optional(),
         isAvailable: z.boolean().optional(),
         confirmUpdate: z.boolean().optional(), // تأكيد التحديث رغم وجود حجوزات
@@ -356,7 +356,7 @@ export const appRouter = router({
       }),
     
     delete: adminProcedure
-      .input(z.object({ id: z.number() }))
+      .input(z.object({ id: zLocalizedNumber() }))
       .mutation(async ({ input }) => {
         await db.deleteService(input.id);
         return { success: true };
@@ -364,17 +364,17 @@ export const appRouter = router({
     
     addImage: adminProcedure
       .input(z.object({
-        serviceId: z.number(),
+        serviceId: zLocalizedNumber(),
         imageUrl: z.string(),
         isPrimary: z.boolean().optional(),
-        displayOrder: z.number().optional(),
+        displayOrder: zLocalizedNumber().optional(),
       }))
       .mutation(async ({ input }) => {
         return await db.createServiceImage(input);
       }),
     
     deleteImage: adminProcedure
-      .input(z.object({ id: z.number() }))
+      .input(z.object({ id: zLocalizedNumber() }))
       .mutation(async ({ input }) => {
         await db.deleteServiceImage(input.id);
         return { success: true };
@@ -389,7 +389,7 @@ export const appRouter = router({
       }),
     
     getById: publicProcedure
-      .input(z.object({ id: z.number() }))
+      .input(z.object({ id: zLocalizedNumber() }))
       .query(async ({ input }) => {
         const booking = await db.getBookingById(input.id);
         if (!booking) {
@@ -420,9 +420,9 @@ export const appRouter = router({
     
     checkAvailability: publicProcedure
       .input(z.object({
-        serviceId: z.number(),
-        startDate: z.number(),
-        endDate: z.number(),
+        serviceId: zLocalizedNumber(),
+        startDate: zLocalizedNumber(),
+        endDate: zLocalizedNumber(),
       }))
       .query(async ({ input }) => {
         const available = await db.checkAvailability(input.serviceId, input.startDate, input.endDate);
@@ -432,13 +432,13 @@ export const appRouter = router({
     // حجز عرض من السوق
     createOfferBooking: protectedProcedure
       .input(z.object({
-        offerId: z.number(),
-        vendorId: z.number(),
-        eventDate: z.number(),
-        guestCount: z.number(),
-        duration: z.number(),
+        offerId: zLocalizedNumber(),
+        vendorId: zLocalizedNumber(),
+        eventDate: zLocalizedNumber(),
+        guestCount: zLocalizedNumber(),
+        duration: zLocalizedNumber(),
         notes: z.string().optional(),
-        totalPrice: z.number(),
+        totalPrice: zLocalizedNumber(),
         status: z.string(),
       }))
       .mutation(async ({ ctx, input }) => {
@@ -506,13 +506,13 @@ export const appRouter = router({
     
     create: protectedProcedure
       .input(z.object({
-        serviceId: z.number(),
-        startDate: z.number(),
-        endDate: z.number(),
+        serviceId: zLocalizedNumber(),
+        startDate: zLocalizedNumber(),
+        endDate: zLocalizedNumber(),
         totalPrice: z.string(),
         deposit: z.string().optional(),
         notes: z.string().optional(),
-        couponId: z.number().optional(),
+        couponId: zLocalizedNumber().optional(),
         discountAmount: z.string().optional(),
       }))
       .mutation(async ({ ctx, input }) => {
@@ -619,7 +619,7 @@ export const appRouter = router({
     
     cancel: protectedProcedure
       .input(z.object({
-        id: z.number(),
+        id: zLocalizedNumber(),
         reason: z.string().optional(),
       }))
       .mutation(async ({ ctx, input }) => {
@@ -716,9 +716,9 @@ export const appRouter = router({
     
     modify: protectedProcedure
       .input(z.object({
-        id: z.number(),
-        startDate: z.number(),
-        endDate: z.number(),
+        id: zLocalizedNumber(),
+        startDate: zLocalizedNumber(),
+        endDate: zLocalizedNumber(),
         reason: z.string().optional(),
       }))
       .mutation(async ({ ctx, input }) => {
@@ -825,7 +825,7 @@ export const appRouter = router({
     
     updateStatus: adminProcedure
       .input(z.object({
-        id: z.number(),
+        id: zLocalizedNumber(),
         status: z.enum(['pending', 'confirmed', 'cancelled', 'completed']),
       }))
       .mutation(async ({ input }) => {
@@ -882,7 +882,7 @@ export const appRouter = router({
     
     // جلب الحجوزات المكتملة للتقييم
     getCompletedForReview: protectedProcedure
-      .input(z.object({ serviceId: z.number() }))
+      .input(z.object({ serviceId: zLocalizedNumber() }))
       .query(async ({ ctx, input }) => {
         const db_instance = await db.getDb();
         if (!db_instance) return [];
@@ -937,7 +937,7 @@ export const appRouter = router({
     }),
     
     getById: protectedProcedure
-      .input(z.object({ id: z.number() }))
+      .input(z.object({ id: zLocalizedNumber() }))
       .query(async ({ ctx, input }) => {
         const payment = await db.getPaymentById(input.id);
         if (!payment) {
@@ -951,7 +951,7 @@ export const appRouter = router({
     
     create: protectedProcedure
       .input(z.object({
-        bookingId: z.number(),
+        bookingId: zLocalizedNumber(),
         amount: z.string(),
         paymentMethod: z.string(),
       }))
@@ -994,7 +994,7 @@ export const appRouter = router({
     
     updateUserRole: adminProcedure
       .input(z.object({
-        userId: z.number(),
+        userId: zLocalizedNumber(),
         role: z.enum(['admin', 'user']),
       }))
       .mutation(async ({ input }) => {
@@ -1008,7 +1008,7 @@ export const appRouter = router({
     
     updateUserStatus: adminProcedure
       .input(z.object({
-        userId: z.number(),
+        userId: zLocalizedNumber(),
         status: z.string(),
       }))
       .mutation(async ({ input }) => {
@@ -1032,7 +1032,7 @@ export const appRouter = router({
     
     updateBookingStatus: adminProcedure
       .input(z.object({
-        bookingId: z.number(),
+        bookingId: zLocalizedNumber(),
         status: z.enum(["pending", "confirmed", "cancelled", "completed"]),
       }))
       .mutation(async ({ input }) => {
@@ -1047,9 +1047,9 @@ export const appRouter = router({
     // تفعيل تجربة مجانية لمستخدم
     activateTrial: adminProcedure
       .input(z.object({
-        userId: z.number(),
-        durationDays: z.number().min(1).max(365),
-        planId: z.number().optional(), // اختياري - يمكن تحديد باقة معينة
+        userId: zLocalizedNumber(),
+        durationDays: zLocalizedNumber().min(1).max(365),
+        planId: zLocalizedNumber().optional(), // اختياري - يمكن تحديد باقة معينة
       }))
       .mutation(async ({ input }) => {
         const result = await db.activateUserTrial(input.userId, input.durationDays, input.planId);
@@ -1059,7 +1059,7 @@ export const appRouter = router({
     // الحصول على حالة اشتراك مستخدم
     getUserSubscription: adminProcedure
       .input(z.object({
-        userId: z.number(),
+        userId: zLocalizedNumber(),
       }))
       .query(async ({ input }) => {
         return await db.getUserSubscription(input.userId);
@@ -1139,6 +1139,8 @@ export const appRouter = router({
   adminReports: adminReportsRouter,
   // الإدارة المالية المتقدمة
   adminFinanceAdvanced: adminFinanceAdvancedRouter,
+  // المحاسبة (دفتر الأستاذ)
+  adminAccounting: adminAccountingRouter,
   // إعدادات النظام
   adminSettings: adminSettingsRouter,
   // التقييمات والشكاوى والنزاعات

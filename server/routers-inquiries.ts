@@ -4,6 +4,7 @@ import { TRPCError } from "@trpc/server";
 import { getDb } from "./db";
 import { inquiries as inquiriesTable, services, facilities, notifications } from "../drizzle/schema";
 import { eq, and, desc } from "drizzle-orm";
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
 
 /**
  * Inquiries Router - للعملاء
@@ -16,7 +17,7 @@ export const inquiriesRouter = router({
   createInquiry: publicProcedure
     .input(
       z.object({
-        serviceId: z.number(),
+        serviceId: zLocalizedNumber(),
         question: z.string().min(10, "السؤال يجب أن يكون 10 أحرف على الأقل"),
         customerName: z.string().min(2, "الاسم مطلوب"),
         customerEmail: z.string().email("البريد الإلكتروني غير صحيح"),
@@ -79,8 +80,8 @@ export const inquiriesRouter = router({
   getServiceInquiries: publicProcedure
     .input(
       z.object({
-        serviceId: z.number(),
-        limit: z.number().default(10),
+        serviceId: zLocalizedNumber(),
+        limit: zLocalizedNumber().default(10),
       })
     )
     .query(async ({ input }) => {
@@ -104,8 +105,8 @@ export const inquiriesRouter = router({
   getMyInquiries: protectedProcedure
     .input(
       z.object({
-        page: z.number().default(1),
-        limit: z.number().default(20),
+        page: zLocalizedNumber().default(1),
+        limit: zLocalizedNumber().default(20),
       })
     )
     .query(async ({ ctx, input }) => {

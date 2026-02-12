@@ -16,6 +16,9 @@ export default function SouqLogin() {
   const { toast } = useToast();
   const [, setLocation] = useLocation();
 
+  const urlParams = new URLSearchParams(window.location.search);
+  const returnTo = urlParams.get("returnTo") || "";
+
   // Login form state
   const [loginData, setLoginData] = useState({
     email: "",
@@ -38,8 +41,8 @@ export default function SouqLogin() {
         title: "تم تسجيل الدخول بنجاح!",
         description: `مرحباً ${data.name}`,
       });
-      // Redirect to marketplace
-      setLocation("/marketplace");
+      // رجّع المستخدم للمكان اللي كان فيه قبل تسجيل الدخول (أو السوق)
+      setLocation(returnTo || "/souq");
     },
     onError: (error) => {
       toast({

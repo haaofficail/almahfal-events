@@ -1,10 +1,13 @@
 import { z } from "zod";
-import { publicProcedure, protectedProcedure, router } from "./_core/trpc";
+import { publicProcedure, router, protectedProcedure } from "./_core/trpc";
+import { vendorOrgProcedure, adminProcedure, providerProcedure } from "./_core/procedures";
+import { hasPermission } from "./_core/rbac";
 import { TRPCError } from "@trpc/server";
 import * as dbAddons from "./db-addons";
 import { getDb } from "./db";
 import { facilities } from "../drizzle/schema";
 import { eq } from "drizzle-orm";
+import { normalizeNumerals, zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
 
 // Helper function to get facility by ID
 async function getFacilityById(facilityId: number) {
@@ -14,21 +17,6 @@ async function getFacilityById(facilityId: number) {
   return facility;
 }
 
-// Provider procedure - للموردين
-const providerProcedure = protectedProcedure.use(({ ctx, next }) => {
-  if (ctx.user.role !== "provider" && ctx.user.role !== "admin") {
-    throw new TRPCError({ code: "FORBIDDEN", message: "يجب أن تكون مورداً للوصول إلى هذه الميزة" });
-  }
-  return next({ ctx });
-});
-
-// Admin-only procedure
-const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
-  if (ctx.user.role !== "admin") {
-    throw new TRPCError({ code: "FORBIDDEN", message: "Admin access required" });
-  }
-  return next({ ctx });
-});
 
 export const addonsRouter = router({
   /**
@@ -36,9 +24,9 @@ export const addonsRouter = router({
    */
   getByService: publicProcedure
     .input(z.object({ 
-      serviceId: z.number(),
-      facilityId: z.number().optional(),
-      categoryId: z.number().optional(),
+      serviceId: zLocalizedInt(),
+      facilityId: zLocalizedInt().optional(),
+      categoryId: zLocalizedInt().optional(),
     }))
     .query(async ({ input }) => {
       return await dbAddons.getAvailableAddons(input.serviceId, input.facilityId, input.categoryId);
@@ -47,13 +35,14 @@ export const addonsRouter = router({
   /**
    * Get all add-ons for a facility (provider)
    */
-  getByFacility: providerProcedure
-    .input(z.object({ facilityId: z.number() }))
+  getByFacility: vendorOrgProcedure
+    .input(z.object({ facilityId: zLocalizedInt() }))
     .query(async ({ input, ctx }) => {
       // التحقق من ملكية المنشأة
       const facility = await getFacilityById(input.facilityId);
-      if (!facility || (facility.ownerId !== ctx.user.id && ctx.user.role !== 'admin')) {
-        throw new TRPCError({ code: "FORBIDDEN", message: "لا يمكنك الوصول إلى هذه المنشأة" });
+      const isAdmin = await hasPermission(ctx.user, "core.admin");
+      if (!facility || ((facility.orgId ?? -1) !== ctx.orgId && facility.ownerId !== ctx.user.id && !isAdmin)) {
+        throw new TRPCError({ code: "FORBIDDEN", message: "\u0644\u0627 \u064a\u0645\u0643\u0646\u0643 \u0627\u0644\u0648\u0635\u0648\u0644 \u0625\u0644\u0649 \u0647\u0630\u0647 \u0627\u0644\u0645\u0646\u0634\u0623\u0629" });
       }
       return await dbAddons.getFacilityAddons(input.facilityId);
     }),
@@ -61,8 +50,8 @@ export const addonsRouter = router({
   /**
    * Get all add-ons for a service including unavailable (admin/provider)
    */
-  getAllByService: providerProcedure
-    .input(z.object({ serviceId: z.number() }))
+  getAllByService: vendorOrgProcedure
+    .input(z.object({ serviceId: zLocalizedInt() }))
     .query(async ({ input }) => {
       return await dbAddons.getServiceAddons(input.serviceId);
     }),
@@ -71,7 +60,7 @@ export const addonsRouter = router({
    * Get add-ons for a booking
    */
   getByBooking: protectedProcedure
-    .input(z.object({ bookingId: z.number() }))
+    .input(z.object({ bookingId: zLocalizedInt() }))
     .query(async ({ input }) => {
       return await dbAddons.getBookingAddons(input.bookingId);
     }),
@@ -79,31 +68,32 @@ export const addonsRouter = router({
   /**
    * Create a new add-on (provider/admin)
    */
-  create: providerProcedure
+  create: vendorOrgProcedure
     .input(
       z.object({
-        serviceId: z.number().optional(),
-        categoryId: z.number().optional(),
-        facilityId: z.number(),
+        serviceId: zLocalizedInt().optional(),
+        categoryId: zLocalizedInt().optional(),
+        facilityId: zLocalizedInt(),
         name: z.string(),
         nameAr: z.string().optional(),
         description: z.string().optional(),
         image: z.string().optional(),
         pricingType: z.enum(['flat', 'per_unit', 'per_day']).default('flat'),
-        price: z.string(),
-        minQty: z.number().default(0),
-        maxQty: z.number().default(100),
-        defaultQty: z.number().default(0),
+        price: z.preprocess((v) => (typeof v === "string" ? normalizeNumerals(v) : v), z.string()),
+        minQty: zLocalizedInt().default(0),
+        maxQty: zLocalizedInt().default(100),
+        defaultQty: zLocalizedInt().default(0),
         isRequired: z.boolean().default(false),
         isAvailable: z.boolean().default(true),
-        displayOrder: z.number().default(0),
+        displayOrder: zLocalizedInt().default(0),
       })
     )
     .mutation(async ({ input, ctx }) => {
       // التحقق من ملكية المنشأة
       const facility = await getFacilityById(input.facilityId);
-      if (!facility || (facility.ownerId !== ctx.user.id && ctx.user.role !== 'admin')) {
-        throw new TRPCError({ code: "FORBIDDEN", message: "لا يمكنك إضافة إضافات لهذه المنشأة" });
+      const isAdmin = await hasPermission(ctx.user, "core.admin");
+      if (!facility || ((facility.orgId ?? -1) !== ctx.orgId && facility.ownerId !== ctx.user.id && !isAdmin)) {
+        throw new TRPCError({ code: "FORBIDDEN", message: "\u0644\u0627 \u064a\u0645\u0643\u0646\u0643 \u0625\u0636\u0627\u0641\u0629 \u0625\u0636\u0627\u0641\u0627\u062a \u0644\u0647\u0630\u0647 \u0627\u0644\u0645\u0646\u0634\u0623\u0629" });
       }
       
       await dbAddons.createAddon(input);
@@ -113,22 +103,22 @@ export const addonsRouter = router({
   /**
    * Update an add-on (provider/admin)
    */
-  update: providerProcedure
+  update: vendorOrgProcedure
     .input(
       z.object({
-        id: z.number(),
+        id: zLocalizedInt(),
         name: z.string().optional(),
         nameAr: z.string().optional(),
         description: z.string().optional(),
         image: z.string().optional(),
         pricingType: z.enum(['flat', 'per_unit', 'per_day']).optional(),
-        price: z.string().optional(),
-        minQty: z.number().optional(),
-        maxQty: z.number().optional(),
-        defaultQty: z.number().optional(),
+        price: z.preprocess((v) => (typeof v === "string" ? normalizeNumerals(v) : v), z.string()).optional(),
+        minQty: zLocalizedInt().optional(),
+        maxQty: zLocalizedInt().optional(),
+        defaultQty: zLocalizedInt().optional(),
         isRequired: z.boolean().optional(),
         isAvailable: z.boolean().optional(),
-        displayOrder: z.number().optional(),
+        displayOrder: zLocalizedInt().optional(),
       })
     )
     .mutation(async ({ input, ctx }) => {
@@ -140,9 +130,10 @@ export const addonsRouter = router({
       // التحقق من ملكية المنشأة
       if (addon.facilityId) {
         const facility = await getFacilityById(addon.facilityId);
-        if (!facility || (facility.ownerId !== ctx.user.id && ctx.user.role !== 'admin')) {
-          throw new TRPCError({ code: "FORBIDDEN", message: "لا يمكنك تعديل هذه الإضافة" });
-        }
+        const isAdmin = await hasPermission(ctx.user, "core.admin");
+      if (!facility || ((facility.orgId ?? -1) !== ctx.orgId && facility.ownerId !== ctx.user.id && !isAdmin)) {
+        throw new TRPCError({ code: "FORBIDDEN", message: "\u0644\u0627 \u064a\u0645\u0643\u0646\u0643 \u062a\u0639\u062f\u064a\u0644 \u0647\u0630\u0647 \u0627\u0644\u0625\u0636\u0627\u0641\u0629" });
+      }
       }
       
       const { id, ...data } = input;
@@ -153,8 +144,8 @@ export const addonsRouter = router({
   /**
    * Delete an add-on (provider/admin)
    */
-  delete: providerProcedure
-    .input(z.object({ id: z.number() }))
+  delete: vendorOrgProcedure
+    .input(z.object({ id: zLocalizedNumber() }))
     .mutation(async ({ input, ctx }) => {
       const addon = await dbAddons.getAddonById(input.id);
       if (!addon) {
@@ -164,9 +155,10 @@ export const addonsRouter = router({
       // التحقق من ملكية المنشأة
       if (addon.facilityId) {
         const facility = await getFacilityById(addon.facilityId);
-        if (!facility || (facility.ownerId !== ctx.user.id && ctx.user.role !== 'admin')) {
-          throw new TRPCError({ code: "FORBIDDEN", message: "لا يمكنك حذف هذه الإضافة" });
-        }
+        const isAdmin = await hasPermission(ctx.user, "core.admin");
+      if (!facility || ((facility.orgId ?? -1) !== ctx.orgId && facility.ownerId !== ctx.user.id && !isAdmin)) {
+        throw new TRPCError({ code: "FORBIDDEN", message: "\u0644\u0627 \u064a\u0645\u0643\u0646\u0643 \u062d\u0630\u0641 \u0647\u0630\u0647 \u0627\u0644\u0625\u0636\u0627\u0641\u0629" });
+      }
       }
       
       await dbAddons.deleteAddon(input.id);
@@ -181,11 +173,11 @@ export const addonsRouter = router({
       z.object({
         addons: z.array(
           z.object({
-            addonId: z.number(),
-            quantity: z.number(),
+            addonId: zLocalizedNumber(),
+            quantity: zLocalizedNumber(),
           })
         ),
-        bookingDays: z.number().default(1),
+        bookingDays: zLocalizedNumber().default(1),
       })
     )
     .query(async ({ input }) => {
@@ -199,8 +191,8 @@ export const addonsRouter = router({
   validateQuantity: publicProcedure
     .input(
       z.object({
-        addonId: z.number(),
-        quantity: z.number(),
+        addonId: zLocalizedNumber(),
+        quantity: zLocalizedNumber(),
       })
     )
     .query(async ({ input }) => {
@@ -213,9 +205,9 @@ export const addonsRouter = router({
   getPricingBreakdown: publicProcedure
     .input(
       z.object({
-        addonId: z.number(),
-        quantity: z.number(),
-        bookingDays: z.number().default(1),
+        addonId: zLocalizedNumber(),
+        quantity: zLocalizedNumber(),
+        bookingDays: zLocalizedNumber().default(1),
       })
     )
     .query(async ({ input }) => {
@@ -228,11 +220,11 @@ export const addonsRouter = router({
   reorder: providerProcedure
     .input(
       z.object({
-        facilityId: z.number(),
+        facilityId: zLocalizedNumber(),
         orders: z.array(
           z.object({
-            id: z.number(),
-            displayOrder: z.number(),
+            id: zLocalizedNumber(),
+            displayOrder: zLocalizedNumber(),
           })
         ),
       })
@@ -240,8 +232,9 @@ export const addonsRouter = router({
     .mutation(async ({ input, ctx }) => {
       // التحقق من ملكية المنشأة
       const facility = await getFacilityById(input.facilityId);
-      if (!facility || (facility.ownerId !== ctx.user.id && ctx.user.role !== 'admin')) {
-        throw new TRPCError({ code: "FORBIDDEN", message: "لا يمكنك تعديل ترتيب إضافات هذه المنشأة" });
+      const isAdmin = await hasPermission(ctx.user, "core.admin");
+      if (!facility || ((facility.orgId ?? -1) !== ctx.orgId && facility.ownerId !== ctx.user.id && !isAdmin)) {
+        throw new TRPCError({ code: "FORBIDDEN", message: "\u0644\u0627 \u064a\u0645\u0643\u0646\u0643 \u062a\u0639\u062f\u064a\u0644 \u062a\u0631\u062a\u064a\u0628 \u0625\u0636\u0627\u0641\u0627\u062a \u0647\u0630\u0647 \u0627\u0644\u0645\u0646\u0634\u0623\u0629" });
       }
       
       for (const order of input.orders) {

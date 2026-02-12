@@ -42,13 +42,13 @@ export default function MahfalLanding() {
               </p>
               
               <div className="flex flex-wrap gap-4">
-                <Link href="/mahfal/auth/login">
+                <Link href="/mahfal/preview">
                   <Button 
                     size="lg" 
                     className="text-lg px-10 py-6 shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:scale-105 bg-gradient-to-l from-[var(--mahfal-primary)] to-[var(--mahfal-primary)] text-white"
                   >
                     <Calendar className="ml-2 h-6 w-6" />
-                    ابدأ التخطيط الآن
+                    جرّب محفل قبل التسجيل
                   </Button>
                 </Link>
                 <a href="#how-it-works">

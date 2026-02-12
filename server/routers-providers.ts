@@ -2,6 +2,7 @@ import { z } from "zod";
 import { router, protectedProcedure, publicProcedure } from "./_core/trpc";
 import { getDb } from "./db";
 import { sql } from "drizzle-orm";
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
 
 // أيام الأسبوع بالعربية
 const DAYS_AR = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
@@ -10,7 +11,7 @@ export const providersRouter = router({
   // جلب جميع مقدمي الخدمة للمورد
   list: protectedProcedure
     .input(z.object({
-      vendorId: z.number().optional(),
+      vendorId: zLocalizedNumber().optional(),
     }).optional())
     .query(async ({ ctx, input }) => {
       const db = await getDb();
@@ -30,7 +31,7 @@ export const providersRouter = router({
   // جلب مقدم خدمة واحد مع جدول العمل
   getById: protectedProcedure
     .input(z.object({
-      id: z.number(),
+      id: zLocalizedNumber(),
     }))
     .query(async ({ ctx, input }) => {
       const db = await getDb();
@@ -70,7 +71,7 @@ export const providersRouter = router({
       color: z.string().default("var(--souq-primary-light)"),
       isActive: z.boolean().default(true),
       schedules: z.array(z.object({
-        dayOfWeek: z.number().min(0).max(6),
+        dayOfWeek: zLocalizedNumber().min(0).max(6),
         isWorking: z.boolean(),
         startTime: z.string().optional(),
         endTime: z.string().optional(),
@@ -120,7 +121,7 @@ export const providersRouter = router({
   // تحديث مقدم خدمة
   update: protectedProcedure
     .input(z.object({
-      id: z.number(),
+      id: zLocalizedNumber(),
       name: z.string().min(1).optional(),
       nameEn: z.string().optional(),
       description: z.string().optional(),
@@ -157,7 +158,7 @@ export const providersRouter = router({
   // حذف مقدم خدمة
   delete: protectedProcedure
     .input(z.object({
-      id: z.number(),
+      id: zLocalizedNumber(),
     }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
@@ -176,9 +177,9 @@ export const providersRouter = router({
   // تحديث جدول العمل
   updateSchedule: protectedProcedure
     .input(z.object({
-      providerId: z.number(),
+      providerId: zLocalizedNumber(),
       schedules: z.array(z.object({
-        dayOfWeek: z.number().min(0).max(6),
+        dayOfWeek: zLocalizedNumber().min(0).max(6),
         isWorking: z.boolean(),
         startTime: z.string().optional(),
         endTime: z.string().optional(),
@@ -209,8 +210,8 @@ export const providersRouter = router({
   // ربط خدمة بمقدمي خدمة
   assignToService: protectedProcedure
     .input(z.object({
-      serviceId: z.number(),
-      providerIds: z.array(z.number()),
+      serviceId: zLocalizedNumber(),
+      providerIds: z.array(zLocalizedNumber()),
     }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
@@ -233,7 +234,7 @@ export const providersRouter = router({
   // جلب مقدمي الخدمة لخدمة معينة
   getByService: publicProcedure
     .input(z.object({
-      serviceId: z.number(),
+      serviceId: zLocalizedNumber(),
     }))
     .query(async ({ input }) => {
       const db = await getDb();
@@ -283,9 +284,9 @@ export const providersRouter = router({
   // التحقق من توافر مقدم خدمة في تاريخ معين
   checkAvailability: publicProcedure
     .input(z.object({
-      providerId: z.number(),
+      providerId: zLocalizedNumber(),
       date: z.string(), // YYYY-MM-DD
-      serviceId: z.number().optional(),
+      serviceId: zLocalizedNumber().optional(),
     }))
     .query(async ({ input }) => {
       const db = await getDb();
@@ -333,7 +334,7 @@ export const providersRouter = router({
   // جلب مقدمي الخدمة المتاحين لتاريخ معين
   getAvailableForDate: publicProcedure
     .input(z.object({
-      serviceId: z.number(),
+      serviceId: zLocalizedNumber(),
       date: z.string(), // YYYY-MM-DD
     }))
     .query(async ({ input }) => {

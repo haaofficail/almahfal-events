@@ -5,15 +5,16 @@ import { reviews, reviewImages, services, users, bookings } from "../drizzle/sch
 import { eq, desc, and, sql } from "drizzle-orm";
 import { TRPCError } from "@trpc/server";
 import { storagePut } from "./storage";
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
 
 export const reviewsRouter = router({
   // Get reviews for a service
   getByServiceId: publicProcedure
     .input(z.object({
-      serviceId: z.number(),
+      serviceId: zLocalizedNumber(),
       sortBy: z.enum(["recent", "highest", "lowest"]).optional().default("recent"),
-      limit: z.number().optional().default(10),
-      offset: z.number().optional().default(0),
+      limit: zLocalizedNumber().optional().default(10),
+      offset: zLocalizedNumber().optional().default(0),
     }))
     .query(async ({ input }) => {
       const db = await getDb();
@@ -83,9 +84,9 @@ export const reviewsRouter = router({
   // Create a new review (requires completed booking)
   create: protectedProcedure
     .input(z.object({
-      serviceId: z.number(),
-      bookingId: z.number(), // الآن مطلوب
-      rating: z.number().min(1).max(5),
+      serviceId: zLocalizedNumber(),
+      bookingId: zLocalizedNumber(), // الآن مطلوب
+      rating: zLocalizedNumber().min(1).max(5),
       comment: z.string().optional(),
       images: z.array(z.object({
         base64: z.string(),
@@ -189,7 +190,7 @@ export const reviewsRouter = router({
   // Add response to a review (admin/supplier only)
   addResponse: protectedProcedure
     .input(z.object({
-      reviewId: z.number(),
+      reviewId: zLocalizedNumber(),
       response: z.string(),
     }))
     .mutation(async ({ input, ctx }) => {
@@ -217,7 +218,7 @@ export const reviewsRouter = router({
   // Delete a review (user can delete their own, admin can delete any)
   delete: protectedProcedure
     .input(z.object({
-      reviewId: z.number(),
+      reviewId: zLocalizedNumber(),
     }))
     .mutation(async ({ input, ctx }) => {
       const db = await getDb();
@@ -275,7 +276,7 @@ export const reviewsRouter = router({
   // Report a review
   report: protectedProcedure
     .input(z.object({
-      reviewId: z.number(),
+      reviewId: zLocalizedNumber(),
       reason: z.string(),
     }))
     .mutation(async ({ input, ctx }) => {
@@ -289,8 +290,8 @@ export const reviewsRouter = router({
   getMyReviews: protectedProcedure
     .input(z.object({
       status: z.enum(["all", "pending", "approved", "rejected"]).optional(),
-      limit: z.number().min(1).max(50).default(20),
-      offset: z.number().min(0).default(0),
+      limit: zLocalizedNumber().min(1).max(50).default(20),
+      offset: zLocalizedNumber().min(0).default(0),
     }).optional())
     .query(async ({ ctx, input }) => {
       const db = await getDb();
@@ -374,7 +375,7 @@ export const reviewsRouter = router({
   // رد المورد على تقييم
   respond: protectedProcedure
     .input(z.object({
-      reviewId: z.number(),
+      reviewId: zLocalizedNumber(),
       response: z.string().min(3),
     }))
     .mutation(async ({ ctx, input }) => {

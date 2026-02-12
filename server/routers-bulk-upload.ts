@@ -1,3 +1,4 @@
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
 /**
  * Bulk Upload Router - نظام رفع البيانات الجماعي للمورد
  * يسمح للمورد بتنزيل قالب، تعبئته، ورفعه للنظام
@@ -235,7 +236,7 @@ export const bulkUploadRouter = router({
   validateServicesUpload: protectedProcedure
     .input(z.object({
       csvContent: z.string(),
-      facilityId: z.number()
+      facilityId: zLocalizedNumber()
     }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
@@ -281,7 +282,7 @@ export const bulkUploadRouter = router({
   importServices: protectedProcedure
     .input(z.object({
       csvContent: z.string(),
-      facilityId: z.number()
+      facilityId: zLocalizedNumber()
     }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();

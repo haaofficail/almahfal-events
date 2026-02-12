@@ -1,3 +1,4 @@
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
 /**
  * Budget Drafts Router - إدارة مسودات الميزانية
  */
@@ -15,29 +16,29 @@ export const budgetDraftsRouter = router({
     .input(z.object({
       eventName: z.string().optional(),
       eventDate: z.string().optional(),
-      guestCount: z.number().default(50),
+      guestCount: zLocalizedNumber().default(50),
       templateId: z.string().optional(),
       templateName: z.string().optional(),
       budgetMode: z.enum(["with_budget", "without_budget"]).default("without_budget"),
       budgetLevel: z.enum(["economic", "balanced", "premium"]).optional(),
-      totalBudget: z.number().optional(),
+      totalBudget: zLocalizedNumber().optional(),
       selectedTasks: z.array(z.object({
         id: z.string(),
         name: z.string(),
         category: z.string(),
-        estimatedCost: z.number(),
+        estimatedCost: zLocalizedNumber(),
         isRequired: z.boolean().optional(),
-        linkedOfferId: z.number().optional(),
+        linkedOfferId: zLocalizedNumber().optional(),
         linkedOfferName: z.string().optional(),
       })).optional(),
       linkedOffers: z.array(z.object({
         taskId: z.string(),
-        offerId: z.number(),
+        offerId: zLocalizedNumber(),
         offerName: z.string(),
-        price: z.number(),
+        price: zLocalizedNumber(),
       })).optional(),
-      estimatedTotal: z.number().optional(),
-      costPerGuest: z.number().optional(),
+      estimatedTotal: zLocalizedNumber().optional(),
+      costPerGuest: zLocalizedNumber().optional(),
       notes: z.string().optional(),
     }))
     .mutation(async ({ ctx, input }) => {
@@ -68,32 +69,32 @@ export const budgetDraftsRouter = router({
   // تحديث مسودة موجودة
   update: protectedProcedure
     .input(z.object({
-      id: z.number(),
+      id: zLocalizedNumber(),
       eventName: z.string().optional(),
       eventDate: z.string().optional(),
-      guestCount: z.number().optional(),
+      guestCount: zLocalizedNumber().optional(),
       templateId: z.string().optional(),
       templateName: z.string().optional(),
       budgetMode: z.enum(["with_budget", "without_budget"]).optional(),
       budgetLevel: z.enum(["economic", "balanced", "premium"]).optional(),
-      totalBudget: z.number().optional(),
+      totalBudget: zLocalizedNumber().optional(),
       selectedTasks: z.array(z.object({
         id: z.string(),
         name: z.string(),
         category: z.string(),
-        estimatedCost: z.number(),
+        estimatedCost: zLocalizedNumber(),
         isRequired: z.boolean().optional(),
-        linkedOfferId: z.number().optional(),
+        linkedOfferId: zLocalizedNumber().optional(),
         linkedOfferName: z.string().optional(),
       })).optional(),
       linkedOffers: z.array(z.object({
         taskId: z.string(),
-        offerId: z.number(),
+        offerId: zLocalizedNumber(),
         offerName: z.string(),
-        price: z.number(),
+        price: zLocalizedNumber(),
       })).optional(),
-      estimatedTotal: z.number().optional(),
-      costPerGuest: z.number().optional(),
+      estimatedTotal: zLocalizedNumber().optional(),
+      costPerGuest: zLocalizedNumber().optional(),
       notes: z.string().optional(),
     }))
     .mutation(async ({ ctx, input }) => {
@@ -145,8 +146,8 @@ export const budgetDraftsRouter = router({
   getMyDrafts: protectedProcedure
     .input(z.object({
       status: z.enum(["draft", "converted", "archived"]).optional(),
-      limit: z.number().default(20),
-      offset: z.number().default(0),
+      limit: zLocalizedNumber().default(20),
+      offset: zLocalizedNumber().default(0),
     }).optional())
     .query(async ({ ctx, input }) => {
       const db = await getDb();
@@ -177,7 +178,7 @@ export const budgetDraftsRouter = router({
 
   // جلب مسودة واحدة
   getById: protectedProcedure
-    .input(z.object({ id: z.number() }))
+    .input(z.object({ id: zLocalizedNumber() }))
     .query(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "قاعدة البيانات غير متاحة" });
@@ -205,7 +206,7 @@ export const budgetDraftsRouter = router({
 
   // حذف مسودة
   delete: protectedProcedure
-    .input(z.object({ id: z.number() }))
+    .input(z.object({ id: zLocalizedNumber() }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "قاعدة البيانات غير متاحة" });
@@ -229,7 +230,7 @@ export const budgetDraftsRouter = router({
 
   // أرشفة مسودة
   archive: protectedProcedure
-    .input(z.object({ id: z.number() }))
+    .input(z.object({ id: zLocalizedNumber() }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "قاعدة البيانات غير متاحة" });
@@ -255,8 +256,8 @@ export const budgetDraftsRouter = router({
   // تحويل مسودة إلى مناسبة
   convertToEvent: protectedProcedure
     .input(z.object({ 
-      id: z.number(),
-      eventId: z.number() // معرف المناسبة المنشأة
+      id: zLocalizedNumber(),
+      eventId: zLocalizedNumber() // معرف المناسبة المنشأة
     }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();

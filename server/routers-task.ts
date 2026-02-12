@@ -1,3 +1,4 @@
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
 /**
  * إجراءات المهام - منصة محفل
  * كل مهمة = Mini-Project مستقل
@@ -36,7 +37,7 @@ export const taskRouter = router({
    * جلب مهمة بالمعرف
    */
   getById: protectedProcedure
-    .input(z.object({ taskId: z.number() }))
+    .input(z.object({ taskId: zLocalizedNumber() }))
     .query(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
@@ -83,7 +84,7 @@ export const taskRouter = router({
    */
   updateStatus: vendorProcedure
     .input(z.object({
-      taskId: z.number(),
+      taskId: zLocalizedNumber(),
       status: z.enum(["pending", "in_progress", "completed", "blocked", "cancelled"]),
       notes: z.string().optional(),
     }))
@@ -152,7 +153,7 @@ export const taskRouter = router({
    */
   updateNotes: vendorProcedure
     .input(z.object({
-      taskId: z.number(),
+      taskId: zLocalizedNumber(),
       notes: z.string(),
     }))
     .mutation(async ({ ctx, input }) => {
@@ -175,7 +176,7 @@ export const taskRouter = router({
    */
   updateDueDate: vendorProcedure
     .input(z.object({
-      taskId: z.number(),
+      taskId: zLocalizedNumber(),
       dueDate: z.string().nullable(),
     }))
     .mutation(async ({ ctx, input }) => {
@@ -198,7 +199,7 @@ export const taskRouter = router({
    */
   updatePriority: vendorProcedure
     .input(z.object({
-      taskId: z.number(),
+      taskId: zLocalizedNumber(),
       priority: z.enum(["low", "medium", "high", "urgent"]),
     }))
     .mutation(async ({ ctx, input }) => {
@@ -220,7 +221,7 @@ export const taskRouter = router({
    * جلب سجل المهمة
    */
   getHistory: protectedProcedure
-    .input(z.object({ taskId: z.number() }))
+    .input(z.object({ taskId: zLocalizedNumber() }))
     .query(async ({ input }) => {
       const history = await getTaskHistory(input.taskId);
       return history;

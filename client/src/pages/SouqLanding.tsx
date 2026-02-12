@@ -44,7 +44,7 @@ export default function SouqLanding() {
               </p>
               
               <div className="flex flex-wrap gap-4">
-                <Link href="/souq/marketplace">
+                <Link href="/souq/services">
                   <Button 
                     size="lg" 
                     className="text-lg px-10 py-6 shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:scale-105"
@@ -55,7 +55,7 @@ export default function SouqLanding() {
                     }}
                   >
                     <ShoppingBag className="ml-2 h-6 w-6" />
-                    ابدأ التسوق الآن
+                    تصفّح الخدمات بدون تسجيل
                   </Button>
                 </Link>
                 <Link href="#how-it-works">

@@ -323,7 +323,6 @@ export default function MarketplaceStores() {
                           {facility.name}
                         </h3>
                         <VerifiedBadge 
-                          // @ts-expect-error auto-fix
                           status={facility.legalVerificationStatus as any} 
                           size="sm" 
                           showLabel={false}

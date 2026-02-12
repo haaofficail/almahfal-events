@@ -1,3 +1,4 @@
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
 /**
  * إجراءات tRPC للتذكيرات - منصة محفل
  */
@@ -105,8 +106,8 @@ export const remindersRouter = router({
    */
   getMyNotifications: protectedProcedure
     .input(z.object({
-      limit: z.number().min(1).max(50).default(20),
-      offset: z.number().min(0).default(0),
+      limit: zLocalizedNumber().min(1).max(50).default(20),
+      offset: zLocalizedNumber().min(0).default(0),
       unreadOnly: z.boolean().default(false),
     }))
     .query(async ({ ctx, input }) => {
@@ -153,7 +154,7 @@ export const remindersRouter = router({
    */
   markAsRead: protectedProcedure
     .input(z.object({
-      notificationId: z.number(),
+      notificationId: zLocalizedNumber(),
     }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
@@ -203,7 +204,7 @@ export const remindersRouter = router({
    */
   delete: protectedProcedure
     .input(z.object({
-      notificationId: z.number(),
+      notificationId: zLocalizedNumber(),
     }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();

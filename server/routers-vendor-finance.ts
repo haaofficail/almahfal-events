@@ -1,9 +1,11 @@
 import { z } from "zod";
 import { TRPCError } from "@trpc/server";
-import { protectedProcedure, router } from "./_core/trpc";
+import { router } from "./_core/trpc";
+import { vendorOrgProcedure } from "./_core/procedures";
 import { getDb } from "./db";
 import { vendorBalances, vendorTransactions, withdrawalRequests, users } from "../drizzle/schema";
 import { eq, desc, and, sql } from "drizzle-orm";
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
 
 /**
  * النظام المالي للمورد
@@ -14,10 +16,7 @@ import { eq, desc, and, sql } from "drizzle-orm";
 
 export const vendorFinanceRouter = router({
   // الحصول على رصيد المورد
-  getBalance: protectedProcedure.query(async ({ ctx }) => {
-    if (ctx.user.role !== "provider" && ctx.user.role !== "admin") {
-      throw new TRPCError({ code: "FORBIDDEN", message: "غير مصرح لك بالوصول" });
-    }
+  getBalance: vendorOrgProcedure.query(async ({ ctx }) => {
 
     const db = await getDb();
     if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "قاعدة البيانات غير متاحة" });
@@ -46,16 +45,13 @@ export const vendorFinanceRouter = router({
   }),
 
   // الحصول على المعاملات المالية
-  getTransactions: protectedProcedure
+  getTransactions: vendorOrgProcedure
     .input(z.object({
-      page: z.number().default(1),
-      limit: z.number().default(20),
+      page: zLocalizedNumber().default(1),
+      limit: zLocalizedNumber().default(20),
       type: z.enum(["booking_earning", "commission_deducted", "withdrawal", "refund", "adjustment", "bonus"]).optional(),
     }))
     .query(async ({ ctx, input }) => {
-      if (ctx.user.role !== "provider" && ctx.user.role !== "admin") {
-        throw new TRPCError({ code: "FORBIDDEN", message: "غير مصرح لك بالوصول" });
-      }
 
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "قاعدة البيانات غير متاحة" });
@@ -87,7 +83,7 @@ export const vendorFinanceRouter = router({
     }),
 
   // تحديث معلومات الحساب البنكي
-  updateBankInfo: protectedProcedure
+  updateBankInfo: vendorOrgProcedure
     .input(z.object({
       bankName: z.string().min(2, "اسم البنك مطلوب"),
       bankAccountName: z.string().min(2, "اسم صاحب الحساب مطلوب"),
@@ -95,9 +91,6 @@ export const vendorFinanceRouter = router({
       bankIban: z.string().optional(),
     }))
     .mutation(async ({ ctx, input }) => {
-      if (ctx.user.role !== "provider") {
-        throw new TRPCError({ code: "FORBIDDEN", message: "غير مصرح لك بالوصول" });
-      }
 
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "قاعدة البيانات غير متاحة" });
@@ -118,14 +111,11 @@ export const vendorFinanceRouter = router({
     }),
 
   // طلب سحب
-  requestWithdrawal: protectedProcedure
+  requestWithdrawal: vendorOrgProcedure
     .input(z.object({
-      amount: z.number().positive("المبلغ يجب أن يكون موجباً"),
+      amount: zLocalizedNumber().positive("المبلغ يجب أن يكون موجباً"),
     }))
     .mutation(async ({ ctx, input }) => {
-      if (ctx.user.role !== "provider") {
-        throw new TRPCError({ code: "FORBIDDEN", message: "غير مصرح لك بالوصول" });
-      }
 
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "قاعدة البيانات غير متاحة" });
@@ -190,15 +180,12 @@ export const vendorFinanceRouter = router({
     }),
 
   // الحصول على طلبات السحب
-  getWithdrawalRequests: protectedProcedure
+  getWithdrawalRequests: vendorOrgProcedure
     .input(z.object({
-      page: z.number().default(1),
-      limit: z.number().default(10),
+      page: zLocalizedNumber().default(1),
+      limit: zLocalizedNumber().default(10),
     }))
     .query(async ({ ctx, input }) => {
-      if (ctx.user.role !== "provider" && ctx.user.role !== "admin") {
-        throw new TRPCError({ code: "FORBIDDEN", message: "غير مصرح لك بالوصول" });
-      }
 
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "قاعدة البيانات غير متاحة" });
@@ -216,10 +203,7 @@ export const vendorFinanceRouter = router({
     }),
 
   // إحصائيات مالية للمورد
-  getFinancialStats: protectedProcedure.query(async ({ ctx }) => {
-    if (ctx.user.role !== "provider" && ctx.user.role !== "admin") {
-      throw new TRPCError({ code: "FORBIDDEN", message: "غير مصرح لك بالوصول" });
-    }
+  getFinancialStats: vendorOrgProcedure.query(async ({ ctx }) => {
 
     const db = await getDb();
     if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "قاعدة البيانات غير متاحة" });
@@ -267,16 +251,13 @@ export const vendorFinanceRouter = router({
 // إجراءات الأدمن لإدارة طلبات السحب
 export const adminFinanceRouter = router({
   // الحصول على جميع طلبات السحب
-  getAllWithdrawalRequests: protectedProcedure
+  getAllWithdrawalRequests: vendorOrgProcedure
     .input(z.object({
-      page: z.number().default(1),
-      limit: z.number().default(20),
+      page: zLocalizedNumber().default(1),
+      limit: zLocalizedNumber().default(20),
       status: z.enum(["pending", "processing", "completed", "rejected"]).optional(),
     }))
     .query(async ({ ctx, input }) => {
-      if (ctx.user.role !== "admin") {
-        throw new TRPCError({ code: "FORBIDDEN", message: "غير مصرح لك بالوصول" });
-      }
 
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "قاعدة البيانات غير متاحة" });
@@ -316,17 +297,14 @@ export const adminFinanceRouter = router({
     }),
 
   // معالجة طلب السحب
-  processWithdrawal: protectedProcedure
+  processWithdrawal: vendorOrgProcedure
     .input(z.object({
-      requestId: z.number(),
+      requestId: zLocalizedNumber(),
       action: z.enum(["approve", "reject"]),
       transactionReference: z.string().optional(),
       rejectionReason: z.string().optional(),
     }))
     .mutation(async ({ ctx, input }) => {
-      if (ctx.user.role !== "admin") {
-        throw new TRPCError({ code: "FORBIDDEN", message: "غير مصرح لك بالوصول" });
-      }
 
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "قاعدة البيانات غير متاحة" });
@@ -405,10 +383,7 @@ export const adminFinanceRouter = router({
     }),
 
   // إحصائيات مالية عامة للأدمن
-  getOverallFinancialStats: protectedProcedure.query(async ({ ctx }) => {
-    if (ctx.user.role !== "admin") {
-      throw new TRPCError({ code: "FORBIDDEN", message: "غير مصرح لك بالوصول" });
-    }
+  getOverallFinancialStats: vendorOrgProcedure.query(async ({ ctx }) => {
 
     const db = await getDb();
     if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "قاعدة البيانات غير متاحة" });

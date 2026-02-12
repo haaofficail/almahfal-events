@@ -1,3 +1,4 @@
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
 /**
  * نظام التقارير والإحصائيات المتقدم للأدمن
  * Advanced Reports & Analytics System for Admin
@@ -5,7 +6,8 @@
 
 import { z } from "zod";
 import { TRPCError } from "@trpc/server";
-import { protectedProcedure, router } from "./_core/trpc";
+import { router } from "./_core/trpc";
+import { adminProcedure } from "./_core/procedures";
 import { getDb } from "./db";
 import { 
   users, 
@@ -19,14 +21,6 @@ import {
   vendorBalances,
 } from "../drizzle/schema";
 import { eq, and, or, like, desc, asc, sql, count, sum, avg, gte, lte, between } from "drizzle-orm";
-
-// Admin procedure
-const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
-  if (ctx.user.role !== 'admin') {
-    throw new TRPCError({ code: 'FORBIDDEN', message: 'يجب أن تكون مسؤولاً للوصول إلى هذه الميزة' });
-  }
-  return next({ ctx });
-});
 
 export const adminReportsRouter = router({
   /**
@@ -363,8 +357,8 @@ export const adminReportsRouter = router({
     .input(z.object({
       startDate: z.string().optional(),
       endDate: z.string().optional(),
-      minRating: z.number().optional(),
-      maxRating: z.number().optional(),
+      minRating: zLocalizedNumber().optional(),
+      maxRating: zLocalizedNumber().optional(),
     }).optional())
     .query(async ({ input }) => {
       const db = await getDb();

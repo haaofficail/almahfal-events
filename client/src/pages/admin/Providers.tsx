@@ -88,7 +88,6 @@ export default function AdminProviders() {
 
   const handleChangeRole = (userId: number, newRole: "user" | "provider" | "admin") => {
     if (!confirm(`هل أنت متأكد من تغيير دور المستخدم؟`)) return;
-    // @ts-expect-error auto-fix
     changeRoleMutation.mutate({ userId, newRole });
   };
 
@@ -103,9 +102,7 @@ export default function AdminProviders() {
   // Calculate stats
   const stats = {
     total: data?.pagination.total || 0,
-    // @ts-expect-error auto-fix
     active: data?.users.filter((u) => u.isActive).length || 0,
-    // @ts-expect-error auto-fix
     verified: data?.users.filter((u) => u.isVerified).length || 0,
   };
 
@@ -265,7 +262,6 @@ export default function AdminProviders() {
                           <Button
                             variant="ghost"
                             size="sm"
-                            // @ts-expect-error auto-fix
                             onClick={() => handleDelete(provider.id, provider.name)}
                             className="text-[var(--admin-primary)] hover:text-[var(--admin-primary)]"
                           >

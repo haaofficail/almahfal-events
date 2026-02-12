@@ -2,10 +2,8 @@ import { z } from "zod";
 import { publicProcedure, router, protectedProcedure } from "./_core/trpc";
 import { TRPCError } from "@trpc/server";
 import { getDb } from "./db";
-import { 
-  seasonalPricing, weekdayPricing, peakPricing, 
-  services, facilities, facilityServices 
-} from "../drizzle/schema";
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
+import { seasonalPricing, weekdayPricing, peakPricing, services, facilities, facilityServices } from "../drizzle/schema";
 import { eq, and, lte, gte, sql } from "drizzle-orm";
 
 // أسماء أيام الأسبوع بالعربية
@@ -17,8 +15,8 @@ export const pricingRouter = router({
   // الحصول على الأسعار الموسمية لمنشأة أو خدمة
   getSeasonalPricing: publicProcedure
     .input(z.object({
-      facilityId: z.number().optional(),
-      serviceId: z.number().optional(),
+      facilityId: zLocalizedNumber().optional(),
+      serviceId: zLocalizedNumber().optional(),
     }))
     .query(async ({ input }) => {
       const db = await getDb();
@@ -39,13 +37,13 @@ export const pricingRouter = router({
   // إضافة سعر موسمي
   createSeasonalPricing: protectedProcedure
     .input(z.object({
-      facilityId: z.number().optional(),
-      serviceId: z.number().optional(),
+      facilityId: zLocalizedNumber().optional(),
+      serviceId: zLocalizedNumber().optional(),
       name: z.string(),
       startDate: z.date(),
       endDate: z.date(),
-      priceMultiplier: z.number().optional(),
-      fixedPrice: z.number().optional(),
+      priceMultiplier: zLocalizedNumber().optional(),
+      fixedPrice: zLocalizedNumber().optional(),
     }))
     .mutation(async ({ input, ctx }) => {
       const db = await getDb();
@@ -68,12 +66,12 @@ export const pricingRouter = router({
   // تحديث سعر موسمي
   updateSeasonalPricing: protectedProcedure
     .input(z.object({
-      id: z.number(),
+      id: zLocalizedNumber(),
       name: z.string().optional(),
       startDate: z.date().optional(),
       endDate: z.date().optional(),
-      priceMultiplier: z.number().optional(),
-      fixedPrice: z.number().optional(),
+      priceMultiplier: zLocalizedNumber().optional(),
+      fixedPrice: zLocalizedNumber().optional(),
       isActive: z.boolean().optional(),
     }))
     .mutation(async ({ input }) => {
@@ -95,7 +93,7 @@ export const pricingRouter = router({
 
   // حذف سعر موسمي
   deleteSeasonalPricing: protectedProcedure
-    .input(z.object({ id: z.number() }))
+    .input(z.object({ id: zLocalizedNumber() }))
     .mutation(async ({ input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: 'Database not available' });
@@ -110,8 +108,8 @@ export const pricingRouter = router({
   // الحصول على أسعار أيام الأسبوع
   getWeekdayPricing: publicProcedure
     .input(z.object({
-      facilityId: z.number().optional(),
-      serviceId: z.number().optional(),
+      facilityId: zLocalizedNumber().optional(),
+      serviceId: zLocalizedNumber().optional(),
     }))
     .query(async ({ input }) => {
       const db = await getDb();
@@ -135,12 +133,12 @@ export const pricingRouter = router({
   // تحديث أسعار أيام الأسبوع (batch)
   updateWeekdayPricing: protectedProcedure
     .input(z.object({
-      facilityId: z.number().optional(),
-      serviceId: z.number().optional(),
+      facilityId: zLocalizedNumber().optional(),
+      serviceId: zLocalizedNumber().optional(),
       days: z.array(z.object({
-        dayOfWeek: z.number().min(0).max(6),
-        priceMultiplier: z.number().optional(),
-        fixedPrice: z.number().optional(),
+        dayOfWeek: zLocalizedNumber().min(0).max(6),
+        priceMultiplier: zLocalizedNumber().optional(),
+        fixedPrice: zLocalizedNumber().optional(),
         isActive: z.boolean(),
       })),
     }))
@@ -179,8 +177,8 @@ export const pricingRouter = router({
   // الحصول على أسعار وقت الذروة
   getPeakPricing: publicProcedure
     .input(z.object({
-      facilityId: z.number().optional(),
-      serviceId: z.number().optional(),
+      facilityId: zLocalizedNumber().optional(),
+      serviceId: zLocalizedNumber().optional(),
     }))
     .query(async ({ input }) => {
       const db = await getDb();
@@ -199,12 +197,12 @@ export const pricingRouter = router({
   // إضافة سعر وقت الذروة
   createPeakPricing: protectedProcedure
     .input(z.object({
-      facilityId: z.number().optional(),
-      serviceId: z.number().optional(),
+      facilityId: zLocalizedNumber().optional(),
+      serviceId: zLocalizedNumber().optional(),
       startTime: z.string(),
       endTime: z.string(),
-      priceMultiplier: z.number().optional(),
-      fixedPrice: z.number().optional(),
+      priceMultiplier: zLocalizedNumber().optional(),
+      fixedPrice: zLocalizedNumber().optional(),
     }))
     .mutation(async ({ input }) => {
       const db = await getDb();
@@ -225,7 +223,7 @@ export const pricingRouter = router({
 
   // حذف سعر وقت الذروة
   deletePeakPricing: protectedProcedure
-    .input(z.object({ id: z.number() }))
+    .input(z.object({ id: zLocalizedNumber() }))
     .mutation(async ({ input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: 'Database not available' });
@@ -240,8 +238,8 @@ export const pricingRouter = router({
   // حساب السعر مع جميع المضاعفات
   calculatePrice: publicProcedure
     .input(z.object({
-      serviceId: z.number(),
-      facilityId: z.number().optional(),
+      serviceId: zLocalizedNumber(),
+      facilityId: zLocalizedNumber().optional(),
       date: z.date(),
       startTime: z.string().optional(),
       endTime: z.string().optional(),

@@ -1,10 +1,14 @@
 import { z } from "zod";
-import { publicProcedure, protectedProcedure, router } from "./_core/trpc";
+import { publicProcedure, router, protectedProcedure } from "./_core/trpc";
+import { vendorOrAdminOrgProcedure } from "./_core/procedures";
+import { hasPermission } from "./_core/rbac";
+import { assertServiceInOrg } from "./_core/orgGuards";
 import { TRPCError } from "@trpc/server";
 import * as dbCustomFields from "./db-custom-fields";
 import { getDb } from "./db";
 import { facilities } from "../drizzle/schema";
 import { eq } from "drizzle-orm";
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
 
 // Helper function to get facility by ID
 async function getFacilityById(facilityId: number) {
@@ -14,13 +18,6 @@ async function getFacilityById(facilityId: number) {
   return facility;
 }
 
-// Provider procedure - للموردين
-const providerProcedure = protectedProcedure.use(({ ctx, next }) => {
-  if (ctx.user.role !== "provider" && ctx.user.role !== "admin") {
-    throw new TRPCError({ code: "FORBIDDEN", message: "يجب أن تكون مورداً للوصول إلى هذه الميزة" });
-  }
-  return next({ ctx });
-});
 
 export const customFieldsRouter = router({
   /**
@@ -28,7 +25,7 @@ export const customFieldsRouter = router({
    */
   getByService: publicProcedure
     .input(z.object({ 
-      serviceId: z.number(),
+      serviceId: zLocalizedNumber(),
       scope: z.enum(['booking', 'event', 'service']).default('booking'),
     }))
     .query(async ({ input }) => {
@@ -38,12 +35,12 @@ export const customFieldsRouter = router({
   /**
    * Get all custom fields for a facility (provider)
    */
-  getByFacility: providerProcedure
-    .input(z.object({ facilityId: z.number() }))
+  getByFacility: vendorOrAdminOrgProcedure
+    .input(z.object({ facilityId: zLocalizedNumber() }))
     .query(async ({ input, ctx }) => {
       // التحقق من ملكية المنشأة
       const facility = await getFacilityById(input.facilityId);
-      if (!facility || (facility.ownerId !== ctx.user.id && ctx.user.role !== 'admin')) {
+      if (!facility || (facility.orgId !== ctx.orgId && !hasPermission(ctx.user, 'core.admin'))) {
         throw new TRPCError({ code: "FORBIDDEN", message: "لا يمكنك الوصول إلى هذه المنشأة" });
       }
       return await dbCustomFields.getFacilityCustomFields(input.facilityId);
@@ -55,8 +52,8 @@ export const customFieldsRouter = router({
   getByScope: publicProcedure
     .input(z.object({
       scope: z.enum(['booking', 'event', 'service']),
-      serviceId: z.number().optional(),
-      facilityId: z.number().optional(),
+      serviceId: zLocalizedNumber().optional(),
+      facilityId: zLocalizedNumber().optional(),
     }))
     .query(async ({ input }) => {
       return await dbCustomFields.getCustomFieldsByScope(input.scope, input.serviceId, input.facilityId);
@@ -66,7 +63,7 @@ export const customFieldsRouter = router({
    * Get a single custom field
    */
   getById: publicProcedure
-    .input(z.object({ id: z.number() }))
+    .input(z.object({ id: zLocalizedNumber() }))
     .query(async ({ input }) => {
       const field = await dbCustomFields.getCustomFieldById(input.id);
       if (!field) {
@@ -78,11 +75,11 @@ export const customFieldsRouter = router({
   /**
    * Create a new custom field (provider)
    */
-  create: providerProcedure
+  create: vendorOrAdminOrgProcedure
     .input(
       z.object({
-        serviceId: z.number().optional(),
-        facilityId: z.number(),
+        serviceId: zLocalizedNumber().optional(),
+        facilityId: zLocalizedNumber(),
         label: z.string(),
         labelEn: z.string().optional(),
         fieldType: z.enum(['text', 'number', 'date', 'dropdown', 'multi_select', 'location', 'image', 'file']),
@@ -91,24 +88,32 @@ export const customFieldsRouter = router({
         helperText: z.string().optional(),
         options: z.array(z.string()).optional(), // للقوائم
         allowedTypes: z.string().optional(), // للملفات
-        maxFileSize: z.number().optional(), // للملفات
+        maxFileSize: zLocalizedNumber().optional(), // للملفات
         isPriced: z.boolean().default(false),
         pricingType: z.enum(['flat', 'per_unit']).optional(),
         price: z.string().optional(),
         isRequired: z.boolean().default(false),
         isEnabled: z.boolean().default(true),
-        displayOrder: z.number().default(0),
+        displayOrder: zLocalizedNumber().default(0),
         minValue: z.string().optional(),
         maxValue: z.string().optional(),
       })
     )
     .mutation(async ({ input, ctx }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
+
       // التحقق من ملكية المنشأة
       const facility = await getFacilityById(input.facilityId);
-      if (!facility || (facility.ownerId !== ctx.user.id && ctx.user.role !== 'admin')) {
+      if (!facility || (facility.orgId !== ctx.orgId && !hasPermission(ctx.user, 'core.admin'))) {
         throw new TRPCError({ code: "FORBIDDEN", message: "لا يمكنك إضافة أسئلة لهذه المنشأة" });
       }
       
+      // إذا السؤال مربوط بخدمة، تأكد أن الخدمة ضمن نفس المنشأة (Org)
+      if (input.serviceId) {
+        await assertServiceInOrg({ db, ctx, serviceId: input.serviceId });
+      }
+
       // تحويل الخيارات إلى JSON
       const data = {
         ...input,
@@ -122,10 +127,10 @@ export const customFieldsRouter = router({
   /**
    * Update a custom field (provider)
    */
-  update: providerProcedure
+  update: vendorOrAdminOrgProcedure
     .input(
       z.object({
-        id: z.number(),
+        id: zLocalizedNumber(),
         label: z.string().optional(),
         labelEn: z.string().optional(),
         fieldType: z.enum(['text', 'number', 'date', 'dropdown', 'multi_select', 'location', 'image', 'file']).optional(),
@@ -134,13 +139,13 @@ export const customFieldsRouter = router({
         helperText: z.string().optional(),
         options: z.array(z.string()).optional(),
         allowedTypes: z.string().optional(),
-        maxFileSize: z.number().optional(),
+        maxFileSize: zLocalizedNumber().optional(),
         isPriced: z.boolean().optional(),
         pricingType: z.enum(['flat', 'per_unit']).optional(),
         price: z.string().optional(),
         isRequired: z.boolean().optional(),
         isEnabled: z.boolean().optional(),
-        displayOrder: z.number().optional(),
+        displayOrder: zLocalizedNumber().optional(),
         minValue: z.string().optional(),
         maxValue: z.string().optional(),
       })
@@ -154,7 +159,7 @@ export const customFieldsRouter = router({
       // التحقق من ملكية المنشأة
       if (field.facilityId) {
         const facility = await getFacilityById(field.facilityId);
-        if (!facility || (facility.ownerId !== ctx.user.id && ctx.user.role !== 'admin')) {
+        if (!facility || (facility.orgId !== ctx.orgId && !hasPermission(ctx.user, 'core.admin'))) {
           throw new TRPCError({ code: "FORBIDDEN", message: "لا يمكنك تعديل هذا السؤال" });
         }
       }
@@ -172,8 +177,8 @@ export const customFieldsRouter = router({
   /**
    * Delete a custom field (provider)
    */
-  delete: providerProcedure
-    .input(z.object({ id: z.number() }))
+  delete: vendorOrAdminOrgProcedure
+    .input(z.object({ id: zLocalizedNumber() }))
     .mutation(async ({ input, ctx }) => {
       const field = await dbCustomFields.getCustomFieldById(input.id);
       if (!field) {
@@ -183,7 +188,7 @@ export const customFieldsRouter = router({
       // التحقق من ملكية المنشأة
       if (field.facilityId) {
         const facility = await getFacilityById(field.facilityId);
-        if (!facility || (facility.ownerId !== ctx.user.id && ctx.user.role !== 'admin')) {
+        if (!facility || (facility.orgId !== ctx.orgId && !hasPermission(ctx.user, 'core.admin'))) {
           throw new TRPCError({ code: "FORBIDDEN", message: "لا يمكنك حذف هذا السؤال" });
         }
       }
@@ -195,22 +200,25 @@ export const customFieldsRouter = router({
   /**
    * Reorder custom fields (provider)
    */
-  reorder: providerProcedure
+  reorder: vendorOrAdminOrgProcedure
     .input(
       z.object({
-        facilityId: z.number(),
+        facilityId: zLocalizedNumber(),
         orders: z.array(
           z.object({
-            id: z.number(),
-            displayOrder: z.number(),
+            id: zLocalizedNumber(),
+            displayOrder: zLocalizedNumber(),
           })
         ),
       })
     )
     .mutation(async ({ input, ctx }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
+
       // التحقق من ملكية المنشأة
       const facility = await getFacilityById(input.facilityId);
-      if (!facility || (facility.ownerId !== ctx.user.id && ctx.user.role !== 'admin')) {
+      if (!facility || (facility.orgId !== ctx.orgId && !hasPermission(ctx.user, 'core.admin'))) {
         throw new TRPCError({ code: "FORBIDDEN", message: "لا يمكنك تعديل ترتيب أسئلة هذه المنشأة" });
       }
       
@@ -222,7 +230,7 @@ export const customFieldsRouter = router({
    * Get answers for a booking
    */
   getBookingAnswers: protectedProcedure
-    .input(z.object({ bookingId: z.number() }))
+    .input(z.object({ bookingId: zLocalizedNumber() }))
     .query(async ({ input }) => {
       return await dbCustomFields.getBookingFieldAnswers(input.bookingId);
     }),
@@ -233,17 +241,17 @@ export const customFieldsRouter = router({
   saveBookingAnswers: protectedProcedure
     .input(
       z.object({
-        bookingId: z.number(),
+        bookingId: zLocalizedNumber(),
         answers: z.array(
           z.object({
-            fieldId: z.number(),
+            fieldId: zLocalizedNumber(),
             textValue: z.string().optional(),
-            numberValue: z.number().optional(),
+            numberValue: zLocalizedNumber().optional(),
             dateValue: z.string().optional(), // ISO date string
             selectedOptions: z.array(z.string()).optional(),
             locationValue: z.object({
-              lat: z.number(),
-              lng: z.number(),
+              lat: zLocalizedNumber(),
+              lng: zLocalizedNumber(),
               address: z.string(),
             }).optional(),
             fileUrl: z.string().optional(),
@@ -270,8 +278,8 @@ export const customFieldsRouter = router({
       z.object({
         answers: z.array(
           z.object({
-            fieldId: z.number(),
-            numberValue: z.number().optional(),
+            fieldId: zLocalizedNumber(),
+            numberValue: zLocalizedNumber().optional(),
           })
         ),
       })
@@ -287,12 +295,12 @@ export const customFieldsRouter = router({
   validateRequired: publicProcedure
     .input(
       z.object({
-        serviceId: z.number(),
-        facilityId: z.number(),
+        serviceId: zLocalizedNumber(),
+        facilityId: zLocalizedNumber(),
         scope: z.enum(['booking', 'event', 'service']),
         answers: z.array(
           z.object({
-            fieldId: z.number(),
+            fieldId: zLocalizedNumber(),
             value: z.any(),
           })
         ),

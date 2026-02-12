@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useLocation } from "wouter";
 import { trpc } from "@/lib/trpc";
 // Header handled by AutoAppShell
@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { useToast } from "@/contexts/ToastContext";
 import { CountdownTimer } from "@/components/CountdownTimer";
+import { mahfalEventDraft } from "@/lib/preauthDraft";
 
 // أيقونات القوالب - أيقونات احترافية من lucide-react
 const templateIcons: Record<string, any> = {
@@ -94,6 +95,26 @@ export default function CreateEvent() {
     budget: "",
     eventType: eventTypeFromUrl, // تحديد نوع المناسبة تلقائياً
   });
+
+  // تعبئة بيانات سريعة إذا المستخدم جاي من صفحة Preview
+  useEffect(() => {
+    const fromPreview = urlParams.get("from") === "preview";
+    if (!fromPreview) return;
+    const draft = mahfalEventDraft.get();
+    if (!draft) return;
+
+    setFormData((prev) => ({
+      ...prev,
+      name: draft.name ?? prev.name,
+      eventDate: draft.eventDate ?? prev.eventDate,
+      location: draft.location ?? prev.location,
+      budget: draft.budget ?? prev.budget,
+      eventType: draft.eventType ?? prev.eventType,
+    }));
+
+    mahfalEventDraft.clear();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const { data: templates, isLoading: templatesLoading } = trpc.tasks.getTemplates.useQuery();
   const createEvent = trpc.events.create.useMutation({

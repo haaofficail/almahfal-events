@@ -1,9 +1,8 @@
 import { z } from "zod";
 import { publicProcedure, protectedProcedure, router } from "./_core/trpc";
 import { getDb } from "./db";
-import { 
-  services, facilities, bookings
-} from "../drizzle/schema";
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
+import { services, facilities, bookings } from "../drizzle/schema";
 import { eq, and, desc, gte, lte, or, inArray, not, sql } from "drizzle-orm";
 import { TRPCError } from "@trpc/server";
 
@@ -13,7 +12,7 @@ const availabilityRuleTypeEnum = z.enum(["weekly", "specific_date", "blackout"])
 // مخطط قاعدة التوفر
 const availabilityRuleSchema = z.object({
   type: availabilityRuleTypeEnum,
-  dayOfWeek: z.number().min(0).max(6).optional(), // 0 = الأحد, 6 = السبت
+  dayOfWeek: zLocalizedNumber().min(0).max(6).optional(), // 0 = الأحد, 6 = السبت
   specificDate: z.string().optional(), // YYYY-MM-DD
   startTime: z.string(), // HH:mm
   endTime: z.string(), // HH:mm
@@ -23,7 +22,7 @@ const availabilityRuleSchema = z.object({
 
 // مخطط فترة الحجز
 const bookingSlotSchema = z.object({
-  serviceId: z.number(),
+  serviceId: zLocalizedNumber(),
   date: z.string(), // YYYY-MM-DD
   startTime: z.string(), // HH:mm
   endTime: z.string(), // HH:mm
@@ -33,8 +32,8 @@ export const availabilityRouter = router({
   // جلب قواعد التوفر للخدمة
   getRules: protectedProcedure
     .input(z.object({
-      serviceId: z.number().optional(),
-      facilityId: z.number().optional(),
+      serviceId: zLocalizedNumber().optional(),
+      facilityId: zLocalizedNumber().optional(),
     }))
     .query(async ({ ctx, input }) => {
       const db = await getDb();
@@ -69,7 +68,7 @@ export const availabilityRouter = router({
   // التحقق من توفر فترة معينة
   checkAvailability: publicProcedure
     .input(z.object({
-      serviceId: z.number(),
+      serviceId: zLocalizedNumber(),
       date: z.string(), // YYYY-MM-DD
       startTime: z.string().optional(), // HH:mm
       endTime: z.string().optional(), // HH:mm
@@ -170,9 +169,9 @@ export const availabilityRouter = router({
   // جلب الفترات المتاحة ليوم معين
   getAvailableSlots: publicProcedure
     .input(z.object({
-      serviceId: z.number(),
+      serviceId: zLocalizedNumber(),
       date: z.string(), // YYYY-MM-DD
-      duration: z.number().default(60), // بالدقائق
+      duration: zLocalizedNumber().default(60), // بالدقائق
     }))
     .query(async ({ input }) => {
       const db = await getDb();
@@ -254,9 +253,9 @@ export const availabilityRouter = router({
   // جلب تقويم الشهر
   getMonthCalendar: publicProcedure
     .input(z.object({
-      serviceId: z.number(),
-      year: z.number(),
-      month: z.number(), // 1-12
+      serviceId: zLocalizedNumber(),
+      year: zLocalizedNumber(),
+      month: zLocalizedNumber(), // 1-12
     }))
     .query(async ({ input }) => {
       const db = await getDb();
@@ -416,7 +415,7 @@ export const availabilityRouter = router({
   // إحصائيات التوفر
   getStats: protectedProcedure
     .input(z.object({
-      serviceId: z.number().optional(),
+      serviceId: zLocalizedNumber().optional(),
       period: z.enum(["week", "month", "year"]).default("month"),
     }))
     .query(async ({ ctx, input }) => {

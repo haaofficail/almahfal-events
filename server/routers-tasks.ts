@@ -1,11 +1,8 @@
 import { z } from "zod";
 import { router, protectedProcedure, publicProcedure } from "./_core/trpc";
 import { getDb } from "./db";
-import { 
-  eventTemplates, templateTasks, clientEvents, clientTasks, 
-  taskInvoices, taskReminders, taskCategories,
-  eventMembers, taskAssignments, taskAttachments
-} from "../drizzle/schema";
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
+import { eventTemplates, templateTasks, clientEvents, clientTasks, taskInvoices, taskReminders, taskCategories, eventMembers, taskAssignments, taskAttachments } from "../drizzle/schema";
 import { eq, and, desc, sql, gte, lte } from "drizzle-orm";
 
 export const tasksRouter = router({
@@ -42,7 +39,7 @@ export const tasksRouter = router({
   
   // الحصول على مهام قالب معين (متاح للجميع بدون تسجيل)
   getTemplateTasks: publicProcedure
-    .input(z.object({ templateId: z.number() }))
+    .input(z.object({ templateId: zLocalizedNumber() }))
     .query(async ({ input }) => {
       const db = await getDb();
       if (!db) throw new Error("Database connection failed");
@@ -70,19 +67,19 @@ export const tasksRouter = router({
   // إنشاء مناسبة من قالب
   createEvent: protectedProcedure
     .input(z.object({
-      templateId: z.number().optional(),
+      templateId: zLocalizedNumber().optional(),
       name: z.string().min(2),
       description: z.string().optional(),
       eventDate: z.string().optional(),
       location: z.string().optional(),
-      budget: z.number().optional(),
+      budget: zLocalizedNumber().optional(),
       // المهام المختارة من القالب المحلي
       selectedTasks: z.array(z.object({
         id: z.string(),
         name: z.string(),
         category: z.string(),
-        daysBeforeEvent: z.number(),
-        estimatedCost: z.number().optional(),
+        daysBeforeEvent: zLocalizedNumber(),
+        estimatedCost: zLocalizedNumber().optional(),
         notes: z.string().optional(),
       })).optional(),
     }))
@@ -161,12 +158,12 @@ export const tasksRouter = router({
   // إنشاء مناسبة جديدة
   createTask: protectedProcedure
     .input(z.object({
-      eventId: z.number(),
+      eventId: zLocalizedNumber(),
       name: z.string().min(2),
       description: z.string().optional(),
       category: z.string().optional(),
       executionType: z.enum(["mahfal", "external", "manual"]).optional(),
-      estimatedCost: z.number().optional(),
+      estimatedCost: zLocalizedNumber().optional(),
       dueDate: z.string().optional(),
       priority: z.enum(["low", "medium", "high"]).optional(),
     }))
@@ -204,7 +201,7 @@ export const tasksRouter = router({
   // تحديث مهمة
   updateTask: protectedProcedure
     .input(z.object({
-      taskId: z.number(),
+      taskId: zLocalizedNumber(),
       name: z.string().min(2).optional(),
       description: z.string().optional(),
       category: z.string().optional(),
@@ -218,9 +215,9 @@ export const tasksRouter = router({
       externalInvoiceImageUrl: z.string().optional(),
       
       // التكلفة والدفع
-      estimatedCost: z.number().optional(),
-      actualCost: z.number().optional(),
-      paidAmount: z.number().optional(),
+      estimatedCost: zLocalizedNumber().optional(),
+      actualCost: zLocalizedNumber().optional(),
+      paidAmount: zLocalizedNumber().optional(),
       paymentStatus: z.enum(["unpaid", "partial", "paid"]).optional(),
       
       // المواعيد والحالة
@@ -231,7 +228,7 @@ export const tasksRouter = router({
       
       // التذكيرات
       reminderEnabled: z.boolean().optional(),
-      reminderDaysBefore: z.number().optional(),
+      reminderDaysBefore: zLocalizedNumber().optional(),
       
       notes: z.string().nullable().optional(),
     }))
@@ -274,7 +271,7 @@ export const tasksRouter = router({
   
   // تعليم مهمة كمكتملة
   completeTask: protectedProcedure
-    .input(z.object({ taskId: z.number() }))
+    .input(z.object({ taskId: zLocalizedNumber() }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new Error("Database connection failed");
@@ -303,7 +300,7 @@ export const tasksRouter = router({
   
   // حذف مهمة
   deleteTask: protectedProcedure
-    .input(z.object({ taskId: z.number() }))
+    .input(z.object({ taskId: zLocalizedNumber() }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new Error("Database connection failed");
@@ -426,7 +423,7 @@ export const tasksRouter = router({
   // دعوة عضو جديد
   inviteMember: protectedProcedure
     .input(z.object({
-      eventId: z.number(),
+      eventId: zLocalizedNumber(),
       email: z.string().email().optional(),
       phone: z.string().optional(),
       name: z.string().min(2),
@@ -462,7 +459,7 @@ export const tasksRouter = router({
   
   // الحصول على أعضاء المناسبة
   getEventMembers: protectedProcedure
-    .input(z.object({ eventId: z.number() }))
+    .input(z.object({ eventId: zLocalizedNumber() }))
     .query(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new Error("Database connection failed");
@@ -477,7 +474,7 @@ export const tasksRouter = router({
   // تحديث صلاحيات عضو
   updateMemberRole: protectedProcedure
     .input(z.object({
-      memberId: z.number(),
+      memberId: zLocalizedNumber(),
       role: z.enum(["admin", "member", "viewer"]),
     }))
     .mutation(async ({ ctx, input }) => {
@@ -493,7 +490,7 @@ export const tasksRouter = router({
   
   // حذف عضو
   removeMember: protectedProcedure
-    .input(z.object({ memberId: z.number() }))
+    .input(z.object({ memberId: zLocalizedNumber() }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new Error("Database connection failed");
@@ -511,13 +508,13 @@ export const tasksRouter = router({
   // إسناد مهمة لعضو
   assignTask: protectedProcedure
     .input(z.object({
-      taskId: z.number(),
-      eventId: z.number(),
-      memberId: z.number().optional(),
-      assignedToUserId: z.number(),
+      taskId: zLocalizedNumber(),
+      eventId: zLocalizedNumber(),
+      memberId: zLocalizedNumber().optional(),
+      assignedToUserId: zLocalizedNumber(),
       isPartial: z.boolean().optional(),
       partialDescription: z.string().optional(),
-      partialPercentage: z.number().optional(),
+      partialPercentage: zLocalizedNumber().optional(),
       notes: z.string().optional(),
     }))
     .mutation(async ({ ctx, input }) => {
@@ -542,7 +539,7 @@ export const tasksRouter = router({
   
   // إلغاء إسناد مهمة
   unassignTask: protectedProcedure
-    .input(z.object({ assignmentId: z.number() }))
+    .input(z.object({ assignmentId: zLocalizedNumber() }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new Error("Database connection failed");
@@ -555,7 +552,7 @@ export const tasksRouter = router({
   
   // الحصول على إسنادات مهمة
   getTaskAssignments: protectedProcedure
-    .input(z.object({ taskId: z.number() }))
+    .input(z.object({ taskId: zLocalizedNumber() }))
     .query(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new Error("Database connection failed");
@@ -578,11 +575,11 @@ export const tasksRouter = router({
   // إضافة مرفق
   addTaskAttachment: protectedProcedure
     .input(z.object({
-      taskId: z.number(),
+      taskId: zLocalizedNumber(),
       fileName: z.string(),
       fileUrl: z.string(),
       fileType: z.string().optional(),
-      fileSize: z.number().optional(),
+      fileSize: zLocalizedNumber().optional(),
     }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
@@ -602,7 +599,7 @@ export const tasksRouter = router({
   
   // حذف مرفق
   removeTaskAttachment: protectedProcedure
-    .input(z.object({ attachmentId: z.number() }))
+    .input(z.object({ attachmentId: zLocalizedNumber() }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new Error("Database connection failed");
@@ -615,7 +612,7 @@ export const tasksRouter = router({
   
   // الحصول على مرفقات مهمة
   getTaskAttachments: protectedProcedure
-    .input(z.object({ taskId: z.number() }))
+    .input(z.object({ taskId: zLocalizedNumber() }))
     .query(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new Error("Database connection failed");
@@ -633,8 +630,8 @@ export const tasksRouter = router({
   
   reorderTasks: protectedProcedure
     .input(z.object({
-      eventId: z.number(),
-      taskIds: z.array(z.number()),
+      eventId: zLocalizedNumber(),
+      taskIds: z.array(zLocalizedNumber()),
     }))
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
@@ -655,7 +652,7 @@ export const tasksRouter = router({
   
   // الحصول على مهمة بالمعرف مع المناسبة
   getTaskById: protectedProcedure
-    .input(z.object({ taskId: z.number() }))
+    .input(z.object({ taskId: zLocalizedNumber() }))
     .query(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new Error("Database connection failed");
@@ -685,7 +682,7 @@ export const tasksRouter = router({
   
   // الحصول على تفاصيل مهمة كاملة
   getTaskDetails: protectedProcedure
-    .input(z.object({ taskId: z.number() }))
+    .input(z.object({ taskId: zLocalizedNumber() }))
     .query(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new Error("Database connection failed");

@@ -1,7 +1,9 @@
+import { adminProcedure } from "./_core/procedures";
 import { z } from "zod";
 import { protectedProcedure, router } from "./_core/trpc";
 import { TRPCError } from "@trpc/server";
 import * as dbReports from "./db-reports";
+import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
 
 // Admin-only procedure
 const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
@@ -44,7 +46,7 @@ export const reportsRouter = router({
    * Get monthly revenue chart data
    */
   getMonthlyRevenue: adminProcedure
-    .input(z.object({ year: z.number() }))
+    .input(z.object({ year: zLocalizedNumber() }))
     .query(async ({ input }) => {
       return await dbReports.getMonthlyRevenue(input.year);
     }),
@@ -71,7 +73,7 @@ export const reportsRouter = router({
       z.object({
         startDate: z.date(),
         endDate: z.date(),
-        limit: z.number().optional(),
+        limit: zLocalizedNumber().optional(),
       })
     )
     .query(async ({ input }) => {
@@ -90,7 +92,7 @@ export const reportsRouter = router({
       z.object({
         startDate: z.date(),
         endDate: z.date(),
-        limit: z.number().optional(),
+        limit: zLocalizedNumber().optional(),
       })
     )
     .query(async ({ input }) => {
