@@ -74,6 +74,7 @@ export function RouteGuard({ children, portal, requireAuth = true }: RouteGuardP
         ? "/vendor/login"
         : portalConfig.loginRoute;
 
+  // اجمع كل مسارات تسجيل الدخول المعروفة (مثل /admin/login أو /vendor/auth/login)
   const loginAliasPatterns =
     portalConfig.publicPatterns?.filter(pattern => /\/login(?:$|[/?])/.test(pattern)) ?? [];
 
