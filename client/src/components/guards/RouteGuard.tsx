@@ -75,7 +75,7 @@ export function RouteGuard({ children, portal, requireAuth = true }: RouteGuardP
         : portalConfig.loginRoute;
 
   const loginAliasPatterns =
-    portalConfig.publicPatterns?.filter(pattern => pattern.includes("login")) ?? [];
+    portalConfig.publicPatterns?.filter(pattern => /\/login(?:$|[/?])/.test(pattern)) ?? [];
 
   const loginAliases = Array.from(new Set([
     loginBase,

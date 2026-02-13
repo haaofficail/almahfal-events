@@ -423,7 +423,7 @@ export const vendorRouter = router({
       }
 
       // الحصول على خدمات المنشأة مع الصور (فلترة حسب المالك أو المنظمة)
-      // السماح للمورد برؤية الخدمات التي أنشأها أو التابعة لمنظمته/منشآته (OR مقصود لإظهار بياناته الكاملة)
+      // سياسة الرؤية: المورد يرى خدماته الشخصية OR أي خدمة تابعة لمنظمته الحالية OR مرتبطة بمنشآته (رؤية على مستوى المنظمة حسب المتطلبات)
       const serviceFilters = isAdmin ? [] : [eq(services.userId, userId)];
       if (!isAdmin && orgId) {
         serviceFilters.push(eq(services.orgId, orgId));
