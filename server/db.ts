@@ -219,11 +219,13 @@ class InsertBuilder {
     const inserted: any[] = [];
     for (const row of rows) {
       const record = normalizeRow(this.table, row);
+      let autoAssigned = false;
       if (record.id === undefined) {
         store.autoId += 1;
         record.id = store.autoId;
+        autoAssigned = true;
       }
-      if (record.insertId === undefined) {
+      if (autoAssigned && record.insertId === undefined) {
         record.insertId = record.id;
       }
       store.rows.push(record);
@@ -256,14 +258,14 @@ class UpdateBuilder {
   }
   async execute() {
     const store = ensureTableStore(this.table);
+    let affected = 0;
     store.rows = store.rows.map((row) => {
-      if (matchCondition(row, this.condition)) {
-        const normalized = normalizeRow(this.table, this.setData || {});
-        return { ...row, ...normalized };
-      }
-      return row;
+      if (!matchCondition(row, this.condition)) return row;
+      affected += 1;
+      const normalized = normalizeRow(this.table, this.setData || {});
+      return { ...row, ...normalized };
     });
-    return { affectedRows: store.rows.length };
+    return { affectedRows: affected };
   }
   then(resolve: any, reject: any) {
     return this.execute().then(resolve, reject);
@@ -279,8 +281,9 @@ class DeleteBuilder {
   }
   async execute() {
     const store = ensureTableStore(this.table);
+    const before = store.rows.length;
     store.rows = store.rows.filter((row) => !matchCondition(row, this.condition));
-    return { affectedRows: store.rows.length };
+    return { affectedRows: before - store.rows.length };
   }
   then(resolve: any, reject: any) {
     return this.execute().then(resolve, reject);
@@ -302,6 +305,7 @@ class MemoryDb {
     return new DeleteBuilder(table);
   }
   async execute() {
+    // Minimal fallback for raw execute calls in tests that only assert a result shape
     return [[{ cnt: 0, count: 0 }]];
   }
 }
