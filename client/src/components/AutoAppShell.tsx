@@ -34,10 +34,12 @@ export function getShellType(path: string): ShellType {
   if (path === "/404") return "none";
   if (path.startsWith("/login") || path.startsWith("/register")) return "none";
   if (path.startsWith("/invoice/")) return "none";
-  // صفحات المصادقة للأنظمة الثلاثة (بدون header/footer)
+  // صفحات المصادقة للأنظمة الأربعة (بدون header/footer)
   if (path.startsWith("/mahfal/auth/")) return "none";
   if (path.startsWith("/nasaq/auth/")) return "none";
   if (path.startsWith("/souq/auth/")) return "none";
+  if (path.startsWith("/vendor/auth/")) return "none";
+  if (path === "/vendor/login" || path === "/vendor/forgot-password" || path === "/vendor/reset-password" || path === "/vendor/join") return "none";
 
   // صفحات نسق بدون sidebar (wizard فقط)
   if (path === "/nasaq/services/new" || path === "/vendor/add/service") return "none";

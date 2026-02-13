@@ -99,6 +99,16 @@ export function PageStatusBanner({ enableAutoScan = true, customIssues = [] }: P
     };
   }, [location, enableAutoScan]);
 
+  // فحص وجود React event handler على عنصر DOM
+  const hasReactHandler = (el: Element, eventName: string): boolean => {
+    const propsKey = Object.keys(el).find(k => k.startsWith('__reactProps'));
+    if (propsKey) {
+      const props = (el as any)[propsKey];
+      if (props && typeof props[eventName] === 'function') return true;
+    }
+    return false;
+  };
+
   const scanPage = () => {
     setIsScanning(true);
     const issues: PageIssue[] = [];
@@ -108,7 +118,7 @@ export function PageStatusBanner({ enableAutoScan = true, customIssues = [] }: P
       const buttons = document.querySelectorAll('button:not([type="submit"]):not([type="button"])');
       let unboundButtons = 0;
       buttons.forEach((btn) => {
-        const hasOnClick = btn.getAttribute('onclick') || btn.hasAttribute('data-has-handler');
+        const hasOnClick = btn.getAttribute('onclick') || btn.hasAttribute('data-has-handler') || hasReactHandler(btn, 'onClick');
         const isDisabled = btn.hasAttribute('disabled');
         const hasFormAction = btn.closest('form');
         
@@ -132,7 +142,7 @@ export function PageStatusBanner({ enableAutoScan = true, customIssues = [] }: P
       const forms = document.querySelectorAll('form');
       let unboundForms = 0;
       forms.forEach((form) => {
-        const hasOnSubmit = form.getAttribute('onsubmit') || form.hasAttribute('data-has-handler');
+        const hasOnSubmit = form.getAttribute('onsubmit') || form.hasAttribute('data-has-handler') || hasReactHandler(form, 'onSubmit');
         if (!hasOnSubmit) {
           unboundForms++;
         }
