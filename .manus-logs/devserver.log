@@ -42,3 +42,11 @@
 [2026-02-13T09:46:54.333Z] role: 'admin',
 [2026-02-13T09:46:54.334Z] phone: null
 [2026-02-13T09:46:54.334Z] }
+[2026-02-13T09:58:42.625Z] 4:58:42 AM [tsx] change in ./vite.config.ts Restarting...
+[2026-02-13T09:58:44.894Z] c[OAuth] Initialized with baseURL: https://api.manus.im
+[2026-02-13T09:58:46.322Z] Server running on http://localhost:3000/
+[2026-02-13T09:58:46.324Z] [Cron] بدء نظام التذكيرات المجدولة (كل ساعة)
+[2026-02-13T09:58:46.324Z] [Cron] بدء تشغيل التذكيرات - 2026-02-13T09:58:46.322Z
+[2026-02-13T09:58:46.329Z] [Subscription Notifications] بدء تشغيل الـ cron job...
+[2026-02-13T09:58:46.330Z] [Subscription Notifications] بدء التحقق من الاشتراكات...
+[2026-02-13T09:58:46.330Z] [iCal Sync] تم تفعيل المزامنة التلقائية (كل ساعة)
