@@ -118,7 +118,7 @@ export function RouteGuard({ children, portal, requireAuth = true }: RouteGuardP
 
   // === التحقق من الدور ===
   const allowedRoles = PORTAL_ROLES[portal];
-  const userRole = user?.role || "user";
+  const userRole = (user?.role || "user").toLowerCase();
 
   if (allowedRoles.length > 0 && !allowedRoles.includes(userRole)) {
     console.log('[RouteGuard] UNAUTHORIZED', JSON.stringify({
