@@ -107,8 +107,22 @@ export function PageStatusBanner({ enableAutoScan = true, customIssues = [] }: P
       // 1. فحص الأزرار غير المربوطة
       const buttons = document.querySelectorAll('button:not([type="submit"]):not([type="button"])');
       let unboundButtons = 0;
+      const hasReactHandler = (el: Element, eventName: string) => {
+        // React يستخدم synthetic events ولا يضع onclick/onsubmit كخصائص HTML
+        // نتحقق من وجود React fiber أو React props على العنصر
+        const keys = Object.keys(el);
+        const hasReactProps = keys.some(k => k.startsWith('__reactProps') || k.startsWith('__reactFiber'));
+        if (hasReactProps) {
+          const propsKey = keys.find(k => k.startsWith('__reactProps'));
+          if (propsKey) {
+            const props = (el as any)[propsKey];
+            if (props && typeof props[eventName] === 'function') return true;
+          }
+        }
+        return false;
+      };
       buttons.forEach((btn) => {
-        const hasOnClick = btn.getAttribute('onclick') || btn.hasAttribute('data-has-handler');
+        const hasOnClick = btn.getAttribute('onclick') || btn.hasAttribute('data-has-handler') || hasReactHandler(btn, 'onClick');
         const isDisabled = btn.hasAttribute('disabled');
         const hasFormAction = btn.closest('form');
         
@@ -132,7 +146,7 @@ export function PageStatusBanner({ enableAutoScan = true, customIssues = [] }: P
       const forms = document.querySelectorAll('form');
       let unboundForms = 0;
       forms.forEach((form) => {
-        const hasOnSubmit = form.getAttribute('onsubmit') || form.hasAttribute('data-has-handler');
+        const hasOnSubmit = form.getAttribute('onsubmit') || form.hasAttribute('data-has-handler') || hasReactHandler(form, 'onSubmit');
         if (!hasOnSubmit) {
           unboundForms++;
         }
