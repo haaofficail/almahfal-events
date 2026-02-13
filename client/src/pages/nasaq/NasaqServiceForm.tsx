@@ -14,7 +14,7 @@ import { Switch } from "@/components/ui/switch";
 import { Separator } from "@/components/ui/separator";
 
 export default function NasaqServiceForm() {
-  const params = useParams();
+  const params = useParams() as { id: string };
   const [, setLocation] = useLocation();
   const { toast } = useToast();
   const isEdit = !!params.id;

@@ -46,7 +46,7 @@ type CartItem = {
 };
 
 export default function FlowerShopPage() {
-  const { id } = useParams();
+  const { id } = useParams() as { id: string };
   const [, navigate] = useLocation();
   const { user } = useAuth();
   const facilityId = parseInt(id || "0");

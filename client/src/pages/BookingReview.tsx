@@ -56,7 +56,7 @@ interface BookingReviewData {
 }
 
 export default function BookingReview() {
-  const { id } = useParams();
+  const { id } = useParams() as { id: string };
   const [, navigate] = useLocation();
   const { user, loading: authLoading } = useAuth();
   const [isSubmitting, setIsSubmitting] = useState(false);
