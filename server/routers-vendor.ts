@@ -423,13 +423,13 @@ export const vendorRouter = router({
       }
 
       // الحصول على خدمات المنشأة مع الصور (فلترة حسب المالك أو المنظمة)
-      const serviceFilters = isAdmin ? [] : [eq(services.userId, userId)];
-      if (!isAdmin && orgId) {
-        serviceFilters.push(eq(services.orgId, orgId));
-      }
-      if (!isAdmin && facilityIds.length) {
-        serviceFilters.push(inArray(services.facilityId, facilityIds));
-      }
+      const serviceFilters = isAdmin
+        ? []
+        : [
+            eq(services.userId, userId),
+            ...(orgId ? [eq(services.orgId, orgId)] : []),
+            ...(facilityIds.length ? [inArray(services.facilityId, facilityIds)] : []),
+          ];
 
       const serviceCondition = isAdmin
         ? undefined
