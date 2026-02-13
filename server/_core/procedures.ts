@@ -51,6 +51,8 @@ export const providerProcedure = protectedProcedure.use(({ ctx, next }) => {
 /**
  * Vendor with org context procedure
  * Requires user.role === "provider" OR "admin"
+ * For providers, also requires orgId to be present in context
+ * to ensure tenant-scoped data access
  */
 export const vendorOrgProcedure = protectedProcedure.use(({ ctx, next }) => {
   if (ctx.user.role !== "provider" && ctx.user.role !== "admin") {

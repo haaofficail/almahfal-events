@@ -244,6 +244,24 @@ export function detectPortal(path: string): PortalId {
   return 'mahfal';
 }
 
+/**
+ * Resolve portal strictly from pathname only.
+ * Alias for detectPortal - emphasizes pathname-only resolution.
+ * Must never use session role, cookie, or any auth state.
+ */
+export const resolvePortal = detectPortal;
+
+/**
+ * Allowed roles per portal.
+ * Used by RouteGuard to determine if a user can access a portal.
+ */
+export const PORTAL_ALLOWED_ROLES: Record<PortalId, string[]> = {
+  admin: ['admin'],
+  nasaq: ['provider', 'moderator'],
+  souq: ['user', 'provider'],
+  mahfal: ['user', 'provider'],
+};
+
 /** مطابقة المسار مع نمط */
 function matchPattern(path: string, pattern: string): boolean {
   const regex = pattern

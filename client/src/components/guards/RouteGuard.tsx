@@ -15,6 +15,8 @@
  * 3. صفحات Private → تحتاج تسجيل دخول مع ?next=
  * 4. كل بوابة تحول لصفحة login الخاصة بها فقط
  * 5. logging إلزامي قبل أي redirect
+ * 6. Portal resolved from pathname ONLY - never from session role
+ * 7. Wrong role → redirect to THIS portal's login (not user's home portal)
  * ═══════════════════════════════════════════════════════════════════════════════
  */
 
@@ -22,7 +24,7 @@ import { ReactNode } from "react";
 import { Redirect, useLocation } from "wouter";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { Loader2, ShieldAlert, AlertTriangle } from "lucide-react";
-import { detectPortal, getPortalConfig, isPublicRoute } from "../../../../shared/portal-config";
+import { resolvePortal, getPortalConfig, isPublicRoute } from "../../../../shared/portal-config";
 import type { PortalId } from "../../../../shared/portal-config";
 
 // أنواع البوابات المدعومة في Guard
@@ -37,19 +39,14 @@ const GUARD_TO_PORTAL: Record<GuardPortal, PortalId> = {
 };
 
 // الأدوار المسموح بها لكل بوابة
+// NOTE: Each portal has STRICT role isolation.
+// Admin role ONLY allowed in admin portal.
+// This prevents cross-portal session contamination.
 const PORTAL_ROLES: Record<GuardPortal, string[]> = {
   admin: ["admin"],
-  vendor: ["provider", "admin", "moderator"],
-  client: ["user", "provider", "admin"],
+  vendor: ["provider", "moderator"],
+  client: ["user", "provider"],
   public: [],
-};
-
-// الصفحات الرئيسية لكل دور (عند وصول غير مصرح)
-const ROLE_HOME_PAGES: Record<string, string> = {
-  admin: "/admin/dashboard",
-  provider: "/nasaq/dashboard",
-  moderator: "/nasaq/dashboard",
-  user: "/mahfal/dashboard",
 };
 
 interface RouteGuardProps {
@@ -60,6 +57,7 @@ interface RouteGuardProps {
 
 /**
  * مكون حماية المسارات - يستخدم portal-config المركزي
+ * Portal is resolved from pathname ONLY, never from session role.
  */
 export function RouteGuard({ children, portal, requireAuth = true }: RouteGuardProps) {
   const { user, loading } = useAuth();
@@ -122,14 +120,10 @@ export function RouteGuard({ children, portal, requireAuth = true }: RouteGuardP
   const userRole = (user?.role || "user").toLowerCase();
 
   if (allowedRoles.length > 0 && !allowedRoles.includes(userRole)) {
-    // توجيه المستخدم لصفحته الرئيسية بدل صفحة تسجيل دخول البوابة الخطأ
-    const roleHomePage = ROLE_HOME_PAGES[userRole] || "/";
-
-    // منع الحلقة إذا كنا بالفعل في الصفحة الرئيسية للمستخدم
-    if (location === roleHomePage) {
-      console.warn('[RouteGuard] LOOP PREVENTED: Already on role home page');
-      return <UnauthorizedAccess userRole={userRole} attemptedPortal={portal} />;
-    }
+    // القاعدة 7: Wrong role → redirect to THIS portal's login page
+    // This prevents cross-portal session contamination:
+    // e.g., vendor session must NOT redirect to /vendor when visiting /admin
+    const loginUrl = `${portalConfig.loginRoute}?next=${encodeURIComponent(location)}`;
 
     // منع الحلقة إذا كنا بالفعل في صفحة تسجيل الدخول
     if (
@@ -142,17 +136,17 @@ export function RouteGuard({ children, portal, requireAuth = true }: RouteGuardP
       return <UnauthorizedAccess userRole={userRole} attemptedPortal={portal} />;
     }
 
-    console.log('[RouteGuard] UNAUTHORIZED', JSON.stringify({
+    console.log('[RouteGuard] PORTAL_ROLE_MISMATCH', JSON.stringify({
       portal: portalConfig.nameAr,
       portalId,
       currentPath: location,
       userRole,
       allowedRoles,
-      redirectTarget: roleHomePage,
-      redirectReason: 'User role not allowed in this portal, redirecting to role home page',
+      redirectTarget: loginUrl,
+      redirectReason: 'User role not allowed in this portal, redirecting to portal login',
       timestamp: new Date().toISOString(),
     }));
-    return <Redirect to={roleHomePage} />;
+    return <UnauthorizedAccess userRole={userRole} attemptedPortal={portal} />;
   }
 
   return <>{children}</>;
@@ -160,11 +154,9 @@ export function RouteGuard({ children, portal, requireAuth = true }: RouteGuardP
 
 /**
  * صفحة الوصول غير المصرح به - 403 Forbidden
- * تعرض للمستخدم سبب الحظر مع خيارات: تبديل الحساب أو تسجيل الدخول كمسؤول
+ * تعرض للمستخدم سبب الحظر مع خيارات: تسجيل الدخول بحساب آخر في هذه البوابة
  */
 function UnauthorizedAccess({ userRole, attemptedPortal }: { userRole: string; attemptedPortal: GuardPortal }) {
-  const homePage = ROLE_HOME_PAGES[userRole] || "/";
-  
   const portalNames: Record<GuardPortal, string> = {
     admin: "لوحة الإدارة",
     vendor: "لوحة المورد (نسق)",
@@ -206,9 +198,6 @@ function UnauthorizedAccess({ userRole, attemptedPortal }: { userRole: string; a
         <div className="space-y-3">
           <a href={portalConfig.loginRoute} className="block w-full py-3 px-6 bg-gradient-to-l from-violet-600 to-indigo-600 text-white rounded-xl font-medium hover:shadow-lg transition-all">
             تسجيل الدخول بحساب آخر
-          </a>
-          <a href={homePage} className="block w-full py-3 px-6 bg-slate-100 text-slate-700 rounded-xl font-medium hover:bg-slate-200 transition-all">
-            الذهاب لصفحتي الرئيسية
           </a>
           <a href="/portal" className="block w-full py-3 px-6 border border-slate-200 text-slate-600 rounded-xl font-medium hover:bg-slate-50 transition-all">
             اختيار بوابة أخرى

@@ -1,8 +1,9 @@
 /**
  * ═══════════════════════════════════════════════════════════════════════════════
- * Lint Theme Script - Admin Mint Theme Enforcer
+ * Lint Theme Script - Theme Boundary Enforcer
  *
  * يمنع أي ألوان ثابتة (hex/rgb/oklch) في admin components
+ * يمنع استيراد tokens عبر البوابات (cross-portal token imports)
  * Usage: pnpm lint:theme
  * ═══════════════════════════════════════════════════════════════════════════════
  */
@@ -23,7 +24,17 @@ interface ColorViolation {
   severity: "error" | "warning";
 }
 
+interface CrossPortalViolation {
+  file: string;
+  line: number;
+  portal: string;
+  importedPortal: string;
+  importPath: string;
+  severity: "error";
+}
+
 const violations: ColorViolation[] = [];
+const crossPortalViolations: CrossPortalViolation[] = [];
 
 /**
  * قائمة الملفات المستثناة (theme files فقط)
@@ -39,7 +50,42 @@ const ALLOWED_FILES = [
 ];
 
 /**
- * فحص ملف واحد
+ * خريطة البوابات لملفات tokens المسموحة
+ * Vendor pages → nasaq tokens only
+ * Admin pages → admin tokens only
+ * Client/Mahfal pages → mahfal tokens only
+ */
+const PORTAL_TOKEN_MAP: Record<string, string[]> = {
+  "pages/admin/": ["admin", "neutral"],
+  "components/admin/": ["admin", "neutral"],
+  "layouts/Admin": ["admin", "neutral"],
+  "pages/vendor/": ["nasaq", "neutral"],
+  "pages/nasaq/": ["nasaq", "neutral"],
+  "components/vendor/": ["nasaq", "neutral"],
+  "layouts/Vendor": ["nasaq", "neutral"],
+  "layouts/Nasaq": ["nasaq", "neutral"],
+  "pages/mahfal/": ["mahfal", "neutral"],
+  "pages/client/": ["mahfal", "neutral"],
+  "components/mahfal/": ["mahfal", "neutral"],
+  "layouts/Mahfal": ["mahfal", "neutral"],
+  "layouts/Client": ["mahfal", "neutral"],
+  "pages/souq/": ["souq", "neutral"],
+  "pages/marketplace/": ["souq", "neutral"],
+  "components/souq/": ["souq", "neutral"],
+  "layouts/Souq": ["souq", "neutral"],
+  "layouts/Marketplace": ["souq", "neutral"],
+};
+
+const PORTAL_THEME_IMPORTS = ["nasaq", "souq", "mahfal", "admin"];
+
+// Pre-compiled regex patterns for cross-portal theme imports
+const THEME_IMPORT_PATTERNS: Record<string, RegExp> = {};
+for (const theme of PORTAL_THEME_IMPORTS) {
+  THEME_IMPORT_PATTERNS[theme] = new RegExp(`themes/portals/${theme}|themes/${theme}|design-system/${theme}`, 'i');
+}
+
+/**
+ * فحص ملف واحد للألوان الثابتة
  */
 function lintFile(filePath: string) {
   const relativePath = path.relative(CLIENT_SRC, filePath);
@@ -57,6 +103,9 @@ function lintFile(filePath: string) {
                       relativePath.includes("components/admin/") ||
                       relativePath.includes("layouts/Admin");
   const severity: "error" | "warning" = isAdminFile ? "error" : "warning";
+
+  // فحص cross-portal token imports
+  lintCrossPortalImports(relativePath, lines);
 
   lines.forEach((line, index) => {
     // تجاهل CSS Variables
@@ -117,6 +166,51 @@ function lintFile(filePath: string) {
 }
 
 /**
+ * فحص استيرادات cross-portal tokens
+ */
+function lintCrossPortalImports(relativePath: string, lines: string[]) {
+  // تحديد البوابة من المسار
+  let filePortal: string | null = null;
+  let allowedThemes: string[] | null = null;
+  
+  for (const [pathPattern, allowed] of Object.entries(PORTAL_TOKEN_MAP)) {
+    if (relativePath.includes(pathPattern)) {
+      filePortal = pathPattern;
+      allowedThemes = allowed;
+      break;
+    }
+  }
+  
+  // إذا لم يكن ملف بوابة محددة، لا نفحص
+  if (!filePortal || !allowedThemes) return;
+  
+  // الملفات المشتركة (themes/, design-system/) مستثناة
+  if (relativePath.includes("themes/") || relativePath.includes("design-system/")) return;
+  
+  lines.forEach((line, index) => {
+    // فحص import statements فقط
+    if (!line.includes("import") || !line.includes("from")) return;
+    
+    for (const theme of PORTAL_THEME_IMPORTS) {
+      if (!allowedThemes!.includes(theme)) {
+        // تحقق من استيراد theme خاص ببوابة أخرى
+        const themeImportPattern = THEME_IMPORT_PATTERNS[theme];
+        if (themeImportPattern.test(line)) {
+          crossPortalViolations.push({
+            file: relativePath,
+            line: index + 1,
+            portal: filePortal!,
+            importedPortal: theme,
+            importPath: line.trim(),
+            severity: "error",
+          });
+        }
+      }
+    }
+  });
+}
+
+/**
  * فحص مجلد بشكل recursive
  */
 function lintDirectory(dir: string) {
@@ -142,14 +236,24 @@ function lintDirectory(dir: string) {
 
 // تشغيل الفحص
 console.log("═══════════════════════════════════════════════════════════════");
-console.log("🎨 Admin Mint Theme Enforcer");
+console.log("🎨 Theme Boundary Enforcer");
 console.log("═══════════════════════════════════════════════════════════════\n");
-console.log("Scanning for hardcoded colors...\n");
+console.log("Scanning for hardcoded colors and cross-portal token imports...\n");
 
 lintDirectory(CLIENT_SRC);
 
-if (violations.length === 0) {
-  console.log("✅ No hardcoded colors found. All good!");
+// عرض نتائج cross-portal violations
+if (crossPortalViolations.length > 0) {
+  console.log("🚫 CROSS-PORTAL TOKEN VIOLATIONS:\n");
+  for (const v of crossPortalViolations) {
+    console.log(`  ❌ ${v.file}:${v.line}`);
+    console.log(`     Portal: ${v.portal} importing ${v.importedPortal} tokens`);
+    console.log(`     ${v.importPath}\n`);
+  }
+}
+
+if (violations.length === 0 && crossPortalViolations.length === 0) {
+  console.log("✅ No hardcoded colors or cross-portal violations found. All good!");
   process.exit(0);
 } else {
   // فصل Errors و Warnings
@@ -158,7 +262,11 @@ if (violations.length === 0) {
   
   console.log(`Found ${violations.length} hardcoded color(s):`);
   console.log(`  🔴 ${errors.length} ERRORS (Admin files - MUST FIX)`);
-  console.log(`  ⚠️  ${warnings.length} WARNINGS (Other files)\n`);
+  console.log(`  ⚠️  ${warnings.length} WARNINGS (Other files)`);
+  if (crossPortalViolations.length > 0) {
+    console.log(`  🚫 ${crossPortalViolations.length} CROSS-PORTAL VIOLATIONS`);
+  }
+  console.log("");
 
   // عرض Errors أولاً
   if (errors.length > 0) {
@@ -200,12 +308,14 @@ if (violations.length === 0) {
 
   console.log("💡 Suggestion:");
   console.log("   - Admin files: Use var(--admin-primary), var(--admin-hover), etc.");
+  console.log("   - Vendor files: Use Nasaq tokens only");
+  console.log("   - Client files: Use Mahfal tokens only");
   console.log("   - Other files: Use CSS Variables from /themes");
   console.log("═══════════════════════════════════════════════════════════════\n");
 
-  // فشل البناء إذا وجدت Errors في ملفات الأدمن
-  if (errors.length > 0) {
-    console.error("❌ Build FAILED: Hardcoded colors found in Admin files.");
+  // فشل البناء إذا وجدت Errors في ملفات الأدمن أو cross-portal violations
+  if (errors.length > 0 || crossPortalViolations.length > 0) {
+    console.error("❌ Build FAILED: Theme boundary violations found.");
     console.error("   Fix all ERRORS before continuing.\n");
     process.exit(1);
   } else {

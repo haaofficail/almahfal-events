@@ -10,6 +10,7 @@
     "check": "tsc --noEmit",
     "format": "prettier --write .",
     "test": "vitest run",
+    "verify": "npm run check && npm run lint:theme && npm run test",
     "db:push": "drizzle-kit generate && drizzle-kit migrate",
     "audit:diagnostics": "tsx scripts/audit-diagnostics.ts",
     "lint:theme": "tsx scripts/lint-theme.ts",
