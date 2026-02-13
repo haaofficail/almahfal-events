@@ -329,3 +329,78 @@
 [2026-02-13T12:32:56.720Z] role: 'admin',
 [2026-02-13T12:32:56.721Z] phone: null
 [2026-02-13T12:32:56.721Z] }
+[2026-02-13T12:34:13.410Z] [Auth] Authenticated user: {
+[2026-02-13T12:34:13.411Z] id: 1,
+[2026-02-13T12:34:13.411Z] name: 'هاء',
+[2026-02-13T12:34:13.412Z] email: 'haa.officail@gmail.com',
+[2026-02-13T12:34:13.414Z] role: 'admin',
+[2026-02-13T12:34:13.414Z] phone: null
+[2026-02-13T12:34:13.414Z] }
+[2026-02-13T12:34:13.423Z] [Auth] Authenticated user: {
+[2026-02-13T12:34:13.423Z] id: 1,
+[2026-02-13T12:34:13.424Z] name: 'هاء',
+[2026-02-13T12:34:13.424Z] email: 'haa.officail@gmail.com',
+[2026-02-13T12:34:13.425Z] role: 'admin',
+[2026-02-13T12:34:13.425Z] phone: null
+[2026-02-13T12:34:13.425Z] }
+[2026-02-13T12:35:36.619Z] [Auth] Authenticated user: {
+[2026-02-13T12:35:36.620Z] id: 1,
+[2026-02-13T12:35:36.621Z] name: 'هاء',
+[2026-02-13T12:35:36.621Z] email: 'haa.officail@gmail.com',
+[2026-02-13T12:35:36.621Z] role: 'admin',
+[2026-02-13T12:35:36.622Z] phone: null
+[2026-02-13T12:35:36.622Z] }
+[2026-02-13T12:35:36.625Z] [Auth] Authenticated user: {
+[2026-02-13T12:35:36.626Z] id: 1,
+[2026-02-13T12:35:36.626Z] name: 'هاء',
+[2026-02-13T12:35:36.627Z] email: 'haa.officail@gmail.com',
+[2026-02-13T12:35:36.627Z] role: 'admin',
+[2026-02-13T12:35:36.627Z] phone: null
+[2026-02-13T12:35:36.627Z] }
+[2026-02-13T12:35:40.568Z] [Auth] Authenticated user: {
+[2026-02-13T12:35:40.569Z] id: 1,
+[2026-02-13T12:35:40.570Z] name: 'هاء',
+[2026-02-13T12:35:40.570Z] email: 'haa.officail@gmail.com',
+[2026-02-13T12:35:40.571Z] role: 'admin',
+[2026-02-13T12:35:40.571Z] phone: null
+[2026-02-13T12:35:40.571Z] }
+[2026-02-13T12:35:40.580Z] [Auth] Authenticated user: {
+[2026-02-13T12:35:40.581Z] id: 1,
+[2026-02-13T12:35:40.582Z] name: 'هاء',
+[2026-02-13T12:35:40.582Z] email: 'haa.officail@gmail.com',
+[2026-02-13T12:35:40.582Z] role: 'admin',
+[2026-02-13T12:35:40.583Z] phone: null
+[2026-02-13T12:35:40.583Z] }
+[2026-02-13T12:38:49.822Z] [Auth] Authenticated user: {
+[2026-02-13T12:38:49.824Z] id: 1,
+[2026-02-13T12:38:49.824Z] name: 'هاء',
+[2026-02-13T12:38:49.825Z] email: 'haa.officail@gmail.com',
+[2026-02-13T12:38:49.825Z] role: 'admin',
+[2026-02-13T12:38:49.826Z] phone: null
+[2026-02-13T12:38:49.826Z] }
+[2026-02-13T12:38:49.826Z] [Auth] Authenticated user: {
+[2026-02-13T12:38:49.827Z] id: 1,
+[2026-02-13T12:38:49.827Z] name: 'هاء',
+[2026-02-13T12:38:49.828Z] email: 'haa.officail@gmail.com',
+[2026-02-13T12:38:49.828Z] role: 'admin',
+[2026-02-13T12:38:49.828Z] phone: null
+[2026-02-13T12:38:49.829Z] }
+[2026-02-13T12:39:47.094Z] Dev server process group stopped
+[2026-02-13T12:39:47.643Z] ELIFECYCLE  Command failed.
+[2026-02-13T12:39:47.892Z] Dev server exited with code -15
+[2026-02-13T12:39:50.144Z] Starting dev server with command: pnpm run dev
+[2026-02-13T12:39:51.134Z] 
+[2026-02-13T12:39:51.135Z] > almahfal-events@1.0.0 dev /home/ubuntu/almahfal-events
+[2026-02-13T12:39:51.136Z] > NODE_ENV=development tsx watch server/_core/index.ts
+[2026-02-13T12:39:51.136Z] 
+[2026-02-13T12:39:54.394Z] [OAuth] Initialized with baseURL: https://api.manus.im
+[2026-02-13T12:39:56.056Z] 7:39:56 AM [vite] (client) Re-optimizing dependencies because lockfile has changed
+[2026-02-13T12:39:56.086Z] Server running on http://localhost:3000/
+[2026-02-13T12:39:56.088Z] [Cron] بدء نظام التذكيرات المجدولة (كل ساعة)
+[2026-02-13T12:39:56.088Z] [Cron] بدء تشغيل التذكيرات - 2026-02-13T12:39:56.086Z
+[2026-02-13T12:39:56.094Z] [Subscription Notifications] بدء تشغيل الـ cron job...
+[2026-02-13T12:39:56.094Z] [Subscription Notifications] بدء التحقق من الاشتراكات...
+[2026-02-13T12:39:56.095Z] [iCal Sync] تم تفعيل المزامنة التلقائية (كل ساعة)
+[2026-02-13T12:39:57.567Z] [Subscription Notifications] تم إرسال 0 إشعار
+[2026-02-13T12:39:57.843Z] [Cron] تم معالجة 1 حجز، إرسال 0 تذكير
+[2026-02-13T12:40:56.388Z] [iCal Sync] لا توجد تقويمات للمزامنة

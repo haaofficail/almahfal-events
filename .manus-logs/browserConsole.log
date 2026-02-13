@@ -204,3 +204,49 @@
 [2026-02-13T12:32:57.039Z] {"timestamp":1770985976292,"level":"LOG","args":["🎨 Primary Color: #A855F7"],"stack":null}
 [2026-02-13T12:32:57.039Z] {"timestamp":1770985976293,"level":"LOG","args":["📄 Page Title: محفل"],"stack":null}
 [2026-02-13T12:32:57.039Z] {"timestamp":1770985976296,"level":"LOG","args":["✅ Theme applied: mahfal"],"stack":null}
+[2026-02-13T12:34:14.316Z] {"timestamp":1770986052309,"level":"DEBUG","args":["[Manus] Debug collector initialized (no rrweb, UI events only)"],"stack":null}
+[2026-02-13T12:34:14.316Z] {"timestamp":1770986052326,"level":"DEBUG","args":["[vite] connected."],"stack":null}
+[2026-02-13T12:34:14.316Z] {"timestamp":1770986052720,"level":"INFO","args":["%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools","font-weight:bold"],"stack":null}
+[2026-02-13T12:34:14.316Z] {"timestamp":1770986052833,"level":"LOG","args":["[Sentry] No DSN provided, error tracking disabled"],"stack":null}
+[2026-02-13T12:34:14.316Z] {"timestamp":1770986052833,"level":"LOG","args":["[ErrorInterceptor] Initialized successfully"],"stack":null}
+[2026-02-13T12:34:14.316Z] {"timestamp":1770986053183,"level":"LOG","args":["📁 Theme File: portals/mahfal.ts"],"stack":null}
+[2026-02-13T12:34:14.316Z] {"timestamp":1770986053183,"level":"LOG","args":["✅ Injected Variables: 43"],"stack":null}
+[2026-02-13T12:34:14.316Z] {"timestamp":1770986053184,"level":"LOG","args":["⚠️ Missing Variables: 0"],"stack":null}
+[2026-02-13T12:34:14.316Z] {"timestamp":1770986053184,"level":"LOG","args":["🎨 Primary Color: #A855F7"],"stack":null}
+[2026-02-13T12:34:14.316Z] {"timestamp":1770986053185,"level":"LOG","args":["📄 Page Title: محفل"],"stack":null}
+[2026-02-13T12:34:14.316Z] {"timestamp":1770986053188,"level":"LOG","args":["✅ Theme applied: mahfal"],"stack":null}
+[2026-02-13T12:34:16.316Z] {"timestamp":1770986054475,"level":"LOG","args":["SW registered:","http://127.0.0.1:3000/"],"stack":null}
+[2026-02-13T12:35:35.640Z] {"timestamp":1770986133267,"level":"DEBUG","args":["[Manus] Debug collector initialized (no rrweb, UI events only)"],"stack":null}
+[2026-02-13T12:35:35.640Z] {"timestamp":1770986133801,"level":"DEBUG","args":["[vite] connected."],"stack":null}
+[2026-02-13T12:35:37.618Z] {"timestamp":1770986135708,"level":"LOG","args":["[Sentry] No DSN provided, error tracking disabled"],"stack":null}
+[2026-02-13T12:35:37.618Z] {"timestamp":1770986135708,"level":"LOG","args":["[ErrorInterceptor] Initialized successfully"],"stack":null}
+[2026-02-13T12:35:37.618Z] {"timestamp":1770986136306,"level":"LOG","args":["📁 Theme File: portals/mahfal.ts"],"stack":null}
+[2026-02-13T12:35:37.618Z] {"timestamp":1770986136306,"level":"LOG","args":["✅ Injected Variables: 43"],"stack":null}
+[2026-02-13T12:35:37.618Z] {"timestamp":1770986136306,"level":"LOG","args":["⚠️ Missing Variables: 0"],"stack":null}
+[2026-02-13T12:35:37.618Z] {"timestamp":1770986136306,"level":"LOG","args":["🎨 Primary Color: #A855F7"],"stack":null}
+[2026-02-13T12:35:37.618Z] {"timestamp":1770986136306,"level":"LOG","args":["📄 Page Title: محفل"],"stack":null}
+[2026-02-13T12:35:37.618Z] {"timestamp":1770986136309,"level":"LOG","args":["✅ Theme applied: mahfal"],"stack":null}
+[2026-02-13T12:35:37.618Z] {"timestamp":1770986137237,"level":"LOG","args":["SW registered:","https://3000-ij8kqpl7bbn1xw8io14hj-4508cadf.sg1.manus.computer/"],"stack":null}
+[2026-02-13T12:35:41.632Z] {"timestamp":1770986138824,"level":"DEBUG","args":["[Manus] Debug collector initialized (no rrweb, UI events only)"],"stack":null}
+[2026-02-13T12:35:41.633Z] {"timestamp":1770986139366,"level":"DEBUG","args":["[vite] connected."],"stack":null}
+[2026-02-13T12:35:41.633Z] {"timestamp":1770986139984,"level":"LOG","args":["[Sentry] No DSN provided, error tracking disabled"],"stack":null}
+[2026-02-13T12:35:41.633Z] {"timestamp":1770986139984,"level":"LOG","args":["[ErrorInterceptor] Initialized successfully"],"stack":null}
+[2026-02-13T12:35:41.633Z] {"timestamp":1770986140236,"level":"LOG","args":["SW registered:","https://3000-ij8kqpl7bbn1xw8io14hj-4508cadf.sg1.manus.computer/"],"stack":null}
+[2026-02-13T12:35:41.633Z] {"timestamp":1770986140246,"level":"LOG","args":["📁 Theme File: portals/mahfal.ts"],"stack":null}
+[2026-02-13T12:35:41.633Z] {"timestamp":1770986140247,"level":"LOG","args":["✅ Injected Variables: 43"],"stack":null}
+[2026-02-13T12:35:41.633Z] {"timestamp":1770986140247,"level":"LOG","args":["⚠️ Missing Variables: 0"],"stack":null}
+[2026-02-13T12:35:41.633Z] {"timestamp":1770986140247,"level":"LOG","args":["🎨 Primary Color: #A855F7"],"stack":null}
+[2026-02-13T12:35:41.633Z] {"timestamp":1770986140247,"level":"LOG","args":["📄 Page Title: محفل"],"stack":null}
+[2026-02-13T12:35:41.633Z] {"timestamp":1770986140249,"level":"LOG","args":["✅ Theme applied: mahfal"],"stack":null}
+[2026-02-13T12:38:49.622Z] {"timestamp":1770986327502,"level":"DEBUG","args":["[Manus] Debug collector initialized (no rrweb, UI events only)"],"stack":null}
+[2026-02-13T12:38:49.622Z] {"timestamp":1770986327933,"level":"DEBUG","args":["[vite] connected."],"stack":null}
+[2026-02-13T12:38:49.622Z] {"timestamp":1770986329110,"level":"LOG","args":["[Sentry] No DSN provided, error tracking disabled"],"stack":null}
+[2026-02-13T12:38:49.622Z] {"timestamp":1770986329111,"level":"LOG","args":["[ErrorInterceptor] Initialized successfully"],"stack":null}
+[2026-02-13T12:38:49.622Z] {"timestamp":1770986329470,"level":"LOG","args":["SW registered:","https://3000-ij8kqpl7bbn1xw8io14hj-4508cadf.sg1.manus.computer/"],"stack":null}
+[2026-02-13T12:38:49.622Z] {"timestamp":1770986329505,"level":"LOG","args":["📁 Theme File: portals/mahfal.ts"],"stack":null}
+[2026-02-13T12:38:49.622Z] {"timestamp":1770986329505,"level":"LOG","args":["✅ Injected Variables: 43"],"stack":null}
+[2026-02-13T12:38:49.622Z] {"timestamp":1770986329505,"level":"LOG","args":["⚠️ Missing Variables: 0"],"stack":null}
+[2026-02-13T12:38:49.622Z] {"timestamp":1770986329505,"level":"LOG","args":["🎨 Primary Color: #A855F7"],"stack":null}
+[2026-02-13T12:38:49.622Z] {"timestamp":1770986329505,"level":"LOG","args":["📄 Page Title: محفل"],"stack":null}
+[2026-02-13T12:38:49.622Z] {"timestamp":1770986329509,"level":"LOG","args":["✅ Theme applied: mahfal"],"stack":null}
+[2026-02-13T12:40:05.662Z] {"timestamp":1770986387528,"level":"LOG","args":["[vite] server connection lost. Polling for restart..."],"stack":null}
