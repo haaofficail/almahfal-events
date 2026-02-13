@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { publicProcedure, protectedProcedure, router } from "./_core/trpc";
+import { publicProcedure, router } from "./_core/trpc";
 import { vendorOrgProcedure } from "./_core/procedures";
 import { getDb } from "./db";
 import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
@@ -180,7 +180,7 @@ export const vendorServicesRouter = router({
   }),
 
   // إنشاء خدمة جديدة
-  createService: protectedProcedure
+  createService: vendorOrgProcedure
     .input(z.object({
       // الخطوة 1: معلومات الخدمة الأساسية
       title: z.string().min(3, "اسم الخدمة مطلوب"),
@@ -344,7 +344,7 @@ export const vendorServicesRouter = router({
     }),
 
   // تحديث خدمة
-  updateService: protectedProcedure
+  updateService: vendorOrgProcedure
     .input(z.object({
       serviceId: zLocalizedNumber(),
       title: z.string().min(3).optional(),
@@ -373,6 +373,7 @@ export const vendorServicesRouter = router({
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
       
       const userId = ctx.user.id;
+      const orgId = ctx.orgId;
       
       // التحقق من ملكية الخدمة
       const [service] = await db
@@ -385,15 +386,28 @@ export const vendorServicesRouter = router({
         throw new TRPCError({ code: "NOT_FOUND", message: "الخدمة غير موجودة" });
       }
       
-      // التحقق من أن المورد يملك المنشأة
-      const [facility] = await db
-        .select()
-        .from(facilities)
-        .where(and(
-          eq(facilities.id, service.facilityId!),
-          eq(facilities.ownerId, userId)
-        ))
-        .limit(1);
+      // التحقق من أن المورد يملك المنشأة (بالمنظمة أو بمعرف المالك)
+      let facilityQuery;
+      if (orgId) {
+        facilityQuery = await db
+          .select()
+          .from(facilities)
+          .where(and(
+            eq(facilities.id, service.facilityId!),
+            eq(facilities.orgId, orgId)
+          ))
+          .limit(1);
+      } else {
+        facilityQuery = await db
+          .select()
+          .from(facilities)
+          .where(and(
+            eq(facilities.id, service.facilityId!),
+            eq(facilities.ownerId, userId)
+          ))
+          .limit(1);
+      }
+      const [facility] = facilityQuery;
       
       if (!facility) {
         throw new TRPCError({ code: "FORBIDDEN", message: "ليس لديك صلاحية تعديل هذه الخدمة" });
@@ -424,7 +438,7 @@ export const vendorServicesRouter = router({
     }),
 
   // حذف خدمة
-  deleteService: protectedProcedure
+  deleteService: vendorOrgProcedure
     .input(z.object({
       serviceId: zLocalizedNumber(),
     }))
@@ -433,6 +447,7 @@ export const vendorServicesRouter = router({
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
       
       const userId = ctx.user.id;
+      const orgId = ctx.orgId;
       
       // التحقق من ملكية الخدمة
       const [service] = await db
@@ -445,15 +460,28 @@ export const vendorServicesRouter = router({
         throw new TRPCError({ code: "NOT_FOUND", message: "الخدمة غير موجودة" });
       }
       
-      // التحقق من أن المورد يملك المنشأة
-      const [facility] = await db
-        .select()
-        .from(facilities)
-        .where(and(
-          eq(facilities.id, service.facilityId!),
-          eq(facilities.ownerId, userId)
-        ))
-        .limit(1);
+      // التحقق من أن المورد يملك المنشأة (بالمنظمة أو بمعرف المالك)
+      let facilityQuery;
+      if (orgId) {
+        facilityQuery = await db
+          .select()
+          .from(facilities)
+          .where(and(
+            eq(facilities.id, service.facilityId!),
+            eq(facilities.orgId, orgId)
+          ))
+          .limit(1);
+      } else {
+        facilityQuery = await db
+          .select()
+          .from(facilities)
+          .where(and(
+            eq(facilities.id, service.facilityId!),
+            eq(facilities.ownerId, userId)
+          ))
+          .limit(1);
+      }
+      const [facility] = facilityQuery;
       
       if (!facility) {
         throw new TRPCError({ code: "FORBIDDEN", message: "ليس لديك صلاحية حذف هذه الخدمة" });
@@ -485,7 +513,7 @@ export const vendorServicesRouter = router({
     }),
 
   // رفع صورة للخدمة
-  uploadServiceImage: protectedProcedure
+  uploadServiceImage: vendorOrgProcedure
     .input(z.object({
       serviceId: zLocalizedNumber(),
       imageData: z.string(), // base64
@@ -496,6 +524,7 @@ export const vendorServicesRouter = router({
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
       
       const userId = ctx.user.id;
+      const orgId = ctx.orgId;
       
       // التحقق من ملكية الخدمة
       const [service] = await db
@@ -508,15 +537,28 @@ export const vendorServicesRouter = router({
         throw new TRPCError({ code: "NOT_FOUND", message: "الخدمة غير موجودة" });
       }
       
-      // التحقق من أن المورد يملك المنشأة
-      const [facility] = await db
-        .select()
-        .from(facilities)
-        .where(and(
-          eq(facilities.id, service.facilityId!),
-          eq(facilities.ownerId, userId)
-        ))
-        .limit(1);
+      // التحقق من أن المورد يملك المنشأة (بالمنظمة أو بمعرف المالك)
+      let facilityQuery;
+      if (orgId) {
+        facilityQuery = await db
+          .select()
+          .from(facilities)
+          .where(and(
+            eq(facilities.id, service.facilityId!),
+            eq(facilities.orgId, orgId)
+          ))
+          .limit(1);
+      } else {
+        facilityQuery = await db
+          .select()
+          .from(facilities)
+          .where(and(
+            eq(facilities.id, service.facilityId!),
+            eq(facilities.ownerId, userId)
+          ))
+          .limit(1);
+      }
+      const [facility] = facilityQuery;
       
       if (!facility) {
         throw new TRPCError({ code: "FORBIDDEN", message: "ليس لديك صلاحية تعديل هذه الخدمة" });
@@ -560,7 +602,7 @@ export const vendorServicesRouter = router({
     }),
 
   // حذف صورة من الخدمة
-  deleteServiceImage: protectedProcedure
+  deleteServiceImage: vendorOrgProcedure
     .input(z.object({
       imageId: zLocalizedNumber(),
     }))
@@ -569,6 +611,7 @@ export const vendorServicesRouter = router({
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
       
       const userId = ctx.user.id;
+      const orgId = ctx.orgId;
       
       // الحصول على الصورة
       const [image] = await db
@@ -592,15 +635,28 @@ export const vendorServicesRouter = router({
         throw new TRPCError({ code: "NOT_FOUND", message: "الخدمة غير موجودة" });
       }
       
-      // التحقق من أن المورد يملك المنشأة
-      const [facility] = await db
-        .select()
-        .from(facilities)
-        .where(and(
-          eq(facilities.id, service.facilityId!),
-          eq(facilities.ownerId, userId)
-        ))
-        .limit(1);
+      // التحقق من أن المورد يملك المنشأة (بالمنظمة أو بمعرف المالك)
+      let facilityQuery;
+      if (orgId) {
+        facilityQuery = await db
+          .select()
+          .from(facilities)
+          .where(and(
+            eq(facilities.id, service.facilityId!),
+            eq(facilities.orgId, orgId)
+          ))
+          .limit(1);
+      } else {
+        facilityQuery = await db
+          .select()
+          .from(facilities)
+          .where(and(
+            eq(facilities.id, service.facilityId!),
+            eq(facilities.ownerId, userId)
+          ))
+          .limit(1);
+      }
+      const [facility] = facilityQuery;
       
       if (!facility) {
         throw new TRPCError({ code: "FORBIDDEN", message: "ليس لديك صلاحية حذف هذه الصورة" });
