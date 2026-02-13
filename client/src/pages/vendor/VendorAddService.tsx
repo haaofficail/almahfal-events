@@ -202,7 +202,7 @@ export default function VendorAddService() {
   const utils = trpc.useUtils();
   const createServiceMutation = trpc.catalog.create.useMutation({
     onSuccess: () => {
-      (utils as any).vendorServices?.listMyServices?.invalidate?.();
+      (utils as any).vendorServices.listMyServices.invalidate();
       toast.success("تم إضافة الخدمة بنجاح");
     },
     onError: (error) => toast.error(error.message || "حدث خطأ أثناء إضافة الخدمة"),

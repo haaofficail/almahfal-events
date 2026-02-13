@@ -220,7 +220,7 @@ export default function VendorAddServiceWizard() {
   const { data: wizardData, isLoading } = trpc.serviceWizard.getWizardData.useQuery();
   const createMutation = trpc.serviceWizard.create.useMutation({
     onSuccess: (data) => {
-      (utils as any).vendorServices?.listMyServices?.invalidate?.();
+      (utils as any).vendorServices.listMyServices.invalidate();
       toast({ title: "تم إنشاء الخدمة بنجاح", description: "يمكنك الآن إدارة خدمتك من لوحة التحكم" });
       navigate("/nasaq/services");
     },

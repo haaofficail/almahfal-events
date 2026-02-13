@@ -265,7 +265,7 @@ export const vendorServicesRouter = router({
       
       // إنشاء الخدمة
       const [newService] = await db.insert(services).values({
-        orgId: orgId,
+        orgId: orgId ?? facility.orgId,
         userId: userId,
         facilityId: facility.id,
         categoryId: input.categoryId,
