@@ -1,5 +1,5 @@
 import { eq, and, desc, or, isNull } from "drizzle-orm";
-import { getDb } from "./db";
+import { getDb, isMemoryDb } from "./db";
 import { customFields, customFieldAnswers, InsertCustomField, InsertCustomFieldAnswer } from "../drizzle/schema";
 
 /**
@@ -138,6 +138,23 @@ export async function reorderCustomFields(fieldOrders: Array<{ id: number; displ
 export async function getBookingFieldAnswers(bookingId: number) {
   const db = await getDb();
   if (!db) throw new Error("Database not available");
+
+  if (isMemoryDb(db)) {
+    const answersTable = (db as any).tables.get(customFieldAnswers[Symbol.for("drizzle:Name") as any]) ?? { rows: [] };
+    const fieldsTable = (db as any).tables.get(customFields[Symbol.for("drizzle:Name") as any]) ?? { rows: [] };
+    return answersTable.rows
+      .filter((row: any) => row.bookingId === bookingId || row.booking_id === bookingId)
+      .map((row: any) => {
+        const field = fieldsTable.rows.find((f: any) => f.id === row.fieldId || f.id === row.field_id);
+        return {
+          ...row,
+          fieldLabel: field?.label,
+          fieldLabelEn: field?.labelEn,
+          fieldType: field?.fieldType,
+          isPriced: field?.isPriced,
+        };
+      });
+  }
 
   return await db
     .select({

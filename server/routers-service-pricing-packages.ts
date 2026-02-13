@@ -28,7 +28,7 @@ import { eq, and, desc, asc, sql, inArray } from "drizzle-orm";
 // Zod Schemas
 // ═══════════════════════════════════════════════════════════════════════════════
 
-const createPackageSchema = z.object({
+const packageBaseSchema = z.object({
   serviceId: zLocalizedInt().positive("معرف الخدمة مطلوب"),
   name: z.string().min(2, "اسم الباقة يجب أن يكون حرفين على الأقل").max(100),
   description: z.string().optional(),
@@ -39,23 +39,32 @@ const createPackageSchema = z.object({
   isPopular: z.boolean().default(false),
   isActive: z.boolean().default(true),
   displayOrder: zLocalizedInt().min(0).default(0),
-}).refine(
-  (data) => {
-    // If originalPrice is provided, it must be greater than price
-    if (data.originalPrice && data.originalPrice <= data.price) {
-      return false;
-    }
-    return true;
-  },
-  {
-    message: "السعر الأصلي يجب أن يكون أكبر من السعر الحالي",
-    path: ["originalPrice"],
-  }
-);
-
-const updatePackageSchema = createPackageSchema.partial().extend({
-  id: zLocalizedInt().positive(),
 });
+
+const createPackageSchema = packageBaseSchema.superRefine((data, ctx) => {
+  if (data.originalPrice !== undefined && data.originalPrice <= data.price) {
+    ctx.addIssue({
+      code: "custom",
+      message: "السعر الأصلي يجب أن يكون أكبر من السعر الحالي",
+      path: ["originalPrice"],
+    });
+  }
+});
+
+const updatePackageSchema = packageBaseSchema
+  .partial()
+  .extend({
+    id: zLocalizedInt().positive(),
+  })
+  .superRefine((data, ctx) => {
+    if (data.originalPrice !== undefined && data.price !== undefined && data.originalPrice <= data.price) {
+      ctx.addIssue({
+        code: "custom",
+        message: "السعر الأصلي يجب أن يكون أكبر من السعر الحالي",
+        path: ["originalPrice"],
+      });
+    }
+  });
 
 const getPackagesSchema = z.object({
   serviceId: zLocalizedInt().positive().optional(),
@@ -455,7 +464,7 @@ export const servicePricingPackagesRouter = router({
   bulkCreate: vendorOrAdminOrgProcedure
     .input(z.object({
       serviceId: zLocalizedInt().positive(),
-      packages: z.array(createPackageSchema.omit({ serviceId: true })),
+      packages: z.array(packageBaseSchema.omit({ serviceId: true })),
     }))
     .mutation(async ({ input, ctx }) => {
 

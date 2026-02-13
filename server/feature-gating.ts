@@ -188,11 +188,6 @@ export async function canAddService(userId: number): Promise<{
   currentCount: number;
   maxAllowed: number;
 }> {
-  const db = await getDb();
-  if (!db) {
-    return { allowed: false, reason: "فشل الاتصال بقاعدة البيانات", currentCount: 0, maxAllowed: 0 };
-  }
-
   const status = await getUserSubscriptionStatus(userId);
   
   if (!status.hasActiveSubscription) {
@@ -202,6 +197,11 @@ export async function canAddService(userId: number): Promise<{
       currentCount: 0,
       maxAllowed: 0,
     };
+  }
+
+  const db = await getDb();
+  if (!db) {
+    return { allowed: false, reason: "فشل الاتصال بقاعدة البيانات", currentCount: 0, maxAllowed: status.limits.maxServices };
   }
 
   // عد الخدمات الحالية
@@ -239,11 +239,6 @@ export async function canAddOffer(userId: number): Promise<{
   currentCount: number;
   maxAllowed: number;
 }> {
-  const db = await getDb();
-  if (!db) {
-    return { allowed: false, reason: "فشل الاتصال بقاعدة البيانات", currentCount: 0, maxAllowed: 0 };
-  }
-
   const status = await getUserSubscriptionStatus(userId);
   
   if (!status.hasActiveSubscription) {
@@ -253,6 +248,11 @@ export async function canAddOffer(userId: number): Promise<{
       currentCount: 0,
       maxAllowed: 0,
     };
+  }
+
+  const db = await getDb();
+  if (!db) {
+    return { allowed: false, reason: "فشل الاتصال بقاعدة البيانات", currentCount: 0, maxAllowed: status.limits.maxOffers };
   }
 
   if (!status.limits.canAccessMarketplace) {

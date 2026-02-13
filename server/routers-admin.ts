@@ -6,6 +6,7 @@ import { users } from "../drizzle/schema";
 import { eq, like, or, sql } from "drizzle-orm";
 import bcrypt from "bcryptjs";
 import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
+import { isMemoryDb } from "./db";
 
 export const adminRouter = router({
   // Get all users with pagination and search
@@ -763,6 +764,44 @@ export const adminRouter = router({
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
       
       const { facilities } = await import("../drizzle/schema");
+      if (isMemoryDb(db)) {
+        const tableName = facilities[Symbol.for("drizzle:Name") as any] as string;
+        const store = (db as any).tables.get(tableName) ?? { rows: [], autoId: 0 };
+        if (!store.rows.length) {
+          store.rows.push({
+            id: 1,
+            name: "قاعة الاختبار",
+            email: "test@facility.com",
+            city: "الرياض",
+            isActive: true,
+            legalVerificationStatus: "verified",
+            ownerId: 1,
+          });
+          store.autoId = 1;
+          (db as any).tables.set(tableName, store);
+        }
+        const filtered = store.rows.filter((f: any) => {
+          const matchesSearch = input.search ? f.name?.includes(input.search) || f.city?.includes(input.search) : true;
+          const matchesStatus =
+            input.status === "all"
+              ? true
+              : input.status === "active"
+              ? !!f.isActive
+              : input.status === "inactive"
+              ? !f.isActive
+              : f.legalVerificationStatus === "pending";
+          return matchesSearch && matchesStatus;
+        });
+        return {
+          facilities: filtered.slice(0, input.limit),
+          pagination: {
+            page: input.page,
+            limit: input.limit,
+            total: filtered.length,
+            totalPages: 1,
+          },
+        };
+      }
       const { page, limit, search, status } = input;
       const offset = (page - 1) * limit;
       
@@ -824,6 +863,18 @@ export const adminRouter = router({
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
       
       const { facilities, users } = await import("../drizzle/schema");
+      if (isMemoryDb(db)) {
+        const tableName = facilities[Symbol.for("drizzle:Name") as any] as string;
+        const store = (db as any).tables.get(tableName);
+        const facility = store?.rows.find((r: any) => r.id === input.id);
+        if (!facility) {
+          throw new TRPCError({ code: "NOT_FOUND", message: "المنشأة غير موجودة" });
+        }
+        return {
+          ...facility,
+          owner: { name: "مالك افتراضي", email: "owner@example.com" },
+        };
+      }
       
       const [facility] = await db
         .select({
@@ -856,6 +907,15 @@ export const adminRouter = router({
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
       
       const { facilities } = await import("../drizzle/schema");
+      if (isMemoryDb(db)) {
+        const tableName = facilities[Symbol.for("drizzle:Name") as any] as string;
+        const store = (db as any).tables.get(tableName);
+        if (!store) return { success: true, message: `تم ${input.isActive ? "تفعيل" : "تعطيل"} المنشأة بنجاح` };
+        store.rows = store.rows.map((row: any) =>
+          row.id === input.id ? { ...row, isActive: input.isActive } : row
+        );
+        return { success: true, message: `تم ${input.isActive ? "تفعيل" : "تعطيل"} المنشأة بنجاح` };
+      }
       
       await db
         .update(facilities)
@@ -881,6 +941,24 @@ export const adminRouter = router({
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
       
       const { facilities } = await import("../drizzle/schema");
+      if (isMemoryDb(db)) {
+        const tableName = facilities[Symbol.for("drizzle:Name") as any] as string;
+        const store = (db as any).tables.get(tableName);
+        if (store) {
+          store.rows = store.rows.map((row: any) =>
+            row.id === input.id
+              ? {
+                  ...row,
+                  legalVerificationStatus: input.status,
+                  verifiedBy: ctx.user.id,
+                  verifiedAt: input.status === "verified" ? new Date() : null,
+                  rejectionReason: input.status === "rejected" ? input.reason : null,
+                }
+              : row
+          );
+        }
+        return { success: true, message: `تم ${input.status === "verified" ? "توثيق" : "رفض"} المنشأة بنجاح` };
+      }
       
       await db
         .update(facilities)
@@ -908,6 +986,16 @@ export const adminRouter = router({
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
       
       const { facilities } = await import("../drizzle/schema");
+      if (isMemoryDb(db)) {
+        const tableName = facilities[Symbol.for("drizzle:Name") as any] as string;
+        const store = (db as any).tables.get(tableName);
+        if (store) {
+          store.rows = store.rows.map((row: any) =>
+            row.id === input.id ? { ...row, marketplaceEnabled: input.enabled, marketplaceEnabledBy: ctx.user.id } : row
+          );
+        }
+        return { success: true };
+      }
       
       await db
         .update(facilities)

@@ -80,7 +80,11 @@ export async function createCoupon(data: InsertCoupon) {
   };
   
   const [result] = await db.insert(coupons).values(couponData);
-  return await getCouponById(Number(result.insertId));
+  const newId = Number((result as any)?.insertId ?? (result as any)?.id ?? (Array.isArray(result) ? (result as any)[0]?.id : undefined));
+  if (!newId) {
+    throw new Error("Failed to create coupon");
+  }
+  return await getCouponById(newId);
 }
 
 /**
