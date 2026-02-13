@@ -425,11 +425,10 @@ export const vendorRouter = router({
       // الحصول على خدمات المنشأة مع الصور (فلترة حسب المالك أو المنظمة)
       // سياسة الرؤية: المورد يرى خدماته الشخصية OR أي خدمة تابعة لمنظمته الحالية OR مرتبطة بمنشآته (رؤية على مستوى المنظمة حسب المتطلبات)
       const serviceFilters = isAdmin ? [] : [eq(services.userId, userId)];
-      if (!isAdmin && orgId && facilityIds.length) {
-        serviceFilters.push(and(eq(services.orgId, orgId), inArray(services.facilityId, facilityIds)));
-      } else if (!isAdmin && orgId) {
+      if (!isAdmin && orgId) {
         serviceFilters.push(eq(services.orgId, orgId));
-      } else if (!isAdmin && facilityIds.length) {
+      }
+      if (!isAdmin && facilityIds.length) {
         serviceFilters.push(inArray(services.facilityId, facilityIds));
       }
 
@@ -437,8 +436,11 @@ export const vendorRouter = router({
         return [];
       }
 
-      // serviceFilters مُلزمة بأن تحتوي على شرط واحد على الأقل للمورد، لذا or(...) آمن هنا
-      const serviceCondition = isAdmin ? undefined : or(...serviceFilters);
+      const serviceCondition = isAdmin
+        ? undefined
+        : serviceFilters.length === 1
+          ? serviceFilters[0]
+          : or(...serviceFilters);
 
       const facilityServices = await (
         serviceCondition
