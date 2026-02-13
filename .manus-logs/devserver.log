@@ -531,3 +531,119 @@
 [2026-02-13T12:58:51.980Z] role: 'admin',
 [2026-02-13T12:58:51.981Z] phone: null
 [2026-02-13T12:58:51.981Z] }
+[2026-02-13T13:01:22.080Z] [Auth] Authenticated user: {
+[2026-02-13T13:01:22.081Z] id: 1,
+[2026-02-13T13:01:22.081Z] name: 'هاء',
+[2026-02-13T13:01:22.082Z] email: 'haa.officail@gmail.com',
+[2026-02-13T13:01:22.082Z] role: 'admin',
+[2026-02-13T13:01:22.082Z] phone: null
+[2026-02-13T13:01:22.083Z] }
+[2026-02-13T13:01:22.086Z] [Auth] Authenticated user: {
+[2026-02-13T13:01:22.086Z] id: 1,
+[2026-02-13T13:01:22.086Z] name: 'هاء',
+[2026-02-13T13:01:22.087Z] email: 'haa.officail@gmail.com',
+[2026-02-13T13:01:22.087Z] role: 'admin',
+[2026-02-13T13:01:22.087Z] phone: null
+[2026-02-13T13:01:22.088Z] }
+[2026-02-13T13:01:26.032Z] [Auth] Authenticated user: {
+[2026-02-13T13:01:26.033Z] id: 1,
+[2026-02-13T13:01:26.034Z] name: 'هاء',
+[2026-02-13T13:01:26.035Z] email: 'haa.officail@gmail.com',
+[2026-02-13T13:01:26.035Z] role: 'admin',
+[2026-02-13T13:01:26.035Z] phone: null
+[2026-02-13T13:01:26.036Z] }
+[2026-02-13T13:01:26.036Z] [Auth] Authenticated user: {
+[2026-02-13T13:01:26.036Z] id: 1,
+[2026-02-13T13:01:26.036Z] name: 'هاء',
+[2026-02-13T13:01:26.037Z] email: 'haa.officail@gmail.com',
+[2026-02-13T13:01:26.037Z] role: 'admin',
+[2026-02-13T13:01:26.038Z] phone: null
+[2026-02-13T13:01:26.039Z] }
+[2026-02-13T13:01:33.934Z] [Auth] Authenticated user: {
+[2026-02-13T13:01:33.935Z] id: 1,
+[2026-02-13T13:01:33.935Z] name: 'هاء',
+[2026-02-13T13:01:33.935Z] email: 'haa.officail@gmail.com',
+[2026-02-13T13:01:33.936Z] role: 'admin',
+[2026-02-13T13:01:33.936Z] phone: null
+[2026-02-13T13:01:33.936Z] }
+[2026-02-13T13:01:33.937Z] [Auth] Authenticated user: {
+[2026-02-13T13:01:33.937Z] id: 1,
+[2026-02-13T13:01:33.938Z] name: 'هاء',
+[2026-02-13T13:01:33.938Z] email: 'haa.officail@gmail.com',
+[2026-02-13T13:01:33.938Z] role: 'admin',
+[2026-02-13T13:01:33.938Z] phone: null
+[2026-02-13T13:01:33.939Z] }
+[2026-02-13T13:01:36.919Z] [Auth] Authenticated user: {
+[2026-02-13T13:01:36.919Z] id: 1,
+[2026-02-13T13:01:36.920Z] name: 'هاء',
+[2026-02-13T13:01:36.920Z] email: 'haa.officail@gmail.com',
+[2026-02-13T13:01:36.920Z] role: 'admin',
+[2026-02-13T13:01:36.921Z] phone: null
+[2026-02-13T13:01:36.921Z] }
+[2026-02-13T13:01:36.923Z] [Auth] Authenticated user: {
+[2026-02-13T13:01:36.923Z] id: 1,
+[2026-02-13T13:01:36.924Z] name: 'هاء',
+[2026-02-13T13:01:36.924Z] email: 'haa.officail@gmail.com',
+[2026-02-13T13:01:36.924Z] role: 'admin',
+[2026-02-13T13:01:36.924Z] phone: null
+[2026-02-13T13:01:36.925Z] }
+[2026-02-13T13:04:04.491Z] 8:04:04 AM [tsx] change in ./vite.config.ts Restarting...
+[2026-02-13T13:04:07.566Z] c[OAuth] Initialized with baseURL: https://api.manus.im
+[2026-02-13T13:04:09.652Z] 8:04:09 AM [vite] (client) Re-optimizing dependencies because vite config has changed
+[2026-02-13T13:04:09.695Z] Server running on http://localhost:3000/
+[2026-02-13T13:04:09.696Z] [Cron] بدء نظام التذكيرات المجدولة (كل ساعة)
+[2026-02-13T13:04:09.700Z] [Cron] بدء تشغيل التذكيرات - 2026-02-13T13:04:09.695Z
+[2026-02-13T13:04:09.707Z] [Subscription Notifications] بدء تشغيل الـ cron job...
+[2026-02-13T13:04:09.707Z] [Subscription Notifications] بدء التحقق من الاشتراكات...
+[2026-02-13T13:04:09.708Z] [iCal Sync] تم تفعيل المزامنة التلقائية (كل ساعة)
+[2026-02-13T13:04:11.104Z] [Subscription Notifications] تم إرسال 0 إشعار
+[2026-02-13T13:04:11.364Z] [Cron] تم معالجة 1 حجز، إرسال 0 تذكير
+[2026-02-13T13:04:13.327Z] [baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[2026-02-13T13:04:45.099Z] [Auth] Authenticated user: {
+[2026-02-13T13:04:45.100Z] id: 1,
+[2026-02-13T13:04:45.100Z] name: 'هاء',
+[2026-02-13T13:04:45.100Z] email: 'haa.officail@gmail.com',
+[2026-02-13T13:04:45.101Z] role: 'admin',
+[2026-02-13T13:04:45.101Z] phone: null
+[2026-02-13T13:04:45.101Z] }
+[2026-02-13T13:04:45.102Z] [Auth] Authenticated user: {
+[2026-02-13T13:04:45.102Z] id: 1,
+[2026-02-13T13:04:45.102Z] name: 'هاء',
+[2026-02-13T13:04:45.103Z] email: 'haa.officail@gmail.com',
+[2026-02-13T13:04:45.103Z] role: 'admin',
+[2026-02-13T13:04:45.103Z] phone: null
+[2026-02-13T13:04:45.104Z] }
+[2026-02-13T13:04:49.972Z] [Auth] Authenticated user: {
+[2026-02-13T13:04:49.973Z] id: 1,
+[2026-02-13T13:04:49.973Z] name: 'هاء',
+[2026-02-13T13:04:49.974Z] email: 'haa.officail@gmail.com',
+[2026-02-13T13:04:49.974Z] role: 'admin',
+[2026-02-13T13:04:49.975Z] phone: null
+[2026-02-13T13:04:49.975Z] }
+[2026-02-13T13:04:49.975Z] [Auth] Authenticated user: {
+[2026-02-13T13:04:49.976Z] id: 1,
+[2026-02-13T13:04:49.976Z] name: 'هاء',
+[2026-02-13T13:04:49.977Z] email: 'haa.officail@gmail.com',
+[2026-02-13T13:04:49.977Z] role: 'admin',
+[2026-02-13T13:04:49.977Z] phone: null
+[2026-02-13T13:04:49.978Z] }
+[2026-02-13T13:05:09.922Z] [iCal Sync] لا توجد تقويمات للمزامنة
+[2026-02-13T13:08:12.879Z] Dev server process group stopped
+[2026-02-13T13:08:13.241Z] ELIFECYCLE  Command failed.
+[2026-02-13T13:08:13.634Z] Dev server exited with code -15
+[2026-02-13T13:08:15.897Z] Starting dev server with command: pnpm run dev
+[2026-02-13T13:08:16.804Z] 
+[2026-02-13T13:08:16.806Z] > almahfal-events@1.0.0 dev /home/ubuntu/almahfal-events
+[2026-02-13T13:08:16.806Z] > NODE_ENV=development tsx watch server/_core/index.ts
+[2026-02-13T13:08:16.806Z] 
+[2026-02-13T13:08:19.364Z] [OAuth] Initialized with baseURL: https://api.manus.im
+[2026-02-13T13:08:20.686Z] 8:08:20 AM [vite] (client) Re-optimizing dependencies because lockfile has changed
+[2026-02-13T13:08:20.717Z] Server running on http://localhost:3000/
+[2026-02-13T13:08:20.719Z] [Cron] بدء نظام التذكيرات المجدولة (كل ساعة)
+[2026-02-13T13:08:20.720Z] [Cron] بدء تشغيل التذكيرات - 2026-02-13T13:08:20.717Z
+[2026-02-13T13:08:20.727Z] [Subscription Notifications] بدء تشغيل الـ cron job...
+[2026-02-13T13:08:20.728Z] [Subscription Notifications] بدء التحقق من الاشتراكات...
+[2026-02-13T13:08:20.729Z] [iCal Sync] تم تفعيل المزامنة التلقائية (كل ساعة)
+[2026-02-13T13:08:22.181Z] [Subscription Notifications] تم إرسال 0 إشعار
+[2026-02-13T13:08:22.387Z] [Cron] تم معالجة 1 حجز، إرسال 0 تذكير
+[2026-02-13T13:09:21.012Z] [iCal Sync] لا توجد تقويمات للمزامنة
