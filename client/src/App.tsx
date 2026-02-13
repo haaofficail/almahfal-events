@@ -501,6 +501,7 @@ function Router() {
       <Route path="/events/new" component={CreateEvent} />
       <Route path="/events/:id" component={EventDetail} />
       <Route path="/business" component={BusinessDashboard} />
+      <Route path="/business/add-service" component={withVendorGuard(VendorAddServiceWizard)} />
       <Route path="/mahfal/invitations" component={Invitations} />
       <Route path="/mahfal/features" component={Features} />
       {/* مسارات facility القديمة - توجيه إلى بوابة المورد */}
