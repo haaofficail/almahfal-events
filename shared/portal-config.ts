@@ -29,6 +29,7 @@ export const PORTAL_CONFIGS: Record<PortalId, PortalConfig> = {
     publicPatterns: [
       '/nasaq',
       '/nasaq/auth/login',
+      '/vendor/auth/login',
       '/nasaq/login',
       '/nasaq/register',
       '/nasaq/join',
