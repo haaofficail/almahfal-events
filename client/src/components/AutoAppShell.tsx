@@ -36,7 +36,8 @@ export function getShellType(path: string): ShellType {
   if (path.startsWith("/invoice/")) return "none";
   // صفحات المصادقة للأنظمة الثلاثة (بدون header/footer)
   if (path.startsWith("/mahfal/auth/")) return "none";
-  if (path.startsWith("/nasaq/auth/")) return "none";
+  if (path.startsWith("/nasaq/auth/") || path === "/nasaq/login") return "none";
+  if (path.startsWith("/vendor/auth/") || path === "/vendor/login") return "none";
   if (path.startsWith("/souq/auth/")) return "none";
 
   // صفحات نسق بدون sidebar (wizard فقط)

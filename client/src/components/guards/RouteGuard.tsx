@@ -67,6 +67,30 @@ export function RouteGuard({ children, portal, requireAuth = true }: RouteGuardP
   // الحصول على config البوابة من النظام المركزي
   const portalId = GUARD_TO_PORTAL[portal];
   const portalConfig = getPortalConfig(portalId);
+  const loginBase =
+    portal === "admin"
+      ? "/admin/login"
+      : portal === "vendor"
+        ? "/vendor/login"
+        : portalConfig.loginRoute;
+
+  // اجمع كل مسارات تسجيل الدخول المعروفة (مثل /admin/login أو /vendor/auth/login)
+  const loginAliasPatterns =
+    // publicPatterns تتضمن مسارات مثل /admin/login أو /vendor/auth/login أو /nasaq/login
+    portalConfig.publicPatterns?.filter(pattern => /\/login(?:[\/?#]|$)/.test(pattern)) ?? [];
+
+  const loginAliases = Array.from(new Set([
+    loginBase,
+    portalConfig.loginRoute,
+    ...loginAliasPatterns,
+  ]));
+  const isOnLoginPage = (path: string) =>
+    loginAliases.some(base =>
+      path === base ||
+      path.startsWith(`${base}?`) ||
+      path.startsWith(`${base}/`) ||
+      path.startsWith(`${base}#`)
+    );
 
   // === القاعدة 1: ممنوع redirect أثناء loading ===
   if (loading) {
@@ -94,7 +118,7 @@ export function RouteGuard({ children, portal, requireAuth = true }: RouteGuardP
   // === القاعدة 3: صفحات Private → تحتاج تسجيل دخول ===
   if (!user) {
     // القاعدة 4: كل بوابة تحول لصفحة login الخاصة بها فقط
-    const loginUrl = `${portalConfig.loginRoute}?next=${encodeURIComponent(location)}`;
+    const loginUrl = `${loginBase}?next=${encodeURIComponent(location)}`;
     
     // القاعدة 5: logging إلزامي قبل أي redirect
     console.log('[RouteGuard] REDIRECT', JSON.stringify({
@@ -108,7 +132,7 @@ export function RouteGuard({ children, portal, requireAuth = true }: RouteGuardP
     }));
     
     // منع redirect loop
-    if (location === portalConfig.loginRoute || location.startsWith(portalConfig.loginRoute)) {
+    if (isOnLoginPage(location)) {
       console.error('[RouteGuard] LOOP PREVENTED: Already on login page');
       return <>{children}</>;
     }
@@ -121,14 +145,11 @@ export function RouteGuard({ children, portal, requireAuth = true }: RouteGuardP
   const userRole = (user?.role || "user").toLowerCase();
 
   if (allowedRoles.length > 0 && !allowedRoles.includes(userRole)) {
-    const loginUrl = `${portalConfig.loginRoute}?next=${encodeURIComponent(location)}`;
+    const loginUrl = `${loginBase}?next=${encodeURIComponent(location)}`;
 
     // منع الحلقة إذا كنا بالفعل في صفحة تسجيل الدخول
     if (
-      location === portalConfig.loginRoute ||
-      location.startsWith(`${portalConfig.loginRoute}?`) ||
-      location.startsWith(`${portalConfig.loginRoute}/`) ||
-      location.startsWith(`${portalConfig.loginRoute}#`)
+      isOnLoginPage(location)
     ) {
       console.error('[RouteGuard] LOOP PREVENTED: Already on login page with wrong role');
       return <UnauthorizedAccess userRole={userRole} attemptedPortal={portal} />;

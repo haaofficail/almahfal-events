@@ -8,7 +8,7 @@
  * ═══════════════════════════════════════════════════════════════════════════════
  */
 
-import { ReactNode, useState, useCallback } from "react";
+import { ReactNode, useState, useCallback, useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import {
   ChevronLeft, ChevronRight, Menu, X, User, LogOut, Settings,
@@ -34,6 +34,7 @@ import {
 } from "@/shared/feature-registry";
 import { useToast } from "@/hooks/use-toast";
 import { PageStatusBanner } from "@/components/PageStatusBanner";
+import { usePortalTheme } from "@/themes";
 
 interface NasaqEnterpriseLayoutProps {
   children: ReactNode;
@@ -160,6 +161,11 @@ export default function NasaqEnterpriseLayout({ children }: NasaqEnterpriseLayou
   const logoutMutation = trpc.auth.logout.useMutation();
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { setPortal } = usePortalTheme();
+
+  useEffect(() => {
+    setPortal("nasaq");
+  }, [setPortal]);
 
   const handleLogout = async () => {
     await logoutMutation.mutateAsync();
@@ -287,6 +293,7 @@ export default function NasaqEnterpriseLayout({ children }: NasaqEnterpriseLayou
     <div
       className="min-h-screen flex theme-nasaq"
       dir="rtl"
+      data-theme="nasaq"
       data-portal="nasaq"
       style={{
         background: 'var(--nasaq-bg)',

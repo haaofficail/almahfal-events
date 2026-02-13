@@ -409,30 +409,46 @@ export const vendorRouter = router({
       const isAdmin = ctx.user.role === "admin";
 
       // الحصول على المنشآت المستهدفة (حسب الدور أو المنظمة)
-      const facilityFilter = isAdmin
-        ? undefined
-        : orgId
+      let facilityIds: number[] = [];
+      if (!isAdmin) {
+        const facilityFilter = orgId
           ? eq(facilities.orgId, orgId)
           : eq(facilities.ownerId, userId);
 
-      const facilityRecords = await db
-        .select({ id: facilities.id })
-        .from(facilities)
-        .where(facilityFilter ?? undefined);
-      const facilityIds = facilityRecords.map(f => f.id);
+        const facilityRecords = await db
+          .select({ id: facilities.id })
+          .from(facilities)
+          .where(facilityFilter);
+        facilityIds = facilityRecords.map(f => f.id);
+      }
 
-      if (!isAdmin && facilityIds.length === 0) {
+      // الحصول على خدمات المنشأة مع الصور (فلترة حسب المالك أو المنظمة)
+      // سياسة الرؤية: المورد يرى خدماته الشخصية OR أي خدمة تابعة لمنظمته الحالية OR مرتبطة بمنشآته (رؤية على مستوى المنظمة حسب المتطلبات)
+      const serviceFilters: any[] = [];
+      if (!isAdmin) {
+        serviceFilters.push(eq(services.userId, userId));
+        if (orgId) {
+          serviceFilters.push(eq(services.orgId, orgId));
+        }
+        if (facilityIds.length) {
+          serviceFilters.push(inArray(services.facilityId, facilityIds));
+        }
+      }
+
+      if (!isAdmin && serviceFilters.length === 0) {
         return [];
       }
 
-      // الحصول على خدمات المنشأة مع الصور
-      const serviceConditions = isAdmin
+      // إذا لم تتوفر منشآت أو منظمة، يبقى الشرط على userId فقط لضمان عرض بيانات المستخدم نفسه
+      const serviceCondition = isAdmin
         ? undefined
-        : inArray(services.facilityId, facilityIds);
+        : serviceFilters.length === 1
+          ? serviceFilters[0]
+          : or(...serviceFilters);
 
       const facilityServices = await (
-        serviceConditions
-          ? db.select().from(services).where(serviceConditions)
+        serviceCondition
+          ? db.select().from(services).where(serviceCondition)
           : db.select().from(services)
       );
 

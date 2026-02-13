@@ -197,7 +197,6 @@ import AdminWhatsAppContacts from "./pages/admin/AdminWhatsAppContacts";
 import AdminWhatsAppNotifications from "./pages/admin/AdminWhatsAppNotifications";
 import AdminWhatsAppLog from "./pages/admin/AdminWhatsAppLog";
 import ClientLogin from "./pages/auth/ClientLogin";
-import VendorLogin from "./pages/auth/VendorLogin";
 // Moved to new structure
 
 // لوحة الأدمن المتقدمة
@@ -346,8 +345,8 @@ function Router() {
 
       {/* مسارات الدخول الأخرى */}
       <Route path="/client/login" component={ClientLogin} />
-      <Route path="/nasaq/login" component={VendorLogin} />
-      <Route path="/vendor/login" component={VendorLogin} />
+      <Route path="/nasaq/login" component={NasaqLogin} />
+      <Route path="/vendor/login" component={NasaqLogin} />
       <Route path="/subscriptions" component={Subscriptions} />
 
       <Route path="/souq/offers" component={MarketplaceOffers} />
@@ -365,8 +364,6 @@ function Router() {
       <Route path="/settings" component={Settings} />
       
       {/* لوحة المورد (نسق) - محمية بنظام VendorGuard */}
-      <Route path="/nasaq/login" component={VendorLogin} />
-      <Route path="/vendor/login" component={VendorLogin} />
       <Route path="/nasaq/register" component={VendorRegister} />
       <Route path="/vendor/register" component={VendorRegister} />
       <Route path="/nasaq/dashboard" component={withVendorGuard(VendorDashboardEnterprise)} />
@@ -447,10 +444,6 @@ function Router() {
             <Route path="/vendor/bulk-upload" component={withVendorGuard(BulkUpload)} />
 
       {/* Auth Routes */}
-      <Route path="/nasaq/login" component={VendorLogin} />
-      <Route path="/vendor/login" component={VendorLogin} />
-      <Route path="/nasaq/register" component={VendorRegister} />
-      <Route path="/vendor/register" component={VendorRegister} />
       <Route path="/vendor/dashboard" component={withVendorGuard(VendorDashboardNasaq)} />
 
       {/* General Pages */}

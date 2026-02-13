@@ -23,7 +23,7 @@ export const PORTAL_CONFIGS: Record<PortalId, PortalConfig> = {
     name: 'Nasaq',
     nameAr: 'نسق',
     pathPrefixes: ['/nasaq', '/vendor'],
-    loginRoute: '/vendor/auth/login',
+    loginRoute: '/vendor/login',
     defaultPublicLanding: '/nasaq',
     defaultPrivateLanding: '/nasaq/dashboard',
     publicPatterns: [
