@@ -185,7 +185,7 @@ export async function processOverdueTasks(): Promise<{
       )
     );
 
-  for (const task of overdueTasks as any[]) {
+  for (const task of (overdueTasks as unknown as any[])) {
     // التحقق من عدم إرسال تنبيه مسبقاً لنفس المهمة اليوم
     const today = new Date();
     today.setHours(0, 0, 0, 0);

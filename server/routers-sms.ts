@@ -8,13 +8,6 @@ import { z } from "zod";
 import { router, protectedProcedure } from "./_core/trpc";
 import { TRPCError } from "@trpc/server";
 
-// إجراء الأدمن فقط
-const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
-  if (ctx.user.role !== "admin") {
-    throw new TRPCError({ code: "FORBIDDEN", message: "غير مصرح لك" });
-  }
-  return next({ ctx });
-});
 import {
   sendSMS,
   sendWhatsApp,
