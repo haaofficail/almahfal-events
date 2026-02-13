@@ -70,10 +70,15 @@ export function useAuth(options?: UseAuthOptions) {
     if (typeof window === "undefined") return;
 
     // منع التوجيه المتكرر إذا كنا بالفعل في صفحة الدخول (مع أو بدون معاملات استعلام)
-    if (
-      window.location.pathname === redirectPath ||
-      window.location.pathname.startsWith(redirectPath)
-    ) {
+    const redirectBase = redirectPath;
+    const currentPath = window.location.pathname;
+    const onLoginPath =
+      currentPath === redirectBase ||
+      currentPath.startsWith(`${redirectBase}/`) ||
+      currentPath.startsWith(`${redirectBase}?`) ||
+      currentPath.startsWith(`${redirectBase}#`);
+
+    if (onLoginPath) {
       return;
     }
 

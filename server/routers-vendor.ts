@@ -415,13 +415,10 @@ export const vendorRouter = router({
           ? eq(facilities.orgId, orgId)
           : eq(facilities.ownerId, userId);
 
-      const facilityBaseQuery = db
+      const facilityRecords = await db
         .select({ id: facilities.id })
-        .from(facilities);
-
-      const facilityRecords = await (facilityFilter
-        ? facilityBaseQuery.where(facilityFilter)
-        : facilityBaseQuery);
+        .from(facilities)
+        .where(facilityFilter ?? undefined);
       const facilityIds = facilityRecords.map(f => f.id);
 
       if (!isAdmin && facilityIds.length === 0) {
@@ -433,12 +430,11 @@ export const vendorRouter = router({
         ? undefined
         : inArray(services.facilityId, facilityIds);
 
-      let servicesQuery = db.select().from(services);
-      if (serviceConditions) {
-        servicesQuery = servicesQuery.where(serviceConditions);
-      }
-
-      const facilityServices = await servicesQuery;
+      const facilityServices = await (
+        serviceConditions
+          ? db.select().from(services).where(serviceConditions)
+          : db.select().from(services)
+      );
 
       const enrichedServices = await Promise.all(
         facilityServices.map(async (service) => {
