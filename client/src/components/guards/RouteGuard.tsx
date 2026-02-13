@@ -39,7 +39,7 @@ const GUARD_TO_PORTAL: Record<GuardPortal, PortalId> = {
 // الأدوار المسموح بها لكل بوابة
 const PORTAL_ROLES: Record<GuardPortal, string[]> = {
   admin: ["admin"],
-  vendor: ["provider"],
+  vendor: ["provider", "admin", "moderator"],
   client: ["user", "provider", "admin"],
   public: [],
 };
@@ -48,6 +48,7 @@ const PORTAL_ROLES: Record<GuardPortal, string[]> = {
 const ROLE_HOME_PAGES: Record<string, string> = {
   admin: "/admin/dashboard",
   provider: "/nasaq/dashboard",
+  moderator: "/nasaq/dashboard",
   user: "/mahfal/dashboard",
 };
 
@@ -121,7 +122,14 @@ export function RouteGuard({ children, portal, requireAuth = true }: RouteGuardP
   const userRole = (user?.role || "user").toLowerCase();
 
   if (allowedRoles.length > 0 && !allowedRoles.includes(userRole)) {
-    const loginUrl = `${portalConfig.loginRoute}?next=${encodeURIComponent(location)}`;
+    // توجيه المستخدم لصفحته الرئيسية بدل صفحة تسجيل دخول البوابة الخطأ
+    const roleHomePage = ROLE_HOME_PAGES[userRole] || "/";
+
+    // منع الحلقة إذا كنا بالفعل في الصفحة الرئيسية للمستخدم
+    if (location === roleHomePage) {
+      console.warn('[RouteGuard] LOOP PREVENTED: Already on role home page');
+      return <UnauthorizedAccess userRole={userRole} attemptedPortal={portal} />;
+    }
 
     // منع الحلقة إذا كنا بالفعل في صفحة تسجيل الدخول
     if (
@@ -140,11 +148,11 @@ export function RouteGuard({ children, portal, requireAuth = true }: RouteGuardP
       currentPath: location,
       userRole,
       allowedRoles,
-      redirectTarget: loginUrl,
-      redirectReason: 'User role not allowed in this portal',
+      redirectTarget: roleHomePage,
+      redirectReason: 'User role not allowed in this portal, redirecting to role home page',
       timestamp: new Date().toISOString(),
     }));
-    return <Redirect to={loginUrl} />;
+    return <Redirect to={roleHomePage} />;
   }
 
   return <>{children}</>;

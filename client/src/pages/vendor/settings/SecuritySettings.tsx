@@ -1,14 +1,59 @@
 
+import { useState } from "react";
 import { trpc } from "@/lib/trpc";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
-import { Shield, Mail, LogIn, Smartphone, LogOut } from "lucide-react";
+import { Shield, Mail, LogIn, Smartphone, LogOut, Key } from "lucide-react";
 import { useNasaqTheme } from "@/hooks/useNasaqTheme";
 
 export default function SecuritySettings() {
   const { toast } = useToast();
   const { data: user, isLoading } = trpc.auth.me.useQuery();
+  const [showPasswordForm, setShowPasswordForm] = useState(false);
+  const [currentPassword, setCurrentPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+
+  const changePasswordMutation = trpc.authSimple.changePassword.useMutation({
+    onSuccess: () => {
+      toast({
+        title: "تم بنجاح",
+        description: "تم تغيير كلمة المرور بنجاح.",
+      });
+      setShowPasswordForm(false);
+      setCurrentPassword("");
+      setNewPassword("");
+    },
+    onError: (error) => {
+      toast({
+        title: "خطأ",
+        description: error.message || "حدث خطأ أثناء تغيير كلمة المرور.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const handleChangePassword = () => {
+    if (!currentPassword || !newPassword) {
+      toast({
+        title: "خطأ",
+        description: "يرجى ملء جميع الحقول.",
+        variant: "destructive",
+      });
+      return;
+    }
+    if (newPassword.length < 8) {
+      toast({
+        title: "خطأ",
+        description: "كلمة المرور الجديدة يجب أن تكون 8 أحرف على الأقل.",
+        variant: "destructive",
+      });
+      return;
+    }
+    changePasswordMutation.mutate({ currentPassword, newPassword });
+  };
 
   const handleComingSoon = () => {
     toast({
@@ -72,12 +117,64 @@ export default function SecuritySettings() {
         </CardContent>
       </Card>
 
+      {/* Change Password Form */}
+      {showPasswordForm && (
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Key className="h-6 w-6 text-[var(--nasaq-primary)]" />
+              <span>تغيير كلمة المرور</span>
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="currentPassword">كلمة المرور الحالية</Label>
+              <Input
+                id="currentPassword"
+                type="password"
+                value={currentPassword}
+                onChange={(e) => setCurrentPassword(e.target.value)}
+                placeholder="أدخل كلمة المرور الحالية"
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="newPassword">كلمة المرور الجديدة</Label>
+              <Input
+                id="newPassword"
+                type="password"
+                value={newPassword}
+                onChange={(e) => setNewPassword(e.target.value)}
+                placeholder="أدخل كلمة المرور الجديدة (8 أحرف على الأقل)"
+              />
+            </div>
+            <div className="flex gap-2">
+              <Button
+                onClick={handleChangePassword}
+                disabled={changePasswordMutation.isPending}
+              >
+                {changePasswordMutation.isPending ? "جاري التغيير..." : "تأكيد التغيير"}
+              </Button>
+              <Button
+                variant="outline"
+                onClick={() => {
+                  setShowPasswordForm(false);
+                  setCurrentPassword("");
+                  setNewPassword("");
+                }}
+              >
+                إلغاء
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+      )}
+
       <Card>
         <CardHeader>
           <CardTitle>إجراءات الأمان</CardTitle>
         </CardHeader>
         <CardContent className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <Button variant="outline" onClick={handleComingSoon}>تغيير كلمة المرور</Button>
+          <Button variant="outline" onClick={() => setShowPasswordForm(!showPasswordForm)}>تغيير كلمة المرور</Button>
           <Button variant="outline" onClick={handleComingSoon}>تفعيل المصادقة الثنائية (2FA)</Button>
           <Button variant="destructive" onClick={handleComingSoon}>
             <LogOut className="ml-2 h-4 w-4" />
