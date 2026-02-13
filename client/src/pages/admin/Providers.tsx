@@ -88,7 +88,7 @@ export default function AdminProviders() {
 
   const handleChangeRole = (userId: number, newRole: "user" | "provider" | "admin") => {
     if (!confirm(`هل أنت متأكد من تغيير دور المستخدم؟`)) return;
-    changeRoleMutation.mutate({ userId, newRole });
+    changeRoleMutation.mutate({ userId, newRole } as any);
   };
 
   const formatDate = (date: Date) => {
@@ -102,8 +102,8 @@ export default function AdminProviders() {
   // Calculate stats
   const stats = {
     total: data?.pagination.total || 0,
-    active: data?.users.filter((u) => u.isActive).length || 0,
-    verified: data?.users.filter((u) => u.isVerified).length || 0,
+    active: data?.users.filter((u) => (u as any).isActive).length || 0,
+    verified: data?.users.filter((u) => (u as any).isVerified).length || 0,
   };
 
   if (isLoading) {

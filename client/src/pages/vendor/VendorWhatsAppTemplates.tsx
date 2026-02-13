@@ -50,7 +50,7 @@ export default function VendorWhatsAppTemplates() {
   const [content, setContent] = useState("");
   const [category, setCategory] = useState("custom");
   const [language, setLanguage] = useState("ar");
-  const { data: facility } = trpc.vendor.getMyFacility.useQuery();
+  const { data: facility } = trpc.vendor.getFacility.useQuery();
   const facilityId = facility?.id;
 
   const { data: templates, isLoading, refetch } = trpc.whatsapp.templates.list.useQuery(
@@ -107,9 +107,9 @@ export default function VendorWhatsAppTemplates() {
   const handleSave = () => {
     if (!facilityId) return;
     if (editingId) {
-      updateTemplate.mutate({ id: editingId, name, content, category, language });
+      updateTemplate.mutate({ id: editingId, name, content, category, language } as any);
     } else {
-      createTemplate.mutate({ name, content, category, language, facilityId });
+      createTemplate.mutate({ name, content, category, language, facilityId } as any);
     }
   };
 

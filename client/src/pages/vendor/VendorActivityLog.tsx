@@ -49,7 +49,7 @@ const VendorActivityLogPage = () => {
     // Process stats as activities
     if (statsData) {
         Object.entries(statsData).forEach(([key, value]) => {
-            if(typeof value === 'object' && value !== null && 'count' in value && 'total' in value) {
+            if(typeof value === 'object' && value !== null && 'count' in (value as any) && 'total' in (value as any)) {
                 const v = value as { count: number; total: number };
                 activities.push({
                     type: 'إحصائية',

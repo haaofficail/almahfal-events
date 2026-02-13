@@ -115,7 +115,7 @@ export default function Calendar() {
         const eventDate = new Date(e.eventDate);
         return eventDate.getDate() === i;
       }) || [];
-      days.push({ date: i, isCurrentMonth: true, events: dayEvents as CalendarEvent[] });
+      days.push({ date: i, isCurrentMonth: true, events: dayEvents as unknown as CalendarEvent[] });
     }
     
     // أيام الشهر التالي

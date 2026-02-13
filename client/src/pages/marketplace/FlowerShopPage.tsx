@@ -166,7 +166,7 @@ export default function FlowerShopPage() {
     const itemsTotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
     const zone = deliveryZones?.find((z: any) => z.id === parseInt(deliveryZone));
     const deliveryPrice = zone?.price || 0;
-    return itemsTotal + deliveryPrice;
+    return itemsTotal + Number(deliveryPrice);
   }, [cart, deliveryZone, deliveryZones]);
 
   const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);

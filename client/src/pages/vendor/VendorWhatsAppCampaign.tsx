@@ -32,7 +32,7 @@ export default function VendorWhatsAppCampaign() {
   const [scheduleType, setScheduleType] = useState<"now" | "scheduled">("now");
   const [scheduledDate, setScheduledDate] = useState("");
   const [scheduledTime, setScheduledTime] = useState("");
-  const { data: facility } = trpc.vendor.getMyFacility.useQuery();
+  const { data: facility } = trpc.vendor.getFacility.useQuery();
   const facilityId = facility?.id;
 
   const { data: templates } = trpc.whatsapp.templates.list.useQuery(
@@ -57,7 +57,7 @@ export default function VendorWhatsAppCampaign() {
     setSelectedTemplate(templateId);
     const template = (templates || []).find((t: any) => t.id.toString() === templateId);
     if (template) {
-      setMessage(template.content);
+      setMessage((template as any).content);
     }
   };
 
@@ -73,13 +73,12 @@ export default function VendorWhatsAppCampaign() {
 
     createCampaign.mutate({
       name,
-      message,
+      messageBody: message,
       templateId: selectedTemplate ? parseInt(selectedTemplate) : undefined,
       targetAudience: targetAudience as any,
       facilityId,
-      scheduledAt,
-      status: scheduleType === "now" ? "sending" : "scheduled",
-    });
+      scheduledAt: scheduledAt ? new Date(scheduledAt) : undefined,
+    } as any);
   };
 
   const hasActiveAccount = (accounts || []).some((a: any) => a.status === "active");

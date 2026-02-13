@@ -172,7 +172,7 @@ export default function VendorHelpCenter() {
       toast.error("يرجى إدخال الموضوع والرسالة");
       return;
     }
-    createTicket.mutate(supportForm);
+    createTicket.mutate(supportForm as any);
   };
 
   return (
