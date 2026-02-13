@@ -10,7 +10,7 @@ import { getLoginUrl } from "@/const";
 import { souqBookingDraft } from "@/lib/preauthDraft";
 
 export default function ServiceDetails() {
-  const [, params] = useRoute("/souq/services/:id");
+  const [, params] = useRoute<{ id: string }>("/souq/services/:id");
   const [, navigate] = useLocation();
   const { toast } = useToast();
   const { user } = useAuth();
