@@ -409,30 +409,37 @@ export const vendorRouter = router({
       const isAdmin = ctx.user.role === "admin";
 
       // الحصول على المنشآت المستهدفة (حسب الدور أو المنظمة)
-      const facilityFilter = isAdmin
-        ? undefined
-        : orgId
+      let facilityIds: number[] = [];
+      if (!isAdmin) {
+        const facilityFilter = orgId
           ? eq(facilities.orgId, orgId)
           : eq(facilities.ownerId, userId);
 
-      const facilityRecords = await db
-        .select({ id: facilities.id })
-        .from(facilities)
-        .where(facilityFilter ?? undefined);
-      const facilityIds = facilityRecords.map(f => f.id);
-
-      if (!isAdmin && facilityIds.length === 0) {
-        return [];
+        const facilityRecords = await db
+          .select({ id: facilities.id })
+          .from(facilities)
+          .where(facilityFilter);
+        facilityIds = facilityRecords.map(f => f.id);
       }
 
-      // الحصول على خدمات المنشأة مع الصور
-      const serviceConditions = isAdmin
+      // الحصول على خدمات المنشأة مع الصور (فلترة حسب المالك أو المنظمة)
+      const serviceFilters = isAdmin ? [] : [eq(services.userId, userId)];
+      if (!isAdmin && orgId) {
+        serviceFilters.push(eq(services.orgId, orgId));
+      }
+      if (!isAdmin && facilityIds.length) {
+        serviceFilters.push(inArray(services.facilityId, facilityIds));
+      }
+
+      const serviceCondition = isAdmin
         ? undefined
-        : inArray(services.facilityId, facilityIds);
+        : serviceFilters.length === 1
+          ? serviceFilters[0]
+          : or(...serviceFilters);
 
       const facilityServices = await (
-        serviceConditions
-          ? db.select().from(services).where(serviceConditions)
+        serviceCondition
+          ? db.select().from(services).where(serviceCondition)
           : db.select().from(services)
       );
 
