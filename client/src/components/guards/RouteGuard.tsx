@@ -74,10 +74,13 @@ export function RouteGuard({ children, portal, requireAuth = true }: RouteGuardP
         ? "/vendor/login"
         : portalConfig.loginRoute;
 
+  const loginAliasPatterns =
+    portalConfig.publicPatterns?.filter(pattern => pattern.includes("login")) ?? [];
+
   const loginAliases = Array.from(new Set([
     loginBase,
     portalConfig.loginRoute,
-    ...(portal === "vendor" ? ["/vendor/auth/login", "/nasaq/auth/login"] : []),
+    ...loginAliasPatterns,
   ]));
   const isOnLoginPage = (path: string) =>
     loginAliases.some(base =>

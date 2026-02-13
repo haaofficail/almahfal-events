@@ -432,6 +432,10 @@ export const vendorRouter = router({
         serviceFilters.push(inArray(services.facilityId, facilityIds));
       }
 
+      if (!isAdmin && serviceFilters.length === 0) {
+        return [];
+      }
+
       const serviceCondition = isAdmin
         ? undefined
         : serviceFilters.length === 1

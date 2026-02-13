@@ -364,8 +364,6 @@ function Router() {
       <Route path="/settings" component={Settings} />
       
       {/* لوحة المورد (نسق) - محمية بنظام VendorGuard */}
-      <Route path="/nasaq/login" component={NasaqLogin} />
-      <Route path="/vendor/login" component={NasaqLogin} />
       <Route path="/nasaq/register" component={VendorRegister} />
       <Route path="/vendor/register" component={VendorRegister} />
       <Route path="/nasaq/dashboard" component={withVendorGuard(VendorDashboardEnterprise)} />
@@ -446,10 +444,6 @@ function Router() {
             <Route path="/vendor/bulk-upload" component={withVendorGuard(BulkUpload)} />
 
       {/* Auth Routes */}
-      <Route path="/nasaq/login" component={NasaqLogin} />
-      <Route path="/vendor/login" component={NasaqLogin} />
-      <Route path="/nasaq/register" component={VendorRegister} />
-      <Route path="/vendor/register" component={VendorRegister} />
       <Route path="/vendor/dashboard" component={withVendorGuard(VendorDashboardNasaq)} />
 
       {/* General Pages */}
