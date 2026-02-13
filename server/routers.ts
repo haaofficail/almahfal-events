@@ -470,7 +470,7 @@ export const appRouter = router({
           status: input.status,
         });
         
-        const bookingId = Number((booking as any)[0]?.insertId || (booking as any).insertId || 0);
+        const bookingId = Number((booking as any)[0]?.id ?? (booking as any).id ?? (booking as any)[0]?.insertId ?? (booking as any).insertId ?? 0);
         
         // إشعار للعميل
         await db.createNotification({

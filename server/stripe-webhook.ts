@@ -22,6 +22,8 @@ export interface WebhookResult {
   error?: string;
 }
 
+const memoryIdempotency = new Set<string>();
+
 export function verifyStripeSignature(payload: string, signature: string, secret: string): boolean {
   const config = getEnvConfig();
   if (config.skipStripeWebhookVerification) {
@@ -45,7 +47,7 @@ export function verifyStripeSignature(payload: string, signature: string, secret
 
 async function checkIdempotency(eventId: string): Promise<boolean> {
   const db = await getDb();
-  if (!db) return false;
+  if (!db) return memoryIdempotency.has(eventId);
   
   try {
     const [existing] = await db.select()
@@ -60,7 +62,10 @@ async function checkIdempotency(eventId: string): Promise<boolean> {
 
 async function saveIdempotency(eventId: string, result: WebhookResult): Promise<void> {
   const db = await getDb();
-  if (!db) return;
+  if (!db) {
+    memoryIdempotency.add(eventId);
+    return;
+  }
   
   const expiresAt = new Date();
   expiresAt.setDate(expiresAt.getDate() + 7);

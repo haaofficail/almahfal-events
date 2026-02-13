@@ -97,7 +97,12 @@ export async function createAddon(data: InsertServiceAddon) {
   const db = await getDb();
   if (!db) throw new Error("Database not available");
 
-  return await db.insert(serviceAddons).values(data);
+  return await db.insert(serviceAddons).values({
+    isAvailable: true,
+    createdAt: new Date(),
+    updatedAt: new Date(),
+    ...data,
+  });
 }
 
 /**
