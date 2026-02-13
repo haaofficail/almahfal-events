@@ -198,7 +198,7 @@ const AdminWhatsAppContacts = lazy(() => import("./pages/admin/AdminWhatsAppCont
 const AdminWhatsAppNotifications = lazy(() => import("./pages/admin/AdminWhatsAppNotifications"));
 const AdminWhatsAppLog = lazy(() => import("./pages/admin/AdminWhatsAppLog"));
 const ClientLogin = lazy(() => import("./pages/auth/ClientLogin"));
-const VendorLogin = lazy(() => import("./pages/auth/VendorLogin"));
+const VendorLogin = lazy(() => import("./pages/vendor/VendorLogin"));
 // Moved to new structure
 
 // لوحة الأدمن المتقدمة
