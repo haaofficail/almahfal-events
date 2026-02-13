@@ -164,31 +164,84 @@
 [2026-02-13T11:36:03.629Z] role: 'admin',
 [2026-02-13T11:36:03.629Z] phone: null
 [2026-02-13T11:36:03.630Z] }
-[2026-02-13T11:37:55.138Z] [Auth] Authenticated user: {
-[2026-02-13T11:37:55.139Z] id: 1,
-[2026-02-13T11:37:55.139Z] name: 'هاء',
-[2026-02-13T11:37:55.140Z] email: 'haa.officail@gmail.com',
-[2026-02-13T11:37:55.140Z] role: 'admin',
-[2026-02-13T11:37:55.140Z] phone: null
-[2026-02-13T11:37:55.140Z] }
-[2026-02-13T11:37:55.143Z] [Auth] Authenticated user: {
-[2026-02-13T11:37:55.143Z] id: 1,
-[2026-02-13T11:37:55.144Z] name: 'هاء',
-[2026-02-13T11:37:55.144Z] email: 'haa.officail@gmail.com',
-[2026-02-13T11:37:55.144Z] role: 'admin',
-[2026-02-13T11:37:55.145Z] phone: null
-[2026-02-13T11:37:55.145Z] }
-[2026-02-13T11:40:23.578Z] [Auth] Authenticated user: {
-[2026-02-13T11:40:23.579Z] id: 1,
-[2026-02-13T11:40:23.579Z] name: 'هاء',
-[2026-02-13T11:40:23.580Z] email: 'haa.officail@gmail.com',
-[2026-02-13T11:40:23.580Z] role: 'admin',
-[2026-02-13T11:40:23.581Z] phone: null
-[2026-02-13T11:40:23.581Z] }
-[2026-02-13T11:40:23.584Z] [Auth] Authenticated user: {
-[2026-02-13T11:40:23.585Z] id: 1,
-[2026-02-13T11:40:23.585Z] name: 'هاء',
-[2026-02-13T11:40:23.585Z] email: 'haa.officail@gmail.com',
-[2026-02-13T11:40:23.586Z] role: 'admin',
-[2026-02-13T11:40:23.586Z] phone: null
-[2026-02-13T11:40:23.586Z] }
+[2026-02-13T12:03:42.554Z] Starting dev server with command: pnpm run dev
+[2026-02-13T12:03:43.396Z] 
+[2026-02-13T12:03:43.397Z] > almahfal-events@1.0.0 dev /home/ubuntu/almahfal-events
+[2026-02-13T12:03:43.398Z] > NODE_ENV=development tsx watch server/_core/index.ts
+[2026-02-13T12:03:43.398Z] 
+[2026-02-13T12:03:45.874Z] [OAuth] Initialized with baseURL: https://api.manus.im
+[2026-02-13T12:03:47.005Z] Server running on http://localhost:3000/
+[2026-02-13T12:03:47.006Z] [Cron] بدء نظام التذكيرات المجدولة (كل ساعة)
+[2026-02-13T12:03:47.007Z] [Cron] بدء تشغيل التذكيرات - 2026-02-13T12:03:47.005Z
+[2026-02-13T12:03:47.010Z] [Subscription Notifications] بدء تشغيل الـ cron job...
+[2026-02-13T12:03:47.010Z] [Subscription Notifications] بدء التحقق من الاشتراكات...
+[2026-02-13T12:03:47.011Z] [iCal Sync] تم تفعيل المزامنة التلقائية (كل ساعة)
+[2026-02-13T12:03:48.439Z] [Subscription Notifications] تم إرسال 0 إشعار
+[2026-02-13T12:03:48.649Z] [Cron] تم معالجة 1 حجز، إرسال 0 تذكير
+[2026-02-13T12:03:49.246Z] [baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[2026-02-13T12:03:53.953Z] [Auth] Missing session cookie
+[2026-02-13T12:03:53.964Z] [Auth] Missing session cookie
+[2026-02-13T12:04:06.052Z] [Auth] Authenticated user: {
+[2026-02-13T12:04:06.052Z] id: 1,
+[2026-02-13T12:04:06.053Z] name: 'هاء',
+[2026-02-13T12:04:06.053Z] email: 'haa.officail@gmail.com',
+[2026-02-13T12:04:06.053Z] role: 'admin',
+[2026-02-13T12:04:06.054Z] phone: null
+[2026-02-13T12:04:06.054Z] }
+[2026-02-13T12:04:06.054Z] [Auth] Authenticated user: {
+[2026-02-13T12:04:06.055Z] id: 1,
+[2026-02-13T12:04:06.055Z] name: 'هاء',
+[2026-02-13T12:04:06.055Z] email: 'haa.officail@gmail.com',
+[2026-02-13T12:04:06.055Z] role: 'admin',
+[2026-02-13T12:04:06.056Z] phone: null
+[2026-02-13T12:04:06.057Z] }
+[2026-02-13T12:04:34.874Z] [Auth] Authenticated user: {
+[2026-02-13T12:04:34.875Z] id: 1,
+[2026-02-13T12:04:34.875Z] name: 'هاء',
+[2026-02-13T12:04:34.875Z] email: 'haa.officail@gmail.com',
+[2026-02-13T12:04:34.876Z] role: 'admin',
+[2026-02-13T12:04:34.876Z] phone: null
+[2026-02-13T12:04:34.876Z] }
+[2026-02-13T12:04:36.664Z] [Auth] Authenticated user: {
+[2026-02-13T12:04:36.665Z] id: 1,
+[2026-02-13T12:04:36.666Z] name: 'هاء',
+[2026-02-13T12:04:36.666Z] email: 'haa.officail@gmail.com',
+[2026-02-13T12:04:36.666Z] role: 'admin',
+[2026-02-13T12:04:36.667Z] phone: null
+[2026-02-13T12:04:36.667Z] }
+[2026-02-13T12:04:36.673Z] [Auth] Authenticated user: {
+[2026-02-13T12:04:36.673Z] id: 1,
+[2026-02-13T12:04:36.674Z] name: 'هاء',
+[2026-02-13T12:04:36.674Z] email: 'haa.officail@gmail.com',
+[2026-02-13T12:04:36.675Z] role: 'admin',
+[2026-02-13T12:04:36.675Z] phone: null
+[2026-02-13T12:04:36.675Z] }
+[2026-02-13T12:04:47.235Z] [iCal Sync] لا توجد تقويمات للمزامنة
+[2026-02-13T12:09:59.096Z] [Auth] Authenticated user: {
+[2026-02-13T12:09:59.136Z] id: 1,
+[2026-02-13T12:09:59.149Z] name: 'هاء',
+[2026-02-13T12:09:59.150Z] email: 'haa.officail@gmail.com',
+[2026-02-13T12:09:59.150Z] role: 'admin',
+[2026-02-13T12:09:59.150Z] phone: null
+[2026-02-13T12:09:59.158Z] }
+[2026-02-13T12:09:59.161Z] [Auth] Authenticated user: {
+[2026-02-13T12:09:59.179Z] id: 1,
+[2026-02-13T12:09:59.180Z] name: 'هاء',
+[2026-02-13T12:09:59.216Z] email: 'haa.officail@gmail.com',
+[2026-02-13T12:09:59.221Z] role: 'admin',
+[2026-02-13T12:09:59.222Z] phone: null
+[2026-02-13T12:09:59.223Z] }
+[2026-02-13T12:10:01.719Z] [Auth] Authenticated user: {
+[2026-02-13T12:10:01.784Z] id: 1,
+[2026-02-13T12:10:01.795Z] name: 'هاء',
+[2026-02-13T12:10:01.798Z] email: 'haa.officail@gmail.com',
+[2026-02-13T12:10:01.799Z] role: 'admin',
+[2026-02-13T12:10:01.799Z] phone: null
+[2026-02-13T12:10:01.800Z] }
+[2026-02-13T12:10:01.800Z] [Auth] Authenticated user: {
+[2026-02-13T12:10:01.800Z] id: 1,
+[2026-02-13T12:10:01.800Z] name: 'هاء',
+[2026-02-13T12:10:01.801Z] email: 'haa.officail@gmail.com',
+[2026-02-13T12:10:01.801Z] role: 'admin',
+[2026-02-13T12:10:01.801Z] phone: null
+[2026-02-13T12:10:01.802Z] }
