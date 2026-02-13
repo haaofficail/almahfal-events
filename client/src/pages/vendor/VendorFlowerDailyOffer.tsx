@@ -73,17 +73,17 @@ export default function VendorFlowerDailyOffer() {
   }, [inventory]);
 
   const handleAddToDailyOffer = (id: number) => {
-    updateInventoryMutation.mutate({ id, isInDailyOffer: true });
+    updateInventoryMutation.mutate({ id, isInDailyOffer: true } as any);
     toast.success("تمت إضافته لعرض اليوم");
   };
 
   const handleRemoveFromDailyOffer = (id: number) => {
-    updateInventoryMutation.mutate({ id, isInDailyOffer: false });
+    updateInventoryMutation.mutate({ id, isInDailyOffer: false } as any);
     toast.success("تمت إزالته من عرض اليوم");
   };
 
   const handleDeactivate = (id: number) => {
-    updateInventoryMutation.mutate({ id, isActive: false });
+    updateInventoryMutation.mutate({ id, isActive: false } as any);
     toast.success("تم إيقاف العرض");
   };
 
@@ -241,8 +241,8 @@ export default function VendorFlowerDailyOffer() {
               <p className="text-xs nasaq-text-sec">المصدر (كيني/هولندي) — افتراضياً مخفي</p>
             </div>
             <Switch
-              checked={!!rules?.showFlowerDetailsToCustomer}
-              onCheckedChange={(v) => updateRulesMutation.mutate({ facilityId: facilityId!, showFlowerDetailsToCustomer: v })}
+              checked={!!(rules as any)?.showFlowerDetailsToCustomer}
+              onCheckedChange={(v) => updateRulesMutation.mutate({ facilityId: facilityId!, showFlowerDetailsToCustomer: v } as any)}
             />
           </div>
         </div>

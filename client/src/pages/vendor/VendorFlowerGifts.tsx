@@ -76,8 +76,8 @@ export default function VendorFlowerGifts() {
       isAvailableToday: formData.isAvailableToday,
       isActive: formData.isActive,
     };
-    if (editingItem) updateMutation.mutate({ id: editingItem.id, ...payload });
-    else addMutation.mutate(payload);
+    if (editingItem) updateMutation.mutate({ id: editingItem.id, ...payload } as any);
+    else addMutation.mutate(payload as any);
   };
 
   const startEdit = (item: any) => {
