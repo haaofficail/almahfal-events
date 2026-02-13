@@ -116,7 +116,7 @@ export async function processUpcomingReminders(): Promise<{
             eq(notifications.userId, user.id),
             eq(notifications.type, "booking_reminder"),
             sql`JSON_EXTRACT(${notifications.metadata}, '$.bookingId') = ${booking.id}`,
-            sql.raw(`JSON_EXTRACT(metadata, '$.reminderKey') = '${templateKey}'`)
+            sql`JSON_EXTRACT(metadata, '$.reminderKey') = ${templateKey}`
           )
         )
         .limit(1);
@@ -185,7 +185,7 @@ export async function processOverdueTasks(): Promise<{
       )
     );
 
-  for (const task of overdueTasks as any[]) {
+  for (const task of (overdueTasks as unknown as any[])) {
     // التحقق من عدم إرسال تنبيه مسبقاً لنفس المهمة اليوم
     const today = new Date();
     today.setHours(0, 0, 0, 0);

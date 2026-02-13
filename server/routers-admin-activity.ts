@@ -351,16 +351,16 @@ export const adminActivityRouter = router({
       
       const { id, ...updateData } = input;
       
-      const setClause: string[] = [];
-      if (updateData.nameAr !== undefined) setClause.push(`name_ar = '${updateData.nameAr}'`);
-      if (updateData.description !== undefined) setClause.push(`description = '${updateData.description}'`);
-      if (updateData.permissions !== undefined) setClause.push(`permissions = '${JSON.stringify(updateData.permissions)}'`);
-      if (updateData.level !== undefined) setClause.push(`level = ${updateData.level}`);
-      if (updateData.isActive !== undefined) setClause.push(`is_active = ${updateData.isActive}`);
+      const setClauses: ReturnType<typeof sql>[] = [];
+      if (updateData.nameAr !== undefined) setClauses.push(sql`name_ar = ${updateData.nameAr}`);
+      if (updateData.description !== undefined) setClauses.push(sql`description = ${updateData.description}`);
+      if (updateData.permissions !== undefined) setClauses.push(sql`permissions = ${JSON.stringify(updateData.permissions)}`);
+      if (updateData.level !== undefined) setClauses.push(sql`level = ${updateData.level}`);
+      if (updateData.isActive !== undefined) setClauses.push(sql`is_active = ${updateData.isActive}`);
       
-      if (setClause.length > 0) {
+      if (setClauses.length > 0) {
         await db.execute(sql`
-          UPDATE admin_roles SET ${sql.raw(setClause.join(', '))} WHERE id = ${id}
+          UPDATE admin_roles SET ${sql.join(setClauses, sql`, `)} WHERE id = ${id}
         `);
       }
       

@@ -8,29 +8,7 @@ import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import { ENV } from "./_core/env";
 import { COOKIE_NAME } from "@shared/const";
-
-// أرقام الديمو للاختبار (رمز OTP ثابت: 123456)
-const DEMO_PHONES = [
-  "966500000000", // رقم ديمو عام
-  "966555555555", // رقم ديمو أدمن
-  "966500000001", // رقم ديمو مورد
-];
-const DEMO_OTP = "123456";
-
-// التحقق من رقم ديمو
-function isDemoPhone(phone: string): boolean {
-  return DEMO_PHONES.includes(phone);
-}
-
-// توليد رمز OTP عشوائي من 6 أرقام
-function generateOTP(phone: string): string {
-  // إذا كان رقم ديمو، استخدم رمز ثابت
-  if (isDemoPhone(phone)) {
-    console.log(`[OTP] رقم ديمو - الرمز: ${DEMO_OTP}`);
-    return DEMO_OTP;
-  }
-  return Math.floor(100000 + Math.random() * 900000).toString();
-}
+import { formatSaudiPhone, generateOTP, isDemoPhone } from "./_core/auth-utils";
 
 // إرسال SMS (محاكاة - يمكن استبدالها بخدمة SMS حقيقية)
 async function sendSMS(phone: string, message: string): Promise<boolean> {
@@ -45,31 +23,6 @@ async function sendSMS(phone: string, message: string): Promise<boolean> {
   
   // محاكاة نجاح الإرسال
   return true;
-}
-
-// تنسيق رقم الهاتف السعودي
-function formatSaudiPhone(phone: string): string {
-  // إزالة المسافات والرموز
-  let cleaned = phone.replace(/[\s\-\(\)]/g, '');
-  
-  // إذا بدأ بـ 05، أضف 966
-  if (cleaned.startsWith('05')) {
-    cleaned = '966' + cleaned.substring(1);
-  }
-  // إذا بدأ بـ 5، أضف 966
-  else if (cleaned.startsWith('5') && cleaned.length === 9) {
-    cleaned = '966' + cleaned;
-  }
-  // إذا بدأ بـ +966، أزل +
-  else if (cleaned.startsWith('+966')) {
-    cleaned = cleaned.substring(1);
-  }
-  // إذا بدأ بـ 00966، أزل 00
-  else if (cleaned.startsWith('00966')) {
-    cleaned = cleaned.substring(2);
-  }
-  
-  return cleaned;
 }
 
 export const customAuthRouter = router({

@@ -43,7 +43,7 @@ export default function VendorWhatsApp() {
   const [accessToken, setAccessToken] = useState("");
 
   // Fetch vendor's facility
-  const { data: facility } = trpc.vendor.getMyFacility.useQuery();
+  const { data: facility } = trpc.vendor.getFacility.useQuery();
   const facilityId = facility?.id;
 
   // Fetch WhatsApp accounts for this vendor
@@ -466,9 +466,9 @@ function QuickSendForm({ hasActiveAccount, templates, facilityId }: {
             }
             sendMessage.mutate({
               recipientPhone: phone,
-              content: message,
+              messageBody: message,
               messageType: "text",
-            });
+            } as any);
           }}
           disabled={sendMessage.isPending || !phone || !message}
           style={{ backgroundColor: NASAQ_BLUE }}

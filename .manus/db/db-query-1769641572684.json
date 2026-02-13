@@ -1,9 +1,0 @@
-{
-  "query": "CREATE TABLE IF NOT EXISTS service_provider_assignments (\n  id INT AUTO_INCREMENT PRIMARY KEY,\n  service_id INT NOT NULL,\n  provider_id INT NOT NULL,\n  is_active BOOLEAN DEFAULT true,\n  custom_price DECIMAL(10,2),\n  custom_duration INT,\n  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,\n  INDEX idx_service (service_id),\n  INDEX idx_provider (provider_id),\n  UNIQUE KEY unique_service_provider (service_id, provider_id)\n);",
-  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute CREATE TABLE IF NOT EXISTS service_provider_assignments (\n  id INT AUTO_INCREMENT PRIMARY KEY,\n  service_id INT NOT NULL,\n  provider_id INT NOT NULL,\n  is_active BOOLEAN DEFAULT true,\n  custom_price DECIMAL(10,2),\n  custom_duration INT,\n  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,\n  INDEX idx_service (service_id),\n  INDEX idx_provider (provider_id),\n  UNIQUE KEY unique_service_provider (service_id, provider_id)\n);",
-  "rows": [],
-  "messages": [],
-  "stdout": "",
-  "stderr": "",
-  "execution_time_ms": 1730
-}

@@ -1,9 +1,0 @@
-{
-  "query": "ALTER TABLE facilities ADD COLUMN marketplaceEnabled BOOLEAN DEFAULT FALSE;\nALTER TABLE facilities ADD COLUMN marketplaceEnabledAt TIMESTAMP NULL;\nALTER TABLE facilities ADD COLUMN marketplaceEnabledBy INT NULL;\nALTER TABLE subscription_plans ADD COLUMN marketplace_access BOOLEAN DEFAULT FALSE;",
-  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute ALTER TABLE facilities ADD COLUMN marketplaceEnabled BOOLEAN DEFAULT FALSE;\nALTER TABLE facilities ADD COLUMN marketplaceEnabledAt TIMESTAMP NULL;\nALTER TABLE facilities ADD COLUMN marketplaceEnabledBy INT NULL;\nALTER TABLE subscription_plans ADD COLUMN marketplace_access BOOLEAN DEFAULT FALSE;",
-  "rows": [],
-  "messages": [],
-  "stdout": "",
-  "stderr": "",
-  "execution_time_ms": 3824
-}

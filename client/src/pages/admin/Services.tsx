@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "wouter";
 import { trpc } from "@/lib/trpc";
 import { Button } from "@/components/ui/button";
 import {
@@ -115,10 +116,12 @@ export default function AdminServices() {
             إدارة الخدمات المتاحة في النظام
           </p>
         </div>
-        <Button className="bg-[var(--admin-primary)] text-white hover:opacity-90">
-          <Plus className="ml-2 h-4 w-4" />
-          إضافة خدمة جديدة
-        </Button>
+        <Link href="/vendor/add/service">
+          <Button className="bg-[var(--admin-primary)] text-white hover:opacity-90">
+            <Plus className="ml-2 h-4 w-4" />
+            إضافة خدمة جديدة
+          </Button>
+        </Link>
       </div>
 
       {/* Stats */}

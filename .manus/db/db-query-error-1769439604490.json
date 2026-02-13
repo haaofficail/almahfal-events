@@ -1,8 +1,0 @@
-{
-  "query": "INSERT INTO notifications (user_id, title, message, type, priority, is_read, created_at) VALUES \n(1, 'تم تأكيد حجزك', 'تم تأكيد حجز قاعة الفخامة ليوم الجمعة القادم', 'booking', 'high', false, NOW()),\n(1, 'تقييم جديد', 'حصلت على تقييم ٥ نجوم من العميل أحمد', 'review', 'medium', false, NOW() - INTERVAL 1 HOUR),\n(1, 'تذكير بالمناسبة', 'باقي ٣ أيام على حفل الزفاف - تأكد من جاهزية كل شيء', 'booking', 'high', false, NOW() - INTERVAL 2 HOUR),\n(1, 'عرض خاص', 'خصم ٢٠٪ على خدمات التصوير لفترة محدودة', 'promotion', 'low', true, NOW() - INTERVAL 1 DAY),\n(1, 'رسالة جديدة', 'لديك رسالة جديدة من قاعة النخبة', 'message', 'medium', false, NOW() - INTERVAL 3 HOUR);",
-  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute INSERT INTO notifications (user_id, title, message, type, priority, is_read, created_at) VALUES \n(1, 'تم تأكيد حجزك', 'تم تأكيد حجز قاعة الفخامة ليوم الجمعة القادم', 'booking', 'high', false, NOW()),\n(1, 'تقييم جديد', 'حصلت على تقييم ٥ نجوم من العميل أحمد', 'review', 'medium', false, NOW() - INTERVAL 1 HOUR),\n(1, 'تذكير بالمناسبة', 'باقي ٣ أيام على حفل الزفاف - تأكد من جاهزية كل شيء', 'booking', 'high', false, NOW() - INTERVAL 2 HOUR),\n(1, 'عرض خاص', 'خصم ٢٠٪ على خدمات التصوير لفترة محدودة', 'promotion', 'low', true, NOW() - INTERVAL 1 DAY),\n(1, 'رسالة جديدة', 'لديك رسالة جديدة من قاعة النخبة', 'message', 'medium', false, NOW() - INTERVAL 3 HOUR);",
-  "returncode": 1,
-  "logs": [
-    "ERROR 1054 (42S22) at line 1: Unknown column 'user_id' in 'field list'"
-  ]
-}

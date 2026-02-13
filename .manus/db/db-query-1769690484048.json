@@ -1,9 +1,0 @@
-{
-  "query": "ALTER TABLE facilities \nADD COLUMN bankName VARCHAR(100),\nADD COLUMN bankAccountName VARCHAR(255),\nADD COLUMN bankAccountNumber VARCHAR(50),\nADD COLUMN iban VARCHAR(34),\nADD COLUMN swiftCode VARCHAR(20),\nADD COLUMN bankVerified BOOLEAN DEFAULT FALSE,\nADD COLUMN workingHours TEXT,\nADD COLUMN socialMedia TEXT;",
-  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute ALTER TABLE facilities \nADD COLUMN bankName VARCHAR(100),\nADD COLUMN bankAccountName VARCHAR(255),\nADD COLUMN bankAccountNumber VARCHAR(50),\nADD COLUMN iban VARCHAR(34),\nADD COLUMN swiftCode VARCHAR(20),\nADD COLUMN bankVerified BOOLEAN DEFAULT FALSE,\nADD COLUMN workingHours TEXT,\nADD COLUMN socialMedia TEXT;",
-  "rows": [],
-  "messages": [],
-  "stdout": "",
-  "stderr": "",
-  "execution_time_ms": 6392
-}

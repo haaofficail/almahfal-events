@@ -1,8 +1,0 @@
-{
-  "query": "DELETE FROM services WHERE name_ar = 'Test Service for Reviews' OR name_en = 'Test Service for Reviews';",
-  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute DELETE FROM services WHERE name_ar = 'Test Service for Reviews' OR name_en = 'Test Service for Reviews';",
-  "returncode": 1,
-  "logs": [
-    "ERROR 1054 (42S22) at line 1: Unknown column 'name_ar' in 'where clause'"
-  ]
-}

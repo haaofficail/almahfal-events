@@ -1,9 +1,0 @@
-{
-  "query": "\nALTER TABLE `user_subscriptions` \nADD COLUMN IF NOT EXISTS `stripe_customer_id` varchar(100),\nADD COLUMN IF NOT EXISTS `stripe_subscription_id` varchar(100),\nADD COLUMN IF NOT EXISTS `grace_period_end` timestamp NULL,\nADD COLUMN IF NOT EXISTS `dunning_attempts` int DEFAULT 0,\nADD COLUMN IF NOT EXISTS `last_dunning_at` timestamp NULL;\n",
-  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute \nALTER TABLE `user_subscriptions` \nADD COLUMN IF NOT EXISTS `stripe_customer_id` varchar(100),\nADD COLUMN IF NOT EXISTS `stripe_subscription_id` varchar(100),\nADD COLUMN IF NOT EXISTS `grace_period_end` timestamp NULL,\nADD COLUMN IF NOT EXISTS `dunning_attempts` int DEFAULT 0,\nADD COLUMN IF NOT EXISTS `last_dunning_at` timestamp NULL;\n",
-  "rows": [],
-  "messages": [],
-  "stdout": "",
-  "stderr": "",
-  "execution_time_ms": 4172
-}

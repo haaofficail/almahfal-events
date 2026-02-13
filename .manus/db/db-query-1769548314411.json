@@ -1,9 +1,0 @@
-{
-  "query": "CREATE TABLE IF NOT EXISTS field_guidance (\n  id int AUTO_INCREMENT PRIMARY KEY,\n  field_key varchar(100) NOT NULL,\n  entity_type varchar(50) NOT NULL,\n  business_type enum('salon','venue','kosha','catering','photography','rental','store','all') DEFAULT 'all',\n  mode enum('private','marketplace','all') DEFAULT 'all',\n  label_ar varchar(100) NOT NULL,\n  label_en varchar(100),\n  placeholder varchar(255),\n  helper_text varchar(500),\n  example varchar(255),\n  tooltip text,\n  validation_message varchar(500),\n  sort_order int DEFAULT 0,\n  is_active boolean DEFAULT true NOT NULL,\n  created_at timestamp DEFAULT CURRENT_TIMESTAMP NOT NULL,\n  updated_at timestamp DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP NOT NULL\n);",
-  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute CREATE TABLE IF NOT EXISTS field_guidance (\n  id int AUTO_INCREMENT PRIMARY KEY,\n  field_key varchar(100) NOT NULL,\n  entity_type varchar(50) NOT NULL,\n  business_type enum('salon','venue','kosha','catering','photography','rental','store','all') DEFAULT 'all',\n  mode enum('private','marketplace','all') DEFAULT 'all',\n  label_ar varchar(100) NOT NULL,\n  label_en varchar(100),\n  placeholder varchar(255),\n  helper_text varchar(500),\n  example varchar(255),\n  tooltip text,\n  validation_message varchar(500),\n  sort_order int DEFAULT 0,\n  is_active boolean DEFAULT true NOT NULL,\n  created_at timestamp DEFAULT CURRENT_TIMESTAMP NOT NULL,\n  updated_at timestamp DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP NOT NULL\n);",
-  "rows": [],
-  "messages": [],
-  "stdout": "",
-  "stderr": "",
-  "execution_time_ms": 1761
-}

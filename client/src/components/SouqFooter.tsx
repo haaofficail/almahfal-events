@@ -94,18 +94,18 @@ export function SouqFooter() {
 
             {/* Social Media */}
             <div className="flex gap-3 mt-4">
-              <a href="#" className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors">
+              <span className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center cursor-default opacity-60" aria-label="Facebook" title="قريباً">
                 <Facebook className="w-4 h-4" />
-              </a>
-              <a href="#" className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors">
+              </span>
+              <span className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center cursor-default opacity-60" aria-label="Twitter" title="قريباً">
                 <Twitter className="w-4 h-4" />
-              </a>
-              <a href="#" className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors">
+              </span>
+              <span className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center cursor-default opacity-60" aria-label="Instagram" title="قريباً">
                 <Instagram className="w-4 h-4" />
-              </a>
-              <a href="#" className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors">
+              </span>
+              <span className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center cursor-default opacity-60" aria-label="LinkedIn" title="قريباً">
                 <Linkedin className="w-4 h-4" />
-              </a>
+              </span>
             </div>
           </div>
         </div>

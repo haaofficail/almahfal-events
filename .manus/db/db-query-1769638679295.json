@@ -1,9 +1,0 @@
-{
-  "query": "CREATE TABLE IF NOT EXISTS booking_answers (\n  id INT AUTO_INCREMENT PRIMARY KEY,\n  booking_id INT NOT NULL,\n  question_id INT NOT NULL,\n  answer_text TEXT,\n  answer_json TEXT,\n  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL\n);",
-  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute CREATE TABLE IF NOT EXISTS booking_answers (\n  id INT AUTO_INCREMENT PRIMARY KEY,\n  booking_id INT NOT NULL,\n  question_id INT NOT NULL,\n  answer_text TEXT,\n  answer_json TEXT,\n  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL\n);",
-  "rows": [],
-  "messages": [],
-  "stdout": "",
-  "stderr": "",
-  "execution_time_ms": 1861
-}

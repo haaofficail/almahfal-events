@@ -1,8 +1,0 @@
-{
-  "query": "CREATE INDEX IF NOT EXISTS idx_vendor_profiles_userId ON vendor_profiles(user_id);\nCREATE INDEX IF NOT EXISTS idx_invoices_facilityId ON invoices(facilityId);\nCREATE INDEX IF NOT EXISTS idx_invoices_customerId ON invoices(customerId);\nCREATE INDEX IF NOT EXISTS idx_flower_inventory_facilityId ON flower_inventory(facility_id);\nCREATE INDEX IF NOT EXISTS idx_bouquet_templates_facilityId ON bouquet_templates(facility_id);\nCREATE INDEX IF NOT EXISTS idx_flower_orders_facilityId ON flower_orders(facility_id);\nCREATE INDEX IF NOT EXISTS idx_flower_orders_userId ON flower_orders(user_id)",
-  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute CREATE INDEX IF NOT EXISTS idx_vendor_profiles_userId ON vendor_profiles(user_id);\nCREATE INDEX IF NOT EXISTS idx_invoices_facilityId ON invoices(facilityId);\nCREATE INDEX IF NOT EXISTS idx_invoices_customerId ON invoices(customerId);\nCREATE INDEX IF NOT EXISTS idx_flower_inventory_facilityId ON flower_inventory(facility_id);\nCREATE INDEX IF NOT EXISTS idx_bouquet_templates_facilityId ON bouquet_templates(facility_id);\nCREATE INDEX IF NOT EXISTS idx_flower_orders_facilityId ON flower_orders(facility_id);\nCREATE INDEX IF NOT EXISTS idx_flower_orders_userId ON flower_orders(user_id)",
-  "returncode": 1,
-  "logs": [
-    "ERROR 1072 (42000) at line 7: column does not exist: user_id"
-  ]
-}

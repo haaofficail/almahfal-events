@@ -1,9 +1,0 @@
-{
-  "query": "CREATE TABLE IF NOT EXISTS `service_types` (\n  `id` int AUTO_INCREMENT NOT NULL,\n  `name_ar` varchar(100) NOT NULL,\n  `name_en` varchar(100),\n  `slug` varchar(100) NOT NULL UNIQUE,\n  `description` text,\n  `icon` varchar(50),\n  `color` varchar(20) DEFAULT '#6366F1',\n  `dynamic_fields` json,\n  `display_order` int DEFAULT 0,\n  `is_active` boolean DEFAULT true NOT NULL,\n  `created_at` timestamp NOT NULL DEFAULT (now()),\n  `updated_at` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,\n  CONSTRAINT `service_types_id` PRIMARY KEY(`id`)\n);",
-  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute CREATE TABLE IF NOT EXISTS `service_types` (\n  `id` int AUTO_INCREMENT NOT NULL,\n  `name_ar` varchar(100) NOT NULL,\n  `name_en` varchar(100),\n  `slug` varchar(100) NOT NULL UNIQUE,\n  `description` text,\n  `icon` varchar(50),\n  `color` varchar(20) DEFAULT '#6366F1',\n  `dynamic_fields` json,\n  `display_order` int DEFAULT 0,\n  `is_active` boolean DEFAULT true NOT NULL,\n  `created_at` timestamp NOT NULL DEFAULT (now()),\n  `updated_at` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,\n  CONSTRAINT `service_types_id` PRIMARY KEY(`id`)\n);",
-  "rows": [],
-  "messages": [],
-  "stdout": "",
-  "stderr": "",
-  "execution_time_ms": 1724
-}

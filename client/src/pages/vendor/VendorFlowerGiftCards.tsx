@@ -80,8 +80,8 @@ export default function VendorFlowerGiftCards() {
       isActive: formData.isActive,
       allowCustomImage: formData.allowCustomImage,
     };
-    if (editingItem) updateMutation.mutate({ id: editingItem.id, ...payload });
-    else addMutation.mutate(payload);
+    if (editingItem) updateMutation.mutate({ id: editingItem.id, ...payload } as any);
+    else addMutation.mutate(payload as any);
   };
 
   const startEdit = (item: any) => {
@@ -125,8 +125,8 @@ export default function VendorFlowerGiftCards() {
               <p className="text-xs nasaq-text-sec">العميل يرفع صورة كخلفية للكرت</p>
             </div>
             <Switch
-              checked={!!rules?.allowCustomGiftCardImage}
-              onCheckedChange={(v) => updateRulesMutation.mutate({ facilityId: facilityId!, allowCustomGiftCardImage: v })}
+              checked={!!(rules as any)?.allowCustomGiftCardImage}
+              onCheckedChange={(v) => updateRulesMutation.mutate({ facilityId: facilityId!, allowCustomGiftCardImage: v } as any)}
             />
           </div>
         </div>

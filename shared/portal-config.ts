@@ -23,12 +23,13 @@ export const PORTAL_CONFIGS: Record<PortalId, PortalConfig> = {
     name: 'Nasaq',
     nameAr: 'نسق',
     pathPrefixes: ['/nasaq', '/vendor'],
-    loginRoute: '/nasaq/auth/login',
+    loginRoute: '/vendor/auth/login',
     defaultPublicLanding: '/nasaq',
     defaultPrivateLanding: '/nasaq/dashboard',
     publicPatterns: [
       '/nasaq',
       '/nasaq/auth/login',
+      '/vendor/auth/login',
       '/nasaq/login',
       '/nasaq/register',
       '/nasaq/join',
@@ -242,6 +243,24 @@ export function detectPortal(path: string): PortalId {
   if (path.startsWith('/souq') || path.startsWith('/marketplace') || path.startsWith('/market') || path.startsWith('/facility') || path === '/offers' || path.startsWith('/offer/') || path.startsWith('/vendors')) return 'souq';
   return 'mahfal';
 }
+
+/**
+ * Resolve portal strictly from pathname only.
+ * Alias for detectPortal - emphasizes pathname-only resolution.
+ * Must never use session role, cookie, or any auth state.
+ */
+export const resolvePortal = detectPortal;
+
+/**
+ * Allowed roles per portal.
+ * Used by RouteGuard to determine if a user can access a portal.
+ */
+export const PORTAL_ALLOWED_ROLES: Record<PortalId, string[]> = {
+  admin: ['admin'],
+  nasaq: ['provider', 'moderator'],
+  souq: ['user', 'provider'],
+  mahfal: ['user', 'provider'],
+};
 
 /** مطابقة المسار مع نمط */
 function matchPattern(path: string, pattern: string): boolean {

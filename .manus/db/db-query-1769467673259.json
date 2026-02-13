@@ -1,9 +1,0 @@
-{
-  "query": "CREATE TABLE IF NOT EXISTS `subscription_plans` (\n  `id` int AUTO_INCREMENT PRIMARY KEY,\n  `name` varchar(100) NOT NULL,\n  `name_ar` varchar(100) NOT NULL,\n  `description` text,\n  `description_ar` text,\n  `target_role` enum('provider', 'user', 'all') NOT NULL,\n  `price` decimal(10, 2) NOT NULL,\n  `yearly_price` decimal(10, 2),\n  `currency` varchar(10) NOT NULL DEFAULT 'SAR',\n  `features` text,\n  `limits` text,\n  `is_popular` boolean DEFAULT false,\n  `is_active` boolean NOT NULL DEFAULT true,\n  `display_order` int DEFAULT 0,\n  `trial_days` int DEFAULT 0,\n  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  `updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP\n);",
-  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute CREATE TABLE IF NOT EXISTS `subscription_plans` (\n  `id` int AUTO_INCREMENT PRIMARY KEY,\n  `name` varchar(100) NOT NULL,\n  `name_ar` varchar(100) NOT NULL,\n  `description` text,\n  `description_ar` text,\n  `target_role` enum('provider', 'user', 'all') NOT NULL,\n  `price` decimal(10, 2) NOT NULL,\n  `yearly_price` decimal(10, 2),\n  `currency` varchar(10) NOT NULL DEFAULT 'SAR',\n  `features` text,\n  `limits` text,\n  `is_popular` boolean DEFAULT false,\n  `is_active` boolean NOT NULL DEFAULT true,\n  `display_order` int DEFAULT 0,\n  `trial_days` int DEFAULT 0,\n  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  `updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP\n);",
-  "rows": [],
-  "messages": [],
-  "stdout": "",
-  "stderr": "",
-  "execution_time_ms": 1746
-}

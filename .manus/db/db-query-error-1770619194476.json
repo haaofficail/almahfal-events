@@ -1,8 +1,0 @@
-{
-  "query": "CREATE INDEX IF NOT EXISTS idx_reviews_serviceId ON reviews(serviceId);\nCREATE INDEX IF NOT EXISTS idx_reviews_userId ON reviews(userId);\nCREATE INDEX IF NOT EXISTS idx_facility_employees_facilityId ON facility_employees(facilityId);\nCREATE INDEX IF NOT EXISTS idx_facility_services_facilityId ON facility_services(facilityId);\nCREATE INDEX IF NOT EXISTS idx_facility_schedule_facilityId ON facility_schedule(facilityId);\nCREATE INDEX IF NOT EXISTS idx_facility_gallery_facilityId ON facility_gallery(facilityId);\nCREATE INDEX IF NOT EXISTS idx_facility_reviews_facilityId ON facility_reviews(facilityId)",
-  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute CREATE INDEX IF NOT EXISTS idx_reviews_serviceId ON reviews(serviceId);\nCREATE INDEX IF NOT EXISTS idx_reviews_userId ON reviews(userId);\nCREATE INDEX IF NOT EXISTS idx_facility_employees_facilityId ON facility_employees(facilityId);\nCREATE INDEX IF NOT EXISTS idx_facility_services_facilityId ON facility_services(facilityId);\nCREATE INDEX IF NOT EXISTS idx_facility_schedule_facilityId ON facility_schedule(facilityId);\nCREATE INDEX IF NOT EXISTS idx_facility_gallery_facilityId ON facility_gallery(facilityId);\nCREATE INDEX IF NOT EXISTS idx_facility_reviews_facilityId ON facility_reviews(facilityId)",
-  "returncode": 1,
-  "logs": [
-    "ERROR 1146 (42S02) at line 3: Table 'rj75q8zpdyiixtqpsiryph.facility_employees' doesn't exist"
-  ]
-}

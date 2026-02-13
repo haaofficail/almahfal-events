@@ -1,9 +1,0 @@
-{
-  "query": "CREATE TABLE IF NOT EXISTS service_providers (\n  id INT AUTO_INCREMENT PRIMARY KEY,\n  vendor_id INT NOT NULL,\n  name VARCHAR(255) NOT NULL,\n  name_en VARCHAR(255),\n  description TEXT,\n  image_url VARCHAR(500),\n  phone VARCHAR(50),\n  email VARCHAR(255),\n  is_active BOOLEAN DEFAULT true,\n  color VARCHAR(20) DEFAULT '#8B5CF6',\n  sort_order INT DEFAULT 0,\n  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,\n  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,\n  INDEX idx_vendor (vendor_id),\n  INDEX idx_active (is_active)\n);",
-  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute CREATE TABLE IF NOT EXISTS service_providers (\n  id INT AUTO_INCREMENT PRIMARY KEY,\n  vendor_id INT NOT NULL,\n  name VARCHAR(255) NOT NULL,\n  name_en VARCHAR(255),\n  description TEXT,\n  image_url VARCHAR(500),\n  phone VARCHAR(50),\n  email VARCHAR(255),\n  is_active BOOLEAN DEFAULT true,\n  color VARCHAR(20) DEFAULT '#8B5CF6',\n  sort_order INT DEFAULT 0,\n  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,\n  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,\n  INDEX idx_vendor (vendor_id),\n  INDEX idx_active (is_active)\n);",
-  "rows": [],
-  "messages": [],
-  "stdout": "",
-  "stderr": "",
-  "execution_time_ms": 1885
-}

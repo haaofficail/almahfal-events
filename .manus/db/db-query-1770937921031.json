@@ -1,9 +1,0 @@
-{
-  "query": "CREATE INDEX IF NOT EXISTS `idx_bookings_orgId` ON `bookings` (`orgId`);\nCREATE INDEX IF NOT EXISTS `idx_bookings_orgId_status` ON `bookings` (`orgId`, `status`);",
-  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute CREATE INDEX IF NOT EXISTS `idx_bookings_orgId` ON `bookings` (`orgId`);\nCREATE INDEX IF NOT EXISTS `idx_bookings_orgId_status` ON `bookings` (`orgId`, `status`);",
-  "rows": [],
-  "messages": [],
-  "stdout": "",
-  "stderr": "",
-  "execution_time_ms": 3090
-}

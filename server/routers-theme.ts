@@ -8,11 +8,6 @@ import { eq, and, sql } from "drizzle-orm";
 import { storagePut } from "./storage";
 import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
 
-const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
-  if (ctx.user.role !== "admin") throw new TRPCError({ code: "FORBIDDEN", message: "Admin only" });
-  return next({ ctx });
-});
-
 const portalEnum = z.enum(["mahfal", "souq", "nasaq"]);
 
 export const themeRouter = router({

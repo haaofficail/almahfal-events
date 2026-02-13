@@ -1,9 +1,0 @@
-{
-  "query": "CREATE TABLE IF NOT EXISTS `subscription_payments` (\n  `id` int AUTO_INCREMENT PRIMARY KEY,\n  `subscription_id` int NOT NULL,\n  `user_id` int NOT NULL,\n  `plan_id` int NOT NULL,\n  `amount` decimal(10, 2) NOT NULL,\n  `currency` varchar(10) NOT NULL DEFAULT 'SAR',\n  `status` enum('pending', 'completed', 'failed', 'refunded') NOT NULL DEFAULT 'pending',\n  `payment_method` varchar(50),\n  `transaction_id` varchar(255),\n  `gateway_response` text,\n  `invoice_number` varchar(50),\n  `paid_at` timestamp,\n  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP\n);",
-  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute CREATE TABLE IF NOT EXISTS `subscription_payments` (\n  `id` int AUTO_INCREMENT PRIMARY KEY,\n  `subscription_id` int NOT NULL,\n  `user_id` int NOT NULL,\n  `plan_id` int NOT NULL,\n  `amount` decimal(10, 2) NOT NULL,\n  `currency` varchar(10) NOT NULL DEFAULT 'SAR',\n  `status` enum('pending', 'completed', 'failed', 'refunded') NOT NULL DEFAULT 'pending',\n  `payment_method` varchar(50),\n  `transaction_id` varchar(255),\n  `gateway_response` text,\n  `invoice_number` varchar(50),\n  `paid_at` timestamp,\n  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP\n);",
-  "rows": [],
-  "messages": [],
-  "stdout": "",
-  "stderr": "",
-  "execution_time_ms": 1688
-}

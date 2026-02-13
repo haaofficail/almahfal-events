@@ -51,7 +51,7 @@ export default function VendorWhatsAppNotifications() {
   const { toast } = useToast();
   const [settings, setSettings] = useState<Record<string, NotifSetting>>({});
   const [hasChanges, setHasChanges] = useState(false);
-  const { data: facility } = trpc.vendor.getMyFacility.useQuery();
+  const { data: facility } = trpc.vendor.getFacility.useQuery();
   const facilityId = facility?.id;
 
   const { data: notifSettings, isLoading } = trpc.whatsapp.notificationSettings.list.useQuery(
@@ -117,7 +117,7 @@ export default function VendorWhatsAppNotifications() {
         isActive: setting.isActive,
         recipientType: setting.recipientType,
         templateId: setting.templateId || undefined,
-      });
+      } as any);
     }
   };
 

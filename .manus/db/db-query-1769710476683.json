@@ -1,9 +1,0 @@
-{
-  "query": "CREATE TABLE IF NOT EXISTS push_tokens (\n  id INT AUTO_INCREMENT PRIMARY KEY,\n  user_id INT NOT NULL,\n  token VARCHAR(255) NOT NULL UNIQUE,\n  platform ENUM('ios', 'android', 'web') NOT NULL,\n  device_name VARCHAR(100),\n  is_active BOOLEAN DEFAULT TRUE NOT NULL,\n  last_used_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,\n  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL\n);",
-  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute CREATE TABLE IF NOT EXISTS push_tokens (\n  id INT AUTO_INCREMENT PRIMARY KEY,\n  user_id INT NOT NULL,\n  token VARCHAR(255) NOT NULL UNIQUE,\n  platform ENUM('ios', 'android', 'web') NOT NULL,\n  device_name VARCHAR(100),\n  is_active BOOLEAN DEFAULT TRUE NOT NULL,\n  last_used_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,\n  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL\n);",
-  "rows": [],
-  "messages": [],
-  "stdout": "",
-  "stderr": "",
-  "execution_time_ms": 1737
-}

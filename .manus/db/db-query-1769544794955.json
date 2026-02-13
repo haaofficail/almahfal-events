@@ -1,9 +1,0 @@
-{
-  "query": "ALTER TABLE marketplace_offers ADD COLUMN IF NOT EXISTS image_url TEXT; ALTER TABLE marketplace_offers ADD COLUMN IF NOT EXISTS status ENUM('pending', 'approved', 'rejected') DEFAULT 'pending'; ALTER TABLE marketplace_offers ADD COLUMN IF NOT EXISTS moderated_by INT; ALTER TABLE marketplace_offers ADD COLUMN IF NOT EXISTS moderated_at TIMESTAMP; ALTER TABLE marketplace_offers ADD COLUMN IF NOT EXISTS rejection_reason TEXT;",
-  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute ALTER TABLE marketplace_offers ADD COLUMN IF NOT EXISTS image_url TEXT; ALTER TABLE marketplace_offers ADD COLUMN IF NOT EXISTS status ENUM('pending', 'approved', 'rejected') DEFAULT 'pending'; ALTER TABLE marketplace_offers ADD COLUMN IF NOT EXISTS moderated_by INT; ALTER TABLE marketplace_offers ADD COLUMN IF NOT EXISTS moderated_at TIMESTAMP; ALTER TABLE marketplace_offers ADD COLUMN IF NOT EXISTS rejection_reason TEXT;",
-  "rows": [],
-  "messages": [],
-  "stdout": "",
-  "stderr": "",
-  "execution_time_ms": 4621
-}

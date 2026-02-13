@@ -1,9 +1,0 @@
-{
-  "query": "CREATE INDEX IF NOT EXISTS idx_users_phone ON users(phone);\nCREATE INDEX IF NOT EXISTS idx_users_role ON users(role);\nCREATE INDEX IF NOT EXISTS idx_otp_codes_phone ON otp_codes(phone);\nCREATE INDEX IF NOT EXISTS idx_otp_codes_expires ON otp_codes(expiresAt);\nCREATE INDEX IF NOT EXISTS idx_user_subscriptions_user ON user_subscriptions(user_id);\nCREATE INDEX IF NOT EXISTS idx_user_subscriptions_status ON user_subscriptions(status);\nCREATE INDEX IF NOT EXISTS idx_idempotency_keys_key ON idempotency_keys(`key`);\nCREATE INDEX IF NOT EXISTS idx_idempotency_keys_expires ON idempotency_keys(expires_at);\nCREATE INDEX IF NOT EXISTS idx_audit_logs_action ON audit_logs(action);\nCREATE INDEX IF NOT EXISTS idx_audit_logs_resource ON audit_logs(resource);",
-  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute CREATE INDEX IF NOT EXISTS idx_users_phone ON users(phone);\nCREATE INDEX IF NOT EXISTS idx_users_role ON users(role);\nCREATE INDEX IF NOT EXISTS idx_otp_codes_phone ON otp_codes(phone);\nCREATE INDEX IF NOT EXISTS idx_otp_codes_expires ON otp_codes(expiresAt);\nCREATE INDEX IF NOT EXISTS idx_user_subscriptions_user ON user_subscriptions(user_id);\nCREATE INDEX IF NOT EXISTS idx_user_subscriptions_status ON user_subscriptions(status);\nCREATE INDEX IF NOT EXISTS idx_idempotency_keys_key ON idempotency_keys(`key`);\nCREATE INDEX IF NOT EXISTS idx_idempotency_keys_expires ON idempotency_keys(expires_at);\nCREATE INDEX IF NOT EXISTS idx_audit_logs_action ON audit_logs(action);\nCREATE INDEX IF NOT EXISTS idx_audit_logs_resource ON audit_logs(resource);",
-  "rows": [],
-  "messages": [],
-  "stdout": "",
-  "stderr": "",
-  "execution_time_ms": 9515
-}

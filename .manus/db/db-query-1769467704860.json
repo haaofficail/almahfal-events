@@ -1,9 +1,0 @@
-{
-  "query": "CREATE TABLE IF NOT EXISTS `marketplace_offers` (\n  `id` int AUTO_INCREMENT PRIMARY KEY,\n  `user_id` int NOT NULL,\n  `facility_id` int,\n  `service_id` int,\n  `title` varchar(200) NOT NULL,\n  `description` text,\n  `original_price` decimal(10, 2),\n  `discounted_price` decimal(10, 2) NOT NULL,\n  `discount_percent` int,\n  `valid_from` timestamp NOT NULL,\n  `valid_until` timestamp NOT NULL,\n  `max_redemptions` int,\n  `current_redemptions` int DEFAULT 0,\n  `terms` text,\n  `images` text,\n  `is_active` boolean NOT NULL DEFAULT true,\n  `is_featured` boolean DEFAULT false,\n  `view_count` int DEFAULT 0,\n  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  `updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP\n);",
-  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute CREATE TABLE IF NOT EXISTS `marketplace_offers` (\n  `id` int AUTO_INCREMENT PRIMARY KEY,\n  `user_id` int NOT NULL,\n  `facility_id` int,\n  `service_id` int,\n  `title` varchar(200) NOT NULL,\n  `description` text,\n  `original_price` decimal(10, 2),\n  `discounted_price` decimal(10, 2) NOT NULL,\n  `discount_percent` int,\n  `valid_from` timestamp NOT NULL,\n  `valid_until` timestamp NOT NULL,\n  `max_redemptions` int,\n  `current_redemptions` int DEFAULT 0,\n  `terms` text,\n  `images` text,\n  `is_active` boolean NOT NULL DEFAULT true,\n  `is_featured` boolean DEFAULT false,\n  `view_count` int DEFAULT 0,\n  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  `updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP\n);",
-  "rows": [],
-  "messages": [],
-  "stdout": "",
-  "stderr": "",
-  "execution_time_ms": 1779
-}

@@ -30,16 +30,16 @@ export default function AdminLogin() {
   // إذا كان المستخدم مسجل دخول وأدمن → توجيه مباشر
   useEffect(() => {
     if (!loading && user) {
-      if (user.role === "admin") {
+      if (user.role?.toLowerCase() === "admin") {
         setLocation("/admin/dashboard");
       }
     }
   }, [user, loading, setLocation]);
 
   // tRPC mutation
-  const loginMutation = trpc.authSimple.loginWithEmailPassword.useMutation({
+  const loginMutation = (trpc as any).authSimple.loginWithEmailPassword.useMutation({
     onSuccess: (data: any) => {
-      if (data.user.role !== "admin") {
+      if (data.user.role?.toLowerCase() !== "admin") {
         toast.error("هذه البوابة مخصصة للمدراء فقط");
         return;
       }
@@ -76,7 +76,7 @@ export default function AdminLogin() {
   }
 
   // إذا مسجل دخول لكن ليس أدمن
-  if (user && user.role !== "admin") {
+  if (user && user.role?.toLowerCase() !== "admin") {
     return (
       <div className="min-h-screen flex items-center justify-center bg-[var(--background)] p-4" dir="rtl">
         <Card className="w-full max-w-md shadow-2xl">

@@ -667,18 +667,18 @@ export default function Home() {
               <ul className="space-y-2 text-slate-400">
                 <li><a href="#features" className="hover:text-white transition-colors">المميزات</a></li>
                 <li><a href="#portals" className="hover:text-white transition-colors">البوابات</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">الأسعار</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">المدونة</a></li>
+                <li><span className="cursor-default opacity-60">الأسعار</span></li>
+                <li><span className="cursor-default opacity-60">المدونة</span></li>
               </ul>
             </div>
 
             <div>
               <h3 className="font-bold mb-4">الدعم</h3>
               <ul className="space-y-2 text-slate-400">
-                <li><a href="#" className="hover:text-white transition-colors">مركز المساعدة</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">الأسئلة الشائعة</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">تواصل معنا</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">الشروط والأحكام</a></li>
+                <li><Link href="/faq" className="hover:text-white transition-colors">مركز المساعدة</Link></li>
+                <li><Link href="/faq" className="hover:text-white transition-colors">الأسئلة الشائعة</Link></li>
+                <li><span className="cursor-default opacity-60">تواصل معنا</span></li>
+                <li><Link href="/terms" className="hover:text-white transition-colors">الشروط والأحكام</Link></li>
               </ul>
             </div>
 
@@ -686,14 +686,14 @@ export default function Home() {
               <h3 className="font-bold mb-4">تابعنا</h3>
               <div className="flex gap-3">
                 {["twitter", "facebook", "instagram", "linkedin"].map((social) => (
-                  <a
+                  <span
                     key={social}
-                    href="#"
-                    className="w-10 h-10 rounded-full bg-slate-800 hover:bg-[var(--mahfal-primary)] flex items-center justify-center transition-colors"
+                    className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center cursor-default opacity-60"
+                    title="قريباً"
                   >
                     <span className="sr-only">{social}</span>
                     <div className="w-5 h-5 bg-white/20 rounded-full" />
-                  </a>
+                  </span>
                 ))}
               </div>
             </div>

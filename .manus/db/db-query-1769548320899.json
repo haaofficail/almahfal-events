@@ -1,9 +1,0 @@
-{
-  "query": "CREATE TABLE IF NOT EXISTS audit_log (\n  id int AUTO_INCREMENT PRIMARY KEY,\n  user_id int,\n  tenant_id int,\n  action varchar(100) NOT NULL,\n  entity_type varchar(100) NOT NULL,\n  entity_id int,\n  previous_value json,\n  new_value json,\n  metadata json,\n  ip_address varchar(45),\n  user_agent text,\n  request_id varchar(64),\n  status enum('success','failure','warning') DEFAULT 'success',\n  error_message text,\n  created_at timestamp DEFAULT CURRENT_TIMESTAMP NOT NULL\n);",
-  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute CREATE TABLE IF NOT EXISTS audit_log (\n  id int AUTO_INCREMENT PRIMARY KEY,\n  user_id int,\n  tenant_id int,\n  action varchar(100) NOT NULL,\n  entity_type varchar(100) NOT NULL,\n  entity_id int,\n  previous_value json,\n  new_value json,\n  metadata json,\n  ip_address varchar(45),\n  user_agent text,\n  request_id varchar(64),\n  status enum('success','failure','warning') DEFAULT 'success',\n  error_message text,\n  created_at timestamp DEFAULT CURRENT_TIMESTAMP NOT NULL\n);",
-  "rows": [],
-  "messages": [],
-  "stdout": "",
-  "stderr": "",
-  "execution_time_ms": 1501
-}

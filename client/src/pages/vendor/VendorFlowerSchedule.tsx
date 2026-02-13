@@ -68,7 +68,7 @@ export default function VendorFlowerSchedule() {
 
   const handleSave = () => {
     if (!facilityId) return;
-    saveMutation.mutate({ facilityId, schedule });
+    saveMutation.mutate({ facilityId, schedule } as any);
   };
 
   return (

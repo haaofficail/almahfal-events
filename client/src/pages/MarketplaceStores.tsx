@@ -323,7 +323,7 @@ export default function MarketplaceStores() {
                           {facility.name}
                         </h3>
                         <VerifiedBadge 
-                          status={facility.legalVerificationStatus as any} 
+                          status={(facility as any).legalVerificationStatus as any} 
                           size="sm" 
                           showLabel={false}
                         />

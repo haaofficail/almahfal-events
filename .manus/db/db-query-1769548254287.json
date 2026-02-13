@@ -1,9 +1,0 @@
-{
-  "query": "CREATE TABLE IF NOT EXISTS availability_rules (\n  id int AUTO_INCREMENT PRIMARY KEY,\n  tenant_id int NOT NULL,\n  catalog_item_id int,\n  rule_type enum('working_hours','blackout','slot','capacity') NOT NULL,\n  day_of_week int,\n  start_time varchar(10),\n  end_time varchar(10),\n  start_date timestamp,\n  end_date timestamp,\n  slot_duration int,\n  slot_interval int,\n  max_bookings int,\n  max_capacity int,\n  is_active boolean DEFAULT true NOT NULL,\n  reason varchar(255),\n  created_at timestamp DEFAULT CURRENT_TIMESTAMP NOT NULL,\n  updated_at timestamp DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP NOT NULL\n);",
-  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute CREATE TABLE IF NOT EXISTS availability_rules (\n  id int AUTO_INCREMENT PRIMARY KEY,\n  tenant_id int NOT NULL,\n  catalog_item_id int,\n  rule_type enum('working_hours','blackout','slot','capacity') NOT NULL,\n  day_of_week int,\n  start_time varchar(10),\n  end_time varchar(10),\n  start_date timestamp,\n  end_date timestamp,\n  slot_duration int,\n  slot_interval int,\n  max_bookings int,\n  max_capacity int,\n  is_active boolean DEFAULT true NOT NULL,\n  reason varchar(255),\n  created_at timestamp DEFAULT CURRENT_TIMESTAMP NOT NULL,\n  updated_at timestamp DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP NOT NULL\n);",
-  "rows": [],
-  "messages": [],
-  "stdout": "",
-  "stderr": "",
-  "execution_time_ms": 1635
-}

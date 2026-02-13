@@ -1,9 +1,0 @@
-{
-  "query": "CREATE TABLE IF NOT EXISTS service_metadata (\n  id INT AUTO_INCREMENT PRIMARY KEY,\n  service_id INT NOT NULL UNIQUE,\n  sku VARCHAR(100),\n  barcode VARCHAR(100),\n  pricing_terms TEXT,\n  brand VARCHAR(200),\n  model VARCHAR(200),\n  manufacturer VARCHAR(200),\n  weight DECIMAL(10,2),\n  weight_unit VARCHAR(10) DEFAULT 'kg',\n  length DECIMAL(10,2),\n  width DECIMAL(10,2),\n  height DECIMAL(10,2),\n  dimension_unit VARCHAR(10) DEFAULT 'cm',\n  stock_quantity INT,\n  low_stock_threshold INT,\n  track_inventory BOOLEAN DEFAULT FALSE NOT NULL,\n  tags TEXT,\n  custom_attributes TEXT,\n  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,\n  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP NOT NULL\n);",
-  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute CREATE TABLE IF NOT EXISTS service_metadata (\n  id INT AUTO_INCREMENT PRIMARY KEY,\n  service_id INT NOT NULL UNIQUE,\n  sku VARCHAR(100),\n  barcode VARCHAR(100),\n  pricing_terms TEXT,\n  brand VARCHAR(200),\n  model VARCHAR(200),\n  manufacturer VARCHAR(200),\n  weight DECIMAL(10,2),\n  weight_unit VARCHAR(10) DEFAULT 'kg',\n  length DECIMAL(10,2),\n  width DECIMAL(10,2),\n  height DECIMAL(10,2),\n  dimension_unit VARCHAR(10) DEFAULT 'cm',\n  stock_quantity INT,\n  low_stock_threshold INT,\n  track_inventory BOOLEAN DEFAULT FALSE NOT NULL,\n  tags TEXT,\n  custom_attributes TEXT,\n  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,\n  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP NOT NULL\n);",
-  "rows": [],
-  "messages": [],
-  "stdout": "",
-  "stderr": "",
-  "execution_time_ms": 1706
-}

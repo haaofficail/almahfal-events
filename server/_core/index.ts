@@ -12,6 +12,7 @@ import { startSubscriptionNotificationCron } from "../subscription-notifications
 import { handleIcalExport } from "../routers-ical";
 import { startIcalSyncCron } from "../cron-ical-sync";
 import seedDefaultAdminRouter from "../routes/seed-default-admin";
+import promoteAdminRouter from "../routes/promote-admin";
 
 
 function isPortAvailable(port: number): Promise<boolean> {
@@ -50,6 +51,9 @@ async function startServer() {
 
   // Seed default admin endpoint (for production setup)
   app.use("/api", seedDefaultAdminRouter);
+
+  // Promote-me admin endpoint (only works when no admin exists)
+  app.use("/api", promoteAdminRouter);
 
 
 

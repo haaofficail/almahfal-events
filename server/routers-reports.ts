@@ -5,14 +5,6 @@ import { TRPCError } from "@trpc/server";
 import * as dbReports from "./db-reports";
 import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
 
-// Admin-only procedure
-const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
-  if (ctx.user.role !== "admin") {
-    throw new TRPCError({ code: "FORBIDDEN", message: "Admin access required" });
-  }
-  return next({ ctx });
-});
-
 export const reportsRouter = router({
   /**
    * Get financial report for date range

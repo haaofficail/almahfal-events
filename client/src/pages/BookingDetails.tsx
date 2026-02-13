@@ -5,7 +5,7 @@ import { Calendar, MapPin, Users, DollarSign, CheckCircle, XCircle, Clock, Arrow
 import { useParams, Link } from "wouter";
 
 export default function BookingDetails() {
-  const params = useParams();
+  const params = useParams() as { id: string };
   const bookingId = params.id ? parseInt(params.id) : 0;
   
   const { data: booking, isLoading, error } = trpc.bookings.getById.useQuery({ id: bookingId });

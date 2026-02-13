@@ -1,9 +1,0 @@
-{
-  "query": "CREATE TABLE IF NOT EXISTS push_notifications_log (\n  id INT AUTO_INCREMENT PRIMARY KEY,\n  user_id INT,\n  target_role ENUM('all', 'user', 'provider', 'admin'),\n  title VARCHAR(255) NOT NULL,\n  body TEXT NOT NULL,\n  data JSON,\n  type ENUM('booking_new', 'booking_confirmed', 'booking_cancelled', 'payment_success', 'payment_failed', 'reminder', 'subscription_expiring', 'subscription_expired', 'general', 'promo') NOT NULL,\n  status ENUM('pending', 'sent', 'failed', 'partial') DEFAULT 'pending' NOT NULL,\n  sent_count INT DEFAULT 0,\n  failed_count INT DEFAULT 0,\n  error_message TEXT,\n  sent_by INT,\n  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,\n  sent_at TIMESTAMP\n);",
-  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute CREATE TABLE IF NOT EXISTS push_notifications_log (\n  id INT AUTO_INCREMENT PRIMARY KEY,\n  user_id INT,\n  target_role ENUM('all', 'user', 'provider', 'admin'),\n  title VARCHAR(255) NOT NULL,\n  body TEXT NOT NULL,\n  data JSON,\n  type ENUM('booking_new', 'booking_confirmed', 'booking_cancelled', 'payment_success', 'payment_failed', 'reminder', 'subscription_expiring', 'subscription_expired', 'general', 'promo') NOT NULL,\n  status ENUM('pending', 'sent', 'failed', 'partial') DEFAULT 'pending' NOT NULL,\n  sent_count INT DEFAULT 0,\n  failed_count INT DEFAULT 0,\n  error_message TEXT,\n  sent_by INT,\n  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,\n  sent_at TIMESTAMP\n);",
-  "rows": [],
-  "messages": [],
-  "stdout": "",
-  "stderr": "",
-  "execution_time_ms": 1651
-}

@@ -95,7 +95,7 @@ export default function TaskOffersSheet({
             {offers.map((offer) => {
               const isSelected = selectedOfferId === offer.id;
               const image = getFirstImage(offer.images);
-              const daysRemaining = getDaysRemaining(offer.validUntil);
+              const daysRemaining = getDaysRemaining(new Date(offer.validUntil));
               const discountPercent = offer.originalPrice
                 ? Math.round(
                     ((parseFloat(offer.originalPrice) - parseFloat(offer.discountedPrice)) /
@@ -191,7 +191,7 @@ export default function TaskOffersSheet({
                           size="sm"
                           variant={isSelected ? "default" : "outline"}
                           className={isSelected ? "bg-[var(--mahfal-primary)] hover:bg-[var(--mahfal-primary-hover)]" : ""}
-                          onClick={() => onSelectOffer(offer)}
+                          onClick={() => onSelectOffer(offer as any)}
                         >
                           {isSelected ? (
                             <>

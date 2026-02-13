@@ -1,9 +1,0 @@
-{
-  "query": "CREATE TABLE IF NOT EXISTS `service_availability` (\n  `id` int AUTO_INCREMENT NOT NULL,\n  `service_id` int NOT NULL,\n  `availability_type` enum('always', 'specific_days', 'date_range', 'custom') DEFAULT 'always' NOT NULL,\n  `week_days` json,\n  `start_date` date,\n  `end_date` date,\n  `start_time` time,\n  `end_time` time,\n  `min_advance_booking` int DEFAULT 1,\n  `max_advance_booking` int DEFAULT 365,\n  `is_peak_time` boolean DEFAULT false,\n  `peak_price_multiplier` decimal(3, 2) DEFAULT '1.00',\n  `is_active` boolean DEFAULT true NOT NULL,\n  `created_at` timestamp NOT NULL DEFAULT (now()),\n  `updated_at` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,\n  CONSTRAINT `service_availability_id` PRIMARY KEY(`id`)\n);",
-  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute CREATE TABLE IF NOT EXISTS `service_availability` (\n  `id` int AUTO_INCREMENT NOT NULL,\n  `service_id` int NOT NULL,\n  `availability_type` enum('always', 'specific_days', 'date_range', 'custom') DEFAULT 'always' NOT NULL,\n  `week_days` json,\n  `start_date` date,\n  `end_date` date,\n  `start_time` time,\n  `end_time` time,\n  `min_advance_booking` int DEFAULT 1,\n  `max_advance_booking` int DEFAULT 365,\n  `is_peak_time` boolean DEFAULT false,\n  `peak_price_multiplier` decimal(3, 2) DEFAULT '1.00',\n  `is_active` boolean DEFAULT true NOT NULL,\n  `created_at` timestamp NOT NULL DEFAULT (now()),\n  `updated_at` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,\n  CONSTRAINT `service_availability_id` PRIMARY KEY(`id`)\n);",
-  "rows": [],
-  "messages": [],
-  "stdout": "",
-  "stderr": "",
-  "execution_time_ms": 1577
-}

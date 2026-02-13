@@ -19,13 +19,6 @@ import {
 } from "../drizzle/schema";
 import { ensureFacilityAccounting } from "./accounting";
 
-const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
-  if (ctx.user.role !== "admin") {
-    throw new TRPCError({ code: "FORBIDDEN", message: "يجب أن تكون أدمن" });
-  }
-  return next({ ctx });
-});
-
 export const adminAccountingRouter = router({
   ensureFacility: adminProcedure
     .input(z.object({ facilityId: zLocalizedInt().positive() }))

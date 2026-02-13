@@ -135,25 +135,22 @@ export const adminPermissionsRouter = router({
       const { id, ...updateData } = input;
       
       // بناء الاستعلام ديناميكياً
-      const updates: string[] = [];
-      const values: any[] = [];
+      const setClauses: ReturnType<typeof sql>[] = [];
 
       Object.entries(updateData).forEach(([key, value]) => {
         if (value !== undefined) {
           // تحويل camelCase إلى snake_case
           const snakeKey = key.replace(/[A-Z]/g, letter => `_${letter.toLowerCase()}`);
-          updates.push(`${snakeKey} = ?`);
-          values.push(value);
+          setClauses.push(sql`${sql.raw(snakeKey)} = ${value}`);
         }
       });
 
-      if (updates.length === 0) {
+      if (setClauses.length === 0) {
         return { success: true };
       }
 
       // استخدام استعلام SQL مباشر
-      const setClause = updates.join(', ');
-      await db.execute(sql`UPDATE subscription_plans SET ${sql.raw(setClause)}, updated_at = NOW() WHERE id = ${id}`);
+      await db.execute(sql`UPDATE subscription_plans SET ${sql.join(setClauses, sql`, `)}, updated_at = NOW() WHERE id = ${id}`);
 
       return { success: true };
     }),

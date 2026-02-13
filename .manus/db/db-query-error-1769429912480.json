@@ -1,8 +1,0 @@
-{
-  "query": "INSERT INTO facilities (ownerId, name, shortDescription, description, city, isActive, createdAt, updatedAt) VALUES \n(1, 'استوديو لحظات الفرح', 'تصوير احترافي للمناسبات والأفراح', 'نقدم خدمات التصوير الفوتوغرافي والفيديو للمناسبات والأفراح بأحدث المعدات وفريق محترف', 'الرياض', 1, NOW(), NOW()),\n(1, 'قاعة الماسة', 'قاعة فاخرة للمناسبات الكبيرة', 'قاعة مجهزة بالكامل تتسع لـ 500 شخص مع خدمات الضيافة والديكور', 'جدة', 1, NOW(), NOW()),\n(1, 'مطابخ السعادة', 'ضيافة وطعام للمناسبات', 'نقدم أشهى المأكولات والحلويات لجميع المناسبات مع خدمة توصيل', 'الدمام', 1, NOW(), NOW());",
-  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute INSERT INTO facilities (ownerId, name, shortDescription, description, city, isActive, createdAt, updatedAt) VALUES \n(1, 'استوديو لحظات الفرح', 'تصوير احترافي للمناسبات والأفراح', 'نقدم خدمات التصوير الفوتوغرافي والفيديو للمناسبات والأفراح بأحدث المعدات وفريق محترف', 'الرياض', 1, NOW(), NOW()),\n(1, 'قاعة الماسة', 'قاعة فاخرة للمناسبات الكبيرة', 'قاعة مجهزة بالكامل تتسع لـ 500 شخص مع خدمات الضيافة والديكور', 'جدة', 1, NOW(), NOW()),\n(1, 'مطابخ السعادة', 'ضيافة وطعام للمناسبات', 'نقدم أشهى المأكولات والحلويات لجميع المناسبات مع خدمة توصيل', 'الدمام', 1, NOW(), NOW());",
-  "returncode": 1,
-  "logs": [
-    "ERROR 1054 (42S22) at line 1: Unknown column 'shortDescription' in 'field list'"
-  ]
-}

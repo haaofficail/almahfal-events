@@ -1,8 +1,0 @@
-{
-  "query": "INSERT INTO users (phoneNumber, password, role, name, isActive, createdAt, updatedAt)\nVALUES ('0535334370', '$2b$10$rZ7QlZxvxkQxKjKjKjKjKOqW7QlZxvxkQxKjKjKjKjKOqW7QlZxv', 'vendor', 'مستخدم جديد', 1, NOW(), NOW());",
-  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute INSERT INTO users (phoneNumber, password, role, name, isActive, createdAt, updatedAt)\nVALUES ('0535334370', '$2b$10$rZ7QlZxvxkQxKjKjKjKjKOqW7QlZxvxkQxKjKjKjKjKOqW7QlZxv', 'vendor', 'مستخدم جديد', 1, NOW(), NOW());",
-  "returncode": 1,
-  "logs": [
-    "ERROR 1054 (42S22) at line 1: Unknown column 'phoneNumber' in 'field list'"
-  ]
-}

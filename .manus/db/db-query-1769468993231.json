@@ -1,9 +1,0 @@
-{
-  "query": "\n-- تحديث أرقام الهواتف للصيغة الدولية\nUPDATE users SET phone = CONCAT('966', SUBSTRING(phone, 2)) WHERE phone LIKE '05%';\n",
-  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute \n-- تحديث أرقام الهواتف للصيغة الدولية\nUPDATE users SET phone = CONCAT('966', SUBSTRING(phone, 2)) WHERE phone LIKE '05%';\n",
-  "rows": [],
-  "messages": [],
-  "stdout": "",
-  "stderr": "",
-  "execution_time_ms": 1502
-}

@@ -1,9 +1,0 @@
-{
-  "query": "ALTER TABLE `bookings` ADD COLUMN IF NOT EXISTS `orgId` INT NULL;\nUPDATE `bookings` b JOIN `services` s ON s.`id` = b.`serviceId` SET b.`orgId` = s.`orgId` WHERE b.`orgId` IS NULL;",
-  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute ALTER TABLE `bookings` ADD COLUMN IF NOT EXISTS `orgId` INT NULL;\nUPDATE `bookings` b JOIN `services` s ON s.`id` = b.`serviceId` SET b.`orgId` = s.`orgId` WHERE b.`orgId` IS NULL;",
-  "rows": [],
-  "messages": [],
-  "stdout": "",
-  "stderr": "",
-  "execution_time_ms": 2459
-}

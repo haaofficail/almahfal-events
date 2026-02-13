@@ -1,8 +1,0 @@
-{
-  "query": "SELECT COUNT(*) as cnt FROM users;",
-  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute SELECT COUNT(*) as cnt FROM users;",
-  "returncode": 1,
-  "logs": [
-    "ERROR 1105 (HY000) at line 1: no available peers, region: {id:786074 region_epoch:<conf_ver:5 version:182079 > peers:<id:786075 store_id:2001 > peers:<id:786076 store_id:2020 > peers:<id:786077 store_id:2192 > }"
-  ]
-}

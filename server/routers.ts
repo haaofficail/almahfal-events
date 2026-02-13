@@ -103,6 +103,7 @@ import { servicePricingPackagesRouter } from "./routers-service-pricing-packages
 import { serviceAvailabilityRouter } from "./routers-service-availability";
 import { cancellationPoliciesRouter } from "./routers-cancellation-policies";
 import { finalizeExportRouter } from "./routers-finalize-export";
+import { vendorServicesRouter } from "./routers-vendor-services";
 // import { financialRouter } from "./routers-financial"; // Temporarily disabled
 
 // adminProcedure صار RBAC-first وموجود في _core/trpc
@@ -1115,6 +1116,7 @@ export const appRouter = router({
 
   // Vendor router (لوحة المورد)
   vendor: vendorRouter,
+  vendorServices: vendorServicesRouter,
   vendorNotifications: vendorNotificationsRouter,
   vendorMarketplaceStatus: vendorMarketplaceStatusRouter,
   bulkUpload: bulkUploadRouter,

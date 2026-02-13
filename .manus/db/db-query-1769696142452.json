@@ -1,9 +1,0 @@
-{
-  "query": "CREATE TABLE IF NOT EXISTS magic_links (\n  id INT AUTO_INCREMENT PRIMARY KEY,\n  token VARCHAR(64) NOT NULL UNIQUE,\n  email VARCHAR(320) NOT NULL,\n  user_id INT,\n  is_used BOOLEAN DEFAULT FALSE NOT NULL,\n  used_at TIMESTAMP NULL,\n  expires_at TIMESTAMP NOT NULL,\n  ip_address VARCHAR(45),\n  user_agent TEXT,\n  used_ip_address VARCHAR(45),\n  used_user_agent TEXT,\n  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,\n  INDEX idx_magic_links_email (email),\n  INDEX idx_magic_links_token (token),\n  INDEX idx_magic_links_expires (expires_at)\n);",
-  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute CREATE TABLE IF NOT EXISTS magic_links (\n  id INT AUTO_INCREMENT PRIMARY KEY,\n  token VARCHAR(64) NOT NULL UNIQUE,\n  email VARCHAR(320) NOT NULL,\n  user_id INT,\n  is_used BOOLEAN DEFAULT FALSE NOT NULL,\n  used_at TIMESTAMP NULL,\n  expires_at TIMESTAMP NOT NULL,\n  ip_address VARCHAR(45),\n  user_agent TEXT,\n  used_ip_address VARCHAR(45),\n  used_user_agent TEXT,\n  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,\n  INDEX idx_magic_links_email (email),\n  INDEX idx_magic_links_token (token),\n  INDEX idx_magic_links_expires (expires_at)\n);",
-  "rows": [],
-  "messages": [],
-  "stdout": "",
-  "stderr": "",
-  "execution_time_ms": 1881
-}

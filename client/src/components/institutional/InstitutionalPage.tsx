@@ -130,7 +130,7 @@ export function StickyFooterAction({
   onSecondary,
 }: StickyFooterActionProps) {
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-sm border-t border-gray-100 px-5 py-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+    <div className="fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-sm border-t border-gray-100 px-5 py-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
       <div className="flex gap-3 max-w-lg mx-auto">
         {secondaryLabel && onSecondary && (
           <Button
@@ -146,15 +146,15 @@ export function StickyFooterAction({
           onClick={onClick}
           disabled={disabled || isLoading}
           className={cn(
-            "flex-1 rounded-xl h-12 text-base font-semibold transition-all duration-200",
+            "flex-1 rounded-xl h-12 text-base font-bold transition-all duration-200",
             "bg-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary-dark)] text-white",
-            "shadow-[0_2px_8px_rgba(91,155,213,0.25)]",
+            "shadow-[0_4px_12px_rgba(91,155,213,0.3)]",
             "disabled:opacity-50 disabled:shadow-none"
           )}
         >
           {isLoading ? (
             <span className="flex items-center gap-2">
-              <Loader2 className="w-4 h-4 animate-spin" />
+              <Loader2 className="w-5 h-5 animate-spin" />
               {loadingLabel || "جاري الحفظ..."}
             </span>
           ) : (
@@ -179,16 +179,16 @@ export function SectionCard({ title, description, children, className }: Section
   return (
     <section
       className={cn(
-        "bg-white rounded-2xl p-5 md:p-6",
-        "shadow-[0_1px_3px_rgba(0,0,0,0.04)]",
+        "bg-white rounded-2xl p-6 md:p-8",
+        "shadow-[0_1px_4px_rgba(0,0,0,0.06)]",
         className
       )}
     >
       {title && (
-        <div className="mb-4">
-          <h2 className="text-base font-semibold text-foreground">{title}</h2>
+        <div className="mb-5">
+          <h2 className="text-base font-bold text-foreground">{title}</h2>
           {description && (
-            <p className="text-sm text-muted-foreground mt-0.5">{description}</p>
+            <p className="text-sm text-muted-foreground mt-1">{description}</p>
           )}
         </div>
       )}
@@ -221,8 +221,8 @@ export function FormField({
   const showError = touched && error;
 
   return (
-    <div className={cn("space-y-1.5", className)}>
-      <label className="block text-sm font-medium text-foreground">
+    <div className={cn("space-y-2", className)}>
+      <label className="block text-sm font-semibold text-foreground">
         {label}
         {required && <span className="text-amber-500 mr-1">*</span>}
       </label>
@@ -353,7 +353,7 @@ export function InstitutionalPage({
 }: InstitutionalPageProps) {
   return (
     <InstitutionalContext.Provider value={{ currentStep, totalSteps, isSubmitting }}>
-      <div className="min-h-screen bg-gray-50 pb-24" dir="rtl">
+      <div className="min-h-screen bg-gray-50 pb-28" dir="rtl">
         {children}
       </div>
     </InstitutionalContext.Provider>

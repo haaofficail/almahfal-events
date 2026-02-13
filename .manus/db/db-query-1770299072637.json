@@ -1,9 +1,0 @@
-{
-  "query": "CREATE TABLE IF NOT EXISTS `event_rsvp` (\n  `id` int AUTO_INCREMENT NOT NULL,\n  `event_id` int NOT NULL,\n  `name` varchar(255) NOT NULL,\n  `phone` varchar(20),\n  `email` varchar(255),\n  `status` enum('attending', 'declined', 'maybe') NOT NULL,\n  `guest_count` int DEFAULT 0,\n  `notes` text,\n  `ip_address` varchar(45),\n  `user_agent` text,\n  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  `updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,\n  CONSTRAINT `event_rsvp_id` PRIMARY KEY(`id`)\n);",
-  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute CREATE TABLE IF NOT EXISTS `event_rsvp` (\n  `id` int AUTO_INCREMENT NOT NULL,\n  `event_id` int NOT NULL,\n  `name` varchar(255) NOT NULL,\n  `phone` varchar(20),\n  `email` varchar(255),\n  `status` enum('attending', 'declined', 'maybe') NOT NULL,\n  `guest_count` int DEFAULT 0,\n  `notes` text,\n  `ip_address` varchar(45),\n  `user_agent` text,\n  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  `updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,\n  CONSTRAINT `event_rsvp_id` PRIMARY KEY(`id`)\n);",
-  "rows": [],
-  "messages": [],
-  "stdout": "",
-  "stderr": "",
-  "execution_time_ms": 2441
-}

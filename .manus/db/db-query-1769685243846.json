@@ -1,9 +1,0 @@
-{
-  "query": "\nALTER TABLE conversations \nADD COLUMN IF NOT EXISTS customerId INT NOT NULL DEFAULT 0,\nADD COLUMN IF NOT EXISTS vendorId INT NOT NULL DEFAULT 0,\nADD COLUMN IF NOT EXISTS subject VARCHAR(255),\nADD COLUMN IF NOT EXISTS conversationStatus ENUM('active', 'archived', 'blocked') DEFAULT 'active',\nADD COLUMN IF NOT EXISTS customerUnreadCount INT DEFAULT 0,\nADD COLUMN IF NOT EXISTS vendorUnreadCount INT DEFAULT 0;\n",
-  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute \nALTER TABLE conversations \nADD COLUMN IF NOT EXISTS customerId INT NOT NULL DEFAULT 0,\nADD COLUMN IF NOT EXISTS vendorId INT NOT NULL DEFAULT 0,\nADD COLUMN IF NOT EXISTS subject VARCHAR(255),\nADD COLUMN IF NOT EXISTS conversationStatus ENUM('active', 'archived', 'blocked') DEFAULT 'active',\nADD COLUMN IF NOT EXISTS customerUnreadCount INT DEFAULT 0,\nADD COLUMN IF NOT EXISTS vendorUnreadCount INT DEFAULT 0;\n",
-  "rows": [],
-  "messages": [],
-  "stdout": "",
-  "stderr": "",
-  "execution_time_ms": 4341
-}

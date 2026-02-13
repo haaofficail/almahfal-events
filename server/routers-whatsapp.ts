@@ -24,12 +24,6 @@ import {
   sendTestMessage, validateGreenApiCredentials,
 } from "./whatsapp-service";
 
-// Admin-only middleware
-const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
-  if (ctx.user.role !== "admin") throw new TRPCError({ code: "FORBIDDEN", message: "صلاحيات الأدمن مطلوبة" });
-  return next({ ctx });
-});
-
 export const whatsappRouter = router({
   // ══════════════════════════════════════════════════════════════
   // 📊 لوحة التحكم

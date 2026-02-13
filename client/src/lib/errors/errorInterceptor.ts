@@ -60,7 +60,7 @@ export function initErrorInterceptor(handler: ErrorHandler) {
     if (type === "error") {
       const wrappedListener = (event: Event) => {
         if (event.target instanceof HTMLScriptElement || event.target instanceof HTMLLinkElement) {
-          console.error("[ErrorInterceptor] Resource load error:", event.target.src || event.target.href);
+          console.error("[ErrorInterceptor] Resource load error:", (event.target as any).src || (event.target as any).href);
 
           const appError = new AppError({
             errorCode: "ERR_RESOURCE_LOAD_FAILED",

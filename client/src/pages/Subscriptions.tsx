@@ -170,9 +170,9 @@ export default function Subscriptions() {
                       <Calendar className="w-4 h-4" />
                       <span>ينتهي في: {mySubscription.endDate ? new Date(mySubscription.endDate).toLocaleDateString("ar-SA") : "-"}</span>
                     </div>
-                    {subscriptionStatus?.daysRemaining !== undefined && (
+                    {(subscriptionStatus as any)?.daysRemaining !== undefined && (
                       <p className="mt-1">
-                        متبقي: <strong>{subscriptionStatus.daysRemaining}</strong> يوم
+                        متبقي: <strong>{(subscriptionStatus as any).daysRemaining}</strong> يوم
                       </p>
                     )}
                   </div>

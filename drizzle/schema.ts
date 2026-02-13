@@ -327,6 +327,7 @@ export const bookings = mysqlTable("bookings", {
   isQuarantined: boolean("isQuarantined").default(false).notNull(),
   quarantineReason: varchar("quarantineReason", { length: 255 }),
   quarantinedAt: timestamp("quarantinedAt"),
+  orgId: int("orgId"),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
 });

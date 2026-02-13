@@ -19,7 +19,7 @@ import { useToast } from "@/hooks/use-toast";
 // storagePut يتم في Backend عبر API
 
 export default function PaymentAgreementDetails() {
-  const [, params] = useRoute("/client/payments/:id");
+  const [, params] = useRoute<{ id: string }>("/client/payments/:id");
   const agreementId = params?.id ? parseInt(params.id) : 0;
   const [uploading, setUploading] = useState(false);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);

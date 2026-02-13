@@ -109,9 +109,9 @@ export default function VendorFlowerBouquets() {
     };
 
     if (editingItem) {
-      updateMutation.mutate({ id: editingItem.id, ...payload });
+      updateMutation.mutate({ id: editingItem.id, ...payload } as any);
     } else {
-      addMutation.mutate(payload);
+      addMutation.mutate(payload as any);
     }
   };
 

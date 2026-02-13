@@ -1,9 +1,0 @@
-{
-  "query": "INSERT INTO facilities (name, description, ownerId, city, address, phone, email, rating, totalReviews, isVerified, isActive, createdAt, updatedAt) SELECT 'منشأة مورد ديمو', 'منشأة تجريبية للمورد', id, 'الرياض', 'الرياض، المملكة العربية السعودية', phone, email, '0', 0, true, true, NOW(), NOW() FROM users WHERE id = 570199;",
-  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute INSERT INTO facilities (name, description, ownerId, city, address, phone, email, rating, totalReviews, isVerified, isActive, createdAt, updatedAt) SELECT 'منشأة مورد ديمو', 'منشأة تجريبية للمورد', id, 'الرياض', 'الرياض، المملكة العربية السعودية', phone, email, '0', 0, true, true, NOW(), NOW() FROM users WHERE id = 570199;",
-  "rows": [],
-  "messages": [],
-  "stdout": "",
-  "stderr": "",
-  "execution_time_ms": 1588
-}

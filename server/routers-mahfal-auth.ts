@@ -8,29 +8,10 @@ import * as bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import { ENV } from "./_core/env";
 import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
+import { formatSaudiPhone, generateOTP, isValidSaudiPhone } from "./_core/auth-utils";
 
 // ⚠️ وضع التطوير: تعطيل OTP مؤقتاً لتجربة النظام
 const DEV_MODE = true; // تغيير إلى false لتفعيل OTP
-
-// أرقام الديمو التي تستخدم OTP ثابت (1234)
-const DEMO_PHONES = [
-  "966500000001", // أدمن
-  "966500000002", // مقدم خدمة 1
-  "966500000003", // مقدم خدمة 2
-  "966500000004", // مقدم خدمة 3
-  "966500000005", // عميل 1
-  "966500000006", // عميل 2
-];
-const DEMO_OTP = "123456"; // OTP ثابت للديمو
-
-// توليد رمز OTP عشوائي من 6 أرقام
-function generateOTP(phone: string): string {
-  // إذا كان رقم ديمو، استخدم OTP ثابت
-  if (DEMO_PHONES.includes(phone)) {
-    return DEMO_OTP;
-  }
-  return Math.floor(100000 + Math.random() * 900000).toString();
-}
 
 // توليد رمز إحالة عشوائي
 function generateReferralCode(): string {
@@ -40,27 +21,6 @@ function generateReferralCode(): string {
     code += chars.charAt(Math.floor(Math.random() * chars.length));
   }
   return code;
-}
-
-// تنسيق رقم الهاتف السعودي
-function formatSaudiPhone(phone: string): string {
-  let cleaned = phone.replace(/[\s\-\(\)]/g, "");
-  if (cleaned.startsWith("05")) {
-    cleaned = "966" + cleaned.substring(1);
-  } else if (cleaned.startsWith("5") && cleaned.length === 9) {
-    cleaned = "966" + cleaned;
-  } else if (cleaned.startsWith("+966")) {
-    cleaned = cleaned.substring(1);
-  } else if (cleaned.startsWith("00966")) {
-    cleaned = cleaned.substring(2);
-  }
-  return cleaned;
-}
-
-// التحقق من صحة رقم الهاتف السعودي
-function isValidSaudiPhone(phone: string): boolean {
-  const formatted = formatSaudiPhone(phone);
-  return /^9665\d{8}$/.test(formatted);
 }
 
 export const mahfalAuthRouter = router({

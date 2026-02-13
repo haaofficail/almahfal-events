@@ -77,18 +77,18 @@ export const serviceAdvancedRouter = router({
       const db = await getDb();
       if (!db) throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: 'Database not available' });
       
-      const updates: string[] = [];
-      if (input.questionType !== undefined) updates.push(`question_type = '${input.questionType}'`);
-      if (input.questionText !== undefined) updates.push(`question_text = '${input.questionText}'`);
-      if (input.questionTextEn !== undefined) updates.push(`question_text_en = '${input.questionTextEn}'`);
-      if (input.isRequired !== undefined) updates.push(`is_required = ${input.isRequired}`);
-      if (input.options !== undefined) updates.push(`options = '${JSON.stringify(input.options)}'`);
-      if (input.placeholder !== undefined) updates.push(`placeholder = '${input.placeholder}'`);
-      if (input.sortOrder !== undefined) updates.push(`sort_order = ${input.sortOrder}`);
-      if (input.isActive !== undefined) updates.push(`is_active = ${input.isActive}`);
+      const setClauses: ReturnType<typeof sql>[] = [];
+      if (input.questionType !== undefined) setClauses.push(sql`question_type = ${input.questionType}`);
+      if (input.questionText !== undefined) setClauses.push(sql`question_text = ${input.questionText}`);
+      if (input.questionTextEn !== undefined) setClauses.push(sql`question_text_en = ${input.questionTextEn}`);
+      if (input.isRequired !== undefined) setClauses.push(sql`is_required = ${input.isRequired}`);
+      if (input.options !== undefined) setClauses.push(sql`options = ${JSON.stringify(input.options)}`);
+      if (input.placeholder !== undefined) setClauses.push(sql`placeholder = ${input.placeholder}`);
+      if (input.sortOrder !== undefined) setClauses.push(sql`sort_order = ${input.sortOrder}`);
+      if (input.isActive !== undefined) setClauses.push(sql`is_active = ${input.isActive}`);
       
-      if (updates.length > 0) {
-        await db.execute(sql.raw(`UPDATE service_questions SET ${updates.join(', ')} WHERE id = ${input.id}`));
+      if (setClauses.length > 0) {
+        await db.execute(sql`UPDATE service_questions SET ${sql.join(setClauses, sql`, `)} WHERE id = ${input.id}`);
       }
       
       return { success: true };
@@ -214,18 +214,18 @@ export const serviceAdvancedRouter = router({
       const db = await getDb();
       if (!db) throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: 'Database not available' });
       
-      const updates: string[] = [];
-      if (input.discountType !== undefined) updates.push(`discount_type = '${input.discountType}'`);
-      if (input.discountValue !== undefined) updates.push(`discount_value = ${input.discountValue}`);
-      if (input.discountName !== undefined) updates.push(`discount_name = '${input.discountName}'`);
-      if (input.startDate !== undefined) updates.push(`start_date = '${input.startDate}'`);
-      if (input.endDate !== undefined) updates.push(`end_date = '${input.endDate}'`);
-      if (input.minBookingDays !== undefined) updates.push(`min_booking_days = ${input.minBookingDays}`);
-      if (input.maxUsage !== undefined) updates.push(`max_usage = ${input.maxUsage}`);
-      if (input.isActive !== undefined) updates.push(`is_active = ${input.isActive}`);
+      const setClauses: ReturnType<typeof sql>[] = [];
+      if (input.discountType !== undefined) setClauses.push(sql`discount_type = ${input.discountType}`);
+      if (input.discountValue !== undefined) setClauses.push(sql`discount_value = ${input.discountValue}`);
+      if (input.discountName !== undefined) setClauses.push(sql`discount_name = ${input.discountName}`);
+      if (input.startDate !== undefined) setClauses.push(sql`start_date = ${input.startDate}`);
+      if (input.endDate !== undefined) setClauses.push(sql`end_date = ${input.endDate}`);
+      if (input.minBookingDays !== undefined) setClauses.push(sql`min_booking_days = ${input.minBookingDays}`);
+      if (input.maxUsage !== undefined) setClauses.push(sql`max_usage = ${input.maxUsage}`);
+      if (input.isActive !== undefined) setClauses.push(sql`is_active = ${input.isActive}`);
       
-      if (updates.length > 0) {
-        await db.execute(sql.raw(`UPDATE service_discounts SET ${updates.join(', ')} WHERE id = ${input.id}`));
+      if (setClauses.length > 0) {
+        await db.execute(sql`UPDATE service_discounts SET ${sql.join(setClauses, sql`, `)} WHERE id = ${input.id}`);
       }
       
       return { success: true };
@@ -512,16 +512,16 @@ export const serviceAdvancedRouter = router({
       const db = await getDb();
       if (!db) throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: 'Database not available' });
       
-      const updates: string[] = [];
-      if (input.name !== undefined) updates.push(`name = '${input.name}'`);
-      if (input.description !== undefined) updates.push(`description = '${input.description}'`);
-      if (input.price !== undefined) updates.push(`price = ${input.price}`);
-      if (input.isFree !== undefined) updates.push(`is_free = ${input.isFree}`);
-      if (input.sortOrder !== undefined) updates.push(`sort_order = ${input.sortOrder}`);
-      if (input.isActive !== undefined) updates.push(`is_active = ${input.isActive}`);
+      const setClauses: ReturnType<typeof sql>[] = [];
+      if (input.name !== undefined) setClauses.push(sql`name = ${input.name}`);
+      if (input.description !== undefined) setClauses.push(sql`description = ${input.description}`);
+      if (input.price !== undefined) setClauses.push(sql`price = ${input.price}`);
+      if (input.isFree !== undefined) setClauses.push(sql`is_free = ${input.isFree}`);
+      if (input.sortOrder !== undefined) setClauses.push(sql`sort_order = ${input.sortOrder}`);
+      if (input.isActive !== undefined) setClauses.push(sql`is_active = ${input.isActive}`);
       
-      if (updates.length > 0) {
-        await db.execute(sql.raw(`UPDATE service_addons SET ${updates.join(', ')} WHERE id = ${input.id}`));
+      if (setClauses.length > 0) {
+        await db.execute(sql`UPDATE service_addons SET ${sql.join(setClauses, sql`, `)} WHERE id = ${input.id}`);
       }
       
       return { success: true };

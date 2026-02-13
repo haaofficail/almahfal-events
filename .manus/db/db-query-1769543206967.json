@@ -1,9 +1,0 @@
-{
-  "query": "UPDATE facilities SET gallery = '[\\\"/gallery/hall-1.jpg\\\", \\\"/gallery/hall-2.jpg\\\", \\\"/gallery/hall-3.jpg\\\", \\\"/gallery/hall-4.jpg\\\", \\\"/gallery/hall-5.jpg\\\", \\\"/gallery/hall-6.jpg\\\"]' WHERE ownerId = 570199;",
-  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute UPDATE facilities SET gallery = '[\\\"/gallery/hall-1.jpg\\\", \\\"/gallery/hall-2.jpg\\\", \\\"/gallery/hall-3.jpg\\\", \\\"/gallery/hall-4.jpg\\\", \\\"/gallery/hall-5.jpg\\\", \\\"/gallery/hall-6.jpg\\\"]' WHERE ownerId = 570199;",
-  "rows": [],
-  "messages": [],
-  "stdout": "",
-  "stderr": "",
-  "execution_time_ms": 1552
-}

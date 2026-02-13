@@ -162,7 +162,7 @@ export function CouponStatsDialog({
                             {Number(usage.discountAmount).toFixed(2)} ريال
                           </TableCell>
                           <TableCell className="text-sm text-muted-foreground">
-                            {formatDate(usage.createdAt)}
+                            {formatDate(new Date(usage.createdAt))}
                           </TableCell>
                         </TableRow>
                       ))}

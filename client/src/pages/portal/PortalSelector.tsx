@@ -723,33 +723,33 @@ export default function PortalSelector() {
             <div>
               <h4 className="font-bold mb-4">عن محفل</h4>
               <ul className="space-y-2 text-sm text-gray-400">
-                <li><a href="#" className="hover:text-white transition-colors">من نحن</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">المدونة</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">الوظائف</a></li>
+                <li><Link href="/about" className="hover:text-white transition-colors">من نحن</Link></li>
+                <li><span className="cursor-default opacity-60">المدونة</span></li>
+                <li><span className="cursor-default opacity-60">الوظائف</span></li>
               </ul>
             </div>
             <div>
               <h4 className="font-bold mb-4">المنتجات</h4>
               <ul className="space-y-2 text-sm text-gray-400">
-                <li><a href="#" className="hover:text-white transition-colors">سوق محفل</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">محفل للعملاء</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">نسق للأعمال</a></li>
+                <li><Link href="/souq" className="hover:text-white transition-colors">سوق محفل</Link></li>
+                <li><Link href="/mahfal" className="hover:text-white transition-colors">محفل للعملاء</Link></li>
+                <li><Link href="/nasaq" className="hover:text-white transition-colors">نسق للأعمال</Link></li>
               </ul>
             </div>
             <div>
               <h4 className="font-bold mb-4">الدعم</h4>
               <ul className="space-y-2 text-sm text-gray-400">
-                <li><a href="#" className="hover:text-white transition-colors">مركز المساعدة</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">تواصل معنا</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">الأسئلة الشائعة</a></li>
+                <li><Link href="/faq" className="hover:text-white transition-colors">مركز المساعدة</Link></li>
+                <li><span className="cursor-default opacity-60">تواصل معنا</span></li>
+                <li><Link href="/faq" className="hover:text-white transition-colors">الأسئلة الشائعة</Link></li>
               </ul>
             </div>
             <div>
               <h4 className="font-bold mb-4">القانونية</h4>
               <ul className="space-y-2 text-sm text-gray-400">
-                <li><a href="#" className="hover:text-white transition-colors">الشروط والأحكام</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">سياسة الخصوصية</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">سياسة الاسترداد</a></li>
+                <li><Link href="/terms" className="hover:text-white transition-colors">الشروط والأحكام</Link></li>
+                <li><Link href="/privacy" className="hover:text-white transition-colors">سياسة الخصوصية</Link></li>
+                <li><span className="cursor-default opacity-60">سياسة الاسترداد</span></li>
               </ul>
             </div>
           </div>

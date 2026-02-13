@@ -1,9 +1,0 @@
-{
-  "query": "\nDELETE FROM services WHERE title LIKE '%Test Service%' OR title LIKE '%خدمة تجريبية%';\n",
-  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute \nDELETE FROM services WHERE title LIKE '%Test Service%' OR title LIKE '%خدمة تجريبية%';\n",
-  "rows": [],
-  "messages": [],
-  "stdout": "",
-  "stderr": "",
-  "execution_time_ms": 1553
-}

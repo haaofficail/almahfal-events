@@ -1,9 +1,0 @@
-{
-  "query": "UPDATE users SET password = '$2b$10$nlRQWYX28dxXcSQ3tjt0U.b1XsAavQstIOcw1mkr5XkMDLvA.iHC.' WHERE email = 'admin@mahfal.sa';",
-  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute UPDATE users SET password = '$2b$10$nlRQWYX28dxXcSQ3tjt0U.b1XsAavQstIOcw1mkr5XkMDLvA.iHC.' WHERE email = 'admin@mahfal.sa';",
-  "rows": [],
-  "messages": [],
-  "stdout": "",
-  "stderr": "",
-  "execution_time_ms": 1627
-}

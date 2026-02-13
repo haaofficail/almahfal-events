@@ -119,8 +119,10 @@ export const serviceAvailabilityRouter = router({
         .insert(serviceAvailability)
         .values({
           ...input,
+          startDate: input.startDate ? new Date(input.startDate) : undefined,
+          endDate: input.endDate ? new Date(input.endDate) : undefined,
           weekDays: input.weekDays ? JSON.stringify(input.weekDays) : null,
-        })
+        } as any)
         .$returningId();
 
       return newAvailability;
@@ -160,9 +162,11 @@ export const serviceAvailabilityRouter = router({
         .update(serviceAvailability)
         .set({
           ...updateData,
+          startDate: updateData.startDate ? new Date(updateData.startDate) : undefined,
+          endDate: updateData.endDate ? new Date(updateData.endDate) : undefined,
           weekDays: updateData.weekDays ? JSON.stringify(updateData.weekDays) : undefined,
           updatedAt: new Date(),
-        })
+        } as any)
         .where(eq(serviceAvailability.id, id));
 
       return { success: true };

@@ -1,9 +1,0 @@
-{
-  "query": "ALTER TABLE facilities \nADD COLUMN IF NOT EXISTS supportsCash BOOLEAN DEFAULT TRUE,\nADD COLUMN IF NOT EXISTS supportsBankTransfer BOOLEAN DEFAULT TRUE;",
-  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute ALTER TABLE facilities \nADD COLUMN IF NOT EXISTS supportsCash BOOLEAN DEFAULT TRUE,\nADD COLUMN IF NOT EXISTS supportsBankTransfer BOOLEAN DEFAULT TRUE;",
-  "rows": [],
-  "messages": [],
-  "stdout": "",
-  "stderr": "",
-  "execution_time_ms": 2225
-}

@@ -1,9 +1,0 @@
-{
-  "query": "CREATE TABLE IF NOT EXISTS event_timeline (\n  id int AUTO_INCREMENT PRIMARY KEY,\n  event_id int NOT NULL,\n  event_item_id int,\n  time timestamp NOT NULL,\n  end_time timestamp,\n  activity varchar(255) NOT NULL,\n  description text,\n  assigned_to_tenant_id int,\n  assigned_to_name varchar(255),\n  status enum('pending','in_progress','completed','skipped') DEFAULT 'pending',\n  sort_order int DEFAULT 0,\n  created_at timestamp DEFAULT CURRENT_TIMESTAMP NOT NULL,\n  updated_at timestamp DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP NOT NULL\n);",
-  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute CREATE TABLE IF NOT EXISTS event_timeline (\n  id int AUTO_INCREMENT PRIMARY KEY,\n  event_id int NOT NULL,\n  event_item_id int,\n  time timestamp NOT NULL,\n  end_time timestamp,\n  activity varchar(255) NOT NULL,\n  description text,\n  assigned_to_tenant_id int,\n  assigned_to_name varchar(255),\n  status enum('pending','in_progress','completed','skipped') DEFAULT 'pending',\n  sort_order int DEFAULT 0,\n  created_at timestamp DEFAULT CURRENT_TIMESTAMP NOT NULL,\n  updated_at timestamp DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP NOT NULL\n);",
-  "rows": [],
-  "messages": [],
-  "stdout": "",
-  "stderr": "",
-  "execution_time_ms": 1822
-}

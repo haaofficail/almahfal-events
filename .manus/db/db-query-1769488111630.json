@@ -1,9 +1,0 @@
-{
-  "query": "INSERT INTO users (openId, name, phone, role, isPhoneVerified, password, loginMethod) VALUES \n('demo_admin_001', 'مدير النظام', '966555555555', 'admin', true, '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'phone'),\n('demo_provider_001', 'مورد تجريبي', '966500000001', 'provider', true, '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'phone'),\n('demo_user_001', 'مستخدم تجريبي', '966500000000', 'user', true, '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'phone')\nON DUPLICATE KEY UPDATE name = VALUES(name), role = VALUES(role), isPhoneVerified = VALUES(isPhoneVerified);",
-  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute INSERT INTO users (openId, name, phone, role, isPhoneVerified, password, loginMethod) VALUES \n('demo_admin_001', 'مدير النظام', '966555555555', 'admin', true, '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'phone'),\n('demo_provider_001', 'مورد تجريبي', '966500000001', 'provider', true, '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'phone'),\n('demo_user_001', 'مستخدم تجريبي', '966500000000', 'user', true, '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'phone')\nON DUPLICATE KEY UPDATE name = VALUES(name), role = VALUES(role), isPhoneVerified = VALUES(isPhoneVerified);",
-  "rows": [],
-  "messages": [],
-  "stdout": "",
-  "stderr": "",
-  "execution_time_ms": 1495
-}

@@ -199,8 +199,12 @@ export default function VendorAddService() {
   }));
 
   // ─── Mutations ─────────────────────────────────────────────────────────
+  const utils = trpc.useUtils();
   const createServiceMutation = trpc.catalog.create.useMutation({
-    onSuccess: () => toast.success("تم إضافة الخدمة بنجاح"),
+    onSuccess: () => {
+      (utils as any).vendorServices.listMyServices.invalidate();
+      toast.success("تم إضافة الخدمة بنجاح");
+    },
     onError: (error) => toast.error(error.message || "حدث خطأ أثناء إضافة الخدمة"),
   });
 
@@ -440,7 +444,7 @@ const createOfferMutation = trpc.serviceOffers.createOffer.useMutation({
             await createOfferMutation.mutateAsync({
               serviceId: result.id,
               facilityId,
-              title: result.name,
+              title: (result as any).name,
               description: result.description || undefined,
               originalPrice: String(result.pricePerDay),
               offerPrice: String(result.pricePerDay),
@@ -463,7 +467,7 @@ const createOfferMutation = trpc.serviceOffers.createOffer.useMutation({
     }
   };
 
-  const isSubmitting = createServiceMutation.isPending || saveAdvancedSettingsMutation.isPending;
+  const isSubmitting = createServiceMutation.isPending || saveAdvancedSettingsMutation.isPending || createOfferMutation.isPending;
 
   // ═══════════════════════════════════════════════════════════════════════════
   // RENDER
@@ -482,7 +486,7 @@ const createOfferMutation = trpc.serviceOffers.createOffer.useMutation({
       />
 
       {/* ③ المحتوى */}
-      <main className="px-5 py-4 space-y-4">
+      <main className="px-5 py-6 space-y-6">
         {/* ──────────────────────────────────────────────────────────────── */}
         {/* الخطوة 1: المعلومات الأساسية                                    */}
         {/* ──────────────────────────────────────────────────────────────── */}
@@ -490,7 +494,7 @@ const createOfferMutation = trpc.serviceOffers.createOffer.useMutation({
           <>
             {/* القسم الأساسي */}
             <SectionCard title="معلومات الخدمة" description="أدخل البيانات الأساسية لخدمتك">
-              <div className="space-y-4">
+              <div className="space-y-5">
                 {/* اسم الخدمة */}
                 <FormField
                   label="اسم الخدمة"
@@ -622,7 +626,7 @@ const createOfferMutation = trpc.serviceOffers.createOffer.useMutation({
             {/* إضافات اختيارية */}
             <SectionCard title="إضافات اختيارية" description="أضف خيارات إضافية يمكن للعميل اختيارها مع الحجز">
               {formData.addons.length > 0 && (
-                <div className="space-y-2 mb-4">
+                <div className="space-y-3 mb-5">
                   {formData.addons.map((addon) => (
                     <AddonItem key={addon.id} addon={addon} onDelete={() => removeAddon(addon.id)} />
                   ))}
@@ -630,7 +634,7 @@ const createOfferMutation = trpc.serviceOffers.createOffer.useMutation({
               )}
 
               {showAddonForm ? (
-                <div className="nasaq-bg-page rounded-xl p-4 space-y-3">
+                <div className="nasaq-bg-page rounded-xl p-5 space-y-4">
                   <Input
                     placeholder="اسم الإضافة (مثال: منشفة إضافية)"
                     value={newAddon.name}
@@ -705,7 +709,7 @@ const createOfferMutation = trpc.serviceOffers.createOffer.useMutation({
               ) : (
                 <button
                   onClick={() => setShowAddonForm(true)}
-                  className="w-full py-4 rounded-xl border-2 border-dashed nasaq-border-default text-center hover:border-[var(--nasaq-primary)] transition-colors group"
+                  className="w-full py-5 rounded-xl border-2 border-dashed nasaq-border-default text-center hover:border-[var(--nasaq-primary)] transition-colors group"
                 >
                   <Plus className="w-5 h-5 nasaq-text-sec/40 mx-auto mb-1 group-hover:text-[var(--nasaq-primary)]" />
                   <p className="text-sm nasaq-text-sec">إضافة خيار جديد</p>
@@ -983,9 +987,9 @@ const createOfferMutation = trpc.serviceOffers.createOffer.useMutation({
 
             {/* إعدادات الحجز */}
             <SectionCard title="إعدادات الحجز" description="تحكم في طريقة استقبال الحجوزات">
-              <div className="space-y-3">
+              <div className="space-y-4">
                 {/* السماح باختيار مقدم الخدمة */}
-                <div className="flex items-center justify-between p-3 nasaq-bg-page rounded-xl">
+                <div className="flex items-center justify-between p-4 nasaq-bg-page rounded-xl">
                   <div>
                     <p className="text-sm font-medium nasaq-text-primary">السماح للعميل باختيار مقدم الخدمة</p>
                   </div>
@@ -1001,7 +1005,7 @@ const createOfferMutation = trpc.serviceOffers.createOffer.useMutation({
                 </div>
 
                 {/* فترة الراحة */}
-                <div className="p-3 nasaq-bg-page rounded-xl">
+                <div className="p-4 nasaq-bg-page rounded-xl">
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="text-sm font-medium nasaq-text-primary">فترة راحة بين الحجوزات</p>
@@ -1036,7 +1040,7 @@ const createOfferMutation = trpc.serviceOffers.createOffer.useMutation({
                 </div>
 
                 {/* الحجوزات المتزامنة */}
-                <div className="p-3 nasaq-bg-page rounded-xl">
+                <div className="p-4 nasaq-bg-page rounded-xl">
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="text-sm font-medium nasaq-text-primary">حجوزات متزامنة</p>
@@ -1070,7 +1074,7 @@ const createOfferMutation = trpc.serviceOffers.createOffer.useMutation({
                 </div>
 
                 {/* عدد الأشخاص */}
-                <div className="p-3 nasaq-bg-page rounded-xl">
+                <div className="p-4 nasaq-bg-page rounded-xl">
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="text-sm font-medium nasaq-text-primary">حد أقصى للأشخاص</p>
@@ -1114,7 +1118,7 @@ const createOfferMutation = trpc.serviceOffers.createOffer.useMutation({
           <>
             <SectionCard title="أسئلة مخصصة" description="أضف أسئلة لجمع معلومات إضافية من العميل عند الحجز">
               {formData.questions.length > 0 && (
-                <div className="space-y-2 mb-4">
+                <div className="space-y-3 mb-5">
                   {formData.questions.map((question) => (
                     <CustomQuestion key={question.id} question={question} onDelete={() => removeQuestion(question.id)} />
                   ))}
@@ -1123,7 +1127,7 @@ const createOfferMutation = trpc.serviceOffers.createOffer.useMutation({
 
               <button
                 onClick={() => setShowQuestionTypes(true)}
-                className="w-full py-4 rounded-xl border-2 border-dashed nasaq-border-default text-center hover:border-[var(--nasaq-primary)] transition-colors group"
+                className="w-full py-5 rounded-xl border-2 border-dashed nasaq-border-default text-center hover:border-[var(--nasaq-primary)] transition-colors group"
               >
                 <Plus className="w-5 h-5 nasaq-text-sec/40 mx-auto mb-1 group-hover:text-[var(--nasaq-primary)]" />
                 <p className="text-sm nasaq-text-sec">إضافة سؤال مخصص</p>
@@ -1132,8 +1136,8 @@ const createOfferMutation = trpc.serviceOffers.createOffer.useMutation({
 
             {/* ملخص الخدمة */}
             <SectionCard className="bg-[var(--nasaq-primary)]/5 border border-[var(--nasaq-primary)]/10">
-              <h3 className="text-sm font-semibold text-[var(--nasaq-primary)] mb-3">ملخص الخدمة</h3>
-              <div className="space-y-2.5">
+              <h3 className="text-base font-bold text-[var(--nasaq-primary)] mb-4">ملخص الخدمة</h3>
+              <div className="space-y-3">
                 {[
                   { label: "اسم الخدمة", value: formData.name || "—" },
                   { label: "السعر", value: formData.price ? `${formData.price} ر.س` : "—" },

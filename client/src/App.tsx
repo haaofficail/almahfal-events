@@ -306,54 +306,48 @@ function Router() {
       <Route path="/subscription-status" component={SubscriptionStatus} />
       
 
-      {/* Redirect legacy /admin/* -> /vendor/admin/* */}
-      <Route path="/admin/login" component={() => { window.location.href = "/vendor/admin/login"; return null; }} />
-      <Route path="/admin/:rest*" component={({ rest }: any) => { window.location.href = `/vendor/admin/${rest ?? ""}`; return null; }} />
-      <Route path="/admin" component={() => { window.location.href = "/vendor/admin"; return null; }} />
+      {/* Redirect legacy /vendor/admin/* -> canonical /admin/* */}
+      <Route path="/vendor/admin/login" component={() => { window.location.href = "/admin/login"; return null; }} />
+      <Route path="/vendor/admin/:rest*" component={({ rest }: any) => { window.location.href = `/admin/${rest ?? ""}`; return null; }} />
+      <Route path="/vendor/admin" component={() => { window.location.href = "/admin"; return null; }} />
 
-      {/* Redirect legacy /admin/* -> /vendor/admin/* */}
-      <Route path="/admin/:rest*" component={({ rest }: any) => { window.location.href = `/vendor/admin/${rest ?? ""}`; return null; }} />
-      <Route path="/admin" component={() => { window.location.href = "/vendor/admin"; return null; }} />
+      {/* لوحة الأدمن - مسارات مستقلة ومحمية */}
+      <Route path="/admin/login" component={AdminLogin} />
+      <Route path="/admin/stats" component={withAdminGuard(() => <AdminLayout><SystemStats /></AdminLayout>)} />
+      <Route path="/admin/users" component={withAdminGuard(() => <AdminLayout><AdminUsersRBAC /></AdminLayout>)} />
+      <Route path="/admin/categories" component={withAdminGuard(() => <AdminLayout><Categories /></AdminLayout>)} />
+      <Route path="/admin/coupons" component={withAdminGuard(() => <AdminLayout><Coupons /></AdminLayout>)} />
+      <Route path="/admin/reports" component={withAdminGuard(() => <AdminLayout><Reports /></AdminLayout>)} />
+      <Route path="/admin/theme" component={withAdminGuard(() => <AdminLayout><AdminThemeSettings /></AdminLayout>)} />
+      <Route path="/admin/documents" component={withAdminGuard(() => <AdminLayout><AdminDocuments /></AdminLayout>)} />
+      <Route path="/admin/dashboard" component={withAdminGuard(() => <AdminLayout><SystemStats /></AdminLayout>)} />
+      <Route path="/admin/facilities" component={withAdminGuard(() => <AdminLayout><Facilities /></AdminLayout>)} />
+      <Route path="/admin/services" component={withAdminGuard(() => <AdminLayout><AdminServices /></AdminLayout>)} />
+      <Route path="/admin/bookings" component={withAdminGuard(() => <AdminLayout><Bookings /></AdminLayout>)} />
+      <Route path="/admin/providers" component={withAdminGuard(() => <AdminLayout><Providers /></AdminLayout>)} />
+      <Route path="/admin/reviews" component={withAdminGuard(() => <AdminLayout><Reviews /></AdminLayout>)} />
+      <Route path="/admin/subscriptions" component={withAdminGuard(() => <AdminLayout><AdminSubscriptions /></AdminLayout>)} />
+      <Route path="/admin/withdrawals" component={withAdminGuard(() => <AdminLayout><Withdrawals /></AdminLayout>)} />
+      <Route path="/admin/loyalty" component={withAdminGuard(() => <AdminLayout><AdminLoyalty /></AdminLayout>)} />
+      <Route path="/admin/referrals" component={withAdminGuard(() => <AdminLayout><ReferralsAdmin /></AdminLayout>)} />
+      <Route path="/admin/notifications" component={withAdminGuard(() => <AdminLayout><AdminNotifications /></AdminLayout>)} />
+      <Route path="/admin/activity-log" component={withAdminGuard(() => <AdminLayout><AdminActivityLog /></AdminLayout>)} />
+      <Route path="/admin/errors" component={withAdminGuard(() => <AdminLayout><ErrorHelpCenter /></AdminLayout>)} />
+      <Route path="/admin/whatsapp/accounts" component={withAdminGuard(() => <AdminLayout><AdminWhatsAppAccounts /></AdminLayout>)} />
+      <Route path="/admin/whatsapp/templates" component={withAdminGuard(() => <AdminLayout><AdminWhatsAppTemplates /></AdminLayout>)} />
+      <Route path="/admin/whatsapp/campaigns" component={withAdminGuard(() => <AdminLayout><AdminWhatsAppCampaigns /></AdminLayout>)} />
+      <Route path="/admin/whatsapp/contacts" component={withAdminGuard(() => <AdminLayout><AdminWhatsAppContacts /></AdminLayout>)} />
+      <Route path="/admin/whatsapp/notification-settings" component={withAdminGuard(() => <AdminLayout><AdminWhatsAppNotifications /></AdminLayout>)} />
+      <Route path="/admin/whatsapp/log" component={withAdminGuard(() => <AdminLayout><AdminWhatsAppLog /></AdminLayout>)} />
+      <Route path="/admin/whatsapp" component={withAdminGuard(() => <AdminLayout><AdminWhatsApp /></AdminLayout>)} />
+      <Route path="/admin/diagnostics" component={withAdminGuard(() => <AdminLayout><AdminDiagnostics /></AdminLayout>)} />
+      <Route path="/admin/diagnostics/theme" component={withAdminGuard(() => <AdminLayout><ThemeDiagnostics /></AdminLayout>)} />
+      <Route path="/admin" component={withAdminGuard(() => <AdminLayout><SystemStats /></AdminLayout>)} />
 
-      {/* لوحة الأدمن - محمية بنظام AdminGuard */}
-      <Route path="/vendor/admin/login" component={AdminLogin} />
+      {/* مسارات الدخول الأخرى */}
       <Route path="/client/login" component={ClientLogin} />
       <Route path="/nasaq/login" component={VendorLogin} />
       <Route path="/vendor/login" component={VendorLogin} />
-      
-      {/* جميع مسارات Admin محمية ومغلفة بـ AdminLayout */}
-      <Route path="/vendor/admin/stats" component={() => <AdminLayout><SystemStats /></AdminLayout>} />
-      <Route path="/vendor/admin/users" component={() => <AdminLayout><AdminUsersRBAC /></AdminLayout>} />
-      <Route path="/vendor/admin/categories" component={() => <AdminLayout><Categories /></AdminLayout>} />
-      <Route path="/vendor/admin/coupons" component={() => <AdminLayout><Coupons /></AdminLayout>} />
-      <Route path="/vendor/admin/reports" component={() => <AdminLayout><Reports /></AdminLayout>} />
-      <Route path="/vendor/admin/theme" component={() => <AdminLayout><AdminThemeSettings /></AdminLayout>} />
-      <Route path="/vendor/admin/documents" component={() => <AdminLayout><AdminDocuments /></AdminLayout>} />
-      <Route path="/vendor/admin/dashboard" component={() => <AdminLayout><SystemStats /></AdminLayout>} />
-      {/* صفحات الأدمن الفعلية */}
-      <Route path="/vendor/admin/facilities" component={() => <AdminLayout><Facilities /></AdminLayout>} />
-      <Route path="/vendor/admin/services" component={() => <AdminLayout><AdminServices /></AdminLayout>} />
-      <Route path="/vendor/admin/bookings" component={() => <AdminLayout><Bookings /></AdminLayout>} />
-      <Route path="/vendor/admin/providers" component={() => <AdminLayout><Providers /></AdminLayout>} />
-      <Route path="/vendor/admin/reviews" component={() => <AdminLayout><Reviews /></AdminLayout>} />
-      <Route path="/vendor/admin/subscriptions" component={() => <AdminLayout><AdminSubscriptions /></AdminLayout>} />
-      <Route path="/vendor/admin/withdrawals" component={() => <AdminLayout><Withdrawals /></AdminLayout>} />
-      <Route path="/vendor/admin/loyalty" component={() => <AdminLayout><AdminLoyalty /></AdminLayout>} />
-      <Route path="/vendor/admin/referrals" component={() => <AdminLayout><ReferralsAdmin /></AdminLayout>} />
-      <Route path="/vendor/admin/notifications" component={() => <AdminLayout><AdminNotifications /></AdminLayout>} />
-      <Route path="/vendor/admin/activity-log" component={() => <AdminLayout><AdminActivityLog /></AdminLayout>} />
-      <Route path="/vendor/admin/errors" component={() => <AdminLayout><ErrorHelpCenter /></AdminLayout>} />
-      {/* ═══ واتساب الأدمن ═══ */}
-      <Route path="/vendor/admin/whatsapp/accounts" component={() => <AdminLayout><AdminWhatsAppAccounts /></AdminLayout>} />
-      <Route path="/vendor/admin/whatsapp/templates" component={() => <AdminLayout><AdminWhatsAppTemplates /></AdminLayout>} />
-      <Route path="/vendor/admin/whatsapp/campaigns" component={() => <AdminLayout><AdminWhatsAppCampaigns /></AdminLayout>} />
-      <Route path="/vendor/admin/whatsapp/contacts" component={() => <AdminLayout><AdminWhatsAppContacts /></AdminLayout>} />
-      <Route path="/vendor/admin/whatsapp/notification-settings" component={() => <AdminLayout><AdminWhatsAppNotifications /></AdminLayout>} />
-      <Route path="/vendor/admin/whatsapp/log" component={() => <AdminLayout><AdminWhatsAppLog /></AdminLayout>} />
-      <Route path="/vendor/admin/whatsapp" component={() => <AdminLayout><AdminWhatsApp /></AdminLayout>} />
-      <Route path="/vendor/admin/diagnostics" component={withAdminGuard(() => <AdminLayout><AdminDiagnostics /></AdminLayout>)} />
-      <Route path="/vendor/admin/diagnostics/theme" component={withAdminGuard(() => <AdminLayout><ThemeDiagnostics /></AdminLayout>)} />
-      <Route path="/vendor/admin" component={() => <AdminLayout><SystemStats /></AdminLayout>} />
       <Route path="/subscriptions" component={Subscriptions} />
 
       <Route path="/souq/offers" component={MarketplaceOffers} />
@@ -501,6 +495,7 @@ function Router() {
       <Route path="/events/new" component={CreateEvent} />
       <Route path="/events/:id" component={EventDetail} />
       <Route path="/business" component={BusinessDashboard} />
+      <Route path="/business/add-service" component={withVendorGuard(VendorAddServiceWizard)} />
       <Route path="/mahfal/invitations" component={Invitations} />
       <Route path="/mahfal/features" component={Features} />
       {/* مسارات facility القديمة - توجيه إلى بوابة المورد */}

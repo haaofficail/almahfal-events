@@ -3,7 +3,7 @@ import { publicProcedure, protectedProcedure, router } from "./_core/trpc";
 import { getDb } from "./db";
 import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
 import { bookings, services, users, reviews, facilities, notifications, payments, serviceImages } from "../drizzle/schema";
-import { eq, and, desc, sql, gte, lte, count, sum, avg, or, like } from "drizzle-orm";
+import { eq, and, desc, sql, gte, lte, count, sum, avg, or, like, inArray } from "drizzle-orm";
 import { TRPCError } from "@trpc/server";
 
 export const vendorRouter = router({
@@ -405,16 +405,36 @@ export const vendorRouter = router({
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
 
       const userId = ctx.user.id;
+      const orgId = ctx.orgId;
+      const isAdmin = ctx.user.role === "admin";
 
-      // الحصول على المنشأة
-      const [facility] = await db.select().from(facilities).where(eq(facilities.ownerId, userId)).limit(1);
+      // الحصول على المنشآت المستهدفة (حسب الدور أو المنظمة)
+      const facilityFilter = isAdmin
+        ? undefined
+        : orgId
+          ? eq(facilities.orgId, orgId)
+          : eq(facilities.ownerId, userId);
 
-      if (!facility) {
+      const facilityRecords = await db
+        .select({ id: facilities.id })
+        .from(facilities)
+        .where(facilityFilter ?? undefined);
+      const facilityIds = facilityRecords.map(f => f.id);
+
+      if (!isAdmin && facilityIds.length === 0) {
         return [];
       }
 
       // الحصول على خدمات المنشأة مع الصور
-      const facilityServices = await db.select().from(services).where(eq(services.facilityId, facility.id));
+      const serviceConditions = isAdmin
+        ? undefined
+        : inArray(services.facilityId, facilityIds);
+
+      const facilityServices = await (
+        serviceConditions
+          ? db.select().from(services).where(serviceConditions)
+          : db.select().from(services)
+      );
 
       const enrichedServices = await Promise.all(
         facilityServices.map(async (service) => {

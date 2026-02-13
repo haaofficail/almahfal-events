@@ -239,8 +239,8 @@ export const serviceWizardRouter = router({
           serviceId,
           availabilityType: avail.availabilityType ?? "always",
           weekDays: avail.weekDays || null,
-          startDate: avail.startDate || null,
-          endDate: avail.endDate || null,
+          startDate: avail.startDate ? new Date(avail.startDate) : null,
+          endDate: avail.endDate ? new Date(avail.endDate) : null,
           startTime: avail.startTime || null,
           endTime: avail.endTime || null,
           minAdvanceBooking: avail.minAdvanceBooking ?? 1,
@@ -248,7 +248,7 @@ export const serviceWizardRouter = router({
           isPeakTime: avail.isPeakTime ?? false,
           peakPriceMultiplier: String(avail.peakPriceMultiplier ?? 1.0),
           isActive: true,
-        });
+        } as any);
       } else {
         await db.insert(serviceAvailability).values({
           serviceId,

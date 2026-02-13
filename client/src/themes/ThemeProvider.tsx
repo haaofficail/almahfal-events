@@ -16,7 +16,9 @@ const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 
 // Admin theme: يعتمد بالكامل على index.css [data-portal="admin"]
 const adminTheme: ThemeConfig = {
+  portal: 'admin',
   name: 'admin',
+  nameAr: 'لوحة الإدارة',
   colors: {
     // هذه القيم للتوافق فقط - القيم الفعلية من index.css
     primary: 'oklch(0.63 0.12 165)',
@@ -63,15 +65,10 @@ export function PortalThemeProvider({ children, defaultPortal = 'neutral' }: The
     
     // Add data-portal attribute to <html> for CSS selector [data-portal="..."]
     root.setAttribute('data-portal', currentPortal);
+    root.setAttribute('data-theme', currentPortal);
     
     // Add portal class to body
     document.body.className = `portal-${currentPortal}`;
-
-    // للأدمن: نعتمد بالكامل على [data-portal="admin"] في index.css
-    // لا نطبق CSS variables يدوياً لتجنب التعارض
-    if (currentPortal === 'admin') {
-      return;
-    }
 
     // للبوابات الأخرى: نطبق الثيم يدوياً
     const colors = theme.colors;

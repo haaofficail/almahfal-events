@@ -12,13 +12,7 @@ import { vendorDocuments, facilities, users } from "../drizzle/schema";
 import { eq, and, desc, inArray, or, like, sql } from "drizzle-orm";
 import { TRPCError } from "@trpc/server";
 
-// Admin procedure - يتحقق من أن المستخدم مسؤول
-const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
-  if (ctx.user.role !== 'admin') {
-    throw new TRPCError({ code: 'FORBIDDEN', message: 'يجب أن تكون مسؤولاً للوصول إلى هذه الميزة' });
-  }
-  return next({ ctx });
-});
+
 
 export const adminDocumentsRouter = router({
   // جلب الوثائق المعلقة (Pending)

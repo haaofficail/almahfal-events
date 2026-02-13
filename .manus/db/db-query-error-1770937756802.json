@@ -1,8 +1,0 @@
-{
-  "query": "ALTER TABLE `services` ADD `sale_type` enum('inside_mahfal','outside_mahfal') DEFAULT 'outside_mahfal' NOT NULL;",
-  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2yV23VWww2Ewupt.f427822b8e6e --database RJ75q8zpdyiixTqpSiryPH --execute ALTER TABLE `services` ADD `sale_type` enum('inside_mahfal','outside_mahfal') DEFAULT 'outside_mahfal' NOT NULL;",
-  "returncode": 1,
-  "logs": [
-    "ERROR 1060 (42S21) at line 1: Duplicate column name 'sale_type'"
-  ]
-}
