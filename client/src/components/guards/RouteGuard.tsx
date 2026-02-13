@@ -78,7 +78,7 @@ export function RouteGuard({ children, portal, requireAuth = true }: RouteGuardP
     loginBase,
     portalConfig.loginRoute,
     ...(portal === "vendor" ? ["/vendor/auth/login", "/nasaq/auth/login"] : []),
-  ])).filter(Boolean);
+  ]));
   const isOnLoginPage = (path: string) =>
     loginAliases.some(base =>
       path === base ||
