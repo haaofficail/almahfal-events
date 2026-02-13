@@ -8,6 +8,34 @@ import { eq, and, desc, sql, gte, lte, count, sum, avg, or, like, inArray } from
 import { TRPCError } from "@trpc/server";
 import { storagePut } from "./storage";
 
+/**
+ * Helper: get facility by org-scoped or user-scoped ownership
+ * Used by all service mutation endpoints for consistent ownership validation
+ */
+async function getOwnedFacility(db: any, facilityId: number, orgId: number | null, userId: number) {
+  let facilityQuery;
+  if (orgId) {
+    facilityQuery = await db
+      .select()
+      .from(facilities)
+      .where(and(
+        eq(facilities.id, facilityId),
+        eq(facilities.orgId, orgId)
+      ))
+      .limit(1);
+  } else {
+    facilityQuery = await db
+      .select()
+      .from(facilities)
+      .where(and(
+        eq(facilities.id, facilityId),
+        eq(facilities.ownerId, userId)
+      ))
+      .limit(1);
+  }
+  return facilityQuery[0] ?? null;
+}
+
 // نوع السؤال المخصص
 const customQuestionSchema = z.object({
   id: z.string(),
@@ -387,27 +415,7 @@ export const vendorServicesRouter = router({
       }
       
       // التحقق من أن المورد يملك المنشأة (بالمنظمة أو بمعرف المالك)
-      let facilityQuery;
-      if (orgId) {
-        facilityQuery = await db
-          .select()
-          .from(facilities)
-          .where(and(
-            eq(facilities.id, service.facilityId!),
-            eq(facilities.orgId, orgId)
-          ))
-          .limit(1);
-      } else {
-        facilityQuery = await db
-          .select()
-          .from(facilities)
-          .where(and(
-            eq(facilities.id, service.facilityId!),
-            eq(facilities.ownerId, userId)
-          ))
-          .limit(1);
-      }
-      const [facility] = facilityQuery;
+      const facility = await getOwnedFacility(db, service.facilityId!, orgId, userId);
       
       if (!facility) {
         throw new TRPCError({ code: "FORBIDDEN", message: "ليس لديك صلاحية تعديل هذه الخدمة" });
@@ -461,27 +469,7 @@ export const vendorServicesRouter = router({
       }
       
       // التحقق من أن المورد يملك المنشأة (بالمنظمة أو بمعرف المالك)
-      let facilityQuery;
-      if (orgId) {
-        facilityQuery = await db
-          .select()
-          .from(facilities)
-          .where(and(
-            eq(facilities.id, service.facilityId!),
-            eq(facilities.orgId, orgId)
-          ))
-          .limit(1);
-      } else {
-        facilityQuery = await db
-          .select()
-          .from(facilities)
-          .where(and(
-            eq(facilities.id, service.facilityId!),
-            eq(facilities.ownerId, userId)
-          ))
-          .limit(1);
-      }
-      const [facility] = facilityQuery;
+      const facility = await getOwnedFacility(db, service.facilityId!, orgId, userId);
       
       if (!facility) {
         throw new TRPCError({ code: "FORBIDDEN", message: "ليس لديك صلاحية حذف هذه الخدمة" });
@@ -538,27 +526,7 @@ export const vendorServicesRouter = router({
       }
       
       // التحقق من أن المورد يملك المنشأة (بالمنظمة أو بمعرف المالك)
-      let facilityQuery;
-      if (orgId) {
-        facilityQuery = await db
-          .select()
-          .from(facilities)
-          .where(and(
-            eq(facilities.id, service.facilityId!),
-            eq(facilities.orgId, orgId)
-          ))
-          .limit(1);
-      } else {
-        facilityQuery = await db
-          .select()
-          .from(facilities)
-          .where(and(
-            eq(facilities.id, service.facilityId!),
-            eq(facilities.ownerId, userId)
-          ))
-          .limit(1);
-      }
-      const [facility] = facilityQuery;
+      const facility = await getOwnedFacility(db, service.facilityId!, orgId, userId);
       
       if (!facility) {
         throw new TRPCError({ code: "FORBIDDEN", message: "ليس لديك صلاحية تعديل هذه الخدمة" });
@@ -636,27 +604,7 @@ export const vendorServicesRouter = router({
       }
       
       // التحقق من أن المورد يملك المنشأة (بالمنظمة أو بمعرف المالك)
-      let facilityQuery;
-      if (orgId) {
-        facilityQuery = await db
-          .select()
-          .from(facilities)
-          .where(and(
-            eq(facilities.id, service.facilityId!),
-            eq(facilities.orgId, orgId)
-          ))
-          .limit(1);
-      } else {
-        facilityQuery = await db
-          .select()
-          .from(facilities)
-          .where(and(
-            eq(facilities.id, service.facilityId!),
-            eq(facilities.ownerId, userId)
-          ))
-          .limit(1);
-      }
-      const [facility] = facilityQuery;
+      const facility = await getOwnedFacility(db, service.facilityId!, orgId, userId);
       
       if (!facility) {
         throw new TRPCError({ code: "FORBIDDEN", message: "ليس لديك صلاحية حذف هذه الصورة" });

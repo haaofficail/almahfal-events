@@ -78,6 +78,12 @@ const PORTAL_TOKEN_MAP: Record<string, string[]> = {
 
 const PORTAL_THEME_IMPORTS = ["nasaq", "souq", "mahfal", "admin"];
 
+// Pre-compiled regex patterns for cross-portal theme imports
+const THEME_IMPORT_PATTERNS: Record<string, RegExp> = {};
+for (const theme of PORTAL_THEME_IMPORTS) {
+  THEME_IMPORT_PATTERNS[theme] = new RegExp(`themes/portals/${theme}|themes/${theme}|design-system/${theme}`, 'i');
+}
+
 /**
  * فحص ملف واحد للألوان الثابتة
  */
@@ -188,7 +194,7 @@ function lintCrossPortalImports(relativePath: string, lines: string[]) {
     for (const theme of PORTAL_THEME_IMPORTS) {
       if (!allowedThemes!.includes(theme)) {
         // تحقق من استيراد theme خاص ببوابة أخرى
-        const themeImportPattern = new RegExp(`themes/portals/${theme}|themes/${theme}|design-system/${theme}`, 'i');
+        const themeImportPattern = THEME_IMPORT_PATTERNS[theme];
         if (themeImportPattern.test(line)) {
           crossPortalViolations.push({
             file: relativePath,
