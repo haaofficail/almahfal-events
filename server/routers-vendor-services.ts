@@ -42,6 +42,7 @@ export const vendorServicesRouter = router({
       page: zLocalizedNumber().default(1),
       limit: zLocalizedNumber().default(20),
       search: z.string().optional(),
+      isAvailable: z.boolean().optional(),
     }))
     .query(async ({ ctx, input }) => {
       const db = await getDb();
@@ -49,7 +50,7 @@ export const vendorServicesRouter = router({
       
       const userId = ctx.user.id;
       const orgId = ctx.orgId;
-      const { page, limit, search } = input;
+      const { page, limit, search, isAvailable } = input;
       const offset = (page - 1) * limit;
       
       // جلب facilities المملوكة للمورد (بالمنظمة أو بمعرف المالك)
@@ -89,6 +90,9 @@ export const vendorServicesRouter = router({
             like(services.description, `%${search}%`)
           )!
         );
+      }
+      if (isAvailable !== undefined) {
+        conditions.push(eq(services.isAvailable, isAvailable));
       }
       
       // جلب الخدمات

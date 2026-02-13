@@ -148,21 +148,15 @@ export default function VendorServices() {
     page,
     limit: 20,
     search: searchQuery || undefined,
+    isAvailable: availabilityFilter === "all" ? undefined : availabilityFilter === "available",
   });
 
   const services = data?.services || [];
   const totalPages = data?.pagination?.totalPages || 1;
 
-  // تصفية حسب التوفر
-  const filteredServices = availabilityFilter === "all"
-    ? services
-    : services.filter((s: any) =>
-        availabilityFilter === "available" ? s.isAvailable : !s.isAvailable
-      );
-
   // إحصائيات سريعة
   const stats = {
-    total: data?.pagination?.total || services.length,
+    total: data?.pagination?.total || 0,
     available: services.filter((s: any) => s.isAvailable).length,
     unavailable: services.filter((s: any) => !s.isAvailable).length,
   };
@@ -226,6 +220,7 @@ export default function VendorServices() {
 
   const handleAvailabilityChange = (value: string) => {
     setAvailabilityFilter(value);
+    setPage(1);
   };
 
   return (
@@ -345,7 +340,7 @@ export default function VendorServices() {
             </div>
           ))}
         </div>
-      ) : filteredServices.length === 0 ? (
+      ) : services.length === 0 ? (
         <div
           className="rounded-xl p-8 text-center"
           style={{ background: N.s, border: `1px solid ${N.b}` }}
@@ -379,7 +374,7 @@ export default function VendorServices() {
       ) : (
         <>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
-            {filteredServices.map((service: any) => (
+            {services.map((service: any) => (
               <ServiceCard
                 key={service.id}
                 service={service}
