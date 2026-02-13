@@ -127,7 +127,7 @@ export function RouteGuard({ children, portal, requireAuth = true }: RouteGuardP
 
     // منع الحلقة إذا كنا بالفعل في الصفحة الرئيسية للمستخدم
     if (location === roleHomePage) {
-      console.error('[RouteGuard] LOOP PREVENTED: Already on role home page');
+      console.warn('[RouteGuard] LOOP PREVENTED: Already on role home page');
       return <UnauthorizedAccess userRole={userRole} attemptedPortal={portal} />;
     }
 
