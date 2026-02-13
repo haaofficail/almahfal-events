@@ -129,22 +129,21 @@ export const adminNotificationsRouter = router({
       
       const { id, ...updateData } = input;
       
-      const setClause: string[] = [];
-      const values: any[] = [];
+      const setClauses: ReturnType<typeof sql>[] = [];
       
-      if (updateData.name !== undefined) { setClause.push('name = ?'); values.push(updateData.name); }
-      if (updateData.nameAr !== undefined) { setClause.push('name_ar = ?'); values.push(updateData.nameAr); }
-      if (updateData.subject !== undefined) { setClause.push('subject = ?'); values.push(updateData.subject); }
-      if (updateData.subjectAr !== undefined) { setClause.push('subject_ar = ?'); values.push(updateData.subjectAr); }
-      if (updateData.body !== undefined) { setClause.push('body = ?'); values.push(updateData.body); }
-      if (updateData.bodyAr !== undefined) { setClause.push('body_ar = ?'); values.push(updateData.bodyAr); }
-      if (updateData.variables !== undefined) { setClause.push('variables = ?'); values.push(JSON.stringify(updateData.variables)); }
-      if (updateData.isActive !== undefined) { setClause.push('is_active = ?'); values.push(updateData.isActive); }
+      if (updateData.name !== undefined) { setClauses.push(sql`name = ${updateData.name}`); }
+      if (updateData.nameAr !== undefined) { setClauses.push(sql`name_ar = ${updateData.nameAr}`); }
+      if (updateData.subject !== undefined) { setClauses.push(sql`subject = ${updateData.subject}`); }
+      if (updateData.subjectAr !== undefined) { setClauses.push(sql`subject_ar = ${updateData.subjectAr}`); }
+      if (updateData.body !== undefined) { setClauses.push(sql`body = ${updateData.body}`); }
+      if (updateData.bodyAr !== undefined) { setClauses.push(sql`body_ar = ${updateData.bodyAr}`); }
+      if (updateData.variables !== undefined) { setClauses.push(sql`variables = ${JSON.stringify(updateData.variables)}`); }
+      if (updateData.isActive !== undefined) { setClauses.push(sql`is_active = ${updateData.isActive}`); }
       
-      if (setClause.length > 0) {
+      if (setClauses.length > 0) {
         await db.execute(sql`
           UPDATE admin_notification_templates 
-          SET ${sql.raw(setClause.join(', '))}
+          SET ${sql.join(setClauses, sql`, `)}
           WHERE id = ${id}
         `);
       }
@@ -233,7 +232,7 @@ export const adminNotificationsRouter = router({
           break;
         case 'custom':
           if (input.customUserIds && input.customUserIds.length > 0) {
-            userQuery = sql`SELECT id, email, phone FROM users WHERE id IN (${sql.raw(input.customUserIds.join(','))})`;
+            userQuery = sql`SELECT id, email, phone FROM users WHERE id IN (${sql.join(input.customUserIds.map(id => sql`${id}`), sql`, `)})`;
           }
           break;
       }

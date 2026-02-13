@@ -171,7 +171,7 @@ export default function VendorProjects() {
     if (projectDialog.project) {
       updateProject.mutate({ projectId: projectDialog.project.id, ...data });
     } else {
-      createProject.mutate(data);
+      createProject.mutate(data as any);
     }
   };
 
@@ -182,7 +182,7 @@ export default function VendorProjects() {
   };
 
   const handleStatusChange = (projectId: number, status: string) => {
-    updateStatus.mutate({ projectId, status });
+    updateStatus.mutate({ projectId, status } as any);
   };
 
   const handleExport = () => {

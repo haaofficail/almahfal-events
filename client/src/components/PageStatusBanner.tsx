@@ -81,7 +81,7 @@ export function PageStatusBanner({ enableAutoScan = true, customIssues = [] }: P
   const [detectedIssues, setDetectedIssues] = useState<PageIssue[]>([]);
   const [isScanning, setIsScanning] = useState(false);
   const [showSolutions, setShowSolutions] = useState(false);
-  const scanTimeoutRef = useRef<NodeJS.Timeout>();
+  const scanTimeoutRef = useRef<NodeJS.Timeout>(undefined);
 
   const currentFeature = FEATURE_REGISTRY.find(f => f.route === location);
 
@@ -246,7 +246,7 @@ export function PageStatusBanner({ enableAutoScan = true, customIssues = [] }: P
   };
 
   const { toast } = useToast();
-  const addTasksMutation = trpc.diagnostics.addTasksFromIssues.useMutation();
+  const addTasksMutation = (trpc as any).diagnostics.addTasksFromIssues.useMutation();
 
   const exportReport = () => {
     const allIssues = [...detectedIssues, ...customIssues];

@@ -440,7 +440,7 @@ const createOfferMutation = trpc.serviceOffers.createOffer.useMutation({
             await createOfferMutation.mutateAsync({
               serviceId: result.id,
               facilityId,
-              title: result.name,
+              title: (result as any).name,
               description: result.description || undefined,
               originalPrice: String(result.pricePerDay),
               offerPrice: String(result.pricePerDay),

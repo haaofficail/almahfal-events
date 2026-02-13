@@ -37,7 +37,7 @@ export default function AdminLogin() {
   }, [user, loading, setLocation]);
 
   // tRPC mutation
-  const loginMutation = trpc.authSimple.loginWithEmailPassword.useMutation({
+  const loginMutation = (trpc as any).authSimple.loginWithEmailPassword.useMutation({
     onSuccess: (data: any) => {
       if (data.user.role !== "admin") {
         toast.error("هذه البوابة مخصصة للمدراء فقط");

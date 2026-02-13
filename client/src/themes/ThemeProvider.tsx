@@ -16,7 +16,9 @@ const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 
 // Admin theme: يعتمد بالكامل على index.css [data-portal="admin"]
 const adminTheme: ThemeConfig = {
+  portal: 'admin',
   name: 'admin',
+  nameAr: 'لوحة الإدارة',
   colors: {
     // هذه القيم للتوافق فقط - القيم الفعلية من index.css
     primary: 'oklch(0.63 0.12 165)',

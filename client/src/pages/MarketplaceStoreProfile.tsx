@@ -26,7 +26,7 @@ import { useState } from "react";
 import VerifiedBadge from "@/components/VerifiedBadge";
 
 export default function MarketplaceStoreProfile() {
-  const [, params] = useRoute("/souq/store/:id");
+  const [, params] = useRoute<{ id: string }>("/souq/store/:id");
   const facilityId = params?.id ? parseInt(params.id) : 0;
 
   const { data: facility, isLoading } = trpc.marketplaceFacilities.getById.useQuery(
@@ -143,7 +143,7 @@ export default function MarketplaceStoreProfile() {
                   {facility.name}
                 </h1>
                 <VerifiedBadge 
-                  status={facility.legalVerificationStatus as any} 
+                  status={(facility as any).legalVerificationStatus as any} 
                   size="lg"
                 />
               </div>

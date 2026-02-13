@@ -12,8 +12,8 @@ import { hasPermission } from "./rbac";
  */
 export function assertOrgContext(ctx: TrpcContext): number {
   if (!ctx.user) throw new TRPCError({ code: "UNAUTHORIZED", message: "Login required" });
-  if (!(ctx as any).orgId) throw new TRPCError({ code: "BAD_REQUEST", message: "Missing org context" });
-  return (ctx as any).orgId;
+  if (!ctx.orgId) throw new TRPCError({ code: "BAD_REQUEST", message: "Missing org context" });
+  return ctx.orgId;
 }
 
 export async function assertOrgMember(ctx: TrpcContext, orgId: number): Promise<void> {

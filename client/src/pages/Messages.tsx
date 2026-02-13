@@ -209,7 +209,7 @@ export default function Messages() {
                             {conv.vendor?.name || "منشأة"}
                           </h3>
                           <span className="text-xs text-gray-400">
-                            {formatMessageTime(conv.lastMessageAt)}
+                            {formatMessageTime(new Date(conv.lastMessageAt))}
                           </span>
                         </div>
                         <p className="text-sm text-gray-500 truncate">
@@ -303,7 +303,7 @@ export default function Messages() {
                                 "text-[10px]",
                                 isMe ? "text-white/70" : "text-gray-400"
                               )}>
-                                {formatMessageTime(msg.createdAt)}
+                                {formatMessageTime(new Date(msg.createdAt))}
                               </span>
                               {isMe && (
                                 msg.isRead ? (

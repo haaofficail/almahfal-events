@@ -93,7 +93,8 @@ const getServiceTypesSchema = z.object({
  * Check if slug is unique
  */
 async function isSlugUnique(slug: string, excludeId?: number): Promise<boolean> {
-  const existing = await db
+  const database = (await getDb())!;
+  const existing = await database
     .select({ id: serviceTypes.id })
     .from(serviceTypes)
     .where(
@@ -242,6 +243,7 @@ export const serviceTypesRouter = router({
    * Public
    */
   getActive: publicProcedure.query(async () => {
+    const db = (await getDb())!;
     return await db
       .select()
       .from(serviceTypes)

@@ -5,7 +5,7 @@ import { hasPermission } from "./_core/rbac";
 import { TRPCError } from "@trpc/server";
 import * as dbAddons from "./db-addons";
 import { getDb } from "./db";
-import { facilities } from "../drizzle/schema";
+import { facilities, type InsertServiceAddon } from "../drizzle/schema";
 import { eq } from "drizzle-orm";
 import { normalizeNumerals, zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
 
@@ -96,7 +96,7 @@ export const addonsRouter = router({
         throw new TRPCError({ code: "FORBIDDEN", message: "\u0644\u0627 \u064a\u0645\u0643\u0646\u0643 \u0625\u0636\u0627\u0641\u0629 \u0625\u0636\u0627\u0641\u0627\u062a \u0644\u0647\u0630\u0647 \u0627\u0644\u0645\u0646\u0634\u0623\u0629" });
       }
       
-      await dbAddons.createAddon(input);
+      await dbAddons.createAddon(input as InsertServiceAddon);
       return { success: true, message: "تم إنشاء الإضافة بنجاح" };
     }),
 

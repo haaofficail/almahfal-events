@@ -12,7 +12,7 @@ import { trpc } from "@/lib/trpc";
 import { useToast } from "@/hooks/use-toast";
 
 export default function FacilityDetails() {
-  const { id } = useParams();
+  const { id } = useParams() as { id: string };
   const [, navigate] = useLocation();
   const { toast } = useToast();
   

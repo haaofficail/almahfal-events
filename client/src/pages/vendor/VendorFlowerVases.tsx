@@ -86,8 +86,8 @@ export default function VendorFlowerVases() {
       substitutionPolicy: formData.substitutionPolicy || undefined,
       compensationPolicy: formData.compensationPolicy || undefined,
     };
-    if (editingItem) updateMutation.mutate({ id: editingItem.id, ...payload });
-    else addMutation.mutate(payload);
+    if (editingItem) updateMutation.mutate({ id: editingItem.id, ...payload } as any);
+    else addMutation.mutate(payload as any);
   };
 
   const startEdit = (item: any) => {

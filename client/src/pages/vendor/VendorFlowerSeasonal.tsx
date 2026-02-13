@@ -75,8 +75,8 @@ export default function VendorFlowerSeasonal() {
       startDate: formData.startDate ? new Date(formData.startDate).getTime() : undefined,
       endDate: formData.endDate ? new Date(formData.endDate).getTime() : undefined,
     };
-    if (editingItem) updateMutation.mutate({ id: editingItem.id, ...payload });
-    else addMutation.mutate(payload);
+    if (editingItem) updateMutation.mutate({ id: editingItem.id, ...payload } as any);
+    else addMutation.mutate(payload as any);
   };
 
   const startEdit = (item: any) => {

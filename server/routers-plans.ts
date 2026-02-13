@@ -7,18 +7,6 @@ import { eq, desc } from "drizzle-orm";
 import { TRPCError } from "@trpc/server";
 import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
 
-// Admin procedure - يتحقق من أن المستخدم مسؤول
-const adminProcedure = protectedProcedure.use(async ({ ctx, next }) => {
-  const db = await getDb();
-  if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "فشل الاتصال بقاعدة البيانات" });
-  
-  const [user] = await db.select().from(users).where(eq(users.id, ctx.user.id)).limit(1);
-  if (!user || user.role !== "admin") {
-    throw new TRPCError({ code: "FORBIDDEN", message: "يجب أن تكون مسؤولاً للوصول إلى هذه الميزة" });
-  }
-  return next({ ctx });
-});
-
 export const plansRouter = router({
   // ===== إدارة الباقات (Admin CRUD) =====
   

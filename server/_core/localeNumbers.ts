@@ -40,12 +40,12 @@ export function parseLocalizedNumber(v: unknown): number | undefined {
  * Localized number schema - returns z.ZodNumber with .positive()/.min()/.max() support
  * Uses z.coerce.number() which natively returns ZodNumber
  */
-export const zLocalizedNumber = (): z.ZodNumber => {
-  return z.coerce.number({ invalid_type_error: "رقم غير صحيح" });
+export const zLocalizedNumber = () => {
+  return z.coerce.number({ message: "رقم غير صحيح" });
 };
 
-export const zLocalizedInt = (): z.ZodNumber => {
-  return z.coerce.number({ invalid_type_error: "رقم غير صحيح" }).int();
+export const zLocalizedInt = () => {
+  return z.coerce.number({ message: "رقم غير صحيح" }).int();
 };
 
 export const zPhoneLike = () =>

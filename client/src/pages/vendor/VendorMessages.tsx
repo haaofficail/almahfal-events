@@ -210,7 +210,7 @@ export default function VendorMessages() {
                             {conv.customer?.name || "عميل"}
                           </h3>
                           <span className="text-xs nasaq-text-muted">
-                            {formatMessageTime(conv.lastMessageAt)}
+                            {formatMessageTime(new Date(conv.lastMessageAt))}
                           </span>
                         </div>
                         <p className="text-sm nasaq-text-sec truncate">
@@ -305,7 +305,7 @@ export default function VendorMessages() {
                                 "text-[10px]",
                                 isMe ? "text-white/70" : "nasaq-text-muted"
                               )}>
-                                {formatMessageTime(msg.createdAt)}
+                                {formatMessageTime(new Date(msg.createdAt))}
                               </span>
                               {isMe && (
                                 msg.isRead ? (

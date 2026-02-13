@@ -346,7 +346,7 @@ export default function CalendarSync() {
             <div className="text-center py-4 nasaq-text-sec">جاري التحميل...</div>
           ) : importFeeds && importFeeds.length > 0 ? (
             <div className="space-y-3">
-              {importFeeds.map((feed: ImportFeed) => (
+              {(importFeeds as any[]).map((feed: ImportFeed) => (
                 <div key={feed.id} className="p-4 border rounded-lg">
                   <div className="flex items-start justify-between">
                     <div className="flex gap-2">

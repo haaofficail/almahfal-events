@@ -234,9 +234,11 @@ export const servicePricingPackagesRouter = router({
         .insert(servicePricingPackages)
         .values({
           ...input,
+          price: input.price != null ? String(input.price) : undefined,
+          originalPrice: input.originalPrice != null ? String(input.originalPrice) : undefined,
           features: input.features ? JSON.stringify(input.features) : null,
           includedAddons: input.includedAddons ? JSON.stringify(input.includedAddons) : null,
-        })
+        } as any)
         .$returningId();
 
       return newPackage;
@@ -282,10 +284,12 @@ export const servicePricingPackagesRouter = router({
         .update(servicePricingPackages)
         .set({
           ...updateData,
+          price: updateData.price != null ? String(updateData.price) : undefined,
+          originalPrice: updateData.originalPrice != null ? String(updateData.originalPrice) : undefined,
           features: updateData.features ? JSON.stringify(updateData.features) : undefined,
           includedAddons: updateData.includedAddons ? JSON.stringify(updateData.includedAddons) : undefined,
           updatedAt: new Date(),
-        })
+        } as any)
         .where(eq(servicePricingPackages.id, id));
 
       return { success: true };
@@ -472,9 +476,11 @@ export const servicePricingPackagesRouter = router({
           .values({
             ...pkg,
             serviceId,
+            price: pkg.price != null ? String(pkg.price) : undefined,
+            originalPrice: pkg.originalPrice != null ? String(pkg.originalPrice) : undefined,
             features: pkg.features ? JSON.stringify(pkg.features) : null,
             includedAddons: pkg.includedAddons ? JSON.stringify(pkg.includedAddons) : null,
-          })
+          } as any)
           .$returningId();
         insertedPackages.push(newPkg);
       }

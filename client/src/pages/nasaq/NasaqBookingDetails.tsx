@@ -9,7 +9,7 @@ import { useNasaqTheme } from "@/hooks/useNasaqTheme";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 export default function NasaqBookingDetails() {
-  const params = useParams();
+  const params = useParams() as { id: string };
   const [, setLocation] = useLocation();
   const { toast } = useToast();
   const bookingId = parseInt(params.id!);

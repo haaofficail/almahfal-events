@@ -59,7 +59,7 @@ export const rbacRouter = router({
       }));
     } catch {
       throw new TRPCError({
-        code: "FAILED_PRECONDITION",
+        code: "PRECONDITION_FAILED",
         message: "RBAC tables not ready. طبق migration 0006_rbac_foundation.sql",
       });
     }
