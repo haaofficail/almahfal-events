@@ -18,7 +18,7 @@ export default function NasaqLayout({ children }: NasaqLayoutProps) {
   }, [setPortal]);
 
   return (
-    <div className="nasaq-portal">
+    <div className="nasaq-portal" data-theme="nasaq">
       {children}
     </div>
   );
