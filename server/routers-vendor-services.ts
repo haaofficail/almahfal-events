@@ -48,14 +48,23 @@ export const vendorServicesRouter = router({
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
       
       const userId = ctx.user.id;
+      const orgId = ctx.orgId;
       const { page, limit, search } = input;
       const offset = (page - 1) * limit;
       
-      // جلب facilities المملوكة للمورد
-      const myFacilities = await db
-        .select({ id: facilities.id })
-        .from(facilities)
-        .where(eq(facilities.orgId, ctx.orgId));
+      // جلب facilities المملوكة للمورد (بالمنظمة أو بمعرف المالك)
+      let myFacilities;
+      if (orgId) {
+        myFacilities = await db
+          .select({ id: facilities.id })
+          .from(facilities)
+          .where(eq(facilities.orgId, orgId));
+      } else {
+        myFacilities = await db
+          .select({ id: facilities.id })
+          .from(facilities)
+          .where(eq(facilities.ownerId, userId));
+      }
       
       if (myFacilities.length === 0) {
         return {
@@ -94,7 +103,7 @@ export const vendorServicesRouter = router({
           deposit: services.deposit,
           isAvailable: services.isAvailable,
           rating: services.rating,
-          reviewCount: services.totalReviews,
+          totalReviews: services.totalReviews,
           city: services.city,
           location: services.location,
           features: services.features,
@@ -106,6 +115,32 @@ export const vendorServicesRouter = router({
         .limit(limit)
         .offset(offset);
       
+      // جلب الصور الرئيسية للخدمات
+      const serviceIds = myServices.map(s => s.id);
+      let imageMap: Record<number, string> = {};
+      if (serviceIds.length > 0) {
+        const images = await db
+          .select({
+            serviceId: serviceImages.serviceId,
+            imageUrl: serviceImages.imageUrl,
+          })
+          .from(serviceImages)
+          .where(and(
+            inArray(serviceImages.serviceId, serviceIds),
+            eq(serviceImages.isPrimary, true)
+          ));
+        
+        for (const img of images) {
+          imageMap[img.serviceId] = img.imageUrl;
+        }
+      }
+      
+      // إضافة الصورة الرئيسية لكل خدمة
+      const servicesWithImages = myServices.map(s => ({
+        ...s,
+        primaryImage: imageMap[s.id] || null,
+      }));
+      
       // عد الإجمالي
       const [totalResult] = await db
         .select({ count: count() })
@@ -116,7 +151,7 @@ export const vendorServicesRouter = router({
       const totalPages = Math.ceil(total / limit);
       
       return {
-        services: myServices,
+        services: servicesWithImages,
         pagination: {
           page,
           limit,
@@ -192,13 +227,24 @@ export const vendorServicesRouter = router({
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database connection failed" });
       
       const userId = ctx.user.id;
+      const orgId = ctx.orgId;
       
-      // الحصول على منشأة المورد
-      const [facility] = await db
-        .select()
-        .from(facilities)
-        .where(eq(facilities.orgId, ctx.orgId))
-        .limit(1);
+      // الحصول على منشأة المورد (بالمنظمة أو بمعرف المالك)
+      let facilityQuery;
+      if (orgId) {
+        facilityQuery = await db
+          .select()
+          .from(facilities)
+          .where(eq(facilities.orgId, orgId))
+          .limit(1);
+      } else {
+        facilityQuery = await db
+          .select()
+          .from(facilities)
+          .where(eq(facilities.ownerId, userId))
+          .limit(1);
+      }
+      const [facility] = facilityQuery;
       
       if (!facility) {
         throw new TRPCError({ 
@@ -219,7 +265,7 @@ export const vendorServicesRouter = router({
       
       // إنشاء الخدمة
       const [newService] = await db.insert(services).values({
-        orgId: ctx.orgId,
+        orgId: orgId,
         userId: userId,
         facilityId: facility.id,
         categoryId: input.categoryId,
