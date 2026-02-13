@@ -70,7 +70,7 @@ export async function analyzeBookingPatterns(facilityId: number): Promise<{
       DAYNAME(FROM_UNIXTIME(startDate/1000)) as day_name,
       COUNT(*) as booking_count
     FROM bookings
-    WHERE serviceId IN (${sql.raw(serviceIds.join(","))})
+    WHERE serviceId IN (${sql.join(serviceIds.map((id: number) => sql`${id}`), sql`, `)})
       AND status IN ('confirmed', 'completed')
     GROUP BY day_name
     ORDER BY booking_count DESC
@@ -83,7 +83,7 @@ export async function analyzeBookingPatterns(facilityId: number): Promise<{
       MONTHNAME(FROM_UNIXTIME(startDate/1000)) as month_name,
       COUNT(*) as booking_count
     FROM bookings
-    WHERE serviceId IN (${sql.raw(serviceIds.join(","))})
+    WHERE serviceId IN (${sql.join(serviceIds.map((id: number) => sql`${id}`), sql`, `)})
       AND status IN ('confirmed', 'completed')
     GROUP BY month_name
     ORDER BY booking_count DESC
@@ -94,7 +94,7 @@ export async function analyzeBookingPatterns(facilityId: number): Promise<{
   const leadTimeResult = await db.execute(sql`
     SELECT AVG(startDate - UNIX_TIMESTAMP(createdAt) * 1000) / (1000 * 60 * 60 * 24) as avg_lead_days
     FROM bookings
-    WHERE serviceId IN (${sql.raw(serviceIds.join(","))})
+    WHERE serviceId IN (${sql.join(serviceIds.map((id: number) => sql`${id}`), sql`, `)})
       AND status IN ('confirmed', 'completed')
   `);
 
@@ -109,7 +109,7 @@ export async function analyzeBookingPatterns(facilityId: number): Promise<{
     .innerJoin(services, eq(bookings.serviceId, services.id))
     .where(
       and(
-        sql`${bookings.serviceId} IN (${sql.raw(serviceIds.join(","))})`,
+        sql`${bookings.serviceId} IN (${sql.join(serviceIds.map((id: number) => sql`${id}`), sql`, `)})`,
         sql`${bookings.status} IN ('confirmed', 'completed')`
       )
     )
@@ -122,7 +122,7 @@ export async function analyzeBookingPatterns(facilityId: number): Promise<{
     SELECT 
       COUNT(CASE WHEN status IN ('confirmed', 'completed') THEN 1 END) * 100.0 / COUNT(*) as conversion_rate
     FROM bookings
-    WHERE serviceId IN (${sql.raw(serviceIds.join(","))})
+    WHERE serviceId IN (${sql.join(serviceIds.map((id: number) => sql`${id}`), sql`, `)})
   `);
 
   const dayRows = (dayAnalysis as any)[0] as any[] || [];
@@ -170,7 +170,7 @@ export async function generateVendorAlerts(facilityId: number): Promise<SmartAle
     .from(bookings)
     .where(
       and(
-        sql`${bookings.serviceId} IN (${sql.raw(serviceIds.join(","))})`,
+        sql`${bookings.serviceId} IN (${sql.join(serviceIds.map((id: number) => sql`${id}`), sql`, `)})`,
         eq(bookings.status, "pending"),
         lte(bookings.createdAt, new Date(now - 24 * 60 * 60 * 1000))
       )
@@ -201,7 +201,7 @@ export async function generateVendorAlerts(facilityId: number): Promise<SmartAle
     .from(reviews)
     .where(
       and(
-        sql`${reviews.serviceId} IN (${sql.raw(serviceIds.join(","))})`,
+        sql`${reviews.serviceId} IN (${sql.join(serviceIds.map((id: number) => sql`${id}`), sql`, `)})`,
         gte(reviews.createdAt, new Date(weekAgo))
       )
     );
@@ -213,7 +213,7 @@ export async function generateVendorAlerts(facilityId: number): Promise<SmartAle
     .from(reviews)
     .where(
       and(
-        sql`${reviews.serviceId} IN (${sql.raw(serviceIds.join(","))})`,
+        sql`${reviews.serviceId} IN (${sql.join(serviceIds.map((id: number) => sql`${id}`), sql`, `)})`,
         lte(reviews.createdAt, new Date(weekAgo)),
         gte(reviews.createdAt, new Date(monthAgo))
       )
@@ -259,7 +259,7 @@ export async function generateVendorAlerts(facilityId: number): Promise<SmartAle
     .from(bookings)
     .where(
       and(
-        sql`${bookings.serviceId} IN (${sql.raw(serviceIds.join(","))})`,
+        sql`${bookings.serviceId} IN (${sql.join(serviceIds.map((id: number) => sql`${id}`), sql`, `)})`,
         eq(bookings.status, "confirmed"),
         gte(bookings.createdAt, new Date(weekAgo))
       )
@@ -270,7 +270,7 @@ export async function generateVendorAlerts(facilityId: number): Promise<SmartAle
     .from(bookings)
     .where(
       and(
-        sql`${bookings.serviceId} IN (${sql.raw(serviceIds.join(","))})`,
+        sql`${bookings.serviceId} IN (${sql.join(serviceIds.map((id: number) => sql`${id}`), sql`, `)})`,
         eq(bookings.status, "confirmed"),
         lte(bookings.createdAt, new Date(weekAgo)),
         gte(bookings.createdAt, new Date(now - 14 * 24 * 60 * 60 * 1000))
@@ -305,7 +305,7 @@ export async function generateVendorAlerts(facilityId: number): Promise<SmartAle
     .from(bookings)
     .where(
       and(
-        sql`${bookings.serviceId} IN (${sql.raw(serviceIds.join(","))})`,
+        sql`${bookings.serviceId} IN (${sql.join(serviceIds.map((id: number) => sql`${id}`), sql`, `)})`,
         eq(bookings.status, "confirmed"),
         sql`${bookings.startDate} >= ${upcomingWeekend.getTime()}`,
         sql`${bookings.startDate} <= ${upcomingWeekend.getTime() + 2 * 24 * 60 * 60 * 1000}`
@@ -384,7 +384,7 @@ export async function generateCustomerRecommendations(userId: number): Promise<{
       .from(services)
       .where(
         and(
-          sql`${services.categoryId} IN (${sql.raw(preferredCategories.join(","))})`,
+          sql`${services.categoryId} IN (${sql.join(preferredCategories.map((id: number) => sql`${id}`), sql`, `)})`,
           eq(services.isAvailable, true),
           sql`${services.rating} >= 4`
         )

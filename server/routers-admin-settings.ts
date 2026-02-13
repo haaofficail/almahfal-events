@@ -171,7 +171,7 @@ export const adminSettingsRouter = router({
     
     const settings = await db.execute(sql`
       SELECT setting_key, setting_value FROM system_settings 
-      WHERE setting_key IN (${sql.raw(keys.map(k => `'${k}'`).join(','))})
+      WHERE setting_key IN (${sql.join(keys.map(k => sql`${k}`), sql`, `)})
     `);
     
     const result: Record<string, string> = {};
@@ -264,7 +264,7 @@ export const adminSettingsRouter = router({
     
     const settings = await db.execute(sql`
       SELECT setting_key, setting_value FROM system_settings 
-      WHERE setting_key IN (${sql.raw(keys.map(k => `'${k}'`).join(','))})
+      WHERE setting_key IN (${sql.join(keys.map(k => sql`${k}`), sql`, `)})
     `);
     
     const result: Record<string, string> = {};
@@ -351,7 +351,7 @@ export const adminSettingsRouter = router({
     
     const settings = await db.execute(sql`
       SELECT setting_key, setting_value FROM system_settings 
-      WHERE setting_key IN (${sql.raw(keys.map(k => `'${k}'`).join(','))})
+      WHERE setting_key IN (${sql.join(keys.map(k => sql`${k}`), sql`, `)})
     `);
     
     const result: Record<string, string> = {};
@@ -475,7 +475,7 @@ export const adminSettingsRouter = router({
     
     const settings = await db.execute(sql`
       SELECT setting_key, setting_value FROM system_settings 
-      WHERE setting_key IN (${sql.raw(keys.map(k => `'${k}'`).join(','))})
+      WHERE setting_key IN (${sql.join(keys.map(k => sql`${k}`), sql`, `)})
     `);
     
     const result: Record<string, string> = {};
@@ -555,7 +555,7 @@ export const adminSettingsRouter = router({
     
     const settings = await db.execute(sql`
       SELECT setting_key, setting_value FROM system_settings 
-      WHERE setting_key IN (${sql.raw(keys.map(k => `'${k}'`).join(','))})
+      WHERE setting_key IN (${sql.join(keys.map(k => sql`${k}`), sql`, `)})
     `);
     
     const result: Record<string, string> = {};
