@@ -111,7 +111,7 @@ export default function VendorServices() {
   const [page, setPage] = useState(1);
   
   // جلب خدمات المورد
-  const { data, isLoading, refetch } = trpc.vendorServices.listMyServices.useQuery({
+  const { data, isLoading, refetch } = (trpc as any).vendorServices.listMyServices.useQuery({
     page,
     limit: 20,
     search: searchQuery || undefined,
@@ -135,7 +135,7 @@ export default function VendorServices() {
     setSelectedService(service);
     setDeleteDialogOpen(true);
   };
-  const deleteMutation = trpc.vendorServices.deleteService.useMutation({
+  const deleteMutation = (trpc as any).vendorServices.deleteService.useMutation({
     onSuccess: () => {
       toast({
         title: "تم الحذف",
@@ -158,7 +158,7 @@ export default function VendorServices() {
     if (!selectedService) return;
     deleteMutation.mutate({ serviceId: selectedService.id });
   };
-  const toggleMutation = trpc.vendorServices.updateService.useMutation({
+  const toggleMutation = (trpc as any).vendorServices.updateService.useMutation({
     onSuccess: () => {
       toast({
         title: "تم التحديث",
