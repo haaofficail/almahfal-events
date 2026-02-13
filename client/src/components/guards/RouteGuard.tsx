@@ -178,7 +178,7 @@ function UnauthorizedAccess({ userRole, attemptedPortal }: { userRole: string; a
             أنت مسجل كـ <strong>{roleNames[userRole] || userRole}</strong> ولا يمكنك الوصول إلى <strong>{portalNames[attemptedPortal]}</strong>.
           </p>
           <p className="text-xs text-amber-600 mt-2">
-            الأدوار المسموح بها: {(PORTAL_ROLES[attemptedPortal] || []).map(r => roleNames[r] || r).join("، ")}
+            يرجى تسجيل الدخول بحساب يملك الصلاحيات المناسبة.
           </p>
         </div>
         <div className="space-y-3">

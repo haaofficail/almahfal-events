@@ -336,14 +336,18 @@ class SDKServer {
       throw ForbiddenError("User not found");
     }
 
-    // Debug logging: print detected user role on every authenticated request
-    console.log("[Auth] Authenticated user:", {
-      id: user.id,
-      name: user.name,
-      email: user.email,
-      role: user.role,
-      phone: user.phone,
-    });
+    // Debug logging: print detected user role (development only)
+    if (process.env.NODE_ENV === "development") {
+      console.log("[Auth] Authenticated user:", {
+        id: user.id,
+        name: user.name,
+        email: user.email,
+        role: user.role,
+        phone: user.phone,
+      });
+    } else {
+      console.log("[Auth] Authenticated user id:", user.id, "role:", user.role);
+    }
 
     await db.upsertUser({
       openId: user.openId,
