@@ -28,7 +28,8 @@ import { eq, and, desc, asc, sql, inArray } from "drizzle-orm";
 // Zod Schemas
 // ═══════════════════════════════════════════════════════════════════════════════
 
-const createPackageSchema = z.object({
+// Base object schema (without refinements) - used for .partial() in update
+const createPackageBaseSchema = z.object({
   serviceId: zLocalizedInt().positive("معرف الخدمة مطلوب"),
   name: z.string().min(2, "اسم الباقة يجب أن يكون حرفين على الأقل").max(100),
   description: z.string().optional(),
@@ -39,7 +40,10 @@ const createPackageSchema = z.object({
   isPopular: z.boolean().default(false),
   isActive: z.boolean().default(true),
   displayOrder: zLocalizedInt().min(0).default(0),
-}).refine(
+});
+
+// Full create schema with refinement validation
+const createPackageSchema = createPackageBaseSchema.refine(
   (data) => {
     // If originalPrice is provided, it must be greater than price
     if (data.originalPrice && data.originalPrice <= data.price) {
@@ -53,9 +57,22 @@ const createPackageSchema = z.object({
   }
 );
 
-const updatePackageSchema = createPackageSchema.partial().extend({
+// Update schema uses base (without refine) to allow .partial(), then adds refinement
+const updatePackageSchema = createPackageBaseSchema.partial().extend({
   id: zLocalizedInt().positive(),
-});
+}).refine(
+  (data) => {
+    // If both originalPrice and price are provided, validate
+    if (data.originalPrice && data.price && data.originalPrice <= data.price) {
+      return false;
+    }
+    return true;
+  },
+  {
+    message: "السعر الأصلي يجب أن يكون أكبر من السعر الحالي",
+    path: ["originalPrice"],
+  }
+);
 
 const getPackagesSchema = z.object({
   serviceId: zLocalizedInt().positive().optional(),
@@ -455,7 +472,7 @@ export const servicePricingPackagesRouter = router({
   bulkCreate: vendorOrAdminOrgProcedure
     .input(z.object({
       serviceId: zLocalizedInt().positive(),
-      packages: z.array(createPackageSchema.omit({ serviceId: true })),
+      packages: z.array(createPackageBaseSchema.omit({ serviceId: true })),
     }))
     .mutation(async ({ input, ctx }) => {
 
