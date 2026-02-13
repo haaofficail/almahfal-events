@@ -166,9 +166,9 @@ export default function CouponsPage() {
                         {coupon.usageLimit && ` / ${coupon.usageLimit}`}
                       </TableCell>
                       <TableCell className="text-sm">
-                        <div>{formatDate(coupon.validFrom)}</div>
+                        <div>{formatDate(new Date(coupon.validFrom))}</div>
                         <div className="text-[var(--admin-text-muted)]">
-                          {formatDate(coupon.validUntil)}
+                          {formatDate(new Date(coupon.validUntil))}
                         </div>
                       </TableCell>
                       <TableCell>{getStatusBadge(coupon)}</TableCell>

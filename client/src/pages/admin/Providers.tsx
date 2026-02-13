@@ -241,7 +241,7 @@ export default function AdminProviders() {
                         </div>
                       </TableCell>
                       <TableCell className="text-sm">
-                        {formatDate(provider.createdAt)}
+                        {formatDate(new Date(provider.createdAt))}
                       </TableCell>
                       <TableCell>
                         {(provider as any).isActive ? (
