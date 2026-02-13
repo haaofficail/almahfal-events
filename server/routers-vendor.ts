@@ -436,6 +436,7 @@ export const vendorRouter = router({
         return [];
       }
 
+      // إذا لم تتوفر منشآت أو منظمة، يبقى الشرط على userId فقط لضمان عرض بيانات المستخدم نفسه
       const serviceCondition = isAdmin
         ? undefined
         : serviceFilters.length === 1
