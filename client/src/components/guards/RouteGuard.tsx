@@ -121,16 +121,25 @@ export function RouteGuard({ children, portal, requireAuth = true }: RouteGuardP
   const userRole = (user?.role || "user").toLowerCase();
 
   if (allowedRoles.length > 0 && !allowedRoles.includes(userRole)) {
+    const loginUrl = `${portalConfig.loginRoute}?next=${encodeURIComponent(location)}`;
+
+    // منع الحلقة إذا كنا بالفعل في صفحة تسجيل الدخول
+    if (location === portalConfig.loginRoute || location.startsWith(portalConfig.loginRoute)) {
+      console.error('[RouteGuard] LOOP PREVENTED: Already on login page with wrong role');
+      return <>{children}</>;
+    }
+
     console.log('[RouteGuard] UNAUTHORIZED', JSON.stringify({
       portal: portalConfig.nameAr,
       portalId,
       currentPath: location,
       userRole,
       allowedRoles,
+      redirectTarget: loginUrl,
       redirectReason: 'User role not allowed in this portal',
       timestamp: new Date().toISOString(),
     }));
-    return <UnauthorizedAccess userRole={userRole} attemptedPortal={portal} />;
+    return <Redirect to={loginUrl} />;
   }
 
   return <>{children}</>;

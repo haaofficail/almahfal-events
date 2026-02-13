@@ -162,7 +162,7 @@ export default function VendorServices() {
   };
 
   const handleEdit = (service: any) => {
-    setLocation(`/vendor/add?edit=${service.id}`);
+    setLocation(`/vendor/services/${service.id}/edit`);
   };
 
   const handleDelete = (service: any) => {
@@ -241,7 +241,7 @@ export default function VendorServices() {
             إدارة وتنظيم جميع خدماتك المقدمة
           </p>
         </div>
-        <Link href="/vendor/add">
+        <Link href="/vendor/services/new">
           <Button
             size="sm"
             className="rounded-xl text-xs gap-1.5"
@@ -360,7 +360,7 @@ export default function VendorServices() {
           <p className="text-xs mb-4" style={{ color: N.ts }}>
             {searchQuery ? "لم يتم العثور على خدمات تطابق البحث" : "لم تقم بإضافة أي خدمات بعد"}
           </p>
-          <Link href="/vendor/add">
+          <Link href="/vendor/services/new">
             <Button
               size="sm"
               className="rounded-xl text-xs gap-1.5"

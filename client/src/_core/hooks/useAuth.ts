@@ -9,8 +9,11 @@ type UseAuthOptions = {
 };
 
 export function useAuth(options?: UseAuthOptions) {
-  const { redirectOnUnauthenticated = false, redirectPath = getLoginUrl() } =
-    options ?? {};
+  const currentPath = typeof window !== "undefined" ? window.location.pathname : undefined;
+  const {
+    redirectOnUnauthenticated = false,
+    redirectPath = getLoginUrl(undefined, currentPath),
+  } = options ?? {};
   const utils = trpc.useUtils();
 
   const meQuery = trpc.auth.me.useQuery(undefined, {
@@ -65,7 +68,14 @@ export function useAuth(options?: UseAuthOptions) {
     if (meQuery.isLoading || logoutMutation.isPending) return;
     if (state.user) return;
     if (typeof window === "undefined") return;
-    if (window.location.pathname === redirectPath) return;
+
+    // منع التوجيه المتكرر إذا كنا بالفعل في صفحة الدخول (مع أو بدون معاملات استعلام)
+    if (
+      window.location.pathname === redirectPath ||
+      window.location.pathname.startsWith(redirectPath)
+    ) {
+      return;
+    }
 
     window.location.href = redirectPath
   }, [

@@ -7,6 +7,7 @@ import { createRoot } from "react-dom/client";
 import superjson from "superjson";
 import App from "./App";
 import { getLoginUrl } from "./const";
+import { detectPortal } from "@shared/portal-config";
 import "./index.css";
 import "./design-system/nasaq-theme.css";
 import { ToastProvider } from "@/contexts/ToastContext";
@@ -36,14 +37,13 @@ const redirectToLoginIfUnauthorized = (error: unknown) => {
 
   // تحديد البوابة حسب المسار الحالي
   const path = window.location.pathname;
-  let portal: 'mahfal' | 'vendor' | 'nasaq' | 'souq' = 'mahfal';
-  
-  if (path.startsWith('/vendor')) portal = 'vendor';
-  else if (path.startsWith('/nasaq')) portal = 'vendor';
-  else if (path.startsWith('/souq')) portal = 'souq';
-  else if (path.startsWith('/mahfal')) portal = 'mahfal';
-  
-  window.location.href = getLoginUrl(portal);
+  const portal = detectPortal(path);
+  const loginUrl = getLoginUrl(portal, path);
+
+  // منع حلقة التوجيه إذا كنا بالفعل في صفحة تسجيل الدخول
+  if (path === loginUrl || path.startsWith(loginUrl)) return;
+
+  window.location.href = loginUrl;
 };
 
 queryClient.getQueryCache().subscribe(event => {

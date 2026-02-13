@@ -20,5 +20,9 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
   }, [setPortal]);
 
   // استخدام DashboardLayout مباشرة (يحتوي على Sidebar كاملة)
-  return <DashboardLayout>{children}</DashboardLayout>;
+  return (
+    <div data-theme="admin">
+      <DashboardLayout>{children}</DashboardLayout>
+    </div>
+  );
 }
