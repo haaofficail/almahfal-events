@@ -73,7 +73,7 @@ vi.mock("./storage", () => ({
 // Import Portal Config (real module, not mocked)
 // ============================================
 
-import { detectPortal, isPublicRoute, isPrivateRoute, getPortalConfig } from "../shared/portal-config";
+import { detectPortal, resolvePortal, isPublicRoute, isPrivateRoute, getPortalConfig, PORTAL_ALLOWED_ROLES } from "../shared/portal-config";
 
 describe("Portal Isolation System", () => {
   beforeEach(() => {
@@ -402,6 +402,172 @@ describe("Portal Isolation System", () => {
       for (const portal of portals) {
         const config = getPortalConfig(portal);
         expect(config.publicPatterns).toContain(config.loginRoute);
+      }
+    });
+  });
+
+  // ============================================
+  // 9. resolvePortal - Pathname-Only Resolution
+  // ============================================
+  describe("resolvePortal - Pathname-Only Resolution", () => {
+    it("resolvePortal('/admin/...') === 'admin' regardless of session role", () => {
+      // The key test: portal resolution must be pathname-only
+      expect(resolvePortal("/admin")).toBe("admin");
+      expect(resolvePortal("/admin/dashboard")).toBe("admin");
+      expect(resolvePortal("/admin/users")).toBe("admin");
+      expect(resolvePortal("/admin/login")).toBe("admin");
+      expect(resolvePortal("/admin/reports")).toBe("admin");
+    });
+
+    it("resolvePortal('/vendor/...') === 'nasaq' regardless of session role", () => {
+      expect(resolvePortal("/vendor")).toBe("nasaq");
+      expect(resolvePortal("/vendor/dashboard")).toBe("nasaq");
+      expect(resolvePortal("/vendor/services")).toBe("nasaq");
+      expect(resolvePortal("/vendor/auth/login")).toBe("nasaq");
+    });
+
+    it("resolvePortal('/mahfal/...') === 'mahfal' regardless of session role", () => {
+      expect(resolvePortal("/mahfal")).toBe("mahfal");
+      expect(resolvePortal("/mahfal/dashboard")).toBe("mahfal");
+      expect(resolvePortal("/mahfal/events")).toBe("mahfal");
+    });
+
+    it("resolvePortal is an alias for detectPortal", () => {
+      expect(resolvePortal).toBe(detectPortal);
+    });
+
+    it("resolvePortal never uses session role or cookie data", () => {
+      // No matter what "session" data we simulate, resolvePortal
+      // takes ONLY a pathname string and returns the portal
+      const testPaths = [
+        "/admin/dashboard",
+        "/vendor/services",
+        "/mahfal/events",
+        "/souq/offers",
+      ];
+      const expectedPortals = ["admin", "nasaq", "mahfal", "souq"];
+      
+      for (let i = 0; i < testPaths.length; i++) {
+        // resolvePortal signature is (path: string) => PortalId
+        // It takes no session, cookie, or role parameter
+        expect(resolvePortal(testPaths[i])).toBe(expectedPortals[i]);
+      }
+    });
+  });
+
+  // ============================================
+  // 10. Admin Portal Redirect Isolation
+  // ============================================
+  describe("Admin Portal Redirect Isolation", () => {
+    it("/admin should redirect only to /admin/login when unauthenticated", () => {
+      const path = "/admin/dashboard";
+      const portal = resolvePortal(path);
+      const config = getPortalConfig(portal);
+      
+      expect(portal).toBe("admin");
+      expect(config.loginRoute).toBe("/admin/login");
+      // Must NOT redirect to /vendor/auth/login or /mahfal/auth/login
+      expect(config.loginRoute).not.toContain("/vendor");
+      expect(config.loginRoute).not.toContain("/mahfal");
+      expect(config.loginRoute).not.toContain("/souq");
+    });
+
+    it("/vendor should redirect only to /vendor/auth/login when unauthenticated", () => {
+      const path = "/vendor/dashboard";
+      const portal = resolvePortal(path);
+      const config = getPortalConfig(portal);
+      
+      expect(portal).toBe("nasaq");
+      expect(config.loginRoute).toBe("/vendor/auth/login");
+      expect(config.loginRoute).not.toContain("/admin");
+    });
+
+    it("vendor session should NOT influence admin redirect target", () => {
+      // Simulate: vendor is logged in (role=provider), visits /admin
+      const vendorSession = { role: "provider", id: 1 };
+      const adminPath = "/admin/dashboard";
+      
+      // Portal must be resolved from path, not session
+      const portal = resolvePortal(adminPath);
+      expect(portal).toBe("admin");
+      
+      // The redirect must go to admin's login, not vendor's home
+      const config = getPortalConfig(portal);
+      expect(config.loginRoute).toBe("/admin/login");
+      
+      // Must never redirect to vendor dashboard
+      expect(config.loginRoute).not.toBe("/nasaq/dashboard");
+      expect(config.loginRoute).not.toBe("/vendor/dashboard");
+    });
+  });
+
+  // ============================================
+  // 11. Cross-Portal Session Contamination Prevention
+  // ============================================
+  describe("Cross-Portal Session Contamination Prevention", () => {
+    it("admin role should NOT be in vendor portal's allowed roles", () => {
+      const vendorAllowed = PORTAL_ALLOWED_ROLES["nasaq"];
+      expect(vendorAllowed).not.toContain("admin");
+    });
+
+    it("admin role should NOT be in client portal's allowed roles", () => {
+      const clientAllowed = PORTAL_ALLOWED_ROLES["mahfal"];
+      expect(clientAllowed).not.toContain("admin");
+    });
+
+    it("admin role should ONLY be in admin portal's allowed roles", () => {
+      const adminAllowed = PORTAL_ALLOWED_ROLES["admin"];
+      expect(adminAllowed).toContain("admin");
+      
+      // Verify no other portal allows admin
+      const otherPortals: Array<"nasaq" | "souq" | "mahfal"> = ["nasaq", "souq", "mahfal"];
+      for (const portal of otherPortals) {
+        expect(PORTAL_ALLOWED_ROLES[portal]).not.toContain("admin");
+      }
+    });
+
+    it("provider role should NOT be in admin portal's allowed roles", () => {
+      const adminAllowed = PORTAL_ALLOWED_ROLES["admin"];
+      expect(adminAllowed).not.toContain("provider");
+    });
+
+    it("vendor visiting /admin should see admin UI (403/login), not vendor redirect", () => {
+      // Simulate vendor (role=provider) visiting /admin/dashboard
+      const userRole = "provider";
+      const path = "/admin/dashboard";
+      const portal = resolvePortal(path);
+      const config = getPortalConfig(portal);
+      const allowedRoles = PORTAL_ALLOWED_ROLES[portal];
+      
+      // Provider is NOT allowed in admin portal
+      expect(allowedRoles.includes(userRole)).toBe(false);
+      
+      // The correct behavior: show admin UI (403 or login page)
+      // NOT redirect to /vendor/dashboard
+      expect(config.loginRoute).toBe("/admin/login");
+    });
+
+    it("admin visiting /vendor should see vendor UI (403/login), not admin redirect", () => {
+      // Simulate admin (role=admin) visiting /vendor/dashboard
+      const userRole = "admin";
+      const path = "/vendor/dashboard";
+      const portal = resolvePortal(path);
+      const config = getPortalConfig(portal);
+      const allowedRoles = PORTAL_ALLOWED_ROLES[portal];
+      
+      // Admin is NOT allowed in vendor portal (strict isolation)
+      expect(allowedRoles.includes(userRole)).toBe(false);
+      
+      // The correct behavior: show vendor UI (403 or login page)
+      expect(config.loginRoute).toBe("/vendor/auth/login");
+    });
+
+    it("each portal's login route should match its own portal detection", () => {
+      const portals: Array<"admin" | "nasaq" | "mahfal" | "souq"> = ["admin", "nasaq", "mahfal", "souq"];
+      for (const portalId of portals) {
+        const config = getPortalConfig(portalId);
+        const detectedPortal = resolvePortal(config.loginRoute);
+        expect(detectedPortal).toBe(portalId);
       }
     });
   });
