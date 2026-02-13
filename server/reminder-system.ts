@@ -116,7 +116,7 @@ export async function processUpcomingReminders(): Promise<{
             eq(notifications.userId, user.id),
             eq(notifications.type, "booking_reminder"),
             sql`JSON_EXTRACT(${notifications.metadata}, '$.bookingId') = ${booking.id}`,
-            sql.raw(`JSON_EXTRACT(metadata, '$.reminderKey') = '${templateKey}'`)
+            sql`JSON_EXTRACT(metadata, '$.reminderKey') = ${templateKey}`
           )
         )
         .limit(1);
