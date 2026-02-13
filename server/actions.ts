@@ -44,5 +44,9 @@ export async function createService(data: {
     isAvailable: true,
   }).$returningId();
 
+  if (!result || result.length === 0) {
+    throw new Error("فشل في إنشاء الخدمة");
+  }
+
   return { success: true, serviceId: result[0].id };
 }
