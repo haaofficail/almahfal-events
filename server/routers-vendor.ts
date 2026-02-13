@@ -424,12 +424,15 @@ export const vendorRouter = router({
 
       // الحصول على خدمات المنشأة مع الصور (فلترة حسب المالك أو المنظمة)
       // سياسة الرؤية: المورد يرى خدماته الشخصية OR أي خدمة تابعة لمنظمته الحالية OR مرتبطة بمنشآته (رؤية على مستوى المنظمة حسب المتطلبات)
-      const serviceFilters = isAdmin ? [] : [eq(services.userId, userId)];
-      if (!isAdmin && orgId) {
-        serviceFilters.push(eq(services.orgId, orgId));
-      }
-      if (!isAdmin && facilityIds.length) {
-        serviceFilters.push(inArray(services.facilityId, facilityIds));
+      const serviceFilters: any[] = [];
+      if (!isAdmin) {
+        serviceFilters.push(eq(services.userId, userId));
+        if (orgId) {
+          serviceFilters.push(eq(services.orgId, orgId));
+        }
+        if (facilityIds.length) {
+          serviceFilters.push(inArray(services.facilityId, facilityIds));
+        }
       }
 
       if (!isAdmin && serviceFilters.length === 0) {
