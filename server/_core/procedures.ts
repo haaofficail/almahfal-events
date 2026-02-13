@@ -50,20 +50,21 @@ export const providerProcedure = protectedProcedure.use(({ ctx, next }) => {
 
 /**
  * Vendor with org context procedure
- * Requires user.role === "provider" and valid org context
+ * Requires user.role === "provider" OR "admin"
  */
 export const vendorOrgProcedure = protectedProcedure.use(({ ctx, next }) => {
   if (ctx.user.role !== "provider" && ctx.user.role !== "admin") {
     throw new TRPCError({
       code: "FORBIDDEN",
-      message: "يجب أن تكون مقدم خدمة للوصول إلى هذه الميزة",
+      message: "يجب أن تكون مقدم خدمة أو مسؤولاً للوصول إلى هذه الميزة",
     });
   }
   return next({ ctx });
 });
 
 /**
- * Vendor or Admin with org context procedure
+ * Vendor or Admin or Moderator with org context procedure
+ * Requires user.role === "provider" OR "admin" OR "moderator"
  */
 export const vendorOrAdminOrgProcedure = protectedProcedure.use(({ ctx, next }) => {
   if (ctx.user.role !== "provider" && ctx.user.role !== "admin" && ctx.user.role !== "moderator") {
