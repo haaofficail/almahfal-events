@@ -437,6 +437,7 @@ export const vendorRouter = router({
         return [];
       }
 
+      // serviceFilters مُلزمة بأن تحتوي على شرط واحد على الأقل للمورد، لذا or(...) آمن هنا
       const serviceCondition = isAdmin ? undefined : or(...serviceFilters);
 
       const facilityServices = await (
