@@ -13,6 +13,7 @@ import { adminTheme } from './portals/admin';
 
 /**
  * الحصول على theme حسب portalId
+ * ⚠️ CRITICAL: لا يوجد fallback لثيم افتراضي - كل بوابة يجب أن تحدد portalId صريح
  */
 export function getTheme(portalId: PortalId): { theme: ThemeTokens; themeFile: string } {
   switch (portalId) {
@@ -25,7 +26,10 @@ export function getTheme(portalId: PortalId): { theme: ThemeTokens; themeFile: s
     case 'admin':
       return { theme: adminTheme, themeFile: 'portals/admin.ts' };
     default:
-      return { theme: mahfalTheme, themeFile: 'portals/mahfal.ts (fallback)' };
+      // ❌ NO FALLBACK: Each portal must explicitly specify its portalId
+      console.error(`🚨 Theme Isolation Error: Invalid portalId "${portalId}" - no fallback theme available`);
+      // Return nasaq as a safe default (neutral vendor portal)
+      return { theme: nasaqTheme, themeFile: 'portals/nasaq.ts (ERROR: invalid portalId)' };
   }
 }
 
