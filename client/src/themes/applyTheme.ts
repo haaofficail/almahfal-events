@@ -26,10 +26,10 @@ export function getTheme(portalId: PortalId): { theme: ThemeTokens; themeFile: s
     case 'admin':
       return { theme: adminTheme, themeFile: 'portals/admin.ts' };
     default:
-      // ❌ NO FALLBACK: Each portal must explicitly specify its portalId
-      console.error(`🚨 Theme Isolation Error: Invalid portalId "${portalId}" - no fallback theme available`);
+      // ⚠️ FALLBACK: Each portal should explicitly specify its portalId
+      console.error(`🚨 Theme Isolation Error: Invalid portalId "${portalId}" - falling back to nasaq theme`);
       // Return nasaq as a safe default (neutral vendor portal)
-      return { theme: nasaqTheme, themeFile: 'portals/nasaq.ts (ERROR: invalid portalId)' };
+      return { theme: nasaqTheme, themeFile: 'portals/nasaq.ts (FALLBACK: invalid portalId)' };
   }
 }
 
