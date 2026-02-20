@@ -15,6 +15,7 @@ import seedDefaultAdminRouter from "../routes/seed-default-admin";
 import promoteAdminRouter from "../routes/promote-admin";
 import { healthCheck, requestTrackingMiddleware } from "../monitoring-system";
 import { captureServerError, initServerSentry, sentryErrorHandler } from "../sentry";
+import { getBuildInfo } from "../build-info";
 
 
 function isPortAvailable(port: number): Promise<boolean> {
@@ -38,6 +39,8 @@ async function findAvailablePort(startPort: number = 3000): Promise<number> {
 
 async function startServer() {
   initServerSentry();
+  const buildInfo = getBuildInfo();
+  const startedAt = new Date().toISOString();
 
   const app = express();
   const server = createServer(app);
@@ -53,7 +56,21 @@ async function startServer() {
   app.get("/api/health", async (_req, res) => {
     const details = await healthCheck();
     const statusCode = details.status === "healthy" ? 200 : details.status === "degraded" ? 200 : 503;
-    res.status(statusCode).json({ ok: details.status !== "unhealthy", ...details });
+    res.status(statusCode).json({
+      ok: details.status !== "unhealthy",
+      ...details,
+      build: buildInfo,
+      startedAt,
+    });
+  });
+
+  app.get("/api/version", (_req, res) => {
+    res.status(200).json({
+      ok: true,
+      build: buildInfo,
+      startedAt,
+      now: new Date().toISOString(),
+    });
   });
 
 

@@ -4,6 +4,8 @@ const baseUrl = process.env.TARGET_BASE_URL || "https://getnasaq.com";
 const name = process.env.MAHFAL_NAME || "سعد";
 const password = process.env.MAHFAL_PASSWORD || "Saad@123";
 const role = "user";
+const expectedCommit = process.env.EXPECT_COMMIT_SHA || "";
+const expectedVersion = process.env.EXPECT_APP_VERSION || "";
 
 function randomSaudiPhone() {
   const n = Math.floor(10000000 + Math.random() * 89999999);
@@ -47,12 +49,42 @@ async function run() {
     name,
     phone: randomSaudiPhone(),
     password,
+    expectedCommit,
+    expectedVersion,
     steps: [],
     success: false,
   };
 
   const health = await fetch(`${baseUrl}/api/health`).then((r) => r.json()).catch((e) => ({ ok: false, error: String(e) }));
+  const version = await fetch(`${baseUrl}/api/version`).then((r) => r.json()).catch((e) => ({ ok: false, error: String(e) }));
+
   summary.steps.push({ step: "health", result: health });
+  summary.steps.push({ step: "version", result: version });
+
+  const resolvedCommit =
+    version?.build?.commitSha ||
+    health?.build?.commitSha ||
+    "unknown";
+  const resolvedVersion =
+    version?.build?.version ||
+    health?.build?.version ||
+    "unknown";
+
+  const commitMatch = !expectedCommit || resolvedCommit.startsWith(expectedCommit);
+  const versionMatch = !expectedVersion || resolvedVersion === expectedVersion;
+
+  summary.steps.push({
+    step: "deployment_fingerprint",
+    ok: commitMatch && versionMatch,
+    resolved: {
+      commitSha: resolvedCommit,
+      version: resolvedVersion,
+    },
+    expected: {
+      commitShaPrefix: expectedCommit || undefined,
+      version: expectedVersion || undefined,
+    },
+  });
 
   const registerResponse = await postTrpc("mahfalAuth.register", {
     name,
@@ -82,7 +114,7 @@ async function run() {
     error: loginErr,
   });
 
-  summary.success = !registerErr && !loginErr;
+  summary.success = commitMatch && versionMatch && !registerErr && !loginErr;
 
   console.log(JSON.stringify(summary, null, 2));
 

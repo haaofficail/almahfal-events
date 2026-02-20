@@ -11,8 +11,8 @@ import { COOKIE_NAME } from "@shared/const";
 import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
 import { formatSaudiPhone, generateOTP, isValidSaudiPhone } from "./_core/auth-utils";
 
-// ⚠️ وضع التطوير: تعطيل OTP مؤقتاً لتجربة النظام
-const DEV_MODE = true; // تغيير إلى false لتفعيل OTP
+// وضع التطوير: مفعل فقط عند تعريف MAHFAL_DEV_MODE=1 وخارج بيئة الإنتاج
+const DEV_MODE = process.env.MAHFAL_DEV_MODE === "1" && process.env.NODE_ENV !== "production";
 
 const COOKIE_OPTIONS = {
   httpOnly: true,
