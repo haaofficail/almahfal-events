@@ -3,6 +3,7 @@ import { publicProcedure, router } from "./_core/trpc";
 import { adminProcedure } from "./_core/procedures";
 import * as dbCategories from "./db-categories";
 import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
+import { extractIpFromRequest, logCriticalAudit } from "./security-audit";
 
 export const categoriesRouter = router({
   /**
@@ -76,6 +77,13 @@ export const categoriesRouter = router({
   delete: adminProcedure
     .input(z.object({ id: zLocalizedNumber() }))
     .mutation(async ({ input, ctx }) => {      await dbCategories.deleteCategory(input.id);
+      await logCriticalAudit({
+        actorId: ctx.user.id,
+        action: "dangerous_delete",
+        entityType: "category",
+        entityId: input.id,
+        ipAddress: extractIpFromRequest(ctx.req),
+      });
       return { success: true };
     }),
 

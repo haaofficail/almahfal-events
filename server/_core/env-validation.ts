@@ -45,7 +45,7 @@ export function validateEnvironment(mode: ValidationMode, env: NodeJS.ProcessEnv
     mode === "runtime" ? (isProductionLike(env) ? "production" : "ci") : mode;
 
   if (effectiveMode === "production") {
-    const required = ["DATABASE_URL", "JWT_SECRET", "OWNER_OPEN_ID", "STRIPE_WEBHOOK_SECRET"] as const;
+    const required = ["DATABASE_URL", "JWT_SECRET", "OWNER_OPEN_ID", "STRIPE_WEBHOOK_SECRET", "BACKUP_ENABLED"] as const;
     for (const key of required) {
       if (!hasValue(env[key])) {
         errors.push(`${key} is required in production`);
@@ -58,6 +58,10 @@ export function validateEnvironment(mode: ValidationMode, env: NodeJS.ProcessEnv
 
     if (hasValue(env.STRIPE_WEBHOOK_SECRET) && !String(env.STRIPE_WEBHOOK_SECRET).startsWith("whsec_")) {
       errors.push("STRIPE_WEBHOOK_SECRET must start with whsec_");
+    }
+
+    if (env.BACKUP_ENABLED !== "true") {
+      errors.push("BACKUP_ENABLED=true is required in production");
     }
 
     if (hasValue(env.DATABASE_URL)) {

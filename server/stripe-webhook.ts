@@ -8,6 +8,8 @@ import { getDb } from "./db";
 import { userSubscriptions, subscriptionPayments, idempotencyKeys, auditLogs } from "../drizzle/schema";
 import { eq } from "drizzle-orm";
 import { getEnvConfig } from "./environment";
+import { appLogger } from "./logger";
+import { logCriticalAudit } from "./security-audit";
 
 export interface StripeEvent {
   id: string;
@@ -24,8 +26,9 @@ export interface WebhookResult {
 
 export function verifyStripeSignature(payload: string, signature: string, secret: string): boolean {
   const config = getEnvConfig();
-  if (config.skipStripeWebhookVerification) {
-    console.log("[Stripe Webhook] Skipping signature verification (demo mode)");
+  const isProduction = process.env.NODE_ENV === "production" || process.env.MAHFAL_ENV === "production";
+  if (config.skipStripeWebhookVerification && !isProduction) {
+    appLogger.info("stripe_webhook.signature_skipped_demo");
     return true;
   }
   
@@ -100,10 +103,17 @@ async function logWebhookEvent(eventId: string, eventType: string, success: bool
 }
 
 export async function handleStripeWebhook(event: StripeEvent): Promise<WebhookResult> {
-  console.log(`[Stripe Webhook] Processing event: ${event.type} (${event.id})`);
+  appLogger.info("stripe_webhook.received", { eventId: event.id, eventType: event.type });
   
   if (await checkIdempotency(event.id)) {
-    console.log(`[Stripe Webhook] Event ${event.id} already processed`);
+    appLogger.warn("stripe_webhook.duplicate_replay", { eventId: event.id, eventType: event.type });
+    await logCriticalAudit({
+      action: "webhook_replay_blocked",
+      entityType: "stripe_webhook",
+      entityId: null,
+      actorId: 0,
+      ipAddress: "webhook",
+    });
     return { success: true, message: "Event already processed" };
   }
   
@@ -154,7 +164,7 @@ async function handleCheckoutCompleted(event: StripeEvent): Promise<WebhookResul
     return { success: false, error: "Missing subscription_id in metadata" };
   }
   
-  console.log(`[Stripe Webhook] Activating subscription ${subscriptionId}`);
+  appLogger.info("stripe_webhook.activate_subscription", { subscriptionId });
   
   const db = await getDb();
   if (!db) return { success: false, error: "Database connection failed" };
@@ -168,7 +178,23 @@ async function handleCheckoutCompleted(event: StripeEvent): Promise<WebhookResul
       await db.update(subscriptionPayments)
         .set({ status: "completed", transactionId: session.payment_intent, paidAt: new Date() })
         .where(eq(subscriptionPayments.subscriptionId, subscriptionId));
+
+      await logCriticalAudit({
+        action: "payment_success",
+        entityType: "subscription_payment",
+        entityId: subscriptionId,
+        actorId: 0,
+        ipAddress: "webhook",
+      });
     }
+
+    await logCriticalAudit({
+      action: "subscription_changed",
+      entityType: "user_subscription",
+      entityId: subscriptionId,
+      actorId: 0,
+      ipAddress: "webhook",
+    });
     
     return { success: true, message: `Subscription ${subscriptionId} activated` };
   } catch (error: any) {
@@ -203,6 +229,14 @@ async function handleCheckoutSessionExpired(event: StripeEvent): Promise<Webhook
       .set({ status: "failed" })
       .where(eq(subscriptionPayments.subscriptionId, subscriptionId));
 
+    await logCriticalAudit({
+      action: "subscription_changed",
+      entityType: "user_subscription",
+      entityId: subscriptionId,
+      actorId: 0,
+      ipAddress: "webhook",
+    });
+
     return { success: true, message: `Subscription ${subscriptionId} cancelled due to checkout expiration` };
   } catch (error: any) {
     return { success: false, error: error.message };
@@ -225,6 +259,14 @@ async function handleChargeRefunded(event: StripeEvent): Promise<WebhookResult> 
       .update(subscriptionPayments)
       .set({ status: "refunded" })
       .where(eq(subscriptionPayments.transactionId, String(transactionId)));
+
+    await logCriticalAudit({
+      action: "refund_processed",
+      entityType: "subscription_payment",
+      entityId: null,
+      actorId: 0,
+      ipAddress: "webhook",
+    });
 
     return { success: true, message: `Payment ${transactionId} marked as refunded` };
   } catch (error: any) {

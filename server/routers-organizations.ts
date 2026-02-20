@@ -10,6 +10,7 @@ import { assertPermission } from "./_core/rbac";
 import { getDb } from "./db";
 import { organizations, organizationMembers, users } from "../drizzle/schema";
 import { eq, and, desc } from "drizzle-orm";
+import { extractIpFromRequest, logCriticalAudit } from "./security-audit";
 
 function slugify(input: string): string {
   return input
@@ -61,6 +62,15 @@ export const organizationsRouter = router({
 
       // set as current org for user
       await db.update(users).set({ currentOrgId: org.id }).where(eq(users.id, ctx.user.id));
+
+      await logCriticalAudit({
+        organizationId: org.id,
+        actorId: ctx.user.id,
+        action: "organization_created",
+        entityType: "organization",
+        entityId: org.id,
+        ipAddress: extractIpFromRequest(ctx.req),
+      });
 
       return { id: org.id, slug, success: true };
     }),

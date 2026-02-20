@@ -1676,6 +1676,13 @@ export type InsertIdempotencyKey = typeof idempotencyKeys.$inferInsert;
 // سجل التدقيق
 export const auditLogs = mysqlTable("audit_logs", {
   id: int("id").autoincrement().primaryKey(),
+
+  // Enterprise append-only critical audit shape
+  organizationId: int("organization_id"),
+  actorId: int("actor_id"),
+  entityType: varchar("entity_type", { length: 80 }),
+  entityId: int("entity_id"),
+  ipAddress: varchar("ip_address", { length: 45 }),
   
   // من قام بالإجراء
   userId: int("user_id"),

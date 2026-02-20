@@ -17,6 +17,14 @@ import { healthCheck, requestTrackingMiddleware } from "../monitoring-system";
 import { captureServerError, initServerSentry, sentryErrorHandler } from "../sentry";
 import { getBuildInfo } from "../build-info";
 import { validateRuntimeEnvOrThrow } from "./env-validation";
+import { handleStripeWebhook, verifyStripeSignature } from "../stripe-webhook";
+import { appLogger } from "../logger";
+import {
+  hardRateLimitMiddleware,
+  resilienceTimeoutMiddleware,
+  securityHeadersMiddleware,
+  serverErrorLogMiddleware,
+} from "./hardening";
 
 
 function isPortAvailable(port: number): Promise<boolean> {
@@ -47,7 +55,54 @@ async function startServer() {
   const app = express();
   const server = createServer(app);
 
+  app.use(securityHeadersMiddleware);
+  app.use(serverErrorLogMiddleware);
+  app.use(hardRateLimitMiddleware);
+  app.use(resilienceTimeoutMiddleware);
   app.use(requestTrackingMiddleware());
+
+  app.post("/api/webhooks/stripe", express.raw({ type: "application/json" }), async (req, res) => {
+    try {
+      const signature = req.headers["stripe-signature"];
+      if (typeof signature !== "string" || !signature) {
+        appLogger.warn("stripe_webhook.missing_signature", { path: req.path });
+        return res.status(400).json({ error: "Missing stripe-signature" });
+      }
+
+      const secret = process.env.STRIPE_WEBHOOK_SECRET;
+      if (!secret) {
+        appLogger.error("stripe_webhook.secret_missing", { path: req.path });
+        return res.status(500).json({ error: "Webhook secret not configured" });
+      }
+
+      const rawPayload = Buffer.isBuffer(req.body)
+        ? req.body.toString("utf8")
+        : JSON.stringify(req.body ?? {});
+
+      if (!verifyStripeSignature(rawPayload, signature, secret)) {
+        appLogger.warn("stripe_webhook.invalid_signature", { path: req.path });
+        return res.status(400).json({ error: "Invalid signature" });
+      }
+
+      const event = JSON.parse(rawPayload);
+      const result = await handleStripeWebhook(event);
+      if (!result.success) {
+        appLogger.error("stripe_webhook.handler_failed", {
+          eventId: event?.id,
+          eventType: event?.type,
+          error: result.error,
+        });
+        return res.status(500).json(result);
+      }
+
+      return res.status(200).json(result);
+    } catch (error: any) {
+      appLogger.error("stripe_webhook.unhandled", {
+        message: error?.message,
+      });
+      return res.status(500).json({ error: "Webhook processing failed" });
+    }
+  });
 
   // Configure body parser with larger size limit for file uploads
   app.use(express.json({ limit: "50mb" }));
@@ -127,7 +182,12 @@ async function startServer() {
   // Global error handler - منع تسريب أخطاء SQL/DB للمستخدم
   app.use((err: any, req: express.Request, res: express.Response, _next: express.NextFunction) => {
     const referenceId = `ref_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
-    console.error(`[Global Error Handler] [${referenceId}]`, err.message || err);
+    appLogger.error("global_error_handler", {
+      referenceId,
+      message: err?.message || String(err),
+      path: req.path,
+      method: req.method,
+    });
     captureServerError(err instanceof Error ? err : new Error(String(err)), {
       referenceId,
       path: req.path,

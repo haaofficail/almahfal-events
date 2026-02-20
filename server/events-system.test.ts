@@ -89,7 +89,9 @@ describe("Events and Occasions System", () => {
         return d1.toDateString() === d2.toDateString();
       };
       
-      const now = Date.now();
+      const nowDate = new Date();
+      nowDate.setHours(12, 0, 0, 0);
+      const now = nowDate.getTime();
       expect(checkSameDay(now, now + 3600000)).toBe(true); // نفس اليوم
       expect(checkSameDay(now, now + 86400000 * 2)).toBe(false); // يومين مختلفين
     });

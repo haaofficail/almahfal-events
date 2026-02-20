@@ -32,12 +32,21 @@ function resolveConnectionUrl(): string {
   return process.env.DATABASE_URL || process.env.TEST_DATABASE_URL || ENV.databaseUrl || "";
 }
 
+function parseBoundedInt(raw: string | undefined, fallback: number, min: number, max: number): number {
+  const parsed = Number(raw);
+  if (!Number.isFinite(parsed)) return fallback;
+  return Math.max(min, Math.min(max, Math.floor(parsed)));
+}
+
 function buildPool(connectionUrl: string): Pool {
+  const connectionLimit = parseBoundedInt(process.env.DB_POOL_LIMIT, 10, 2, 50);
+  const queueLimit = parseBoundedInt(process.env.DB_QUEUE_LIMIT, 0, 0, 10_000);
+
   return createPool({
     uri: connectionUrl,
     waitForConnections: true,
-    connectionLimit: 10,
-    queueLimit: 0,
+    connectionLimit,
+    queueLimit,
     enableKeepAlive: true,
     keepAliveInitialDelay: 10_000,
     connectTimeout: 10_000,

@@ -4,6 +4,8 @@ import { TRPCError } from "@trpc/server";
 import * as hyperPay from "./_core/hyperpay";
 import * as db from "./db";
 import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
+import { appLogger } from "./logger";
+import { extractIpFromRequest, logCriticalAudit } from "./security-audit";
 
 export const hyperPayRouter = router({
   /**
@@ -107,10 +109,24 @@ export const hyperPayRouter = router({
             message: `تم تأكيد دفع الحجز #${input.bookingId} بنجاح`,
             type: "payment_success",
           });
+
+          await logCriticalAudit({
+            actorId: ctx.user.id,
+            action: "payment_success",
+            entityType: "booking_payment",
+            entityId: input.bookingId,
+            ipAddress: extractIpFromRequest(ctx.req),
+          });
         } else {
           await db.updatePaymentByTransactionId(input.checkoutId, {
             status: "failed",
             hyperPayStatus: status.code,
+          });
+          appLogger.error("payment.failed", {
+            provider: "hyperpay",
+            checkoutId: input.checkoutId,
+            bookingId: input.bookingId,
+            code: status.code,
           });
         }
 
@@ -182,6 +198,14 @@ export const hyperPayRouter = router({
             type: "payment_success",
           });
 
+          await logCriticalAudit({
+            actorId: ctx.user.id,
+            action: "refund_processed",
+            entityType: "booking_payment",
+            entityId: payment.id,
+            ipAddress: extractIpFromRequest(ctx.req),
+          });
+
           return {
             success: true,
             message: "تم استرداد المبلغ بنجاح",
@@ -194,7 +218,11 @@ export const hyperPayRouter = router({
           });
         }
       } catch (error: any) {
-        console.error("[HyperPay] Refund error:", error);
+        appLogger.error("payment.refund_failed", {
+          provider: "hyperpay",
+          bookingId: input.bookingId,
+          message: error?.message,
+        });
         throw new TRPCError({
           code: "INTERNAL_SERVER_ERROR",
           message: error.message || "Failed to process refund",

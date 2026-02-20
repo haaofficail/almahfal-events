@@ -5,6 +5,7 @@ import { subscriptionPlans, userSubscriptions, subscriptionPayments, marketplace
 import { eq, and, desc, gte, lte, or } from "drizzle-orm";
 import { TRPCError } from "@trpc/server";
 import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
+import { extractIpFromRequest, logCriticalAudit } from "./security-audit";
 
 export const subscriptionsRouter = router({
   // الحصول على جميع خطط الاشتراك
@@ -146,6 +147,14 @@ export const subscriptionsRouter = router({
       await db.update(subscriptionPayments)
         .set({ subscriptionId: subscriptionId })
         .where(eq(subscriptionPayments.id, paymentId));
+
+      await logCriticalAudit({
+        actorId: ctx.user.id,
+        action: "subscription_changed",
+        entityType: "user_subscription",
+        entityId: subscriptionId,
+        ipAddress: extractIpFromRequest(ctx.req),
+      });
       
       return { 
         success: true, 
@@ -189,6 +198,14 @@ export const subscriptionsRouter = router({
       await db.update(userSubscriptions)
         .set({ status: "active" })
         .where(eq(userSubscriptions.id, payment.subscriptionId));
+
+      await logCriticalAudit({
+        actorId: payment.userId,
+        action: "subscription_changed",
+        entityType: "user_subscription",
+        entityId: payment.subscriptionId,
+        ipAddress: null,
+      });
       
       return { success: true, message: "تم تفعيل الاشتراك بنجاح" };
     }),
@@ -222,6 +239,14 @@ export const subscriptionsRouter = router({
           autoRenew: false,
         })
         .where(eq(userSubscriptions.id, subscription.id));
+
+      await logCriticalAudit({
+        actorId: ctx.user.id,
+        action: "subscription_changed",
+        entityType: "user_subscription",
+        entityId: subscription.id,
+        ipAddress: extractIpFromRequest(ctx.req),
+      });
       
       return { success: true, message: "تم إلغاء الاشتراك. ستبقى الميزات متاحة حتى نهاية الفترة الحالية." };
     }),

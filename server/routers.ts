@@ -104,6 +104,7 @@ import { serviceAvailabilityRouter } from "./routers-service-availability";
 import { cancellationPoliciesRouter } from "./routers-cancellation-policies";
 import { finalizeExportRouter } from "./routers-finalize-export";
 import { vendorServicesRouter } from "./routers-vendor-services";
+import { extractIpFromRequest, logCriticalAudit } from "./security-audit";
 // import { financialRouter } from "./routers-financial"; // Temporarily disabled
 
 // adminProcedure صار RBAC-first وموجود في _core/trpc
@@ -983,6 +984,14 @@ export const appRouter = router({
           type: 'payment_success',
           relatedId: paymentId,
         });
+
+        await logCriticalAudit({
+          actorId: ctx.user.id,
+          action: "payment_success",
+          entityType: "payment",
+          entityId: paymentId,
+          ipAddress: extractIpFromRequest(ctx.req),
+        });
         
         return { success: true, paymentId, transactionId };
       }),
@@ -998,8 +1007,15 @@ export const appRouter = router({
         userId: zLocalizedNumber(),
         role: z.enum(['admin', 'user']),
       }))
-      .mutation(async ({ input }) => {
+      .mutation(async ({ ctx, input }) => {
         await db.updateUserRole(input.userId, input.role);
+        await logCriticalAudit({
+          actorId: ctx.user.id,
+          action: "role_changed",
+          entityType: "user",
+          entityId: input.userId,
+          ipAddress: extractIpFromRequest(ctx.req),
+        });
         return { success: true };
       }),
     
