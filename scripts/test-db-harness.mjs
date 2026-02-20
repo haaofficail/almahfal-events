@@ -3,10 +3,10 @@ import mysql from "mysql2/promise";
 import { spawnSync } from "node:child_process";
 
 const command = process.argv[2] || "check";
-const dbUrl = process.env.TEST_DATABASE_URL || process.env.DATABASE_URL;
+const dbUrl = process.env.TEST_DATABASE_URL;
 
 if (!dbUrl) {
-  console.error("[test-db] TEST_DATABASE_URL أو DATABASE_URL مطلوب");
+  console.error("[test-db] TEST_DATABASE_URL مطلوب");
   process.exit(1);
 }
 
@@ -28,6 +28,7 @@ async function connect() {
 }
 
 async function check() {
+  assertSafeResetTarget(dbUrl);
   const connection = await connect();
   try {
     const [rows] = await connection.query("SELECT DATABASE() AS db, NOW() AS now");
@@ -68,6 +69,7 @@ async function reset() {
 function run(commandName, args = []) {
   const env = {
     ...process.env,
+    TEST_DATABASE_URL: dbUrl,
     DATABASE_URL: dbUrl,
   };
   const result = spawnSync(commandName, args, {

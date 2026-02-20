@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { trpc } from "@/lib/trpc";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -33,6 +33,7 @@ import VerifiedBadge from "@/components/VerifiedBadge";
 
 export default function MarketplaceStores() {
   const { toast } = useToast();
+  const [, setLocation] = useLocation();
   const { data: authData } = trpc.auth.me.useQuery();
   const user = authData;
   const [search, setSearch] = useState("");
@@ -118,11 +119,7 @@ export default function MarketplaceStores() {
       return;
     }
 
-    // TODO: فتح نافذة الاستفسار
-    toast({
-      title: "قريباً",
-      description: "سيتم إضافة نافذة الاستفسار قريباً",
-    });
+    setLocation(`/souq/store/${facilityId}?inquiry=1`);
   };
 
   return (

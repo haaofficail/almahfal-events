@@ -5,19 +5,50 @@ import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
 import { Link } from "wouter";
 import { AlertCircle, CheckCircle, Loader2, Star } from "lucide-react";
-import { useNasaqTheme } from "@/hooks/useNasaqTheme";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 const VendorSubscription = () => {
   const { toast } = useToast();
 
-  const { data: currentSubscription, isLoading: isLoadingSubscription, error: subscriptionError } = trpc.subscriptions.getMySubscription.useQuery();
-  const { data: plans, isLoading: isLoadingPlans, error: plansError } = trpc.subscriptions.getPlans.useQuery({});
+  const { data: currentSubscription, isLoading: isLoadingSubscription, error: subscriptionError, refetch: refetchSubscription } = trpc.subscriptions.getMySubscription.useQuery();
+  const { data: plans, isLoading: isLoadingPlans, error: plansError, refetch: refetchPlans } = trpc.subscriptions.getPlans.useQuery({});
+
+  const createSubscription = trpc.subscriptions.createSubscription.useMutation({
+    onSuccess: () => {
+      toast({
+        title: "تم إنشاء الطلب",
+        description: "تم إنشاء الاشتراك بنجاح وهو الآن بانتظار تأكيد الدفع.",
+      });
+      refetchSubscription();
+      refetchPlans();
+    },
+    onError: (error) => {
+      toast({
+        title: "تعذر إكمال العملية",
+        description: error.message || "حدث خطأ أثناء اختيار الخطة.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const parseFeatures = (value: unknown): string[] => {
+    if (Array.isArray(value)) return value.filter((item): item is string => typeof item === "string");
+    if (typeof value === "string") {
+      try {
+        const parsed = JSON.parse(value);
+        return Array.isArray(parsed) ? parsed.filter((item): item is string => typeof item === "string") : [];
+      } catch {
+        return [];
+      }
+    }
+    return [];
+  };
 
   const handleUpgrade = (planId: number) => {
-    toast({
-      title: "قريباً",
-      description: "ميزة الترقية ستكون متاحة قريباً.",
+    createSubscription.mutate({
+      planId,
+      billingCycle: "monthly",
+      autoRenew: false,
     });
   };
 
@@ -41,7 +72,7 @@ const VendorSubscription = () => {
   }
 
   const planName = currentSubscription?.planNameAr || currentSubscription?.planName || "غير محدد";
-  const features = currentSubscription?.planFeatures ? JSON.parse(currentSubscription.planFeatures) : [];
+  const features = parseFeatures(currentSubscription?.planFeatures);
   const endDate = currentSubscription?.endDate ? new Date(currentSubscription.endDate).toLocaleDateString('ar-EG') : "غير محدد";
 
   return (
@@ -118,7 +149,7 @@ const VendorSubscription = () => {
               <CardContent className="flex-grow">
                 {plan.features && (
                   <ul className="space-y-2 text-sm">
-                    {JSON.parse(plan.features).map((feature: string, index: number) => (
+                    {parseFeatures(plan.features).map((feature: string, index: number) => (
                       <li key={index} className="flex items-center">
                         <CheckCircle className="h-4 w-4 ml-2 text-[var(--nasaq-primary)]" />
                         <span>{feature}</span>
@@ -131,8 +162,9 @@ const VendorSubscription = () => {
                 <Button
                   className="w-full bg-[var(--nasaq-primary)] hover:bg-[var(--nasaq-primary)] text-white"
                   onClick={() => handleUpgrade(plan.id)}
+                  disabled={createSubscription.isPending}
                 >
-                  اختر الخطة
+                  {createSubscription.isPending ? "جارٍ التنفيذ..." : "اختر الخطة"}
                 </Button>
               </CardFooter>
             </Card>

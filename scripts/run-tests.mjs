@@ -12,6 +12,16 @@ const FORCE_INTEGRATION = new Set([
   "server/production-features.test.ts",
 ]);
 
+function isSafeTestDbUrl(dbUrl) {
+  try {
+    const parsed = new URL(dbUrl);
+    const dbName = parsed.pathname.replace(/^\//, "").toLowerCase();
+    return dbName.includes("test") || dbName.includes("_ci") || process.env.ALLOW_TEST_DB_RESET === "1";
+  } catch {
+    return false;
+  }
+}
+
 function walk(dir) {
   const entries = readdirSync(dir);
   const files = [];
@@ -82,17 +92,15 @@ if (!selected.length) {
   process.exit(0);
 }
 
-if (mode === "integration") {
-  const dbUrl = process.env.TEST_DATABASE_URL || process.env.DATABASE_URL;
+if (mode === "integration" || mode === "e2e" || mode === "all") {
+  const dbUrl = process.env.TEST_DATABASE_URL;
   if (!dbUrl) {
-    const strict = process.env.REQUIRE_TEST_DB === "1";
-    const message = "[tests] تم تخطي integration: لا يوجد TEST_DATABASE_URL أو DATABASE_URL";
-    if (strict) {
-      console.error(`${message} (REQUIRE_TEST_DB=1)`);
-      process.exit(1);
-    }
-    console.log(message);
-    process.exit(0);
+    console.error("[tests] TEST_DATABASE_URL مطلوب لتشغيل integration/e2e/all");
+    process.exit(1);
+  }
+  if (!isSafeTestDbUrl(dbUrl)) {
+    console.error("[tests] TEST_DATABASE_URL غير آمن (ليس قاعدة اختبارية). استخدم اسم قاعدة يحتوي test أو _ci");
+    process.exit(1);
   }
 }
 
@@ -105,7 +113,7 @@ const testEnv = {
   ...process.env,
 };
 
-if (!testEnv.DATABASE_URL && testEnv.TEST_DATABASE_URL && (mode === "integration" || mode === "all" || mode === "e2e")) {
+if (mode === "integration" || mode === "all" || mode === "e2e") {
   testEnv.DATABASE_URL = testEnv.TEST_DATABASE_URL;
 }
 

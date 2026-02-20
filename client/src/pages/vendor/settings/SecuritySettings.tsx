@@ -1,5 +1,6 @@
 
 import { useState } from "react";
+import { useLocation } from "wouter";
 import { trpc } from "@/lib/trpc";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -7,10 +8,10 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { Shield, Mail, LogIn, Smartphone, LogOut, Key } from "lucide-react";
-import { useNasaqTheme } from "@/hooks/useNasaqTheme";
 
 export default function SecuritySettings() {
   const { toast } = useToast();
+  const [, navigate] = useLocation();
   const { data: user, isLoading } = trpc.auth.me.useQuery();
   const [showPasswordForm, setShowPasswordForm] = useState(false);
   const [currentPassword, setCurrentPassword] = useState("");
@@ -55,10 +56,27 @@ export default function SecuritySettings() {
     changePasswordMutation.mutate({ currentPassword, newPassword });
   };
 
-  const handleComingSoon = () => {
+  const logoutAllMutation = trpc.magicLink.logoutAll.useMutation({
+    onSuccess: () => {
+      toast({
+        title: "تم التنفيذ",
+        description: "تم تسجيل الخروج من جميع الأجهزة.",
+      });
+      navigate("/vendor/login");
+    },
+    onError: (error) => {
+      toast({
+        title: "خطأ",
+        description: error.message || "تعذر تنفيذ العملية حالياً.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const handleTwoFactorInfo = () => {
     toast({
-      title: "قريباً",
-      description: "هذه الميزة قيد التطوير وستكون متاحة قريباً.",
+      title: "غير متاح حالياً",
+      description: "المصادقة الثنائية غير مفعلة في هذه النسخة الحالية.",
     });
   };
 
@@ -111,8 +129,8 @@ export default function SecuritySettings() {
         <CardContent>
           {/* Placeholder for connected devices list */}
           <div className="text-center nasaq-text-sec py-5">
-            <p>لا توجد أجهزة متصلة حالياً.</p>
-            <p className="text-sm">سيتم عرض قائمة الأجهزة هنا عند توفر الميزة.</p>
+            <p>لا توجد جلسات نشطة إضافية حالياً.</p>
+            <p className="text-sm">يمكنك استخدام زر تسجيل الخروج من جميع الأجهزة عند الحاجة.</p>
           </div>
         </CardContent>
       </Card>
@@ -175,10 +193,10 @@ export default function SecuritySettings() {
         </CardHeader>
         <CardContent className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <Button variant="outline" onClick={() => setShowPasswordForm(!showPasswordForm)}>تغيير كلمة المرور</Button>
-          <Button variant="outline" onClick={handleComingSoon}>تفعيل المصادقة الثنائية (2FA)</Button>
-          <Button variant="destructive" onClick={handleComingSoon}>
+          <Button variant="outline" onClick={handleTwoFactorInfo}>المصادقة الثنائية (2FA)</Button>
+          <Button variant="destructive" onClick={() => logoutAllMutation.mutate()} disabled={logoutAllMutation.isPending}>
             <LogOut className="ml-2 h-4 w-4" />
-            تسجيل الخروج من جميع الأجهزة
+            {logoutAllMutation.isPending ? "جارٍ التنفيذ..." : "تسجيل الخروج من جميع الأجهزة"}
           </Button>
         </CardContent>
       </Card>

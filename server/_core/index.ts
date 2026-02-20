@@ -16,6 +16,7 @@ import promoteAdminRouter from "../routes/promote-admin";
 import { healthCheck, requestTrackingMiddleware } from "../monitoring-system";
 import { captureServerError, initServerSentry, sentryErrorHandler } from "../sentry";
 import { getBuildInfo } from "../build-info";
+import { validateRuntimeEnvOrThrow } from "./env-validation";
 
 
 function isPortAvailable(port: number): Promise<boolean> {
@@ -38,6 +39,7 @@ async function findAvailablePort(startPort: number = 3000): Promise<number> {
 }
 
 async function startServer() {
+  validateRuntimeEnvOrThrow();
   initServerSentry();
   const buildInfo = getBuildInfo();
   const startedAt = new Date().toISOString();

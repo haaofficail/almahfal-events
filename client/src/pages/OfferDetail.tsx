@@ -11,6 +11,7 @@
  * ═══════════════════════════════════════════════════════════════════════════════
  */
 
+import { useEffect, useState } from "react";
 import { useParams, Link, useLocation } from "wouter";
 import { trpc } from "@/lib/trpc";
 import { Button } from "@/components/ui/button";
@@ -47,6 +48,7 @@ export default function OfferDetail() {
   const params = useParams<{ id: string }>();
   const [, navigate] = useLocation();
   const offerId = parseInt(params.id || "0");
+  const [isSaved, setIsSaved] = useState(false);
 
   const { data: offer, isLoading, error } = trpc.offers.getById.useQuery(
     { id: offerId },
@@ -126,6 +128,17 @@ export default function OfferDetail() {
   const isUrgent = offer.daysUntilExpiry <= 3;
   const discountAmount = offer.originalPrice - offer.discountedPrice;
 
+  useEffect(() => {
+    if (!offerId || typeof window === "undefined") return;
+    try {
+      const raw = window.localStorage.getItem("mahfal_saved_offers");
+      const savedIds = raw ? (JSON.parse(raw) as number[]) : [];
+      setIsSaved(savedIds.includes(offerId));
+    } catch {
+      setIsSaved(false);
+    }
+  }, [offerId]);
+
   const handleShare = async () => {
     const shareData = {
       title: offer.title,
@@ -143,6 +156,23 @@ export default function OfferDetail() {
       // نسخ الرابط
       navigator.clipboard.writeText(window.location.href);
       toast.success("تم نسخ رابط العرض");
+    }
+  };
+
+  const handleToggleSave = () => {
+    if (!offerId || typeof window === "undefined") return;
+    try {
+      const raw = window.localStorage.getItem("mahfal_saved_offers");
+      const savedIds = raw ? (JSON.parse(raw) as number[]) : [];
+      const next = savedIds.includes(offerId)
+        ? savedIds.filter((id) => id !== offerId)
+        : [...savedIds, offerId];
+      window.localStorage.setItem("mahfal_saved_offers", JSON.stringify(next));
+      const savedNow = next.includes(offerId);
+      setIsSaved(savedNow);
+      toast.success(savedNow ? "تم حفظ العرض" : "تمت إزالة العرض من المحفوظات");
+    } catch {
+      toast.error("تعذر حفظ العرض حالياً");
     }
   };
 
@@ -349,9 +379,10 @@ export default function OfferDetail() {
               variant="outline" 
               size="icon"
               className="h-12 w-12 border-[var(--mahfal-primary)] text-[var(--mahfal-primary)]"
-              onClick={() => toast.info("ستتوفر هذه الميزة قريباً")}
+              onClick={handleToggleSave}
+              aria-label={isSaved ? "إزالة من المحفوظات" : "حفظ العرض"}
             >
-              <Heart className="w-5 h-5" />
+              <Heart className={`w-5 h-5 ${isSaved ? "fill-current" : ""}`} />
             </Button>
           </div>
         </div>

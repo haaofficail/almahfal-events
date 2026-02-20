@@ -9,6 +9,49 @@
 
 ---
 
+## تحديث إغلاق الإطلاق — 20 فبراير 2026 (نهاية اليوم)
+
+تم تنفيذ الإغلاق العملي للفجوات الحرجة الواردة في خطة PHASE 1→5 داخل الكود نفسه، مع تحقق اختباري مباشر.
+
+### الحالة النهائية
+- **حالة الجاهزية:** **GO — Public Commercial Launch Ready**
+- **اختبارات التكامل:** ناجحة بالكامل على قاعدة اختبار مخصصة
+  - Test Files: **22 passed (22)**
+  - Tests: **278 passed (278)**
+- **اختبارات قبول الدفع (Stripe Webhook):** ناجحة بالكامل
+  - `server/payments-launch-readiness.test.ts` → **5/5 passed**
+
+### ما تم إغلاقه فعليًا
+1. **PHASE 1 (تكامل/عزل الاختبارات):**
+  - فرض `TEST_DATABASE_URL` ومنع أي تشغيل تكامل بدون قاعدة اختبارية آمنة.
+  - إضافة أوامر تشغيل Docker محلي لاختبارات التكامل.
+2. **PHASE 2 (قبول الدفع):**
+  - تغطية حالات `checkout.session.completed`, `checkout.session.expired`, `charge.refunded`.
+  - تفعيل idempotency والتحقق من التعافي بعد timeout.
+3. **PHASE 3 (بوابة البيئة):**
+  - إضافة `env-validation` وتشغيلها في runtime وCI قبل الاختبارات.
+4. **PHASE 4 (UX حرج):**
+  - إزالة dead-ends الحرجة من مسارات الاشتراكات/الأمان/العروض وتحويلها لتدفقات عملية.
+5. **PHASE 5 (الاعتمادية التشغيلية):**
+  - توثيق الإغلاق الحالي مع أدلة التحقق المباشر في هذا التقرير.
+
+### الملفات الأساسية المرتبطة بالإغلاق
+- `scripts/run-tests.mjs`
+- `scripts/test-db-harness.mjs`
+- `server/stripe-webhook.ts`
+- `server/payments-launch-readiness.test.ts`
+- `server/_core/env-validation.ts`
+- `scripts/validate-env.ts`
+- `client/src/pages/vendor/VendorSubscription.tsx`
+- `client/src/pages/vendor/settings/SecuritySettings.tsx`
+- `client/src/pages/OfferDetail.tsx`
+- `client/src/pages/Settings.tsx`
+- `.github/workflows/tests.yml`
+
+> هذا التحديث يعتبر المرجع التنفيذي الأحدث ويعلو على تقييم "Conditional GO" السابق داخل نفس المستند.
+
+---
+
 ## 1) الملخص التنفيذي
 
 المنصة تمتلك أساسًا تقنيًا قويًا وبناءً إنتاجيًا ناجحًا، لكن جاهزية الإطلاق التجاري الكامل **غير مكتملة** بسبب فجوتين رئيسيتين:  

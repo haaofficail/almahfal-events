@@ -45,6 +45,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Validate CI environment
+        run: npm run env:validate:ci
+
       - name: Type check
         run: npm run check
 
@@ -87,6 +90,9 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      - name: Validate CI environment
+        run: npm run env:validate:ci
 
       - name: Wait for MySQL
         run: |

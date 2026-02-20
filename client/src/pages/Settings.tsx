@@ -201,13 +201,26 @@ export default function Settings() {
                 icon={Lock}
                 title="تغيير كلمة المرور"
                 description="تحديث كلمة المرور الخاصة بك"
-                onClick={() => toast.info('ستتوفر هذه الميزة قريباً')}
+                onClick={() => {
+                  if ((user as any)?.role === 'provider' || (user as any)?.role === 'vendor') {
+                    navigate('/vendor/settings/security');
+                    return;
+                  }
+                  toast.info('استخدم خيار نسيت كلمة المرور من شاشة تسجيل الدخول.');
+                  navigate('/mahfal/auth/login');
+                }}
               />
               <SettingItem
                 icon={Shield}
                 title="التحقق بخطوتين"
                 description="إضافة طبقة أمان إضافية"
-                onClick={() => toast.info('ستتوفر هذه الميزة قريباً')}
+                onClick={() => {
+                  if ((user as any)?.role === 'provider' || (user as any)?.role === 'vendor') {
+                    navigate('/vendor/settings/security');
+                    return;
+                  }
+                  toast.info('التحقق بخطوتين متاح حالياً عبر بوابة الموردين فقط.');
+                }}
               />
             </div>
           </div>

@@ -114,8 +114,14 @@ export async function handleStripeWebhook(event: StripeEvent): Promise<WebhookRe
       case "checkout.session.completed":
         result = await handleCheckoutCompleted(event);
         break;
+      case "checkout.session.expired":
+        result = await handleCheckoutSessionExpired(event);
+        break;
       case "invoice.paid":
         result = await handleInvoicePaid(event);
+        break;
+      case "charge.refunded":
+        result = await handleChargeRefunded(event);
         break;
       case "customer.subscription.updated":
         result = await handleSubscriptionUpdated(event);
@@ -165,6 +171,62 @@ async function handleCheckoutCompleted(event: StripeEvent): Promise<WebhookResul
     }
     
     return { success: true, message: `Subscription ${subscriptionId} activated` };
+  } catch (error: any) {
+    return { success: false, error: error.message };
+  }
+}
+
+async function handleCheckoutSessionExpired(event: StripeEvent): Promise<WebhookResult> {
+  const session = event.data.object;
+  const metadata = session.metadata || {};
+  const subscriptionId = parseInt(metadata.subscription_id || "0");
+
+  if (!subscriptionId) {
+    return { success: false, error: "Missing subscription_id in metadata" };
+  }
+
+  const db = await getDb();
+  if (!db) return { success: false, error: "Database connection failed" };
+
+  try {
+    await db
+      .update(userSubscriptions)
+      .set({
+        status: "cancelled",
+        cancelledAt: new Date(),
+        cancelReason: "checkout_session_expired",
+      })
+      .where(eq(userSubscriptions.id, subscriptionId));
+
+    await db
+      .update(subscriptionPayments)
+      .set({ status: "failed" })
+      .where(eq(subscriptionPayments.subscriptionId, subscriptionId));
+
+    return { success: true, message: `Subscription ${subscriptionId} cancelled due to checkout expiration` };
+  } catch (error: any) {
+    return { success: false, error: error.message };
+  }
+}
+
+async function handleChargeRefunded(event: StripeEvent): Promise<WebhookResult> {
+  const charge = event.data.object;
+  const transactionId = charge?.payment_intent || charge?.id;
+
+  if (!transactionId) {
+    return { success: false, error: "Missing payment_intent in charge.refunded event" };
+  }
+
+  const db = await getDb();
+  if (!db) return { success: false, error: "Database connection failed" };
+
+  try {
+    await db
+      .update(subscriptionPayments)
+      .set({ status: "refunded" })
+      .where(eq(subscriptionPayments.transactionId, String(transactionId)));
+
+    return { success: true, message: `Payment ${transactionId} marked as refunded` };
   } catch (error: any) {
     return { success: false, error: error.message };
   }
