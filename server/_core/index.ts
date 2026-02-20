@@ -13,6 +13,8 @@ import { handleIcalExport } from "../routers-ical";
 import { startIcalSyncCron } from "../cron-ical-sync";
 import seedDefaultAdminRouter from "../routes/seed-default-admin";
 import promoteAdminRouter from "../routes/promote-admin";
+import { healthCheck, requestTrackingMiddleware } from "../monitoring-system";
+import { captureServerError, initServerSentry, sentryErrorHandler } from "../sentry";
 
 
 function isPortAvailable(port: number): Promise<boolean> {
@@ -35,16 +37,23 @@ async function findAvailablePort(startPort: number = 3000): Promise<number> {
 }
 
 async function startServer() {
+  initServerSentry();
+
   const app = express();
   const server = createServer(app);
+
+  app.use(requestTrackingMiddleware());
+
   // Configure body parser with larger size limit for file uploads
   app.use(express.json({ limit: "50mb" }));
   app.use(express.urlencoded({ limit: "50mb", extended: true }));
   // OAuth callback under /api/oauth/callback
   registerOAuthRoutes(app);
   // Health check endpoint
-  app.get("/api/health", (req, res) => {
-    res.json({ ok: true, timestamp: new Date().toISOString() });
+  app.get("/api/health", async (_req, res) => {
+    const details = await healthCheck();
+    const statusCode = details.status === "healthy" ? 200 : details.status === "degraded" ? 200 : 503;
+    res.status(statusCode).json({ ok: details.status !== "unhealthy", ...details });
   });
 
 
@@ -85,9 +94,14 @@ async function startServer() {
     })
   );
   // Global error handler - منع تسريب أخطاء SQL/DB للمستخدم
-  app.use((err: any, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
+  app.use((err: any, req: express.Request, res: express.Response, _next: express.NextFunction) => {
     const referenceId = `ref_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
     console.error(`[Global Error Handler] [${referenceId}]`, err.message || err);
+    captureServerError(err instanceof Error ? err : new Error(String(err)), {
+      referenceId,
+      path: req.path,
+      method: req.method,
+    });
     
     // تحويل أخطاء DB إلى رسائل آمنة
     const isDbError = err.message?.includes('ER_') ||
@@ -110,6 +124,8 @@ async function startServer() {
       referenceId,
     });
   });
+
+  app.use(sentryErrorHandler());
 
   // development mode uses Vite, production mode uses static files
   if (process.env.NODE_ENV === "development") {

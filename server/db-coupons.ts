@@ -155,7 +155,8 @@ export async function validateCoupon(
   
   // Check date validity
   const now = new Date();
-  if (now < coupon.validFrom) {
+  const startToleranceMs = 5 * 60 * 1000;
+  if (now.getTime() + startToleranceMs < coupon.validFrom.getTime()) {
     return { valid: false, message: "الكوبون لم يبدأ بعد" };
   }
   if (now > coupon.validUntil) {

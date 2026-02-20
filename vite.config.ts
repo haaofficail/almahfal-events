@@ -166,56 +166,34 @@ export default defineConfig({
   build: {
     outDir: path.resolve(import.meta.dirname, "dist/public"),
     emptyOutDir: true,
+    chunkSizeWarningLimit: 600,
     rollupOptions: {
       output: {
         manualChunks(id) {
-          // Vendor chunks
           if (id.includes('node_modules')) {
-            if (id.includes('react') || id.includes('react-dom')) {
-              return 'vendor-react';
-            }
-            if (id.includes('wouter')) {
-              return 'vendor-router';
-            }
             if (id.includes('@trpc') || id.includes('@tanstack/react-query')) {
               return 'vendor-trpc';
             }
-            if (id.includes('lucide-react') || id.includes('sonner') || id.includes('date-fns')) {
-              return 'vendor-ui';
-            }
-            // باقي المكتبات
-            return 'vendor';
+            return;
           }
           
-          // Admin pages
-          if (id.includes('/pages/admin/')) {
-            return 'admin';
+          // Vendor pages
+          if (id.includes('/pages/vendor/settings/')) {
+            return 'vendor-settings-pages';
+          }
+
+          if (id.includes('/pages/vendor/VendorWhatsApp') || id.includes('/pages/vendor/WhatsApp')) {
+            return 'vendor-whatsapp-pages';
+          }
+
+          if (id.includes('/pages/vendor/VendorFlower')) {
+            return 'vendor-flower-pages';
+          }
+
+          if (id.includes('/pages/vendor/VendorDashboard') || id.includes('/pages/vendor/VendorBookings') || id.includes('/pages/vendor/VendorCustomers')) {
+            return 'vendor-core-pages';
           }
           
-          // Marketplace pages
-          if (id.includes('/pages/marketplace/')) {
-            return 'marketplace';
-          }
-          
-          // Vendor pages (renamed to avoid conflict with node_modules 'vendor' chunk)
-          if (id.includes('/pages/vendor/')) {
-            return 'vendor-pages';
-          }
-          
-          // Facility pages
-          if (id.includes('/pages/facility/') || id.includes('Facility')) {
-            return 'facility';
-          }
-          
-          // Business pages
-          if (id.includes('/pages/business/')) {
-            return 'business';
-          }
-          
-          // Client pages
-          if (id.includes('/pages/client/')) {
-            return 'client';
-          }
         },
       },
     },

@@ -7,11 +7,26 @@ import { TRPCError } from "@trpc/server";
 import * as bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import { ENV } from "./_core/env";
+import { COOKIE_NAME } from "@shared/const";
 import { zLocalizedInt, zLocalizedNumber } from "./_core/localeNumbers";
 import { formatSaudiPhone, generateOTP, isValidSaudiPhone } from "./_core/auth-utils";
 
 // ⚠️ وضع التطوير: تعطيل OTP مؤقتاً لتجربة النظام
 const DEV_MODE = true; // تغيير إلى false لتفعيل OTP
+
+const COOKIE_OPTIONS = {
+  httpOnly: true,
+  secure: process.env.NODE_ENV === 'production',
+  sameSite: 'lax' as const,
+  maxAge: 30 * 24 * 60 * 60 * 1000,
+  path: '/',
+};
+
+function createSessionAndSetCookie(res: any, userId: number, phone: string, role: string) {
+  const token = jwt.sign({ userId, phone, role }, ENV.cookieSecret, { expiresIn: "30d" });
+  res.cookie(COOKIE_NAME, token, COOKIE_OPTIONS);
+  return token;
+}
 
 // توليد رمز إحالة عشوائي
 function generateReferralCode(): string {
@@ -126,7 +141,7 @@ export const mahfalAuthRouter = router({
       role: z.enum(["user", "provider"]).default("user"),
       referralCode: z.string().optional(),
     }))
-    .mutation(async ({ input }) => {
+    .mutation(async ({ input, ctx }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "فشل الاتصال بقاعدة البيانات" });
       
@@ -147,7 +162,7 @@ export const mahfalAuthRouter = router({
       const hashedPassword = await bcrypt.hash(input.password, 10);
       const newReferralCode = generateReferralCode();
       
-      const [newUser] = await db.insert(users).values({
+      await db.insert(users).values({
         phone: formattedPhone,
         name: input.name,
         password: hashedPassword,
@@ -157,18 +172,37 @@ export const mahfalAuthRouter = router({
         referralCode: newReferralCode,
         referredBy: referredById,
       });
-      
-      const userId = (newUser as any).insertId;
-      
-      const token = jwt.sign({ userId: userId, phone: formattedPhone, role: input.role }, ENV.cookieSecret, { expiresIn: "30d" });
-      
-      return { success: true, message: "تم إنشاء الحساب بنجاح", token: token, user: { id: userId, name: input.name, phone: formattedPhone, role: input.role } };
+
+      const [createdUser] = await db
+        .select({ id: users.id, name: users.name, phone: users.phone, role: users.role, avatar: users.avatar })
+        .from(users)
+        .where(eq(users.phone, formattedPhone))
+        .limit(1);
+
+      if (!createdUser) {
+        throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "تعذر تأكيد إنشاء الحساب" });
+      }
+
+      const token = createSessionAndSetCookie(ctx.res, createdUser.id, formattedPhone, createdUser.role);
+
+      return {
+        success: true,
+        message: "تم إنشاء الحساب بنجاح",
+        token,
+        user: {
+          id: createdUser.id,
+          name: createdUser.name,
+          phone: createdUser.phone,
+          role: createdUser.role,
+          avatar: createdUser.avatar,
+        },
+      };
     }),
 
   // تسجيل الدخول بكلمة المرور
   loginWithPassword: publicProcedure
     .input(z.object({ phone: z.string(), password: z.string() }))
-    .mutation(async ({ input }) => {
+    .mutation(async ({ input, ctx }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "فشل الاتصال بقاعدة البيانات" });
       
@@ -183,7 +217,7 @@ export const mahfalAuthRouter = router({
       
       await db.update(users).set({ lastSignedIn: new Date() }).where(eq(users.id, user.id));
       
-      const token = jwt.sign({ userId: user.id, phone: formattedPhone, role: user.role }, ENV.cookieSecret, { expiresIn: "30d" });
+      const token = createSessionAndSetCookie(ctx.res, user.id, formattedPhone, user.role);
       
       return { success: true, message: "تم تسجيل الدخول بنجاح", token: token, user: { id: user.id, name: user.name, phone: user.phone, role: user.role, avatar: user.avatar } };
     }),
@@ -191,7 +225,7 @@ export const mahfalAuthRouter = router({
   // تسجيل الدخول برمز OTP
   loginWithOTP: publicProcedure
     .input(z.object({ phone: z.string() }))
-    .mutation(async ({ input }) => {
+    .mutation(async ({ input, ctx }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "فشل الاتصال بقاعدة البيانات" });
       
@@ -202,7 +236,7 @@ export const mahfalAuthRouter = router({
       
       await db.update(users).set({ lastSignedIn: new Date() }).where(eq(users.id, user.id));
       
-      const token = jwt.sign({ userId: user.id, phone: formattedPhone, role: user.role }, ENV.cookieSecret, { expiresIn: "30d" });
+      const token = createSessionAndSetCookie(ctx.res, user.id, formattedPhone, user.role);
       
       return { success: true, message: "تم تسجيل الدخول بنجاح", token: token, user: { id: user.id, name: user.name, phone: user.phone, role: user.role, avatar: user.avatar } };
     }),

@@ -135,6 +135,7 @@ export const bookingRouter = router({
         status: input.status,
         userId: ctx.user.id,
         userRole: ctx.user.role || "user",
+        orgId: ctx.orgId,
         reason: input.reason,
       });
 

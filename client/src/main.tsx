@@ -8,6 +8,7 @@ import superjson from "superjson";
 import App from "./App";
 import { getLoginUrl } from "./const";
 import { detectPortal } from "@shared/portal-config";
+import { initAnalytics } from "@/lib/analytics";
 import "./index.css";
 import "./design-system/nasaq-theme.css";
 import { ToastProvider } from "@/contexts/ToastContext";
@@ -18,6 +19,9 @@ import { AppError } from "@/lib/errors/AppError";
 
 // Initialize Sentry for error tracking
 initSentry();
+
+// Initialize analytics script only when env variables are configured
+initAnalytics();
 
 // Initialize Global Error Interceptor
 initErrorInterceptor((error: AppError) => {

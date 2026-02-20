@@ -2,6 +2,8 @@
 
 > المرجع الرسمي لتشخيص وحل المشكلات التشغيلية في النظام.
 
+[![Tests](https://github.com/haaofficail/almahfal-events/actions/workflows/tests.yml/badge.svg)](https://github.com/haaofficail/almahfal-events/actions/workflows/tests.yml)
+
 ---
 
 ## 1. نظرة عامة على البنية
@@ -184,6 +186,34 @@
 | مراجعة feature-registry | أسبوعياً | يدوي |
 | فحص الألوان المباشرة | أسبوعياً | `grep -rn "bg-\[#" client/src/` |
 | تحديث INVENTORY.md | بعد كل ميزة جديدة | يدوي |
+
+---
+
+## 8.1 تشغيل الاختبارات (Unit + Integration)
+
+### محليًا
+1. اختبارات الوحدة فقط (الافتراضي): `npm run test` أو `npm run test:unit`
+2. تجهيز قاعدة اختبار التكامل:
+	- أنشئ ملف `.env.test` من `.env.test.example`
+	- اضبط `TEST_DATABASE_URL` على قاعدة اختبارية
+	- شغّل `npm run test:db:prepare`
+3. اختبارات التكامل: `npm run test:integration`
+
+### ملاحظة منافذ (خطأ 502 الشائع)
+- منفذ `3306` خاص بقاعدة البيانات (MySQL) وليس واجهة ويب.
+- واجهة التطبيق تعمل عادة على `http://localhost:3000/` بعد `npm run dev`.
+- إذا ظهرت `HTTP ERROR 502` على رابط codespace، تحقق أن الرابط موجّه إلى منفذ التطبيق وليس منفذ DB.
+
+### في CI (GitHub Actions)
+1. Pipeline الوحدة يعمل دائمًا: `check` + `build` + `test:unit`
+2. Pipeline التكامل يعمل تلقائيًا عبر MySQL service مدمجة داخل workflow
+3. Pipeline التكامل مشروط بتغييرات المسارات المرتبطة بالـ backend/tests لتقليل زمن CI
+4. يمكن (اختياريًا) تجاوز الرابط الافتراضي عبر متغير بيئة/secret باسم `TEST_DATABASE_URL` عند الحاجة
+5. في التكامل يتم تشغيل:
+	- `npm run test:db:prepare`
+	- `npm run test:integration`
+
+> ملاحظة أمان: reset في سكربت قاعدة الاختبار مقيّد بقواعد حماية لتجنب استهداف قواعد غير اختبارية.
 
 ---
 

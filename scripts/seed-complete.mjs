@@ -21,6 +21,7 @@ import bcrypt from 'bcrypt';
 
 const connection = await mysql.createConnection(process.env.DATABASE_URL);
 const db = drizzle(connection, { mode: 'default' });
+let hasSeedError = false;
 
 console.log('🌱 بدء إضافة البيانات التجريبية...\n');
 
@@ -371,6 +372,9 @@ try {
     console.log(`  ✅ ${facility.name}`);
   }
 
+  const facilityById = new Map(insertedFacilities.map((facility) => [facility.id, facility]));
+  const providerById = new Map(insertedProviders.map((provider) => [provider.id, provider]));
+
   // 3. إضافة خدمات (services)
   console.log('\n🎯 إضافة الخدمات...');
   const servicesData = [
@@ -586,7 +590,31 @@ try {
   ];
 
   for (const service of servicesData) {
-    await db.insert(services).values(service);
+    const relatedFacility = facilityById.get(service.facilityId);
+    if (!relatedFacility) {
+      throw new Error(`Facility not found for service: ${service.title}`);
+    }
+
+    const relatedProvider = providerById.get(relatedFacility.ownerId);
+    if (!relatedProvider) {
+      throw new Error(`Provider not found for service: ${service.title}`);
+    }
+
+    await db.insert(services).values({
+      facilityId: service.facilityId,
+      userId: relatedProvider.id,
+      categoryId: service.categoryId,
+      title: service.title,
+      description: service.description,
+      supplierName: relatedProvider.name,
+      supplierPhone: relatedProvider.phone,
+      supplierEmail: relatedProvider.email,
+      pricePerDay: service.price,
+      location: relatedFacility.address,
+      city: relatedFacility.city,
+      capacity: service.capacity ?? null,
+      isAvailable: service.isActive ?? true,
+    });
     console.log(`  ✅ ${service.title}`);
   }
 
@@ -598,6 +626,11 @@ try {
 
 } catch (error) {
   console.error('\n❌ خطأ:', error);
+  hasSeedError = true;
 } finally {
   await connection.end();
+}
+
+if (hasSeedError) {
+  process.exit(1);
 }

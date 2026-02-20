@@ -8,7 +8,6 @@ import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import NotificationPrompt from "./components/NotificationPrompt";
 import { SEOHead, createWebsiteSchema } from "./components/SEOHead";
-import { ThemeProvider } from "./contexts/ThemeContext";
 import { withAdminGuard, withVendorGuard, withClientGuard } from "./components/guards/withGuard";
 import AutoAppShell from "./components/AutoAppShell";
 
@@ -541,14 +540,12 @@ function Router() {
 function App() {
   return (
     <ErrorBoundary>
-      <ThemeProvider>
-        <TooltipProvider>
-          <SEOHead schema={createWebsiteSchema()} />
-          <Toaster />
-          <Router />
-          <NotificationPrompt />
-        </TooltipProvider>
-      </ThemeProvider>
+      <TooltipProvider>
+        <SEOHead schema={createWebsiteSchema()} />
+        <Toaster />
+        <Router />
+        <NotificationPrompt />
+      </TooltipProvider>
     </ErrorBoundary>
   );
 }

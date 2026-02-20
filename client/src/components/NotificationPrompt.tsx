@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Bell, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { useNotifications } from '@/lib/notifications';
+import { sendLocalNotification, useNotifications } from '@/lib/notifications';
 
 /**
  * مكون طلب إذن الإشعارات
@@ -33,7 +33,6 @@ export function NotificationPrompt() {
       const result = await requestPermission();
       if (result === 'granted') {
         // إرسال إشعار ترحيبي
-        const { sendLocalNotification } = await import('@/lib/notifications');
         await sendLocalNotification('مرحباً بك في محفل® 🎉', {
           body: 'ستصلك الإشعارات المهمة عن حجوزاتك ومناسباتك',
         });

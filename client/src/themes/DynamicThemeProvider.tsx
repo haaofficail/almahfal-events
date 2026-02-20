@@ -35,14 +35,6 @@ const KEY_TO_VAR: Record<string, string> = {
   shadow_glow: "shadow-glow",
 };
 
-// خريطة المتغيرات العامة (لا تحتاج prefix)
-const GLOBAL_KEYS: Record<string, string> = {
-  background: "--background",
-  foreground: "--foreground",
-  font_family: "--font-family",
-  font_size_base: "--font-size-base",
-};
-
 function detectPortal(pathname: string): "mahfal" | "souq" | "nasaq" {
   if (pathname.startsWith("/vendor") || pathname.startsWith("/nasaq")) return "nasaq";
   if (pathname.startsWith("/marketplace") || pathname.startsWith("/souq") || pathname.startsWith("/offers")) return "souq";
@@ -69,11 +61,6 @@ export default function DynamicThemeProvider({ children }: { children: React.Rea
     for (const setting of portalSettings) {
       const { settingKey, settingValue } = setting;
       if (!settingValue) continue;
-
-      // متغيرات عامة
-      if (GLOBAL_KEYS[settingKey]) {
-        root.style.setProperty(GLOBAL_KEYS[settingKey], settingValue);
-      }
 
       // متغيرات خاصة بالبوابة
       const varSuffix = KEY_TO_VAR[settingKey];

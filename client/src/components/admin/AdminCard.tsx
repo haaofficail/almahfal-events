@@ -64,7 +64,7 @@ export function AdminCard({
             background: "linear-gradient(135deg, var(--admin-primary-light) 0%, var(--admin-primary) 100%)",
             zIndex: -1,
             padding: "1px",
-            mask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
+            mask: "linear-gradient(var(--admin-bg) 0 0) content-box, linear-gradient(var(--admin-bg) 0 0)",
             maskComposite: "exclude",
           }}
         />

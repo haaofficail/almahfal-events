@@ -259,6 +259,7 @@ export interface UpdateBookingStatusParams {
   status: BookingStatus;
   userId: number;
   userRole: string;
+  orgId?: number | null;
   reason?: string;
 }
 
@@ -266,7 +267,7 @@ export async function updateBookingStatus(params: UpdateBookingStatusParams): Pr
   const db = await getDb();
   if (!db) throw new Error("Database not available");
 
-  const { bookingId, status, userId, userRole, reason } = params;
+  const { bookingId, status, userId, userRole, orgId, reason } = params;
 
   // 1. جلب الحجز الحالي
   const [booking] = await db
@@ -279,12 +280,20 @@ export async function updateBookingStatus(params: UpdateBookingStatusParams): Pr
     return { success: false, error: "الحجز غير موجود" };
   }
 
+  if (orgId != null && booking.orgId != null && booking.orgId !== orgId) {
+    return { success: false, error: "الحجز خارج نطاق المؤسسة الحالية" };
+  }
+
   // 2. التحقق من الصلاحيات
   const [service] = await db
     .select()
     .from(services)
     .where(eq(services.id, booking.serviceId))
     .limit(1);
+
+  if (orgId != null && service?.orgId != null && service.orgId !== orgId) {
+    return { success: false, error: "الخدمة خارج نطاق المؤسسة الحالية" };
+  }
 
   const isOwner = booking.userId === userId;
   const isVendor = service?.userId === userId;
@@ -310,6 +319,7 @@ export async function updateBookingStatus(params: UpdateBookingStatusParams): Pr
       bookingId,
       userId,
       userRole: userRole || (isAdmin ? "admin" : "provider"),
+      orgId,
       reason,
     });
     return { success: result.success, error: result.error };

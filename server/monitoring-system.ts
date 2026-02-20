@@ -2,6 +2,7 @@
  * نظام Monitoring + Error Tracking - منصة محفل
  * مراقبة صحة النظام وتتبع الأخطاء
  */
+import { getDb } from "./db";
 
 // مستويات السجل
 export type LogLevel = "debug" | "info" | "warn" | "error" | "fatal";
@@ -343,6 +344,35 @@ export async function healthCheck(): Promise<{
     status: avgResponseTime < 1000 ? "pass" : "fail",
     message: `${Math.round(avgResponseTime)}ms avg`,
   });
+
+  // فحص قاعدة البيانات الفعلي
+  const dbStart = Date.now();
+  try {
+    const db = await getDb();
+    if (!db) {
+      checks.push({
+        name: "database",
+        status: "fail",
+        message: "connection unavailable",
+        duration: Date.now() - dbStart,
+      });
+    } else {
+      await db.execute("SELECT 1");
+      checks.push({
+        name: "database",
+        status: "pass",
+        message: "query ok",
+        duration: Date.now() - dbStart,
+      });
+    }
+  } catch (error: any) {
+    checks.push({
+      name: "database",
+      status: "fail",
+      message: error?.message || "query failed",
+      duration: Date.now() - dbStart,
+    });
+  }
 
   // تحديد الحالة العامة
   const failedChecks = checks.filter((c) => c.status === "fail").length;

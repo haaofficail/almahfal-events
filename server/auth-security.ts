@@ -52,6 +52,7 @@ const ACCESS_TOKEN_EXPIRY = "15m"; // 15 دقيقة
 const REFRESH_TOKEN_EXPIRY = "30d"; // 30 يوم
 const ACCESS_TOKEN_EXPIRY_SECONDS = 15 * 60;
 const REFRESH_TOKEN_EXPIRY_SECONDS = 30 * 24 * 60 * 60;
+const JWT_SECRET = ENV.cookieSecret || "test-jwt-secret";
 
 /**
  * توليد Session ID فريد
@@ -68,13 +69,13 @@ export function generateTokenPair(payload: Omit<TokenPayload, "type">): TokenPai
   
   const accessToken = jwt.sign(
     { ...payload, sessionId, type: "access" },
-    ENV.cookieSecret,
+    JWT_SECRET,
     { expiresIn: ACCESS_TOKEN_EXPIRY }
   );
   
   const refreshToken = jwt.sign(
     { ...payload, sessionId, type: "refresh" },
-    ENV.cookieSecret,
+    JWT_SECRET,
     { expiresIn: REFRESH_TOKEN_EXPIRY }
   );
   
@@ -91,7 +92,7 @@ export function generateTokenPair(payload: Omit<TokenPayload, "type">): TokenPai
  */
 export function verifyToken(token: string): TokenPayload | null {
   try {
-    const decoded = jwt.verify(token, ENV.cookieSecret) as TokenPayload;
+    const decoded = jwt.verify(token, JWT_SECRET) as TokenPayload;
     return decoded;
   } catch {
     return null;

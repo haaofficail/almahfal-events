@@ -34,6 +34,7 @@ export interface FinalizeAndExportParams {
   bookingId: number;
   userId: number;
   userRole: string;
+  orgId?: number | null;
   reason?: string;
   idempotencyKey?: string;
 }
@@ -78,6 +79,7 @@ export async function finalizeAndExportAddon(
       bookingId: params.bookingId,
       userId: params.userId,
       userRole: params.userRole,
+      orgId: params.orgId,
     },
     operation: () => executeAddon(params, idemKey),
   });
@@ -158,6 +160,7 @@ async function executeAddon(
     bookingId: params.bookingId,
     userId: params.userId,
     userRole: params.userRole,
+    orgId: params.orgId,
     reason: params.reason,
     idempotencyKey: parentIdemKey,
   });

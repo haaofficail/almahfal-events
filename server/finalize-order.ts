@@ -37,6 +37,7 @@ export interface FinalizeOrderParams {
   bookingId: number;
   userId: number;        // من يقوم بالإكمال (vendor أو admin)
   userRole: string;      // "provider" | "admin"
+  orgId?: number | null; // سياق المؤسسة الحالي (multi-tenant)
   reason?: string;       // ملاحظات اختيارية
   idempotencyKey?: string; // مفتاح Idempotency اختياري
 }
@@ -55,7 +56,7 @@ export interface FinalizeOrderResult {
 export async function finalizeOrderAndExportService(
   params: FinalizeOrderParams
 ): Promise<FinalizeOrderResult> {
-  const { bookingId, userId, userRole, reason } = params;
+  const { bookingId, userId, userRole, orgId, reason } = params;
 
   // إذا وُجد مفتاح idempotency، نستخدم الـ wrapper
   if (params.idempotencyKey) {
@@ -63,7 +64,7 @@ export async function finalizeOrderAndExportService(
       key: params.idempotencyKey,
       userId,
       endpoint: "finalizeOrder",
-      requestBody: { bookingId, userId, userRole, reason },
+      requestBody: { bookingId, userId, userRole, orgId, reason },
       operation: () => executeFinalizeOrder(params),
     });
     return result;
@@ -82,7 +83,7 @@ async function executeFinalizeOrder(
     return { success: false, bookingId: params.bookingId, exportedToMarketplace: false, error: "قاعدة البيانات غير متاحة" };
   }
 
-  const { bookingId, userId, userRole, reason } = params;
+  const { bookingId, userId, userRole, orgId, reason } = params;
 
   // ─── 1. جلب الحجز والخدمة ──────────────────────────────
   const [booking] = await db
@@ -93,6 +94,10 @@ async function executeFinalizeOrder(
 
   if (!booking) {
     return { success: false, bookingId, exportedToMarketplace: false, error: "الحجز غير موجود" };
+  }
+
+  if (orgId != null && booking.orgId != null && booking.orgId !== orgId) {
+    return { success: false, bookingId, exportedToMarketplace: false, error: "الحجز خارج نطاق المؤسسة الحالية" };
   }
 
   // منع التكرار: إذا كان الحجز مكتمل بالفعل
@@ -108,6 +113,10 @@ async function executeFinalizeOrder(
 
   if (!service) {
     return { success: false, bookingId, exportedToMarketplace: false, error: "الخدمة غير موجودة" };
+  }
+
+  if (orgId != null && service.orgId != null && service.orgId !== orgId) {
+    return { success: false, bookingId, exportedToMarketplace: false, error: "الخدمة خارج نطاق المؤسسة الحالية" };
   }
 
   // ─── 2. التحقق من الصلاحيات ─────────────────────────────

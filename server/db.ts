@@ -1,5 +1,6 @@
 import { eq, desc, and, gte, lte, like, or, sql, asc, not, inArray } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
+import { createPool, type Pool } from "mysql2";
 import { 
   InsertUser, users, 
   categories, InsertCategory,
@@ -21,18 +22,89 @@ import { ENV } from './_core/env';
 import { postPaymentCompleted } from "./accounting";
 
 let _db: ReturnType<typeof drizzle> | null = null;
+let _pool: Pool | null = null;
+let _lastPingAt = 0;
+const PING_INTERVAL_MS = 30_000;
 
 export { _db as db };
 
-export async function getDb() {
-  if (!_db && process.env.DATABASE_URL) {
+function resolveConnectionUrl(): string {
+  return process.env.DATABASE_URL || process.env.TEST_DATABASE_URL || ENV.databaseUrl || "";
+}
+
+function buildPool(connectionUrl: string): Pool {
+  return createPool({
+    uri: connectionUrl,
+    waitForConnections: true,
+    connectionLimit: 10,
+    queueLimit: 0,
+    enableKeepAlive: true,
+    keepAliveInitialDelay: 10_000,
+    connectTimeout: 10_000,
+  });
+}
+
+async function pingPool(pool: Pool): Promise<void> {
+  const conn = await pool.promise().getConnection();
+  try {
+    await conn.query("SELECT 1");
+  } finally {
+    conn.release();
+  }
+}
+
+async function resetDbConnection(): Promise<void> {
+  if (_pool) {
     try {
-      _db = drizzle(process.env.DATABASE_URL);
-    } catch (error) {
-      console.warn("[Database] Failed to connect:", error);
-      _db = null;
+      await _pool.promise().end();
+    } catch {
+      // ignore pool shutdown errors
     }
   }
+  _pool = null;
+  _db = null;
+  _lastPingAt = 0;
+}
+
+async function initializeDb(connectionUrl: string): Promise<void> {
+  _pool = buildPool(connectionUrl);
+  await pingPool(_pool);
+  _db = drizzle(_pool);
+  _lastPingAt = Date.now();
+}
+
+export async function getDb() {
+  const connectionUrl = resolveConnectionUrl();
+  if (!connectionUrl) return null;
+
+  if (!_db) {
+    try {
+      await initializeDb(connectionUrl);
+    } catch (error) {
+      console.warn("[Database] Failed to connect:", error);
+      await resetDbConnection();
+      return null;
+    }
+    return _db;
+  }
+
+  if (_pool && Date.now() - _lastPingAt > PING_INTERVAL_MS) {
+    try {
+      await pingPool(_pool);
+      _lastPingAt = Date.now();
+    } catch (error) {
+      console.warn("[Database] Connection lost, recreating pool:", error);
+      await resetDbConnection();
+      try {
+        await initializeDb(connectionUrl);
+      } catch (reconnectError) {
+        console.warn("[Database] Reconnect failed:", reconnectError);
+        await resetDbConnection();
+        return null;
+      }
+    }
+  }
+
   return _db;
 }
 

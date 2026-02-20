@@ -33,8 +33,18 @@ interface CrossPortalViolation {
   severity: "error";
 }
 
+interface CrossPortalVarViolation {
+  file: string;
+  line: number;
+  portal: string;
+  usedPortalVar: string;
+  code: string;
+  severity: "error";
+}
+
 const violations: ColorViolation[] = [];
 const crossPortalViolations: CrossPortalViolation[] = [];
+const crossPortalVarViolations: CrossPortalVarViolation[] = [];
 
 /**
  * قائمة الملفات المستثناة (theme files فقط)
@@ -84,6 +94,8 @@ for (const theme of PORTAL_THEME_IMPORTS) {
   THEME_IMPORT_PATTERNS[theme] = new RegExp(`themes/portals/${theme}|themes/${theme}|design-system/${theme}`, 'i');
 }
 
+const PORTAL_VAR_PATTERN = /--(nasaq|souq|mahfal|admin)-[a-z0-9-]+/gi;
+
 /**
  * فحص ملف واحد للألوان الثابتة
  */
@@ -106,6 +118,8 @@ function lintFile(filePath: string) {
 
   // فحص cross-portal token imports
   lintCrossPortalImports(relativePath, lines);
+  // فحص cross-portal CSS variables
+  lintCrossPortalVariables(relativePath, lines);
 
   lines.forEach((line, index) => {
     // تجاهل CSS Variables
@@ -210,6 +224,44 @@ function lintCrossPortalImports(relativePath: string, lines: string[]) {
   });
 }
 
+function lintCrossPortalVariables(relativePath: string, lines: string[]) {
+  let filePortal: string | null = null;
+  let allowedThemes: string[] | null = null;
+
+  for (const [pathPattern, allowed] of Object.entries(PORTAL_TOKEN_MAP)) {
+    if (relativePath.includes(pathPattern)) {
+      filePortal = pathPattern;
+      allowedThemes = allowed;
+      break;
+    }
+  }
+
+  if (!filePortal || !allowedThemes) return;
+  if (relativePath.includes("themes/") || relativePath.includes("design-system/")) return;
+
+  lines.forEach((line, index) => {
+    const matches = line.match(PORTAL_VAR_PATTERN);
+    if (!matches) return;
+
+    for (const rawVar of matches) {
+      const normalized = rawVar.toLowerCase();
+      const usedPortal = normalized.split("-")[1];
+      if (!usedPortal) continue;
+
+      if (!allowedThemes.includes(usedPortal)) {
+        crossPortalVarViolations.push({
+          file: relativePath,
+          line: index + 1,
+          portal: filePortal,
+          usedPortalVar: normalized,
+          code: line.trim(),
+          severity: "error",
+        });
+      }
+    }
+  });
+}
+
 /**
  * فحص مجلد بشكل recursive
  */
@@ -252,7 +304,16 @@ if (crossPortalViolations.length > 0) {
   }
 }
 
-if (violations.length === 0 && crossPortalViolations.length === 0) {
+if (crossPortalVarViolations.length > 0) {
+  console.log("🧩 CROSS-PORTAL CSS VARIABLE VIOLATIONS:\n");
+  for (const v of crossPortalVarViolations) {
+    console.log(`  ❌ ${v.file}:${v.line}`);
+    console.log(`     Portal: ${v.portal} using foreign variable ${v.usedPortalVar}`);
+    console.log(`     ${v.code}\n`);
+  }
+}
+
+if (violations.length === 0 && crossPortalViolations.length === 0 && crossPortalVarViolations.length === 0) {
   console.log("✅ No hardcoded colors or cross-portal violations found. All good!");
   process.exit(0);
 } else {
@@ -265,6 +326,9 @@ if (violations.length === 0 && crossPortalViolations.length === 0) {
   console.log(`  ⚠️  ${warnings.length} WARNINGS (Other files)`);
   if (crossPortalViolations.length > 0) {
     console.log(`  🚫 ${crossPortalViolations.length} CROSS-PORTAL VIOLATIONS`);
+  }
+  if (crossPortalVarViolations.length > 0) {
+    console.log(`  🧩 ${crossPortalVarViolations.length} CROSS-PORTAL CSS VAR VIOLATIONS`);
   }
   console.log("");
 
@@ -310,11 +374,12 @@ if (violations.length === 0 && crossPortalViolations.length === 0) {
   console.log("   - Admin files: Use var(--admin-primary), var(--admin-hover), etc.");
   console.log("   - Vendor files: Use Nasaq tokens only");
   console.log("   - Client files: Use Mahfal tokens only");
+  console.log("   - Never reference --<other-portal>-* variables across portals");
   console.log("   - Other files: Use CSS Variables from /themes");
   console.log("═══════════════════════════════════════════════════════════════\n");
 
   // فشل البناء إذا وجدت Errors في ملفات الأدمن أو cross-portal violations
-  if (errors.length > 0 || crossPortalViolations.length > 0) {
+  if (errors.length > 0 || crossPortalViolations.length > 0 || crossPortalVarViolations.length > 0) {
     console.error("❌ Build FAILED: Theme boundary violations found.");
     console.error("   Fix all ERRORS before continuing.\n");
     process.exit(1);

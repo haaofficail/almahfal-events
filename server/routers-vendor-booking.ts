@@ -16,13 +16,13 @@ import { TRPCError } from "@trpc/server";
 import { 
   vendorConfirmBooking, 
   vendorRejectBooking, 
-  vendorCompleteBooking,
   logBookingAction,
   logTaskAction,
   getBookingHistory,
   getTaskHistory,
   notifyClientAndAdmin
 } from "./vendor-logic";
+import { updateBookingStatus } from "./booking-logic";
 
 // Vendor (portal) + org scope (multi-tenant)
 const vendorProcedure = vendorOrgProcedure;
@@ -408,18 +408,21 @@ export const vendorBookingRouter = router({
         });
       }
 
-      // استخدام vendor-logic للإكمال مع التسجيل في السجل
-      const result = await vendorCompleteBooking({
+      // استخدام مسار الإكمال الموحد (يشمل المعاملة المالية + الفاتورة + التصدير)
+      const result = await updateBookingStatus({
         bookingId: input.bookingId,
-        vendorId: ctx.user.id,
-        notes: input.notes,
+        status: "completed",
+        userId: ctx.user.id,
+        userRole: ctx.user.role || "provider",
+        orgId: ctx.orgId,
+        reason: input.notes,
       });
 
       if (!result.success) {
-        throw new TRPCError({ code: "BAD_REQUEST", message: result.message });
+        throw new TRPCError({ code: "BAD_REQUEST", message: result.error || "فشل إكمال الحجز" });
       }
 
-      return { success: true, message: result.message, historyId: result.historyId };
+      return { success: true, message: "تم إكمال الحجز بنجاح", historyId: undefined };
     }),
 
   /**

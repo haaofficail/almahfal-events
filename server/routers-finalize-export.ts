@@ -13,6 +13,8 @@ import { router, protectedProcedure } from "./_core/trpc";
 import { TRPCError } from "@trpc/server";
 import { finalizeAndExportAddon } from "./finalize-order-addon";
 import { generateIdempotencyKey } from "./idempotency-system";
+import { getDb } from "./db";
+import { assertBookingInOrg } from "./_core/orgGuards";
 
 export const finalizeExportRouter = router({
   /**
@@ -30,12 +32,20 @@ export const finalizeExportRouter = router({
       idempotencyKey: z.string().optional(),
     }))
     .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "قاعدة البيانات غير متاحة" });
+
+      if (ctx.orgId != null) {
+        await assertBookingInOrg({ db, ctx, bookingId: input.bookingId });
+      }
+
       const idemKey = input.idempotencyKey || generateIdempotencyKey();
 
       const result = await finalizeAndExportAddon({
         bookingId: input.bookingId,
         userId: ctx.user.id,
         userRole: ctx.user.role || "user",
+        orgId: ctx.orgId,
         reason: input.reason,
         idempotencyKey: idemKey,
       });
