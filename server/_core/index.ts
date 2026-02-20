@@ -73,6 +73,18 @@ async function startServer() {
     });
   });
 
+  app.get("/souq", (_req, res) => {
+    res.redirect(302, "/souq/services");
+  });
+
+  app.get("/marketplace", (_req, res) => {
+    res.redirect(302, "/souq/services");
+  });
+
+  app.get("/market", (_req, res) => {
+    res.redirect(302, "/souq/services");
+  });
+
 
 
   // Seed default admin endpoint (for production setup)

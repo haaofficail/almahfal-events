@@ -272,9 +272,9 @@ function Router() {
       <Route path="/join" component={() => { window.location.href = "/vendor/join"; return null; }} />
       <Route path="/partner" component={() => { window.location.href = "/vendor/join"; return null; }} />
       <Route path="/marketplace/services" component={() => { window.location.href = "/souq/services"; return null; }} />
-      <Route path="/marketplace/:rest*" component={() => { window.location.href = "/souq"; return null; }} />
-      <Route path="/marketplace" component={() => { window.location.href = "/souq"; return null; }} />
-      <Route path="/market" component={() => { window.location.href = "/souq"; return null; }} />
+      <Route path="/marketplace/:rest*" component={() => { window.location.href = "/souq/services"; return null; }} />
+      <Route path="/marketplace" component={() => { window.location.href = "/souq/services"; return null; }} />
+      <Route path="/market" component={() => { window.location.href = "/souq/services"; return null; }} />
       <Route path="/offers" component={() => { window.location.href = "/souq/offers"; return null; }} />
       
       {/* Legacy /nasaq/* -> /vendor/* */}
@@ -522,7 +522,7 @@ function Router() {
       <Route path="/auth/otp" component={OtpLogin} />
       {/* Landing pages - يجب أن تكون بعد جميع المسارات الفرعية لتجنب التطابق المبكر */}
       <Route path="/nasaq" component={NasaqLanding} />
-      <Route path="/souq" component={SouqLanding} />
+      <Route path="/souq" component={() => { window.location.replace("/souq/services"); return null; }} />
       <Route path="/mahfal" component={MahfalLanding} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
