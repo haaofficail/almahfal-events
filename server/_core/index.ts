@@ -225,15 +225,27 @@ async function startServer() {
     serveStatic(app);
   }
 
+  const host = process.env.HOST || "0.0.0.0";
   const preferredPort = parseInt(process.env.PORT || "3000");
-  const port = await findAvailablePort(preferredPort);
+  const allowPortFallback = process.env.NODE_ENV === "development";
 
-  if (port !== preferredPort) {
-    console.log(`Port ${preferredPort} is busy, using port ${port} instead`);
+  if (!allowPortFallback) {
+    const portAvailable = await isPortAvailable(preferredPort);
+    if (!portAvailable) {
+      throw new Error(
+        `Port ${preferredPort} is busy in production mode. Keep PORT fixed so domain/reverse-proxy routing stays stable.`
+      );
+    }
   }
 
-  server.listen(port, () => {
-    console.log(`Server running on http://localhost:${port}/`);
+  const port = allowPortFallback ? await findAvailablePort(preferredPort) : preferredPort;
+
+  if (allowPortFallback && port !== preferredPort) {
+    console.log(`Port ${preferredPort} is busy, using port ${port} in development mode`);
+  }
+
+  server.listen(port, host, () => {
+    console.log(`Server running on http://${host}:${port}/`);
     
     // بدء نظام التذكيرات المجدولة
     startReminderCron();
