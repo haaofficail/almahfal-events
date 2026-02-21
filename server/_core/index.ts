@@ -27,19 +27,19 @@ import {
 } from "./hardening";
 
 
-function isPortAvailable(port: number): Promise<boolean> {
+function isPortAvailable(port: number, host: string = "0.0.0.0"): Promise<boolean> {
   return new Promise(resolve => {
     const server = net.createServer();
-    server.listen(port, () => {
+    server.listen({ port, host }, () => {
       server.close(() => resolve(true));
     });
     server.on("error", () => resolve(false));
   });
 }
 
-async function findAvailablePort(startPort: number = 3000): Promise<number> {
+async function findAvailablePort(startPort: number = 3000, host: string = "0.0.0.0"): Promise<number> {
   for (let port = startPort; port < startPort + 20; port++) {
-    if (await isPortAvailable(port)) {
+    if (await isPortAvailable(port, host)) {
       return port;
     }
   }
@@ -230,7 +230,7 @@ async function startServer() {
   const allowPortFallback = process.env.NODE_ENV === "development";
 
   if (!allowPortFallback) {
-    const portAvailable = await isPortAvailable(preferredPort);
+    const portAvailable = await isPortAvailable(preferredPort, host);
     if (!portAvailable) {
       throw new Error(
         `Port ${preferredPort} is busy in production mode. Keep PORT fixed so domain/reverse-proxy routing stays stable.`
@@ -238,7 +238,7 @@ async function startServer() {
     }
   }
 
-  const port = allowPortFallback ? await findAvailablePort(preferredPort) : preferredPort;
+  const port = allowPortFallback ? await findAvailablePort(preferredPort, host) : preferredPort;
 
   if (allowPortFallback && port !== preferredPort) {
     console.log(`Port ${preferredPort} is busy, using port ${port} in development mode`);
