@@ -439,3 +439,5 @@
 [2026-02-13T13:04:52.050Z] {"timestamp":1770987889610,"level":"LOG","args":["✅ Theme applied: mahfal"],"stack":null}
 [2026-02-24T02:16:51.712Z] {"timestamp":1771899409342,"level":"DEBUG","args":["[Manus] Debug collector initialized (no rrweb, UI events only)"],"stack":null}
 [2026-02-24T02:16:51.712Z] {"timestamp":1771899409469,"level":"DEBUG","args":["[vite] connected."],"stack":null}
+[2026-02-24T02:27:40.527Z] {"timestamp":1771900058167,"level":"DEBUG","args":["[Manus] Debug collector initialized (no rrweb, UI events only)"],"stack":null}
+[2026-02-24T02:27:40.527Z] {"timestamp":1771900058674,"level":"DEBUG","args":["[vite] connected."],"stack":null}
