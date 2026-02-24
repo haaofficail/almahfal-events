@@ -166,15 +166,44 @@ export default defineConfig({
   build: {
     outDir: path.resolve(import.meta.dirname, "dist/public"),
     emptyOutDir: true,
-    chunkSizeWarningLimit: 600,
+    chunkSizeWarningLimit: 1200,
+    minify: 'esbuild',
+    target: 'es2020',
     rollupOptions: {
       output: {
         manualChunks(id) {
+          // Split large node_modules into smaller chunks
           if (id.includes('node_modules')) {
+            // React core
+            if (id.includes('react') || id.includes('react-dom') || id.includes('scheduler')) {
+              return 'vendor-react';
+            }
+            // Router
+            if (id.includes('wouter')) {
+              return 'vendor-router';
+            }
+            // tRPC + React Query
             if (id.includes('@trpc') || id.includes('@tanstack/react-query')) {
               return 'vendor-trpc';
             }
-            return;
+            // UI libraries
+            if (id.includes('lucide-react') || id.includes('@radix-ui') || id.includes('sonner')) {
+              return 'vendor-ui';
+            }
+            // Charts
+            if (id.includes('recharts') || id.includes('d3-')) {
+              return 'vendor-charts';
+            }
+            // Date utilities
+            if (id.includes('date-fns')) {
+              return 'vendor-date';
+            }
+            // Forms
+            if (id.includes('react-hook-form') || id.includes('zod')) {
+              return 'vendor-forms';
+            }
+            // Other vendors
+            return 'vendor';
           }
           
           // Vendor pages

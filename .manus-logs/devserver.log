@@ -693,3 +693,401 @@
 [2026-02-24T02:06:24.947Z] [2026-02-24T02:06:24.943Z] [INFO] [HTTP] GET / 200 { method: 'GET', path: '/', statusCode: 200 }
 [2026-02-24T02:06:26.901Z] [baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
 [2026-02-24T02:06:44.398Z] [iCal Sync] لا توجد تقويمات للمزامنة
+[2026-02-24T02:10:44.228Z] [2026-02-24T02:10:44.225Z] [INFO] [HTTP] GET / 200 { method: 'GET', path: '/', statusCode: 200 }
+[2026-02-24T02:10:44.431Z] [2026-02-24T02:10:44.430Z] [INFO] [HTTP] GET /@react-refresh 200 { method: 'GET', path: '/@react-refresh', statusCode: 200 }
+[2026-02-24T02:10:44.437Z] [2026-02-24T02:10:44.437Z] [INFO] [HTTP] GET /src/main.tsx 200 { method: 'GET', path: '/src/main.tsx', statusCode: 200 }
+[2026-02-24T02:10:44.447Z] [2026-02-24T02:10:44.447Z] [INFO] [HTTP] GET / 200 { method: 'GET', path: '/', statusCode: 200 }
+[2026-02-24T02:10:44.465Z] [2026-02-24T02:10:44.464Z] [INFO] [HTTP] GET /@vite/client 200 { method: 'GET', path: '/@vite/client', statusCode: 200 }
+[2026-02-24T02:10:44.467Z] [2026-02-24T02:10:44.467Z] [INFO] [HTTP] GET /__manus__/debug-collector.js 200 {
+[2026-02-24T02:10:44.469Z] method: 'GET',
+[2026-02-24T02:10:44.469Z] path: '/__manus__/debug-collector.js',
+[2026-02-24T02:10:44.470Z] statusCode: 200
+[2026-02-24T02:10:44.470Z] }
+[2026-02-24T02:10:44.488Z] [2026-02-24T02:10:44.487Z] [INFO] [HTTP] GET /@fs/home/ubuntu/almahfal-events/node_modules/.vite/deps/react_jsx-dev-runtime.js 200 {
+[2026-02-24T02:10:44.489Z] method: 'GET',
+[2026-02-24T02:10:44.489Z] path: '/@fs/home/ubuntu/almahfal-events/node_modules/.vite/deps/react_jsx-dev-runtime.js',
+[2026-02-24T02:10:44.489Z] statusCode: 200
+[2026-02-24T02:10:44.490Z] }
+[2026-02-24T02:10:44.491Z] [2026-02-24T02:10:44.491Z] [INFO] [HTTP] GET /src/lib/trpc.ts 200 { method: 'GET', path: '/src/lib/trpc.ts', statusCode: 200 }
+[2026-02-24T02:10:44.494Z] [2026-02-24T02:10:44.493Z] [INFO] [HTTP] GET /@fs/home/ubuntu/almahfal-events/shared/const.ts 200 {
+[2026-02-24T02:10:44.496Z] method: 'GET',
+[2026-02-24T02:10:44.497Z] path: '/@fs/home/ubuntu/almahfal-events/shared/const.ts',
+[2026-02-24T02:10:44.497Z] statusCode: 200
+[2026-02-24T02:10:44.497Z] }
+[2026-02-24T02:10:44.498Z] [2026-02-24T02:10:44.496Z] [INFO] [HTTP] GET /src/lib/sentry.ts 200 { method: 'GET', path: '/src/lib/sentry.ts', statusCode: 200 }
+[2026-02-24T02:10:44.500Z] [2026-02-24T02:10:44.499Z] [INFO] [HTTP] GET /manifest.json 200 { method: 'GET', path: '/manifest.json', statusCode: 200 }
+[2026-02-24T02:10:44.544Z] [2026-02-24T02:10:44.544Z] [INFO] [HTTP] GET /@fs/home/ubuntu/almahfal-events/node_modules/.vite/deps/@tanstack_react-query.js 200 {
+[2026-02-24T02:10:44.545Z] method: 'GET',
+[2026-02-24T02:10:44.545Z] path: '/@fs/home/ubuntu/almahfal-events/node_modules/.vite/deps/@tanstack_react-query.js',
+[2026-02-24T02:10:44.546Z] statusCode: 200
+[2026-02-24T02:10:44.547Z] }
+[2026-02-24T02:10:44.548Z] [2026-02-24T02:10:44.547Z] [INFO] [HTTP] GET /@fs/home/ubuntu/almahfal-events/node_modules/.vite/deps/@trpc_client.js 200 {
+[2026-02-24T02:10:44.549Z] method: 'GET',
+[2026-02-24T02:10:44.549Z] path: '/@fs/home/ubuntu/almahfal-events/node_modules/.vite/deps/@trpc_client.js',
+[2026-02-24T02:10:44.550Z] statusCode: 200
+[2026-02-24T02:10:44.550Z] }
+[2026-02-24T02:10:44.572Z] [2026-02-24T02:10:44.572Z] [INFO] [HTTP] GET /@fs/home/ubuntu/almahfal-events/node_modules/.vite/deps/react-dom_client.js 200 {
+[2026-02-24T02:10:44.573Z] method: 'GET',
+[2026-02-24T02:10:44.573Z] path: '/@fs/home/ubuntu/almahfal-events/node_modules/.vite/deps/react-dom_client.js',
+[2026-02-24T02:10:44.573Z] statusCode: 200
+[2026-02-24T02:10:44.574Z] }
+[2026-02-24T02:10:44.575Z] [2026-02-24T02:10:44.575Z] [INFO] [HTTP] GET /@fs/home/ubuntu/almahfal-events/node_modules/.vite/deps/superjson.js 200 {
+[2026-02-24T02:10:44.576Z] method: 'GET',
+[2026-02-24T02:10:44.576Z] path: '/@fs/home/ubuntu/almahfal-events/node_modules/.vite/deps/superjson.js',
+[2026-02-24T02:10:44.577Z] statusCode: 200
+[2026-02-24T02:10:44.577Z] }
+[2026-02-24T02:10:44.584Z] [2026-02-24T02:10:44.583Z] [INFO] [HTTP] GET /src/App.tsx 200 { method: 'GET', path: '/src/App.tsx', statusCode: 200 }
+[2026-02-24T02:10:44.587Z] [2026-02-24T02:10:44.586Z] [INFO] [HTTP] GET /src/const.ts 200 { method: 'GET', path: '/src/const.ts', statusCode: 200 }
+[2026-02-24T02:10:44.635Z] [2026-02-24T02:10:44.634Z] [INFO] [HTTP] GET /src/lib/analytics.ts 200 { method: 'GET', path: '/src/lib/analytics.ts', statusCode: 200 }
+[2026-02-24T02:10:44.642Z] [2026-02-24T02:10:44.642Z] [INFO] [HTTP] GET /src/index.css 200 { method: 'GET', path: '/src/index.css', statusCode: 200 }
+[2026-02-24T02:10:44.644Z] [2026-02-24T02:10:44.644Z] [INFO] [HTTP] GET /src/design-system/nasaq-theme.css 200 {
+[2026-02-24T02:10:44.645Z] method: 'GET',
+[2026-02-24T02:10:44.646Z] path: '/src/design-system/nasaq-theme.css',
+[2026-02-24T02:10:44.647Z] statusCode: 200
+[2026-02-24T02:10:44.647Z] }
+[2026-02-24T02:10:44.651Z] [2026-02-24T02:10:44.650Z] [INFO] [HTTP] GET /@fs/home/ubuntu/almahfal-events/shared/portal-config.ts 200 {
+[2026-02-24T02:10:44.651Z] method: 'GET',
+[2026-02-24T02:10:44.652Z] path: '/@fs/home/ubuntu/almahfal-events/shared/portal-config.ts',
+[2026-02-24T02:10:44.653Z] statusCode: 200
+[2026-02-24T02:10:44.653Z] }
+[2026-02-24T02:10:44.663Z] [2026-02-24T02:10:44.663Z] [INFO] [HTTP] GET /src/themes/DynamicThemeProvider.tsx 200 {
+[2026-02-24T02:10:44.665Z] method: 'GET',
+[2026-02-24T02:10:44.665Z] path: '/src/themes/DynamicThemeProvider.tsx',
+[2026-02-24T02:10:44.666Z] statusCode: 200
+[2026-02-24T02:10:44.666Z] }
+[2026-02-24T02:10:44.667Z] [2026-02-24T02:10:44.666Z] [INFO] [HTTP] GET /@fs/home/ubuntu/almahfal-events/node_modules/.pnpm/vite@7.1.9_@types+node@24.7.0_jiti@2.6.1_lightningcss@1.30.1_tsx@4.20.6/node_modules/vite/dist/client/env.mjs 200 {
+[2026-02-24T02:10:44.667Z] method: 'GET',
+[2026-02-24T02:10:44.668Z] path: '/@fs/home/ubuntu/almahfal-events/node_modules/.pnpm/vite@7.1.9_@types+node@24.7.0_jiti@2.6.1_lightningcss@1.30.1_tsx@4.20.6/node_modules/vite/dist/client/env.mjs',
+[2026-02-24T02:10:44.668Z] statusCode: 200
+[2026-02-24T02:10:44.669Z] }
+[2026-02-24T02:10:44.670Z] [2026-02-24T02:10:44.669Z] [INFO] [HTTP] GET /src/lib/errors/errorInterceptor.ts 200 {
+[2026-02-24T02:10:44.670Z] method: 'GET',
+[2026-02-24T02:10:44.670Z] path: '/src/lib/errors/errorInterceptor.ts',
+[2026-02-24T02:10:44.671Z] statusCode: 200
+[2026-02-24T02:10:44.672Z] }
+[2026-02-24T02:10:44.687Z] [2026-02-24T02:10:44.686Z] [INFO] [HTTP] GET /@fs/home/ubuntu/almahfal-events/node_modules/.vite/deps/@sentry_react.js 200 {
+[2026-02-24T02:10:44.688Z] method: 'GET',
+[2026-02-24T02:10:44.688Z] path: '/@fs/home/ubuntu/almahfal-events/node_modules/.vite/deps/@sentry_react.js',
+[2026-02-24T02:10:44.689Z] statusCode: 200
+[2026-02-24T02:10:44.691Z] }
+[2026-02-24T02:10:44.693Z] [2026-02-24T02:10:44.693Z] [INFO] [HTTP] GET /src/contexts/ToastContext.tsx 200 {
+[2026-02-24T02:10:44.694Z] method: 'GET',
+[2026-02-24T02:10:44.695Z] path: '/src/contexts/ToastContext.tsx',
+[2026-02-24T02:10:44.696Z] statusCode: 200
+[2026-02-24T02:10:44.697Z] }
+[2026-02-24T02:10:44.701Z] [2026-02-24T02:10:44.698Z] [INFO] [HTTP] GET /src/themes/index.ts 200 { method: 'GET', path: '/src/themes/index.ts', statusCode: 200 }
+[2026-02-24T02:10:44.735Z] [2026-02-24T02:10:44.714Z] [INFO] [HTTP] GET /@fs/home/ubuntu/almahfal-events/node_modules/.vite/deps/@trpc_react-query.js 200 {
+[2026-02-24T02:10:44.735Z] method: 'GET',
+[2026-02-24T02:10:44.736Z] path: '/@fs/home/ubuntu/almahfal-events/node_modules/.vite/deps/@trpc_react-query.js',
+[2026-02-24T02:10:44.739Z] statusCode: 200
+[2026-02-24T02:10:44.740Z] }
+[2026-02-24T02:10:44.741Z] [2026-02-24T02:10:44.718Z] [INFO] [HTTP] GET /@fs/home/ubuntu/almahfal-events/node_modules/.vite/deps/chunk-MO2SMAW5.js 200 {
+[2026-02-24T02:10:44.741Z] method: 'GET',
+[2026-02-24T02:10:44.743Z] path: '/@fs/home/ubuntu/almahfal-events/node_modules/.vite/deps/chunk-MO2SMAW5.js',
+[2026-02-24T02:10:44.744Z] statusCode: 200
+[2026-02-24T02:10:44.744Z] }
+[2026-02-24T02:10:44.744Z] [2026-02-24T02:10:44.721Z] [INFO] [HTTP] GET /@fs/home/ubuntu/almahfal-events/node_modules/.vite/deps/chunk-G3PMV62Z.js 200 {
+[2026-02-24T02:10:44.745Z] method: 'GET',
+[2026-02-24T02:10:44.745Z] path: '/@fs/home/ubuntu/almahfal-events/node_modules/.vite/deps/chunk-G3PMV62Z.js',
+[2026-02-24T02:10:44.746Z] statusCode: 200
+[2026-02-24T02:10:44.746Z] }
+[2026-02-24T02:10:44.746Z] [2026-02-24T02:10:44.728Z] [INFO] [HTTP] GET /@fs/home/ubuntu/almahfal-events/node_modules/.vite/deps/chunk-NCYC6RU2.js 200 {
+[2026-02-24T02:10:44.747Z] method: 'GET',
+[2026-02-24T02:10:44.748Z] path: '/@fs/home/ubuntu/almahfal-events/node_modules/.vite/deps/chunk-NCYC6RU2.js',
+[2026-02-24T02:10:44.748Z] statusCode: 200
+[2026-02-24T02:10:44.749Z] }
+[2026-02-24T02:10:44.750Z] [2026-02-24T02:10:44.730Z] [INFO] [HTTP] GET /@fs/home/ubuntu/almahfal-events/node_modules/.vite/deps/chunk-KIYS72I5.js 200 {
+[2026-02-24T02:10:44.751Z] method: 'GET',
+[2026-02-24T02:10:44.751Z] path: '/@fs/home/ubuntu/almahfal-events/node_modules/.vite/deps/chunk-KIYS72I5.js',
+[2026-02-24T02:10:44.752Z] statusCode: 200
+[2026-02-24T02:10:44.752Z] }
+[2026-02-24T02:10:44.753Z] [2026-02-24T02:10:44.734Z] [INFO] [HTTP] GET /@fs/home/ubuntu/almahfal-events/node_modules/.vite/deps/chunk-GIAR3RVC.js 200 {
+[2026-02-24T02:10:44.754Z] method: 'GET',
+[2026-02-24T02:10:44.754Z] path: '/@fs/home/ubuntu/almahfal-events/node_modules/.vite/deps/chunk-GIAR3RVC.js',
+[2026-02-24T02:10:44.755Z] statusCode: 200
+[2026-02-24T02:10:44.756Z] }
+[2026-02-24T02:10:44.756Z] [2026-02-24T02:10:44.741Z] [INFO] [HTTP] GET /@fs/home/ubuntu/almahfal-events/node_modules/.vite/deps/react.js 200 {
+[2026-02-24T02:10:44.757Z] method: 'GET',
+[2026-02-24T02:10:44.757Z] path: '/@fs/home/ubuntu/almahfal-events/node_modules/.vite/deps/react.js',
+[2026-02-24T02:10:44.758Z] statusCode: 200
+[2026-02-24T02:10:44.758Z] }
+[2026-02-24T02:10:44.758Z] [2026-02-24T02:10:44.751Z] [INFO] [HTTP] GET /src/components/ui/sonner.tsx 200 {
+[2026-02-24T02:10:44.759Z] method: 'GET',
+[2026-02-24T02:10:44.759Z] path: '/src/components/ui/sonner.tsx',
+[2026-02-24T02:10:44.760Z] statusCode: 200
+[2026-02-24T02:10:44.760Z] }
+[2026-02-24T02:10:44.766Z] [2026-02-24T02:10:44.765Z] [INFO] [HTTP] GET /src/components/ErrorBoundary.tsx 200 {
+[2026-02-24T02:10:44.767Z] method: 'GET',
+[2026-02-24T02:10:44.767Z] path: '/src/components/ErrorBoundary.tsx',
+[2026-02-24T02:10:44.768Z] statusCode: 200
+[2026-02-24T02:10:44.768Z] }
+[2026-02-24T02:10:44.770Z] [2026-02-24T02:10:44.769Z] [INFO] [HTTP] GET /src/components/NotificationPrompt.tsx 200 {
+[2026-02-24T02:10:44.770Z] method: 'GET',
+[2026-02-24T02:10:44.771Z] path: '/src/components/NotificationPrompt.tsx',
+[2026-02-24T02:10:44.771Z] statusCode: 200
+[2026-02-24T02:10:44.772Z] }
+[2026-02-24T02:10:44.773Z] [2026-02-24T02:10:44.773Z] [INFO] [HTTP] GET /src/components/ui/tooltip.tsx 200 {
+[2026-02-24T02:10:44.774Z] method: 'GET',
+[2026-02-24T02:10:44.774Z] path: '/src/components/ui/tooltip.tsx',
+[2026-02-24T02:10:44.775Z] statusCode: 200
+[2026-02-24T02:10:44.775Z] }
+[2026-02-24T02:10:44.776Z] [2026-02-24T02:10:44.776Z] [INFO] [HTTP] GET /src/pages/NotFound.tsx 200 { method: 'GET', path: '/src/pages/NotFound.tsx', statusCode: 200 }
+[2026-02-24T02:10:44.785Z] [2026-02-24T02:10:44.784Z] [INFO] [HTTP] GET /src/pages/BookingDetails.tsx 200 {
+[2026-02-24T02:10:44.786Z] method: 'GET',
+[2026-02-24T02:10:44.787Z] path: '/src/pages/BookingDetails.tsx',
+[2026-02-24T02:10:44.788Z] statusCode: 200
+[2026-02-24T02:10:44.789Z] }
+[2026-02-24T02:10:44.789Z] [2026-02-24T02:10:44.786Z] [INFO] [HTTP] GET /@fs/home/ubuntu/almahfal-events/node_modules/.vite/deps/wouter.js 200 {
+[2026-02-24T02:10:44.790Z] method: 'GET',
+[2026-02-24T02:10:44.790Z] path: '/@fs/home/ubuntu/almahfal-events/node_modules/.vite/deps/wouter.js',
+[2026-02-24T02:10:44.791Z] statusCode: 200
+[2026-02-24T02:10:44.791Z] }
+[2026-02-24T02:10:44.792Z] [2026-02-24T02:10:44.791Z] [INFO] [HTTP] GET /src/components/SEOHead.tsx 200 { method: 'GET', path: '/src/components/SEOHead.tsx', statusCode: 200 }
+[2026-02-24T02:10:44.796Z] [2026-02-24T02:10:44.795Z] [INFO] [HTTP] GET /src/components/guards/withGuard.tsx 200 {
+[2026-02-24T02:10:44.797Z] method: 'GET',
+[2026-02-24T02:10:44.799Z] path: '/src/components/guards/withGuard.tsx',
+[2026-02-24T02:10:44.800Z] statusCode: 200
+[2026-02-24T02:10:44.801Z] }
+[2026-02-24T02:10:44.802Z] [2026-02-24T02:10:44.801Z] [INFO] [HTTP] GET /src/components/AutoAppShell.tsx 200 {
+[2026-02-24T02:10:44.803Z] method: 'GET',
+[2026-02-24T02:10:44.805Z] path: '/src/components/AutoAppShell.tsx',
+[2026-02-24T02:10:44.806Z] statusCode: 200
+[2026-02-24T02:10:44.806Z] }
+[2026-02-24T02:10:44.810Z] [2026-02-24T02:10:44.810Z] [INFO] [HTTP] GET /src/pages/portal/PortalSelector.tsx 200 {
+[2026-02-24T02:10:44.811Z] method: 'GET',
+[2026-02-24T02:10:44.812Z] path: '/src/pages/portal/PortalSelector.tsx',
+[2026-02-24T02:10:44.812Z] statusCode: 200
+[2026-02-24T02:10:44.812Z] }
+[2026-02-24T02:10:44.814Z] [2026-02-24T02:10:44.813Z] [INFO] [HTTP] GET /src/layouts/AdminLayout.tsx 200 {
+[2026-02-24T02:10:44.815Z] method: 'GET',
+[2026-02-24T02:10:44.816Z] path: '/src/layouts/AdminLayout.tsx',
+[2026-02-24T02:10:44.816Z] statusCode: 200
+[2026-02-24T02:10:44.817Z] }
+[2026-02-24T02:10:44.827Z] [2026-02-24T02:10:44.825Z] [INFO] [HTTP] GET /src/pages/Home.tsx 200 { method: 'GET', path: '/src/pages/Home.tsx', statusCode: 200 }
+[2026-02-24T02:10:44.834Z] [2026-02-24T02:10:44.834Z] [INFO] [HTTP] GET /src/pages/MainLanding.tsx 200 { method: 'GET', path: '/src/pages/MainLanding.tsx', statusCode: 200 }
+[2026-02-24T02:10:44.840Z] [2026-02-24T02:10:44.840Z] [INFO] [HTTP] GET /src/pages/AboutUs.tsx 200 { method: 'GET', path: '/src/pages/AboutUs.tsx', statusCode: 200 }
+[2026-02-24T02:10:44.847Z] [2026-02-24T02:10:44.846Z] [INFO] [HTTP] GET /src/pages/TermsAndConditions.tsx 200 {
+[2026-02-24T02:10:44.848Z] method: 'GET',
+[2026-02-24T02:10:44.850Z] path: '/src/pages/TermsAndConditions.tsx',
+[2026-02-24T02:10:44.850Z] statusCode: 200
+[2026-02-24T02:10:44.851Z] }
+[2026-02-24T02:10:44.852Z] [2026-02-24T02:10:44.849Z] [INFO] [HTTP] GET /src/layouts/NeutralLayout.tsx 200 {
+[2026-02-24T02:10:44.852Z] method: 'GET',
+[2026-02-24T02:10:44.853Z] path: '/src/layouts/NeutralLayout.tsx',
+[2026-02-24T02:10:44.853Z] statusCode: 200
+[2026-02-24T02:10:44.854Z] }
+[2026-02-24T02:10:44.864Z] [2026-02-24T02:10:44.863Z] [INFO] [HTTP] GET /src/pages/Invitations.tsx 200 { method: 'GET', path: '/src/pages/Invitations.tsx', statusCode: 200 }
+[2026-02-24T02:10:44.874Z] [2026-02-24T02:10:44.873Z] [INFO] [HTTP] GET /src/pages/Features.tsx 200 { method: 'GET', path: '/src/pages/Features.tsx', statusCode: 200 }
+[2026-02-24T02:10:44.878Z] [2026-02-24T02:10:44.878Z] [INFO] [HTTP] GET /@fs/home/ubuntu/almahfal-events/node_modules/.vite/deps/chunk-OAOW3YOK.js 200 {
+[2026-02-24T02:10:44.879Z] method: 'GET',
+[2026-02-24T02:10:44.880Z] path: '/@fs/home/ubuntu/almahfal-events/node_modules/.vite/deps/chunk-OAOW3YOK.js',
+[2026-02-24T02:10:44.880Z] statusCode: 200
+[2026-02-24T02:10:44.881Z] }
+[2026-02-24T02:10:44.883Z] [2026-02-24T02:10:44.882Z] [INFO] [HTTP] GET /src/lib/errors/AppError.ts 200 { method: 'GET', path: '/src/lib/errors/AppError.ts', statusCode: 200 }
+[2026-02-24T02:10:44.886Z] [2026-02-24T02:10:44.886Z] [INFO] [HTTP] GET /src/components/ToastNotification.tsx 200 {
+[2026-02-24T02:10:44.887Z] method: 'GET',
+[2026-02-24T02:10:44.888Z] path: '/src/components/ToastNotification.tsx',
+[2026-02-24T02:10:44.889Z] statusCode: 200
+[2026-02-24T02:10:44.889Z] }
+[2026-02-24T02:10:44.890Z] [2026-02-24T02:10:44.889Z] [INFO] [HTTP] GET /src/pages/ImportantLinks.tsx 200 {
+[2026-02-24T02:10:44.890Z] method: 'GET',
+[2026-02-24T02:10:44.892Z] path: '/src/pages/ImportantLinks.tsx',
+[2026-02-24T02:10:44.892Z] statusCode: 200
+[2026-02-24T02:10:44.893Z] }
+[2026-02-24T02:10:44.898Z] [2026-02-24T02:10:44.898Z] [INFO] [HTTP] GET /src/themes/tokens.ts 200 { method: 'GET', path: '/src/themes/tokens.ts', statusCode: 200 }
+[2026-02-24T02:10:44.901Z] [2026-02-24T02:10:44.900Z] [INFO] [HTTP] GET /src/themes/applyTheme.ts 200 { method: 'GET', path: '/src/themes/applyTheme.ts', statusCode: 200 }
+[2026-02-24T02:10:44.903Z] [2026-02-24T02:10:44.903Z] [INFO] [HTTP] GET /src/themes/portalResolver.ts 200 {
+[2026-02-24T02:10:44.905Z] method: 'GET',
+[2026-02-24T02:10:44.908Z] path: '/src/themes/portalResolver.ts',
+[2026-02-24T02:10:44.910Z] statusCode: 200
+[2026-02-24T02:10:44.911Z] }
+[2026-02-24T02:10:44.912Z] [2026-02-24T02:10:44.904Z] [INFO] [HTTP] GET /src/themes/ThemeProvider.tsx 200 {
+[2026-02-24T02:10:44.912Z] method: 'GET',
+[2026-02-24T02:10:44.913Z] path: '/src/themes/ThemeProvider.tsx',
+[2026-02-24T02:10:44.913Z] statusCode: 200
+[2026-02-24T02:10:44.913Z] }
+[2026-02-24T02:10:44.914Z] [2026-02-24T02:10:44.907Z] [INFO] [HTTP] GET /src/themes/portals/nasaq.ts 200 {
+[2026-02-24T02:10:44.914Z] method: 'GET',
+[2026-02-24T02:10:44.915Z] path: '/src/themes/portals/nasaq.ts',
+[2026-02-24T02:10:44.915Z] statusCode: 200
+[2026-02-24T02:10:44.916Z] }
+[2026-02-24T02:10:44.916Z] [2026-02-24T02:10:44.909Z] [INFO] [HTTP] GET /src/themes/portals/souq.ts 200 { method: 'GET', path: '/src/themes/portals/souq.ts', statusCode: 200 }
+[2026-02-24T02:10:44.917Z] [2026-02-24T02:10:44.913Z] [INFO] [HTTP] GET /src/themes/portals/mahfal.ts 200 {
+[2026-02-24T02:10:44.917Z] method: 'GET',
+[2026-02-24T02:10:44.918Z] path: '/src/themes/portals/mahfal.ts',
+[2026-02-24T02:10:44.918Z] statusCode: 200
+[2026-02-24T02:10:44.919Z] }
+[2026-02-24T02:10:44.919Z] [2026-02-24T02:10:44.915Z] [INFO] [HTTP] GET /src/themes/portals/admin.ts 200 {
+[2026-02-24T02:10:44.920Z] method: 'GET',
+[2026-02-24T02:10:44.920Z] path: '/src/themes/portals/admin.ts',
+[2026-02-24T02:10:44.921Z] statusCode: 200
+[2026-02-24T02:10:44.922Z] }
+[2026-02-24T02:10:44.922Z] [2026-02-24T02:10:44.918Z] [INFO] [HTTP] GET /@fs/home/ubuntu/almahfal-events/node_modules/.vite/deps/next-themes.js 200 {
+[2026-02-24T02:10:44.923Z] method: 'GET',
+[2026-02-24T02:10:44.923Z] path: '/@fs/home/ubuntu/almahfal-events/node_modules/.vite/deps/next-themes.js',
+[2026-02-24T02:10:44.924Z] statusCode: 200
+[2026-02-24T02:10:44.924Z] }
+[2026-02-24T02:10:44.925Z] [2026-02-24T02:10:44.920Z] [INFO] [HTTP] GET /@fs/home/ubuntu/almahfal-events/node_modules/.vite/deps/sonner.js 200 {
+[2026-02-24T02:10:44.927Z] method: 'GET',
+[2026-02-24T02:10:44.927Z] path: '/@fs/home/ubuntu/almahfal-events/node_modules/.vite/deps/sonner.js',
+[2026-02-24T02:10:44.928Z] statusCode: 200
+[2026-02-24T02:10:44.928Z] }
+[2026-02-24T02:10:44.936Z] [2026-02-24T02:10:44.935Z] [INFO] [HTTP] GET /@fs/home/ubuntu/almahfal-events/node_modules/.vite/deps/lucide-react.js 200 {
+[2026-02-24T02:10:44.937Z] method: 'GET',
+[2026-02-24T02:10:44.938Z] path: '/@fs/home/ubuntu/almahfal-events/node_modules/.vite/deps/lucide-react.js',
+[2026-02-24T02:10:44.939Z] statusCode: 200
+[2026-02-24T02:10:44.940Z] }
+[2026-02-24T02:10:44.942Z] [2026-02-24T02:10:44.942Z] [INFO] [HTTP] GET /src/shared/feature-registry.ts 200 {
+[2026-02-24T02:10:44.943Z] method: 'GET',
+[2026-02-24T02:10:44.944Z] path: '/src/shared/feature-registry.ts',
+[2026-02-24T02:10:44.944Z] statusCode: 200
+[2026-02-24T02:10:44.945Z] }
+[2026-02-24T02:10:44.950Z] [2026-02-24T02:10:44.949Z] [INFO] [HTTP] GET /src/components/ui/button.tsx 200 {
+[2026-02-24T02:10:44.951Z] method: 'GET',
+[2026-02-24T02:10:44.952Z] path: '/src/components/ui/button.tsx',
+[2026-02-24T02:10:44.953Z] statusCode: 200
+[2026-02-24T02:10:44.954Z] }
+[2026-02-24T02:10:44.955Z] [2026-02-24T02:10:44.954Z] [INFO] [HTTP] GET /src/components/ui/card.tsx 200 { method: 'GET', path: '/src/components/ui/card.tsx', statusCode: 200 }
+[2026-02-24T02:10:44.960Z] [2026-02-24T02:10:44.960Z] [INFO] [HTTP] GET /src/lib/notifications.ts 200 { method: 'GET', path: '/src/lib/notifications.ts', statusCode: 200 }
+[2026-02-24T02:10:44.964Z] [2026-02-24T02:10:44.964Z] [INFO] [HTTP] GET /@fs/home/ubuntu/almahfal-events/node_modules/.vite/deps/@radix-ui_react-tooltip.js 200 {
+[2026-02-24T02:10:44.965Z] method: 'GET',
+[2026-02-24T02:10:44.966Z] path: '/@fs/home/ubuntu/almahfal-events/node_modules/.vite/deps/@radix-ui_react-tooltip.js',
+[2026-02-24T02:10:44.967Z] statusCode: 200
+[2026-02-24T02:10:44.968Z] }
+[2026-02-24T02:10:44.968Z] [2026-02-24T02:10:44.967Z] [INFO] [HTTP] GET /src/_core/hooks/useAuth.ts 200 { method: 'GET', path: '/src/_core/hooks/useAuth.ts', statusCode: 200 }
+[2026-02-24T02:10:44.969Z] [2026-02-24T02:10:44.969Z] [INFO] [HTTP] GET /@fs/home/ubuntu/almahfal-events/node_modules/.vite/deps/chunk-RUJISJ5Q.js 200 {
+[2026-02-24T02:10:44.970Z] method: 'GET',
+[2026-02-24T02:10:44.970Z] path: '/@fs/home/ubuntu/almahfal-events/node_modules/.vite/deps/chunk-RUJISJ5Q.js',
+[2026-02-24T02:10:44.971Z] statusCode: 200
+[2026-02-24T02:10:44.971Z] }
+[2026-02-24T02:10:44.973Z] [2026-02-24T02:10:44.973Z] [INFO] [HTTP] GET /src/components/guards/RouteGuard.tsx 200 {
+[2026-02-24T02:10:44.973Z] method: 'GET',
+[2026-02-24T02:10:44.974Z] path: '/src/components/guards/RouteGuard.tsx',
+[2026-02-24T02:10:44.974Z] statusCode: 200
+[2026-02-24T02:10:44.975Z] }
+[2026-02-24T02:10:44.976Z] [2026-02-24T02:10:44.976Z] [INFO] [HTTP] GET /src/lib/utils.ts 200 { method: 'GET', path: '/src/lib/utils.ts', statusCode: 200 }
+[2026-02-24T02:10:44.981Z] [2026-02-24T02:10:44.981Z] [INFO] [HTTP] GET /@fs/home/ubuntu/almahfal-events/shared/errors/routeResolver.ts 200 {
+[2026-02-24T02:10:44.982Z] method: 'GET',
+[2026-02-24T02:10:44.983Z] path: '/@fs/home/ubuntu/almahfal-events/shared/errors/routeResolver.ts',
+[2026-02-24T02:10:44.983Z] statusCode: 200
+[2026-02-24T02:10:44.984Z] }
+[2026-02-24T02:10:44.985Z] [2026-02-24T02:10:44.985Z] [INFO] [HTTP] GET /src/components/PortalFooter.tsx 200 {
+[2026-02-24T02:10:44.986Z] method: 'GET',
+[2026-02-24T02:10:44.987Z] path: '/src/components/PortalFooter.tsx',
+[2026-02-24T02:10:44.989Z] statusCode: 200
+[2026-02-24T02:10:44.991Z] }
+[2026-02-24T02:10:44.997Z] [2026-02-24T02:10:44.996Z] [INFO] [HTTP] GET /src/components/PortalHeader.tsx 200 {
+[2026-02-24T02:10:44.998Z] method: 'GET',
+[2026-02-24T02:10:44.999Z] path: '/src/components/PortalHeader.tsx',
+[2026-02-24T02:10:45.000Z] statusCode: 200
+[2026-02-24T02:10:45.001Z] }
+[2026-02-24T02:10:45.021Z] [2026-02-24T02:10:45.020Z] [INFO] [HTTP] GET /src/components/DashboardLayout.tsx 200 {
+[2026-02-24T02:10:45.022Z] method: 'GET',
+[2026-02-24T02:10:45.022Z] path: '/src/components/DashboardLayout.tsx',
+[2026-02-24T02:10:45.023Z] statusCode: 200
+[2026-02-24T02:10:45.023Z] }
+[2026-02-24T02:10:45.026Z] [2026-02-24T02:10:45.025Z] [INFO] [HTTP] GET /src/components/ui/badge.tsx 200 {
+[2026-02-24T02:10:45.026Z] method: 'GET',
+[2026-02-24T02:10:45.027Z] path: '/src/components/ui/badge.tsx',
+[2026-02-24T02:10:45.027Z] statusCode: 200
+[2026-02-24T02:10:45.027Z] }
+[2026-02-24T02:10:45.030Z] [2026-02-24T02:10:45.029Z] [INFO] [HTTP] GET /src/components/NasaqLoadingScreen.tsx 200 {
+[2026-02-24T02:10:45.030Z] method: 'GET',
+[2026-02-24T02:10:45.030Z] path: '/src/components/NasaqLoadingScreen.tsx',
+[2026-02-24T02:10:45.031Z] statusCode: 200
+[2026-02-24T02:10:45.031Z] }
+[2026-02-24T02:10:45.034Z] [2026-02-24T02:10:45.034Z] [INFO] [HTTP] GET /src/components/SouqLoadingScreen.tsx 200 {
+[2026-02-24T02:10:45.034Z] method: 'GET',
+[2026-02-24T02:10:45.034Z] path: '/src/components/SouqLoadingScreen.tsx',
+[2026-02-24T02:10:45.035Z] statusCode: 200
+[2026-02-24T02:10:45.035Z] }
+[2026-02-24T02:10:45.036Z] [2026-02-24T02:10:45.036Z] [INFO] [HTTP] GET /src/components/MahfalLoadingScreen.tsx 200 {
+[2026-02-24T02:10:45.036Z] method: 'GET',
+[2026-02-24T02:10:45.037Z] path: '/src/components/MahfalLoadingScreen.tsx',
+[2026-02-24T02:10:45.037Z] statusCode: 200
+[2026-02-24T02:10:45.037Z] }
+[2026-02-24T02:10:45.048Z] [2026-02-24T02:10:45.047Z] [INFO] [HTTP] GET /src/layouts/NasaqEnterpriseLayout.tsx 200 {
+[2026-02-24T02:10:45.048Z] method: 'GET',
+[2026-02-24T02:10:45.049Z] path: '/src/layouts/NasaqEnterpriseLayout.tsx',
+[2026-02-24T02:10:45.049Z] statusCode: 200
+[2026-02-24T02:10:45.049Z] }
+[2026-02-24T02:10:45.053Z] [2026-02-24T02:10:45.052Z] [INFO] [HTTP] GET /src/components/ui/input.tsx 200 {
+[2026-02-24T02:10:45.053Z] method: 'GET',
+[2026-02-24T02:10:45.053Z] path: '/src/components/ui/input.tsx',
+[2026-02-24T02:10:45.054Z] statusCode: 200
+[2026-02-24T02:10:45.054Z] }
+[2026-02-24T02:10:45.056Z] [2026-02-24T02:10:45.056Z] [INFO] [HTTP] GET /src/components/ui/textarea.tsx 200 {
+[2026-02-24T02:10:45.057Z] method: 'GET',
+[2026-02-24T02:10:45.058Z] path: '/src/components/ui/textarea.tsx',
+[2026-02-24T02:10:45.058Z] statusCode: 200
+[2026-02-24T02:10:45.059Z] }
+[2026-02-24T02:10:45.061Z] [2026-02-24T02:10:45.060Z] [INFO] [HTTP] GET /src/components/ui/dialog.tsx 200 {
+[2026-02-24T02:10:45.061Z] method: 'GET',
+[2026-02-24T02:10:45.062Z] path: '/src/components/ui/dialog.tsx',
+[2026-02-24T02:10:45.062Z] statusCode: 200
+[2026-02-24T02:10:45.062Z] }
+[2026-02-24T02:10:45.063Z] [2026-02-24T02:10:45.063Z] [INFO] [HTTP] GET /src/components/ui/select.tsx 200 {
+[2026-02-24T02:10:45.064Z] method: 'GET',
+[2026-02-24T02:10:45.065Z] path: '/src/components/ui/select.tsx',
+[2026-02-24T02:10:45.065Z] statusCode: 200
+[2026-02-24T02:10:45.066Z] }
+[2026-02-24T02:10:45.066Z] [2026-02-24T02:10:45.065Z] [INFO] [HTTP] GET /src/components/ui/tabs.tsx 200 { method: 'GET', path: '/src/components/ui/tabs.tsx', statusCode: 200 }
+[2026-02-24T02:10:45.067Z] [2026-02-24T02:10:45.067Z] [INFO] [HTTP] GET /src/themes/nasaq-theme.ts 200 { method: 'GET', path: '/src/themes/nasaq-theme.ts', statusCode: 200 }
+[2026-02-24T02:10:45.074Z] [2026-02-24T02:10:45.069Z] [INFO] [HTTP] GET /src/themes/neutral-theme.ts 200 {
+[2026-02-24T02:10:45.076Z] method: 'GET',
+[2026-02-24T02:10:45.076Z] path: '/src/themes/neutral-theme.ts',
+[2026-02-24T02:10:45.076Z] statusCode: 200
+[2026-02-24T02:10:45.077Z] }
+[2026-02-24T02:10:45.077Z] [2026-02-24T02:10:45.071Z] [INFO] [HTTP] GET /@fs/home/ubuntu/almahfal-events/node_modules/.vite/deps/@radix-ui_react-slot.js 200 {
+[2026-02-24T02:10:45.077Z] method: 'GET',
+[2026-02-24T02:10:45.078Z] path: '/@fs/home/ubuntu/almahfal-events/node_modules/.vite/deps/@radix-ui_react-slot.js',
+[2026-02-24T02:10:45.078Z] statusCode: 200
+[2026-02-24T02:10:45.078Z] }
+[2026-02-24T02:10:45.078Z] [2026-02-24T02:10:45.071Z] [INFO] [HTTP] GET /@fs/home/ubuntu/almahfal-events/node_modules/.vite/deps/class-variance-authority.js 200 {
+[2026-02-24T02:10:45.079Z] method: 'GET',
+[2026-02-24T02:10:45.079Z] path: '/@fs/home/ubuntu/almahfal-events/node_modules/.vite/deps/class-variance-authority.js',
+[2026-02-24T02:10:45.080Z] statusCode: 200
+[2026-02-24T02:10:45.080Z] }
+[2026-02-24T02:10:45.080Z] [2026-02-24T02:10:45.073Z] [INFO] [HTTP] GET /src/themes/mahfal-theme.ts 200 { method: 'GET', path: '/src/themes/mahfal-theme.ts', statusCode: 200 }
+[2026-02-24T02:10:45.081Z] [2026-02-24T02:10:45.076Z] [INFO] [HTTP] GET /@fs/home/ubuntu/almahfal-events/node_modules/.vite/deps/chunk-52GHPOXX.js 200 {
+[2026-02-24T02:10:45.081Z] method: 'GET',
+[2026-02-24T02:10:45.081Z] path: '/@fs/home/ubuntu/almahfal-events/node_modules/.vite/deps/chunk-52GHPOXX.js',
+[2026-02-24T02:10:45.081Z] statusCode: 200
+[2026-02-24T02:10:45.082Z] }
+[2026-02-24T02:10:45.082Z] [2026-02-24T02:10:45.078Z] [INFO] [HTTP] GET /@fs/home/ubuntu/almahfal-events/node_modules/.vite/deps/chunk-6MXI33FZ.js 200 {
+[2026-02-24T02:10:45.082Z] method: 'GET',
+[2026-02-24T02:10:45.083Z] path: '/@fs/home/ubuntu/almahfal-events/node_modules/.vite/deps/chunk-6MXI33FZ.js',
+[2026-02-24T02:10:45.083Z] statusCode: 200
+[2026-02-24T02:10:45.084Z] }
+[2026-02-24T02:10:45.084Z] [2026-02-24T02:10:45.080Z] [INFO] [HTTP] GET /@fs/home/ubuntu/almahfal-events/node_modules/.vite/deps/chunk-ZCINDD3K.js 200 {
+[2026-02-24T02:10:45.084Z] method: 'GET',
+[2026-02-24T02:10:45.085Z] path: '/@fs/home/ubuntu/almahfal-events/node_modules/.vite/deps/chunk-ZCINDD3K.js',
+[2026-02-24T02:10:45.085Z] statusCode: 200
+[2026-02-24T02:10:45.085Z] }
+[2026-02-24T02:14:06.822Z] 9:14:06 PM [tsx] change in ./vite.config.ts Restarting...
+[2026-02-24T02:14:09.947Z] c[OAuth] Initialized with baseURL: https://api.manus.im
+[2026-02-24T02:14:11.269Z] [2026-02-24T02:14:11.266Z] [INFO] [System] Monitoring system initialized
+[2026-02-24T02:14:11.638Z] [Env Validation] Warnings: DATABASE_URL is set without TEST_DATABASE_URL; integration tests should use TEST_DATABASE_URL only
+[2026-02-24T02:14:11.726Z] [Sentry] Server error tracking initialized
+[2026-02-24T02:14:11.801Z] Server running on http://0.0.0.0:3000/
+[2026-02-24T02:14:11.802Z] [Cron] بدء نظام التذكيرات المجدولة (كل ساعة)
+[2026-02-24T02:14:11.802Z] [Cron] بدء تشغيل التذكيرات - 2026-02-24T02:14:11.801Z
+[2026-02-24T02:14:11.827Z] [Subscription Notifications] بدء تشغيل الـ cron job...
+[2026-02-24T02:14:11.828Z] [Subscription Notifications] بدء التحقق من الاشتراكات...
+[2026-02-24T02:14:11.830Z] [iCal Sync] تم تفعيل المزامنة التلقائية (كل ساعة)
+[2026-02-24T02:14:13.585Z] [Subscription Notifications] تم إرسال 0 إشعار
+[2026-02-24T02:14:14.753Z] [Cron] تم معالجة 0 حجز، إرسال 0 تذكير
+[2026-02-24T02:15:04.045Z] 9:15:04 PM [tsx] change in ./vite.config.ts Restarting...
+[2026-02-24T02:15:06.939Z] c[OAuth] Initialized with baseURL: https://api.manus.im
+[2026-02-24T02:15:08.114Z] [2026-02-24T02:15:08.110Z] [INFO] [System] Monitoring system initialized
+[2026-02-24T02:15:08.523Z] [Env Validation] Warnings: DATABASE_URL is set without TEST_DATABASE_URL; integration tests should use TEST_DATABASE_URL only
+[2026-02-24T02:15:08.604Z] [Sentry] Server error tracking initialized
+[2026-02-24T02:15:08.665Z] Server running on http://0.0.0.0:3000/
+[2026-02-24T02:15:08.666Z] [Cron] بدء نظام التذكيرات المجدولة (كل ساعة)
+[2026-02-24T02:15:08.666Z] [Cron] بدء تشغيل التذكيرات - 2026-02-24T02:15:08.665Z
+[2026-02-24T02:15:08.691Z] [Subscription Notifications] بدء تشغيل الـ cron job...
+[2026-02-24T02:15:08.692Z] [Subscription Notifications] بدء التحقق من الاشتراكات...
+[2026-02-24T02:15:08.694Z] [iCal Sync] تم تفعيل المزامنة التلقائية (كل ساعة)
+[2026-02-24T02:15:10.347Z] [Subscription Notifications] تم إرسال 0 إشعار
+[2026-02-24T02:15:11.494Z] [Cron] تم معالجة 0 حجز، إرسال 0 تذكير
+[2026-02-24T02:16:09.200Z] [iCal Sync] لا توجد تقويمات للمزامنة
