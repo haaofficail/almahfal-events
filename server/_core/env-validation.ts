@@ -45,25 +45,24 @@ export function validateEnvironment(mode: ValidationMode, env: NodeJS.ProcessEnv
     mode === "runtime" ? (isProductionLike(env) ? "production" : "ci") : mode;
 
   if (effectiveMode === "production") {
-    // Manus provides these built-in secrets automatically
-    // Only validate DATABASE_URL which must be explicitly configured
-    const required = ["DATABASE_URL"] as const;
+    const required = ["DATABASE_URL", "JWT_SECRET", "OWNER_OPEN_ID", "STRIPE_WEBHOOK_SECRET", "BACKUP_ENABLED"] as const;
     for (const key of required) {
       if (!hasValue(env[key])) {
         errors.push(`${key} is required in production`);
       }
     }
 
-    // JWT_SECRET is provided by Manus - no length validation needed
-    // Manus manages JWT_SECRET internally
+    if (hasValue(env.JWT_SECRET) && (env.JWT_SECRET as string).length < 32) {
+      errors.push("JWT_SECRET must be at least 32 characters in production");
+    }
 
-    // Validate STRIPE_WEBHOOK_SECRET if provided (Manus provides a default)
     if (hasValue(env.STRIPE_WEBHOOK_SECRET) && !String(env.STRIPE_WEBHOOK_SECRET).startsWith("whsec_")) {
       errors.push("STRIPE_WEBHOOK_SECRET must start with whsec_");
     }
 
-    // BACKUP_ENABLED is optional (Manus handles backups)
-    // OWNER_OPEN_ID is provided by Manus automatically
+    if (env.BACKUP_ENABLED !== "true") {
+      errors.push("BACKUP_ENABLED=true is required in production");
+    }
 
     if (hasValue(env.DATABASE_URL)) {
       errors.push(...validateDatabaseUrl(env.DATABASE_URL as string));

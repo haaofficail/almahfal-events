@@ -406,13 +406,6 @@
 - [ ] حفظ checkpoint
 
 
-## ✅ إصلاح RATE_LIMIT_EXCEEDED على getnasaq.com
-- [x] تشخيص المشكلة: hardening.ts يحظر المستخدمين بـ GLOBAL_MAX=100 طلب/15 دقيقة
-- [x] رفع GLOBAL_MAX من 100 إلى 1000
-- [x] رفع LOGIN_MAX من 5 إلى 15
-- [x] رفع SENSITIVE_MAX من 50 إلى 100
-- [ ] حفظ checkpoint ونشر
-
 ## 🎯 تكامل الأدمن وربط النظام E2E (CRITICAL)
 
 ### Gate Check ✅
