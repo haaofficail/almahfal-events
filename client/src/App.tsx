@@ -58,8 +58,7 @@ const PlanTemplateDetails = lazy(() => import("./pages/PlanTemplateDetails"));
 const BudgetDrafts = lazy(() => import("./pages/BudgetDrafts"));
 const Directory = lazy(() => import("./pages/Directory"));
 const PublicEventPage = lazy(() => import("./pages/PublicEventPage"));
-// import Login from "./pages/Login"; // تم حذفه - استخدام MahfalLogin بدلاً منه
-const Register = lazy(() => import("./pages/Register"));
+
 
 const MarketplaceHome = lazy(() => import("./pages/marketplace/MarketplaceHome"));
 const MarketplaceServices = lazy(() => import("./pages/marketplace/MarketplaceServices"));
@@ -155,17 +154,9 @@ const BookingReview = lazy(() => import("./pages/BookingReview"));
 
 // لوحة الأدمن الجديدة
 
-// بوابة دخول محفل الخاصة
-const MahfalLogin = lazy(() => import("./pages/auth/MahfalLogin"));
-const MahfalRegister = lazy(() => import("./pages/auth/MahfalRegister"));
-
-// نظام Magic Link للتسجيل الموحد
-const MagicLinkLogin = lazy(() => import("./pages/auth/MagicLinkLogin"));
-const MagicLinkVerify = lazy(() => import("./pages/auth/MagicLinkVerify"));
-const CompleteProfile = lazy(() => import("./pages/auth/CompleteProfile"));
-const OtpLogin = lazy(() => import("./pages/OtpLogin"));
-
-const AdminLogin = lazy(() => import("./pages/admin/AdminLogin"));
+// نظام الدخول الموحد
+const Login = lazy(() => import("./pages/Login"));
+const Register = lazy(() => import("./pages/Register"));
 const ErrorHelpCenter = lazy(() => import("./pages/admin/ErrorHelpCenter"));
 const DiagnosticsPanel = lazy(() => import("./pages/admin/DiagnosticsPanel"));
 const DiagnosticsCenter = lazy(() => import("./pages/admin/DiagnosticsCenter"));
@@ -196,8 +187,7 @@ const AdminWhatsAppCampaigns = lazy(() => import("./pages/admin/AdminWhatsAppCam
 const AdminWhatsAppContacts = lazy(() => import("./pages/admin/AdminWhatsAppContacts"));
 const AdminWhatsAppNotifications = lazy(() => import("./pages/admin/AdminWhatsAppNotifications"));
 const AdminWhatsAppLog = lazy(() => import("./pages/admin/AdminWhatsAppLog"));
-const ClientLogin = lazy(() => import("./pages/auth/ClientLogin"));
-const VendorLogin = lazy(() => import("./pages/vendor/VendorLogin"));
+
 // Moved to new structure
 
 // لوحة الأدمن المتقدمة
@@ -206,7 +196,7 @@ const VendorFinance = lazy(() => import("./pages/VendorFinance"));
 const Subscriptions = lazy(() => import("./pages/Subscriptions"));
 
 const NasaqLanding = lazy(() => import("./pages/NasaqLanding"));
-const NasaqLogin = lazy(() => import("./pages/nasaq/NasaqLogin"));
+
 const NasaqForgotPassword = lazy(() => import("./pages/nasaq/NasaqForgotPassword"));
 const NasaqResetPassword = lazy(() => import("./pages/nasaq/NasaqResetPassword"));
 const NasaqServices = lazy(() => import("./pages/nasaq/NasaqServices"));
@@ -216,10 +206,10 @@ const NasaqBookingDetails = lazy(() => import("./pages/nasaq/NasaqBookingDetails
 const NasaqCalendar = lazy(() => import("./pages/nasaq/NasaqCalendar"));
 const NasaqLegalDocuments = lazy(() => import("./pages/nasaq/NasaqLegalDocuments"));
 const NasaqInquiries = lazy(() => import("./pages/nasaq/NasaqInquiries"));
-const SouqLogin = lazy(() => import("./pages/souq/SouqLogin"));
+
 const SouqLanding = lazy(() => import("./pages/SouqLanding"));
 const MahfalLanding = lazy(() => import("./pages/MahfalLanding"));
-const MahfalLoginNew = lazy(() => import("./pages/mahfal/MahfalLogin"));
+
 const MahfalPreview = lazy(() => import("./pages/mahfal/MahfalPreview"));
 const ManageOffers = lazy(() => import("./pages/ManageOffers"));
 const OfferDetail = lazy(() => import("./pages/OfferDetail"));
@@ -280,17 +270,17 @@ function Router() {
       {/* Legacy /nasaq/* -> /vendor/* */}
       <Route path="/nasaq/:rest*" component={({ rest }: any) => { window.location.href = `/vendor/${rest ?? ""}`; return null; }} />
 
-      {/* صفحة الهبوط للموردين */}
-      <Route path="/nasaq/auth/login" component={NasaqLogin} />
-      <Route path="/vendor/auth/login" component={NasaqLogin} />
+      {/* صفحات الدخول الموحدة */}
+      <Route path="/nasaq/auth/login" component={Login} />
+      <Route path="/vendor/auth/login" component={Login} />
       <Route path="/nasaq/forgot-password" component={NasaqForgotPassword} />
       <Route path="/vendor/forgot-password" component={NasaqForgotPassword} />
       <Route path="/nasaq/reset-password" component={NasaqResetPassword} />
       <Route path="/vendor/reset-password" component={NasaqResetPassword} />
       <Route path="/nasaq/join" component={NasaqLanding} />
       <Route path="/vendor/join" component={NasaqLanding} />
-      <Route path="/souq/auth/login" component={SouqLogin} />
-      <Route path="/mahfal/auth/login" component={MahfalLoginNew} />
+      <Route path="/souq/auth/login" component={Login} />
+
       <Route path="/mahfal/preview" component={MahfalPreview} />
       <Route path="/nasaq/offers" component={ManageOffers} />
       <Route path="/b/:slug" component={VendorPublicPage} />
@@ -312,8 +302,7 @@ function Router() {
       <Route path="/vendor/admin" component={() => { window.location.href = "/admin"; return null; }} />
 
       {/* لوحة الأدمن - مسارات مستقلة ومحمية */}
-      <Route path="/admin/login" component={AdminLogin} />
-      <Route path="/admin/stats" component={withAdminGuard(() => <AdminLayout><SystemStats /></AdminLayout>)} />
+      <Route path="/admin/help" component={ErrorHelpCenter} />
       <Route path="/admin/users" component={withAdminGuard(() => <AdminLayout><AdminUsersRBAC /></AdminLayout>)} />
       <Route path="/admin/categories" component={withAdminGuard(() => <AdminLayout><Categories /></AdminLayout>)} />
       <Route path="/admin/coupons" component={withAdminGuard(() => <AdminLayout><Coupons /></AdminLayout>)} />
@@ -345,9 +334,7 @@ function Router() {
       <Route path="/admin" component={withAdminGuard(() => <AdminLayout><SystemStats /></AdminLayout>)} />
 
       {/* مسارات الدخول الأخرى */}
-      <Route path="/client/login" component={ClientLogin} />
-      <Route path="/nasaq/login" component={VendorLogin} />
-      <Route path="/vendor/login" component={VendorLogin} />
+
       <Route path="/subscriptions" component={Subscriptions} />
 
       <Route path="/souq/offers" component={MarketplaceOffers} />
@@ -365,8 +352,7 @@ function Router() {
       <Route path="/settings" component={Settings} />
       
       {/* لوحة المورد (نسق) - محمية بنظام VendorGuard */}
-      <Route path="/nasaq/login" component={VendorLogin} />
-      <Route path="/vendor/login" component={VendorLogin} />
+
       <Route path="/nasaq/register" component={VendorRegister} />
       <Route path="/vendor/register" component={VendorRegister} />
       <Route path="/nasaq/dashboard" component={withVendorGuard(VendorDashboardEnterprise)} />
@@ -447,8 +433,7 @@ function Router() {
             <Route path="/vendor/bulk-upload" component={withVendorGuard(BulkUpload)} />
 
       {/* Auth Routes */}
-      <Route path="/nasaq/login" component={VendorLogin} />
-      <Route path="/vendor/login" component={VendorLogin} />
+
       <Route path="/nasaq/register" component={VendorRegister} />
       <Route path="/vendor/register" component={VendorRegister} />
       <Route path="/vendor/dashboard" component={withVendorGuard(VendorDashboardNasaq)} />
@@ -514,12 +499,7 @@ function Router() {
       <Route path="/register" component={Register} />
       
       {/* نظام Magic Link للتسجيل الموحد */}
-      <Route path="/auth/magic-login" component={MagicLinkLogin} />
-      <Route path="/auth/magic" component={MagicLinkVerify} />
-      <Route path="/auth/complete-profile" component={CompleteProfile} />
-      
-      {/* نظام OTP الفعلي */}
-      <Route path="/auth/otp" component={OtpLogin} />
+
       {/* Landing pages - يجب أن تكون بعد جميع المسارات الفرعية لتجنب التطابق المبكر */}
       <Route path="/nasaq" component={NasaqLanding} />
       <Route path="/souq" component={() => { window.location.replace("/souq/services"); return null; }} />

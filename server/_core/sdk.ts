@@ -281,13 +281,13 @@ class SDKServer {
     } as GetUserInfoWithJwtResponse;
   }
 
-  async authenticateRequest(req: Request): Promise<User> {
+  async authenticateRequest(req: Request): Promise<User | null> {
     const cookies = this.parseCookies(req.headers.cookie);
     const sessionCookie = cookies.get(COOKIE_NAME);
     
     if (!sessionCookie) {
       console.warn("[Auth] Missing session cookie");
-      throw ForbiddenError("Invalid session cookie");
+      return null; // Return null for unauthenticated requests (optional auth)
     }
 
     // أولاً: محاولة التحقق من جلسة المصادقة المخصصة (OTP)
@@ -300,14 +300,14 @@ class SDKServer {
         return user;
       }
       console.warn("[Auth] Custom session user not found in DB");
-      throw ForbiddenError("User not found");
+      return null; // Return null instead of throwing
     }
 
     // ثانياً: محاولة التحقق من جلسة OAuth
     const session = await this.verifySession(sessionCookie);
 
     if (!session) {
-      throw ForbiddenError("Invalid session cookie");
+      return null; // Return null for invalid session
     }
 
     const sessionUserId = session.openId;
@@ -333,7 +333,7 @@ class SDKServer {
     }
 
     if (!user) {
-      throw ForbiddenError("User not found");
+      return null; // Return null if user not found
     }
 
     // Debug logging: print detected user role (development only)

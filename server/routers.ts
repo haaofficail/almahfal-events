@@ -27,13 +27,11 @@ import { reviewsRouter } from "./routers-reviews";
 import { locationsRouter, eventShareRouter } from "./routers-locations";
 import { suggestionsRouter } from "./routers-suggestions";
 import { pricingRouter } from "./routers-pricing";
-import { customAuthRouter } from "./routers-auth-custom";
+import { authRouter } from "./routers-auth";
 import { vendorRouter } from "./routers-vendor";
 import { bulkUploadRouter } from "./routers-bulk-upload";
 import { vendorMarketplaceStatusRouter } from "./routers-vendor-marketplace-status";
 import { vendorNotificationsRouter } from "./routers-vendor-notifications";
-import { mahfalAuthRouter } from "./routers-mahfal-auth";
-import { authSimpleRouter } from "./routers-auth-simple";
 import { adminRouter } from "./routers-admin";
 import { bookingRouter } from "./routers-booking";
 import { remindersRouter } from "./routers-reminders";
@@ -83,9 +81,7 @@ import { marketplaceAdminRouter } from "./routers-marketplace-admin";
 import { favoritesRouter, calendarRouter } from "./routers-favorites";
 import { messagesRouter } from "./routers-messages";
 import { customFieldsRouter } from "./routers-custom-fields";
-import { magicLinkRouter } from "./routers-magic-link";
 import { pushNotificationsRouter } from "./routers-push-notifications";
-import { otpRouter } from "./routers-otp";
 import { adminPermissionsRouter } from "./routers-admin-permissions";
 import { paymentAgreementsRouter } from "./routers-payment-agreements";
 import { serviceOffersRouter } from "./routers-service-offers";
@@ -93,8 +89,6 @@ import { marketplaceFacilitiesRouter } from "./routers-marketplace-facilities";
 import { themeRouter } from "./routers-theme";
 import { flowersRouter } from "./routers-flowers";
 import { whatsappRouter } from "./routers-whatsapp";
-import { nasaqAuthRouter } from "./routers-nasaq-auth";
-import { souqAuthRouter } from "./routers-souq-auth";
 import { inquiriesRouter } from "./routers-inquiries";
 import { uploadRouter } from "./routers-upload";
 import { adminDocumentsRouter } from "./routers-admin-documents";
@@ -115,38 +109,7 @@ export const appRouter = router({
   rbac: rbacRouter,
   organizations: organizationsRouter,
   
-  auth: router({
-    me: publicProcedure.query(opts => opts.ctx.user),
-    logout: publicProcedure.mutation(({ ctx }) => {
-      const cookieOptions = getSessionCookieOptions(ctx.req);
-      ctx.res.clearCookie(COOKIE_NAME, { ...cookieOptions, maxAge: -1 });
-      return { success: true } as const;
-    }),
-  }),
-  
-  // نظام المصادقة المخصص (SMS OTP)
-  customAuth: customAuthRouter,
-  
-  // نظام المصادقة البسيط (Email/Password بدون OTP)
-  authSimple: authSimpleRouter,
-  
-  // نظام المصادقة لنسق (Nasaq Auth)
-  nasaq: router({
-    auth: nasaqAuthRouter,
-  }),
-  
-  // نظام المصادقة للسوق (Souq Auth)
-  souq: router({
-    auth: souqAuthRouter,
-  }),
-  
-  // نظام المصادقة لمحفل (Mahfal Auth - بسيط بدون OTP)
-  mahfal: router({
-    auth: router({
-      register: mahfalAuthRouter._def.procedures.register,
-      login: mahfalAuthRouter._def.procedures.loginWithPassword,
-    }),
-  }),
+  auth: authRouter,
   
   // إدارة الباقات (Plans CRUD)
   plans: plansRouter,
@@ -185,15 +148,6 @@ export const appRouter = router({
   // مسودات الميزانية
   budgetDrafts: budgetDraftsRouter,
   
-  // بوابة دخول محفل الخاصة
-  mahfalAuth: mahfalAuthRouter,
-  
-  // نظام Magic Link للتسجيل الموحد
-  magicLink: magicLinkRouter,
-
-  // نظام OTP الفعلي مع Taqnyat
-  otp: otpRouter,
-
   // نظام الحجز الكامل مع منع تضارب التواريخ
   booking: bookingRouter,
 
