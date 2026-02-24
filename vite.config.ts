@@ -171,6 +171,8 @@ export default defineConfig({
     target: 'es2020',
     rollupOptions: {
       output: {
+        // Reduce number of chunks by grouping small pages
+        experimentalMinChunkSize: 50000, // 50KB minimum - merge small pages
         manualChunks(id) {
           // Split large node_modules into smaller chunks
           if (id.includes('node_modules')) {
