@@ -7,11 +7,11 @@ const globalStore = new Map<string, LimitRecord>();
 const scopedStore = new Map<string, LimitRecord>();
 
 const GLOBAL_WINDOW_MS = 15 * 60 * 1000;
-const GLOBAL_MAX = 100;
+const GLOBAL_MAX = 1000;  // رفع من 100 إلى 1000 — كل صفحة ترسل ~10 طلبات API
 const LOGIN_WINDOW_MS = 5 * 60 * 1000;
-const LOGIN_MAX = 5;
+const LOGIN_MAX = 15;  // رفع من 5 إلى 15 — يسمح بمحاولات تسجيل دخول معقولة
 const SENSITIVE_WINDOW_MS = 5 * 60 * 1000;
-const SENSITIVE_MAX = 50;
+const SENSITIVE_MAX = 100;  // رفع من 50 إلى 100 — للعمليات الحساسة
 
 function getClientIp(req: Request): string {
   const xf = req.headers["x-forwarded-for"];
