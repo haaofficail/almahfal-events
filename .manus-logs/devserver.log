@@ -647,3 +647,49 @@
 [2026-02-13T13:08:22.181Z] [Subscription Notifications] تم إرسال 0 إشعار
 [2026-02-13T13:08:22.387Z] [Cron] تم معالجة 1 حجز، إرسال 0 تذكير
 [2026-02-13T13:09:21.012Z] [iCal Sync] لا توجد تقويمات للمزامنة
+[2026-02-24T02:04:58.123Z] 9:04:58 PM [tsx] change in ./vite.config.ts Restarting...
+[2026-02-24T02:04:58.188Z] cnode:internal/modules/cjs/loader:1247
+[2026-02-24T02:04:58.189Z] throw err;
+[2026-02-24T02:04:58.189Z] ^
+[2026-02-24T02:04:58.190Z] 
+[2026-02-24T02:04:58.190Z] Error: Cannot find module '/home/ubuntu/almahfal-events/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/preflight.cjs'
+[2026-02-24T02:04:58.191Z] Require stack:
+[2026-02-24T02:04:58.191Z] - internal/preload
+[2026-02-24T02:04:58.192Z] at Function._resolveFilename (node:internal/modules/cjs/loader:1244:15)
+[2026-02-24T02:04:58.192Z] at Function._load (node:internal/modules/cjs/loader:1070:27)
+[2026-02-24T02:04:58.192Z] at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+[2026-02-24T02:04:58.193Z] at wrapModuleLoad (node:internal/modules/cjs/loader:217:24)
+[2026-02-24T02:04:58.193Z] at Module.require (node:internal/modules/cjs/loader:1335:12)
+[2026-02-24T02:04:58.194Z] at node:internal/modules/cjs/loader:1834:12
+[2026-02-24T02:04:58.194Z] at loadPreloadModules (node:internal/process/pre_execution:726:5)
+[2026-02-24T02:04:58.194Z] at setupUserModules (node:internal/process/pre_execution:206:5)
+[2026-02-24T02:04:58.195Z] at prepareExecution (node:internal/process/pre_execution:159:5)
+[2026-02-24T02:04:58.195Z] at prepareMainThreadExecution (node:internal/process/pre_execution:54:10) {
+[2026-02-24T02:04:58.195Z] code: 'MODULE_NOT_FOUND',
+[2026-02-24T02:04:58.196Z] requireStack: [ 'internal/preload' ]
+[2026-02-24T02:04:58.196Z] }
+[2026-02-24T02:04:58.196Z] 
+[2026-02-24T02:04:58.196Z] Node.js v22.13.0
+[2026-02-24T02:05:30.146Z] Dev server process group stopped
+[2026-02-24T02:05:30.151Z] ELIFECYCLE  Command failed.
+[2026-02-24T02:05:30.167Z] Dev server exited with code -15
+[2026-02-24T02:05:33.154Z] Starting dev server with command: pnpm run dev
+[2026-02-24T02:05:33.928Z] 
+[2026-02-24T02:05:33.929Z] > almahfal-events@1.0.0 dev /home/ubuntu/almahfal-events
+[2026-02-24T02:05:33.929Z] > NODE_ENV=development tsx watch server/_core/index.ts
+[2026-02-24T02:05:33.930Z] 
+[2026-02-24T02:05:37.528Z] [OAuth] Initialized with baseURL: https://api.manus.im
+[2026-02-24T02:05:38.739Z] [2026-02-24T02:05:38.738Z] [INFO] [System] Monitoring system initialized
+[2026-02-24T02:05:39.009Z] [Env Validation] Warnings: DATABASE_URL is set without TEST_DATABASE_URL; integration tests should use TEST_DATABASE_URL only
+[2026-02-24T02:05:39.103Z] [Sentry] Server error tracking initialized
+[2026-02-24T02:05:39.178Z] Server running on http://0.0.0.0:3000/
+[2026-02-24T02:05:39.179Z] [Cron] بدء نظام التذكيرات المجدولة (كل ساعة)
+[2026-02-24T02:05:39.179Z] [Cron] بدء تشغيل التذكيرات - 2026-02-24T02:05:39.177Z
+[2026-02-24T02:05:39.234Z] [Subscription Notifications] بدء تشغيل الـ cron job...
+[2026-02-24T02:05:39.235Z] [Subscription Notifications] بدء التحقق من الاشتراكات...
+[2026-02-24T02:05:39.237Z] [iCal Sync] تم تفعيل المزامنة التلقائية (كل ساعة)
+[2026-02-24T02:05:41.624Z] [Subscription Notifications] تم إرسال 0 إشعار
+[2026-02-24T02:05:42.636Z] [Cron] تم معالجة 0 حجز، إرسال 0 تذكير
+[2026-02-24T02:06:24.947Z] [2026-02-24T02:06:24.943Z] [INFO] [HTTP] GET / 200 { method: 'GET', path: '/', statusCode: 200 }
+[2026-02-24T02:06:26.901Z] [baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[2026-02-24T02:06:44.398Z] [iCal Sync] لا توجد تقويمات للمزامنة
