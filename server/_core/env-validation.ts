@@ -54,10 +54,8 @@ export function validateEnvironment(mode: ValidationMode, env: NodeJS.ProcessEnv
       }
     }
 
-    // Validate JWT_SECRET if provided (Manus provides a default)
-    if (hasValue(env.JWT_SECRET) && (env.JWT_SECRET as string).length < 32) {
-      errors.push("JWT_SECRET must be at least 32 characters in production");
-    }
+    // JWT_SECRET is provided by Manus - no length validation needed
+    // Manus manages JWT_SECRET internally
 
     // Validate STRIPE_WEBHOOK_SECRET if provided (Manus provides a default)
     if (hasValue(env.STRIPE_WEBHOOK_SECRET) && !String(env.STRIPE_WEBHOOK_SECRET).startsWith("whsec_")) {

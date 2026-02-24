@@ -452,3 +452,14 @@
 [2026-02-24T13:20:39.358Z] {"timestamp":1771939237961,"level":"LOG","args":["🎨 Primary Color: #A855F7"],"stack":null}
 [2026-02-24T13:20:39.358Z] {"timestamp":1771939237962,"level":"LOG","args":["📄 Page Title: محفل"],"stack":null}
 [2026-02-24T13:20:39.358Z] {"timestamp":1771939238950,"level":"LOG","args":["SW registered:","http://127.0.0.1:3000/"],"stack":null}
+[2026-02-24T13:27:49.368Z] {"timestamp":1771939667049,"level":"DEBUG","args":["[Manus] Debug collector initialized (no rrweb, UI events only)"],"stack":null}
+[2026-02-24T13:27:49.368Z] {"timestamp":1771939667067,"level":"DEBUG","args":["[vite] connected."],"stack":null}
+[2026-02-24T13:27:51.056Z] {"timestamp":1771939669541,"level":"INFO","args":["%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools","font-weight:bold"],"stack":null}
+[2026-02-24T13:27:51.056Z] {"timestamp":1771939669638,"level":"LOG","args":["[Sentry] No DSN provided, error tracking disabled"],"stack":null}
+[2026-02-24T13:27:51.056Z] {"timestamp":1771939669639,"level":"LOG","args":["[ErrorInterceptor] Initialized successfully"],"stack":null}
+[2026-02-24T13:27:51.056Z] {"timestamp":1771939669961,"level":"LOG","args":["📁 Theme File: portals/mahfal.ts"],"stack":null}
+[2026-02-24T13:27:51.056Z] {"timestamp":1771939669961,"level":"LOG","args":["✅ Injected Variables: 43"],"stack":null}
+[2026-02-24T13:27:51.056Z] {"timestamp":1771939669961,"level":"LOG","args":["⚠️ Missing Variables: 0"],"stack":null}
+[2026-02-24T13:27:51.056Z] {"timestamp":1771939669962,"level":"LOG","args":["🎨 Primary Color: #A855F7"],"stack":null}
+[2026-02-24T13:27:51.056Z] {"timestamp":1771939669962,"level":"LOG","args":["📄 Page Title: محفل"],"stack":null}
+[2026-02-24T13:27:51.056Z] {"timestamp":1771939670801,"level":"LOG","args":["SW registered:","http://127.0.0.1:3000/"],"stack":null}
