@@ -2275,3 +2275,4 @@
 [2026-02-24T13:08:01.516Z] [Subscription Notifications] تم إرسال 0 إشعار
 [2026-02-24T13:08:01.517Z] [iCal Sync] لا توجد تقويمات للمزامنة
 [2026-02-24T13:08:01.787Z] [Cron] تم معالجة 0 حجز، إرسال 0 تذكير
+[2026-02-24T13:38:07.134Z] 8:38:07 AM [tsx] change in ./server/_core/hardening.ts Restarting...
